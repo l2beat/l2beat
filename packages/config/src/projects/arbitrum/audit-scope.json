@@ -3,7 +3,7 @@
   "project": "arbitrum",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
+    "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
   },
   "reports": {
     "consensys-arbitrum-core-token-bridge-2021-11": {
@@ -6612,7 +6612,7 @@
       "title": "Offchain Labs ArbOS 40 Nitro Security Assessment Summary Report (May 2025)",
       "auditor": "Trail of Bits",
       "date": "2025-05-06",
-      "document": "arbitrum/reports/irrelevant/2025-05-offchainlabs-arbos40nitro-securityreview.pdf"
+      "document": "arbitrum/reports/2025-05-offchainlabs-arbos40nitro-securityreview.pdf"
     },
     "trailofbits-arbos-50-and-51-2025-12": {
       "collections": ["arbitrum"],
@@ -6689,7 +6689,7 @@
       "title": "Offchain Labs Geth 14.4 Summary Report (March 2025)",
       "auditor": "Trail of Bits",
       "date": "2025-03-12",
-      "document": "arbitrum/reports/irrelevant/2025-03-offchain-geth-14.4-securityreview.pdf"
+      "document": "arbitrum/reports/2025-03-offchain-geth-14.4-securityreview.pdf"
     },
     "trailofbits-governance-actions-2023-08": {
       "collections": ["arbitrum"],
@@ -6759,7 +6759,7 @@
       "title": "Offchain Labs Office Hours Governance Action Review (2024)",
       "auditor": "Trail of Bits",
       "date": "2024-10-01",
-      "document": "arbitrum/reports/irrelevant/2024-08-offchainlabs-office-hours-governance-action-securityreview.pdf"
+      "document": "arbitrum/reports/2024-08-offchainlabs-office-hours-governance-action-securityreview.pdf"
     },
     "trailofbits-reward-distributor-fixes-2025-04": {
       "collections": ["arbitrum"],
@@ -9100,7 +9100,10 @@
         "reports": [
           "trailofbits-custom-fee-token-2024-08",
           "trailofbits-governance-token-bridge-2023-06"
-        ]
+        ],
+        "findings": {
+          "trailofbits-governance-token-bridge-2023-06": ["TOB-ARBGOV-11"]
+        }
       }
     },
     "77653859fb64": {
@@ -16045,6 +16048,3112 @@
           "trailofbits-stylus-2024-06"
         ]
       }
+    }
+  },
+  "history": {
+    "launch": 1622243344,
+    "protocolOnly": {
+      "points": [
+        {
+          "timestamp": 1622243344,
+          "contracts": 1,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 3 },
+          "lines": { "total": 263, "covered": 0 }
+        },
+        {
+          "timestamp": 1622346702,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 7 },
+          "lines": { "total": 411, "covered": 0 },
+          "changes": [
+            {
+              "address": "arb1:0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+              "name": "L2WETH",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1623784062,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 9 },
+          "lines": { "total": 454, "covered": 0 },
+          "changes": [
+            {
+              "address": "arb1:0x3fE38087A94903A9D946fa1915e1772fe611000f",
+              "name": "BeaconProxyFactory",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1624716065,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 25 },
+          "lines": { "total": 2120, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1625173105,
+          "contracts": 6,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 31 },
+          "lines": { "total": 2555, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1627684759,
+          "contracts": 6,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 31 },
+          "lines": { "total": 2568, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1629993939,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 52 },
+          "lines": { "total": 3942, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
+              "name": "L1WethGateway",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x5288c571Fd7aD117beA99bF60FE0846C4E84F933",
+              "name": "L2GatewayRouter",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1630185130,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 77 },
+          "lines": { "total": 6845, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0xC12BA48c781F6e392B49Db2E25Cd0c28cD77531A",
+              "name": "ClassicRollup",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xc4940069140142236D4065b866018f7b2BeC77fD",
+              "name": "OutboxEntry",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x667e23ABd27E623c11d4CC00ca3EC4d0bD63337a",
+              "name": "OutboxV0",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1630287808,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 110 },
+          "lines": { "total": 8689, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
+              "name": "L1WethGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x096760F208390250649E3e8763348E783AEF5562",
+              "name": "L2CustomGateway",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x09e9222E96E7B4AE2a407B98d48e330053351EEe",
+              "name": "L2ERC20Gateway",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x5288c571Fd7aD117beA99bF60FE0846C4E84F933",
+              "name": "L2GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x6c411aD3E74De3E7Bd422b94A27770f5B86C623B",
+              "name": "L2WethGateway",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1631908333,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 110 },
+          "lines": { "total": 8709, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1634222162,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 110 },
+          "lines": { "total": 8801, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1634920833,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 117 },
+          "lines": { "total": 9092, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x3f770Ac673856F105b586bb393d122721265aD46",
+              "name": "StandardArbERC20",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1636070400,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 102, "differs": 12, "none": 3 },
+          "lines": { "total": 9092, "covered": 8776 },
+          "reports": ["consensys-arbitrum-core-token-bridge-2021-11"]
+        },
+        {
+          "timestamp": 1639177425,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 102, "differs": 12, "none": 3 },
+          "lines": { "total": 9084, "covered": 8776 },
+          "changes": [
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1651333828,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 103, "differs": 11, "none": 3 },
+          "lines": { "total": 9143, "covered": 8831 },
+          "changes": [
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1653436800,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 103, "differs": 11, "none": 3 },
+          "lines": { "total": 9143, "covered": 8831 },
+          "reports": ["trailofbits-nitro-1-of-2-2022-03"]
+        },
+        {
+          "timestamp": 1656028800,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 103, "differs": 11, "none": 3 },
+          "lines": { "total": 9143, "covered": 8831 },
+          "reports": ["consensys-nitro-contracts-2022-06"]
+        },
+        {
+          "timestamp": 1659978124,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 70, "differs": 41, "none": 5 },
+          "lines": { "total": 9467, "covered": 8317 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
+              "name": "L1WethGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x096760F208390250649E3e8763348E783AEF5562",
+              "name": "L2CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x09e9222E96E7B4AE2a407B98d48e330053351EEe",
+              "name": "L2ERC20Gateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x5288c571Fd7aD117beA99bF60FE0846C4E84F933",
+              "name": "L2GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x6c411aD3E74De3E7Bd422b94A27770f5B86C623B",
+              "name": "L2WethGateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1661457944,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 73, "differs": 51, "none": 11 },
+          "lines": { "total": 11014, "covered": 9260 },
+          "changes": [
+            {
+              "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
+              "name": "Bridge",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xC12BA48c781F6e392B49Db2E25Cd0c28cD77531A",
+              "name": "ClassicRollup",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840",
+              "name": "Outbox",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x667e23ABd27E623c11d4CC00ca3EC4d0bD63337a",
+              "name": "OutboxV0",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x760723CD2e632826c38Fef8CD438A4CC7E7E1A40",
+              "name": "OutboxV1",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x57Bd336d579A51938619271a7Cc137a46D0501B1",
+              "name": "RollupEventInbox",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1661913086,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 48, "none": 10 },
+          "lines": { "total": 9859, "covered": 7956 },
+          "changes": [
+            {
+              "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
+              "name": "Bridge",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1663124880,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 48, "none": 10 },
+          "lines": { "total": 9961, "covered": 7966 },
+          "changes": [
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1665360000,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 49, "none": 9 },
+          "lines": { "total": 9961, "covered": 8430 },
+          "reports": ["trailofbits-nitro-2-of-2-2022-10"]
+        },
+        {
+          "timestamp": 1667926079,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 49, "none": 9 },
+          "lines": { "total": 9947, "covered": 8420 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1668791063,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 49, "none": 9 },
+          "lines": { "total": 9951, "covered": 8420 },
+          "changes": [
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1670290625,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 66, "differs": 50, "none": 9 },
+          "lines": { "total": 9933, "covered": 8402 },
+          "changes": [
+            {
+              "address": "arb1:0x096760F208390250649E3e8763348E783AEF5562",
+              "name": "L2CustomGateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1671119939,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 66, "differs": 50, "none": 9 },
+          "lines": { "total": 10042, "covered": 8433 },
+          "changes": [
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1672963200,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 105, "differs": 15, "none": 5 },
+          "lines": { "total": 10042, "covered": 9517 },
+          "reports": ["trailofbits-governance-token-bridge-2023-06"]
+        },
+        {
+          "timestamp": 1675998023,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 102, "differs": 18, "none": 5 },
+          "lines": { "total": 10056, "covered": 9514 },
+          "changes": [
+            {
+              "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
+              "name": "L1WethGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x6c411aD3E74De3E7Bd422b94A27770f5B86C623B",
+              "name": "L2WethGateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1678968395,
+          "contracts": 29,
+          "withoutSource": 0,
+          "units": { "identical": 124, "differs": 27, "none": 8 },
+          "lines": { "total": 12906, "covered": 12176 },
+          "changes": [
+            {
+              "address": "arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9",
+              "name": "CoreGovernor",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xbbcE8aA77782F13D4202a230d978F361B011dB27",
+              "name": "L1ARBGateway",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xB50721BCf8d664c30412Cfbc6cf7a15145234ad1",
+              "name": "L1ArbitrumToken",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49",
+              "name": "L1Timelock",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0xCaD7828a19b363A2B44717AFB1786B5196974D8E",
+              "name": "L2ARBGateway",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x912CE59144191C1204E64559FE8253a0e49E6548",
+              "name": "L2ArbitrumToken",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0",
+              "name": "L2Timelock",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827",
+              "name": "L2UpgradeExecutor",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd",
+              "name": "UpgradeExecutor",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1690934400,
+          "contracts": 29,
+          "withoutSource": 0,
+          "units": { "identical": 125, "differs": 27, "none": 7 },
+          "lines": { "total": 12906, "covered": 12202 },
+          "reports": ["trailofbits-challenge-protocol-v2-2023-08"]
+        },
+        {
+          "timestamp": 1692138730,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 134, "differs": 37, "none": 13 },
+          "lines": { "total": 16272, "covered": 14950 },
+          "changes": [
+            {
+              "address": "arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC",
+              "name": "SecurityCouncilManager",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x467923B9AE90BDB36BA88eCA11604D45F13b712C",
+              "name": "SecurityCouncilMemberElectionGovernor",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x6f3a242cA91A119F872f0073BC14BC8a74a315Ad",
+              "name": "SecurityCouncilMemberRemovalGovernor",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x9BF7b8884Fa381a45f8CB2525905fb36C996297a",
+              "name": "SecurityCouncilMemberSyncAction",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0",
+              "name": "SecurityCouncilNomineeElectionGovernor",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x7481716f05E315Fc4C4a64E56DcD9bc1D6F24C0a",
+              "name": "UpgradeExecRouteBuilder",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1692576000,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 138, "differs": 34, "none": 12 },
+          "lines": { "total": 16272, "covered": 15079 },
+          "reports": ["trailofbits-governance-actions-2023-08"]
+        },
+        {
+          "timestamp": 1695168000,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 141, "differs": 34, "none": 9 },
+          "lines": { "total": 16272, "covered": 15304 },
+          "reports": ["code4rena-security-council-election-system-2023-09"]
+        },
+        {
+          "timestamp": 1695256619,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 140, "differs": 35, "none": 9 },
+          "lines": { "total": 16274, "covered": 15305 },
+          "changes": [
+            {
+              "address": "eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49",
+              "name": "L1Timelock",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1707782400,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 140, "differs": 36, "none": 8 },
+          "lines": { "total": 16274, "covered": 15326 },
+          "reports": ["trailofbits-arbos-20-2024-02"]
+        },
+        {
+          "timestamp": 1709903420,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 141, "differs": 35, "none": 8 },
+          "lines": { "total": 16295, "covered": 15364 },
+          "changes": [
+            {
+              "address": "arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0",
+              "name": "SecurityCouncilNomineeElectionGovernor",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1710423719,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 143, "differs": 33, "none": 9 },
+          "lines": { "total": 16634, "covered": 15817 },
+          "changes": [
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1722211200,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 143, "differs": 33, "none": 9 },
+          "lines": { "total": 16634, "covered": 15817 },
+          "reports": ["trailofbits-token-bridge-creator-2024-07"]
+        },
+        {
+          "timestamp": 1722470400,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 149, "differs": 28, "none": 8 },
+          "lines": { "total": 16634, "covered": 15804 },
+          "reports": ["trailofbits-custom-fee-token-2024-08"]
+        },
+        {
+          "timestamp": 1730246400,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 151, "differs": 27, "none": 7 },
+          "lines": { "total": 16634, "covered": 15828 },
+          "reports": ["trailofbits-nitro-contracts-with-bold-2024-10"]
+        },
+        {
+          "timestamp": 1734397379,
+          "contracts": 40,
+          "withoutSource": 0,
+          "units": { "identical": 213, "differs": 27, "none": 7 },
+          "lines": { "total": 23236, "covered": 22430 },
+          "changes": [
+            {
+              "address": "eth:0x4397fE1E959Ba81B9D5f1A9679Ddd891955A42d6",
+              "name": "OneStepProofEntry",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x35FBC5F03d86E88973B06Fb9C5a913D54AbdF731",
+              "name": "OneStepProver0",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xa07cD154340CC74EcF156FFB9fb378Ee29Ca71Cf",
+              "name": "OneStepProverHostIo",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xaB9596a0aaF28bc798c453434EC2DC0F8F0bF921",
+              "name": "OneStepProverMath",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xe0ba77e0E24de5369e3B268Ea79fDe716e2EC48b",
+              "name": "OneStepProverMemory",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1734566400,
+          "contracts": 40,
+          "withoutSource": 0,
+          "units": { "identical": 213, "differs": 27, "none": 7 },
+          "lines": { "total": 23236, "covered": 22430 },
+          "reports": ["trail-of-bits-celo-l2-2024-12-19"]
+        },
+        {
+          "timestamp": 1739368811,
+          "contracts": 42,
+          "withoutSource": 0,
+          "units": { "identical": 258, "differs": 24, "none": 7 },
+          "lines": { "total": 29065, "covered": 28560 },
+          "changes": [
+            {
+              "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
+              "name": "Bridge",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xA5565d266c3c3Ee90B16Be8A5b13d587ef559fB0",
+              "name": "EdgeChallengeManager",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840",
+              "name": "Outbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57Bd336d579A51938619271a7Cc137a46D0501B1",
+              "name": "RollupEventInbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x4DCeB440657f21083db8aDd07665f8ddBe1DCfc0",
+              "name": "RollupProxy",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1743379200,
+          "contracts": 42,
+          "withoutSource": 0,
+          "units": { "identical": 258, "differs": 24, "none": 7 },
+          "lines": { "total": 29065, "covered": 28560 },
+          "reports": [
+            "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03"
+          ]
+        },
+        {
+          "timestamp": 1757894400,
+          "contracts": 42,
+          "withoutSource": 0,
+          "units": { "identical": 260, "differs": 22, "none": 7 },
+          "lines": { "total": 29065, "covered": 28642 },
+          "reports": ["trailofbits-security-council-update-2025-09"]
+        },
+        {
+          "timestamp": 1758644207,
+          "contracts": 42,
+          "withoutSource": 0,
+          "units": { "identical": 262, "differs": 20, "none": 7 },
+          "lines": { "total": 29113, "covered": 28698 },
+          "changes": [
+            {
+              "address": "arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827",
+              "name": "L2UpgradeExecutor",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd",
+              "name": "UpgradeExecutor",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1774870191,
+          "contracts": 42,
+          "withoutSource": 0,
+          "units": { "identical": 265, "differs": 19, "none": 7 },
+          "lines": { "total": 29643, "covered": 29236 },
+          "changes": [
+            {
+              "address": "arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9",
+              "name": "CoreGovernor",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x912CE59144191C1204E64559FE8253a0e49E6548",
+              "name": "L2ArbitrumToken",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1779645011,
+          "contracts": 42,
+          "withoutSource": 0,
+          "units": { "identical": 264, "differs": 20, "none": 7 },
+          "lines": { "total": 29651, "covered": 29239 },
+          "changes": [
+            {
+              "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
+              "name": "Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1788209529,
+          "contracts": 42,
+          "withoutSource": 0,
+          "units": { "identical": 265, "differs": 19, "none": 7 },
+          "lines": { "total": 29967, "covered": 29561 },
+          "changes": [
+            {
+              "address": "arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC",
+              "name": "SecurityCouncilManager",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0",
+              "name": "SecurityCouncilNomineeElectionGovernor",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1790955047,
+          "contracts": 44,
+          "withoutSource": 0,
+          "units": { "identical": 274, "differs": 20, "none": 11 },
+          "lines": { "total": 32566, "covered": 31766 },
+          "changes": [
+            {
+              "address": "eth:0x6DEf0F0Ffb4d77347785036ea4Cd2320a3f3A17c",
+              "name": "OspSoundnessGuard",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x30668ee252A28986EE6dc21b26E4018Ac0e339b9",
+              "name": "PauseExecutor",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1796161680,
+          "contracts": 44,
+          "withoutSource": 0,
+          "units": { "identical": 274, "differs": 20, "none": 11 },
+          "lines": { "total": 32566, "covered": 31766 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "relaxed": {
+      "points": [
+        {
+          "timestamp": 1622243344,
+          "contracts": 1,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 3 },
+          "lines": { "total": 263, "covered": 0 }
+        },
+        {
+          "timestamp": 1622346702,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 7 },
+          "lines": { "total": 411, "covered": 0 },
+          "changes": [
+            {
+              "address": "arb1:0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+              "name": "L2WETH",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1623784062,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 9 },
+          "lines": { "total": 454, "covered": 0 },
+          "changes": [
+            {
+              "address": "arb1:0x3fE38087A94903A9D946fa1915e1772fe611000f",
+              "name": "BeaconProxyFactory",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1624716065,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 25 },
+          "lines": { "total": 2120, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1625173105,
+          "contracts": 6,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 31 },
+          "lines": { "total": 2555, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1627684759,
+          "contracts": 6,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 31 },
+          "lines": { "total": 2568, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1629993939,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 52 },
+          "lines": { "total": 3942, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
+              "name": "L1WethGateway",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x5288c571Fd7aD117beA99bF60FE0846C4E84F933",
+              "name": "L2GatewayRouter",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1630185130,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 77 },
+          "lines": { "total": 6845, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0xC12BA48c781F6e392B49Db2E25Cd0c28cD77531A",
+              "name": "ClassicRollup",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xc4940069140142236D4065b866018f7b2BeC77fD",
+              "name": "OutboxEntry",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x667e23ABd27E623c11d4CC00ca3EC4d0bD63337a",
+              "name": "OutboxV0",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1630287808,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 110 },
+          "lines": { "total": 8689, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
+              "name": "L1WethGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x096760F208390250649E3e8763348E783AEF5562",
+              "name": "L2CustomGateway",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x09e9222E96E7B4AE2a407B98d48e330053351EEe",
+              "name": "L2ERC20Gateway",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x5288c571Fd7aD117beA99bF60FE0846C4E84F933",
+              "name": "L2GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x6c411aD3E74De3E7Bd422b94A27770f5B86C623B",
+              "name": "L2WethGateway",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1631908333,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 110 },
+          "lines": { "total": 8709, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1634222162,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 110 },
+          "lines": { "total": 8801, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1634920833,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 0, "none": 117 },
+          "lines": { "total": 9092, "covered": 0 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x3f770Ac673856F105b586bb393d122721265aD46",
+              "name": "StandardArbERC20",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1636070400,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 102, "differs": 12, "none": 3 },
+          "lines": { "total": 9092, "covered": 8776 },
+          "reports": ["consensys-arbitrum-core-token-bridge-2021-11"]
+        },
+        {
+          "timestamp": 1639177425,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 102, "differs": 12, "none": 3 },
+          "lines": { "total": 9084, "covered": 8776 },
+          "changes": [
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1651333828,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 103, "differs": 11, "none": 3 },
+          "lines": { "total": 9143, "covered": 8831 },
+          "changes": [
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1653436800,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 103, "differs": 11, "none": 3 },
+          "lines": { "total": 9143, "covered": 8831 },
+          "reports": ["trailofbits-nitro-1-of-2-2022-03"]
+        },
+        {
+          "timestamp": 1656028800,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 103, "differs": 11, "none": 3 },
+          "lines": { "total": 9143, "covered": 8831 },
+          "reports": ["consensys-nitro-contracts-2022-06"]
+        },
+        {
+          "timestamp": 1659978124,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 70, "differs": 41, "none": 5 },
+          "lines": { "total": 9467, "covered": 8317 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
+              "name": "L1WethGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x096760F208390250649E3e8763348E783AEF5562",
+              "name": "L2CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x09e9222E96E7B4AE2a407B98d48e330053351EEe",
+              "name": "L2ERC20Gateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x5288c571Fd7aD117beA99bF60FE0846C4E84F933",
+              "name": "L2GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x6c411aD3E74De3E7Bd422b94A27770f5B86C623B",
+              "name": "L2WethGateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1661457944,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 73, "differs": 51, "none": 11 },
+          "lines": { "total": 11014, "covered": 9260 },
+          "changes": [
+            {
+              "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
+              "name": "Bridge",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xC12BA48c781F6e392B49Db2E25Cd0c28cD77531A",
+              "name": "ClassicRollup",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840",
+              "name": "Outbox",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x667e23ABd27E623c11d4CC00ca3EC4d0bD63337a",
+              "name": "OutboxV0",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x760723CD2e632826c38Fef8CD438A4CC7E7E1A40",
+              "name": "OutboxV1",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x57Bd336d579A51938619271a7Cc137a46D0501B1",
+              "name": "RollupEventInbox",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1661913086,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 48, "none": 10 },
+          "lines": { "total": 9859, "covered": 7956 },
+          "changes": [
+            {
+              "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
+              "name": "Bridge",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1663124880,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 48, "none": 10 },
+          "lines": { "total": 9961, "covered": 7966 },
+          "changes": [
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1665360000,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 49, "none": 9 },
+          "lines": { "total": 9961, "covered": 8430 },
+          "reports": ["trailofbits-nitro-2-of-2-2022-10"]
+        },
+        {
+          "timestamp": 1667926079,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 49, "none": 9 },
+          "lines": { "total": 9947, "covered": 8420 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1668791063,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 49, "none": 9 },
+          "lines": { "total": 9951, "covered": 8420 },
+          "changes": [
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1670290625,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 66, "differs": 50, "none": 9 },
+          "lines": { "total": 9933, "covered": 8402 },
+          "changes": [
+            {
+              "address": "arb1:0x096760F208390250649E3e8763348E783AEF5562",
+              "name": "L2CustomGateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1671119939,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 66, "differs": 50, "none": 9 },
+          "lines": { "total": 10042, "covered": 8433 },
+          "changes": [
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1672963200,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 105, "differs": 15, "none": 5 },
+          "lines": { "total": 10042, "covered": 9517 },
+          "reports": ["trailofbits-governance-token-bridge-2023-06"]
+        },
+        {
+          "timestamp": 1675998023,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 102, "differs": 18, "none": 5 },
+          "lines": { "total": 10056, "covered": 9514 },
+          "changes": [
+            {
+              "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
+              "name": "L1WethGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x6c411aD3E74De3E7Bd422b94A27770f5B86C623B",
+              "name": "L2WethGateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1678968395,
+          "contracts": 29,
+          "withoutSource": 0,
+          "units": { "identical": 124, "differs": 27, "none": 8 },
+          "lines": { "total": 12906, "covered": 12176 },
+          "changes": [
+            {
+              "address": "arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9",
+              "name": "CoreGovernor",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xbbcE8aA77782F13D4202a230d978F361B011dB27",
+              "name": "L1ARBGateway",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xB50721BCf8d664c30412Cfbc6cf7a15145234ad1",
+              "name": "L1ArbitrumToken",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49",
+              "name": "L1Timelock",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0xCaD7828a19b363A2B44717AFB1786B5196974D8E",
+              "name": "L2ARBGateway",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x912CE59144191C1204E64559FE8253a0e49E6548",
+              "name": "L2ArbitrumToken",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0",
+              "name": "L2Timelock",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827",
+              "name": "L2UpgradeExecutor",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd",
+              "name": "UpgradeExecutor",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1690934400,
+          "contracts": 29,
+          "withoutSource": 0,
+          "units": { "identical": 125, "differs": 27, "none": 7 },
+          "lines": { "total": 12906, "covered": 12202 },
+          "reports": ["trailofbits-challenge-protocol-v2-2023-08"]
+        },
+        {
+          "timestamp": 1691539200,
+          "contracts": 29,
+          "withoutSource": 0,
+          "units": { "identical": 130, "differs": 24, "none": 5 },
+          "lines": { "total": 12906, "covered": 12369 },
+          "reports": ["trailofbits-security-council-elections-2023-08"]
+        },
+        {
+          "timestamp": 1692138730,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 143, "differs": 33, "none": 8 },
+          "lines": { "total": 16272, "covered": 15443 },
+          "changes": [
+            {
+              "address": "arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC",
+              "name": "SecurityCouncilManager",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x467923B9AE90BDB36BA88eCA11604D45F13b712C",
+              "name": "SecurityCouncilMemberElectionGovernor",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x6f3a242cA91A119F872f0073BC14BC8a74a315Ad",
+              "name": "SecurityCouncilMemberRemovalGovernor",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x9BF7b8884Fa381a45f8CB2525905fb36C996297a",
+              "name": "SecurityCouncilMemberSyncAction",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0",
+              "name": "SecurityCouncilNomineeElectionGovernor",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x7481716f05E315Fc4C4a64E56DcD9bc1D6F24C0a",
+              "name": "UpgradeExecRouteBuilder",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1692576000,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 146, "differs": 31, "none": 7 },
+          "lines": { "total": 16272, "covered": 15558 },
+          "reports": ["trailofbits-governance-actions-2023-08"]
+        },
+        {
+          "timestamp": 1695168000,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 148, "differs": 31, "none": 5 },
+          "lines": { "total": 16272, "covered": 15620 },
+          "reports": ["code4rena-security-council-election-system-2023-09"]
+        },
+        {
+          "timestamp": 1695256619,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 147, "differs": 32, "none": 5 },
+          "lines": { "total": 16274, "covered": 15621 },
+          "changes": [
+            {
+              "address": "eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49",
+              "name": "L1Timelock",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1707782400,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 147, "differs": 33, "none": 4 },
+          "lines": { "total": 16274, "covered": 15642 },
+          "reports": ["trailofbits-arbos-20-2024-02"]
+        },
+        {
+          "timestamp": 1709903420,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 148, "differs": 32, "none": 4 },
+          "lines": { "total": 16295, "covered": 15680 },
+          "changes": [
+            {
+              "address": "arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0",
+              "name": "SecurityCouncilNomineeElectionGovernor",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1710423719,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 150, "differs": 30, "none": 5 },
+          "lines": { "total": 16634, "covered": 16133 },
+          "changes": [
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1722211200,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 150, "differs": 30, "none": 5 },
+          "lines": { "total": 16634, "covered": 16133 },
+          "reports": ["trailofbits-token-bridge-creator-2024-07"]
+        },
+        {
+          "timestamp": 1722470400,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 156, "differs": 25, "none": 4 },
+          "lines": { "total": 16634, "covered": 16120 },
+          "reports": ["trailofbits-custom-fee-token-2024-08"]
+        },
+        {
+          "timestamp": 1727222400,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 156, "differs": 25, "none": 4 },
+          "lines": { "total": 16634, "covered": 16120 },
+          "reports": ["trailofbits-timeboost-auction-contracts-2024-09"]
+        },
+        {
+          "timestamp": 1730246400,
+          "contracts": 35,
+          "withoutSource": 0,
+          "units": { "identical": 158, "differs": 24, "none": 3 },
+          "lines": { "total": 16634, "covered": 16144 },
+          "reports": ["trailofbits-nitro-contracts-with-bold-2024-10"]
+        },
+        {
+          "timestamp": 1734397379,
+          "contracts": 40,
+          "withoutSource": 0,
+          "units": { "identical": 220, "differs": 24, "none": 3 },
+          "lines": { "total": 23236, "covered": 22746 },
+          "changes": [
+            {
+              "address": "eth:0x4397fE1E959Ba81B9D5f1A9679Ddd891955A42d6",
+              "name": "OneStepProofEntry",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x35FBC5F03d86E88973B06Fb9C5a913D54AbdF731",
+              "name": "OneStepProver0",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xa07cD154340CC74EcF156FFB9fb378Ee29Ca71Cf",
+              "name": "OneStepProverHostIo",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xaB9596a0aaF28bc798c453434EC2DC0F8F0bF921",
+              "name": "OneStepProverMath",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xe0ba77e0E24de5369e3B268Ea79fDe716e2EC48b",
+              "name": "OneStepProverMemory",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1734566400,
+          "contracts": 40,
+          "withoutSource": 0,
+          "units": { "identical": 220, "differs": 24, "none": 3 },
+          "lines": { "total": 23236, "covered": 22746 },
+          "reports": ["trail-of-bits-celo-l2-2024-12-19"]
+        },
+        {
+          "timestamp": 1735171200,
+          "contracts": 40,
+          "withoutSource": 0,
+          "units": { "identical": 220, "differs": 24, "none": 3 },
+          "lines": { "total": 23236, "covered": 22746 },
+          "reports": ["trailofbits-bold-fixes-2024-12"]
+        },
+        {
+          "timestamp": 1739368811,
+          "contracts": 42,
+          "withoutSource": 0,
+          "units": { "identical": 265, "differs": 21, "none": 3 },
+          "lines": { "total": 29065, "covered": 28876 },
+          "changes": [
+            {
+              "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
+              "name": "Bridge",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xA5565d266c3c3Ee90B16Be8A5b13d587ef559fB0",
+              "name": "EdgeChallengeManager",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840",
+              "name": "Outbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57Bd336d579A51938619271a7Cc137a46D0501B1",
+              "name": "RollupEventInbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x4DCeB440657f21083db8aDd07665f8ddBe1DCfc0",
+              "name": "RollupProxy",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1743379200,
+          "contracts": 42,
+          "withoutSource": 0,
+          "units": { "identical": 265, "differs": 21, "none": 3 },
+          "lines": { "total": 29065, "covered": 28876 },
+          "reports": [
+            "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03"
+          ]
+        },
+        {
+          "timestamp": 1757894400,
+          "contracts": 42,
+          "withoutSource": 0,
+          "units": { "identical": 267, "differs": 19, "none": 3 },
+          "lines": { "total": 29065, "covered": 28958 },
+          "reports": ["trailofbits-security-council-update-2025-09"]
+        },
+        {
+          "timestamp": 1758644207,
+          "contracts": 42,
+          "withoutSource": 0,
+          "units": { "identical": 267, "differs": 19, "none": 3 },
+          "lines": { "total": 29113, "covered": 29006 },
+          "changes": [
+            {
+              "address": "arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827",
+              "name": "L2UpgradeExecutor",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd",
+              "name": "UpgradeExecutor",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1760832000,
+          "contracts": 42,
+          "withoutSource": 0,
+          "units": { "identical": 268, "differs": 18, "none": 3 },
+          "lines": { "total": 29113, "covered": 29014 },
+          "reports": ["offbeat-governor-cancel-upgrade-2025-10"]
+        },
+        {
+          "timestamp": 1774870191,
+          "contracts": 42,
+          "withoutSource": 0,
+          "units": { "identical": 270, "differs": 18, "none": 3 },
+          "lines": { "total": 29643, "covered": 29544 },
+          "changes": [
+            {
+              "address": "arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9",
+              "name": "CoreGovernor",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x912CE59144191C1204E64559FE8253a0e49E6548",
+              "name": "L2ArbitrumToken",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1779645011,
+          "contracts": 42,
+          "withoutSource": 0,
+          "units": { "identical": 269, "differs": 19, "none": 3 },
+          "lines": { "total": 29651, "covered": 29547 },
+          "changes": [
+            {
+              "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
+              "name": "Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1788209529,
+          "contracts": 42,
+          "withoutSource": 0,
+          "units": { "identical": 270, "differs": 18, "none": 3 },
+          "lines": { "total": 29967, "covered": 29869 },
+          "changes": [
+            {
+              "address": "arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC",
+              "name": "SecurityCouncilManager",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0",
+              "name": "SecurityCouncilNomineeElectionGovernor",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1790955047,
+          "contracts": 44,
+          "withoutSource": 0,
+          "units": { "identical": 279, "differs": 19, "none": 7 },
+          "lines": { "total": 32566, "covered": 32074 },
+          "changes": [
+            {
+              "address": "eth:0x6DEf0F0Ffb4d77347785036ea4Cd2320a3f3A17c",
+              "name": "OspSoundnessGuard",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x30668ee252A28986EE6dc21b26E4018Ac0e339b9",
+              "name": "PauseExecutor",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1796161680,
+          "contracts": 44,
+          "withoutSource": 0,
+          "units": { "identical": 279, "differs": 19, "none": 7 },
+          "lines": { "total": 32566, "covered": 32074 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "withLibs": {
+      "points": [
+        {
+          "timestamp": 1622243344,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 2, "none": 24 },
+          "lines": { "total": 2431, "covered": 80 },
+          "reports": ["contracts__audits__2018-10"]
+        },
+        {
+          "timestamp": 1622346702,
+          "contracts": 6,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 2, "none": 41 },
+          "lines": { "total": 3966, "covered": 80 },
+          "changes": [
+            {
+              "address": "arb1:0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
+              "name": "L2WETH",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1623784062,
+          "contracts": 16,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 5, "none": 86 },
+          "lines": { "total": 8421, "covered": 200 },
+          "changes": [
+            {
+              "address": "arb1:0x3fE38087A94903A9D946fa1915e1772fe611000f",
+              "name": "BeaconProxyFactory",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x9aD46fac0Cf7f790E5be05A0F15223935A0c0aDa",
+              "name": "GatewaysAdmin",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x096760F208390250649E3e8763348E783AEF5562",
+              "name": "L2CustomGateway",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x09e9222E96E7B4AE2a407B98d48e330053351EEe",
+              "name": "L2ERC20Gateway",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x5288c571Fd7aD117beA99bF60FE0846C4E84F933",
+              "name": "L2GatewayRouter",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0xd570aCE65C43af47101fC6250FD6fC63D1c22a86",
+              "name": "L2GatewaysProxyAdmin",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0xE72ba9418b5f2Ce0A6a40501Fe77c6839Aa37333",
+              "name": "UpgradeableBeacon",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1624568079,
+          "contracts": 16,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 5, "none": 86 },
+          "lines": { "total": 8421, "covered": 200 },
+          "changes": [
+            {
+              "address": "arb1:0x096760F208390250649E3e8763348E783AEF5562",
+              "name": "L2CustomGateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1624716065,
+          "contracts": 16,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 8, "none": 108 },
+          "lines": { "total": 11291, "covered": 498 },
+          "changes": [
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x09e9222E96E7B4AE2a407B98d48e330053351EEe",
+              "name": "L2ERC20Gateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1624902076,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 8, "none": 116 },
+          "lines": { "total": 12165, "covered": 498 },
+          "changes": [
+            {
+              "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
+              "name": "L1WethGateway",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x6c411aD3E74De3E7Bd422b94A27770f5B86C623B",
+              "name": "L2WethGateway",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1625173105,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 8, "none": 123 },
+          "lines": { "total": 12782, "covered": 498 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1625184000,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 8, "none": 123 },
+          "lines": { "total": 12782, "covered": 498 },
+          "reports": ["peckshield-starkex-v3-0-2021-07"]
+        },
+        {
+          "timestamp": 1627684759,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 8, "none": 123 },
+          "lines": { "total": 12795, "covered": 498 },
+          "changes": [
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1629993939,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 9, "none": 147 },
+          "lines": { "total": 14788, "covered": 540 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
+              "name": "L1WethGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x5288c571Fd7aD117beA99bF60FE0846C4E84F933",
+              "name": "L2GatewayRouter",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1630185130,
+          "contracts": 19,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 12, "none": 188 },
+          "lines": { "total": 19390, "covered": 706 },
+          "changes": [
+            {
+              "address": "eth:0xC12BA48c781F6e392B49Db2E25Cd0c28cD77531A",
+              "name": "ClassicRollup",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xc4940069140142236D4065b866018f7b2BeC77fD",
+              "name": "OutboxEntry",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x667e23ABd27E623c11d4CC00ca3EC4d0bD63337a",
+              "name": "OutboxV0",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1630287808,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 13, "none": 242 },
+          "lines": { "total": 23806, "covered": 748 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
+              "name": "L1WethGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x096760F208390250649E3e8763348E783AEF5562",
+              "name": "L2CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x09e9222E96E7B4AE2a407B98d48e330053351EEe",
+              "name": "L2ERC20Gateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x5288c571Fd7aD117beA99bF60FE0846C4E84F933",
+              "name": "L2GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x6c411aD3E74De3E7Bd422b94A27770f5B86C623B",
+              "name": "L2WethGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x760723CD2e632826c38Fef8CD438A4CC7E7E1A40",
+              "name": "OutboxV1",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1631908333,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 13, "none": 242 },
+          "lines": { "total": 23826, "covered": 748 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1634222162,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 13, "none": 242 },
+          "lines": { "total": 23918, "covered": 748 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1634920833,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 0, "differs": 13, "none": 258 },
+          "lines": { "total": 25159, "covered": 748 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x3f770Ac673856F105b586bb393d122721265aD46",
+              "name": "StandardArbERC20",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1636070400,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 102, "differs": 25, "none": 144 },
+          "lines": { "total": 25159, "covered": 9524 },
+          "reports": ["consensys-arbitrum-core-token-bridge-2021-11"]
+        },
+        {
+          "timestamp": 1639177425,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 102, "differs": 25, "none": 144 },
+          "lines": { "total": 25151, "covered": 9524 },
+          "changes": [
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1651333828,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 103, "differs": 24, "none": 144 },
+          "lines": { "total": 25210, "covered": 9579 },
+          "changes": [
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1653436800,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 103, "differs": 24, "none": 144 },
+          "lines": { "total": 25210, "covered": 9579 },
+          "reports": ["trailofbits-nitro-1-of-2-2022-03"]
+        },
+        {
+          "timestamp": 1656028800,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 103, "differs": 24, "none": 144 },
+          "lines": { "total": 25210, "covered": 9579 },
+          "reports": ["consensys-nitro-contracts-2022-06"]
+        },
+        {
+          "timestamp": 1659978124,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 70, "differs": 54, "none": 150 },
+          "lines": { "total": 25566, "covered": 9065 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
+              "name": "L1CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xa3A7B6F88361F48403514059F1F16C8E78d60EeC",
+              "name": "L1ERC20Gateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
+              "name": "L1WethGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x096760F208390250649E3e8763348E783AEF5562",
+              "name": "L2CustomGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x09e9222E96E7B4AE2a407B98d48e330053351EEe",
+              "name": "L2ERC20Gateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x5288c571Fd7aD117beA99bF60FE0846C4E84F933",
+              "name": "L2GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x6c411aD3E74De3E7Bd422b94A27770f5B86C623B",
+              "name": "L2WethGateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1661457944,
+          "contracts": 26,
+          "withoutSource": 0,
+          "units": { "identical": 73, "differs": 66, "none": 197 },
+          "lines": { "total": 31122, "covered": 10089 },
+          "changes": [
+            {
+              "address": "eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD",
+              "name": "ArbitrumProxyAdmin",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
+              "name": "Bridge",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xC12BA48c781F6e392B49Db2E25Cd0c28cD77531A",
+              "name": "ClassicRollup",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840",
+              "name": "Outbox",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x667e23ABd27E623c11d4CC00ca3EC4d0bD63337a",
+              "name": "OutboxV0",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x760723CD2e632826c38Fef8CD438A4CC7E7E1A40",
+              "name": "OutboxV1",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57Bd336d579A51938619271a7Cc137a46D0501B1",
+              "name": "RollupEventInbox",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1661913086,
+          "contracts": 26,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 63, "none": 192 },
+          "lines": { "total": 29575, "covered": 8762 },
+          "changes": [
+            {
+              "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
+              "name": "Bridge",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1663124880,
+          "contracts": 26,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 63, "none": 192 },
+          "lines": { "total": 29677, "covered": 8772 },
+          "changes": [
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1665360000,
+          "contracts": 26,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 64, "none": 191 },
+          "lines": { "total": 29677, "covered": 9236 },
+          "reports": ["trailofbits-nitro-2-of-2-2022-10"]
+        },
+        {
+          "timestamp": 1667926079,
+          "contracts": 26,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 64, "none": 191 },
+          "lines": { "total": 29663, "covered": 9226 },
+          "changes": [
+            {
+              "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
+              "name": "GatewayRouter",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1668791063,
+          "contracts": 26,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 64, "none": 191 },
+          "lines": { "total": 29667, "covered": 9226 },
+          "changes": [
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1670290625,
+          "contracts": 26,
+          "withoutSource": 0,
+          "units": { "identical": 66, "differs": 65, "none": 190 },
+          "lines": { "total": 29452, "covered": 9208 },
+          "changes": [
+            {
+              "address": "arb1:0x096760F208390250649E3e8763348E783AEF5562",
+              "name": "L2CustomGateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1671119939,
+          "contracts": 26,
+          "withoutSource": 0,
+          "units": { "identical": 66, "differs": 65, "none": 190 },
+          "lines": { "total": 29561, "covered": 9239 },
+          "changes": [
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1672963200,
+          "contracts": 26,
+          "withoutSource": 0,
+          "units": { "identical": 109, "differs": 30, "none": 182 },
+          "lines": { "total": 29561, "covered": 10355 },
+          "reports": ["trailofbits-governance-token-bridge-2023-06"]
+        },
+        {
+          "timestamp": 1675998023,
+          "contracts": 26,
+          "withoutSource": 0,
+          "units": { "identical": 106, "differs": 33, "none": 182 },
+          "lines": { "total": 29575, "covered": 10352 },
+          "changes": [
+            {
+              "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
+              "name": "L1WethGateway",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x6c411aD3E74De3E7Bd422b94A27770f5B86C623B",
+              "name": "L2WethGateway",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1678968395,
+          "contracts": 37,
+          "withoutSource": 0,
+          "units": { "identical": 129, "differs": 67, "none": 315 },
+          "lines": { "total": 52548, "covered": 16227 },
+          "changes": [
+            {
+              "address": "arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9",
+              "name": "CoreGovernor",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xbbcE8aA77782F13D4202a230d978F361B011dB27",
+              "name": "L1ARBGateway",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xB50721BCf8d664c30412Cfbc6cf7a15145234ad1",
+              "name": "L1ArbitrumToken",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49",
+              "name": "L1Timelock",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0xCaD7828a19b363A2B44717AFB1786B5196974D8E",
+              "name": "L2ARBGateway",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x912CE59144191C1204E64559FE8253a0e49E6548",
+              "name": "L2ArbitrumToken",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0xdb216562328215E010F819B5aBe947bad4ca961e",
+              "name": "L2ProxyAdmin",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x34d45e99f7D8c45ed05B5cA72D54bbD1fb3F98f0",
+              "name": "L2Timelock",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827",
+              "name": "L2UpgradeExecutor",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd",
+              "name": "UpgradeExecutor",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x5613AF0474EB9c528A34701A5b1662E3C8FA0678",
+              "name": "UpgradeExecutorAdmin",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1679875200,
+          "contracts": 37,
+          "withoutSource": 0,
+          "units": { "identical": 129, "differs": 72, "none": 310 },
+          "lines": { "total": 52548, "covered": 17676 },
+          "reports": ["verilog-staked-celo-prs-72-120-2023"]
+        },
+        {
+          "timestamp": 1679961600,
+          "contracts": 37,
+          "withoutSource": 0,
+          "units": { "identical": 129, "differs": 72, "none": 310 },
+          "lines": { "total": 52548, "covered": 17676 },
+          "reports": ["ackee-safe-1-4-0"]
+        },
+        {
+          "timestamp": 1683590400,
+          "contracts": 37,
+          "withoutSource": 0,
+          "units": { "identical": 129, "differs": 93, "none": 289 },
+          "lines": { "total": 52548, "covered": 20120 },
+          "reports": ["contracts__audits__2023-05-v4.9"]
+        },
+        {
+          "timestamp": 1686700800,
+          "contracts": 37,
+          "withoutSource": 0,
+          "units": { "identical": 129, "differs": 142, "none": 240 },
+          "lines": { "total": 52548, "covered": 28600 },
+          "reports": ["code4rena-zksync-era-system-contracts-2023-03"]
+        },
+        {
+          "timestamp": 1688169600,
+          "contracts": 37,
+          "withoutSource": 0,
+          "units": { "identical": 134, "differs": 169, "none": 208 },
+          "lines": { "total": 52548, "covered": 31693 },
+          "reports": ["sigmaprime-mantle-l2-rollup-2023-07"]
+        },
+        {
+          "timestamp": 1690934400,
+          "contracts": 37,
+          "withoutSource": 0,
+          "units": { "identical": 135, "differs": 169, "none": 207 },
+          "lines": { "total": 52548, "covered": 31719 },
+          "reports": ["trailofbits-challenge-protocol-v2-2023-08"]
+        },
+        {
+          "timestamp": 1692138730,
+          "contracts": 43,
+          "withoutSource": 0,
+          "units": { "identical": 144, "differs": 217, "none": 274 },
+          "lines": { "total": 72956, "covered": 41558 },
+          "changes": [
+            {
+              "address": "arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC",
+              "name": "SecurityCouncilManager",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x467923B9AE90BDB36BA88eCA11604D45F13b712C",
+              "name": "SecurityCouncilMemberElectionGovernor",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x6f3a242cA91A119F872f0073BC14BC8a74a315Ad",
+              "name": "SecurityCouncilMemberRemovalGovernor",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x9BF7b8884Fa381a45f8CB2525905fb36C996297a",
+              "name": "SecurityCouncilMemberSyncAction",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0",
+              "name": "SecurityCouncilNomineeElectionGovernor",
+              "kind": "added"
+            },
+            {
+              "address": "arb1:0x7481716f05E315Fc4C4a64E56DcD9bc1D6F24C0a",
+              "name": "UpgradeExecRouteBuilder",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1692576000,
+          "contracts": 43,
+          "withoutSource": 0,
+          "units": { "identical": 148, "differs": 214, "none": 273 },
+          "lines": { "total": 72956, "covered": 41687 },
+          "reports": ["trailofbits-governance-actions-2023-08"]
+        },
+        {
+          "timestamp": 1695168000,
+          "contracts": 43,
+          "withoutSource": 0,
+          "units": { "identical": 151, "differs": 214, "none": 270 },
+          "lines": { "total": 72956, "covered": 41912 },
+          "reports": ["code4rena-security-council-election-system-2023-09"]
+        },
+        {
+          "timestamp": 1695256619,
+          "contracts": 43,
+          "withoutSource": 0,
+          "units": { "identical": 150, "differs": 215, "none": 270 },
+          "lines": { "total": 72958, "covered": 41913 },
+          "changes": [
+            {
+              "address": "eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49",
+              "name": "L1Timelock",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1696291200,
+          "contracts": 43,
+          "withoutSource": 0,
+          "units": { "identical": 153, "differs": 308, "none": 174 },
+          "lines": { "total": 72958, "covered": 45818 },
+          "reports": ["contracts__audits__2023-10-v5.0"]
+        },
+        {
+          "timestamp": 1707782400,
+          "contracts": 43,
+          "withoutSource": 0,
+          "units": { "identical": 153, "differs": 309, "none": 173 },
+          "lines": { "total": 72958, "covered": 45839 },
+          "reports": ["trailofbits-arbos-20-2024-02"]
+        },
+        {
+          "timestamp": 1709164800,
+          "contracts": 43,
+          "withoutSource": 0,
+          "units": { "identical": 153, "differs": 309, "none": 173 },
+          "lines": { "total": 72958, "covered": 45839 },
+          "reports": ["code4rena-zksync-era-2023-10"]
+        },
+        {
+          "timestamp": 1709903420,
+          "contracts": 43,
+          "withoutSource": 0,
+          "units": { "identical": 154, "differs": 308, "none": 173 },
+          "lines": { "total": 72979, "covered": 45877 },
+          "changes": [
+            {
+              "address": "arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0",
+              "name": "SecurityCouncilNomineeElectionGovernor",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1710423719,
+          "contracts": 43,
+          "withoutSource": 0,
+          "units": { "identical": 156, "differs": 306, "none": 174 },
+          "lines": { "total": 73318, "covered": 46330 },
+          "changes": [
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1722211200,
+          "contracts": 43,
+          "withoutSource": 0,
+          "units": { "identical": 156, "differs": 306, "none": 174 },
+          "lines": { "total": 73318, "covered": 46330 },
+          "reports": ["trailofbits-token-bridge-creator-2024-07"]
+        },
+        {
+          "timestamp": 1722470400,
+          "contracts": 43,
+          "withoutSource": 0,
+          "units": { "identical": 164, "differs": 304, "none": 168 },
+          "lines": { "total": 73318, "covered": 46652 },
+          "reports": ["trailofbits-custom-fee-token-2024-08"]
+        },
+        {
+          "timestamp": 1730246400,
+          "contracts": 43,
+          "withoutSource": 0,
+          "units": { "identical": 166, "differs": 303, "none": 167 },
+          "lines": { "total": 73318, "covered": 46676 },
+          "reports": ["trailofbits-nitro-contracts-with-bold-2024-10"]
+        },
+        {
+          "timestamp": 1734397379,
+          "contracts": 48,
+          "withoutSource": 0,
+          "units": { "identical": 228, "differs": 303, "none": 167 },
+          "lines": { "total": 79920, "covered": 53278 },
+          "changes": [
+            {
+              "address": "eth:0x4397fE1E959Ba81B9D5f1A9679Ddd891955A42d6",
+              "name": "OneStepProofEntry",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x35FBC5F03d86E88973B06Fb9C5a913D54AbdF731",
+              "name": "OneStepProver0",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xa07cD154340CC74EcF156FFB9fb378Ee29Ca71Cf",
+              "name": "OneStepProverHostIo",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xaB9596a0aaF28bc798c453434EC2DC0F8F0bF921",
+              "name": "OneStepProverMath",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xe0ba77e0E24de5369e3B268Ea79fDe716e2EC48b",
+              "name": "OneStepProverMemory",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1734566400,
+          "contracts": 48,
+          "withoutSource": 0,
+          "units": { "identical": 228, "differs": 303, "none": 167 },
+          "lines": { "total": 79920, "covered": 53260 },
+          "reports": ["trail-of-bits-celo-l2-2024-12-19"]
+        },
+        {
+          "timestamp": 1739368811,
+          "contracts": 50,
+          "withoutSource": 0,
+          "units": { "identical": 275, "differs": 325, "none": 173 },
+          "lines": { "total": 90094, "covered": 62459 },
+          "changes": [
+            {
+              "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
+              "name": "Bridge",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xA5565d266c3c3Ee90B16Be8A5b13d587ef559fB0",
+              "name": "EdgeChallengeManager",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
+              "name": "Inbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x0B9857ae2D4A3DBe74ffE1d7DF045bb7F96E4840",
+              "name": "Outbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57Bd336d579A51938619271a7Cc137a46D0501B1",
+              "name": "RollupEventInbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x4DCeB440657f21083db8aDd07665f8ddBe1DCfc0",
+              "name": "RollupProxy",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
+              "name": "SequencerInbox",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1743379200,
+          "contracts": 50,
+          "withoutSource": 0,
+          "units": { "identical": 275, "differs": 325, "none": 173 },
+          "lines": { "total": 90094, "covered": 62459 },
+          "reports": [
+            "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03"
+          ]
+        },
+        {
+          "timestamp": 1743638400,
+          "contracts": 50,
+          "withoutSource": 0,
+          "units": { "identical": 275, "differs": 325, "none": 173 },
+          "lines": { "total": 90094, "covered": 62459 },
+          "reports": ["contracts__audits__2025-04-v5.3"]
+        },
+        {
+          "timestamp": 1748390400,
+          "contracts": 50,
+          "withoutSource": 0,
+          "units": { "identical": 275, "differs": 325, "none": 173 },
+          "lines": { "total": 90094, "covered": 62459 },
+          "reports": ["ackee-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1757894400,
+          "contracts": 50,
+          "withoutSource": 0,
+          "units": { "identical": 277, "differs": 323, "none": 173 },
+          "lines": { "total": 90094, "covered": 62541 },
+          "reports": ["trailofbits-security-council-update-2025-09"]
+        },
+        {
+          "timestamp": 1758644207,
+          "contracts": 50,
+          "withoutSource": 0,
+          "units": { "identical": 279, "differs": 321, "none": 173 },
+          "lines": { "total": 90142, "covered": 62597 },
+          "changes": [
+            {
+              "address": "arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827",
+              "name": "L2UpgradeExecutor",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x3ffFbAdAF827559da092217e474760E2b2c3CeDd",
+              "name": "UpgradeExecutor",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1772150400,
+          "contracts": 50,
+          "withoutSource": 0,
+          "units": { "identical": 279, "differs": 321, "none": 173 },
+          "lines": { "total": 90142, "covered": 62597 },
+          "reports": ["contracts__audits__2026-02-v5.6"]
+        },
+        {
+          "timestamp": 1774870191,
+          "contracts": 50,
+          "withoutSource": 0,
+          "units": { "identical": 283, "differs": 327, "none": 176 },
+          "lines": { "total": 94226, "covered": 66230 },
+          "changes": [
+            {
+              "address": "arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9",
+              "name": "CoreGovernor",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x912CE59144191C1204E64559FE8253a0e49E6548",
+              "name": "L2ArbitrumToken",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1779645011,
+          "contracts": 50,
+          "withoutSource": 0,
+          "units": { "identical": 282, "differs": 328, "none": 176 },
+          "lines": { "total": 94234, "covered": 66233 },
+          "changes": [
+            {
+              "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
+              "name": "Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1785974400,
+          "contracts": 50,
+          "withoutSource": 0,
+          "units": { "identical": 282, "differs": 328, "none": 176 },
+          "lines": { "total": 94234, "covered": 66233 },
+          "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+        },
+        {
+          "timestamp": 1788209529,
+          "contracts": 50,
+          "withoutSource": 0,
+          "units": { "identical": 283, "differs": 329, "none": 176 },
+          "lines": { "total": 95031, "covered": 67010 },
+          "changes": [
+            {
+              "address": "arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC",
+              "name": "SecurityCouncilManager",
+              "kind": "upgraded"
+            },
+            {
+              "address": "arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0",
+              "name": "SecurityCouncilNomineeElectionGovernor",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1790955047,
+          "contracts": 52,
+          "withoutSource": 0,
+          "units": { "identical": 297, "differs": 341, "none": 181 },
+          "lines": { "total": 99610, "covered": 70871 },
+          "changes": [
+            {
+              "address": "eth:0x6DEf0F0Ffb4d77347785036ea4Cd2320a3f3A17c",
+              "name": "OspSoundnessGuard",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x30668ee252A28986EE6dc21b26E4018Ac0e339b9",
+              "name": "PauseExecutor",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1796161680,
+          "contracts": 52,
+          "withoutSource": 0,
+          "units": { "identical": 297, "differs": 341, "none": 181 },
+          "lines": { "total": 99610, "covered": 70871 }
+        }
+      ],
+      "undatedReports": []
     }
   }
 }

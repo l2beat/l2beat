@@ -3,7 +3,7 @@
   "project": "aztecnetwork",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
+    "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
   },
   "reports": {
     "consensys-diligence-aztec-protocol-2019-04-08": {
@@ -6433,6 +6433,20 @@
     }
   },
   "reportInfo": {
+    "ackee-safe-1-4-0": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Safe Contracts 1.4.0 Security Review",
+      "auditor": "Ackee Blockchain",
+      "date": "2023-03-28",
+      "document": "_libs/safe/reports/safe-core__docs__Safe_Audit_Report_1_4_0.pdf"
+    },
+    "ackee-safe-1-5-0": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Safe Smart Account Security Review",
+      "auditor": "Ackee Blockchain Security",
+      "date": "2025-05-28",
+      "document": "_libs/safe/reports/safe-core__docs__Safe_Audit_Report_1_5_0_Ackee.pdf"
+    },
     "cantina-barretenberg-bigfield-2024-10-04": {
       "collections": ["aztecnetwork"],
       "title": "Aztec Packages Security Review (Barretenberg bigfield)",
@@ -6770,10 +6784,10 @@
     }
   },
   "collections": {
-    "aztecnetwork": { "name": "Aztec Network", "kind": "project" },
-    "base": { "name": "Base Chain", "kind": "project" },
     "_libs/safe": { "name": "Safe (library)", "kind": "library" },
     "safe": { "name": "Safe", "kind": "project" },
+    "aztecnetwork": { "name": "Aztec Network", "kind": "project" },
+    "base": { "name": "Base Chain", "kind": "project" },
     "zksync2": { "name": "ZKsync Era", "kind": "project" },
     "_libs/openzeppelin": { "name": "OpenZeppelin", "kind": "library" },
     "lido": { "name": "Lido", "kind": "project" },
@@ -14142,6 +14156,190 @@
         "covered": 648,
         "impliedBy": ["cantina-payload-2026-03-05"]
       }
+    }
+  },
+  "history": {
+    "launch": 1782803327,
+    "protocolOnly": {
+      "points": [
+        {
+          "timestamp": 1782803327,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 248, "differs": 56, "none": 19 },
+          "lines": { "total": 17874, "covered": 15778 },
+          "reports": [
+            "cantina-escape-hatch-2026-02-24",
+            "cantina-governance-2025-11-12",
+            "cantina-payload-2026-03-05",
+            "cantina-rollup-contracts-2025-11-12",
+            "konnov-pani-governance-formal-verification-2025-09-15",
+            "veridise-governance-2025-10-13"
+          ]
+        },
+        {
+          "timestamp": 1790298635,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 287, "differs": 59, "none": 25 },
+          "lines": { "total": 19515, "covered": 16294 },
+          "changes": [
+            {
+              "address": "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449",
+              "name": "ZkMoneyPortal",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1791316739,
+          "contracts": 9,
+          "withoutSource": 0,
+          "units": { "identical": 326, "differs": 62, "none": 31 },
+          "lines": { "total": 21157, "covered": 16810 },
+          "changes": [
+            {
+              "address": "eth:0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f",
+              "name": "ZkMoneyPortal_sUSDS",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1794568254,
+          "contracts": 9,
+          "withoutSource": 0,
+          "units": { "identical": 326, "differs": 62, "none": 31 },
+          "lines": { "total": 21157, "covered": 16810 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "relaxed": {
+      "points": [
+        {
+          "timestamp": 1782803327,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 274, "differs": 45, "none": 4 },
+          "lines": { "total": 17874, "covered": 16952 },
+          "reports": [
+            "cantina-coinissuer-2025-11-12",
+            "cantina-escape-hatch-2026-02-24",
+            "cantina-payload-2026-03-05",
+            "cantina-rollup-contracts-2025-11-12",
+            "veridise-governance-2025-10-13"
+          ]
+        },
+        {
+          "timestamp": 1790298635,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 313, "differs": 48, "none": 10 },
+          "lines": { "total": 19515, "covered": 17481 },
+          "changes": [
+            {
+              "address": "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449",
+              "name": "ZkMoneyPortal",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1791316739,
+          "contracts": 9,
+          "withoutSource": 0,
+          "units": { "identical": 352, "differs": 51, "none": 16 },
+          "lines": { "total": 21157, "covered": 18010 },
+          "changes": [
+            {
+              "address": "eth:0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f",
+              "name": "ZkMoneyPortal_sUSDS",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1794568254,
+          "contracts": 9,
+          "withoutSource": 0,
+          "units": { "identical": 352, "differs": 51, "none": 16 },
+          "lines": { "total": 21157, "covered": 18010 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "withLibs": {
+      "points": [
+        {
+          "timestamp": 1782803327,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 277, "differs": 83, "none": 21 },
+          "lines": { "total": 32827, "covered": 30263 },
+          "reports": [
+            "ackee-safe-1-4-0",
+            "ackee-safe-1-5-0",
+            "cantina-escape-hatch-2026-02-24",
+            "cantina-governance-2025-11-12",
+            "cantina-payload-2026-03-05",
+            "cantina-rollup-contracts-2025-11-12",
+            "contracts__audits__2018-10",
+            "contracts__audits__2023-05-v4.9",
+            "contracts__audits__2023-10-v5.0",
+            "contracts__audits__2024-10-v5.1",
+            "contracts__audits__2024-12-v5.2",
+            "contracts__audits__2025-07-v5.4",
+            "contracts__audits__2026-02-v5.6",
+            "konnov-pani-governance-formal-verification-2025-09-15",
+            "veridise-governance-2025-10-13"
+          ]
+        },
+        {
+          "timestamp": 1785974400,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 277, "differs": 83, "none": 21 },
+          "lines": { "total": 32827, "covered": 30263 },
+          "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+        },
+        {
+          "timestamp": 1790298635,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 320, "differs": 90, "none": 28 },
+          "lines": { "total": 36964, "covered": 33099 },
+          "changes": [
+            {
+              "address": "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449",
+              "name": "ZkMoneyPortal",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1791316739,
+          "contracts": 9,
+          "withoutSource": 0,
+          "units": { "identical": 363, "differs": 97, "none": 35 },
+          "lines": { "total": 41102, "covered": 35935 },
+          "changes": [
+            {
+              "address": "eth:0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f",
+              "name": "ZkMoneyPortal_sUSDS",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1794568254,
+          "contracts": 9,
+          "withoutSource": 0,
+          "units": { "identical": 363, "differs": 97, "none": 35 },
+          "lines": { "total": 41102, "covered": 35935 }
+        }
+      ],
+      "undatedReports": []
     }
   }
 }

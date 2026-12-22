@@ -21,10 +21,12 @@ import {
   type CoverageHistoryLog,
   type CoverageHistoryStats,
   coverageHistoryOfProject,
+  reportsOfSeries,
 } from './coverageHistory'
-import { type CoveredUnit, coverFlat, unitIdOf } from './coverFlat'
-import type { DeployedDeclarations, GetDeployedSource } from './deployedSource'
-import { libraryOfUnit, type UnitPaths } from './libraries'
+import { type CoveredUnit, coverFlat } from './coverFlat'
+import type { GetDeployedSource } from './deployedSource'
+import { libraryOfUnit } from './libraries'
+import { addUnitPaths, type UnitPaths } from './unitPaths'
 import { isVerifierContract } from './verifiers'
 
 export interface AuditCoverageInputs {
@@ -89,8 +91,10 @@ export async function auditCoverageOfProject(
         addAuditedFile(auditedFiles, covered)
         return [covered.id, covered.first]
       })
-      // Two addresses can verify the same flat source from different files.
-      addPaths(paths, flats[flat], units, source.declarations?.())
+      const declarations = source.declarations?.()
+      if (declarations !== undefined) {
+        addUnitPaths(paths, source.flat, declarations)
+      }
     }
     contracts[entry.address] = toContract(
       entry,
@@ -99,6 +103,13 @@ export async function auditCoverageOfProject(
       inputs.verifiers,
     )
   }
+  const libraryUnits = Object.fromEntries(
+    Object.keys(units).flatMap((id) => {
+      const declaredIn = paths.get(id) ?? { same: [], named: [] }
+      const library = libraryOfUnit(declaredIn, project)
+      return library === undefined ? [] : [[id, library]]
+    }),
+  )
   const covered = await (history === undefined
     ? undefined
     : coverageHistoryOfProject(
@@ -113,6 +124,7 @@ export async function auditCoverageOfProject(
             contracts,
             flats,
             units,
+            libraryUnits,
             discoveredAt: discovered.timestamp,
           },
         },
@@ -122,7 +134,18 @@ export async function auditCoverageOfProject(
   if (covered !== undefined) {
     history?.log.done(covered.stats)
   }
-  const reports = reportsOf(project, units, inputs.index, covered?.reports)
+  // The page reads the protocol-only series of the audit scope; this one is
+  // the whole deployed code against every audited file.
+  const baseHistory = covered && {
+    launch: covered.launch,
+    ...covered.series.withLibs,
+  }
+  const reports = reportsOf(
+    project,
+    units,
+    inputs.index,
+    baseHistory && reportsOfSeries(baseHistory),
+  )
   return {
     schema_version: '1.0.0',
     project,
@@ -143,54 +166,17 @@ export async function auditCoverageOfProject(
     unitPaths: Object.fromEntries(
       Object.keys(units).flatMap((id) => {
         const declaredIn = paths.get(id)
-        if (declaredIn === undefined) return []
-        const all = new Set([...declaredIn.same, ...declaredIn.named])
-        return [[id, [...all].sort()]]
+        const all = new Set([
+          ...(declaredIn?.same ?? []),
+          ...(declaredIn?.named ?? []),
+        ])
+        return all.size === 0 ? [] : [[id, [...all].sort()]]
       }),
     ),
-    libraryUnits: Object.fromEntries(
-      Object.keys(units).flatMap((id) => {
-        const declaredIn = paths.get(id) ?? { same: [], named: [] }
-        const library = libraryOfUnit(declaredIn, project)
-        return library === undefined ? [] : [[id, library]]
-      }),
-    ),
+    libraryUnits,
     flats,
     contracts,
-    ...(covered === undefined ? {} : { history: covered.history }),
-  }
-}
-
-/**
- * The files of the verified source that declare each unit of a flat. Units
- * are found by name; where several files declare the name, the ones whose
- * declaration is the unit as flattened are taken, else all of them.
- */
-function addPaths(
-  paths: Map<string, UnitPaths>,
-  flat: [string, number][],
-  units: Record<string, Unit>,
-  declarations: DeployedDeclarations | undefined,
-) {
-  if (declarations === undefined) {
-    return
-  }
-  for (const [id] of flat) {
-    const unit = units[id]
-    assert(unit !== undefined, `Unknown unit ${id}`)
-    const named = declarations.get(unit.name) ?? []
-    const same = named.filter((declared) => unitIdOf(declared.body) === id)
-    if (named.length === 0) {
-      continue
-    }
-    const declaredIn = paths.get(id) ?? { same: [], named: [] }
-    const group = same.length > 0 ? declaredIn.same : declaredIn.named
-    for (const { path } of same.length > 0 ? same : named) {
-      if (!group.includes(path)) {
-        group.push(path)
-      }
-    }
-    paths.set(id, declaredIn)
+    ...(covered === undefined ? {} : { history: baseHistory }),
   }
 }
 

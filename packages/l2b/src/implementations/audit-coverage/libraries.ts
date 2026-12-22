@@ -1,21 +1,25 @@
+import type { AuditIndex } from './AuditIndex'
+import type { UnitPaths } from './unitPaths'
+
 /**
  * Well-known external libraries, recognised by the path of the file that
- * declares a deployed unit. The path is all that is checked: the code is not
- * compared with the library's releases, so a patched copy kept at a library
- * path counts as the library too. Code copied into the project's own tree
- * (`src/vendor/...`) and sources flattened before verification have no such
- * paths: they count as the project's own unless the same code is also
- * declared at a library path, see `libraryOfUnit`.
+ * declares a deployed unit. The path is all that decides: code copied into
+ * the project's own tree (`src/vendor/...`) and sources flattened before
+ * verification have no such paths and count as the project's own, unless the
+ * same code is also declared at a library path, see `libraryOfUnit`. A
+ * patched copy at a library path counts as the library; `l2b audit-scope
+ * --history` warns about those, see upstreamLibraries.ts.
  */
 export interface Library {
   name: string
   /** The project whose own code this is; it never counts as a library there. */
   project?: string
-  /**
-   * Consecutive path segments, found anywhere in the path. A trailing `*`
-   * on the last segment accepts any ending of it.
-   */
+  /** Consecutive path segments, found anywhere in the path. */
   patterns: string[]
+  /** The audit dataset's collection with the audits of this library. */
+  collection?: string
+  /** GitHub repositories whose history holds every version of its code. */
+  repositories: string[]
 }
 
 export const LIBRARIES: Library[] = [
@@ -24,14 +28,78 @@ export const LIBRARIES: Library[] = [
     patterns: [
       '@openzeppelin/contracts',
       '@openzeppelin/contracts-upgradeable',
-      'lib/openzeppelin-contracts*',
+      // Folder names are listed one by one: any other ending may be a fork.
+      'lib/openzeppelin-contracts',
+      'lib/openzeppelin-contracts-v4',
+      'lib/openzeppelin-contracts-v5',
+      'lib/openzeppelin-contracts-upgradeable',
+      'lib/openzeppelin-contracts-upgradeable-v4',
+      'lib/openzeppelin-contracts-upgradeable-v5',
+    ],
+    collection: '_libs/openzeppelin',
+    repositories: [
+      'OpenZeppelin/openzeppelin-contracts',
+      'OpenZeppelin/openzeppelin-contracts-upgradeable',
     ],
   },
-  { name: 'Solady', patterns: ['lib/solady'] },
-  { name: 'solmate', patterns: ['lib/solmate', '@rari-capital/solmate'] },
-  { name: 'Safe', project: 'safe', patterns: ['lib/safe-contracts'] },
-  { name: 'forge-std', patterns: ['lib/forge-std'] },
+  {
+    name: 'Solady',
+    patterns: ['lib/solady', 'solady/src', '@solady'],
+    collection: '_libs/solady',
+    repositories: ['Vectorized/solady'],
+  },
+  {
+    name: 'solmate',
+    patterns: ['lib/solmate', 'solmate/src', '@rari-capital/solmate'],
+    collection: '_libs/solmate',
+    repositories: ['transmissions11/solmate'],
+  },
+  {
+    name: 'Safe',
+    project: 'safe',
+    patterns: [
+      'lib/safe-contracts',
+      'lib/safe-smart-account',
+      '@gnosis.pm/safe-contracts',
+      '@safe-global/safe-contracts',
+      '@safe-global/safe-smart-account',
+    ],
+    collection: '_libs/safe',
+    repositories: ['safe-fndn/safe-smart-account'],
+  },
+  {
+    name: 'forge-std',
+    patterns: ['lib/forge-std'],
+    repositories: ['foundry-rs/forge-std'],
+  },
 ]
+
+/**
+ * Library collections of the audit dataset whose code still counts as the
+ * project's, with the reason. The dataset calls a library whatever many
+ * projects reuse, which is wider than code a reader can take for granted.
+ */
+export const COUNTED_COLLECTIONS: Record<string, string> = {
+  '_libs/agora': 'governance contracts, part of how a project is controlled',
+  '_libs/eth-infinitism': 'an account abstraction protocol of its own',
+  '_libs/op-succinct': 'the proof system of the projects that deploy it',
+  '_libs/sp1': 'the proof system of the projects that deploy it',
+  '_libs/zk-kit': 'circuit and tree code a privacy protocol relies on',
+}
+
+/**
+ * Library collections of the dataset nobody has decided on yet: neither the
+ * audits of a library above nor listed as counted.
+ */
+export function undecidedCollections(
+  index: Pick<AuditIndex, 'collections'>,
+): string[] {
+  const linked = new Set(LIBRARIES.map((library) => library.collection))
+  return Object.entries(index.collections)
+    .filter(([, collection]) => collection.kind === 'library')
+    .map(([id]) => id)
+    .filter((id) => !linked.has(id) && COUNTED_COLLECTIONS[id] === undefined)
+}
 
 /** The library a source file belongs to, by its path alone. */
 export function libraryOfPath(
@@ -47,14 +115,6 @@ export function libraryOfPath(
   )?.name
 }
 
-/** The files of the verified sources that declare a deployed unit. */
-export interface UnitPaths {
-  /** Files whose declaration is the unit itself, body for body. */
-  same: string[]
-  /** Files that declare the unit's name where none declares its body. */
-  named: string[]
-}
-
 /**
  * The library a deployed unit belongs to. One library file that declares the
  * very same body is enough: a copy of it elsewhere, in the project's tree or
@@ -63,7 +123,7 @@ export interface UnitPaths {
  * another file may declare different code under that name.
  */
 export function libraryOfUnit(
-  paths: UnitPaths,
+  paths: Pick<UnitPaths, 'same' | 'named'>,
   project: string,
   libraries: Library[] = LIBRARIES,
 ): string | undefined {
@@ -76,16 +136,9 @@ export function libraryOfUnit(
 
 function matches(segments: string[], pattern: string[]): boolean {
   for (let start = 0; start + pattern.length <= segments.length; start++) {
-    if (pattern.every((part, i) => matchesSegment(segments[start + i], part))) {
+    if (pattern.every((part, i) => segments[start + i] === part)) {
       return true
     }
   }
   return false
-}
-
-function matchesSegment(segment: string | undefined, part: string): boolean {
-  if (segment === undefined) return false
-  return part.endsWith('*')
-    ? segment.startsWith(part.slice(0, -1))
-    : segment === part
 }

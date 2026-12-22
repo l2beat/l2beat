@@ -95,7 +95,7 @@ export type SectionId =
   | 'liquid-staking'
   | 'yield-and-exit'
   | 'crops'
-  | 'audit-timeline'
+  | 'unaudited-lines'
   | 'audit-reports'
   | 'audit-diff'
 

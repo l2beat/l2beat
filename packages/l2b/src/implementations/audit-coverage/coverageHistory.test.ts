@@ -2,12 +2,12 @@ import type { DiscoveryOutput, EntryParameters } from '@l2beat/discovery'
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { createHash } from 'crypto'
 import { expect } from 'earl'
-import type { Unit } from './AuditCoverage'
 import { buildAuditedCode } from './AuditedCode'
 import type { AuditIndex } from './AuditIndex'
 import { auditCoverageOfProject } from './auditCoverageOfProject'
-import { coverageHistoryOfProject, isCounted } from './coverageHistory'
-import type { DeployedSource } from './deployedSource'
+import { coverageHistoryOfProject, reportsOfSeries } from './coverageHistory'
+import { unitIdOf } from './coverFlat'
+import { type DeployedSource, declarationsByName } from './deployedSource'
 
 // One proxy with two implementations over time, audited by two reports:
 // the first covers V1, the second covers V2 after the upgrade shipped.
@@ -38,6 +38,9 @@ const V1_SOURCE =
 const V2_SOURCE =
   'contract Vault {\n    function a() public {}\n    function b() public {}\n    function c() public {}\n    function d() public {}\n}\n'
 const OTHER_SOURCE = 'contract Other {\n    function o() public {}\n}\n'
+
+const PROXY_UNIT = unitIdOf(PROXY_SOURCE.trim())
+const V2_UNIT = unitIdOf(V2_SOURCE.trim())
 
 const V1_OBJECT = 'aaaaaaaaaaaa'
 const V2_OBJECT = 'bbbbbbbbbbbb'
@@ -144,8 +147,8 @@ const sha256 = (s: string) => createHash('sha256').update(s).digest('hex')
 describe(coverageHistoryOfProject.name, () => {
   const code = buildAuditedCode(index, objects, () => {})
   const flats = {
-    [sha256(PROXY_SOURCE)]: [['p0', 1]] as [string, number][],
-    [sha256(V2_SOURCE)]: [['v2', 1]] as [string, number][],
+    [sha256(PROXY_SOURCE)]: [[PROXY_UNIT, 1]] as [string, number][],
+    [sha256(V2_SOURCE)]: [[V2_UNIT, 1]] as [string, number][],
   }
   const coverage = {
     discoveredAt: T_NOW,
@@ -164,13 +167,13 @@ describe(coverageHistoryOfProject.name, () => {
     },
     flats,
     units: {
-      p0: {
+      [PROXY_UNIT]: {
         name: 'Proxy',
         kind: 'contract' as const,
         lines: 3,
         status: 'none' as const,
       },
-      v2: {
+      [V2_UNIT]: {
         name: 'Vault',
         kind: 'contract' as const,
         lines: 6,
@@ -196,10 +199,12 @@ describe(coverageHistoryOfProject.name, () => {
       { progress: () => {}, warn: (m) => warnings.push(m) },
     )
     expect(warnings).toEqual([])
-    expect(result.history.launch).toEqual(T_LAUNCH)
-    expect(result.history.undatedReports).toEqual([])
-    expect(result.reports).toEqual(new Set(['first', 'second']))
-    const points = result.history.points
+    expect(result.launch).toEqual(T_LAUNCH)
+    expect(result.series.withLibs.undatedReports).toEqual([])
+    expect(reportsOfSeries(result.series.withLibs)).toEqual(['first', 'second'])
+    // Nothing is a library here, so both series tell the same.
+    expect(result.series.protocolOnly).toEqual(result.series.withLibs)
+    const points = result.series.withLibs.points
     expect(points.map((p) => p.timestamp)).toEqual([
       T_LAUNCH,
       T_AUDIT1,
@@ -263,6 +268,56 @@ describe(coverageHistoryOfProject.name, () => {
     expect(result.stats.fetched).toEqual(4)
   })
 
+  it('leaves out library code that no current contract has', async () => {
+    // V1 came with a library, Other is a library contract deployed as is.
+    // Neither is in the current code, so only their own files tell.
+    const libraryPath = '@openzeppelin/contracts/Lib.sol'
+    const library = 'library Lib {\n    function l() internal {}\n}\n'
+    const files: Record<string, Record<string, string>> = {
+      [V1]: { 'src/Vault.sol': V1_SOURCE, [libraryPath]: library },
+      [OTHER]: { '@openzeppelin/contracts/Other.sol': OTHER_SOURCE },
+      [V2]: { 'src/Vault.sol': V2_SOURCE },
+      [PROXY]: { 'src/Proxy.sol': PROXY_SOURCE },
+    }
+    const result = await coverageHistoryOfProject(
+      {
+        project: 'p',
+        index,
+        code,
+        discovery,
+        launch: T_LAUNCH,
+        verifiers: new Set(),
+        coverage,
+      },
+      async (address) => ({
+        kind: 'flat',
+        flat: Object.values(files[address] ?? {}).join('\n'),
+        aliases: new Map(),
+        declarations: () => declarationsByName(files[address] ?? {}),
+      }),
+      { progress: () => {}, warn: () => {} },
+    )
+    const { protocolOnly, withLibs } = result.series
+    expect(withLibs.points[0]?.contracts).toEqual(2)
+    expect(withLibs.points[0]?.lines).toEqual({ total: 13, covered: 0 })
+    expect(protocolOnly.points[0]?.contracts).toEqual(1)
+    expect(protocolOnly.points[0]?.lines).toEqual({ total: 7, covered: 0 })
+    // Other leaving is no event of the project's own code.
+    expect(protocolOnly.points.map((p) => p.timestamp)).toEqual([
+      T_LAUNCH,
+      T_AUDIT1,
+      T_UPGRADE,
+      T_AUDIT2,
+      T_NOW,
+    ])
+    expect(
+      [...result.libraryUnits.values()].map((u) => [u.name, u.library]),
+    ).toEqual([
+      ['Lib', 'OpenZeppelin'],
+      ['Other', 'OpenZeppelin'],
+    ])
+  })
+
   it('reports unverified code and counts no lines for it', async () => {
     const warnings: string[] = []
     const result = await coverageHistoryOfProject(
@@ -281,7 +336,10 @@ describe(coverageHistoryOfProject.name, () => {
     )
     expect(warnings.length).toEqual(1)
     expect(warnings[0]).toInclude(V1)
-    expect(result.history.points[0]?.lines).toEqual({ total: 6, covered: 0 })
+    expect(result.series.withLibs.points[0]?.lines).toEqual({
+      total: 6,
+      covered: 0,
+    })
   })
 })
 
@@ -290,73 +348,5 @@ describe(`${auditCoverageOfProject.name} with history`, () => {
     // Covered by the command run on real projects; the main pass reads
     // discovery from disk, which the unit test above avoids.
     expect(typeof auditCoverageOfProject).toEqual('function')
-  })
-})
-
-describe(isCounted.name, () => {
-  const libraries: AuditIndex = {
-    ...index,
-    collections: {
-      ...index.collections,
-      '_libs/oz': { name: 'OpenZeppelin', kind: 'library' },
-      safe: { name: 'Safe', kind: 'project' },
-      '_libs/safe': { name: 'Safe', kind: 'library' },
-    },
-    reports: {
-      ...index.reports,
-      oz: {
-        collections: ['_libs/oz'],
-        title: 'OZ',
-        auditor: 'B',
-        date: '2023-01-01',
-        document: '_libs/oz/reports/oz.pdf',
-      },
-      safe: {
-        collections: ['_libs/safe', 'safe'],
-        title: 'Safe',
-        auditor: 'C',
-        date: '2023-01-01',
-        document: '_libs/safe/reports/safe.pdf',
-      },
-    },
-  }
-
-  it('leaves out interfaces', () => {
-    expect(
-      isCounted(
-        { name: 'I', kind: 'interface', lines: 3, status: 'none' },
-        libraries,
-        'p',
-      ),
-    ).toEqual(false)
-  })
-
-  it('leaves out code that differs from a version audited in libraries only', () => {
-    const unit: Unit = {
-      name: 'Address',
-      kind: 'library',
-      lines: 10,
-      status: 'differs',
-      reports: ['oz'],
-    }
-    expect(isCounted(unit, libraries, 'p')).toEqual(false)
-    expect(
-      isCounted({ ...unit, reports: ['oz', 'first'] }, libraries, 'p'),
-    ).toEqual(true)
-    expect(isCounted({ ...unit, status: 'identical' }, libraries, 'p')).toEqual(
-      true,
-    )
-  })
-
-  it('treats audits of a project that is also a library as library elsewhere', () => {
-    const unit: Unit = {
-      name: 'Safe',
-      kind: 'contract',
-      lines: 10,
-      status: 'differs',
-      reports: ['safe'],
-    }
-    expect(isCounted(unit, libraries, 'p')).toEqual(false)
-    expect(isCounted(unit, libraries, 'safe')).toEqual(true)
   })
 })

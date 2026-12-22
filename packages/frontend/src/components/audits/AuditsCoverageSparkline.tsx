@@ -10,6 +10,7 @@ import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
 import { getLabeledTicks, getTimeScale, getYearTicks } from './auditsTimeline'
 import { getCoverageTrendColor } from './coverageScale'
+import { getEasedStepPath } from './easedSteps'
 
 const WIDTH = 240
 const HEIGHT = 32
@@ -22,6 +23,8 @@ const PLOT_RIGHT = WIDTH - PAD - LABEL_WIDTH
 const PLOT_TOP = 2
 const PLOT_BOTTOM = 20
 const CRISP = { shapeRendering: 'crispEdges' } as const
+/** The widest an eased change gets, see easedSteps. */
+const EASE_WIDTH = 9
 
 /** Centers a 1px line on a device pixel, so it is not blurred over two. */
 function snap(x: number) {
@@ -29,8 +32,9 @@ function snap(x: number) {
 }
 
 /**
- * AuditsCoverageChart at its MAX range on one line: the uncovered lines from
- * the launch to the present, rising from zero at the bottom and colored by
+ * AuditsCoverageChart at its MAX range on one line, without its event
+ * markers: the uncovered lines from the launch to the present, rising from
+ * zero at the bottom and colored by
  * whether the present is above the launch (red) or not (green). The highest
  * value is written at its own level, the top of the plot unless the series
  * is zero throughout, so that the scale is readable. A link to the full
@@ -45,7 +49,7 @@ export function AuditsCoverageSparkline({
   history: AuditsSummaryCoverageHistory
   /** The end of the range, the present. */
   to: number
-  /** The project's full timeline. */
+  /** The project's full chart. */
   href: string
   className?: string
 }) {
@@ -61,13 +65,15 @@ export function AuditsCoverageSparkline({
   const max = Math.max(1, highest)
   const toY = (value: number) =>
     PLOT_BOTTOM - (value / max) * (PLOT_BOTTOM - PLOT_TOP)
-  const line = points
-    .map((point, i) => {
-      const end = points[i + 1]?.timestamp ?? to
-      const y = toY(point.uncovered)
-      return `${i === 0 ? 'M' : 'L'}${toX(point.timestamp)} ${y} L${toX(end)} ${y}`
-    })
-    .join(' ')
+  const line =
+    getEasedStepPath(
+      points.map((point) => ({
+        x: toX(point.timestamp),
+        y: toY(point.uncovered),
+      })),
+      toX(to),
+      EASE_WIDTH,
+    ) ?? ''
   const area = `${line} L${toX(to)} ${toY(0)} L${toX(first.timestamp)} ${toY(0)} Z`
   const color = getCoverageTrendColor(first.uncovered, last.uncovered)
 
@@ -153,9 +159,7 @@ export function AuditsCoverageSparkline({
           {then}. {trend}
         </span>
         <TooltipVisualOnly>
-          <span className="text-secondary">
-            Click to open the full timeline.
-          </span>
+          <span className="text-secondary">Click to open the full chart.</span>
         </TooltipVisualOnly>
       </TooltipContent>
     </Tooltip>

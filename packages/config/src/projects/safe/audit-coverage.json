@@ -3,7 +3,7 @@
   "project": "safe",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
+    "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
   },
   "discoveredAt": 1793093365,
   "collections": {
@@ -28,6 +28,13 @@
       "auditor": "Ackee Blockchain Security",
       "date": "2025-05-28",
       "document": "_libs/safe/reports/safe-core__docs__Safe_Audit_Report_1_5_0_Ackee.pdf"
+    },
+    "ackee-safe-recovery-v0-1-0": {
+      "collections": ["_libs/safe"],
+      "title": "Safe Social Recovery Module Audit",
+      "auditor": "Ackee Blockchain",
+      "date": "2024-06-14",
+      "document": "_libs/safe/reports/safe-modules__modules__recovery__docs__v0.1.0__audit-report-ackee.pdf"
     },
     "akhunov-audit-results-note": {
       "collections": ["_libs/safe", "safe"],
@@ -1089,7 +1096,11 @@
       "lines": 14,
       "status": "identical",
       "audited": { "object": "f5f12542408f", "lines": [9, 22] },
-      "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      "reports": [
+        "ackee-safe-1-5-0",
+        "ackee-safe-recovery-v0-1-0",
+        "certora-safe-1-5-0"
+      ]
     },
     "2c1d2c592263": {
       "name": "IOwnerManager",

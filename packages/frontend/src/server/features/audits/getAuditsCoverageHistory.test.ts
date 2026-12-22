@@ -1,4 +1,4 @@
-import type { ProjectAuditCoverage } from '@l2beat/config'
+import type { ProjectAuditCoverage, ProjectAuditScope } from '@l2beat/config'
 import { expect } from 'earl'
 import { getAuditsCoverageHistory } from './getAuditsCoverageHistory'
 
@@ -24,32 +24,45 @@ describe(getAuditsCoverageHistory.name, () => {
         document: 'optimism/reports/b.pdf',
       },
     },
+  } as unknown as ProjectAuditCoverage
+  const empty = { points: [], undatedReports: [] }
+  const scope: Pick<ProjectAuditScope, 'history'> = {
     history: {
       launch: 100,
-      points: [
-        {
-          timestamp: 100,
-          contracts: 2,
-          withoutSource: 1,
-          units: { identical: 0, differs: 0, none: 3 },
-          lines: { total: 0, covered: 0 },
-        },
-        {
-          timestamp: 200,
-          contracts: 2,
-          withoutSource: 0,
-          units: { identical: 1, differs: 1, none: 1 },
-          lines: { total: 40, covered: 10 },
-          reports: ['a'],
-          changes: [{ address: 'eth:0x1', name: 'C', kind: 'upgraded' }],
-        },
-      ],
-      undatedReports: ['b'],
+      protocolOnly: {
+        points: [
+          {
+            timestamp: 100,
+            contracts: 2,
+            withoutSource: 1,
+            units: { identical: 0, differs: 0, none: 3 },
+            lines: { total: 0, covered: 0 },
+          },
+          {
+            timestamp: 200,
+            contracts: 2,
+            withoutSource: 0,
+            units: { identical: 1, differs: 1, none: 1 },
+            lines: { total: 40, covered: 10 },
+            reports: ['a'],
+            changes: [{ address: 'eth:0x1', name: 'C', kind: 'upgraded' }],
+          },
+        ],
+        undatedReports: ['b'],
+      },
+      relaxed: empty,
+      withLibs: empty,
     },
-  } as unknown as ProjectAuditCoverage
+  }
 
   it('derives percentages, report refs and statuses', () => {
-    const history = getAuditsCoverageHistory(coverage, 'own', 'optimism')
+    const history = getAuditsCoverageHistory(
+      coverage,
+      'own',
+      'optimism',
+      scope,
+      'protocolOnly',
+    )
     expect(history?.launch).toEqual(100)
     expect(history?.points.map((p) => p.percent)).toEqual([0, 25])
     expect(history?.points.map((p) => p.lines.uncovered)).toEqual([0, 30])
@@ -74,9 +87,11 @@ describe(getAuditsCoverageHistory.name, () => {
   it('is undefined without a generated history', () => {
     expect(
       getAuditsCoverageHistory(
-        { ...coverage, history: undefined },
+        coverage,
         'own',
         undefined,
+        { history: undefined },
+        'protocolOnly',
       ),
     ).toEqual(undefined)
   })

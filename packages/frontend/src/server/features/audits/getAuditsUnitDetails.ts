@@ -14,6 +14,8 @@ export const AuditsUnitDetailsParams = v.object({
   unitId: v.string(),
   /** How the reports are read; only for projects with a scope. */
   reading: v.enum(['strict', 'relaxed']).optional(),
+  /** Also return the audited source of a unit that does not differ. */
+  withAudited: v.boolean().optional(),
 })
 export type AuditsUnitDetailsParams = v.infer<typeof AuditsUnitDetailsParams>
 
@@ -55,7 +57,7 @@ export async function getAuditsUnitDetails(
   if (!file) return details
   const [auditedStart, auditedEnd] = unit.audited.lines
   details.audited = { url: auditedFileUrl(file), startLine: auditedStart }
-  if (unit.status !== 'differs') return details
+  if (unit.status !== 'differs' && params.withAudited !== true) return details
 
   // Code a report only implies is not in the dataset: it is read from the
   // repository it was audited in, unformatted.
@@ -66,6 +68,8 @@ export async function getAuditsUnitDetails(
     file.blob,
   )
   const auditedLines = blob.split('\n').slice(auditedStart - 1, auditedEnd)
+  details.auditedSource = auditedLines.join('\n')
+  if (unit.status !== 'differs') return details
   const lines = renderUnitDiff(
     deployedLines,
     auditedLines,

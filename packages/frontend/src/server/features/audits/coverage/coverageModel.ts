@@ -1,4 +1,5 @@
 import type { ProjectAuditCoverage } from '@l2beat/config'
+import { isCountedAuditUnit } from '@l2beat/shared/frontend'
 import type {
   AuditNotCountedReason,
   AuditStatusCounts,
@@ -103,7 +104,7 @@ function isLibraryAudit(
 export function notCountedReason(
   unit: CoverageUnit,
 ): AuditNotCountedReason | undefined {
-  return unit.kind === 'interface' ? 'interface' : undefined
+  return isCountedAuditUnit(unit) ? undefined : 'interface'
 }
 
 /**
@@ -118,21 +119,6 @@ export function unitLibrary(
   const name = coverage.libraryUnits?.[unitId]
   if (name === undefined) return undefined
   return { name, paths: coverage.unitPaths?.[unitId] ?? [] }
-}
-
-export function unitCoveredLines(
-  unit: CoverageUnit,
-  status: AuditUnitStatus,
-): number {
-  switch (status) {
-    case 'identical':
-    case 'library':
-      return unit.lines
-    case 'differs':
-      return unit.covered ?? 0
-    case 'unaudited':
-      return 0
-  }
 }
 
 export interface ContractSource {

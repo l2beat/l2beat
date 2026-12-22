@@ -17,7 +17,7 @@ export type DeployedSource =
       kind: 'flat'
       flat: string
       aliases: DeployedAliases
-      /** Read only for the current sources, see libraries.ts. */
+      /** The files that declare its units, see unitPaths.ts. */
       declarations?: () => DeployedDeclarations
     }
   | { kind: 'unverified' | 'non-solidity' }

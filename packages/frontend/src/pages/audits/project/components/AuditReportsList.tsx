@@ -7,141 +7,384 @@ import {
 } from '~/components/core/Collapsible'
 import { ChevronIcon } from '~/icons/Chevron'
 import { CustomLinkIcon } from '~/icons/Outlink'
+import { TrustedSetupRiskDot } from '~/pages/zk-catalog/v2/components/TrustedSetupRiskDot'
 import type {
-  AuditReportOrigin,
   AuditsReportEntry,
   AuditsReportScope,
   AuditsScopeShare,
 } from '~/server/features/audits/types'
 import { cn } from '~/utils/cn'
+import { formatTimestamp } from '~/utils/dates'
 import { AuditScopeGraph } from './AuditScopeGraph'
 
-const ORIGIN_ORDER: AuditReportOrigin[] = ['own', 'stack', 'library', 'other']
+/** Rows of the main list shown before the reader asks for the rest. */
+const INITIAL_ROWS = 8
 
-const ORIGIN_TITLE: Record<AuditReportOrigin, string> = {
-  own: 'Project audits',
-  stack: 'Stack audits',
-  library: 'Audited standard libraries',
-  other: 'Audits of other projects with identical or similar code',
-}
-
+/**
+ * The audit reports behind the page. The project's audits whose code is
+ * deployed come first as a table: its own reports and the matched reports of
+ * its stack alike. Its older reports, the library audits and the audits of
+ * other projects are folded away below. A report with a dependency map says
+ * how much of its code it names and opens the map in place.
+ */
 export function AuditReportsList({
   reports,
-  stackCollectionName,
   scope,
 }: {
   reports: AuditsReportEntry[]
-  stackCollectionName?: string
   /** Scope graphs of the project's own reports, by report id. */
   scope?: Record<string, AuditsReportScope>
 }) {
-  const [sharedOpen, setSharedOpen] = useState(false)
-  const ownReports = reports.filter((r) => r.origin === 'own')
-  const sharedReports = reports.filter((r) => r.origin !== 'own')
+  const [showAll, setShowAll] = useState(false)
+  const matching = reports.filter(
+    (r) => (r.origin === 'own' || r.origin === 'stack') && r.matched,
+  )
+  const older = reports.filter((r) => r.origin === 'own' && !r.matched)
+  const libraries = reports.filter((r) => r.origin === 'library')
+  const others = reports.filter((r) => r.origin === 'other')
+  const visible = showAll ? matching : matching.slice(0, INITIAL_ROWS)
   return (
     <div className="flex flex-col gap-3">
-      {scope ? (
-        <ScopedReports reports={ownReports} scope={scope} />
+      <p className="text-paragraph-15 md:text-paragraph-16">
+        Audit reports rarely list every file their audited code depends on, so
+        for the rest we can only guess what was reviewed.
+        {scope &&
+          ' The dot says how much of the code a report depends on it also names.'}
+      </p>
+      <GroupLabel>
+        Project audits that match deployed code ({matching.length})
+      </GroupLabel>
+      {matching.length === 0 ? (
+        <p className="text-secondary text-sm">
+          No audit of this project matches the deployed code.
+        </p>
       ) : (
-        <>
-          <p className="text-secondary text-xs">
-            Every deployed unit is compared with every audited source in the
-            dataset, whichever project or library it was audited for.
-            {stackCollectionName && (
-              <>
-                {' '}
-                Audits of{' '}
-                <span className="font-medium text-primary">
-                  {stackCollectionName}
-                </span>{' '}
-                that matched deployed code count as the project's stack audits.
-              </>
-            )}
-          </p>
-          <ReportGroup
-            title={ORIGIN_TITLE.own}
-            reports={ownReports}
-            showCollection={false}
-            empty="No audit of this project is in the dataset."
-          />
-        </>
+        <ProjectAuditsTable reports={visible} scope={scope} />
       )}
-      {sharedReports.length > 0 && (
-        <Collapsible open={sharedOpen} onOpenChange={setSharedOpen}>
-          <CollapsibleTrigger className="flex items-center gap-1.5 font-medium text-secondary text-xs hover:text-primary">
-            <ChevronIcon
-              className={cn(
-                'size-3 transition-transform',
-                sharedOpen ? 'rotate-0' : '-rotate-90',
-              )}
-            />
-            {sharedOpen ? 'Hide' : 'Show'} {sharedReports.length} other{' '}
-            {sharedReports.length === 1 ? 'audit' : 'audits'} that matched
-            deployed code (stack, standard libraries and other projects)
-          </CollapsibleTrigger>
-          <CollapsibleContent className="flex flex-col gap-3 pt-3">
-            {ORIGIN_ORDER.filter((origin) => origin !== 'own').map((origin) => {
-              const group = reports.filter((r) => r.origin === origin)
-              if (group.length === 0) return null
-              return (
-                <ReportGroup
-                  key={origin}
-                  title={ORIGIN_TITLE[origin]}
-                  reports={group}
-                  showCollection
-                />
-              )
-            })}
-          </CollapsibleContent>
-        </Collapsible>
+      {matching.length > INITIAL_ROWS && (
+        <button
+          type="button"
+          onClick={() => setShowAll(!showAll)}
+          className="self-start py-1 font-medium text-link text-sm hover:underline"
+        >
+          {showAll
+            ? 'Show fewer'
+            : `Show ${matching.length - INITIAL_ROWS} more`}
+        </button>
       )}
+      <div className="mt-1 flex flex-col border-divider border-t">
+        <Fold
+          title="Older project audits"
+          count={older.length}
+          hint="Their audited code is no longer deployed."
+        >
+          <ProjectAuditsTable reports={older} scope={scope} />
+        </Fold>
+        <Fold
+          title="Library audits"
+          count={libraries.length}
+          hint="Audits of standard libraries whose code is deployed here."
+        >
+          <OtherAuditsTable reports={libraries} collectionHeader="Library" />
+        </Fold>
+        <Fold
+          title="Audits of other projects"
+          count={others.length}
+          hint="Reports for other projects whose audited code is deployed here."
+        >
+          <OtherAuditsTable reports={others} collectionHeader="Project" />
+        </Fold>
+      </div>
     </div>
   )
 }
 
-function ReportGroup({
+function GroupLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <h3 className="mt-1 font-bold text-xs uppercase tracking-[0.02em]">
+      {children}
+    </h3>
+  )
+}
+
+function Fold({
   title,
-  reports,
-  showCollection,
-  empty,
+  count,
+  hint,
+  children,
 }: {
   title: string
+  count: number
+  hint: string
+  children: React.ReactNode
+}) {
+  const [open, setOpen] = useState(false)
+  if (count === 0) return null
+  return (
+    <Collapsible
+      open={open}
+      onOpenChange={setOpen}
+      className="border-divider border-b"
+    >
+      <CollapsibleTrigger className="flex min-h-12 w-full flex-wrap items-center gap-x-2.5 px-1 text-left text-sm hover:bg-surface-secondary">
+        <ChevronIcon
+          className={cn(
+            'size-3 shrink-0 transition-transform',
+            open ? 'rotate-0' : '-rotate-90',
+          )}
+        />
+        <span className="font-bold">{title}</span>
+        <span className="font-medium">{count}</span>
+        <span className="text-[13px] text-secondary">{hint}</span>
+      </CollapsibleTrigger>
+      <CollapsibleContent className="pb-2">{children}</CollapsibleContent>
+    </Collapsible>
+  )
+}
+
+const TH =
+  'px-3 py-2 text-left font-medium text-2xs uppercase tracking-[0.02em] whitespace-nowrap'
+const TD = 'px-3 py-2 align-middle'
+
+function ProjectAuditsTable({
+  reports,
+  scope,
+}: {
   reports: AuditsReportEntry[]
-  showCollection: boolean
-  empty?: string
+  scope?: Record<string, AuditsReportScope>
+}) {
+  const [open, setOpen] = useState<string>()
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[640px] border-collapse text-sm">
+        <thead>
+          <tr className="border-divider border-b">
+            <th scope="col" className={TH}>
+              Auditor
+            </th>
+            <th scope="col" className={TH}>
+              Report
+            </th>
+            <th scope="col" className={TH}>
+              Date
+            </th>
+            {scope && (
+              <>
+                <th scope="col" className={TH}>
+                  Explicit scope
+                </th>
+                <th scope="col" className={TH}>
+                  <span className="sr-only">Dependency map</span>
+                </th>
+              </>
+            )}
+          </tr>
+        </thead>
+        <tbody>
+          {reports.map((report) => {
+            const reportScope = scope?.[report.id]
+            const graph =
+              reportScope?.status === 'graph'
+                ? reportScope.snapshots.at(-1)
+                : undefined
+            const isOpen = graph !== undefined && open === report.id
+            const panelId = `scope-${report.id}`
+            const title = reportDisplayTitle(report.title, report.auditor)
+            return (
+              <ReportRows key={report.id}>
+                <tr
+                  className={cn(
+                    'border-divider border-b',
+                    isOpen && 'border-b-0 bg-surface-secondary',
+                  )}
+                >
+                  <th scope="row" className={cn(TD, 'text-left font-bold')}>
+                    {report.auditor}
+                  </th>
+                  <td className={TD}>
+                    <ReportLink report={report} title={title} />
+                  </td>
+                  <td className={cn(TD, 'whitespace-nowrap')}>
+                    {formatReportDate(report)}
+                  </td>
+                  {scope && (
+                    <>
+                      <td className={TD}>
+                        {graph ? (
+                          <Explicitness share={graph.explicitness.own} />
+                        ) : (
+                          <span className="text-[13px] text-secondary">
+                            {reportScope && reportScope.status !== 'graph'
+                              ? NO_GRAPH_REASON[reportScope.status]
+                              : 'No dependency map'}
+                          </span>
+                        )}
+                      </td>
+                      <td className={cn(TD, 'whitespace-nowrap')}>
+                        {graph && (
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            aria-controls={panelId}
+                            onClick={() =>
+                              setOpen(isOpen ? undefined : report.id)
+                            }
+                            className="inline-flex items-center gap-1.5 font-medium text-[13px] text-link underline"
+                          >
+                            <MapIcon />
+                            Dependency map
+                            <ChevronIcon
+                              className={cn(
+                                'size-2.5 transition-transform',
+                                isOpen ? 'rotate-180' : '-rotate-90',
+                              )}
+                            />
+                          </button>
+                        )}
+                      </td>
+                    </>
+                  )}
+                </tr>
+                {isOpen && reportScope && (
+                  <tr className="border-divider border-b bg-surface-secondary">
+                    <td id={panelId} colSpan={5} className="px-3 pt-1 pb-3">
+                      <ReportScopePanel scope={reportScope} />
+                    </td>
+                  </tr>
+                )}
+              </ReportRows>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+/** A report's row and, when open, the row of its dependency map. */
+function ReportRows({ children }: { children: React.ReactNode }) {
+  return <>{children}</>
+}
+
+function OtherAuditsTable({
+  reports,
+  collectionHeader,
+}: {
+  reports: AuditsReportEntry[]
+  collectionHeader: string
 }) {
   return (
-    <div>
-      <h3 className="mb-1 font-medium text-secondary text-xs uppercase">
-        {title}
-      </h3>
-      {reports.length === 0 ? (
-        <p className="text-secondary text-sm">{empty}</p>
-      ) : (
-        <ul className="flex flex-col gap-1">
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[560px] border-collapse text-sm">
+        <thead>
+          <tr className="border-divider border-b">
+            <th scope="col" className={TH}>
+              Auditor
+            </th>
+            <th scope="col" className={TH}>
+              Report
+            </th>
+            <th scope="col" className={TH}>
+              Date
+            </th>
+            <th scope="col" className={TH}>
+              {collectionHeader}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
           {reports.map((report) => (
-            <li key={report.id} className="flex flex-wrap gap-x-2 text-sm">
-              <a
-                href={report.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-link hover:underline"
-              >
-                {report.title}
-              </a>
-              <span className="text-secondary">
+            <tr
+              key={report.id}
+              className="border-divider border-b last:border-b-0"
+            >
+              <th scope="row" className={cn(TD, 'text-left font-bold')}>
                 {report.auditor}
-                {report.reportDate && ` · ${report.reportDate}`}
-                {showCollection && ` · ${report.collectionName}`}
-                {report.origin === 'own' &&
-                  !report.matched &&
-                  ' · no deployed unit matched'}
-              </span>
-            </li>
+              </th>
+              <td className={TD}>
+                <ReportLink
+                  report={report}
+                  title={reportDisplayTitle(report.title, report.auditor)}
+                />
+              </td>
+              <td className={cn(TD, 'whitespace-nowrap')}>
+                {formatReportDate(report)}
+              </td>
+              <td className={TD}>{report.collectionName}</td>
+            </tr>
           ))}
-        </ul>
-      )}
+        </tbody>
+      </table>
     </div>
+  )
+}
+
+function ReportLink({
+  report,
+  title,
+}: {
+  report: AuditsReportEntry
+  title: string
+}) {
+  return (
+    <a
+      href={report.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-link underline"
+    >
+      {title}
+      <CustomLinkIcon className="ml-1 inline size-3 fill-current" />
+    </a>
+  )
+}
+
+function formatReportDate(report: AuditsReportEntry): string {
+  return report.timestamp === null
+    ? 'Undated'
+    : formatTimestamp(report.timestamp)
+}
+
+/**
+ * How much of the project's own code in its dependency map the report names:
+ * green when it names all of it, red when it names less than half.
+ */
+function Explicitness({ share }: { share: AuditsScopeShare }) {
+  const ratio = share.total === 0 ? 1 : share.named / share.total
+  const risk = ratio === 1 ? 'green' : ratio < 0.5 ? 'red' : 'yellow'
+  // Never 100% unless every unit is named, and never 0% unless none is.
+  const percent =
+    ratio === 1
+      ? 100
+      : ratio === 0
+        ? 0
+        : Math.min(99, Math.max(1, Math.round(100 * ratio)))
+  return (
+    <span className="flex items-center gap-2 whitespace-nowrap font-medium">
+      <TrustedSetupRiskDot risk={risk} size="sm" className="shrink-0" />
+      {percent}% explicit
+    </span>
+  )
+}
+
+function MapIcon() {
+  return (
+    <svg
+      width="16"
+      height="14"
+      viewBox="0 0 16 14"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinejoin="round"
+      aria-hidden
+      className="shrink-0"
+    >
+      <rect x="1" y="4.5" width="5" height="5" rx="1" />
+      <rect x="10" y="1" width="5" height="4.5" rx="1" />
+      <rect x="10" y="8.5" width="5" height="4.5" rx="1" />
+      <path d="M6 7H8M8 3.2V10.8M8 3.2H10M8 10.8H10" />
+    </svg>
   )
 }
 
@@ -149,234 +392,10 @@ const NO_GRAPH_REASON: Record<
   Exclude<AuditsReportScope['status'], 'graph'>,
   string
 > = {
-  partial: 'No dependency graph: the report reviews fixes or a diff only.',
-  unpinned: 'No dependency graph: the report is not pinned to a commit.',
-  unreviewed:
-    'No dependency graph yet: its scope statements have not been reviewed.',
-  'no-solidity': 'No dependency graph: no Solidity in scope.',
-}
-
-/**
- * The project's own reports. A report with a dependency graph is one row to
- * click: it opens the graph of what the report names and what that code
- * depends on. Reports that are evidence for deployed code come first.
- */
-function ScopedReports({
-  reports,
-  scope,
-}: {
-  reports: AuditsReportEntry[]
-  scope: Record<string, AuditsReportScope>
-}) {
-  const ordered = reports.toSorted(
-    (a, b) => Number(b.matched) - Number(a.matched),
-  )
-  const [open, setOpen] = useState<string>()
-  if (ordered.length === 0) {
-    return (
-      <p className="text-secondary text-sm">
-        No audit of this project is in the dataset.
-      </p>
-    )
-  }
-  return (
-    <div className="flex flex-col gap-3">
-      <p className="text-secondary text-sm">
-        Audit reports rarely list every file their audited code depends on, so
-        for the rest we can only guess what was reviewed.
-      </p>
-      <ul className="flex flex-col divide-y divide-divider border-divider border-y">
-        {ordered.map((report) => {
-          const reportScope = scope[report.id]
-          const graph =
-            reportScope?.status === 'graph'
-              ? reportScope.snapshots.at(-1)
-              : undefined
-          const hasGraph = graph !== undefined
-          const isOpen = hasGraph && open === report.id
-          const panelId = `scope-${report.id}`
-          const title = reportDisplayTitle(report.title, report.auditor)
-          return (
-            <li key={report.id}>
-              <div
-                className={cn(
-                  'group relative flex flex-wrap items-center gap-x-5 gap-y-2 px-2 py-2.5',
-                  hasGraph && 'hover:bg-surface-secondary',
-                  isOpen && 'bg-surface-secondary',
-                )}
-              >
-                {hasGraph && (
-                  // Stretched over the row, so the whole entry opens the graph
-                  // while the report link stays a link of its own.
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    aria-label={`${isOpen ? 'Close' : 'Open'} the dependency graph of ${title}`}
-                    onClick={() => setOpen(isOpen ? undefined : report.id)}
-                    className="absolute inset-0 rounded focus-visible:outline-2 focus-visible:outline-brand/50"
-                  />
-                )}
-                <div className="min-w-0 flex-1 basis-64">
-                  <div
-                    className={cn(
-                      'font-bold text-sm',
-                      !hasGraph && 'text-secondary',
-                    )}
-                  >
-                    {title}
-                  </div>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-secondary text-xs">
-                    <span>
-                      {report.auditor}
-                      {report.reportDate && ` · ${report.reportDate}`}
-                    </span>
-                    <a
-                      href={report.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="relative flex items-center gap-1 text-link underline"
-                    >
-                      Report
-                      <CustomLinkIcon className="size-3 fill-current" />
-                    </a>
-                    {!report.matched && <span>No deployed unit matched</span>}
-                  </div>
-                  {!hasGraph && (
-                    <div className="mt-0.5 text-secondary text-xs">
-                      {reportScope && reportScope.status !== 'graph'
-                        ? NO_GRAPH_REASON[reportScope.status]
-                        : 'No dependency graph.'}
-                    </div>
-                  )}
-                </div>
-                {graph && (
-                  <>
-                    <ExplicitnessMeter share={graph.explicitness.own} />
-                    <GraphCue isOpen={isOpen} />
-                  </>
-                )}
-              </div>
-              {isOpen && reportScope && (
-                <div id={panelId} className="px-2 pt-1 pb-3">
-                  <ReportScopePanel scope={reportScope} />
-                </div>
-              )}
-            </li>
-          )
-        })}
-      </ul>
-    </div>
-  )
-}
-
-const METER_CELLS = 10
-
-/**
- * How much of the project's own code in its dependency graph the report
- * names, as ten cells shaped like the graph's units: teal for named, orange
- * for not mentioned.
- */
-function ExplicitnessMeter({ share }: { share: AuditsScopeShare }) {
-  const ratio = share.total === 0 ? 1 : share.named / share.total
-  // Never all teal unless every unit is named, and never empty unless none is.
-  const filled =
-    ratio === 1
-      ? METER_CELLS
-      : ratio === 0
-        ? 0
-        : Math.min(
-            METER_CELLS - 1,
-            Math.max(1, Math.round(ratio * METER_CELLS)),
-          )
-  return (
-    <div className="flex w-[196px] shrink-0 items-center gap-2.5">
-      <div className="flex gap-[3px]" aria-hidden>
-        {Array.from({ length: METER_CELLS }, (_, i) => (
-          <span
-            key={i}
-            className={cn(
-              'h-3.5 w-[7px] rounded-[2px] border',
-              i < filled
-                ? 'border-scope-named bg-scope-named'
-                : 'border-not-counted/60 bg-not-counted/20',
-            )}
-          />
-        ))}
-      </div>
-      <span className="whitespace-nowrap text-secondary text-xs">
-        <span className="font-bold text-primary text-sm">
-          {Math.round(100 * ratio)}%
-        </span>{' '}
-        explicit
-      </span>
-    </div>
-  )
-}
-
-/** The invitation on the right of a row: its units and arrows wake up on hover. */
-function GraphCue({ isOpen }: { isOpen: boolean }) {
-  return (
-    <span
-      className={cn(
-        'flex shrink-0 items-center gap-2 rounded-full border py-1 pr-2.5 pl-2 font-medium text-xs transition-colors',
-        isOpen
-          ? 'border-brand bg-surface-primary text-primary'
-          : 'border-divider bg-surface-primary text-secondary group-hover:border-brand group-hover:text-primary',
-      )}
-    >
-      <svg
-        width="26"
-        height="18"
-        viewBox="0 0 26 18"
-        fill="none"
-        aria-hidden
-        className="shrink-0"
-      >
-        <path
-          d="M8 4.5h3.5c2 0 2 4.5 4 4.5H18M8 4.5h3.5c2 0 2 9 4 9H18"
-          strokeWidth="1.2"
-          className={cn(
-            'transition-colors',
-            isOpen
-              ? 'stroke-brand'
-              : 'stroke-secondary/60 group-hover:stroke-brand',
-          )}
-        />
-        <rect
-          x="1"
-          y="2"
-          width="7"
-          height="5"
-          rx="1.5"
-          className="fill-scope-named"
-        />
-        <rect
-          x="18"
-          y="6.5"
-          width="7"
-          height="5"
-          rx="1.5"
-          className="fill-not-counted transition-transform group-hover:translate-x-px"
-        />
-        <rect
-          x="18"
-          y="12"
-          width="7"
-          height="5"
-          rx="1.5"
-          className="fill-scope-external transition-transform group-hover:translate-x-px"
-        />
-      </svg>
-      {isOpen ? 'Fold the map' : 'Map its dependencies'}
-      <ChevronIcon
-        className={cn(
-          'size-2.5 transition-transform',
-          isOpen ? 'rotate-180' : 'rotate-0',
-        )}
-      />
-    </span>
-  )
+  partial: 'Reviews fixes or a diff only',
+  unpinned: 'Not pinned to a commit',
+  unreviewed: 'Scope not reviewed yet',
+  'no-solidity': 'No Solidity in scope',
 }
 
 function ReportScopePanel({ scope }: { scope: AuditsReportScope }) {

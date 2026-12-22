@@ -3,7 +3,7 @@
   "project": "tornado-cash",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
+    "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
   },
   "reports": {
     "abdk-tornado-circuit-audit-2019-11-25": {
@@ -758,6 +758,13 @@
       "date": "2026-08-17",
       "document": "_libs/safe/reports/safe-core__docs__Safe_Audit_Report_1_3_0_Nethermind.pdf"
     },
+    "openzeppelin-compound-audit-2019-08": {
+      "collections": ["compound"],
+      "title": "Compound Audit",
+      "auditor": "OpenZeppelin",
+      "date": "2019-08-23",
+      "document": "compound/reports/openzeppelin-compound-audit-2019-08.html"
+    },
     "oxorio-lido-v2-on-chain-2023-05": {
       "collections": ["lido"],
       "title": "Lido V2 On-Chain Audit Report",
@@ -833,6 +840,13 @@
       "auditor": "Statemind",
       "document": "lido/reports/statemind-lido-v2-2023-04.pdf"
     },
+    "trailofbits-compound-protocol-2019-08": {
+      "collections": ["compound"],
+      "title": "Compound Protocol Security Assessment",
+      "auditor": "Trail of Bits",
+      "date": "2019-08-16",
+      "document": "compound/reports/trail-of-bits-compound-protocol-security-assessment-2019-08.pdf"
+    },
     "trailofbits-uniswap-v3-core-2021-03": {
       "collections": ["uniswapv3"],
       "title": "Uniswap V3 Core Security Assessment",
@@ -860,6 +874,7 @@
     "arbitrum": { "name": "Arbitrum One", "kind": "project" },
     "_libs/openzeppelin": { "name": "OpenZeppelin", "kind": "library" },
     "celo": { "name": "Celo", "kind": "project" },
+    "compound": { "name": "Compound", "kind": "project" },
     "privacy-pools": { "name": "Privacy Pools", "kind": "project" },
     "starknet": { "name": "Starknet", "kind": "project" },
     "mantle": { "name": "Mantle", "kind": "project" }
@@ -3784,6 +3799,590 @@
         "lines": 36,
         "status": "none"
       }
+    }
+  },
+  "history": {
+    "launch": 1576523275,
+    "protocolOnly": {
+      "points": [
+        {
+          "timestamp": 1576523275,
+          "contracts": 5,
+          "withoutSource": 1,
+          "units": { "identical": 4, "differs": 16, "none": 1 },
+          "lines": { "total": 1115, "covered": 1010 },
+          "reports": [
+            "abdk-tornado-smart-contract-audit-2019-11-19",
+            "openzeppelin-compound-audit-2019-08",
+            "trailofbits-compound-protocol-2019-08"
+          ]
+        },
+        {
+          "timestamp": 1577296976,
+          "contracts": 12,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 44, "none": 1 },
+          "lines": { "total": 3133, "covered": 2922 },
+          "changes": [
+            {
+              "address": "eth:0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+              "name": "Pool_100_ETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xd96f2B1c14Db8458374d9Aca76E26c3D18364307",
+              "name": "Pool_100_USDC",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x169AD27A470D064DEDE56a2D3ff727986b15D52B",
+              "name": "Pool_100_USDT",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xFD8610d20aA15b7B2E3Be39B396a1bC3516c7144",
+              "name": "Pool_1000_DAI",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x4736dCf1b7A3d580672CcE6E7c65cd5cc9cFBa9D",
+              "name": "Pool_1000_USDC",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x0836222F2B2B24A3F36f98668Ed8F0B38D1a872f",
+              "name": "Pool_1000_USDT",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x22aaA7720ddd5388A3c0A3333430953C68f1849b",
+              "name": "Pool_5K_cDAI",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1612483200,
+          "contracts": 12,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 44, "none": 1 },
+          "lines": { "total": 3133, "covered": 2922 },
+          "reports": ["oz-celo-contracts-mainnet-releases-1-3"]
+        },
+        {
+          "timestamp": 1616114822,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 60, "none": 20 },
+          "lines": { "total": 5815, "covered": 3826 },
+          "changes": [
+            {
+              "address": "eth:0x178169B423a011fff22B9e3F3abeA13414dDD0F1",
+              "name": "Pool_0.1_WBTC",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x610B717796ad172B316836AC95a2ffad065CeaB4",
+              "name": "Pool_1_WBTC",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xbB93e510BbCD0B7beb5A853875f9eC60275CF498",
+              "name": "Pool_10_WBTC",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x23773E65ed146A459791799d01336DB287f25334",
+              "name": "Pool_100K_DAI",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x07687e702b410Fa43f4cB4Af7FA097918ffD2730",
+              "name": "Pool_10K_DAI",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x2717c5e28cf931547B621a5dddb772Ab6A35B701",
+              "name": "Pool_500K_cDAI",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x03893a7c7463AE47D46bc7f091665f1893656003",
+              "name": "Pool_50K_cDAI",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xD21be7248e0197Ee08E0c20D4a96DEBdaC3D20Af",
+              "name": "Pool_5M_cDAI",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1716508800,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 68, "none": 12 },
+          "lines": { "total": 5815, "covered": 4538 },
+          "reports": ["oxorio-privacy-pools-v1-2024-05"]
+        },
+        {
+          "timestamp": 1762905600,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 68, "none": 12 },
+          "lines": { "total": 5815, "covered": 4538 },
+          "reports": ["cantina-rollup-contracts-2025-11-12"]
+        },
+        {
+          "timestamp": 1772668800,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 68, "none": 12 },
+          "lines": { "total": 5815, "covered": 4538 },
+          "reports": ["cantina-payload-2026-03-05"]
+        },
+        {
+          "timestamp": 1792080107,
+          "contracts": 25,
+          "withoutSource": 1,
+          "units": { "identical": 16, "differs": 88, "none": 12 },
+          "lines": { "total": 7115, "covered": 5758 },
+          "changes": [
+            {
+              "address": "eth:0x199112Eb461ea7eeC1D75B33343542e1d069B41c",
+              "name": "Pool_0.01_ETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x398971a7Ae0FeD4ae435F353eF00D3d4e4c18fD4",
+              "name": "Pool_0.03_ETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xf22487b84A618192aa68C0E1da24e9Bbd892f774",
+              "name": "Pool_0.3_ETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x74185A3f30b873c0ce1F4257298D1CdA61be2f9f",
+              "name": "Pool_3_ETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xC11197f71C7730C8B5dB7C84191E07575F1DB896",
+              "name": "Pool_30_ETH",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1796886497,
+          "contracts": 25,
+          "withoutSource": 1,
+          "units": { "identical": 16, "differs": 88, "none": 12 },
+          "lines": { "total": 7115, "covered": 5758 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "relaxed": {
+      "points": [
+        {
+          "timestamp": 1576523275,
+          "contracts": 5,
+          "withoutSource": 1,
+          "units": { "identical": 4, "differs": 16, "none": 1 },
+          "lines": { "total": 1115, "covered": 1010 },
+          "reports": [
+            "abdk-tornado-smart-contract-audit-2019-11-19",
+            "openzeppelin-compound-audit-2019-08",
+            "trailofbits-compound-protocol-2019-08"
+          ]
+        },
+        {
+          "timestamp": 1577296976,
+          "contracts": 12,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 44, "none": 1 },
+          "lines": { "total": 3133, "covered": 2922 },
+          "changes": [
+            {
+              "address": "eth:0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+              "name": "Pool_100_ETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xd96f2B1c14Db8458374d9Aca76E26c3D18364307",
+              "name": "Pool_100_USDC",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x169AD27A470D064DEDE56a2D3ff727986b15D52B",
+              "name": "Pool_100_USDT",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xFD8610d20aA15b7B2E3Be39B396a1bC3516c7144",
+              "name": "Pool_1000_DAI",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x4736dCf1b7A3d580672CcE6E7c65cd5cc9cFBa9D",
+              "name": "Pool_1000_USDC",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x0836222F2B2B24A3F36f98668Ed8F0B38D1a872f",
+              "name": "Pool_1000_USDT",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x22aaA7720ddd5388A3c0A3333430953C68f1849b",
+              "name": "Pool_5K_cDAI",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1612483200,
+          "contracts": 12,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 44, "none": 1 },
+          "lines": { "total": 3133, "covered": 2922 },
+          "reports": ["oz-celo-contracts-mainnet-releases-1-3"]
+        },
+        {
+          "timestamp": 1616114822,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 60, "none": 20 },
+          "lines": { "total": 5815, "covered": 3826 },
+          "changes": [
+            {
+              "address": "eth:0x178169B423a011fff22B9e3F3abeA13414dDD0F1",
+              "name": "Pool_0.1_WBTC",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x610B717796ad172B316836AC95a2ffad065CeaB4",
+              "name": "Pool_1_WBTC",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xbB93e510BbCD0B7beb5A853875f9eC60275CF498",
+              "name": "Pool_10_WBTC",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x23773E65ed146A459791799d01336DB287f25334",
+              "name": "Pool_100K_DAI",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x07687e702b410Fa43f4cB4Af7FA097918ffD2730",
+              "name": "Pool_10K_DAI",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x2717c5e28cf931547B621a5dddb772Ab6A35B701",
+              "name": "Pool_500K_cDAI",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x03893a7c7463AE47D46bc7f091665f1893656003",
+              "name": "Pool_50K_cDAI",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xD21be7248e0197Ee08E0c20D4a96DEBdaC3D20Af",
+              "name": "Pool_5M_cDAI",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1716508800,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 68, "none": 12 },
+          "lines": { "total": 5815, "covered": 4538 },
+          "reports": ["oxorio-privacy-pools-v1-2024-05"]
+        },
+        {
+          "timestamp": 1762905600,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 68, "none": 12 },
+          "lines": { "total": 5815, "covered": 4538 },
+          "reports": ["cantina-rollup-contracts-2025-11-12"]
+        },
+        {
+          "timestamp": 1772668800,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 68, "none": 12 },
+          "lines": { "total": 5815, "covered": 4538 },
+          "reports": ["cantina-payload-2026-03-05"]
+        },
+        {
+          "timestamp": 1792080107,
+          "contracts": 25,
+          "withoutSource": 1,
+          "units": { "identical": 16, "differs": 88, "none": 12 },
+          "lines": { "total": 7115, "covered": 5758 },
+          "changes": [
+            {
+              "address": "eth:0x199112Eb461ea7eeC1D75B33343542e1d069B41c",
+              "name": "Pool_0.01_ETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x398971a7Ae0FeD4ae435F353eF00D3d4e4c18fD4",
+              "name": "Pool_0.03_ETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xf22487b84A618192aa68C0E1da24e9Bbd892f774",
+              "name": "Pool_0.3_ETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x74185A3f30b873c0ce1F4257298D1CdA61be2f9f",
+              "name": "Pool_3_ETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xC11197f71C7730C8B5dB7C84191E07575F1DB896",
+              "name": "Pool_30_ETH",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1796886497,
+          "contracts": 25,
+          "withoutSource": 1,
+          "units": { "identical": 16, "differs": 88, "none": 12 },
+          "lines": { "total": 7115, "covered": 5758 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "withLibs": {
+      "points": [
+        {
+          "timestamp": 1576523275,
+          "contracts": 5,
+          "withoutSource": 1,
+          "units": { "identical": 4, "differs": 16, "none": 1 },
+          "lines": { "total": 1115, "covered": 1010 },
+          "reports": [
+            "abdk-tornado-smart-contract-audit-2019-11-19",
+            "openzeppelin-compound-audit-2019-08",
+            "trailofbits-compound-protocol-2019-08"
+          ]
+        },
+        {
+          "timestamp": 1577296976,
+          "contracts": 12,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 44, "none": 1 },
+          "lines": { "total": 3133, "covered": 2922 },
+          "changes": [
+            {
+              "address": "eth:0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
+              "name": "Pool_100_ETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xd96f2B1c14Db8458374d9Aca76E26c3D18364307",
+              "name": "Pool_100_USDC",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x169AD27A470D064DEDE56a2D3ff727986b15D52B",
+              "name": "Pool_100_USDT",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xFD8610d20aA15b7B2E3Be39B396a1bC3516c7144",
+              "name": "Pool_1000_DAI",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x4736dCf1b7A3d580672CcE6E7c65cd5cc9cFBa9D",
+              "name": "Pool_1000_USDC",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x0836222F2B2B24A3F36f98668Ed8F0B38D1a872f",
+              "name": "Pool_1000_USDT",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x22aaA7720ddd5388A3c0A3333430953C68f1849b",
+              "name": "Pool_5K_cDAI",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1612483200,
+          "contracts": 12,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 44, "none": 1 },
+          "lines": { "total": 3133, "covered": 2922 },
+          "reports": ["oz-celo-contracts-mainnet-releases-1-3"]
+        },
+        {
+          "timestamp": 1616114822,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 68, "none": 36 },
+          "lines": { "total": 9311, "covered": 4162 },
+          "changes": [
+            {
+              "address": "eth:0x178169B423a011fff22B9e3F3abeA13414dDD0F1",
+              "name": "Pool_0.1_WBTC",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x610B717796ad172B316836AC95a2ffad065CeaB4",
+              "name": "Pool_1_WBTC",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xbB93e510BbCD0B7beb5A853875f9eC60275CF498",
+              "name": "Pool_10_WBTC",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x23773E65ed146A459791799d01336DB287f25334",
+              "name": "Pool_100K_DAI",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x07687e702b410Fa43f4cB4Af7FA097918ffD2730",
+              "name": "Pool_10K_DAI",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x2717c5e28cf931547B621a5dddb772Ab6A35B701",
+              "name": "Pool_500K_cDAI",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x03893a7c7463AE47D46bc7f091665f1893656003",
+              "name": "Pool_50K_cDAI",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xD21be7248e0197Ee08E0c20D4a96DEBdaC3D20Af",
+              "name": "Pool_5M_cDAI",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1625184000,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 68, "none": 36 },
+          "lines": { "total": 9311, "covered": 4162 },
+          "reports": ["peckshield-starkex-v3-0-2021-07"]
+        },
+        {
+          "timestamp": 1636070400,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 68, "none": 36 },
+          "lines": { "total": 9311, "covered": 4162 },
+          "reports": ["consensys-arbitrum-core-token-bridge-2021-11"]
+        },
+        {
+          "timestamp": 1686700800,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 76, "none": 28 },
+          "lines": { "total": 9311, "covered": 5426 },
+          "reports": ["code4rena-zksync-era-system-contracts-2023-03"]
+        },
+        {
+          "timestamp": 1709164800,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 76, "none": 28 },
+          "lines": { "total": 9311, "covered": 5426 },
+          "reports": ["code4rena-zksync-era-2023-10"]
+        },
+        {
+          "timestamp": 1716508800,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 84, "none": 20 },
+          "lines": { "total": 9311, "covered": 6138 },
+          "reports": ["oxorio-privacy-pools-v1-2024-05"]
+        },
+        {
+          "timestamp": 1762905600,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 84, "none": 20 },
+          "lines": { "total": 9311, "covered": 6138 },
+          "reports": ["cantina-rollup-contracts-2025-11-12"]
+        },
+        {
+          "timestamp": 1772668800,
+          "contracts": 20,
+          "withoutSource": 1,
+          "units": { "identical": 11, "differs": 84, "none": 20 },
+          "lines": { "total": 9311, "covered": 6138 },
+          "reports": ["cantina-payload-2026-03-05"]
+        },
+        {
+          "timestamp": 1792080107,
+          "contracts": 25,
+          "withoutSource": 1,
+          "units": { "identical": 16, "differs": 104, "none": 20 },
+          "lines": { "total": 10611, "covered": 7358 },
+          "changes": [
+            {
+              "address": "eth:0x199112Eb461ea7eeC1D75B33343542e1d069B41c",
+              "name": "Pool_0.01_ETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x398971a7Ae0FeD4ae435F353eF00D3d4e4c18fD4",
+              "name": "Pool_0.03_ETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xf22487b84A618192aa68C0E1da24e9Bbd892f774",
+              "name": "Pool_0.3_ETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x74185A3f30b873c0ce1F4257298D1CdA61be2f9f",
+              "name": "Pool_3_ETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xC11197f71C7730C8B5dB7C84191E07575F1DB896",
+              "name": "Pool_30_ETH",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1796886497,
+          "contracts": 25,
+          "withoutSource": 1,
+          "units": { "identical": 16, "differs": 104, "none": 20 },
+          "lines": { "total": 10611, "covered": 7358 }
+        }
+      ],
+      "undatedReports": []
     }
   }
 }

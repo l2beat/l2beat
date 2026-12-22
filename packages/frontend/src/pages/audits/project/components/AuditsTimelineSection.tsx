@@ -1,11 +1,13 @@
 import { pluralize } from '@l2beat/shared-pure'
+import { useState } from 'react'
+import type { AuditsReadingMode } from '~/components/audits/AuditsReadingMode'
 import { formatDuration } from '~/components/audits/auditsTimeline'
 import { NotApplicableBadge } from '~/components/badge/NotApplicableBadge'
 import { ChartStats, ChartStatsItem } from '~/components/core/chart/ChartStats'
 import type { AuditsProjectTimeline } from '~/server/features/audits/types'
 import { formatTimestamp } from '~/utils/dates'
+import { AuditsChartReadings } from './AuditsChartReadings'
 import { AuditsCoverageChart } from './AuditsCoverageChart'
-import { AuditsTimelineChart } from './AuditsTimelineChart'
 
 interface Props {
   timeline: AuditsProjectTimeline
@@ -13,9 +15,15 @@ interface Props {
 
 export function AuditsTimelineSection({ timeline }: Props) {
   const interval = timeline.auditInterval
+  // The two readings of the page's headline; the third is on another scale.
+  const [shown, setShown] = useState<AuditsReadingMode[]>([
+    'protocolOnly',
+    'relaxed',
+  ])
+  const histories = timeline.coverageHistories
   return (
     <div className="flex flex-col gap-4">
-      <ChartStats className="lg:grid-cols-4">
+      <ChartStats className="lg:grid-cols-3">
         <ChartStatsItem
           label="Latest audit"
           tooltip="The newest dated report among the project's audits: its own reports, whether or not they matched the deployed code, and the matched reports of its stack. Library audits and matches of unrelated projects are not counted."
@@ -65,20 +73,18 @@ export function AuditsTimelineSection({ timeline }: Props) {
             <NotApplicableBadge />
           )}
         </ChartStatsItem>
-        <ChartStatsItem
-          label="Upgrades since latest audit"
-          tooltip="Code changes to the project's critical contracts after the project's latest audit report, own or of its stack, was published, as measured by ossification. State changes, library audits and matches of unrelated projects are not counted."
-        >
-          {timeline.criticalChangesSinceLatestAudit !== null ? (
-            String(timeline.criticalChangesSinceLatestAudit)
-          ) : (
-            <NotApplicableBadge />
-          )}
-        </ChartStatsItem>
       </ChartStats>
-      <AuditsTimelineChart timeline={timeline} />
-      {timeline.coverageHistory !== undefined && (
-        <AuditsCoverageChart history={timeline.coverageHistory} />
+      {histories !== undefined && (
+        <>
+          <p className="text-paragraph-15 md:text-paragraph-16">
+            Lines of the critical contracts not covered by the audits published
+            by then.
+          </p>
+          <AuditsChartReadings shown={shown} setShown={setShown} />
+          <AuditsCoverageChart
+            series={shown.map((mode) => ({ mode, history: histories[mode] }))}
+          />
+        </>
       )}
     </div>
   )

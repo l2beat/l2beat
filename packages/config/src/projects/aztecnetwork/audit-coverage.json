@@ -3,7 +3,7 @@
   "project": "aztecnetwork",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
+    "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
   },
   "discoveredAt": 1794568254,
   "collections": {
@@ -4279,6 +4279,7 @@
       "src/core/libraries/compressed-data/StakingQueueConfig.sol"
     ],
     "6d944e2ce127": ["src/governance/interfaces/IGovernance.sol"],
+    "151d207ad744": ["src/governance/libraries/Errors.sol"],
     "bd8af08caf35": ["src/governance/libraries/CheckpointedUintLib.sol"],
     "f02ca608c7c9": ["src/governance/Governance.sol"],
     "d78b3ed7ec73": ["src/governance/GSE.sol"],
@@ -4339,6 +4340,10 @@
     ],
     "2584d9fd6f30": ["src/core/libraries/rollup/ProposedHeaderLib.sol"],
     "b3ad43537d50": ["src/core/libraries/rollup/BlobLib.sol"],
+    "4fba165b9676": [
+      "src/core/libraries/rollup/BlobLib.sol",
+      "src/mock/libraries/BlobLib.sol"
+    ],
     "4abfcc206cd4": ["src/core/libraries/rollup/EpochProofLib.sol"],
     "a6dcbe54d9bc": ["src/core/libraries/compressed-data/fees/FeeConfig.sol"],
     "17e415aa156e": ["src/core/libraries/compressed-data/fees/FeeStructs.sol"],
@@ -4356,6 +4361,10 @@
     "31b74aff65b6": ["src/core/libraries/crypto/FrontierLib.sol"],
     "9186d354b480": ["src/core/messagebridge/Inbox.sol"],
     "abbd7aac31d7": ["src/core/libraries/SlashRoundLib.sol"],
+    "f8cb77d09c59": [
+      "node_modules/@aztec/l1-artifacts/l1-contracts/src/core/libraries/Errors.sol",
+      "src/core/libraries/Errors.sol"
+    ],
     "773ab2e838bf": ["src/core/libraries/SlashPayloadLib.sol"],
     "479186b328cd": ["src/core/slashing/SlashingProposer.sol"],
     "620ceb6953e3": ["src/governance/libraries/Errors.sol"],
@@ -4364,6 +4373,11 @@
     "1c8b0bed2165": ["src/governance/GSE.sol"],
     "a6a375dd83bb": ["src/governance/GSE.sol"],
     "e7d982b63910": ["src/core/interfaces/IStaking.sol"],
+    "64afbceec720": [
+      "lib/openzeppelin-contracts/contracts/utils/Errors.sol",
+      "src/core/libraries/Errors.sol",
+      "src/governance/libraries/Errors.sol"
+    ],
     "728ceae930e4": ["src/core/messagebridge/FeeJuicePortal.sol"],
     "b7a055a249a5": ["src/core/messagebridge/Inbox.sol"],
     "f5953f41b0a8": [
@@ -4383,10 +4397,7 @@
     "79117ac7fb1d": ["src/core/libraries/rollup/ValidatorSelectionLib.sol"],
     "506d4fb5cfa3": ["src/core/libraries/rollup/InvalidateLib.sol"],
     "7f703a857e17": ["src/core/libraries/rollup/ValidatorOperationsExtLib.sol"],
-    "51022833b47b": [
-      "src/core/libraries/rollup/BlobLib.sol",
-      "src/mock/libraries/BlobLib.sol"
-    ],
+    "51022833b47b": ["src/core/libraries/rollup/BlobLib.sol"],
     "d37bd018027f": ["src/core/libraries/rollup/FeeLib.sol"],
     "0f4c3d62e2fe": ["src/core/reward-boost/RewardBooster.sol"],
     "c1288a3781f3": ["src/core/libraries/rollup/RewardLib.sol"],
@@ -4394,6 +4405,7 @@
     "8ee162f515fd": ["src/core/libraries/rollup/RewardExtLib.sol"],
     "25b9ec08493f": ["src/core/libraries/rollup/EpochProofLib.sol"],
     "9d6217743ef1": ["src/core/libraries/rollup/RollupOperationsExtLib.sol"],
+    "0a55a1c7b621": ["lib/openzeppelin-contracts/contracts/utils/Errors.sol"],
     "5fd2958faea4": ["lib/openzeppelin-contracts/contracts/utils/Create2.sol"],
     "aaca6a24d299": ["lib/openzeppelin-contracts/contracts/proxy/Clones.sol"],
     "d326bf3960a4": ["src/core/libraries/rollup/SlasherDeploymentExtLib.sol"],
@@ -4454,6 +4466,7 @@
     "ddf0e3817b55": "OpenZeppelin",
     "ed45c021b6bb": "OpenZeppelin",
     "eaafae4a5d71": "OpenZeppelin",
+    "0a55a1c7b621": "OpenZeppelin",
     "5fd2958faea4": "OpenZeppelin",
     "aaca6a24d299": "OpenZeppelin",
     "f1a8d5f28349": "OpenZeppelin"
@@ -5611,8 +5624,8 @@
         "timestamp": 1782803327,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 321, "differs": 48, "none": 6 },
-        "lines": { "total": 29445, "covered": 28218 },
+        "units": { "identical": 321, "differs": 54, "none": 6 },
+        "lines": { "total": 32827, "covered": 31554 },
         "reports": [
           "ackee-safe-1-4-0",
           "ackee-safe-1-5-0",
@@ -5639,16 +5652,16 @@
         "timestamp": 1785974400,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 321, "differs": 48, "none": 6 },
-        "lines": { "total": 29445, "covered": 28218 },
+        "units": { "identical": 321, "differs": 54, "none": 6 },
+        "lines": { "total": 32827, "covered": 31554 },
         "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
       },
       {
         "timestamp": 1790298635,
         "contracts": 8,
         "withoutSource": 0,
-        "units": { "identical": 366, "differs": 51, "none": 13 },
-        "lines": { "total": 32857, "covered": 30367 },
+        "units": { "identical": 366, "differs": 59, "none": 13 },
+        "lines": { "total": 36964, "covered": 34417 },
         "changes": [
           {
             "address": "eth:0xdf410ad448A0f7165181FBdB32f8896f4a0d9449",
@@ -5661,8 +5674,8 @@
         "timestamp": 1791316739,
         "contracts": 9,
         "withoutSource": 0,
-        "units": { "identical": 411, "differs": 54, "none": 20 },
-        "lines": { "total": 36270, "covered": 32516 },
+        "units": { "identical": 411, "differs": 64, "none": 20 },
+        "lines": { "total": 41102, "covered": 37280 },
         "changes": [
           {
             "address": "eth:0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f",
@@ -5675,8 +5688,8 @@
         "timestamp": 1794568254,
         "contracts": 9,
         "withoutSource": 0,
-        "units": { "identical": 411, "differs": 54, "none": 20 },
-        "lines": { "total": 36270, "covered": 32516 }
+        "units": { "identical": 411, "differs": 64, "none": 20 },
+        "lines": { "total": 41102, "covered": 37280 }
       }
     ],
     "undatedReports": []

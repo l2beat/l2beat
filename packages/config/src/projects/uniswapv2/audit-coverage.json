@@ -3,7 +3,7 @@
   "project": "uniswapv2",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
+    "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
   },
   "discoveredAt": 1791537166,
   "collections": {

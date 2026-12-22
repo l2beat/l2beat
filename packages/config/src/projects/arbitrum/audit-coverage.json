@@ -3,7 +3,7 @@
   "project": "arbitrum",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
+    "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
   },
   "discoveredAt": 1796161680,
   "collections": {
@@ -443,7 +443,7 @@
       "title": "Offchain Labs ArbOS 40 Nitro Security Assessment Summary Report (May 2025)",
       "auditor": "Trail of Bits",
       "date": "2025-05-06",
-      "document": "arbitrum/reports/irrelevant/2025-05-offchainlabs-arbos40nitro-securityreview.pdf"
+      "document": "arbitrum/reports/2025-05-offchainlabs-arbos40nitro-securityreview.pdf"
     },
     "trailofbits-arbos-50-and-51-2025-12": {
       "collections": ["arbitrum"],
@@ -520,7 +520,7 @@
       "title": "Offchain Labs Geth 14.4 Summary Report (March 2025)",
       "auditor": "Trail of Bits",
       "date": "2025-03-12",
-      "document": "arbitrum/reports/irrelevant/2025-03-offchain-geth-14.4-securityreview.pdf"
+      "document": "arbitrum/reports/2025-03-offchain-geth-14.4-securityreview.pdf"
     },
     "trailofbits-governance-actions-2023-08": {
       "collections": ["arbitrum"],
@@ -590,7 +590,7 @@
       "title": "Offchain Labs Office Hours Governance Action Review (2024)",
       "auditor": "Trail of Bits",
       "date": "2024-10-01",
-      "document": "arbitrum/reports/irrelevant/2024-08-offchainlabs-office-hours-governance-action-securityreview.pdf"
+      "document": "arbitrum/reports/2024-08-offchainlabs-office-hours-governance-action-securityreview.pdf"
     },
     "trailofbits-reward-distributor-fixes-2025-04": {
       "collections": ["arbitrum"],
@@ -2671,7 +2671,10 @@
       "reports": [
         "trailofbits-custom-fee-token-2024-08",
         "trailofbits-governance-token-bridge-2023-06"
-      ]
+      ],
+      "findings": {
+        "trailofbits-governance-token-bridge-2023-06": ["TOB-ARBGOV-11"]
+      }
     },
     "77653859fb64": {
       "name": "ICustomGateway",
@@ -10263,16 +10266,16 @@
         "timestamp": 1622243344,
         "contracts": 5,
         "withoutSource": 0,
-        "units": { "identical": 0, "differs": 0, "none": 24 },
-        "lines": { "total": 2329, "covered": 0 },
+        "units": { "identical": 0, "differs": 2, "none": 24 },
+        "lines": { "total": 2431, "covered": 80 },
         "reports": ["contracts__audits__2018-10"]
       },
       {
         "timestamp": 1622346702,
         "contracts": 6,
         "withoutSource": 0,
-        "units": { "identical": 0, "differs": 0, "none": 41 },
-        "lines": { "total": 3864, "covered": 0 },
+        "units": { "identical": 0, "differs": 2, "none": 41 },
+        "lines": { "total": 3966, "covered": 80 },
         "changes": [
           {
             "address": "arb1:0x82aF49447D8a07e3bd95BD0d56f35241523fBab1",
@@ -10285,8 +10288,8 @@
         "timestamp": 1623784062,
         "contracts": 16,
         "withoutSource": 0,
-        "units": { "identical": 0, "differs": 0, "none": 86 },
-        "lines": { "total": 8166, "covered": 0 },
+        "units": { "identical": 0, "differs": 5, "none": 86 },
+        "lines": { "total": 8421, "covered": 200 },
         "changes": [
           {
             "address": "arb1:0x3fE38087A94903A9D946fa1915e1772fe611000f",
@@ -10344,8 +10347,8 @@
         "timestamp": 1624568079,
         "contracts": 16,
         "withoutSource": 0,
-        "units": { "identical": 0, "differs": 0, "none": 86 },
-        "lines": { "total": 8166, "covered": 0 },
+        "units": { "identical": 0, "differs": 5, "none": 86 },
+        "lines": { "total": 8421, "covered": 200 },
         "changes": [
           {
             "address": "arb1:0x096760F208390250649E3e8763348E783AEF5562",
@@ -10358,8 +10361,8 @@
         "timestamp": 1624716065,
         "contracts": 16,
         "withoutSource": 0,
-        "units": { "identical": 0, "differs": 2, "none": 106 },
-        "lines": { "total": 10646, "covered": 330 },
+        "units": { "identical": 0, "differs": 10, "none": 106 },
+        "lines": { "total": 11291, "covered": 828 },
         "changes": [
           {
             "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
@@ -10382,8 +10385,8 @@
         "timestamp": 1624902076,
         "contracts": 18,
         "withoutSource": 0,
-        "units": { "identical": 0, "differs": 2, "none": 114 },
-        "lines": { "total": 11520, "covered": 330 },
+        "units": { "identical": 0, "differs": 10, "none": 114 },
+        "lines": { "total": 12165, "covered": 828 },
         "changes": [
           {
             "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
@@ -10401,8 +10404,8 @@
         "timestamp": 1625173105,
         "contracts": 18,
         "withoutSource": 0,
-        "units": { "identical": 0, "differs": 2, "none": 121 },
-        "lines": { "total": 12137, "covered": 330 },
+        "units": { "identical": 0, "differs": 10, "none": 121 },
+        "lines": { "total": 12782, "covered": 828 },
         "changes": [
           {
             "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
@@ -10420,16 +10423,16 @@
         "timestamp": 1625184000,
         "contracts": 18,
         "withoutSource": 0,
-        "units": { "identical": 0, "differs": 2, "none": 121 },
-        "lines": { "total": 12137, "covered": 330 },
+        "units": { "identical": 0, "differs": 10, "none": 121 },
+        "lines": { "total": 12782, "covered": 828 },
         "reports": ["peckshield-starkex-v3-0-2021-07"]
       },
       {
         "timestamp": 1627684759,
         "contracts": 18,
         "withoutSource": 0,
-        "units": { "identical": 0, "differs": 2, "none": 121 },
-        "lines": { "total": 12150, "covered": 330 },
+        "units": { "identical": 0, "differs": 10, "none": 121 },
+        "lines": { "total": 12795, "covered": 828 },
         "changes": [
           {
             "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
@@ -10447,8 +10450,8 @@
         "timestamp": 1629993939,
         "contracts": 18,
         "withoutSource": 0,
-        "units": { "identical": 0, "differs": 3, "none": 144 },
-        "lines": { "total": 14085, "covered": 495 },
+        "units": { "identical": 0, "differs": 12, "none": 144 },
+        "lines": { "total": 14788, "covered": 1035 },
         "changes": [
           {
             "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
@@ -10481,8 +10484,8 @@
         "timestamp": 1630185130,
         "contracts": 19,
         "withoutSource": 0,
-        "units": { "identical": 0, "differs": 5, "none": 183 },
-        "lines": { "total": 18486, "covered": 825 },
+        "units": { "identical": 0, "differs": 17, "none": 183 },
+        "lines": { "total": 19390, "covered": 1531 },
         "changes": [
           {
             "address": "eth:0xC12BA48c781F6e392B49Db2E25Cd0c28cD77531A",
@@ -10510,8 +10513,8 @@
         "timestamp": 1630287808,
         "contracts": 20,
         "withoutSource": 0,
-        "units": { "identical": 0, "differs": 7, "none": 235 },
-        "lines": { "total": 22844, "covered": 1155 },
+        "units": { "identical": 0, "differs": 20, "none": 235 },
+        "lines": { "total": 23806, "covered": 1903 },
         "changes": [
           {
             "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
@@ -10569,8 +10572,8 @@
         "timestamp": 1631908333,
         "contracts": 20,
         "withoutSource": 0,
-        "units": { "identical": 0, "differs": 7, "none": 235 },
-        "lines": { "total": 22864, "covered": 1155 },
+        "units": { "identical": 0, "differs": 20, "none": 235 },
+        "lines": { "total": 23826, "covered": 1903 },
         "changes": [
           {
             "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
@@ -10583,8 +10586,8 @@
         "timestamp": 1634222162,
         "contracts": 20,
         "withoutSource": 0,
-        "units": { "identical": 0, "differs": 7, "none": 235 },
-        "lines": { "total": 22956, "covered": 1155 },
+        "units": { "identical": 0, "differs": 20, "none": 235 },
+        "lines": { "total": 23918, "covered": 1903 },
         "changes": [
           {
             "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
@@ -10607,8 +10610,8 @@
         "timestamp": 1634920833,
         "contracts": 21,
         "withoutSource": 0,
-        "units": { "identical": 0, "differs": 7, "none": 251 },
-        "lines": { "total": 24197, "covered": 1155 },
+        "units": { "identical": 0, "differs": 20, "none": 251 },
+        "lines": { "total": 25159, "covered": 1903 },
         "changes": [
           {
             "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
@@ -10626,16 +10629,16 @@
         "timestamp": 1636070400,
         "contracts": 21,
         "withoutSource": 0,
-        "units": { "identical": 102, "differs": 19, "none": 137 },
-        "lines": { "total": 24197, "covered": 9931 },
+        "units": { "identical": 102, "differs": 32, "none": 137 },
+        "lines": { "total": 25159, "covered": 10679 },
         "reports": ["consensys-arbitrum-core-token-bridge-2021-11"]
       },
       {
         "timestamp": 1639177425,
         "contracts": 21,
         "withoutSource": 0,
-        "units": { "identical": 102, "differs": 19, "none": 137 },
-        "lines": { "total": 24189, "covered": 9931 },
+        "units": { "identical": 102, "differs": 32, "none": 137 },
+        "lines": { "total": 25151, "covered": 10679 },
         "changes": [
           {
             "address": "eth:0xcEe284F754E854890e311e3280b767F80797180d",
@@ -10653,16 +10656,16 @@
         "timestamp": 1644192000,
         "contracts": 21,
         "withoutSource": 0,
-        "units": { "identical": 111, "differs": 59, "none": 98 },
-        "lines": { "total": 24727, "covered": 15445 },
+        "units": { "identical": 111, "differs": 62, "none": 98 },
+        "lines": { "total": 25151, "covered": 15785 },
         "reports": ["mixbytes-lido-aave-steth-2022-02"]
       },
       {
         "timestamp": 1651333828,
         "contracts": 21,
         "withoutSource": 0,
-        "units": { "identical": 112, "differs": 58, "none": 98 },
-        "lines": { "total": 24786, "covered": 15500 },
+        "units": { "identical": 112, "differs": 61, "none": 98 },
+        "lines": { "total": 25210, "covered": 15840 },
         "changes": [
           {
             "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
@@ -10675,24 +10678,24 @@
         "timestamp": 1653436800,
         "contracts": 21,
         "withoutSource": 0,
-        "units": { "identical": 112, "differs": 58, "none": 98 },
-        "lines": { "total": 24786, "covered": 15500 },
+        "units": { "identical": 112, "differs": 61, "none": 98 },
+        "lines": { "total": 25210, "covered": 15840 },
         "reports": ["trailofbits-nitro-1-of-2-2022-03"]
       },
       {
         "timestamp": 1656028800,
         "contracts": 21,
         "withoutSource": 0,
-        "units": { "identical": 112, "differs": 58, "none": 98 },
-        "lines": { "total": 24786, "covered": 15500 },
+        "units": { "identical": 112, "differs": 61, "none": 98 },
+        "lines": { "total": 25210, "covered": 15840 },
         "reports": ["consensys-nitro-contracts-2022-06"]
       },
       {
         "timestamp": 1659978124,
         "contracts": 21,
         "withoutSource": 0,
-        "units": { "identical": 79, "differs": 88, "none": 104 },
-        "lines": { "total": 25142, "covered": 14986 },
+        "units": { "identical": 79, "differs": 91, "none": 104 },
+        "lines": { "total": 25566, "covered": 15326 },
         "changes": [
           {
             "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
@@ -10740,8 +10743,8 @@
         "timestamp": 1661457944,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 89, "differs": 108, "none": 135 },
-        "lines": { "total": 30652, "covered": 18080 },
+        "units": { "identical": 89, "differs": 112, "none": 135 },
+        "lines": { "total": 31122, "covered": 18460 },
         "changes": [
           {
             "address": "eth:0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD",
@@ -10794,8 +10797,8 @@
         "timestamp": 1661913086,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 82, "differs": 103, "none": 133 },
-        "lines": { "total": 29134, "covered": 16436 },
+        "units": { "identical": 82, "differs": 107, "none": 133 },
+        "lines": { "total": 29575, "covered": 16793 },
         "changes": [
           {
             "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
@@ -10818,16 +10821,16 @@
         "timestamp": 1661990400,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 87, "differs": 98, "none": 133 },
-        "lines": { "total": 29134, "covered": 16441 },
+        "units": { "identical": 87, "differs": 102, "none": 133 },
+        "lines": { "total": 29575, "covered": 16798 },
         "reports": ["statemind-lido-insurance-fund-2022-09"]
       },
       {
         "timestamp": 1663124880,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 87, "differs": 98, "none": 133 },
-        "lines": { "total": 29236, "covered": 16451 },
+        "units": { "identical": 87, "differs": 102, "none": 133 },
+        "lines": { "total": 29677, "covered": 16808 },
         "changes": [
           {
             "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
@@ -10845,16 +10848,16 @@
         "timestamp": 1665360000,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 87, "differs": 99, "none": 132 },
-        "lines": { "total": 29236, "covered": 16915 },
+        "units": { "identical": 87, "differs": 103, "none": 132 },
+        "lines": { "total": 29677, "covered": 17272 },
         "reports": ["trailofbits-nitro-2-of-2-2022-10"]
       },
       {
         "timestamp": 1667926079,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 87, "differs": 99, "none": 132 },
-        "lines": { "total": 29222, "covered": 16905 },
+        "units": { "identical": 87, "differs": 103, "none": 132 },
+        "lines": { "total": 29663, "covered": 17262 },
         "changes": [
           {
             "address": "eth:0x72Ce9c846789fdB6fC1f34aC4AD25Dd9ef7031ef",
@@ -10872,16 +10875,16 @@
         "timestamp": 1668470400,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 87, "differs": 100, "none": 129 },
-        "lines": { "total": 28848, "covered": 16920 },
+        "units": { "identical": 87, "differs": 106, "none": 129 },
+        "lines": { "total": 29663, "covered": 17654 },
         "reports": ["contracts__audits__2022-10-ERC4626"]
       },
       {
         "timestamp": 1668791063,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 87, "differs": 100, "none": 129 },
-        "lines": { "total": 28852, "covered": 16920 },
+        "units": { "identical": 87, "differs": 106, "none": 129 },
+        "lines": { "total": 29667, "covered": 17654 },
         "changes": [
           {
             "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
@@ -10894,8 +10897,8 @@
         "timestamp": 1670290625,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 86, "differs": 100, "none": 129 },
-        "lines": { "total": 28637, "covered": 16737 },
+        "units": { "identical": 86, "differs": 106, "none": 129 },
+        "lines": { "total": 29452, "covered": 17471 },
         "changes": [
           {
             "address": "arb1:0x096760F208390250649E3e8763348E783AEF5562",
@@ -10908,8 +10911,8 @@
         "timestamp": 1671119939,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 86, "differs": 100, "none": 129 },
-        "lines": { "total": 28746, "covered": 16768 },
+        "units": { "identical": 86, "differs": 106, "none": 129 },
+        "lines": { "total": 29561, "covered": 17502 },
         "changes": [
           {
             "address": "eth:0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f",
@@ -10922,16 +10925,16 @@
         "timestamp": 1672963200,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 129, "differs": 65, "none": 121 },
-        "lines": { "total": 28746, "covered": 17884 },
+        "units": { "identical": 129, "differs": 71, "none": 121 },
+        "lines": { "total": 29561, "covered": 18618 },
         "reports": ["trailofbits-governance-token-bridge-2023-06"]
       },
       {
         "timestamp": 1675998023,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 126, "differs": 68, "none": 121 },
-        "lines": { "total": 28760, "covered": 17881 },
+        "units": { "identical": 126, "differs": 74, "none": 121 },
+        "lines": { "total": 29575, "covered": 18615 },
         "changes": [
           {
             "address": "eth:0xd92023E9d9911199a6711321D1277285e6d4e2db",
@@ -10949,16 +10952,16 @@
         "timestamp": 1678320000,
         "contracts": 26,
         "withoutSource": 0,
-        "units": { "identical": 126, "differs": 68, "none": 121 },
-        "lines": { "total": 28760, "covered": 17881 },
+        "units": { "identical": 126, "differs": 74, "none": 121 },
+        "lines": { "total": 29575, "covered": 18615 },
         "reports": ["openzeppelin-zksync-fee-model-token-bridge-2023-03"]
       },
       {
         "timestamp": 1678968395,
         "contracts": 37,
         "withoutSource": 0,
-        "units": { "identical": 177, "differs": 108, "none": 197 },
-        "lines": { "total": 47485, "covered": 27858 },
+        "units": { "identical": 177, "differs": 137, "none": 197 },
+        "lines": { "total": 52548, "covered": 32307 },
         "changes": [
           {
             "address": "arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9",
@@ -11021,56 +11024,56 @@
         "timestamp": 1679875200,
         "contracts": 37,
         "withoutSource": 0,
-        "units": { "identical": 177, "differs": 113, "none": 194 },
-        "lines": { "total": 48205, "covered": 29307 },
+        "units": { "identical": 177, "differs": 140, "none": 194 },
+        "lines": { "total": 52548, "covered": 33072 },
         "reports": ["verilog-staked-celo-prs-72-120-2023"]
       },
       {
         "timestamp": 1679961600,
         "contracts": 37,
         "withoutSource": 0,
-        "units": { "identical": 177, "differs": 114, "none": 194 },
-        "lines": { "total": 48392, "covered": 29481 },
+        "units": { "identical": 177, "differs": 140, "none": 194 },
+        "lines": { "total": 52548, "covered": 33072 },
         "reports": ["ackee-safe-1-4-0"]
       },
       {
         "timestamp": 1683590400,
         "contracts": 37,
         "withoutSource": 0,
-        "units": { "identical": 177, "differs": 114, "none": 189 },
-        "lines": { "total": 46921, "covered": 29481 },
+        "units": { "identical": 177, "differs": 145, "none": 189 },
+        "lines": { "total": 52548, "covered": 34624 },
         "reports": ["contracts__audits__2023-05-v4.9"]
       },
       {
         "timestamp": 1688169600,
         "contracts": 37,
         "withoutSource": 0,
-        "units": { "identical": 182, "differs": 141, "none": 157 },
-        "lines": { "total": 46921, "covered": 32574 },
+        "units": { "identical": 182, "differs": 172, "none": 157 },
+        "lines": { "total": 52548, "covered": 37717 },
         "reports": ["sigmaprime-mantle-l2-rollup-2023-07"]
       },
       {
         "timestamp": 1690934400,
         "contracts": 37,
         "withoutSource": 0,
-        "units": { "identical": 183, "differs": 141, "none": 156 },
-        "lines": { "total": 46921, "covered": 32600 },
+        "units": { "identical": 183, "differs": 172, "none": 156 },
+        "lines": { "total": 52548, "covered": 37743 },
         "reports": ["trailofbits-challenge-protocol-v2-2023-08"]
       },
       {
         "timestamp": 1691539200,
         "contracts": 37,
         "withoutSource": 0,
-        "units": { "identical": 188, "differs": 138, "none": 154 },
-        "lines": { "total": 46921, "covered": 32767 },
+        "units": { "identical": 188, "differs": 169, "none": 154 },
+        "lines": { "total": 52548, "covered": 37910 },
         "reports": ["trailofbits-security-council-elections-2023-08"]
       },
       {
         "timestamp": 1692138730,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 214, "differs": 165, "none": 204 },
-        "lines": { "total": 62251, "covered": 39928 },
+        "units": { "identical": 214, "differs": 217, "none": 204 },
+        "lines": { "total": 72956, "covered": 49759 },
         "changes": [
           {
             "address": "arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC",
@@ -11108,24 +11111,24 @@
         "timestamp": 1692576000,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 217, "differs": 163, "none": 203 },
-        "lines": { "total": 62251, "covered": 40043 },
+        "units": { "identical": 217, "differs": 215, "none": 203 },
+        "lines": { "total": 72956, "covered": 49874 },
         "reports": ["trailofbits-governance-actions-2023-08"]
       },
       {
         "timestamp": 1695168000,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 219, "differs": 163, "none": 201 },
-        "lines": { "total": 62251, "covered": 40105 },
+        "units": { "identical": 219, "differs": 215, "none": 201 },
+        "lines": { "total": 72956, "covered": 49936 },
         "reports": ["code4rena-security-council-election-system-2023-09"]
       },
       {
         "timestamp": 1695256619,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 218, "differs": 164, "none": 201 },
-        "lines": { "total": 62253, "covered": 40106 },
+        "units": { "identical": 218, "differs": 216, "none": 201 },
+        "lines": { "total": 72958, "covered": 49937 },
         "changes": [
           {
             "address": "eth:0xE6841D92B0C345144506576eC13ECf5103aC7f49",
@@ -11138,40 +11141,40 @@
         "timestamp": 1696291200,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 218, "differs": 165, "none": 129 },
-        "lines": { "total": 58574, "covered": 40280 },
+        "units": { "identical": 218, "differs": 288, "none": 129 },
+        "lines": { "total": 72958, "covered": 53522 },
         "reports": ["contracts__audits__2023-10-v5.0"]
       },
       {
         "timestamp": 1697673600,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 218, "differs": 170, "none": 124 },
-        "lines": { "total": 58574, "covered": 40513 },
+        "units": { "identical": 218, "differs": 293, "none": 124 },
+        "lines": { "total": 72958, "covered": 53755 },
         "reports": ["cantina-lido-zksync-bridge-2023-10"]
       },
       {
         "timestamp": 1707782400,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 218, "differs": 171, "none": 123 },
-        "lines": { "total": 58574, "covered": 40534 },
+        "units": { "identical": 218, "differs": 294, "none": 123 },
+        "lines": { "total": 72958, "covered": 53776 },
         "reports": ["trailofbits-arbos-20-2024-02"]
       },
       {
         "timestamp": 1709164800,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 218, "differs": 171, "none": 123 },
-        "lines": { "total": 58574, "covered": 40534 },
+        "units": { "identical": 218, "differs": 294, "none": 123 },
+        "lines": { "total": 72958, "covered": 53776 },
         "reports": ["code4rena-zksync-era-2023-10"]
       },
       {
         "timestamp": 1709903420,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 219, "differs": 170, "none": 123 },
-        "lines": { "total": 58595, "covered": 40572 },
+        "units": { "identical": 219, "differs": 293, "none": 123 },
+        "lines": { "total": 72979, "covered": 53814 },
         "changes": [
           {
             "address": "arb1:0x8a1cDA8dee421cD06023470608605934c16A05a0",
@@ -11184,8 +11187,8 @@
         "timestamp": 1710423719,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 221, "differs": 168, "none": 124 },
-        "lines": { "total": 58934, "covered": 41025 },
+        "units": { "identical": 221, "differs": 291, "none": 124 },
+        "lines": { "total": 73318, "covered": 54267 },
         "changes": [
           {
             "address": "eth:0x1c479675ad559DC151F6Ec7ed3FbF8ceE79582B6",
@@ -11198,88 +11201,88 @@
         "timestamp": 1716940800,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 221, "differs": 168, "none": 124 },
-        "lines": { "total": 58934, "covered": 41025 },
+        "units": { "identical": 221, "differs": 291, "none": 124 },
+        "lines": { "total": 73318, "covered": 54267 },
         "reports": ["code4rena-zksync-era-2024-03"]
       },
       {
         "timestamp": 1722211200,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 221, "differs": 168, "none": 124 },
-        "lines": { "total": 58934, "covered": 41025 },
+        "units": { "identical": 221, "differs": 291, "none": 124 },
+        "lines": { "total": 73318, "covered": 54267 },
         "reports": ["trailofbits-token-bridge-creator-2024-07"]
       },
       {
         "timestamp": 1722470400,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 229, "differs": 161, "none": 123 },
-        "lines": { "total": 58934, "covered": 41114 },
+        "units": { "identical": 229, "differs": 284, "none": 123 },
+        "lines": { "total": 73318, "covered": 54356 },
         "reports": ["trailofbits-custom-fee-token-2024-08"]
       },
       {
         "timestamp": 1724371200,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 229, "differs": 161, "none": 123 },
-        "lines": { "total": 58934, "covered": 41114 },
+        "units": { "identical": 229, "differs": 284, "none": 123 },
+        "lines": { "total": 73318, "covered": 54356 },
         "reports": ["certora-safe-library-contracts-1-4-1"]
       },
       {
         "timestamp": 1727222400,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 229, "differs": 161, "none": 123 },
-        "lines": { "total": 58934, "covered": 41114 },
+        "units": { "identical": 229, "differs": 284, "none": 123 },
+        "lines": { "total": 73318, "covered": 54356 },
         "reports": ["trailofbits-timeboost-auction-contracts-2024-09"]
       },
       {
         "timestamp": 1727913600,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 229, "differs": 161, "none": 123 },
-        "lines": { "total": 58934, "covered": 41114 },
+        "units": { "identical": 229, "differs": 284, "none": 123 },
+        "lines": { "total": 73318, "covered": 54356 },
         "reports": ["contracts__audits__2024-10-v5.1"]
       },
       {
         "timestamp": 1728777600,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 229, "differs": 161, "none": 123 },
-        "lines": { "total": 58934, "covered": 41114 },
+        "units": { "identical": 229, "differs": 284, "none": 123 },
+        "lines": { "total": 73318, "covered": 54356 },
         "reports": ["trust-security-zksync-era-contracts-2024-10"]
       },
       {
         "timestamp": 1728864000,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 229, "differs": 161, "none": 123 },
-        "lines": { "total": 58934, "covered": 41114 },
+        "units": { "identical": 229, "differs": 284, "none": 123 },
+        "lines": { "total": 73318, "covered": 54356 },
         "reports": ["mixbytes-lido-adi-2024-10"]
       },
       {
         "timestamp": 1730246400,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 231, "differs": 160, "none": 122 },
-        "lines": { "total": 58934, "covered": 41138 },
+        "units": { "identical": 231, "differs": 283, "none": 122 },
+        "lines": { "total": 73318, "covered": 54380 },
         "reports": ["trailofbits-nitro-contracts-with-bold-2024-10"]
       },
       {
         "timestamp": 1733097600,
         "contracts": 43,
         "withoutSource": 0,
-        "units": { "identical": 243, "differs": 209, "none": 75 },
-        "lines": { "total": 61876, "covered": 51828 },
+        "units": { "identical": 243, "differs": 318, "none": 75 },
+        "lines": { "total": 73318, "covered": 62407 },
         "reports": ["codehawks-zksync-era-2024-10"]
       },
       {
         "timestamp": 1734397379,
         "contracts": 48,
         "withoutSource": 0,
-        "units": { "identical": 305, "differs": 209, "none": 75 },
-        "lines": { "total": 68478, "covered": 58430 },
+        "units": { "identical": 305, "differs": 318, "none": 75 },
+        "lines": { "total": 79920, "covered": 69009 },
         "changes": [
           {
             "address": "eth:0x4397fE1E959Ba81B9D5f1A9679Ddd891955A42d6",
@@ -11312,32 +11315,32 @@
         "timestamp": 1734566400,
         "contracts": 48,
         "withoutSource": 0,
-        "units": { "identical": 305, "differs": 212, "none": 75 },
-        "lines": { "total": 68616, "covered": 58517 },
+        "units": { "identical": 305, "differs": 318, "none": 75 },
+        "lines": { "total": 79920, "covered": 68991 },
         "reports": ["trail-of-bits-celo-l2-2024-12-19"]
       },
       {
         "timestamp": 1735171200,
         "contracts": 48,
         "withoutSource": 0,
-        "units": { "identical": 305, "differs": 212, "none": 75 },
-        "lines": { "total": 68616, "covered": 58517 },
+        "units": { "identical": 305, "differs": 318, "none": 75 },
+        "lines": { "total": 79920, "covered": 68991 },
         "reports": ["trailofbits-bold-fixes-2024-12"]
       },
       {
         "timestamp": 1736812800,
         "contracts": 48,
         "withoutSource": 0,
-        "units": { "identical": 305, "differs": 212, "none": 75 },
-        "lines": { "total": 68616, "covered": 58517 },
+        "units": { "identical": 305, "differs": 318, "none": 75 },
+        "lines": { "total": 79920, "covered": 68991 },
         "reports": ["certora-safe-1-5-0"]
       },
       {
         "timestamp": 1739368811,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 361, "differs": 221, "none": 74 },
-        "lines": { "total": 77352, "covered": 67527 },
+        "units": { "identical": 361, "differs": 338, "none": 74 },
+        "lines": { "total": 90094, "covered": 79405 },
         "changes": [
           {
             "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
@@ -11380,8 +11383,8 @@
         "timestamp": 1743379200,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 361, "differs": 221, "none": 74 },
-        "lines": { "total": 77352, "covered": 67527 },
+        "units": { "identical": 361, "differs": 338, "none": 74 },
+        "lines": { "total": 90094, "covered": 79405 },
         "reports": [
           "trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03"
         ]
@@ -11390,24 +11393,24 @@
         "timestamp": 1743638400,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 361, "differs": 221, "none": 74 },
-        "lines": { "total": 77352, "covered": 67527 },
+        "units": { "identical": 361, "differs": 338, "none": 74 },
+        "lines": { "total": 90094, "covered": 79405 },
         "reports": ["contracts__audits__2025-04-v5.3"]
       },
       {
         "timestamp": 1757894400,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 363, "differs": 219, "none": 74 },
-        "lines": { "total": 77352, "covered": 67609 },
+        "units": { "identical": 363, "differs": 336, "none": 74 },
+        "lines": { "total": 90094, "covered": 79487 },
         "reports": ["trailofbits-security-council-update-2025-09"]
       },
       {
         "timestamp": 1758644207,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 363, "differs": 219, "none": 74 },
-        "lines": { "total": 77400, "covered": 67657 },
+        "units": { "identical": 363, "differs": 336, "none": 74 },
+        "lines": { "total": 90142, "covered": 79535 },
         "changes": [
           {
             "address": "arb1:0xCF57572261c7c2BCF21ffD220ea7d1a27D40A827",
@@ -11425,32 +11428,32 @@
         "timestamp": 1760832000,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 364, "differs": 218, "none": 74 },
-        "lines": { "total": 77400, "covered": 67665 },
+        "units": { "identical": 364, "differs": 335, "none": 74 },
+        "lines": { "total": 90142, "covered": 79543 },
         "reports": ["offbeat-governor-cancel-upgrade-2025-10"]
       },
       {
         "timestamp": 1767225600,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 364, "differs": 230, "none": 67 },
-        "lines": { "total": 77775, "covered": 68107 },
+        "units": { "identical": 364, "differs": 342, "none": 67 },
+        "lines": { "total": 90142, "covered": 79660 },
         "reports": ["certora-lido-v3-2026-01"]
       },
       {
         "timestamp": 1772150400,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 364, "differs": 230, "none": 67 },
-        "lines": { "total": 77775, "covered": 68107 },
+        "units": { "identical": 364, "differs": 342, "none": 67 },
+        "lines": { "total": 90142, "covered": 79660 },
         "reports": ["contracts__audits__2026-02-v5.6"]
       },
       {
         "timestamp": 1774870191,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 368, "differs": 234, "none": 69 },
-        "lines": { "total": 81385, "covered": 71369 },
+        "units": { "identical": 368, "differs": 349, "none": 69 },
+        "lines": { "total": 94226, "covered": 83320 },
         "changes": [
           {
             "address": "arb1:0xf07DeD9dC292157749B6Fd268E37DF6EA38395B9",
@@ -11468,8 +11471,8 @@
         "timestamp": 1779645011,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 367, "differs": 235, "none": 69 },
-        "lines": { "total": 81393, "covered": 71372 },
+        "units": { "identical": 367, "differs": 350, "none": 69 },
+        "lines": { "total": 94234, "covered": 83323 },
         "changes": [
           {
             "address": "eth:0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
@@ -11482,24 +11485,24 @@
         "timestamp": 1785974400,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 367, "differs": 235, "none": 69 },
-        "lines": { "total": 81393, "covered": 71372 },
+        "units": { "identical": 367, "differs": 350, "none": 69 },
+        "lines": { "total": 94234, "covered": 83323 },
         "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
       },
       {
         "timestamp": 1786060800,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 367, "differs": 235, "none": 69 },
-        "lines": { "total": 81393, "covered": 71372 },
+        "units": { "identical": 367, "differs": 350, "none": 69 },
+        "lines": { "total": 94234, "covered": 83323 },
         "reports": ["trailofbits-yield-bearing-bridge-2026-08"]
       },
       {
         "timestamp": 1788209529,
         "contracts": 50,
         "withoutSource": 0,
-        "units": { "identical": 368, "differs": 235, "none": 69 },
-        "lines": { "total": 81914, "covered": 71889 },
+        "units": { "identical": 368, "differs": 351, "none": 69 },
+        "lines": { "total": 95031, "covered": 84101 },
         "changes": [
           {
             "address": "arb1:0xD509E5f5aEe2A205F554f36E8a7d56094494eDFC",
@@ -11517,8 +11520,8 @@
         "timestamp": 1790955047,
         "contracts": 52,
         "withoutSource": 0,
-        "units": { "identical": 383, "differs": 241, "none": 73 },
-        "lines": { "total": 85578, "covered": 75088 },
+        "units": { "identical": 383, "differs": 363, "none": 73 },
+        "lines": { "total": 99610, "covered": 88189 },
         "changes": [
           {
             "address": "eth:0x6DEf0F0Ffb4d77347785036ea4Cd2320a3f3A17c",
@@ -11536,16 +11539,16 @@
         "timestamp": 1794787200,
         "contracts": 52,
         "withoutSource": 0,
-        "units": { "identical": 383, "differs": 241, "none": 73 },
-        "lines": { "total": 85578, "covered": 75136 },
+        "units": { "identical": 383, "differs": 363, "none": 73 },
+        "lines": { "total": 99610, "covered": 88237 },
         "reports": ["mixbytes-lido-lend-easy-track-factories-2026-11"]
       },
       {
         "timestamp": 1796161680,
         "contracts": 52,
         "withoutSource": 0,
-        "units": { "identical": 383, "differs": 241, "none": 73 },
-        "lines": { "total": 85578, "covered": 75136 }
+        "units": { "identical": 383, "differs": 363, "none": 73 },
+        "lines": { "total": 99610, "covered": 88237 }
       }
     ],
     "undatedReports": []

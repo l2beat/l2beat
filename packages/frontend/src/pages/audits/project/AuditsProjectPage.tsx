@@ -2,7 +2,6 @@ import type { DehydratedState } from '@tanstack/react-query'
 import { HydrationBoundary } from '@tanstack/react-query'
 import { CustomLink } from '~/components/link/CustomLink'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
-import { DiscoUiLink } from '~/components/projects/links/DiscoUiLink'
 import { DesktopProjectNavigation } from '~/components/projects/navigation/DesktopProjectNavigation'
 import type { ProjectNavigationSection } from '~/components/projects/navigation/types'
 import { ProjectHeader } from '~/components/projects/ProjectHeader'
@@ -12,9 +11,9 @@ import type { AppLayoutProps } from '~/layouts/AppLayout'
 import { AppLayout } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { AuditsProjectDetails } from '~/server/features/audits/types'
+import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { AuditReportsList } from './components/AuditReportsList'
 import { AuditsDiffSection } from './components/AuditsDiffSection'
-import { AuditsDisclaimer } from './components/AuditsDisclaimer'
 import { AuditsProjectSummary } from './components/AuditsProjectSummary'
 import { AuditsTimelineSection } from './components/AuditsTimelineSection'
 
@@ -24,23 +23,15 @@ interface Props extends AppLayoutProps {
 }
 
 const SECTIONS = [
-  { id: 'audit-timeline', title: 'Audits and upgrades timeline' },
-  { id: 'audit-reports', title: 'Audit reports used' },
-  { id: 'audit-diff', title: 'Diff from audits' },
+  { id: 'unaudited-lines', title: 'Unaudited lines over time' },
+  { id: 'audit-diff', title: 'Diff from audited' },
+  { id: 'audit-reports', title: 'Audits' },
 ] as const
 
-const SCOPED_REPORTS_TITLE = 'Audit reports and their scope'
-
-function navigationSections(scoped: boolean): ProjectNavigationSection[] {
-  return [
-    { id: 'summary', title: 'Summary' },
-    ...SECTIONS.map((section) =>
-      scoped && section.id === 'audit-reports'
-        ? { ...section, title: SCOPED_REPORTS_TITLE }
-        : section,
-    ),
-  ]
-}
+const NAVIGATION_SECTIONS: ProjectNavigationSection[] = [
+  { id: 'summary', title: 'Summary' },
+  ...SECTIONS,
+]
 
 export function AuditsProjectPage({ details, queryState, ...props }: Props) {
   const project = {
@@ -56,9 +47,7 @@ export function AuditsProjectPage({ details, queryState, ...props }: Props) {
             className="smooth-scroll group/section-wrapper relative z-0 max-md:bg-surface-primary"
             data-project-page
           >
-            <StickyMobileSectionNavigation
-              sections={navigationSections(details.scope !== undefined)}
-            />
+            <StickyMobileSectionNavigation sections={NAVIGATION_SECTIONS} />
             <div className="relative z-0 max-md:bg-surface-primary">
               <div className="grid-cols-[minmax(0,_1fr)_180px] gap-x-6 lg:grid">
                 <div className="pt-6 max-md:px-4 lg:pt-4">
@@ -67,7 +56,7 @@ export function AuditsProjectPage({ details, queryState, ...props }: Props) {
                     secondLine={
                       details.projectHref ? (
                         <>
-                          Audit coverage ·{' '}
+                          Audit coverage{DOT_SEPARATOR}
                           <CustomLink href={details.projectHref}>
                             Project page
                           </CustomLink>
@@ -77,11 +66,6 @@ export function AuditsProjectPage({ details, queryState, ...props }: Props) {
                       )
                     }
                   />
-                  {details.discoUiHref && (
-                    <div className="mb-3 flex">
-                      <DiscoUiLink href={details.discoUiHref} />
-                    </div>
-                  )}
                 </div>
 
                 <div className="row-start-2 w-full">
@@ -108,15 +92,15 @@ export function AuditsProjectPage({ details, queryState, ...props }: Props) {
                   </ProjectSection>
                   <ProjectSection
                     id={SECTIONS[1].id}
-                    title={
-                      details.scope ? SCOPED_REPORTS_TITLE : SECTIONS[1].title
-                    }
+                    title={SECTIONS[1].title}
                     sectionOrder="2"
                   >
-                    <AuditReportsList
-                      reports={details.reports}
-                      stackCollectionName={details.stackCollectionName}
-                      scope={details.scope?.reports}
+                    <AuditsDiffSection
+                      slug={details.slug}
+                      contracts={details.contractEntries}
+                      perimeter={details.perimeter}
+                      discoUiHref={details.discoUiHref}
+                      scope={details.scope}
                     />
                   </ProjectSection>
                   <ProjectSection
@@ -124,11 +108,9 @@ export function AuditsProjectPage({ details, queryState, ...props }: Props) {
                     title={SECTIONS[2].title}
                     sectionOrder="3"
                   >
-                    <AuditsDisclaimer className="mb-4" />
-                    <AuditsDiffSection
-                      slug={details.slug}
-                      contracts={details.contractEntries}
-                      scope={details.scope}
+                    <AuditReportsList
+                      reports={details.reports}
+                      scope={details.scope?.reports}
                     />
                   </ProjectSection>
                 </div>
@@ -141,7 +123,7 @@ export function AuditsProjectPage({ details, queryState, ...props }: Props) {
                       isUnderReview: false,
                       icon: details.icon,
                     }}
-                    sections={navigationSections(details.scope !== undefined)}
+                    sections={NAVIGATION_SECTIONS}
                   />
                 </div>
               </div>

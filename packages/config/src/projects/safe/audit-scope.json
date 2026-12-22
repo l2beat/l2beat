@@ -3,7 +3,7 @@
   "project": "safe",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
+    "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
   },
   "reports": {
     "akhunov-gnosis-safe-2018": {
@@ -2223,6 +2223,53 @@
             "own": { "named": 42, "total": 42 },
             "external": { "named": 0, "total": 0 }
           }
+        },
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+          "nodes": [
+            {
+              "name": "CompatibilityFallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "TokenCallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/TokenCallbackHandler.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "ISignatureValidator",
+              "kind": "abstract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "HandlerContext",
+              "kind": "abstract",
+              "path": "contracts/handler/HandlerContext.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "ISignatureValidatorConstants",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "not-mentioned"
+            }
+          ],
+          "edges": [
+            [0, 1, "inherits"],
+            [0, 2, "inherits"],
+            [0, 3, "inherits"],
+            [2, 4, "inherits"]
+          ],
+          "interfaces": 5,
+          "explicitness": {
+            "own": { "named": 1, "total": 5 },
+            "external": { "named": 0, "total": 0 }
+          }
         }
       ]
     },
@@ -2920,6 +2967,13 @@
       "date": "2025-05-28",
       "document": "_libs/safe/reports/safe-core__docs__Safe_Audit_Report_1_5_0_Ackee.pdf"
     },
+    "ackee-safe-recovery-v0-1-0": {
+      "collections": ["_libs/safe"],
+      "title": "Safe Social Recovery Module Audit",
+      "auditor": "Ackee Blockchain",
+      "date": "2024-06-14",
+      "document": "_libs/safe/reports/safe-modules__modules__recovery__docs__v0.1.0__audit-report-ackee.pdf"
+    },
     "akhunov-audit-results-note": {
       "collections": ["_libs/safe", "safe"],
       "title": "Gnosis Safe Audit Results",
@@ -2980,6 +3034,13 @@
       "auditor": "OpenZeppelin",
       "date": "2023-10-03",
       "document": "_libs/openzeppelin/reports/contracts__audits__2023-10-v5.0.pdf"
+    },
+    "contracts__audits__2024-10-v5.1": {
+      "collections": ["_libs/openzeppelin"],
+      "title": "OpenZeppelin Contracts Release v5.1 Audit",
+      "auditor": "OpenZeppelin",
+      "date": "2024-10-03",
+      "document": "_libs/openzeppelin/reports/contracts__audits__2024-10-v5.1.pdf"
     },
     "g0-safe-1-1-0": {
       "collections": ["_libs/safe", "safe"],
@@ -4325,6 +4386,15 @@
         "status": "identical",
         "audited": { "object": "f5f12542408f", "lines": [9, 22] },
         "reports": ["ackee-safe-1-5-0"]
+      },
+      "relaxed": {
+        "name": "IGuardManager",
+        "kind": "interface",
+        "lines": 14,
+        "status": "identical",
+        "audited": { "object": "f5f12542408f", "lines": [9, 22] },
+        "reports": ["ackee-safe-1-5-0", "ackee-safe-recovery-v0-1-0"],
+        "impliedBy": []
       }
     },
     "2c1d2c592263": {
@@ -4983,6 +5053,515 @@
         "audited": { "object": "bb72243a9557", "lines": [12, 170] },
         "reports": ["ackee-safe-1-4-0"]
       }
+    }
+  },
+  "history": {
+    "launch": 1621954220,
+    "protocolOnly": {
+      "points": [
+        {
+          "timestamp": 1621954220,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": [
+            "g0-safe-1-1-0",
+            "g0-safe-1-1-1",
+            "g0-safe-1-3-0-final",
+            "g0-safe-1-3-0-initial"
+          ]
+        },
+        {
+          "timestamp": 1672963200,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": ["trailofbits-governance-token-bridge-2023-06"]
+        },
+        {
+          "timestamp": 1679961600,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": ["ackee-safe-1-4-0"]
+        },
+        {
+          "timestamp": 1686289703,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 52, "differs": 0, "none": 0 },
+          "lines": { "total": 3391, "covered": 3391 },
+          "changes": [
+            {
+              "address": "eth:0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67",
+              "name": "SafeProxyFactory_v1_4_1",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1686851699,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 93, "differs": 7, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "changes": [
+            {
+              "address": "eth:0xfd0732Dc9E303f09fCEf3a7388Ad10A83459Ec99",
+              "name": "CompatibilityFallbackHandler_v1_4_1",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
+              "name": "Safe_v1_4_1",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762",
+              "name": "SafeL2_v1_4_1",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1696291200,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 93, "differs": 7, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "reports": ["contracts__audits__2023-10-v5.0"]
+        },
+        {
+          "timestamp": 1736812800,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 94, "differs": 6, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "reports": ["certora-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1748390400,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 94, "differs": 6, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "reports": ["ackee-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1750776395,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 102, "differs": 6, "none": 0 },
+          "lines": { "total": 7456, "covered": 7450 },
+          "changes": [
+            {
+              "address": "eth:0x3EfCBb83A4A7AfcB4F68D501E2c2203a38be77f4",
+              "name": "CompatibilityFallbackHandler_v1_5_0",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x14F2982D601c9458F93bd70B218933A6f8165e7b",
+              "name": "SafeProxyFactory_v1_5_0",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1751543195,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 },
+          "changes": [
+            {
+              "address": "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b",
+              "name": "Safe_v1_5_0",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xEdd160fEBBD92E350D4D398fb636302fccd67C7e",
+              "name": "SafeL2_v1_5_0",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1771200000,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 },
+          "reports": ["certora-safe-allowance-v1-0-0"]
+        },
+        {
+          "timestamp": 1785974400,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 },
+          "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+        },
+        {
+          "timestamp": 1793093365,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "relaxed": {
+      "points": [
+        {
+          "timestamp": 1621954220,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": [
+            "g0-safe-1-1-0",
+            "g0-safe-1-1-1",
+            "g0-safe-1-3-0-final",
+            "g0-safe-1-3-0-initial"
+          ]
+        },
+        {
+          "timestamp": 1661990400,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": ["statemind-lido-insurance-fund-2022-09"]
+        },
+        {
+          "timestamp": 1672963200,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": ["trailofbits-governance-token-bridge-2023-06"]
+        },
+        {
+          "timestamp": 1679961600,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": ["ackee-safe-1-4-0"]
+        },
+        {
+          "timestamp": 1686289703,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 52, "differs": 0, "none": 0 },
+          "lines": { "total": 3391, "covered": 3391 },
+          "changes": [
+            {
+              "address": "eth:0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67",
+              "name": "SafeProxyFactory_v1_4_1",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1686851699,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 93, "differs": 7, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "changes": [
+            {
+              "address": "eth:0xfd0732Dc9E303f09fCEf3a7388Ad10A83459Ec99",
+              "name": "CompatibilityFallbackHandler_v1_4_1",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
+              "name": "Safe_v1_4_1",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762",
+              "name": "SafeL2_v1_4_1",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1696291200,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 93, "differs": 7, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "reports": ["contracts__audits__2023-10-v5.0"]
+        },
+        {
+          "timestamp": 1724371200,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 99, "differs": 1, "none": 0 },
+          "lines": { "total": 6916, "covered": 6916 },
+          "reports": ["certora-safe-library-contracts-1-4-1"]
+        },
+        {
+          "timestamp": 1727913600,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 99, "differs": 1, "none": 0 },
+          "lines": { "total": 6916, "covered": 6916 },
+          "reports": ["contracts__audits__2024-10-v5.1"]
+        },
+        {
+          "timestamp": 1736812800,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 100, "differs": 0, "none": 0 },
+          "lines": { "total": 6916, "covered": 6916 },
+          "reports": ["certora-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1748390400,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 100, "differs": 0, "none": 0 },
+          "lines": { "total": 6916, "covered": 6916 },
+          "reports": ["ackee-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1750776395,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 108, "differs": 0, "none": 0 },
+          "lines": { "total": 7456, "covered": 7456 },
+          "changes": [
+            {
+              "address": "eth:0x3EfCBb83A4A7AfcB4F68D501E2c2203a38be77f4",
+              "name": "CompatibilityFallbackHandler_v1_5_0",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x14F2982D601c9458F93bd70B218933A6f8165e7b",
+              "name": "SafeProxyFactory_v1_5_0",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1751543195,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 143, "differs": 0, "none": 0 },
+          "lines": { "total": 9910, "covered": 9910 },
+          "changes": [
+            {
+              "address": "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b",
+              "name": "Safe_v1_5_0",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xEdd160fEBBD92E350D4D398fb636302fccd67C7e",
+              "name": "SafeL2_v1_5_0",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1771200000,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 143, "differs": 0, "none": 0 },
+          "lines": { "total": 9910, "covered": 9910 },
+          "reports": ["certora-safe-allowance-v1-0-0"]
+        },
+        {
+          "timestamp": 1785974400,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 143, "differs": 0, "none": 0 },
+          "lines": { "total": 9910, "covered": 9910 },
+          "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+        },
+        {
+          "timestamp": 1786924800,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 143, "differs": 0, "none": 0 },
+          "lines": { "total": 9910, "covered": 9910 },
+          "reports": [
+            "nethermind-safe-1-3-0",
+            "nethermind-safe-allowance-v1-0-0"
+          ]
+        },
+        {
+          "timestamp": 1793093365,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 143, "differs": 0, "none": 0 },
+          "lines": { "total": 9910, "covered": 9910 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "withLibs": {
+      "points": [
+        {
+          "timestamp": 1621954220,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": [
+            "g0-safe-1-1-0",
+            "g0-safe-1-1-1",
+            "g0-safe-1-3-0-final",
+            "g0-safe-1-3-0-initial"
+          ]
+        },
+        {
+          "timestamp": 1672963200,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": ["trailofbits-governance-token-bridge-2023-06"]
+        },
+        {
+          "timestamp": 1679961600,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": ["ackee-safe-1-4-0"]
+        },
+        {
+          "timestamp": 1686289703,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 52, "differs": 0, "none": 0 },
+          "lines": { "total": 3391, "covered": 3391 },
+          "changes": [
+            {
+              "address": "eth:0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67",
+              "name": "SafeProxyFactory_v1_4_1",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1686851699,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 93, "differs": 7, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "changes": [
+            {
+              "address": "eth:0xfd0732Dc9E303f09fCEf3a7388Ad10A83459Ec99",
+              "name": "CompatibilityFallbackHandler_v1_4_1",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
+              "name": "Safe_v1_4_1",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762",
+              "name": "SafeL2_v1_4_1",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1696291200,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 93, "differs": 7, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "reports": ["contracts__audits__2023-10-v5.0"]
+        },
+        {
+          "timestamp": 1736812800,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 94, "differs": 6, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "reports": ["certora-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1748390400,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 94, "differs": 6, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "reports": ["ackee-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1750776395,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 102, "differs": 6, "none": 0 },
+          "lines": { "total": 7456, "covered": 7450 },
+          "changes": [
+            {
+              "address": "eth:0x3EfCBb83A4A7AfcB4F68D501E2c2203a38be77f4",
+              "name": "CompatibilityFallbackHandler_v1_5_0",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x14F2982D601c9458F93bd70B218933A6f8165e7b",
+              "name": "SafeProxyFactory_v1_5_0",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1751543195,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 },
+          "changes": [
+            {
+              "address": "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b",
+              "name": "Safe_v1_5_0",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xEdd160fEBBD92E350D4D398fb636302fccd67C7e",
+              "name": "SafeL2_v1_5_0",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1771200000,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 },
+          "reports": ["certora-safe-allowance-v1-0-0"]
+        },
+        {
+          "timestamp": 1785974400,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 },
+          "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+        },
+        {
+          "timestamp": 1793093365,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 }
+        }
+      ],
+      "undatedReports": []
     }
   }
 }

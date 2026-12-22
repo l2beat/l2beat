@@ -1,10 +1,10 @@
-import type { ProjectAuditScope } from '@l2beat/config'
+import type { ProjectAuditCoverage, ProjectAuditScope } from '@l2beat/config'
 import {
   ConfigReader,
   get$Implementations,
   getDiscoveryPaths,
 } from '@l2beat/discovery'
-import { assert } from '@l2beat/shared-pure'
+import { assert, type ChainSpecificAddress } from '@l2beat/shared-pure'
 import { createHash } from 'crypto'
 import type { Unit } from '../AuditCoverage'
 import {
@@ -15,6 +15,12 @@ import {
 } from '../AuditedCode'
 import { type AuditIndex, auditedBy } from '../AuditIndex'
 import { type AuditObjects, sha1BlobId } from '../AuditObjects'
+import {
+  type CoverageHistoryLog,
+  coverageHistoryOfProject,
+  type LibraryUnit,
+  reportsOfSeries,
+} from '../coverageHistory'
 import { type CoveredUnit, coverFlat } from '../coverFlat'
 import type { GetDeployedSource } from '../deployedSource'
 import type { GitRepos } from './GitRepos'
@@ -36,6 +42,21 @@ export interface AuditScopeLog {
   warn(message: string): void
 }
 
+/**
+ * What the histories need beyond the scope itself: the audit coverage the
+ * page combines the scope with, which gives the present, and where the
+ * perimeter starts.
+ */
+export interface AuditScopeHistoryOptions {
+  coverage: ProjectAuditCoverage
+  launch: number | undefined
+  /** Verifier deployments of the zk catalog, never members of the perimeter. */
+  verifiers: Set<ChainSpecificAddress>
+  log: CoverageHistoryLog
+  /** Library units to warn about, see upstreamLibraries.ts. */
+  notUpstream?: (units: LibraryUnit[]) => LibraryUnit[]
+}
+
 type ScopeUnits = ProjectAuditScope['units']
 type ScopeFiles = ProjectAuditScope['auditedFiles']
 
@@ -49,6 +70,7 @@ export async function auditScopeOfProject(
   inputs: AuditScopeInputs,
   getDeployedSource: GetDeployedSource,
   log: AuditScopeLog,
+  historyOptions?: AuditScopeHistoryOptions,
 ): Promise<ProjectAuditScope> {
   const plans = readReportPlans(inputs.datasetDir, project)
   const reports: ProjectAuditScope['reports'] = {}
@@ -163,8 +185,86 @@ export async function auditScopeOfProject(
     }
   }
 
+  // The histories of the page's modes: the same perimeter and points, covered
+  // with each reading's audited code. The present comes from the reading's
+  // units over the audit coverage, as the page combines them, so the last
+  // point equals the page's numbers.
+  let history: ProjectAuditScope['history']
+  if (historyOptions !== undefined) {
+    const { coverage } = historyOptions
+    const sources = new Map<string, ReturnType<GetDeployedSource>>()
+    const getSourceOnce: GetDeployedSource = (address) => {
+      let source = sources.get(address)
+      if (source === undefined) {
+        source = getDeployedSource(address)
+        sources.set(address, source)
+      }
+      return source
+    }
+    const historyOf = (code: AuditedCode, reading: 'strict' | 'relaxed') =>
+      coverageHistoryOfProject(
+        {
+          project,
+          index: inputs.index,
+          code,
+          discovery: discovered,
+          launch: historyOptions.launch,
+          verifiers: historyOptions.verifiers,
+          coverage: {
+            contracts: coverage.contracts,
+            flats: coverage.flats,
+            libraryUnits: coverage.libraryUnits,
+            discoveredAt: coverage.discoveredAt,
+            units: Object.fromEntries(
+              Object.entries(coverage.units).map(([id, unit]) => {
+                const entry = units[id]
+                if (entry === undefined) return [id, unit]
+                return [
+                  id,
+                  reading === 'relaxed'
+                    ? (entry.relaxed ?? entry.strict)
+                    : entry.strict,
+                ]
+              }),
+            ),
+          },
+        },
+        getSourceOnce,
+        {
+          progress: (point, count, status) =>
+            historyOptions.log.progress(point, count, `${reading}: ${status}`),
+          warn: (message) => historyOptions.log.warn(message),
+        },
+      )
+    const strictHistory = await historyOf(strict, 'strict')
+    const relaxedHistory = await historyOf(relaxed, 'relaxed')
+    history = {
+      launch: strictHistory.launch,
+      protocolOnly: strictHistory.series.protocolOnly,
+      relaxed: relaxedHistory.series.protocolOnly,
+      withLibs: strictHistory.series.withLibs,
+    }
+    if (historyOptions.notUpstream !== undefined) {
+      log.status('Comparing library code with its own repositories')
+      const libraryUnits = [...strictHistory.libraryUnits.values()]
+      const missing = historyOptions.notUpstream(libraryUnits)
+      if (missing.length > 0) {
+        log.warn(
+          `${missing.length} of ${libraryUnits.length} library units match no version of their library and may be patched: ${missing
+            .map((u) => `${u.name} (${[...u.same, ...u.named][0]})`)
+            .join(', ')}`,
+        )
+      }
+    }
+  }
+
   const reportIds = new Set([
     ...Object.keys(reports),
+    ...(history === undefined
+      ? []
+      : [history.protocolOnly, history.relaxed, history.withLibs].flatMap(
+          reportsOfSeries,
+        )),
     ...Object.values(units).flatMap((unit) => [
       ...(unit.strict.reports ?? []),
       ...(unit.relaxed?.reports ?? []),
@@ -200,6 +300,7 @@ export async function auditScopeOfProject(
       Object.entries(auditedFiles).sort(([a], [b]) => (a < b ? -1 : 1)),
     ),
     units,
+    ...(history === undefined ? {} : { history }),
   }
 }
 

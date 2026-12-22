@@ -3,7 +3,7 @@
   "project": "uniswapv3",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
+    "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
   },
   "reports": {
     "trailofbits-uniswap-v3-core-2021-03": {
@@ -3446,6 +3446,20 @@
       "date": "2024-09-05",
       "document": "uniswapv3/reports/abdk-uniswap-v4-periphery-universal-router-2024-09.pdf"
     },
+    "ackee-safe-1-4-0": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Safe Contracts 1.4.0 Security Review",
+      "auditor": "Ackee Blockchain",
+      "date": "2023-03-28",
+      "document": "_libs/safe/reports/safe-core__docs__Safe_Audit_Report_1_4_0.pdf"
+    },
+    "ackee-safe-1-5-0": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Safe Smart Account Security Review",
+      "auditor": "Ackee Blockchain Security",
+      "date": "2025-05-28",
+      "document": "_libs/safe/reports/safe-core__docs__Safe_Audit_Report_1_5_0_Ackee.pdf"
+    },
     "certora-safe-1-3-0": {
       "collections": ["_libs/safe", "safe"],
       "title": "Safe Smart Account v1.3.0 Security Assessment",
@@ -3621,12 +3635,33 @@
       "date": "2021-11-08",
       "document": "starknet/reports/peckshield-starkware-starkex-v4.0-2021-11.pdf"
     },
+    "peckshield-starkex-v4-5-2022-05": {
+      "collections": ["starknet"],
+      "title": "StarkEx v4.5 Smart Contract Audit",
+      "auditor": "PeckShield",
+      "date": "2022-05-15",
+      "document": "starknet/reports/peckshield-starkware-starkex-v4.5-2022-05.pdf"
+    },
+    "solidified-aztec-aave-bridge-2022-05-18": {
+      "collections": ["aztecnetwork"],
+      "title": "Aztec Aave Bridge Audit",
+      "auditor": "Solidified",
+      "date": "2022-05-18",
+      "document": "aztecnetwork/reports/Solidified - Aztec Aave Bridge.pdf"
+    },
     "solidified-aztec-dca-bridge-2022-09-21": {
       "collections": ["aztecnetwork"],
       "title": "Aztec DCA Bridge Audit",
       "auditor": "Solidified",
       "date": "2022-09-21",
       "document": "aztecnetwork/reports/Solidified - Aztec DCA Bridge.pdf"
+    },
+    "solidified-aztec-element-bridge-2022-05-11": {
+      "collections": ["aztecnetwork"],
+      "title": "Aztec Element Bridge Audit",
+      "auditor": "Solidified",
+      "date": "2022-05-11",
+      "document": "aztecnetwork/reports/Solidified - Aztec Element Bridge.pdf"
     },
     "solidified-aztec-liquity-bridge-2022-06-14": {
       "collections": ["aztecnetwork"],
@@ -9107,6 +9142,411 @@
         "lines": 33,
         "status": "none"
       }
+    }
+  },
+  "history": {
+    "launch": 1620156420,
+    "protocolOnly": {
+      "points": [
+        {
+          "timestamp": 1620156420,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 32, "differs": 11, "none": 15 },
+          "lines": { "total": 6030, "covered": 4930 },
+          "reports": [
+            "abdk-uniswap-v3-core-2021-03",
+            "abdk-uniswap-v3-periphery-part1-2021-04",
+            "trailofbits-uniswap-v3-core-2021-03"
+          ]
+        },
+        {
+          "timestamp": 1620250931,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 16, "none": 15 },
+          "lines": { "total": 8350, "covered": 7003 },
+          "changes": [
+            {
+              "address": "eth:0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+              "name": "UniswapV3Pool_USDC_WETH_005",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1636070400,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 16, "none": 15 },
+          "lines": { "total": 8350, "covered": 7003 },
+          "reports": ["consensys-arbitrum-core-token-bridge-2021-11"]
+        },
+        {
+          "timestamp": 1652832000,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 16, "none": 15 },
+          "lines": { "total": 8350, "covered": 7003 },
+          "reports": ["solidified-aztec-aave-bridge-2022-05-18"]
+        },
+        {
+          "timestamp": 1668556800,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 16, "none": 15 },
+          "lines": { "total": 8350, "covered": 7003 },
+          "reports": ["abdk-uniswap-permit2-2022-11"]
+        },
+        {
+          "timestamp": 1668643200,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 16, "none": 15 },
+          "lines": { "total": 8350, "covered": 7003 },
+          "reports": ["abdk-uniswap-universal-router-2022-11"]
+        },
+        {
+          "timestamp": 1725494400,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 16, "none": 15 },
+          "lines": { "total": 8350, "covered": 7003 },
+          "reports": ["abdk-uniswap-v4-core-2024-09"]
+        },
+        {
+          "timestamp": 1732492800,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 19, "none": 12 },
+          "lines": { "total": 8350, "covered": 7073 },
+          "reports": ["code4rena-ronin-katana-v3-2024-10"]
+        },
+        {
+          "timestamp": 1763078400,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 19, "none": 12 },
+          "lines": { "total": 8350, "covered": 7073 },
+          "reports": ["abdk-uniswap-twap-auction-2025-11"]
+        },
+        {
+          "timestamp": 1786913047,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 19, "none": 12 },
+          "lines": { "total": 8350, "covered": 7073 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "relaxed": {
+      "points": [
+        {
+          "timestamp": 1620156420,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 32, "differs": 11, "none": 15 },
+          "lines": { "total": 6030, "covered": 4930 },
+          "reports": [
+            "abdk-uniswap-v3-core-2021-03",
+            "abdk-uniswap-v3-periphery-part1-2021-04",
+            "trailofbits-uniswap-v3-core-2021-03"
+          ]
+        },
+        {
+          "timestamp": 1620250931,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 16, "none": 15 },
+          "lines": { "total": 8350, "covered": 7003 },
+          "changes": [
+            {
+              "address": "eth:0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+              "name": "UniswapV3Pool_USDC_WETH_005",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1636070400,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 16, "none": 15 },
+          "lines": { "total": 8350, "covered": 7003 },
+          "reports": ["consensys-arbitrum-core-token-bridge-2021-11"]
+        },
+        {
+          "timestamp": 1652832000,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 16, "none": 15 },
+          "lines": { "total": 8350, "covered": 7003 },
+          "reports": ["solidified-aztec-aave-bridge-2022-05-18"]
+        },
+        {
+          "timestamp": 1668556800,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 16, "none": 15 },
+          "lines": { "total": 8350, "covered": 7003 },
+          "reports": ["abdk-uniswap-permit2-2022-11"]
+        },
+        {
+          "timestamp": 1668643200,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 16, "none": 15 },
+          "lines": { "total": 8350, "covered": 7003 },
+          "reports": ["abdk-uniswap-universal-router-2022-11"]
+        },
+        {
+          "timestamp": 1668988800,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 16, "none": 15 },
+          "lines": { "total": 8350, "covered": 7003 },
+          "reports": ["solidified-aztec-liquity-trove-bridge-ii-2022-11-21"]
+        },
+        {
+          "timestamp": 1725494400,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 16, "none": 15 },
+          "lines": { "total": 8350, "covered": 7003 },
+          "reports": [
+            "abdk-uniswap-v4-core-2024-09",
+            "abdk-uniswap-v4-periphery-universal-router-2024-09"
+          ]
+        },
+        {
+          "timestamp": 1732492800,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 65, "differs": 11, "none": 0 },
+          "lines": { "total": 8350, "covered": 7742 },
+          "reports": ["code4rena-ronin-katana-v3-2024-10"]
+        },
+        {
+          "timestamp": 1733097600,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 65, "differs": 11, "none": 0 },
+          "lines": { "total": 8350, "covered": 7742 },
+          "reports": ["codehawks-zksync-era-2024-10"]
+        },
+        {
+          "timestamp": 1733270400,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 65, "differs": 11, "none": 0 },
+          "lines": { "total": 8350, "covered": 7742 },
+          "reports": ["contracts__audits__2024-12-v5.2"]
+        },
+        {
+          "timestamp": 1763078400,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 65, "differs": 11, "none": 0 },
+          "lines": { "total": 8350, "covered": 7742 },
+          "reports": ["abdk-uniswap-twap-auction-2025-11"]
+        },
+        {
+          "timestamp": 1786913047,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 65, "differs": 11, "none": 0 },
+          "lines": { "total": 8350, "covered": 7742 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "withLibs": {
+      "points": [
+        {
+          "timestamp": 1620156420,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 32, "differs": 12, "none": 22 },
+          "lines": { "total": 7453, "covered": 4966 },
+          "reports": [
+            "abdk-uniswap-v3-core-2021-03",
+            "abdk-uniswap-v3-periphery-part1-2021-04",
+            "contracts__audits__2018-10",
+            "g0-safe-1-3-0-final",
+            "g0-safe-1-3-0-initial",
+            "peckshield-starkex-v1-0-2020-02",
+            "peckshield-starkex-v2-0-2020-10",
+            "trailofbits-uniswap-v3-core-2021-03"
+          ]
+        },
+        {
+          "timestamp": 1620250931,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 17, "none": 22 },
+          "lines": { "total": 9773, "covered": 7039 },
+          "changes": [
+            {
+              "address": "eth:0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+              "name": "UniswapV3Pool_USDC_WETH_005",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1625184000,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 17, "none": 22 },
+          "lines": { "total": 9773, "covered": 7039 },
+          "reports": ["peckshield-starkex-v3-0-2021-07"]
+        },
+        {
+          "timestamp": 1636070400,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 17, "none": 22 },
+          "lines": { "total": 9773, "covered": 7039 },
+          "reports": ["consensys-arbitrum-core-token-bridge-2021-11"]
+        },
+        {
+          "timestamp": 1652227200,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 17, "none": 22 },
+          "lines": { "total": 9773, "covered": 7039 },
+          "reports": ["solidified-aztec-element-bridge-2022-05-11"]
+        },
+        {
+          "timestamp": 1652572800,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 17, "none": 22 },
+          "lines": { "total": 9773, "covered": 7039 },
+          "reports": ["peckshield-starkex-v4-5-2022-05"]
+        },
+        {
+          "timestamp": 1652832000,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 17, "none": 22 },
+          "lines": { "total": 9773, "covered": 7039 },
+          "reports": ["solidified-aztec-aave-bridge-2022-05-18"]
+        },
+        {
+          "timestamp": 1668556800,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 17, "none": 22 },
+          "lines": { "total": 9773, "covered": 7039 },
+          "reports": ["abdk-uniswap-permit2-2022-11"]
+        },
+        {
+          "timestamp": 1668643200,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 17, "none": 22 },
+          "lines": { "total": 9773, "covered": 7039 },
+          "reports": ["abdk-uniswap-universal-router-2022-11"]
+        },
+        {
+          "timestamp": 1672963200,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 17, "none": 22 },
+          "lines": { "total": 9773, "covered": 7039 },
+          "reports": ["trailofbits-governance-token-bridge-2023-06"]
+        },
+        {
+          "timestamp": 1679961600,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 17, "none": 22 },
+          "lines": { "total": 9773, "covered": 7039 },
+          "reports": ["ackee-safe-1-4-0"]
+        },
+        {
+          "timestamp": 1686700800,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 18, "none": 21 },
+          "lines": { "total": 9773, "covered": 7197 },
+          "reports": ["code4rena-zksync-era-system-contracts-2023-03"]
+        },
+        {
+          "timestamp": 1696291200,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 20, "none": 19 },
+          "lines": { "total": 9773, "covered": 7469 },
+          "reports": ["contracts__audits__2023-10-v5.0"]
+        },
+        {
+          "timestamp": 1709164800,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 20, "none": 19 },
+          "lines": { "total": 9773, "covered": 7469 },
+          "reports": ["code4rena-zksync-era-2023-10"]
+        },
+        {
+          "timestamp": 1725494400,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 20, "none": 19 },
+          "lines": { "total": 9773, "covered": 7469 },
+          "reports": ["abdk-uniswap-v4-core-2024-09"]
+        },
+        {
+          "timestamp": 1732492800,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 23, "none": 16 },
+          "lines": { "total": 9773, "covered": 7539 },
+          "reports": ["code4rena-ronin-katana-v3-2024-10"]
+        },
+        {
+          "timestamp": 1748390400,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 23, "none": 16 },
+          "lines": { "total": 9773, "covered": 7539 },
+          "reports": ["ackee-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1763078400,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 23, "none": 16 },
+          "lines": { "total": 9773, "covered": 7539 },
+          "reports": ["abdk-uniswap-twap-auction-2025-11"]
+        },
+        {
+          "timestamp": 1772150400,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 23, "none": 16 },
+          "lines": { "total": 9773, "covered": 7539 },
+          "reports": ["contracts__audits__2026-02-v5.6"]
+        },
+        {
+          "timestamp": 1785974400,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 23, "none": 16 },
+          "lines": { "total": 9773, "covered": 7539 },
+          "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+        },
+        {
+          "timestamp": 1786913047,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 23, "none": 16 },
+          "lines": { "total": 9773, "covered": 7539 }
+        }
+      ],
+      "undatedReports": []
     }
   }
 }

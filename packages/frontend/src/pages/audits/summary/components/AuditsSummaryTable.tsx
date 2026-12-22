@@ -6,7 +6,6 @@ import {
   type SortingState,
 } from '@tanstack/react-table'
 import { useState } from 'react'
-import { LineCoverageTooltipContent } from '~/components/audits/AuditCoverageBar'
 import { AuditsCoverageSparkline } from '~/components/audits/AuditsCoverageSparkline'
 import { formatShare } from '~/components/audits/auditStatus'
 import { NotApplicableBadge } from '~/components/badge/NotApplicableBadge'
@@ -15,10 +14,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
-import { formatContractCount } from '~/components/ossification/formatCriticalChangesPerYear'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { BasicTable } from '~/components/table/BasicTable'
-import { TwoRowCell } from '~/components/table/cells/TwoRowCell'
 import { getCommonProjectColumns } from '~/components/table/common-project-columns/CommonProjectColumns'
 import { TableLink } from '~/components/table/TableLink'
 import { useTable } from '~/hooks/useTable'
@@ -28,21 +25,89 @@ import {
   linesCoveredShare,
 } from '~/server/features/audits/countFullyCoveredContracts'
 import type { AuditsSummaryEntry } from '~/server/features/audits/types'
-import { cn } from '~/utils/cn'
-
-/**
- * The table counts as the project pages' strict reading does. Every project
- * on the dashboard has a scope, which is what makes that reading available.
- */
-const STRICT_READING_NOTE =
-  'Strict reading: only code that an audit report explicitly includes counts as audited; the project page also gives the relaxed reading. Interfaces are not counted.'
 
 const columnHelper = createColumnHelper<AuditsSummaryEntry>()
+
+type Numbers = AuditsSummaryEntry['protocolOnly']
+
+const READING_NOTE = {
+  protocolOnly:
+    'Protocol-only code: well-known external libraries are left out, and only code that an audit report explicitly includes counts as audited.',
+  relaxed:
+    'Relaxed report reading: well-known external libraries are left out, and code that no report names also counts when audited code depends on it.',
+}
+
+/** The two shares of one reading, as a pair of plain columns. */
+function readingColumns(
+  id: 'protocolOnly' | 'relaxed',
+  title: string,
+  pick: (row: AuditsSummaryEntry) => Numbers | null,
+) {
+  return columnHelper.group({
+    id,
+    header: title,
+    columns: [
+      columnHelper.accessor(
+        (row) => {
+          const numbers = pick(row)
+          return numbers === null ? -1 : fullyCoveredShare(numbers)
+        },
+        {
+          id: `${id}FullyCovered`,
+          header: 'Fully audited\ncontracts',
+          cell: (ctx) => {
+            const numbers = pick(ctx.row.original)
+            if (numbers === null) return <NotApplicableBadge />
+            return (
+              <span className="font-medium text-sm">
+                {formatShare(numbers.fullyCoveredContracts, numbers.contracts)}
+              </span>
+            )
+          },
+          sortDescFirst: true,
+          meta: {
+            tooltip: `Share of the critical contracts whose whole deployed source is identical to audited code. ${READING_NOTE[id]}`,
+          },
+        },
+      ),
+      columnHelper.accessor(
+        (row) => {
+          const numbers = pick(row)
+          return numbers === null ? -1 : linesCoveredShare(numbers)
+        },
+        {
+          id: `${id}Lines`,
+          header: 'Lines identical\nto audited',
+          cell: (ctx) => {
+            const numbers = pick(ctx.row.original)
+            if (numbers === null) return <NotApplicableBadge />
+            const { lines } = numbers.coverage
+            return (
+              <Tooltip>
+                <TooltipTrigger className="font-medium text-sm">
+                  {formatShare(lines.covered, lines.total)}
+                </TooltipTrigger>
+                <TooltipContent>
+                  {formatInteger(lines.covered)} of {formatInteger(lines.total)}{' '}
+                  lines
+                </TooltipContent>
+              </Tooltip>
+            )
+          },
+          sortDescFirst: true,
+          meta: {
+            tooltip: `Share of deployed lines identical to audited code, across the critical contracts. ${READING_NOTE[id]}`,
+          },
+        },
+      ),
+    ],
+  })
+}
 
 const columns = [
   ...getCommonProjectColumns(columnHelper, (row) => row.href),
   columnHelper.accessor('name', {
-    header: 'Name',
+    header: 'Project',
     enableHiding: false,
     cell: (ctx) => (
       <TableLink href={ctx.row.original.href}>
@@ -56,7 +121,7 @@ const columns = [
   }),
   columnHelper.display({
     id: 'timeline',
-    header: 'Unaudited lines\nover time',
+    header: 'Timeline',
     cell: (ctx) =>
       ctx.row.original.coverageHistory === null ? (
         <NotApplicableBadge />
@@ -64,96 +129,26 @@ const columns = [
         <AuditsCoverageSparkline
           history={ctx.row.original.coverageHistory}
           to={ctx.row.original.timeline.to}
-          href={`${ctx.row.original.href}#audit-timeline`}
+          href={`${ctx.row.original.href}#unaudited-lines`}
           className="mx-auto"
         />
       ),
     meta: {
       align: 'center',
-      tooltip:
-        "Lines of the critical contracts not covered by the audits published by then, from the launch to today. The line falls as audits cover code and rises as unaudited code is deployed. Green when there are no more unaudited lines now than at the launch, red when there are more. Click one to open the project's full timeline.",
+      tooltip: 'Unaudited lines over time',
     },
   }),
-  columnHelper.accessor(
-    (row) => row.timeline.criticalChangesSinceLatestAudit ?? -1,
-    {
-      id: 'upgradesSinceAudit',
-      header: 'Upgrades since\nlast audit',
-      cell: (ctx) => {
-        const count = ctx.row.original.timeline.criticalChangesSinceLatestAudit
-        return count === null ? (
-          <NotApplicableBadge />
-        ) : (
-          <span
-            className={cn('font-medium text-sm', count > 0 && 'text-negative')}
-          >
-            {formatInteger(count)}
-          </span>
-        )
-      },
-      sortDescFirst: true,
-      meta: {
-        align: 'center',
-        tooltip:
-          "Code changes to the project's critical contracts after its latest audit report, own or of its stack, as tracked by ossification. State changes are not counted.",
-      },
-    },
+  readingColumns(
+    'protocolOnly',
+    'Protocol-only code',
+    (row) => row.protocolOnly,
   ),
-  columnHelper.accessor(fullyCoveredShare, {
-    id: 'fullyCovered',
-    header: 'Fully audited\ncontracts',
-    cell: (ctx) => {
-      const { fullyCoveredContracts, contracts } = ctx.row.original
-      return (
-        <TwoRowCell>
-          <TwoRowCell.First>
-            {formatShare(fullyCoveredContracts, contracts)}
-          </TwoRowCell.First>
-          <TwoRowCell.Second>
-            {formatInteger(fullyCoveredContracts)} of {formatInteger(contracts)}{' '}
-            contracts
-          </TwoRowCell.Second>
-        </TwoRowCell>
-      )
-    },
-    sortDescFirst: true,
-    meta: {
-      tooltip: `Share of the critical contracts whose whole deployed source, every unit of every file, is identical to audited code. Contracts without verified source count as not covered. ${STRICT_READING_NOTE}`,
-    },
-  }),
-  columnHelper.accessor(linesCoveredShare, {
-    id: 'linesCovered',
-    header: 'Lines identical\nto audited',
-    cell: (ctx) => {
-      const lines = ctx.row.original.coverage.lines
-      return (
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <TwoRowCell>
-              <TwoRowCell.First>
-                {formatShare(lines.covered, lines.total)}
-              </TwoRowCell.First>
-              <TwoRowCell.Second>
-                {formatContractCount(ctx.row.original.contracts)}
-              </TwoRowCell.Second>
-            </TwoRowCell>
-          </TooltipTrigger>
-          <TooltipContent>
-            <LineCoverageTooltipContent lines={lines} />
-          </TooltipContent>
-        </Tooltip>
-      )
-    },
-    sortDescFirst: true,
-    meta: {
-      tooltip: `Share of deployed lines identical to audited code, across the critical contracts. ${STRICT_READING_NOTE}`,
-    },
-  }),
+  readingColumns('relaxed', 'Relaxed report reading', (row) => row.relaxed),
 ]
 
 const initialSorting: SortingState = [
-  { id: 'fullyCovered', desc: true },
-  { id: 'linesCovered', desc: true },
+  { id: 'protocolOnlyFullyCovered', desc: true },
+  { id: 'protocolOnlyLines', desc: true },
 ]
 
 export function AuditsSummaryTable({

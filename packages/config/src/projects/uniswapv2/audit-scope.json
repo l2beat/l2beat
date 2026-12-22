@@ -3,7 +3,7 @@
   "project": "uniswapv2",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
+    "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
   },
   "reports": {
     "dapp-org-uniswap-v2-2020-05": {
@@ -902,6 +902,177 @@
         "lines": 33,
         "status": "none"
       }
+    }
+  },
+  "history": {
+    "launch": 1588610042,
+    "protocolOnly": {
+      "points": [
+        {
+          "timestamp": 1588610042,
+          "contracts": 1,
+          "withoutSource": 0,
+          "units": { "identical": 6, "differs": 0, "none": 0 },
+          "lines": { "total": 369, "covered": 369 },
+          "reports": ["dapp-org-uniswap-v2-2020-05"]
+        },
+        {
+          "timestamp": 1588710145,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 11, "differs": 0, "none": 0 },
+          "lines": { "total": 694, "covered": 694 },
+          "changes": [
+            {
+              "address": "eth:0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+              "name": "UniswapV2Pair_USDC_WETH",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1589850429,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 16, "differs": 0, "none": 0 },
+          "lines": { "total": 1019, "covered": 1019 },
+          "changes": [
+            {
+              "address": "eth:0x0d4a11d5EEaaC28EC3F61d100daF4d40471f1852",
+              "name": "UniswapV2Pair_WETH_USDT",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1734566400,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 16, "differs": 0, "none": 0 },
+          "lines": { "total": 1019, "covered": 1019 },
+          "reports": ["trail-of-bits-celo-l2-2024-12-19"]
+        },
+        {
+          "timestamp": 1791537166,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 16, "differs": 0, "none": 0 },
+          "lines": { "total": 1019, "covered": 1019 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "relaxed": {
+      "points": [
+        {
+          "timestamp": 1588610042,
+          "contracts": 1,
+          "withoutSource": 0,
+          "units": { "identical": 6, "differs": 0, "none": 0 },
+          "lines": { "total": 369, "covered": 369 },
+          "reports": ["dapp-org-uniswap-v2-2020-05"]
+        },
+        {
+          "timestamp": 1588710145,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 11, "differs": 0, "none": 0 },
+          "lines": { "total": 694, "covered": 694 },
+          "changes": [
+            {
+              "address": "eth:0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+              "name": "UniswapV2Pair_USDC_WETH",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1589850429,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 16, "differs": 0, "none": 0 },
+          "lines": { "total": 1019, "covered": 1019 },
+          "changes": [
+            {
+              "address": "eth:0x0d4a11d5EEaaC28EC3F61d100daF4d40471f1852",
+              "name": "UniswapV2Pair_WETH_USDT",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1734566400,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 16, "differs": 0, "none": 0 },
+          "lines": { "total": 1019, "covered": 1019 },
+          "reports": ["trail-of-bits-celo-l2-2024-12-19"]
+        },
+        {
+          "timestamp": 1791537166,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 16, "differs": 0, "none": 0 },
+          "lines": { "total": 1019, "covered": 1019 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "withLibs": {
+      "points": [
+        {
+          "timestamp": 1588610042,
+          "contracts": 1,
+          "withoutSource": 0,
+          "units": { "identical": 6, "differs": 0, "none": 0 },
+          "lines": { "total": 369, "covered": 369 },
+          "reports": ["dapp-org-uniswap-v2-2020-05"]
+        },
+        {
+          "timestamp": 1588710145,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 11, "differs": 0, "none": 0 },
+          "lines": { "total": 694, "covered": 694 },
+          "changes": [
+            {
+              "address": "eth:0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+              "name": "UniswapV2Pair_USDC_WETH",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1589850429,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 16, "differs": 0, "none": 0 },
+          "lines": { "total": 1019, "covered": 1019 },
+          "changes": [
+            {
+              "address": "eth:0x0d4a11d5EEaaC28EC3F61d100daF4d40471f1852",
+              "name": "UniswapV2Pair_WETH_USDT",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1734566400,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 16, "differs": 0, "none": 0 },
+          "lines": { "total": 1019, "covered": 1019 },
+          "reports": ["trail-of-bits-celo-l2-2024-12-19"]
+        },
+        {
+          "timestamp": 1791537166,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 16, "differs": 0, "none": 0 },
+          "lines": { "total": 1019, "covered": 1019 }
+        }
+      ],
+      "undatedReports": []
     }
   }
 }

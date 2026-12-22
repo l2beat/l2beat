@@ -13,6 +13,12 @@ export interface TreeEntry {
 
 const MAX_BUFFER = 1 << 30
 
+export const DEFAULT_GIT_CACHE = path.join(
+  homedir(),
+  '.cache',
+  'l2b-audit-scope',
+)
+
 /**
  * Blobless clones of audited repositories, kept between runs. A commit brings
  * its trees only; the blobs a caller needs are fetched in one request.
@@ -21,13 +27,7 @@ export class GitRepos {
   private readonly trees = new Map<string, TreeEntry[]>()
   private readonly tags = new Map<string, Map<string, string>>()
 
-  constructor(
-    private readonly cacheDir = path.join(
-      homedir(),
-      '.cache',
-      'l2b-audit-scope',
-    ),
-  ) {}
+  constructor(private readonly cacheDir = DEFAULT_GIT_CACHE) {}
 
   /** Every blob and submodule of the commit, by path. */
   tree(url: string, commit: string): TreeEntry[] {
@@ -103,6 +103,44 @@ export class GitRepos {
       offset = end + 1 + size + 1
     }
     return contents
+  }
+
+  /**
+   * Every version of every file on the repository's branches and tags. Only
+   * commits and trees are downloaded; use a cache directory of its own, as
+   * the other methods keep shallow clones.
+   */
+  history(url: string): { oid: string; path: string }[] {
+    const dir = this.repository(url)
+    git(dir, [
+      'fetch',
+      '--quiet',
+      '--filter=blob:none',
+      '--tags',
+      'origin',
+      '+refs/heads/*:refs/heads/*',
+    ])
+    // `:<old mode> <new mode> <old oid> <new oid> <status>\t<path>` per change.
+    const output = git(dir, [
+      'log',
+      '--all',
+      '--raw',
+      '--no-abbrev',
+      '--no-renames',
+      // Release branches get files by merge that no other commit has.
+      '--diff-merges=first-parent',
+      '--format=',
+      '--',
+      '*.sol',
+    ])
+    const files = new Map<string, { oid: string; path: string }>()
+    for (const line of output.split('\n')) {
+      const [change, file] = line.split('\t')
+      const oid = change?.split(' ')[3]
+      if (oid === undefined || file === undefined || /^0+$/.test(oid)) continue
+      files.set(`${oid} ${file}`, { oid, path: file })
+    }
+    return [...files.values()]
   }
 
   /** Committer time in unix seconds. */

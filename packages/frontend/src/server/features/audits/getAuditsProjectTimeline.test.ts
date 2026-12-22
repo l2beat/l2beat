@@ -41,20 +41,19 @@ describe(getAuditsProjectTimeline.name, () => {
 
   it('counts the critical changes after the latest audit', () => {
     const timeline = getAuditsProjectTimeline(
-      { audits, otherAudits: [], ossification, launch: NOW - 700 * DAY },
+      { audits, ossification, launch: NOW - 700 * DAY },
       NOW,
     )
     expect(timeline.hasOssification).toEqual(true)
     expect(timeline.ossificationHref).toEqual('/p#ossification')
     expect(timeline.latestAudit?.id).toEqual('b')
-    expect(timeline.criticalChangesSinceLatestAudit).toEqual(2)
     expect(timeline.from).toEqual(NOW - 700 * DAY)
     expect(timeline.to).toEqual(NOW)
   })
 
   it('averages the audits and upgrades over the life since the launch', () => {
     const timeline = getAuditsProjectTimeline(
-      { audits, otherAudits: [], ossification, launch: NOW - 700 * DAY },
+      { audits, ossification, launch: NOW - 700 * DAY },
       NOW,
     )
     expect(timeline.auditInterval).toEqual({
@@ -67,7 +66,7 @@ describe(getAuditsProjectTimeline.name, () => {
 
   it('averages the audits since the first one when it predates the launch', () => {
     const timeline = getAuditsProjectTimeline(
-      { audits, otherAudits: [], ossification, launch: NOW - 400 * DAY },
+      { audits, ossification, launch: NOW - 400 * DAY },
       NOW,
     )
     expect(timeline.auditInterval?.average).toEqual(250 * DAY)
@@ -82,7 +81,7 @@ describe(getAuditsProjectTimeline.name, () => {
           { ...audit('stack-new', NOW - 300 * DAY), origin: 'stack' },
           ...audits,
         ],
-        otherAudits: [],
+
         ossification,
         launch: NOW - 700 * DAY,
       },
@@ -98,19 +97,18 @@ describe(getAuditsProjectTimeline.name, () => {
 
   it('has no interval without audits', () => {
     const timeline = getAuditsProjectTimeline(
-      { audits: [], otherAudits: [], ossification, launch: NOW - 700 * DAY },
+      { audits: [], ossification, launch: NOW - 700 * DAY },
       NOW,
     )
     expect(timeline.auditInterval).toEqual(null)
     expect(timeline.latestAudit).toEqual(null)
-    expect(timeline.criticalChangesSinceLatestAudit).toEqual(3)
   })
 
   it('tracks the critical code changes and leaves the state changes out', () => {
     const timeline = getAuditsProjectTimeline(
       {
         audits,
-        otherAudits: [],
+
         ossification: {
           history: {
             ...history,
@@ -130,7 +128,6 @@ describe(getAuditsProjectTimeline.name, () => {
       NOW,
     )
     expect(timeline.criticalChanges).toEqual([NOW - 600 * DAY, NOW - 50 * DAY])
-    expect(timeline.criticalChangesSinceLatestAudit).toEqual(1)
     expect(timeline.averageUpgradeInterval).toEqual((700 * DAY) / 2)
     expect(timeline.from).toEqual(NOW - 700 * DAY)
   })
@@ -139,7 +136,7 @@ describe(getAuditsProjectTimeline.name, () => {
     const timeline = getAuditsProjectTimeline(
       {
         audits,
-        otherAudits: [],
+
         ossification: { history: undefined, href: '/p#ossification' },
         launch: null,
       },
@@ -148,7 +145,6 @@ describe(getAuditsProjectTimeline.name, () => {
     expect(timeline.hasOssification).toEqual(false)
     expect(timeline.ossificationHref).toEqual(undefined)
     expect(timeline.criticalChanges).toEqual([])
-    expect(timeline.criticalChangesSinceLatestAudit).toEqual(null)
     expect(timeline.averageUpgradeInterval).toEqual(null)
     expect(timeline.from).toEqual(NOW - 500 * DAY)
   })
@@ -157,7 +153,7 @@ describe(getAuditsProjectTimeline.name, () => {
     const timeline = getAuditsProjectTimeline(
       {
         audits: [audit('recent', NOW - 30 * DAY)],
-        otherAudits: [],
+
         ossification: { history: undefined, href: undefined },
         launch: NOW - 60 * DAY,
       },
@@ -166,22 +162,9 @@ describe(getAuditsProjectTimeline.name, () => {
     expect(timeline.from).toEqual(NOW - 365 * DAY)
   })
 
-  it('sorts the other audits', () => {
-    const timeline = getAuditsProjectTimeline(
-      {
-        audits,
-        otherAudits: [other('late', NOW - DAY), other('early', NOW - 9 * DAY)],
-        ossification: { history: undefined, href: undefined },
-        launch: null,
-      },
-      NOW,
-    )
-    expect(timeline.otherAudits.map((a) => a.id)).toEqual(['early', 'late'])
-  })
-
   it('reduces to the summary timeline', () => {
     const timeline = getAuditsProjectTimeline(
-      { audits, otherAudits: [], ossification, launch: NOW - 700 * DAY },
+      { audits, ossification, launch: NOW - 700 * DAY },
       NOW,
     )
     expect(toAuditsSummaryTimeline(timeline)).toEqual({
@@ -190,7 +173,6 @@ describe(getAuditsProjectTimeline.name, () => {
       launch: NOW - 700 * DAY,
       audits: [NOW - 500 * DAY, NOW - 100 * DAY],
       latestAudit: NOW - 100 * DAY,
-      criticalChangesSinceLatestAudit: 2,
     })
   })
 })
@@ -228,17 +210,5 @@ function audit(id: string, timestamp: number): AuditsProjectReport {
     origin: 'own',
     collectionName: 'Own',
     matched: true,
-  }
-}
-
-function other(id: string, timestamp: number) {
-  return {
-    id,
-    title: id,
-    auditor: 'A',
-    timestamp,
-    url: '',
-    origin: 'library' as const,
-    collectionName: 'Lib',
   }
 }

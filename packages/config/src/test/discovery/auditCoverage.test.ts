@@ -1,4 +1,9 @@
 import { type DiscoveryOutput, get$Implementations } from '@l2beat/discovery'
+import {
+  type AuditedCodeNumbers,
+  type CountedAuditCode,
+  countAuditedCode,
+} from '@l2beat/shared'
 import { assert } from '@l2beat/shared-pure'
 import { getProjects } from '../../processing/getProjects'
 import type { ProjectAuditCoverage } from '../../types'
@@ -32,6 +37,41 @@ describe('audit-coverage.json', () => {
       )
     })
 
+    const scope = project.auditScope
+    for (const mode of ['protocolOnly', 'relaxed', 'withLibs'] as const) {
+      const series = scope?.history?.[mode]
+      if (scope === undefined || series === undefined) continue
+      it(`${project.id} ends its ${mode} history on the page's numbers`, () => {
+        const last = series.points.at(-1)
+        assert(last !== undefined, 'a history has points')
+        assert(
+          last.timestamp === auditCoverage.discoveredAt,
+          'ends at discovery',
+        )
+        // The page reads the scope's units over the coverage.
+        const units = { ...auditCoverage.units }
+        for (const [id, entry] of Object.entries(scope.units)) {
+          if (units[id] === undefined) continue
+          units[id] =
+            mode === 'relaxed' ? (entry.relaxed ?? entry.strict) : entry.strict
+        }
+        const present = presentNumbers(
+          { ...auditCoverage, units },
+          mode === 'withLibs' ? 'withLibs' : 'protocolOnly',
+        )
+        assert(
+          JSON.stringify(numbersOf(last)) === JSON.stringify(present),
+          `the last point differs from the page: ${JSON.stringify(last)} vs ${JSON.stringify(present)}`,
+        )
+        for (const id of [
+          ...series.points.flatMap((p) => p.reports ?? []),
+          ...series.undatedReports,
+        ]) {
+          assert(scope.reportInfo[id] !== undefined, `unknown report ${id}`)
+        }
+      })
+    }
+
     const history = auditCoverage.history
     if (history === undefined) {
       continue
@@ -47,14 +87,9 @@ describe('audit-coverage.json', () => {
       assert(points[0]?.timestamp === history.launch, 'starts at the launch')
       const last = points[points.length - 1] as (typeof points)[number]
       assert(last.timestamp === auditCoverage.discoveredAt, 'ends at discovery')
-      const present = presentNumbers(auditCoverage)
+      const present = presentNumbers(auditCoverage, 'withLibs')
       assert(
-        JSON.stringify({
-          contracts: last.contracts,
-          withoutSource: last.withoutSource,
-          units: last.units,
-          lines: last.lines,
-        }) === JSON.stringify(present),
+        JSON.stringify(numbersOf(last)) === JSON.stringify(present),
         `the last point differs from the dashboard: ${JSON.stringify(last)} vs ${JSON.stringify(present)}`,
       )
       const ids = [
@@ -75,54 +110,53 @@ describe('audit-coverage.json', () => {
   }
 })
 
+type HistoryPoint = NonNullable<
+  ProjectAuditCoverage['history']
+>['points'][number]
+
+function numbersOf(point: HistoryPoint): AuditedCodeNumbers {
+  const { contracts, withoutSource, units, lines } = point
+  return { contracts, withoutSource, units, lines }
+}
+
 /**
- * The dashboard's numbers over its contract selection, as the frontend
- * computes them (coverageModel.ts): verifiers and interfaces excluded,
- * covered lines are the lines of identical units and the `covered` of
- * differing ones.
+ * The dashboard's numbers over its contract selection, which leaves out zk
+ * verifiers (selectContracts in the frontend's coverageModel.ts).
  */
-function presentNumbers(coverage: ProjectAuditCoverage) {
-  const addresses = Object.keys(coverage.contracts)
-  const critical = addresses.filter((address) => {
-    const value = coverage.contracts[address]?.critical
-    return value === true || (value !== undefined && !value.untilTimestamp)
-  })
-  const selected = (critical.length > 0 ? critical : addresses).filter(
-    (address) => !coverage.contracts[address]?.verifier,
+function presentNumbers(
+  coverage: ProjectAuditCoverage,
+  counted: CountedAuditCode,
+): AuditedCodeNumbers {
+  const contracts = Object.values(coverage.contracts)
+  const critical = contracts.filter(
+    ({ critical }) =>
+      critical === true || (critical !== undefined && !critical.untilTimestamp),
   )
-  const numbers = {
-    contracts: selected.length,
-    withoutSource: 0,
-    units: { identical: 0, differs: 0, none: 0 },
-    lines: { total: 0, covered: 0 },
-  }
-  for (const address of selected) {
-    const contract = coverage.contracts[address]
-    assert(contract !== undefined)
-    const sources = [
-      contract.source,
-      ...Object.values(contract.implementations ?? {}),
-    ]
-    if (sources.every((s) => !/^[0-9a-f]{64}$/.test(s))) {
-      numbers.withoutSource++
-    }
-    for (const source of sources) {
-      for (const [id] of coverage.flats[source] ?? []) {
-        const unit = coverage.units[id]
-        assert(unit !== undefined)
-        if (unit.kind === 'interface') continue
-        numbers.units[unit.status]++
-        numbers.lines.total += unit.lines
-        numbers.lines.covered +=
-          unit.status === 'identical'
-            ? unit.lines
-            : unit.status === 'differs'
-              ? Math.min(unit.lines, unit.covered ?? 0)
-              : 0
+  const selected = (critical.length > 0 ? critical : contracts).filter(
+    (contract) => !contract.verifier,
+  )
+  return countAuditedCode(
+    selected.map((contract) => {
+      const sources = [
+        contract.source,
+        ...Object.values(contract.implementations ?? {}),
+      ]
+      return {
+        hasSource: sources.some((source) => /^[0-9a-f]{64}$/.test(source)),
+        units: sources.flatMap((source) =>
+          (coverage.flats[source] ?? []).map(([id]) => {
+            const unit = coverage.units[id]
+            assert(unit !== undefined)
+            return {
+              unit,
+              isLibrary: coverage.libraryUnits?.[id] !== undefined,
+            }
+          }),
+        ),
       }
-    }
-  }
-  return numbers
+    }),
+    counted,
+  )
 }
 
 function codeAddresses(discovery: DiscoveryOutput): string[] {

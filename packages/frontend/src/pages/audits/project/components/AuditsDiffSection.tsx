@@ -1,121 +1,230 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '~/components/core/tooltip/Tooltip'
+  type AuditsReadingMode,
+  AuditsReadingModeToggle,
+  leavesOutLibraries,
+  toAuditReading,
+} from '~/components/audits/AuditsReadingMode'
+import { contractAnchorId } from '~/components/audits/contractAnchor'
+import { DiscoUiLink } from '~/components/projects/links/DiscoUiLink'
 import type {
-  AuditReading,
   AuditsContractEntry,
+  AuditsPerimeter,
   AuditsProjectScope,
 } from '~/server/features/audits/types'
 import { cn } from '~/utils/cn'
-import { ContractCoverageList } from './ContractCoverageList'
+import { ContractList } from './ContractList'
+import { ContractWindow } from './ContractWindow'
+import {
+  type ContractSummary,
+  chainName,
+  contractSummary,
+  matchesContract,
+} from './contractView'
 
-export const READING_META: Record<
-  AuditReading,
-  { label: string; description: string }
-> = {
-  strict: {
-    label: 'Strict',
-    description:
-      'Only code an audit report explicitly includes counts as audited. Code a report never names looks unaudited, even when the audited contracts depend on it.',
-  },
-  relaxed: {
-    label: 'Relaxed',
-    description:
-      'Code an audit report never names also counts as audited when the code it does name depends on it: base contracts, libraries, called contracts and external dependencies at the audited version. Such units are marked "implied".',
-  },
+function anchorOf(contract: AuditsContractEntry) {
+  return contractAnchorId(contract.chain, contract.shortAddress)
 }
 
-const HIDE_LIBRARIES_DESCRIPTION =
-  'Collapses the code of well-known external libraries (OpenZeppelin, Solady, solmate, Safe, forge-std), audited or not, and leaves it out of the coverage of each contract. What remains is the code of the project itself.'
-
-/**
- * The deployed contracts against audited code. Projects with a scope show it
- * under one of two readings of the audit reports, strict by default. Library
- * code is shown and counted unless the reader hides it.
- */
+const control =
+  'h-9 min-w-0 rounded-md border border-divider bg-surface-primary px-2 text-[13px]'
 export function AuditsDiffSection({
   slug,
-  contracts,
+  contracts: baseContracts,
+  perimeter,
   scope,
+  discoUiHref,
 }: {
   slug: string
   contracts: AuditsContractEntry[]
+  perimeter: AuditsPerimeter
   scope?: AuditsProjectScope
+  discoUiHref?: string
 }) {
-  const [reading, setReading] = useState<AuditReading>('strict')
-  const [hideLibraries, setHideLibraries] = useState(false)
-  const librariesToggle = (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs">
-          <input
-            type="checkbox"
-            checked={hideLibraries}
-            onChange={(e) => setHideLibraries(e.target.checked)}
-            className="size-3.5 accent-brand"
-          />
-          <span className="font-medium">Hide libraries</span>
-        </label>
-      </TooltipTrigger>
-      <TooltipContent className="max-w-[340px]">
-        {HIDE_LIBRARIES_DESCRIPTION}
-      </TooltipContent>
-    </Tooltip>
+  const [mode, setMode] = useState<AuditsReadingMode>('protocolOnly')
+  const reading = scope ? toAuditReading(mode) : undefined
+  const leaveOutLibraries = !!scope && leavesOutLibraries(mode)
+  const contracts =
+    scope && reading ? scope[reading].contractEntries : baseContracts
+  const [address, setAddress] = useState<string>()
+  const [search, setSearch] = useState('')
+  const [chain, setChain] = useState('')
+  const [status, setStatus] = useState('')
+  const [expanded, setExpanded] = useState(false)
+  const [code, setCode] = useState(false)
+  const rows = useMemo(
+    () => contracts.map((c) => contractSummary(c, leaveOutLibraries)),
+    [contracts, leaveOutLibraries],
   )
-  if (!scope) {
-    return (
-      <div className="flex flex-col gap-3">
-        {librariesToggle}
-        <ContractCoverageList
-          slug={slug}
-          contracts={contracts}
-          hideLibraries={hideLibraries}
-        />
-      </div>
+  const query = search.trim().toLowerCase()
+  const filtered = rows.filter(
+    (r) =>
+      (!chain || r.contract.chain === chain) &&
+      matchesContract(r, query, status),
+  )
+  const verifiers = perimeter.verifiers.filter(
+    (v) =>
+      (!chain || v.address.startsWith(chain + ':')) &&
+      (!status || status === 'ZK verifiers') &&
+      [v.name, v.address].some((t) => t.toLowerCase().includes(query)),
+  )
+  const chains = new Set([
+    ...contracts.map((c) => c.chain),
+    ...perimeter.verifiers.map((v) => v.address.split(':')[0] ?? ''),
+  ])
+  const selected =
+    filtered.find((r) => r.contract.address === address) ?? filtered[0]
+  const count = filtered.length + verifiers.length
+  const total = contracts.length + perimeter.verifiers.length
+  const reset = useCallback(() => {
+    setChain('')
+    setStatus('')
+    setSearch('')
+  }, [])
+  useEffect(() => {
+    function readHash() {
+      const target = baseContracts.find(
+        (c) => anchorOf(c) === window.location.hash.slice(1).toLowerCase(),
+      )
+      if (!target) return
+      reset()
+      setAddress(target.address)
+      setCode(true)
+      setExpanded(true)
+    }
+    readHash()
+    window.addEventListener('hashchange', readHash)
+    return () => window.removeEventListener('hashchange', readHash)
+  }, [baseContracts, reset])
+  // A filter can change the active row without an explicit click.
+  useEffect(() => {
+    if (!address || !window.location.hash.startsWith('#contract-')) return
+    const next = selected ? '#' + anchorOf(selected.contract) : '#audit-diff'
+    if (window.location.hash === next) return
+    window.history.replaceState(window.history.state, '', next)
+  }, [address, selected])
+
+  function select(row: ContractSummary) {
+    setAddress(row.contract.address)
+    window.history.replaceState(
+      window.history.state,
+      '',
+      '#' + anchorOf(row.contract),
     )
   }
-  return (
-    <div className="flex flex-col gap-3">
-      {librariesToggle}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-        <span className="text-secondary">Reading of the audit reports</span>
-        <div className="inline-flex rounded-md border border-divider p-0.5">
-          {(['strict', 'relaxed'] as const).map((option) => (
-            <Tooltip key={option}>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  aria-pressed={reading === option}
-                  onClick={() => setReading(option)}
-                  className={cn(
-                    'rounded px-2.5 py-0.5 font-medium',
-                    reading === option
-                      ? 'bg-brand text-white'
-                      : 'text-secondary hover:text-primary',
-                  )}
-                >
-                  {READING_META[option].label}
-                </button>
-              </TooltipTrigger>
-              <TooltipContent className="max-w-[340px]">
-                {READING_META[option].description}
-              </TooltipContent>
-            </Tooltip>
-          ))}
-        </div>
-        <span className="text-secondary">
-          {READING_META[reading].description}
-        </span>
-      </div>
-      <ContractCoverageList
-        slug={slug}
-        contracts={scope[reading].contractEntries}
-        reading={reading}
-        hideLibraries={hideLibraries}
+  const statuses = [
+    'Differences',
+    'Unaudited units',
+    'No differences',
+    'Major findings',
+    'Not counted',
+    'Unverified',
+    'ZK verifiers',
+  ]
+  const toolbar = (
+    <div className="flex flex-wrap items-center gap-2">
+      <input
+        type="search"
+        aria-label="Find a contract, unit or address"
+        placeholder="Find contract, unit or address"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        className={cn(control, 'w-60 max-md:w-full')}
       />
+      <select
+        aria-label="Filter by status"
+        className={control}
+        value={status}
+        onChange={(e) => setStatus(e.target.value)}
+      >
+        <option value="">All statuses</option>
+        {statuses
+          .filter(
+            (s) =>
+              s === status ||
+              (s === 'ZK verifiers'
+                ? perimeter.verifiers.length
+                : rows.some((r) => matchesContract(r, '', s))),
+          )
+          .map((s) => (
+            <option key={s}>{s}</option>
+          ))}
+      </select>
+      {chains.size > 1 && (
+        <select
+          aria-label="Filter by chain"
+          className={control}
+          value={chain}
+          onChange={(e) => setChain(e.target.value)}
+        >
+          <option value="">All chains</option>
+          {[...chains].map((c) => (
+            <option key={c} value={c}>
+              {chainName(c)}
+            </option>
+          ))}
+        </select>
+      )}
+      <span className="text-secondary text-xs" aria-live="polite">
+        {count} of {total} contracts
+      </span>
     </div>
+  )
+  return (
+    <>
+      <p className="mb-3 text-paragraph-15">
+        Percentages show the share of deployed lines identical to audited code.
+        Removed lines can still appear at 100%.
+      </p>
+      {scope && (
+        <AuditsReadingModeToggle
+          mode={mode}
+          setMode={setMode}
+          className="mb-4"
+        />
+      )}
+      <ContractWindow
+        slug={slug}
+        row={selected}
+        description={
+          selected &&
+          perimeter.contracts[selected.contract.address]?.description
+        }
+        code={code}
+        setCode={setCode}
+        reading={reading}
+        leaveOutLibraries={leaveOutLibraries}
+        expanded={expanded}
+        setExpanded={setExpanded}
+        toolbar={toolbar}
+        disco={discoUiHref && <DiscoUiLink href={discoUiHref} />}
+        navigator={
+          count > 0 && (
+            <ContractList
+              rows={filtered}
+              verifiers={verifiers}
+              selected={selected?.contract.address}
+              onSelect={select}
+            />
+          )
+        }
+        empty={
+          count ? (
+            'ZK verifier audits are not tracked yet.'
+          ) : (
+            <span>
+              No contracts found.{' '}
+              <button
+                type="button"
+                className="text-link underline"
+                onClick={reset}
+              >
+                Clear filters
+              </button>
+            </span>
+          )
+        }
+      />
+    </>
   )
 }

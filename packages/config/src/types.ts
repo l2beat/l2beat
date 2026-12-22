@@ -296,6 +296,8 @@ export interface BaseProject {
   auditCoverage?: ProjectAuditCoverage
   /** Only for projects with an `audit-scope.json`, see ProjectAuditScope. */
   auditScope?: ProjectAuditScope
+  /** What discovery says about the contracts of `auditCoverage`. */
+  auditPerimeter?: ProjectAuditPerimeter
 
   /** For projects that ship each version as new contracts, with its own
    *  page. Built from `projects/versions.ts` when config builds. */
@@ -2933,6 +2935,13 @@ const AuditCoverageHistoryPoint = v.object({
     .optional(),
 })
 
+const AuditCoverageHistorySeries = v.object({
+  /** Ascending, first at launch, last at the coverage's discoveredAt. */
+  points: v.array(AuditCoverageHistoryPoint),
+  /** Reports counted only at the present, having no date. */
+  undatedReports: v.array(v.string()),
+})
+
 export const ProjectAuditCoverageSchema = v.object({
   schema_version: v.literal('1.0.0'),
   project: v.string(),
@@ -3079,6 +3088,20 @@ export const ProjectAuditScopeSchema = v.object({
         .optional(),
     }),
   ),
+  /**
+   * Coverage of the perimeter over time in each mode of the page: the strict
+   * reading of the project's own code, the relaxed one of the same, and the
+   * strict one with library code. The last point of each equals the numbers
+   * the page shows for that mode.
+   */
+  history: v
+    .object({
+      launch: v.number(),
+      protocolOnly: AuditCoverageHistorySeries,
+      relaxed: AuditCoverageHistorySeries,
+      withLibs: AuditCoverageHistorySeries,
+    })
+    .optional(),
 })
 export type ProjectAuditScope = v.infer<typeof ProjectAuditScopeSchema>
 
@@ -3086,3 +3109,18 @@ export const ProjectTvsConfigSchema = v.object({
   projectId: v.string(),
   tokens: v.array(TvsTokenSchema),
 })
+
+/**
+ * The contracts of a project's audit coverage as discovery describes them,
+ * by chain specific address. Read at build time, see loadAuditPerimeter.
+ */
+export interface ProjectAuditPerimeter {
+  contracts: Record<
+    string,
+    {
+      description?: string
+      /** The other contracts of the coverage this one refers to. */
+      references: string[]
+    }
+  >
+}

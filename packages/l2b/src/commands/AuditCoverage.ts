@@ -34,6 +34,7 @@ import {
   readAuditDataset,
 } from '../implementations/audit-coverage/auditDataset'
 import { deployedSourceFromDiscovery } from '../implementations/audit-coverage/deployedSource'
+import { undecidedCollections } from '../implementations/audit-coverage/libraries'
 import { getVerifierAddresses } from '../implementations/audit-coverage/verifiers'
 import { createCliLogger } from '../implementations/common/CliLogger'
 import { File, HttpUrl } from './types'
@@ -85,6 +86,11 @@ export const AuditCoverage = command({
     loading.update('Reading audit index and objects')
     const dataset = await loadDataset(args)
     const index = parseAuditIndex(JSON.parse(dataset.index))
+    const undecided = undecidedCollections(index)
+    assert(
+      undecided.length === 0,
+      `Decide in libraries.ts whether the code of ${undecided.join(', ')} counts as an external library`,
+    )
     const objects = parseAuditObjects(dataset.objects, index)
     const code = buildAuditedCode(index, objects, (split, count) =>
       loading.update(progress(split, count, 'Splitting audited files')),
@@ -202,7 +208,7 @@ function summary(coverage: Coverage): string {
  * finds it, and the critical code changes ossification counts, for the
  * alignment report. Needs packages/config built.
  */
-async function getLaunch(
+export async function getLaunch(
   project: string,
 ): Promise<{ timestamp: number; criticalChanges: number[] } | undefined> {
   const config = await new ProjectService().getProject({

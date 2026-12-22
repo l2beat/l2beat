@@ -3,7 +3,7 @@
   "project": "optimism",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
+    "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
   },
   "reports": {
     "trailofbits-ovm-rollup-2020-10": {
@@ -3116,7 +3116,7 @@
               "name": "AddressManager",
               "kind": "contract",
               "path": "packages/contracts-bedrock/contracts/legacy/AddressManager.sol",
-              "state": "not-mentioned"
+              "state": "excluded"
             },
             {
               "name": "L1ERC721Bridge",
@@ -3369,7 +3369,6 @@
             [29, 49, "uses"],
             [30, 8, "uses"],
             [30, 16, "uses"],
-            [31, 36, "inherits"],
             [32, 50, "inherits"],
             [32, 15, "inherits"],
             [32, 51, "uses"],
@@ -3387,7 +3386,7 @@
           ],
           "interfaces": 9,
           "explicitness": {
-            "own": { "named": 14, "total": 43 },
+            "own": { "named": 15, "total": 43 },
             "external": { "named": 0, "total": 13 }
           }
         }
@@ -16039,6 +16038,13 @@
       "date": "2021-11-05",
       "document": "arbitrum/reports/2021_11_05_consensys_diligence_security_audit_core_contracts_token_bridge.pdf"
     },
+    "consensys-nitro-contracts-2022-06": {
+      "collections": ["arbitrum"],
+      "title": "Arbitrum Nitro Smart Contracts (June 2022)",
+      "auditor": "ConsenSys Diligence",
+      "date": "2022-06-24",
+      "document": "arbitrum/reports/2022_06_24_consensys_diligence_security_audit_nitro_contracts.pdf"
+    },
     "consensys-safetychecker-2021-03": {
       "collections": ["optimism"],
       "title": "Optimism SafetyChecker",
@@ -16369,6 +16375,13 @@
       "date": "2025-06-26",
       "document": "zksync2/reports/2025_06-openzeppelin-zksync-v29-release-audit.html"
     },
+    "oxorio-lido-governance-crosschain-bridges-2022-08": {
+      "collections": ["lido"],
+      "title": "Governance Crosschain Bridges Smart Contracts Security Audit Report",
+      "auditor": "Oxorio",
+      "date": "2022-08-15",
+      "document": "lido/reports/oxorio-lido-governance-crosschain-bridges-2022-08.pdf"
+    },
     "oxorio-lido-l2-2022-07": {
       "collections": ["lido"],
       "title": "Lido L2 Smart Contracts Security Audit Report",
@@ -16491,6 +16504,13 @@
       "title": "Mantle L2 Rollup V2 Security Assessment Report",
       "auditor": "Sigma Prime",
       "document": "mantle/reports/2024_04-sigmaprime-mantle-l2-rollup-v2-security-assessment.pdf"
+    },
+    "solidified-aztec-element-bridge-2022-05-11": {
+      "collections": ["aztecnetwork"],
+      "title": "Aztec Element Bridge Audit",
+      "auditor": "Solidified",
+      "date": "2022-05-11",
+      "document": "aztecnetwork/reports/Solidified - Aztec Element Bridge.pdf"
     },
     "spearbit-cannon-eventfd-syscall-fix-review-2025-06": {
       "collections": ["optimism"],
@@ -16635,6 +16655,13 @@
       "date": "2026-11-12",
       "document": "arbitrum/reports/trail-of-bits-arbitrum-l1-voting-system-summary-2026-11.pdf"
     },
+    "trailofbits-nitro-1-of-2-2022-03": {
+      "collections": ["arbitrum"],
+      "title": "Offchain Nitro Security Assessment (first Nitro review, 2022)",
+      "auditor": "Trail of Bits",
+      "date": "2022-05-25",
+      "document": "arbitrum/reports/2022_03_14_trail_of_bits_security_audit_nitro_1_of_2.pdf"
+    },
     "trailofbits-opnode-fix-review-2022-07": {
       "collections": ["optimism"],
       "title": "Optimism: Rollup Node and Execution Engine - Fix Review",
@@ -16714,6 +16741,7 @@
     "_libs/openzeppelin": { "name": "OpenZeppelin", "kind": "library" },
     "celo": { "name": "Celo", "kind": "project" },
     "scroll": { "name": "Scroll", "kind": "project" },
+    "aztecnetwork": { "name": "Aztec Network", "kind": "project" },
     "_libs/solady": { "name": "Solady", "kind": "library" }
   },
   "auditedFiles": {
@@ -21881,15 +21909,11 @@
         "status": "identical",
         "audited": { "object": "9ec9f07fc0ec", "lines": [14, 64] },
         "reports": [
-          "code4rena-base-2023-08",
           "openzeppelin-bedrock-periphery-2022-09",
           "secure3-mantle-v2-public-contest-2024-04",
           "secure3-mantle-v2-public-contest-final-2024-05"
         ],
-        "impliedBy": [
-          "code4rena-base-2023-08",
-          "openzeppelin-bedrock-periphery-2022-09"
-        ]
+        "impliedBy": ["openzeppelin-bedrock-periphery-2022-09"]
       }
     },
     "33c344e65c65": {
@@ -26251,6 +26275,2944 @@
           "spearbit-safersafes-2025-11"
         ]
       }
+    }
+  },
+  "history": {
+    "launch": 1636668000,
+    "protocolOnly": {
+      "points": [
+        {
+          "timestamp": 1636668000,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 2, "differs": 10, "none": 19 },
+          "lines": { "total": 5158, "covered": 1956 },
+          "reports": [
+            "consensys-arbitrum-core-token-bridge-2021-11",
+            "openzeppelin-ovm-rollup-2021-03",
+            "trailofbits-ovm-rollup-2020-10"
+          ]
+        },
+        {
+          "timestamp": 1652659200,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 2, "differs": 12, "none": 17 },
+          "lines": { "total": 5158, "covered": 2359 },
+          "reports": ["openzeppelin-bedrock-bridge-2022-05"]
+        },
+        {
+          "timestamp": 1653436800,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 2, "differs": 12, "none": 17 },
+          "lines": { "total": 5158, "covered": 2362 },
+          "reports": ["trailofbits-nitro-1-of-2-2022-03"]
+        },
+        {
+          "timestamp": 1656028800,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 2, "differs": 12, "none": 17 },
+          "lines": { "total": 5158, "covered": 2362 },
+          "reports": ["consensys-nitro-contracts-2022-06"]
+        },
+        {
+          "timestamp": 1662076800,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 8, "differs": 13, "none": 10 },
+          "lines": { "total": 5158, "covered": 3919 },
+          "reports": ["openzeppelin-bedrock-periphery-2022-09"]
+        },
+        {
+          "timestamp": 1668038400,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 9, "differs": 12, "none": 10 },
+          "lines": { "total": 5158, "covered": 3922 },
+          "reports": ["trailofbits-invariant-testing-2022-11"]
+        },
+        {
+          "timestamp": 1678233600,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 9, "differs": 12, "none": 10 },
+          "lines": { "total": 5158, "covered": 3922 },
+          "reports": ["openzeppelin-zksync-l1-diff-2023-02"]
+        },
+        {
+          "timestamp": 1685059200,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 9, "differs": 12, "none": 10 },
+          "lines": { "total": 5158, "covered": 3922 },
+          "reports": ["zellic-scroll-bridge-rollup-audit-2023-05"]
+        },
+        {
+          "timestamp": 1685377355,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 9, "differs": 15, "none": 11 },
+          "lines": { "total": 5845, "covered": 4540 },
+          "changes": [
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
+              "name": "SuperchainProxyAdmin",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1686067127,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 19, "differs": 22, "none": 30 },
+          "lines": { "total": 10870, "covered": 7006 },
+          "changes": [
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1688169600,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 23, "differs": 18, "none": 30 },
+          "lines": { "total": 10870, "covered": 7082 },
+          "reports": ["sigmaprime-mantle-l2-rollup-2023-07"]
+        },
+        {
+          "timestamp": 1689552000,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 23, "differs": 18, "none": 30 },
+          "lines": { "total": 10870, "covered": 7082 },
+          "reports": ["secure3-mantle-v1-contest-2023-07"]
+        },
+        {
+          "timestamp": 1691625600,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 30, "differs": 11, "none": 30 },
+          "lines": { "total": 10870, "covered": 7429 },
+          "reports": ["code4rena-base-2023-08"]
+        },
+        {
+          "timestamp": 1704931200,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 32, "differs": 11, "none": 28 },
+          "lines": { "total": 10870, "covered": 7655 },
+          "reports": ["trust-superchainconfig-upgrade-2024-01"]
+        },
+        {
+          "timestamp": 1705954799,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 35, "differs": 12, "none": 32 },
+          "lines": { "total": 11423, "covered": 7906 },
+          "changes": [
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1706745600,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 35, "differs": 18, "none": 26 },
+          "lines": { "total": 11423, "covered": 8828 },
+          "reports": ["sigma-prime-taiko-smart-contracts-2024-02"]
+        },
+        {
+          "timestamp": 1707955200,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 35, "differs": 18, "none": 26 },
+          "lines": { "total": 11423, "covered": 8860 },
+          "reports": ["cantina-mcp-l1-2024-02"]
+        },
+        {
+          "timestamp": 1708983851,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 34, "differs": 18, "none": 29 },
+          "lines": { "total": 10476, "covered": 7719 },
+          "changes": [
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1709510400,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 36, "differs": 23, "none": 22 },
+          "lines": { "total": 10476, "covered": 8534 },
+          "reports": ["secure3-mantle-v2-tectonic-2024-03"]
+        },
+        {
+          "timestamp": 1710460800,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 36, "differs": 23, "none": 22 },
+          "lines": { "total": 10476, "covered": 8534 },
+          "reports": ["openzeppelin-mantle-v2-solidity-contracts-2024-03"]
+        },
+        {
+          "timestamp": 1712868599,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 40, "differs": 19, "none": 22 },
+          "lines": { "total": 10896, "covered": 9084 },
+          "changes": [
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1713398400,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 22, "none": 10 },
+          "lines": { "total": 10896, "covered": 9782 },
+          "reports": ["secure3-mantle-v2-public-contest-2024-04"]
+        },
+        {
+          "timestamp": 1714089600,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 22, "none": 10 },
+          "lines": { "total": 10896, "covered": 9750 },
+          "reports": ["code4rena-taiko-2024-04"]
+        },
+        {
+          "timestamp": 1715299200,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 22, "none": 10 },
+          "lines": { "total": 10896, "covered": 9750 },
+          "reports": ["secure3-mantle-v2-public-contest-final-2024-05"]
+        },
+        {
+          "timestamp": 1715887043,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 53, "differs": 24, "none": 17 },
+          "lines": { "total": 11761, "covered": 10125 },
+          "changes": [
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1717149791,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 53, "differs": 24, "none": 20 },
+          "lines": { "total": 12229, "covered": 10125 },
+          "changes": [
+            {
+              "address": "eth:0x24424336F04440b1c28685a38303aC33C9D14a25",
+              "name": "LivenessGuard",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748",
+              "name": "LivenessModule",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1717632000,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 55, "differs": 25, "none": 17 },
+          "lines": { "total": 12229, "covered": 10565 },
+          "reports": ["cantina-safe-extensions-2024-06"]
+        },
+        {
+          "timestamp": 1717718400,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 55, "differs": 26, "none": 16 },
+          "lines": { "total": 12229, "covered": 10745 },
+          "reports": ["sherlock-fault-proofs-2024-06"]
+        },
+        {
+          "timestamp": 1718037779,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 32, "none": 22 },
+          "lines": { "total": 12542, "covered": 10646 },
+          "changes": [
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1718755200,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 32, "none": 22 },
+          "lines": { "total": 12542, "covered": 10646 },
+          "reports": ["openzeppelin-taiko-protocol-2024-06"]
+        },
+        {
+          "timestamp": 1723593600,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 63, "differs": 30, "none": 10 },
+          "lines": { "total": 12542, "covered": 11244 },
+          "reports": ["spearbit-fault-proofs-no-mips-2024-08"]
+        },
+        {
+          "timestamp": 1723766400,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 63, "differs": 30, "none": 10 },
+          "lines": { "total": 12542, "covered": 11244 },
+          "reports": ["code4rena-superchain-2024-08"]
+        },
+        {
+          "timestamp": 1737729695,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 60, "differs": 31, "none": 11 },
+          "lines": { "total": 12640, "covered": 11192 },
+          "changes": [
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1741132800,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 60, "differs": 31, "none": 11 },
+          "lines": { "total": 12640, "covered": 11225 },
+          "reports": ["spearbit-upgrade13-2025-02"]
+        },
+        {
+          "timestamp": 1741478400,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 61, "differs": 31, "none": 10 },
+          "lines": { "total": 12640, "covered": 11245 },
+          "reports": ["cantina-eip7702-2025-02"]
+        },
+        {
+          "timestamp": 1742342400,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 61, "differs": 31, "none": 10 },
+          "lines": { "total": 12640, "covered": 11245 },
+          "reports": ["spearbit-interop-contracts-2025-03"]
+        },
+        {
+          "timestamp": 1743612623,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 56, "differs": 25, "none": 7 },
+          "lines": { "total": 10222, "covered": 8961 },
+          "changes": [
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1745511383,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 54, "differs": 27, "none": 7 },
+          "lines": { "total": 10405, "covered": 9053 },
+          "changes": [
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1747699200,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 56, "differs": 27, "none": 5 },
+          "lines": { "total": 10405, "covered": 9328 },
+          "reports": [
+            "spearbit-interop-portal-2025-05",
+            "spearbit-upgrade16-2025-05"
+          ]
+        },
+        {
+          "timestamp": 1748963099,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 57, "differs": 27, "none": 5 },
+          "lines": { "total": 10589, "covered": 9512 },
+          "changes": [
+            {
+              "address": "eth:0x76fC2F971FB355D0453cF9F64d3F9E4f640E1754",
+              "name": "DeputyPauseModule",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1748995200,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 57, "differs": 27, "none": 5 },
+          "lines": { "total": 10589, "covered": 9512 },
+          "reports": ["cantina-interop-portal-2025-04"]
+        },
+        {
+          "timestamp": 1751328000,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 57, "differs": 27, "none": 5 },
+          "lines": { "total": 10589, "covered": 9527 },
+          "reports": ["nethermind-nm-0561-celo-custom-gas-token-2025-07-01"]
+        },
+        {
+          "timestamp": 1753379243,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 120, "differs": 33, "none": 15 },
+          "lines": { "total": 17399, "covered": 13976 },
+          "changes": [
+            {
+              "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
+              "name": "AnchorStateRegistry",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
+              "name": "ETHLockbox",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1759422923,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 117, "differs": 36, "none": 17 },
+          "lines": { "total": 17306, "covered": 13770 },
+          "changes": [
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1759795200,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 120, "differs": 33, "none": 17 },
+          "lines": { "total": 17306, "covered": 13861 },
+          "reports": ["spearbit-u16a-2025-09"]
+        },
+        {
+          "timestamp": 1761523200,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 120, "differs": 34, "none": 16 },
+          "lines": { "total": 17306, "covered": 13898 },
+          "reports": ["cantina-u17-2025-10"]
+        },
+        {
+          "timestamp": 1764092795,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 120, "differs": 34, "none": 16 },
+          "lines": { "total": 17419, "covered": 14011 },
+          "changes": [
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1764596735,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 123, "differs": 36, "none": 16 },
+          "lines": { "total": 18576, "covered": 15158 },
+          "changes": [
+            {
+              "address": "eth:0xA8447329e52F64AED2bFc9E7a2506F7D369f483a",
+              "name": "SaferSafes",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1768176000,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 124, "differs": 38, "none": 13 },
+          "lines": { "total": 18576, "covered": 15525 },
+          "reports": ["cantina-u18-2026-01"]
+        },
+        {
+          "timestamp": 1770667859,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 130, "differs": 32, "none": 13 },
+          "lines": { "total": 18682, "covered": 15631 },
+          "changes": [
+            {
+              "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
+              "name": "AnchorStateRegistry",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1772236800,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 130, "differs": 32, "none": 13 },
+          "lines": { "total": 18682, "covered": 15631 },
+          "reports": ["hashlock-celo-optimism-superchain-2026-02"]
+        },
+        {
+          "timestamp": 1778190599,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 141, "differs": 34, "none": 15 },
+          "lines": { "total": 23130, "covered": 19299 },
+          "changes": [
+            {
+              "address": "eth:0xaCc005DCd857B401e4732E6F7837135A22825cfA",
+              "name": "MIPS",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x1E1d73536A081Ef2F355d29794547a9770Aeb1E0",
+              "name": "PreimageOracle",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1779494400,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 142, "differs": 33, "none": 15 },
+          "lines": { "total": 23130, "covered": 19302 },
+          "reports": ["cantina-u19-2026-05"]
+        },
+        {
+          "timestamp": 1781740800,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 142, "differs": 33, "none": 15 },
+          "lines": { "total": 23130, "covered": 19302 },
+          "reports": ["cantina-interop-l2-rereview-2026-06"]
+        },
+        {
+          "timestamp": 1782428747,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 121, "differs": 51, "none": 11 },
+          "lines": { "total": 21907, "covered": 19681 },
+          "changes": [
+            {
+              "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
+              "name": "AnchorStateRegistry",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
+              "name": "DelayedWETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
+              "name": "ETHLockbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1783526401,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 134, "differs": 71, "none": 16 },
+          "lines": { "total": 26808, "covered": 23629 },
+          "changes": [
+            {
+              "address": "oeth:0x4200000000000000000000000000000000000007",
+              "name": "L2CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "oeth:0x4200000000000000000000000000000000000018",
+              "name": "L2ProxyAdmin",
+              "kind": "upgraded"
+            },
+            {
+              "address": "oeth:0x4200000000000000000000000000000000000010",
+              "name": "L2StandardBridge",
+              "kind": "upgraded"
+            },
+            {
+              "address": "oeth:0x4200000000000000000000000000000000000016",
+              "name": "L2ToL1MessagePasser",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1787184000,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 136, "differs": 69, "none": 16 },
+          "lines": { "total": 26808, "covered": 23710 },
+          "reports": ["cantina-upgrade20-2026-08"]
+        },
+        {
+          "timestamp": 1788049679,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 158, "differs": 75, "none": 17 },
+          "lines": { "total": 30739, "covered": 27043 },
+          "changes": [
+            {
+              "address": "eth:0x19AF533Cc2A2A55786DCB8672aA5717e64213208",
+              "name": "SuperFaultDisputeGame",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x5C3eb47cB0174aea522a2a9Ae79487139A53D691",
+              "name": "SuperPermissionedDisputeGame",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1790268683,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 163, "differs": 70, "none": 17 },
+          "lines": { "total": 30741, "covered": 27049 },
+          "changes": [
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1792972800,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 163, "differs": 70, "none": 17 },
+          "lines": { "total": 30741, "covered": 27049 },
+          "reports": ["blocksec-mantle-v2-elysium-2026-10"]
+        },
+        {
+          "timestamp": 1794787200,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 163, "differs": 70, "none": 17 },
+          "lines": { "total": 30741, "covered": 27049 },
+          "reports": ["cantina-upgrade21-2026-11"]
+        },
+        {
+          "timestamp": 1794871439,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 178, "differs": 63, "none": 19 },
+          "lines": { "total": 32421, "covered": 27476 },
+          "changes": [
+            {
+              "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
+              "name": "AnchorStateRegistry",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
+              "name": "DelayedWETH",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
+              "name": "ETHLockbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1794994625,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 183, "differs": 62, "none": 15 },
+          "lines": { "total": 32421, "covered": 29014 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "relaxed": {
+      "points": [
+        {
+          "timestamp": 1636668000,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 2, "differs": 10, "none": 19 },
+          "lines": { "total": 5158, "covered": 1956 },
+          "reports": [
+            "consensys-arbitrum-core-token-bridge-2021-11",
+            "dapphub-ecdsa-wallet-2020-11",
+            "openzeppelin-ovm-rollup-2021-03",
+            "trailofbits-ovm-rollup-2020-10"
+          ]
+        },
+        {
+          "timestamp": 1652659200,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 2, "differs": 12, "none": 17 },
+          "lines": { "total": 5158, "covered": 2359 },
+          "reports": ["openzeppelin-bedrock-bridge-2022-05"]
+        },
+        {
+          "timestamp": 1653436800,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 2, "differs": 12, "none": 17 },
+          "lines": { "total": 5158, "covered": 2362 },
+          "reports": ["trailofbits-nitro-1-of-2-2022-03"]
+        },
+        {
+          "timestamp": 1656028800,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 2, "differs": 12, "none": 17 },
+          "lines": { "total": 5158, "covered": 2362 },
+          "reports": ["consensys-nitro-contracts-2022-06"]
+        },
+        {
+          "timestamp": 1657152000,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 8, "differs": 6, "none": 17 },
+          "lines": { "total": 5158, "covered": 2428 },
+          "reports": ["trailofbits-opnode-fix-review-2022-07"]
+        },
+        {
+          "timestamp": 1658361600,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 8, "differs": 6, "none": 17 },
+          "lines": { "total": 5158, "covered": 2428 },
+          "reports": ["oxorio-lido-l2-2022-07"]
+        },
+        {
+          "timestamp": 1660521600,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 8, "differs": 6, "none": 17 },
+          "lines": { "total": 5158, "covered": 2428 },
+          "reports": ["oxorio-lido-governance-crosschain-bridges-2022-08"]
+        },
+        {
+          "timestamp": 1662076800,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 14, "differs": 7, "none": 10 },
+          "lines": { "total": 5158, "covered": 3985 },
+          "reports": ["openzeppelin-bedrock-periphery-2022-09"]
+        },
+        {
+          "timestamp": 1668038400,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 14, "differs": 7, "none": 10 },
+          "lines": { "total": 5158, "covered": 3985 },
+          "reports": ["trailofbits-invariant-testing-2022-11"]
+        },
+        {
+          "timestamp": 1677801600,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 14, "differs": 7, "none": 10 },
+          "lines": { "total": 5158, "covered": 4011 },
+          "reports": ["sherlock-bedrock-2023-03"]
+        },
+        {
+          "timestamp": 1678233600,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 14, "differs": 7, "none": 10 },
+          "lines": { "total": 5158, "covered": 4011 },
+          "reports": ["openzeppelin-zksync-l1-diff-2023-02"]
+        },
+        {
+          "timestamp": 1685377355,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 15, "differs": 10, "none": 10 },
+          "lines": { "total": 5845, "covered": 4680 },
+          "changes": [
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
+              "name": "SuperchainProxyAdmin",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1686067127,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 37, "differs": 19, "none": 15 },
+          "lines": { "total": 10870, "covered": 8629 },
+          "changes": [
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1688169600,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 39, "differs": 17, "none": 15 },
+          "lines": { "total": 10870, "covered": 8679 },
+          "reports": ["sigmaprime-mantle-l2-rollup-2023-07"]
+        },
+        {
+          "timestamp": 1689552000,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 39, "differs": 17, "none": 15 },
+          "lines": { "total": 10870, "covered": 8679 },
+          "reports": ["secure3-mantle-v1-contest-2023-07"]
+        },
+        {
+          "timestamp": 1691625600,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 57, "differs": 8, "none": 6 },
+          "lines": { "total": 10870, "covered": 10234 },
+          "reports": ["code4rena-base-2023-08"]
+        },
+        {
+          "timestamp": 1704931200,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 57, "differs": 8, "none": 6 },
+          "lines": { "total": 10870, "covered": 10244 },
+          "reports": ["trust-superchainconfig-upgrade-2024-01"]
+        },
+        {
+          "timestamp": 1705954799,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 62, "differs": 10, "none": 7 },
+          "lines": { "total": 11423, "covered": 10703 },
+          "changes": [
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1707955200,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 62, "differs": 10, "none": 7 },
+          "lines": { "total": 11423, "covered": 10735 },
+          "reports": ["cantina-mcp-l1-2024-02"]
+        },
+        {
+          "timestamp": 1708983851,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 48, "differs": 23, "none": 10 },
+          "lines": { "total": 10476, "covered": 9235 },
+          "changes": [
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1709510400,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 22, "none": 10 },
+          "lines": { "total": 10476, "covered": 9244 },
+          "reports": ["secure3-mantle-v2-tectonic-2024-03"]
+        },
+        {
+          "timestamp": 1710460800,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 22, "none": 10 },
+          "lines": { "total": 10476, "covered": 9244 },
+          "reports": ["openzeppelin-mantle-v2-solidity-contracts-2024-03"]
+        },
+        {
+          "timestamp": 1712868599,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 53, "differs": 18, "none": 10 },
+          "lines": { "total": 10896, "covered": 9794 },
+          "changes": [
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1713398400,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 53, "differs": 18, "none": 10 },
+          "lines": { "total": 10896, "covered": 9794 },
+          "reports": ["secure3-mantle-v2-public-contest-2024-04"]
+        },
+        {
+          "timestamp": 1714089600,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 53, "differs": 18, "none": 10 },
+          "lines": { "total": 10896, "covered": 9762 },
+          "reports": ["code4rena-taiko-2024-04"]
+        },
+        {
+          "timestamp": 1715299200,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 53, "differs": 18, "none": 10 },
+          "lines": { "total": 10896, "covered": 9762 },
+          "reports": ["secure3-mantle-v2-public-contest-final-2024-05"]
+        },
+        {
+          "timestamp": 1715887043,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 57, "differs": 20, "none": 17 },
+          "lines": { "total": 11761, "covered": 10137 },
+          "changes": [
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1717149791,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 57, "differs": 20, "none": 20 },
+          "lines": { "total": 12229, "covered": 10137 },
+          "changes": [
+            {
+              "address": "eth:0x24424336F04440b1c28685a38303aC33C9D14a25",
+              "name": "LivenessGuard",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748",
+              "name": "LivenessModule",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1717632000,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 59, "differs": 21, "none": 17 },
+          "lines": { "total": 12229, "covered": 10577 },
+          "reports": ["cantina-safe-extensions-2024-06"]
+        },
+        {
+          "timestamp": 1717718400,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 74, "differs": 18, "none": 5 },
+          "lines": { "total": 12229, "covered": 11633 },
+          "reports": ["sherlock-fault-proofs-2024-06"]
+        },
+        {
+          "timestamp": 1718037779,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 69, "differs": 29, "none": 5 },
+          "lines": { "total": 12542, "covered": 11804 },
+          "changes": [
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1718755200,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 69, "differs": 29, "none": 5 },
+          "lines": { "total": 12542, "covered": 11804 },
+          "reports": ["openzeppelin-taiko-protocol-2024-06"]
+        },
+        {
+          "timestamp": 1723593600,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 81, "differs": 17, "none": 5 },
+          "lines": { "total": 12542, "covered": 11913 },
+          "reports": ["spearbit-fault-proofs-no-mips-2024-08"]
+        },
+        {
+          "timestamp": 1723766400,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 81, "differs": 17, "none": 5 },
+          "lines": { "total": 12542, "covered": 11913 },
+          "reports": ["code4rena-superchain-2024-08"]
+        },
+        {
+          "timestamp": 1728777600,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 81, "differs": 17, "none": 5 },
+          "lines": { "total": 12542, "covered": 11913 },
+          "reports": ["trust-security-zksync-era-contracts-2024-10"]
+        },
+        {
+          "timestamp": 1737729695,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 78, "differs": 18, "none": 6 },
+          "lines": { "total": 12640, "covered": 11866 },
+          "changes": [
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1741132800,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 78, "differs": 18, "none": 6 },
+          "lines": { "total": 12640, "covered": 11899 },
+          "reports": ["spearbit-upgrade13-2025-02"]
+        },
+        {
+          "timestamp": 1741478400,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 79, "differs": 18, "none": 5 },
+          "lines": { "total": 12640, "covered": 11919 },
+          "reports": ["cantina-eip7702-2025-02"]
+        },
+        {
+          "timestamp": 1742342400,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 79, "differs": 18, "none": 5 },
+          "lines": { "total": 12640, "covered": 11919 },
+          "reports": ["spearbit-interop-contracts-2025-03"]
+        },
+        {
+          "timestamp": 1743612623,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 64, "differs": 20, "none": 4 },
+          "lines": { "total": 10222, "covered": 9462 },
+          "changes": [
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1745511383,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 62, "differs": 22, "none": 4 },
+          "lines": { "total": 10405, "covered": 9554 },
+          "changes": [
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1747699200,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 72, "differs": 15, "none": 1 },
+          "lines": { "total": 10405, "covered": 10153 },
+          "reports": [
+            "spearbit-interop-portal-2025-05",
+            "spearbit-upgrade16-2025-05"
+          ]
+        },
+        {
+          "timestamp": 1748963099,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 73, "differs": 15, "none": 1 },
+          "lines": { "total": 10589, "covered": 10337 },
+          "changes": [
+            {
+              "address": "eth:0x76fC2F971FB355D0453cF9F64d3F9E4f640E1754",
+              "name": "DeputyPauseModule",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1748995200,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 73, "differs": 15, "none": 1 },
+          "lines": { "total": 10589, "covered": 10337 },
+          "reports": ["cantina-interop-portal-2025-04"]
+        },
+        {
+          "timestamp": 1751328000,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 73, "differs": 15, "none": 1 },
+          "lines": { "total": 10589, "covered": 10343 },
+          "reports": ["nethermind-nm-0561-celo-custom-gas-token-2025-07-01"]
+        },
+        {
+          "timestamp": 1752624000,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 73, "differs": 15, "none": 1 },
+          "lines": { "total": 10589, "covered": 10343 },
+          "reports": ["spearbit-verify-opcm-2025-07"]
+        },
+        {
+          "timestamp": 1753379243,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 154, "differs": 13, "none": 1 },
+          "lines": { "total": 17399, "covered": 17076 },
+          "changes": [
+            {
+              "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
+              "name": "AnchorStateRegistry",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
+              "name": "ETHLockbox",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1759422923,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 150, "differs": 17, "none": 3 },
+          "lines": { "total": 17306, "covered": 16870 },
+          "changes": [
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1759795200,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 156, "differs": 13, "none": 1 },
+          "lines": { "total": 17306, "covered": 16984 },
+          "reports": ["spearbit-u16a-2025-09"]
+        },
+        {
+          "timestamp": 1761523200,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 156, "differs": 14, "none": 0 },
+          "lines": { "total": 17306, "covered": 17021 },
+          "reports": ["cantina-u17-2025-10"]
+        },
+        {
+          "timestamp": 1762992000,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 156, "differs": 14, "none": 0 },
+          "lines": { "total": 17306, "covered": 17022 },
+          "reports": ["spearbit-safersafes-2025-11"]
+        },
+        {
+          "timestamp": 1763424000,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 156, "differs": 14, "none": 0 },
+          "lines": { "total": 17306, "covered": 17027 },
+          "reports": ["cantina-custom-gas-token-2025-11"]
+        },
+        {
+          "timestamp": 1764092795,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 156, "differs": 14, "none": 0 },
+          "lines": { "total": 17419, "covered": 17140 },
+          "changes": [
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1764596735,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 159, "differs": 16, "none": 0 },
+          "lines": { "total": 18576, "covered": 18295 },
+          "changes": [
+            {
+              "address": "eth:0xA8447329e52F64AED2bFc9E7a2506F7D369f483a",
+              "name": "SaferSafes",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1768176000,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 160, "differs": 15, "none": 0 },
+          "lines": { "total": 18576, "covered": 18323 },
+          "reports": ["cantina-u18-2026-01"]
+        },
+        {
+          "timestamp": 1770667859,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 160, "differs": 15, "none": 0 },
+          "lines": { "total": 18682, "covered": 18429 },
+          "changes": [
+            {
+              "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
+              "name": "AnchorStateRegistry",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1772236800,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 160, "differs": 15, "none": 0 },
+          "lines": { "total": 18682, "covered": 18429 },
+          "reports": ["hashlock-celo-optimism-superchain-2026-02"]
+        },
+        {
+          "timestamp": 1774915200,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 160, "differs": 15, "none": 0 },
+          "lines": { "total": 18682, "covered": 18429 },
+          "reports": ["hashlock-celosuperchainconfig-2026-03"]
+        },
+        {
+          "timestamp": 1778190599,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 171, "differs": 19, "none": 0 },
+          "lines": { "total": 23130, "covered": 22799 },
+          "changes": [
+            {
+              "address": "eth:0xaCc005DCd857B401e4732E6F7837135A22825cfA",
+              "name": "MIPS",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x1E1d73536A081Ef2F355d29794547a9770Aeb1E0",
+              "name": "PreimageOracle",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1779494400,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 172, "differs": 18, "none": 0 },
+          "lines": { "total": 23130, "covered": 22802 },
+          "reports": ["cantina-u19-2026-05"]
+        },
+        {
+          "timestamp": 1780876800,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 172, "differs": 18, "none": 0 },
+          "lines": { "total": 23130, "covered": 22805 },
+          "reports": ["cantina-opcmv2-2026-06"]
+        },
+        {
+          "timestamp": 1781740800,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 173, "differs": 17, "none": 0 },
+          "lines": { "total": 23130, "covered": 22816 },
+          "reports": ["cantina-interop-l2-rereview-2026-06"]
+        },
+        {
+          "timestamp": 1782428747,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 153, "differs": 30, "none": 0 },
+          "lines": { "total": 21907, "covered": 21635 },
+          "changes": [
+            {
+              "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
+              "name": "AnchorStateRegistry",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
+              "name": "DelayedWETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
+              "name": "ETHLockbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1783526401,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 181, "differs": 38, "none": 2 },
+          "lines": { "total": 26808, "covered": 26276 },
+          "changes": [
+            {
+              "address": "oeth:0x4200000000000000000000000000000000000007",
+              "name": "L2CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "oeth:0x4200000000000000000000000000000000000018",
+              "name": "L2ProxyAdmin",
+              "kind": "upgraded"
+            },
+            {
+              "address": "oeth:0x4200000000000000000000000000000000000010",
+              "name": "L2StandardBridge",
+              "kind": "upgraded"
+            },
+            {
+              "address": "oeth:0x4200000000000000000000000000000000000016",
+              "name": "L2ToL1MessagePasser",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1787184000,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 183, "differs": 36, "none": 2 },
+          "lines": { "total": 26808, "covered": 26293 },
+          "reports": ["cantina-upgrade20-2026-08"]
+        },
+        {
+          "timestamp": 1788049679,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 211, "differs": 37, "none": 2 },
+          "lines": { "total": 30739, "covered": 30195 },
+          "changes": [
+            {
+              "address": "eth:0x19AF533Cc2A2A55786DCB8672aA5717e64213208",
+              "name": "SuperFaultDisputeGame",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x5C3eb47cB0174aea522a2a9Ae79487139A53D691",
+              "name": "SuperPermissionedDisputeGame",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1790268683,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 216, "differs": 32, "none": 2 },
+          "lines": { "total": 30741, "covered": 30201 },
+          "changes": [
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1790812800,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 216, "differs": 32, "none": 2 },
+          "lines": { "total": 30741, "covered": 30201 },
+          "reports": ["cantina-base-200ms-blocks-2026-10"]
+        },
+        {
+          "timestamp": 1792972800,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 216, "differs": 32, "none": 2 },
+          "lines": { "total": 30741, "covered": 30201 },
+          "reports": ["blocksec-mantle-v2-elysium-2026-10"]
+        },
+        {
+          "timestamp": 1794441600,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 216, "differs": 32, "none": 2 },
+          "lines": { "total": 30741, "covered": 30201 },
+          "reports": ["trailofbits-l1-voting-system-2026-11"]
+        },
+        {
+          "timestamp": 1794787200,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 216, "differs": 32, "none": 2 },
+          "lines": { "total": 30741, "covered": 30201 },
+          "reports": ["cantina-upgrade21-2026-11"]
+        },
+        {
+          "timestamp": 1794871439,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 232, "differs": 26, "none": 2 },
+          "lines": { "total": 32421, "covered": 31936 },
+          "changes": [
+            {
+              "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
+              "name": "AnchorStateRegistry",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
+              "name": "DelayedWETH",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
+              "name": "ETHLockbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1794994625,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 236, "differs": 24, "none": 0 },
+          "lines": { "total": 32421, "covered": 32051 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "withLibs": {
+      "points": [
+        {
+          "timestamp": 1636668000,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 2, "differs": 14, "none": 30 },
+          "lines": { "total": 6078, "covered": 2134 },
+          "reports": [
+            "consensys-arbitrum-core-token-bridge-2021-11",
+            "contracts__audits__2018-10",
+            "g0-safe-1-3-0-final",
+            "g0-safe-1-3-0-initial",
+            "openzeppelin-ovm-rollup-2021-03",
+            "peckshield-starkex-v1-0-2020-02",
+            "peckshield-starkex-v2-0-2020-10",
+            "peckshield-starkex-v3-0-2021-07",
+            "peckshield-starkex-v4-0-2021-11",
+            "trailofbits-ovm-rollup-2020-10"
+          ]
+        },
+        {
+          "timestamp": 1651363200,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 3, "differs": 14, "none": 29 },
+          "lines": { "total": 6078, "covered": 2216 },
+          "reports": ["formal-verification__fv__reports__2022-05"]
+        },
+        {
+          "timestamp": 1652227200,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 3, "differs": 14, "none": 29 },
+          "lines": { "total": 6078, "covered": 2216 },
+          "reports": ["solidified-aztec-element-bridge-2022-05-11"]
+        },
+        {
+          "timestamp": 1652659200,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 3, "differs": 16, "none": 27 },
+          "lines": { "total": 6078, "covered": 2619 },
+          "reports": ["openzeppelin-bedrock-bridge-2022-05"]
+        },
+        {
+          "timestamp": 1653436800,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 3, "differs": 16, "none": 27 },
+          "lines": { "total": 6078, "covered": 2622 },
+          "reports": ["trailofbits-nitro-1-of-2-2022-03"]
+        },
+        {
+          "timestamp": 1656028800,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 3, "differs": 16, "none": 27 },
+          "lines": { "total": 6078, "covered": 2622 },
+          "reports": ["consensys-nitro-contracts-2022-06"]
+        },
+        {
+          "timestamp": 1662076800,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 9, "differs": 17, "none": 20 },
+          "lines": { "total": 6078, "covered": 4179 },
+          "reports": ["openzeppelin-bedrock-periphery-2022-09"]
+        },
+        {
+          "timestamp": 1668038400,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 10, "differs": 16, "none": 20 },
+          "lines": { "total": 6078, "covered": 4182 },
+          "reports": ["trailofbits-invariant-testing-2022-11"]
+        },
+        {
+          "timestamp": 1672963200,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 10, "differs": 16, "none": 20 },
+          "lines": { "total": 6078, "covered": 4182 },
+          "reports": ["trailofbits-governance-token-bridge-2023-06"]
+        },
+        {
+          "timestamp": 1678233600,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 10, "differs": 16, "none": 20 },
+          "lines": { "total": 6078, "covered": 4182 },
+          "reports": ["openzeppelin-zksync-l1-diff-2023-02"]
+        },
+        {
+          "timestamp": 1679961600,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 10, "differs": 16, "none": 20 },
+          "lines": { "total": 6078, "covered": 4182 },
+          "reports": ["ackee-safe-1-4-0"]
+        },
+        {
+          "timestamp": 1683590400,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 10, "differs": 16, "none": 20 },
+          "lines": { "total": 6078, "covered": 4212 },
+          "reports": ["contracts__audits__2023-05-v4.9"]
+        },
+        {
+          "timestamp": 1685059200,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 10, "differs": 16, "none": 20 },
+          "lines": { "total": 6078, "covered": 4212 },
+          "reports": ["zellic-scroll-bridge-rollup-audit-2023-05"]
+        },
+        {
+          "timestamp": 1685377355,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 10, "differs": 20, "none": 22 },
+          "lines": { "total": 6838, "covered": 4875 },
+          "changes": [
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x543bA4AADBAb8f9025686Bd03993043599c6fB04",
+              "name": "SuperchainProxyAdmin",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1686067127,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 23, "differs": 35, "none": 53 },
+          "lines": { "total": 15594, "covered": 8459 },
+          "changes": [
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1686700800,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 24, "differs": 38, "none": 49 },
+          "lines": { "total": 15594, "covered": 9262 },
+          "reports": ["code4rena-zksync-era-system-contracts-2023-03"]
+        },
+        {
+          "timestamp": 1688169600,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 28, "differs": 34, "none": 49 },
+          "lines": { "total": 15594, "covered": 9338 },
+          "reports": ["sigmaprime-mantle-l2-rollup-2023-07"]
+        },
+        {
+          "timestamp": 1689552000,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 28, "differs": 34, "none": 49 },
+          "lines": { "total": 15594, "covered": 9338 },
+          "reports": ["secure3-mantle-v1-contest-2023-07"]
+        },
+        {
+          "timestamp": 1691625600,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 35, "differs": 27, "none": 49 },
+          "lines": { "total": 15594, "covered": 9685 },
+          "reports": ["code4rena-base-2023-08"]
+        },
+        {
+          "timestamp": 1696291200,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 36, "differs": 39, "none": 36 },
+          "lines": { "total": 15594, "covered": 10156 },
+          "reports": ["contracts__audits__2023-10-v5.0"]
+        },
+        {
+          "timestamp": 1704931200,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 38, "differs": 39, "none": 34 },
+          "lines": { "total": 15594, "covered": 10382 },
+          "reports": ["trust-superchainconfig-upgrade-2024-01"]
+        },
+        {
+          "timestamp": 1705954799,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 43, "differs": 44, "none": 39 },
+          "lines": { "total": 17353, "covered": 11412 },
+          "changes": [
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1706745600,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 43, "differs": 50, "none": 33 },
+          "lines": { "total": 17353, "covered": 12334 },
+          "reports": ["sigma-prime-taiko-smart-contracts-2024-02"]
+        },
+        {
+          "timestamp": 1707955200,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 43, "differs": 50, "none": 33 },
+          "lines": { "total": 17353, "covered": 12366 },
+          "reports": ["cantina-mcp-l1-2024-02"]
+        },
+        {
+          "timestamp": 1708983851,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 42, "differs": 47, "none": 36 },
+          "lines": { "total": 16205, "covered": 11108 },
+          "changes": [
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1709510400,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 44, "differs": 52, "none": 29 },
+          "lines": { "total": 16205, "covered": 11923 },
+          "reports": ["secure3-mantle-v2-tectonic-2024-03"]
+        },
+        {
+          "timestamp": 1710460800,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 44, "differs": 52, "none": 29 },
+          "lines": { "total": 16205, "covered": 11923 },
+          "reports": ["openzeppelin-mantle-v2-solidity-contracts-2024-03"]
+        },
+        {
+          "timestamp": 1712868599,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 48, "differs": 48, "none": 29 },
+          "lines": { "total": 16625, "covered": 12473 },
+          "changes": [
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1713398400,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 57, "differs": 51, "none": 17 },
+          "lines": { "total": 16625, "covered": 13171 },
+          "reports": ["secure3-mantle-v2-public-contest-2024-04"]
+        },
+        {
+          "timestamp": 1714089600,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 57, "differs": 51, "none": 17 },
+          "lines": { "total": 16625, "covered": 13139 },
+          "reports": ["code4rena-taiko-2024-04"]
+        },
+        {
+          "timestamp": 1715299200,
+          "contracts": 11,
+          "withoutSource": 0,
+          "units": { "identical": 57, "differs": 51, "none": 17 },
+          "lines": { "total": 16625, "covered": 13139 },
+          "reports": ["secure3-mantle-v2-public-contest-final-2024-05"]
+        },
+        {
+          "timestamp": 1715887043,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 62, "differs": 59, "none": 27 },
+          "lines": { "total": 19566, "covered": 14173 },
+          "changes": [
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1717149791,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 92, "differs": 60, "none": 30 },
+          "lines": { "total": 22262, "covered": 16400 },
+          "changes": [
+            {
+              "address": "eth:0x24424336F04440b1c28685a38303aC33C9D14a25",
+              "name": "LivenessGuard",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x0454092516c9A4d636d3CAfA1e82161376C8a748",
+              "name": "LivenessModule",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1717632000,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 94, "differs": 61, "none": 27 },
+          "lines": { "total": 22262, "covered": 16840 },
+          "reports": ["cantina-safe-extensions-2024-06"]
+        },
+        {
+          "timestamp": 1717718400,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 94, "differs": 62, "none": 26 },
+          "lines": { "total": 22262, "covered": 17020 },
+          "reports": ["sherlock-fault-proofs-2024-06"]
+        },
+        {
+          "timestamp": 1718037779,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 88, "differs": 68, "none": 33 },
+          "lines": { "total": 23376, "covered": 16921 },
+          "changes": [
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1718755200,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 88, "differs": 68, "none": 33 },
+          "lines": { "total": 23376, "covered": 16921 },
+          "reports": ["openzeppelin-taiko-protocol-2024-06"]
+        },
+        {
+          "timestamp": 1723593600,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 102, "differs": 66, "none": 21 },
+          "lines": { "total": 23376, "covered": 17519 },
+          "reports": ["spearbit-fault-proofs-no-mips-2024-08"]
+        },
+        {
+          "timestamp": 1723766400,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 102, "differs": 66, "none": 21 },
+          "lines": { "total": 23376, "covered": 17519 },
+          "reports": ["code4rena-superchain-2024-08"]
+        },
+        {
+          "timestamp": 1736812800,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 102, "differs": 66, "none": 21 },
+          "lines": { "total": 23376, "covered": 17519 },
+          "reports": ["certora-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1737729695,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 99, "differs": 65, "none": 22 },
+          "lines": { "total": 24104, "covered": 17276 },
+          "changes": [
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1741132800,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 99, "differs": 65, "none": 22 },
+          "lines": { "total": 24104, "covered": 17309 },
+          "reports": ["spearbit-upgrade13-2025-02"]
+        },
+        {
+          "timestamp": 1741478400,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 100, "differs": 65, "none": 21 },
+          "lines": { "total": 24104, "covered": 17329 },
+          "reports": ["cantina-eip7702-2025-02"]
+        },
+        {
+          "timestamp": 1742342400,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 100, "differs": 65, "none": 21 },
+          "lines": { "total": 24104, "covered": 17329 },
+          "reports": ["spearbit-interop-contracts-2025-03"]
+        },
+        {
+          "timestamp": 1743612623,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 94, "differs": 50, "none": 14 },
+          "lines": { "total": 18072, "covered": 14097 },
+          "changes": [
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1745511383,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 92, "differs": 53, "none": 14 },
+          "lines": { "total": 18473, "covered": 14372 },
+          "changes": [
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1747699200,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 94, "differs": 53, "none": 12 },
+          "lines": { "total": 18473, "covered": 14647 },
+          "reports": [
+            "spearbit-interop-portal-2025-05",
+            "spearbit-upgrade16-2025-05"
+          ]
+        },
+        {
+          "timestamp": 1748390400,
+          "contracts": 14,
+          "withoutSource": 0,
+          "units": { "identical": 94, "differs": 53, "none": 12 },
+          "lines": { "total": 18473, "covered": 14647 },
+          "reports": ["ackee-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1748963099,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 114, "differs": 57, "none": 12 },
+          "lines": { "total": 20682, "covered": 16827 },
+          "changes": [
+            {
+              "address": "eth:0x76fC2F971FB355D0453cF9F64d3F9E4f640E1754",
+              "name": "DeputyPauseModule",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1748995200,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 114, "differs": 57, "none": 12 },
+          "lines": { "total": 20682, "covered": 16827 },
+          "reports": ["cantina-interop-portal-2025-04"]
+        },
+        {
+          "timestamp": 1751328000,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 114, "differs": 57, "none": 12 },
+          "lines": { "total": 20682, "covered": 16842 },
+          "reports": ["nethermind-nm-0561-celo-custom-gas-token-2025-07-01"]
+        },
+        {
+          "timestamp": 1752710400,
+          "contracts": 15,
+          "withoutSource": 0,
+          "units": { "identical": 115, "differs": 56, "none": 12 },
+          "lines": { "total": 20682, "covered": 16845 },
+          "reports": ["contracts__audits__2025-07-v5.4"]
+        },
+        {
+          "timestamp": 1753379243,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 181, "differs": 70, "none": 24 },
+          "lines": { "total": 29806, "covered": 22754 },
+          "changes": [
+            {
+              "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
+              "name": "AnchorStateRegistry",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
+              "name": "ETHLockbox",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1759422923,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 178, "differs": 73, "none": 26 },
+          "lines": { "total": 29713, "covered": 22548 },
+          "changes": [
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1759795200,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 181, "differs": 70, "none": 26 },
+          "lines": { "total": 29713, "covered": 22639 },
+          "reports": ["spearbit-u16a-2025-09"]
+        },
+        {
+          "timestamp": 1761523200,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 181, "differs": 71, "none": 25 },
+          "lines": { "total": 29713, "covered": 22676 },
+          "reports": ["cantina-u17-2025-10"]
+        },
+        {
+          "timestamp": 1764092795,
+          "contracts": 17,
+          "withoutSource": 0,
+          "units": { "identical": 181, "differs": 71, "none": 25 },
+          "lines": { "total": 29826, "covered": 22789 },
+          "changes": [
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1764596735,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 198, "differs": 76, "none": 27 },
+          "lines": { "total": 34396, "covered": 25354 },
+          "changes": [
+            {
+              "address": "eth:0xA8447329e52F64AED2bFc9E7a2506F7D369f483a",
+              "name": "SaferSafes",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1768176000,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 199, "differs": 78, "none": 24 },
+          "lines": { "total": 34396, "covered": 25721 },
+          "reports": ["cantina-u18-2026-01"]
+        },
+        {
+          "timestamp": 1770667859,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 205, "differs": 72, "none": 24 },
+          "lines": { "total": 34502, "covered": 25827 },
+          "changes": [
+            {
+              "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
+              "name": "AnchorStateRegistry",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1771200000,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 205, "differs": 72, "none": 24 },
+          "lines": { "total": 34502, "covered": 25827 },
+          "reports": ["certora-safe-allowance-v1-0-0"]
+        },
+        {
+          "timestamp": 1772150400,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 205, "differs": 72, "none": 24 },
+          "lines": { "total": 34502, "covered": 25827 },
+          "reports": ["contracts__audits__2026-02-v5.6"]
+        },
+        {
+          "timestamp": 1772236800,
+          "contracts": 18,
+          "withoutSource": 0,
+          "units": { "identical": 205, "differs": 72, "none": 24 },
+          "lines": { "total": 34502, "covered": 25827 },
+          "reports": ["hashlock-celo-optimism-superchain-2026-02"]
+        },
+        {
+          "timestamp": 1778190599,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 216, "differs": 74, "none": 26 },
+          "lines": { "total": 38950, "covered": 29495 },
+          "changes": [
+            {
+              "address": "eth:0xaCc005DCd857B401e4732E6F7837135A22825cfA",
+              "name": "MIPS",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x1E1d73536A081Ef2F355d29794547a9770Aeb1E0",
+              "name": "PreimageOracle",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1779494400,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 217, "differs": 73, "none": 26 },
+          "lines": { "total": 38950, "covered": 29498 },
+          "reports": ["cantina-u19-2026-05"]
+        },
+        {
+          "timestamp": 1781740800,
+          "contracts": 20,
+          "withoutSource": 0,
+          "units": { "identical": 217, "differs": 73, "none": 26 },
+          "lines": { "total": 38950, "covered": 29498 },
+          "reports": ["cantina-interop-l2-rereview-2026-06"]
+        },
+        {
+          "timestamp": 1782428747,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 198, "differs": 95, "none": 23 },
+          "lines": { "total": 38933, "covered": 30656 },
+          "changes": [
+            {
+              "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
+              "name": "AnchorStateRegistry",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
+              "name": "DelayedWETH",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xe5965Ab5962eDc7477C8520243A95517CD252fA9",
+              "name": "DisputeGameFactory",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
+              "name": "ETHLockbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1783526401,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 215, "differs": 125, "none": 30 },
+          "lines": { "total": 45709, "covered": 36061 },
+          "changes": [
+            {
+              "address": "oeth:0x4200000000000000000000000000000000000007",
+              "name": "L2CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "oeth:0x4200000000000000000000000000000000000018",
+              "name": "L2ProxyAdmin",
+              "kind": "upgraded"
+            },
+            {
+              "address": "oeth:0x4200000000000000000000000000000000000010",
+              "name": "L2StandardBridge",
+              "kind": "upgraded"
+            },
+            {
+              "address": "oeth:0x4200000000000000000000000000000000000016",
+              "name": "L2ToL1MessagePasser",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1785283200,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 215, "differs": 125, "none": 30 },
+          "lines": { "total": 45709, "covered": 36061 },
+          "reports": ["certora-safe-1-3-0"]
+        },
+        {
+          "timestamp": 1785974400,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 215, "differs": 125, "none": 30 },
+          "lines": { "total": 45709, "covered": 36061 },
+          "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+        },
+        {
+          "timestamp": 1786924800,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 215, "differs": 125, "none": 30 },
+          "lines": { "total": 45709, "covered": 36061 },
+          "reports": [
+            "nethermind-safe-1-3-0",
+            "nethermind-safe-allowance-v1-0-0"
+          ]
+        },
+        {
+          "timestamp": 1787184000,
+          "contracts": 21,
+          "withoutSource": 0,
+          "units": { "identical": 217, "differs": 123, "none": 30 },
+          "lines": { "total": 45709, "covered": 36142 },
+          "reports": ["cantina-upgrade20-2026-08"]
+        },
+        {
+          "timestamp": 1788049679,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 239, "differs": 131, "none": 33 },
+          "lines": { "total": 51687, "covered": 40653 },
+          "changes": [
+            {
+              "address": "eth:0x19AF533Cc2A2A55786DCB8672aA5717e64213208",
+              "name": "SuperFaultDisputeGame",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x5C3eb47cB0174aea522a2a9Ae79487139A53D691",
+              "name": "SuperPermissionedDisputeGame",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1790268683,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 244, "differs": 126, "none": 33 },
+          "lines": { "total": 51689, "covered": 40659 },
+          "changes": [
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1792972800,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 244, "differs": 126, "none": 33 },
+          "lines": { "total": 51689, "covered": 40659 },
+          "reports": ["blocksec-mantle-v2-elysium-2026-10"]
+        },
+        {
+          "timestamp": 1794787200,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 244, "differs": 126, "none": 33 },
+          "lines": { "total": 51689, "covered": 40659 },
+          "reports": ["cantina-upgrade21-2026-11"]
+        },
+        {
+          "timestamp": 1794871439,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 259, "differs": 119, "none": 35 },
+          "lines": { "total": 53369, "covered": 41086 },
+          "changes": [
+            {
+              "address": "eth:0x23B2C62946350F4246f9f9D027e071f0264FD113",
+              "name": "AnchorStateRegistry",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162",
+              "name": "DelayedWETH",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x322b47Ff1FA8D5611F761e3E275C45B71b294D43",
+              "name": "ETHLockbox",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x25ace71c97B33Cc4729CF772ae268934F7ab5fA1",
+              "name": "L1CrossDomainMessenger",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0xbEb5Fc579115071764c7423A4f12eDde41f106Ed",
+              "name": "OptimismPortal2",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x95703e0982140D16f8ebA6d158FccEde42f04a4C",
+              "name": "SuperchainConfig",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x229047fed2591dbec1eF1118d64F7aF3dB9EB290",
+              "name": "SystemConfig",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1794994625,
+          "contracts": 23,
+          "withoutSource": 0,
+          "units": { "identical": 264, "differs": 118, "none": 31 },
+          "lines": { "total": 53369, "covered": 42624 }
+        }
+      ],
+      "undatedReports": []
     }
   }
 }

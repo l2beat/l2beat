@@ -3,7 +3,7 @@
   "project": "zksync2",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
+    "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
   },
   "reports": {
     "openzeppelin-zksync-layer-1-2022-09": {
@@ -3403,6 +3403,13 @@
               "state": "included"
             },
             {
+              "name": "L1ERC20Bridge",
+              "kind": "contract",
+              "path": "l1-contracts/contracts/bridge/L1ERC20Bridge.sol",
+              "state": "included",
+              "partial": true
+            },
+            {
               "name": "UnsafeBytes",
               "kind": "library",
               "path": "l1-contracts/contracts/common/libraries/UnsafeBytes.sol",
@@ -3592,46 +3599,46 @@
             }
           ],
           "edges": [
-            [0, 9, "inherits"],
             [0, 10, "inherits"],
-            [0, 11, "uses"],
-            [1, 12, "inherits"],
-            [1, 9, "inherits"],
+            [0, 11, "inherits"],
+            [0, 12, "uses"],
+            [1, 13, "inherits"],
             [1, 10, "inherits"],
-            [1, 11, "uses"],
-            [1, 5, "uses"],
-            [1, 13, "uses"],
-            [2, 12, "inherits"],
-            [2, 9, "inherits"],
+            [1, 11, "inherits"],
+            [1, 12, "uses"],
+            [1, 6, "uses"],
+            [1, 14, "uses"],
+            [2, 13, "inherits"],
             [2, 10, "inherits"],
-            [2, 13, "uses"],
-            [3, 14, "inherits"],
-            [3, 15, "uses"],
+            [2, 11, "inherits"],
+            [2, 14, "uses"],
+            [3, 15, "inherits"],
             [3, 16, "uses"],
             [3, 17, "uses"],
             [3, 18, "uses"],
-            [3, 8, "uses"],
-            [4, 19, "inherits"],
-            [4, 15, "uses"],
-            [4, 20, "uses"],
-            [4, 8, "uses"],
-            [9, 21, "inherits"],
-            [9, 22, "inherits"],
-            [10, 21, "inherits"],
+            [3, 19, "uses"],
+            [3, 9, "uses"],
+            [4, 20, "inherits"],
+            [4, 16, "uses"],
+            [4, 21, "uses"],
+            [4, 9, "uses"],
+            [10, 22, "inherits"],
             [10, 23, "inherits"],
-            [11, 24, "uses"],
-            [16, 25, "inherits"],
-            [16, 26, "inherits"],
-            [16, 15, "uses"],
-            [18, 27, "uses"],
-            [21, 28, "uses"],
-            [22, 21, "inherits"],
-            [22, 23, "inherits"],
-            [23, 21, "inherits"]
+            [11, 22, "inherits"],
+            [11, 24, "inherits"],
+            [12, 25, "uses"],
+            [17, 26, "inherits"],
+            [17, 27, "inherits"],
+            [17, 16, "uses"],
+            [19, 28, "uses"],
+            [22, 29, "uses"],
+            [23, 22, "inherits"],
+            [23, 24, "inherits"],
+            [24, 22, "inherits"]
           ],
           "interfaces": 20,
           "explicitness": {
-            "own": { "named": 9, "total": 13 },
+            "own": { "named": 10, "total": 14 },
             "external": { "named": 0, "total": 16 }
           }
         }
@@ -14504,6 +14511,13 @@
       "date": "2026-08-06",
       "document": "_libs/safe/reports/come-du-crest-zodiac-roles-modifier-v3-2026-08.pdf"
     },
+    "contracts__audits__2018-10": {
+      "collections": ["_libs/openzeppelin"],
+      "title": "Open Zeppelin v2.0 Security Audit",
+      "auditor": "Level K",
+      "date": "2018-10-21",
+      "document": "_libs/openzeppelin/reports/contracts__audits__2018-10.pdf"
+    },
     "contracts__audits__2022-10-Checkpoints": {
       "collections": ["_libs/openzeppelin"],
       "title": "OpenZeppelin Checkpoints Library Audit",
@@ -14648,6 +14662,12 @@
       "auditor": "OpenZeppelin",
       "date": "2024-03-15",
       "document": "mantle/reports/2024_03-openzeppelin-mantle-v2-solidity-contracts-audit.pdf"
+    },
+    "openzeppelin-ovm-rollup-2021-03": {
+      "collections": ["optimism"],
+      "title": "OpenZeppelin OVM and Rollup Audit (March-May 2021)",
+      "auditor": "OpenZeppelin",
+      "document": "optimism/reports/2021_03-OVM_and_Rollup-OpenZeppelin.pdf"
     },
     "openzeppelin-scroll-layer1-audit-2023-07": {
       "collections": ["scroll"],
@@ -14992,6 +15012,34 @@
       "date": "2022-07-21",
       "document": "lido/reports/oxorio-lido-l2-2022-07.pdf"
     },
+    "peckshield-starkex-v1-0-2020-02": {
+      "collections": ["starknet"],
+      "title": "PeckShield StarkEx v1.0 Smart Contract Audit",
+      "auditor": "PeckShield",
+      "date": "2020-02-26",
+      "document": "starknet/reports/2020_02-peckshield-starkex-v1.0-audit.pdf"
+    },
+    "peckshield-starkex-v2-0-2020-10": {
+      "collections": ["starknet"],
+      "title": "PeckShield StarkEx V2 Smart Contract Audit",
+      "auditor": "PeckShield",
+      "date": "2020-10-26",
+      "document": "starknet/reports/2020_10-peckshield-starkex-v2.0-audit.pdf"
+    },
+    "peckshield-starkex-v3-0-2021-07": {
+      "collections": ["starknet"],
+      "title": "StarkEx v3.0 Smart Contract Audit",
+      "auditor": "PeckShield",
+      "date": "2021-07-02",
+      "document": "starknet/reports/peckshield-starkware-starkex-v3.0-2021-07.pdf"
+    },
+    "peckshield-starkex-v4-0-2021-11": {
+      "collections": ["starknet"],
+      "title": "StarkEx v4.0 Smart Contract Audit",
+      "auditor": "PeckShield",
+      "date": "2021-11-08",
+      "document": "starknet/reports/peckshield-starkware-starkex-v4.0-2021-11.pdf"
+    },
     "secure3-mantle-v1-contest-2023-07": {
       "collections": ["mantle"],
       "title": "Mantle Competitive Security Assessment",
@@ -15039,6 +15087,13 @@
       "title": "Mantle L2 Rollup Security Assessment",
       "auditor": "Sigma Prime",
       "document": "mantle/reports/2023_07-sigmaprime-mantle-l2-rollup-security-assessment.pdf"
+    },
+    "solidified-aztec-element-bridge-2022-05-11": {
+      "collections": ["aztecnetwork"],
+      "title": "Aztec Element Bridge Audit",
+      "auditor": "Solidified",
+      "date": "2022-05-11",
+      "document": "aztecnetwork/reports/Solidified - Aztec Element Bridge.pdf"
     },
     "spearbit-u16a-2025-09": {
       "collections": ["optimism"],
@@ -15147,6 +15202,8 @@
     "_libs/openzeppelin": { "name": "OpenZeppelin", "kind": "library" },
     "mantle": { "name": "Mantle", "kind": "project" },
     "scroll": { "name": "Scroll", "kind": "project" },
+    "starknet": { "name": "Starknet", "kind": "project" },
+    "aztecnetwork": { "name": "Aztec Network", "kind": "project" },
     "arbitrum": { "name": "Arbitrum One", "kind": "project" }
   },
   "auditedFiles": {
@@ -20158,6 +20215,1905 @@
         "reports": ["mixbytes-lido-aave-steth-2022-02"],
         "impliedBy": ["mixbytes-lido-aave-steth-2022-02"]
       }
+    }
+  },
+  "history": {
+    "launch": 1676384520,
+    "protocolOnly": {
+      "points": [
+        {
+          "timestamp": 1676384520,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 27, "differs": 19, "none": 22 },
+          "lines": { "total": 10055, "covered": 2990 },
+          "reports": [
+            "code4rena-zksync-v2-2022-10",
+            "openzeppelin-zksync-layer-1-2022-09",
+            "trailofbits-invariant-testing-2022-11"
+          ]
+        },
+        {
+          "timestamp": 1678233600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 29, "differs": 18, "none": 21 },
+          "lines": { "total": 10055, "covered": 3546 },
+          "reports": ["openzeppelin-zksync-l1-diff-2023-02"]
+        },
+        {
+          "timestamp": 1678320000,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 29, "differs": 18, "none": 21 },
+          "lines": { "total": 10055, "covered": 3599 },
+          "reports": ["openzeppelin-zksync-fee-model-token-bridge-2023-03"]
+        },
+        {
+          "timestamp": 1679594519,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 27, "differs": 20, "none": 21 },
+          "lines": { "total": 10102, "covered": 3557 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1680566400,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 47, "differs": 20, "none": 1 },
+          "lines": { "total": 10102, "covered": 9652 },
+          "reports": ["halborn-zksync-era-circuits-2023-04"]
+        },
+        {
+          "timestamp": 1682366591,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 52, "differs": 21, "none": 2 },
+          "lines": { "total": 11629, "covered": 11115 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1682899200,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 54, "differs": 20, "none": 1 },
+          "lines": { "total": 11629, "covered": 11311 },
+          "reports": ["openzeppelin-zksync-bridge-transfer-send-diff-2023-05"]
+        },
+        {
+          "timestamp": 1685059200,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 54, "differs": 20, "none": 1 },
+          "lines": { "total": 11629, "covered": 11311 },
+          "reports": ["zellic-scroll-bridge-rollup-audit-2023-05"]
+        },
+        {
+          "timestamp": 1688083200,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 54, "differs": 20, "none": 1 },
+          "lines": { "total": 11629, "covered": 11347 },
+          "reports": ["openzeppelin-zksync-upgrade-system-2023-06"]
+        },
+        {
+          "timestamp": 1688169600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 54, "differs": 20, "none": 1 },
+          "lines": { "total": 11629, "covered": 11347 },
+          "reports": ["sigmaprime-mantle-l2-rollup-2023-07"]
+        },
+        {
+          "timestamp": 1689552000,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 54, "differs": 20, "none": 1 },
+          "lines": { "total": 11629, "covered": 11347 },
+          "reports": ["secure3-mantle-v1-contest-2023-07"]
+        },
+        {
+          "timestamp": 1689638400,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 54, "differs": 20, "none": 1 },
+          "lines": { "total": 11629, "covered": 11347 },
+          "reports": ["openzeppelin-scroll-layer1-audit-2023-07"]
+        },
+        {
+          "timestamp": 1692180911,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 46, "differs": 28, "none": 1 },
+          "lines": { "total": 11664, "covered": 11212 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1693297691,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 24, "none": 2 },
+          "lines": { "total": 11696, "covered": 11088 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1694083991,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 24, "none": 2 },
+          "lines": { "total": 11716, "covered": 11106 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1694649600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 24, "none": 2 },
+          "lines": { "total": 11716, "covered": 11107 },
+          "reports": ["openzeppelin-zksync-l1messenger-upgrade-2023-09"]
+        },
+        {
+          "timestamp": 1701721751,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 23, "differs": 18, "none": 3 },
+          "lines": { "total": 4020, "covered": 3173 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1701734400,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 24, "differs": 20, "none": 0 },
+          "lines": { "total": 4020, "covered": 3956 },
+          "reports": ["openzeppelin-zksync-november-diff-2023-12"]
+        },
+        {
+          "timestamp": 1702425600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 24, "differs": 20, "none": 0 },
+          "lines": { "total": 4020, "covered": 3956 },
+          "reports": ["openzeppelin-zksync-short-term-fee-model-2023-12"]
+        },
+        {
+          "timestamp": 1703159495,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 36, "differs": 3, "none": 0 },
+          "lines": { "total": 3936, "covered": 3933 },
+          "reports": ["openzeppelin-zksync-december-diff-governance-2023-12"],
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1703203200,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 35, "differs": 5, "none": 0 },
+          "lines": { "total": 3968, "covered": 3945 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1704931200,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 36, "differs": 3, "none": 0 },
+          "lines": { "total": 3936, "covered": 3933 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1707143447,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 32, "differs": 7, "none": 0 },
+          "lines": { "total": 3850, "covered": 3840 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1707388607,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 30, "differs": 9, "none": 0 },
+          "lines": { "total": 3857, "covered": 3841 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1709164800,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 30, "differs": 9, "none": 0 },
+          "lines": { "total": 3857, "covered": 3841 },
+          "reports": ["code4rena-zksync-era-2023-10"]
+        },
+        {
+          "timestamp": 1710167531,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 30, "differs": 9, "none": 0 },
+          "lines": { "total": 3965, "covered": 3936 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1711497600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 30, "differs": 9, "none": 0 },
+          "lines": { "total": 3965, "covered": 3936 },
+          "reports": ["openzeppelin-zksync-state-transition-diff-2024-03"]
+        },
+        {
+          "timestamp": 1716940800,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 33, "differs": 6, "none": 0 },
+          "lines": { "total": 3965, "covered": 3942 },
+          "reports": ["code4rena-zksync-era-2024-03"]
+        },
+        {
+          "timestamp": 1717674923,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 30, "differs": 4, "none": 1 },
+          "lines": { "total": 4040, "covered": 3977 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1723161600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 30, "differs": 4, "none": 1 },
+          "lines": { "total": 4040, "covered": 3981 },
+          "reports": ["openzeppelin-zksync-custom-asset-bridge-2024-08"]
+        },
+        {
+          "timestamp": 1725840000,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 31, "differs": 4, "none": 0 },
+          "lines": { "total": 4040, "covered": 4024 },
+          "reports": ["openzeppelin-zksync-protocol-defense-2024-09"]
+        },
+        {
+          "timestamp": 1728777600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 33, "differs": 2, "none": 0 },
+          "lines": { "total": 4040, "covered": 4038 },
+          "reports": ["trust-security-zksync-era-contracts-2024-10"]
+        },
+        {
+          "timestamp": 1729728000,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 33, "differs": 2, "none": 0 },
+          "lines": { "total": 4040, "covered": 4038 },
+          "reports": ["openzeppelin-zksync-zkchain-gateway-upgrade-2024-10"]
+        },
+        {
+          "timestamp": 1733097600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 33, "differs": 2, "none": 0 },
+          "lines": { "total": 4040, "covered": 4038 },
+          "reports": ["codehawks-zksync-era-2024-10"]
+        },
+        {
+          "timestamp": 1736352035,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 33, "differs": 2, "none": 0 },
+          "lines": { "total": 4079, "covered": 4077 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1736520959,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 34, "differs": 1, "none": 0 },
+          "lines": { "total": 4456, "covered": 4455 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1741791551,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 1, "none": 0 },
+          "lines": { "total": 7260, "covered": 7259 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1743408047,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 1, "none": 0 },
+          "lines": { "total": 7363, "covered": 7362 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1746446579,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 2, "none": 0 },
+          "lines": { "total": 7458, "covered": 7456 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1750896000,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 2, "none": 0 },
+          "lines": { "total": 7458, "covered": 7456 },
+          "reports": ["openzeppelin-zksync-v29-release-2025-06"]
+        },
+        {
+          "timestamp": 1758289595,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 54, "differs": 2, "none": 0 },
+          "lines": { "total": 8301, "covered": 8299 },
+          "changes": [
+            {
+              "address": "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776",
+              "name": "ValidatorTimelock",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1760519351,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 54, "differs": 2, "none": 0 },
+          "lines": { "total": 8303, "covered": 8301 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1761131425,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 56, "differs": 8, "none": 0 },
+          "lines": { "total": 9238, "covered": 9219 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "zksync:0x11f943b2c77b743AB90f4A0Ae7d5A4e7FCA3E102",
+              "name": "L2SharedBridgeLegacy",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1775666447,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 59, "differs": 10, "none": 1 },
+          "lines": { "total": 10296, "covered": 10028 },
+          "changes": [
+            {
+              "address": "eth:0xdC26B08F0335b68721F64001C38b05D0BC9B539d",
+              "name": "EraMultisigValidator",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1778803200,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 65, "differs": 5, "none": 0 },
+          "lines": { "total": 10296, "covered": 10252 },
+          "reports": ["openzeppelin-zksync-v31-release-2026-05"]
+        },
+        {
+          "timestamp": 1788912000,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 65, "differs": 5, "none": 0 },
+          "lines": { "total": 10296, "covered": 10252 },
+          "reports": ["openzeppelin-zksync-v32-atomic-interop-2026-09"]
+        },
+        {
+          "timestamp": 1790857727,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 65, "differs": 5, "none": 0 },
+          "lines": { "total": 10400, "covered": 10356 },
+          "changes": [
+            {
+              "address": "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776",
+              "name": "ValidatorTimelock",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1793232000,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 65, "differs": 5, "none": 0 },
+          "lines": { "total": 10400, "covered": 10356 },
+          "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
+        },
+        {
+          "timestamp": 1793793311,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 81, "differs": 15, "none": 0 },
+          "lines": { "total": 15396, "covered": 15278 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1794528000,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 81, "differs": 15, "none": 0 },
+          "lines": { "total": 15396, "covered": 15278 },
+          "reports": [
+            "openzeppelin-zksync-v34-multi-proof-verification-2026-11"
+          ]
+        },
+        {
+          "timestamp": 1796919141,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 81, "differs": 15, "none": 0 },
+          "lines": { "total": 15396, "covered": 15278 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "relaxed": {
+      "points": [
+        {
+          "timestamp": 1676384520,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 27, "differs": 19, "none": 22 },
+          "lines": { "total": 10055, "covered": 2990 },
+          "reports": [
+            "code4rena-zksync-v2-2022-10",
+            "openzeppelin-bedrock-periphery-2022-09",
+            "openzeppelin-zksync-layer-1-2022-09",
+            "trailofbits-invariant-testing-2022-11"
+          ]
+        },
+        {
+          "timestamp": 1677801600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 27, "differs": 19, "none": 22 },
+          "lines": { "total": 10055, "covered": 2990 },
+          "reports": ["sherlock-bedrock-2023-03"]
+        },
+        {
+          "timestamp": 1678233600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 29, "differs": 18, "none": 21 },
+          "lines": { "total": 10055, "covered": 3546 },
+          "reports": ["openzeppelin-zksync-l1-diff-2023-02"]
+        },
+        {
+          "timestamp": 1678320000,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 35, "differs": 12, "none": 21 },
+          "lines": { "total": 10055, "covered": 3605 },
+          "reports": ["openzeppelin-zksync-fee-model-token-bridge-2023-03"]
+        },
+        {
+          "timestamp": 1679594519,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 33, "differs": 14, "none": 21 },
+          "lines": { "total": 10102, "covered": 3563 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1680220800,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 33, "differs": 14, "none": 21 },
+          "lines": { "total": 10102, "covered": 3563 },
+          "reports": ["openzeppelin-zksync-weth-bridge-2023-03"]
+        },
+        {
+          "timestamp": 1680566400,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 53, "differs": 14, "none": 1 },
+          "lines": { "total": 10102, "covered": 9658 },
+          "reports": ["halborn-zksync-era-circuits-2023-04"]
+        },
+        {
+          "timestamp": 1682366591,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 58, "differs": 16, "none": 1 },
+          "lines": { "total": 11629, "covered": 11164 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1682899200,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 60, "differs": 14, "none": 1 },
+          "lines": { "total": 11629, "covered": 11317 },
+          "reports": ["openzeppelin-zksync-bridge-transfer-send-diff-2023-05"]
+        },
+        {
+          "timestamp": 1688083200,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 60, "differs": 14, "none": 1 },
+          "lines": { "total": 11629, "covered": 11353 },
+          "reports": ["openzeppelin-zksync-upgrade-system-2023-06"]
+        },
+        {
+          "timestamp": 1688169600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 60, "differs": 14, "none": 1 },
+          "lines": { "total": 11629, "covered": 11353 },
+          "reports": ["sigmaprime-mantle-l2-rollup-2023-07"]
+        },
+        {
+          "timestamp": 1689552000,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 60, "differs": 14, "none": 1 },
+          "lines": { "total": 11629, "covered": 11353 },
+          "reports": ["secure3-mantle-v1-contest-2023-07"]
+        },
+        {
+          "timestamp": 1689638400,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 60, "differs": 14, "none": 1 },
+          "lines": { "total": 11629, "covered": 11353 },
+          "reports": ["openzeppelin-scroll-layer1-audit-2023-07"]
+        },
+        {
+          "timestamp": 1692180911,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 52, "differs": 22, "none": 1 },
+          "lines": { "total": 11664, "covered": 11218 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1693297691,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 55, "differs": 18, "none": 2 },
+          "lines": { "total": 11696, "covered": 11094 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1694083991,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 55, "differs": 18, "none": 2 },
+          "lines": { "total": 11716, "covered": 11112 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1694649600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 55, "differs": 18, "none": 2 },
+          "lines": { "total": 11716, "covered": 11113 },
+          "reports": ["openzeppelin-zksync-l1messenger-upgrade-2023-09"]
+        },
+        {
+          "timestamp": 1701721751,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 28, "differs": 13, "none": 3 },
+          "lines": { "total": 4020, "covered": 3178 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1701734400,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 32, "differs": 12, "none": 0 },
+          "lines": { "total": 4020, "covered": 3967 },
+          "reports": ["openzeppelin-zksync-november-diff-2023-12"]
+        },
+        {
+          "timestamp": 1702425600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 32, "differs": 12, "none": 0 },
+          "lines": { "total": 4020, "covered": 3967 },
+          "reports": ["openzeppelin-zksync-short-term-fee-model-2023-12"]
+        },
+        {
+          "timestamp": 1703159495,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 36, "differs": 3, "none": 0 },
+          "lines": { "total": 3936, "covered": 3933 },
+          "reports": ["openzeppelin-zksync-december-diff-governance-2023-12"],
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1703203200,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 36, "differs": 4, "none": 0 },
+          "lines": { "total": 3968, "covered": 3946 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1704931200,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 36, "differs": 3, "none": 0 },
+          "lines": { "total": 3936, "covered": 3933 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1707143447,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 32, "differs": 7, "none": 0 },
+          "lines": { "total": 3850, "covered": 3840 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1707388607,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 30, "differs": 9, "none": 0 },
+          "lines": { "total": 3857, "covered": 3841 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1709164800,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 30, "differs": 9, "none": 0 },
+          "lines": { "total": 3857, "covered": 3841 },
+          "reports": ["code4rena-zksync-era-2023-10"]
+        },
+        {
+          "timestamp": 1710167531,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 30, "differs": 9, "none": 0 },
+          "lines": { "total": 3965, "covered": 3936 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1711497600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 33, "differs": 6, "none": 0 },
+          "lines": { "total": 3965, "covered": 3942 },
+          "reports": ["openzeppelin-zksync-state-transition-diff-2024-03"]
+        },
+        {
+          "timestamp": 1716940800,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 33, "differs": 6, "none": 0 },
+          "lines": { "total": 3965, "covered": 3942 },
+          "reports": ["code4rena-zksync-era-2024-03"]
+        },
+        {
+          "timestamp": 1717674923,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 30, "differs": 4, "none": 1 },
+          "lines": { "total": 4040, "covered": 3977 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1723161600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 30, "differs": 4, "none": 1 },
+          "lines": { "total": 4040, "covered": 3994 },
+          "reports": ["openzeppelin-zksync-custom-asset-bridge-2024-08"]
+        },
+        {
+          "timestamp": 1725840000,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 31, "differs": 4, "none": 0 },
+          "lines": { "total": 4040, "covered": 4024 },
+          "reports": ["openzeppelin-zksync-protocol-defense-2024-09"]
+        },
+        {
+          "timestamp": 1728777600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 34, "differs": 1, "none": 0 },
+          "lines": { "total": 4040, "covered": 4039 },
+          "reports": ["trust-security-zksync-era-contracts-2024-10"]
+        },
+        {
+          "timestamp": 1729728000,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 34, "differs": 1, "none": 0 },
+          "lines": { "total": 4040, "covered": 4039 },
+          "reports": ["openzeppelin-zksync-zkchain-gateway-upgrade-2024-10"]
+        },
+        {
+          "timestamp": 1730073600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 34, "differs": 1, "none": 0 },
+          "lines": { "total": 4040, "covered": 4039 },
+          "reports": [
+            "openzeppelin-zksync-zkchain-upgrades-libraries-diff-2024-10"
+          ]
+        },
+        {
+          "timestamp": 1733097600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 34, "differs": 1, "none": 0 },
+          "lines": { "total": 4040, "covered": 4039 },
+          "reports": ["codehawks-zksync-era-2024-10"]
+        },
+        {
+          "timestamp": 1734566400,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 34, "differs": 1, "none": 0 },
+          "lines": { "total": 4040, "covered": 4039 },
+          "reports": ["audittens-zksync-gateway-2024-12"]
+        },
+        {
+          "timestamp": 1736352035,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 34, "differs": 1, "none": 0 },
+          "lines": { "total": 4079, "covered": 4078 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1736520959,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 34, "differs": 1, "none": 0 },
+          "lines": { "total": 4456, "covered": 4455 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1739145600,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 34, "differs": 1, "none": 0 },
+          "lines": { "total": 4456, "covered": 4455 },
+          "reports": [
+            "openzeppelin-zksync-zkchain-release-candidate-2025-02",
+            "openzeppelin-zksync-zkchain-release-candidate-e3dd33c-2025-02"
+          ]
+        },
+        {
+          "timestamp": 1741791551,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 1, "none": 0 },
+          "lines": { "total": 7260, "covered": 7259 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1743408047,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 1, "none": 0 },
+          "lines": { "total": 7363, "covered": 7362 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1746446579,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 2, "none": 0 },
+          "lines": { "total": 7458, "covered": 7456 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1750896000,
+          "contracts": 2,
+          "withoutSource": 0,
+          "units": { "identical": 49, "differs": 2, "none": 0 },
+          "lines": { "total": 7458, "covered": 7456 },
+          "reports": ["openzeppelin-zksync-v29-release-2025-06"]
+        },
+        {
+          "timestamp": 1758289595,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 54, "differs": 2, "none": 0 },
+          "lines": { "total": 8301, "covered": 8299 },
+          "changes": [
+            {
+              "address": "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776",
+              "name": "ValidatorTimelock",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1760519351,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 54, "differs": 2, "none": 0 },
+          "lines": { "total": 8303, "covered": 8301 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1761131425,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 56, "differs": 8, "none": 0 },
+          "lines": { "total": 9238, "covered": 9219 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "zksync:0x11f943b2c77b743AB90f4A0Ae7d5A4e7FCA3E102",
+              "name": "L2SharedBridgeLegacy",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1775666447,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 59, "differs": 10, "none": 1 },
+          "lines": { "total": 10296, "covered": 10028 },
+          "changes": [
+            {
+              "address": "eth:0xdC26B08F0335b68721F64001C38b05D0BC9B539d",
+              "name": "EraMultisigValidator",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1778803200,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 65, "differs": 5, "none": 0 },
+          "lines": { "total": 10296, "covered": 10252 },
+          "reports": ["openzeppelin-zksync-v31-release-2026-05"]
+        },
+        {
+          "timestamp": 1788912000,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 65, "differs": 5, "none": 0 },
+          "lines": { "total": 10296, "covered": 10252 },
+          "reports": ["openzeppelin-zksync-v32-atomic-interop-2026-09"]
+        },
+        {
+          "timestamp": 1790857727,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 65, "differs": 5, "none": 0 },
+          "lines": { "total": 10400, "covered": 10356 },
+          "changes": [
+            {
+              "address": "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776",
+              "name": "ValidatorTimelock",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1793232000,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 65, "differs": 5, "none": 0 },
+          "lines": { "total": 10400, "covered": 10356 },
+          "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
+        },
+        {
+          "timestamp": 1793793311,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 83, "differs": 13, "none": 0 },
+          "lines": { "total": 15396, "covered": 15303 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1794355200,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 83, "differs": 13, "none": 0 },
+          "lines": { "total": 15396, "covered": 15303 },
+          "reports": [
+            "openzeppelin-zksync-v35-upgrades-mechanism-redesign-2026-11"
+          ]
+        },
+        {
+          "timestamp": 1794528000,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 83, "differs": 13, "none": 0 },
+          "lines": { "total": 15396, "covered": 15303 },
+          "reports": [
+            "openzeppelin-zksync-v34-multi-proof-verification-2026-11"
+          ]
+        },
+        {
+          "timestamp": 1796919141,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 83, "differs": 13, "none": 0 },
+          "lines": { "total": 15396, "covered": 15303 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "withLibs": {
+      "points": [
+        {
+          "timestamp": 1676384520,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 31, "differs": 21, "none": 32 },
+          "lines": { "total": 15046, "covered": 6774 },
+          "reports": [
+            "code4rena-zksync-v2-2022-10",
+            "contracts__audits__2018-10",
+            "contracts__audits__2022-10-Checkpoints",
+            "contracts__audits__2022-10-ERC4626",
+            "openzeppelin-ovm-rollup-2021-03",
+            "openzeppelin-zksync-layer-1-2022-09",
+            "peckshield-starkex-v1-0-2020-02",
+            "peckshield-starkex-v2-0-2020-10",
+            "peckshield-starkex-v3-0-2021-07",
+            "peckshield-starkex-v4-0-2021-11",
+            "solidified-aztec-element-bridge-2022-05-11",
+            "trailofbits-invariant-testing-2022-11"
+          ]
+        },
+        {
+          "timestamp": 1678233600,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 33, "differs": 20, "none": 31 },
+          "lines": { "total": 15046, "covered": 7330 },
+          "reports": ["openzeppelin-zksync-l1-diff-2023-02"]
+        },
+        {
+          "timestamp": 1678320000,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 33, "differs": 20, "none": 31 },
+          "lines": { "total": 15046, "covered": 7383 },
+          "reports": ["openzeppelin-zksync-fee-model-token-bridge-2023-03"]
+        },
+        {
+          "timestamp": 1679594519,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 31, "differs": 22, "none": 31 },
+          "lines": { "total": 15093, "covered": 7341 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1680566400,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 51, "differs": 22, "none": 11 },
+          "lines": { "total": 15093, "covered": 13436 },
+          "reports": ["halborn-zksync-era-circuits-2023-04"]
+        },
+        {
+          "timestamp": 1682366591,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 57, "differs": 23, "none": 12 },
+          "lines": { "total": 17735, "covered": 16014 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1682899200,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 59, "differs": 22, "none": 11 },
+          "lines": { "total": 17735, "covered": 16210 },
+          "reports": ["openzeppelin-zksync-bridge-transfer-send-diff-2023-05"]
+        },
+        {
+          "timestamp": 1683590400,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 59, "differs": 23, "none": 10 },
+          "lines": { "total": 17735, "covered": 16297 },
+          "reports": ["contracts__audits__2023-05-v4.9"]
+        },
+        {
+          "timestamp": 1685059200,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 59, "differs": 23, "none": 10 },
+          "lines": { "total": 17735, "covered": 16297 },
+          "reports": ["zellic-scroll-bridge-rollup-audit-2023-05"]
+        },
+        {
+          "timestamp": 1686700800,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 62, "differs": 23, "none": 7 },
+          "lines": { "total": 17735, "covered": 16975 },
+          "reports": ["code4rena-zksync-era-system-contracts-2023-03"]
+        },
+        {
+          "timestamp": 1688083200,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 62, "differs": 23, "none": 7 },
+          "lines": { "total": 17735, "covered": 17011 },
+          "reports": ["openzeppelin-zksync-upgrade-system-2023-06"]
+        },
+        {
+          "timestamp": 1688169600,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 62, "differs": 24, "none": 6 },
+          "lines": { "total": 17735, "covered": 17107 },
+          "reports": ["sigmaprime-mantle-l2-rollup-2023-07"]
+        },
+        {
+          "timestamp": 1689552000,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 62, "differs": 24, "none": 6 },
+          "lines": { "total": 17735, "covered": 17107 },
+          "reports": ["secure3-mantle-v1-contest-2023-07"]
+        },
+        {
+          "timestamp": 1689638400,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 62, "differs": 24, "none": 6 },
+          "lines": { "total": 17735, "covered": 17107 },
+          "reports": ["openzeppelin-scroll-layer1-audit-2023-07"]
+        },
+        {
+          "timestamp": 1692180911,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 54, "differs": 32, "none": 6 },
+          "lines": { "total": 17770, "covered": 16972 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1693297691,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 57, "differs": 28, "none": 7 },
+          "lines": { "total": 17802, "covered": 16848 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1694083991,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 57, "differs": 28, "none": 7 },
+          "lines": { "total": 17822, "covered": 16866 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1694649600,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 57, "differs": 28, "none": 7 },
+          "lines": { "total": 17822, "covered": 16867 },
+          "reports": ["openzeppelin-zksync-l1messenger-upgrade-2023-09"]
+        },
+        {
+          "timestamp": 1695859200,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 57, "differs": 28, "none": 7 },
+          "lines": { "total": 17822, "covered": 16867 },
+          "reports": ["verilog-lido-mantle-l2-erc20-token-bridge-2023-09"]
+        },
+        {
+          "timestamp": 1696291200,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 58, "differs": 31, "none": 3 },
+          "lines": { "total": 17822, "covered": 17018 },
+          "reports": ["contracts__audits__2023-10-v5.0"]
+        },
+        {
+          "timestamp": 1701721751,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 32, "differs": 25, "none": 4 },
+          "lines": { "total": 10126, "covered": 9084 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1701734400,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 33, "differs": 27, "none": 1 },
+          "lines": { "total": 10126, "covered": 9867 },
+          "reports": ["openzeppelin-zksync-november-diff-2023-12"]
+        },
+        {
+          "timestamp": 1702425600,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 33, "differs": 27, "none": 1 },
+          "lines": { "total": 10126, "covered": 9867 },
+          "reports": ["openzeppelin-zksync-short-term-fee-model-2023-12"]
+        },
+        {
+          "timestamp": 1703159495,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 10, "none": 1 },
+          "lines": { "total": 10042, "covered": 9844 },
+          "reports": ["openzeppelin-zksync-december-diff-governance-2023-12"],
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1703203200,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 44, "differs": 12, "none": 1 },
+          "lines": { "total": 10074, "covered": 9856 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1704931200,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 45, "differs": 10, "none": 1 },
+          "lines": { "total": 10042, "covered": 9844 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1707143447,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 41, "differs": 14, "none": 1 },
+          "lines": { "total": 9950, "covered": 9745 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1707388607,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 39, "differs": 16, "none": 1 },
+          "lines": { "total": 9984, "covered": 9773 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1709164800,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 39, "differs": 16, "none": 1 },
+          "lines": { "total": 9984, "covered": 9773 },
+          "reports": ["code4rena-zksync-era-2023-10"]
+        },
+        {
+          "timestamp": 1710167531,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 39, "differs": 16, "none": 1 },
+          "lines": { "total": 10092, "covered": 9868 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1711497600,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 39, "differs": 16, "none": 1 },
+          "lines": { "total": 10092, "covered": 9868 },
+          "reports": ["openzeppelin-zksync-state-transition-diff-2024-03"]
+        },
+        {
+          "timestamp": 1716940800,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 42, "differs": 13, "none": 1 },
+          "lines": { "total": 10092, "covered": 9874 },
+          "reports": ["code4rena-zksync-era-2024-03"]
+        },
+        {
+          "timestamp": 1717674923,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 39, "differs": 11, "none": 2 },
+          "lines": { "total": 10167, "covered": 9909 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1723161600,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 39, "differs": 11, "none": 2 },
+          "lines": { "total": 10167, "covered": 9913 },
+          "reports": ["openzeppelin-zksync-custom-asset-bridge-2024-08"]
+        },
+        {
+          "timestamp": 1725840000,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 40, "differs": 11, "none": 1 },
+          "lines": { "total": 10167, "covered": 9956 },
+          "reports": ["openzeppelin-zksync-protocol-defense-2024-09"]
+        },
+        {
+          "timestamp": 1728777600,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 42, "differs": 9, "none": 1 },
+          "lines": { "total": 10167, "covered": 9970 },
+          "reports": ["trust-security-zksync-era-contracts-2024-10"]
+        },
+        {
+          "timestamp": 1729728000,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 42, "differs": 9, "none": 1 },
+          "lines": { "total": 10167, "covered": 9970 },
+          "reports": ["openzeppelin-zksync-zkchain-gateway-upgrade-2024-10"]
+        },
+        {
+          "timestamp": 1733097600,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 42, "differs": 9, "none": 1 },
+          "lines": { "total": 10167, "covered": 9970 },
+          "reports": ["codehawks-zksync-era-2024-10"]
+        },
+        {
+          "timestamp": 1736352035,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 42, "differs": 9, "none": 1 },
+          "lines": { "total": 10206, "covered": 10009 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1736520959,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 43, "differs": 8, "none": 1 },
+          "lines": { "total": 10583, "covered": 10387 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1741791551,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 66, "differs": 15, "none": 1 },
+          "lines": { "total": 16407, "covered": 16191 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1743408047,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 67, "differs": 15, "none": 1 },
+          "lines": { "total": 16510, "covered": 16294 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1746446579,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 66, "differs": 16, "none": 1 },
+          "lines": { "total": 16605, "covered": 16388 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1750896000,
+          "contracts": 3,
+          "withoutSource": 0,
+          "units": { "identical": 66, "differs": 16, "none": 1 },
+          "lines": { "total": 16605, "covered": 16388 },
+          "reports": ["openzeppelin-zksync-v29-release-2025-06"]
+        },
+        {
+          "timestamp": 1758289595,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 77, "differs": 21, "none": 3 },
+          "lines": { "total": 20102, "covered": 19688 },
+          "changes": [
+            {
+              "address": "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776",
+              "name": "ValidatorTimelock",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1760519351,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 77, "differs": 21, "none": 3 },
+          "lines": { "total": 20104, "covered": 19690 },
+          "changes": [
+            {
+              "address": "eth:0x57891966931Eb4Bb6FB81430E6cE0A03AAbDe063",
+              "name": "L1ERC20Bridge",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1761131425,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 84, "differs": 40, "none": 8 },
+          "lines": { "total": 22901, "covered": 21882 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            },
+            {
+              "address": "zksync:0x11f943b2c77b743AB90f4A0Ae7d5A4e7FCA3E102",
+              "name": "L2SharedBridgeLegacy",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1772150400,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 84, "differs": 40, "none": 8 },
+          "lines": { "total": 22901, "covered": 21882 },
+          "reports": ["contracts__audits__2026-02-v5.6"]
+        },
+        {
+          "timestamp": 1775666447,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 95, "differs": 51, "none": 13 },
+          "lines": { "total": 27574, "covered": 25858 },
+          "changes": [
+            {
+              "address": "eth:0xdC26B08F0335b68721F64001C38b05D0BC9B539d",
+              "name": "EraMultisigValidator",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x0D8d1be440f997bDB9CA44C0140fD12551f99BBB",
+              "name": "ProxyAdmin",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1778803200,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 101, "differs": 46, "none": 12 },
+          "lines": { "total": 27574, "covered": 26082 },
+          "reports": ["openzeppelin-zksync-v31-release-2026-05"]
+        },
+        {
+          "timestamp": 1788912000,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 101, "differs": 46, "none": 12 },
+          "lines": { "total": 27574, "covered": 26082 },
+          "reports": ["openzeppelin-zksync-v32-atomic-interop-2026-09"]
+        },
+        {
+          "timestamp": 1790857727,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 101, "differs": 46, "none": 12 },
+          "lines": { "total": 27678, "covered": 26186 },
+          "changes": [
+            {
+              "address": "eth:0x2e5110cF18678Ec99818bFAa849B8C881744b776",
+              "name": "ValidatorTimelock",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1793232000,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 101, "differs": 46, "none": 12 },
+          "lines": { "total": 27678, "covered": 26186 },
+          "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
+        },
+        {
+          "timestamp": 1793793311,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 124, "differs": 58, "none": 12 },
+          "lines": { "total": 37079, "covered": 35507 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1794528000,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 124, "differs": 58, "none": 12 },
+          "lines": { "total": 37079, "covered": 35507 },
+          "reports": [
+            "openzeppelin-zksync-v34-multi-proof-verification-2026-11"
+          ]
+        },
+        {
+          "timestamp": 1796919141,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 124, "differs": 58, "none": 12 },
+          "lines": { "total": 37079, "covered": 35507 }
+        }
+      ],
+      "undatedReports": []
     }
   }
 }

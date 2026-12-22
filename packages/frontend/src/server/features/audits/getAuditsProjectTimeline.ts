@@ -1,9 +1,9 @@
 import type { OssificationHistory } from '@l2beat/shared/frontend'
 import { measureOssification } from '@l2beat/shared/frontend'
 import { UnixTime } from '@l2beat/shared-pure'
+import type { AuditsReadingMode } from '~/components/audits/AuditsReadingMode'
 import type {
   AuditsCoverageHistory,
-  AuditsOtherReport,
   AuditsProjectReport,
   AuditsProjectTimeline,
   AuditsSummaryTimeline,
@@ -14,24 +14,21 @@ const MIN_WINDOW = 365 * UnixTime.DAY
 export interface AuditsTimelineSources {
   /** The project's audits, own and stack, ascending. See getAuditsProjectReports. */
   audits: AuditsProjectReport[]
-  /** Dated matched reports that are not project audits, any order. */
-  otherAudits: AuditsOtherReport[]
   ossification: {
     history: OssificationHistory | undefined
     href: string | undefined
   }
   /** See getAuditsLaunch. */
   launch: number | null
-  /** See getAuditsCoverageHistory; drawn under the timeline. */
-  coverageHistory?: AuditsCoverageHistory
+  /** See getAuditsCoverageHistory. */
+  coverageHistories?: Record<AuditsReadingMode, AuditsCoverageHistory>
 }
 
 /**
  * The project's audits, own and stack, next to the critical code changes of
  * its ossification perimeter, from its launch to now. State changes of the
  * perimeter alter no deployed code, so they take no part here. Projects
- * outside the perimeter get the audits alone. Other matched reports are
- * carried along for the chart's toggle and take no part in the statistics.
+ * outside the perimeter get the audits alone.
  */
 export function getAuditsProjectTimeline(
   sources: AuditsTimelineSources,
@@ -54,9 +51,6 @@ export function getAuditsProjectTimeline(
 
   return {
     audits,
-    otherAudits: [...sources.otherAudits].sort(
-      (a, b) => a.timestamp - b.timestamp,
-    ),
     criticalChanges,
     hasOssification: measured !== undefined,
     ossificationHref: measured ? ossification.href : undefined,
@@ -74,11 +68,6 @@ export function getAuditsProjectTimeline(
       measured && launch !== null && criticalChanges.length > 0
         ? Math.max(0, now - launch) / criticalChanges.length
         : null,
-    criticalChangesSinceLatestAudit: measured
-      ? criticalChanges.filter(
-          (timestamp) => !latestAudit || timestamp > latestAudit.timestamp,
-        ).length
-      : null,
     from: Math.min(
       now - MIN_WINDOW,
       launch ?? Number.POSITIVE_INFINITY,
@@ -86,9 +75,9 @@ export function getAuditsProjectTimeline(
       criticalChanges[0] ?? Number.POSITIVE_INFINITY,
     ),
     to: now,
-    ...(sources.coverageHistory === undefined
+    ...(sources.coverageHistories === undefined
       ? {}
-      : { coverageHistory: sources.coverageHistory }),
+      : { coverageHistories: sources.coverageHistories }),
   }
 }
 
@@ -109,7 +98,6 @@ export function toAuditsSummaryTimeline(
     launch: timeline.launch,
     audits: timeline.audits.map((audit) => audit.timestamp),
     latestAudit: timeline.latestAudit?.timestamp ?? null,
-    criticalChangesSinceLatestAudit: timeline.criticalChangesSinceLatestAudit,
   }
 }
 

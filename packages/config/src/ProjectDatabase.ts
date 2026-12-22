@@ -81,6 +81,7 @@ const schema = {
   ossificationHistory: 'TEXT',
   auditCoverage: 'TEXT',
   auditScope: 'TEXT',
+  auditPerimeter: 'TEXT',
   versions: 'TEXT',
 
   archivedAt: 'INTEGER',

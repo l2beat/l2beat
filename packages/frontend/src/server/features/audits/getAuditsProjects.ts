@@ -9,6 +9,7 @@ export const AUDITS_PROJECT_FIELDS = [
   'defiInfo',
   'privacyInfo',
   'auditScope',
+  'auditPerimeter',
 ] as const
 
 /** Every project with a committed audit-coverage.json. */

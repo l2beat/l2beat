@@ -4,9 +4,13 @@ import {
   countFullyCoveredContracts,
   fullyCoveredShare,
   linesCoveredShare,
+  projectCodeContracts,
 } from './countFullyCoveredContracts'
 import { reportOrigin } from './coverage/coverageReports'
-import { buildProjectCoverage } from './coverage/projectCoverage'
+import {
+  buildProjectCoverage,
+  type ProjectCoverage,
+} from './coverage/projectCoverage'
 import { coverageUnderReading } from './coverage/scopeReading'
 import { getAuditsCoverageHistory } from './getAuditsCoverageHistory'
 import { getAuditsProjectReports } from './getAuditsProjectReports'
@@ -18,6 +22,7 @@ import {
 } from './getAuditsProjectTimeline'
 import type {
   AuditsCoverageHistory,
+  AuditsProjectCodeNumbers,
   AuditsSummaryCoverageHistory,
   AuditsSummaryEntry,
 } from './types'
@@ -40,6 +45,17 @@ export async function getAuditsSummaryEntries(): Promise<AuditsSummaryEntry[]> {
       project.scalingInfo?.stacks,
       strict && { impliedBy: strict.impliedBy },
     )
+    const relaxed =
+      project.auditScope &&
+      coverageUnderReading(project.auditCoverage, project.auditScope, 'relaxed')
+    const relaxedModel =
+      relaxed &&
+      buildProjectCoverage(
+        relaxed.coverage,
+        project.id,
+        project.scalingInfo?.stacks,
+        { impliedBy: relaxed.impliedBy },
+      )
     const matchedOwn = [...model.matched].filter(
       (id) =>
         reportOrigin(id, model.coverage, project.id, model.stackCollection) ===
@@ -53,7 +69,6 @@ export async function getAuditsSummaryEntries(): Promise<AuditsSummaryEntry[]> {
           model.stackCollection,
           model.matched,
         ),
-        otherAudits: [],
         ossification: {
           history: project.ossificationHistory,
           href: undefined,
@@ -73,18 +88,21 @@ export async function getAuditsSummaryEntries(): Promise<AuditsSummaryEntry[]> {
       contractsWithoutSource: model.contractsWithoutSource,
       fullyCoveredContracts: countFullyCoveredContracts(model.contracts),
       coverage: { units: model.summary.units, lines: model.summary.lines },
+      protocolOnly: projectCodeNumbers(model),
+      relaxed: relaxedModel ? projectCodeNumbers(relaxedModel) : null,
       uniqueUnits: model.summary.uniqueUnits,
       ownReportsCount: matchedOwn,
       sharedReportsCount: model.matched.size - matchedOwn,
       discoveryTimestamp: model.coverage.discoveredAt,
       timeline: toAuditsSummaryTimeline(timeline),
       coverageHistory: toSummaryCoverageHistory(
-        // The history was generated before the readings existed and keeps
-        // the base one, so its last point can differ from the columns.
+        // The same code and reading as the columns beside it.
         getAuditsCoverageHistory(
-          project.auditCoverage,
+          model.coverage,
           project.id,
           model.stackCollection,
+          project.auditScope,
+          'protocolOnly',
         ),
       ),
     }
@@ -92,10 +110,20 @@ export async function getAuditsSummaryEntries(): Promise<AuditsSummaryEntry[]> {
   // The table's default order, so the index column matches it.
   return entries.sort(
     (a, b) =>
-      fullyCoveredShare(b) - fullyCoveredShare(a) ||
-      linesCoveredShare(b) - linesCoveredShare(a) ||
+      fullyCoveredShare(b.protocolOnly) - fullyCoveredShare(a.protocolOnly) ||
+      linesCoveredShare(b.protocolOnly) - linesCoveredShare(a.protocolOnly) ||
       a.name.localeCompare(b.name),
   )
+}
+
+function projectCodeNumbers(model: ProjectCoverage): AuditsProjectCodeNumbers {
+  const contracts = projectCodeContracts(model.contracts)
+  const { units, lines } = model.projectCodeSummary
+  return {
+    contracts: contracts.length,
+    fullyCoveredContracts: countFullyCoveredContracts(contracts),
+    coverage: { units, lines },
+  }
 }
 
 function toSummaryCoverageHistory(

@@ -1,3 +1,4 @@
+import type { AuditsReadingMode } from '~/components/audits/AuditsReadingMode'
 // View models served to the audits pages. They are derived on the server from
 // `project.auditCoverage` (the output of `l2b audit-coverage`, see
 // packages/l2b/src/implementations/audit-coverage/README.md) so that page
@@ -72,20 +73,6 @@ export interface AuditsProjectReport {
 }
 
 /**
- * A dated matched report that is not a project audit: a library audit or a
- * report of another project.
- */
-export interface AuditsOtherReport {
-  id: string
-  title: string
-  auditor: string
-  timestamp: number
-  url: string
-  origin: AuditReportOrigin
-  collectionName: string
-}
-
-/**
  * The project's whole life with its own audits on it, see
  * the summary table. Same scale as AuditsProjectTimeline.
  */
@@ -98,8 +85,6 @@ export interface AuditsSummaryTimeline {
   /** Project audit dates, own and stack, ascending. */
   audits: number[]
   latestAudit: number | null
-  /** Critical code changes after the latest audit; null without ossification. */
-  criticalChangesSinceLatestAudit: number | null
 }
 
 export interface AuditsSummaryEntry {
@@ -114,6 +99,13 @@ export interface AuditsSummaryEntry {
   /** Contracts whose every counted unit is identical to audited code. */
   fullyCoveredContracts: number
   coverage: AuditCoverageNumbers
+  /**
+   * The protocol's own code, libraries left out, read strictly: what the
+   * table shows first. The base result for a project without a scope.
+   */
+  protocolOnly: AuditsProjectCodeNumbers
+  /** The same under the relaxed reading. Null for a project without a scope. */
+  relaxed: AuditsProjectCodeNumbers | null
   uniqueUnits: AuditStatusCounts
   /** Reports from the project's own collection that matched a unit. */
   ownReportsCount: number
@@ -140,6 +132,8 @@ export interface AuditsReportEntry {
   title: string
   auditor: string
   reportDate: string | null
+  /** When the report was published, see parseReportDate; null when undated. */
+  timestamp: number | null
   /** The report document in the dataset repository. */
   url: string
   origin: AuditReportOrigin
@@ -256,7 +250,7 @@ export interface AuditsCoverageHistoryPoint {
 
 /**
  * The share of the perimeter's lines matching audited code over time, from
- * the launch to the present, as `l2b audit-coverage --history` computed it.
+ * the launch to the present, as `l2b audit-scope --history` computed it.
  */
 export interface AuditsCoverageHistory {
   launch: number
@@ -266,12 +260,10 @@ export interface AuditsCoverageHistory {
   undatedReports: AuditsUnitReportRef[]
 }
 
-/** Markers and stats of the audits and upgrades timeline section. */
+/** Stats and chart of the unaudited lines section. */
 export interface AuditsProjectTimeline {
   /** The project's audits, own and stack, ascending. */
   audits: AuditsProjectReport[]
-  /** Dated matched reports that are not project audits, ascending. */
-  otherAudits: AuditsOtherReport[]
   /**
    * 24h-clustered critical code changes from the ossification history,
    * ascending. State changes alter no deployed code and are left out.
@@ -296,13 +288,11 @@ export interface AuditsProjectTimeline {
    * ossification or without code changes.
    */
   averageUpgradeInterval: number | null
-  /** Critical code changes after the latest audit; null without ossification. */
-  criticalChangesSinceLatestAudit: number | null
   /** Launch, first audit or first critical code change, at least a year ago. */
   from: number
   to: number
-  /** Only for projects whose coverage was generated with a history. */
-  coverageHistory?: AuditsCoverageHistory
+  /** Only for projects whose scope was generated with histories. */
+  coverageHistories?: Record<AuditsReadingMode, AuditsCoverageHistory>
 }
 
 /** The numbers and contract entries of one reading. */
@@ -369,6 +359,25 @@ export interface AuditsProjectScope {
   reports: Record<string, AuditsReportScope>
 }
 
+/**
+ * What discovery says about the contracts on the page, by chain specific
+ * address, see getAuditsPerimeter.
+ */
+export interface AuditsPerimeter {
+  contracts: Record<
+    string,
+    {
+      description?: string
+      /** The first sentence of the description. */
+      summary?: string
+      /** The other contracts on the page this one refers to. */
+      references: string[]
+    }
+  >
+  /** ZK verifiers of the perimeter: shown, but left out of every number. */
+  verifiers: { address: string; name: string }[]
+}
+
 export interface AuditsProjectDetails {
   slug: string
   projectId: string
@@ -393,6 +402,7 @@ export interface AuditsProjectDetails {
   /** The stack collection whose matched audits count as project audits. */
   stackCollectionName?: string
   contractEntries: AuditsContractEntry[]
+  perimeter: AuditsPerimeter
   /** The project's own L2BEAT page, when it has one. */
   projectHref?: string
   discoUiHref?: string
@@ -430,6 +440,11 @@ export interface AuditsUnitDetails {
     /** First line of the audited unit in the dataset's formatted copy. */
     startLine: number
   }
+  /**
+   * The audited unit, line by line. Always there for a unit that differs,
+   * otherwise only when asked for.
+   */
+  auditedSource?: string
   diff?: {
     added: number
     removed: number

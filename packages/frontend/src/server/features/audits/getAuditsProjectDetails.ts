@@ -1,5 +1,6 @@
 import { parseReportDate } from '@l2beat/shared/frontend'
 import { UnixTime } from '@l2beat/shared-pure'
+import type { AuditsReadingMode } from '~/components/audits/AuditsReadingMode'
 import { env } from '~/env'
 import { manifest } from '~/utils/Manifest'
 import {
@@ -18,6 +19,7 @@ import {
 } from './coverage/projectCoverage'
 import { coverageUnderReading } from './coverage/scopeReading'
 import { getAuditsCoverageHistory } from './getAuditsCoverageHistory'
+import { getAuditsPerimeter } from './getAuditsPerimeter'
 import { getAuditsProjectReports } from './getAuditsProjectReports'
 import { getAuditsProject } from './getAuditsProjects'
 import {
@@ -26,7 +28,6 @@ import {
 } from './getAuditsProjectTimeline'
 import type {
   AuditReading,
-  AuditsOtherReport,
   AuditsProjectCodeNumbers,
   AuditsProjectDetails,
   AuditsProjectScope,
@@ -48,13 +49,27 @@ export async function getAuditsProjectDetails(
     project.id,
     project.scalingInfo?.stacks,
   )
-  const { coverage, stackCollection } = model
+  const { stackCollection } = model
+  // Where a project has a scope, a report matches under the relaxed reading:
+  // one that covers deployed code only by implication is still evidence.
+  const relaxed =
+    project.auditScope &&
+    coverageUnderReading(project.auditCoverage, project.auditScope, 'relaxed')
+  const reportsModel = relaxed
+    ? buildProjectCoverage(
+        relaxed.coverage,
+        project.id,
+        project.scalingInfo?.stacks,
+        { impliedBy: relaxed.impliedBy },
+      )
+    : model
+  const { coverage } = reportsModel
 
   // Every own report, matched or not, and every other matched report.
   const reports: AuditsReportEntry[] = Object.entries(coverage.reports)
     .flatMap(([id, report]): AuditsReportEntry[] => {
       const origin = reportOrigin(id, coverage, project.id, stackCollection)
-      const matched = model.matched.has(id)
+      const matched = reportsModel.matched.has(id)
       if (origin !== 'own' && !matched) return []
       const collection = reportCollection(id, coverage)
       return [
@@ -63,6 +78,7 @@ export async function getAuditsProjectDetails(
           title: report.title,
           auditor: report.auditor,
           reportDate: report.date ?? null,
+          timestamp: parseReportDate(report.date, id) ?? null,
           url: reportUrl(coverage, id),
           origin,
           collection,
@@ -79,29 +95,42 @@ export async function getAuditsProjectDetails(
     )
 
   const projectHref = getProjectHref(project)
+  // `coverage` is the relaxed reading's where there is a scope, so it knows
+  // the reports of every mode's history.
+  const historyOf = (mode: AuditsReadingMode) =>
+    getAuditsCoverageHistory(
+      coverage,
+      project.id,
+      stackCollection,
+      project.auditScope,
+      mode,
+    )
+  const protocolOnly = historyOf('protocolOnly')
+  const relaxedHistory = historyOf('relaxed')
+  const withLibs = historyOf('withLibs')
   const audits = getAuditsProjectReports(
     coverage,
     project.id,
     stackCollection,
-    model.matched,
+    reportsModel.matched,
   )
-  const projectAuditIds = new Set(audits.map((audit) => audit.id))
   const timeline = getAuditsProjectTimeline(
     {
       audits,
-      otherAudits: reports
-        .filter((r) => !projectAuditIds.has(r.id))
-        .flatMap(toOtherReport),
       ossification: {
         history: project.ossificationHistory,
         href: projectHref && `${projectHref}#ossification`,
       },
       launch: getAuditsLaunch(project),
-      coverageHistory: getAuditsCoverageHistory(
-        coverage,
-        project.id,
-        stackCollection,
-      ),
+      ...(protocolOnly && relaxedHistory && withLibs
+        ? {
+            coverageHistories: {
+              protocolOnly,
+              relaxed: relaxedHistory,
+              withLibs,
+            },
+          }
+        : {}),
     },
     UnixTime.now(),
   )
@@ -129,6 +158,10 @@ export async function getAuditsProjectDetails(
         ? (coverage.collections[stackCollection]?.name ?? stackCollection)
         : undefined,
     contractEntries: model.contracts,
+    perimeter: getAuditsPerimeter(
+      project.auditCoverage,
+      project.auditPerimeter,
+    ),
     projectHref,
     discoUiHref: hasDiscoUi(project)
       ? `https://disco.l2beat.com/ui/p/${project.id}`
@@ -226,21 +259,4 @@ function getProjectHref(project: {
   if (project.defiInfo && env.CLIENT_SIDE_DEFI_ENABLED) {
     return `/defi/projects/${project.slug}`
   }
-}
-
-/** Dated matched reports; undated ones have no place on a timeline. */
-function toOtherReport(report: AuditsReportEntry): AuditsOtherReport[] {
-  const timestamp = parseReportDate(report.reportDate, report.id)
-  if (timestamp === undefined) return []
-  return [
-    {
-      id: report.id,
-      title: report.title,
-      auditor: report.auditor,
-      timestamp,
-      url: report.url,
-      origin: report.origin,
-      collectionName: report.collectionName,
-    },
-  ]
 }

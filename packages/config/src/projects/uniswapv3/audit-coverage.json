@@ -3,7 +3,7 @@
   "project": "uniswapv3",
   "dataset": {
     "repository": "sergeyshemyakov/audit-dataset",
-    "commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d"
+    "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
   },
   "discoveredAt": 1786913047,
   "collections": {
@@ -4116,6 +4116,7 @@
     "a857511a6247": [
       "src/pkgs/universal-router/contracts/modules/uniswap/v3/V3Path.sol"
     ],
+    "7615c17c1053": ["src/pkgs/v3-core/contracts/libraries/SafeCast.sol"],
     "bb75b7252f4e": [
       "src/pkgs/universal-router/contracts/libraries/MaxInputAmount.sol"
     ],
@@ -4229,6 +4230,7 @@
     "2a0f525eed5e": [
       "src/pkgs/universal-router/contracts/libraries/Locker.sol"
     ],
+    "f7f74608f292": ["src/pkgs/universal-router/contracts/base/Lock.sol"],
     "1384be80bdf1": [
       "src/pkgs/universal-router/contracts/libraries/Commands.sol"
     ],
@@ -4863,8 +4865,8 @@
         "timestamp": 1620156420,
         "contracts": 3,
         "withoutSource": 0,
-        "units": { "identical": 32, "differs": 12, "none": 21 },
-        "lines": { "total": 7411, "covered": 5095 },
+        "units": { "identical": 32, "differs": 13, "none": 21 },
+        "lines": { "total": 7453, "covered": 5131 },
         "reports": [
           "abdk-uniswap-v3-core-2021-03",
           "abdk-uniswap-v3-periphery-part1-2021-04",
@@ -4882,8 +4884,8 @@
         "timestamp": 1620250931,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 45, "differs": 17, "none": 21 },
-        "lines": { "total": 9731, "covered": 7168 },
+        "units": { "identical": 45, "differs": 18, "none": 21 },
+        "lines": { "total": 9773, "covered": 7204 },
         "changes": [
           {
             "address": "eth:0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
@@ -4896,248 +4898,248 @@
         "timestamp": 1625184000,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 45, "differs": 17, "none": 21 },
-        "lines": { "total": 9731, "covered": 7168 },
+        "units": { "identical": 45, "differs": 18, "none": 21 },
+        "lines": { "total": 9773, "covered": 7204 },
         "reports": ["peckshield-starkex-v3-0-2021-07"]
       },
       {
         "timestamp": 1636070400,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 45, "differs": 17, "none": 21 },
-        "lines": { "total": 9731, "covered": 7168 },
+        "units": { "identical": 45, "differs": 18, "none": 21 },
+        "lines": { "total": 9773, "covered": 7204 },
         "reports": ["consensys-arbitrum-core-token-bridge-2021-11"]
       },
       {
         "timestamp": 1644192000,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 19 },
-        "lines": { "total": 9731, "covered": 7343 },
+        "units": { "identical": 46, "differs": 19, "none": 19 },
+        "lines": { "total": 9773, "covered": 7379 },
         "reports": ["mixbytes-lido-aave-steth-2022-02"]
       },
       {
         "timestamp": 1649721600,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 19 },
-        "lines": { "total": 9731, "covered": 7343 },
+        "units": { "identical": 46, "differs": 19, "none": 19 },
+        "lines": { "total": 9773, "covered": 7379 },
         "reports": ["solidified-aztec-lido-bridge-2022-04-12"]
       },
       {
         "timestamp": 1652572800,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 19 },
-        "lines": { "total": 9731, "covered": 7343 },
+        "units": { "identical": 46, "differs": 19, "none": 19 },
+        "lines": { "total": 9773, "covered": 7379 },
         "reports": ["peckshield-starkex-v4-5-2022-05"]
       },
       {
         "timestamp": 1652832000,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 19 },
-        "lines": { "total": 9731, "covered": 7343 },
+        "units": { "identical": 46, "differs": 19, "none": 19 },
+        "lines": { "total": 9773, "covered": 7379 },
         "reports": ["solidified-aztec-aave-bridge-2022-05-18"]
       },
       {
         "timestamp": 1661990400,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 19 },
-        "lines": { "total": 9731, "covered": 7343 },
+        "units": { "identical": 46, "differs": 19, "none": 19 },
+        "lines": { "total": 9773, "covered": 7379 },
         "reports": ["statemind-lido-insurance-fund-2022-09"]
       },
       {
         "timestamp": 1668470400,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 19 },
-        "lines": { "total": 9731, "covered": 7343 },
+        "units": { "identical": 46, "differs": 19, "none": 19 },
+        "lines": { "total": 9773, "covered": 7379 },
         "reports": ["contracts__audits__2022-10-ERC4626"]
       },
       {
         "timestamp": 1668556800,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 19 },
-        "lines": { "total": 9731, "covered": 7343 },
+        "units": { "identical": 46, "differs": 19, "none": 19 },
+        "lines": { "total": 9773, "covered": 7379 },
         "reports": ["abdk-uniswap-permit2-2022-11"]
       },
       {
         "timestamp": 1668643200,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 19 },
-        "lines": { "total": 9731, "covered": 7343 },
+        "units": { "identical": 46, "differs": 19, "none": 19 },
+        "lines": { "total": 9773, "covered": 7379 },
         "reports": ["abdk-uniswap-universal-router-2022-11"]
       },
       {
         "timestamp": 1668988800,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 19 },
-        "lines": { "total": 9731, "covered": 7343 },
+        "units": { "identical": 46, "differs": 19, "none": 19 },
+        "lines": { "total": 9773, "covered": 7379 },
         "reports": ["solidified-aztec-liquity-trove-bridge-ii-2022-11-21"]
       },
       {
         "timestamp": 1672963200,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 19 },
-        "lines": { "total": 9731, "covered": 7343 },
+        "units": { "identical": 46, "differs": 19, "none": 19 },
+        "lines": { "total": 9773, "covered": 7379 },
         "reports": ["trailofbits-governance-token-bridge-2023-06"]
       },
       {
         "timestamp": 1678320000,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 19 },
-        "lines": { "total": 9731, "covered": 7343 },
+        "units": { "identical": 46, "differs": 19, "none": 19 },
+        "lines": { "total": 9773, "covered": 7379 },
         "reports": ["openzeppelin-zksync-fee-model-token-bridge-2023-03"]
       },
       {
         "timestamp": 1679961600,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 19 },
-        "lines": { "total": 9731, "covered": 7343 },
+        "units": { "identical": 46, "differs": 19, "none": 19 },
+        "lines": { "total": 9773, "covered": 7379 },
         "reports": ["ackee-safe-1-4-0"]
       },
       {
         "timestamp": 1696291200,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 18 },
-        "lines": { "total": 9462, "covered": 7343 },
+        "units": { "identical": 46, "differs": 20, "none": 18 },
+        "lines": { "total": 9773, "covered": 7644 },
         "reports": ["contracts__audits__2023-10-v5.0"]
       },
       {
         "timestamp": 1716940800,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 18 },
-        "lines": { "total": 9462, "covered": 7343 },
+        "units": { "identical": 46, "differs": 20, "none": 18 },
+        "lines": { "total": 9773, "covered": 7644 },
         "reports": ["code4rena-zksync-era-2024-03"]
       },
       {
         "timestamp": 1724371200,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 18 },
-        "lines": { "total": 9462, "covered": 7343 },
+        "units": { "identical": 46, "differs": 20, "none": 18 },
+        "lines": { "total": 9773, "covered": 7644 },
         "reports": ["certora-safe-library-contracts-1-4-1"]
       },
       {
         "timestamp": 1725494400,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 18 },
-        "lines": { "total": 9462, "covered": 7343 },
+        "units": { "identical": 46, "differs": 20, "none": 18 },
+        "lines": { "total": 9773, "covered": 7644 },
         "reports": ["abdk-uniswap-v4-core-2024-09"]
       },
       {
         "timestamp": 1727913600,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 18 },
-        "lines": { "total": 9462, "covered": 7343 },
+        "units": { "identical": 46, "differs": 20, "none": 18 },
+        "lines": { "total": 9773, "covered": 7644 },
         "reports": ["contracts__audits__2024-10-v5.1"]
       },
       {
         "timestamp": 1728777600,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 18 },
-        "lines": { "total": 9462, "covered": 7343 },
+        "units": { "identical": 46, "differs": 20, "none": 18 },
+        "lines": { "total": 9773, "covered": 7644 },
         "reports": ["trust-security-zksync-era-contracts-2024-10"]
       },
       {
         "timestamp": 1728864000,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 46, "differs": 18, "none": 18 },
-        "lines": { "total": 9462, "covered": 7343 },
+        "units": { "identical": 46, "differs": 20, "none": 18 },
+        "lines": { "total": 9773, "covered": 7644 },
         "reports": ["mixbytes-lido-adi-2024-10"]
       },
       {
         "timestamp": 1732492800,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 66, "differs": 13, "none": 3 },
-        "lines": { "total": 9462, "covered": 8082 },
+        "units": { "identical": 66, "differs": 15, "none": 3 },
+        "lines": { "total": 9773, "covered": 8383 },
         "reports": ["code4rena-ronin-katana-v3-2024-10"]
       },
       {
         "timestamp": 1733097600,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 66, "differs": 13, "none": 3 },
-        "lines": { "total": 9462, "covered": 8082 },
+        "units": { "identical": 66, "differs": 15, "none": 3 },
+        "lines": { "total": 9773, "covered": 8383 },
         "reports": ["codehawks-zksync-era-2024-10"]
       },
       {
         "timestamp": 1733270400,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 66, "differs": 13, "none": 3 },
-        "lines": { "total": 9462, "covered": 8082 },
+        "units": { "identical": 66, "differs": 15, "none": 3 },
+        "lines": { "total": 9773, "covered": 8383 },
         "reports": ["contracts__audits__2024-12-v5.2"]
       },
       {
         "timestamp": 1736812800,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 66, "differs": 13, "none": 3 },
-        "lines": { "total": 9462, "covered": 8082 },
+        "units": { "identical": 66, "differs": 15, "none": 3 },
+        "lines": { "total": 9773, "covered": 8383 },
         "reports": ["certora-safe-1-5-0"]
       },
       {
         "timestamp": 1743638400,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 66, "differs": 13, "none": 3 },
-        "lines": { "total": 9462, "covered": 8082 },
+        "units": { "identical": 66, "differs": 15, "none": 3 },
+        "lines": { "total": 9773, "covered": 8383 },
         "reports": ["contracts__audits__2025-04-v5.3"]
       },
       {
         "timestamp": 1748390400,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 66, "differs": 13, "none": 3 },
-        "lines": { "total": 9462, "covered": 8082 },
+        "units": { "identical": 66, "differs": 15, "none": 3 },
+        "lines": { "total": 9773, "covered": 8383 },
         "reports": ["ackee-safe-1-5-0"]
       },
       {
         "timestamp": 1763078400,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 66, "differs": 13, "none": 3 },
-        "lines": { "total": 9462, "covered": 8082 },
+        "units": { "identical": 66, "differs": 15, "none": 3 },
+        "lines": { "total": 9773, "covered": 8383 },
         "reports": ["abdk-uniswap-twap-auction-2025-11"]
       },
       {
         "timestamp": 1772150400,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 66, "differs": 13, "none": 3 },
-        "lines": { "total": 9462, "covered": 8082 },
+        "units": { "identical": 66, "differs": 15, "none": 3 },
+        "lines": { "total": 9773, "covered": 8383 },
         "reports": ["contracts__audits__2026-02-v5.6"]
       },
       {
         "timestamp": 1785974400,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 66, "differs": 13, "none": 3 },
-        "lines": { "total": 9462, "covered": 8082 },
+        "units": { "identical": 66, "differs": 15, "none": 3 },
+        "lines": { "total": 9773, "covered": 8383 },
         "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
       },
       {
         "timestamp": 1786913047,
         "contracts": 4,
         "withoutSource": 0,
-        "units": { "identical": 66, "differs": 14, "none": 2 },
-        "lines": { "total": 9462, "covered": 8104 }
+        "units": { "identical": 66, "differs": 16, "none": 2 },
+        "lines": { "total": 9773, "covered": 8405 }
       }
     ],
     "undatedReports": []

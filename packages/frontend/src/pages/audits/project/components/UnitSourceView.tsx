@@ -1,3 +1,4 @@
+import { SolidityLine } from './SolidityLine'
 export function UnitSourceView({
   source,
   startLine,
@@ -7,7 +8,7 @@ export function UnitSourceView({
 }) {
   const lines = source.split('\n')
   return (
-    <div className="max-h-[600px] overflow-auto rounded-md border border-divider bg-surface-primary font-mono text-xs">
+    <div className="overflow-x-auto bg-surface-primary font-mono text-xs leading-5">
       <table className="border-collapse">
         <tbody>
           {lines.map((line, i) => (
@@ -15,7 +16,9 @@ export function UnitSourceView({
               <td className="w-12 min-w-12 select-none pr-3 text-right text-secondary">
                 {startLine + i}
               </td>
-              <td className="whitespace-pre pr-3">{line || ' '}</td>
+              <td className="whitespace-pre pr-3">
+                <SolidityLine text={line} />
+              </td>
             </tr>
           ))}
         </tbody>

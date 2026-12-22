@@ -1,5 +1,5 @@
 import { expect } from 'earl'
-import { libraryOfPath, libraryOfUnit } from './libraries'
+import { libraryOfPath, libraryOfUnit, undecidedCollections } from './libraries'
 
 describe(libraryOfPath.name, () => {
   it('recognises npm and Foundry paths of a library', () => {
@@ -62,7 +62,10 @@ describe(libraryOfPath.name, () => {
   })
 
   it('matches whole segments only', () => {
-    expect(libraryOfPath('mylib/solady/src/A.sol', 'x')).toEqual(undefined)
+    expect(libraryOfPath('mylib/solady/A.sol', 'x')).toEqual(undefined)
+    expect(
+      libraryOfPath('lib/openzeppelin-contracts-acme/contracts/A.sol', 'x'),
+    ).toEqual(undefined)
     expect(libraryOfPath('lib/solady-fork/src/A.sol', 'x')).toEqual(undefined)
   })
 
@@ -99,5 +102,20 @@ describe(libraryOfUnit.name, () => {
 
   it('is undefined for a unit without a known path', () => {
     expect(libraryOfUnit({ same: [], named: [] }, 'x')).toEqual(undefined)
+  })
+})
+
+describe(undecidedCollections.name, () => {
+  it('names library collections that are neither linked nor counted', () => {
+    expect(
+      undecidedCollections({
+        collections: {
+          p: { name: 'P', kind: 'project' },
+          '_libs/openzeppelin': { name: 'OpenZeppelin', kind: 'library' },
+          '_libs/sp1': { name: 'SP1', kind: 'library' },
+          '_libs/new': { name: 'New', kind: 'library' },
+        },
+      }),
+    ).toEqual(['_libs/new'])
   })
 })

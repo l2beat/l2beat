@@ -54,6 +54,8 @@ export function fullyCoveredShare({
 
 export function linesCoveredShare({
   coverage: { lines },
-}: Pick<AuditsSummaryEntry, 'coverage'>): number {
+}: {
+  coverage: Pick<AuditsSummaryEntry['coverage'], 'lines'>
+}): number {
   return lines.total === 0 ? 0 : lines.covered / lines.total
 }

@@ -1,14 +1,27 @@
-import { formatInteger, pluralize } from '@l2beat/shared-pure'
+import { formatInteger } from '@l2beat/shared-pure'
+import uniqBy from 'lodash/uniqBy'
 import { useMemo, useRef, useState } from 'react'
+import {
+  AUDITS_READING_MODE_META,
+  type AuditsReadingMode,
+} from '~/components/audits/AuditsReadingMode'
 import {
   getLabeledTicks,
   getTimeScale,
   getTimeTicks,
 } from '~/components/audits/auditsTimeline'
 import {
+  type CoverageOverlayPoint,
+  overlayHistories,
+} from '~/components/audits/coverageOverlay'
+import {
   getValueDomain,
   getValueTicks,
 } from '~/components/audits/coverageScale'
+import {
+  getEasedStepPath,
+  getEventMarkerY,
+} from '~/components/audits/easedSteps'
 import { ChartControlsWrapper } from '~/components/core/chart/ChartControlsWrapper'
 import { ChartRangeControls } from '~/components/core/chart/ChartRangeControls'
 import { ProjectChartTimeRange } from '~/components/core/chart/ChartTimeRange'
@@ -22,34 +35,57 @@ import type {
 import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
 import { type ChartRange, optionToRange } from '~/utils/range/range'
+import { READING_LINES, ReadingIndicator } from './AuditsChartReadings'
 
 const HEIGHT = 170
 const PAD_X = 12
 const PLOT_TOP = 14
 const PLOT_BOTTOM = 136
 const LABEL_Y = 166
-const DOT_RADIUS = 3.5
+/** Between the plot and the year labels. */
+const EVENTS_Y = 147
+const DOT_RADIUS = 3
+/** The widest an eased change gets, see easedSteps. */
+const EASE_WIDTH = 22
 const CRISP = { shapeRendering: 'crispEdges' } as const
 
-interface Props {
+export interface AuditsCoverageSeries {
+  mode: AuditsReadingMode
   history: AuditsCoverageHistory
 }
 
+interface Props {
+  /** The readings to draw, at least one. */
+  series: AuditsCoverageSeries[]
+}
+
+/** The bottom to top order: the dashed line has to be above the others. */
+const DRAWING_ORDER: AuditsReadingMode[] = [
+  'withLibs',
+  'protocolOnly',
+  'relaxed',
+]
+
 /**
  * The perimeter's lines that no audit covered, from the launch to the
- * present, as a step: the value only changes at a point, where an audit began
- * to count or the perimeter's code changed. Absolute lines, not a share, as
- * every uncovered line is a possible exploit whatever the perimeter's size.
- * Hovering a step shows what changed there, below the plot so that the
- * tooltip covers no data. The range is the chart's own; MAX reaches back to
- * the launch, where the series starts.
+ * present, one line per reading on a shared axis. The value only changes at
+ * a point, where an audit began to count or the perimeter's code changed, so
+ * a line is flat between events and eased at each one, see easedSteps. While
+ * the pointer is over the chart, a filled dot marks each new audit and a
+ * hollow one each code change; the hover says which. The dots are on the
+ * line when there is one, and in a row under the plot when there are more.
+ * Absolute lines, not a share, as every uncovered line is a possible exploit
+ * whatever the perimeter's size. Hovering shows what changed, below the plot
+ * so that the tooltip covers no data. The range is the chart's own; MAX
+ * reaches back to the launch, where the series start.
  */
-export function AuditsCoverageChart({ history }: Props) {
+export function AuditsCoverageChart({ series }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const { width } = useResizeObserver({ ref })
   const [hovered, setHovered] = useState<number | undefined>()
   const [range, setRange] = useState<ChartRange>(() => optionToRange('max'))
-  const from = range[0] ?? history.launch
+  const launch = Math.min(...series.map(({ history }) => history.launch))
+  const from = range[0] ?? launch
   const to = range[1]
 
   const toX = useMemo(
@@ -61,40 +97,74 @@ export function AuditsCoverageChart({ history }: Props) {
 
   // The steps inside the range: each point holds from its timestamp (or the
   // range start) to the next point (or the range end).
-  const steps = useMemo(
-    () => getSteps(history.points, from, to),
-    [history.points, from, to],
-  )
+  const lines = series.map(({ mode, history }) => ({
+    mode,
+    steps: getSteps(history.points, from, to),
+  }))
+  const overlay = overlayHistories(series.map(({ history }) => history))
+  const steps = getSteps(overlay, from, to)
   // The y axis follows the visible values, see coverageScale.
-  const domain = useMemo(
-    () => getValueDomain(steps.map((step) => uncoveredOf(step.point))),
-    [steps],
+  const { min, max } = getValueDomain(
+    lines.flatMap(({ steps }) => steps.map((step) => uncoveredOf(step.point))),
   )
+  const domain = useMemo(() => ({ min, max }), [min, max])
   const valueTicks = useMemo(() => getValueTicks(domain), [domain])
   const toY = (value: number) =>
     PLOT_BOTTOM -
     ((value - domain.min) / (domain.max - domain.min)) *
       (PLOT_BOTTOM - PLOT_TOP)
-  const line =
-    steps.length === 0
-      ? undefined
-      : steps
-          .map(
-            (step, i) =>
-              `${i === 0 ? 'M' : 'L'}${toX(step.start)} ${toY(uncoveredOf(step.point))} L${toX(step.end)} ${toY(uncoveredOf(step.point))}`,
-          )
-          .join(' ')
+  const paths =
+    width === undefined
+      ? []
+      : DRAWING_ORDER.flatMap((mode) => {
+          const line = lines.find((line) => line.mode === mode)
+          const path =
+            line &&
+            getEasedStepPath(
+              line.steps.map((step) => ({
+                x: toX(step.start),
+                y: toY(uncoveredOf(step.point)),
+              })),
+              toX(to),
+              EASE_WIDTH,
+            )
+          return path === undefined ? [] : [{ mode, path }]
+        })
+  // An event sits on the curve, halfway through the change it caused. The
+  // launch is the start of the series, not an event on it.
+  const events = steps.map((step, i) => {
+    const previous = steps[i - 1]
+    return {
+      point: step.point,
+      isMarked: step.point.timestamp >= from && step.point !== overlay[0],
+      x: toX(step.start),
+      ys: step.point.values.map((value, j) => {
+        const before = previous?.point.values[j]
+        return getEventMarkerY(
+          toY(uncoveredOf(value)),
+          before && toY(uncoveredOf(before)),
+        )
+      }),
+    }
+  })
   const first = steps[0]
-  const last = steps[steps.length - 1]
+  // Only under a single line: fills of several would cover each other.
   const area =
-    line !== undefined && first !== undefined && last !== undefined
-      ? `${line} L${toX(last.end)} ${PLOT_BOTTOM} L${toX(first.start)} ${PLOT_BOTTOM} Z`
+    paths.length === 1 && paths[0] !== undefined && first !== undefined
+      ? {
+          path: `${paths[0].path} L${toX(to)} ${PLOT_BOTTOM} L${toX(first.start)} ${PLOT_BOTTOM} Z`,
+          color: READING_LINES[paths[0].mode].color,
+        }
       : undefined
   const active =
     hovered === undefined
       ? undefined
-      : steps.find((step) => hovered >= step.start && hovered <= step.end)
-  const present = history.points[history.points.length - 1]
+      : events[
+          steps.findIndex(
+            (step) => hovered >= step.start && hovered <= step.end,
+          )
+        ]
+  const present = overlay[overlay.length - 1]
 
   return (
     <div className="flex flex-col gap-3">
@@ -181,71 +251,71 @@ export function AuditsCoverageChart({ history }: Props) {
                 </g>
               ))}
               {area && (
-                <path d={area} fill="var(--negative)" fillOpacity={0.1} />
+                <path d={area.path} fill={area.color} fillOpacity={0.1} />
               )}
-              {line && (
+              {paths.map(({ mode, path }) => (
                 <path
-                  d={line}
+                  key={mode}
+                  d={path}
                   fill="none"
-                  stroke="var(--negative)"
+                  stroke={READING_LINES[mode].color}
+                  strokeDasharray={READING_LINES[mode].dash}
                   strokeWidth={2}
                   strokeLinejoin="round"
                 />
-              )}
-              {steps
-                .filter((step) => step.point.timestamp >= from)
-                .map((step) => (
-                  <circle
-                    key={step.point.timestamp}
-                    cx={toX(step.point.timestamp)}
-                    cy={toY(uncoveredOf(step.point))}
-                    r={DOT_RADIUS}
-                    fill="var(--surface-primary)"
-                    stroke="var(--negative)"
-                    strokeWidth={2}
-                  />
-                ))}
+              ))}
+              {/* The events show only while the pointer is over the chart. */}
+              {hovered !== undefined &&
+                events
+                  .filter((event) => event.isMarked)
+                  .map((event) => (
+                    <EventMarker
+                      key={event.point.timestamp}
+                      x={event.x}
+                      y={series.length === 1 ? (event.ys[0] ?? 0) : EVENTS_Y}
+                      point={event.point}
+                    />
+                  ))}
               {active && (
                 <g>
                   <line
-                    x1={snap(toX(Math.max(active.point.timestamp, from)))}
-                    x2={snap(toX(Math.max(active.point.timestamp, from)))}
+                    x1={snap(active.x)}
+                    x2={snap(active.x)}
                     y1={PLOT_TOP}
                     y2={PLOT_BOTTOM}
                     stroke="var(--secondary)"
                     strokeOpacity={0.6}
                     {...CRISP}
                   />
-                  <circle
-                    cx={toX(Math.max(active.point.timestamp, from))}
-                    cy={toY(uncoveredOf(active.point))}
-                    r={DOT_RADIUS + 1}
-                    fill="var(--negative)"
-                  />
+                  {series.map(({ mode }, i) => (
+                    <circle
+                      key={mode}
+                      cx={active.x}
+                      cy={active.ys[i]}
+                      r={DOT_RADIUS + 1.5}
+                      fill={READING_LINES[mode].color}
+                      stroke="var(--surface-primary)"
+                      strokeWidth={1}
+                    />
+                  ))}
                 </g>
               )}
             </svg>
             {active && (
               <PointTooltip
                 point={active.point}
-                x={toX(Math.max(active.point.timestamp, from))}
+                x={active.x}
                 width={width}
+                modes={series.map(({ mode }) => mode)}
                 isPresent={active.point === present}
-                undatedReports={history.undatedReports}
+                undatedReports={uniqBy(
+                  series.flatMap(({ history }) => history.undatedReports),
+                  (report) => report.id,
+                )}
               />
             )}
           </>
         )}
-      </div>
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-secondary text-xs">
-        <span className="flex items-center gap-1.5">
-          <span className="h-0.5 w-3 bg-negative" />
-          Lines not covered by the audits published by then
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full border-2 border-negative" />
-          Audit counted or code changed
-        </span>
       </div>
     </div>
   )
@@ -256,18 +326,18 @@ function uncoveredOf(point: AuditsCoverageHistoryPoint): number {
   return point.lines.uncovered
 }
 
-interface Step {
-  point: AuditsCoverageHistoryPoint
+interface Step<T> {
+  point: T
   start: number
   end: number
 }
 
-function getSteps(
-  points: AuditsCoverageHistoryPoint[],
+function getSteps<T extends { timestamp: number }>(
+  points: T[],
   from: number,
   to: number,
-): Step[] {
-  const steps: Step[] = []
+): Step<T>[] {
+  const steps: Step<T>[] = []
   for (const [i, point] of points.entries()) {
     const next = points[i + 1]
     const start = Math.max(point.timestamp, from)
@@ -289,12 +359,14 @@ function PointTooltip({
   point,
   x,
   width,
+  modes,
   isPresent,
   undatedReports,
 }: {
-  point: AuditsCoverageHistoryPoint
+  point: CoverageOverlayPoint
   x: number
   width: number
+  modes: AuditsReadingMode[]
   isPresent: boolean
   undatedReports: AuditsUnitReportRef[]
 }) {
@@ -311,25 +383,39 @@ function PointTooltip({
       )}
       style={{ left, top: HEIGHT + 4, width: TOOLTIP_WIDTH }}
     >
-      <span className="text-secondary text-xs">
+      <span className="font-medium">
         {isPresent ? 'Now' : formatTimestamp(point.timestamp)}
       </span>
-      <span className="font-bold">
-        {formatInteger(point.lines.uncovered)} uncovered{' '}
-        {pluralize(point.lines.uncovered, 'line')}
-      </span>
-      <span className="text-secondary text-xs">
-        {point.percent.toFixed(1)}% of {formatInteger(point.lines.total)} lines
-        covered in {point.contracts} {pluralize(point.contracts, 'contract')}
-        {point.withoutSource > 0 &&
-          `, ${point.withoutSource} without verified source`}
-      </span>
+      <div className="flex flex-col">
+        <span className="text-secondary text-xs">Lines not covered:</span>
+        {modes.map((mode, i) => {
+          const value = point.values[i]
+          return (
+            value && (
+              <span key={mode} className="flex items-center gap-1.5 text-xs">
+                <ReadingIndicator mode={mode} />
+                {AUDITS_READING_MODE_META[mode].label}
+                <span className="ml-auto font-bold">
+                  {formatInteger(uncoveredOf(value))}
+                </span>
+              </span>
+            )
+          )
+        })}
+      </div>
       {point.reports.length > 0 && (
-        <ReportList label="Audits counted from here" reports={point.reports} />
+        <ReportList
+          label="New audits:"
+          glyph={<AuditGlyph />}
+          reports={point.reports}
+        />
       )}
       {point.changes.length > 0 && (
         <div className="flex flex-col">
-          <span className="text-secondary text-xs">Code changed</span>
+          <span className="flex items-center gap-1.5 text-secondary text-xs">
+            <CodeChangeGlyph />
+            Code changed:
+          </span>
           {point.changes.map((change) => (
             <span key={change.address} className="text-xs">
               {change.name} {CHANGE_LABELS[change.kind]}
@@ -339,7 +425,8 @@ function PointTooltip({
       )}
       {isPresent && undatedReports.length > 0 && (
         <ReportList
-          label="Undated audits, counted only now"
+          label="Undated audits:"
+          glyph={<AuditGlyph />}
           reports={undatedReports}
         />
       )}
@@ -353,16 +440,73 @@ const CHANGE_LABELS = {
   upgraded: 'was upgraded',
 } as const
 
+/**
+ * A new audit is a filled dot, a code change a hollow one, in the text
+ * colour so that neither reads as good or bad. A point with both is a filled
+ * dot inside the ring.
+ */
+function EventMarker({
+  x,
+  y,
+  point,
+}: {
+  x: number
+  y: number
+  point: CoverageOverlayPoint
+}) {
+  const isAudit = point.reports.length > 0
+  const isCodeChange = point.changes.length > 0
+  return (
+    <g>
+      {isCodeChange && (
+        <circle
+          cx={x}
+          cy={y}
+          r={DOT_RADIUS + 0.5}
+          fill="var(--surface-primary)"
+          stroke="var(--primary)"
+          strokeWidth={1.6}
+        />
+      )}
+      {isAudit && (
+        <circle
+          cx={x}
+          cy={y}
+          r={isCodeChange ? DOT_RADIUS - 1.5 : DOT_RADIUS}
+          fill="var(--primary)"
+          stroke={isCodeChange ? undefined : 'var(--surface-primary)'}
+          strokeWidth={1}
+        />
+      )}
+    </g>
+  )
+}
+
+function AuditGlyph() {
+  return <span className="size-2 shrink-0 rounded-full bg-primary" />
+}
+
+function CodeChangeGlyph() {
+  return (
+    <span className="size-2 shrink-0 rounded-full border-2 border-primary" />
+  )
+}
+
 function ReportList({
   label,
+  glyph,
   reports,
 }: {
   label: string
+  glyph: React.ReactNode
   reports: AuditsUnitReportRef[]
 }) {
   return (
     <div className="flex flex-col">
-      <span className="text-secondary text-xs">{label}</span>
+      <span className="flex items-center gap-1.5 text-secondary text-xs">
+        {glyph}
+        {label}
+      </span>
       {reports.map((report) => (
         <span key={report.id} className="text-xs">
           {report.auditor} · {report.title}

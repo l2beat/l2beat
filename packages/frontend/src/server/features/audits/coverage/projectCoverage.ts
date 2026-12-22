@@ -1,4 +1,5 @@
 import type { ProjectAuditCoverage, ProjectScalingStack } from '@l2beat/config'
+import { coveredLinesOfAuditUnit } from '@l2beat/shared/frontend'
 import { assert, ChainSpecificAddress } from '@l2beat/shared-pure'
 import type {
   AuditsContractEntry,
@@ -15,7 +16,6 @@ import {
   summarizeProjectCode,
   summarizeUnits,
   type UnitsSummary,
-  unitCoveredLines,
   unitLibrary,
   unitStatus,
 } from './coverageModel'
@@ -76,7 +76,7 @@ export function buildProjectCoverage(
       endLine: startLine + unit.lines - 1,
       lines: unit.lines,
       status,
-      coveredLines: unitCoveredLines(unit, status),
+      coveredLines: coveredLinesOfAuditUnit(unit),
       match: toMatch(unit),
       changedLines:
         unit.status === 'differs'

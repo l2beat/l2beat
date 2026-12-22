@@ -1,19 +1,28 @@
-import type { ProjectAuditCoverage } from '@l2beat/config'
+import type { ProjectAuditCoverage, ProjectAuditScope } from '@l2beat/config'
+import type { AuditsReadingMode } from '~/components/audits/AuditsReadingMode'
 import { toReportRef } from './coverage/coverageReports'
 import type { AuditsCoverageHistory, AuditsCoverageHistoryPoint } from './types'
 
+type RawHistory = NonNullable<ProjectAuditCoverage['history']>
+
 /**
- * The coverage history as the chart shows it, or undefined for a coverage
- * generated without one. Reports are linked like everywhere else; the raw
- * `none` status is shown as unaudited.
+ * The coverage history of one mode as the chart shows it, or undefined for a
+ * scope generated without histories. `coverage` has to know the reports of
+ * the mode's reading: they are linked like everywhere else. The raw `none`
+ * status is shown as unaudited.
  */
 export function getAuditsCoverageHistory(
   coverage: ProjectAuditCoverage,
   projectId: string,
   stackCollection: string | undefined,
+  scope: Pick<ProjectAuditScope, 'history'> | undefined,
+  mode: AuditsReadingMode,
 ): AuditsCoverageHistory | undefined {
-  const history = coverage.history
-  if (history === undefined) return undefined
+  if (scope?.history === undefined) return undefined
+  const history: RawHistory = {
+    launch: scope.history.launch,
+    ...scope.history[mode],
+  }
   const ref = (id: string) =>
     toReportRef(coverage, id, projectId, stackCollection)
   return {

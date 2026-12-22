@@ -7,7 +7,6 @@ import {
   selectContracts,
   summarizeProjectCode,
   summarizeUnits,
-  unitCoveredLines,
   unitLibrary,
   unitStatus,
 } from './coverageModel'
@@ -211,17 +210,6 @@ describe('coverageModel', () => {
 
     it('knows no library in a coverage generated without paths', () => {
       expect(unitLibrary('x', coverage())).toEqual(undefined)
-    })
-  })
-
-  describe(unitCoveredLines.name, () => {
-    it('counts every line of identical units and the covered lines of differing ones', () => {
-      expect(unitCoveredLines(unit({ lines: 10 }), 'identical')).toEqual(10)
-      expect(unitCoveredLines(unit({ lines: 10 }), 'library')).toEqual(10)
-      expect(
-        unitCoveredLines(unit({ lines: 10, covered: 7 }), 'differs'),
-      ).toEqual(7)
-      expect(unitCoveredLines(unit({ lines: 10 }), 'unaudited')).toEqual(0)
     })
   })
 
