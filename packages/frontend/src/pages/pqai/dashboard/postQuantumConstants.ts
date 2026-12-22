@@ -103,7 +103,7 @@ export const POST_QUANTUM_TIER_LABELS: Record<PostQuantumActionKind, string> = {
   userMigration: 'User migration',
   unknown: 'Unreviewed',
   protocolUpgrade: 'Protocol upgrade',
-  signerMigration: 'Only signers identified',
+  signerMigration: 'Signers only',
 }
 
 /** Neutral categorical ETHBEAT chart tokens, distinguishable with red-green
