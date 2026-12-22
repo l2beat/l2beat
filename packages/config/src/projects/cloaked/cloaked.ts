@@ -61,7 +61,7 @@ export const cloaked: BaseProject = {
       // Vercel deployment id of the served app (app.clkd.xyz/api/version),
       // signing vault auth.clkd.xyz/v24.
       build: 'dpl_AkDBJN2tL447ZjUHTpYu4o4TsNqc',
-      checked: '2026-12-16',
+      checked: '2026-12-21',
       checkedApps: [
         {
           name: 'Cloaked browser extension',
@@ -71,7 +71,7 @@ export const cloaked: BaseProject = {
           fix: "Check the address only through Cloaked's own RPC proxy, which gets the same call anyway.",
           source:
             'https://chromewebstore.google.com/detail/cloaked-wallet/fkmajmlmeapjaocpldkbnpigplgpelpo',
-          checked: '2026-12-16',
+          checked: '2026-12-21',
         },
       ],
     },

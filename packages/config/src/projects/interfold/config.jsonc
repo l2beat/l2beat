@@ -54,9 +54,13 @@
     "eth:0x56ce4D8006292Abf418291FaE813C1E3769240A4": "AragonExecutor",
     "eth:0xa14F6b7FA442844cC2A914e68F1fa6Da98AEF9e9": "CRISPProgramV4",
     "eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6": "CrispBallotVerifierV4",
-    "eth:0xfA711e5fc9de0088491c5021821116a0999da286": "CrispOnchainBallotVerifierV4"
+    "eth:0xfA711e5fc9de0088491c5021821116a0999da286": "CrispOnchainBallotVerifierV4",
+    "eth:0x07eCeaC6BacC2E9140D6f446151DE40746Be2c57": "AvailReceiptVerifier"
   },
   "overrides": {
+    "eth:0x07eCeaC6BacC2E9140D6f446151DE40746Be2c57": {
+      "description": "Immutable OpenVM receipt verifier that CRISPAztecProgram uses to check that every counted ballot was published on Avail."
+    },
     "eth:0x6439972d1Cb97416E16ba13C7AC4cB50FA2995c6": {
       "description": "Zero-knowledge Honk verifier that CRISPProgramV4 uses for ballot proofs in rounds whose voters are listed in a Merkle tree.",
       "retirement": { "kind": "protocol" }

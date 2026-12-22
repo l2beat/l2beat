@@ -6,25 +6,25 @@ import {
 } from '../../common/privacyAdversaries'
 import type { ProjectPrivacyReferenceApp } from '../../types'
 
-// The v1.9.0 release bundle of the web app, loaded by its CID. It differs
+// The v1.9.1 release bundle of the web app, loaded by its CID. It differs
 // from privacypools.com in its build env: no Alchemy key, public endpoints.
 export const REFERENCE_APP = {
   name: 'Privacy Pools release bundle',
-  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.9.0',
+  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.9.1',
   since: '2026-11-18',
-  version: '1.9.0',
+  version: '1.9.1',
   delivery: {
     type: 'pinned',
     pin: {
       type: 'ipfs',
-      cid: 'bafybeihu7msdqt7b2rt7fi3l5gm73u7rv2v3qfeb454huswghozu3lk6jq',
+      cid: 'bafybeieh6rzy7ey7yeh34dedcbeyisorgx2cpbqzcgbayllod36l53jbpa',
     },
     rebuild:
-      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/docs/static-releases.md',
+      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/docs/static-releases.md',
   },
   source: {
     repository: 'https://github.com/0xbow-io/privacy-pools-website-v2',
-    commit: 'b04611f6388424a2bf82442952dc0ff3ec4a6c9f',
+    commit: '3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34',
   },
   checkedApps: [
     {
@@ -151,7 +151,7 @@ export const privacyPoolsV2Adversaries = definePrivacyAdversaries({
         },
         {
           title: "The deposit screen polls a connected wallet's balances",
-          url: WEBSITE + 'components/home/action-hub.tsx#L2412-L2427',
+          url: WEBSITE + 'components/home/action-hub.tsx#L2381-L2396',
         },
       ],
     },

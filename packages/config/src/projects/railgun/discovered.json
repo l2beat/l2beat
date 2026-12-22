@@ -1,6 +1,6 @@
 {
   "name": "railgun",
-  "timestamp": 1797414763,
+  "timestamp": 1797886676,
   "configHash": "0x0c3e2877cc5b1aa4ebc5f6e5230b6f5144d679fb900c5e4cb51a9c220462f2d1",
   "entries": [
     {
@@ -1061,7 +1061,7 @@
         "defaultAdminRoleMembers": [
           "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B"
         ],
-        "RAILBalance": "1,784,782.235189851832751966",
+        "RAILBalance": "1,709,913.29928081197957299",
         "TRANSFER_ROLE": "0x8502233096d909befbda0999bb8ea2f3a6be3c138b9fbf003752a4c8bce86f6c",
         "transferRoleMembers": [
           "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
@@ -1136,7 +1136,7 @@
         "$immutable": true,
         "DEPLOY_TIME": 1625670240,
         "intervalAtTime": [],
-        "RAILStaked": "42,454,906.645136112213635612",
+        "RAILStaked": "42,502,525.82896333526464782",
         "SNAPSHOT_INTERVAL": 86400,
         "SNAPSHOT_INTERVAL_fmt": "1d",
         "STAKE_LOCKTIME": 2592000,
@@ -1873,7 +1873,7 @@
     "railgun/VKeySetter": "0x91335987d90d44c42826772e13ce649fe7f74f91f53eb69227ef49ff63fe5d89",
     "railgun/Voting": "0xd951bd25dff168ea3b0715944af749b4109a1b0268357a269c84246ccd3b7c29"
   },
-  "usedBlockNumbers": { "ethereum": 26642109 },
+  "usedBlockNumbers": { "ethereum": 26681297 },
   "permissionsConfigHash": "0xebf00396320748500e3d18a5b850424e18d6efe0924d736e9512cc8b9f03ef18",
   "permissions": {
     "eth:0x29905A43aA3865D0D7F2743dDE63754B4aa9CA11": {
