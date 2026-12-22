@@ -9,7 +9,7 @@ Generated with discovered.json: 0xb663860098e719e0740d8037aaf2678a73685c06
 
 ## Description
 
-The OptimisticGovernor module is removed from the Across Multisig. Proposals with a 2 WETH bond and a 2d challenge period can no longer make the Safe act. Its 3/5 signers alone control Across.
+The OptimisticGovernor module is removed from the Across Multisig. Proposals with a 2 WETH bond and a 2d challenge period can no longer make the Safe act. Its 3/5 signers alone control Across. Root bundle disputes still go to UMA.
 
 ## Watched changes
 
