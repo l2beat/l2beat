@@ -96,9 +96,13 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
 
   const close = () => {
     // The close button is about to go, so focus returns to what opened it.
-    getAnchor(scrollRef.current)
-      ?.closest<SVGElement>('[role="button"]')
-      ?.focus({ preventScroll: true })
+    const opener = getAnchor(scrollRef.current)?.closest<SVGElement>(
+      '[role="button"]',
+    )
+    opener?.focus({ preventScroll: true })
+    // Only a keyboard user needs to see it. A tap should not move the page.
+    if (opener?.matches(':focus-visible'))
+      opener.scrollIntoView({ block: 'nearest', inline: 'nearest' })
     dispatch({ type: 'close' })
   }
 
