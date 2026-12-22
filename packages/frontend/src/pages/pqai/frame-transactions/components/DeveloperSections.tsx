@@ -39,7 +39,7 @@ export function DeveloperSections() {
           <Paragraphs>{MEMPOOL_INTRO}</Paragraphs>
           <div>
             <h4 className="font-semibold text-label-value-16">
-              Relayed validation prefixes
+              Relayed validation prefix
             </h4>
             <ul>
               {MEMPOOL_PREFIXES.map((prefix) => (
@@ -78,11 +78,11 @@ export function DeveloperSections() {
               <Prose>{MEMPOOL_PREFIXES_NOTE}</Prose>
             </div>
           </div>
-          <ul className="grid grid-cols-2 gap-2">
+          <ul className="grid divide-y divide-divider rounded-lg bg-surface-secondary sm:grid-cols-3 sm:gap-2 sm:divide-y-0 sm:bg-transparent">
             {MEMPOOL_LIMITS.map((limit) => (
               <li
                 key={limit.label}
-                className="rounded-lg bg-surface-secondary p-3 md:p-4"
+                className="p-3 sm:rounded-lg sm:bg-surface-secondary md:p-4"
               >
                 <span className="block font-semibold text-heading-24 tabular-nums">
                   {limit.value}

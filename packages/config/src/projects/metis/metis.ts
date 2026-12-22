@@ -73,6 +73,14 @@ export const metis: ScalingProject = {
     name: 'Metis Andromeda',
     shortName: 'Metis',
     slug: 'metis',
+    emergencyWarning: discovery.getContractValue<boolean>(
+      'L1CrossDomainMessenger',
+      'paused',
+    )
+      ? 'The canonical bridge is paused: deposits and withdrawals revert.'
+      : undefined,
+    headerWarning:
+      'Forged deposits minted 25,975 METIS on Metis in December 2026. A hard fork removed 13,921 of them. The other 12,054 circulate without backing in the Ethereum escrow.',
     description:
       'Metis Andromeda is an EVM-equivalent solution originally forked from Optimism OVM. It uses a decentralized Sequencer pool running Tendermint consensus and MPC module to sign transaction batches.',
     purposes: ['Universal'],
@@ -403,6 +411,22 @@ export const metis: ScalingProject = {
       date: '2025-05-13T00:00:00Z',
       description: 'Permissioned batcher is posting blobs to the inbox.',
       type: 'general',
+    },
+    {
+      title: 'Unbacked L1-to-L2 messages, bridge paused',
+      url: 'https://etherscan.io/tx/0xd00319e529b21db8fecf88ff1b3f56b27f2530dec977ea4e800658862e27b7cc',
+      date: '2026-12-15T00:00:00Z',
+      description:
+        'Metis blocks included forged deposits. The bridge was paused from 2026-12-17 to 2026-12-21.',
+      type: 'incident',
+    },
+    {
+      title: 'Hard fork wipes eight account balances',
+      url: 'https://github.com/MetisProtocol/mvm/releases/tag/v0.3.13',
+      date: '2026-12-20T00:00:00Z',
+      description:
+        'A hard fork at block 23,552,355 zeroed eight wallets, removing 13,921 of 25,975 forged METIS.',
+      type: 'incident',
     },
   ],
   discoveryInfo: getDiscoveryInfo([discovery]),

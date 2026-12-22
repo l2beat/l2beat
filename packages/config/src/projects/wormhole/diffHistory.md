@@ -1,3 +1,36 @@
+Generated with discovered.json: 0x9ee8daedb78bb3543561c47a9663f66119202cff
+
+# Diff at Mon, 21 Dec 2026 22:01:39 GMT:
+
+- id: 3de550d7
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1783513675
+- current timestamp: 1797890435
+
+## Description
+
+4 of the 19 guardian keys are replaced (guardian set 8). The quorum is 13/19.
+
+## Watched changes
+
+```diff
+    contract WormholeCore (eth:0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B) [wormhole/WormholeCore] {
+    +++ description: Wormhole Core Bridge on Ethereum. It verifies VAAs signed by the active Wormhole Guardian set and is the security root for Wormhole application contracts on Ethereum, including the Token Bridge by storing the active Guardian set.
+      values.$members.5:
+-        "eth:0x42579bFFbCF4276E290aB8E4C162bd4052b97970"
++        "eth:0xD6F87B891281c60CA7bfA29f6E0841CcC44bea47"
+      values.$members.10:
+-        "eth:0xAF45Ced136b9D9e24903464AE889F5C8a723FC14"
++        "eth:0xFcdfb20f61B97344b2F96cF5c27054641349DbBF"
+      values.$members.11:
+-        "eth:0xf93124b7c738843CBB89E864c862c38cddCccF95"
++        "eth:0x9f7b6D72f80Eb007Ed4D2171Cd3845beb8c095D1"
+      values.$members.14:
+-        "eth:0xaE565927Bb8dB25CD8Bf3e7BB663D70023e4Ea78"
++        "eth:0x19f2632345169199706289289Ca794b14b30FD26"
+    }
+```
+
 Generated with discovered.json: 0xa5bc65ce85e4056afebefb51e7b1430fcea502d6
 
 # Diff at Mon, 14 Dec 2026 17:53:26 GMT:

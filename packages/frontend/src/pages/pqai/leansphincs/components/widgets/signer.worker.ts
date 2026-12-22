@@ -1,6 +1,6 @@
 /**
  * Makes a standard-profile key and signs off the main thread. Keeps the
- * prepared `SecretKey` (the 36,990-byte kept top subtree + 8 surrogates) in
+ * prepared `SecretKey` (the 41,140-byte kept top subtree + 10 surrogates) in
  * memory so signing additional messages with the same seed skips keygen.
  */
 

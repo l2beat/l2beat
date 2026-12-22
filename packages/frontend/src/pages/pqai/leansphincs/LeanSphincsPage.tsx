@@ -6,7 +6,8 @@ import { AppLayout, type AppLayoutProps } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { GuideHeader } from '../article/components/ArticleParts'
-import { PQAI_PATH } from '../pqaiPaths'
+import { RelatedGuides } from '../GuideLinks'
+import { LEANSPHINCS_PATH, PQAI_PATH } from '../pqaiPaths'
 import { DepthMap } from './components/DepthMap'
 import { InspectedProvider } from './components/Inspected'
 import { LevelView } from './components/LevelView'
@@ -64,6 +65,7 @@ export function LeanSphincsPage(props: AppLayoutProps) {
               </div>
             </article>
           </PrimaryCard>
+          <RelatedGuides currentPath={LEANSPHINCS_PATH} />
         </main>
       </SideNavLayout>
     </AppLayout>

@@ -4,6 +4,8 @@ import { env } from '~/env'
 import { getDb } from '~/server/database'
 import { generateTimestamps } from '~/server/features/utils/generateTimestamps'
 import { getChartStartTimestamp } from '~/server/features/utils/getChartStartTimestamp'
+import { getMockNow } from '~/server/features/utils/getMockNow'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import { ps } from '~/server/projects'
 import {
   ChartRange,
@@ -216,19 +218,22 @@ function getMockPrivacyFlowsChart(
 ): PrivacyFlowsChartResponse {
   const resolution = rangeToResolution(params.range)
   const days = rangeToDays(params.range) ?? 365
-  const to = UnixTime.toStartOf(UnixTime.now(), resolution)
+  const to = UnixTime.toStartOf(getMockNow(), resolution)
   const from = params.range[0] ?? to - days * UnixTime.DAY
+  const key = [...params.projectIds, ...(params.bucketIds ?? [])].sort().join()
+  const noise = (...keys: (string | number)[]) =>
+    seededNoise('privacy-flows', key, ...keys)
 
   const chart = generateTimestamps([from, to], resolution).map(
     (timestamp): PrivacyFlowsChartPoint => {
-      const depositsCount = Math.round(Math.random() * 100)
-      const withdrawalsCount = Math.round(Math.random() * 100)
+      const depositsCount = Math.round(noise(timestamp, 'deposits') * 100)
+      const withdrawalsCount = Math.round(noise(timestamp, 'withdrawals') * 100)
       return [
         timestamp,
         depositsCount,
         withdrawalsCount,
-        depositsCount * (Math.random() * 9000 + 1000),
-        withdrawalsCount * (Math.random() * 9000 + 1000),
+        depositsCount * (noise(timestamp, 'deposit-usd') * 9000 + 1000),
+        withdrawalsCount * (noise(timestamp, 'withdrawal-usd') * 9000 + 1000),
       ]
     },
   )

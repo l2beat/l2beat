@@ -51,6 +51,12 @@ export async function getVerifiersSection(
       const chainProject = projects.find((p) => p.id === chain)
       const explorerUrl = chainProject?.chainConfig.explorerUrl
       const addressKey = plainDeploymentAddress(d.address)
+      const usedIn = d.overrideUsedIn
+        ? getProjectsUsedIn(d.overrideUsedIn, allProjects)
+        : contractUtils.getUsedIn(
+            ChainSpecificAddress.longChain(d.address),
+            addressKey,
+          )
       return {
         url: explorerUrl
           ? `${explorerUrl}/address/${addressKey}#code`
@@ -59,13 +65,8 @@ export async function getVerifiersSection(
         chainId: chain,
         chain: chainProject?.name ?? chain,
         chainIcon: manifest.getUrl(`/icons/${chainProject?.slug ?? chain}.png`),
-        projectsUsedIn: (d.overrideUsedIn
-          ? getProjectsUsedIn(d.overrideUsedIn, allProjects)
-          : contractUtils.getUsedIn(
-              ChainSpecificAddress.longChain(d.address),
-              addressKey,
-            )
-        ).sort(tvsComparator(allProjects, tvs)),
+        // A copy, as getUsedIn returns a list every page shares
+        projectsUsedIn: [...usedIn].sort(tvsComparator(allProjects, tvs)),
       }
     })
 

@@ -1,7 +1,8 @@
 import type { Project } from '@l2beat/config'
-import { UnixTime } from '@l2beat/shared-pure'
+import type { UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 
 // Matches the syncedUntil of da.projectCharts with includeL2Only: the summed
 // L2 series is a subset of the by-project series, so its last timestamp is
@@ -11,7 +12,7 @@ export async function getL2OnlyThroughputSyncedUntil(
 ): Promise<UnixTime | undefined> {
   if (env.MOCK) {
     return ['ethereum', 'celestia', 'avail', 'eigenda'].includes(project.id)
-      ? UnixTime.now()
+      ? getMockNow()
       : undefined
   }
   const sovereignProjectIds =

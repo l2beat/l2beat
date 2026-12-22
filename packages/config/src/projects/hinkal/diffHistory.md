@@ -1,3 +1,67 @@
+Generated with discovered.json: 0x6f216d6f370b17d4baacd5a455840446c127c13a
+
+# Diff at Sun, 20 Dec 2026 09:39:28 GMT:
+
+- id: 5f5160b8
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1796886461
+- current timestamp: 1796886461
+
+## Description
+
+TimelockController modelling now credits a party with the timelock's permissions only when it can both propose and execute, or holds the admin role as a multisig or EOA. The Safe holds both roles, so its permissions are unchanged (now attributed to its proposer role).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796886461 (main branch discovery), not current.
+
+```diff
+    contract Safe (eth:0x4d28b33517aB72e7e2f728FF6527F8256CceD7fB) [GnosisSafe] {
+    +++ description: None
+      directlyReceivedPermissions.0.role:
+-        ".Executor"
++        ".Proposer"
+    }
+```
+
+Generated with discovered.json: 0x2ffdd1160e08f17835db7014e3441faf51e89686
+
+# Diff at Thu, 17 Dec 2026 09:56:37 GMT:
+
+- id: d785e4b5
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1796886461
+- current timestamp: 1796886461
+
+## Description
+
+Move ReceiveVaultFactory UUPS upgrade permission from $admin to owner.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796886461 (main branch discovery), not current.
+
+```diff
+    contract ReceiveVaultFactory (eth:0xB2445b1f2fB462F4cF4EAdb90584ce19DBB0acfd) [hinkal/ReceiveVaultFactory] {
+    +++ description: Upgradeable factory of the deposit addresses (receive vaults) that take public transfers for a private account. A whitelisted relayer settles a deposit address: the factory deploys the vault, pays the relayer its fee and deposits the rest into Hinkal for the recipient fixed in the address. The key that owns a deposit address can instead sign a recovery of its funds to any address. Anyone can submit the signed recovery, or a whitelisted relayer can submit it and take a fee that the key also signed.
+      fieldMeta.$admin:
+-        {"severity":"HIGH","description":"Owner of the factory, who authorizes its upgrades."}
+    }
+```
+
+```diff
+    EOA (eth:0xBdc77a0c69f13207aCB70a6981Cad60B4c1D1942) {
+    +++ description: None
+      receivedPermissions.4.role:
+-        ".$admin"
++        ".owner"
+    }
+```
+
 Generated with discovered.json: 0x04904d9234162ab23e21658b19619c700a612bcd
 
 # Diff at Wed, 16 Dec 2026 10:27:27 GMT:

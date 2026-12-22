@@ -1277,6 +1277,22 @@
       "updateId": "642b87f7",
       "transaction": "0xf753a5b704be2c9ad6b2b0093fa07b7aa869381d2f0198194112d250fc84c4ff",
       "reason": "Added route 0x2f34b762 to the estop 0x67eC… wrapping RISC Zero's RiscZeroGroth16Verifier v3.2.0, with a new verifying key from trusted setup 2026-12-01.1 (addVerifier via the timelock)."
+    },
+    {
+      "timestamp": 1797834995,
+      "type": "state",
+      "contract": "eth:0x8Efa01564425692d0a0838DC10E300BD310Cb43e",
+      "updateId": "7d9e464e",
+      "transaction": "0x2d69b3bc07954aba0eff720b9a1790142af102b3689222cb7d68c52760237310",
+      "reason": "DAO proposal 0029 cleared the default bridged token implementations (AddressRegistered). The upgraded vaults name their token logic as an immutable."
+    },
+    {
+      "timestamp": 1797835191,
+      "type": "state",
+      "contract": "taiko:0x2ea05A9CD06984Cf533a1829d8b0BE6289a43984",
+      "updateId": "7d9e464e",
+      "transaction": "0xf9ef02a1defd0015d5b7c88d433738b06aca23aec8e54da6c82a31102acfd9d8",
+      "reason": "DAO proposal 0029 cleared the default bridged token implementations (AddressRegistered). The upgraded vaults name their token logic as an immutable."
     }
   ]
 }

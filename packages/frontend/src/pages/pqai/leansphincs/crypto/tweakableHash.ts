@@ -1,6 +1,6 @@
 /**
  * The tweakable hash and secret derivation (`formal/Scheme/Spec.lean`):
- * - `th(P, address, x) = keccak256(P | address | x)[0..N-1]` (18 bytes)
+ * - `th(P, address, x) = keccak256(P | address | x)[0..N-1]` (20 bytes)
  * - `secrets(P, S, count, address) = chunks(shake256(P | address | S, count * N), N)`
  *
  * Separating public hashes (Keccak-256, suffix 0x01) from secret derivation

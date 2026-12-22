@@ -8,6 +8,9 @@ import {
   table,
 } from '~/server/markdown/markdown'
 import { sources } from '../article/markdownSources'
+import { getOtherPqaiGuides } from '../guides'
+import { LEANSPHINCS_PATH } from '../pqaiPaths'
+import { renderPqaiGuidesMarkdown } from '../renderPqaiGuidesMarkdown'
 import {
   type Block,
   GUIDE_DESCRIPTION,
@@ -75,6 +78,10 @@ export function renderLeanSphincsMarkdown(pageUrl: string) {
         ),
       ),
       ...LEVELS.map((level, i) => levelMarkdown(level, i + 1, trace)),
+      renderPqaiGuidesMarkdown(
+        'More PQAI guides',
+        getOtherPqaiGuides(LEANSPHINCS_PATH),
+      ),
     ]),
     pageUrl,
   )
@@ -105,7 +112,7 @@ function blockMarkdown(block: Block, trace: VerifyTrace): string {
     case 'architecture':
       return block.focus === 'all'
         ? onPage(
-            'a stack diagram of the full leanSPHINCS hierarchy from bottom to top. A single Keccak-256 call hashes 132 bytes (18-byte randomizer R, 36-byte public key, and 78-byte framed message) into a 32-byte digest. That digest picks a FORS instance of 16 trees of 1,024 leaves (3,168 bytes), signed by three stacked layers of WOTS+C one-time keys (1,956 bytes) and Merkle paths of heights 5, 5, and 18 (504 bytes) climbing up to the 18-byte PK.root.',
+            'a stack diagram of the full leanSPHINCS hierarchy from bottom to top. A single Keccak-256 call hashes 120 bytes, combining the 20-byte randomizer R, 40-byte public key, and 60-byte framed message, into a 32-byte digest. That digest picks a FORS instance of 17 trees of 1,024 leaves (3,740 bytes), signed by three stacked layers of WOTS+C one-time keys (2,412 bytes) and Merkle paths of heights 5, 5, and 20 (600 bytes) climbing up to the 20-byte PK.root.',
           )
         : ''
     case 'widget':
@@ -199,7 +206,7 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
       const idx = trace.fields?.idx ?? 0
       return joinBlocks([
         onPage(
-          `a live randomizer R search on real Keccak-256 for any message you type. It compares Standard (b = 10), which grinds R from secret-derived R0 until the first 8 bits of idx are 00000000, against Automated (b = 18), which accepts R0 on the first try using a stand-in root, and splits the 28-bit index into one key per layer. For the Spec.lean known answer, idx = ${formatNumberWithCommas(idx)} (${idx.toString(2).padStart(HEIGHT, '0')} in ${HEIGHT} bits):`,
+          `a live randomizer R search on real Keccak-256 for any message you type. It compares Standard (b = ${STANDARD_KEPT_HEIGHT}), which grinds R from secret-derived R0 until the first 10 bits of idx are 0000000000, against Automated (b = ${AUTOMATED_KEPT_HEIGHT}), which accepts R0 on the first try using a stand-in root, and splits the ${HEIGHT}-bit index into one key per layer. For the Spec.lean known answer, idx = ${formatNumberWithCommas(idx)} (${idx.toString(2).padStart(HEIGHT, '0')} in ${HEIGHT} bits):`,
         ),
         table(
           ['Layer', 'Tree', 'Leaf', 'Its key signs'],
@@ -219,7 +226,7 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
     }
     case 'forsAnatomy':
       return onPage(
-        'an interactive diagram of one FORS instance using a demo Keccak-256 digest with bytes 20–23 held fixed on a single instance (idx 42). Bytes 0–19 vary 16 10-bit leaf indices across 16 height-10 Merkle trees. Each tree opening carries one 18-byte secret and 10 siblings, totaling 198 bytes per tree or 3,168 bytes across all 16, whose roots hash under FORS_ROOTS into that instance’s 18-byte FORS public key.',
+        'an interactive diagram of one FORS instance using a demo Keccak-256 digest with bytes 22–26 fixed at idx 42. Each message supplies 17 10-bit leaf picks from the first 170 bits of bytes 0–21 across 17 height-10 Merkle trees, while bytes 27–31 are unused. Selected leaves can overlap, and each tree opening carries one 20-byte secret and 10 siblings, totaling 220 bytes per tree or 3,740 bytes across all 17, whose roots hash under FORS_ROOTS into that instance’s fixed 20-byte FORS public key.',
       )
     case 'forsCover': {
       const { trees, leaves, height } = FORS_TOY
@@ -239,7 +246,7 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
     case 'lifetime':
       return joinBlocks([
         onPage(
-          'Poisson cover-attack estimates across signature counts. The Lean 4 theorems prove 143 bits of single-user SUF-CMA up to 340,000 standard or 32,610,000 automated signatures.',
+          'Poisson cover-attack estimates across signature counts. The Lean 4 theorems prove 159 bits of single-user SUF-CMA up to 130,687 standard or 33,981,680 automated signing requests.',
         ),
         table(
           [
@@ -289,7 +296,7 @@ function widgetMarkdown(id: WidgetId, trace: VerifyTrace): string {
       const { digest, fields } = trace
       if (!digest || !fields) return ''
       return onPage(
-        `the 32-byte Keccak-256 digest of the Spec.lean known answer, \`${toHex(digest)}\`. Bytes 0–19 hold its ${FORS_TREES} FORS leaves, tree 0 first: ${list(fields.leaves)}. Bit 160 and bits 184–186 are unread, and bytes 24–31 are ignored. The bottom tree is ${formatNumberWithCommas(fields.tree)} and the bottom leaf ${fields.leaf}, so idx = ${formatNumberWithCommas(fields.tree)} × ${2 ** LOWER_HEIGHT} + ${fields.leaf} = ${formatNumberWithCommas(fields.idx)}.`,
+        `the 32-byte Keccak-256 digest of the Spec.lean known answer, \`${toHex(digest)}\`. The first 170 bits of bytes 0–21 hold its ${FORS_TREES} FORS leaves, tree 0 first: ${list(fields.leaves)}. Bits 170–175 of byte 21, bits 176–182 of byte 22, and bits 208–210 of byte 26 are unread, and bytes 27–31 are ignored. The bottom tree is ${formatNumberWithCommas(fields.tree)} and the bottom leaf ${fields.leaf}, so idx = ${formatNumberWithCommas(fields.tree)} × ${2 ** LOWER_HEIGHT} + ${fields.leaf} = ${formatNumberWithCommas(fields.idx)}.`,
       )
     }
     case 'permutations':

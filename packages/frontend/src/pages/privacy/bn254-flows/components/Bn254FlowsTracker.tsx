@@ -16,11 +16,7 @@ import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn25
 import type { LiveBn254Response } from '~/server/features/privacy/bn254-flows/getLiveBn254Tracker'
 import { useTRPC } from '~/trpc/React'
 import { cn } from '~/utils/cn'
-import {
-  type ChartRange,
-  type ChartResolution,
-  rangeToResolution,
-} from '~/utils/range/range'
+import { type ChartRange, rangeToResolution } from '~/utils/range/range'
 import { getRangeLabel, getTvlStats } from '../../privacyChartStats'
 import { PrivacyFlowChart } from '../../project/components/PrivacyFlowChart'
 import { PrivacyFlowsChartRangeControls } from '../../project/components/PrivacyFlowsChartRangeControls'
@@ -230,7 +226,7 @@ function Bn254FlowsCharts({
           )
         }
         meta={
-          <ChartMeta resolution={tvsResolution} isLive={tvsData !== tvs.data}>
+          <ChartMeta isLive={tvsData !== tvs.data}>
             <ChartTimeRange
               isPlaceholderData={tvs.isPlaceholderData}
               timeRange={tvsTimeRange}
@@ -258,10 +254,7 @@ function Bn254FlowsCharts({
           <PrivacyFlowsMetricControls metric={metric} setMetric={setMetric} />
         }
         meta={
-          <ChartMeta
-            resolution={flowsResolution}
-            isLive={flowsData !== flows.data}
-          >
+          <ChartMeta isLive={flowsData !== flows.data}>
             <ChartTimeRange
               isPlaceholderData={flows.isPlaceholderData}
               timeRange={flowsTimeRange}
@@ -309,18 +302,10 @@ function Bn254FlowsCharts({
   )
 }
 
-const RESOLUTION_LABELS: Record<ChartResolution, string> = {
-  hour: 'Hourly data',
-  'six hours': '6-hour data',
-  day: 'Daily data',
-}
-
 function ChartMeta({
-  resolution,
   isLive,
   children,
 }: {
-  resolution: ChartResolution
   /** The chart ends at the newest block. */
   isLive: boolean
   children: ReactNode
@@ -328,9 +313,6 @@ function ChartMeta({
   return (
     <div className="flex flex-wrap items-center gap-x-2">
       {children}
-      <span className="font-normal text-label-value-13 text-secondary">
-        {RESOLUTION_LABELS[resolution]}
-      </span>
       {isLive && (
         <span className="flex items-center gap-1.5 font-medium text-label-value-13">
           <LiveIndicator className="shrink-0" />

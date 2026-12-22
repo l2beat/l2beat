@@ -1,4 +1,5 @@
 import {
+  getPostQuantumMilestones,
   POST_QUANTUM_PRIMITIVES,
   type PostQuantumPrimitive,
   type Project,
@@ -22,6 +23,12 @@ import { ps } from '~/server/projects'
 import { FrontendInMemoryCache } from '~/utils/FrontendInMemoryCache'
 import { manifest } from '~/utils/Manifest'
 import { getUnderReviewStatus } from '~/utils/project/underReview'
+import {
+  getPostQuantumProgress,
+  getPostQuantumStatus,
+  type PostQuantumProgressEntry,
+  type PostQuantumProgressSource,
+} from './getPostQuantumProgress'
 
 /** A reviewed project with every affected contract, for the markdown page. */
 export interface PostQuantumProject
@@ -45,6 +52,8 @@ export interface PostQuantumProjects {
   affected: PostQuantumProject[]
   /** Once affected, now without any affected contract, newest first. */
   migrated: PostQuantumProject[]
+  /** The steps reviewed projects took off the cryptography, newest first. */
+  progress: PostQuantumProgressEntry[]
   /** Reviewed projects (with a pq.json), whether affected, migrated, or unaffected. */
   reviewedProjects: number
   /** Active projects of the kinds the dashboard covers, reviewed or not. */
@@ -60,7 +69,14 @@ type PlacedProject = Project<
   | 'defiInfo'
   | 'liquidStaking'
   | 'ossificationHistory'
+  | 'discoveryInfo'
 >
+
+interface Placement extends Pick<PostQuantumProject, 'category' | 'href'> {
+  /** Whether the project's page lists its discovery updates, so a link to
+   *  one of them leads somewhere. */
+  hasUpdates: boolean
+}
 
 const cache = new FrontendInMemoryCache('getPostQuantumProjects')
 
@@ -88,6 +104,8 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
       'liquidStaking',
       'ossificationHistory',
       'tvsConfig',
+      'discoveryInfo',
+      'milestones',
     ],
     whereNot: ['archivedAt'],
   })
@@ -108,8 +126,8 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
   })
 
   const excluded = new Set(env.EXCLUDED_TVS_PROJECTS ?? [])
-  const entries = reviewed.map(
-    ({ project, placement, postQuantum }): PostQuantumProject => {
+  const listed = reviewed.map(
+    ({ project, placement, postQuantum }): PostQuantumProgressSource => {
       const projectTvs = toTvs(
         !!project.tvsConfig && !excluded.has(project.id),
         tvs.projects[project.id],
@@ -125,14 +143,15 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
         syncWarning:
           projectTvs.status === 'stale' ? projectTvs.warning : undefined,
       }
-      return {
+      const entry: PostQuantumProject = {
         id: project.id,
         slug: project.slug,
         name: project.name,
         icon: manifest.getUrl(`/icons/${project.slug}.png`),
         backgroundColor: getRowBackgroundColor(statuses),
         statuses,
-        ...placement,
+        category: placement.category,
+        href: placement.href,
         contracts: postQuantum.contracts,
         hasIncompletePrecompileScan:
           postQuantum.hasIncompletePrecompileScan ?? false,
@@ -140,23 +159,27 @@ async function getPostQuantumProjects(): Promise<PostQuantumProjects> {
         sinceTimestamp: postQuantum.sinceTimestamp,
         migratedAt: postQuantum.migratedAt,
       }
+      return {
+        project: entry,
+        milestones: getPostQuantumMilestones(project),
+        hasUpdates: placement.hasUpdates,
+      }
     },
   )
+  const entries = listed.map(({ project }) => project)
 
   const tvsOf = (entry: PostQuantumProject) => getTvsUsd(entry.tvs) ?? -1
 
   return {
     affected: entries
-      .filter((e) => e.contracts.length > 0)
+      .filter((e) => getPostQuantumStatus(e) === 'vulnerable')
       .sort((a, b) => tvsOf(b) - tvsOf(a) || a.name.localeCompare(b.name)),
     migrated: entries
-      .filter(
-        (e) =>
-          e.contracts.length === 0 &&
-          e.migratedAt !== undefined &&
-          !e.hasIncompletePrecompileScan,
-      )
+      .filter((e) => getPostQuantumStatus(e) === 'migrated')
       .sort((a, b) => (b.migratedAt ?? 0) - (a.migratedAt ?? 0)),
+    // From every reviewed project, also one in neither list above: a step
+    // it took must not vanish because its migration cannot be confirmed.
+    progress: getPostQuantumProgress(listed),
     reviewedProjects: entries.length,
     trackedProjects: placed.length,
   }
@@ -183,25 +206,39 @@ export function toTvs(
     : { status: 'stale', warning, ...value }
 }
 
-function getPlacement(
-  project: PlacedProject,
-): Pick<PostQuantumProject, 'category' | 'href'> | undefined {
+/** `hasUpdates` follows what each kind of project page does with the
+ *  project's discovery updates: see `getL2ProjectEntry` and
+ *  `getDefiProjectEntry`; privacy and interop pages always list them. */
+function getPlacement(project: PlacedProject): Placement | undefined {
   if (project.scalingInfo) {
-    return { category: 'layer2s', href: `/layer2s/projects/${project.slug}` }
+    return {
+      category: 'layer2s',
+      href: `/layer2s/projects/${project.slug}`,
+      hasUpdates: !!project.discoveryInfo?.hasDiscoUi,
+    }
   }
   if (project.privacyInfo) {
-    return { category: 'privacy', href: `/privacy/projects/${project.slug}` }
+    return {
+      category: 'privacy',
+      href: `/privacy/projects/${project.slug}`,
+      hasUpdates: true,
+    }
   }
   if (project.interopConfig) {
-    return { category: 'interop', href: `/interop/protocols/${project.slug}` }
+    return {
+      category: 'interop',
+      href: `/interop/protocols/${project.slug}`,
+      hasUpdates: true,
+    }
   }
   if (project.defiInfo) {
-    return {
-      category: 'defi',
-      ...(hasDefiProjectPage(project) && {
-        href: `/defi/projects/${project.slug}` as const,
-      }),
-    }
+    return hasDefiProjectPage(project)
+      ? {
+          category: 'defi',
+          href: `/defi/projects/${project.slug}`,
+          hasUpdates: env.CLIENT_SIDE_OSSIFICATION_ENABLED,
+        }
+      : { category: 'defi', hasUpdates: false }
   }
 }
 

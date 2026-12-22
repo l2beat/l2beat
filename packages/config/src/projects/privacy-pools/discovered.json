@@ -1,6 +1,6 @@
 {
   "name": "privacy-pools",
-  "timestamp": 1797414654,
+  "timestamp": 1797886675,
   "configHash": "0x7051501e582ee197960b18e4686b109130977bb9a8da130b5b806e6bd3744174",
   "entries": [
     {
@@ -332,7 +332,7 @@
           "eth:0x1f4Fe25Cf802a0605229e0Dc497aAf653E86E187"
         ],
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "latestRoot": "16499587219383291638218500080234870065560174072535265290310637126976455740178",
+        "latestRoot": "3067738495659067380821346051359780948368183757141187972181357302083327402993",
         "ownerRoleMembers": ["eth:0xAd7f9A19E2598b6eFE0A25C84FB1c87F81eB7159"],
         "registeredPools": [
           "eth:0xF241d57C6DebAe225c0F2e6eA1529373C9A9C9fB",
@@ -568,14 +568,14 @@
           "vettingFeeBPS": 50,
           "maxRelayFeeBPS": 1000
         },
-        "currentRoot": "16428368243927143959449410981151299878536315164008894624691287042237446620033",
-        "currentRootIndex": 53,
+        "currentRoot": "16234940211309337778471222154297348568397661831048978773215095609453603825306",
+        "currentRootIndex": 20,
         "currentTreeDepth": 12,
-        "currentTreeSize": 2933,
+        "currentTreeSize": 2964,
         "dead": false,
         "ENTRYPOINT": "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
         "MAX_TREE_DEPTH": 32,
-        "nonce": 937,
+        "nonce": 949,
         "RAGEQUIT_VERIFIER": "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
         "ROOT_HISTORY_SIZE": 64,
         "SCOPE": "16452108168275993030962142353354044100680963945240756716593099151407051066232",
@@ -647,10 +647,10 @@
           "vettingFeeBPS": 50,
           "maxRelayFeeBPS": 1000
         },
-        "currentRoot": "21013116729393986652863316165997012760290172911586614337361101194051940165003",
-        "currentRootIndex": 48,
+        "currentRoot": "16018202074781120076225639631713957361819566294069231843365704903326692554310",
+        "currentRootIndex": 50,
         "currentTreeDepth": 6,
-        "currentTreeSize": 48,
+        "currentTreeSize": 50,
         "dead": false,
         "ENTRYPOINT": "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
         "MAX_TREE_DEPTH": 32,
@@ -1150,14 +1150,14 @@
           "vettingFeeBPS": 50,
           "maxRelayFeeBPS": 1000
         },
-        "currentRoot": "14606333944826152941863371114954987035467099260835657933822074998637565211300",
-        "currentRootIndex": 29,
+        "currentRoot": "13541306615290480925567904297790823932460236480636024196280103078786132031984",
+        "currentRootIndex": 48,
         "currentTreeDepth": 12,
-        "currentTreeSize": 2077,
+        "currentTreeSize": 2096,
         "dead": false,
         "ENTRYPOINT": "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
         "MAX_TREE_DEPTH": 32,
-        "nonce": 628,
+        "nonce": 636,
         "RAGEQUIT_VERIFIER": "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
         "ROOT_HISTORY_SIZE": 64,
         "SCOPE": "15021418340692283880916004685565940332387258944710606800522765380598358159605",
@@ -1234,14 +1234,14 @@
           "vettingFeeBPS": 50,
           "maxRelayFeeBPS": 1000
         },
-        "currentRoot": "13008671590265030624015449471564688255709814654690924183039924496729607984934",
-        "currentRootIndex": 17,
+        "currentRoot": "20178497061340181427110818362152169128495130158237435742517984076285179152267",
+        "currentRootIndex": 29,
         "currentTreeDepth": 14,
-        "currentTreeSize": 14801,
+        "currentTreeSize": 14877,
         "dead": false,
         "ENTRYPOINT": "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
         "MAX_TREE_DEPTH": 32,
-        "nonce": 6632,
+        "nonce": 6655,
         "RAGEQUIT_VERIFIER": "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
         "ROOT_HISTORY_SIZE": 64,
         "SCOPE": "4916574638117198869413701114161172350986437430914933850166949084132905299523",
@@ -2255,7 +2255,7 @@
     "privacy-pools/PrivacyPoolSimple": "0xca9e6d12b1da3fb6a5974b9e8f7dbd953f42ee4eabe82264cf4427211addfc78",
     "privacy-pools/WithdrawalVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26642100 },
+  "usedBlockNumbers": { "ethereum": 26681297 },
   "permissionsConfigHash": "0xd11ec2bf6ab3df00943720f72b31f82fa6a5639c0669e6f25097f975d24cbc60",
   "permissions": {
     "eth:0x1f4Fe25Cf802a0605229e0Dc497aAf653E86E187": {

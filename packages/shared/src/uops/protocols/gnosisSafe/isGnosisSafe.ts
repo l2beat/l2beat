@@ -2,7 +2,7 @@ import { assert, type Transaction } from '@l2beat/shared-pure'
 import isArray from 'lodash/isArray'
 import {
   SAFE_EXEC_TRANSACTION_SELECTOR,
-  SAFE_MULTI_SEND_CALL_ONLY_1_3_0,
+  SAFE_MULTI_SEND_ADDRESSES,
 } from './const'
 
 export function isGnosisSafe(tx: Transaction): boolean {
@@ -14,6 +14,6 @@ export function isGnosisSafe(tx: Transaction): boolean {
 
   return (
     selector === SAFE_EXEC_TRANSACTION_SELECTOR ||
-    tx.to?.toLowerCase() === SAFE_MULTI_SEND_CALL_ONLY_1_3_0
+    SAFE_MULTI_SEND_ADDRESSES.includes(tx.to?.toLowerCase() ?? '')
   )
 }

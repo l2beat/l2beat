@@ -26,9 +26,9 @@ export interface CropDefinition {
   /** The chip under the plant. */
   letter: string
   label: string
-  /** A standing caveat, shown above the findings wherever the crop is explained in full. */
+  /** A standing caveat, shown with the criteria and on the Markdown pages. */
   note?: string
-  /** The caveat in one line, for the garden tooltip. */
+  /** The caveat in one line, shown wherever a project's rating is. */
   shortNote?: string
 }
 

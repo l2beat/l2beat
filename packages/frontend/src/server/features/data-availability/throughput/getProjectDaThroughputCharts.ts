@@ -1,8 +1,7 @@
-import { UnixTime } from '@l2beat/shared-pure'
+import type { UnixTime } from '@l2beat/shared-pure'
 import type { v } from '@l2beat/validate'
 import { env } from '~/env'
 import { type ChartRange, rangeToResolution } from '~/utils/range/range'
-import { rangeToDays } from '~/utils/range/rangeToDays'
 import { generateTimestamps } from '../../utils/generateTimestamps'
 import {
   type DaThroughputChartDataPoint,
@@ -10,6 +9,7 @@ import {
 } from './getDaThroughputChartByProject'
 import { getDaThroughputTable } from './getDaThroughputTable'
 import {
+  getMockProjectDaThroughputChartData,
   getProjectDaThroughputChartData,
   ProjectDaThroughputChartParams,
   type ProjectDaThroughputChartPoint,
@@ -48,7 +48,14 @@ export async function getProjectDaThroughputCharts(
   params: ProjectDaThroughputChartDataParams,
 ): Promise<getProjectDaThroughputChartsData | null> {
   if (env.MOCK) {
-    return getMockProjectDaThroughputCharts(params)
+    const { chart, range, stats, syncedUntil } =
+      getMockProjectDaThroughputChartData(params)
+    return {
+      totalChart: { data: chart, range },
+      byProjectChart: { data: [] },
+      stats,
+      syncedUntil,
+    }
   }
 
   const resolution = rangeToResolution(params.range)
@@ -108,35 +115,5 @@ export async function getProjectDaThroughputCharts(
       largestPoster: projectData.pastDayData?.largestPoster,
       totalPosted: projectData.pastDayData?.totalPosted,
     },
-  }
-}
-
-function getMockProjectDaThroughputCharts({
-  range,
-}: ProjectDaThroughputChartDataParams): getProjectDaThroughputChartsData {
-  const days = rangeToDays(range) ?? 730
-  const to = UnixTime.toStartOf(UnixTime.now(), 'day')
-  const from = range[0] ?? to - days * UnixTime.DAY
-
-  const timestamps = generateTimestamps([from, to], 'day')
-  return {
-    totalChart: {
-      data: timestamps.map((timestamp) => {
-        const throughputValue = Math.random() * 900_000_000 + 90_000_000
-
-        return [timestamp, Math.round(throughputValue)]
-      }),
-      range: [from, to],
-    },
-    byProjectChart: {
-      data: [],
-    },
-    stats: {
-      pastDayAvgCapacityUtilization: Math.random() * 100,
-      pastDayAvgThroughputPerSecond: Math.random() * 900_000,
-      largestPoster: undefined,
-      totalPosted: Math.random() * 900_000_000 + 90_000_000,
-    },
-    syncedUntil: UnixTime.now(),
   }
 }

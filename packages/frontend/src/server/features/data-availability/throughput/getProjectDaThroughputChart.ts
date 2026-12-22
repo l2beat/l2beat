@@ -3,6 +3,8 @@ import { assert, ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import { ps } from '~/server/projects'
 import {
   ChartRange,
@@ -43,7 +45,9 @@ export async function getProjectDaThroughputChart(
   params: ProjectDaThroughputChartParams,
 ): Promise<ProjectDaThroughputChart | undefined> {
   if (env.MOCK) {
-    return getMockProjectDaThroughputChart(params)
+    const { chart, range, syncedUntil } =
+      getMockProjectDaThroughputChartData(params)
+    return { chart, range, syncedUntil }
   }
   const resolution = rangeToResolution(params.range)
 
@@ -168,21 +172,33 @@ function groupByTimestampAndProjectId(
   }
 }
 
-function getMockProjectDaThroughputChart({
+export function getMockProjectDaThroughputChartData({
+  projectId,
   range,
-}: ProjectDaThroughputChartParams): ProjectDaThroughputChart {
+  includeL2Only,
+}: ProjectDaThroughputChartParams) {
+  const syncedUntil = getMockNow()
   const days = rangeToDays(range) ?? 730
-  const to = UnixTime.toStartOf(UnixTime.now(), 'day')
+  const to = UnixTime.toStartOf(syncedUntil, 'day')
   const from = range[0] ?? to - days * UnixTime.DAY
+  const key = ['da-throughput', projectId, String(includeL2Only)]
 
   const timestamps = generateTimestamps([from, to], 'day')
   return {
-    chart: timestamps.map((timestamp) => {
-      const throughputValue = Math.random() * 900_000_000 + 90_000_000
+    chart: timestamps.map((timestamp): ProjectDaThroughputChartPoint => {
+      const throughputValue =
+        seededNoise(...key, timestamp) * 900_000_000 + 90_000_000
 
       return [timestamp, Math.round(throughputValue)]
     }),
-    range: [from, to],
-    syncedUntil: UnixTime.now(),
+    stats: {
+      pastDayAvgCapacityUtilization: seededNoise(...key, 'utilization') * 100,
+      pastDayAvgThroughputPerSecond:
+        seededNoise(...key, 'per-second') * 900_000,
+      largestPoster: undefined,
+      totalPosted: seededNoise(...key, 'total') * 900_000_000 + 90_000_000,
+    },
+    range: [from, to] satisfies ChartRange,
+    syncedUntil,
   }
 }

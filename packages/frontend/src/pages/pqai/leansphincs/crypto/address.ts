@@ -77,7 +77,7 @@ export function encodeAdrs(
 
 export interface DecodedAdrs {
   layer: number
-  /** Exact below 2^53; every tree the scheme addresses is below 2^23. */
+  /** Exact below 2^53; every tree the scheme addresses is below 2^25. */
   tree: number
   typeCode: number
   /** `null` for a code above 9. */

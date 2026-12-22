@@ -142,7 +142,7 @@ export function MerklePath() {
         are nodes {pathSiblings(leaf, HEIGHT).join(', ')} from the bottom up: at
         each step, the verifier pairs its current node with its neighbor and
         moves to the parent above. leanSPHINCS’s real trees have heights 5 and
-        18 (plus 10 in FORS), so their paths carry 5, 10, or 18 siblings.
+        20 (plus 10 in FORS), so their paths carry 5, 10, or 20 siblings.
       </p>
     </WidgetFrame>
   )

@@ -25,10 +25,13 @@ import {
   formatUsd,
   heading,
   joinBlocks,
+  link,
   note,
   table,
 } from '~/server/markdown/markdown'
 import { formatTimestamp } from '~/utils/dates'
+import { PQAI_GUIDES } from '../guides'
+import { renderPqaiGuidesMarkdown } from '../renderPqaiGuidesMarkdown'
 import { formatActivityPeriod, formatPercent, formatShare } from './formatShare'
 import {
   getPostQuantumTvsStats,
@@ -36,6 +39,7 @@ import {
 } from './getPostQuantumTvsStats'
 import { listSome } from './listSome'
 import {
+  formatProgressCount,
   POST_QUANTUM_ACTION_ORDER,
   POST_QUANTUM_ACTIVITY_NOTE,
   POST_QUANTUM_ACTIVITY_TITLE,
@@ -44,11 +48,14 @@ import {
   POST_QUANTUM_CHART_RANGE,
   POST_QUANTUM_COUNTDOWN,
   POST_QUANTUM_DESCRIPTION,
+  POST_QUANTUM_EVIDENCE_LABELS,
   POST_QUANTUM_INCOMPLETE_SCAN_NOTE,
   POST_QUANTUM_KIND_LABELS,
   POST_QUANTUM_KIND_TOOLTIPS,
   POST_QUANTUM_PRIMITIVE_NOTES,
+  POST_QUANTUM_PROGRESS_DESCRIPTION,
   POST_QUANTUM_PROJECT_TVS_DISCLAIMER,
+  POST_QUANTUM_STATUS_LABELS,
   POST_QUANTUM_TIER_LABELS,
 } from './postQuantumConstants'
 import { POST_QUANTUM_METHODOLOGY } from './postQuantumMethodology'
@@ -81,9 +88,11 @@ export function renderPostQuantumMarkdown({
     heading(1, 'PQAI'),
     POST_QUANTUM_DESCRIPTION,
     `Counting from ${formatTimestamp(POST_QUANTUM_COUNTDOWN.timestamp, { mode: 'datetime' })}: ${POST_QUANTUM_COUNTDOWN.url}`,
+    renderPqaiGuidesMarkdown('Guides', PQAI_GUIDES),
     renderTotals(projects, tvsChart),
     renderCryptography(projects),
     renderActivity(activity),
+    renderProgress(projects),
     bn254Tracker ? renderBn254Flows(bn254Tracker) : '',
     renderMigrated(projects),
     renderAffected(projects),
@@ -239,6 +248,29 @@ function renderBn254Flows(tracker: Bn254Tracker) {
   ])
 }
 
+/** The page's feed: each step with its date, as on the projects' own
+ *  markdown pages, and where the project stands today. */
+function renderProgress({ progress }: PostQuantumProjects) {
+  if (progress.length === 0) return ''
+  return joinBlocks([
+    heading(2, 'Progress'),
+    `${formatProgressCount(progress)}. ${POST_QUANTUM_PROGRESS_DESCRIPTION}`,
+    bulletList(
+      progress.map((step) => {
+        const { type, href } = step.evidence
+        const url = type === 'update' ? `${PRODUCTION_ORIGIN}${href}` : href
+        return [
+          `${step.date.slice(0, 'YYYY-MM-DD'.length)}, ${projectLink(step)} (${POST_QUANTUM_STATUS_LABELS[step.status]}): ${step.title}.`,
+          step.description,
+          link(POST_QUANTUM_EVIDENCE_LABELS[type], url),
+        ]
+          .filter((part) => part !== undefined)
+          .join(' ')
+      }),
+    ),
+  ])
+}
+
 function renderMigrated({ migrated }: PostQuantumProjects) {
   if (migrated.length === 0) return ''
   return joinBlocks([
@@ -335,7 +367,9 @@ function formatSignedPercent(ratio: number): string {
   return ratio >= 0 ? `+${pct}%` : `${pct}%`
 }
 
-function projectLink(project: PostQuantumProject): string {
+function projectLink(
+  project: Pick<PostQuantumProject, 'name' | 'href'>,
+): string {
   return project.href
     ? `[${project.name}](${PRODUCTION_ORIGIN}${project.href}.md)`
     : project.name

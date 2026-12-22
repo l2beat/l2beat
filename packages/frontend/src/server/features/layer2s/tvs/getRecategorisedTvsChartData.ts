@@ -4,6 +4,7 @@ import groupBy from 'lodash/groupBy'
 import uniq from 'lodash/uniq'
 import { env } from '~/env'
 import { generateTimestamps } from '~/server/features/utils/generateTimestamps'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import { ChartRange, rangeToResolution } from '~/utils/range/range'
 import {
   getSummedTvsValues,
@@ -178,6 +179,6 @@ function getMockTvsChartData({
     chart: timestamps.map((timestamp) => {
       return [timestamp, 3000, 2000, 1000]
     }),
-    syncedUntil: UnixTime.now(),
+    syncedUntil: getMockNow(),
   }
 }

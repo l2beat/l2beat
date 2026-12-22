@@ -20,7 +20,7 @@
       "type": "CODE_CHANGE"
     },
     "imageId": {
-      "description": "Hash of the Halo2 verifier address and both commitments. The ciphertext verifier pins it.",
+      "description": "Hash of the Halo2 verifier address and both commitments. The contract that uses this verifier pins it.",
       "type": "CODE_CHANGE"
     }
   }

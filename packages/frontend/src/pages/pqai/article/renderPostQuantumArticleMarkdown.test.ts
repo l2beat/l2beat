@@ -39,11 +39,11 @@ describe(renderPostQuantumArticleMarkdown.name, () => {
 })
 
 describe('post-quantum transfer cost', () => {
-  it('adds up its terms at the 64 gas a byte floor', () => {
+  it('adds up its terms at the frame-byte floor', () => {
     expect(PQ_TRANSFER_TERMS.map((term) => term.gas)).toEqual([
-      12_000, 369_984, 3_136,
+      9_000, 332_544, 3_136,
     ])
-    expect(PQ_TRANSFER_GAS).toEqual(385_120)
+    expect(PQ_TRANSFER_GAS).toEqual(344_680)
   })
 })
 

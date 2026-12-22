@@ -8,8 +8,18 @@ import { v } from '@l2beat/validate'
 
 export type ChartResolution = Exclude<UnixTimePeriod, 'minute'>
 
+const YEAR_3000 = UnixTime.fromDate(new Date('3000-01-01T00:00:00.000Z'))
+
+/** Stops milliseconds here as bad input: `UnixTime()` throws past the year 3000 */
+const RangeTimestamp = v
+  .number()
+  .check((t) => t <= YEAR_3000, 'Expected a Unix timestamp in seconds')
+
 export type ChartRange = v.infer<typeof ChartRange>
-export const ChartRange = v.tuple([v.union([v.number(), v.null()]), v.number()])
+export const ChartRange = v.tuple([
+  v.union([RangeTimestamp, v.null()]),
+  RangeTimestamp,
+])
 
 /** `24h` is the last 24 hours exactly. The others start at midnight, so `1d` is longer. */
 export type ChartRangePredefinedOption =

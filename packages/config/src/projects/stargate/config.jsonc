@@ -27,6 +27,7 @@
     "eth:0x8FafAE7Dd957044088b3d0F67359C327c6200d18": "Stargate DVN",
     "eth:0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5": "Nethermind DVN",
     "eth:0x589dEDbD617e0CBcB916A9223F4d1300c294236b": "LayerZero DVN",
+    "eth:0xF9D2C0915cac4C75b7ae359089333c8Ac258E12C": "Canary Sponsored DVN",
     "eth:0xC03f31fD86a9077785b7bCf6598Ce3598Fa91113": "PriceFeed"
   },
   "overrides": {

@@ -89,6 +89,22 @@ export class ContractConfigModel {
     return this.fields[name]?.permissions
   }
 
+  getFieldDependency(name: string) {
+    return this.config.dependencies?.[name]
+  }
+
+  getFieldMutators(targetField: string): string[] {
+    const actors = new Set<string>()
+    for (const [actorField, fieldConfig] of Object.entries(this.fields)) {
+      for (const perm of fieldConfig.permissions ?? []) {
+        if (perm.mutates?.includes(targetField)) {
+          actors.add(actorField)
+        }
+      }
+    }
+    return [...actors].sort()
+  }
+
   setFieldHandler(name: string, handler: FieldConfigSchema['handler']) {
     return this.patchField(name, (field) => field.setHandler(handler))
   }
@@ -182,5 +198,17 @@ export class ContractConfigModel {
 
   get description() {
     return this.config.description
+  }
+
+  get dependencies() {
+    return this.config.dependencies
+  }
+
+  get retirement() {
+    return this.config.retirement
+  }
+
+  get nonBlockingSafeGuardFor() {
+    return this.config.nonBlockingSafeGuardFor
   }
 }

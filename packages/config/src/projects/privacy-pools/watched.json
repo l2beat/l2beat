@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796992380,
+  "timestamp": 1797887448,
   "configHash": "0xba826d18ffbc3bb64376dfcb9b7af46f8451470a6be362eced8c718a5d0ebbf8",
   "values": {
     "app": {
@@ -1228,8 +1228,8 @@
         "size": 3809
       },
       "0xbow-io/privacy-pools-website:src/utils/dataService.ts": {
-        "sha": "8c8db7933d9c8daea6659e31b2f80848954c8325",
-        "size": 3548
+        "sha": "b2c8acbaaf4e5dd039923dc40725ebbf2e61f999",
+        "size": 3657
       },
       "0xbow-io/privacy-pools-website:src/utils/eip7702.ts": {
         "sha": "3ff13e196d7327e71d91ac3c34e4065e96b59ba9",
@@ -1296,8 +1296,8 @@
         "size": 6631
       },
       "0xbow-io/privacy-pools-website:src/utils/sdk.ts": {
-        "sha": "4e32989ce89aef606a906ea74b61712a16fb56b7",
-        "size": 18193
+        "sha": "1cc86c8939ed1d4cad6dee50739f07b08fe0de28",
+        "size": 18346
       },
       "0xbow-io/privacy-pools-website:src/utils/seedPhrase.ts": {
         "sha": "af828c682fe4e0773665194db5ba06f056c62d1f",

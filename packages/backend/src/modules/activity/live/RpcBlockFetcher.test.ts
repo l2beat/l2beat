@@ -19,6 +19,7 @@ describe(RpcBlockFetcher.name, () => {
       })
       const uopsAnalyzer = mockObject<UopsAnalyzer>({
         calculateUops: () => 4,
+        analyze: undefined,
       })
       // An OP stack chain, whose every block starts with a deposit
       const fetcher = new RpcBlockFetcher(

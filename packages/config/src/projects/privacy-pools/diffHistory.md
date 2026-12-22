@@ -1,4 +1,30 @@
-Generated with discovered.json: 0xf991c651d2025fce72199334ad509c581142c6a2
+Generated with discovered.json: 0xc287f9768ce7e31ea169f61793e83f84b2af32a1
+
+# Diff at Mon, 21 Dec 2026 21:10:48 GMT:
+
+- id: 4053b8d0
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6
+- current timestamp: 1797887448
+
+## Description
+
+v1.privacypools.com scans pool history in smaller block ranges. No contract or trust change.
+
+## Offchain changes
+
+```diff
+    app {
+-     0xbow-…site:src/utils/dataService.ts.sha: "8c8db7933d9c8daea6659e31b2f80848954c8325"
++     0xbow-…site:src/utils/dataService.ts.sha: "b2c8acbaaf4e5dd039923dc40725ebbf2e61f999"
+-     0xbow-…site:src/utils/dataService.ts.size: 3548
++     0xbow-…site:src/utils/dataService.ts.size: 3657
+-     0xbow-…site:src/utils/sdk.ts.sha: "4e32989ce89aef606a906ea74b61712a16fb56b7"
++     0xbow-…site:src/utils/sdk.ts.sha: "1cc86c8939ed1d4cad6dee50739f07b08fe0de28"
+-     0xbow-…site:src/utils/sdk.ts.size: 18193
++     0xbow-…site:src/utils/sdk.ts.size: 18346
+    }
+```
 
 # Diff at Mon, 14 Dec 2026 17:53:12 GMT:
 

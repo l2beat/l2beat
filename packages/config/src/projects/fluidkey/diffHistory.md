@@ -1,3 +1,28 @@
+Generated with discovered.json: 0xd8bc9a007ed1c4f29f18b92ebe2632d0f821fbbf
+
+# Diff at Mon, 21 Dec 2026 20:58:56 GMT:
+
+- id: bd3f03ee
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1797414342
+- current timestamp: 1797886654
+
+## Description
+
+Names now resolve through ens-offchain-resolver.fluidkey.com, a Fluidkey domain, instead of an AWS Lambda address. Accepted signers are unchanged.
+
+## Watched changes
+
+```diff
+    contract OffchainResolver (eth:0x9AcF316290AaA62edafdDDaC48B124032C36EB3c) [fluidkey/OffchainResolver] {
+    +++ description: Immutable ENS CCIP-Read resolver used by Fluidkey. Every query redirects to a configurable gateway and accepts the returned ENS record if it is unexpired and signed by an accepted signer. It does not verify that a returned payment address was derived for the named recipient.
++++ description: URL used for offchain ENS resolution. The owner can replace it immediately.
+      values.url:
+-        "https://a6jug47b4o4ogptizddm3kxuua0biayl.lambda-url.eu-west-1.on.aws/{sender}/{data}.json"
++        "https://ens-offchain-resolver.fluidkey.com/{sender}/{data}.json"
+    }
+```
+
 Generated with discovered.json: 0x19bd59c3a9f9c1869601aa611e7d2736728854e9
 
 # Diff at Mon, 14 Dec 2026 17:52:53 GMT:

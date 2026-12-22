@@ -1,3 +1,62 @@
+Generated with discovered.json: 0x2153f15e722697f96fa3d5faa9c5850b58c0096b
+
+# Diff at Sun, 20 Dec 2026 09:39:25 GMT:
+
+- id: 2aebb2c6
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1796906280
+- current timestamp: 1796906280
+
+## Description
+
+TimelockController modelling now credits a party with the timelock's permissions only when it can both propose and execute, or holds the admin role as a multisig or EOA. The EOA behind the RISC Zero verifier timelock holds both roles, so its permissions are unchanged (now attributed to its proposer role).
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796906280 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0xF616A4f81857CFEe54A4A049Ec187172574bd412) {
+    +++ description: None
+      directlyReceivedPermissions.0.role:
+-        ".Executor"
++        ".Proposer"
+    }
+```
+
+Generated with discovered.json: 0x40853a26e03a643de707224fe54fa0c2d7f959ca
+
+# Diff at Thu, 17 Dec 2026 10:59:14 GMT:
+
+- id: a0d54892
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1796906280
+- current timestamp: 1796906280
+
+## Description
+
+Remove duplicate verifier5Manual, verifier6Manual, and verifier7Manual fields and redundant owner override on RiscZeroVerifierRouter.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796906280 (main branch discovery), not current.
+
+```diff
+    contract RiscZeroVerifierRouter (eth:0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319) [risc0/RiscZeroVerifierRouter] {
+    +++ description: A router proxy that routes to verifiers based on selectors. The mapping can be changed by a permissioned owner (eth:0x0b144E07A0826182B6b59788c34b32Bfa86Fb711).
+      values.verifier5Manual:
+-        "eth:0x1efDd13f831ceeEa14940806705A53D3211CD698"
+      values.verifier6Manual:
+-        "eth:0x9F9994Eb4Cb5200198FEfb470f8b50301662e696"
+      values.verifier7Manual:
+-        "eth:0x844D5f01161E3559d36f23d0Aa9E9620949aF782"
+    }
+```
+
 Generated with discovered.json: 0x9f8d1b970a8be1a6858f85089d3af2ce2985cfcc
 
 # Diff at Wed, 16 Dec 2026 11:49:36 GMT:

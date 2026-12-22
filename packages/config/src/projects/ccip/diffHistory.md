@@ -1,3 +1,1476 @@
+Generated with discovered.json: 0x3ca5dcaa7feb26090845aeeffa27bba92e685dae
+
+# Diff at Mon, 21 Dec 2026 22:08:51 GMT:
+
+- id: 084cb9ce
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1796050955
+- current timestamp: 1797890854
+
+## Description
+
+- The CommitteeVerifier accepts messages from Ethereum at the safe head. It already accepted one block confirmation.
+- Solana runs on v2.0 for all senders: the MainRouter uses the v2.0 OnRamp, the sender allowlist is off and USDC goes through the CCV pool instead of CCTP v1.
+- Sending from Ethereum to 11 chains is off, among them Abstract, Core, Lens, Lisk and Zora.
+- Abstract, B², Lens and TON are cursed.
+- GHO bridge limit raised from 200M to 265M.
+
+## Watched changes
+
+```diff
+    contract GHOEthereumTokenPool (eth:0x06179f7C1be40863405f374E7f5F8806c728660A) [transporter/TokenPool] {
+    +++ description: GHO lock-and-release token pool on Ethereum. It trusts configured remote pools and only accepts inbound token releases routed through CCIP OffRamps.
+      values.getBridgeLimit:
+-        "200000000000000000000000000"
++        "265000000000000000000000000"
+    }
+```
+
+```diff
+    contract RMN (eth:0x0B047953451A207743fB62541B21199b95190602) [transporter/RMN] {
+    +++ description: RMN 2.1 emergency-stop contract for CCIP. It stores global and route-specific curses: the owner and authorized callers can add curses, while only the owner can remove them and change the authorized-caller set. Its legacy v1.6 compatibility isBlessed() always returns true and its signer config is empty, so this implementation does not independently attest Merkle roots.
++++ description: Decoded view of getCursedSubjects: GLOBAL_CURSE if the global subject is set, otherwise the chain name from the CCIPChainName mapping (decimal selector when not in the mapping).
+      values.cursedSubjects.17:
++        "abstract"
++++ description: Decoded view of getCursedSubjects: GLOBAL_CURSE if the global subject is set, otherwise the chain name from the CCIPChainName mapping (decimal selector when not in the mapping).
+      values.cursedSubjects.18:
++        "bsquared"
++++ description: Decoded view of getCursedSubjects: GLOBAL_CURSE if the global subject is set, otherwise the chain name from the CCIPChainName mapping (decimal selector when not in the mapping).
+      values.cursedSubjects.19:
++        "lens"
++++ description: Decoded view of getCursedSubjects: GLOBAL_CURSE if the global subject is set, otherwise the chain name from the CCIPChainName mapping (decimal selector when not in the mapping).
+      values.cursedSubjects.20:
++        "ton"
++++ description: Raw bytes16 subjects currently cursed by RMN. Each entry is either the special GLOBAL_CURSE_SUBJECT 0x01000000000000000000000000000001, which affects every CCIP path through this RMN, or bytes16(uint128(chainSelector)), which affects the corresponding route. An empty list means no curse is active. See cursedSubjects for the decoded view.
+      values.getCursedSubjects.17:
++        "0x000000000000000031a6d2475beea248"
++++ description: Raw bytes16 subjects currently cursed by RMN. Each entry is either the special GLOBAL_CURSE_SUBJECT 0x01000000000000000000000000000001, which affects every CCIP path through this RMN, or bytes16(uint128(chainSelector)), which affects the corresponding route. An empty list means no curse is active. See cursedSubjects for the decoded view.
+      values.getCursedSubjects.18:
++        "0x00000000000000004b08ab64bc0d23c8"
++++ description: Raw bytes16 subjects currently cursed by RMN. Each entry is either the special GLOBAL_CURSE_SUBJECT 0x01000000000000000000000000000001, which affects every CCIP path through this RMN, or bytes16(uint128(chainSelector)), which affects the corresponding route. An empty list means no curse is active. See cursedSubjects for the decoded view.
+      values.getCursedSubjects.19:
++        "0x00000000000000004dd4f6220869a669"
++++ description: Raw bytes16 subjects currently cursed by RMN. Each entry is either the special GLOBAL_CURSE_SUBJECT 0x01000000000000000000000000000001, which affects every CCIP path through this RMN, or bytes16(uint128(chainSelector)), which affects the corresponding route. An empty list means no curse is active. See cursedSubjects for the decoded view.
+      values.getCursedSubjects.20:
++        "0x0000000000000000e4443eb09831ed59"
+    }
+```
+
+```diff
+    contract ARM_Multisig4 (eth:0x117ec8aD107976e1dBCc21717ff78407Bc36aADc) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 8 of 66 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 3-of-3, childGroups=(1,18,19). [click for per-group breakdown: Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-3, parent=1, signers=3 | Group 13: 1-of-1, parent=1, signers=1 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-3, parent=1, signers=3 | Group 16: 1-of-2, parent=1, signers=2 | Group 17: 1-of-1, parent=1, signers=1 | Group 18: 1-of-6, parent=0, signers=6 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-15, parent=19, signers=15 | Group 21: 2-of-16, parent=19, signers=16]. The owner can rotate the entire signer tree.
+      description:
+-        "Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 8 of 68 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 3-of-3, childGroups=(1,18,19). [click for per-group breakdown: Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-1, parent=1, signers=1 | Group 13: 1-of-3, parent=1, signers=3 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-1, parent=1, signers=1 | Group 16: 1-of-3, parent=1, signers=3 | Group 17: 1-of-2, parent=1, signers=2 | Group 18: 1-of-7, parent=0, signers=7 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-16, parent=19, signers=16 | Group 21: 2-of-16, parent=19, signers=16]. The owner can rotate the entire signer tree."
++        "Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 8 of 66 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 3-of-3, childGroups=(1,18,19). [click for per-group breakdown: Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-3, parent=1, signers=3 | Group 13: 1-of-1, parent=1, signers=1 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-3, parent=1, signers=3 | Group 16: 1-of-2, parent=1, signers=2 | Group 17: 1-of-1, parent=1, signers=1 | Group 18: 1-of-6, parent=0, signers=6 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-15, parent=19, signers=15 | Group 21: 2-of-16, parent=19, signers=16]. The owner can rotate the entire signer tree."
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.22:
+-        "eth:0x4e509C60b3e916644dE441298595FeD12C4AC926"
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.49:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.50:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.62:
++        "eth:0xfB670b97d0A417D34b5123D1b6536A4c1bb5cb5B"
+      values.config.summary:
+-        "Root: 3-of-3, childGroups=(1,18,19) | Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-1, parent=1, signers=1 | Group 13: 1-of-3, parent=1, signers=3 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-1, parent=1, signers=1 | Group 16: 1-of-3, parent=1, signers=3 | Group 17: 1-of-2, parent=1, signers=2 | Group 18: 1-of-7, parent=0, signers=7 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-16, parent=19, signers=16 | Group 21: 2-of-16, parent=19, signers=16"
++        "Root: 3-of-3, childGroups=(1,18,19) | Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-3, parent=1, signers=3 | Group 13: 1-of-1, parent=1, signers=1 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-3, parent=1, signers=3 | Group 16: 1-of-2, parent=1, signers=2 | Group 17: 1-of-1, parent=1, signers=1 | Group 18: 1-of-6, parent=0, signers=6 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-15, parent=19, signers=15 | Group 21: 2-of-16, parent=19, signers=16"
+      values.config.summaryGroups:
+-        "Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-1, parent=1, signers=1 | Group 13: 1-of-3, parent=1, signers=3 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-1, parent=1, signers=1 | Group 16: 1-of-3, parent=1, signers=3 | Group 17: 1-of-2, parent=1, signers=2 | Group 18: 1-of-7, parent=0, signers=7 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-16, parent=19, signers=16 | Group 21: 2-of-16, parent=19, signers=16"
++        "Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-3, parent=1, signers=3 | Group 13: 1-of-1, parent=1, signers=1 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-3, parent=1, signers=3 | Group 16: 1-of-2, parent=1, signers=2 | Group 17: 1-of-1, parent=1, signers=1 | Group 18: 1-of-6, parent=0, signers=6 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-15, parent=19, signers=15 | Group 21: 2-of-16, parent=19, signers=16"
+      values.config.quorumSummary:
+-        "At least 8 of 68 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 3-of-3, childGroups=(1,18,19). [click for per-group breakdown: Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-1, parent=1, signers=1 | Group 13: 1-of-3, parent=1, signers=3 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-1, parent=1, signers=1 | Group 16: 1-of-3, parent=1, signers=3 | Group 17: 1-of-2, parent=1, signers=2 | Group 18: 1-of-7, parent=0, signers=7 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-16, parent=19, signers=16 | Group 21: 2-of-16, parent=19, signers=16]."
++        "At least 8 of 66 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 3-of-3, childGroups=(1,18,19). [click for per-group breakdown: Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-3, parent=1, signers=3 | Group 13: 1-of-1, parent=1, signers=1 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-3, parent=1, signers=3 | Group 16: 1-of-2, parent=1, signers=2 | Group 17: 1-of-1, parent=1, signers=1 | Group 18: 1-of-6, parent=0, signers=6 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-15, parent=19, signers=15 | Group 21: 2-of-16, parent=19, signers=16]."
+      values.config.allMembers.22:
+-        "eth:0x4e509C60b3e916644dE441298595FeD12C4AC926"
+      values.config.allMembers.49:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
+      values.config.allMembers.50:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
+      values.config.allMembers.62:
++        "eth:0xfB670b97d0A417D34b5123D1b6536A4c1bb5cb5B"
+      values.config.signerGroups.group12.members.0:
++        "eth:0x1620E85235C124303d03671b5de5ca12249a16BF"
+      values.config.signerGroups.group12.members.1:
++        "eth:0x70C2Ddc97c4fAea760027d45E5de4D1E2ad2b9A5"
+      values.config.signerGroups.group12.members.0:
+-        "eth:0x4e509C60b3e916644dE441298595FeD12C4AC926"
++        "eth:0x9453E18f03A36E2A2c70598De520bD24434D2d1D"
+      values.config.signerGroups.group13.members.0:
+-        "eth:0x1620E85235C124303d03671b5de5ca12249a16BF"
+      values.config.signerGroups.group13.members.1:
+-        "eth:0x70C2Ddc97c4fAea760027d45E5de4D1E2ad2b9A5"
+      values.config.signerGroups.group13.members.2:
+-        "eth:0x9453E18f03A36E2A2c70598De520bD24434D2d1D"
++        "eth:0x43640F208956c7D49e04F40FF95dF818643B76aA"
+      values.config.signerGroups.group14.members.0:
+-        "eth:0x43640F208956c7D49e04F40FF95dF818643B76aA"
++        "eth:0x2B88575011C5E11389ddB50D28d31C7d06B352A0"
+      values.config.signerGroups.group15.members.0:
++        "eth:0x124BA7e2188074335A0e9b12B449AD5781A73D60"
+      values.config.signerGroups.group15.members.1:
++        "eth:0x6B0f508B8cbeF970fAF9E8a28b9b4C6F1FD3afae"
+      values.config.signerGroups.group15.members.0:
+-        "eth:0x2B88575011C5E11389ddB50D28d31C7d06B352A0"
++        "eth:0xa85936633588Fc7a120061CA973e65cE83839F87"
+      values.config.signerGroups.group16.members.0:
+-        "eth:0x124BA7e2188074335A0e9b12B449AD5781A73D60"
+      values.config.signerGroups.group16.members.1:
+-        "eth:0x6B0f508B8cbeF970fAF9E8a28b9b4C6F1FD3afae"
++        "eth:0x4189a291cC7E497015B45D4bb046dC0A82580688"
+      values.config.signerGroups.group16.members.2:
+-        "eth:0xa85936633588Fc7a120061CA973e65cE83839F87"
++        "eth:0x925d7Ea0ADe586DBFd56a942bb297286cE428C79"
+      values.config.signerGroups.group17.members.0:
+-        "eth:0x4189a291cC7E497015B45D4bb046dC0A82580688"
+      values.config.signerGroups.group17.members.1:
+-        "eth:0x925d7Ea0ADe586DBFd56a942bb297286cE428C79"
++        "eth:0xfB670b97d0A417D34b5123D1b6536A4c1bb5cb5B"
+      values.config.signerGroups.group18.members.4:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
+      values.config.signerGroups.group20.members.10:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
++++ description: Total number of distinct signer addresses across all groups. Combined with minSigs it reads as a flat M-of-N only when the root has no sub-groups; see quorumSummary for the actual rule.
+      values.memberCount:
+-        68
++        66
++++ description: Human-readable quorum rule: a flat M-of-N when the root has no sub-groups, otherwise the tree-quorum minimum with the root line and the per-group breakdown. Interpolated into the entry description.
+      values.quorumSummary:
+-        "At least 8 of 68 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 3-of-3, childGroups=(1,18,19). [click for per-group breakdown: Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-1, parent=1, signers=1 | Group 13: 1-of-3, parent=1, signers=3 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-1, parent=1, signers=1 | Group 16: 1-of-3, parent=1, signers=3 | Group 17: 1-of-2, parent=1, signers=2 | Group 18: 1-of-7, parent=0, signers=7 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-16, parent=19, signers=16 | Group 21: 2-of-16, parent=19, signers=16]."
++        "At least 8 of 66 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 3-of-3, childGroups=(1,18,19). [click for per-group breakdown: Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-3, parent=1, signers=3 | Group 13: 1-of-1, parent=1, signers=1 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-3, parent=1, signers=3 | Group 16: 1-of-2, parent=1, signers=2 | Group 17: 1-of-1, parent=1, signers=1 | Group 18: 1-of-6, parent=0, signers=6 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-15, parent=19, signers=15 | Group 21: 2-of-16, parent=19, signers=16]."
++++ description: One-line readable form of the full tree-quorum, e.g. "Root: 2-of-4, childGroups=(1,2,3,4) | Group 1: 2-of-14, ...". Exposed as a top-level field so it can be interpolated into the entry's description.
+      values.summary:
+-        "Root: 3-of-3, childGroups=(1,18,19) | Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-1, parent=1, signers=1 | Group 13: 1-of-3, parent=1, signers=3 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-1, parent=1, signers=1 | Group 16: 1-of-3, parent=1, signers=3 | Group 17: 1-of-2, parent=1, signers=2 | Group 18: 1-of-7, parent=0, signers=7 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-16, parent=19, signers=16 | Group 21: 2-of-16, parent=19, signers=16"
++        "Root: 3-of-3, childGroups=(1,18,19) | Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-3, parent=1, signers=3 | Group 13: 1-of-1, parent=1, signers=1 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-3, parent=1, signers=3 | Group 16: 1-of-2, parent=1, signers=2 | Group 17: 1-of-1, parent=1, signers=1 | Group 18: 1-of-6, parent=0, signers=6 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-15, parent=19, signers=15 | Group 21: 2-of-16, parent=19, signers=16"
++++ description: The per-sub-group lines of the tree summary, joined with ' | '. Empty when the root has no sub-groups. Hidden behind the [click for per-group breakdown] collapsible in the entry description.
+      values.summaryGroups:
+-        "Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-1, parent=1, signers=1 | Group 13: 1-of-3, parent=1, signers=3 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-1, parent=1, signers=1 | Group 16: 1-of-3, parent=1, signers=3 | Group 17: 1-of-2, parent=1, signers=2 | Group 18: 1-of-7, parent=0, signers=7 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-16, parent=19, signers=16 | Group 21: 2-of-16, parent=19, signers=16"
++        "Group 1: 3-of-16, parent=0, childGroups=(2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17) | Group 2: 1-of-2, parent=1, signers=2 | Group 3: 1-of-2, parent=1, signers=2 | Group 4: 1-of-2, parent=1, signers=2 | Group 5: 1-of-1, parent=1, signers=1 | Group 6: 1-of-2, parent=1, signers=2 | Group 7: 1-of-2, parent=1, signers=2 | Group 8: 1-of-4, parent=1, signers=4 | Group 9: 1-of-1, parent=1, signers=1 | Group 10: 1-of-1, parent=1, signers=1 | Group 11: 1-of-1, parent=1, signers=1 | Group 12: 1-of-3, parent=1, signers=3 | Group 13: 1-of-1, parent=1, signers=1 | Group 14: 1-of-1, parent=1, signers=1 | Group 15: 1-of-3, parent=1, signers=3 | Group 16: 1-of-2, parent=1, signers=2 | Group 17: 1-of-1, parent=1, signers=1 | Group 18: 1-of-6, parent=0, signers=6 | Group 19: 2-of-2, parent=0, childGroups=(20,21) | Group 20: 2-of-15, parent=19, signers=15 | Group 21: 2-of-16, parent=19, signers=16"
+    }
+```
+
+```diff
+    contract CCTPVerifier_v2_1 (eth:0x1A0F886eFBBf88C1D2Ac399a02720A2b1568E2Af) [ccip/CCTPVerifier] {
+    +++ description: USDC-specific CCV for CCIP 2.0. On the source chain it burns one USDC transfer through Circle CCTP v2 and binds the CCIP message identifier and verifier version into the attested hook data. On the destination chain it validates the attested CCTP fields against the CCIP message and configured domain before minting through a fixed transmitter proxy.
++++ description: Current verifier configuration for every configured remote chain: Router, allowlist state, fee in USD cents, destination gas reserved for verification, verifier-result payload size, and allowed senders.
+      values.remoteChainConfigs.7:
++        {"remoteChainConfig":{"router":"eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D","remoteChainSelector":"solana","allowlistEnabled":false,"feeUSDCents":0,"gasForVerification":300000,"payloadSizeBytes":1000},"allowedSendersList":[]}
++++ description: Remote chain selectors with verifier configuration, reconstructed from configuration events.
+      values.remoteChainSelectors.9:
++        "124615329519749607"
++++ description: Router configured for each remote chain. Its ramp registrations determine which OnRamp can invoke outbound verification and which OffRamp can invoke inbound verification.
+      values.routeRouters.7:
++        {"remoteChainSelector":"solana","router":"eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"}
+    }
+```
+
+```diff
+    contract DeprecatedRouter (eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E) [transporter/RouterV1_2_0] {
+    +++ description: CCIP Router on the local chain. Users call it to send messages, while OffRamps call it to deliver received messages. It dispatches each call to the configured OnRamp or receiver based on the remote chain.
+      directlyReceivedPermissions.1:
+-        {"permission":"interact","from":"eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7","description":"invoke forwardFromRouter and submit messages to this OnRamp for the configured destination route.","role":".routeRouters"}
+    }
+```
+
+```diff
+    contract USDCTokenPoolCCTPV2 (eth:0x34a786a4D88c438f71be45D0FaB6240Dc9F74574) [ccip/USDCTokenPool] {
+    +++ description: USDC pool that burns outgoing USDC through a fixed Circle TokenMessenger and forwards incoming Circle attestations through a fixed message-transmitter proxy. Its caller allowlist lets a routing proxy invoke it, and separate deployments handle Circle CCTP v1 and CCTP v2 messages.
++++ description: Remote chains currently configured on this child pool.
+      values.getSupportedChains.2:
++        "solana"
+    }
+```
+
+```diff
+    contract EthereumOffRamp_v2_0 (eth:0x408428bca0e24A25ac8baAc1b70f64AF257717c3) [ccip/OffRampV2_0] {
+    +++ description: CCIP 2.0 OffRamp used to receive messages on its local chain. Anyone can submit a packed message for execution, but the contract checks its source route, RMN curse status, destination and OnRamp addresses, and the verifier quorum required by the lane, receiver, and token pool before releasing or minting a token and calling the receiver.
+      values.sourceChainConfigs.solana.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x6f4AbCe0B22343e66C856F28e2d07074c5c5BF75) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      values.isUnpausedAndNotCursed:
+-        true
++        false
+    }
+```
+
+```diff
+    contract CCIPHome (eth:0x76a443768A5e3B8d1AED0105FC250877841Deb40) [ccip/CCIPHome] {
+    +++ description: CCIP v1.6 home-chain configuration contract. The owner manages per-chain reader sets and fault thresholds. Its immutable CapabilitiesRegistry is the only external caller that can submit DON updates; validated updates execute self-calls that create, revoke, or promote the separate Commit and Execution OCR3 candidate/active configurations. Each config digest binds the chain id, this contract, DON id, plugin type, monotonically increasing version, and encoded OCR3 config.
+      values.getNumChainConfigurations:
+-        56
++        55
+    }
+```
+
+```diff
+    contract RMN_Multisig1 (eth:0x79bC82F3931A7d017719146A822e4AD8152b157e) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 4 of 37 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-15, parent=0, signers=15 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-6, parent=0, signers=6]. The owner can rotate the entire signer tree.
+      description:
+-        "Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 4 of 39 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-7, parent=0, signers=7]. The owner can rotate the entire signer tree."
++        "Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 4 of 37 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-15, parent=0, signers=15 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-6, parent=0, signers=6]. The owner can rotate the entire signer tree."
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.25:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.26:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
+      values.config.summary:
+-        "Root: 2-of-3, childGroups=(1,2,3) | Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-7, parent=0, signers=7"
++        "Root: 2-of-3, childGroups=(1,2,3) | Group 1: 2-of-15, parent=0, signers=15 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-6, parent=0, signers=6"
+      values.config.summaryGroups:
+-        "Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-7, parent=0, signers=7"
++        "Group 1: 2-of-15, parent=0, signers=15 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-6, parent=0, signers=6"
+      values.config.quorumSummary:
+-        "At least 4 of 39 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-7, parent=0, signers=7]."
++        "At least 4 of 37 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-15, parent=0, signers=15 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-6, parent=0, signers=6]."
+      values.config.allMembers.25:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
+      values.config.allMembers.26:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
+      values.config.signerGroups.group1.members.10:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
+      values.config.signerGroups.group3.members.4:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
++++ description: Total number of distinct signer addresses across all groups. Combined with minSigs it reads as a flat M-of-N only when the root has no sub-groups; see quorumSummary for the actual rule.
+      values.memberCount:
+-        39
++        37
++++ description: Human-readable quorum rule: a flat M-of-N when the root has no sub-groups, otherwise the tree-quorum minimum with the root line and the per-group breakdown. Interpolated into the entry description.
+      values.quorumSummary:
+-        "At least 4 of 39 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-7, parent=0, signers=7]."
++        "At least 4 of 37 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-15, parent=0, signers=15 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-6, parent=0, signers=6]."
++++ description: One-line readable form of the full tree-quorum, e.g. "Root: 2-of-4, childGroups=(1,2,3,4) | Group 1: 2-of-14, ...". Exposed as a top-level field so it can be interpolated into the entry's description.
+      values.summary:
+-        "Root: 2-of-3, childGroups=(1,2,3) | Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-7, parent=0, signers=7"
++        "Root: 2-of-3, childGroups=(1,2,3) | Group 1: 2-of-15, parent=0, signers=15 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-6, parent=0, signers=6"
++++ description: The per-sub-group lines of the tree summary, joined with ' | '. Empty when the root has no sub-groups. Hidden behind the [click for per-group breakdown] collapsible in the entry description.
+      values.summaryGroups:
+-        "Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-7, parent=0, signers=7"
++        "Group 1: 2-of-15, parent=0, signers=15 | Group 2: 2-of-16, parent=0, signers=16 | Group 3: 2-of-6, parent=0, signers=6"
+    }
+```
+
+```diff
+    contract CommitteeVerifier (eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F) [ccip/CommitteeVerifier] {
+    +++ description: Committee-based cross-chain verifier used by CCIP 2.0. On the source chain it accepts messages only from the Router-selected OnRamp, applies RMN and optional sender-allowlist checks, and returns its version tag. On the destination chain it applies RMN checks and requires the configured per-source-chain signature quorum over the version and message hash.
+      values.getAllowedFinalityConfig.raw:
+-        "0x00000001"
++        "0x00010001"
+      values.getAllowedFinalityConfig.safeHeadAllowed:
+-        false
++        true
+      values.remoteChainConfigs.0.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.1.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.3.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.4.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.5.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.6.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.7.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.8.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.9.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.10.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.11.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.12.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.13.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.14.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.15.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.18.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.20.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.21.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.22.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.23.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.24.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.25.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.26.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.27.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.28.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.29.remoteChainConfig.gasForVerification:
+-        75000
++        183000
+      values.remoteChainConfigs.29.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.30.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.31.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.32.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.33.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.35.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.36.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.37.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.38.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.39.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.40.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.41.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.42.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.43.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.44.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.45.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.46.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.47.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.48.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.49.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.50.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.51.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.52.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.54.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.55.remoteChainConfig.gasForVerification:
+-        500000
++        300000
+      values.remoteChainConfigs.55.remoteChainConfig.allowlistEnabled:
+-        true
++        false
+      values.remoteChainConfigs.55.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.56.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.57.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.58.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.59.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.60.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.61.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.62.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.63.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.64.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.65.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.66.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.67.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.68.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.remoteChainConfigs.69.remoteChainConfig.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.0.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.1.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.3.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.4.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.5.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.6.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.7.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.8.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.9.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.10.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.11.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.12.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.13.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.14.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.15.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.18.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.20.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.21.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.22.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.23.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.24.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.25.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.26.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.27.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.28.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.29.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.30.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.31.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.32.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.33.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.35.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.36.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.37.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.38.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.39.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.40.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.41.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.42.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.43.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.44.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.45.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.46.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.47.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.48.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.49.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.50.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.51.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.52.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.54.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.55.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.56.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.57.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.58.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.59.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.60.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.61.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.62.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.63.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.64.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.65.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.66.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.67.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.68.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.routeRouters.69.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+    }
+```
+
+```diff
+    contract MainRouter (eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D) [transporter/RouterV1_2_0] {
+    +++ description: CCIP Router on the local chain. Users call it to send messages, while OffRamps call it to deliver received messages. It dispatches each call to the configured OnRamp or receiver based on the remote chain.
+      values.onRamps.bsquared:
+-        "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.onRamps.corn:
+-        "eth:0x7B78f8D16C4ae6E51c29295D58f05dCC67180A2b"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.onRamps.bitcoin-merlin:
+-        "eth:0x20fD5ab74D519df395f41c958D982BecB6b64432"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.onRamps.core:
+-        "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.onRamps.lens:
+-        "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.onRamps.abstract:
+-        "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.onRamps.metal:
+-        "eth:0xDAa386621aB173C4E788ecebC4F8c2E6EB016819"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.onRamps.lisk:
+-        "eth:0x74Cb66502D855992137c5dC8A502c396A6E77931"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.onRamps.superseed:
+-        "eth:0x486170Bca7fE5126AFeaF171d3a60A211bF2C44C"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.onRamps.zora:
+-        "eth:0xc46e2F17c04f2C880Ea56a0c69c4520AdB4aBF88"
++        "eth:0x0000000000000000000000000000000000000000"
+      values.onRamps.solana:
+-        "eth:0x913814782144864e523C3FdB78E3ca25D2c2aeCa"
++        "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7"
+      values.onRamps.edge:
+-        "eth:0x913814782144864e523C3FdB78E3ca25D2c2aeCa"
++        "eth:0x0000000000000000000000000000000000000000"
+    }
+```
+
+```diff
+    contract CCTPThroughCCVTokenPool (eth:0x806489226179d519D7bf5814BA8ea0F7D850aCf2) [ccip/CCTPThroughCCVTokenPool] {
+    +++ description: CCIP 2.0 USDC pool for transfers that use CCTP through a CCV. The CCTP verifier burns and mints the USDC, while this pool validates the configured route, RMN state, finality, rate limits, transfer fees, and authorized caller.
++++ description: Remote chains currently configured on this child pool.
+      values.getSupportedChains.7:
++        "solana"
+    }
+```
+
+```diff
+    contract RMN_Multisig2 (eth:0x806659842cFeEE3CBEF35F8ad2eA42460574b413) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 2 of 66 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 2-of-37, parent=0, signers=37 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-3, parent=2, signers=3 | Group 14: 1-of-1, parent=2, signers=1 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-3, parent=2, signers=3 | Group 17: 1-of-2, parent=2, signers=2 | Group 18: 1-of-1, parent=2, signers=1]. The owner can rotate the entire signer tree.
+      description:
+-        "Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 2 of 68 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 2-of-39, parent=0, signers=39 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-1, parent=2, signers=1 | Group 14: 1-of-3, parent=2, signers=3 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-1, parent=2, signers=1 | Group 17: 1-of-3, parent=2, signers=3 | Group 18: 1-of-2, parent=2, signers=2]. The owner can rotate the entire signer tree."
++        "Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 2 of 66 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 2-of-37, parent=0, signers=37 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-3, parent=2, signers=3 | Group 14: 1-of-1, parent=2, signers=1 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-3, parent=2, signers=3 | Group 17: 1-of-2, parent=2, signers=2 | Group 18: 1-of-1, parent=2, signers=1]. The owner can rotate the entire signer tree."
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.22:
+-        "eth:0x4e509C60b3e916644dE441298595FeD12C4AC926"
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.49:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.50:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.62:
++        "eth:0xfB670b97d0A417D34b5123D1b6536A4c1bb5cb5B"
+      values.config.summary:
+-        "Root: 1-of-2, childGroups=(1,2) | Group 1: 2-of-39, parent=0, signers=39 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-1, parent=2, signers=1 | Group 14: 1-of-3, parent=2, signers=3 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-1, parent=2, signers=1 | Group 17: 1-of-3, parent=2, signers=3 | Group 18: 1-of-2, parent=2, signers=2"
++        "Root: 1-of-2, childGroups=(1,2) | Group 1: 2-of-37, parent=0, signers=37 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-3, parent=2, signers=3 | Group 14: 1-of-1, parent=2, signers=1 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-3, parent=2, signers=3 | Group 17: 1-of-2, parent=2, signers=2 | Group 18: 1-of-1, parent=2, signers=1"
+      values.config.summaryGroups:
+-        "Group 1: 2-of-39, parent=0, signers=39 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-1, parent=2, signers=1 | Group 14: 1-of-3, parent=2, signers=3 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-1, parent=2, signers=1 | Group 17: 1-of-3, parent=2, signers=3 | Group 18: 1-of-2, parent=2, signers=2"
++        "Group 1: 2-of-37, parent=0, signers=37 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-3, parent=2, signers=3 | Group 14: 1-of-1, parent=2, signers=1 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-3, parent=2, signers=3 | Group 17: 1-of-2, parent=2, signers=2 | Group 18: 1-of-1, parent=2, signers=1"
+      values.config.quorumSummary:
+-        "At least 2 of 68 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 2-of-39, parent=0, signers=39 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-1, parent=2, signers=1 | Group 14: 1-of-3, parent=2, signers=3 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-1, parent=2, signers=1 | Group 17: 1-of-3, parent=2, signers=3 | Group 18: 1-of-2, parent=2, signers=2]."
++        "At least 2 of 66 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 2-of-37, parent=0, signers=37 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-3, parent=2, signers=3 | Group 14: 1-of-1, parent=2, signers=1 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-3, parent=2, signers=3 | Group 17: 1-of-2, parent=2, signers=2 | Group 18: 1-of-1, parent=2, signers=1]."
+      values.config.allMembers.22:
+-        "eth:0x4e509C60b3e916644dE441298595FeD12C4AC926"
+      values.config.allMembers.49:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
+      values.config.allMembers.50:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
+      values.config.allMembers.62:
++        "eth:0xfB670b97d0A417D34b5123D1b6536A4c1bb5cb5B"
+      values.config.signerGroups.group1.members.25:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
+      values.config.signerGroups.group1.members.26:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
+      values.config.signerGroups.group13.members.0:
++        "eth:0x1620E85235C124303d03671b5de5ca12249a16BF"
+      values.config.signerGroups.group13.members.1:
++        "eth:0x70C2Ddc97c4fAea760027d45E5de4D1E2ad2b9A5"
+      values.config.signerGroups.group13.members.0:
+-        "eth:0x4e509C60b3e916644dE441298595FeD12C4AC926"
++        "eth:0x9453E18f03A36E2A2c70598De520bD24434D2d1D"
+      values.config.signerGroups.group14.members.0:
+-        "eth:0x1620E85235C124303d03671b5de5ca12249a16BF"
+      values.config.signerGroups.group14.members.1:
+-        "eth:0x70C2Ddc97c4fAea760027d45E5de4D1E2ad2b9A5"
+      values.config.signerGroups.group14.members.2:
+-        "eth:0x9453E18f03A36E2A2c70598De520bD24434D2d1D"
++        "eth:0x43640F208956c7D49e04F40FF95dF818643B76aA"
+      values.config.signerGroups.group15.members.0:
+-        "eth:0x43640F208956c7D49e04F40FF95dF818643B76aA"
++        "eth:0x2B88575011C5E11389ddB50D28d31C7d06B352A0"
+      values.config.signerGroups.group16.members.0:
++        "eth:0x124BA7e2188074335A0e9b12B449AD5781A73D60"
+      values.config.signerGroups.group16.members.1:
++        "eth:0x6B0f508B8cbeF970fAF9E8a28b9b4C6F1FD3afae"
+      values.config.signerGroups.group16.members.0:
+-        "eth:0x2B88575011C5E11389ddB50D28d31C7d06B352A0"
++        "eth:0xa85936633588Fc7a120061CA973e65cE83839F87"
+      values.config.signerGroups.group17.members.0:
+-        "eth:0x124BA7e2188074335A0e9b12B449AD5781A73D60"
+      values.config.signerGroups.group17.members.1:
+-        "eth:0x6B0f508B8cbeF970fAF9E8a28b9b4C6F1FD3afae"
++        "eth:0x4189a291cC7E497015B45D4bb046dC0A82580688"
+      values.config.signerGroups.group17.members.2:
+-        "eth:0xa85936633588Fc7a120061CA973e65cE83839F87"
++        "eth:0x925d7Ea0ADe586DBFd56a942bb297286cE428C79"
+      values.config.signerGroups.group18.members.0:
+-        "eth:0x4189a291cC7E497015B45D4bb046dC0A82580688"
+      values.config.signerGroups.group18.members.1:
+-        "eth:0x925d7Ea0ADe586DBFd56a942bb297286cE428C79"
++        "eth:0xfB670b97d0A417D34b5123D1b6536A4c1bb5cb5B"
++++ description: Total number of distinct signer addresses across all groups. Combined with minSigs it reads as a flat M-of-N only when the root has no sub-groups; see quorumSummary for the actual rule.
+      values.memberCount:
+-        68
++        66
++++ description: Human-readable quorum rule: a flat M-of-N when the root has no sub-groups, otherwise the tree-quorum minimum with the root line and the per-group breakdown. Interpolated into the entry description.
+      values.quorumSummary:
+-        "At least 2 of 68 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 2-of-39, parent=0, signers=39 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-1, parent=2, signers=1 | Group 14: 1-of-3, parent=2, signers=3 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-1, parent=2, signers=1 | Group 17: 1-of-3, parent=2, signers=3 | Group 18: 1-of-2, parent=2, signers=2]."
++        "At least 2 of 66 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 2-of-37, parent=0, signers=37 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-3, parent=2, signers=3 | Group 14: 1-of-1, parent=2, signers=1 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-3, parent=2, signers=3 | Group 17: 1-of-2, parent=2, signers=2 | Group 18: 1-of-1, parent=2, signers=1]."
++++ description: One-line readable form of the full tree-quorum, e.g. "Root: 2-of-4, childGroups=(1,2,3,4) | Group 1: 2-of-14, ...". Exposed as a top-level field so it can be interpolated into the entry's description.
+      values.summary:
+-        "Root: 1-of-2, childGroups=(1,2) | Group 1: 2-of-39, parent=0, signers=39 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-1, parent=2, signers=1 | Group 14: 1-of-3, parent=2, signers=3 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-1, parent=2, signers=1 | Group 17: 1-of-3, parent=2, signers=3 | Group 18: 1-of-2, parent=2, signers=2"
++        "Root: 1-of-2, childGroups=(1,2) | Group 1: 2-of-37, parent=0, signers=37 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-3, parent=2, signers=3 | Group 14: 1-of-1, parent=2, signers=1 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-3, parent=2, signers=3 | Group 17: 1-of-2, parent=2, signers=2 | Group 18: 1-of-1, parent=2, signers=1"
++++ description: The per-sub-group lines of the tree summary, joined with ' | '. Empty when the root has no sub-groups. Hidden behind the [click for per-group breakdown] collapsible in the entry description.
+      values.summaryGroups:
+-        "Group 1: 2-of-39, parent=0, signers=39 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-1, parent=2, signers=1 | Group 14: 1-of-3, parent=2, signers=3 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-1, parent=2, signers=1 | Group 17: 1-of-3, parent=2, signers=3 | Group 18: 1-of-2, parent=2, signers=2"
++        "Group 1: 2-of-37, parent=0, signers=37 | Group 2: 6-of-16, parent=0, childGroups=(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18) | Group 3: 1-of-2, parent=2, signers=2 | Group 4: 1-of-2, parent=2, signers=2 | Group 5: 1-of-2, parent=2, signers=2 | Group 6: 1-of-1, parent=2, signers=1 | Group 7: 1-of-2, parent=2, signers=2 | Group 8: 1-of-2, parent=2, signers=2 | Group 9: 1-of-4, parent=2, signers=4 | Group 10: 1-of-1, parent=2, signers=1 | Group 11: 1-of-1, parent=2, signers=1 | Group 12: 1-of-1, parent=2, signers=1 | Group 13: 1-of-3, parent=2, signers=3 | Group 14: 1-of-1, parent=2, signers=1 | Group 15: 1-of-1, parent=2, signers=1 | Group 16: 1-of-3, parent=2, signers=3 | Group 17: 1-of-2, parent=2, signers=2 | Group 18: 1-of-1, parent=2, signers=1"
+    }
+```
+
+```diff
+    contract CommitStore (eth:0x807dd69Bc9BC4e9411490f7b79Ff30c91E799A04) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      values.isUnpausedAndNotCursed:
+-        true
++        false
+    }
+```
+
+```diff
+    contract RMN_Multisig3 (eth:0x8C00Cc7cC37396e88BbFe66371341a59D1b5771F) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 5 of 37 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 1-of-6, parent=0, signers=6 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-15, parent=2, signers=15 | Group 4: 2-of-16, parent=2, signers=16]. The owner can rotate the entire signer tree.
+      description:
+-        "Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 5 of 39 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 1-of-7, parent=0, signers=7 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-16, parent=2, signers=16 | Group 4: 2-of-16, parent=2, signers=16]. The owner can rotate the entire signer tree."
++        "Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 5 of 37 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 1-of-6, parent=0, signers=6 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-15, parent=2, signers=15 | Group 4: 2-of-16, parent=2, signers=16]. The owner can rotate the entire signer tree."
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.25:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.26:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
+      values.config.summary:
+-        "Root: 2-of-2, childGroups=(1,2) | Group 1: 1-of-7, parent=0, signers=7 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-16, parent=2, signers=16 | Group 4: 2-of-16, parent=2, signers=16"
++        "Root: 2-of-2, childGroups=(1,2) | Group 1: 1-of-6, parent=0, signers=6 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-15, parent=2, signers=15 | Group 4: 2-of-16, parent=2, signers=16"
+      values.config.summaryGroups:
+-        "Group 1: 1-of-7, parent=0, signers=7 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-16, parent=2, signers=16 | Group 4: 2-of-16, parent=2, signers=16"
++        "Group 1: 1-of-6, parent=0, signers=6 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-15, parent=2, signers=15 | Group 4: 2-of-16, parent=2, signers=16"
+      values.config.quorumSummary:
+-        "At least 5 of 39 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 1-of-7, parent=0, signers=7 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-16, parent=2, signers=16 | Group 4: 2-of-16, parent=2, signers=16]."
++        "At least 5 of 37 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 1-of-6, parent=0, signers=6 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-15, parent=2, signers=15 | Group 4: 2-of-16, parent=2, signers=16]."
+      values.config.allMembers.25:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
+      values.config.allMembers.26:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
+      values.config.signerGroups.group1.members.4:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
+      values.config.signerGroups.group3.members.10:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
++++ description: Total number of distinct signer addresses across all groups. Combined with minSigs it reads as a flat M-of-N only when the root has no sub-groups; see quorumSummary for the actual rule.
+      values.memberCount:
+-        39
++        37
++++ description: Human-readable quorum rule: a flat M-of-N when the root has no sub-groups, otherwise the tree-quorum minimum with the root line and the per-group breakdown. Interpolated into the entry description.
+      values.quorumSummary:
+-        "At least 5 of 39 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 1-of-7, parent=0, signers=7 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-16, parent=2, signers=16 | Group 4: 2-of-16, parent=2, signers=16]."
++        "At least 5 of 37 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-2, childGroups=(1,2). [click for per-group breakdown: Group 1: 1-of-6, parent=0, signers=6 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-15, parent=2, signers=15 | Group 4: 2-of-16, parent=2, signers=16]."
++++ description: One-line readable form of the full tree-quorum, e.g. "Root: 2-of-4, childGroups=(1,2,3,4) | Group 1: 2-of-14, ...". Exposed as a top-level field so it can be interpolated into the entry's description.
+      values.summary:
+-        "Root: 2-of-2, childGroups=(1,2) | Group 1: 1-of-7, parent=0, signers=7 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-16, parent=2, signers=16 | Group 4: 2-of-16, parent=2, signers=16"
++        "Root: 2-of-2, childGroups=(1,2) | Group 1: 1-of-6, parent=0, signers=6 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-15, parent=2, signers=15 | Group 4: 2-of-16, parent=2, signers=16"
++++ description: The per-sub-group lines of the tree summary, joined with ' | '. Empty when the root has no sub-groups. Hidden behind the [click for per-group breakdown] collapsible in the entry description.
+      values.summaryGroups:
+-        "Group 1: 1-of-7, parent=0, signers=7 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-16, parent=2, signers=16 | Group 4: 2-of-16, parent=2, signers=16"
++        "Group 1: 1-of-6, parent=0, signers=6 | Group 2: 2-of-2, parent=0, childGroups=(3,4) | Group 3: 2-of-15, parent=2, signers=15 | Group 4: 2-of-16, parent=2, signers=16"
+    }
+```
+
+```diff
+    contract FeeQuoter (eth:0x93669Cf8EabE869687544De34B453063fb23Bb69) [transporter/FeeQuoterV2] {
+    +++ description: Fee oracle and price registry for CCIP. Holds the per-destination-chain fee config (size and gas limits, gas overheads, flat per-byte gas rate, flat network fee, LINK fee multiplier percent, chain-family selector), the per-(destChain, token) flat transfer fee overrides, and the USD price tables for tokens and destination gas pushed by authorized callers through updatePrices(). Prices are not staleness-checked: quoting only requires that a price was set at least once. Exposes both the CCIP 2.0 quoting interface (quoteGasForExec, getTokenTransferFee, resolveLegacyArgs) and the legacy 1.6 one (getValidatedFee, processMessageArgs), so both ramp generations can use it.
+      values.tokenTransferFeeConfig.solana.0.tokenTransferFeeConfig.destBytesOverhead:
+-        916
++        32
+      values.tokenTransferFeeConfig.solana.0.tokenTransferFeeConfig.destGasOverhead:
+-        370000
++        90000
+      values.tokenTransferFeeConfig.solana.0.tokenTransferFeeConfig.feeUSDCents:
+-        50
++        0
+      values.tokenTransferFeeConfig.linea.1:
+-        {"token":"eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","tokenTransferFeeConfig":{"feeUSDCents":4500,"destGasOverhead":120000,"destBytesOverhead":32,"isEnabled":true}}
+      values.tokenTransferFeeConfig.linea.2:
++        {"token":"eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","tokenTransferFeeConfig":{"feeUSDCents":4450,"destGasOverhead":120000,"destBytesOverhead":32,"isEnabled":true}}
+      values.tokenTransferFeeConfig.bob.1.tokenTransferFeeConfig.feeUSDCents:
+-        500
++        450
+      values.tokenTransferFeeConfig.bob.2.tokenTransferFeeConfig.feeUSDCents:
+-        500
++        450
+      values.tokenTransferFeeConfig.avalanche.7.tokenTransferFeeConfig.feeUSDCents:
+-        500
++        450
+      values.tokenTransferFeeConfig.avalanche.8.tokenTransferFeeConfig.feeUSDCents:
+-        500
++        450
+      values.tokenTransferFeeConfig.optimism.8:
+-        {"token":"eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","tokenTransferFeeConfig":{"feeUSDCents":4500,"destGasOverhead":120000,"destBytesOverhead":32,"isEnabled":true}}
+      values.tokenTransferFeeConfig.optimism.14:
++        {"token":"eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","tokenTransferFeeConfig":{"feeUSDCents":4450,"destGasOverhead":120000,"destBytesOverhead":32,"isEnabled":true}}
+      values.tokenTransferFeeConfig.sei.0.tokenTransferFeeConfig.feeUSDCents:
+-        500
++        450
+      values.tokenTransferFeeConfig.sei.1.tokenTransferFeeConfig.feeUSDCents:
+-        500
++        450
+      values.tokenTransferFeeConfig.soneium.0.tokenTransferFeeConfig.feeUSDCents:
+-        500
++        450
+      values.tokenTransferFeeConfig.soneium.2.tokenTransferFeeConfig.feeUSDCents:
+-        500
++        450
+      values.tokenTransferFeeConfig.arbitrum.8.tokenTransferFeeConfig.feeUSDCents:
+-        500
++        450
+      values.tokenTransferFeeConfig.arbitrum.12:
+-        {"token":"eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","tokenTransferFeeConfig":{"feeUSDCents":4500,"destGasOverhead":120000,"destBytesOverhead":32,"isEnabled":true}}
+      values.tokenTransferFeeConfig.arbitrum.22.tokenTransferFeeConfig.feeUSDCents:
+-        500
++        450
+      values.tokenTransferFeeConfig.arbitrum.47:
++        {"token":"eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","tokenTransferFeeConfig":{"feeUSDCents":4450,"destGasOverhead":120000,"destBytesOverhead":32,"isEnabled":true}}
+      values.tokenTransferFeeConfig.bsc.18.tokenTransferFeeConfig.feeUSDCents:
+-        500
++        450
+      values.tokenTransferFeeConfig.bsc.21.tokenTransferFeeConfig.feeUSDCents:
+-        500
++        450
+      values.tokenTransferFeeConfig.base.10.tokenTransferFeeConfig.feeUSDCents:
+-        500
++        450
+      values.tokenTransferFeeConfig.base.15:
+-        {"token":"eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","tokenTransferFeeConfig":{"feeUSDCents":4500,"destGasOverhead":120000,"destBytesOverhead":32,"isEnabled":true}}
+      values.tokenTransferFeeConfig.base.32.tokenTransferFeeConfig.feeUSDCents:
+-        500
++        450
+      values.tokenTransferFeeConfig.base.84:
++        {"token":"eth:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2","tokenTransferFeeConfig":{"feeUSDCents":4450,"destGasOverhead":120000,"destBytesOverhead":32,"isEnabled":true}}
+    }
+```
+
+```diff
+    contract CommitStore (eth:0xa58818D1acD8D62ab077a1F79606fCb5CE3741b9) [transporter/CommitStoreV1] {
+    +++ description: Its OCR commit reports publish Merkle roots for messages from the configured source chain. verify() accepts a leaf only under a committed root for which the configured RMN proxy's legacy isBlessed() check returns true; the additional assurance supplied by that check depends on the active RMN implementation.
+      values.isUnpausedAndNotCursed:
+-        true
++        false
+    }
+```
+
+```diff
+    contract ARM_Multisig3 (eth:0xAD97C0270a243270136E40278155C12ce7C7F87B) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 2 of 66 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 4-of-31, parent=0, signers=31 | Group 2: 2-of-6, parent=0, signers=6 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-3, parent=3, signers=3 | Group 15: 1-of-1, parent=3, signers=1 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-3, parent=3, signers=3 | Group 18: 1-of-2, parent=3, signers=2 | Group 19: 1-of-1, parent=3, signers=1]. The owner can rotate the entire signer tree.
+      description:
+-        "Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 2 of 68 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 4-of-32, parent=0, signers=32 | Group 2: 2-of-7, parent=0, signers=7 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-1, parent=3, signers=1 | Group 15: 1-of-3, parent=3, signers=3 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-1, parent=3, signers=1 | Group 18: 1-of-3, parent=3, signers=3 | Group 19: 1-of-2, parent=3, signers=2]. The owner can rotate the entire signer tree."
++        "Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 2 of 66 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 4-of-31, parent=0, signers=31 | Group 2: 2-of-6, parent=0, signers=6 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-3, parent=3, signers=3 | Group 15: 1-of-1, parent=3, signers=1 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-3, parent=3, signers=3 | Group 18: 1-of-2, parent=3, signers=2 | Group 19: 1-of-1, parent=3, signers=1]. The owner can rotate the entire signer tree."
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.22:
+-        "eth:0x4e509C60b3e916644dE441298595FeD12C4AC926"
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.49:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.50:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.62:
++        "eth:0xfB670b97d0A417D34b5123D1b6536A4c1bb5cb5B"
+      values.config.summary:
+-        "Root: 1-of-3, childGroups=(1,2,3) | Group 1: 4-of-32, parent=0, signers=32 | Group 2: 2-of-7, parent=0, signers=7 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-1, parent=3, signers=1 | Group 15: 1-of-3, parent=3, signers=3 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-1, parent=3, signers=1 | Group 18: 1-of-3, parent=3, signers=3 | Group 19: 1-of-2, parent=3, signers=2"
++        "Root: 1-of-3, childGroups=(1,2,3) | Group 1: 4-of-31, parent=0, signers=31 | Group 2: 2-of-6, parent=0, signers=6 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-3, parent=3, signers=3 | Group 15: 1-of-1, parent=3, signers=1 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-3, parent=3, signers=3 | Group 18: 1-of-2, parent=3, signers=2 | Group 19: 1-of-1, parent=3, signers=1"
+      values.config.summaryGroups:
+-        "Group 1: 4-of-32, parent=0, signers=32 | Group 2: 2-of-7, parent=0, signers=7 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-1, parent=3, signers=1 | Group 15: 1-of-3, parent=3, signers=3 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-1, parent=3, signers=1 | Group 18: 1-of-3, parent=3, signers=3 | Group 19: 1-of-2, parent=3, signers=2"
++        "Group 1: 4-of-31, parent=0, signers=31 | Group 2: 2-of-6, parent=0, signers=6 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-3, parent=3, signers=3 | Group 15: 1-of-1, parent=3, signers=1 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-3, parent=3, signers=3 | Group 18: 1-of-2, parent=3, signers=2 | Group 19: 1-of-1, parent=3, signers=1"
+      values.config.quorumSummary:
+-        "At least 2 of 68 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 4-of-32, parent=0, signers=32 | Group 2: 2-of-7, parent=0, signers=7 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-1, parent=3, signers=1 | Group 15: 1-of-3, parent=3, signers=3 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-1, parent=3, signers=1 | Group 18: 1-of-3, parent=3, signers=3 | Group 19: 1-of-2, parent=3, signers=2]."
++        "At least 2 of 66 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 4-of-31, parent=0, signers=31 | Group 2: 2-of-6, parent=0, signers=6 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-3, parent=3, signers=3 | Group 15: 1-of-1, parent=3, signers=1 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-3, parent=3, signers=3 | Group 18: 1-of-2, parent=3, signers=2 | Group 19: 1-of-1, parent=3, signers=1]."
+      values.config.allMembers.22:
+-        "eth:0x4e509C60b3e916644dE441298595FeD12C4AC926"
+      values.config.allMembers.49:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
+      values.config.allMembers.50:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
+      values.config.allMembers.62:
++        "eth:0xfB670b97d0A417D34b5123D1b6536A4c1bb5cb5B"
+      values.config.signerGroups.group1.members.21:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
+      values.config.signerGroups.group2.members.4:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
+      values.config.signerGroups.group14.members.0:
++        "eth:0x1620E85235C124303d03671b5de5ca12249a16BF"
+      values.config.signerGroups.group14.members.1:
++        "eth:0x70C2Ddc97c4fAea760027d45E5de4D1E2ad2b9A5"
+      values.config.signerGroups.group14.members.0:
+-        "eth:0x4e509C60b3e916644dE441298595FeD12C4AC926"
++        "eth:0x9453E18f03A36E2A2c70598De520bD24434D2d1D"
+      values.config.signerGroups.group15.members.0:
+-        "eth:0x1620E85235C124303d03671b5de5ca12249a16BF"
+      values.config.signerGroups.group15.members.1:
+-        "eth:0x70C2Ddc97c4fAea760027d45E5de4D1E2ad2b9A5"
+      values.config.signerGroups.group15.members.2:
+-        "eth:0x9453E18f03A36E2A2c70598De520bD24434D2d1D"
++        "eth:0x43640F208956c7D49e04F40FF95dF818643B76aA"
+      values.config.signerGroups.group16.members.0:
+-        "eth:0x43640F208956c7D49e04F40FF95dF818643B76aA"
++        "eth:0x2B88575011C5E11389ddB50D28d31C7d06B352A0"
+      values.config.signerGroups.group17.members.0:
++        "eth:0x124BA7e2188074335A0e9b12B449AD5781A73D60"
+      values.config.signerGroups.group17.members.1:
++        "eth:0x6B0f508B8cbeF970fAF9E8a28b9b4C6F1FD3afae"
+      values.config.signerGroups.group17.members.0:
+-        "eth:0x2B88575011C5E11389ddB50D28d31C7d06B352A0"
++        "eth:0xa85936633588Fc7a120061CA973e65cE83839F87"
+      values.config.signerGroups.group18.members.0:
+-        "eth:0x124BA7e2188074335A0e9b12B449AD5781A73D60"
+      values.config.signerGroups.group18.members.1:
+-        "eth:0x6B0f508B8cbeF970fAF9E8a28b9b4C6F1FD3afae"
++        "eth:0x4189a291cC7E497015B45D4bb046dC0A82580688"
+      values.config.signerGroups.group18.members.2:
+-        "eth:0xa85936633588Fc7a120061CA973e65cE83839F87"
++        "eth:0x925d7Ea0ADe586DBFd56a942bb297286cE428C79"
+      values.config.signerGroups.group19.members.0:
+-        "eth:0x4189a291cC7E497015B45D4bb046dC0A82580688"
+      values.config.signerGroups.group19.members.1:
+-        "eth:0x925d7Ea0ADe586DBFd56a942bb297286cE428C79"
++        "eth:0xfB670b97d0A417D34b5123D1b6536A4c1bb5cb5B"
++++ description: Total number of distinct signer addresses across all groups. Combined with minSigs it reads as a flat M-of-N only when the root has no sub-groups; see quorumSummary for the actual rule.
+      values.memberCount:
+-        68
++        66
++++ description: Human-readable quorum rule: a flat M-of-N when the root has no sub-groups, otherwise the tree-quorum minimum with the root line and the per-group breakdown. Interpolated into the entry description.
+      values.quorumSummary:
+-        "At least 2 of 68 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 4-of-32, parent=0, signers=32 | Group 2: 2-of-7, parent=0, signers=7 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-1, parent=3, signers=1 | Group 15: 1-of-3, parent=3, signers=3 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-1, parent=3, signers=1 | Group 18: 1-of-3, parent=3, signers=3 | Group 19: 1-of-2, parent=3, signers=2]."
++        "At least 2 of 66 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 1-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 4-of-31, parent=0, signers=31 | Group 2: 2-of-6, parent=0, signers=6 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-3, parent=3, signers=3 | Group 15: 1-of-1, parent=3, signers=1 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-3, parent=3, signers=3 | Group 18: 1-of-2, parent=3, signers=2 | Group 19: 1-of-1, parent=3, signers=1]."
++++ description: One-line readable form of the full tree-quorum, e.g. "Root: 2-of-4, childGroups=(1,2,3,4) | Group 1: 2-of-14, ...". Exposed as a top-level field so it can be interpolated into the entry's description.
+      values.summary:
+-        "Root: 1-of-3, childGroups=(1,2,3) | Group 1: 4-of-32, parent=0, signers=32 | Group 2: 2-of-7, parent=0, signers=7 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-1, parent=3, signers=1 | Group 15: 1-of-3, parent=3, signers=3 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-1, parent=3, signers=1 | Group 18: 1-of-3, parent=3, signers=3 | Group 19: 1-of-2, parent=3, signers=2"
++        "Root: 1-of-3, childGroups=(1,2,3) | Group 1: 4-of-31, parent=0, signers=31 | Group 2: 2-of-6, parent=0, signers=6 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-3, parent=3, signers=3 | Group 15: 1-of-1, parent=3, signers=1 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-3, parent=3, signers=3 | Group 18: 1-of-2, parent=3, signers=2 | Group 19: 1-of-1, parent=3, signers=1"
++++ description: The per-sub-group lines of the tree summary, joined with ' | '. Empty when the root has no sub-groups. Hidden behind the [click for per-group breakdown] collapsible in the entry description.
+      values.summaryGroups:
+-        "Group 1: 4-of-32, parent=0, signers=32 | Group 2: 2-of-7, parent=0, signers=7 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-1, parent=3, signers=1 | Group 15: 1-of-3, parent=3, signers=3 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-1, parent=3, signers=1 | Group 18: 1-of-3, parent=3, signers=3 | Group 19: 1-of-2, parent=3, signers=2"
++        "Group 1: 4-of-31, parent=0, signers=31 | Group 2: 2-of-6, parent=0, signers=6 | Group 3: 6-of-16, parent=0, childGroups=(4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19) | Group 4: 1-of-2, parent=3, signers=2 | Group 5: 1-of-2, parent=3, signers=2 | Group 6: 1-of-2, parent=3, signers=2 | Group 7: 1-of-1, parent=3, signers=1 | Group 8: 1-of-2, parent=3, signers=2 | Group 9: 1-of-2, parent=3, signers=2 | Group 10: 1-of-4, parent=3, signers=4 | Group 11: 1-of-1, parent=3, signers=1 | Group 12: 1-of-1, parent=3, signers=1 | Group 13: 1-of-1, parent=3, signers=1 | Group 14: 1-of-3, parent=3, signers=3 | Group 15: 1-of-1, parent=3, signers=1 | Group 16: 1-of-1, parent=3, signers=1 | Group 17: 1-of-3, parent=3, signers=3 | Group 18: 1-of-2, parent=3, signers=2 | Group 19: 1-of-1, parent=3, signers=1"
+    }
+```
+
+```diff
+    contract USDCCCTPVerifierResolver (eth:0xBfD2109d3ff5b6f09281BDb52ca6b56D7Bb1ff12) [ccip/VersionedVerifierResolver] {
+    +++ description: CCIP 2.0 verifier resolver. On source chains it selects a verifier implementation by destination chain; on destination chains it selects an implementation from the version tag prefixed to verifier results. This lets a stable CCV address route messages across verifier versions and remote chains.
++++ description: Verifier implementation selected for outbound messages to each destination chain.
+      values.getAllOutboundImplementations.7:
++        {"destChainSelector":"solana","verifier":"eth:0x1A0F886eFBBf88C1D2Ac399a02720A2b1568E2Af"}
+    }
+```
+
+```diff
+    contract EthereumOnRamp_v2_0 (eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7) [ccip/OnRampV2_0] {
+    +++ description: CCIP 2.0 OnRamp used to send messages from its local chain. It accepts messages from the Router configured for each destination, locks or burns at most one token, selects the required cross-chain verifiers and executor, charges their fees, and emits the packed message that is verified and executed on the destination chain.
+      values.destChainConfigs.solana.router:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+      values.destChainConfigs.solana.messageNetworkFeeUSDCents:
+-        10
++        50
+      values.destChainConfigs.solana.tokenNetworkFeeUSDCents:
+-        25
++        60
+      values.destChainConfigs.solana.baseExecutionGasCost:
+-        150000
++        200000
+      values.getDynamicConfig.feeAggregator:
+-        "eth:0x062f05CD6c835677B05a8658A351969476861316"
++        "eth:0x266990f0f49D42ef854DB7319c1B5ebB9B347178"
+      values.routeRouters.solana:
+-        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
++        "eth:0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D"
+    }
+```
+
+```diff
+    contract ARM_Multisig1 (eth:0xD9757aA52907798d1aF2FDa7A6C0cC733E5aCf7e) [transporter/ManyChainMultiSig] {
+    +++ description: Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 4 of 39 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-6, parent=0, signers=6]. The owner can rotate the entire signer tree.
+      description:
+-        "Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 4 of 41 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-17, parent=0, signers=17 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-7, parent=0, signers=7]. The owner can rotate the entire signer tree."
++        "Tree-quorum multisig used to gate CCIP governance actions. Signers belong to leaf groups; each interior group has its own M-of-N quorum and counts how many of its children (signers or sub-groups) have succeeded. A call is accepted only if the root group reaches its quorum. At least 4 of 39 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-6, parent=0, signers=6]. The owner can rotate the entire signer tree."
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.27:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
++++ description: Flat union of every signer address across all groups. Wired through so the frontend lists this contract as a Multisig and renders participants the same way Gnosis Safes do. The tree-quorum semantics are encoded in the description, not in this flat list.
+      values.$members.28:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
+      values.config.summary:
+-        "Root: 2-of-3, childGroups=(1,2,3) | Group 1: 2-of-17, parent=0, signers=17 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-7, parent=0, signers=7"
++        "Root: 2-of-3, childGroups=(1,2,3) | Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-6, parent=0, signers=6"
+      values.config.summaryGroups:
+-        "Group 1: 2-of-17, parent=0, signers=17 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-7, parent=0, signers=7"
++        "Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-6, parent=0, signers=6"
+      values.config.quorumSummary:
+-        "At least 4 of 41 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-17, parent=0, signers=17 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-7, parent=0, signers=7]."
++        "At least 4 of 39 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-6, parent=0, signers=6]."
+      values.config.allMembers.27:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
+      values.config.allMembers.28:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
+      values.config.signerGroups.group1.members.11:
+-        "eth:0xa69dceB575892EFe06C90b4c79bE7DeC5112DE7B"
+      values.config.signerGroups.group3.members.4:
+-        "eth:0xa42c8570771240D1e2F3211064a7C7472Cc05b7D"
++++ description: Total number of distinct signer addresses across all groups. Combined with minSigs it reads as a flat M-of-N only when the root has no sub-groups; see quorumSummary for the actual rule.
+      values.memberCount:
+-        41
++        39
++++ description: Human-readable quorum rule: a flat M-of-N when the root has no sub-groups, otherwise the tree-quorum minimum with the root line and the per-group breakdown. Interpolated into the entry description.
+      values.quorumSummary:
+-        "At least 4 of 41 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-17, parent=0, signers=17 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-7, parent=0, signers=7]."
++        "At least 4 of 39 signers must sign, and the signatures must also satisfy every group quorum on the path to the root. Root: 2-of-3, childGroups=(1,2,3). [click for per-group breakdown: Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-6, parent=0, signers=6]."
++++ description: One-line readable form of the full tree-quorum, e.g. "Root: 2-of-4, childGroups=(1,2,3,4) | Group 1: 2-of-14, ...". Exposed as a top-level field so it can be interpolated into the entry's description.
+      values.summary:
+-        "Root: 2-of-3, childGroups=(1,2,3) | Group 1: 2-of-17, parent=0, signers=17 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-7, parent=0, signers=7"
++        "Root: 2-of-3, childGroups=(1,2,3) | Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-6, parent=0, signers=6"
++++ description: The per-sub-group lines of the tree summary, joined with ' | '. Empty when the root has no sub-groups. Hidden behind the [click for per-group breakdown] collapsible in the entry description.
+      values.summaryGroups:
+-        "Group 1: 2-of-17, parent=0, signers=17 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-7, parent=0, signers=7"
++        "Group 1: 2-of-16, parent=0, signers=16 | Group 2: 2-of-17, parent=0, signers=17 | Group 3: 2-of-6, parent=0, signers=6"
+    }
+```
+
+```diff
+    contract ReUSDTokenPool (eth:0xF00B3b06690bC7E2bC6A9ccae55d17b7CD818465) [ccip/BurnWithFromMintTokenPool] {
+    +++ description: CCIP 2.0 burn/mint pool for tokens whose issuer supports burning from the pool and minting to recipients. It enforces configured routes, RMN status, finality, rate limits, and fees, and can use AdvancedPoolHooks for additional checks or verifier requirements.
++++ description: Remote chains currently configured on this pool.
+      values.getSupportedChains.12:
++        "xlayer"
+    }
+```
+
+```diff
+    contract USDCTokenPoolProxy (eth:0xf70B4B6ec7AdB8822b23119c844729E9b1B1683D) [ccip/USDCTokenPoolProxy] {
+    +++ description: USDC routing pool for CCIP. After validating the Router-selected ramp, it forwards each transfer to the owner-selected CCTP v1, CCTP v2, CCTP-through-CCV, or siloed lock/release child pool.
+      values.lockOrBurnMechanisms.solana:
+-        "CCTP_V1"
++        "CCV"
+    }
+```
+
+Generated with discovered.json: 0xbc41af50cc40ac9cfac6cf008237d03862bc513f
+
+# Diff at Sun, 20 Dec 2026 09:39:24 GMT:
+
+- id: 6cd5649d
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1794986308
+- current timestamp: 1796050955
+
+## Description
+
+- New Solana lane on the v2.0 OnRamp, OffRamp, CommitteeVerifier (9 of 15 signers) and Executor, wired to the DeprecatedRouter like previous lanes before their cutover. The MainRouter still sends Solana messages through EthereumOnRamp_v1_6. It is the only v2 lane with the CommitteeVerifier sender allowlist on: 8 EOAs can send through it. The FeeQuoter raised the Solana limits to 5000 data bytes and 1.4M gas and cut its default token fee from $0.60 to $0.
+- ARM_GnosisSafe (6 of 12) lost its proposer and canceller roles on the ARMTimelock, so ARM_Multisig1 and ARM_Multisig2 are the only proposers left. It controls nothing else in the project and left discovery.
+- The RMNTimelock and RMN_CurseTimelock replaced their executor proxies with new deployments of the same permissionless CallProxy. The ARMCallProxy name now points to the ARMTimelock's current executor proxy (it pointed to a stale address).
+- ReUSDTokenPool ownership moved from its 3 of 5 Safe to a self-administered TimelockController with a 2d delay. The Safe is its only proposer and can also cancel and execute, together with one canceller EOA and two executor EOAs.
+- The GnosisSafe that is an authorized caller of BitlayerUSDCERC20LockBox, so it can withdraw the lane's USDC backing, removed a signer and went from 4 of 6 to 3 of 5.
+
+## Watched changes
+
+```diff
+    contract Executor (eth:0x05CEB5F0d52316B48a84fECA8230c90492a4B75b) [ccip/Executor] {
+    +++ description: Fee-policy implementation used by a CCIP 2.0 executor endpoint. It quotes a flat fee for supported destination chains and refuses to quote messages whose requested finality or verifier list falls outside its configured policy. It does not deliver destination messages itself.
++++ description: Destination chains for which this implementation will quote an executor fee, including each route's fee in USD cents and enabled flag.
+      values.getDestChains.54:
++        {"destChainSelector":"solana","config":{"usdCentsFee":0,"enabled":true}}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract CallProxy (eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B) [transporter/CallProxyWithTargetSet]
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+```
+
+```diff
+    contract GnosisSafe (eth:0x2728df4D22253004C017675bd609962cD641D797) [GnosisSafe] {
+    +++ description: None
+      values.$members.3:
+-        "eth:0xD4b4c569f2C89a84F5b6552c9AcF87704BDc349b"
+      values.$threshold:
+-        4
++        3
+      values.multisigThreshold:
+-        "4 of 6 (67%)"
++        "3 of 5 (60%)"
+    }
+```
+
+```diff
+    contract VersionedVerifierResolver (eth:0x2CaAfd3B4Cf606220580c885Bd2B448FB93dC03b) [ccip/VersionedVerifierResolver] {
+    +++ description: CCIP 2.0 verifier resolver. On source chains it selects a verifier implementation by destination chain; on destination chains it selects an implementation from the version tag prefixed to verifier results. This lets a stable CCV address route messages across verifier versions and remote chains.
++++ description: Verifier implementation selected for outbound messages to each destination chain.
+      values.getAllOutboundImplementations.55:
++        {"destChainSelector":"solana","verifier":"eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F"}
+    }
+```
+
+```diff
+    contract DeprecatedRouter (eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E) [transporter/RouterV1_2_0] {
+    +++ description: CCIP Router on the local chain. Users call it to send messages, while OffRamps call it to deliver received messages. It dispatches each call to the configured OnRamp or receiver based on the remote chain.
+      values.getOffRamps.73:
++        {"sourceChainSelector":"124615329519749607","offRamp":"eth:0x408428bca0e24A25ac8baAc1b70f64AF257717c3"}
+      values.onRamps.solana:
+-        "eth:0x913814782144864e523C3FdB78E3ca25D2c2aeCa"
++        "eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7"
+      directlyReceivedPermissions.1:
++        {"permission":"interact","from":"eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7","description":"invoke forwardFromRouter and submit messages to this OnRamp for the configured destination route.","role":".routeRouters"}
+    }
+```
+
+```diff
+    contract EthereumOffRamp_v2_0 (eth:0x408428bca0e24A25ac8baAc1b70f64AF257717c3) [ccip/OffRampV2_0] {
+    +++ description: CCIP 2.0 OffRamp used to receive messages on its local chain. Anyone can submit a packed message for execution, but the contract checks its source route, RMN curse status, destination and OnRamp addresses, and the verifier quorum required by the lane, receiver, and token pool before releasing or minting a token and calling the receiver.
+      values.sourceChainConfigs.solana:
++        {"router":"eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E","isEnabled":true,"onRamps":["0xac972977e1bab5fff6c686291f994ff52f34abed1bc7df88f76f43f926592c8f"],"defaultCCVs":["eth:0x2CaAfd3B4Cf606220580c885Bd2B448FB93dC03b"],"laneMandatedCCVs":[]}
+    }
+```
+
+```diff
+    contract ARMTimelock (eth:0x44835bBBA9D40DEDa9b64858095EcFB2693c9449) [transporter/RBACTimelock] {
+    +++ description: Role based timelock used to administer CCIP contracts.
+      values.accessControl.PROPOSER_ROLE.members.1:
+-        "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf"
+      values.accessControl.CANCELLER_ROLE.members.2:
+-        "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf"
++++ description: Current accounts granted permission to cancel scheduled operations.
+      values.cancellerRoleMembers.2:
+-        "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf"
++++ description: Current accounts granted permission to schedule operations.
+      values.proposerRoleMembers.1:
+-        "eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract CallProxy (eth:0x49edf594E698F406A15afEf44CE7a0Fd8d998610) [transporter/CallProxyWithTargetSet]
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+```
+
+```diff
+    EOA (eth:0x54081602645704EE2B76FEe30E8B4d4F2D82d4E0) {
+    +++ description: None
+      receivedPermissions:
++        [{"permission":"interact","from":"eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F","description":"send messages through this verifier on routes where its sender allowlist is enabled.","role":".allowedSenders"}]
+    }
+```
+
+```diff
+    contract RMNTimelock (eth:0x6608920e3F6b591EC3Cf15CA1DDf66fBE117F56A) [transporter/RBACTimelock] {
+    +++ description: Role based timelock used to administer CCIP contracts.
+      values.accessControl.EXECUTOR_ROLE.members.0:
+-        "eth:0x49edf594E698F406A15afEf44CE7a0Fd8d998610"
++        "eth:0x11712cC52C6112B19265315A7253B0fbf431E92c"
++++ description: Current accounts granted permission to execute scheduled operations.
+      values.executorRoleMembers.0:
+-        "eth:0x49edf594E698F406A15afEf44CE7a0Fd8d998610"
++        "eth:0x11712cC52C6112B19265315A7253B0fbf431E92c"
+    }
+```
+
+```diff
+    contract CommitteeVerifier (eth:0x7BcE1A3297604CAFa601f05799b6Ed98e8c01B7F) [ccip/CommitteeVerifier] {
+    +++ description: Committee-based cross-chain verifier used by CCIP 2.0. On the source chain it accepts messages only from the Router-selected OnRamp, applies RMN and optional sender-allowlist checks, and returns its version tag. On the destination chain it applies RMN checks and requires the configured per-source-chain signature quorum over the version and message hash.
+      values.allowedSenders.solana:
++        ["eth:0xE05512F82E4f916bCDB8c25DD4760a1B1725d3c6","eth:0x8700e9Ca8E50fa33759a8C0930fA52495c46bfA8","eth:0x0bcE0C957EE7dC26Ad0a75549442f1b7fd6caC35","eth:0x34F24572eA0C547a11ea05a237AB719Aa9E990c2","eth:0x5c25312C82791e6cB76Dc9eFaBE2F5fa695D966b","eth:0x4aA1B21843b42bA0aB356707a84876DB0B671206","eth:0xa6bEEd89FC9071781D865Ea97E841Cf9D560BC0F","eth:0x54081602645704EE2B76FEe30E8B4d4F2D82d4E0"]
++++ description: Current verifier configuration for every remote chain observed in RemoteChainConfigSet events: Router, allowlist state, fee in USD cents, destination gas reserved for verification, verifier-result payload size, and allowed senders.
+      values.remoteChainConfigs.55:
++        {"remoteChainConfig":{"router":"eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E","remoteChainSelector":"solana","allowlistEnabled":true,"feeUSDCents":0,"gasForVerification":500000,"payloadSizeBytes":390},"allowedSendersList":["eth:0xE05512F82E4f916bCDB8c25DD4760a1B1725d3c6","eth:0x8700e9Ca8E50fa33759a8C0930fA52495c46bfA8","eth:0x0bcE0C957EE7dC26Ad0a75549442f1b7fd6caC35","eth:0x34F24572eA0C547a11ea05a237AB719Aa9E990c2","eth:0x5c25312C82791e6cB76Dc9eFaBE2F5fa695D966b","eth:0x4aA1B21843b42bA0aB356707a84876DB0B671206","eth:0xa6bEEd89FC9071781D865Ea97E841Cf9D560BC0F","eth:0x54081602645704EE2B76FEe30E8B4d4F2D82d4E0"]}
++++ description: Remote chain selectors with verifier configuration, reconstructed from RemoteChainConfigSet events and used to read the complete current configuration for each chain.
+      values.remoteChainSelectors.69:
++        "124615329519749607"
++++ description: Router configured for each remote chain. Its ramp registrations determine which OnRamp can invoke outbound verification and which OffRamp can invoke inbound verification.
+      values.routeRouters.55:
++        {"remoteChainSelector":"solana","router":"eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"}
+      values.signatureConfigs.solana:
++        {"threshold":9,"signers":["eth:0x02bEf4D9069f079D8Fcb07dE16ab039d42014591","eth:0x1ea94DdBDa98AAf348469685c47fE1cE80055727","eth:0x51dd3792cd08658Ccfa921BbBD14e755CE2E7f79","eth:0x691eCa40cC2D393B0Aa7538cFE8aEB40Eb91149b","eth:0x791e1BcE0a62dC4764cA6cAC5805C34b19040e45","eth:0x934a17D2d99C8E4CFA094918768A53cBFd520135","eth:0xA0f8482A05Cee500d30A847c2C2ab5e550CD907F","eth:0xB541c851D37864eeD9181D8a28748C1e2f076E7B","eth:0xB5ad6dd3fBB366C211b7790037F77607a2EB327f","eth:0xCdB3098EB2970DC10f03f566BbE94b7D36111b20","eth:0xD5b2A78dc724A0F7B5A07fc6C805557575168C6f","eth:0xD94DB9A8EE76Fc728fd08E67A0E65DEEd41820fd","eth:0xf397D888bDD6DB193165Bf8e8fBB8b649A1944B8","eth:0xf4cd23c94E9C44A24082E3D82484a04c540041F6","eth:0xfEe7BfB0c36B5FF2995e377FA99197fa08865078"]}
+    }
+```
+
+```diff
+    contract Safe (eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","description":"cancel queued transactions.","role":".Canceller"}
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","description":"execute transactions that are ready.","role":".Executor"}
+      receivedPermissions.2:
++        {"permission":"interact","from":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","description":"manage all access control roles.","role":".defaultAdminAC","via":[{"address":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","delay":172800}]}
+      receivedPermissions.3:
++        {"permission":"interact","from":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","description":"propose transactions.","role":".Proposer"}
+      receivedPermissions.0.via:
++        [{"address":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","delay":172800}]
+      receivedPermissions.2.via:
++        [{"address":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","delay":172800}]
+      receivedPermissions.3.via:
++        [{"address":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","delay":172800}]
+      directlyReceivedPermissions:
++        [{"permission":"act","from":"eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93","delay":172800,"role":".Proposer"}]
+    }
+```
+
+```diff
+    contract FeeQuoter (eth:0x93669Cf8EabE869687544De34B453063fb23Bb69) [transporter/FeeQuoterV2] {
+    +++ description: Fee oracle and price registry for CCIP. Holds the per-destination-chain fee config (size and gas limits, gas overheads, flat per-byte gas rate, flat network fee, LINK fee multiplier percent, chain-family selector), the per-(destChain, token) flat transfer fee overrides, and the USD price tables for tokens and destination gas pushed by authorized callers through updatePrices(). Prices are not staleness-checked: quoting only requires that a price was set at least once. Exposes both the CCIP 2.0 quoting interface (quoteGasForExec, getTokenTransferFee, resolveLegacyArgs) and the legacy 1.6 one (getValidatedFee, processMessageArgs), so both ramp generations can use it.
+      values.destChainConfigs.solana.maxDataBytes:
+-        1280
++        5000
+      values.destChainConfigs.solana.maxPerMsgGasLimit:
+-        400000
++        1400000
+      values.destChainConfigs.solana.defaultTokenFeeUSDCents:
+-        60
++        0
+    }
+```
+
+```diff
+    contract EthereumOnRamp_v2_0 (eth:0xc3423F3FB30857D9C14717b119884b1B63d250b7) [ccip/OnRampV2_0] {
+    +++ description: CCIP 2.0 OnRamp used to send messages from its local chain. It accepts messages from the Router configured for each destination, locks or burns at most one token, selects the required cross-chain verifiers and executor, charges their fees, and emits the packed message that is verified and executed on the destination chain.
+      values.destChainConfigs.solana:
++        {"router":"eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E","addressBytesLength":32,"tokenReceiverAllowed":true,"messageNetworkFeeUSDCents":10,"tokenNetworkFeeUSDCents":25,"baseExecutionGasCost":150000,"defaultCCVs":["eth:0x2CaAfd3B4Cf606220580c885Bd2B448FB93dC03b"],"laneMandatedCCVs":[],"defaultExecutor":"eth:0x6608d995bBDE874De5292bFD289643c88D176ED3","offRamp":"0x0bf46d00424eee0d78b648893d35a583552d5ba902893d2d6a45fbb698705a7c"}
+      values.routeRouters.solana:
++        "eth:0x3237c0D7B58BEc8Dc17F00103B784Bd6678f789E"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract GnosisSafe (eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf) [GnosisSafe]
+    +++ description: None
+```
+
+```diff
+    contract RMN_CurseTimelock (eth:0xD9aB1714Df2b5d0011B22f6D94812e7813Fa5795) [transporter/RBACTimelock] {
+    +++ description: Role based timelock used to administer CCIP contracts.
+      values.accessControl.EXECUTOR_ROLE.members.0:
+-        "eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B"
++        "eth:0x6a1b65A9C7Dd7569F62B995a0f56584386AC010b"
++++ description: Current accounts granted permission to execute scheduled operations.
+      values.executorRoleMembers.0:
+-        "eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B"
++        "eth:0x6a1b65A9C7Dd7569F62B995a0f56584386AC010b"
+    }
+```
+
+```diff
+    contract ReUSDTokenPool (eth:0xF00B3b06690bC7E2bC6A9ccae55d17b7CD818465) [ccip/BurnWithFromMintTokenPool] {
+    +++ description: CCIP 2.0 burn/mint pool for tokens whose issuer supports burning from the pool and minting to recipients. It enforces configured routes, RMN status, finality, rate limits, and fees, and can use AdvancedPoolHooks for additional checks or verifier requirements.
+      values.owner:
+-        "eth:0x8eec10616802Ef639CA55c98ac856553fAdEfBaD"
++        "eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract RMNCallProxy (eth:0x11712cC52C6112B19265315A7253B0fbf431E92c) [transporter/CallProxyWithTargetSet]
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+```
+
+```diff
++   Status: CREATED
+    contract TimelockController (eth:0x69dDEa332723cF5407151aAF68B9b076557FCA93) [global/TimelockController]
+    +++ description: A timelock with access control. The current minimum delay is 2d.
+```
+
+```diff
++   Status: CREATED
+    contract RMN_CurseCallProxy (eth:0x6a1b65A9C7Dd7569F62B995a0f56584386AC010b) [transporter/CallProxyWithTargetSet]
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+```
+
+## Source code changes
+
+```diff
+.../GnosisSafe}/GnosisSafe.sol                     |    0
+ .../GnosisSafe}/GnosisSafeProxy.p.sol              |    0
+ .../GnosisSafe.sol => /dev/null                    | 1042 ------------------
+ .../GnosisSafeProxy.p.sol => /dev/null             |   38 -
+ .../RMNCallProxy.sol}                              |    9 +
+ .../RMN_CurseCallProxy.sol}                        |    9 +
+ .../src/projects/ccip/.flat/TimelockController.sol | 1121 ++++++++++++++++++++
+ 7 files changed, 1139 insertions(+), 1080 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794986308 (main branch discovery), not current.
+
+```diff
+    contract CallProxy (eth:0x186B378fDcC2FcAD08E52678e5F7617DD3512c7B) [transporter/CallProxyWithTargetSet] {
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+      name:
+-        "RMN_CurseCallProxy"
++        "CallProxy"
+    }
+```
+
+```diff
+    contract CallProxy (eth:0x49edf594E698F406A15afEf44CE7a0Fd8d998610) [transporter/CallProxyWithTargetSet] {
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+      name:
+-        "RMNCallProxy"
++        "CallProxy"
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf) [GnosisSafe] {
+    +++ description: None
+      name:
+-        "ARM_GnosisSafe"
++        "GnosisSafe"
+    }
+```
+
+```diff
+    contract ARMCallProxy (eth:0xF3E54a1FDA3d4351C8BD5065678c0F5DDD0D7BCB) [transporter/CallProxyWithTargetSet] {
+    +++ description: Anyone can call this contract to execute scheduled transactions that have passed the delay.
+      name:
+-        "CallProxy"
++        "ARMCallProxy"
+    }
+```
+
+Generated with discovered.json: 0x8c1e397f6430fbe5849bc86cc6ec396189f48060
+
+# Diff at Thu, 17 Dec 2026 09:58:58 GMT:
+
+- id: be7a85e1
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1794986308
+- current timestamp: 1794986308
+
+## Description
+
+Add explicit UUPS upgrade permissions on owner for Circle GatewayMinter and GatewayWallet.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794986308 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0x2A6A86466F181721ec8ff946967b56f1AA4758c5) {
+    +++ description: None
+      receivedPermissions.1.description:
++        "upgrade the GatewayWallet implementation."
+      receivedPermissions.1.role:
+-        "admin"
++        ".owner"
+    }
+```
+
+```diff
+    EOA (eth:0x3c54FFa14d01EF3A555106007A4fED6E8964aAB6) {
+    +++ description: None
+      receivedPermissions.1.description:
++        "upgrade the GatewayMinter implementation."
+      receivedPermissions.1.role:
+-        "admin"
++        ".owner"
+    }
+```
+
 Generated with discovered.json: 0x426923ce45041664ffe41690055bf235b47587da
 
 # Diff at Mon, 14 Dec 2026 17:52:46 GMT:

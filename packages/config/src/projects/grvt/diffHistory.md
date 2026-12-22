@@ -1,3 +1,55 @@
+Generated with discovered.json: 0x4c8451a956296caed732f0992afdbc53adbe9501
+
+# Diff at Sun, 20 Dec 2026 09:39:27 GMT:
+
+- id: 28aad41b
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@5898246caa8a70a5bff619959941d15a0ca33de7 block: 1797503539
+- current timestamp: 1797503539
+
+## Description
+
+TimelockController modelling now credits a party with the timelock's permissions only when it can both propose and execute, or holds the admin role as a multisig or EOA. The two executor EOAs of the 2d TimelockController no longer inherit its permissions: they can only execute what GrvtChainAdminMultisig proposed. The multisig acts through it as its admin. On the 3d TimelockController the multisig holds both roles, so nothing changes there.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797503539 (main branch discovery), not current.
+
+```diff
+    EOA (eth:0x29496817aB0820A5aDa4d5C656Ea8DF79Ba05F3A) {
+    +++ description: None
+      receivedPermissions.1:
+-        {"permission":"interact","from":"eth:0x4e29715b7Ca2569678027c01627D936235eA36De","description":"manage all access control roles.","role":".defaultAdminAC","via":[{"address":"eth:0x4e29715b7Ca2569678027c01627D936235eA36De","delay":172800}]}
+      directlyReceivedPermissions:
+-        [{"permission":"act","from":"eth:0x4e29715b7Ca2569678027c01627D936235eA36De","delay":172800,"role":".Executor"}]
+    }
+```
+
+```diff
+    contract GrvtChainAdminMultisig (eth:0x3a23919d4aA39e096E9d6420fd6a2861A20B19e5) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.3:
++        {"permission":"interact","from":"eth:0x4e29715b7Ca2569678027c01627D936235eA36De","description":"manage all access control roles.","role":".defaultAdminAC","via":[{"address":"eth:0x4e29715b7Ca2569678027c01627D936235eA36De","delay":172800}]}
+      directlyReceivedPermissions.2:
++        {"permission":"act","from":"eth:0x4e29715b7Ca2569678027c01627D936235eA36De","delay":172800,"role":".defaultAdminAC"}
+      directlyReceivedPermissions.4.role:
+-        ".Executor"
++        ".Proposer"
+    }
+```
+
+```diff
+    EOA (eth:0x4738eDE7Fb2d3E5596867cf60c668779de7CE8C4) {
+    +++ description: None
+      receivedPermissions.2:
+-        {"permission":"interact","from":"eth:0x4e29715b7Ca2569678027c01627D936235eA36De","description":"manage all access control roles.","role":".defaultAdminAC","via":[{"address":"eth:0x4e29715b7Ca2569678027c01627D936235eA36De","delay":172800}]}
+      directlyReceivedPermissions:
+-        [{"permission":"act","from":"eth:0x4e29715b7Ca2569678027c01627D936235eA36De","delay":172800,"role":".Executor"}]
+    }
+```
+
 Generated with discovered.json: 0xe375cd141b7686aec9481e9f145052fadcc4f235
 
 # Diff at Thu, 17 Dec 2026 12:44:04 GMT:

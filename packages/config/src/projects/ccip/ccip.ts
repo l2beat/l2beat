@@ -39,10 +39,9 @@ const v2DestRoutes = discovery.getContractValue<Record<string, V2Route>>(
   'EthereumOnRamp_v2_0',
   'destChainConfigs',
 )
-const v2SourceRoutes = discovery.getContractValue<Record<string, V2Route>>(
-  'EthereumOffRamp_v2_0',
-  'sourceChainConfigs',
-)
+const v2SourceRoutes = discovery.getContractValue<
+  Record<string, V2Route & { isEnabled: boolean }>
+>('EthereumOffRamp_v2_0', 'sourceChainConfigs')
 const v2Routes = [
   ...Object.values(v2DestRoutes),
   ...Object.values(v2SourceRoutes),
@@ -59,6 +58,27 @@ assert(
   v2Chains.length === Object.keys(v2DestRoutes).length &&
     v2Chains.every((chain) => chain in v2DestRoutes),
   'ccip: v2 OnRamp and OffRamp route to different chains, update detailedDescription.md',
+)
+assert(
+  Object.values(v2SourceRoutes).every((r) => r.isEnabled),
+  'ccip: a v2 source chain is disabled, update detailedDescription.md',
+)
+const cursedSubjects = discovery.getContractValue<string[]>(
+  'RMN',
+  'cursedSubjects',
+)
+// Sending through the MainRouter reverts if it has no onRamp for the chain, or
+// if the chain is cursed (CursedByRMN in the onRamp)
+const v2OnRamp = discovery.getContract('EthereumOnRamp_v2_0').address
+const routerOnRamps = discovery.getContractValue<Record<string, string>>(
+  'MainRouter',
+  'onRamps',
+)
+const v2OutboundChains = v2Chains.filter(
+  (chain) =>
+    routerOnRamps[chain] === v2OnRamp &&
+    !cursedSubjects.includes('GLOBAL_CURSE') &&
+    !cursedSubjects.includes(chain),
 )
 // the description names the shared default CCV the CommitteeVerifier resolver
 const committeeVerifier = discovery.getContract('CommitteeVerifier').address
@@ -103,7 +123,7 @@ const usdcMechanisms = Object.values(
   ),
 )
 assert(
-  usdcMechanisms.every((m) => ['CCV', 'LOCK_RELEASE', 'CCTP_V1'].includes(m)),
+  usdcMechanisms.every((m) => ['CCV', 'LOCK_RELEASE'].includes(m)),
   'ccip: a USDC route uses another child pool, update detailedDescription.md',
 )
 const usdcRoutes = (mechanism: string) =>
@@ -121,10 +141,6 @@ assert(
       .filter((c) => c !== rmnCurseTimelock)
       .every((c) => discovery.isEOA(ChainSpecificAddress(c))),
   'ccip: RMN authorized callers are no longer the curse timelock and an EOA, update detailedDescription.md',
-)
-const cursedSubjects = discovery.getContractValue<string[]>(
-  'RMN',
-  'cursedSubjects',
 )
 const currentCurses = cursedSubjects.includes('GLOBAL_CURSE')
   ? ' It currently applies a global curse.'
@@ -155,11 +171,11 @@ export const ccip: BaseProject = {
         permissionLessExecutionThresholdFmt,
       ),
       v2ChainCount: String(v2Chains.length),
+      v2OutboundChainCount: String(v2OutboundChains.length),
       committeeThreshold: String([...committeeThresholds][0]),
       committeeSignerCount: String(committeeSignerCount),
       usdcCcvRoutes: usdcRoutes('CCV'),
       usdcLockReleaseRoutes: usdcRoutes('LOCK_RELEASE'),
-      usdcCctpV1Routes: usdcRoutes('CCTP_V1'),
       currentCurses,
     }),
     plugins: [

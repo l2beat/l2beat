@@ -1,5 +1,9 @@
 import type { UpdatesSectionProps } from '~/components/projects/sections/UpdatesSection'
 import type { ProjectDiscoveryUpdateSummary } from '~/components/projects/sections/updatesPaging'
+import {
+  POST_QUANTUM_TAG_LABEL,
+  showsPostQuantumTags,
+} from '~/pages/pqai/postQuantumTag'
 import { configMarkdown } from './configMarkdown'
 import { heading, joinBlocks, link } from './markdown'
 import { formatUtcDateTime } from './renderSectionParts'
@@ -28,6 +32,7 @@ function renderUpdate(update: ProjectDiscoveryUpdateSummary, level: number) {
       : formatUtcDateTime(update.timestamp)
   const facts = [
     update.isHighSeverity && 'high severity',
+    update.postQuantum && showsPostQuantumTags() && POST_QUANTUM_TAG_LABEL,
     `${update.changeCount} ${update.changeCount === 1 ? 'change' : 'changes'}`,
   ].filter(Boolean)
   const url = `?update=${encodeURIComponent(update.id)}`

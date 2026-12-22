@@ -5,7 +5,7 @@ import {
 } from '../../common/privacyAdversaries'
 
 const CAKE =
-  'https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/'
+  'https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/'
 // v0.18.5.1
 const MONERO =
   'https://github.com/monero-project/monero/blob/4f92268d7c16741cfb41e5bbe2aa46cc260a9ea5/'
@@ -174,7 +174,7 @@ export const moneroCakeWalletAdversaries = definePrivacyAdversaries({
   advice: [
     {
       name: 'Set up',
-      text: `Install the APK of the [6.6.1 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.6.1) and check its hash, not the Google Play build, which updates itself. ${A.ipHidingRoute('Cake')}`,
+      text: `Install the APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) and check its hash, not the Google Play build, which updates itself. ${A.ipHidingRoute('Cake')}`,
       against: ['networkObserver'],
       outside: true,
     },

@@ -25,6 +25,20 @@ describeDatabase(AggregatedL2CostRepository.name, (db) => {
     expect(result).toEqual(records)
   })
 
+  it('saves more rows than fit one PostgreSQL bind message', async () => {
+    // 5,000 rows need 85,000 parameters if sent as a single statement.
+    const records = Array.from({ length: 5_000 }, (_, i) =>
+      record({ timestamp: NOW - i * UnixTime.HOUR }),
+    )
+
+    const saved = await repository.upsertMany(records)
+
+    expect(saved).toEqual(records.length)
+    const result = await repository.getAll()
+    expect(result).toHaveLength(records.length)
+    expect(new Set(result.map((r) => r.timestamp)).size).toEqual(records.length)
+  })
+
   it(AggregatedL2CostRepository.prototype.deleteAfter.name, async () => {
     const records = [
       record({ timestamp: NOW - 1 * UnixTime.HOUR }),

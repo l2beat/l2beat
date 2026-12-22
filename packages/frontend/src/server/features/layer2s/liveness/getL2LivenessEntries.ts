@@ -7,6 +7,7 @@ import type {
 } from '@l2beat/config'
 import { TrackedTxsConfigSubtypeValues, UnixTime } from '@l2beat/shared-pure'
 import { groupByL2Tabs } from '~/pages/layer2s/utils/groupByL2Tabs'
+import { getServerNow } from '~/server/features/utils/getServerNow'
 import { ps } from '~/server/projects'
 import { getProofSystemWithName } from '~/utils/project/getProofSystemWithName'
 import type { ProjectsChangeReport } from '../../projects-change-report/getProjectsChangeReport'
@@ -79,6 +80,7 @@ export interface L2LivenessEntry extends CommonL2Entry {
   data: LivenessData
   explanation: string | undefined
   anomalies: LivenessAnomaly[]
+  anomaliesAsOf: UnixTime
   dataAvailabilityMode: TableReadyValue[] | undefined
   hasTrackedContractsChanged: boolean
   tvsOrder: number
@@ -128,6 +130,7 @@ function getL2LivenessEntry(
     data,
     explanation: project.livenessInfo?.explanation,
     anomalies: liveness.anomalies,
+    anomaliesAsOf: getServerNow(),
     dataAvailabilityMode: project.scalingDa?.map((da) => da.mode),
     tvsOrder: tvs ?? -1,
     hasTrackedContractsChanged,

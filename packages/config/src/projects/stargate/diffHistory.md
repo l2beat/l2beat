@@ -1,3 +1,101 @@
+Generated with discovered.json: 0x2c1d0d204ca441e803adc07a48017973c4f2dd57
+
+# Diff at Mon, 21 Dec 2026 22:09:00 GMT:
+
+- id: 6d9895f5
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1795438910
+- current timestamp: 1797890876
+
+## Description
+
+- Messages from Arbitrum need the Canary Sponsored DVN instead of the Canary DVN ([diff](https://disco.l2beat.com/diff/eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd/eth:0xF9D2C0915cac4C75b7ae359089333c8Ac258E12C)). Both have the same single signer.
+- The Stargate Multisig 2 minted pool credits for Scroll, Manta and Abstract, without a crosschain message, for the deprecation of their pools.
+
+## Watched changes
+
+```diff
+    contract CreditMessagingMintableBurnable (eth:0x9b4D17b45d60B8173a5904b85a7bAaeC291E9173) [stargate/CreditMessagingMintableBurnable] {
+    +++ description: A LayerZero OApp owned by Stargate that is used for the virtual crosschain accounting of available tokens to the local pools. A local pool thus has a record of how many tokens are available when bridging to another remote pool. The permissioned Planner role can move these credits across chains, the owner can increase/decrease them arbitrarily.
++++ description: Credits minted manually by the owner without crosschain messages.
+      values.creditsMinted.4:
++        {"batches":[[1,[[30214,12296384609]]],[13,[[30214,291218],[30217,313841],[30324,65973]]]],"reason":"Restore Stargate V2 pool credits for the December 15, 2026 deprecation"}
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract DVN (eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd) [layerzero/DVN]
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+```
+
+```diff
+    contract LayerZero Multisig (eth:0xBe010A7e3686FdF65E93344ab664D065A0B02478) [layerzero/OneSigMultisig] {
+    +++ description: Custom multisignature contract allowing offchain signing and execution on multiple target chains.
+      values.$members.1:
+-        "eth:0x5bC6AA6ad117A8B50ABf9E1658971f5DA1968c5c"
++        "eth:0xF215c7478359A9150261Ca877d9094A17e5d4AAE"
+      values.$members.2:
+-        "eth:0x73E9c017Ad37e2113e709D8070Cc9E1b28180e1e"
++        "eth:0x67898c4420E25E83c90dC247cF20aa27AFb9B53A"
+      values.$members.7:
+-        "eth:0x67898c4420E25E83c90dC247cF20aa27AFb9B53A"
++        "eth:0xfF68E4635FD0BB2685DA6c6553b33A6b7F6188d9"
+      values.$members.8:
+-        "eth:0xF215c7478359A9150261Ca877d9094A17e5d4AAE"
++        "eth:0xAeFD7fC77Cc80532b5Ef4cE786B8f0c6D93D5f33"
+    }
+```
+
+```diff
+    contract Stargate Multisig 2 (eth:0xBE634B030FEAaB661300667EaF82510a3a025413) [layerzero/OneSigMultisig] {
+    +++ description: Custom multisignature contract allowing offchain signing and execution on multiple target chains.
+      values.$members.0:
+-        "eth:0xfD3F88EcA6cC5301b6d7068a09dc924aE9dFA3c3"
+      values.$members.1:
+-        "eth:0x00BD5C12508a346e4355c8Ee085aE2BCB742E814"
+      values.$members.2:
+-        "eth:0xf02CC4dc84aC59Bd6089BAddcEB9d4Ef3AEFb0f0"
+      values.$members.3:
+-        "eth:0x79e2b9C1F6C9ed1375C93AaF139e6C4537f48523"
+      values.$members.4:
+-        "eth:0x69784C33E460ab284b32eEA886C2Eb5bA8B5Aa01"
+      values.$members.1:
++        "eth:0xc85aFb9a1bBAa945cB332A0a1937D71dF229CA01"
+      values.$members.3:
++        "eth:0x79e2b9C1F6C9ed1375C93AaF139e6C4537f48523"
+      values.$members.4:
++        "eth:0x7af22925107A18f27A86F53e75a81073A9B751e2"
+      values.$members.5:
++        "eth:0x502dA99DEB1E79FEfacE951bD9F7605d3F26dEc6"
+      values.$members.6:
++        "eth:0xDDBB3ff1F4C50FA3304E33e4C9E2B46E24280101"
+    }
+```
+
+```diff
+    contract ReceiveUln302 (eth:0xc02Ab410f0734EFa3F14628780e6e695156024C2) [layerzero/ReceiveUln302] {
+    +++ description: LayerZero-deployed receive library, defining the validation of received messages.
+      values.getUlnConfig.requiredDVNs.1:
+-        "eth:0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd"
+      values.getUlnConfig.requiredDVNs.2:
++        "eth:0xF9D2C0915cac4C75b7ae359089333c8Ac258E12C"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract Canary Sponsored DVN (eth:0xF9D2C0915cac4C75b7ae359089333c8Ac258E12C) [layerzero/DVN]
+    +++ description: Defines the logic that validates LayerZero Packets for this DVN.
+```
+
+## Source code changes
+
+```diff
+.../stargate/{.flat@1795438910/DVN.sol => .flat/Canary Sponsored DVN.sol} | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+```
+
 Generated with discovered.json: 0xe78b69dfd23de80463800bcda69ff001b5b025c4
 
 # Diff at Mon, 14 Dec 2026 17:53:20 GMT:

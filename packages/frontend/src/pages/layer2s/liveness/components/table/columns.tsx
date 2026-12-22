@@ -102,6 +102,7 @@ export function getL2LivenessColumns(hideProofSystem?: boolean) {
         return (
           <AnomalyIndicator
             anomalies={entry.anomalies}
+            anomaliesAsOf={entry.anomaliesAsOf}
             href={`/layer2s/projects/${entry.slug}#liveness`}
           />
         )

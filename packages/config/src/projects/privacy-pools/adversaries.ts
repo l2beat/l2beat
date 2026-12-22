@@ -4,11 +4,11 @@ import {
   PRIVACY_ADVERSARY_SNIPPETS as S,
 } from '../../common/privacyAdversaries'
 
-// The ambire-common submodule of Ambire 7.2.2 (tag v7.2.2 at 204a05b), whose
+// The ambire-common submodule of Ambire 7.2.3 (tag v7.2.3 at 4eb3704), whose
 // release zip a rebuild matches.
 const AMBIRE_COMMON =
-  'https://github.com/AmbireTech/ambire-common/blob/0cb1b753775b312c6e670ef5ffbf719725c17f85/'
-// @kohaku-eth/privacy-pools 0.1.0-alpha.41, the SDK Ambire 7.2.2 bundles.
+  'https://github.com/AmbireTech/ambire-common/blob/b6449e735fd48165674ea1f810e3cb930e308cae/'
+// @kohaku-eth/privacy-pools 0.1.0-alpha.41, the SDK Ambire 7.2.3 bundles.
 const KOHAKU =
   'https://github.com/ethereum/kohaku/blob/1852494e902db7166ecd2eb48e2702cc09102f9b/packages/privacy-pools/src/'
 // v1.2.1, the circuits behind the verified verifiers.
@@ -142,7 +142,7 @@ export const privacyPoolsAdversaries = definePrivacyAdversaries({
     },
     {
       name: 'Separate',
-      text: `Once the deposit shows as approved, check the [7.2.2 release zip](https://github.com/AmbireTech/extension/releases/tag/v7.2.2) against its hash and load it unpacked in a new browser profile. Turn on max privacy and import only the private account's phrase. ${A.ipHidingRoute('Ambire')}`,
+      text: `Once the deposit shows as approved, check the [7.2.3 release zip](https://github.com/AmbireTech/extension/releases/tag/v7.2.3) against its hash and load it unpacked in a new browser profile. Turn on max privacy and import only the private account's phrase. ${A.ipHidingRoute('Ambire')}`,
       against: ['networkObserver', 'privilegedInsider'],
       outside: true,
     },

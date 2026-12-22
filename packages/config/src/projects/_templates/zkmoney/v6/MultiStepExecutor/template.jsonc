@@ -1,0 +1,7 @@
+{
+  "$schema": "../../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "MultiStepExecutor",
+  "critical": true,
+  "category": "core",
+  "description": "Payout contract for withdrawals that convert funds in the same transaction. It pays the relayer tip, then runs the transfers and calls committed on Aztec. If they fail, the account the withdrawal names can recover the full amount."
+}
