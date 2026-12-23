@@ -128,14 +128,35 @@
   @apply rounded-none bg-transparent px-0 py-0;
 }
 
-/* Make sure this is compatible with the <Link /> component */
+/* Unlike <CustomLink />, links here have the weight of the text around them and
+   no underline until hovered or focused: the icon before them (linkIconsPlugin)
+   and their colour tell them apart. */
 .article a {
-  @apply text-link underline transition-colors hover:text-blue-550;
-  font-weight: 500;
+  @apply break-words text-link transition-colors hover:text-blue-550 hover:underline focus-visible:underline;
+}
+
+.article a strong {
+  color: inherit;
 }
 
 .article img {
   @apply my-6 w-full rounded-xl;
+}
+
+.article .article-link-icon {
+  @apply select-none whitespace-nowrap;
+}
+
+/* Centred on Inter's capitals, which are 0.73em tall, and closer to the link's
+   text than to the word before it. */
+.article .article-link-icon > * {
+  @apply inline-block size-[1em];
+  margin: 0 0.2em 0 0.1em;
+  vertical-align: -0.14em;
+}
+
+.article .article-link-favicon {
+  border-radius: 0.2em;
 }
 
 .article .math-block {
