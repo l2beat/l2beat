@@ -29,6 +29,8 @@ export const bobanetwork: ScalingProject = opStackL2({
   reasonsForBeingOther: [REASON_FOR_BEING_OTHER.NO_PROOFS],
   display: {
     name: 'Boba Network',
+    headerWarning:
+      'Boba Network is winding down. See the [announcement](https://x.com/bobanetwork/status/2135475377338204470) and withdraw your funds to Ethereum well before February 21, 2027, when the chain is planned to stop producing blocks. Withdrawals through the official bridge have a 7-day challenge period.',
     warning:
       'The fault proof system is deployed but is not functional. The chain ID is not included in the superchain registry snapshot embedded in the op-program release that the dispute games commit to, causing the dispute game to panic during execution. Security relies entirely on the permissioned proposer and challengers.',
     shortName: 'Boba',
