@@ -1,7 +1,7 @@
 {
   "name": "tacit-starfish",
-  "timestamp": 1797598639,
-  "configHash": "0x29370b8f71c70e05db753334adda45001b022f9b3fc9554207fa7470dbbc524a",
+  "timestamp": 1798018333,
+  "configHash": "0xb368227b037fbdc31892fa3b1966c3fb4f1d052f6aa0bc763e3231f6aff4164a",
   "entries": [
     {
       "name": "TacitBlocksV2",
@@ -42,9 +42,9 @@
         "$immutable": true,
         "ASSETS": 4,
         "backlogged": false,
-        "caps": "0x00000002540be40000002d79883d20000000048c273950000000000077359400",
-        "capsBefore": "0x000000012a05f20000002d79883d20000000048c273950000000000077359400",
-        "capsFrom": 1797528983,
+        "caps": "0x000000037e11d600000044364c5bb00000000da475abf00000000000b2d05e00",
+        "capsBefore": "0x00000002cb41780000003691d6afc000000009184e72a00000000000b2d05e00",
+        "capsFrom": 1797905843,
         "CHAIN": "0xec72c2f36c934dda3f8600e00396b8e1c1f7a9f26bbc495a509c739d27b9d261",
         "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "DAI_ASSET": "0x0000000000000000000000000000000000000000000000000000000000000003",
@@ -60,22 +60,22 @@
         "frozen": false,
         "GOVERNANCE": "eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2",
         "HASHER": "eth:0x000000000000D60948F04baE9eEF705346924947",
-        "height": 133,
-        "lastLanded": 1797598547,
-        "lastTime": 1797597911,
+        "height": 372,
+        "lastLanded": 1798017323,
+        "lastTime": 1798016867,
         "MAX_FORCED": 4,
         "MAX_FORCED_LEN": 126976,
         "MIN_FORCED_LEN": 65536,
-        "noteRoot": "0x1e9a8fca09bd94b815895a6a36d7803469663e963c25010b099be34659a56899",
+        "noteRoot": "0x794a297b16fb16cb71f2960276ea264d6db53da935b1a67e7b194a9b5dbef4ef",
         "openUntil": 86400,
         "OVERDUE_SLACK": 600,
-        "queued": 1,
-        "queueDone": 1,
+        "queued": 7,
+        "queueDone": 7,
         "RECLAIM_AFTER": 604800,
         "SKIP_AFTER": 604800,
         "skipWait": 604800,
         "SPEND_VK": "0x43f9d81777712d01fb2f81e718e7633476c3de291f1c563e112e8bd23907519d",
-        "state": "0x041be4b4ff43c89578d2d0d71cb48123bbe9dc0a8b0be931fb8591fe7f6d0522",
+        "state": "0x3089267a373fcdd5ce6fe3d1e1d08774db7ecb7ce8cfbb1763f9a524c88754dc",
         "stuck": false,
         "successor": "eth:0x0000000000000000000000000000000000000000",
         "SWITCHED_TAC": "eth:0x00000000000032A8b4B1cC7f99b5403Ae705715e",
@@ -244,7 +244,7 @@
         "0x3f22334218420698f01cf618890424f979bf7d3020feb924b29d89055f029c6f"
       ],
       "proxyType": "immutable",
-      "description": "SP1 leg of the Starfish block proof. It accepts a block when the pinned SP1 Groth16 verifier accepts a proof of the block program under PROGRAM_VKEY.",
+      "description": "SP1 leg of the Starfish block proof. It holds the key of the block program and accepts a block when the pinned SP1 Groth16 verifier accepts a proof of that program.",
       "critical": true,
       "deployerAddress": "eth:0x68575B073DE49a94e3E3ACf6F3A0d6E3b66267C7",
       "sinceTimestamp": 1797459263,
@@ -314,6 +314,45 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
+      "name": "TacitV2StableZap",
+      "address": "eth:0x0000000000016243148c63Bf552735cb4C57c562",
+      "type": "Contract",
+      "template": "tacit-starfish/TacitV2StableZap",
+      "sourceHashes": [
+        "0x2f29c08a0607f7920bf2706776a3208f972ace34359001e38a37c3ca3d3b2969"
+      ],
+      "proxyType": "immutable",
+      "description": "Swaps the USDC, USDT or USDS a user signs over into DAI and deposits the result into the Starfish chain in the same transaction. It holds nothing between calls.",
+      "deployerAddress": "eth:0x68575B073DE49a94e3E3ACf6F3A0d6E3b66267C7",
+      "sinceTimestamp": 1797852299,
+      "sinceBlock": 26678441,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+          "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
+          "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+          "eth:0xe9F1E2EF814f5686C30ce6fb7103d0F780836C67",
+          "eth:0xfFfd8963EFd1fC6A506488495d951d5263988d25"
+        ],
+        "$immutable": true,
+        "CHAIN": "eth:0x000000000000001a8f86d612db457d7c0252a282",
+        "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+        "PERMIT2": "eth:0x000000000022D473030F116dDEE9F6B43aC78BA3",
+        "POOL": "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+        "UNIT": 10000000000,
+        "USDC": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "USDS": "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+        "USDS_POOL": "eth:0xe9F1E2EF814f5686C30ce6fb7103d0F780836C67",
+        "USDT": "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      },
+      "implementationNames": {
+        "eth:0x0000000000016243148c63Bf552735cb4C57c562": "TacitV2StableZap"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
       "name": "ZirenShrinkVerifier",
       "address": "eth:0x000000000001a133bB85ca514d60EF5A62ACbeEa",
       "type": "Contract",
@@ -355,7 +394,7 @@
         "0xafc5e69e5e690106a3dac98b0e10cd9ddc4bcd64897b7391d23819b8cf95d5d8"
       ],
       "proxyType": "immutable",
-      "description": "Decides which address may land the next Starfish block first. Anyone takes a seat by locking SEAT of TAC, and each slot of SLOT_BLOCKS Ethereum blocks draws one seat from the epoch's randomness. The house holds HOUSE_SEATS standing seats and leads every epoch without a seed.",
+      "description": "Decides which address may land the next Starfish block first. Anyone takes a seat by locking a fixed amount of TAC, and each slot of 50 Ethereum blocks draws one seat from the epoch's randomness. The house holds 10 standing seats, which need no stake, and leads every epoch that has no seed.",
       "ignoreInWatchMode": ["draw", "epoch", "leader"],
       "deployerAddress": "eth:0x68575B073DE49a94e3E3ACf6F3A0d6E3b66267C7",
       "sinceTimestamp": 1797459227,
@@ -367,13 +406,14 @@
         "$immutable": true,
         "CHAIN": "eth:0x000000000000001a8f86d612db457d7c0252a282",
         "draw": 12,
-        "epoch": 33321,
+        "epoch": 33365,
         "EPOCH_SLOTS": 16,
         "EXIT_DELAY": 604800,
         "house": "eth:0x841d93ae315E3D9AF5Fd98C09299CA62148Ff65d",
         "HOUSE_SEATS": 10,
         "houseGoneFrom": 0,
-        "leader": "eth:0x841d93ae315E3D9AF5Fd98C09299CA62148Ff65d",
+        "houseStakedSeats": 1,
+        "leader": "eth:0x7Dc6820e5A72A6d328a2684Adb217fD96a20640F",
         "MAX_SLOT_BLOCKS": 300,
         "MIN_SLOT_BLOCKS": 5,
         "proposedHouse": "eth:0x0000000000000000000000000000000000000000",
@@ -387,6 +427,9 @@
       "fieldMeta": {
         "seats": {
           "description": "Seats taken by locking TAC, beside the house's standing seats."
+        },
+        "houseStakedSeats": {
+          "description": "Seats the house took by locking TAC, beside its standing seats."
         }
       },
       "implementationNames": {
@@ -423,6 +466,89 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
+      "name": "TacitV2StableZap2",
+      "address": "eth:0x0000000000028bA55dCfb437AeddE0Bd7aE7d5d2",
+      "type": "Contract",
+      "template": "tacit-starfish/TacitV2StableZap2",
+      "sourceHashes": [
+        "0x79f0ae0d6fa8ee6b8a6dd9cb6af5a3ebf5d4c517e0d9961c19734be0e951aea0"
+      ],
+      "proxyType": "immutable",
+      "description": "Swaps the USDe or BOLD a user signs over into DAI and deposits the result into the Starfish chain in the same transaction. It holds nothing between calls.",
+      "deployerAddress": "eth:0x68575B073DE49a94e3E3ACf6F3A0d6E3b66267C7",
+      "sinceTimestamp": 1797879191,
+      "sinceBlock": 26680676,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+          "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+          "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "eth:0xEFc6516323FbD28e80B85A497B65A86243a54B3E",
+          "eth:0xF36a4BA50C603204c3FC6d2dA8b78A7b69CBC67d",
+          "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7"
+        ],
+        "$immutable": true,
+        "BOLD": "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
+        "BOLD_POOL": "eth:0xEFc6516323FbD28e80B85A497B65A86243a54B3E",
+        "CHAIN": "eth:0x000000000000001a8f86d612db457d7c0252a282",
+        "DAI": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
+        "PERMIT2": "eth:0x000000000022D473030F116dDEE9F6B43aC78BA3",
+        "POOL3": "eth:0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7",
+        "UNIT": 10000000000,
+        "USDC": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "USDE": "eth:0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+        "USDE_POOL": "eth:0xF36a4BA50C603204c3FC6d2dA8b78A7b69CBC67d"
+      },
+      "implementationNames": {
+        "eth:0x0000000000028bA55dCfb437AeddE0Bd7aE7d5d2": "TacitV2StableZap2"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "TacitPayRegistry",
+      "address": "eth:0x0000000000029534a955A164223417fc5f4fA405",
+      "type": "Contract",
+      "template": "tacit-starfish/TacitPayRegistry",
+      "sourceHashes": [
+        "0x04f80a9e4c41e27166919fa8edc4b68afd359cd7b70b20b0b57378c219bdf2ab"
+      ],
+      "proxyType": "immutable",
+      "description": "Lists that the tacit.wei page reads: Ethereum endpoints it adds to its own and leaders it suggests.",
+      "deployerAddress": "eth:0x68575B073DE49a94e3E3ACf6F3A0d6E3b66267C7",
+      "sinceTimestamp": 1795060343,
+      "sinceBlock": 26446557,
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "ethereumEndpoints": [
+          "https://tacit-node-gw.onrender.com/eth",
+          "https://rpc.mevblocker.io",
+          "https://public-eth.nownodes.io",
+          "https://mainnet.rpc.buidlguidl.com",
+          "https://eth-mainnet.nodereal.io/v1/1659dfb40aa24bbb8153a677b98064d7",
+          "https://ethereum-rpc.publicnode.com"
+        ],
+        "flags": 0,
+        "MAX_LIST": 32,
+        "owner": "eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2",
+        "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
+        "suggestedLeaders": ["https://api.tacit.finance/v2-beta"]
+      },
+      "fieldMeta": {
+        "ethereumEndpoints": {
+          "description": "Ethereum endpoints that the tacit.wei page adds to its own list."
+        },
+        "suggestedLeaders": {
+          "description": "Leaders that the tacit.wei page suggests in its settings."
+        }
+      },
+      "implementationNames": {
+        "eth:0x0000000000029534a955A164223417fc5f4fA405": "TacitPayRegistry"
+      },
+      "category": { "name": "Non-Critical", "priority": 0 }
+    },
+    {
       "name": "TimelockExecutor",
       "address": "eth:0x00000000a72A30AdBf38e14d36BCE2610ec3973F",
       "type": "Contract",
@@ -444,13 +570,70 @@
       "fieldMeta": {
         "opsForwardEnabled": {
           "severity": "HIGH",
-          "description": "Whether all owners of the ops multisig together can execute a call without its delay."
+          "description": "Whether all owners of the Tacit Operations Multisig together can execute a call without its delay."
         }
       },
       "implementationNames": {
         "eth:0x00000000a72A30AdBf38e14d36BCE2610ec3973F": "TimelockExecutor"
       },
       "category": { "name": "Governance", "priority": 3 }
+    },
+    {
+      "name": "TacitV2Page8244",
+      "address": "eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb",
+      "type": "Contract",
+      "template": "tacit-starfish/TacitV2Page8244",
+      "sourceHashes": [
+        "0x596cf96d3df40fa71d7a43576ac6f4f8dda450f8187f9d8e84315df2a77866ed"
+      ],
+      "proxyType": "immutable",
+      "description": "One version of the tacit.wei web app stored as contract code (ERC-8244). html() returns the page from immutable chunk contracts and checks it against PAGE_HASH. The steward can append one successor version, which latest() follows.",
+      "deployerAddress": "eth:0x68575B073DE49a94e3E3ACf6F3A0d6E3b66267C7",
+      "sinceTimestamp": 1798001951,
+      "sinceBlock": 26690865,
+      "values": {
+        "$bytecodeAddresses": [],
+        "$immutable": true,
+        "BOXES": "eth:0x0000000000004a589bA6E2edA4B4f4909bba600c",
+        "chunkCount": 34,
+        "CORE": "eth:0x000000000000001a8f86d612db457d7c0252a282",
+        "EXIT_ROUTER": "eth:0x000000000001D6c63B3B5A3013AB50215C407aFB",
+        "generation": 3,
+        "latest": "eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb",
+        "NAME": "tacit.wei",
+        "PAGE_HASH": "0x6b1c6fa7fe03f9f4efe030fc8a91833bcedcb06ce50de5f134bc7fba4efc7162",
+        "PAGE_LENGTH": 812969,
+        "pendingSteward": "eth:0x0000000000000000000000000000000000000000",
+        "PREVIOUS": "eth:0x0000000066cAa35D1719e251D36B550508B51427",
+        "QUOTER": "eth:0x000000bd2DB80567c23E353ca95a251c573cBf9B",
+        "REGISTRY": "eth:0x0000000000029534a955A164223417fc5f4fA405",
+        "resolveMode": "0x3532313900000000000000000000000000000000000000000000000000000000",
+        "SEATS": "eth:0x000000000001c30175A9c8d3f72CD1b756FcD312",
+        "STABLE_ZAP": "eth:0x0000000000016243148c63Bf552735cb4C57c562",
+        "STABLE_ZAP_2": "eth:0x0000000000028bA55dCfb437AeddE0Bd7aE7d5d2",
+        "steward": "eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2",
+        "succeededAt": 0,
+        "successor": "eth:0x0000000000000000000000000000000000000000",
+        "SWAP_ZAP": "eth:0x000000A04402Bf4D29ba783Fd385DFA1c7cFD836",
+        "SWAP_ZAP_TAC": "eth:0x00000231f50079Db98acd691211f2C64ACaA42B2",
+        "tacitWeiOwner": "eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2",
+        "tacitWeiTarget": "eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb",
+        "VERSION": "3",
+        "ZAP": "eth:0x0000000000005D6d505cdA49ff6C6B2Fa23c3632"
+      },
+      "fieldMeta": {
+        "tacitWeiTarget": {
+          "severity": "HIGH",
+          "description": "Contract the name tacit.wei resolves to in WNS, which tacit.wei.limo serves."
+        },
+        "tacitWeiOwner": {
+          "description": "Owner of the name tacit.wei in WNS."
+        }
+      },
+      "implementationNames": {
+        "eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb": "TacitV2Page8244"
+      },
+      "category": { "name": "Non-Critical", "priority": 0 }
     },
     {
       "name": "TacitV2SwapZap",
@@ -518,7 +701,7 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
-      "name": "Multisig",
+      "name": "Tacit Operations Multisig",
       "address": "eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2",
       "type": "Contract",
       "template": "tacit-starfish/Multisig",
@@ -526,7 +709,7 @@
         "0xe5df2366ede5f0deea4a398c9d13d87aa3acc60235a36c280aebab343c788b32"
       ],
       "proxyType": "immutable",
-      "description": "Multisig that queues each call for its delay once the threshold of owners signed. All owners together can execute at once through the executor when forwarding is enabled.",
+      "description": "Multisig that queues each call for its delay after the threshold of owners signed. All owners together can execute immediately through the executor when forwarding is enabled.",
       "ignoreInWatchMode": ["nonce"],
       "deployerAddress": "eth:0x1C0Aa8cCD568d90d61659F060D1bFb1e6f855A20",
       "sinceTimestamp": 1775406887,
@@ -547,7 +730,7 @@
         "delay": 3600,
         "DOMAIN_SEPARATOR": "0x535c353326a34edb6e053d3fde3a4a1b9d8b8142465ecc169cfa696ed964067f",
         "executor": "eth:0x00000000a72A30AdBf38e14d36BCE2610ec3973F",
-        "nonce": 114,
+        "nonce": 131,
         "threshold": 2
       },
       "fieldMeta": {
@@ -588,7 +771,7 @@
         "decimals": 18,
         "name": "Z Shares",
         "symbol": "Z",
-        "totalSupply": "9217749963650642686858752",
+        "totalSupply": "9259643281698721717760220",
         "transfersLocked": false
       },
       "implementationNames": {
@@ -707,6 +890,12 @@
       "category": { "name": "Governance", "priority": 3 }
     },
     {
+      "address": "eth:0x7Dc6820e5A72A6d328a2684Adb217fD96a20640F",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "name": "Tacit EOA",
       "address": "eth:0x841d93ae315E3D9AF5Fd98C09299CA62148Ff65d",
       "type": "EOA",
       "proxyType": "EOA"
@@ -973,6 +1162,31 @@
       "function verifyProof(uint256[8] proof, uint256[5] input) view",
       "function verifyProof(bytes32 programVKey, bytes publicValues, bytes proofBytes) view"
     ],
+    "eth:0x0000000000016243148c63Bf552735cb4C57c562": [
+      "constructor(address chain, address pool, address usdsPool, address permit2, address usdc, address usdt, address usds)",
+      "error BadAsset(bytes32 asset)",
+      "error BadRefund()",
+      "error BadTarget()",
+      "error BadToken(address token)",
+      "error NotAllowed()",
+      "error NotPool()",
+      "error Reentered()",
+      "error ShortDai()",
+      "error UseUniswapQuoter()",
+      "function CHAIN() view returns (address)",
+      "function DAI() view returns (address)",
+      "function PERMIT2() view returns (address)",
+      "function POOL() view returns (address)",
+      "function UNIT() view returns (uint256)",
+      "function USDC() view returns (address)",
+      "function USDS() view returns (address)",
+      "function USDS_POOL() view returns (address)",
+      "function USDT() view returns (address)",
+      "function depositStableWithPermit2(tuple(bytes32 asset, uint256 shares, uint256 amount, bytes32 body, address refund) d, address token, uint256 amountIn, uint256 minDy, uint256 nonce, uint256 deadline, bytes signature)",
+      "function depositUsdcWithPermit(tuple(bytes32 asset, uint256 shares, uint256 amount, bytes32 body, address refund) d, uint256 amountIn, uint256 minDy, uint256 deadline, uint8 v, bytes32 r, bytes32 s)",
+      "function quote(address token, uint256 amountIn) view returns (uint256 dy)",
+      "function uniswapV3SwapCallback(int256 amount0Delta, int256 amount1Delta, bytes)"
+    ],
     "eth:0x000000000001a133bB85ca514d60EF5A62ACbeEa": [
       "constructor(address[] modules, address whir, address closing)",
       "error InvalidFieldBuffer()",
@@ -1068,6 +1282,62 @@
       "function ran(address escrow) view returns (bool)",
       "function refund(tuple(bytes32 asset, uint256 amount, uint256 bounty, tuple(address target, uint256 value, address token, uint256 amount, bool push, bytes data)[] calls, address[] outTokens, uint256[] minOuts, address to, address refund, uint64 deadline, uint256 nonce, address canceller) intent, address token)"
     ],
+    "eth:0x0000000000028bA55dCfb437AeddE0Bd7aE7d5d2": [
+      "constructor(address chain, address usdePool, address boldPool, address pool3, address permit2, address usde, address bold, address usdc)",
+      "error BadAsset(bytes32 asset)",
+      "error BadRefund()",
+      "error BadTarget()",
+      "error BadToken(address token)",
+      "error Reentered()",
+      "error ShortDai()",
+      "function BOLD() view returns (address)",
+      "function BOLD_POOL() view returns (address)",
+      "function CHAIN() view returns (address)",
+      "function DAI() view returns (address)",
+      "function PERMIT2() view returns (address)",
+      "function POOL3() view returns (address)",
+      "function UNIT() view returns (uint256)",
+      "function USDC() view returns (address)",
+      "function USDE() view returns (address)",
+      "function USDE_POOL() view returns (address)",
+      "function depositStableWithPermit2(tuple(bytes32 asset, uint256 shares, uint256 amount, bytes32 body, address refund) d, address token, uint256 amountIn, uint256 minDy, uint256 nonce, uint256 deadline, bytes signature)",
+      "function quote(address token, uint256 amountIn) view returns (uint256 dy)"
+    ],
+    "eth:0x0000000000029534a955A164223417fc5f4fA405": [
+      "constructor(address admin, tuple(bytes32 service, uint256 chainId, string[] urls)[] seeds, uint256 initialFlags)",
+      "error BadIndex()",
+      "error LengthMismatch()",
+      "error ListFull()",
+      "error NotOwner()",
+      "event Added(bytes32 indexed service, uint256 indexed chainId, uint256 index, string url)",
+      "event FlagsSet(uint256 previous, uint256 next)",
+      "event Moved(bytes32 indexed service, uint256 indexed chainId, uint256 from, uint256 to)",
+      "event OwnershipTransferStarted(address indexed from, address indexed to)",
+      "event OwnershipTransferred(address indexed from, address indexed to)",
+      "event Removed(bytes32 indexed service, uint256 indexed chainId, uint256 index, string url)",
+      "event Reset(bytes32 indexed service, uint256 indexed chainId, uint256 oldLength)",
+      "function MAX_LIST() view returns (uint256)",
+      "function acceptOwnership()",
+      "function add(bytes32 service, uint256 chainId, string url)",
+      "function count(bytes32 service, uint256 chainId) view returns (uint256)",
+      "function flags() view returns (uint256)",
+      "function get(bytes32 service, uint256 chainId, uint256 i) view returns (string)",
+      "function keys() view returns (bytes32[] services, uint256[] chainIds)",
+      "function known(bytes32 service, uint256 chainId) view returns (bool)",
+      "function listAt(bytes32 service, uint256 chainId) view returns (string[])",
+      "function listOf(bytes32 service, uint256 chainId) view returns (string[])",
+      "function listsOf(bytes32[] services, uint256[] chainIds) view returns (string[][] out)",
+      "function move(bytes32 service, uint256 chainId, uint256 from, uint256 to)",
+      "function owner() view returns (address)",
+      "function pendingOwner() view returns (address)",
+      "function pop(bytes32 service, uint256 chainId)",
+      "function read(bytes32[] services, uint256[] chainIds) view returns (uint256 flags_, string[][] lists)",
+      "function remove(bytes32 service, uint256 chainId, uint256 i)",
+      "function set(bytes32 service, uint256 chainId, string[] next)",
+      "function setAt(bytes32 service, uint256 chainId, uint256 i, string url)",
+      "function setFlags(uint256 next)",
+      "function transferOwnership(address next)"
+    ],
     "eth:0x00000000a72A30AdBf38e14d36BCE2610ec3973F": [
       "constructor() payable",
       "error InvalidSig()",
@@ -1077,6 +1347,50 @@
       "function enableForward(bool enabled)",
       "function forward(address multisig, address target, uint256 value, bytes data, bytes sigs)",
       "function forwardEnabled(address multisig) view returns (bool)"
+    ],
+    "eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb": [
+      "constructor(address initialSteward, address previous, address[] chunks, bytes32 pageHash)",
+      "error AlreadySucceeded()",
+      "error DeployFailed()",
+      "error InvalidData()",
+      "error NotASuccessor()",
+      "error NotPendingSteward()",
+      "error NotSteward()",
+      "error PageHashMismatch(bytes32 expected, bytes32 actual)",
+      "event StewardshipOffered(address indexed from, address indexed to)",
+      "event StewardshipTransferred(address indexed from, address indexed to)",
+      "event Succeeded(address indexed successor, uint256 indexed generation)",
+      "function BOXES() view returns (address)",
+      "function CORE() view returns (address)",
+      "function EXIT_ROUTER() view returns (address)",
+      "function NAME() view returns (string)",
+      "function PAGE_HASH() view returns (bytes32)",
+      "function PAGE_LENGTH() view returns (uint256)",
+      "function PREVIOUS() view returns (address)",
+      "function QUOTER() view returns (address)",
+      "function REGISTRY() view returns (address)",
+      "function SEATS() view returns (address)",
+      "function STABLE_ZAP() view returns (address)",
+      "function STABLE_ZAP_2() view returns (address)",
+      "function SWAP_ZAP() view returns (address)",
+      "function SWAP_ZAP_TAC() view returns (address)",
+      "function VERSION() view returns (string)",
+      "function ZAP() view returns (address)",
+      "function acceptStewardship()",
+      "function chunkAt(uint256 index) view returns (address)",
+      "function chunkCount() view returns (uint256)",
+      "function deployNext(bytes initcode, bytes32 salt) returns (address next)",
+      "function generation() view returns (uint256 n)",
+      "function html() view returns (string)",
+      "function latest() view returns (address tip)",
+      "function pendingSteward() view returns (address)",
+      "function renounceStewardship()",
+      "function request(string[], tuple(string key, string value)[]) view returns (uint16 statusCode, string body, tuple(string key, string value)[] headers)",
+      "function resolveMode() pure returns (bytes32)",
+      "function steward() view returns (address)",
+      "function succeededAt() view returns (uint96)",
+      "function successor() view returns (address)",
+      "function transferStewardship(address to)"
     ],
     "eth:0x000000A04402Bf4D29ba783Fd385DFA1c7cFD836": [
       "constructor(address chain, address zRouter)",
@@ -1382,26 +1696,48 @@
     "tacit-starfish/SP1BlockVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "tacit-starfish/SP1VerifierPraxis": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "tacit-starfish/TacitBlocksV2": "0x76487d05342517a8b2006d4d8bfb9507d4b36194d9c698d37e35722963cf0340",
-    "tacit-starfish/TacitSeatsV2": "0x1657e5bfcb08a6faf699c072a7507359cb2376a1705f65be0dcaa140f0ea158b",
+    "tacit-starfish/TacitPayRegistry": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
+    "tacit-starfish/TacitSeatsV2": "0xfac2c59a39526b051bb5f9a63db320352ca95a2905909a334817a966489f5590",
     "tacit-starfish/TacitV2Boxes": "0x40d423bdd15e6ecf28d7b83718c30e2c842d0644b2f50c95db158b72de7e699c",
     "tacit-starfish/TacitV2Calls": "0xb56298bd34883c7abe6f22c4f95e72e4f7957fd1adcf84a5e0e2d5eb06936215",
     "tacit-starfish/TacitV2Hasher": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
+    "tacit-starfish/TacitV2Page8244": "0xfb4a8aaef347a0ebc120f405f1d55a71cf48c66156a5a796c1c679fcc48fa874",
+    "tacit-starfish/TacitV2StableZap": "0xf699869cb8a788eece6c3aa4557343ef0733d71bded39ad2adb1fa7a745074ac",
+    "tacit-starfish/TacitV2StableZap2": "0x186d94dcd6791ff00bf0b69010a1ca99d7e66763ff31bdbccfe185862cf3cb52",
     "tacit-starfish/TacitV2SwapZap": "0x8dca6c41061a16be0d3a0533fe74c29e5ce846c65862e67edaa5f9ada165ad7a",
     "tacit-starfish/TacitV2SwapZap2": "0x1b786bdbb5212382cae8c8d4c69234b1c257e79c158d2542405944f7b47394d4",
     "tacit-starfish/TacitV2Zap": "0x4b406ae6c4ba9cd75d23dc167b18609a567b021569ea1ac6e54aef1ff7175c73",
     "tacit-starfish/TimelockExecutor": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "tacit-starfish/ZirenBlockVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26657380 },
-  "permissionsConfigHash": "0xc28e13fce5663e55552425318fbfc9057caec3144ab9cbf5fcdd071fd1fb691b",
+  "usedBlockNumbers": { "ethereum": 26692217 },
+  "permissionsConfigHash": "0x7181ae1e5c7ce74bc01da6a2f35d7b4dac16580ea5be407a179ba8fe9c1125c0",
   "permissions": {
     "eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2": {
       "receivedPermissions": [
         {
           "permission": "interact",
           "from": "eth:0x000000000000001a8f86d612db457d7c0252a282",
-          "description": "set the deposit caps, schedule and cancel the drop of a block verifier with 7 days' notice, retire the chain to a successor once, which stops deposits, and replace TAC inside the chain with a new token once.",
+          "description": "set the deposit caps, schedule and cancel the drop of a block verifier with 7 days' notice, retire the chain to one successor, which stops deposits, and replace TAC inside the chain with a new token one time.",
           "role": ".GOVERNANCE"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x0000000000029534a955A164223417fc5f4fA405",
+          "description": "change the Ethereum endpoints that the tacit.wei page adds and the leaders it suggests.",
+          "role": ".owner"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb",
+          "description": "append the successor version of the app, which latest() then returns.",
+          "role": ".steward"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb",
+          "description": "point the name tacit.wei, and with it tacit.wei.limo, at another page.",
+          "role": ".tacitWeiOwner"
         }
       ]
     },
@@ -1410,7 +1746,7 @@
         {
           "permission": "interact",
           "from": "eth:0x000000000001c30175A9c8d3f72CD1b756FcD312",
-          "description": "lead the slots its 10 standing seats draw, give those seats up or hand them to another address.",
+          "description": "lead the slots its standing seats draw, give those seats up or hand them to another address.",
           "role": ".house"
         }
       ]

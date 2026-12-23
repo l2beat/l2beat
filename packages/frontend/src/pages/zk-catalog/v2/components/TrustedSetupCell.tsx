@@ -1,10 +1,10 @@
-import type { TrustedSetup } from '@l2beat/config'
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
 import type { TrustedSetupSummary } from '~/server/features/zk-catalog/utils/getTrustedSetupsWithVerifiersAndAttesters'
+import { compareTrustedSetups } from '~/utils/project/compareTrustedSetups'
 import { TechStackTag } from './TechStackTag'
 import {
   TrustedSetupRiskDot,
@@ -22,15 +22,15 @@ export function TrustedSetupCell({
   dotSize,
   displayType = 'type',
 }: Props) {
-  const proofSystem = trustedSetups[0]?.proofSystem
-  if (trustedSetups.length === 0 || !proofSystem) return null
+  const [weakest] = [...trustedSetups].sort(compareTrustedSetups)
+  if (!weakest) return null
 
-  const worstRisk = pickWorstRisk(trustedSetups)
+  const { proofSystem, risk } = weakest
 
   return (
     <Tooltip>
       <TooltipTrigger className="flex items-center gap-2">
-        <TrustedSetupRiskDot risk={worstRisk} size={dotSize} />
+        <TrustedSetupRiskDot risk={risk} size={dotSize} />
         <TechStackTag
           tag={proofSystem}
           withoutTooltip
@@ -62,17 +62,4 @@ export function TrustedSetupCell({
       </TooltipContent>
     </Tooltip>
   )
-}
-
-function pickWorstRisk(
-  trustedSetups: TrustedSetupSummary[],
-): TrustedSetup['risk'] {
-  const riskHierarchy = ['red', 'yellow', 'green', 'N/A'] as const
-
-  for (const risk of riskHierarchy) {
-    if (trustedSetups.some((ts) => ts.risk === risk)) {
-      return risk
-    }
-  }
-  return 'N/A'
 }

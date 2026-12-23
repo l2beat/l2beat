@@ -71,7 +71,6 @@ import { strk20 } from '../projects/strk20/strk20'
 import { stwo } from '../projects/stwo/stwo'
 import { sweth } from '../projects/sweth/sweth'
 import { tacitPay } from '../projects/tacit-pay/tacit-pay'
-import { tacitStarfish } from '../projects/tacit-starfish/tacit-starfish'
 import { tempo } from '../projects/tempo/tempo'
 import { tornadoCash } from '../projects/tornado-cash/tornado-cash'
 import { umbra } from '../projects/umbra/umbra'
@@ -182,7 +181,6 @@ export const refactored: BaseProject[] = [
   railgun,
   strk20,
   tacitPay,
-  tacitStarfish,
   tornadoCash,
   umbra,
   zamaCw,

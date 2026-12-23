@@ -71,6 +71,9 @@ export const starfishprover: BaseProject = {
         ...TRUSTED_SETUPS.TransparentSetup,
       },
     ],
+    // The chain skips the proof of a verifier that governance has dropped.
+    allProofsRequired:
+      discovery.getContractValue<number>('TacitBlocksV2', 'disabled') === 0,
     projectsForTvs: [
       {
         projectId: ProjectId('tacit-starfish'),

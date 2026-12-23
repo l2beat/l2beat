@@ -37,7 +37,7 @@
       "permissions": [
         {
           "type": "interact",
-          "description": "set the deposit caps, schedule and cancel the drop of a block verifier with 7 days' notice, retire the chain to a successor once, which stops deposits, and replace TAC inside the chain with a new token once."
+          "description": "set the deposit caps, schedule and cancel the drop of a block verifier with 7 days' notice, retire the chain to one successor, which stops deposits, and replace TAC inside the chain with a new token one time."
         }
       ]
     },

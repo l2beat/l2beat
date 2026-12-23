@@ -1,3 +1,4 @@
+import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import {
   ADVICE_SNIPPETS as A,
   definePrivacyAdversaries,
@@ -7,24 +8,48 @@ import {
 import type { ProjectPrivacyReferenceApp } from '../../types'
 
 export const TACIT_REPOSITORY = 'https://github.com/z0r0z/tacit'
-// The files tacit.finance served for /starfish/ and /starfish/wallet/ at
-// review equal the dapp/ tree of this commit, and the wallet's wasm core
-// rebuilds from contracts/starfish/wallet byte for byte.
-export const TACIT_COMMIT = 'a956fa4ee9c221f31c1aaa9e451611e6c346001e'
+// html() of the reviewed page equals the file that build/tacit-v2-dapp/build.mjs
+// makes at this commit, byte for byte, and its wasm core rebuilds from
+// contracts/starfish/wallet.
+export const TACIT_COMMIT = '623bb29f62b0f6029f15a47416fa394b94ec3301'
 const SRC = `${TACIT_REPOSITORY}/blob/${TACIT_COMMIT}/`
+const APP = SRC + 'build/tacit-v2-dapp/src/'
 const WALLET = SRC + 'dapp/starfish/wallet/'
 const CHAIN = SRC + 'contracts/starfish/src/TacitBlocksV2.sol'
 
-// The card on /starfish/ and the page /starfish/wallet/ are one hosted app:
-// same vendor, same wallet core, same kept key.
+// Generation 3 of the tacit.wei page, which the name resolved to at review.
+export const REFERENCE_PAGE = 'eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb'
+// The link goes to html() of the pinned contract (F20 in Etherscan's ABI order),
+// not tacit.wei.limo, whose name Tacit can point at another page.
 export const REFERENCE_APP = {
-  name: 'tacit.finance',
-  icon: 'tacit-finance',
-  url: 'https://tacit.finance/starfish/',
-  since: '2026-12-17',
+  name: 'tacit.wei',
+  icon: 'tacit-starfish',
+  url: `https://etherscan.io/address/${REFERENCE_PAGE.replace('eth:', '')}#readContract#F20`,
+  since: '2026-12-23',
   source: { repository: TACIT_REPOSITORY, commit: TACIT_COMMIT },
-  delivery: { type: 'hosted' },
+  delivery: {
+    type: 'pinned',
+    pin: { type: 'contract', address: ChainSpecificAddress(REFERENCE_PAGE) },
+    rebuild: `${SRC}build/tacit-v2-dapp/README.md#build-and-verify`,
+  },
+  checkedApps: [
+    {
+      name: 'tacit.finance',
+      icon: 'tacit-finance',
+      finding:
+        'Opens an account only from a wallet signature, so a withdrawal without a gift link needs the depositing wallet connected, and its RPC provider sees that address.',
+      fix: 'Offer an account from 24 words, as tacit.wei does.',
+      source: WALLET + 'remember.js#L45-L60',
+    },
+  ],
 } satisfies ProjectPrivacyReferenceApp
+
+// The least fee of each note spend stays in its asset's pool, so a block's
+// totals give the exact number of spends per asset.
+const PUBLIC_ASSET = {
+  verdict: 'exposed',
+  note: "Each block publishes every asset's pool and share totals, which show how many spends each asset had.",
+} as const
 
 export const tacitStarfishAdversaries = definePrivacyAdversaries({
   promise: {
@@ -36,22 +61,22 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       sentiment: 'good',
       exposureShort:
         'Notes are hash commitments and a spend publishes only nullifiers that no one can match to a note, so no withdrawal points to its deposit.',
-      exposureContinued: `${S.entryExitPublic()} A forced spend, the way past a censoring leader, and the exodus of a stalled chain publish the link with the user's address.`,
+      exposureContinued: `${S.entryExitPublic()} A forced spend publishes the whole spend with the address that posts it, and the exodus links all of the user's spends.`,
       interior: {
         sender: 'private',
         recipient: 'private',
         amount: 'private',
-        asset: {
-          verdict: 'atRisk',
-          note: 'A block pays its leader a tip in each asset spent, so a block with one spend shows that asset.',
-        },
+        asset: PUBLIC_ASSET,
         linkage: {
           verdict: 'atRisk',
-          note: 'Private only on the ordinary path, since a forced spend and the exodus publish the link.',
+          note: 'Private only on the ordinary path, since the exodus publishes the link, as does a forced spend or swap sent from the depositing wallet.',
         },
       },
       sources: [
-        { contract: 'TacitBlocksV2' },
+        {
+          title: 'A swap on withdrawal is finished by a wallet, in public',
+          url: APP + 'app.js#L295',
+        },
         {
           title: 'Note commitment and nullifier in the spend relation',
           url: SRC + 'contracts/starfish/spend/src/lib.rs#L115-L165',
@@ -64,22 +89,24 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
           title: 'The exodus reveals the bind key and the nullifier key',
           url: CHAIN + '#L1421-L1432',
         },
+        {
+          title: "Each block publishes every asset's pool and share totals",
+          url: CHAIN + '#L1144-L1151',
+        },
       ],
     },
     chainAnalyst: {
-      sentiment: 'warning',
+      // Young protocol: rated on the design. The header warning names the set.
+      sentiment: 'good',
       exposureShort:
-        'Amounts are free and no wait is enforced, so amount and timing can pair a withdrawal with its deposit among fewer than 1,000 TAC depositors.',
+        'A withdrawal of a common amount hides among all earlier deposits of that asset.',
       exposureContinued:
-        'ETH, the next most used asset, also has fewer than 1,000 depositors, wstETH and DAI fewer than 50 each. The leader pays out every exit, so no wallet of the user pays gas for the receiving address.',
+        "Any amount is allowed and no wait is enforced, so an unusual amount or a quick exit pairs a withdrawal with its deposit. A withdrawal without a swap is paid inside the leader's block, so no wallet of the user signs or pays gas for it.",
       interior: {
         sender: 'private',
         recipient: 'private',
         amount: 'private',
-        asset: {
-          verdict: 'atRisk',
-          note: 'A block pays its leader a tip in each asset spent, so a block with one spend shows that asset.',
-        },
+        asset: PUBLIC_ASSET,
         linkage: {
           verdict: 'atRisk',
           note: 'Private only with a common amount and a wait, among few depositors.',
@@ -89,12 +116,12 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         {
           title:
             'Depositors are the refund addresses of Deposited events, per asset',
-          checked: '2026-12-18',
+          checked: '2026-12-23',
           url: 'https://etherscan.io/address/0x000000000000001a8f86d612db457d7c0252a282#events',
         },
         {
           title: 'Amounts are typed freely, to eight decimals',
-          url: WALLET + 'starfish-v2.js#L559',
+          url: WALLET + 'starfish-v2.js#L948',
         },
         {
           title:
@@ -102,159 +129,147 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
           url: SRC + 'starfish-leader/leader.mjs#L161',
         },
         {
-          title: 'The leader pays out exits',
-          url: SRC + 'starfish-leader/leader.mjs#L546-L549',
+          title: 'The block pays out withdrawals as it lands',
+          url: CHAIN + '#L1186-L1199',
         },
       ],
     },
     networkObserver: {
-      sentiment: 'warning',
+      sentiment: 'good',
       exposureShort:
-        "An exit needs the depositing wallet connected, so that wallet's RPC provider gets its address minutes before the withdrawal lands.",
+        'An account opened with 24 words withdraws with no wallet connected, so no third party sees the depositing address near the withdrawal.',
       exposureContinued:
-        "The app seals every call that names notes, addresses or recipients to Tacit's servers, and third parties serve only block logs by height. When the sealed route fails, reads that name the connected wallet go to public nodes in the clear.",
+        "On a deposit, the app's default Ethereum endpoints all receive the depositing address, and before a payment to a name they receive the name. A withdrawal without a swap sends them only reads that name no user.",
       interior: {
         sender: 'private',
-        recipient: 'private',
+        recipient: {
+          verdict: 'atRisk',
+          note: "Private only when the payer pastes the payee's full Tacit V2 address, since a name is looked up at the endpoints.",
+        },
         amount: 'private',
-        asset: 'private',
+        asset: PUBLIC_ASSET,
         linkage: {
           verdict: 'atRisk',
-          note: "Private only with the user's own Ethereum node in the wallet and all traffic through an IP-hiding route.",
+          note: 'Private only for an account opened with 24 words, with the withdrawal in a new session over an IP-hiding route.',
         },
       },
       sources: [
         {
-          title:
-            'The kept key opens only while the wallet gives the same account',
-          url: WALLET + 'remember.js#L45-L60',
+          title: 'An account from 24 words asks for a wallet only to deposit',
+          url: APP + 'entry.js#L267-L300',
         },
         {
-          title: 'Node calls and chain reads go sealed through the forwarders',
-          url: SRC + 'dapp/private-route.js#L14-L19',
+          title: "The page's own endpoints and those of the onchain registry",
+          url: APP + 'entry.js#L42-L66',
         },
         {
-          title: 'Block logs come from public nodes in a plain request',
-          url: WALLET + 'page.js#L55',
+          title: "The depositing wallet's balance is read from every endpoint",
+          url: WALLET + 'starfish-v2-wallet.js#L1688-L1694',
         },
         {
-          title: 'The hosts the page may call',
-          url: WALLET + 'index.html#L6',
+          title: 'The withdrawal address is compared on the device',
+          url: WALLET + 'starfish-v2-wallet.js#L1618-L1624',
         },
       ],
     },
     privilegedInsider: {
       sentiment: 'warning',
       exposureShort:
-        'Tacit holds no key to any note, but it serves the app at each visit and its leader node receives every spend whole.',
+        'Tacit holds no key to any note, but its leader can leave out a spend, which then needs another leader or a public forced spend.',
       exposureContinued:
-        "Each call carries a client token for the user's network and UTC day, which ties a same-day deposit and withdrawal from one network. Its servers also answer the name lookup before a private send, which shows them the payee.",
+        "The leader's node sees each deposit and spend whole, with the user's IP, so one IP ties a spend to the depositing address. It also looks up the payee's full address when the payer enters a name or short address.",
       interior: {
-        sender: 'private',
+        sender: {
+          verdict: 'atRisk',
+          note: 'Private only when payments go over an IP-hiding route, in a separate session from the deposit.',
+        },
         recipient: {
-          verdict: 'exposed',
-          note: "Tacit's servers resolve the payee's name or short address right before the send.",
+          verdict: 'atRisk',
+          note: "Private only when the payer pastes the payee's full Tacit V2 address, which needs no lookup.",
         },
         amount: 'private',
         asset: 'exposed',
         linkage: {
           verdict: 'atRisk',
-          note: 'Private only when deposit and withdrawal come over an IP-hiding route, on different UTC days or from different networks.',
+          note: 'Private only over an IP-hiding route, with the deposit and the withdrawal in separate sessions.',
         },
       },
       sources: [
+        {
+          contract: 'TacitV2Page8244',
+          title: 'html(): the page, fixed per version',
+        },
         {
           title: 'The node keeps each pending spend whole, with its client',
           url: SRC + 'contracts/starfish/node/src/serve.rs#L210-L229',
         },
         {
-          title: 'The client token: network prefix and day',
-          url: SRC + 'worker-relay/src/lib/evm-pool-forwarder.js#L41-L47',
+          title: 'The leader gets a deposit before Ethereum does',
+          url: WALLET + 'starfish-v2-wallet.js#L1762-L1767',
         },
         {
           title: 'A short address or name is looked up at the node',
-          url: WALLET + 'starfish-v2-wallet.js#L1049-L1102',
+          url: WALLET + 'starfish-v2-wallet.js#L1809-L1862',
         },
         {
-          title: 'One module script per page, no integrity hash',
-          url: WALLET + 'index.html#L60',
+          title: 'A forced spend is public as a whole',
+          url: CHAIN + '#L934-L942',
         },
       ],
     },
     futureAdversary: {
-      sentiment: 'warning',
+      sentiment: 'good',
       exposureShort:
-        'An elliptic-curve break recovers the key of each sign-in wallet that sent a transaction, which repeats the sign-in signature and opens its notes and links.',
-      exposureContinued: `${S.walletSignatureAccounts()} That signature is the only sign-in. A deposit, a box completed from the wallet and a .wei name each send a transaction from it, which publishes its key. A move from a Tornado Cash note or from Tacit V1 reaches the chain through Tacit's relay, so the wallet sends nothing.`,
+        'An elliptic-curve break opens no account made from 24 words, since its notes are hashes and its memos also need a break of ML-KEM-768.',
+      exposureContinued: `${S.walletSignatureAccounts()} The break recovers that key once the wallet has sent a transaction, and with it the notes and links of the account.`,
       interior: {
         sender: 'atRisk',
         recipient: 'atRisk',
         amount: 'atRisk',
-        asset: 'atRisk',
+        asset: PUBLIC_ASSET,
         linkage: {
           verdict: 'atRisk',
-          note: 'Private only for a user whose sign-in wallet never sends a transaction, so funds come in by a move.',
+          note: 'Private only for an account opened with 24 words.',
         },
       },
       sources: [
         {
-          title: 'The sign-in message',
-          url: SRC + 'dapp/identity-message.js#L20-L33',
-        },
-        {
-          title: 'The key is a hash of that one signature',
+          title: 'The key is a hash of one wallet signature',
           url: SRC + 'dapp/evm-wallet.js#L60-L77',
         },
         {
-          title: "A signature root is as safe as the wallet's own key",
-          url: SRC + 'contracts/starfish/wallet/src/keys.rs#L104-L109',
+          title: 'The 24 words are random and hold the account key itself',
+          url: APP + 'phrase.js#L1-L10',
         },
         {
-          title: 'Memos take ML-KEM-768 and secp256k1 together',
-          url: SRC + 'contracts/starfish/wallet/src/memo.rs#L1-L64',
-        },
-        {
-          title: 'A box completed from the card is sent by the wallet',
-          url: WALLET + 'starfish-v2-wallet.js#L1470',
-        },
-        {
-          title: 'A Tornado Cash note moves in without any wallet sending',
-          url: WALLET + 'tornado.js#L1-L3',
-        },
-        {
-          title: 'TAC moves in from Tacit V1 without the wallet sending',
-          url: WALLET + 'move.js#L1-L3',
-        },
-        {
-          title: 'Both moves are open to everyone',
-          url: WALLET + 'config.js#L3-L4',
+          title: "A memo's secret takes both ML-KEM-768 and secp256k1",
+          url: SRC + 'contracts/starfish/wallet/src/memo.rs#L63-L65',
         },
       ],
     },
   },
   advice: [
     {
-      name: 'Route',
-      text: A.torBrowser,
-      against: ['networkObserver', 'privilegedInsider'],
+      name: 'Load',
+      text: `Open the reviewed page by its CID in ${toolLink('ipfsDesktop')} and save the file, as the App section describes. A copy from tacit.wei.limo needs its hash checked.`,
+      against: ['privilegedInsider'],
       outside: true,
     },
     {
-      name: 'Sign in',
-      text: 'Sign in with a new wallet that never sends a transaction. Bring funds in only by a move from a Tornado Cash note or from Tacit V1, and publish no .wei name.',
-      against: ['futureAdversary'],
-      outside: true,
-    },
-    {
-      name: 'Wallet',
-      text: `Connect a wallet whose only Ethereum RPC is your own ${toolLink('ethereumNode')}, so no provider sees your address online before a withdrawal.`,
-      against: ['networkObserver'],
-      outside: true,
+      name: 'Account',
+      text: 'Choose "Use a recovery phrase instead" and make a new account from 24 words, not from your wallet. Move the balance of an older account there with a private send.',
+      against: ['networkObserver', 'futureAdversary'],
     },
     {
       name: 'Deposit',
-      text: `${A.largestPool} Deposit a common amount.`,
+      text: 'Connect a wallet and deposit a common amount of ETH, the rated asset with the most depositors.',
       against: ['chainAnalyst'],
+    },
+    {
+      name: 'Pay',
+      text: `Open the saved file in ${toolLink('torBrowser')} and enter your 24 words with no wallet connected. Paste the payee's full Tacit V2 address instead of a name or short address.`,
+      against: ['networkObserver', 'privilegedInsider'],
+      outside: true,
     },
     {
       name: 'Wait',
@@ -264,8 +279,14 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
     },
     {
       name: 'Withdraw',
-      text: `Withdraw on a later UTC day than the deposit, so Tacit's node sees another client token. ${A.freshAddress} ${A.commonAmounts}`,
-      against: ['publicObserver', 'chainAnalyst', 'privilegedInsider'],
+      text: `Open the saved file in ${toolLink('torBrowser')}, enter your 24 words with no wallet connected, and withdraw without a swap. ${A.freshAddress} ${A.commonAmounts}`,
+      against: [
+        'publicObserver',
+        'chainAnalyst',
+        'networkObserver',
+        'privilegedInsider',
+      ],
+      outside: true,
     },
   ],
 })
