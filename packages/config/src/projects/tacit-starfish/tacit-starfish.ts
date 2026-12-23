@@ -120,6 +120,7 @@ assert(
     discovery.getContractValue<number>('TacitBlocksV2', 'FORCE_DELAY') ===
       3600 &&
     discovery.getContractValue<number>('TacitSeatsV2', 'HOUSE_SEATS') === 10 &&
+    discovery.getContractValue<number>('TacitSeatsV2', 'houseGoneFrom') === 0 &&
     discovery.getContractValue<number>('TacitSeatsV2', 'EXIT_DELAY') ===
       7 * UnixTime.DAY &&
     discovery.getContractValue<string>('TacitSeatsV2', 'SEAT') ===
