@@ -36,7 +36,7 @@ export const phala: ScalingProject = opStackL2({
       repositories: ['https://github.com/Phala-Network/'],
       socialMedia: [
         'https://x.com/PhalaNetwork',
-        'https://discord.com/invite/phala-network',
+        'https://discord.com/invite/phala-697726436211163147',
         'https://t.me/phalanetwork',
         'https://phala.network/blog',
         'https://linkedin.com/company/phala-network',

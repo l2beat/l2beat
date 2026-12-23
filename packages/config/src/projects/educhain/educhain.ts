@@ -41,7 +41,7 @@ export const educhain: ScalingProject = orbitStackL3({
         'https://youtube.com/@OpenCampusxyz',
         'https://t.me/OpenCampusTG',
         'https://linkedin.com/company/opencampus-xyz',
-        'https://discord.com/invite/opencampus',
+        'https://discord.com/invite/open-campus-1088034981814738995',
       ],
     },
   },

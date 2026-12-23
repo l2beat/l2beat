@@ -40,7 +40,6 @@ export const sophon: ScalingProject = zkStackL2({
         'https://blog.sophon.xyz/',
         'https://t.me/SophonHub',
         'https://t.me/SophonAnnouncements',
-        'https://discord.com/invite/sophon',
       ],
     },
   },

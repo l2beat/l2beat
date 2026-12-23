@@ -32,7 +32,7 @@ export const xai: ScalingProject = orbitStackL3({
       socialMedia: [
         'https://twitter.com/xai_games',
         'https://t.me/XaiSentryNodes',
-        'https://discord.gg/xaigames',
+        'https://discord.gg/k6K6bA6T6F',
       ],
     },
   },
