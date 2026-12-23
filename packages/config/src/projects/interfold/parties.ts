@@ -9,6 +9,11 @@ const CRISP =
 const INTERFOLD =
   'https://github.com/theinterfold/interfold/blob/a2d7e854570e45655111a879179e3813c0202ba5/'
 
+const RELEASE = {
+  to: 'good',
+  text: 'Publish a release that users can rebuild and load by its hash.',
+} as const
+
 export function interfoldParties(v: {
   decryptionThreshold: number
   members: number
@@ -22,6 +27,10 @@ export function interfoldParties(v: {
       see: {
         sentiment: 'warning',
         text: 'Totals per option can reveal how a voter with outsized weight voted.',
+        improvement: {
+          to: 'good',
+          text: 'Prove the winning option without publishing the total of each option.',
+        },
         sources: [
           {
             contract: 'CRISPProgramV4',
@@ -46,6 +55,7 @@ export function interfoldParties(v: {
       see: {
         sentiment: 'bad',
         text: 'Interfold can change the page to read your choice before encryption.',
+        improvement: RELEASE,
         sources: [
           {
             section: 'reference-app',
@@ -62,6 +72,7 @@ export function interfoldParties(v: {
         sentiment: 'warning',
         verdict: 'Can change vote',
         text: 'The page can encrypt a different choice. Your wallet shows a commitment that conceals the vote.',
+        improvement: RELEASE,
         sources: [
           {
             title: 'Ballot fields signed by the voter',
@@ -89,6 +100,10 @@ export function interfoldParties(v: {
       stop: {
         sentiment: 'warning',
         text: 'Both read endpoints belong to Interfold. Using your own node requires modifying the app. You still need Interfold’s ballot signature.',
+        improvement: {
+          to: 'good',
+          text: "Publish a release with a setting for the user's own node.",
+        },
         sources: [
           {
             title: 'Chain read endpoints',
@@ -116,6 +131,10 @@ export function interfoldParties(v: {
       see: {
         sentiment: 'bad',
         text: `Any ${v.decryptionThreshold} of ${v.members} ciphernodes can decrypt a round’s ballots. Either Interfold multisig can shrink future committees immediately.`,
+        improvement: {
+          to: 'warning',
+          text: 'Accept only ciphernodes that prove they run a reproducible enclave image. Announce changes to committees and programs 7 days ahead.',
+        },
         sources: [
           {
             title:
@@ -135,6 +154,10 @@ export function interfoldParties(v: {
       stop: {
         sentiment: 'bad',
         text: 'Interfold can withhold the CRISP signature a ballot needs, even if you submit it yourself.',
+        improvement: {
+          to: 'warning',
+          text: "Accept ballots onchain without Interfold's signature. This also needs the Take change below.",
+        },
         sources: [
           {
             title: 'Required input availability signature',
@@ -154,6 +177,10 @@ export function interfoldParties(v: {
       take: {
         sentiment: 'bad',
         text: `The same people control Safe A (${v.safeA}) and Safe B (${v.safeB}). Either can upgrade the escrow immediately or charge the entire locked amount on new exit requests.`,
+        improvement: {
+          to: 'warning',
+          text: "Give notice of upgrades and exit fee changes that outlasts the escrow's exit by at least 7 days.",
+        },
         sources: [
           { contract: 'VotingEscrow' },
           { contract: 'VotingEscrowExitQueue' },
@@ -165,6 +192,10 @@ export function interfoldParties(v: {
       see: {
         sentiment: 'warning',
         text: 'An elliptic-curve break leaves the lattice encryption intact. Vote totals still expose some large voters.',
+        improvement: {
+          to: 'good',
+          text: 'The Public change above covers this too.',
+        },
         sources: [
           {
             title: 'Key shares are BFV-encrypted to each recipient',

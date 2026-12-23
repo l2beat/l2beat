@@ -7,6 +7,11 @@ const UMBRA =
   'https://github.com/ScopeLift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/'
 const ANALYSIS = 'https://arxiv.org/html/2308.01703v2'
 
+const RELEASE = {
+  to: 'good',
+  text: 'Publish a release that users can rebuild and load by its hash.',
+} as const
+
 export const umbraParties = defineParties({
   scope:
     'Receive an ERC-20 payment at a stealth address and withdraw it on Ethereum using the hosted Umbra app.',
@@ -45,6 +50,7 @@ export const umbraParties = defineParties({
     see: {
       sentiment: 'bad',
       text: 'ScopeLift can change the hosted page to read your viewing key and identify your payments.',
+      improvement: RELEASE,
       sources: [
         { section: 'reference-app', title: 'Reference app and build details' },
         {
@@ -57,6 +63,7 @@ export const umbraParties = defineParties({
     take: {
       sentiment: 'bad',
       text: 'The page derives the key that signs withdrawals. A changed page can use it without a separate wallet prompt.',
+      improvement: RELEASE,
       sources: [
         {
           title: 'Withdrawal key and local signing',
@@ -71,6 +78,10 @@ export const umbraParties = defineParties({
     see: {
       sentiment: 'bad',
       text: 'The hosted app queries the indexer with your registered address. Its withdrawal requests let ScopeLift associate the payments you spend with that address.',
+      improvement: {
+        to: 'good',
+        text: 'Look up announcements and balances in bulk, and keep the registered address out of every request.',
+      },
       sources: [
         {
           title:
@@ -115,6 +126,10 @@ export const umbraParties = defineParties({
     stop: {
       sentiment: 'warning',
       text: 'If ScopeLift refuses to relay, export the stealth key and withdraw directly. Pay gas from a wallet with no link to you.',
+      improvement: {
+        to: 'good',
+        text: 'Let users pick another relayer, or submit a withdrawal from any wallet inside the app.',
+      },
       sources: [
         { contract: 'Umbra' },
         {
@@ -127,6 +142,10 @@ export const umbraParties = defineParties({
     take: {
       sentiment: 'warning',
       text: 'The payer’s RPC can substitute the recipient’s stealth keys and redirect that payment.',
+      improvement: {
+        to: 'good',
+        text: "Let the payer's app check the recipient's keys with a light client, so its RPC cannot replace them.",
+      },
       sources: [
         {
           title:
@@ -145,6 +164,10 @@ export const umbraParties = defineParties({
     stop: {
       sentiment: 'bad',
       text: 'The owner can set a toll that stops new payments. The toll does not apply to withdrawals.',
+      improvement: {
+        to: 'good',
+        text: 'Renounce ownership of the contract while the toll is zero.',
+      },
       sources: [
         { contract: 'Umbra', title: 'Toll on sends and direct withdrawals' },
       ],
@@ -159,6 +182,10 @@ export const umbraParties = defineParties({
     see: {
       sentiment: 'bad',
       text: 'An elliptic-curve break decrypts each announcement and matches past payments to their recipients from public data alone.',
+      improvement: {
+        to: 'good',
+        text: 'Encrypt announcements with a post-quantum key exchange, using keys that do not come from a wallet signature.',
+      },
       sources: [
         {
           contract: 'Umbra',

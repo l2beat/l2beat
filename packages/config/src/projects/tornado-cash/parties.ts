@@ -142,6 +142,10 @@ export function tornadoCashParties(governanceDelay: number) {
       see: {
         sentiment: 'warning',
         text: 'An elliptic-curve break rules out many candidate deposits for each withdrawal, even without an onchain note backup.',
+        improvement: {
+          to: 'good',
+          text: 'Deploy pools whose commitments use a hash that does not rely on elliptic curves.',
+        },
         sources: [
           {
             title: 'Pedersen hash circuit (pinned circomlib fork)',

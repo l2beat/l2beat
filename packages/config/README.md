@@ -39,7 +39,7 @@ There is a handy script for it: `pnpm tokens:verify`
 
 ### How to review a privacy project?
 
-Follow [Sovereignty](https://ethbeat.org/publications/privacy-methodology). Define the action, deployment and recovery path in `scope` and the five roles in `parties.ts` using [defineParties](src/common/parties.ts). Each cell links its evidence in `sources` and stays `UnderReview` while a necessary step is unverified. Keep the privacy promise, reference app, verification details and steps in `privacyInfo`.
+Follow [Sovereignty](https://ethbeat.org/publications/privacy-methodology). Define the action, deployment and recovery path in `scope` and the five roles in `parties.ts` using [defineParties](src/common/parties.ts). Each cell links its evidence in `sources` and stays `UnderReview` while a necessary step is unverified. A yellow or red cell names its `improvement`: everything the better colour needs. Keep the privacy promise, reference app, verification details and steps in `privacyInfo`.
 
 ### How to list a liquid staking protocol before reviewing it?
 

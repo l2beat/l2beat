@@ -344,6 +344,7 @@ export async function getPrivacyProjectEntry(
       id: PARTIES.sectionId,
       title: PARTIES.title,
       parties: resolvePartySources(details.parties, sections),
+      projectName: details.name,
       referenceApp,
       software: details.software,
       hasAdvice: !!details.advice,

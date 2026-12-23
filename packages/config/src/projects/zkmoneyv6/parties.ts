@@ -20,6 +20,10 @@ export const zkmoneyv6Parties = defineParties({
     see: {
       sentiment: 'warning',
       text: "A withdrawal hides among its own portal's depositors.",
+      improvement: {
+        to: 'good',
+        text: 'Reach 1,000 independent depositors per portal.',
+      },
       sources: [
         {
           title: 'Fixed log tags on every token transaction',
@@ -74,6 +78,10 @@ export const zkmoneyv6Parties = defineParties({
     see: {
       sentiment: 'warning',
       text: "Aztec Labs' default node and Alchemy tie deposits and withdrawals per session. Own nodes for both chains avoid it.",
+      improvement: {
+        to: 'good',
+        text: 'Use a new session through a built-in IP-hiding route for every deposit and withdrawal.',
+      },
       sources: [
         {
           title:
@@ -105,6 +113,10 @@ export const zkmoneyv6Parties = defineParties({
     stop: {
       sentiment: 'warning',
       text: 'Desktop blocks withdrawals if the recipient check fails. Without Aztec Labs’ services, you need your own nodes, contract lists and a client that pays fees directly.',
+      improvement: {
+        to: 'good',
+        text: 'Let Desktop pay fees from the account, ship its contract lists and offer nodes of several operators. Let users withdraw to a recipient that the check refuses.',
+      },
       sources: [
         { contract: 'OxidePortal' },
         {
@@ -129,6 +141,10 @@ export const zkmoneyv6Parties = defineParties({
     take: {
       sentiment: 'warning',
       text: 'Aztec Labs can redirect new deposits by changing the unsigned lists that supply the portal and deposit factory.',
+      improvement: {
+        to: 'good',
+        text: 'Ship the portal and deposit factory addresses with each release.',
+      },
       sources: [
         {
           title: 'Portal and deposit factory selection',
@@ -145,6 +161,10 @@ export const zkmoneyv6Parties = defineParties({
     see: {
       sentiment: 'warning',
       text: 'Enclaves decrypt the operations they sign. Keeping that data from the host depends on AWS Nitro isolating the code the registry accepts. The image is reproducible.',
+      improvement: {
+        to: 'good',
+        text: 'Settle withdrawals without showing an enclave the operation.',
+      },
       sources: [
         { contract: 'TeeRegistry' },
         { section: 'upgrades-and-governance' },
@@ -161,6 +181,10 @@ export const zkmoneyv6Parties = defineParties({
     stop: {
       sentiment: 'bad',
       text: 'If all registered signers disappear, replacements need fresh AWS Nitro attestations. Without them, withdrawals stop. Aztec’s escape hatch requires a bond, selection and a block proof.',
+      improvement: {
+        to: 'warning',
+        text: 'Let withdrawals settle without an enclave signature after a fixed wait, and let users force Aztec transactions without a bond.',
+      },
       sources: [
         {
           contract: 'TeeRegistry',
@@ -180,6 +204,10 @@ export const zkmoneyv6Parties = defineParties({
       sentiment: 'bad',
       verdict: 'Can block exits',
       text: 'Even a refund requires a registered signature. If signers disappear before signing and no replacement can register, the portal keeps your funds.',
+      improvement: {
+        to: 'warning',
+        text: 'Let users withdraw or claim a refund without an enclave signature after a fixed wait.',
+      },
       sources: [
         {
           contract: 'OxidePortal',
@@ -196,6 +224,10 @@ export const zkmoneyv6Parties = defineParties({
     see: {
       sentiment: 'bad',
       text: 'An elliptic-curve break opens notes sent to published Aztec addresses. Encrypted sweeps and withdrawals then link both ends.',
+      improvement: {
+        to: 'warning',
+        text: 'Encrypt notes, sweeps and withdrawal records with a post-quantum key exchange.',
+      },
       sources: [
         {
           title: "Messages are encrypted to the recipient's address",

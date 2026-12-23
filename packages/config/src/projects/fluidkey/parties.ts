@@ -12,6 +12,11 @@ const SARA =
 const DOCS = 'https://docs.fluidkey.com/'
 const WALKTHROUGH = DOCS + 'technical-documentation/technical-walkthrough/'
 
+const RELEASE = {
+  to: 'good',
+  text: "Publish the app's source and a release that users can rebuild and load by its hash.",
+} as const
+
 export const fluidkeyParties = defineParties({
   scope:
     'Receive payments at fresh Safe addresses on Ethereum and spend them without auto-earn or Hide Trail.',
@@ -67,6 +72,7 @@ export const fluidkeyParties = defineParties({
     see: {
       sentiment: 'bad',
       text: 'Fluidkey, or whoever controls app.fluidkey.com, serves closed code at each visit that reads every address.',
+      improvement: RELEASE,
       sources: [
         { section: 'reference-app', title: 'Reviewed Fluidkey web app' },
         {
@@ -79,6 +85,7 @@ export const fluidkeyParties = defineParties({
     take: {
       sentiment: 'bad',
       text: 'A changed Fluidkey page can copy your spending key.',
+      improvement: RELEASE,
       sources: [
         { section: 'reference-app', title: 'Reference app and build details' },
         {
@@ -92,6 +99,10 @@ export const fluidkeyParties = defineParties({
     see: {
       sentiment: 'bad',
       text: "Fluidkey's server gets the viewing key at signup and regenerates every Safe of the account.",
+      improvement: {
+        to: 'good',
+        text: "Create addresses and keep the viewing key on the device, and read the chain through the user's own RPC. Relay payments through a built-in IP-hiding route, without naming the account.",
+      },
       sources: [
         {
           title: 'Private viewing key shared with the service',
@@ -106,6 +117,10 @@ export const fluidkeyParties = defineParties({
     stop: {
       sentiment: 'bad',
       text: 'Without Fluidkey you lose automatic address generation and payment discovery. You can recover existing Safes with SARA and spend through Eternal Safe.',
+      improvement: {
+        to: 'good',
+        text: "Let the app create addresses, find payments and spend them through any RPC, without Fluidkey's servers.",
+      },
       sources: [
         {
           title: 'SARA recovery tool',
@@ -120,6 +135,10 @@ export const fluidkeyParties = defineParties({
     take: {
       sentiment: 'bad',
       text: 'Fluidkey prepares the transfers for your payment. One confirmation signs the entire list, which can include transfers from every Safe.',
+      improvement: {
+        to: 'good',
+        text: "Let the app derive receiving addresses and build transfers itself, or check both against the user's keys and request.",
+      },
       sources: [
         {
           section: 'reference-app',

@@ -1,7 +1,12 @@
 // biome-ignore-all lint/plugin/dotSeparator: Markdown for agents, which is not wrapped by us
-import type { PartySource } from '@l2beat/config'
+import type { PartySource, ProjectParties } from '@l2beat/config'
 import compact from 'lodash/compact'
-import { PARTY_INTRO, PARTY_VERBS } from '~/components/parties/partyDetails'
+import {
+  getPartyImprovements,
+  IMPROVEMENTS,
+  PARTY_INTRO,
+  PARTY_VERBS,
+} from '~/components/parties/partyDetails'
 import type { PartiesSectionProps } from '~/components/projects/sections/parties/PartiesSection'
 import type { PrivacyAdviceSectionProps } from '~/components/projects/sections/privacy/PrivacyAdviceSection'
 import type { PrivacyAssetsBreakdownSectionProps } from '~/components/projects/sections/privacy/PrivacyAssetsBreakdownSection'
@@ -101,12 +106,19 @@ export function renderPrivacyAdvice({
 export function renderParties(
   {
     parties,
+    projectName,
     referenceApp,
     software,
     hasAdvice,
+    isUnderReview,
   }: Pick<
     PartiesSectionProps,
-    'parties' | 'referenceApp' | 'software' | 'hasAdvice'
+    | 'parties'
+    | 'projectName'
+    | 'referenceApp'
+    | 'software'
+    | 'hasAdvice'
+    | 'isUnderReview'
   >,
   level: number,
 ) {
@@ -117,6 +129,7 @@ export function renderParties(
     hasAdvice
       ? `We assume you follow the privacy steps${referenceApp ? ' with the reference app' : ''}.`
       : '',
+    isUnderReview ? '' : renderImprovements(parties, projectName),
     referenceApp ? renderReferenceApps(referenceApp) : '',
     software ? joinBlocks(['**Software**', software]) : '',
     ...parties.slices.map((slice) =>
@@ -130,6 +143,24 @@ export function renderParties(
     ),
   ])
 }
+
+function renderImprovements(parties: ProjectParties, projectName: string) {
+  const changes = getPartyImprovements(parties).flatMap((role) =>
+    role.changes.map(({ powers, text }) => {
+      const colours = powers.map(
+        ({ verb, from, to }) => `${PARTY_VERBS[verb]} (${from} to ${to})`,
+      )
+      return `**${role.label}** ${colours.join(', ')}: ${text}`
+    }),
+  )
+  if (changes.length === 0) return ''
+  return joinBlocks([
+    `**${IMPROVEMENTS.getTitle(projectName)}**`,
+    `${IMPROVEMENTS.intro} ${link(IMPROVEMENTS.report.title, IMPROVEMENTS.report.url)}.`,
+    bulletList(changes),
+  ])
+}
+
 function renderSources(sources: PartySource[]) {
   const links = sources.flatMap((source) =>
     'url' in source ? [link(source.title, source.url)] : [],

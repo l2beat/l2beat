@@ -3,6 +3,7 @@ import type {
   PartiesConfig,
   PartyCell,
   PartyId,
+  PartyImprovement,
   PartySentiment,
   PartySlice,
   PartyVerb,
@@ -44,6 +45,20 @@ export const NO_TRUSTED_SETUP = {
   text: 'No trusted setup.',
 } as const
 
+/** What the next colour of the Trusted Setups Risk Framework requires. */
+const SETUP_IMPROVEMENT: Partial<
+  Record<TrustedSetup['risk'], PartyImprovement>
+> = {
+  yellow: {
+    to: 'good',
+    text: 'Collect at least 150 contributions in each phase, or use proofs without a trusted setup.',
+  },
+  red: {
+    to: 'warning',
+    text: 'Hold an announced, open ceremony with at least 30 publicly identified contributors. Publish its software and every contribution.',
+  },
+}
+
 export function setupPower(setup: TrustedSetup, text: string): PartyCell {
   const sentiment = {
     green: 'good',
@@ -54,6 +69,7 @@ export function setupPower(setup: TrustedSetup, text: string): PartyCell {
   return {
     sentiment: sentiment[setup.risk],
     text,
+    improvement: SETUP_IMPROVEMENT[setup.risk],
     sources: [{ section: 'trusted-setups' }],
   }
 }
@@ -122,7 +138,14 @@ export function defineParties(config: PartiesConfig): ProjectParties {
       const byVerb: Partial<Record<PartyVerb, PartyCell>> = config[id]
       const cells = VERB_ORDER.flatMap((verb) => {
         const cell = byVerb[verb]
-        return cell ? [{ ...cell, verb }] : []
+        if (!cell) return []
+        assert(
+          !cell.improvement ||
+            (cell.sentiment !== 'UnderReview' &&
+              SEVERITY[cell.improvement.to] < SEVERITY[cell.sentiment]),
+          `${id} ${verb}: the improvement must name a better colour`,
+        )
+        return [{ ...cell, verb }]
       })
       const { sentiment, verb, verdict } = cells.reduce((a, b) => {
         if (a.sentiment === b.sentiment) {

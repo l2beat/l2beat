@@ -1,0 +1,101 @@
+import type { PartySentiment, ProjectParties } from '@l2beat/config'
+import sumBy from 'lodash/sumBy'
+import { CustomLink } from '~/components/link/CustomLink'
+import {
+  getPartyImprovements,
+  IMPROVEMENTS,
+  PARTY_RISK,
+  PARTY_VERBS,
+} from '~/components/parties/partyDetails'
+import { ArrowRightIcon } from '~/icons/ArrowRight'
+import { ChevronIcon } from '~/icons/Chevron'
+import { cn } from '~/utils/cn'
+import { sentimentToOpaqueBgColor } from '~/utils/sentiment'
+import { openLinkedDetails } from '../openLinkedDetails'
+
+/** What the project can change, per role, and the colour each change earns. */
+export function PartyImprovements({
+  parties,
+  projectName,
+}: {
+  parties: ProjectParties
+  projectName: string
+}) {
+  const roles = getPartyImprovements(parties)
+  const count = sumBy(roles, (role) => role.changes.length)
+  if (count === 0) return null
+
+  return (
+    <details
+      ref={openLinkedDetails}
+      id={IMPROVEMENTS.detailsId}
+      className="group/improvements mt-4 scroll-mt-section-nav rounded-lg border border-divider"
+    >
+      <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg px-4 py-2.5 marker:hidden hover:bg-surface-secondary [&::-webkit-details-marker]:hidden">
+        <span className="flex min-w-0 grow flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+          <strong className="text-paragraph-14">
+            {IMPROVEMENTS.getTitle(projectName)}
+          </strong>
+          <span className="text-paragraph-13 text-secondary">
+            {count === 1 ? '1 change' : `${count} changes`}
+          </span>
+        </span>
+        <ChevronIcon className="size-3.5 shrink-0 transition-transform group-open/improvements:rotate-180" />
+      </summary>
+      <p className="border-divider border-t px-4 pt-3 text-paragraph-14">
+        {IMPROVEMENTS.intro}{' '}
+        <CustomLink href={IMPROVEMENTS.report.url}>
+          {IMPROVEMENTS.report.title}
+        </CustomLink>
+        .
+      </p>
+      <ul className="divide-y divide-divider">
+        {roles.map((role) => (
+          <li key={role.id} className="px-4 py-3">
+            <h3 className="font-bold text-label-value-15">{role.label}</h3>
+            <ul>
+              {role.changes.map((change) => (
+                <li
+                  key={change.text}
+                  className="mt-2 flex items-start gap-2 md:gap-4"
+                >
+                  <ul className="w-19 shrink-0">
+                    {change.powers.map(({ verb, from, to }) => (
+                      <li
+                        key={verb}
+                        className="flex h-5 items-center gap-1 font-semibold text-label-value-12 uppercase tracking-wide"
+                        title={`${PARTY_RISK[from]} to ${PARTY_RISK[to]}`}
+                      >
+                        <Stick sentiment={from} />
+                        <ArrowRightIcon className="size-2.5 fill-current" />
+                        <Stick sentiment={to} />
+                        <span className="ml-0.5">{PARTY_VERBS[verb]}</span>
+                        <span className="sr-only">
+                          {`, ${PARTY_RISK[from]} to ${PARTY_RISK[to]}`}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="min-w-0 grow text-paragraph-14 md:text-paragraph-15">
+                    {change.text}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
+
+function Stick({ sentiment }: { sentiment: PartySentiment }) {
+  return (
+    <span
+      className={cn(
+        'h-4 w-1 shrink-0 rounded-full',
+        sentimentToOpaqueBgColor(sentiment),
+      )}
+    />
+  )
+}

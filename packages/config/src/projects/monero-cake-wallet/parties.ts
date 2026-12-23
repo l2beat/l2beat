@@ -15,6 +15,13 @@ const CHANGE_NOW = {
 const MONERO =
   'https://github.com/monero-project/monero/blob/4f92268d7c16741cfb41e5bbe2aa46cc260a9ea5/'
 
+const RELEASE = {
+  to: 'good',
+  text: 'Make the Android release reproducible, so anyone can match it to the public source.',
+} as const
+const ATOMIC_SWAPS =
+  'Offer atomic swaps, which settle or refund by themselves and which anyone can serve.'
+
 export const moneroCakeWalletParties = defineParties({
   scope:
     'Swap an Ethereum asset for XMR in Cake Wallet on Android, hold it and swap back to a fresh Ethereum address.',
@@ -48,6 +55,7 @@ export const moneroCakeWalletParties = defineParties({
     see: {
       sentiment: 'bad',
       text: 'Cake Wallet handles your viewing keys. No independent rebuild confirms the Android release matches the public source.',
+      improvement: RELEASE,
       sources: [
         { section: 'reference-app', title: 'Reference app and build details' },
         {
@@ -59,6 +67,7 @@ export const moneroCakeWalletParties = defineParties({
     take: {
       sentiment: 'bad',
       text: 'A modified Android release could copy the wallet seed and spend your funds.',
+      improvement: RELEASE,
       sources: [
         {
           title: 'Wallet access to the Monero seed and keys',
@@ -72,6 +81,10 @@ export const moneroCakeWalletParties = defineParties({
     see: {
       sentiment: 'bad',
       text: 'A swap service can ask for identification before paying you. Using the same service twice can link both swaps to your identity.',
+      improvement: {
+        to: 'warning',
+        text: ATOMIC_SWAPS,
+      },
       sources: [
         {
           title: 'ChangeNOW can put a swap on hold for identity verification',
@@ -84,6 +97,10 @@ export const moneroCakeWalletParties = defineParties({
     stop: {
       sentiment: 'bad',
       text: 'You can switch exchange services. If all refuse, you cannot complete the round trip.',
+      improvement: {
+        to: 'warning',
+        text: ATOMIC_SWAPS,
+      },
       sources: [
         {
           title: 'Exchange providers in Cake Wallet',
@@ -94,6 +111,10 @@ export const moneroCakeWalletParties = defineParties({
     take: {
       sentiment: 'warning',
       text: 'The service holds the entire swap amount until it pays or refunds you. You cannot force either outcome.',
+      improvement: {
+        to: 'good',
+        text: ATOMIC_SWAPS,
+      },
       sources: [
         CHANGE_NOW,
         {
@@ -145,6 +166,10 @@ export const moneroCakeWalletParties = defineParties({
     see: {
       sentiment: 'bad',
       text: 'An elliptic-curve break identifies the real spend in each Monero ring, revealing the path between swap services.',
+      improvement: {
+        to: 'warning',
+        text: 'Adopt a Monero upgrade that hides the spent output even after an elliptic-curve break.',
+      },
       sources: [
         {
           title:

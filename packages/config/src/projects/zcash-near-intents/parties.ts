@@ -15,6 +15,13 @@ const RESERVATIONS =
   'https://github.com/zakura-core/wallet-libraries/blob/d441c8490e5fa4c0fa101d93f6e73206ad2555ca/librustzcash/zcash_client_sqlite/src/wallet/one_time_ivk/swap'
 const DOCS = 'https://docs.near-intents.org/'
 
+const ATOMIC_SETTLEMENT = {
+  to: 'good',
+  text: 'Settle each swap atomically, without a bridge, signer committee or pausable contract.',
+} as const
+const ATOMIC_SWAPS =
+  'Offer atomic swaps, which settle or refund by themselves and which anyone can serve.'
+
 export const zcashNearIntentsParties = defineParties({
   scope:
     'Swap an Ethereum asset for shielded ZEC and back to a fresh Ethereum address. Use a Vizor software account on Linux with Enhance swap privacy enabled.',
@@ -66,6 +73,10 @@ export const zcashNearIntentsParties = defineParties({
     see: {
       sentiment: 'bad',
       text: 'Intents Technology receives both addresses and the amount for each quote. It can link requests when Vizor reuses an unpaid payout address.',
+      improvement: {
+        to: 'warning',
+        text: 'Use a new payout address and a separate Tor circuit for every quote.',
+      },
       sources: [
         {
           title: 'Quotes include the destination and refund address',
@@ -115,6 +126,10 @@ export const zcashNearIntentsParties = defineParties({
     stop: {
       sentiment: 'bad',
       text: 'Intents Technology can refuse a swap in either direction. You can still spend ZEC you already hold.',
+      improvement: {
+        to: 'warning',
+        text: ATOMIC_SWAPS,
+      },
       sources: [
         {
           title: 'Vizor swap service',
@@ -132,6 +147,10 @@ export const zcashNearIntentsParties = defineParties({
     take: {
       sentiment: 'warning',
       text: 'Vizor’s server supplies the deposit address. Intents Technology holds the funds during each swap.',
+      improvement: {
+        to: 'good',
+        text: ATOMIC_SWAPS,
+      },
       sources: [
         {
           title: 'Vizor swap service',
@@ -161,11 +180,13 @@ export const zcashNearIntentsParties = defineParties({
     stop: {
       sentiment: 'bad',
       text: 'Single keys can immediately lock any Verifier account or pause all swaps. Relaying Zcash headers requires staking 1,000 NEAR and waiting seven days. The Rainbow Bridge multisig can reject applicants.',
+      improvement: ATOMIC_SETTLEMENT,
       sources: [{ section: 'upgrades-and-governance' }],
     },
     take: {
       sentiment: 'warning',
       text: 'NEAR multisigs can replace the bridge contracts immediately and take funds in transit. Their authority ends once you receive shielded ZEC.',
+      improvement: ATOMIC_SETTLEMENT,
       sources: [
         { section: 'upgrades-and-governance' },
         {
@@ -183,6 +204,10 @@ export const zcashNearIntentsParties = defineParties({
     see: {
       sentiment: 'warning',
       text: 'A future observer could link payments that share a viewing key. Vizor reserves separate keys for payouts and refunds, but a late payout can reach an address already assigned to another quote.',
+      improvement: {
+        to: 'good',
+        text: 'Use each payout address for a single quote.',
+      },
       sources: [
         {
           title: 'Orchard key agreement',

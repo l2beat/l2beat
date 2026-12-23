@@ -305,6 +305,12 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       )
     })
 
+    it('lists what the project can improve before the reference app', () => {
+      expect(privacy()).toInclude(
+        '**What Tornado Cash can improve**\n\nOnce a change is live and checked, its power gets the colour shown. Shipped one? [Tell us on the forum](https://forum.ethbeat.org/t/privacy-adversaries-framework/455).\n\n- **App** Take (bad to good): Publish a pinned release.\n\n**Apps**',
+      )
+    })
+
     it('lists the reference app, then each checked app with its finding and fix', () => {
       expect(privacy()).toInclude(
         '**Apps**\n\n- **[Classic app](https://tornado.example)** (Reference): The ratings assume this app, since 2026-10-13 · Source [17c54da](https://github.com/tornado-dao/classic-ui/tree/17c54dae9ad91bb3c6d62a7860df6cd365ab76d4) · Verified build: Every user can get the build we reviewed and check its hash or contract address against ours. A rebuild of the public source gives the same app. · [Build recipe](https://recipe.example) · IPFS hash: bafybeigduniojgqrz7e4vntsgmovdli3oi7a2pnzzvz2gfxlvj3yqwk75a\n- **Mirror app** (Leaks more): Reads every note through a hosted indexer. Fix: Scan notes locally. · [Source (checked 2026-10-22)](https://mirror.example)\n\n[How we pick the reference](https://ethbeat.org/publications/privacy-methodology#reference-app)',
@@ -397,7 +403,11 @@ const PARTIES = defineParties({
   },
   app: {
     see: low,
-    take: { sentiment: 'bad', text: 'An update can steal notes.' },
+    take: {
+      sentiment: 'bad',
+      text: 'An update can steal notes.',
+      improvement: { to: 'good', text: 'Publish a pinned release.' },
+    },
   },
   servers: {
     see: low,
@@ -506,6 +516,7 @@ const SECTIONS: ProjectDetailsSection[] = [
       id: 'sovereignty',
       title: 'Sovereignty',
       parties: PARTIES,
+      projectName: 'Tornado Cash',
       software: 'The client can be built locally.',
       hasAdvice: true,
       referenceApp: REFERENCE_APP,

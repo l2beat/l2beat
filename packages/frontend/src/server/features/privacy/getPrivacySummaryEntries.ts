@@ -15,6 +15,7 @@ import {
 } from '~/components/table/utils/rowType'
 import { env } from '~/env'
 import { isVerifiedBuild } from '~/pages/privacy/referenceAppUi'
+import { compareSovereignty } from '~/pages/privacy/summary/compareSovereignty'
 import { getDb } from '~/server/database'
 import { manifest } from '~/utils/Manifest'
 import { get7dTvsBreakdown } from '../layer2s/tvs/get7dTvsBreakdown'
@@ -211,6 +212,19 @@ function getPoolsTracked(project: PrivacyProject): number {
 function comparePrivacySummaryEntries(
   a: PrivacySummaryEntry,
   b: PrivacySummaryEntry,
-) {
-  return a.name.localeCompare(b.name, 'en')
+): number {
+  const bySovereignty = compareSovereignty(a, b)
+  if (bySovereignty !== 0) {
+    return bySovereignty
+  }
+
+  if (a.isTracked !== b.isTracked) {
+    return a.isTracked ? -1 : 1
+  }
+
+  if (a.hasTvl !== b.hasTvl) {
+    return a.hasTvl ? -1 : 1
+  }
+
+  return (b.totalValueLockedUsd ?? 0) - (a.totalValueLockedUsd ?? 0)
 }

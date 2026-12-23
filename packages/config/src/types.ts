@@ -1614,6 +1614,13 @@ export type PartySentiment =
   | 'neutral'
   | 'UnderReview'
 
+/** A change the project can make, and the colour it earns the power. */
+export interface PartyImprovement {
+  to: 'good' | 'warning'
+  /** Everything the colour needs, since the power gets it once this is live. */
+  text: string
+}
+
 export interface PartyCell<S extends PartySentiment = PartySentiment> {
   sentiment: S
   /** Evidence for this specific power. */
@@ -1622,6 +1629,8 @@ export interface PartyCell<S extends PartySentiment = PartySentiment> {
   verdict?: string
   /** Name the actor, reach and any check or delay that limits it. */
   text: string
+  /** For yellow and red. Every live project names one for each. */
+  improvement?: PartyImprovement
 }
 
 type AssessedPower = PartyCell<Exclude<PartySentiment, 'neutral'>>

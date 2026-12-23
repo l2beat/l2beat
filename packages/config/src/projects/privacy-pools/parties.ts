@@ -92,6 +92,10 @@ export function privacyPoolsParties(multisig: string) {
       stop: {
         sentiment: 'warning',
         text: 'If one relayer refuses, Ambire can use the other. If both disappear, you can withdraw directly with custom software and the latest approved list.',
+        improvement: {
+          to: 'good',
+          text: 'Let Ambire submit a withdrawal without a relayer and load the approved list from IPFS.',
+        },
         sources: [
           {
             title: 'Ambire lists two relayers',
@@ -127,6 +131,10 @@ export function privacyPoolsParties(multisig: string) {
       see: {
         sentiment: 'bad',
         text: 'The ASP postman can link the next withdrawal to a deposit by approving only that deposit. Ambire checks that the list matches the published root. It does not count real deposits.',
+        improvement: {
+          to: 'good',
+          text: 'Let Ambire refuse a list that approves fewer than 1,000 depositors with deposits large enough for the withdrawal.',
+        },
         sources: [
           {
             contract: 'PrivacyPoolsEntrypoint',
@@ -141,6 +149,10 @@ export function privacyPoolsParties(multisig: string) {
       stop: {
         sentiment: 'bad',
         text: 'Private withdrawals require your deposit on the ASP’s latest list. If the ASP removes it or stops adding deposits, affected users can still ragequit publicly.',
+        improvement: {
+          to: 'warning',
+          text: 'Approve deposits automatically after a fixed wait, and announce removals and other Entrypoint changes 7 days ahead.',
+        },
         sources: [
           {
             contract: 'PrivacyPoolETH',
@@ -151,6 +163,10 @@ export function privacyPoolsParties(multisig: string) {
       take: {
         sentiment: 'warning',
         text: `The ${multisig} multisig can upgrade the Entrypoint immediately and divert new deposits or relayed withdrawals. Ragequit bypasses it.`,
+        improvement: {
+          to: 'good',
+          text: 'Put Entrypoint upgrades behind a 7-day delay.',
+        },
         sources: [
           {
             contract: 'PrivacyPoolsEntrypoint',

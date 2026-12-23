@@ -697,6 +697,23 @@ describe('getProjects', () => {
       expect(problems).toEqual([])
     })
 
+    it('names an improvement for every yellow and red power of a live project', () => {
+      const missing = projects
+        .filter((project) => project.archivedAt === undefined)
+        .flatMap(({ id, parties }) =>
+          (parties?.slices ?? []).flatMap((slice) =>
+            slice.cells
+              .filter(({ sentiment, improvement }) => {
+                const improvable =
+                  sentiment === 'warning' || sentiment === 'bad'
+                return improvable && !improvement
+              })
+              .map(({ verb }) => `${id} ${slice.id} ${verb}`),
+          ),
+        )
+      expect(missing).toEqual([])
+    })
+
     it('keeps actionable steps in order with a single wait instruction', () => {
       const problems: string[] = []
       for (const { project, privacyInfo } of privacyProjects) {

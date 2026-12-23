@@ -293,6 +293,7 @@ export async function getDefiProjectEntry(
         id: PARTIES.sectionId,
         title: PARTIES.title,
         parties: resolvePartySources(project.parties, sections),
+        projectName: project.name,
         isUnderReview,
       },
     })

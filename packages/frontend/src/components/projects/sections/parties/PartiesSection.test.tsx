@@ -13,9 +13,25 @@ const parties = defineParties({
   public: { see: low },
   app: {
     see: low,
-    take: { sentiment: 'bad', text: 'Updates can steal keys.' },
+    take: {
+      sentiment: 'bad',
+      text: 'Updates can steal keys.',
+      improvement: { to: 'good', text: 'Publish a pinned release.' },
+    },
   },
-  servers: { see: low, stop: low, take: low },
+  servers: {
+    see: {
+      sentiment: 'bad',
+      text: 'The server reads your notes.',
+      improvement: { to: 'warning', text: 'Move the notes to the device.' },
+    },
+    stop: {
+      sentiment: 'warning',
+      text: 'You need custom software.',
+      improvement: { to: 'good', text: 'Move the notes to the device.' },
+    },
+    take: low,
+  },
   keyholders: { see: low, stop: low, take: low },
   codebreaker: { see: low, take: NO_TRUSTED_SETUP },
 })
@@ -26,6 +42,7 @@ function renderSection(isUnderReview = false) {
       id="sovereignty"
       title="Sovereignty"
       sectionOrder="2"
+      projectName="Example"
       parties={parties}
       isUnderReview={isUnderReview}
     />,
@@ -52,6 +69,17 @@ describe(PartiesSection.name, () => {
         expect(html).toInclude(`id="${anchor}-${cell.verb}"`)
       }
     }
+  })
+
+  it('lists each change once with every power it improves', () => {
+    const html = renderSection()
+    expect(html).toInclude('id="sovereignty-improvements"', '2 changes')
+    expect(html.split('Move the notes to the device.').length - 1).toEqual(1)
+    expect(html).toInclude(
+      'title="High risk to Limited protection"',
+      'title="Limited protection to Low risk"',
+    )
+    expect(renderSection(true)).not.toInclude('sovereignty-improvements')
   })
 
   it('omits the privacy assumption for projects without privacy steps', () => {

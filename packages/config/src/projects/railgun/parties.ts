@@ -23,6 +23,10 @@ export function railgunParties(v: {
     title: 'Flatpak update origin',
     url: RAILOXIDE + 'scripts/package-wallet-flatpak-release#L199-L210',
   }
+  const LONGER_NOTICE = {
+    to: 'good',
+    text: `Extend the notice before a vote takes effect from ${notice} to 30 days.`,
+  } as const
   return defineParties({
     scope:
       'Shield a widely used token, pay in that token and withdraw on Ethereum. The ratings exclude swaps and bridges.',
@@ -109,6 +113,10 @@ export function railgunParties(v: {
       stop: {
         sentiment: 'warning',
         text: 'RailOxide requires a valid PPoI even if you pay for gas. Without the list service, both parties may need custom software to spend new notes.',
+        improvement: {
+          to: 'good',
+          text: 'Let users spend notes in RailOxide without a PPoI.',
+        },
         sources: [
           {
             title:
@@ -152,11 +160,13 @@ export function railgunParties(v: {
       see: {
         sentiment,
         text: `RAIL voters can require new disclosures after ${notice}. Existing notes stay encrypted.`,
+        improvement: LONGER_NOTICE,
         sources: [{ section: 'upgrades-and-governance' }],
       },
       stop: {
         sentiment,
         text: `After ${notice}, RAIL voters can block shields and unshields of one token or pause the whole pool.`,
+        improvement: LONGER_NOTICE,
         sources: [
           { section: 'upgrades-and-governance' },
           {
@@ -169,11 +179,16 @@ export function railgunParties(v: {
         ? {
             sentiment: 'bad',
             text: 'A vote has already authorized a key setter. Its owner can install the staged verification keys immediately.',
+            improvement: {
+              to: 'warning',
+              text: 'Require a new vote before a key setter can install verification keys.',
+            },
             sources: [{ section: 'upgrades-and-governance' }],
           }
         : {
             sentiment,
             text: `RAIL stakers can upgrade the pool, replace verification keys or raise exit fees ${notice} after calling a vote. The contract imposes no wait to unshield.`,
+            improvement: LONGER_NOTICE,
             sources: [
               { section: 'upgrades-and-governance' },
               { contract: 'RailgunSmartWallet', title: 'Unshield in transact' },
@@ -184,6 +199,10 @@ export function railgunParties(v: {
       see: {
         sentiment: 'bad',
         text: 'An elliptic-curve break recovers viewing keys from shields and transfers, exposing every user’s notes.',
+        improvement: {
+          to: 'warning',
+          text: 'Encrypt shields and transfers with a post-quantum key exchange.',
+        },
         sources: [
           {
             title: 'The shield key is a hash of a wallet signature',
