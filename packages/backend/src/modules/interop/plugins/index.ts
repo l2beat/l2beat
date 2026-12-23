@@ -30,6 +30,7 @@ import { CentriFugePlugin } from './centrifuge'
 import { CircleGatewayPlugIn } from './circle-gateway'
 import { DeBridgePlugin } from './debridge'
 import { DeBridgeDlnPlugin } from './debridge-dln'
+import { EcoPlugin } from './eco'
 import { GasZipConfigPlugin } from './gaszip/gaszip.config'
 import { GasZipPlugin } from './gaszip/gaszip.plugin'
 import { GnosisBridgePlugin } from './gnosisbridge'
@@ -270,6 +271,7 @@ export function createInteropPlugins(
       },
       new OneinchFusionPlusPlugin(),
       new LifiIntentsPlugin(deps.oneSidedChains),
+      new EcoPlugin(deps.oneSidedChains),
       new HyperliquidBridgePlugin(deps.oneSidedChains),
       new LighterBridgePlugin(deps.oneSidedChains),
       new BaseSolBridgePlugin(deps.oneSidedChains),

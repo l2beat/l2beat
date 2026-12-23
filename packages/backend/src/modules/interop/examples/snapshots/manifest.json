@@ -32,6 +32,14 @@
     "mayan-mctp-partial-solana": {
       "definitionHash": "3374b0f2a007806b80e66c71ce1af5932de6dc95461ca69cb738dccbc78735cd",
       "sealedAt": "2026-11-01T11:38:21.576Z"
+    },
+    "eco": {
+      "definitionHash": "27ef92cfdfaf4bd348a2e5e15043af73d75fbce970317f274066d827f21ceb18",
+      "sealedAt": "2026-12-23T14:40:08.042Z"
+    },
+    "eco-onesided": {
+      "definitionHash": "f87d277ec15c3a376bb886f5d5e6cef31d238973f60128e5972226c0925b9de4",
+      "sealedAt": "2026-12-23T14:40:18.852Z"
     }
   }
 }
