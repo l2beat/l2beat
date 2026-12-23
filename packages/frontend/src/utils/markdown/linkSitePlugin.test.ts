@@ -13,6 +13,7 @@ describe(linkSitePlugin.name, () => {
   it('marks links to known sites', () => {
     expect(siteOf('[code](https://github.com/l2beat/l2beat)')).toEqual('github')
     expect(siteOf('[tx](https://www.etherscan.io/tx/0x1)')).toEqual('etherscan')
+    expect(siteOf('[post](https://metisdao.medium.com/x)')).toEqual('medium')
   })
 
   it('does not mistake other hosts for a known site', () => {

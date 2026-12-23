@@ -8,6 +8,11 @@ a[data-site]::before {
   mask: var(--link-icon) center / 0.9em 0.9em no-repeat;
 }
 
+/* Tables list addresses, and every row would repeat the same icon. */
+td a[data-site]::before {
+  content: none;
+}
+
 a[data-site="github"] {
   --link-icon: url("./link-icons/github.svg?no-inline");
 }
