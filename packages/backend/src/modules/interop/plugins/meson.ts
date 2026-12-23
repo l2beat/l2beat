@@ -274,7 +274,7 @@ export class MesonPlugin implements InteropPlugin {
     code: number,
     tokenAddress: Address32 | undefined,
   ): string | undefined {
-    // No log shows how native tokens move, so these swaps need both ends
+    // Most chains do not log how native tokens move, so these swaps need both ends
     if (tokenAddress === Address32.NATIVE) return
 
     const chain = findChain(MESON_ONE_SIDED_NETWORKS, (n) => n.code, code)
@@ -334,7 +334,8 @@ function resolveSwapToken(
   }
 }
 
-// `_isCoreToken` in Meson's contract
+// `_isCoreToken` in Meson's contract, MesonTokens.sol in
+// https://repo.sourcify.dev/8453/0x03650533d2A35847c007F25bc630f468905f6241
 function isNativeToken(tokenCode: number) {
   return (
     (tokenCode >= 49 && tokenCode <= 64) ||
