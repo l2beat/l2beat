@@ -22,10 +22,12 @@ import {
 import { ProjectSection } from '../ProjectSection'
 import { PrivacyReferenceApps } from '../privacy/PrivacyReferenceApps'
 import type { ProjectSectionProps } from '../types'
+import { PartyImprovements } from './PartyImprovements'
 import { PartyNavigation } from './PartyNavigation'
 
 export interface PartiesSectionProps extends ProjectSectionProps {
   parties: ProjectParties
+  projectName: string
   referenceApp?: PrivacyReferenceApp
   software?: string
   hasAdvice?: boolean
@@ -33,6 +35,7 @@ export interface PartiesSectionProps extends ProjectSectionProps {
 
 export function PartiesSection({
   parties,
+  projectName,
   referenceApp,
   software,
   hasAdvice,
@@ -65,6 +68,9 @@ export function PartiesSection({
           </CustomLink>
         </div>
       </div>
+      {!sectionProps.isUnderReview && (
+        <PartyImprovements parties={parties} projectName={projectName} />
+      )}
       {referenceApp ? (
         <PrivacyReferenceApps app={referenceApp} software={software} />
       ) : software ? (

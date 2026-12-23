@@ -123,7 +123,7 @@ export function CropPlant({
 }
 
 /** Overshoots about 10% before settling. */
-export const EASE_OUT_BACK = 'cubic-bezier(.34,1.56,.64,1)'
+const EASE_OUT_BACK = 'cubic-bezier(.34,1.56,.64,1)'
 
 /** The stem grows, the leaves unfold, the bloom pops, then the plant idles. */
 function timings(delay: number, motion: PlantMotion, jitter: Jitter) {

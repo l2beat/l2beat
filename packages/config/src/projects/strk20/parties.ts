@@ -19,6 +19,10 @@ export const strk20Parties = defineParties({
     see: {
       sentiment: 'warning',
       text: 'By 19 December 2026, 1,053 addresses had deposited USDC. Excluding addresses that received at least 90% back leaves 575 for USDC and 1,985 for STRK.',
+      improvement: {
+        to: 'good',
+        text: 'Reach 1,000 depositors of USDC who keep their funds in the pool.',
+      },
       sources: [
         {
           title:
@@ -62,6 +66,10 @@ export const strk20Parties = defineParties({
     see: {
       sentiment: 'bad',
       text: 'Bramble sends your viewing key to the gateway by default. Even with local discovery, a screened deposit gives it to the prover.',
+      improvement: {
+        to: 'warning',
+        text: 'Discover notes and prove payments on the device by default, and screen deposits without giving the prover the viewing key.',
+      },
       sources: [
         {
           title: "Default routes go through the operator's gateway",
@@ -90,6 +98,10 @@ export const strk20Parties = defineParties({
     stop: {
       sentiment: 'bad',
       text: 'You can run discovery and proving locally. Depositing from Starknet still requires a credentialed prover to obtain the screening signature.',
+      improvement: {
+        to: 'warning',
+        text: 'Give the screening signature to users who prove their own deposits.',
+      },
       sources: [
         {
           title: 'Prover configuration',
@@ -130,6 +142,10 @@ export const strk20Parties = defineParties({
     see: {
       sentiment: 'bad',
       text: 'The auditor key decrypts every escrowed viewing key, and the governance multisig can replace it at once.',
+      improvement: {
+        to: 'warning',
+        text: 'Stop escrowing viewing keys to the auditor, and delay pool upgrades by 7 days, once Starknet lets users force transactions.',
+      },
       sources: [
         {
           title: 'Viewing key escrowed to the auditor key onchain',
@@ -140,6 +156,10 @@ export const strk20Parties = defineParties({
     stop: {
       sentiment: 'bad',
       text: 'The screener can refuse deposits from Starknet addresses. StarkWare can omit your transaction. Starknet’s Security Council can intervene but has no deadline.',
+      improvement: {
+        to: 'warning',
+        text: "Drop the screener's veto, delay pool upgrades by 7 days and let pauses expire, once Starknet lets users force transactions.",
+      },
       sources: [
         {
           title: 'Deposits require a fresh screening attestation',
@@ -155,6 +175,10 @@ export const strk20Parties = defineParties({
     take: {
       sentiment: 'bad',
       text: 'You cannot force Starknet to include a withdrawal. The governance multisig can upgrade the pool immediately.',
+      improvement: {
+        to: 'warning',
+        text: 'Delay pool upgrades by 7 days, once Starknet lets users force transactions.',
+      },
       sources: [
         { section: 'upgrades-and-governance' },
         {
@@ -169,6 +193,10 @@ export const strk20Parties = defineParties({
     see: {
       sentiment: 'bad',
       text: 'An elliptic-curve break recovers each viewing key directly from the public key stored beside the account, revealing its history.',
+      improvement: {
+        to: 'warning',
+        text: 'Use a post-quantum key exchange for notes and everything encrypted to the auditor. Derive viewing keys independently of the account key.',
+      },
       sources: [
         {
           title: 'A viewing public key is stored for each user address',

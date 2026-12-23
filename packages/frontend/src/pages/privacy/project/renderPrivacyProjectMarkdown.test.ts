@@ -3,6 +3,7 @@ import {
   defineParties,
   NO_TRUSTED_SETUP,
 } from '@l2beat/config/build/common/parties'
+import { definePrivacyCompliance } from '@l2beat/config/build/common/privacyCompliance'
 import { assert, ProjectId } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { getPartyRosetteValues } from '~/components/parties/partyDetails'
@@ -200,6 +201,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       '## Summary',
       '## Sovereignty',
       '## How to stay private',
+      '## Compliance',
       '## Value Locked',
       '## Anonymity sets',
       '## Flows',
@@ -305,6 +307,12 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       )
     })
 
+    it('lists what the project can improve before the reference app', () => {
+      expect(privacy()).toInclude(
+        '**What Tornado Cash can improve**\n\nOnce a change is live and checked, its power gets the colour shown. Shipped one? [Tell us on the forum](https://forum.ethbeat.org/t/privacy-adversaries-framework/455).\n\n- **App** Take (bad to good): Publish a pinned release.\n\n**Apps**',
+      )
+    })
+
     it('lists the reference app, then each checked app with its finding and fix', () => {
       expect(privacy()).toInclude(
         '**Apps**\n\n- **[Classic app](https://tornado.example)** (Reference): The ratings assume this app, since 2026-10-13 · Source [17c54da](https://github.com/tornado-dao/classic-ui/tree/17c54dae9ad91bb3c6d62a7860df6cd365ab76d4) · Verified build: Every user can get the build we reviewed and check its hash or contract address against ours. A rebuild of the public source gives the same app. · [Build recipe](https://recipe.example) · IPFS hash: bafybeigduniojgqrz7e4vntsgmovdli3oi7a2pnzzvz2gfxlvj3yqwk75a\n- **Mirror app** (Leaks more): Reads every note through a hosted indexer. Fix: Scan notes locally. · [Source (checked 2026-10-22)](https://mirror.example)\n\n[How we pick the reference](https://ethbeat.org/publications/privacy-methodology#reference-app)',
@@ -352,6 +360,29 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     })
   })
 
+  it('gives each compliance ladder its rung by name, with each power and its link', () => {
+    const compliance = getSection(
+      renderPrivacyProjectMarkdown(ENTRY),
+      'Compliance',
+    )
+
+    expect(compliance).toInclude(
+      "**Privacy:** Nobody can see. No one can view users' activity without their consent.",
+    )
+    expect(compliance).toInclude(
+      '**Funds, Protocol:** Nobody can stop an exit. No one can block or hold a withdrawal.\n\n- The pool screens no one. [Pool](https://example.com/pool)',
+    )
+    expect(compliance).toInclude(
+      '**Funds, Reference app:** Refused at entry, or public exit only. Acme (relayers) can refuse a deposit,',
+    )
+    expect(compliance).toInclude(
+      '- Relayers can refuse a withdrawal. [Relayer docs](https://example.com/relayers)',
+    )
+    expect(compliance).toInclude(
+      '**User self-disclosure:** One payment. The user can only reveal a single payment, or one withdrawal with its deposit. Available in [The app](https://example.com/app).\n\n',
+    )
+  })
+
   it('tabulates assets with every bucket expanded and a total row', () => {
     const breakdown = getSection(
       renderPrivacyProjectMarkdown(ENTRY),
@@ -397,7 +428,11 @@ const PARTIES = defineParties({
   },
   app: {
     see: low,
-    take: { sentiment: 'bad', text: 'An update can steal notes.' },
+    take: {
+      sentiment: 'bad',
+      text: 'An update can steal notes.',
+      improvement: { to: 'good', text: 'Publish a pinned release.' },
+    },
   },
   servers: {
     see: low,
@@ -506,6 +541,7 @@ const SECTIONS: ProjectDetailsSection[] = [
       id: 'sovereignty',
       title: 'Sovereignty',
       parties: PARTIES,
+      projectName: 'Tornado Cash',
       software: 'The client can be built locally.',
       hasAdvice: true,
       referenceApp: REFERENCE_APP,
@@ -520,6 +556,39 @@ const SECTIONS: ProjectDetailsSection[] = [
         { name: 'Wait', text: 'Wait before withdrawing.', randomWait: true },
       ],
       waitWindowDays: 30,
+    },
+  },
+  {
+    type: 'PrivacyComplianceSection',
+    props: {
+      id: 'compliance',
+      title: 'Compliance',
+      compliance: definePrivacyCompliance({
+        description: 'Nothing screens deposits.',
+        privacy: [],
+        funds: [
+          {
+            rung: 1,
+            text: 'The pool screens no one.',
+            source: { title: 'Pool', url: 'https://example.com/pool' },
+          },
+          {
+            rung: 2,
+            layer: 'app',
+            holders: [{ role: 'relayers', entity: 'Acme' }],
+            text: 'Relayers can refuse a withdrawal.',
+            source: {
+              title: 'Relayer docs',
+              url: 'https://example.com/relayers',
+            },
+          },
+        ],
+        disclosure: {
+          level: 1,
+          tool: { name: 'The app', url: 'https://example.com/app' },
+          source: { title: 'Report', url: 'https://example.com/report' },
+        },
+      }),
     },
   },
   chartSection('TvsValueSection', 'privacy-tvl', 'Value Locked'),

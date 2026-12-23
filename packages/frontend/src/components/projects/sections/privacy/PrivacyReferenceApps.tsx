@@ -16,6 +16,7 @@ import type { PrivacyReferenceApp } from '~/server/features/privacy/utils/getPri
 import { cn } from '~/utils/cn'
 import { formatDate } from '~/utils/dates'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
+import { openLinkedDetails } from '../openLinkedDetails'
 import { DeliveryIcon } from './PrivacyDelivery'
 
 const CHIPS = {
@@ -31,17 +32,6 @@ const CHIPS = {
   },
 } as const
 
-// LazyHydrate replaces the offscreen HTML on the first jump from the header.
-function openLinkedApp(details: HTMLDetailsElement | null) {
-  if (!details) return
-  const open = () => {
-    if (window.location.hash === `#${details.id}`) details.open = true
-  }
-  open()
-  window.addEventListener('hashchange', open)
-  return () => window.removeEventListener('hashchange', open)
-}
-
 /** The reference app first, then the other apps checked against it. */
 export function PrivacyReferenceApps({
   app,
@@ -56,7 +46,7 @@ export function PrivacyReferenceApps({
 
   return (
     <details
-      ref={openLinkedApp}
+      ref={openLinkedDetails}
       id={REFERENCE_APP.detailsId}
       className="group/apps mt-4 scroll-mt-section-nav rounded-lg border border-divider"
     >

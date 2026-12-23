@@ -1,3 +1,62 @@
+Generated with discovered.json: 0x7e5e8fa80efa8f6766a8fe40968232061f0b66ef
+
+# Diff at Tue, 22 Dec 2026 08:14:25 GMT:
+
+- id: fbaf9ad3
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1797414474
+- current timestamp: 1797887004
+
+## Description
+
+A second voting program is allowlisted for E3 requests: CRISPAztecProgram, an immutable contract without an owner. Its encrypted ballots are cast on Aztec by voters with a ZKPassport proof, and their data is published on Avail.
+
+## Watched changes
+
+```diff
+    contract Interfold (eth:0x28cF63B459e6218C69EA97ea7D90541cf648c715) [interfold/Interfold] {
+    +++ description: Coordinator for Encrypted Execution Environments (E3s). It accepts requests for allowlisted programs, selects a ciphernode committee, snapshots the configured proof system, and verifies the encrypted result and threshold decryption before publishing plaintext output.
++++ description: E3 application contracts currently allowlisted by governance.
+      values.registeredE3Programs.1:
++        "eth:0xad13348687A5B52A5f42d185A8936c40BF09C21b"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract AvailReceiptVerifier (eth:0x07eCeaC6BacC2E9140D6f446151DE40746Be2c57) [interfold/OpenVmReceiptVerifier]
+    +++ description: Immutable OpenVM receipt verifier that CRISPAztecProgram uses to check that every counted ballot was published on Avail.
+```
+
+```diff
++   Status: CREATED
+    contract CRISPAztecProgram (eth:0xad13348687A5B52A5f42d185A8936c40BF09C21b) [interfold/CRISPAztecProgram]
+    +++ description: CRISP encrypted-ballot E3 application for polls whose ballots are cast on Aztec. Voters register with a ZKPassport proof of age or nationality. It sends each round to a contract on Aztec, takes the root of the ballots from the Aztec Outbox, checks that an OpenVM tally proof is bound to that root, and decodes the threshold-decrypted tally.
+```
+
+## Source code changes
+
+```diff
+.../interfold/.flat/AvailReceiptVerifier.sol       |    96 +
+ .../projects/interfold/.flat/CRISPAztecProgram.sol | 11590 +++++++++++++++++++
+ 2 files changed, 11686 insertions(+)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797414474 (main branch discovery), not current.
+
+```diff
+    contract OpenVmReceiptVerifier (eth:0xaf286eD5248009B8291C6b4cDB5EfB663687A330) [interfold/OpenVmReceiptVerifier] {
+    +++ description: Immutable OpenVM receipt verifier. It checks a Halo2 proof whose only public value is the journal digest, bound to one OpenVM executable and VM commitment.
+      fieldMeta.imageId.description:
+-        "Hash of the Halo2 verifier address and both commitments. The ciphertext verifier pins it."
++        "Hash of the Halo2 verifier address and both commitments. The contract that uses this verifier pins it."
+    }
+```
+
 Generated with discovered.json: 0x4d3a67343a33a2edc82d50a39b0da2058e41cbd2
 
 # Diff at Thu, 17 Dec 2026 10:54:49 GMT:

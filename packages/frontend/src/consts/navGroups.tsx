@@ -13,6 +13,8 @@ import { PrivacyIcon } from '~/icons/pages/Privacy'
 import { TokensIcon } from '~/icons/pages/Tokens'
 import { ZkCatalogIcon } from '~/icons/pages/ZkCatalog'
 import { GARDEN_PATH } from '~/pages/garden/paths'
+import { PQAI_GUIDES } from '~/pages/pqai/guides'
+import { PQAI_PATH } from '~/pages/pqai/pqaiPaths'
 
 export const navGroups: NavGroup[] = compact<NavGroup>([
   {
@@ -154,10 +156,9 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
   },
   // Behind a flag, and not listed until it is on.
   env.CLIENT_SIDE_POST_QUANTUM_ENABLED && {
-    type: 'single',
+    type: 'multiple',
     title: 'PQAI',
     match: 'pqai',
-    href: '/pqai',
     launchedOn: '2026-12-16',
     icon: (
       <PqaiIcon
@@ -165,6 +166,20 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
         aria-hidden
       />
     ),
+    links: [
+      [
+        {
+          title: 'Summary',
+          href: PQAI_PATH,
+          // The guides' paths start with it.
+          exactMatch: true,
+        },
+      ],
+      PQAI_GUIDES.map((guide) => ({
+        title: guide.navTitle ?? guide.title,
+        href: guide.href,
+      })),
+    ],
   },
   {
     type: 'multiple',

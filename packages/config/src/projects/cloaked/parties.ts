@@ -7,6 +7,11 @@ const DOCS = 'https://clkd.xyz/docs/'
 const HOW_IT_WORKS = DOCS + 'how-it-works'
 const PRIVACY = DOCS + 'privacy'
 
+const RELEASE = {
+  to: 'good',
+  text: "Publish the vault's source and a release that users can rebuild and load by its hash.",
+} as const
+
 export const cloakedParties = defineParties({
   scope:
     'Receive a payment at a fresh Ethereum address and spend it using a passkey account. This excludes payment links and Incognito.',
@@ -42,6 +47,7 @@ export const cloakedParties = defineParties({
     see: {
       sentiment: 'bad',
       text: 'Cloaked serves a vault that derives your viewing key on each visit, including inside the extension.',
+      improvement: RELEASE,
       sources: [
         { section: 'reference-app', title: 'Hosted vault and delivery' },
       ],
@@ -49,6 +55,7 @@ export const cloakedParties = defineParties({
     take: {
       sentiment: 'bad',
       text: 'A changed vault can copy your spending keys when you unlock it.',
+      improvement: RELEASE,
       sources: [
         { section: 'reference-app', title: 'Reference app and build details' },
         {
@@ -62,6 +69,10 @@ export const cloakedParties = defineParties({
     see: {
       sentiment: 'bad',
       text: "Cloaked's servers hold each account's viewing key and create every receiving address.",
+      improvement: {
+        to: 'good',
+        text: "Create addresses and keep the viewing key on the device, and read the chain through the user's own RPC. Relay payments through a built-in IP-hiding route, without naming the account.",
+      },
       sources: [
         {
           title:
@@ -78,6 +89,10 @@ export const cloakedParties = defineParties({
     stop: {
       sentiment: 'bad',
       text: 'Cloaked can stop issuing new addresses and relaying payments. Its recovery tool lets you spend existing payments one address at a time.',
+      improvement: {
+        to: 'good',
+        text: "Let the app create addresses, find payments and spend them through any RPC, without Cloaked's servers.",
+      },
       sources: [
         {
           title: 'Offline recovery of individual address keys',
@@ -89,6 +104,10 @@ export const cloakedParties = defineParties({
     take: {
       sentiment: 'warning',
       text: 'Cloaked’s API supplies the address you share. A substituted address would divert that payment.',
+      improvement: {
+        to: 'good',
+        text: "Let the app create or check each receiving address itself, and resolve payee names through the user's RPC.",
+      },
       sources: [
         {
           title:

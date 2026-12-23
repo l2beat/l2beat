@@ -61,7 +61,7 @@
         },
         "ignoreRelative": true
       },
-      "description": "Current contract registrations, keyed by both chain ID and name. Counterparties and default bridged token implementations are security-critical.",
+      "description": "Current contract registrations, keyed by both chain ID and name. The counterparties are security-critical.",
       "edit": [
         "map",
         [

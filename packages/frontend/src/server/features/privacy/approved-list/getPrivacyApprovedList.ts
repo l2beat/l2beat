@@ -7,6 +7,7 @@ import { ChainSpecificAddress, ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import { ps } from '~/server/projects'
 import { FrontendInMemoryCache } from '~/utils/FrontendInMemoryCache'
 import { ChartRange, rangeToResolution } from '~/utils/range/range'
@@ -174,7 +175,7 @@ function emptySnapshot(): Snapshot {
 
 /** A list that grows by ten entries per deposit and loses a few on two days. */
 function getMockSnapshot(): Snapshot {
-  const now = UnixTime.toStartOf(UnixTime.now(), 'hour')
+  const now = getMockNow()
   const start = now - 120 * UnixTime.DAY
   const leaf = (n: number) => `0x${n.toString(16).padStart(64, '0')}`
   const tx = (n: number) => `0x${n.toString(16).padStart(64, 'a')}`

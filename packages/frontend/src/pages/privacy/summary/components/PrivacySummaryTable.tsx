@@ -37,7 +37,7 @@ import type { PrivacySummaryEntry } from '~/server/features/privacy/getPrivacySu
 import { cn } from '~/utils/cn'
 import { sentimentToOpaqueBgColor } from '~/utils/sentiment'
 import { toPrivacyProjectCellProject } from '../../toPrivacyProjectCellProject'
-import { getPowerRank } from '../compareSovereignty'
+import { compareSovereignty, getPowerRank } from '../compareSovereignty'
 import {
   PRIVACY_SUMMARY_OPTIONAL_COLUMNS as OPTIONAL_COLUMNS,
   type PrivacySummaryOptionalColumn,
@@ -83,7 +83,8 @@ export function PrivacySummaryTable({
       },
     },
     initialState: {
-      sorting: [{ id: 'name', desc: false }],
+      // The single power tables have no such column and keep the server's order.
+      sorting: power === 'all' ? [{ id: PARTIES.sectionId, desc: false }] : [],
     },
   })
 
@@ -137,7 +138,8 @@ function getColumns(
                 isUnderReview={ctx.row.original.isUnderReview}
               />
             ),
-            enableSorting: false,
+            sortDescFirst: false,
+            sortingFn: (a, b) => compareSovereignty(a.original, b.original),
             meta: {
               align: 'center',
               tooltip: `${PARTY_INTRO} ${PARTY_RATING}`,

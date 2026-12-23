@@ -39,7 +39,16 @@ export const REFERENCE_APP = {
   ],
 } satisfies ProjectPrivacyReferenceApp
 
+const RELEASE = {
+  to: 'good',
+  text: "Publish the extension's source and a release that users can rebuild and load by its hash.",
+} as const
+
 export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
+  const TIMELOCK = {
+    to: 'warning',
+    text: `Extend the timelock from ${v.upgradeDelay} to 7 days, and release an app that withdraws without Hinkal's servers.`,
+  } as const
   return defineParties({
     scope:
       'Deposit ETH, pay another user and withdraw ETH on Ethereum. This path skips scheduled sends, deposit addresses and bridges.',
@@ -47,6 +56,10 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       see: {
         sentiment: 'warning',
         text: 'A withdrawal hides among fewer than 1,000 depositors of its token.',
+        improvement: {
+          to: 'good',
+          text: 'Reach 1,000 depositors per token who keep their funds in the pool.',
+        },
         sources: [
           { contract: 'Hinkal', title: 'transact and prooflessDeposit' },
           { title: 'Main circuit', url: `${CIRCUITS}MainEVMCircuit.circom` },
@@ -76,6 +89,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       see: {
         sentiment: 'bad',
         text: 'Hinkal can read your notes through extension updates that Chrome installs automatically.',
+        improvement: RELEASE,
         sources: [
           {
             section: 'reference-app',
@@ -86,6 +100,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       take: {
         sentiment: 'bad',
         text: 'An extension update can copy your recovery phrase at the next unlock.',
+        improvement: RELEASE,
         sources: [
           {
             section: 'reference-app',
@@ -98,6 +113,10 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       see: {
         sentiment: 'bad',
         text: 'Hinkal’s enclave key opens every note. Its relayers also learn which notes each payment spends.',
+        improvement: {
+          to: 'warning',
+          text: "Stop sealing notes to the enclave's key, prove on the device by default and hide from relayers which notes a payment spends. Keep public accounts from Hinkal's servers, and let users set their own RPC.",
+        },
         sources: [
           {
             title:
@@ -128,6 +147,10 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       stop: {
         sentiment: 'bad',
         text: 'Every released app needs Hinkal’s relayers. The SDK can submit directly, but a fresh sync still needs Hinkal’s snapshots.',
+        improvement: {
+          to: 'good',
+          text: "Let the wallet sync from the chain and submit transactions without Hinkal's snapshots and relayers.",
+        },
         sources: [
           {
             title: 'Local proving loads both snapshots before syncing events',
@@ -170,6 +193,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       stop: {
         sentiment: 'bad',
         text: `The ${v.multisig} Safe can install a verifier that rejects every proof after ${v.upgradeDelay}. Submitting your own transaction cannot bypass it.`,
+        improvement: TIMELOCK,
         sources: [
           { section: 'upgrades-and-governance' },
           { contract: 'Hinkal' },
@@ -178,6 +202,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       take: {
         sentiment: 'bad',
         text: `After ${v.upgradeDelay}, the ${v.multisig} Safe can replace the verifier with one that accepts invalid withdrawals.`,
+        improvement: TIMELOCK,
         sources: [
           { contract: 'Hinkal', title: 'Verifier selection' },
           { section: 'upgrades-and-governance' },
@@ -188,6 +213,10 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       see: {
         sentiment: 'bad',
         text: "Whoever breaks elliptic curves recovers the enclave's note key and opens every note.",
+        improvement: {
+          to: 'warning',
+          text: "Encrypt notes with a post-quantum key exchange, and publish no curve points derived from the account's key.",
+        },
         sources: [
           {
             title: 'ENCLAVE_PUBKEY, a constant Curve25519 key',

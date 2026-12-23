@@ -22,6 +22,7 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { tornadoCashCompliance } from './compliance'
 import { RECIPE, tornadoCashAdvice, tornadoCashParties } from './parties'
 
 const discovery = new ProjectDiscovery('tornado-cash')
@@ -393,7 +394,7 @@ export const tornadoCash: BaseProject = {
       text: 'Hides which deposit funds which withdrawal. Everything else is public.',
     },
     advice: tornadoCashAdvice(REBUILT_APP_CID),
-
+    compliance: tornadoCashCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('tornado-cash', 'upgradesAndGovernance'),
       governanceInfo: {

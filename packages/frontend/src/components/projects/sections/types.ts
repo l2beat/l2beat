@@ -32,6 +32,7 @@ import type { PrivacyAdviceSectionProps } from './privacy/PrivacyAdviceSection'
 import type { PrivacyAnonymitySetSectionProps } from './privacy/PrivacyAnonymitySetSection'
 import type { PrivacyApprovedListSectionProps } from './privacy/PrivacyApprovedListSection'
 import type { PrivacyAssetsBreakdownSectionProps } from './privacy/PrivacyAssetsBreakdownSection'
+import type { PrivacyComplianceSectionProps } from './privacy/PrivacyComplianceSection'
 import type { PrivacyFlowsSectionProps } from './privacy/PrivacyFlowsSection'
 import type { ProgramHashesSectionProps } from './program-hashes/ProgramHashesSection'
 import type { RiskAnalysisSectionProps } from './RiskAnalysisSection'
@@ -91,6 +92,7 @@ export type SectionId =
   | 'privacy-assets-breakdown'
   | 'sovereignty'
   | 'stay-private'
+  | 'compliance'
   | 'exit-window'
   | 'external-dependencies'
   | 'defi-tokens'
@@ -345,6 +347,11 @@ interface ProjectDetailsPrivacyAdviceSection {
   props: ProjectDetailsProps<PrivacyAdviceSectionProps>
 }
 
+interface ProjectDetailsPrivacyComplianceSection {
+  type: 'PrivacyComplianceSection'
+  props: ProjectDetailsProps<PrivacyComplianceSectionProps>
+}
+
 interface ProjectDetailsPartiesSection {
   type: 'PartiesSection'
   props: ProjectDetailsProps<PartiesSectionProps>
@@ -412,6 +419,7 @@ export type ProjectDetailsSection = {
   | ProjectDetailsPrivacyApprovedListSection
   | ProjectDetailsPrivacyAssetsBreakdownSection
   | ProjectDetailsPrivacyAdviceSection
+  | ProjectDetailsPrivacyComplianceSection
   | ProjectDetailsPartiesSection
   | ProjectDetailsExternalDependenciesSection
 )

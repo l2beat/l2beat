@@ -70,7 +70,7 @@ export const LEVEL_3: Level = {
     { kind: 'heading', text: 'Reusing upper keys' },
     {
       kind: 'prose',
-      text: 'Every message whose index begins with the same 20 bits routes through the exact same top-layer one-time key. That sounds like it violates Level 2’s rule, until you look at *what* each key signs. A top key only ever signs the root of its one middle tree, a middle key only ever signs the root of its one bottom tree, and a bottom key only ever signs the fixed public key of the **FORS** instance sitting beneath it. Unlike a one-time key, a FORS instance is built to sign a *few* distinct messages safely, which we unpack in Level 4.',
+      text: 'Every message whose index begins with the same 20 bits routes through the exact same top-layer one-time key. That sounds like it violates Level 2’s rule, until you look at *what* each key signs. A top key only ever signs the root of its one middle tree, a middle key only ever signs the root of its one bottom tree, and a bottom key only ever signs the fixed public key of the **FORS** instance beneath it.',
     },
     {
       kind: 'prose',

@@ -63,6 +63,29 @@ describe(defineParties.name, () => {
       expect.subset({ verb: 'stop', sentiment: 'bad', value: 'Can stop' }),
     )
   })
+  it('accepts an improvement only for a colour below the one it names', () => {
+    const define = (
+      sentiment: 'good' | 'warning' | 'bad' | 'UnderReview',
+      to: 'good' | 'warning',
+    ) =>
+      defineParties({
+        ...config,
+        keyholders: {
+          ...config.keyholders,
+          take: {
+            sentiment,
+            text: 'The owner can upgrade the pool.',
+            improvement: { to, text: 'Delay upgrades by 7 days.' },
+          },
+        },
+      })
+    const error = 'keyholders take: the improvement must name a better colour'
+    expect(() => define('bad', 'warning')).not.toThrow()
+    expect(() => define('warning', 'good')).not.toThrow()
+    expect(() => define('warning', 'warning')).toThrow(error)
+    expect(() => define('good', 'good')).toThrow(error)
+    expect(() => define('UnderReview', 'good')).toThrow(error)
+  })
   it('requires Codebreaker to include existing public information', () => {
     expect(() => defineParties({ ...config, public: { see: bad } })).toThrow(
       'Codebreaker must account for what Public can already see',

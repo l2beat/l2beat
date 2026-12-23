@@ -1,10 +1,13 @@
 import type {
   PartyId,
+  PartyImprovement,
   PartySentiment,
   PartyVerb,
   ProjectParties,
 } from '@l2beat/config'
+import groupBy from 'lodash/groupBy'
 import type { RosetteValue } from '~/components/rosette/types'
+import { externalLinks } from '~/consts/externalLinks'
 import { PARTIES } from './partiesUi'
 
 export const PARTY_INTRO =
@@ -27,6 +30,18 @@ export const PARTY_VERBS = {
   take: 'Take',
 } satisfies Record<PartyVerb, string>
 
+/** Copy of the improvements row, shared with the markdown alternate. */
+export const IMPROVEMENTS = {
+  detailsId: `${PARTIES.sectionId}-improvements`,
+  getTitle: (projectName: string) => `What ${projectName} can improve`,
+  intro:
+    'Once a change is live and checked, its power gets the colour shown. Shipped one?',
+  report: {
+    title: 'Tell us on the forum',
+    url: externalLinks.articles.privacyAdversariesFramework,
+  },
+} as const
+
 /** Anchor of one party's block, which its rosette slice links. */
 export function getPartyBlockId(id: PartyId): string {
   return `${PARTIES.sectionId}-${id}`
@@ -38,6 +53,34 @@ export interface PartyRosetteValue extends RosetteValue {
   powers: Partial<
     Record<PartyVerb, { sentiment: PartySentiment; text: string }>
   >
+}
+
+interface PartyChange {
+  text: string
+  powers: {
+    verb: PartyVerb
+    from: PartySentiment
+    to: PartyImprovement['to']
+  }[]
+}
+
+/** Changes by party. Powers that the same change improves share one entry. */
+export function getPartyImprovements(
+  parties: ProjectParties,
+): { id: PartyId; label: string; changes: PartyChange[] }[] {
+  return parties.slices.flatMap(({ id, label, cells }) => {
+    const powers = cells.flatMap(({ verb, sentiment: from, improvement }) =>
+      improvement ? [{ verb, from, ...improvement }] : [],
+    )
+    if (powers.length === 0) return []
+    const changes = Object.entries(groupBy(powers, (power) => power.text)).map(
+      ([text, powers]) => ({
+        text,
+        powers: powers.map(({ verb, from, to }) => ({ verb, from, to })),
+      }),
+    )
+    return [{ id, label, changes }]
+  })
 }
 
 /** One rosette slice per party, explained by the sentence of its worst cell. */

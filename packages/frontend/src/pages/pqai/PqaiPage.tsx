@@ -12,6 +12,7 @@ import { PostQuantumArticle } from './article/components/PostQuantumArticle'
 import { PostQuantumDashboard } from './dashboard/components/PostQuantumDashboard'
 import { PostQuantumMethodology } from './dashboard/components/PostQuantumMethodology'
 import { POST_QUANTUM_DESCRIPTION } from './dashboard/postQuantumConstants'
+import { GuideLinks } from './GuideLinks'
 
 interface Props extends AppLayoutProps {
   dashboard: PostQuantumPageData
@@ -40,6 +41,7 @@ export function PqaiPage({
             <MainPageHeader description={POST_QUANTUM_DESCRIPTION}>
               PQAI
             </MainPageHeader>
+            <GuideLinks />
             <PostQuantumDashboard
               data={dashboard}
               activity={activity}

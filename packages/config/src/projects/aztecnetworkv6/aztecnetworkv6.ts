@@ -372,6 +372,7 @@ export const aztecnetworkv6: ScalingProject = {
           ['OxidePortal', 'DAI'],
           ['OxidePortal_sUSDS', 'sUSDS'],
           ['OxidePortal_steakUSDC', 'steakUSDC'],
+          ['OxidePortal_WETH', 'WETH'],
         ] as const
       ).map(([name, token]) =>
         zkMoneyDiscovery.getEscrowDetails({

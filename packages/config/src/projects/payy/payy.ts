@@ -23,7 +23,7 @@ import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import type { ScalingProject } from '../../internalTypes'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-
+import { payyCompliance } from './compliance'
 import { payyParties } from './parties'
 
 const discovery = new ProjectDiscovery('payy')
@@ -286,7 +286,7 @@ export const payy: ScalingProject = {
       protects: 'linkage',
       text: 'Hides note amounts and owners. Which notes fund which, and every deposit and withdrawal, are public.',
     },
-
+    compliance: payyCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('payy', 'upgradesAndGovernance', {
         multisigStats: discovery.getMultisigStats('PayyMultisig'),

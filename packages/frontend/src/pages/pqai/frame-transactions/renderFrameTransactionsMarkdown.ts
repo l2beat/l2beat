@@ -14,6 +14,9 @@ import {
 import { EIP_8141_SPEC } from '../article/content/sources'
 import { formatGuideDate } from '../article/formatGuideDate'
 import { linkList, sources, tableOf } from '../article/markdownSources'
+import { getOtherPqaiGuides } from '../guides'
+import { FRAME_TRANSACTIONS_PATH } from '../pqaiPaths'
+import { renderPqaiGuidesMarkdown } from '../renderPqaiGuidesMarkdown'
 import {
   CHECKLIST,
   CHECKLIST_SOURCES,
@@ -147,7 +150,7 @@ export function renderFrameTransactionsMarkdown(pageUrl: string) {
 
       heading(2, s.mempool.heading),
       MEMPOOL_INTRO,
-      heading(3, 'Relayed validation prefixes'),
+      heading(3, 'Relayed validation prefix'),
       table(
         ['Validation prefix', 'Frames, in order', 'Payer'],
         MEMPOOL_PREFIXES.map((p) => [
@@ -237,6 +240,10 @@ export function renderFrameTransactionsMarkdown(pageUrl: string) {
         ]),
       ),
       DEVNETS_NOTE,
+      renderPqaiGuidesMarkdown(
+        'More PQAI guides',
+        getOtherPqaiGuides(FRAME_TRANSACTIONS_PATH),
+      ),
     ]),
     pageUrl,
   )

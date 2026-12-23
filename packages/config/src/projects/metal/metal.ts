@@ -21,6 +21,8 @@ export const metal: ScalingProject = opStackL2({
   reasonsForBeingOther: [REASON_FOR_BEING_OTHER.NO_PROOFS],
   display: {
     name: 'Metal',
+    headerWarning:
+      'The Metal DAO approved [moving Metal L2 to a Metal Blockchain subnet](https://metalhomecoming.com/). This OP Stack chain will be sunset after exchanges have migrated. No shutdown date has been announced.',
     warning:
       'The fault proof system is deployed but is not functional. The permissioned dispute game commits to a placeholder absolute prestate (0xdead…) set by OP Stack Upgrade 19, so no dispute can be resolved by execution. Security relies entirely on the permissioned proposer and challenger.',
     slug: 'metal',

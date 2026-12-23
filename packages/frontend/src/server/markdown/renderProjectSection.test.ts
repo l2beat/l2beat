@@ -513,6 +513,7 @@ describe(renderProjectSection.name, () => {
             failureMechanism: undefined,
           },
         ],
+        anomaliesAsOf: UnixTime(1_788_007_200),
         hasTrackedContractsChanged: false,
         trackedTransactions: {
           batchSubmissions: undefined,

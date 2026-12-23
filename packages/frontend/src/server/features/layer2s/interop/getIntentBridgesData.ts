@@ -1,6 +1,7 @@
 import type { Project } from '@l2beat/config'
-import { type ProjectId, UnixTime, unique } from '@l2beat/shared-pure'
+import { type ProjectId, unique } from '@l2beat/shared-pure'
 import { env } from '~/env'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import { ps } from '~/server/projects'
 import type { PercentageChangePeriod } from '~/utils/calculatePercentageChange'
 import type {
@@ -189,7 +190,7 @@ function getMockIntentBridgesData(): IntentBridgesData {
     topTokens: { items: [], remainingCount: 0 },
     table: { entries: [], zeroTransferProtocols: [] },
     transferSizeChartData: undefined,
-    snapshotTimestamp: UnixTime.now(),
+    snapshotTimestamp: getMockNow(),
     changePeriod: 'last24h',
   }
 }

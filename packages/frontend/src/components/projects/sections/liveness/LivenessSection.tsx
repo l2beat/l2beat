@@ -1,5 +1,9 @@
 import type { Milestone } from '@l2beat/config'
-import { pluralize, type TrackedTxsConfigSubtype } from '@l2beat/shared-pure'
+import {
+  pluralize,
+  type TrackedTxsConfigSubtype,
+  type UnixTime,
+} from '@l2beat/shared-pure'
 import React from 'react'
 import { Callout } from '~/components/Callout'
 import { ProjectLivenessChart } from '~/components/chart/liveness/ProjectLivenessChart'
@@ -29,6 +33,7 @@ export interface LivenessSectionProps extends ProjectSectionProps {
   project: ChartProject
   configuredSubtypes: TrackedTxsConfigSubtype[]
   anomalies: LivenessAnomaly[]
+  anomaliesAsOf: UnixTime
   hasTrackedContractsChanged: boolean
   trackedTransactions: TrackedTransactionsByType
   duplicateData?: {
@@ -45,6 +50,7 @@ export function LivenessSection({
   project,
   configuredSubtypes,
   anomalies,
+  anomaliesAsOf,
   hasTrackedContractsChanged,
   trackedTransactions,
   duplicateData,
@@ -75,6 +81,7 @@ export function LivenessSection({
         project={project}
         configuredSubtypes={configuredSubtypes}
         anomalies={anomalies}
+        anomaliesAsOf={anomaliesAsOf}
         milestones={milestones}
         defaultRange={defaultRange}
         isArchived={isArchived}

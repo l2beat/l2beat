@@ -42,12 +42,13 @@ export function getPrivacyMethodologySections() {
         '**Stop** — Can you finish in time if this party refuses to help? Green means you can finish with ordinary effort. Yellow means extra work, delay or reduced privacy. Red means you lose the action or the privacy essential to it.',
         '**Take** — How much control can you lose? Green means the party cannot take control. Yellow can cost you a whole payment or change your vote. Red puts existing balances, lasting permissions or your last way out at risk.',
       ]),
-      'For Stop, we check what happens if one provider refuses you and if every provider in that role disappears. The worse result counts. You need working tools, the right data and a way to pay fees before the deadline. A public refund recovers funds but cannot complete a private payment.',
+      'For Stop, we check what happens if one provider refuses you and if every provider in that role disappears. The worse result counts. A role anyone can join without permission is yellow at worst, because a new provider can take over. You need working tools, the right data and a way to pay fees before the deadline. A public refund recovers funds but cannot complete a private payment.',
       'For Take, ask what the party could spend if you stopped using the app after the next confirmation. A swap provider may control the entire payment in transit. An unused allowance can also expose other funds. A wallet protects you only against effects you can check independently before signing.',
       'Each rating links to its evidence. A missing check leaves the power unreviewed unless the evidence already establishes the risk.',
       heading(3, 'Reading a slice'),
       'Each slice shows the highest known risk for one role. On a tie, the label gives priority to Take, then See, then Stop. Missing evidence replaces green with a question mark. A known yellow or red risk stays visible. A dash means the power does not apply.',
       'A project can remove one power while another keeps the slice red. For example, letting voters submit ballots directly can remove a service’s veto even while administrators retain control of the escrow.',
+      'Each project page lists what would improve every yellow or red power. Once a change is live and checked, the power gets the colour we named.',
       heading(3, 'Time to leave'),
       'Notice measures how long you have to start an exit. Count from the first public warning until the party can act. Subtract the time needed to finish leaving without help, a vote or a buyer. You must have the data, tools and any required bond. A blocked exit or a power already available gives zero notice.',
       `A ten-day delay with four days needed to withdraw leaves six days to react. With ${NOTICE_DAYS.yellow} days to react, a delayed power is at most yellow. Take turns green if it affects only one action. With ${NOTICE_DAYS.green} days, any delayed power turns green. Leaving cannot undo past disclosure.`,
@@ -64,6 +65,7 @@ export function getPrivacyMethodologySections() {
       ),
       'One operator can fill several roles. Changing the code you run falls under App. Refusing to serve it falls under Servers. A service signature that another client can bypass falls under Servers. A signature the protocol requires falls under Keyholders.',
       'We identify the smallest group that can act and check for shared signers across committees. We combine what the same operator learns in different roles. When several parties must act together, we rate the role with the decisive permission.',
+      'The security council of the chain a project runs on counts as yellow if it meets the [Stage 1](/stages) requirements.',
       'A provider can link requests by their contents, session or timing. It can also influence what you reveal. If a list contains just one real deposit, the operator can identify it when you withdraw, even among thousands of decoys.',
       'Codebreaker See (Archive) covers what a future observer could learn from public records if elliptic curves, pairings and RSA broke. It includes everything Public can see today.',
       'Codebreaker Take covers [trusted setups](#trusted-setup). We also check whether a separate signature protects payouts if someone can forge proofs. This rating excludes software bugs and future signature forgery.',
@@ -139,7 +141,7 @@ export function getPrivacyMethodologySections() {
 
     columns: joinBlocks([
       heading(2, 'Summary table'),
-      'The [privacy summary](/privacy/summary) groups projects by privacy goal. Each group starts in alphabetical order. Select See, Stop or Take to compare one power across roles. Open a rating to check the action and its evidence.',
+      'The [privacy summary](/privacy/summary) groups projects by privacy goal. Each group starts with the projects that have the fewest red powers, then the fewest yellow ones. The Archive rating does not count. Select See, Stop or Take to compare one power across roles. Open a rating to check the action and its evidence.',
       'The anonymity set column measures recent activity. A particular payment may have far fewer plausible senders. One person may also control several addresses.',
       bulletList([
         `**Anonymity set** — For link privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS.deposits)} For recipient privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS['key-registrations'])}`,

@@ -17,6 +17,7 @@ import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscov
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { hinkalCompliance } from './compliance'
 import {
   CIRCUITS_COMMIT,
   CIRCUITS_REPOSITORY,
@@ -267,7 +268,7 @@ export const hinkal: BaseProject = {
       text: 'Hides which deposit funds which withdrawal, and who pays whom inside the pool. Deposits, withdrawals and the tokens of every transaction are public.',
     },
     advice: hinkalAdvice,
-
+    compliance: hinkalCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('hinkal', 'upgradesAndGovernance', {
         multisigStats,

@@ -1,11 +1,10 @@
-import { UnixTime } from '@l2beat/shared-pure'
+import type { UnixTime } from '@l2beat/shared-pure'
 import type { v } from '@l2beat/validate'
 import { env } from '~/env'
 import type { ChartRange } from '~/utils/range/range'
-import { rangeToDays } from '~/utils/range/rangeToDays'
-import { generateTimestamps } from '../../utils/generateTimestamps'
 import { getDaThroughputTable } from './getDaThroughputTable'
 import {
+  getMockProjectDaThroughputChartData,
   getProjectDaThroughputChart,
   ProjectDaThroughputChartParams,
 } from './getProjectDaThroughputChart'
@@ -67,30 +66,5 @@ export async function getProjectDaThroughputChartData(
       largestPoster: projectData.pastDayData?.largestPoster,
       totalPosted: projectData.pastDayData?.totalPosted,
     },
-  }
-}
-
-function getMockProjectDaThroughputChartData({
-  range,
-}: ProjectDaThroughputChartDataParams): ProjectDaThroughputChartData {
-  const days = rangeToDays(range) ?? 730
-  const to = UnixTime.toStartOf(UnixTime.now(), 'day')
-  const from = range[0] ?? to - days * UnixTime.DAY
-
-  const timestamps = generateTimestamps([from, to], 'day')
-  return {
-    chart: timestamps.map((timestamp) => {
-      const throughputValue = Math.random() * 900_000_000 + 90_000_000
-
-      return [timestamp, Math.round(throughputValue)]
-    }),
-    stats: {
-      pastDayAvgCapacityUtilization: Math.random() * 100,
-      pastDayAvgThroughputPerSecond: Math.random() * 900_000,
-      largestPoster: undefined,
-      totalPosted: Math.random() * 900_000_000 + 90_000_000,
-    },
-    range: [from, to],
-    syncedUntil: UnixTime.now(),
   }
 }

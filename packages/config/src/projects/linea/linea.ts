@@ -85,7 +85,6 @@ export const linea: ScalingProject = {
       ],
       socialMedia: [
         'https://twitter.com/LineaBuild',
-        'https://discord.gg/linea',
         'https://linea.mirror.xyz/',
         'https://linkedin.com/company/lineabuild/',
         'https://community.linea.build/',

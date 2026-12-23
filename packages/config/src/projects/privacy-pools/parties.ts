@@ -3,11 +3,11 @@ import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
-// The ambire-common submodule of Ambire 7.2.2 (tag v7.2.2 at 204a05b), whose
+// The ambire-common submodule of Ambire 7.2.3 (tag v7.2.3 at 4eb3704), whose
 // release zip a rebuild matches.
 const AMBIRE_COMMON =
-  'https://github.com/AmbireTech/ambire-common/blob/0cb1b753775b312c6e670ef5ffbf719725c17f85/'
-// @kohaku-eth/privacy-pools 0.1.0-alpha.41, the SDK Ambire 7.2.2 bundles.
+  'https://github.com/AmbireTech/ambire-common/blob/b6449e735fd48165674ea1f810e3cb930e308cae/'
+// @kohaku-eth/privacy-pools 0.1.0-alpha.41, the SDK Ambire 7.2.3 bundles.
 const KOHAKU =
   'https://github.com/ethereum/kohaku/blob/1852494e902db7166ecd2eb48e2702cc09102f9b/packages/privacy-pools/src/'
 // v1.2.1, the circuits behind the verified verifiers.
@@ -45,8 +45,8 @@ export function privacyPoolsParties(multisig: string) {
         sources: [
           {
             title: 'Ambire release archive and checksums',
-            url: 'https://github.com/AmbireTech/extension/releases/tag/v7.2.2',
-            checked: '2026-12-19',
+            url: 'https://github.com/AmbireTech/extension/releases/tag/v7.2.3',
+            checked: '2026-12-21',
           },
         ],
       },
@@ -92,6 +92,10 @@ export function privacyPoolsParties(multisig: string) {
       stop: {
         sentiment: 'warning',
         text: 'If one relayer refuses, Ambire can use the other. If both disappear, you can withdraw directly with custom software and the latest approved list.',
+        improvement: {
+          to: 'good',
+          text: 'Let Ambire submit a withdrawal without a relayer and load the approved list from IPFS.',
+        },
         sources: [
           {
             title: 'Ambire lists two relayers',
@@ -127,6 +131,10 @@ export function privacyPoolsParties(multisig: string) {
       see: {
         sentiment: 'bad',
         text: 'The ASP postman can link the next withdrawal to a deposit by approving only that deposit. Ambire checks that the list matches the published root. It does not count real deposits.',
+        improvement: {
+          to: 'good',
+          text: 'Let Ambire refuse a list that approves fewer than 1,000 depositors with deposits large enough for the withdrawal.',
+        },
         sources: [
           {
             contract: 'PrivacyPoolsEntrypoint',
@@ -141,6 +149,10 @@ export function privacyPoolsParties(multisig: string) {
       stop: {
         sentiment: 'bad',
         text: 'Private withdrawals require your deposit on the ASP’s latest list. If the ASP removes it or stops adding deposits, affected users can still ragequit publicly.',
+        improvement: {
+          to: 'warning',
+          text: 'Approve deposits automatically after a fixed wait, and announce removals and other Entrypoint changes 7 days ahead.',
+        },
         sources: [
           {
             contract: 'PrivacyPoolETH',
@@ -151,6 +163,10 @@ export function privacyPoolsParties(multisig: string) {
       take: {
         sentiment: 'warning',
         text: `The ${multisig} multisig can upgrade the Entrypoint immediately and divert new deposits or relayed withdrawals. Ragequit bypasses it.`,
+        improvement: {
+          to: 'good',
+          text: 'Put Entrypoint upgrades behind a 7-day delay.',
+        },
         sources: [
           {
             contract: 'PrivacyPoolsEntrypoint',
@@ -188,7 +204,7 @@ export function privacyPoolsParties(multisig: string) {
 export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: 'Check the [Ambire release zip](https://github.com/AmbireTech/extension/releases/tag/v7.2.2) against the listed hash. Extract it and load it unpacked before creating your private account.',
+    text: 'Check the [Ambire release zip](https://github.com/AmbireTech/extension/releases/tag/v7.2.3) against the listed hash. Extract it and load it unpacked before creating your private account.',
   },
   {
     name: 'Deposit',

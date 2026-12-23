@@ -4,7 +4,7 @@ import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 const ZKMONEY_REPO =
-  'https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/'
+  'https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/'
 const OXIDE =
   'https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/'
 const AZTEC_NODE =
@@ -15,11 +15,15 @@ const HANDSHAKE_REGISTRY =
 
 export const zkmoneyv6Parties = defineParties({
   scope:
-    'Use Desktop to deposit DAI, pay privately on Aztec v6, move funds into sUSDS savings and withdraw to Ethereum.',
+    'Use Desktop to deposit DAI, pay privately on Aztec v6, move funds into sUSDS savings and withdraw to Ethereum. The ratings exclude ETH holdings.',
   public: {
     see: {
       sentiment: 'warning',
       text: "A withdrawal hides among its own portal's depositors.",
+      improvement: {
+        to: 'good',
+        text: 'Reach 1,000 independent depositors per portal.',
+      },
       sources: [
         {
           title: 'Fixed log tags on every token transaction',
@@ -74,6 +78,10 @@ export const zkmoneyv6Parties = defineParties({
     see: {
       sentiment: 'warning',
       text: "Aztec Labs' default node and Alchemy tie deposits and withdrawals per session. Own nodes for both chains avoid it.",
+      improvement: {
+        to: 'good',
+        text: 'Use a new session through a built-in IP-hiding route for every deposit and withdrawal.',
+      },
       sources: [
         {
           title:
@@ -82,7 +90,7 @@ export const zkmoneyv6Parties = defineParties({
         },
         {
           title: 'Every L1 client reads the configured L1 RPC',
-          url: `${ZKMONEY_REPO}packages/front-core/src/engine/page/pageChain.ts#L76-L79`,
+          url: `${ZKMONEY_REPO}packages/front-core/src/engine/page/pageChain.ts#L128-L131`,
         },
         {
           title: 'Withdrawal recipients are checked on a fixed Optimism RPC',
@@ -90,28 +98,32 @@ export const zkmoneyv6Parties = defineParties({
         },
         {
           title: 'XMTP identity is the account bootstrap address',
-          url: `${ZKMONEY_REPO}packages/web-wallet/src/platform/xmtp/WebXmtpClient.ts#L88-L102`,
+          url: `${ZKMONEY_REPO}packages/web-wallet/src/platform/xmtp/WebXmtpClient.ts#L413-L414`,
         },
         {
           title: "Deposit claims ask the Aztec node for the deposit's message",
-          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/sipaClaim.ts#L139`,
+          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/sipaClaim.ts#L144`,
         },
         {
           title: 'The resolver derives addresses paid through a name',
-          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/resolverPayments.ts#L216-L217`,
+          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/resolverPayments.ts#L258-L259`,
         },
       ],
     },
     stop: {
       sentiment: 'warning',
       text: 'Desktop blocks withdrawals if the recipient check fails. Without Aztec Labs’ services, you need your own nodes, contract lists and a client that pays fees directly.',
+      improvement: {
+        to: 'good',
+        text: 'Let Desktop pay fees from the account, ship its contract lists and offer nodes of several operators. Let users withdraw to a recipient that the check refuses.',
+      },
       sources: [
         { contract: 'OxidePortal' },
         {
           title: 'Screening and fee sponsorship before the withdrawal starts',
           url:
             ZKMONEY_REPO +
-            'packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L718-L742',
+            'packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L754-L788',
         },
         {
           title:
@@ -129,14 +141,18 @@ export const zkmoneyv6Parties = defineParties({
     take: {
       sentiment: 'warning',
       text: 'Aztec Labs can redirect new deposits by changing the unsigned lists that supply the portal and deposit factory.',
+      improvement: {
+        to: 'good',
+        text: 'Ship the portal and deposit factory addresses with each release.',
+      },
       sources: [
         {
           title: 'Portal and deposit factory selection',
-          url: ZKMONEY_REPO + 'packages/core/src/oxide/index.ts#L555-L575',
+          url: ZKMONEY_REPO + 'packages/core/src/oxide/index.ts#L565-L574',
         },
         {
           title: 'Checks on fetched addresses',
-          url: ZKMONEY_REPO + 'packages/core/src/oxide/index.ts#L248-L256',
+          url: ZKMONEY_REPO + 'packages/core/src/oxide/index.ts#L129-L174',
         },
       ],
     },
@@ -145,6 +161,10 @@ export const zkmoneyv6Parties = defineParties({
     see: {
       sentiment: 'warning',
       text: 'Enclaves decrypt the operations they sign. Keeping that data from the host depends on AWS Nitro isolating the code the registry accepts. The image is reproducible.',
+      improvement: {
+        to: 'good',
+        text: 'Settle withdrawals without showing an enclave the operation.',
+      },
       sources: [
         { contract: 'TeeRegistry' },
         { section: 'upgrades-and-governance' },
@@ -161,6 +181,10 @@ export const zkmoneyv6Parties = defineParties({
     stop: {
       sentiment: 'bad',
       text: 'If all registered signers disappear, replacements need fresh AWS Nitro attestations. Without them, withdrawals stop. Aztec’s escape hatch requires a bond, selection and a block proof.',
+      improvement: {
+        to: 'warning',
+        text: 'Let withdrawals settle without an enclave signature after a fixed wait, and let users force Aztec transactions without a bond.',
+      },
       sources: [
         {
           contract: 'TeeRegistry',
@@ -180,6 +204,10 @@ export const zkmoneyv6Parties = defineParties({
       sentiment: 'bad',
       verdict: 'Can block exits',
       text: 'Even a refund requires a registered signature. If signers disappear before signing and no replacement can register, the portal keeps your funds.',
+      improvement: {
+        to: 'warning',
+        text: 'Let users withdraw or claim a refund without an enclave signature after a fixed wait.',
+      },
       sources: [
         {
           contract: 'OxidePortal',
@@ -196,6 +224,10 @@ export const zkmoneyv6Parties = defineParties({
     see: {
       sentiment: 'bad',
       text: 'An elliptic-curve break opens notes sent to published Aztec addresses. Encrypted sweeps and withdrawals then link both ends.',
+      improvement: {
+        to: 'warning',
+        text: 'Encrypt notes, sweeps and withdrawal records with a post-quantum key exchange.',
+      },
       sources: [
         {
           title: "Messages are encrypted to the recipient's address",
@@ -213,7 +245,7 @@ export const zkmoneyv6Parties = defineParties({
         },
         {
           title: "Each sweep announces the deposit's secret to its recipient",
-          url: `${ZKMONEY_REPO}packages/sdk/src/services/sipa/sipaIntents.ts#L429-L449`,
+          url: `${ZKMONEY_REPO}packages/sdk/src/services/sipa/sipaIntents.ts#L423-L444`,
         },
       ],
     },

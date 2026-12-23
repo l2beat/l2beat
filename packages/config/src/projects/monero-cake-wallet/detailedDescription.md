@@ -22,11 +22,11 @@ An EVM wallet in Cake has one address. It is sent as refund address on entry, an
 
 ### Network
 
-[Built-in Tor](https://docs.cakewallet.com/features/privacy-and-security/built-in-tor) is off by default. Without it, the swap services, Blink, Etherscan, the nodes, Cake's price API and [Moralis](https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/lib/reactions/on_current_wallet_change.dart#L94-L113) see the user's IP. A custom node replaces the defaults, PublicNode for Ethereum and Cake's own for Monero, but Moralis, Etherscan and the price API stay. With Tor on, requests can [share a circuit](https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/cw_core/lib/utils/tor/torch.dart#L65-L70) for up to ten minutes, so each leg needs its own app session. Two requests skip it: the WalletConnect relay and Cake Pay's card images. An IP-hiding route that carries all of the app's traffic covers them too.
+[Built-in Tor](https://docs.cakewallet.com/features/privacy-and-security/built-in-tor) is off by default. Without it, the swap services, Blink, Etherscan, the nodes, Cake's price API and [Moralis](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/lib/reactions/on_current_wallet_change.dart#L94-L113) see the user's IP. A custom node replaces the defaults, PublicNode for Ethereum and Cake's own for Monero, but Moralis, Etherscan and the price API stay. With Tor on, requests can [share a circuit](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/cw_core/lib/utils/tor/torch.dart#L65-L70) for up to ten minutes, so each leg needs its own app session. Two requests skip it: the WalletConnect relay and Cake Pay's card images. An IP-hiding route that carries all of the app's traffic covers them too.
 
 ### Swap services
 
-The app contacts each provider directly. A provider handling both swaps can compare the amounts, timing and identity records even when you use a fresh wallet. You can choose a different provider on the way out. [ChangeNOW](https://changenow.io/faq) can hold a swap pending identity checks and deduct fees from a refund.
+The app contacts each provider directly. A provider handling both swaps can compare the amounts, timing and identity records even when you use a fresh wallet. You can choose a different provider on the way out. [ChangeNOW](https://changenow.io/faq) can deduct fees from a refund.
 
 ### Fees
 

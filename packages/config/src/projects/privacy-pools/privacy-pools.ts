@@ -20,6 +20,7 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { privacyPoolsCompliance } from './compliance'
 import { privacyPoolsAdvice, privacyPoolsParties } from './parties'
 
 const discovery = new ProjectDiscovery('privacy-pools')
@@ -195,22 +196,22 @@ export const privacyPools: BaseProject = {
     referenceApp: {
       name: 'Ambire extension',
       icon: 'ambire',
-      url: 'https://github.com/AmbireTech/extension/releases/tag/v7.2.2',
+      url: 'https://github.com/AmbireTech/extension/releases/tag/v7.2.3',
       since: '2026-12-16',
       delivery: {
         type: 'pinned',
         pin: {
           type: 'sha256',
-          file: 'ambire-extension-v7.2.2-webkit.zip',
-          hash: '770bd4ae74ab44421c95f77e237e9fddde3baa5bbd8dc3e12bd69b51efe5484c',
+          file: 'ambire-extension-v7.2.3-webkit.zip',
+          hash: 'a1feef249d4ca45696e85eb2cac96dab7a4f46586ba937872c173543bc0eda27',
         },
         rebuild:
-          'https://github.com/AmbireTech/extension/blob/204a05b33c6ad8fe08c3947fd5533874e9b5bb0a/.github/workflows/build-extensions.yml',
+          'https://github.com/AmbireTech/extension/blob/4eb37040e8a275d508bf5b5413539fa5d6f508a7/.github/workflows/build-extensions.yml',
       },
-      version: '7.2.2',
+      version: '7.2.3',
       source: {
         repository: 'https://github.com/AmbireTech/extension',
-        commit: '204a05b33c6ad8fe08c3947fd5533874e9b5bb0a',
+        commit: '4eb37040e8a275d508bf5b5413539fa5d6f508a7',
       },
       checkedApps: [
         {
@@ -220,7 +221,7 @@ export const privacyPools: BaseProject = {
             "0xbow serves the website anew at each visit, so a changed build could read the user's recovery phrase.",
           fix: 'Serve each build under an onchain pin, such as an ENS contenthash, so every code change shows onchain.',
           source: 'https://v1.privacypools.com',
-          checked: '2026-12-16',
+          checked: '2026-12-21',
         },
         {
           name: 'Cloaked web app',
@@ -229,7 +230,7 @@ export const privacyPools: BaseProject = {
             'Its relay submits both the deposit and the withdrawal, and Cloaked keeps which belong together.',
           fix: 'Track notes on the device and send withdrawals to a relayer with no tie to the Cloaked account.',
           source: 'https://clkd.xyz/docs/privacy',
-          checked: '2026-12-16',
+          checked: '2026-12-21',
         },
         {
           name: 'moneysurfer',
@@ -278,7 +279,7 @@ export const privacyPools: BaseProject = {
       text: 'Hides which deposit funds which withdrawal, for deposits the ASP approves. Everything else is public.',
     },
     advice: privacyPoolsAdvice,
-
+    compliance: privacyPoolsCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('privacy-pools', 'upgradesAndGovernance', {
         multisigStats,

@@ -1,6 +1,7 @@
 import { assert } from '@l2beat/shared-pure'
-import { utils } from 'ethers'
+import type { utils } from 'ethers'
 import type { Method, Operation } from '../types'
+import { BoundedInterface } from './boundedDecoding'
 
 export function defineMethod(
   humanReadableAbi: string,
@@ -10,7 +11,7 @@ export function defineMethod(
   ) => Operation[],
   contractName?: string,
 ): Method {
-  const contractInterface = new utils.Interface([humanReadableAbi])
+  const contractInterface = new BoundedInterface([humanReadableAbi])
   const fragment = singleFunction(contractInterface)
   return {
     name: fragment.name,
@@ -25,7 +26,7 @@ export function defineMethod(
 }
 
 export function functionSelector(humanReadableAbi: string): string {
-  const contractInterface = new utils.Interface([humanReadableAbi])
+  const contractInterface = new BoundedInterface([humanReadableAbi])
   return contractInterface.getSighash(singleFunction(contractInterface))
 }
 

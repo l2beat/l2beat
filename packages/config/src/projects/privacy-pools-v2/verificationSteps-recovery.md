@@ -10,9 +10,9 @@ We used the released SDK, Ethereum logs and a custom swap contract to complete p
 
 ## Check the released SDK
 
-The [website](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/services/sdk-setup.ts#L482-L521) uses an HTTP provider. Its [provider list](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/services/sdk-setup.ts#L668-L679) does not select the SDK’s optional IPFS reader.
+The [website](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/sdk-setup.ts#L482-L521) uses an HTTP provider. Its [provider list](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/sdk-setup.ts#L668-L679) does not select the SDK’s optional IPFS reader.
 
-In [SDK 1.2.0](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/vendor/privacy-pools-v2-sdk-1.2.0.tgz), inspect `verifyBytesAgainstCID`, `IpfsASPDataProvider.getLeaves` and `IPFSLeavesPayloadSchema` in `package/dist/index.cjs`.
+In [SDK 1.2.0](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/vendor/privacy-pools-v2-sdk-1.2.0.tgz), inspect `verifyBytesAgainstCID`, `IpfsASPDataProvider.getLeaves` and `IPFSLeavesPayloadSchema` in `package/dist/index.cjs`.
 
 - The reader compares the SHA-256 hash of the file bytes with the digest of the UnixFS root node. Those differ for this file.
 - The schema expects an object with a `leaves` array. The published file is an array of tree levels.
@@ -67,21 +67,21 @@ Read through the same block. Sort logs by block and log index. Use the same orde
 
 ## Check which payments need a backup
 
-Restore a fresh SDK instance from the [account key](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/services/account-key.ts#L19-L74). Pass its address, signature, the Keccak hash of the address bytes and initial revocable key index `0x0` to `KeystoreManager.fromSignature`.
+Restore a fresh SDK instance from the [account key](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/account-key.ts#L19-L74). Pass its address, signature, the Keccak hash of the address bytes and initial revocable key index `0x0` to `KeystoreManager.fromSignature`.
 
-1. With a disposable account, generate one direct note and one [five-slot payment request](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/components/payment-request-modal-provider.tsx#L1752-L1778). Use `generateNoteData` for the first and `generatePaymentRequestNoteData` with the first slot for the second.
+1. With a disposable account, generate one direct note and one [five-slot payment request](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/components/payment-request-modal-provider.tsx#L1785-L1811). Use `generateNoteData` for the first and `generatePaymentRequestNoteData` with the first slot for the second.
 2. Start with empty storage. Give `NoteDiscoveryService.scanCatchAll` both decoded notes, their hints, the account address and its private viewing key. Only the direct note matched. Its commitment and nullifier matched the originals. Another account found neither note.
 3. Run `scanPaymentRequests` with `getScannableRequests()`. It found the second note only after loading the saved request record. Clearing its `noteSecretsMap` made the scan fail again.
 
-The [shared link](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/services/payment-request-codec.ts#L1001-L1027) replaces the note secrets with placeholders. Save the [request backup](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/components/payment-request-modal-provider.tsx#L786-L796) for requests that hide your address. This also applies if you include your address without [registering a viewing key](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/components/payment-request-modal-provider.tsx#L1659-L1686). We tested SDK storage recovery, not the browser’s file import.
+The [shared link](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/payment-request-codec.ts#L1001-L1027) replaces the note secrets with placeholders. Save the [request backup](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/components/payment-request-modal-provider.tsx#L797-L807) for requests that hide your address. This also applies if you include your address without [registering a viewing key](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/components/payment-request-modal-provider.tsx#L1654-L1702). We tested SDK storage recovery, not the browser’s file import.
 
 ## Test a direct payment on a fork
 
 Fork Ethereum at block 26,659,296 with chain ID 31337. Use fresh test accounts with no code. Advance the timestamp by 12 seconds per transaction. Use SDK 1.2.0 directly without the website or its services.
 
-Use the [release artifacts](https://github.com/0xbow-io/privacy-pools-website-v2/tree/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/public/artifacts) for `deposit`, `transact_1x2` and `transact_1x1`. Check the WASM and proving keys against their Git LFS hashes. Generate each proof with `WitnessPreparationService` and snarkjs 0.7.5. See the [verifier checks](./verificationSteps-20.10.2026.md).
+Use the [release artifacts](https://github.com/0xbow-io/privacy-pools-website-v2/tree/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/public/artifacts) for `deposit`, `transact_1x2` and `transact_1x1`. Check the WASM and proving keys against their Git LFS hashes. Generate each proof with `WitnessPreparationService` and snarkjs 0.7.5. See the [verifier checks](./verificationSteps-20.10.2026.md).
 
-1. Create two account keys using the [wallet signature](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/services/sdk-setup.ts#L220-L269). For each account, call `Keystore.setAuthPolicy` then `setViewingKey`. Read back both keys through `viewingKeys`. Extend the rebuilt trees after each transaction.
+1. Create two account keys using the [wallet signature](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/sdk-setup.ts#L220-L269). For each account, call `Keystore.setAuthPolicy` then `setViewingKey`. Read back both keys through `viewingKeys`. Extend the rebuilt trees after each transaction.
 2. Call `PPRouterETH.depositExactSharesNative` with 0.2 ETH, a fresh label and empty ASP data. Request 0.1 ppETH and let the router refund the excess ETH. Recover the note from the vault’s `Note` event in a fresh SDK instance. Check its commitment timestamp and confirm `spentNullifiers` is zero for its nullifier.
 3. Prepare a payment of 0.06 ppETH to the second account with 0.04 ppETH change. Use the recipient’s onchain viewing key. Set a separate transaction sender as processor, with empty data and zero public withdrawal. Use a test approval tree containing a dummy leaf followed by the deposit label hash.
 4. **Check the approval boundary.** The unmodified vault rejected this proof with `PoolVault_InvalidASPRoot`. On the fork only, replace the registry with a stub returning the test root. Keep the vault, verifiers, routers and Aave contracts unchanged.
@@ -92,7 +92,7 @@ Use the [release artifacts](https://github.com/0xbow-io/privacy-pools-website-v2
 
 Open the [withdrawal in block 26,301,248](https://etherscan.io/tx/0x46ba8b71b6f85fc63f5066a6666900bcf0f1aa67a7eecfee3c1a367a1f0f97dc#eventlog). The sender called [PPRouterETH.withdrawToUnderlying](https://etherscan.io/address/0x77613D670BB9fD48A9898D0eac8ebf21B566F960#code) directly. In `WithdrawnToUnderlying`, the recipient matches the sender and the relay fee is zero. The proof names the router as the processor because the router calls the vault.
 
-The receipt cannot tell us how the sender obtained the note, list, state or proof. The [released app](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/components/withdraw-modal-provider.tsx#L4504-L4518) requests a relayer quote.
+The receipt cannot tell us how the sender obtained the note, list, state or proof. The [released app](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/components/withdraw-modal-provider.tsx#L4504-L4518) requests a relayer quote.
 
 ## Check an Ethereum reshield
 
@@ -104,7 +104,7 @@ Call [RelaySwaps.executeUnwrapped](https://etherscan.io/address/0xd0395c08DD8eA7
 
 ### What to save
 
-A new deposit needs the ASP’s public key to encrypt the data for screening. The [app](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/services/sdk-setup.ts#L599-L610) checks its [public feed](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/services/public-asp-cache.ts#L73-L90) and a configured fallback. The onchain list root authenticates the list, not this key.
+A new deposit needs the ASP’s public key to encrypt the data for screening. The [app](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/sdk-setup.ts#L599-L610) checks its [public feed](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/public-asp-cache.ts#L73-L90) and a configured fallback. The onchain list root authenticates the list, not this key.
 
 On 19 December 2026 the [public endpoint](https://api-v2.0xbow.io/public-key) returned `0x3f651e2321b9b78c3690064b025b610942cbf755e28d44726378cf853cfd8f34`. This is a historical test input. With the provider offline, `ASPClient.getASPPublicKey()` raised `ASPUnavailable`. Passing the saved key as `publicKey` let the SDK return it without calling the provider. If the ASP rotates the key, users need a current copy.
 

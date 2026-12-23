@@ -697,6 +697,23 @@ describe('getProjects', () => {
       expect(problems).toEqual([])
     })
 
+    it('names an improvement for every yellow and red power of a live project', () => {
+      const missing = projects
+        .filter((project) => project.archivedAt === undefined)
+        .flatMap(({ id, parties }) =>
+          (parties?.slices ?? []).flatMap((slice) =>
+            slice.cells
+              .filter(({ sentiment, improvement }) => {
+                const improvable =
+                  sentiment === 'warning' || sentiment === 'bad'
+                return improvable && !improvement
+              })
+              .map(({ verb }) => `${id} ${slice.id} ${verb}`),
+          ),
+        )
+      expect(missing).toEqual([])
+    })
+
     it('keeps actionable steps in order with a single wait instruction', () => {
       const problems: string[] = []
       for (const { project, privacyInfo } of privacyProjects) {
@@ -754,6 +771,43 @@ describe('getProjects', () => {
                 `${project.id} ${step.name}: ${text} links a download`,
               )
             }
+          }
+        }
+      }
+      expect(problems).toEqual([])
+    })
+
+    // A contract the project does not list leaves its power without a link, and nothing else catches it.
+    it('every compliance source names a known contract and a valid check date', () => {
+      const problems: string[] = []
+      for (const { project, privacyInfo } of privacyProjects) {
+        const compliance = privacyInfo.compliance
+        if (!compliance) continue
+        const contractNames = new Set(
+          Object.values(project.contracts?.addresses ?? {})
+            .flat()
+            .map((c) => c.name),
+        )
+        const sources = [
+          ...compliance.ladders.flatMap((ladder) =>
+            ladder.layers.flatMap((layer) =>
+              layer.rungs.flatMap((rung) =>
+                rung.powers.map((power) => power.source),
+              ),
+            ),
+          ),
+          ...(compliance.disclosure ? [compliance.disclosure.source] : []),
+        ]
+        for (const source of sources) {
+          if ('contract' in source && !contractNames.has(source.contract)) {
+            problems.push(`${project.id}: unknown contract ${source.contract}`)
+          }
+          if (
+            'url' in source &&
+            source.checked !== undefined &&
+            !isDay(source.checked)
+          ) {
+            problems.push(`${project.id}: ${source.checked}`)
           }
         }
       }

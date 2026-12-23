@@ -31,7 +31,7 @@ export const REFERENCE_APP = {
         "Sends ten of the user's deposit addresses per request to Tacit's relay at every sign-in, with no setting for the user's own node.",
       fix: 'Read each deposit address in its own request and offer an own-node setting, as anon.wei does.',
       source: 'https://tacit.finance/pay/eth/',
-      checked: '2026-12-16',
+      checked: '2026-12-21',
     },
   ],
 } satisfies ProjectPrivacyReferenceApp
@@ -47,6 +47,10 @@ export const tacitPayParties = defineParties({
     see: {
       sentiment: 'warning',
       text: 'The pattern of unused outputs narrows the set to 56 possible funders. Excluding addresses that received at least 90% back leaves 49.',
+      improvement: {
+        to: 'good',
+        text: 'Fill unused outputs the same way in every wallet, and reach 1,000 depositors who keep funds in the pool.',
+      },
       sources: [
         { contract: 'TacitEvmPool' },
         {
@@ -66,6 +70,10 @@ export const tacitPayParties = defineParties({
     see: {
       sentiment: 'warning',
       text: 'The page in the pinned contract cannot change. Loading a saved copy with its hash checked takes command-line work.',
+      improvement: {
+        to: 'good',
+        text: 'Publish the pinned page on IPFS as well, so users can load it by its hash without the command line.',
+      },
       sources: [
         {
           contract: 'TacitPay8244',
@@ -86,6 +94,10 @@ export const tacitPayParties = defineParties({
     see: {
       sentiment: 'warning',
       text: 'Keeping deposit lookups and exits apart takes a local node in both wallets and a separate route that hides your IP.',
+      improvement: {
+        to: 'good',
+        text: 'Look deposits up in bulk and drop the recipient check, so users need no node of their own.',
+      },
       sources: [
         {
           title: 'Deposit addresses read one per request from random nodes',
@@ -157,6 +169,10 @@ export const tacitPayParties = defineParties({
     see: {
       sentiment: 'warning',
       text: 'An elliptic-curve break exposes notes derived from a wallet that has sent transactions. An independent secret avoids that link.',
+      improvement: {
+        to: 'good',
+        text: 'Create a random key at sign-in by default. This also needs the Public change above.',
+      },
       sources: [
         {
           title: 'The key is a hash of one wallet signature',

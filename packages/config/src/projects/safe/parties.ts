@@ -15,6 +15,10 @@ export const safeParties = defineParties({
     take: {
       sentiment: 'bad',
       text: 'A changed page can ask owners to sign a call that transfers control of the Safe. Raw calldata hides that effect.',
+      improvement: {
+        to: 'good',
+        text: 'Publish the build settings, so anyone can rebuild the release pinned on IPFS.',
+      },
       sources: [
         {
           title: 'Safe transaction hashes computed in the browser',
@@ -28,6 +32,10 @@ export const safeParties = defineParties({
     stop: {
       sentiment: 'warning',
       text: 'Without the Client Gateway, owners can collect signatures offline. Anyone can submit the signed transaction to the Safe.',
+      improvement: {
+        to: 'good',
+        text: 'Let owners collect signatures in the app without the Client Gateway.',
+      },
       sources: [
         {
           contract: 'Safe_v1_5_0',
@@ -38,6 +46,10 @@ export const safeParties = defineParties({
     take: {
       sentiment: 'bad',
       text: 'The gateway supplies both the proposal and its decoded summary. A substituted call can transfer control if enough owners sign it.',
+      improvement: {
+        to: 'good',
+        text: 'Decode each proposal from its raw data in the app, and warn when it could change owners, modules or code.',
+      },
       sources: [
         {
           title: 'Safe{Wallet} rebuilds the proposal from gateway data',

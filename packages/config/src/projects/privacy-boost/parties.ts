@@ -6,6 +6,11 @@ const PROTOCOL =
   'https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/contracts/src/'
 const SDK = 'https://www.npmjs.com/package/@sunnyside-io/privacy-boost/v/1.2.5'
 
+const RELEASE = {
+  to: 'good',
+  text: "Publish the vault's source and a release that users can rebuild and load by its hash.",
+} as const
+
 export function privacyBoostParties(multisig: string, delay: string) {
   return defineParties({
     scope: 'Deposit WETH or USDC, transfer privately and withdraw on Base.',
@@ -13,6 +18,10 @@ export function privacyBoostParties(multisig: string, delay: string) {
       see: {
         sentiment: 'bad',
         text: 'One address made 4,985 of 5,084 processed WETH deposits. Even counting portal addresses separately, only 43 addresses funded WETH deposits and 41 funded USDC deposits.',
+        improvement: {
+          to: 'warning',
+          text: 'Reach 50 independent depositors per token.',
+        },
         sources: [
           { contract: 'PrivacyBoost' },
           {
@@ -40,6 +49,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
       see: {
         sentiment: 'bad',
         text: 'Sunnyside Labs serves a closed vault at every visit and can change it to read your notes.',
+        improvement: RELEASE,
         sources: [
           {
             section: 'reference-app',
@@ -50,6 +60,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
       take: {
         sentiment: 'bad',
         text: 'A changed vault can copy the recovery phrase that controls your account.',
+        improvement: RELEASE,
         sources: [
           {
             section: 'reference-app',
@@ -63,6 +74,10 @@ export function privacyBoostParties(multisig: string, delay: string) {
       see: {
         sentiment: 'bad',
         text: "The operator's server gets the login wallet and each private send's recipient, and Alchemy the wallet that submits a withdrawal.",
+        improvement: {
+          to: 'warning',
+          text: 'Keep the login wallet and recipients from the server, and let users set their own RPC.',
+        },
         sources: [
           {
             title:
@@ -85,6 +100,10 @@ export function privacyBoostParties(multisig: string, delay: string) {
       stop: {
         sentiment: 'bad',
         text: 'Sunnyside Labs can cut off the hosted wallet. It offers no way to switch the backend or the RPC provider.',
+        improvement: {
+          to: 'warning',
+          text: 'Let users run the backend themselves and choose their RPC provider.',
+        },
         sources: [
           {
             section: 'reference-app',
@@ -106,6 +125,10 @@ export function privacyBoostParties(multisig: string, delay: string) {
       see: {
         sentiment: 'bad',
         text: "The operator's enclave, the only relay the contracts allow, decrypts every transfer and note. Its code is closed.",
+        improvement: {
+          to: 'warning',
+          text: "Publish the enclave's code, let the contracts accept only its attested image and announce upgrades 7 days ahead. Give no auditor access to past activity.",
+        },
         sources: [
           { contract: 'AuditGateway' },
           {
@@ -117,6 +140,10 @@ export function privacyBoostParties(multisig: string, delay: string) {
       stop: {
         sentiment: 'bad',
         text: `The enclave can refuse transfers. Without it, you can request a public withdrawal that reveals your account and notes. It takes ${delay}.`,
+        improvement: {
+          to: 'warning',
+          text: 'Accept transfers that users prove and submit themselves, and announce upgrades 7 days ahead.',
+        },
         sources: [
           {
             contract: 'PrivacyBoost',
@@ -131,6 +158,10 @@ export function privacyBoostParties(multisig: string, delay: string) {
       take: {
         sentiment: 'bad',
         text: `The ${multisig} admin multisig can upgrade the pool immediately, even while a forced withdrawal waits.`,
+        improvement: {
+          to: 'warning',
+          text: 'Give notice of upgrades that outlasts a forced withdrawal by at least 7 days, and release a tool for that withdrawal.',
+        },
         sources: [
           { section: 'permissions', title: 'Admin and operator multisigs' },
         ],
@@ -140,6 +171,10 @@ export function privacyBoostParties(multisig: string, delay: string) {
       see: {
         sentiment: 'bad',
         text: 'An elliptic-curve break recovers the enclave key, opening transfers and direct deposits. Portal deposits publish no ciphertext.',
+        improvement: {
+          to: 'warning',
+          text: 'Encrypt notes and deposits with a post-quantum key exchange. This also needs the Public change above.',
+        },
         sources: [
           {
             title: 'Every output and deposit ciphertext carries an enclave key',

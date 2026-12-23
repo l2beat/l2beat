@@ -22,7 +22,6 @@ export type FrameTarget =
   | 'stark'
   | 'sender'
   | 'paymaster'
-  | 'canonicalPaymaster'
   | 'expiry'
   | 'factory'
   | 'contract'
@@ -52,7 +51,6 @@ export const TARGETS: Record<
   VERIFY: [
     { target: 'sender', label: 'Sender' },
     { target: 'paymaster', label: 'Paymaster' },
-    { target: 'canonicalPaymaster', label: 'Canonical paymaster' },
     { target: 'expiry', label: 'Expiry verifier' },
   ],
   SENDER: [{ target: 'contract', label: 'Any address' }],
@@ -68,7 +66,7 @@ export const SCOPE_LABELS: Record<ApprovalScope, string> = {
   both: 'Approves execution and payment',
 }
 
-/** Gas of the protocol verifiers (160-bit leanSPHINCS per open PR #12932). A STARK checked by a contract needs more than MAX_VERIFY_GAS. */
+/** Gas of the protocol verifiers. Contract verifiers (such as STARKs) are not relayed in the public mempool. */
 const PROOF_GAS: Partial<Record<FrameTarget, number>> = {
   secp256k1: 3_000,
   leanSphincs: 23_500,
@@ -82,18 +80,22 @@ const PROOF_GAS: Partial<Record<FrameTarget, number>> = {
  */
 const WARM_ACCESS = 100
 const COLD_ACCOUNT_ACCESS = 3_000
-/** EIP-8038's execution cost of creating an account: ACCOUNT_WRITE plus COLD_ACCOUNT_ACCESS. */
-const CREATE_ACCESS = 12_000
 
 export const MAX_FRAMES = 64
 const MAX_VERIFY_GAS = 100_000
 const MAX_TX_GAS = 16_777_216
-const FRAME_TX_INTRINSIC_COST = 12_000
+const FRAME_TX_INTRINSIC_COST = 9_000
 const FLOOR_GAS_PER_BYTE = 64
+const PROOF_FLOOR_GAS_PER_BYTE = 48
 /** Minimum RLP byte lengths of protocol proof frames (66-to-82-byte claim + proof + RLP framing). */
 const MIN_PROOF_RLP_BYTES: Partial<Record<FrameTarget, number>> = {
   secp256k1: 164,
   leanSphincs: 6_889,
+}
+/** Signature bytes inside protocol proof frames priced at PROOF_FLOOR_GAS_PER_BYTE. */
+const MIN_PROOF_BYTES: Partial<Record<FrameTarget, number>> = {
+  secp256k1: 65,
+  leanSphincs: 6_772,
 }
 const MIN_OTHER_FRAME_RLP_BYTES = 9
 
@@ -150,34 +152,6 @@ export function simulate(frames: FrameSpec[]): Verdict {
           frame: i,
           reason:
             'A SENDER frame runs before any frame approves execution, so the transaction is invalid.',
-        },
-      }
-    }
-    if (
-      frame.mode === 'VERIFY' &&
-      frame.target === 'canonicalPaymaster' &&
-      !frames
-        .slice(0, i)
-        .some((f) => f.mode === 'PROOF' && f.target === 'secp256k1')
-    ) {
-      return {
-        invalid: {
-          frame: i,
-          reason:
-            'A canonical paymaster checks its owner’s secp256k1 claim, so it reverts without a secp256k1 PROOF frame before it and makes the transaction invalid.',
-        },
-      }
-    }
-    if (
-      frame.mode === 'VERIFY' &&
-      frame.target === 'canonicalPaymaster' &&
-      frame.scope !== 'payment'
-    ) {
-      return {
-        invalid: {
-          frame: i,
-          reason:
-            'A canonical paymaster always approves payment, so without the payment flag its approval reverts and makes the transaction invalid.',
         },
       }
     }
@@ -263,15 +237,19 @@ function checkStatic(
   }
   const minFloorGas =
     FRAME_TX_INTRINSIC_COST +
-    frames.reduce(
-      (sum, f) =>
+    frames.reduce((sum, f) => {
+      if (f.mode !== 'PROOF') {
+        return sum + MIN_OTHER_FRAME_RLP_BYTES * FLOOR_GAS_PER_BYTE
+      }
+      const rlpBytes =
+        MIN_PROOF_RLP_BYTES[f.target] ?? MIN_OTHER_FRAME_RLP_BYTES
+      const proofBytes = MIN_PROOF_BYTES[f.target] ?? 0
+      return (
         sum +
-        (f.mode === 'PROOF'
-          ? (MIN_PROOF_RLP_BYTES[f.target] ?? MIN_OTHER_FRAME_RLP_BYTES)
-          : MIN_OTHER_FRAME_RLP_BYTES),
-      0,
-    ) *
-      FLOOR_GAS_PER_BYTE
+        (rlpBytes - proofBytes) * FLOOR_GAS_PER_BYTE +
+        proofBytes * PROOF_FLOOR_GAS_PER_BYTE
+      )
+    }, 0)
   if (minFloorGas > MAX_TX_GAS) {
     return {
       reason: `Its minimum calldata floor (${formatNumberWithCommas(minFloorGas)} gas) exceeds the ${formatNumberWithCommas(MAX_TX_GAS)}-gas transaction limit.`,
@@ -280,16 +258,11 @@ function checkStatic(
   return undefined
 }
 
-/** The validation prefixes the public mempool relays, after any proof and expiry frames. */
+/** The validation prefix the public mempool relays, after any protocol proof and expiry frames. */
 export const RELAYED_SHAPES: {
   name: string
   frames: ((f: FrameSpec) => boolean)[]
-}[] = [
-  { name: 'Self relay', frames: [isSelfVerify] },
-  { name: 'Self relay, new account', frames: [isDeploy, isSelfVerify] },
-  { name: 'Paymaster', frames: [isOnlyVerify, isPay] },
-  { name: 'Paymaster, new account', frames: [isDeploy, isOnlyVerify, isPay] },
-]
+}[] = [{ name: 'Self relay', frames: [isSelfVerify] }]
 
 function checkMempool(
   frames: FrameSpec[],
@@ -312,17 +285,17 @@ function checkMempool(
     return { relayed: false, reason: shapeMismatch(rest) }
   }
 
-  if (prefix.some((f) => f.target === 'stark')) {
+  if (prefix.some((f) => f.mode === 'PROOF' && f.target === 'stark')) {
     return {
       relayed: false,
       reason:
-        'A STARK checked by a contract needs more than the 100,000 gas the mempool allows for validation.',
+        'The public mempool only relays PROOF frames targeting protocol verifiers (secp256k1 or leanSPHINCS), not contract verifiers.',
     }
   }
   // The cap covers the execution limits of the whole prefix: each proof
-  // frame's verifier and its access, at least the target's access for
-  // every other frame, and the account a deploy frame creates. What the
-  // factory, initcode and VERIFY code run on top isn't modelled.
+  // frame's verifier and its access, plus at least the target's access for
+  // any expiry frame and the sender's VERIFY frame. What VERIFY code runs on
+  // top isn't modelled.
   const accessed = new Set<FrameTarget>(['sender'])
   const minimumGas = prefix.reduce((sum, f) => {
     if (f.mode === 'PROOF') {
@@ -330,13 +303,12 @@ function checkMempool(
     }
     const cold = !accessed.has(f.target)
     accessed.add(f.target)
-    const created = isDeploy(f) ? CREATE_ACCESS : 0
-    return sum + (cold ? COLD_ACCOUNT_ACCESS : WARM_ACCESS) + created
+    return sum + (cold ? COLD_ACCOUNT_ACCESS : WARM_ACCESS)
   }, 0)
   if (minimumGas > MAX_VERIFY_GAS) {
     return {
       relayed: false,
-      reason: `Its validation prefix needs at least ${formatNumberWithCommas(minimumGas)} gas for its proofs, for entering each frame and for any account it creates, over the 100,000 the mempool allows.`,
+      reason: `Its validation prefix needs at least ${formatNumberWithCommas(minimumGas)} gas for its proofs and frame entries, over the 100,000 the mempool allows.`,
     }
   }
   if (frames.slice(payerFrame + 1).some((f) => f.mode === 'VERIFY')) {
@@ -347,22 +319,10 @@ function checkMempool(
     }
   }
 
-  const payer = prefix[payerFrame]?.target
-  const note =
-    payer === 'paymaster'
-      ? ' Nodes relay one pending transaction at a time per paymaster that isn’t canonical.'
-      : payer === 'canonicalPaymaster'
-        ? ' Nodes reserve the canonical paymaster’s balance for it.'
-        : shape.frames.includes(isPay)
-          ? ' The sender pays in the paymaster’s place.'
-          : ''
   const left = formatNumberWithCommas(MAX_VERIFY_GAS - minimumGas)
-  const code = shape.frames.includes(isDeploy)
-    ? 'its factory, initcode and VERIFY code fit'
-    : 'its VERIFY code fits'
   return {
     relayed: true,
-    reason: `Matches “${shape.name}”, provided ${code} in the ${left} gas of validation left.${note}`,
+    reason: `Matches “${shape.name}”, provided its VERIFY code fits in the ${left} gas of validation left.`,
   }
 }
 
@@ -370,8 +330,11 @@ function shapeMismatch(rest: FrameSpec[]) {
   if (rest.some((f) => f.mode === 'SENDER')) {
     return 'A SENDER frame runs inside the validation prefix, before anyone has paid.'
   }
-  if (rest.some((f) => f.mode === 'DEFAULT' && !isDeploy(f))) {
-    return 'A DEFAULT frame other than an unbatched deploy runs before anyone has paid.'
+  if (rest.some(isDeploy)) {
+    return 'Deployments during validation are excluded from the public mempool.'
+  }
+  if (rest.some((f) => f.mode === 'DEFAULT')) {
+    return 'A DEFAULT frame runs inside the validation prefix, before anyone has paid.'
   }
   if (rest.some((f) => f.target === 'expiry')) {
     return 'The expiry frame must come right after the proof frames.'
@@ -379,22 +342,14 @@ function shapeMismatch(rest: FrameSpec[]) {
   if (rest.some((f) => f.mode === 'VERIFY' && !f.scope)) {
     return 'Its validation prefix has a VERIFY frame that approves nothing.'
   }
-  if (rest.filter(isDeploy).length > 1) {
-    return 'Its validation prefix deploys more than once.'
+  if (rest.some((f) => f.scope === 'payment' || f.scope === 'execution')) {
+    return 'Sponsored or two-step payment approval is excluded from the public mempool.'
   }
-  return 'Its validation prefix matches none of the four relayed shapes.'
+  return 'The public mempool only relays self-paying transactions where the sender approves execution and payment in one VERIFY frame.'
 }
 
 function isSelfVerify(f: FrameSpec) {
   return f.mode === 'VERIFY' && f.target === 'sender' && f.scope === 'both'
-}
-
-function isOnlyVerify(f: FrameSpec) {
-  return f.mode === 'VERIFY' && f.target === 'sender' && f.scope === 'execution'
-}
-
-function isPay(f: FrameSpec) {
-  return f.mode === 'VERIFY' && f.scope === 'payment'
 }
 
 function isDeploy(f: FrameSpec) {

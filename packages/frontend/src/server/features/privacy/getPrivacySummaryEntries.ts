@@ -15,7 +15,9 @@ import {
 } from '~/components/table/utils/rowType'
 import { env } from '~/env'
 import { isVerifiedBuild } from '~/pages/privacy/referenceAppUi'
+import { compareSovereignty } from '~/pages/privacy/summary/compareSovereignty'
 import { getDb } from '~/server/database'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import { manifest } from '~/utils/Manifest'
 import { get7dTvsBreakdown } from '../layer2s/tvs/get7dTvsBreakdown'
 import {
@@ -139,12 +141,16 @@ async function getMockPrivacySummaryEntries(
           totalValueLockedUsd:
             project.tvsConfig === undefined
               ? undefined
-              : Math.random() * 1_000_000_000,
+              : seededNoise('privacy-summary', project.id, 'tvl') *
+                1_000_000_000,
           totalValueLockedChange7d:
             project.tvsConfig === undefined
               ? undefined
-              : Math.random() * 0.4 - 0.2,
-          totalValueDeposited30dUsd: Math.random() * 100_000_000,
+              : seededNoise('privacy-summary', project.id, 'tvl-change') * 0.4 -
+                0.2,
+          totalValueDeposited30dUsd:
+            seededNoise('privacy-summary', project.id, 'deposited') *
+            100_000_000,
           anonymitySet: anonymitySets.get(project.id) ?? {
             status: 'unavailable',
           },
@@ -211,6 +217,19 @@ function getPoolsTracked(project: PrivacyProject): number {
 function comparePrivacySummaryEntries(
   a: PrivacySummaryEntry,
   b: PrivacySummaryEntry,
-) {
-  return a.name.localeCompare(b.name, 'en')
+): number {
+  const bySovereignty = compareSovereignty(a, b)
+  if (bySovereignty !== 0) {
+    return bySovereignty
+  }
+
+  if (a.isTracked !== b.isTracked) {
+    return a.isTracked ? -1 : 1
+  }
+
+  if (a.hasTvl !== b.hasTvl) {
+    return a.hasTvl ? -1 : 1
+  }
+
+  return (b.totalValueLockedUsd ?? 0) - (a.totalValueLockedUsd ?? 0)
 }

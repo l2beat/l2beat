@@ -20,6 +20,7 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { tacitPayCompliance } from './compliance'
 import {
   REFERENCE_APP,
   REFERENCE_PAGE,
@@ -258,7 +259,7 @@ export const tacitPay: BaseProject = {
       text: 'Hides which deposit funds which withdrawal, and who pays whom and how much inside the pool. Deposits and withdrawals show address and amount.',
     },
     advice: tacitPayAdvice,
-
+    compliance: tacitPayCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('tacit-pay', 'upgradesAndGovernance'),
     },

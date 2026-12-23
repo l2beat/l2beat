@@ -36,10 +36,6 @@ If Open Anonymity refuses to close your note, you can request an escape while th
 
 A valid challenge proves you used that balance for a request. It links the request to your deposit and returns the note to active status. You need an updated signature to try again. If the note expires while active, anyone can send its balance to the treasury.
 
-### Compliance
-
-The vault has no onchain screening. The operator can refuse keys or clearance.
-
 ### Fees
 
 Usage is billed in USD and converted to ETH through a Chainlink feed, with no fee on top of the provider's price. The unused balance returns at withdrawal.

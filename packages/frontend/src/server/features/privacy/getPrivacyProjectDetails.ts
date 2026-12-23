@@ -9,6 +9,7 @@ import type {
   ProjectParties,
   ProjectPermissions,
   ProjectPrivacyApprovedList,
+  ProjectPrivacyCompliance,
   ProjectPrivacyInfo,
   ProjectPrivacyReferenceApp,
   ProjectStatuses,
@@ -30,6 +31,7 @@ import {
   getProjectOssification,
   type ProjectOssificationView,
 } from '~/server/features/projects/ossification/getProjectOssification'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import { ps } from '~/server/projects'
 import { getLogger } from '~/server/utils/logger'
 import { calculatePercentageChange } from '~/utils/calculatePercentageChange'
@@ -91,6 +93,7 @@ export interface PrivacyProjectDetails {
   approvedListExtractor: ProjectPrivacyApprovedList['extractor'] | undefined
   hasTvl: boolean
   detailedDescription?: string
+  compliance?: ProjectPrivacyCompliance
   upgradesAndGovernance?: ProjectUpgradesAndGovernance
   attributes: PrivacyAttribute[]
   milestones: Milestone[]
@@ -327,6 +330,7 @@ export async function getPrivacyProjectDetails(
     detailedDescription:
       project.privacyInfo.detailedDescription ??
       project.display.detailedDescription,
+    compliance: project.privacyInfo.compliance,
     upgradesAndGovernance: project.privacyInfo.upgradesAndGovernance,
     attributes: project.privacyInfo.attributes ?? [],
     milestones: [...(project.milestones ?? [])].sort(
@@ -403,12 +407,12 @@ async function getRelayerStat(
       case 'onchainEvents':
         return {
           kind: 'activeRelayers',
-          value: Math.round(Math.random() * 20),
+          value: Math.round(seededNoise('privacy-relayers', project.id) * 20),
         }
       case 'railgunWaku':
         return {
           kind: 'avgDailyRelayers',
-          value: Math.round(Math.random() * 20),
+          value: Math.round(seededNoise('privacy-relayers', project.id) * 20),
         }
       default:
         assertUnreachable(tracking)
@@ -492,6 +496,8 @@ function getMockPrivacyProjectFlowData(
   to: UnixTime,
 ): PrivacyProjectFlowData {
   const projectId = project.id
+  const noise = (...keys: (string | number)[]) =>
+    seededNoise('privacy-details', projectId, ...keys)
   const bucketIds = project.privacyInfo.tokens.flatMap((token) =>
     token.buckets.map((bucket) => bucket.id),
   )
@@ -501,12 +507,15 @@ function getMockPrivacyProjectFlowData(
     (bucketId): PrivacyFlowBucketTotalRecord => ({
       projectId,
       bucketId,
-      depositCount: Math.round(Math.random() * 5000),
-      withdrawalCount: Math.round(Math.random() * 5000),
+      depositCount: Math.round(noise('totals', bucketId, 'deposits') * 5000),
+      withdrawalCount: Math.round(
+        noise('totals', bucketId, 'withdrawals') * 5000,
+      ),
       depositAmount: 0n,
       withdrawalAmount: 0n,
-      depositValueUsd: Math.random() * 10_000_000,
-      withdrawalValueUsd: Math.random() * 10_000_000,
+      depositValueUsd: noise('totals', bucketId, 'deposit-usd') * 10_000_000,
+      withdrawalValueUsd:
+        noise('totals', bucketId, 'withdrawal-usd') * 10_000_000,
     }),
   )
 
@@ -517,12 +526,18 @@ function getMockPrivacyProjectFlowData(
         projectId,
         bucketId,
         timestamp: UnixTime(timestamp),
-        depositCount: Math.round(Math.random() * 100),
-        withdrawalCount: Math.round(Math.random() * 100),
+        depositCount: Math.round(
+          noise('daily', bucketId, timestamp, 'deposits') * 100,
+        ),
+        withdrawalCount: Math.round(
+          noise('daily', bucketId, timestamp, 'withdrawals') * 100,
+        ),
         depositAmount: 0n,
         withdrawalAmount: 0n,
-        depositValueUsd: Math.random() * 100_000,
-        withdrawalValueUsd: Math.random() * 100_000,
+        depositValueUsd:
+          noise('daily', bucketId, timestamp, 'deposit-usd') * 100_000,
+        withdrawalValueUsd:
+          noise('daily', bucketId, timestamp, 'withdrawal-usd') * 100_000,
       })
     }
   }
@@ -535,14 +550,17 @@ function getMockPrivacyProjectFlowData(
       tokenId,
       amount: 0,
       value: 0,
-      valueForProject: Math.random() * 5_000_000,
+      valueForProject: noise('token-value', tokenId) * 5_000_000,
       valueForSummary: 0,
       priceUsd: 0,
     }),
   )
 
   const bucketTvls = new Map(
-    bucketIds.map((bucketId) => [bucketId, Math.random() * 1_000_000]),
+    bucketIds.map((bucketId) => [
+      bucketId,
+      noise('bucket-tvl', bucketId) * 1_000_000,
+    ]),
   )
 
   return { totals, daily30d, tokenValues, bucketTvls }

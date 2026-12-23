@@ -29,8 +29,8 @@ export function getBadgeWithParams(badge: Badge): BadgeWithParams | undefined {
   if (!imageParams) return undefined
 
   const result = {
-    ...badge,
     ...imageParams,
+    ...badge,
   }
   badgesParams[badge.id] = imageParams
 

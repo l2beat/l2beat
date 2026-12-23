@@ -98,6 +98,32 @@
           }
         ]
       }
+    },
+    {
+      "mode": "auto",
+      "id": "aztecnetworkv6-WETH",
+      "priceId": "weth",
+      "symbol": "WETH",
+      "name": "Wrapped Ether",
+      "iconUrl": "https://assets.coingecko.com/coins/images/2518/large/weth.png?1696503332",
+      "amount": {
+        "type": "balanceOfEscrow",
+        "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "chain": "ethereum",
+        "escrowAddress": "0x1343b7E36E0B1aA3d6682BCB772196e24363e416",
+        "decimals": 18,
+        "sinceTimestamp": 1796993867
+      },
+      "category": "ether",
+      "source": "custom-canonical",
+      "isAssociated": false,
+      "bridgedUsing": {
+        "bridges": [
+          {
+            "name": "Canonical + additional trust assumptions"
+          }
+        ]
+      }
     }
   ]
 }

@@ -7,6 +7,15 @@ const SRC =
 const OA_CHAT =
   'https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/'
 
+const SELF_RECOVERY = {
+  to: 'warning',
+  text: 'Renounce ownership of the vault. Let a challenged escape pay the last signed balance minus the disputed request.',
+} as const
+const RELEASE = {
+  to: 'good',
+  text: "Publish the app's full source and a release that users can rebuild and load by its hash.",
+} as const
+
 export function zkapiParties(
   setup: TrustedSetup,
   v: { challengePeriod: string; noteTtl: string },
@@ -36,6 +45,7 @@ export function zkapiParties(
       see: {
         sentiment: 'bad',
         text: 'Open Anonymity can change the hosted chat app at any visit to link your requests to your deposit.',
+        improvement: RELEASE,
         sources: [
           {
             title: 'Hosted app loads Fathom Analytics',
@@ -47,6 +57,7 @@ export function zkapiParties(
       take: {
         sentiment: 'bad',
         text: 'The page can read the note secret and funding key from browser storage and spend your funds.',
+        improvement: RELEASE,
         sources: [
           {
             title: 'Funding key and note storage',
@@ -65,6 +76,10 @@ export function zkapiParties(
       see: {
         sentiment: 'bad',
         text: 'The operator sees the price tier of each request. On 20 December 2026 only ten notes were active and unexpired. Some may lack enough credit.',
+        improvement: {
+          to: 'warning',
+          text: 'Reach 50 active notes with enough credit for the same price tier.',
+        },
         sources: [
           {
             contract: 'ZkApiVault',
@@ -87,6 +102,10 @@ export function zkapiParties(
       stop: {
         sentiment: 'bad',
         text: 'Open Anonymity can refuse to issue an API key, cutting off access to the models.',
+        improvement: {
+          to: 'warning',
+          text: 'Let anyone issue API keys against the same notes.',
+        },
         sources: [{ title: 'API key issuance', url: SRC + 'docs/api-spec.md' }],
       },
       take: {
@@ -111,6 +130,7 @@ export function zkapiParties(
       stop: {
         sentiment: 'bad',
         text: 'The owner can pause deposits and new escape requests immediately. You can still finalize an unchallenged pending request.',
+        improvement: SELF_RECOVERY,
         sources: [
           {
             contract: 'ZkApiVault',
@@ -121,6 +141,7 @@ export function zkapiParties(
       take: {
         sentiment: 'bad',
         text: `The owner can block new escapes until notes expire after about ${v.noteTtl}, then send the balance to its treasury. The operator has ${v.challengePeriod} to cancel a pending escape with a matching request proof. It can then withhold the next signed balance.`,
+        improvement: SELF_RECOVERY,
         sources: [
           {
             contract: 'ZkApiVault',

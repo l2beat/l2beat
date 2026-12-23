@@ -1,11 +1,21 @@
 // biome-ignore-all lint/plugin/dotSeparator: Markdown for agents, which is not wrapped by us
-import type { PartySource } from '@l2beat/config'
+import type { PartySource, ProjectParties } from '@l2beat/config'
 import compact from 'lodash/compact'
-import { PARTY_INTRO, PARTY_VERBS } from '~/components/parties/partyDetails'
+import {
+  getPartyImprovements,
+  IMPROVEMENTS,
+  PARTY_INTRO,
+  PARTY_VERBS,
+} from '~/components/parties/partyDetails'
 import type { PartiesSectionProps } from '~/components/projects/sections/parties/PartiesSection'
 import type { PrivacyAdviceSectionProps } from '~/components/projects/sections/privacy/PrivacyAdviceSection'
 import type { PrivacyAssetsBreakdownSectionProps } from '~/components/projects/sections/privacy/PrivacyAssetsBreakdownSection'
+import type { PrivacyComplianceSectionProps } from '~/components/projects/sections/privacy/PrivacyComplianceSection'
 import { ADVICE, getWaitInstruction } from '~/pages/privacy/adviceUi'
+import {
+  COMPLIANCE,
+  getComplianceLayerLabel,
+} from '~/pages/privacy/complianceUi'
 import { PRIVACY_METHODOLOGY_PATH } from '~/pages/privacy/methodology/paths'
 import {
   formatBucketLabel,
@@ -98,15 +108,62 @@ export function renderPrivacyAdvice({
   ])
 }
 
+/**
+ * Where the project stands on privacy and on funds, for the protocol and the
+ * reference app apart when they differ, then what a user can prove, like the
+ * HTML.
+ */
+export function renderPrivacyCompliance({
+  compliance,
+  referenceAppLabel,
+}: Pick<PrivacyComplianceSectionProps, 'compliance' | 'referenceAppLabel'>) {
+  const { disclosure } = compliance
+  return joinBlocks([
+    compliance.description,
+    ...compliance.ladders.flatMap((ladder) =>
+      ladder.layers.flatMap((layer) => {
+        const label = layer.id
+          ? `${ladder.label}, ${getComplianceLayerLabel(layer.id, referenceAppLabel)}`
+          : ladder.label
+        return layer.rungs.map((rung) =>
+          joinBlocks([
+            `**${label}:** ${rung.label}. ${rung.description}`,
+            bulletList(
+              rung.powers.map(({ text, source }) =>
+                'url' in source
+                  ? `${text} ${link(source.title, source.url)}`
+                  : text,
+              ),
+            ),
+          ]),
+        )
+      }),
+    ),
+    disclosure
+      ? joinBlocks([
+          `**${COMPLIANCE.disclosureLabel}:** ${disclosure.label}. ${disclosure.description} ${COMPLIANCE.disclosureTool} ${link(disclosure.tool.name, disclosure.tool.url)}.`,
+          renderSources([disclosure.source]),
+        ])
+      : `**${COMPLIANCE.disclosureLabel}:** ${COMPLIANCE.noDisclosure}`,
+  ])
+}
+
 export function renderParties(
   {
     parties,
+    projectName,
     referenceApp,
     software,
     hasAdvice,
+    isUnderReview,
   }: Pick<
     PartiesSectionProps,
-    'parties' | 'referenceApp' | 'software' | 'hasAdvice'
+    | 'parties'
+    | 'projectName'
+    | 'referenceApp'
+    | 'software'
+    | 'hasAdvice'
+    | 'isUnderReview'
   >,
   level: number,
 ) {
@@ -117,6 +174,7 @@ export function renderParties(
     hasAdvice
       ? `We assume you follow the privacy steps${referenceApp ? ' with the reference app' : ''}.`
       : '',
+    isUnderReview ? '' : renderImprovements(parties, projectName),
     referenceApp ? renderReferenceApps(referenceApp) : '',
     software ? joinBlocks(['**Software**', software]) : '',
     ...parties.slices.map((slice) =>
@@ -130,6 +188,24 @@ export function renderParties(
     ),
   ])
 }
+
+function renderImprovements(parties: ProjectParties, projectName: string) {
+  const changes = getPartyImprovements(parties).flatMap((role) =>
+    role.changes.map(({ powers, text }) => {
+      const colours = powers.map(
+        ({ verb, from, to }) => `${PARTY_VERBS[verb]} (${from} to ${to})`,
+      )
+      return `**${role.label}** ${colours.join(', ')}: ${text}`
+    }),
+  )
+  if (changes.length === 0) return ''
+  return joinBlocks([
+    `**${IMPROVEMENTS.getTitle(projectName)}**`,
+    `${IMPROVEMENTS.intro} ${link(IMPROVEMENTS.report.title, IMPROVEMENTS.report.url)}.`,
+    bulletList(changes),
+  ])
+}
+
 function renderSources(sources: PartySource[]) {
   const links = sources.flatMap((source) =>
     'url' in source ? [link(source.title, source.url)] : [],

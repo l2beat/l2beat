@@ -2,6 +2,8 @@ import { assert, UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import { ChartRange, rangeToResolution } from '~/utils/range/range'
 import { rangeToDays } from '~/utils/range/rangeToDays'
 import { getActivityForProjectAndRange } from '../../layer2s/activity/getActivityForProjectAndRange'
@@ -139,6 +141,7 @@ export async function getL2ProjectDaThroughputChart({
 }
 
 function getMockL2ProjectDaThroughputChart({
+  projectId,
   range,
 }: L2ProjectDaThroughputChartParams): L2ProjectDaThroughputChart {
   const days = rangeToDays(range) ?? 730
@@ -151,7 +154,9 @@ function getMockL2ProjectDaThroughputChart({
   let total = 0
   const chart: L2ProjectDaThroughputChartPoint[] = timestamps.map(
     (timestamp) => {
-      const ethereum = Math.random() * 900_000_000 + 90_000_000
+      const ethereum =
+        seededNoise('l2-da-throughput', projectId, timestamp) * 900_000_000 +
+        90_000_000
       total += ethereum
       return [timestamp, ethereum]
     },
@@ -164,7 +169,7 @@ function getMockL2ProjectDaThroughputChart({
 
   return {
     chart,
-    syncedUntil: UnixTime.now(),
+    syncedUntil: getMockNow(),
     stats: {
       total,
       avgPerDay,

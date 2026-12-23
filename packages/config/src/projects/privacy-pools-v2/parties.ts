@@ -5,21 +5,21 @@ import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
 
 export const REFERENCE_APP = {
   name: 'Privacy Pools release bundle',
-  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.9.0',
+  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.9.1',
   since: '2026-11-18',
-  version: '1.9.0',
+  version: '1.9.1',
   delivery: {
     type: 'pinned',
     pin: {
       type: 'ipfs',
-      cid: 'bafybeihu7msdqt7b2rt7fi3l5gm73u7rv2v3qfeb454huswghozu3lk6jq',
+      cid: 'bafybeieh6rzy7ey7yeh34dedcbeyisorgx2cpbqzcgbayllod36l53jbpa',
     },
     rebuild:
-      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/docs/static-releases.md',
+      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/docs/static-releases.md',
   },
   source: {
     repository: 'https://github.com/0xbow-io/privacy-pools-website-v2',
-    commit: 'b04611f6388424a2bf82442952dc0ff3ec4a6c9f',
+    commit: '3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34',
   },
   checkedApps: [
     {
@@ -47,6 +47,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       see: {
         sentiment: 'warning',
         text: 'The public relay fee reveals which asset you sent. A recipient can hash each note’s label and find the first approved list containing that hash.',
+        improvement: {
+          to: 'good',
+          text: 'Hide which asset pays the relay fee, keep labels from recipients and reach 1,000 depositors per asset.',
+        },
         sources: [
           { section: 'privacy-approved-list' },
           { contract: 'PoolVault' },
@@ -113,6 +117,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       see: {
         sentiment: 'warning',
         text: '0xbow can substitute a viewing key and read the recipient’s note. After a reshield, its label alone cannot identify the original deposit.',
+        improvement: {
+          to: 'good',
+          text: "Let the app check the recipient's viewing key against the Keystore contract.",
+        },
         sources: [
           {
             title: 'Account reads come only from the local registry',
@@ -124,7 +132,7 @@ export function privacyPoolsV2Parties(multisig: string) {
           },
           {
             title: "The deposit screen polls a connected wallet's balances",
-            url: WEBSITE + 'components/home/action-hub.tsx#L2412-L2427',
+            url: WEBSITE + 'components/home/action-hub.tsx#L2381-L2396',
           },
           {
             title: 'Viewing keys from the ASP feed are used unchecked',
@@ -140,6 +148,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       stop: {
         sentiment: 'warning',
         text: 'If 0xbow’s relayer or LI.FI stops, you need custom software, the approved list and the ASP’s current public key. Paying gas from linked addresses can expose the payment.',
+        improvement: {
+          to: 'good',
+          text: "Let the app submit without a relayer, swap without LI.FI and read the approved list and the ASP's key from public sources.",
+        },
         sources: [
           {
             title: 'The app needs the ASP’s public key for each deposit',
@@ -163,6 +175,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       take: {
         sentiment: 'warning',
         text: 'LI.FI supplies the swap instructions for a reshield. The app checks that they contain your deposit data, but LI.FI can redirect the output.',
+        improvement: {
+          to: 'good',
+          text: "Let the app decode LI.FI's instructions and refuse any swap whose output does not reach the deposit.",
+        },
         sources: [
           {
             title: 'Checks on the quoted transaction',
@@ -178,6 +194,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       see: {
         sentiment: 'bad',
         text: 'The ASP postman can link the next spend to a deposit by approving only that deposit alongside decoys.',
+        improvement: {
+          to: 'warning',
+          text: 'Let the app refuse a list that approves fewer than 50 depositors of the asset, and delay vault upgrades by 7 days.',
+        },
         sources: [
           { section: 'privacy-approved-list' },
           {
@@ -193,6 +213,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       stop: {
         sentiment: 'bad',
         text: 'The ASP can reject either deposit, before or after the swap. Rejection or a vault pause leaves only a public exit. An Aave reserve freeze stops new deposits.',
+        improvement: {
+          to: 'warning',
+          text: 'Approve deposits automatically after a fixed wait, and announce removals, pauses and upgrades 7 days ahead. Offer pools that hold the asset itself instead of Aave shares.',
+        },
         sources: [
           { section: 'upgrades-and-governance' },
           {
@@ -204,6 +228,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       take: {
         sentiment: 'bad',
         text: `The ${multisig} Safe can upgrade the vault immediately. It can lower the tree limit, blocking ragequit once the tree fills. An Aave reserve pause blocks redemption of the shares you recover.`,
+        improvement: {
+          to: 'warning',
+          text: "Put the Safe's powers behind a 7-day delay, and offer pools that hold the asset itself instead of Aave shares.",
+        },
         sources: [
           {
             contract: 'PoolVault',
@@ -218,6 +246,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       see: {
         sentiment: 'bad',
         text: 'An elliptic-curve break recovers viewing keys from the Keystore, revealing registered accounts’ notes and their deposit history.',
+        improvement: {
+          to: 'warning',
+          text: "Encrypt notes and the ASP's deposit data with a post-quantum key exchange, using keys that do not come from a wallet signature.",
+        },
         sources: [
           {
             contract: 'Keystore',

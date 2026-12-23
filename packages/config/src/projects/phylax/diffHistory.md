@@ -1,3 +1,160 @@
+Generated with discovered.json: 0xa34ebc374726e2ad31e22e9cabd97c3b6f3f6d6c
+
+# Diff at Mon, 21 Dec 2026 22:01:49 GMT:
+
+- id: 333fb795
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1797419393
+- current timestamp: 1797890445
+
+## Description
+
+16 new adopters in the StateOracle, among them Derive v3's SpotVault, WithdrawalOutbox, OnchainActionManager, VerifiableApp, ProxyAdmins and Safes. A 2/3 Safe manages the assertions of Derive v3's contracts.
+
+## Watched changes
+
+```diff
+    contract StateOracle (eth:0x14386aF70E91dFE12aC6243D4B5e087870d7f14D) [phylax/StateOracle] {
+    +++ description: Registry of assertions, rules that enforcers run offchain, per protected contract (adopter). Each adopter has a manager, approved by a registered admin verifier, who adds and removes its assertions. Changes take effect 75 blocks later, and a new assertion needs a proof that a registered DA verifier accepts.
+      values.adopterManagers.eth:0xdF8FcDA97b035a6781F8144a6B37083fE888727C:
++        "eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"
+      values.adopterManagers.eth:0x2e7dF4fAf35a1599979C7E764444e112d936ec42:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      values.adopterManagers.eth:0x09Dc5E4F08F7e8073325e76B5a26b7C1EBA51038:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      values.adopterManagers.eth:0x169a99B9958386a5D91E732Ed08B344946A92391:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      values.adopterManagers.eth:0x3aAa2bB57a0eFeA8F6f89423A923f7107c33471B:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      values.adopterManagers.eth:0x5661f1661f096F6fa4B5D753A4Cd417234fEa63a:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      values.adopterManagers.eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      values.adopterManagers.eth:0xEe900961552Df080712fBeFaEe7152d932b384BC:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      values.adopterManagers.eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      values.adopterManagers.eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      values.adopterManagers.eth:0x4EcBfaBF336a757FE82898e0e1083a6Cbb042C3D:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      values.adopterManagers.eth:0xE366CcA474968e33b777E13905829A3b800CFAD3:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      values.adopterManagers.eth:0x2c53cbB96fb65e8711dAAe530c87473789a13781:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      values.adopterManagers.eth:0xD773a38B81bBe7992209D6c4ef663c6A7F6cbfBd:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      values.adopterManagers.eth:0xeB26aA88C73D3a03fE82be3C241B6ccd2D596811:
++        "eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"
+      values.adopterManagers.eth:0xa176e99a7e7409eBE5D64591dA5b49Eb084EC679:
++        "eth:0x1C668430ecAe8Bd24a239684c3b5372B4e65b374"
+      values.assertions.eth:0x682CD085aC63739a9F44E069E91BB6AA09a312E8.0:
++        "0xacd54646c4ca5a33897834584d517f264cda5310a9b445543ad147d5c84926b5"
+      values.assertions.eth:0xdF8FcDA97b035a6781F8144a6B37083fE888727C:
++        ["0x35df08cdcbd1dc38588f863091e86ad874b38328729168d9ef57995db76c3394","0x8c657605940c2f6bd4d4f3ffa09b1b0919ffa542263172499a23c222869e2bf0"]
+      values.assertions.eth:0x2e7dF4fAf35a1599979C7E764444e112d936ec42:
++        ["0xe0aa4600efcfe8b8c5c3846f6f2c06f0de9610be2b5db79eef4fdcb1dc080cec"]
+      values.assertions.eth:0x09Dc5E4F08F7e8073325e76B5a26b7C1EBA51038:
++        ["0x1c987036141f418e43cdab75041e01d5edb94cea72bafb4df9497c66d63a5266","0x05bd7622ee8404218f8ea3da9d9239fce28227696617244279884666747de4e9"]
+      values.assertions.eth:0x169a99B9958386a5D91E732Ed08B344946A92391:
++        ["0x5a9d736ab377c85a4258c7af4633dc2590a80e48ecd284a964dc4696dde951c0"]
+      values.assertions.eth:0x3aAa2bB57a0eFeA8F6f89423A923f7107c33471B:
++        ["0xf1b658f2dc0cce543531fdff17bbdb6e7818ac9b61f2d3e568687be8b20bc5f5"]
+      values.assertions.eth:0x5661f1661f096F6fa4B5D753A4Cd417234fEa63a:
++        ["0xccd9d2fbd4151add56897d15abbec138d6b9a20367a83510ce13e13d6c63cdad"]
+      values.assertions.eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7:
++        ["0xa447c7064c26f038f81fa725a937680c369daea1abadaf97b7475024136c0b6a"]
+      values.assertions.eth:0xEe900961552Df080712fBeFaEe7152d932b384BC:
++        ["0xa7da5c33dfe67b822517ed992d0036ba94e60fb76cd35ab9f181cfc2b14626d4"]
+      values.assertions.eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB:
++        ["0xe0aa4600efcfe8b8c5c3846f6f2c06f0de9610be2b5db79eef4fdcb1dc080cec"]
+      values.assertions.eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63:
++        ["0xe0aa4600efcfe8b8c5c3846f6f2c06f0de9610be2b5db79eef4fdcb1dc080cec"]
+      values.assertions.eth:0x4EcBfaBF336a757FE82898e0e1083a6Cbb042C3D:
++        ["0x385cd2755707ef05554c94cbef6fb21b8de4d587d450a945991630bf59f72480"]
+      values.assertions.eth:0xE366CcA474968e33b777E13905829A3b800CFAD3:
++        ["0xe0aa4600efcfe8b8c5c3846f6f2c06f0de9610be2b5db79eef4fdcb1dc080cec"]
+      values.assertions.eth:0x2c53cbB96fb65e8711dAAe530c87473789a13781:
++        ["0x385cd2755707ef05554c94cbef6fb21b8de4d587d450a945991630bf59f72480"]
+      values.assertions.eth:0xD773a38B81bBe7992209D6c4ef663c6A7F6cbfBd:
++        ["0x385cd2755707ef05554c94cbef6fb21b8de4d587d450a945991630bf59f72480"]
+      values.assertions.eth:0xeB26aA88C73D3a03fE82be3C241B6ccd2D596811:
++        ["0x385cd2755707ef05554c94cbef6fb21b8de4d587d450a945991630bf59f72480"]
+      values.assertions.eth:0xa176e99a7e7409eBE5D64591dA5b49Eb084EC679:
++        ["0xbbb8153cf2c46a214697e286da765c6e8476a921dfa8b51f74cd592759abf176","0x5049f4b081478fc39bc4b56d9010d6263765716a7d8919307e7bc3ae811d99dc","0x144209f1409646aa27b3691a18bd92c047cf832b5e192758ce9e00c36535acb2","0x6ae350584eda8b92b77f77051d4629669fc47e2b3b969fb67a48d9f66b726187"]
+    }
+```
+
+```diff
+    contract AdminVerifierWhitelist (eth:0x1Ab8D3CDb7eE245abD53859F8D967a4F9a91a130) [phylax/AdminVerifierWhitelist] {
+    +++ description: Admin verifier that approves a manager registration only from the account a whitelist admin assigned to that adopter. Whitelist admins can also exclude an adopter, which blocks assignments until the exclusion's releaser lifts it. Assignments are checked only at registration.
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.22:
++        {"assertionAdopter":"eth:0x2e7dF4fAf35a1599979C7E764444e112d936ec42","admin":"eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.23:
++        {"assertionAdopter":"eth:0x09Dc5E4F08F7e8073325e76B5a26b7C1EBA51038","admin":"eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.24:
++        {"assertionAdopter":"eth:0x169a99B9958386a5D91E732Ed08B344946A92391","admin":"eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.25:
++        {"assertionAdopter":"eth:0x3aAa2bB57a0eFeA8F6f89423A923f7107c33471B","admin":"eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.26:
++        {"assertionAdopter":"eth:0x5661f1661f096F6fa4B5D753A4Cd417234fEa63a","admin":"eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.27:
++        {"assertionAdopter":"eth:0x62c004a89EDBd7bECBdf54E14779B7e7F5b390F7","admin":"eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.28:
++        {"assertionAdopter":"eth:0xEe900961552Df080712fBeFaEe7152d932b384BC","admin":"eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.29:
++        {"assertionAdopter":"eth:0xd330145C17fB6EF2a21ACf1275Ce683A305F58BB","admin":"eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.30:
++        {"assertionAdopter":"eth:0x7c743D79C9C595cE332314503d84cBBb4E85FA63","admin":"eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.31:
++        {"assertionAdopter":"eth:0x4EcBfaBF336a757FE82898e0e1083a6Cbb042C3D","admin":"eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.32:
++        {"assertionAdopter":"eth:0xE366CcA474968e33b777E13905829A3b800CFAD3","admin":"eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.33:
++        {"assertionAdopter":"eth:0x2c53cbB96fb65e8711dAAe530c87473789a13781","admin":"eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.34:
++        {"assertionAdopter":"eth:0xD773a38B81bBe7992209D6c4ef663c6A7F6cbfBd","admin":"eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.35:
++        {"assertionAdopter":"eth:0xeB26aA88C73D3a03fE82be3C241B6ccd2D596811","admin":"eth:0xdae18A300feFbd6a1e5758fcF1dF9244b0a19Bd5"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.36:
++        {"assertionAdopter":"eth:0xd33D5165d1bc6d0567edB0f0d77FbC939D8eCBb9","admin":"eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"}
++++ description: Account assigned to each adopter.
++++ severity: MEDIUM
+      values.assignedManagers.37:
++        {"assertionAdopter":"eth:0xa176e99a7e7409eBE5D64591dA5b49Eb084EC679","admin":"eth:0x34b687f2B3642e1Bf9C813728340664E3135fFF8"}
+    }
+```
+
 Generated with discovered.json: 0x650246e3df7d30dc8003f8db786eb012253c5193
 
 # Diff at Wed, 16 Dec 2026 11:49:51 GMT:
