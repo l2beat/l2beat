@@ -611,10 +611,10 @@ export class InteropTransferRepository extends BaseRepository {
     // A value that was not believed is not stored, but its price and amount are.
     const srcValueUsd = sql<
       number | null
-    >`COALESCE("srcValueUsd"::numeric, "srcPrice"::numeric * "srcAmount"::numeric)`
+    >`COALESCE("srcValueUsd"::numeric, ("srcPrice"::double precision * "srcAmount")::numeric)`
     const dstValueUsd = sql<
       number | null
-    >`COALESCE("dstValueUsd"::numeric, "dstPrice"::numeric * "dstAmount"::numeric)`
+    >`COALESCE("dstValueUsd"::numeric, ("dstPrice"::double precision * "dstAmount")::numeric)`
     const maxSideValueUsd = sql<number>`
       GREATEST(ABS(${srcValueUsd}), ABS(${dstValueUsd}))
     `

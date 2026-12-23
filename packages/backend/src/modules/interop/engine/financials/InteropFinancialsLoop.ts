@@ -199,12 +199,14 @@ export class InteropFinancialsLoop extends TimeLoop {
           skippedValuations.push(skipped)
         }
       }
-      // The analyzer reports sides that differ, so it gets both values.
-      const transfer = toAnalyzerRecord(t.transfer, update)
       if (isDstValueImplausible(update)) {
         update.dstValueUsd = null
       }
-      return { id: t.transfer.transferId, update, transfer }
+      return {
+        id: t.transfer.transferId,
+        update,
+        transfer: toAnalyzerRecord(t.transfer, update),
+      }
     })
 
     const processedAt = UnixTime.now()
@@ -443,13 +445,24 @@ function toAnalyzerRecord(
     srcTxHash: transfer.srcTxHash,
     srcTokenAddress: transfer.srcTokenAddress,
     srcSymbol: update.srcSymbol ?? undefined,
-    srcValueUsd: update.srcValueUsd ?? undefined,
+    srcValueUsd: getPricedAmount(update.srcPrice, update.srcAmount),
     dstChain: transfer.dstChain,
     dstTxHash: transfer.dstTxHash,
     dstTokenAddress: transfer.dstTokenAddress,
     dstSymbol: update.dstSymbol ?? undefined,
-    dstValueUsd: update.dstValueUsd ?? undefined,
+    dstValueUsd: getPricedAmount(update.dstPrice, update.dstAmount),
   }
+}
+
+/**
+ * The analyzer reports sides that differ, so it also needs the values that were
+ * dropped. The suspicious transfers page in the backoffice does the same.
+ */
+function getPricedAmount(
+  price: number | null,
+  amount: number | null,
+): number | undefined {
+  return price === null || amount === null ? undefined : price * amount
 }
 
 export async function getTokenInfos(

@@ -958,6 +958,9 @@ describe(InteropFinancialsLoop.name, () => {
       const notifier = mockObject<InteropNotifier>({
         notifySkippedTransferValuations: mockFn().returns(undefined),
       })
+      const analyzer = mockObject<InteropTransferAnalyzer>({
+        handleProcessedTransfers: mockFn().returns(undefined),
+      })
 
       const service = new InteropFinancialsLoop(
         [{ id: 'ethereum', type: 'evm' as const }],
@@ -974,7 +977,7 @@ describe(InteropFinancialsLoop.name, () => {
           { id: srcToken, symbol: 'TINY', coingeckoId: 'tiny-token' },
         ]),
         Logger.SILENT,
-        { notifier },
+        { notifier, analyzer },
       )
 
       await service.run()
@@ -1004,6 +1007,8 @@ describe(InteropFinancialsLoop.name, () => {
           },
         ],
       )
+      const analyzed = analyzer.handleProcessedTransfers.calls[0]?.args[0]
+      expect(analyzed?.map((t) => t.srcValueUsd)).toEqual([20_000, 20_002])
     })
 
     it('drops a destination value far above the source, but shows both to the analyzer', async () => {
