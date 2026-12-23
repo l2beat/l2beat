@@ -449,6 +449,71 @@ describe(InteropSyncersManager.name, () => {
           await manager.getLaggingChainsByPlugin(target, tolerance),
         ).toEqual(new Map([['cluster-a-plugin', new Set(['ethereum'])]]))
       })
+      it('returns plugins without a syncer on chains where no syncer is fresh', async () => {
+        const db = mockDb({
+          syncedRanges: [
+            makeSyncedRangeRecordAt('cluster-a', 'ethereum', target),
+            makeSyncedRangeRecordAt('cluster-a', 'arbitrum', target),
+            makeSyncedRangeRecordAt('cluster-b', 'ethereum', target),
+            makeSyncedRangeRecordAt('cluster-b', 'arbitrum', target),
+            // cluster-a alone lags on base, the blocks of base are fresh
+            makeSyncedRangeRecordAt('cluster-a', 'base', UnixTime(1)),
+            makeSyncedRangeRecordAt('cluster-b', 'base', target),
+            makeSyncedRangeRecordAt('cluster-a', 'ink', UnixTime(1)),
+            makeSyncedRangeRecordAt('cluster-b', 'ink', UnixTime(1)),
+          ],
+        })
+        const manager = makeManager({
+          clusters: [
+            makeCluster('cluster-a'),
+            makeCluster('cluster-b'),
+            {
+              name: 'layerzero',
+              plugins: [
+                { ...makeNonResyncablePlugin('oft'), capture: () => undefined },
+                {
+                  ...makeNonResyncablePlugin('lz'),
+                  captureTx: () => undefined,
+                },
+              ],
+            },
+            // captures nothing itself
+            { name: 'relay', plugins: [makeNonResyncablePlugin('relay')] },
+          ],
+          chains: ['ethereum', 'arbitrum', 'base', 'ink'],
+          db,
+        })
+
+        expect(
+          await manager.getLaggingChainsByPlugin(target, tolerance),
+        ).toEqual(
+          new Map([
+            ['cluster-a-plugin', new Set(['base', 'ink'])],
+            ['cluster-b-plugin', new Set(['ink'])],
+            ['oft', new Set(['ink'])],
+            ['lz', new Set(['ink'])],
+          ]),
+        )
+      })
+
+      it('returns relay on every chain when its indexer is behind', async () => {
+        const syncedRanges = [
+          makeSyncedRangeRecordAt('cluster-a', 'ethereum', target),
+          makeSyncedRangeRecordAt('cluster-a', 'arbitrum', target),
+        ]
+        const run = (relayHeight: UnixTime) =>
+          makeManager({
+            clusters: [makeCluster('cluster-a')],
+            chains: ['ethereum', 'arbitrum'],
+            db: mockDb({ syncedRanges, relayHeight }),
+          }).getLaggingChainsByPlugin(target, tolerance)
+
+        expect(await run(target - tolerance)).toEqual(new Map())
+        expect(await run(target - tolerance - 1)).toEqual(
+          new Map([['relay', new Set(['ethereum', 'arbitrum'])]]),
+        )
+      })
+
       it('returns every plugin of a lagging cluster', async () => {
         const db = mockDb({ syncedRanges: [] })
         const manager = makeManager({
@@ -756,9 +821,18 @@ function mockStore() {
 function mockDb(params?: {
   syncedRanges?: InteropPluginSyncedRangeRecord[]
   syncStates?: InteropPluginSyncStateRecord[]
+  relayHeight?: UnixTime
 }): Database {
   return mockObject<Database>({
     transaction: mockFn().executes(async (cb) => await cb()),
+    indexerState: mockObject<Database['indexerState']>({
+      findByIndexerId: mockFn().resolvesTo(
+        params?.relayHeight && {
+          indexerId: 'relay_indexer',
+          safeHeight: params.relayHeight,
+        },
+      ),
+    }),
     interopPluginSyncedRange: mockObject<Database['interopPluginSyncedRange']>({
       getAll: mockFn().resolvesTo(params?.syncedRanges ?? []),
       upsert: mockFn().resolvesTo(undefined),
