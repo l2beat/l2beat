@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "critical": true,
+  "description": "Verifies Airbender proofs with the GKR and WHIR protocols, which rely on hash functions only and need no trusted setup. Takes the raw proof as calldata, without a function selector, and reports the proven statement to the registry contract that deployed it. Reads its setup data from the code of a separate data contract, whose code hash it checked when it was deployed.",
+  "retirement": { "kind": "protocol" }
+}

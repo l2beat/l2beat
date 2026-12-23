@@ -106,6 +106,22 @@ export const boojum: BaseProject = {
     ],
     verifierHashes: [
       {
+        hash: '0x1249034b17ca9e88509ad078b8e7b507a6643c134adaf0770f4d1d023e3baff0',
+        name: 'Boojum Fflonk v34 verifier',
+        proofSystem: ZK_CATALOG_TAGS.Fflonk.Zksync,
+        knownDeployments: [
+          {
+            address: ChainSpecificAddress.fromLong(
+              'ethereum',
+              '0xFd04B4A61aD6FB5778A370ae39f6150017fb6533',
+            ),
+            // the contract is in the shared ZK stack discovery, but only Era runs v34
+            overrideUsedIn: [ProjectId('zksync2')],
+          },
+        ],
+        verificationStatus: 'notVerified',
+      },
+      {
         hash: '0xbaaa46d644f7034d609eea327e818bd9a93a3c0fdd60e887d233da8a35c4f8ae',
         name: 'Boojum Plonk v30.1 verifier',
         proofSystem: ZK_CATALOG_TAGS.Plonk.Bellman,
