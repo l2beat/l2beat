@@ -84,7 +84,6 @@ export const lightlink: ScalingProject = {
       repositories: ['https://github.com/lightlink-network'],
       socialMedia: [
         'https://twitter.com/lightlinkchain',
-        'https://discord.com/invite/lightlinkchain',
         'https://t.me/lightlinkll',
         'https://linkedin.com/company/lightlinkchain',
       ],

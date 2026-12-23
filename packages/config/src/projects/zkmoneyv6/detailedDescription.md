@@ -52,10 +52,6 @@ Balances of the frozen v5 deployment move here through refunds. The wallet refun
 
 **Refund.** If Aztec Network governance changes its canonical rollup, anyone can freeze the portals, see [upgrades and governance](#upgrades-and-governance). Refunds then publish note or deposit amounts on Ethereum.
 
-### Compliance
-
-The assessed wallet screens withdrawal recipients through Predicate, via zk.money, and stops when screening fails. The relayer screens token movements against OFAC and optionally Predicate, and self-submitted sweeps and withdrawals skip it. Screening happens only in these offchain services.
-
 ### Fees and limits
 
 A DAI sweep pays {{depositFee}}, or {{registrationSweepFee}} when claiming a name, an sUSDS sweep {{susdsDepositFee}} and an ETH sweep {{wethDepositFee}}. A drawn name is free, and one the user picks costs {{registrationFee}}. Each ordinary DAI withdrawal pays {{withdrawalFee}} toward Aztec fees, an ETH one [0.00007 ETH](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/core/src/constants/index.ts#L708).

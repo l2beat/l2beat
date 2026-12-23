@@ -1,6 +1,7 @@
-import { ethers } from 'ethers'
 import { BinaryReader } from '../../../tools/BinaryReader'
 import type { Method, Operation, TransferOperation } from '../../types'
+import { decodeParameters } from '../boundedDecoding'
+import { MAX_CALL_DEPTH } from '../const'
 import { defineMethod } from '../defineMethod'
 import {
   EIP_7821_TRANSACTION_SIGNATURE,
@@ -40,26 +41,30 @@ interface Call {
 }
 
 // https://eips.ethereum.org/EIPS/eip-7821
-function decodeExecuteInput(mode: string, executionData: string): Call[] {
+function decodeExecuteInput(
+  mode: string,
+  executionData: string,
+  depth = 0,
+): Call[] {
+  if (depth > MAX_CALL_DEPTH) {
+    throw new Error('Too many batches inside batches')
+  }
   const id = executionModeId(mode)
 
   const calls: Call[] = []
 
   if (id === 3) {
-    const decoded = ethers.utils.defaultAbiCoder.decode(
-      ['bytes[]'],
-      executionData,
-    )
+    const decoded = decodeParameters(['bytes[]'], executionData)
     const batches: string[] = decoded[0]
 
     batches.forEach((batch) => {
-      calls.push(...decodeExecuteInput(mode, batch))
+      calls.push(...decodeExecuteInput(mode, batch, depth + 1))
     })
 
     return calls
   }
 
-  const decoded = ethers.utils.defaultAbiCoder.decode(
+  const decoded = decodeParameters(
     ['tuple(address to, uint256 value, bytes data)[]'],
     executionData,
   )

@@ -321,6 +321,17 @@ describe('getProjects', () => {
     it('every TVS project is detected in verifier usage', () => {
       expect(undetectedTvsProjects).toEqual([])
     })
+
+    it('allProofsRequired is only set with several proof systems', () => {
+      const invalid = projects.flatMap(({ id, zkCatalogInfo }) => {
+        if (!zkCatalogInfo?.allProofsRequired) return []
+        const proofSystems = zkCatalogInfo.trustedSetups.map(
+          ({ proofSystem }) => `${proofSystem.type}-${proofSystem.id}`,
+        )
+        return uniq(proofSystems).length < 2 ? [id] : []
+      })
+      expect(invalid).toEqual([])
+    })
   })
 
   it('every proofSystem zkCatalogIds entry references a zk catalog project', () => {
@@ -545,16 +556,6 @@ describe('getProjects', () => {
         })
         .map(({ project }) => `${project.id}: no verified build`)
       expect(problems).toEqual([])
-    })
-
-    it('every project has at most one zk catalog trusted setup entry', () => {
-      const invalid = privacyProjects
-        .filter(({ project }) => {
-          const trustedSetups = project.zkCatalogInfo?.trustedSetups ?? []
-          return trustedSetups.length > 1
-        })
-        .map(({ project }) => project.id)
-      expect(invalid).toEqual([])
     })
 
     it('every project has valid anonymity-set configuration', () => {
@@ -822,6 +823,43 @@ describe('getProjects', () => {
         for (const [adversaryId, cell] of cells) {
           if (/[.!?]\s/.test(cell.exposureShort)) {
             problems.push(`${project.id} ${adversaryId}`)
+          }
+        }
+      }
+      expect(problems).toEqual([])
+    })
+
+    // A contract the project does not list leaves its power without a link, and nothing else catches it.
+    it('every compliance source names a known contract and a valid check date', () => {
+      const problems: string[] = []
+      for (const { project, privacyInfo } of privacyProjects) {
+        const compliance = privacyInfo.compliance
+        if (!compliance) continue
+        const contractNames = new Set(
+          Object.values(project.contracts?.addresses ?? {})
+            .flat()
+            .map((c) => c.name),
+        )
+        const sources = [
+          ...compliance.ladders.flatMap((ladder) =>
+            ladder.layers.flatMap((layer) =>
+              layer.rungs.flatMap((rung) =>
+                rung.powers.map((power) => power.source),
+              ),
+            ),
+          ),
+          ...(compliance.disclosure ? [compliance.disclosure.source] : []),
+        ]
+        for (const source of sources) {
+          if ('contract' in source && !contractNames.has(source.contract)) {
+            problems.push(`${project.id}: unknown contract ${source.contract}`)
+          }
+          if (
+            'url' in source &&
+            source.checked !== undefined &&
+            !isDay(source.checked)
+          ) {
+            problems.push(`${project.id}: ${source.checked}`)
           }
         }
       }

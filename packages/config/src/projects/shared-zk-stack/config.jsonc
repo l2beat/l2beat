@@ -33,8 +33,14 @@
     "eth:0x8509eA34177B051110826A36621C1C52C9752CAA": "ZKsyncOSPermissionlessValidator",
     // verifiers registered in the ChainTypeManagers per protocol version. Versioned names: the chains that are still
     // on older versions discover their verifiers under the unversioned names.
-    "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9": "EraMultiProofVerifier_v34",
+    "eth:0xab9048c53AbA6CC84cD1EBe413Ad9Be4E30045e8": "EraMultiProofVerifier_v34_2",
+    "eth:0x82DbEAaA3812A37120662Ec8AD9249566E62fA4b": "EraAirbenderV3Verifier_v34_2",
+    "eth:0xF1C0B250f1a2618D26944193f53CF424176fc9a6": "GkrWhirVerifier_v34_2",
+    // registered for v34.1 and reused by v34.2
     "eth:0xFd04B4A61aD6FB5778A370ae39f6150017fb6533": "EraVerifierFflonk_v34",
+    // v34.1 verifiers that v34.2 replaced. No longer discovered: the names stay only so that the update removing them
+    // shows them under the names they had, and can be deleted once it is merged.
+    "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9": "EraMultiProofVerifier_v34",
     "eth:0x30d7766E50db06aA53F4C785DD3aA46aB33CBc33": "EraVerifierAirbender_v34",
     "eth:0x5d5d33b16d9e79d9d9b8196ec760e70a31a44711": "EraDualVerifier_v33",
     "eth:0xc16161C7f704388285fE58db287F6216a350dAFA": "RollupDAManager_v31",

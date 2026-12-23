@@ -2130,7 +2130,12 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
   '988080400528720010398639244351885480706475299330001427790099377094461351470':
     {
       ...SUPPORTED_CAIRO_VERIFIERS('StarkWare_GpsStatementVerifier_2024_10'),
-      verificationStatus: 'notVerified',
+      programUrl:
+        'https://github.com/starkware-libs/cairo-lang/tree/v0.13.5/src/starkware/cairo/cairo_verifier',
+      verificationStatus: 'successful',
+      verificationSteps: readMarkdown(
+        'common/programHashes/988080400528720010398639244351885480706475299330001427790099377094461351470.md',
+      ),
     },
   '989994135429182905628199499137734285064642484443466268071170571058909750176':
     {
@@ -2245,6 +2250,9 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
   '2154850070971689496993993857683666895385615703841223453237288966161254412130':
     {
       ...SHARP_AGG('stwo'),
+      // used by Paradex, the hash is in program_hash.json of this fork at the same commit
+      programUrl:
+        'https://github.com/madara-alliance/sequencer/blob/0f9e85a4fb1169bc72b29d218768c0e79108e702/crates/apollo_starknet_os_program/src/cairo/starkware/starknet/core/aggregator/main.cairo',
       verificationStatus: 'notVerified',
     },
   '1701025211190912681772481128523426351562426117847395998223683709327746845867':
@@ -2326,6 +2334,9 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
   '1126902664320542508177912213368247992055704214727318109842834788788517774212':
     {
       ...STARKNET_OS,
+      // used by Paradex, the hash is in program_hash.json of this fork at the same commit
+      programUrl:
+        'https://github.com/madara-alliance/sequencer/blob/0f9e85a4fb1169bc72b29d218768c0e79108e702/crates/apollo_starknet_os_program/src/cairo/starkware/starknet/core/os/os.cairo',
       verificationStatus: 'notVerified',
     },
   '918745833886511857768061986591752808672496300091957204265383861063635175685':
@@ -2358,7 +2369,10 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       ...SHARP_AGG('stone'),
       programUrl:
         'https://github.com/starkware-libs/cairo-lang/tree/v0.13.5/src/starkware/starknet/core/aggregator',
-      verificationStatus: 'notVerified',
+      verificationStatus: 'successful',
+      verificationSteps: readMarkdown(
+        'common/programHashes/273279642033703284306509103355536170486431195329675679055627933497997642494.md',
+      ),
     },
   '2534935718742676028234156221136000178296467523045214874259117268197132196876':
     {
@@ -2368,7 +2382,10 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       programUrl:
         'https://github.com/starkware-libs/cairo-lang/tree/v0.13.5/src/starkware/starknet/core/os',
       proverSystemProject: ProjectId('stone'),
-      verificationStatus: 'notVerified',
+      verificationStatus: 'successful',
+      verificationSteps: readMarkdown(
+        'common/programHashes/2534935718742676028234156221136000178296467523045214874259117268197132196876.md',
+      ),
     },
   '3485280386001712778192330279103973322645241679001461923469191557000342180556':
     {
@@ -2516,8 +2533,11 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
     // bootloader of the Era protocol version 0.33.0 (ZIP-18 / v31), registered in the EraChainTypeManager on 2026-11-03
     ...BOOJUM_BOOTLOADER('v0.33.0'),
     programUrl:
-      'https://github.com/matter-labs/era-contracts/blob/v0.33.0/system-contracts/bootloader/bootloader.yul',
-    verificationStatus: 'notVerified',
+      'https://github.com/matter-labs/era-contracts/blob/era-v0.33.0/system-contracts/bootloader/bootloader.yul',
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/0x01000945a9e6fdfce3580e953a64ba79e437b579f8cff02cae89fbbf50886a37.md',
+    ),
   },
   '0x010009873ba868c774ea7ec5261e5e885a6c2d8e2b9acd8dc75c77323958c1f2': {
     // bootloader of the Era protocol version 0.34.1, registered in the EraChainTypeManager on 2026-12-16
@@ -3322,6 +3342,30 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
     verificationStatus: 'successful',
     verificationSteps: readMarkdown(
       'common/programHashes/0x20141665fe40bce01fbcfa0a95c8a1bd750eadbe3f24e06a75571e6fd7a9dc11.md',
+    ),
+  },
+  '0x003051534433e158c5c285d671a3584e2eeed9a1cc2479b0dcbb7eab4bd4dcee': {
+    title: 'SP1 block program of Tacit Starfish',
+    description:
+      'Checks every spend proof in a block and computes the new notes, nullifiers, pools, deposits and exits.',
+    programUrl:
+      'https://github.com/z0r0z/tacit/tree/5eba2ab2f3754b82d1200a87baf2e55701ed9f78/contracts/starfish/sp1-block/program',
+    proverSystemProject: ProjectId('starfishprover'),
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/0x003051534433e158c5c285d671a3584e2eeed9a1cc2479b0dcbb7eab4bd4dcee.md',
+    ),
+  },
+  '0x00f874bec98d06bcadc18db0b98f7f82fc618cab7302705a6b830fe8fc903b28': {
+    title: 'Ziren block program of Tacit Starfish',
+    description:
+      'The same block program, compiled for Ziren. The key is fixed in a kernel contract of the onchain verifier.',
+    programUrl:
+      'https://github.com/z0r0z/tacit/tree/5eba2ab2f3754b82d1200a87baf2e55701ed9f78/contracts/starfish/ziren-block/guest',
+    proverSystemProject: ProjectId('starfishprover'),
+    verificationStatus: 'successful',
+    verificationSteps: readMarkdown(
+      'common/programHashes/0x00f874bec98d06bcadc18db0b98f7f82fc618cab7302705a6b830fe8fc903b28.md',
     ),
   },
 }

@@ -183,7 +183,10 @@ function getPrivacySummaryBaseEntry(
       redWarning: project.statuses.redWarning,
     }),
     category: project.privacyInfo.category,
-    trustedSetup: getPrivacyTrustedSetup(project.trustedSetups),
+    trustedSetup: getPrivacyTrustedSetup(
+      project.trustedSetups,
+      project.allProofsRequired,
+    ),
     exitWindow: project.privacyInfo.exitWindow,
     reproducibility: project.privacyInfo.reproducibility,
     adversaries: toPrivacyAdversariesSummary(project.privacyInfo.adversaries),

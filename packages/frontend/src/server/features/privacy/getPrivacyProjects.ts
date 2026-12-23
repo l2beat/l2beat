@@ -2,7 +2,10 @@ import type { Project } from '@l2beat/config'
 import { ps } from '~/server/projects'
 import type { PrivacyProject } from './types'
 
-type RawPrivacyProject = Omit<PrivacyProject, 'trustedSetups'>
+type RawPrivacyProject = Omit<
+  PrivacyProject,
+  'trustedSetups' | 'allProofsRequired'
+>
 
 const SELECT = ['display', 'privacyInfo', 'statuses'] as const
 const OPTIONAL = [
@@ -67,6 +70,10 @@ export function attachTrustedSetups(
       project.zkCatalogInfo ??
       zkCatalogProjects.find((p) => p.id === project.privacyInfo.zkCatalogId)
         ?.zkCatalogInfo
-    return { ...project, trustedSetups: zkCatalogInfo?.trustedSetups ?? [] }
+    return {
+      ...project,
+      trustedSetups: zkCatalogInfo?.trustedSetups ?? [],
+      allProofsRequired: zkCatalogInfo?.allProofsRequired,
+    }
   })
 }

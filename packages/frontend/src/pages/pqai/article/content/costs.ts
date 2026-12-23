@@ -4,7 +4,7 @@ import type { TableData } from './table'
 
 /**
  * What a post-quantum signature costs without aggregation, measured against
- * mainnet block 26,613,440 using EIP-8141 (21 Dec 2026) with merged 160-bit
+ * mainnet block 26,613,440 using EIP-8141 (22 Dec 2026) with merged 160-bit
  * leanSPHINCS parameters.
  * The inputs are below, and the totals are worked out from them so each
  * figure can be checked by hand.
@@ -39,7 +39,7 @@ const PQ_TRANSFER = {
 }
 
 export const COSTS_NOTE =
-  'Based on EIP-8141 as of 21 Dec 2026 (including 160-bit leanSPHINCS), still subject to Hegotá spec freeze and audit.'
+  'Based on EIP-8141 as of 22 Dec 2026 with merged 160-bit leanSPHINCS, still subject to Hegotá spec freeze and audit.'
 
 export interface CostTerm {
   label: string

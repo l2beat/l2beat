@@ -33,7 +33,7 @@ export const galxegravity: ScalingProject = orbitStackL2({
       repositories: ['https://github.com/Galxe'],
       socialMedia: [
         'https://x.com/GravityChain',
-        'https://discord.com/invite/GravityChain',
+        'https://discord.com/invite/Gravity-Chain',
         'https://t.me/GravityChain',
       ],
     },

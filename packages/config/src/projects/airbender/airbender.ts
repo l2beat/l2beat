@@ -35,11 +35,14 @@ export const airbender: BaseProject = {
   },
   zkCatalogInfo: {
     creator: 'Matter Labs',
+    quantumResistant: true,
     techStack: {
       zkVM: [
         ZK_CATALOG_TAGS.STARK.Airbender,
         ZK_CATALOG_TAGS.ISA.RISCV32,
         ZK_CATALOG_TAGS.Field.Mersenne31,
+        ZK_CATALOG_TAGS.Field.BabyBear,
+        ZK_CATALOG_TAGS.Field.Proth120,
       ],
       finalWrap: [
         // ZK_CATALOG_TAGS.Plonk.Bellman,
@@ -54,11 +57,22 @@ export const airbender: BaseProject = {
         proofSystem: ZK_CATALOG_TAGS.Plonk.Bellman,
         ...TRUSTED_SETUPS.AztecIgnition,
       },
+      {
+        // GKR + WHIR proofs, verified onchain without a SNARK wrap
+        proofSystem: ZK_CATALOG_TAGS.STARK.Airbender,
+        ...TRUSTED_SETUPS.TransparentSetup,
+      },
     ],
     projectsForTvs: [
       {
         projectId: ProjectId('adi'),
         sinceTimestamp: UnixTime(1764107759),
+      },
+      {
+        projectId: ProjectId('zksync2'),
+        // Required for every batch since the v34.2 upgrade, when the chain admin re-enabled it
+        // https://etherscan.io/tx/0x39cb0ee14243a480bdb49ef276aa26b8a203a3317df0ab62eb04e186e6f901dc
+        sinceTimestamp: UnixTime(1797957263),
       },
     ],
     verifierHashes: [
@@ -112,6 +126,27 @@ export const airbender: BaseProject = {
           },
         ],
         verificationStatus: 'notVerified',
+      },
+      {
+        hash: '0x17193836aca21d22818f42e7e141dde0fbd7d91bf4e3913b6d8a28a0d2d8319f',
+        name: 'Airbender v3 Era v34.2 verifier',
+        sourceLink:
+          'https://github.com/matter-labs/zksync-airbender/tree/b18faac88d4e50c3badb10bd98eab1dc9d50f3a7/verifier_evm/generated_contracts/ethproofs_soundcalc/merged',
+        proofSystem: ZK_CATALOG_TAGS.STARK.Airbender,
+        knownDeployments: [
+          {
+            // the registry that the Era verifier reads, it holds the hash and deployed the GkrWhirVerifier
+            address: ChainSpecificAddress.fromLong(
+              'ethereum',
+              '0x82DbEAaA3812A37120662Ec8AD9249566E62fA4b',
+            ),
+            // the contract is in the shared ZK stack discovery, but only Era runs v34.2
+            overrideUsedIn: [ProjectId('zksync2')],
+          },
+        ],
+        verificationStatus: 'notVerified',
+        description:
+          'The hash of the creation code of the GkrWhirVerifier, the hash of its setup data, the final program counter and the accepted hashes of the proven programs.',
       },
     ],
   },

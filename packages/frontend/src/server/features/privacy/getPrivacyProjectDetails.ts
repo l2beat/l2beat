@@ -12,6 +12,7 @@ import type {
   ProjectPermissions,
   ProjectPrivacyAdversaries,
   ProjectPrivacyApprovedList,
+  ProjectPrivacyCompliance,
   ProjectPrivacyReferenceApp,
   ProjectStatuses,
   ProjectUpgradesAndGovernance,
@@ -82,6 +83,7 @@ export interface PrivacyProjectDetails {
   /** Picks which `garden` verdict applies, see `ProjectGarden`. */
   ossificationHistory?: OssificationHistory
   trustedSetups: ProjectZkCatalogInfo['trustedSetups']
+  allProofsRequired: ProjectZkCatalogInfo['allProofsRequired']
   category: PrivacyCategory
   exitWindow: PrivacyExitWindow
   adversaries: ProjectPrivacyAdversaries
@@ -94,6 +96,7 @@ export interface PrivacyProjectDetails {
   hasTvl: boolean
   detailedDescription?: string
   riskSummary?: PrivacyRiskGroup[]
+  compliance?: ProjectPrivacyCompliance
   upgradesAndGovernance?: ProjectUpgradesAndGovernance
   attributes: PrivacyAttribute[]
   milestones: Milestone[]
@@ -316,6 +319,7 @@ export async function getPrivacyProjectDetails(
     garden: project.garden,
     ossificationHistory: project.ossificationHistory,
     trustedSetups: project.trustedSetups,
+    allProofsRequired: project.allProofsRequired,
     category: project.privacyInfo.category,
     exitWindow: project.privacyInfo.exitWindow,
     adversaries: project.privacyInfo.adversaries,
@@ -330,6 +334,7 @@ export async function getPrivacyProjectDetails(
       project.privacyInfo.detailedDescription ??
       project.display.detailedDescription,
     riskSummary: project.privacyInfo.riskSummary,
+    compliance: project.privacyInfo.compliance,
     upgradesAndGovernance: project.privacyInfo.upgradesAndGovernance,
     attributes: project.privacyInfo.attributes ?? [],
     milestones: [...(project.milestones ?? [])].sort(

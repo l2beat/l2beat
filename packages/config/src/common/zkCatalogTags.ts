@@ -75,6 +75,13 @@ export const zkCatalogTags = [
     description:
       'zkVM STARK proving system developed by RISC ZERO for RISC-V programs.',
   },
+  {
+    id: 'Ziren',
+    type: ZkCatalogTagType.STARK,
+    name: 'Ziren',
+    description:
+      'zkVM STARK proving system developed by ZKM for MIPS programs, whose final proof is hash-based (WHIR over Keccak).',
+  },
   // ISA
   {
     id: 'EraVM',
@@ -370,6 +377,12 @@ export const zkCatalogTags = [
     type: ZkCatalogTagType.Field,
     name: 'felt252',
     description: 'Prime field of order p = 2**251 + 17 * 2**192 + 1.',
+  },
+  {
+    id: 'Proth120',
+    type: ZkCatalogTagType.Field,
+    name: 'Proth120',
+    description: 'Prime field of order p = 7 * 2**120 + 1.',
   },
   // PCS
   {
