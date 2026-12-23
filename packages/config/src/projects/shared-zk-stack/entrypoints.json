@@ -100,6 +100,11 @@
       "type": "Contract",
       "project": "shared-zk-stack"
     },
+    "eth:0x82DbEAaA3812A37120662Ec8AD9249566E62fA4b": {
+      "name": "EraAirbenderV3Verifier_v34_2",
+      "type": "Contract",
+      "project": "shared-zk-stack"
+    },
     "eth:0x84BF0Ac41Eeb74373Ddddae8b7055Bf2bD3CE6E0": {
       "name": "GnosisSafe",
       "type": "Contract",
@@ -125,8 +130,8 @@
       "type": "Contract",
       "project": "shared-zk-stack"
     },
-    "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9": {
-      "name": "EraMultiProofVerifier_v34",
+    "eth:0xab9048c53AbA6CC84cD1EBe413Ad9Be4E30045e8": {
+      "name": "EraMultiProofVerifier_v34_2",
       "type": "Contract",
       "project": "shared-zk-stack"
     },
@@ -279,6 +284,12 @@
       "name": "ZkSupermajorityGovernor",
       "type": "Contract",
       "project": "shared-zk-stack"
+    },
+    "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9": {
+      "name": "EraMultiProofVerifier_v34",
+      "type": "Contract",
+      "project": "shared-zk-stack",
+      "isLegacy": true
     },
     "zksync:0x76705327e682F2d96943280D99464Ab61219e34f": {
       "name": "ZkProtocolGovernor",
