@@ -2,6 +2,7 @@ import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { InfoIcon } from '~/icons/Info'
 import { CustomLinkIcon } from '~/icons/Outlink'
 import { cn } from '~/utils/cn'
+import { getLinkSite } from '~/utils/getLinkSite'
 import { ROADMAP_YEARS, type RoadmapItem } from '../roadmap'
 import { SectionHeading } from './SectionHeading'
 
@@ -122,6 +123,7 @@ export function RoadmapSection() {
                           href={item.url}
                           target="_blank"
                           rel="noreferrer noopener"
+                          data-site={getLinkSite(item.url)}
                           className="mt-2 inline-flex items-center gap-1 rounded-sm font-medium text-label-value-15 text-link outline-none ring-brand transition-colors hover:text-(--accent) focus-visible:ring-2"
                         >
                           Learn more
