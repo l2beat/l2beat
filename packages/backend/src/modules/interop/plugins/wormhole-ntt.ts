@@ -28,7 +28,7 @@ import { Address32, EthereumAddress } from '@l2beat/shared-pure'
 import { encodePacked, type Hex, keccak256 } from 'viem'
 import { BinaryReader } from '../../../tools/BinaryReader'
 import type { InteropConfigStore } from '../engine/config/InteropConfigStore'
-import { findParsedAfter, findTransferLogAfter } from './logScan'
+import { findParsedAfter } from './logScan'
 import { getBestEffortBridgeTypeFromPartialSupplyAction } from './partialSupplyActionBridgeType'
 import {
   createEventParser,
@@ -73,6 +73,9 @@ const parseSendTransceiverMessage = createEventParser(sendTransceiverMessageLog)
 const transferLog =
   'event Transfer(address indexed from, address indexed to, uint256 value)'
 const parseTransfer = createEventParser(transferLog)
+
+const wethWithdrawalLog = 'event Withdrawal(address indexed src, uint256 wad)'
+const parseWethWithdrawal = createEventParser(wethWithdrawalLog)
 
 const ZERO_ADDRESS = EthereumAddress(
   '0x0000000000000000000000000000000000000000',
@@ -168,7 +171,7 @@ export class WormholeNTTPlugin implements InteropPluginResyncable {
       {
         type: 'event',
         signature: transferRedeemedLog,
-        includeTxEvents: [transferLog],
+        includeTxEvents: [transferLog, wethWithdrawalLog],
         addresses: '*',
       },
     ]
@@ -273,22 +276,19 @@ export class WormholeNTTPlugin implements InteropPluginResyncable {
     const redeemed = parseTransferRedeemed(input.log, null)
     if (redeemed) {
       const nttManagerAddress = Address32.from(input.log.address)
-      const { transfer } = findTransferLogAfter(
+      const payout = findParsedAfter(
         input.txLogs,
         input.log.logIndex ?? -1,
-        (log) => parseTransfer(log, null),
-        (transfer) =>
-          transfer.from === Address32.ZERO ||
-          transfer.from === nttManagerAddress,
+        (log) => parsePayout(log, nttManagerAddress),
       )
 
       return [
         NttTransferRedeemed.create(input, {
           digest: redeemed.digest,
           nttManagerAddress,
-          transferAmount: transfer?.value,
-          transferTokenAddress: transfer?.logAddress,
-          dstWasMinted: transfer ? transfer.from === Address32.ZERO : undefined,
+          transferAmount: payout?.amount,
+          transferTokenAddress: payout?.tokenAddress,
+          dstWasMinted: payout?.wasMinted,
         }),
       ]
     }
@@ -590,6 +590,32 @@ function findNttMessageAttestation(input: LogToCapture) {
       nttManagerAddress: Address32.from(log.address),
     }
   })
+}
+
+// A manager of a wrapped native token unwraps it to pay out the native token,
+// which leaves a Withdrawal and no Transfer. Any contract can emit a Withdrawal,
+// so it counts as the token that emitted it and not as the native token.
+function parsePayout(
+  log: LogToCapture['txLogs'][number],
+  nttManagerAddress: Address32,
+) {
+  const tokenAddress = Address32.from(log.address)
+
+  const withdrawal = parseWethWithdrawal(log, null)
+  if (withdrawal) {
+    if (Address32.from(withdrawal.src) !== nttManagerAddress) return
+    return { tokenAddress, amount: withdrawal.wad, wasMinted: false }
+  }
+
+  const transfer = parseTransfer(log, null)
+  if (!transfer) return
+  const from = Address32.from(transfer.from)
+  if (from !== Address32.ZERO && from !== nttManagerAddress) return
+  return {
+    tokenAddress,
+    amount: transfer.value,
+    wasMinted: from === Address32.ZERO,
+  }
 }
 
 function getNttManagerMessageDigest(sourceChainId: number, payload: Hex): Hex {
