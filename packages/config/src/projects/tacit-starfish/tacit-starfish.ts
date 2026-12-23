@@ -608,12 +608,13 @@ export const tacitStarfish: ScalingProject = {
     },
     {
       // TacitBlocksV2 0x…0252a282 deployed in block 26645808. Commit
-      // 58afa1ea8 holds the source as deployed.
+      // 58afa1ea8 holds the source as deployed. Spend proofs are Plonky3 with
+      // FRI. Of the block proofs, Ziren is hash-based and SP1 ends in Groth16.
       title: 'Starfish beta chain deployed',
       url: `${TACIT_REPOSITORY}/commit/58afa1ea8`,
       date: '2026-12-16T00:00:00Z',
       description:
-        'A second chain contract with changed exit rules replaces the first deployment.',
+        'Replaces the alpha. Spend proofs and one of two required block proofs are post-quantum.',
       type: 'general',
     },
     {
