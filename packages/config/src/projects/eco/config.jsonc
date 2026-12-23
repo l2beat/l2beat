@@ -5,8 +5,8 @@
   "maxAddresses": 20,
   "initialAddresses": [
     "eth:0xEC000769A73b70e16f361a442292500b3BCf4A85",
-    // Each intent names its prover, no contract lists them. These two confirm
-    // nearly all the value that leaves Ethereum.
+    // Each intent names its prover, no contract lists them. Most of the value used
+    // the first one until 2026-12-22, and nearly all uses the second one since.
     "eth:0xEC08fb4647f3f50d1162a578d481266687C60fc5",
     "eth:0xeC05E4851F6e3c8d260917c88bd244388449ba3B"
   ],

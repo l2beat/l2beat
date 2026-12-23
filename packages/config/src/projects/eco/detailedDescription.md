@@ -4,21 +4,22 @@ The user's tokens are locked in the `Portal` on the source chain, in a separate 
 
 # Who confirms a delivery
 
-Each intent names the contract that confirms its delivery. Nearly all the value uses one of two kinds:
-
-- `HyperProver` accepts a Hyperlane message from the destination chain. It relies on the default verification of Hyperlane, which Hyperlane can change.
-- `AggregatorProver` accepts a message from any one of several bridges. On Ethereum these are {{memberBridges}}.
+Each intent names the contract that confirms its delivery. The `Portal` accepts any contract, so users depend on the app that creates the intent to name a proper one. Since December 23, 2026, nearly all the value uses `AggregatorProver`, which accepts a message from any one of several bridges. On Ethereum these are {{memberBridges}}. Before that date, most of the value used `HyperProver`, which accepts only messages from Hyperlane.
 
 A forged message from one accepted bridge is enough to release the locked tokens. The solver loses them if it already delivered, otherwise the user does.
 
-# If nothing is delivered
+Messages from Hyperlane are checked with its default verification, which Hyperlane can change. Messages from CCTP are accepted before the delivery is final, so the destination chain could still drop a delivery that is already confirmed.
 
-After a deadline, anyone can send the locked tokens back to the creator of the intent. The deadline is part of the intent and usually 7 days. The refund can come sooner: once the time for the delivery is over, usually after 5 minutes, anyone can cancel the intent on the destination chain, and a message that confirms the cancellation unlocks the refund.
+# If no delivery is confirmed
+
+After a deadline, anyone can send the locked tokens back to the creator of the intent. The deadline is part of the intent and usually 7 days. This also happens when a solver did deliver but no confirmation arrived in time. That solver loses what it delivered.
+
+If nothing was delivered, the refund can come sooner. Once the time for the delivery is over, usually after 5 minutes, anyone can cancel the intent on the destination chain, and a message that confirms the cancellation unlocks the refund.
 
 # Solvers
 
-Anyone can deliver an intent onchain. To quote prices in Eco's API, a solver has to [register with Eco](https://docs.eco.com/quickstarts/become-a-solver). In the week to December 23, 2026, one solver made more than 99.9% of the deliveries by value.
+Anyone can deliver an intent onchain. To quote prices in Eco's API, a solver has to [register with Eco](https://docs.eco.com/quickstarts/become-a-solver). In the week to December 23, 2026, one solver made more than 99% of the deliveries by value.
 
 # Who can change the contracts
 
-Nobody can upgrade the contracts, and none of them has an owner. The role that could change how `LayerZeroProver` verifies messages was given up. The contracts listed on this page are the ones on Ethereum.
+Nobody can upgrade the contracts, and none of them has an owner. The role that could change how `LayerZeroProver` verifies messages was given up. The contracts listed on this page are the ones on Ethereum. As of December 2026, the ones on the other chains cannot be upgraded either, including the programs on Solana.

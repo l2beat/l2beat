@@ -50,7 +50,7 @@ export const eco: BaseProject = {
       userRecovery: {
         value: 'Timeout refund',
         description:
-          'If nothing is delivered, anyone can send the locked tokens back to the creator of the intent after a deadline, usually 7 days.',
+          'If no delivery is confirmed, anyone can send the locked tokens back to the creator of the intent after a deadline, usually 7 days.',
       },
       solverAccess: {
         value: 'Permissionless',
@@ -58,9 +58,8 @@ export const eco: BaseProject = {
           "Anyone can deliver an intent onchain, but quoting in Eco's API needs a registration. As of December 2026, one solver delivers nearly all the value.",
       },
       settlement: {
-        value: 'Hyperlane messaging',
-        description:
-          'A Hyperlane message confirms the delivery and releases the locked tokens. Some intents also accept a message from other bridges, and one is enough.',
+        value: 'Any one of several bridges',
+        description: `A message from one bridge is enough to confirm the delivery and release the locked tokens. On Ethereum, most intents accept messages from ${memberBridges}.`,
       },
     },
     plugins: [

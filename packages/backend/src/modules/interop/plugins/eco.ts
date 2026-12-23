@@ -48,7 +48,8 @@ const ECO_NETWORKS = defineNetworks('eco', [
   { chain: 'arbitrum', chainId: 42161 },
 ])
 
-// Not captured, only resolved as destinations
+// Not captured. A delivery shows its source only when that is Solana, so
+// transfers from the others are missed.
 const ECO_ONE_SIDED_NETWORKS = defineNetworks('eco', [
   { chain: 'arc', chainId: 5042 },
   { chain: 'plasma', chainId: 9745 },
@@ -116,6 +117,8 @@ export class EcoPlugin implements InteropPluginResyncable {
     const network = ECO_NETWORKS.find((n) => n.chain === input.chain)
     if (!network) return
 
+    // Filling the vault with a plain token transfer emits no event, so intents
+    // paid that way are missed
     const funded = parseIntentFunded(input.log, [PORTAL])
     if (funded?.complete) {
       // Publishing is optional, and only it names the destination
@@ -156,8 +159,9 @@ export class EcoPlugin implements InteropPluginResyncable {
 
     const fulfilled = parseIntentFulfilled(input.log, [PORTAL])
     if (fulfilled) {
-      // Large USDC transfers are same-chain intents that burn the USDC through
-      // CCTP, where they are counted. The solver is paid in the same transaction.
+      // Same-chain intents are steps of a longer route, like a swap or a burn of
+      // USDC through CCTP, where it is counted. The solver is paid in the same
+      // transaction.
       const isSameChain = findParsedAround(
         input.txLogs,
         input.log.logIndex,
@@ -198,7 +202,7 @@ export class EcoPlugin implements InteropPluginResyncable {
       const funded = db.find(IntentFunded, {
         intentHash: event.args.intentHash,
       })
-      if (funded) {
+      if (funded && funded.ctx.chain !== event.ctx.chain) {
         return [
           Result.Message('eco.Message', {
             app: 'eco',
@@ -218,6 +222,8 @@ export class EcoPlugin implements InteropPluginResyncable {
 
       const srcChain = event.args.$srcChain
       if (!srcChain || !this.oneSidedChains.includes(srcChain)) return
+      // Some intents deliver no tokens
+      if (!event.args.dstTokenAddress) return
       return [
         Result.Transfer('eco.Transfer', {
           srcChain,

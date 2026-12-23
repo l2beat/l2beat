@@ -7579,7 +7579,7 @@
         "chain": "robinhood",
         "tx": "0xb3f05103a8314b794309cf544c2478f06743c1fc700cb6ae81e9b80447306707"
       },
-      // Same-chain intent that burns 500k USDC through CCTP: no Eco events
+      // Same-chain intent that swaps 500k USDT to USDC: no Eco events
       {
         "chain": "ethereum",
         "tx": "0x8072d0e20b7b8b46f418f9902178fdec29b7d2ff607d59a7e8d445b0974a1c26"
