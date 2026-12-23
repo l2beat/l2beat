@@ -108,8 +108,11 @@ export type {
   ContractValue,
   DiscoveryOutput,
   EntryParameters,
+  PermissionEntry,
   ReceivedPermission,
   ResolvedPermissionPath,
+  UnknownControlReason,
+  UnknownPermissionEntry,
 } from './discovery/output/types'
 export {
   parsePastUpgrades,

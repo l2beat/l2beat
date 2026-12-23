@@ -3,7 +3,12 @@ import {
   ConfigRegistry,
   type DiscoveryConfig,
 } from '@l2beat/discovery'
-import { assert, ChainSpecificAddress, UnixTime } from '@l2beat/shared-pure'
+import {
+  assert,
+  ChainSpecificAddress,
+  Hash256,
+  UnixTime,
+} from '@l2beat/shared-pure'
 import { expect, mockObject } from 'earl'
 import { contractStub, discoveredJsonStub } from '../test/stubs/discoveredJson'
 import { ProjectDiscovery } from './ProjectDiscovery'
@@ -324,6 +329,200 @@ describe(ProjectDiscovery.name, () => {
       expect(ethGroup?.id).toEqual('MultiSigMember1-and-MultiSigMember3')
       expect(arbGroup?.name).toEqual('MultiSigMember2')
       expect(arbGroup?.id).toEqual('MultiSigMember2')
+    })
+  })
+
+  describe('fail-closed unknownControl consumers', () => {
+    const bridge = ChainSpecificAddress(
+      'eth:0x1111111111111111111111111111111111111111',
+    )
+    const proxyAdmin = ChainSpecificAddress(
+      'eth:0x2222222222222222222222222222222222222222',
+    )
+    const upgrader = ChainSpecificAddress(
+      'eth:0x3333333333333333333333333333333333333333',
+    )
+    const undiscoveredAdmin = ChainSpecificAddress(
+      'eth:0x4444444444444444444444444444444444444444',
+    )
+
+    it('keeps unmodelled terminals in Permissions with incoming roles, preserves self-targeted interact, and keeps upgradableBy', () => {
+      const reader = mockObject<ConfigReader>({
+        readConfig: () => mockConfig('FailClosedTest'),
+        readDiscoveryWithReferences: () => [
+          {
+            name: 'FailClosedTest',
+            timestamp: 0,
+            configHash: Hash256.random(),
+            usedTemplates: {},
+            modelledAgainst: {},
+            usedBlockNumbers: {},
+            abis: {},
+            entries: [
+              {
+                type: 'Contract',
+                name: 'Bridge',
+                address: bridge,
+                values: { $admin: proxyAdmin },
+              },
+              {
+                type: 'Contract',
+                name: 'ProxyAdmin',
+                address: proxyAdmin,
+                values: { $admin: upgrader },
+              },
+              {
+                type: 'EOA',
+                name: 'AdminEOA',
+                address: upgrader,
+              },
+            ],
+            permissions: {
+              [proxyAdmin]: {
+                directlyReceivedPermissions: [
+                  { permission: 'upgrade', from: bridge, role: 'admin' },
+                ],
+                unknownControl: {
+                  reasons: ['unmodelled'],
+                  receivedPermissions: [
+                    {
+                      permission: 'upgrade',
+                      from: bridge,
+                      role: 'admin',
+                      via: [{ address: proxyAdmin }],
+                    },
+                    {
+                      permission: 'interact',
+                      from: proxyAdmin,
+                      description: 'grant or revoke roles on this contract.',
+                      role: '.admin',
+                      via: [{ address: proxyAdmin }],
+                    },
+                  ],
+                  canUpgrade: true,
+                },
+              },
+              [upgrader]: {
+                receivedPermissions: [
+                  { permission: 'upgrade', from: proxyAdmin, role: 'admin' },
+                ],
+              },
+            },
+          },
+        ],
+      })
+
+      const discovery = new ProjectDiscovery('FailClosedTest', reader)
+      const perms = discovery.getDiscoveredPermissions()
+      const contracts = discovery.getDiscoveredContracts()
+
+      const proxyAdminActor = perms.ethereum?.actors?.find(
+        (a) => a.name === 'ProxyAdmin',
+      )
+      expect(proxyAdminActor).not.toEqual(undefined)
+      expect(proxyAdminActor?.description ?? '').toInclude(
+        '* Unknown control (unmodelled)',
+      )
+      expect(proxyAdminActor?.description ?? '').toInclude(
+        '* Can upgrade **with unknown delay**',
+      )
+      // Preserves self-targeted real interact permission and strips trailing self-hop
+      expect(proxyAdminActor?.description ?? '').toInclude(
+        'grant or revoke roles on this contract',
+      )
+      expect(proxyAdminActor?.description ?? '').not.toInclude(
+        '[via: ProxyAdmin]',
+      )
+      // Preserves incoming upgrade roles on the promoted actor
+      expect(proxyAdminActor?.description ?? '').toInclude('* Roles:')
+      expect(proxyAdminActor?.description ?? '').toInclude('AdminEOA')
+
+      const bridgeContract = contracts.ethereum?.find(
+        (c) => c.name === 'Bridge',
+      )
+      expect(bridgeContract?.upgradableBy).toEqual([
+        { name: 'ProxyAdmin', delay: 'unknown' },
+      ])
+    })
+
+    it('names undiscovered and non-terminal unknown upgraders with unknown delay, and ignores unaccountedFields alone', () => {
+      const reader = mockObject<ConfigReader>({
+        readConfig: () => mockConfig('UndiscoveredTest'),
+        readDiscoveryWithReferences: () => [
+          {
+            name: 'UndiscoveredTest',
+            timestamp: 0,
+            configHash: Hash256.random(),
+            usedTemplates: {},
+            modelledAgainst: {},
+            usedBlockNumbers: {},
+            abis: {},
+            entries: [
+              {
+                type: 'Contract',
+                name: 'Bridge',
+                address: bridge,
+                values: { $admin: undiscoveredAdmin },
+              },
+              {
+                type: 'Contract',
+                name: 'CleanProxy',
+                address: proxyAdmin,
+                values: { $admin: upgrader },
+              },
+              {
+                type: 'EOA',
+                name: 'AdminEOA',
+                address: upgrader,
+              },
+            ],
+            permissions: {
+              [undiscoveredAdmin]: {
+                receivedPermissions: [
+                  { permission: 'upgrade', from: bridge, role: 'admin' },
+                ],
+                unknownControl: {
+                  reasons: ['undiscovered'],
+                  canUpgrade: true,
+                },
+              },
+              [proxyAdmin]: {
+                unknownControl: {
+                  unaccountedFields: ['referenceToken'],
+                },
+              },
+              [upgrader]: {
+                receivedPermissions: [
+                  { permission: 'upgrade', from: proxyAdmin, role: 'admin' },
+                ],
+              },
+            },
+          },
+        ],
+      })
+
+      const discovery = new ProjectDiscovery('UndiscoveredTest', reader)
+      const contracts = discovery.getDiscoveredContracts()
+
+      const bridgeContract = contracts.ethereum?.find(
+        (c) => c.name === 'Bridge',
+      )
+      expect(bridgeContract?.upgradableBy).toEqual([
+        {
+          name: `Unknown (undiscovered ${undiscoveredAdmin})`,
+          delay: 'unknown',
+          unreachable: true,
+        },
+      ])
+
+      // unaccountedFields alone must NOT invent an Unknown upgrader or description bullet
+      const cleanProxy = contracts.ethereum?.find(
+        (c) => c.name === 'CleanProxy',
+      )
+      expect(cleanProxy?.upgradableBy).toEqual([
+        { id: 'AdminEOA', name: 'AdminEOA', delay: 'no' },
+      ])
+      expect(cleanProxy?.description ?? '').not.toInclude('Unknown control')
     })
   })
 })
