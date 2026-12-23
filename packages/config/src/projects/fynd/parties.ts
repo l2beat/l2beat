@@ -22,6 +22,10 @@ export function fyndParties(v: {
       take: {
         sentiment: 'warning',
         text: 'The page can request a different spender or amount. Check both the token approval and any Permit2 signature before signing.',
+        improvement: {
+          to: 'good',
+          text: "Publish the app's source and a release that users can rebuild and load by its hash.",
+        },
         sources: [swapApp, { contract: 'Permit2' }],
       },
     },
@@ -29,6 +33,10 @@ export function fyndParties(v: {
       stop: {
         sentiment: 'warning',
         text: 'If Fynd refuses a quote, you can build a swap from onchain pool data. You must choose an executor and set the minimum output.',
+        improvement: {
+          to: 'good',
+          text: "Let the app find and build a route from onchain pool data, without Fynd's servers.",
+        },
         sources: [
           { contract: 'TychoRouterV3', title: 'Public swap functions' },
           {
@@ -44,6 +52,10 @@ export function fyndParties(v: {
       take: {
         sentiment: 'warning',
         text: 'Fynd can redirect your swap proceeds. The app checks the quoted minimum after waiting for signers. It does not check the receiver or minimum encoded in the transaction.',
+        improvement: {
+          to: 'good',
+          text: 'Let the app check the receiver and minimum encoded in the transaction before the wallet opens.',
+        },
         sources: [
           swapApp,
           {
@@ -57,6 +69,10 @@ export function fyndParties(v: {
       stop: {
         sentiment: 'bad',
         text: 'Any pauser can halt swaps immediately. You keep tokens in your wallet, but unused approvals remain active.',
+        improvement: {
+          to: 'warning',
+          text: 'Let a pause expire without renewal. Announce executor removals and new fee calculators 7 days ahead.',
+        },
         sources: [
           { contract: 'TychoRouterV3', title: 'Swap pause checks' },
           { section: 'permissions' },
@@ -65,6 +81,10 @@ export function fyndParties(v: {
       take: {
         sentiment: 'bad',
         text: `The ${v.executorSetter} multisig can add an executor that spends unused router allowances after ${v.executorDelay}. Cancelling the swap leaves a confirmed direct approval in place.`,
+        improvement: {
+          to: 'warning',
+          text: 'Approve and swap in one transaction, or delay new executors by 7 days.',
+        },
         sources: [
           {
             contract: 'TychoRouterV3',

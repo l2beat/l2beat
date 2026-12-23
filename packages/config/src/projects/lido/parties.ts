@@ -30,6 +30,10 @@ export function lidoParties(v: {
       take: {
         sentiment: 'warning',
         text: 'The page can request a different payment or approval. Check the spender on the stETH approval and the owner of the withdrawal request.',
+        improvement: {
+          to: 'good',
+          text: 'Publish each widget release on IPFS, with the values needed to rebuild it.',
+        },
         sources: [
           {
             title: 'The widget supplies the staking and withdrawal addresses',
@@ -46,6 +50,10 @@ export function lidoParties(v: {
       stop: {
         sentiment: 'warning',
         text: 'The widget can reject your address. You can call the contracts directly to stake, request a withdrawal or claim a finalized request.',
+        improvement: {
+          to: 'good',
+          text: "Publish a version on IPFS that skips the address check and takes the user's own RPC.",
+        },
         sources: [
           { contract: 'WithdrawalQueueERC721' },
           { contract: 'LidoLocator' },
@@ -87,6 +95,10 @@ export function lidoParties(v: {
       stop: {
         sentiment: 'bad',
         text: v.pause,
+        improvement: {
+          to: 'warning',
+          text: 'Cap how long the Reseal Committee can extend a pause. This also needs the Take change below.',
+        },
         sources: [
           {
             contract: 'WithdrawalQueueERC721',
@@ -107,6 +119,10 @@ export function lidoParties(v: {
         sentiment: 'bad',
         verdict: 'Can block exits',
         text: `Without ${v.oracleQuorum} of ${v.oracleMembers} oracle members, new withdrawals cannot finalize. ${v.upgradeTiming} To force a group exit before an upgrade, holders must lock ${v.rageQuitPercent}% of stETH together.`,
+        improvement: {
+          to: 'warning',
+          text: 'Let withdrawals finalize without the oracle committee. Give each holder 7 days beyond the queue to leave before an upgrade.',
+        },
         sources: [
           { contract: 'AccountingOracle' },
           { contract: 'WithdrawalQueueERC721' },
