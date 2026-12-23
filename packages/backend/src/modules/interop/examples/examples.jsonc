@@ -2105,6 +2105,87 @@
       ]
     }
   },
+  "cctp-v2-partial-sui-aptos": {
+    "loadConfigs": ["cctp-v2"],
+    "txs": [
+      // Base -> Sui: source side only
+      {
+        "chain": "base",
+        "tx": "0x9a3ad3b349f7f6ec559cbe783d77027331755d5e8f4ebbb04786b5242b3aa12f"
+      },
+      // Sui -> Ethereum: destination side only
+      {
+        "chain": "ethereum",
+        "tx": "0x0fa6dac4dc30af06107f74b68152a8d73619c36c59b6552eb774538c73fb57d8"
+      },
+      // Ethereum -> Aptos: source side only
+      {
+        "chain": "ethereum",
+        "tx": "0x553ee51e649fd19046594729047c3f2dc2cd4a89201403e14946eb01a7cc4da3"
+      },
+      // Aptos -> Base: destination side only
+      {
+        "chain": "base",
+        "tx": "0x8c87a86b01aef7b90b8cd25d29b2103a6d3b5b97fc9b9a9b2768a8c0698891b5"
+      },
+      // Messages of other contracts, Ethereum -> Arc and HyperEVM -> Arbitrum.
+      // They look like burns but move no USDC, so they must give no transfer
+      {
+        "chain": "ethereum",
+        "tx": "0xe84d4cb76cab4441b643e7694a2c8988850d55a07eb7583e474221814088d0a6"
+      },
+      {
+        "chain": "hyperevm",
+        "tx": "0x08e3f33251c9594d3d8b1d8d5b8134ce1e841e9c8c13f125c31effd993721188"
+      },
+      {
+        "chain": "arbitrum",
+        "tx": "0x5cc9558228f88539b612582fd28e8d73b0e6210af049881427834c25fac1ba0a"
+      }
+    ],
+    "expects": {
+      "events": ["cctp-v2.MessageSent", "cctp-v2.MessageReceived"],
+      "messages": [],
+      "transfers": [
+        {
+          "type": "cctp-v2.Transfer",
+          "plugin": "cctp-v2",
+          "src": {
+            "event": { "ctx": { "chain": "base" } },
+            "financials": { "symbol": "USDC" }
+          },
+          "dst": { "chain": "sui" }
+        },
+        {
+          "type": "cctp-v2.Transfer",
+          "plugin": "cctp-v2",
+          "src": { "chain": "sui" },
+          "dst": {
+            "event": { "ctx": { "chain": "ethereum" } },
+            "financials": { "symbol": "USDC" }
+          }
+        },
+        {
+          "type": "cctp-v2.Transfer",
+          "plugin": "cctp-v2",
+          "src": {
+            "event": { "ctx": { "chain": "ethereum" } },
+            "financials": { "symbol": "USDC" }
+          },
+          "dst": { "chain": "aptos" }
+        },
+        {
+          "type": "cctp-v2.Transfer",
+          "plugin": "cctp-v2",
+          "src": { "chain": "aptos" },
+          "dst": {
+            "event": { "ctx": { "chain": "base" } },
+            "financials": { "symbol": "USDC" }
+          }
+        }
+      ]
+    }
+  },
   "wormhole-tokenbridge-to-bsc": {
     "loadConfigs": ["wormhole"],
     "txs": [

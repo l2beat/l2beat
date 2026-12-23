@@ -51,7 +51,7 @@ import {
   Address32,
   assert,
   ChainSpecificAddress,
-  type EthereumAddress,
+  EthereumAddress,
 } from '@l2beat/shared-pure'
 import type { InteropConfigStore } from '../../engine/config/InteropConfigStore'
 import {
@@ -85,6 +85,24 @@ import {
   parseCctpMessageSent,
   parseCctpV2ReceivedTransfer,
 } from './cctp.utils'
+
+// Anybody can send a message that looks like a burn, so we only capture the ones
+// from Circle's token contract. It has the same address on all EVM chains. The
+// others come from its `remoteTokenMessengers`, cut to the last 20 bytes.
+const EVM_TOKEN_MESSENGER = EthereumAddress(
+  '0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d',
+)
+const TOKEN_MESSENGERS: Record<string, EthereumAddress> = {
+  solana: EthereumAddress('0x089b0224be8a6687B7Ae49F594C0B9B4d7e93893'),
+  sui: EthereumAddress('0x500175A9354D2ECCD94312AA591ec50b9e8657e6'),
+  aptos: EthereumAddress('0x978450132772f88277182e12BC431fAa677bE603'),
+}
+
+function isTokenMessenger(chain: string, sender: EthereumAddress) {
+  // Chains we do not support yet have to stay visible on the coverage page
+  if (chain.startsWith('Unknown_')) return true
+  return sender === (TOKEN_MESSENGERS[chain] ?? EVM_TOKEN_MESSENGER)
+}
 
 // Some HyperEVM system-origin CCTP burns, e.g. Hyperliquid CoreDepositWallet
 // withdrawals, are present in transaction/block receipts but missing from
@@ -199,6 +217,9 @@ export class CCTPV2Plugin implements InteropPluginResyncable {
         const message = decodeV2Message(messageSent.message)
 
         if (!message) return
+        const sender = EthereumAddress(`0x${message.sender.slice(-40)}`)
+        if (!isTokenMessenger(input.chain, sender)) return
+
         const burnMessage = decodeV2MessageBody(message.messageBody)
         const messageHash = hashV2MessageBody(message.messageBody)
         if (!messageHash) return
@@ -227,6 +248,7 @@ export class CCTPV2Plugin implements InteropPluginResyncable {
     const v2MessageReceived = parseCctpV2ReceivedTransfer(input, networks)
     if (v2MessageReceived) {
       const srcChain = getCctpV2ReceivedSourceChain(v2MessageReceived)
+      if (!isTokenMessenger(srcChain, v2MessageReceived.sender)) return
 
       return [
         CCTPv2MessageReceived.create(input, {

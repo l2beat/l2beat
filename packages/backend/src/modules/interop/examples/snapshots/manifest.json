@@ -9,6 +9,10 @@
       "definitionHash": "0ee63c09d0848d0b1ad2bd651a6677e0f24b632c44147d2df1e60ac56c9aa47b",
       "sealedAt": "2026-08-12T10:45:35.564Z"
     },
+    "cctp-v2-partial-sui-aptos": {
+      "definitionHash": "ff0e17e9ca552c9e426de6e6a35138529861b5c45bdc5400bf2982ffed06d933",
+      "sealedAt": "2026-12-23T18:19:30.002Z"
+    },
     "ccip-v2-gho-arbitrum": {
       "definitionHash": "231ebc88de713749f681dd795e5332221d53b3eb011baefdb81de5e3d329821f",
       "sealedAt": "2026-09-28T16:52:14.359Z"
