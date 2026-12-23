@@ -179,16 +179,25 @@ export const zkmoneyv6Parties = defineParties({
       ],
     },
     stop: {
-      sentiment: 'bad',
-      text: 'If all registered signers disappear, replacements need fresh AWS Nitro attestations. Without them, withdrawals stop. Aztec’s escape hatch requires a bond, selection and a block proof.',
+      sentiment: 'warning',
+      text: 'If all registered signers disappear, withdrawals stop until someone registers a new enclave. Anyone with an AWS account can, but AWS can refuse them. Aztec’s escape hatch requires a bond, selection and a block proof.',
       improvement: {
-        to: 'warning',
+        to: 'good',
         text: 'Let withdrawals settle without an enclave signature after a fixed wait, and let users force Aztec transactions without a bond.',
       },
       sources: [
         {
           contract: 'TeeRegistry',
           title: 'Registration requires an attestation for the approved image',
+        },
+        {
+          title: 'Anyone can register an enclave that runs on AWS',
+          url: 'https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/enclave/register.md?plain=1#L3-L9',
+        },
+        {
+          title: 'AWS may end any account with 30 days’ notice',
+          url: 'https://aws.amazon.com/agreement/',
+          checked: '2026-12-23',
         },
         {
           contract: 'OxidePortal',
@@ -201,11 +210,10 @@ export const zkmoneyv6Parties = defineParties({
       ],
     },
     take: {
-      sentiment: 'bad',
-      verdict: 'Can block exits',
-      text: 'Even a refund requires a registered signature. If signers disappear before signing and no replacement can register, the portal keeps your funds.',
+      sentiment: 'warning',
+      text: 'Even a refund requires a registered signature. If all signers disappear, the portal keeps your funds until someone registers a new enclave on AWS.',
       improvement: {
-        to: 'warning',
+        to: 'good',
         text: 'Let users withdraw or claim a refund without an enclave signature after a fixed wait.',
       },
       sources: [
