@@ -43,9 +43,6 @@ const MESON_ONE_SIDED_NETWORKS = defineNetworks('meson', [
   { chain: 'plasma', code: 9745 },
 ])
 
-// Codes that getSupportedTokens() maps to the native token, on any chain
-const NATIVE_TOKEN_CODES = [52, 191, 239, 251, 255]
-
 type MesonSwapArgs = {
   encodedSwap: bigint
   inChain: number
@@ -312,7 +309,7 @@ function resolveSwapToken(
   tokenCode: number,
   side: 'from' | 'to',
 ) {
-  if (NATIVE_TOKEN_CODES.includes(tokenCode)) {
+  if (isNativeToken(tokenCode)) {
     // scale from 6 to 18 decimals
     return { tokenAddress: Address32.NATIVE, amount: amount * 10n ** 12n }
   }
@@ -322,11 +319,27 @@ function resolveSwapToken(
   const otherSide = side === 'to' ? 'from' : 'to'
   if (input.txLogs.some((log) => parseMesonTransfer(log, otherSide))) return
 
-  return findParsedBefore(input.txLogs, input.log.logIndex ?? -1, (log) => {
+  // The contract moves the tokens of a swap right before its event. With another
+  // of its events in between, the transfer belongs to e.g. a pool deposit
+  const last = findParsedBefore(input.txLogs, input.log.logIndex, (log) => {
     const transfer = parseMesonTransfer(log, side)
-    if (!transfer) return
-    return { tokenAddress: Address32.from(log.address), amount: transfer.value }
+    const isMesonEvent = MESON_CONTRACTS.includes(EthereumAddress(log.address))
+    if (transfer || isMesonEvent) return { token: log.address, transfer }
   })
+  if (!last?.transfer) return
+
+  return {
+    tokenAddress: Address32.from(last.token),
+    amount: last.transfer.value,
+  }
+}
+
+// `_isCoreToken` in Meson's contract
+function isNativeToken(tokenCode: number) {
+  return (
+    (tokenCode >= 49 && tokenCode <= 64) ||
+    (tokenCode > 190 && tokenCode % 4 === 3)
+  )
 }
 
 function parseMesonTransfer(
