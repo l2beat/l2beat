@@ -99,10 +99,6 @@ export class MesonPlugin implements InteropPlugin {
 
     const swapExecuted = parseSwapExecuted(input.log, MESON_CONTRACTS)
     if (swapExecuted) {
-      // A liquidity provider can execute its own swap and take the tokens back in
-      // one transaction, so a deposit counts only if nothing leaves the contract
-      if (input.txLogs.some((log) => parseMesonTransfer(log, 'from'))) return
-
       const decoded = decodeSwap(swapExecuted.encodedSwap)
       const tokenData = resolveSwapToken(
         input,
@@ -195,7 +191,10 @@ export class MesonPlugin implements InteropPlugin {
         encodedSwap: event.args.encodedSwap,
       })
       if (!swapExecuted) {
-        const srcChain = this.findOneSidedChain(event.args.inChain)
+        const srcChain = this.findOneSidedChain(
+          event.args.inChain,
+          event.args.tokenAddress,
+        )
         if (!srcChain) return
 
         return [
@@ -230,10 +229,10 @@ export class MesonPlugin implements InteropPlugin {
     }
 
     if (MesonSwapExecuted.checkType(event)) {
-      // No log shows whether native tokens stay in the contract
-      if (event.args.tokenAddress === Address32.NATIVE) return
-
-      const dstChain = this.findOneSidedChain(event.args.outChain)
+      const dstChain = this.findOneSidedChain(
+        event.args.outChain,
+        event.args.tokenAddress,
+      )
       if (!dstChain) return
 
       return [
@@ -274,7 +273,13 @@ export class MesonPlugin implements InteropPlugin {
     }
   }
 
-  private findOneSidedChain(code: number): string | undefined {
+  private findOneSidedChain(
+    code: number,
+    tokenAddress: Address32 | undefined,
+  ): string | undefined {
+    // No log shows how native tokens move, so these swaps need both ends
+    if (tokenAddress === Address32.NATIVE) return
+
     const chain = findChain(MESON_ONE_SIDED_NETWORKS, (n) => n.code, code)
     return this.oneSidedChains.includes(chain) ? chain : undefined
   }
@@ -311,6 +316,11 @@ function resolveSwapToken(
     // scale from 6 to 18 decimals
     return { tokenAddress: Address32.NATIVE, amount: amount * 10n ** 12n }
   }
+
+  // A liquidity provider can move borrowed tokens in, swap with itself and move
+  // them out in one transaction, so tokens may only move in one direction
+  const otherSide = side === 'to' ? 'from' : 'to'
+  if (input.txLogs.some((log) => parseMesonTransfer(log, otherSide))) return
 
   return findParsedBefore(input.txLogs, input.log.logIndex ?? -1, (log) => {
     const transfer = parseMesonTransfer(log, side)
