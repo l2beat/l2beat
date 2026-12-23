@@ -17,6 +17,7 @@ import { FetchZkStack } from './FetchZkStack'
 import { FindUnusedShapes } from './FindUnusedShapes'
 import { Flatten } from './Flatten'
 import { FlattenerValidator } from './FlattenerValidator'
+import { FormatClingo } from './FormatClingo'
 import { GenerateEntrypoints } from './GenerateEntrypoints'
 import { GetConfig } from './GetConfig'
 import { GetStakeDistrib } from './GetStakeDistrib'
@@ -69,6 +70,7 @@ export function getSubcommands() {
     FindUnusedShapes,
     Flatten,
     FlattenerValidator,
+    FormatClingo,
     GenerateEntrypoints,
     GetConfig,
     GetStakeDistrib,
