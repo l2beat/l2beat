@@ -1657,5 +1657,7 @@
   "static/meta-images/pqai/opengraph-image.png": "3fde5650ffa09e4c3cf73e84f5f7ae0a",
   "static/meta-images/publications/pqai-nav.png": "bbdd3edef4bb1273362bbe4ea61a73fa",
   "static/meta-images/publications/riding-the-private-line.png": "37402488eade4adb797be2cfe65fd39b",
-  "static/images/architecture/zksync-era.png": "737cc28e5fa41e76e8e70a8593bf5318"
+  "static/images/architecture/zksync-era.png": "737cc28e5fa41e76e8e70a8593bf5318",
+  "static/icons/eco.png": "96e39a2ccb6a6266f445f1dfd686b353",
+  "static/meta-images/interop/projects/eco/opengraph-image.png": "7728d616989a42cfce88a7074336a888"
 }

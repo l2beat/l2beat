@@ -1,0 +1,5 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "category": "core",
+  "description": "Holds the tokens of each intent in a separate vault and executes the intents delivered on this chain. A vault pays whoever delivered the intent once the contract named by the intent confirms the delivery. Without a confirmation, anyone can send the tokens back to the creator of the intent after a deadline."
+}

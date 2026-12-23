@@ -21,6 +21,7 @@ import { cloaked } from '../projects/cloaked/cloaked'
 import { debridge } from '../projects/debridge/debridge'
 import { debridgeDln } from '../projects/debridge-dln/debridge-dln'
 import { eas } from '../projects/eas/eas'
+import { eco } from '../projects/eco/eco'
 import { espressoprover } from '../projects/espressoprover/espressoprover'
 import { ethereum } from '../projects/ethereum/ethereum'
 import { etherfi } from '../projects/etherfi/etherfi'
@@ -129,6 +130,7 @@ export const refactored: BaseProject[] = [
   relay,
   gaszip,
   lifi,
+  eco,
   layerzero,
   axelar,
   axelarits,
