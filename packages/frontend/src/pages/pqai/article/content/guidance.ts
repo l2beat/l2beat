@@ -211,12 +211,13 @@ export const APP_PATTERNS: AppPattern[] = [
     title: 'Verifies BLS signatures',
     examples: 'Beacon chain light clients, threshold signatures.',
     primitive: 'BLS12-381',
-    actionShort: 'Prepare to follow consensus’s move to hash-based signatures.',
+    actionShort:
+      'Prepare to follow consensus’s move off BLS and sync committees.',
     risk: 'BLS12-381 relies on elliptic-curve pairings and is vulnerable to quantum attacks.',
     today:
       'No action yet: Ethereum’s consensus layer continues signing with BLS until it migrates to hash-based signatures.',
     later:
-      'If your contract verifies beacon chain state, its light client will need an updated verifier once consensus moves to hash-based signatures under PQ Orbit (EIP-8558), with light-client rules drafted in EIP-8566.',
+      'If your contract verifies beacon chain state, PQ Orbit (EIP-8558) removes sync committees entirely, so light clients built on them will need a protocol redesign rather than just a new signature verifier. Direct verification of PQ Orbit core votes is drafted in EIP-8566.',
     sources: [eip(8558), pr(13007, 8566)],
   },
 ]

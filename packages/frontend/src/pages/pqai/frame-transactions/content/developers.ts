@@ -3,7 +3,7 @@
  * checklist and the new opcodes. Research's copy, following EIP-8141 at the
  * commit `EIP_8141_SPEC` pins. Prose is Markdown.
  */
-import { eip, eip8141 } from '../../article/content/sources'
+import { call, eip, eip8141 } from '../../article/content/sources'
 import type { TableData } from '../../article/content/table'
 import type { FrameMode } from '../frames'
 
@@ -82,7 +82,7 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Audit `tx.origin` and `SELFDESTRUCT` assumptions',
-    body: 'Inside each frame, `ORIGIN` is that frame’s caller, either the entry point or the sender, so legacy `tx.origin == msg.sender` checks behave differently. Core developers dropped EIP-8141’s frame-only `SELFDESTRUCT` ban in favor of EIP-4758 (`SENDALL`), scheduled for Hegotá across all transactions, which sends ETH to the beneficiary and halts without deleting code or storage.',
+    body: 'Inside each frame, `ORIGIN` is that frame’s caller, either the entry point or the sender, so legacy `tx.origin == msg.sender` checks behave differently. Core developers dropped EIP-8141’s frame-only `SELFDESTRUCT` ban in favor of EIP-4758 (`SENDALL`), which applies to all transactions and sends ETH to the beneficiary without deleting code or storage. Contracts that redeploy to the same address with `CREATE2` after self-destructing will break. Core developers are still reviewing the app impact, and the decision could still be reversed.',
   },
   {
     title: 'Queue one transaction per sender',
@@ -101,6 +101,7 @@ export const CHECKLIST_SOURCES = [
   eip8141('forward compatibility', 'forward-compatibility'),
   eip8141('security considerations', 'security-considerations'),
   eip(4758),
+  call('acdc', 194, '00:03:58'),
 ]
 
 export const OPCODES_INTRO =

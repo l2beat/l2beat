@@ -147,15 +147,15 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Validation gas cap',
     status: 'Kept at 100,000 for now',
-    body: 'In our benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting both above the 100,000-gas public mempool cap. By contrast, `ethereum/lean-sphincs` `v0.1` includes a standalone 160-bit Geas assembly verifier at ~80.8k warm gas on Prague (`80,783` to `80,861` measured), fitting under the cap even without a precompile. Frame data costs are now excluded from `MAX_VERIFY_GAS`, while Nethermind’s proposal to raise the cap to 300,000 gas (PR #12644) stays open pending devnet-1 benchmarks.',
+    body: 'In our benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting both above the 100,000-gas public mempool cap. By contrast, `ethereum/lean-sphincs` `v0.2` includes a standalone 160-bit Geas assembly verifier at ~80.8k warm gas on Prague (`80,783` to `80,861` measured), fitting under the cap even without a precompile. Frame data costs are now excluded from `MAX_VERIFY_GAS`, while Nethermind’s proposal to raise the cap to 300,000 gas (PR #12644) stays open pending devnet-1 benchmarks.',
     sources: [
       pr(12644),
       pr(12617),
       call('aa', 8, '00:45:47'),
       call('pqel', 1, '02:56:15'),
       {
-        label: 'ethereum/lean-sphincs v0.1',
-        href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.1',
+        label: 'ethereum/lean-sphincs v0.2',
+        href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.2',
       },
     ],
   },
@@ -181,15 +181,15 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Final leanSPHINCS parameters',
     status: '160-bit merged Dec 21, under audit',
-    body: 'PR #12932 merged 160-bit `LEANSPHINCS_VERIFIER` into EIP-8141 for `hegota-devnet-1`, with `6,772`-byte signatures, `40`-byte keys and messages, and `23,500` verification gas. This matches `ethereum/lean-sphincs` `v0.1`, which specifies 130,687 standard or 33,981,680 automated signing requests and a ~80.8k warm-gas Geas EVM verifier on Prague. Standalone EIPs for leanSPHINCS and its protocol verifier opened on December 22 (PR #13011, PR #13013), and the scheme remains under audit.',
+    body: 'PR #12932 merged 160-bit `LEANSPHINCS_VERIFIER` into EIP-8141 for `hegota-devnet-1`, with `6,772`-byte signatures, `40`-byte keys and messages, and `23,500` verification gas. This matches `ethereum/lean-sphincs` `v0.2`, which specifies 130,687 standard or 33,981,680 automated signing requests and a ~80.8k warm-gas Geas EVM verifier on Prague. Standalone EIPs for leanSPHINCS and its protocol verifier opened on December 22 (PR #13011, PR #13013), and the scheme remains under audit.',
     sources: [
       pr(12932),
       pr(13011),
       pr(13013),
       call('acdt', 107, '00:21:56'),
       {
-        label: 'ethereum/lean-sphincs v0.1',
-        href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.1',
+        label: 'ethereum/lean-sphincs v0.2',
+        href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.2',
       },
     ],
   },
@@ -333,7 +333,7 @@ export const TIMELINE: DatedEvent[] = [
     date: '2026-12-22',
     title: 'tests-hegota-devnet@v1.0.0 cut and EIP-4758 SFI’d',
     description:
-      'Execution tests cut for hegota-devnet-1 (launch targeted Dec 22 to 23), adding EIP-8565 (VOUCH) and EIP-4758 (SENDALL) after dropping EIP-8141’s frame-only SELFDESTRUCT ban. EIP-8141 also added a forward-compatibility section.',
+      'Execution tests cut for hegota-devnet-1, adding EIP-8565 (VOUCH) and EIP-4758 (SENDALL) after dropping EIP-8141’s frame-only SELFDESTRUCT ban. EIP-8141 also added a forward-compatibility section.',
     sources: [
       call('acdt', 108, '00:44:43'),
       call('acdc', 194, '00:03:58'),
@@ -459,7 +459,7 @@ export const DEVNETS: Devnet[] = [
   },
   {
     name: 'hegota-devnet-1',
-    status: 'Tests v1.0.0 cut Dec 22, launch Dec 22 to 23',
+    status: 'Tests v1.0.0 cut Dec 22, awaiting launch',
     adds: '160-bit leanSPHINCS (6,772 B) and leanXMSS, witness-free tx hashes, default-code delegation (0x8141), 48 gas/B proof floor, self-paying public mempool, EIP-8565 (VOUCH), and EIP-4758 (SENDALL). Frame base gas stays at 12,000 until devnet-2.',
     spec: devnetSpec('hegota-devnet-1'),
     sources: [

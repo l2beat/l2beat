@@ -33,7 +33,7 @@ export const LEVEL_7: Level = {
     { kind: 'heading', text: 'Lean 4 specification' },
     {
       kind: 'prose',
-      text: `In [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), [\`formal/Scheme/Spec.lean\`](${SPEC_FILE.href}) is the normative specification itself, rather than a secondary model written alongside another language. The Python reference signer ([\`evm/sphincs.py\`](${PYTHON_SIGNER.href})) and the standalone Geas EVM assembly verifier ([\`evm/asm/main.eas\`](${EVM_VERIFIER.href})) follow it definition by definition and are cross-checked against it via known-answer tests in [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) and [\`scripts/check.py\`](${CHECK_SCRIPT}). All theorem names and bounds below match 160-bit commit [\`395169fc92\`](${PINNED_TREE}).`,
+      text: `In [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), [\`formal/Scheme/Spec.lean\`](${SPEC_FILE.href}) is the normative specification itself, rather than a secondary model written alongside another language. The Python reference signer ([\`evm/sphincs.py\`](${PYTHON_SIGNER.href})) and the standalone Geas EVM assembly verifier ([\`evm/asm/main.eas\`](${EVM_VERIFIER.href})) follow it definition by definition and are cross-checked against it via known-answer tests in [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) and [\`scripts/check.py\`](${CHECK_SCRIPT}). All theorem names and bounds below match 160-bit release \`v0.2\` (commit [\`395169fc92\`](${PINNED_TREE})).`,
     },
     {
       kind: 'prose',

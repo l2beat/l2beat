@@ -2,8 +2,8 @@ import type { Source } from '../../article/content/sources'
 
 /**
  * The normative leanSPHINCS specification is `formal/Scheme/Spec.lean` in
- * `ethereum/lean-sphincs`. This commit carries the 160-bit parameter set
- * merged into EIP-8141 together with the standalone Geas assembly verifier
+ * `ethereum/lean-sphincs`. This commit (`v0.2`) carries the 160-bit parameter
+ * set merged into EIP-8141 together with the standalone Geas assembly verifier
  * (~80.8k warm gas on Prague), renamed `QueryKind` fields (PR #160), and
  * separated QRPM depth/work theorems (PR #163).
  */

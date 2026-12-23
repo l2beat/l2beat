@@ -20,7 +20,7 @@ import {
 /** The #pq-cl thread where core developers discussed post-quantum blobs. */
 export const BLOB_THREAD = 'what_s the plan for blob txs_'
 
-export const TRACKER_UPDATED_AT = '2026-12-22'
+export const TRACKER_UPDATED_AT = '2026-12-23'
 
 /** Target date for Hegotá spec freeze and remaining scope decisions (ACDE #252). */
 export const SCOPE_DECISION_DATE = '2026-12-29'
@@ -101,7 +101,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'A stateless, hash-based post-quantum signature scheme built entirely on Keccak (Keccak-256 for verification, SHAKE256 for key derivation). EIP-8141 specifies the 160-bit parameter set (6,772-byte signatures, 40-byte keys and messages, 23,500 verification gas), up from the 144-bit parameters running on hegota-devnet-0.',
     latest:
-      'PR #12932 merged 160-bit leanSPHINCS into EIP-8141 on December 21 for hegota-devnet-1, matching ethereum/lean-sphincs v0.1 with 130,687 standard or 33,981,680 automated signing requests and a ~80.8k warm-gas Geas EVM verifier on Prague. On December 22, ethereum/lean-sphincs PR #163 updated the QRPM proofs to separate quantum depth from signing requests, and standalone EIP drafts opened for leanSPHINCS and its protocol verifier (PR #13011, PR #13013). At ACDE #251, a keccak-f[1600] opcode (EIP-8563) was set default in while SLH-DSA protocol verifiers (EIP-8562) were placed at PFI, default out.',
+      'PR #12932 merged 160-bit leanSPHINCS into EIP-8141 on December 21 for hegota-devnet-1, matching ethereum/lean-sphincs v0.2 with 130,687 standard or 33,981,680 automated signing requests, a ~80.8k warm-gas Geas EVM verifier on Prague, and updated QRPM proofs separating quantum depth from signing requests. Standalone EIP drafts also opened for leanSPHINCS and its protocol verifier (PR #13011, PR #13013). At ACDE #251, a keccak-f[1600] opcode (EIP-8563) was set default in while SLH-DSA protocol verifiers (EIP-8562) were placed at PFI, default out.',
     sources: [
       pr(12932),
       pr(13011),
@@ -111,12 +111,8 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       call('acde', 251, '01:20:34'),
       call('acdt', 107, '00:21:56'),
       {
-        label: 'ethereum/lean-sphincs v0.1',
-        href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.1',
-      },
-      {
-        label: 'ethereum/lean-sphincs#163',
-        href: 'https://github.com/ethereum/lean-sphincs/pull/163',
+        label: 'ethereum/lean-sphincs v0.2',
+        href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.2',
       },
       {
         label: '160-bit security rationale',
@@ -195,8 +191,8 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       call('pqel', 1, '02:56:15'),
       pr(12617),
       {
-        label: 'ethereum/lean-sphincs v0.1',
-        href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.1',
+        label: 'ethereum/lean-sphincs v0.2',
+        href: 'https://github.com/ethereum/lean-sphincs/releases/tag/v0.2',
       },
     ],
   },
@@ -336,10 +332,10 @@ export const TRACKER_ITEMS: TrackerItem[] = [
 
 export const DECISIONS_DUE: DatedEvent[] = [
   {
-    date: '2026-12-22',
-    title: 'hegota-devnet-1 launch (Dec 22 to 23)',
+    date: '2026-12',
+    title: 'hegota-devnet-1 launch',
     description:
-      'Second joint CL+EL Hegotá devnet, built on tests-hegota-devnet@v1.0.0 released December 22. Carries 160-bit leanSPHINCS and leanXMSS (leanVM bindings-v0.25.0), witness-free tx hashes, default-code delegation, self-paying public mempool rules, EIP-8565 (VOUCH), and EIP-4758 (SENDALL). Frame base gas stays at 12,000 until devnet-2.',
+      'Second joint CL+EL Hegotá devnet, built on tests-hegota-devnet@v1.0.0 released December 22, with client and tooling work still wrapping up before launch. Carries 160-bit leanSPHINCS and leanXMSS (leanVM bindings-v0.25.0), witness-free tx hashes, default-code delegation, self-paying public mempool rules, EIP-8565 (VOUCH), and EIP-4758 (SENDALL). Frame base gas stays at 12,000 until devnet-2.',
     sources: [
       {
         label: 'tests-hegota-devnet@v1.0.0',
