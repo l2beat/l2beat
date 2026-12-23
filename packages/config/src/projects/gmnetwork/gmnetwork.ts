@@ -47,17 +47,12 @@ export const gmnetwork: ScalingProject = opStackL2({
     description:
       'GM Network is an OP stack L2 in alt-DA mode aiming to deepen the integration of smart, connected devices within everyday human activities by blending Artificial Intelligence and the Internet of Things.',
     links: {
-      websites: ['https://gmnetwork.ai/'],
-      bridges: ['https://bridge.gmnetwork.ai/'],
-      documentation: ['https://docs.gmnetwork.ai/docs'],
-      explorers: ['https://scan.gmnetwork.ai/'],
       socialMedia: [
         'https://x.com/gmnetwork_ai',
         'https://instagram.com/gmnetwork.ai',
         'https://medium.com/@gmnetwork',
         'https://youtube.com/@gmnetwork_ai',
         'https://discord.com/invite/m4VF9WqzK8',
-        'https://t.me/GMNetwork_AI',
         'https://t.me/QuestN_Announcement',
       ],
     },

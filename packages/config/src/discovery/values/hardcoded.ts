@@ -71,12 +71,13 @@ export const HARDCODED = {
     // This limit is a literal in OptimismPortal2.depositTransaction and has no getter.
     // https://etherscan.io/address/0xe89f13c5ee4033b2d3cd76c9d6958efbfe26d3c2#code
     MAX_DEPOSIT_CALLDATA_BYTES: 120_000,
-    // These gas amounts are literals in FaultDisputeGame.getRequiredBond().
-    // Together with the discovered maxGameDepth, they define the per-depth
-    // multiplier used for dispute-game bonds.
+    // These amounts are literals in FaultDisputeGame.getRequiredBond().
+    // Together with the discovered maxGameDepth, they define the bond of every
+    // move from depth 1; the root claim posts the factory's init bond instead.
     // https://specs.optimism.io/fault-proof/stage-one/bond-incentives.html#bond-scaling
     FAULT_PROOF_BASE_GAS_CHARGED: 400_000,
     FAULT_PROOF_HIGH_GAS_CHARGED: 300_000_000,
+    FAULT_PROOF_ASSUMED_BASE_FEE_WEI: 200_000_000_000,
   },
   BASE: {
     // These values are part of Base's node configuration rather than its

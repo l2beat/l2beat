@@ -32,7 +32,6 @@ export const ethereal: ScalingProject = orbitStackL3({
       explorers: ['https://explorer.ethereal.trade/'],
       documentation: ['https://docs.ethereal.trade/'],
       socialMedia: [
-        'https://discord.com/invite/etherealdex',
         'https://x.com/etherealdex',
         'https://mirror.xyz/0x71331A0991C312fcCF766c3Ca8F7a11c4f5F756B',
       ],

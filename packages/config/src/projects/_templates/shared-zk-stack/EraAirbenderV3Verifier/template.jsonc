@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "critical": true,
+  "description": "Records the statements about Era chain batches that {{GKR_WHIR_VERIFIER}} verified with an Airbender proof. A statement is recorded only if the proof comes from the accepted EraVM program, directly or through the accepted aggregator program.",
+  "retirement": { "kind": "protocol" },
+  "dependencies": {
+    "GKR_WHIR_VERIFIER": "fixed"
+  },
+  "fields": {
+    "GKR_WHIR_VERIFIER": {
+      "severity": "HIGH"
+    },
+    "verificationKeyHash": {
+      "description": "keccak256 hash of the creation code of the GKR_WHIR_VERIFIER, its setup data hash, the final program counter and all accepted chain hashes.",
+      "severity": "HIGH"
+    },
+    "CHAIN_HASH_0": {
+      "description": "Commits to the EraVM program and the recursion programs above it, for proofs without an unrolled recursion layer. CHAIN_HASH_1 is for proofs with one such layer and CHAIN_HASH_2 for two or more."
+    },
+    "AGGREGATED_CHAIN_HASH_0": {
+      "description": "Same as CHAIN_HASH_0, but for the aggregator program, which proves several batches at once. AGGREGATED_CHAIN_HASH_1 and AGGREGATED_CHAIN_HASH_2 follow the same numbering."
+    }
+  }
+}

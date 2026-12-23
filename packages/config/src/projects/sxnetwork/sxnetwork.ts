@@ -39,10 +39,7 @@ export const sxnetwork: ScalingProject = orbitStackL2({
       documentation: ['https://docs.sx.technology/'],
       repositories: ['https://github.com/sx-network'],
       explorers: ['https://explorerl2.sx.technology/'],
-      socialMedia: [
-        'https://x.com/SX_Network',
-        'https://discord.com/invite/sxnetwork',
-      ],
+      socialMedia: ['https://x.com/SX_Network'],
     },
   },
   isNodeAvailable: 'UnderReview',

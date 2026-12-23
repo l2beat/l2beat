@@ -25,7 +25,7 @@ export const payyCompliance = definePrivacyCompliance({
       text: "Payy's only validator can refuse any user's transactions, and no exit works without it.",
       source: {
         contract: 'RollupV1',
-        title: 'verifyRollup: only the prover, with validator signatures',
+        title: 'Only the prover can submit a block, with validator signatures',
       },
     },
   ],

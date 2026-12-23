@@ -11,7 +11,7 @@ export const privacyPoolsCompliance = definePrivacyCompliance({
       text: "0xbow's ASP can block a private withdrawal, but the depositing address can always ragequit from the immutable pool in public.",
       source: {
         contract: 'PrivacyPoolETH',
-        title: 'ragequit: only the depositing address, in public',
+        title: 'Only the depositing address can ragequit',
       },
     },
   ],

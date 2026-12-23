@@ -19,7 +19,7 @@ export const umbraCompliance = definePrivacyCompliance({
       text: 'The contract screens no one: a stealth address withdraws its tokens itself, or through any relayer it signs for.',
       source: {
         contract: 'Umbra',
-        title: 'withdrawToken and withdrawTokenOnBehalf: no blocklist',
+        title: 'Withdrawing checks no blocklist',
       },
     },
     {

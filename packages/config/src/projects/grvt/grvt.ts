@@ -7,6 +7,7 @@ import {
 import {
   DA_BRIDGES,
   DA_LAYERS,
+  EXITS,
   REASON_FOR_BEING_OTHER,
   RISK_VIEW,
 } from '../../common'
@@ -117,6 +118,18 @@ export const grvt: ScalingProject = zkStackL2({
     },
   },
   nonTemplateTechnology: {
+    // No forced-messaging exit: the TransactionFilterer admits only whitelisted senders.
+    exitMechanisms: [
+      {
+        ...EXITS.REGULAR_MESSAGING('zk'),
+        references: [
+          {
+            title: 'Withdrawing funds - ZKsync documentation',
+            url: 'https://docs.zksync.io/zksync-protocol/rollup/bridging-assets',
+          },
+        ],
+      },
+    ],
     forceTransactions: {
       name: "Users can't force all transactions",
       description:

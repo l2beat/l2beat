@@ -45,7 +45,6 @@ export const shibarium: ScalingProject = {
       repositories: ['https://github.com/shibaone'],
       socialMedia: [
         'https://x.com/ShibariumNet',
-        'https://discord.com/invite/shibariumtech',
         'https://x.com/shibtoken',
         'https://blog.shib.io/',
         'https://t.me/ShibariumTechnologies',

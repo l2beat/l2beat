@@ -20,7 +20,7 @@ export const privacyPoolsV2Compliance = definePrivacyCompliance({
       text: "0xbow's ASP can block a private spend, but a note's owner can always ragequit it from the vault in public.",
       source: {
         contract: 'PoolVault',
-        title: 'ragequit: pays out a note without ASP approval',
+        title: 'A ragequit needs no ASP approval',
       },
     },
   ],
