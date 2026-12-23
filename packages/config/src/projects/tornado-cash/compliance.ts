@@ -27,7 +27,7 @@ export const tornadoCashCompliance = definePrivacyCompliance({
       text: 'No one can block a withdrawal, since anyone can prove one directly to an immutable pool without a relayer.',
       source: {
         contract: 'Pool_1_ETH',
-        title: 'withdraw: any caller, relayer optional',
+        title: 'Withdrawing is permissionless',
       },
     },
   ],

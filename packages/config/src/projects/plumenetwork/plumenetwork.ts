@@ -33,7 +33,7 @@ export const plumenetwork: ScalingProject = orbitStackL2({
       repositories: ['https://github.com/plumenetwork'],
       socialMedia: [
         'https://twitter.com/plumenetwork',
-        'https://discord.gg/plume',
+        'https://discord.gg/plume-network',
         'https://t.me/plumenetwork_community',
       ],
       other: ['https://growthepie.com/chains/plume'],

@@ -13,7 +13,7 @@ export const zkMoneyV6Compliance = definePrivacyCompliance({
       text: 'The portal screens no one: it accepts a withdrawal co-signed by any enclave running the approved image, which anyone can register.',
       source: {
         contract: 'OxidePortal',
-        title: 'withdraw: any caller, with an enclave signature',
+        title: 'Anyone can submit a withdrawal signed by an enclave',
       },
     },
     {

@@ -21,7 +21,7 @@ export const zamaCwCompliance = definePrivacyCompliance({
       holders: [{ role: 'governance multisigs', entity: 'Zama' }],
       text: 'The governance multisigs can appoint observers that decrypt all balances and amounts, and each decryption is a public Zama Gateway request naming the observer.',
       source: {
-        title: 'addObserver: only the owner',
+        title: 'Only the owner can appoint an observer',
         url: `${WRAPPER}#L306`,
       },
     },
@@ -32,7 +32,7 @@ export const zamaCwCompliance = definePrivacyCompliance({
       holders: [{ role: 'governance multisigs', entity: 'Zama' }],
       text: "Each token's owner, controlled by the governance multisigs, can block users, which freezes their balances.",
       source: {
-        title: 'blockUser: only the owner',
+        title: 'The owner can block any user',
         url: `${WRAPPER}#L228-L231`,
       },
     },

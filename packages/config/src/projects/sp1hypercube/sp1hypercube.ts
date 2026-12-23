@@ -26,10 +26,7 @@ export const sp1hypercube: BaseProject = {
       websites: ['https://www.succinct.xyz'],
       documentation: ['https://docs.succinct.xyz/docs/protocol/introduction'],
       repositories: ['https://github.com/succinctlabs/sp1/tree/v6.0.0'],
-      socialMedia: [
-        'https://x.com/SuccinctLabs',
-        'https://discord.com/invite/succinctlabs',
-      ],
+      socialMedia: ['https://x.com/SuccinctLabs'],
     },
     badges: [],
   },

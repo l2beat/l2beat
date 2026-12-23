@@ -378,6 +378,12 @@ export const zkCatalogTags = [
     name: 'felt252',
     description: 'Prime field of order p = 2**251 + 17 * 2**192 + 1.',
   },
+  {
+    id: 'Proth120',
+    type: ZkCatalogTagType.Field,
+    name: 'Proth120',
+    description: 'Prime field of order p = 7 * 2**120 + 1.',
+  },
   // PCS
   {
     id: 'KZG',

@@ -34,11 +34,7 @@ export const zkcandy: ScalingProject = zkStackL2({
     links: {
       websites: ['https://zkcandy.io', 'https://icandy.io/'],
       bridges: ['https://bridge.zkcandy.io/'],
-      socialMedia: [
-        'https://twitter.com/zkCandyHQ',
-        'https://discord.gg/zkcandy',
-        'https://t.me/zkcandy',
-      ],
+      socialMedia: ['https://twitter.com/zkCandyHQ', 'https://t.me/zkcandy'],
       documentation: ['https://docs.zkcandyapi.com/'],
       explorers: ['https://explorer.zkcandy.io/'],
     },

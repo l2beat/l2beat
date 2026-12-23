@@ -37,7 +37,6 @@ export const parallel: ScalingProject = orbitStackL2({
       ],
       socialMedia: [
         'https://twitter.com/ParallelFi',
-        'https://discord.com/invite/parallelfi',
         'https://t.me/parallelfi_community',
       ],
     },
