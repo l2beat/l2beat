@@ -1,5 +1,7 @@
 /** Each name has an icon in `styles/link-icons`, wired up in `link-icons.css`. */
 const SITE_BY_DOMAIN = new Map([
+  ['ethbeat.org', 'ethbeat'],
+  ['l2beat.com', 'ethbeat'],
   ['github.com', 'github'],
   ['etherscan.io', 'etherscan'],
   ['x.com', 'x'],

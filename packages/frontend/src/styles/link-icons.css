@@ -13,6 +13,10 @@ td a[data-site]::before {
   content: none;
 }
 
+a[data-site="ethbeat"] {
+  --link-icon: url("./link-icons/ethbeat.svg?no-inline");
+}
+
 a[data-site="github"] {
   --link-icon: url("./link-icons/github.svg?no-inline");
 }
