@@ -324,7 +324,7 @@ export const abstract: ScalingProject = zkStackL2({
       url: 'https://x.com/AbstractChain/status/2107554632675340420',
       date: '2026-10-06T00:00:00Z',
       description:
-        'Abstract announces its shutdown on December 15, 2026. Users must bridge off funds before that date.',
+        'Abstract announces its shutdown, originally planned for December 15, 2026.',
       type: 'incident',
     },
     {
