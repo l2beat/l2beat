@@ -17,6 +17,8 @@ import {
  * tracks the 1inch Fusion+ HTLC-based intent protocol.
  * a swap counts only once the destination escrow is withdrawn to the user. swaps whose escrows are cancelled
  * and refunded produce no transfer, and their escrow creation events are left to expire.
+ * a swap to a one-sided chain counts once the source escrow is withdrawn, which takes the same secret.
+ * a swap from a one-sided chain is not counted, because the destination escrow does not tell where it came from.
  * escrow timelocks are minutes (cancellation within ~10 min of creation onchain), well within the default TTL.
  */
 
@@ -71,6 +73,17 @@ const ONEINCH_FUSIONPLUS_NETWORKS = defineNetworks('oneinch-fusion-plus', [
   // tempo unsupported
 ])
 
+// Not captured, only resolved as swap destinations
+const ONEINCH_FUSIONPLUS_ONE_SIDED_NETWORKS = defineNetworks(
+  'oneinch-fusion-plus',
+  [
+    { chain: 'solana', chainId: 501 },
+    { chain: 'arc', chainId: 5042 },
+  ],
+)
+const SOLANA_NATIVE =
+  0x069bf41084891b53903ce7c55099a26e78d4992837893e85abc93cf800000000n
+
 const parseSrcEscrowCreated = createEventParser(
   'event SrcEscrowCreated((bytes32 orderHash, bytes32 hashlock, uint256 maker, uint256 taker, uint256 token, uint256 amount, uint256 safetyDeposit, uint256 timelocks) srcImmutables, (uint256 maker, uint256 amount, uint256 token, uint256 safetyDeposit, uint256 chainId) dstImmutablesComplement)',
 )
@@ -115,6 +128,12 @@ function toTokenAddress(value: bigint): Address32 {
   return Address32.from(`0x${address.toString(16).padStart(40, '0')}`)
 }
 
+// Solana addresses take all 256 bits, and SoNative11111111111111111111111111111111111 stands for native SOL
+function toSolanaAddress(value: bigint): Address32 {
+  if (value === SOLANA_NATIVE) return Address32.NATIVE
+  return Address32.from(`0x${value.toString(16)}`)
+}
+
 // A v1.1 destination escrow pays the protocol fee (word 0 of `parameters`)
 // and the integrator fee (word 1) out of `amount`, and the maker gets the rest
 function getMakerAmount(complement: {
@@ -135,6 +154,8 @@ function getMakerAmount(complement: {
 
 export class OneinchFusionPlusPlugin implements InteropPlugin {
   readonly name = 'oneinch-fusion-plus'
+
+  constructor(private oneSidedChains: string[] = []) {}
 
   capture(input: LogToCapture) {
     const network = ONEINCH_FUSIONPLUS_NETWORKS.find(
@@ -167,18 +188,25 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
       parseSrcEscrowCreatedV1_1(input.log, network.factories)
     if (srcEscrowCreated) {
       const { srcImmutables, dstImmutablesComplement } = srcEscrowCreated
+      const $dstChain = findChain(
+        [
+          ...ONEINCH_FUSIONPLUS_NETWORKS,
+          ...ONEINCH_FUSIONPLUS_ONE_SIDED_NETWORKS,
+        ],
+        (n) => n.chainId,
+        Number(dstImmutablesComplement.chainId),
+      )
       return [
         SrcEscrowCreated.create(input, {
           hashlock: srcImmutables.hashlock,
           srcTokenAddress: toTokenAddress(srcImmutables.token),
           srcAmount: srcImmutables.amount,
-          dstTokenAddress: toTokenAddress(dstImmutablesComplement.token),
+          dstTokenAddress:
+            $dstChain === 'solana'
+              ? toSolanaAddress(dstImmutablesComplement.token)
+              : toTokenAddress(dstImmutablesComplement.token),
           dstAmount: getMakerAmount(dstImmutablesComplement),
-          $dstChain: findChain(
-            ONEINCH_FUSIONPLUS_NETWORKS,
-            (n) => n.chainId,
-            Number(dstImmutablesComplement.chainId),
-          ),
+          $dstChain,
         }),
       ]
     }
@@ -197,7 +225,13 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
         hashlock: escrowWithdrawal.args.hashlock,
         ctx: { chain: escrowWithdrawal.ctx.chain },
       })
-      if (!dstEscrowCreated) return [Result.Ignore([escrowWithdrawal])]
+      if (!dstEscrowCreated) {
+        return (
+          this.matchOneSidedSwap(escrowWithdrawal, db) ?? [
+            Result.Ignore([escrowWithdrawal]),
+          ]
+        )
+      }
 
       const srcEscrowCreated = db.find(SrcEscrowCreated, {
         hashlock: escrowWithdrawal.args.hashlock,
@@ -224,5 +258,35 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
         }),
       ]
     }
+  }
+
+  private matchOneSidedSwap(
+    escrowWithdrawal: InteropEvent<{ hashlock: `0x${string}` }>,
+    db: InteropEventDb,
+  ): MatchResult | undefined {
+    const srcEscrowCreated = db.find(SrcEscrowCreated, {
+      hashlock: escrowWithdrawal.args.hashlock,
+      ctx: { chain: escrowWithdrawal.ctx.chain },
+    })
+    if (!srcEscrowCreated) return
+
+    const dstChain = srcEscrowCreated.args.$dstChain
+    if (!this.oneSidedChains.includes(dstChain)) return
+
+    return [
+      Result.Transfer('oneinch-fusion-plus.Transfer', {
+        srcEvent: srcEscrowCreated,
+        srcTokenAddress: srcEscrowCreated.args.srcTokenAddress,
+        srcAmount: srcEscrowCreated.args.srcAmount,
+        srcWasBurned: false,
+        dstChain,
+        dstTokenAddress: srcEscrowCreated.args.dstTokenAddress,
+        dstAmount: srcEscrowCreated.args.dstAmount,
+        dstWasMinted: false,
+        bridgeType: 'nonMinting',
+        timestamp: escrowWithdrawal.ctx.timestamp,
+        extraEvents: [escrowWithdrawal],
+      }),
+    ]
   }
 }

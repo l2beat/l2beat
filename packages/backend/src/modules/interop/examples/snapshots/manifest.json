@@ -29,6 +29,10 @@
       "definitionHash": "d300833aad6ed1453e7a843057903da1b998ad61bbcfe5089bf730b263fe1133",
       "sealedAt": "2026-11-01T14:52:10.213Z"
     },
+    "oneinch-fusion-plus-onesided": {
+      "definitionHash": "515b186339e094d62f5692f56fe480626723ea2505e9c21ba60eaee632b5ca49",
+      "sealedAt": "2026-12-23T17:19:21.206Z"
+    },
     "mayan-mctp-partial-solana": {
       "definitionHash": "3374b0f2a007806b80e66c71ce1af5932de6dc95461ca69cb738dccbc78735cd",
       "sealedAt": "2026-11-01T11:38:21.576Z"

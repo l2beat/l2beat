@@ -268,7 +268,7 @@ export function createInteropPlugins(
           new HyperlanePlugIn(deps.configs),
         ],
       },
-      new OneinchFusionPlusPlugin(),
+      new OneinchFusionPlusPlugin(deps.oneSidedChains),
       new LifiIntentsPlugin(deps.oneSidedChains),
       new HyperliquidBridgePlugin(deps.oneSidedChains),
       new LighterBridgePlugin(deps.oneSidedChains),
