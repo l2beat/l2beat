@@ -143,5 +143,9 @@ function Power({ text, source }: PrivacyComplianceRung['powers'][number]) {
 /** A section source stays unresolved, and unlinked, when the page lacks that section. */
 function SourceLink({ source }: { source: PrivacySource }) {
   if (!('url' in source)) return null
-  return <CustomLink href={source.url}>{source.title}</CustomLink>
+  return (
+    <CustomLink href={source.url} siteIcon>
+      {source.title}
+    </CustomLink>
+  )
 }

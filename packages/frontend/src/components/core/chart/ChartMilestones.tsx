@@ -191,6 +191,7 @@ function MilestoneTooltipItem({
           <CustomLink
             href={milestone.url}
             className="mt-1 ml-auto block w-fit text-paragraph-12"
+            siteIcon
           >
             {label}
           </CustomLink>
@@ -250,7 +251,7 @@ function MilestoneDrawerContent({
             {tooltipMilestone.description}
           </p>
         )}
-        <CustomLink href={tooltipMilestone.url} className="mt-2">
+        <CustomLink href={tooltipMilestone.url} className="mt-2" siteIcon>
           {getMilestoneLinkLabel(tooltipMilestone)}
         </CustomLink>
       </DrawerHeader>

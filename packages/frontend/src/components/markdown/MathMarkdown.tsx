@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { cn } from '~/utils/cn'
 import { createMarkdown } from '~/utils/markdown/createMarkdown'
 import { identifierBreaksPlugin } from '~/utils/markdown/identifierBreaksPlugin'
+import { linkSitePlugin } from '~/utils/markdown/linkSitePlugin'
 import { mathPlugin } from '~/utils/markdown/mathPlugin'
 import { outLinksPlugin } from '~/utils/markdown/outlinksPlugin'
 
@@ -13,6 +14,7 @@ interface MathMarkdownProps {
 
 const markdown = createMarkdown()
   .use(outLinksPlugin)
+  .use(linkSitePlugin)
   .use(identifierBreaksPlugin)
   .use(mathPlugin)
 

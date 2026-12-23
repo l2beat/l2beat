@@ -1,5 +1,6 @@
 import { cn } from '~/utils/cn'
 import { createMarkdown } from '~/utils/markdown/createMarkdown'
+import { linkSitePlugin } from '~/utils/markdown/linkSitePlugin'
 import { mathPlugin } from '~/utils/markdown/mathPlugin'
 import { outLinksPlugin } from '~/utils/markdown/outlinksPlugin'
 
@@ -8,7 +9,10 @@ interface ArticleProps {
   className?: string
 }
 
-const markdown = createMarkdown().use(outLinksPlugin).use(mathPlugin)
+const markdown = createMarkdown()
+  .use(outLinksPlugin)
+  .use(linkSitePlugin)
+  .use(mathPlugin)
 
 export function Article(props: ArticleProps) {
   return (
