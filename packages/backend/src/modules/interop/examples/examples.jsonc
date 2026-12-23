@@ -2046,7 +2046,7 @@
       "events": [
         {
           "type": "cctp-v2.MessageSent",
-          "args": { "$dstChain": "hyperliquid", "amount": "3231720000" }
+          "args": { "$dstChain": "hyperevm", "amount": "3231720000" }
         },
         {
           "type": "hyperliquid-bridge.CoreDeposit",
