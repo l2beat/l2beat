@@ -215,6 +215,21 @@ describe(InteropNotifier.name, () => {
         reason: 'valueAboveThreshold',
         thresholdUsd: 1_000_000_000,
       },
+      {
+        plugin: 'stargate',
+        type: 'deposit',
+        transferId: 'msg-3',
+        srcChain: 'ethereum',
+        dstChain: 'arbitrum',
+        side: 'dst',
+        symbol: 'TINY',
+        coingeckoId: 'tiny-token',
+        priceUsd: 2,
+        amount: 10_001,
+        valueUsd: 20_002,
+        reason: 'valueAboveMarketCap',
+        thresholdUsd: 20_000,
+      },
     ])
     await notifier._TEST_ONLY_waitTillEmpty()
 
@@ -228,6 +243,11 @@ describe(InteropNotifier.name, () => {
     expect(
       message.includes(
         'skipped value $2,000,000,000.00 above $1,000,000,000.00',
+      ),
+    ).toEqual(true)
+    expect(
+      message.includes(
+        'skipped value $20,002.00 above $20,000.00 (set by its market cap)',
       ),
     ).toEqual(true)
   })

@@ -62,7 +62,7 @@ export class MarketDataSource implements PriceSource {
         )
       return new Map(
         coingeckoIds.flatMap((id, requestId) => {
-          const price = prices.get(requestId)
+          const price = prices.get(requestId)?.priceUsd
           return price === undefined ? [] : [[id, price] as const]
         }),
       )

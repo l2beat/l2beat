@@ -935,6 +935,155 @@ describe(InteropFinancialsLoop.name, () => {
       )
     })
 
+    it('skips valuation and notifies when transfer value is far above the market cap', async () => {
+      const srcToken = DeployedTokenId.from(
+        'ethereum',
+        EthereumAddress.random(),
+      )
+      const interopTransfer = mockObject<Database['interopTransfer']>({
+        getUnprocessed: mockFn().resolvesTo(
+          [10_000n, 10_001n].map((srcRawAmount) => ({
+            plugin: 'stargate',
+            transferId: `amount${srcRawAmount}`,
+            type: 'deposit',
+            timestamp: UnixTime(100),
+            srcChain: 'ethereum',
+            srcTokenAddress: Address32.from(DeployedTokenId.address(srcToken)),
+            srcRawAmount,
+            dstChain: 'arbitrum',
+          })),
+        ),
+        updateManyFinancials: mockFn().resolvesTo(undefined),
+      })
+      const notifier = mockObject<InteropNotifier>({
+        notifySkippedTransferValuations: mockFn().returns(undefined),
+      })
+
+      const service = new InteropFinancialsLoop(
+        [{ id: 'ethereum', type: 'evm' as const }],
+        mockObject<Database>({
+          interopRecentPrices: mockObject<Database['interopRecentPrices']>({
+            getClosestPricesAtOrBefore: mockPrices(
+              new Map([['tiny-token', 2]]),
+              1_000,
+            ),
+          }),
+          interopTransfer,
+        }),
+        mockTokenDb([
+          { id: srcToken, symbol: 'TINY', coingeckoId: 'tiny-token' },
+        ]),
+        Logger.SILENT,
+        { notifier },
+      )
+
+      await service.run()
+
+      const updates = interopTransfer.updateManyFinancials.calls[0]?.args[0]
+      expect(updates?.map((u) => [u.id, u.update.srcValueUsd])).toEqual([
+        ['amount10000', 20_000],
+        ['amount10001', null],
+      ])
+      expect(notifier.notifySkippedTransferValuations).toHaveBeenCalledWith(
+        expect.anything(),
+        [
+          {
+            plugin: 'stargate',
+            type: 'deposit',
+            transferId: 'amount10001',
+            srcChain: 'ethereum',
+            dstChain: 'arbitrum',
+            side: 'src',
+            symbol: 'TINY',
+            coingeckoId: 'tiny-token',
+            priceUsd: 2,
+            amount: 10_001,
+            valueUsd: 20_002,
+            reason: 'valueAboveMarketCap',
+            thresholdUsd: 20_000,
+          },
+        ],
+      )
+    })
+
+    it('drops a destination value far above the source, but shows both to the analyzer', async () => {
+      const paid = DeployedTokenId.from('ethereum', EthereumAddress.random())
+      const unpriced = DeployedTokenId.from(
+        'ethereum',
+        EthereumAddress.random(),
+      )
+      const received = DeployedTokenId.from(
+        'arbitrum',
+        EthereumAddress.random(),
+      )
+      const transfers = [
+        { transferId: 'dst10x', src: paid, srcRaw: 5n, dstRaw: 50n },
+        { transferId: 'dst11x', src: paid, srcRaw: 5n, dstRaw: 55n },
+        { transferId: 'src11x', src: paid, srcRaw: 55n, dstRaw: 5n },
+        { transferId: 'srcUnpriced', src: unpriced, srcRaw: 5n, dstRaw: 55n },
+      ]
+      const interopTransfer = mockObject<Database['interopTransfer']>({
+        getUnprocessed: mockFn().resolvesTo(
+          transfers.map(({ transferId, src, srcRaw, dstRaw }) => ({
+            plugin: 'relay',
+            transferId,
+            type: 'relay.Transfer',
+            timestamp: UnixTime(100),
+            srcChain: 'ethereum',
+            srcTokenAddress: Address32.from(DeployedTokenId.address(src)),
+            srcRawAmount: srcRaw,
+            dstChain: 'arbitrum',
+            dstTokenAddress: Address32.from(DeployedTokenId.address(received)),
+            dstRawAmount: dstRaw,
+          })),
+        ),
+        updateManyFinancials: mockFn().resolvesTo(undefined),
+      })
+      const analyzer = mockObject<InteropTransferAnalyzer>({
+        handleProcessedTransfers: mockFn().returns(undefined),
+      })
+
+      const service = new InteropFinancialsLoop(
+        [
+          { id: 'ethereum', type: 'evm' as const },
+          { id: 'arbitrum', type: 'evm' as const },
+        ],
+        mockObject<Database>({
+          interopRecentPrices: mockObject<Database['interopRecentPrices']>({
+            getClosestPricesAtOrBefore: mockPrices(
+              new Map([
+                ['paid', 1],
+                ['unpriced', 0],
+                ['received', 1],
+              ]),
+            ),
+          }),
+          interopTransfer,
+        }),
+        mockTokenDb([
+          { id: paid, symbol: 'PAID', coingeckoId: 'paid' },
+          { id: unpriced, symbol: 'UNPRICED', coingeckoId: 'unpriced' },
+          { id: received, symbol: 'RECEIVED', coingeckoId: 'received' },
+        ]),
+        Logger.SILENT,
+        { analyzer },
+      )
+
+      await service.run()
+
+      const updates = interopTransfer.updateManyFinancials.calls[0]?.args[0]
+      expect(
+        updates?.map((u) => [u.id, u.update.srcValueUsd, u.update.dstValueUsd]),
+      ).toEqual([
+        ['dst10x', 5, 50],
+        ['dst11x', 5, null],
+        ['src11x', 55, 5],
+        ['srcUnpriced', 0, 55],
+      ])
+      const analyzed = analyzer.handleProcessedTransfers.calls[0]?.args[0]
+      expect(analyzed?.map((t) => t.dstValueUsd)).toEqual([50, 55, 5, 55])
+    })
+
     it('passes processed transfers to the analyzer after assigning financials', async () => {
       const srcToken = DeployedTokenId.from(
         'ethereum',
@@ -1161,15 +1310,49 @@ describe(InteropFinancialsLoop.name, () => {
   })
 })
 
-function mockPrices(pricesByCoin: Map<string, number>) {
+function mockPrices(
+  pricesByCoin: Map<string, number>,
+  circulatingSupply?: number,
+) {
   return mockFn((requests: InteropRecentPriceRequest[]) =>
     Promise.resolve(
       new Map(
-        requests.map((request) => [
-          request.requestId,
-          pricesByCoin.get(request.coingeckoId),
-        ]),
+        requests.map((request) => {
+          const priceUsd = pricesByCoin.get(request.coingeckoId)
+          return [
+            request.requestId,
+            priceUsd === undefined
+              ? undefined
+              : { priceUsd, circulatingSupply },
+          ]
+        }),
       ),
     ),
   )
+}
+
+function mockTokenDb(
+  tokens: { id: DeployedTokenId; symbol: string; coingeckoId: string }[],
+) {
+  return mockObject<TokenDbClient>({
+    deployedTokens: {
+      getByChainAndAddress: {
+        query: mockFn().resolvesTo(
+          tokens.map(({ id, symbol, coingeckoId }) => ({
+            deployedToken: {
+              chain: DeployedTokenId.chain(id),
+              address: DeployedTokenId.address(id),
+              symbol,
+              decimals: 0,
+            },
+            abstractToken: {
+              id: coingeckoId,
+              coingeckoId,
+              isPriceUnreliable: false,
+            },
+          })),
+        ),
+      },
+    },
+  } as any)
 }

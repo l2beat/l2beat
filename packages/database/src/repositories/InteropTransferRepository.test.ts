@@ -425,6 +425,27 @@ describeDatabase(InteropTransferRepository.name, (db) => {
         ).toEqual([100, 96.67, 83.33, 80])
       })
 
+      it('includes a side whose value was dropped', async () => {
+        await repository.insertMany([
+          {
+            ...transfer('plugin1', 'dropped', 'deposit', UnixTime(100)),
+            srcValueUsd: 1_000,
+            dstPrice: 2,
+            dstAmount: 6_000,
+            dstValueUsd: undefined,
+          },
+        ])
+
+        const result = await repository.getValueMismatchTransfers({
+          minimumLargerSideValueUsd: 1_000,
+          minimumValueRatio: 5,
+        })
+
+        expect(
+          result.map((x) => [x.transferId, x.srcValueUsd, x.dstValueUsd]),
+        ).toEqual([['dropped', 1_000, 12_000]])
+      })
+
       it('throws for invalid thresholds', async () => {
         await expect(
           repository.getValueMismatchTransfers({

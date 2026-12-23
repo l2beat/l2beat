@@ -12,7 +12,7 @@ describeDatabase(InteropRecentPricesRepository.name, (database) => {
   describe(InteropRecentPricesRepository.prototype.insertMany.name, () => {
     it('inserts multiple records', async () => {
       const records = [
-        mock('bitcoin', UnixTime(100)),
+        mock('bitcoin', UnixTime(100), 1000, 20_000_000),
         mock('ethereum', UnixTime(100)),
       ]
 
@@ -21,7 +21,7 @@ describeDatabase(InteropRecentPricesRepository.name, (database) => {
       expect(count).toEqual(2)
       const result = await repository.getAll()
       expect(result).toEqualUnsorted([
-        saved('bitcoin', UnixTime(100), 1000),
+        saved('bitcoin', UnixTime(100), 1000, 20_000_000),
         saved('ethereum', UnixTime(100), 1000),
       ])
     })
@@ -51,7 +51,7 @@ describeDatabase(InteropRecentPricesRepository.name, (database) => {
       it('returns the latest price at or before each request timestamp', async () => {
         await repository.insertMany([
           mock('bitcoin', UnixTime(900), 30000),
-          mock('bitcoin', UnixTime(1100), 31000),
+          mock('bitcoin', UnixTime(1100), 31000, 20_000_000),
           mock('bitcoin', UnixTime(1200), 32000),
           mock('ethereum', UnixTime(1000), 3000),
         ])
@@ -80,10 +80,10 @@ describeDatabase(InteropRecentPricesRepository.name, (database) => {
 
         expect(result).toEqual(
           new Map([
-            [11, 30000],
-            [12, 31000],
+            [11, { priceUsd: 30000, circulatingSupply: undefined }],
+            [12, { priceUsd: 31000, circulatingSupply: 20_000_000 }],
             [13, undefined],
-            [14, 3000],
+            [14, { priceUsd: 3000, circulatingSupply: undefined }],
           ]),
         )
       })
@@ -185,14 +185,16 @@ function mock(
   coingeckoId: string,
   timestamp: UnixTime,
   priceUsd = 1000,
+  circulatingSupply?: number,
 ): InteropRecentPricesRecord {
-  return { coingeckoId, timestamp, priceUsd }
+  return { coingeckoId, timestamp, priceUsd, circulatingSupply }
 }
 
 function saved(
   coingeckoId: string,
   timestamp: UnixTime,
   priceUsd: number,
+  circulatingSupply?: number,
 ): InteropRecentPricesRecord {
-  return { coingeckoId, timestamp, priceUsd }
+  return { coingeckoId, timestamp, priceUsd, circulatingSupply }
 }
