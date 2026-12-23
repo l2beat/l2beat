@@ -57,7 +57,7 @@ export function getPrivacyMethodologySections() {
       ]),
       'Substantial effort is what a non-developer cannot be expected to do, such as a second operating system, a source build or a system-file change. Installing an app or verifying a release by hash is not. Reviewing the release is our work. A local Ethereum node is the only chain node we expect a careful user to run. Needing it together with a route outside the app is substantial.',
       "A closed app's delivery risk falls to the privileged insider. When the review reads and pins the code a closed web app or extension serves, the other cells rate that code like open code. A native closed app caps the network observer at yellow.",
-      'When privacy depends on hiding among other users, the size of that group (anonymity set) affects the adversary who sees the later action. Under 1,000 members the cell is yellow, under 50 red. For a young protocol, ratings rest on what the design allows.',
+      'When privacy depends on hiding among other users, the size of that group (anonymity set) affects the adversary who sees the later action. Under 1,000 members the cell is yellow, under 50 red. In the first 90 days after launch, ratings rest on what the design allows.',
     ]),
 
     adversaries: joinBlocks([

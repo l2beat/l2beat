@@ -20,7 +20,7 @@ export const tacitStarfishCompliance = definePrivacyCompliance({
       text: 'Anyone can take a seat by locking TAC and land blocks as a leader, with their own withdrawal inside.',
       source: {
         contract: 'TacitSeatsV2',
-        title: 'join: any caller with the stake',
+        title: 'Taking a seat is permissionless',
       },
     },
   ],
