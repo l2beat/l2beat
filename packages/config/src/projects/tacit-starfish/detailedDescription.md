@@ -4,7 +4,7 @@ No one can upgrade or pause the contracts or change the reference app, a page st
 
 ### Architecture
 
-A note is a private record of shares in one asset's pool. Only a hash of its owner key, asset, value and a random value is published. Spending a note publishes its nullifier, a hash only the owner can compute, which marks the note spent without naming it. Each spend consumes two notes and creates two, and the user's device proves it. Each new note carries an encrypted memo that only its recipient can open. The chain contract, TacitBlocksV2, holds every deposit and the roots of the note tree and the nullifier tree.
+A note is a private record of shares in one asset's pool. Only a hash of its owner key, asset, value and a random value is published. Spending a note publishes its nullifier, a hash only the owner can compute, which marks the note spent without naming it. Each spend consumes up to two notes and creates two, and the user's device proves it. Each new note carries an encrypted memo that only its recipient can open. The chain contract, TacitBlocksV2, holds every deposit and the roots of the note tree and the nullifier tree.
 
 ### Blocks
 
@@ -15,7 +15,7 @@ A leader collects spends into a block and proves it twice, with the Ziren and th
 1. **Open an account.** The app makes 24 random words, which are your account. Or your wallet signs a fixed message, and the app derives the account from the signature. Nothing goes onchain.
 2. **Deposit.** Your wallet sends the asset to the chain contract. Your address, the token and the amount are public. The note appears when the next block lands.
 3. **Receive.** You give the payer your Tacit V2 address, a long text from the Receive tab. Or you publish it, and payers enter its short form or a .wei, .gwei or .eth name that points to it.
-4. **Send.** The app proves the spend on your device and hands it to the leader's node. The block publishes only note hashes, nullifiers and encrypted memos.
+4. **Send.** The app proves the spend on your device and hands it to the leader's node. The block publishes its note hashes, nullifiers, encrypted memos and the new pool totals of each asset.
 5. **Withdraw.** A spend names an Ethereum address and an amount, and the chain contract pays that address when the block lands. Recipient, token and amount are public.
 
 ### Keys

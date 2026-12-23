@@ -44,6 +44,13 @@ export const REFERENCE_APP = {
   ],
 } satisfies ProjectPrivacyReferenceApp
 
+// The least fee of each note spend stays in its asset's pool, so a block's
+// totals give the exact number of spends per asset.
+const PUBLIC_ASSET = {
+  verdict: 'exposed',
+  note: "Each block publishes every asset's pool and share totals, which show how many spends each asset had.",
+} as const
+
 export const tacitStarfishAdversaries = definePrivacyAdversaries({
   promise: {
     protects: 'linkage',
@@ -54,18 +61,15 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       sentiment: 'good',
       exposureShort:
         'Notes are hash commitments and a spend publishes only nullifiers that no one can match to a note, so no withdrawal points to its deposit.',
-      exposureContinued: `${S.entryExitPublic()} A forced spend against a censoring leader and the exodus of a stalled chain publish the link with the user's address.`,
+      exposureContinued: `${S.entryExitPublic()} A forced spend publishes the whole spend with the address that posts it, and the exodus links all of the user's spends.`,
       interior: {
         sender: 'private',
         recipient: 'private',
         amount: 'private',
-        asset: {
-          verdict: 'atRisk',
-          note: 'A block pays its leader a tip in each asset spent, so a block with one spend shows that asset.',
-        },
+        asset: PUBLIC_ASSET,
         linkage: {
           verdict: 'atRisk',
-          note: 'Private only on the ordinary path, since a forced spend, the exodus and a swap finished from the depositing wallet publish the link.',
+          note: 'Private only on the ordinary path, since the exodus publishes the link, as does a forced spend or swap sent from the depositing wallet.',
         },
       },
       sources: [
@@ -85,6 +89,10 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
           title: 'The exodus reveals the bind key and the nullifier key',
           url: CHAIN + '#L1421-L1432',
         },
+        {
+          title: "Each block publishes every asset's pool and share totals",
+          url: CHAIN + '#L1144-L1151',
+        },
       ],
     },
     chainAnalyst: {
@@ -98,10 +106,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         sender: 'private',
         recipient: 'private',
         amount: 'private',
-        asset: {
-          verdict: 'atRisk',
-          note: 'A block pays its leader a tip in each asset spent, so a block with one spend shows that asset.',
-        },
+        asset: PUBLIC_ASSET,
         linkage: {
           verdict: 'atRisk',
           note: 'Private only with a common amount and a wait, among few depositors.',
@@ -142,7 +147,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
           note: "Private only when the payer pastes the payee's full Tacit V2 address, since a name is looked up at the endpoints.",
         },
         amount: 'private',
-        asset: 'private',
+        asset: PUBLIC_ASSET,
         linkage: {
           verdict: 'atRisk',
           note: 'Private only for an account opened with 24 words, with the withdrawal in a new session over an IP-hiding route.',
@@ -172,9 +177,12 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       exposureShort:
         'Tacit holds no key to any note, but its leader can leave out a spend, which then needs another leader or a public forced spend.',
       exposureContinued:
-        "The leader's node sees each spend whole, with its asset and the user's IP. It also looks up the payee's full address when the payer enters a name or short address.",
+        "The leader's node sees each deposit and spend whole, with the user's IP, so one IP ties a spend to the depositing address. It also looks up the payee's full address when the payer enters a name or short address.",
       interior: {
-        sender: 'private',
+        sender: {
+          verdict: 'atRisk',
+          note: 'Private only when payments go over an IP-hiding route, in a separate session from the deposit.',
+        },
         recipient: {
           verdict: 'atRisk',
           note: "Private only when the payer pastes the payee's full Tacit V2 address, which needs no lookup.",
@@ -196,6 +204,10 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
           url: SRC + 'contracts/starfish/node/src/serve.rs#L210-L229',
         },
         {
+          title: 'The leader gets a deposit before Ethereum does',
+          url: WALLET + 'starfish-v2-wallet.js#L1762-L1767',
+        },
+        {
           title: 'A short address or name is looked up at the node',
           url: WALLET + 'starfish-v2-wallet.js#L1809-L1862',
         },
@@ -214,7 +226,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         sender: 'atRisk',
         recipient: 'atRisk',
         amount: 'atRisk',
-        asset: 'atRisk',
+        asset: PUBLIC_ASSET,
         linkage: {
           verdict: 'atRisk',
           note: 'Private only for an account opened with 24 words.',
@@ -255,8 +267,9 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
     },
     {
       name: 'Pay',
-      text: "Paste the payee's full Tacit V2 address instead of a name or short address.",
+      text: `Open the saved file in ${toolLink('torBrowser')} and enter your 24 words with no wallet connected. Paste the payee's full Tacit V2 address instead of a name or short address.`,
       against: ['networkObserver', 'privilegedInsider'],
+      outside: true,
     },
     {
       name: 'Wait',

@@ -19,7 +19,7 @@ export const tacitStarfishRiskSummary = definePrivacyRisks({
       see: ['chainAnalyst'],
     },
     {
-      text: 'the leader leaves a spend out and the user forces it through Ethereum, which publishes the whole spend with their address.',
+      text: 'the leader leaves a spend out and the user forces it through Ethereum, which publishes it whole with the posting address.',
       see: ['publicObserver'],
     },
     {
@@ -31,7 +31,7 @@ export const tacitStarfishRiskSummary = definePrivacyRisks({
       see: ['networkObserver'],
     },
     {
-      text: "Tacit's leader matches the IPs of a deposit and a withdrawal, or reads the lookup of a payee's name or short address.",
+      text: "Tacit's leader matches the IPs of a deposit and later spend, or reads the lookup of a payee's name or short address.",
       see: ['privilegedInsider'],
     },
     {
