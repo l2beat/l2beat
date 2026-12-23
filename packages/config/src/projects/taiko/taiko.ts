@@ -250,7 +250,7 @@ export const taiko: ScalingProject = {
       websites: ['https://taiko.xyz'],
       bridges: ['https://bridge.taiko.xyz/'],
       documentation: ['https://docs.taiko.xyz/'],
-      explorers: ['https://taikoscan.io', 'https://taikoscan.network/'],
+      explorers: ['https://taikoscan.io'],
       repositories: ['https://github.com/taikoxyz'],
       socialMedia: [
         'https://twitter.com/taikoxyz',

@@ -46,7 +46,6 @@ export const bobanetwork: ScalingProject = opStackL2({
         'https://boba.network/blog/',
         'https://enya.ai/about-us/',
         'https://twitter.com/bobanetwork',
-        'https://t.me/bobanetwork',
         'https://discord.com/invite/Hvu3zpFwWd',
       ],
     },
