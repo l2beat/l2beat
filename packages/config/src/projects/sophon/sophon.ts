@@ -4,6 +4,7 @@ import {
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { EXITS } from '../../common'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import type { ScalingProject } from '../../internalTypes'
 import { zkStackL2 } from '../../templates/zkStack'
@@ -120,6 +121,18 @@ export const sophon: ScalingProject = zkStackL2({
     },
   },
   nonTemplateTechnology: {
+    // No forced-messaging exit: the TransactionFilterer admits only whitelisted senders.
+    exitMechanisms: [
+      {
+        ...EXITS.REGULAR_MESSAGING('zk'),
+        references: [
+          {
+            title: 'Withdrawing funds - ZKsync documentation',
+            url: 'https://docs.zksync.io/zksync-protocol/rollup/bridging-assets',
+          },
+        ],
+      },
+    ],
     forceTransactions: {
       name: "Users can't force all transactions",
       description:
