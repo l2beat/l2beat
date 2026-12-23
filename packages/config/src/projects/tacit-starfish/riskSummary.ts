@@ -23,6 +23,10 @@ export const tacitStarfishRiskSummary = definePrivacyRisks({
       see: ['publicObserver'],
     },
     {
+      text: 'a user withdraws into another token and finishes the swap from the depositing wallet.',
+      see: ['publicObserver'],
+    },
+    {
       text: 'a user withdraws from an account opened with the depositing wallet, whose RPC provider sees its address online at that time.',
       see: ['networkObserver'],
     },

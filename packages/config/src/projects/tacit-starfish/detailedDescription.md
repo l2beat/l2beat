@@ -34,8 +34,6 @@ Notes, nullifiers and spend proofs use only hashes. A memo opens only with both 
 
 The rated app, tacit.wei, is one HTML file stored as contract code on Ethereum, each version immutable. The reviewed version is the TacitV2Page8244 contract below. With IPFS Desktop running, `http://localhost:8080/ipfs/bafybeif3b6f6hew5yk7xrlkg66dw2hjrgxtbp25uxulfjcxwoantnsmwvm` loads the same file by its hash. Save it as HTML only. Your own node gives it too, with `cast call 0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > tacit.html`. The file's sha256 is `4e966f5265fb3f13d3f03abce64d6bde37f52fa5e24969b9bda3178216f4c756`. It runs from disk, Tor Browser included.
 
-A deposit of TAC, DAI or wstETH can be paid in ETH, and one of DAI in USDC, USDT, USDS, USDe or BOLD, swapped in the same transaction.
-
 Tacit also serves an app at tacit.finance, which has gift links and moves in ETH from a Tornado Cash note or TAC from Tacit V1, the earlier Tacit chain.
 
 ### Network
@@ -43,6 +41,12 @@ Tacit also serves an app at tacit.finance, which has gift links and moves in ETH
 The app reads the chain from Ethereum endpoints: Tacit's, two public ones and those in an onchain registry that the Tacit Operations Multisig fills. It rebuilds every block from Ethereum's logs and compares the result with the chain contract. With "Trust only my own node" in the settings, one node of yours replaces all of them. A page opened from disk forgets its settings when it closes, and a saved settings file brings them back.
 
 Spends, fee quotes and address lookups go to the leaders the user has switched on, by default only Tacit's. The user can add any leader by its URL. These calls go out directly, so a leader sees the user's IP. Tacit's node passes waiting spends on to a second leader.
+
+### Swaps
+
+A deposit of TAC, DAI or wstETH can be paid in ETH, and one of DAI in USDC, USDT, USDS, USDe or BOLD, swapped in the same transaction.
+
+A withdrawal of DAI can arrive as ETH or one of these stablecoins, and one of wstETH as ETH. Once its block lands, a wallet finishes the swap in a public transaction, which links that wallet to the withdrawal. The app can also save the swap details on Ethereum from the connected wallet, with the same effect. A swap not finished within 6 hours can be refunded to the recipient in the withdrawn token.
 
 ### Exits
 
@@ -56,4 +60,4 @@ Each spend pays a base fee that stays in the asset's pool and a tip to the leade
 
 ### Anonymity set
 
-Each asset has its own pool, and a withdrawal names its asset, so it hides only among that asset's depositors. Caps set by the Tacit Operations Multisig limit how much each pool takes in.
+Each asset has its own pool, and a withdrawal names its asset, so it hides only among that asset's depositors.

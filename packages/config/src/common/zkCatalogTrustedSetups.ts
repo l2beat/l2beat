@@ -352,7 +352,7 @@ export const TRUSTED_SETUPS = {
       },
     },
     shortDescription:
-      "Extension of Succinct's phase 2 for the SP1 v6.1.0 Groth16 final wrap circuit over BN254, on the first 54 contributions of Perpetual Powers of Tau. Tacit's coordinator added 265 contributions to Succinct's 18 in an open, rewarded ceremony announced on its website. The added contributors are identified by Ethereum addresses only, so it is impossible to verify that they are distinct entities.",
+      "Extension of Succinct's phase 2 for the SP1 v6.1.0 Groth16 final wrap circuit over BN254, on the first 54 contributions of Perpetual Powers of Tau. Tacit's coordinator added 265 contributions to Succinct's 18 in an open, rewarded ceremony announced on its website. Almost all added contributors are identified by an Ethereum address only, so it is impossible to verify that they are distinct entities.",
     longDescription: readMarkdown('common/trustedSetups/TacitPraxis.md'),
   },
   Hinkal: {

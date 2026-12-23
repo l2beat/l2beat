@@ -65,11 +65,14 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         },
         linkage: {
           verdict: 'atRisk',
-          note: 'Private only on the ordinary path, since a forced spend and the exodus publish the link.',
+          note: 'Private only on the ordinary path, since a forced spend, the exodus and a swap finished from the depositing wallet publish the link.',
         },
       },
       sources: [
-        { contract: 'TacitBlocksV2' },
+        {
+          title: 'A swap on withdrawal is finished by a wallet, in public',
+          url: APP + 'app.js#L295',
+        },
         {
           title: 'Note commitment and nullifier in the spend relation',
           url: SRC + 'contracts/starfish/spend/src/lib.rs#L115-L165',
@@ -89,7 +92,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       exposureShort:
         'With any amount and no enforced wait, amount and timing can pair a withdrawal with its deposit among fewer than 1,000 ETH depositors.',
       exposureContinued:
-        "wstETH and DAI have fewer than 50 depositors each. Exits are paid inside the leader's block, so no wallet of the user signs or pays gas for them.",
+        "wstETH and DAI have fewer than 50 depositors each. A withdrawal without a swap is paid inside the leader's block, so no wallet of the user signs or pays gas for it.",
       interior: {
         sender: 'private',
         recipient: 'private',
@@ -120,8 +123,8 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
           url: SRC + 'starfish-leader/leader.mjs#L161',
         },
         {
-          title: "The leader's block pays out exits",
-          url: SRC + 'starfish-leader/leader.mjs#L546-L549',
+          title: 'The block pays out withdrawals as it lands',
+          url: CHAIN + '#L1186-L1199',
         },
       ],
     },
@@ -130,7 +133,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       exposureShort:
         'An account opened with 24 words withdraws with no wallet connected, so no third party sees the depositing address near the withdrawal.',
       exposureContinued:
-        "On a deposit, the app's default Ethereum endpoints all receive the depositing address, and before a payment to a name they receive the name. A withdrawal sends them only reads that name no user.",
+        "On a deposit, the app's default Ethereum endpoints all receive the depositing address, and before a payment to a name they receive the name. A withdrawal without a swap sends them only reads that name no user.",
       interior: {
         sender: 'private',
         recipient: {
@@ -258,7 +261,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
     },
     {
       name: 'Withdraw',
-      text: `Open the saved file in ${toolLink('torBrowser')} and enter your 24 words, with no wallet connected. ${A.freshAddress} ${A.commonAmounts}`,
+      text: `Open the saved file in ${toolLink('torBrowser')}, enter your 24 words with no wallet connected, and withdraw without a swap. ${A.freshAddress} ${A.commonAmounts}`,
       against: [
         'publicObserver',
         'chainAnalyst',

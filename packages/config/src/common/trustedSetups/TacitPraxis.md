@@ -2,7 +2,7 @@ Circuit-specific Phase 2 trusted setup for the Groth16 final wrap circuit of SP1
 
 Tacit's coordinator took 265 further contributions from 24 November to 2 December 2026, announced on the ceremony page of its website and open to anyone with the command-line tool or a browser. Contributors named an Ethereum address to receive a reward in TAC, and the coordinator allowed one place in the queue per IP address. The hash of Bitcoin block 978520 and a drand round sealed the result.
 
-The transcript lists a name and a handle for each contribution. 257 handles are bare Ethereum addresses, 2 belong to Tacit and 6 are empty. Two contributors published a signed attestation. Since a reward was paid per address and nothing ties an address to a person, it is impossible to verify how many distinct entities took part. The key is sound if one contributor of either ceremony was honest.
+The transcript lists a name and a handle for each contribution. 257 handles are bare Ethereum addresses, 2 belong to Tacit and 6 are empty. Two contributors published a signed attestation. Since a reward was paid per address and nothing ties an address to a person, it is impossible to verify how many distinct entities took part. The key is sound if at least one contributor to Phase 1 and one to Phase 2, in either ceremony, were honest.
 
 The verifying key that results differs from Succinct's, so its verifier has its own hash, `0x37a97008…6654`.
 
