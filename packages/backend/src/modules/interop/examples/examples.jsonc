@@ -1819,16 +1819,18 @@
       "transfers": [
         {
           "type": "butternetwork.Transfer",
+          "bridgeType": "nonMinting",
           "src": {
             "event": { "ctx": { "chain": "bsc" } },
             "tokenAmount": "24800000238079999995837",
             "wasBurned": false
           },
-          "dst": { "chain": "tron", "wasMinted": false }
+          "dst": { "chain": "tron" }
         },
         {
           "type": "butternetwork.Transfer",
-          "src": { "chain": "xlayer", "wasBurned": false },
+          "bridgeType": "nonMinting",
+          "src": { "chain": "xlayer" },
           "dst": {
             "event": { "ctx": { "chain": "bsc" } },
             "tokenAmount": "825038532415813011860",

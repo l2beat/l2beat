@@ -15,11 +15,11 @@
     },
     "butternetwork": {
       "definitionHash": "832eacbb6fd3c7b1ae043c5b3aff009ba656c40838b4d2005721edde31091d5e",
-      "sealedAt": "2026-12-23T16:46:59.849Z"
+      "sealedAt": "2026-12-23T17:04:55.964Z"
     },
     "butternetwork-onesided": {
-      "definitionHash": "95bd207bedbffa0e5fe98bb455373042ef7200d9bc28919c7098a531b45e5329",
-      "sealedAt": "2026-12-23T16:47:07.465Z"
+      "definitionHash": "02465547368603f19de03f3fce09d3efb6c27bb75c4a9f8e255a5c22ca24ae58",
+      "sealedAt": "2026-12-23T17:05:22.741Z"
     },
     "ccip-v2-usdc-ccv": {
       "definitionHash": "5cd09ce4e407a7b329a21ba966e8a73e88bb5de13e386c584044654374d868f8",

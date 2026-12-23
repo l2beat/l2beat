@@ -2,6 +2,7 @@ import {
   Address32,
   ChainSpecificAddress,
   EthereumAddress,
+  type KnownInteropBridgeType,
   UnixTime,
 } from '@l2beat/shared-pure'
 import { decodeAbiParameters, parseAbiParameters } from 'viem'
@@ -278,7 +279,18 @@ export const ButterPaid = createInteropEventType<{
   token: Address32
   amount: bigint
   dstWasMinted?: boolean
-}>('butternetwork.Paid')
+}>('butternetwork.Paid', {
+  direction: 'incoming',
+  ttl: 30 * UnixTime.DAY,
+})
+
+// Butter either burns and mints a token, or locks and releases it
+function getOneSidedBridgeType(
+  supplyChanged: boolean | undefined,
+): KnownInteropBridgeType | undefined {
+  if (supplyChanged === undefined) return
+  return supplyChanged ? 'burnAndMint' : 'nonMinting'
+}
 
 export class ButterNetworkPlugin implements InteropPluginResyncable {
   readonly name = 'butternetwork'
@@ -286,38 +298,29 @@ export class ButterNetworkPlugin implements InteropPluginResyncable {
   constructor(private oneSidedChains: string[] = []) {}
 
   getDataRequests(): DataRequest[] {
+    const addresses = BUTTER_NETWORKS.filter(
+      (network) => !this.oneSidedChains.includes(network.chain),
+    ).map((network) =>
+      ChainSpecificAddress.fromLong(network.chain, getBridgeAddress(network)),
+    )
+
     return [
       {
         type: 'event',
         signature: messageOutLog,
         includeTxEvents: [transferLog, nativeDepositLog],
-        addresses: BUTTER_NETWORKS.map((network) =>
-          ChainSpecificAddress.fromLong(
-            network.chain,
-            getBridgeAddress(network),
-          ),
-        ),
+        addresses,
       },
       {
         type: 'event',
         signature: messageInLog,
-        addresses: BUTTER_NETWORKS.map((network) =>
-          ChainSpecificAddress.fromLong(
-            network.chain,
-            getBridgeAddress(network),
-          ),
-        ),
+        addresses,
       },
       {
         type: 'event',
         signature: paidLog,
         includeTxEvents: [transferLog],
-        addresses: BUTTER_NETWORKS.map((network) =>
-          ChainSpecificAddress.fromLong(
-            network.chain,
-            getBridgeAddress(network),
-          ),
-        ),
+        addresses,
       },
     ]
   }
@@ -395,8 +398,7 @@ export class ButterNetworkPlugin implements InteropPluginResyncable {
           srcAmount: event.args.amount,
           srcWasBurned: event.args.srcWasBurned,
           dstChain,
-          // A token is either burned and minted, or locked and released
-          dstWasMinted: event.args.srcWasBurned,
+          bridgeType: getOneSidedBridgeType(event.args.srcWasBurned),
         }),
       ]
     }
@@ -441,11 +443,11 @@ export class ButterNetworkPlugin implements InteropPluginResyncable {
     return [
       Result.Transfer('butternetwork.Transfer', {
         srcChain,
-        srcWasBurned: event.args.dstWasMinted,
         dstEvent: event,
         dstTokenAddress: event.args.token,
         dstAmount: event.args.amount,
         dstWasMinted: event.args.dstWasMinted,
+        bridgeType: getOneSidedBridgeType(event.args.dstWasMinted),
         extraEvents: [messageIn],
       }),
     ]
