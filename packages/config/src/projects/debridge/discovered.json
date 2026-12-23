@@ -1,6 +1,6 @@
 {
   "name": "debridge",
-  "timestamp": 1793874763,
+  "timestamp": 1797890422,
   "configHash": "0x0faff601e3b63eca9fa1f7cbeda9c498555b2264179f2575a214e113c406901d",
   "entries": [
     {
@@ -62,7 +62,7 @@
       "values": {
         "$bytecodeAddresses": [],
         "$immutable": true,
-        "owner": "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444",
+        "owner": "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5",
         "UPGRADE_INTERFACE_VERSION": "5.0.0"
       },
       "fieldMeta": { "owner": { "severity": "MEDIUM" } },
@@ -195,7 +195,7 @@
         "GOVMONITORING_ROLE": "0x2b36fa99e118fa8485d488becf749a974743fbeb6a7aa57e663893bf5d69a3c1",
         "govMonitoringAC": ["eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"],
         "lockedClaim": 1,
-        "nonce": 185025,
+        "nonce": 187685,
         "paused": false,
         "signatureVerifier": "eth:0x949b3B3c098348b879C9e4F15cecc8046d9C8A8c",
         "SUBMISSION_PREFIX": 1,
@@ -559,11 +559,11 @@
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
-            "members": ["eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"]
+            "members": ["eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"]
           }
         },
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "defaultAdminAC": ["eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"],
+        "defaultAdminAC": ["eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"],
         "FEE_COLLECTOR_ROLE": "0x2dca0f5ce7e75a4b43fe2b0d6f5d0b7a2bf92ecf89f8f0aa17b8308b67038821",
         "feeCollectorAC": [],
         "version": "1.0.0"
@@ -635,11 +635,6 @@
     },
     {
       "address": "eth:0x83f81E7f9E284AAFFEDED797008663595f7342bF",
-      "type": "EOA",
-      "proxyType": "EOA"
-    },
-    {
-      "address": "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -770,7 +765,7 @@
           }
         },
         "confirmationThreshold": 3,
-        "currentBlock": 26347843,
+        "currentBlock": 26681583,
         "debridgeAddress": "eth:0x43dE2d77BF8027e25dBD179B491e8d64f38398aA",
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "defaultAdminAC": ["eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"],
@@ -882,7 +877,7 @@
       "values": {
         "$bytecodeAddresses": [],
         "$immutable": true,
-        "owner": "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444",
+        "owner": "eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5",
         "UPGRADE_INTERFACE_VERSION": "5.0.0"
       },
       "fieldMeta": { "owner": { "severity": "MEDIUM" } },
@@ -1195,7 +1190,7 @@
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
-            "members": ["eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"]
+            "members": ["eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"]
           },
           "ALLOWED_SPENDER_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
@@ -1205,7 +1200,7 @@
         "ALLOWED_SPENDER_ROLE": "0xf76f3829e1ee5bf9f8c86ace861ac532761a4ea6c5d38320b81c8cd9e014a3fd",
         "allowedSpenderAC": ["eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708"],
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "defaultAdminAC": ["eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"],
+        "defaultAdminAC": ["eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"],
         "getPermit2OrFail": "eth:0x000000000022D473030F116dDEE9F6B43aC78BA3"
       },
       "implementationNames": {
@@ -1266,12 +1261,12 @@
         "accessControl": {
           "DEFAULT_ADMIN_ROLE": {
             "adminRole": "DEFAULT_ADMIN_ROLE",
-            "members": ["eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"]
+            "members": ["eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"]
           }
         },
         "allowanceHolder": "eth:0xddddddddd4B6472c5002F95610b194D1161223d0",
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "defaultAdminAC": ["eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444"],
+        "defaultAdminAC": ["eth:0x6bec1faF33183e1Bc316984202eCc09d46AC92D5"],
         "dlnSource": "eth:0xeF4fB24aD0916217251F553c0596F8Edc630EB66",
         "eip712Domain": {
           "fields": "0x0f",
@@ -3023,8 +3018,8 @@
     "global/ProxyAdmin": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
-  "usedBlockNumbers": { "ethereum": 26348055 },
-  "permissionsConfigHash": "0x638d8af2df52d75ba40cf0e41307fef433dd9a6580d1aa44cf25a62c4017444b",
+  "usedBlockNumbers": { "ethereum": 26681609 },
+  "permissionsConfigHash": "0x614a9069dbddda320aed4dd97bd98c5cdd9573e307149ecf64e16100b433d09e",
   "permissions": {
     "eth:0x0746e7e4d15F30885616B4ac3D274393354E80c0": {
       "receivedPermissions": [
@@ -3171,6 +3166,12 @@
         },
         {
           "permission": "interact",
+          "from": "eth:0x6D83EAEb957986FEA14Ff0E88AF23736598e22cc",
+          "description": "grant and revoke fee withdrawal permissions.",
+          "role": ".defaultAdminAC"
+        },
+        {
+          "permission": "interact",
           "from": "eth:0x8244d6Ffe0695B30b2bAD424683Ee3bc534Ea464",
           "description": "administer all deployed deTokens: pause their transfers and grant/revoke minter rights, including the ability to grant itself the right to mint unbacked deTokens.",
           "role": ".deBridgeTokenAdmin"
@@ -3197,6 +3198,18 @@
           "permission": "interact",
           "from": "eth:0xC2bAC0DB5B18B0c3225581Ba14BD0B448c623636",
           "description": "grant/revoke the FEE_COLLECTOR_ROLE that receives all deBridge protocol fees, pause fee withdrawals, and change the referenced gate contract.",
+          "role": ".defaultAdminAC"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xddddddddd4B6472c5002F95610b194D1161223d0",
+          "description": "grant and revoke the ALLOWED_SPENDER_ROLE, i.e. authorize any address (including itself) to spend all outstanding user approvals of the deBridge intent system.",
+          "role": ".defaultAdminAC"
+        },
+        {
+          "permission": "interact",
+          "from": "eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708",
+          "description": "set intent fill fees up to 100% with immediate effect (fees are not part of the user-signed intent), manage the trusted solver set, sweep funds held by the contract, and grant/revoke all roles.",
           "role": ".defaultAdminAC"
         },
         {
@@ -3237,6 +3250,14 @@
         },
         {
           "permission": "upgrade",
+          "from": "eth:0x6D83EAEb957986FEA14Ff0E88AF23736598e22cc",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0x368Fa5E37EF1aCefF359Dc2E9DC7393C1CbCC4A3" }
+          ]
+        },
+        {
+          "permission": "upgrade",
           "from": "eth:0x8244d6Ffe0695B30b2bAD424683Ee3bc534Ea464",
           "role": "admin",
           "via": [
@@ -3269,6 +3290,14 @@
         },
         {
           "permission": "upgrade",
+          "from": "eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708",
+          "role": "admin",
+          "via": [
+            { "address": "eth:0xaBAc0E0AB68FC34441b36015bB952cD8f378283F" }
+          ]
+        },
+        {
+          "permission": "upgrade",
           "from": "eth:0xE7351Fd770A37282b91D153Ee690B63579D6dd7f",
           "role": "admin",
           "via": [
@@ -3287,7 +3316,17 @@
       "directlyReceivedPermissions": [
         {
           "permission": "act",
+          "from": "eth:0x368Fa5E37EF1aCefF359Dc2E9DC7393C1CbCC4A3",
+          "role": ".owner"
+        },
+        {
+          "permission": "act",
           "from": "eth:0xA7b88A746FA457578D5abd6234471f07D895F46b",
+          "role": ".owner"
+        },
+        {
+          "permission": "act",
+          "from": "eth:0xaBAc0E0AB68FC34441b36015bB952cD8f378283F",
           "role": ".owner"
         },
         {
@@ -3311,57 +3350,6 @@
           "role": ".oracleAddresses"
         }
       ]
-    },
-    "eth:0x844e5bd15b32B9F2245205AE59C9c6f5Fc696444": {
-      "receivedPermissions": [
-        {
-          "permission": "interact",
-          "from": "eth:0x6D83EAEb957986FEA14Ff0E88AF23736598e22cc",
-          "description": "grant and revoke fee withdrawal permissions.",
-          "role": ".defaultAdminAC"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xddddddddd4B6472c5002F95610b194D1161223d0",
-          "description": "grant and revoke the ALLOWED_SPENDER_ROLE, i.e. authorize any address (including itself) to spend all outstanding user approvals of the deBridge intent system.",
-          "role": ".defaultAdminAC"
-        },
-        {
-          "permission": "interact",
-          "from": "eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708",
-          "description": "set intent fill fees up to 100% with immediate effect (fees are not part of the user-signed intent), manage the trusted solver set, sweep funds held by the contract, and grant/revoke all roles.",
-          "role": ".defaultAdminAC"
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0x6D83EAEb957986FEA14Ff0E88AF23736598e22cc",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0x368Fa5E37EF1aCefF359Dc2E9DC7393C1CbCC4A3" }
-          ]
-        },
-        {
-          "permission": "upgrade",
-          "from": "eth:0xDDDDDDDdeB2E68Ee19832e356FCB5537124A9708",
-          "role": "admin",
-          "via": [
-            { "address": "eth:0xaBAc0E0AB68FC34441b36015bB952cD8f378283F" }
-          ]
-        }
-      ],
-      "directlyReceivedPermissions": [
-        {
-          "permission": "act",
-          "from": "eth:0x368Fa5E37EF1aCefF359Dc2E9DC7393C1CbCC4A3",
-          "role": ".owner"
-        },
-        {
-          "permission": "act",
-          "from": "eth:0xaBAc0E0AB68FC34441b36015bB952cD8f378283F",
-          "role": ".owner"
-        }
-      ],
-      "eoaWithUpgradePermissions": true
     },
     "eth:0x874f46124C1DAaD4749B94f82eD142754826240E": {
       "receivedPermissions": [

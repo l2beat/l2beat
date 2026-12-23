@@ -6,6 +6,7 @@ import { isTvsSynced } from '~/server/features/layer2s/tvs/utils/isTvsSynced'
 import { pinTvsRange } from '~/server/features/layer2s/tvs/utils/pinTvsRange'
 import { generateTimestamps } from '~/server/features/utils/generateTimestamps'
 import { getChartStartTimestamp } from '~/server/features/utils/getChartStartTimestamp'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import { ps } from '~/server/projects'
 import {
   ChartRange,
@@ -167,7 +168,7 @@ function getMockZkCatalogTvsChart(
   proverIds: string[],
 ): ZkCatalogTvsChartData {
   const resolution = rangeToResolution(range)
-  const to = UnixTime.toStartOf(UnixTime.now(), 'day')
+  const to = UnixTime.toStartOf(getMockNow(), 'day')
   const from = range[0] ?? to - 365 * UnixTime.DAY
   const chart = generateTimestamps(
     [UnixTime(from), UnixTime(to)],

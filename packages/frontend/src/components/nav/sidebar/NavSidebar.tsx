@@ -193,6 +193,7 @@ function NavCollapsibleItem({
     pathname.startsWith('/' + group.match) || isAnyLinkActive
 
   const [open, setOpen] = useState(isAnyLinkActive)
+  const isNewGroup = isNewLink(group, today)
 
   const titleHref = allGroupLinks.find((link) => !link.disabled)?.href
   if (!titleHref) return null
@@ -237,8 +238,11 @@ function NavCollapsibleItem({
             )}
           />
         </CollapsibleTrigger>
-        {!open && allGroupLinks.some((link) => isNewLink(link, today)) && (
-          <NewDot />
+        {isNewGroup ? (
+          <NewBadge />
+        ) : (
+          !open &&
+          allGroupLinks.some((link) => isNewLink(link, today)) && <NewDot />
         )}
       </div>
       <CollapsibleContent>
@@ -269,7 +273,7 @@ function NavCollapsibleItem({
                       onClick={closeMobileSidebar}
                     >
                       <span className="leading-tight">{item.title}</span>
-                      {isNewLink(item, today) && (
+                      {!isNewGroup && isNewLink(item, today) && (
                         <NewBadge
                           selected={isLinkActive({
                             href: item.href,

@@ -1,5 +1,5 @@
 import type { Milestone } from '@l2beat/config'
-import type { TrackedTxsConfigSubtype } from '@l2beat/shared-pure'
+import type { TrackedTxsConfigSubtype, UnixTime } from '@l2beat/shared-pure'
 import { useMemo, useState } from 'react'
 import type { ChartProject } from '~/components/core/chart/ChartContext'
 import { ChartPreviousDataDim } from '~/components/core/chart/ChartPreviousData'
@@ -22,6 +22,7 @@ interface Props {
   project: ChartProject
   configuredSubtypes: TrackedTxsConfigSubtype[]
   anomalies: LivenessAnomaly[]
+  anomaliesAsOf: UnixTime
   milestones: Milestone[]
   defaultRange: ChartRange
   isArchived: boolean
@@ -32,6 +33,7 @@ export function ProjectLivenessChart({
   project,
   configuredSubtypes,
   anomalies,
+  anomaliesAsOf,
   milestones,
   isArchived,
   defaultRange,
@@ -124,6 +126,7 @@ export function ProjectLivenessChart({
           isLoading={isLoading}
           stats={chart?.stats}
           anomalies={anomalies}
+          anomaliesAsOf={anomaliesAsOf}
           configuredSubtypes={configuredSubtypes}
           isArchived={isArchived}
         />

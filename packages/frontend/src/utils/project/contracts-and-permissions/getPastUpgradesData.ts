@@ -58,6 +58,7 @@ export function getProjectPastUpgrades(
 
 export function getPastUpgradesData(
   contractPastUpgrades: PastUpgradeWithContext[] | undefined,
+  now = UnixTime.now(),
 ): PastUpgradesData | undefined {
   const sortedUpgrades = [...(contractPastUpgrades ?? [])].sort(
     (a, b) => b.timestamp - a.timestamp,
@@ -92,7 +93,7 @@ export function getPastUpgradesData(
   if (pastUpgrades.length === 0) return
   return {
     upgrades: pastUpgrades,
-    stats: getPastUpgradesStats(upgradesByProxy),
+    stats: getPastUpgradesStats(upgradesByProxy, now),
   }
 }
 
@@ -133,6 +134,7 @@ function getImplementations(
 
 function getPastUpgradesStats(
   upgradesByProxy: Map<string, PastUpgradeWithContext[]>,
+  now: UnixTime,
 ) {
   const intervals: number[] = []
   let count = 0
@@ -158,14 +160,13 @@ function getPastUpgradesStats(
 
     // We keep the existing single-contract logic and apply it per proxy.
     if (upgrades.length > 1 && latestProxyUpgrade) {
-      intervals.push(UnixTime.now() - latestProxyUpgrade.timestamp)
+      intervals.push(now - latestProxyUpgrade.timestamp)
     }
   }
 
   return {
     count,
     avgInterval: intervals.length > 0 ? mean(intervals) : null,
-    lastInterval:
-      count > 0 && lastUpgrade ? UnixTime.now() - lastUpgrade.timestamp : null,
+    lastInterval: count > 0 && lastUpgrade ? now - lastUpgrade.timestamp : null,
   }
 }

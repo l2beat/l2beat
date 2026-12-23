@@ -1,6 +1,6 @@
 {
   "name": "privacy-boost",
-  "timestamp": 1797414617,
+  "timestamp": 1797886667,
   "configHash": "0x80c127acf5e73a58fefd348ef6f14d2909c9243c0ccbb49b98654dbe1c2d3726",
   "entries": [
     {
@@ -1308,14 +1308,14 @@
         "authTreeDepth": 20,
         "currentAuthTreeNumber": 0,
         "getAllAuthTreeRoots": [
-          "6810505518942303459271645474117650035745811079012747549871206538482643197914"
+          "16624434869871721374103457940812737056964282069766245143996179749205457359662"
         ],
         "MAX_APPROVAL_LIFETIME": 2592000,
         "MAX_AUTH_TREE_NUMBER": 32767,
         "operator": "base:0x420A8a682892bae85cba7fb0e5Cd806807C5Bf95",
         "owner": "base:0x78DFf7F33E3d5edD68D13D6d1fE23078062866f7",
         "pendingOwner": "base:0x0000000000000000000000000000000000000000",
-        "registryRoot": "6810505518942303459271645474117650035745811079012747549871206538482643197914"
+        "registryRoot": "16624434869871721374103457940812737056964282069766245143996179749205457359662"
       },
       "fieldMeta": {
         "allowedRelays": {
@@ -3015,7 +3015,7 @@
     "privacy-boost/PrivacyBoost_v2": "0xfa919fb7deac56c5265566b40b691108381cf867ebde39c52ba2780bdf80dfbc",
     "privacy-boost/TokenRegistry": "0x5862dbcfbe28cca245e3f2a7d1bca8c58fc6b6b8e2d77666a7042529cac6a5e4"
   },
-  "usedBlockNumbers": { "base": 71121211 },
+  "usedBlockNumbers": { "base": 73481461 },
   "permissionsConfigHash": "0x326a37c60a45be3c96ec45ccaed627caa53af0272d4392f5f01eb3d223f32a35",
   "permissions": {
     "base:0x321e0edAb1b628aEF03DBe19CC9C7dAB844f84bc": {

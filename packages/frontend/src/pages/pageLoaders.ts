@@ -137,6 +137,12 @@ export const pageLoaders = {
   MonthlyUpdatePage: async () =>
     (await import('./publications/monthly-updates/MonthlyUpdatePage'))
       .MonthlyUpdatePage,
+  RidingThePrivateLinePage: async () =>
+    (
+      await import(
+        './publications/riding-the-private-line/RidingThePrivateLinePage'
+      )
+    ).RidingThePrivateLinePage,
   PublicationsPage: async () =>
     (await import('./publications/PublicationsPage')).PublicationsPage,
 }

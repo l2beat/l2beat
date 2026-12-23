@@ -1,3 +1,27 @@
+Generated with discovered.json: 0x8f0d963d09ee53fb39cbb9332dde9e5dd74d8a93
+
+# Diff at Mon, 21 Dec 2026 20:59:09 GMT:
+
+- id: 3caefd68
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1797414820
+- current timestamp: 1797886679
+
+## Description
+
+A [proposal](https://etherscan.io/address/0xC1253c7718b81C3022Ae50B6D248bb7710425859) in voting would point tornadocash.eth at a new build of the classic app that only changes gas fee settings. If it passes, it can be executed from 2026-12-27 on.
+
+## Watched changes
+
+```diff
+    contract GovernanceProposalStateUpgrade (eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce) [tornado-cash/GovernanceProposalStateUpgrade] {
+    +++ description: Upgradeable Tornado Cash governance contract that manages proposals, voting, execution, and treasury-connected governance modules. If you trust this contract, you trust its upgrade path and proposal rules to change protocol governance behavior.
+      values.proposalCount:
+-        76
++        77
+    }
+```
+
 Generated with discovered.json: 0x785765a38828250ef115e01aa4f14d722d31237b
 
 # Diff at Mon, 14 Dec 2026 17:53:23 GMT:

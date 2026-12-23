@@ -1,3 +1,74 @@
+Generated with discovered.json: 0xb663860098e719e0740d8037aaf2678a73685c06
+
+# Diff at Mon, 21 Dec 2026 22:08:56 GMT:
+
+- id: 39c85e3b
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1794568158
+- current timestamp: 1797890871
+
+## Description
+
+The OptimisticGovernor module is removed from the Across Multisig. Proposals with a 2 WETH bond and a 2d challenge period can no longer make the Safe act. Its 3/5 signers alone control Across. Root bundle disputes still go to UMA.
+
+## Watched changes
+
+```diff
+-   Status: DELETED
+    contract OptimisticGovernor (eth:0x8692B776d1Ff0664177c90465038056Dc64f8991) [uma/OptimisticGovernor]
+    +++ description: Optimistic Governance module allowing for proposals by anyone with a bond of 2 WETH. They become executable if not challenged within 2d. The rules for proposals can be read directly from the contract values.
+```
+
+```diff
+    contract Across Multisig (eth:0xB524735356985D2f267FA010D681f061DfF03715) [GnosisSafe] {
+    +++ description: None
+      values.GnosisSafe_modules.0:
+-        "eth:0x8692B776d1Ff0664177c90465038056Dc64f8991"
+      receivedPermissions.3:
+-        {"permission":"interact","from":"eth:0x8692B776d1Ff0664177c90465038056Dc64f8991","description":"set guard, avatar, target, delay, identifier, escalationManager, bond token and amount.","role":".owner"}
+    }
+```
+
+## Source code changes
+
+```diff
+.../OptimisticGovernor.p.sol => /dev/null          | 3147 --------------------
+ .../OptimisticGovernor.sol => /dev/null            | 3147 --------------------
+ 2 files changed, 6294 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1794568158 (main branch discovery), not current.
+
+```diff
+    contract OptimisticGovernor (eth:0x8692B776d1Ff0664177c90465038056Dc64f8991) [uma/OptimisticGovernor] {
+    +++ description: Optimistic Governance module allowing for proposals by anyone with a bond of 2 WETH. They become executable if not challenged within 2d. The rules for proposals can be read directly from the contract values.
+      receivedPermissions.0.via.0.delay:
+-        172800
+      receivedPermissions.1.via.0.delay:
+-        172800
+      receivedPermissions.2.via.1.delay:
+-        172800
+      receivedPermissions.3.via.0.delay:
+-        172800
+      receivedPermissions.4.via.0.delay:
+-        172800
+      receivedPermissions.5.via.0.delay:
+-        172800
+      receivedPermissions.6.via.1.delay:
+-        172800
+      receivedPermissions.7.via.1.delay:
+-        172800
+      receivedPermissions.8.via.1.delay:
+-        172800
+      directlyReceivedPermissions.0.delay:
+-        172800
+    }
+```
+
 Generated with discovered.json: 0x44053785547cc1c37ceadefb5023a4ad7ce1bc5a
 
 # Diff at Mon, 14 Dec 2026 17:52:39 GMT:

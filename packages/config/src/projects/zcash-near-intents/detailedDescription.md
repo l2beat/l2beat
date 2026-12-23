@@ -12,7 +12,7 @@ Users trust the NEAR Intents operator, which holds the Ethereum funds in a custo
 
 ### App
 
-The ratings cover Vizor's Linux desktop release 0.0.69 with Tor and Private queries on, both off by default. Swap quotes, deposits and status checks pass Vizor's server, which adds Vizor's referral and fee. Vizor's mobile builds have no published source pin.
+The ratings cover Vizor's Linux desktop release 0.0.72 with Tor and Private queries on, both off by default. Swap quotes, deposits and status checks pass Vizor's server, which adds Vizor's referral and fee. Vizor's mobile builds have no published source pin.
 
 ### Network
 
@@ -21,10 +21,6 @@ Private queries, marked experimental, send the account's transparent lookups and
 ### Custody
 
 The Ethereum leg is custodial. The operator's deposit and treasury addresses are EOAs, and the operator mints the wrapped tokens on NEAR. The Verifier lets the NEAR Intents multisig and one single-key account freeze any account, which the operator uses for compliance holds. On Zcash, the connector holds funds at MPC-derived addresses and checks deposits against the light client. Relayers post Zcash block headers, credit deposits and request withdrawals. Anyone can become one by staking 1,000 NEAR and waiting seven days, unless the Rainbow Bridge multisig rejects them. The roles are listed under [upgrades and governance](#upgrades-and-governance).
-
-### Compliance
-
-Intents Technology Ltd. (British Virgin Islands) screens every quote against the NEAR Intents AML portal, Binance AML, AMLBot, PureFi and TRM Labs. Its [terms](https://docs.near-intents.org/security-compliance/terms-of-service) let it delay, block or freeze bridged funds and collect IP and wallet addresses. Market makers pass KYB, end users swap without an account.
 
 ### Fees
 

@@ -1,6 +1,6 @@
 {
   "name": "tacit-pay",
-  "timestamp": 1797414801,
+  "timestamp": 1797886677,
   "configHash": "0xf6dfc5b06e55f6451b4660b5e72fe564e156a535db76f16a3b1e720f23e0865d",
   "entries": [
     {
@@ -234,11 +234,11 @@
         "ASSET": "eth:0x0000000000000000000000000000000000000000",
         "ASSET_FIELD": "20910559077472597517501221369919085463831420959451892768500948119232265856393",
         "head": [
-          "0x0ea2c6672c5af162b3f202d28f8c47d322defd43748f5ea7232c22bddbd9075c",
-          4614
+          "0x2a7542789ef5c2bcdc85612cf2c6b6493c66570d899ab34f932c2d9cf8e0c10a",
+          4918
         ],
-        "nextIndex": 4614,
-        "root": "0x0ea2c6672c5af162b3f202d28f8c47d322defd43748f5ea7232c22bddbd9075c",
+        "nextIndex": 4918,
+        "root": "0x2a7542789ef5c2bcdc85612cf2c6b6493c66570d899ab34f932c2d9cf8e0c10a",
         "VERIFIER": "eth:0x000000b1c0e84CEc8AdF8278B90c4d6400DfB153"
       },
       "implementationNames": {
@@ -268,9 +268,9 @@
         "DAO": "eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E",
         "decimals": 18,
         "name": "Z Shares",
-        "previousAppOwnerVotes": "1706080353580803552095027",
+        "previousAppOwnerVotes": "1706381605408740363285157",
         "symbol": "Z",
-        "totalSupply": "9218911645261135644806628",
+        "totalSupply": "9218070718780644053943082",
         "transfersLocked": false
       },
       "fieldMeta": {
@@ -356,7 +356,7 @@
         "autoFutarchyParam": 10,
         "badges": "eth:0x2809A7EB62D5a50e40153080F548c306Db01c221",
         "config": 0,
-        "getProposalCount": 26,
+        "getProposalCount": 27,
         "loot": "eth:0x62eC86753D9dCb6a6dEe18E2B3A0EBb823359016",
         "minYesVotesAbsolute": 0,
         "proposalThreshold": "1000000000000000000",
@@ -795,7 +795,7 @@
     "tacit-pay/zEndpoints": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "tacit-pay/zRpcList": "0x21693ae1146189d0fe95030e477a775703255872295323ec1ef11bc44d5fa779"
   },
-  "usedBlockNumbers": { "ethereum": 26642112 },
+  "usedBlockNumbers": { "ethereum": 26681297 },
   "permissionsConfigHash": "0x6b7a294843f82845c15d0af9c22ca1437718177d28b900f0b5ae6ec20c051001",
   "permissions": {
     "eth:0x5E58BA0e06ED0F5558f83bE732a4b899a674053E": {

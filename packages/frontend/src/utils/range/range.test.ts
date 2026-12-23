@@ -1,7 +1,26 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { type InstalledClock, install } from '@sinonjs/fake-timers'
 import { expect } from 'earl'
-import { endsToday, optionToRange, rangeToResolution } from './range'
+import {
+  ChartRange,
+  endsToday,
+  optionToRange,
+  rangeToResolution,
+} from './range'
+
+describe('ChartRange', () => {
+  it('accepts timestamps in seconds', () => {
+    expect(ChartRange.safeParse([null, 1798761600]).success).toEqual(true)
+    expect(ChartRange.safeParse([1704067200, 1798761600]).success).toEqual(true)
+  })
+
+  it('rejects timestamps in milliseconds at either end', () => {
+    expect(ChartRange.safeParse([null, 1798761600000]).success).toEqual(false)
+    expect(ChartRange.safeParse([1704067200000, 1798761600]).success).toEqual(
+      false,
+    )
+  })
+})
 
 describe(rangeToResolution.name, () => {
   let time: InstalledClock

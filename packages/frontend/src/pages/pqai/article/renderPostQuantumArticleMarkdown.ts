@@ -35,6 +35,7 @@ import {
 } from './content/prose'
 import {
   DECISIONS_DUE,
+  ROADMAP_LEAD,
   TRACKER_ITEMS,
   TRACKER_UPDATED_AT,
   type TrackerStatus,
@@ -168,7 +169,7 @@ function renderNewStack() {
 function renderRoadmap() {
   return joinBlocks([
     heading(3, 'What core developers are building'),
-    `Protocol upgrades planned for Hegotá (the upgrade after Glamsterdam) and future forks, as of ${formatGuideDate(TRACKER_UPDATED_AT)}. Core execution scope was set on December 17, with remaining crypto-verifier PFI decisions expected the week of December 21 and spec freeze targeted for December 29.`,
+    ROADMAP_LEAD,
     heading(4, 'Dates ahead'),
     bulletList(
       DECISIONS_DUE.map(

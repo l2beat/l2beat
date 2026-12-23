@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "description": "Token logic for the bridged tokens that a Taiko vault deploys as beacon proxies. The vault or the token owner mints and burns the tokens.",
+  "category": "shared",
+  "ignoreMethods": ["proxiableUUID", "tokenURI", "uri"]
+}

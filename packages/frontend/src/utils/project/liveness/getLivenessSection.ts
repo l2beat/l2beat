@@ -9,6 +9,7 @@ import type { LivenessProject } from '~/server/features/layer2s/liveness/types'
 import { checkIfLivenessExists } from '~/server/features/layer2s/liveness/utils/checkIfLivenessExists'
 import { getHasTrackedContractChanged } from '~/server/features/layer2s/liveness/utils/getHasTrackedContractChanged'
 import type { ProjectsChangeReport } from '~/server/features/projects-change-report/getProjectsChangeReport'
+import { getServerNow } from '~/server/features/utils/getServerNow'
 import { optionToRange } from '~/utils/range/range'
 import { getTrackedTransactions } from '../tracked-txs/getTrackedTransactions'
 
@@ -75,6 +76,7 @@ export async function getLivenessSection(
   return {
     configuredSubtypes,
     anomalies: liveness?.anomalies ?? [],
+    anomaliesAsOf: getServerNow(),
     hasTrackedContractsChanged,
     trackedTransactions,
     duplicateData: project.livenessConfig?.duplicateData,

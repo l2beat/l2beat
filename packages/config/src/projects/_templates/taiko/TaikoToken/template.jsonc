@@ -2,7 +2,7 @@
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "displayName": "TaikoToken",
   "critical": true,
-  "description": "ERC20 contract implementing the TAIKO token. It defines a list of addresses designated as non-voting.",
+  "description": "ERC20 contract implementing the TAIKO token. It defines a list of addresses designated as non-voting. Any account can permanently renounce its own voting power.",
   "ignoreMethods": ["proxiableUUID", "getPastTotalSupply"],
   "ignoreInWatchMode": ["clock"],
   "fields": {

@@ -3,5 +3,11 @@
     "hash": "0x41ab29308b74d97dd20c9a343bb0ec5bf06ff5c16e1dce8e573ce3d11b24c37b",
     "address": "eth:0x5C96Ff5B7F61b9E3436Ef04DA1377C8388dfC106",
     "blockNumber": 22565516
+  },
+  "TaikoTokenRenounce": {
+    "hash": "0x55e239cf5f248255d01d386acc7a8e038b7b9f3e48a282862948f9a8d18a2be0",
+    "address": "eth:0xb67664A773389E84B86686357F3556E2EBe2Af6F",
+    "chain": "ethereum",
+    "blockNumber": 26684483
   }
 }

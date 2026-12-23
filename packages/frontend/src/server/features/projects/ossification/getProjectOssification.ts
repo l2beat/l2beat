@@ -3,8 +3,9 @@ import {
   type OssificationCriticalUpdate,
   type OssificationHistory,
 } from '@l2beat/shared/frontend'
-import { type ChainSpecificAddress, UnixTime } from '@l2beat/shared-pure'
+import type { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { env } from '~/env'
+import { getServerNow } from '~/server/features/utils/getServerNow'
 import {
   getOssificationStats,
   type OssificationStats,
@@ -36,7 +37,7 @@ export async function getProjectOssification(
     return undefined
   }
 
-  const now = UnixTime.now()
+  const now = getServerNow()
   const ossification = measureOssification(project.ossificationHistory, now)
   return {
     ...(await getOssificationStats(project, ossification, now)),

@@ -4,5 +4,11 @@
     "address": "eth:0xe6BF63dCc936063caD2300f32DaA67d9eE5c57b6",
     "chain": "ethereum",
     "blockNumber": 26174833
+  },
+  "BridgeReadOnlySignalCheck": {
+    "hash": "0x263913b88b0f6a932c64291b59687e07e75fefb80d1e8f4fd45536d708336835",
+    "address": "eth:0x56438dC221456De95fBFAe0161AADF0384690882",
+    "chain": "ethereum",
+    "blockNumber": 26684483
   }
 }

@@ -1,4 +1,4 @@
-import type { TrackedTxsConfigSubtype } from '@l2beat/shared-pure'
+import type { TrackedTxsConfigSubtype, UnixTime } from '@l2beat/shared-pure'
 import compact from 'lodash/compact'
 import { Fragment } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
@@ -12,6 +12,7 @@ import { cn } from '~/utils/cn'
 export function LivenessChartStats({
   stats,
   anomalies,
+  anomaliesAsOf,
   isLoading,
   configuredSubtypes,
   isArchived,
@@ -22,6 +23,7 @@ export function LivenessChartStats({
       >
     | undefined
   anomalies: LivenessAnomaly[]
+  anomaliesAsOf: UnixTime
   configuredSubtypes: TrackedTxsConfigSubtype[]
   isLoading: boolean
   isArchived: boolean
@@ -59,7 +61,10 @@ export function LivenessChartStats({
         {env.CLIENT_SIDE_TRACKED_TXS_OUTAGE ? (
           <NoDataBadge />
         ) : (
-          <AnomalyIndicator anomalies={anomalies} />
+          <AnomalyIndicator
+            anomalies={anomalies}
+            anomaliesAsOf={anomaliesAsOf}
+          />
         )}
       </ChartStatsItem>
     ),

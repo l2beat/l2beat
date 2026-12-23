@@ -6,12 +6,12 @@ import type {
   GasFeesWallet,
 } from '@l2beat/database'
 import { type GasFeesTier, UnixTime } from '@l2beat/shared-pure'
+import { jitter, seededNoise } from '~/server/features/utils/seededNoise'
 import { tipToUsd } from '../chains'
 import { eachDay } from '../days'
 import type { GasFeesLiveTips } from '../tipping/getGasFeesLiveTips'
 import type { TippingInputs } from '../tipping/getGasFeesTipping'
 import { mockEthUsd } from './mockDays'
-import { jitter, seededNoise } from './seededNoise'
 
 const TIERS: Record<GasFeesTier, number> = {
   slow: 0.0000047,

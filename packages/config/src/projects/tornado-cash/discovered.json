@@ -1,6 +1,6 @@
 {
   "name": "tornado-cash",
-  "timestamp": 1797414820,
+  "timestamp": 1797886679,
   "configHash": "0x4c0a8013d8084e52dd632e9f27d035c4a399626a1eb652839316639f621430e1",
   "entries": [
     {
@@ -95,13 +95,13 @@
           "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A"
         ],
         "$immutable": true,
-        "currentRootIndex": 0,
+        "currentRootIndex": 4,
         "denomination": "10000000000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x13ae95963582381e9e8718be3602e3cd0daac02ac22a3ecc2ae723ed05cb55b5",
+        "getLastRoot": "0x23ebe030893d5f53d4d4d504042bc3b524f4a11fef5bde9cd94b853f3f8bc80b",
         "hasher": "eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe",
         "levels": 20,
-        "nextIndex": 3480,
+        "nextIndex": 3484,
         "ROOT_HISTORY_SIZE": 30,
         "token": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "verifier": "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A",
@@ -148,12 +148,12 @@
           "eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"
         ],
         "$immutable": true,
-        "currentRootIndex": 23,
+        "currentRootIndex": 24,
         "denomination": 1000000000,
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x1d626ddcad4968ac168e292fc33ba3ab0e18e6fcde7652140396a752f341056f",
+        "getLastRoot": "0x2a9e710ea0fc732d08cd911ca5201f8eaa14e71782292f50862c54aee0dcbea3",
         "levels": 20,
-        "nextIndex": 2223,
+        "nextIndex": 2224,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -233,13 +233,13 @@
           "eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"
         ],
         "$immutable": true,
-        "currentRootIndex": 90,
+        "currentRootIndex": 19,
         "denomination": "100000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x1ac7bf4e17b005ef144ad3993cecfd37b6795ba9bbe85a81a46d0f7ca70b78a7",
+        "getLastRoot": "0x0e819e6f4f8106b4dabf7624c46c1ef0ea4697e16eb4d25f131e91e0bcf5f280",
         "isMigrated": true,
         "levels": 20,
-        "nextIndex": 79046,
+        "nextIndex": 79675,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -294,12 +294,12 @@
           "eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"
         ],
         "$immutable": true,
-        "currentRootIndex": 87,
+        "currentRootIndex": 88,
         "denomination": 100000000,
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x0a34887a11df55fcaaaaf710155b7dd09a2dac5abf244f5782b152a03b6731ef",
+        "getLastRoot": "0x20294939f9e792627e51b1529be76f551c4422d30ca13154a12aea8dbbf560f2",
         "levels": 20,
-        "nextIndex": 1087,
+        "nextIndex": 1088,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -411,12 +411,12 @@
           "eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"
         ],
         "$immutable": true,
-        "currentRootIndex": 26,
+        "currentRootIndex": 28,
         "denomination": "10000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x12226551feede687187ef8e75b2030aca5daa97d1a334bcfc190d9d0c4a2b061",
+        "getLastRoot": "0x25870980a788c29a6851733eefea8f1972b9a6f9370728fc101f38525539ad2f",
         "levels": 20,
-        "nextIndex": 26,
+        "nextIndex": 28,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -531,13 +531,13 @@
           "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A"
         ],
         "$immutable": true,
-        "currentRootIndex": 20,
+        "currentRootIndex": 21,
         "denomination": "100000000000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x14efdd58835e512879a7726786fde2cf9cb433c2ed6f4f80e4702480043b05f1",
+        "getLastRoot": "0x2df21d57010d83f3423fc5f75fb0dbe226be0176b8647f4833fe0e37597ae375",
         "hasher": "eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe",
         "levels": 20,
-        "nextIndex": 4490,
+        "nextIndex": 4491,
         "ROOT_HISTORY_SIZE": 30,
         "token": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "verifier": "eth:0xce172ce1F20EC0B3728c9965470eaf994A03557A",
@@ -650,7 +650,7 @@
           "eth:0x77777FeDdddFfC19Ff86DB637967013e6C6A116C"
         ],
         "$immutable": true,
-        "TORNStaked": "2596874511795304137917435"
+        "TORNStaked": "2608955264592550855921623"
       },
       "fieldMeta": {
         "TORNStaked": {
@@ -788,12 +788,12 @@
           "eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"
         ],
         "$immutable": true,
-        "currentRootIndex": 40,
+        "currentRootIndex": 50,
         "denomination": 1000000000,
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x0486b056db22108ff963416bd59242a85b8bdea9175c4f6bb552f87f0f2dbed2",
+        "getLastRoot": "0x263987f2caf2f108f8a9011eb4a521708dc8420c498aad032c34a073710c41cc",
         "levels": 20,
-        "nextIndex": 940,
+        "nextIndex": 950,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -848,12 +848,12 @@
           "eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"
         ],
         "$immutable": true,
-        "currentRootIndex": 26,
+        "currentRootIndex": 58,
         "denomination": "1000000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x102424860e22f0f9ffd7c7efd76395cbdc6b1775b506a82004ed212106dd018b",
+        "getLastRoot": "0x2c4d55bc2a468d2e3b7ea1888158175ac0b14cec1656691f9f1af09d408b32a2",
         "levels": 20,
-        "nextIndex": 100326,
+        "nextIndex": 100758,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -1568,7 +1568,7 @@
         "EXECUTION_EXPIRATION": 259200,
         "gasCompensationVault": "eth:0xFA4C1f3f7D5dd7c12a9Adb82Cd7dDA542E3d59ef",
         "PROPOSAL_THRESHOLD": "1000000000000000000000",
-        "proposalCount": 76,
+        "proposalCount": 77,
         "QUORUM_VOTES": "100000000000000000000000",
         "returnMultisigAddress": "eth:0xb04E030140b30C27bcdfaafFFA98C57d80eDa7B4",
         "Staking": "eth:0x5B3f656C80E8ddb9ec01Dd9018815576E9238c29",
@@ -1695,15 +1695,15 @@
           },
           {
             "instance": "eth:0x47CE0C6eD5B0Ce3d3A51fdb1C52DC66a7c3c2936",
-            "deviation": 1
+            "deviation": -2
           },
           {
             "instance": "eth:0x910Cbd523D972eb0a6f4cAe4618aD62622b39DbF",
-            "deviation": 1
+            "deviation": -2
           },
           {
             "instance": "eth:0xA160cdAB225685dA1d56aa342Ad8841c3b53f291",
-            "deviation": 1
+            "deviation": -2
           },
           {
             "instance": "eth:0xD4B88Df4D29F5CedD6857912842cff3b20C8Cfa3",
@@ -1715,11 +1715,11 @@
           },
           {
             "instance": "eth:0x07687e702b410Fa43f4cB4Af7FA097918ffD2730",
-            "deviation": 74
+            "deviation": 146
           },
           {
             "instance": "eth:0x23773E65ed146A459791799d01336DB287f25334",
-            "deviation": 6
+            "deviation": 146
           },
           {
             "instance": "eth:0x22aaA7720ddd5388A3c0A3333430953C68f1849b",
@@ -1755,15 +1755,15 @@
           },
           {
             "instance": "eth:0x178169B423a011fff22B9e3F3abeA13414dDD0F1",
-            "deviation": 296
+            "deviation": 142
           },
           {
             "instance": "eth:0x610B717796ad172B316836AC95a2ffad065CeaB4",
-            "deviation": 296
+            "deviation": 142
           },
           {
             "instance": "eth:0xbB93e510BbCD0B7beb5A853875f9eC60275CF498",
-            "deviation": 296
+            "deviation": 142
           }
         ],
         "governance": "eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce",
@@ -2270,12 +2270,12 @@
           "eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"
         ],
         "$immutable": true,
-        "currentRootIndex": 59,
+        "currentRootIndex": 63,
         "denomination": "10000000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x2f0f7162ffe65fc3d19d3630a8f4374e2ebb033878f19aa5b639abfff549c6f9",
+        "getLastRoot": "0x2b89e6e042eab0438e199db19b16ddf0d587b231a87abfeed59d1c48b56ffbf9",
         "levels": 20,
-        "nextIndex": 81359,
+        "nextIndex": 81563,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -2359,12 +2359,12 @@
           "eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"
         ],
         "$immutable": true,
-        "currentRootIndex": 0,
+        "currentRootIndex": 94,
         "denomination": "100000000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x303958fc59ca370d41c344eb67c43c5abc403b374aae7ec0425a0cde5fb8f055",
+        "getLastRoot": "0x0c32745b01f0dd7be85a631e1bd90df01d2c512c692f4b78850ab5dddd003e0b",
         "levels": 20,
-        "nextIndex": 51200,
+        "nextIndex": 51294,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -2970,12 +2970,12 @@
           "eth:0x83584f83f26aF4eDDA9CBe8C730bc87C364b28fe"
         ],
         "$immutable": true,
-        "currentRootIndex": 18,
+        "currentRootIndex": 21,
         "denomination": "100000000000000000000",
         "FIELD_SIZE": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
-        "getLastRoot": "0x072cad0ea9401e0a7d71143b5549d020ce82105bc08aad24b14d41af2abfe626",
+        "getLastRoot": "0x28984f337a18e8423c6a8f2623659b033bbd4e48e1e353a1228bcd3221b0c99f",
         "levels": 20,
-        "nextIndex": 518,
+        "nextIndex": 521,
         "operator": "eth:0x0000000000000000000000000000000000000000",
         "operatorRenounced": true,
         "ROOT_HISTORY_SIZE": 100,
@@ -4572,7 +4572,7 @@
     "tornado-cash/Verifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "tornado-cash/WithdrawVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26642114 },
+  "usedBlockNumbers": { "ethereum": 26681298 },
   "permissionsConfigHash": "0x51d9868789f07dc49964b25c89214cb533c92c578c596338ec46b197b9f6474f",
   "permissions": {
     "eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce": {

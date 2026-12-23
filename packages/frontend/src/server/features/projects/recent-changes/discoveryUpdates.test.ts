@@ -1,5 +1,7 @@
 import type { ProjectDiscoveryUpdate } from '@l2beat/config'
+import { install } from '@sinonjs/fake-timers'
 import { expect } from 'earl'
+import { env } from '~/env'
 import { countRecentDiscoveryUpdates } from './discoveryUpdates'
 
 const DAY = 24 * 60 * 60
@@ -30,6 +32,26 @@ describe(countRecentDiscoveryUpdates.name, () => {
     )
 
     expect(count).toEqual(2)
+  })
+
+  it('expires mock updates at the next mock hour after the seven-day cutoff', () => {
+    const initialMock = env.MOCK
+    const clock = install({
+      now: new Date('2026-12-21T23:07:09Z'),
+      toFake: ['Date'],
+    })
+    try {
+      env.MOCK = true
+      const updates = [update(clock.now / 1000 - 7 * DAY)]
+      expect(countRecentDiscoveryUpdates(updates)).toEqual(1)
+      clock.tick(1000)
+      expect(countRecentDiscoveryUpdates(updates)).toEqual(1)
+      clock.setSystemTime(new Date('2026-12-22T00:15:00Z'))
+      expect(countRecentDiscoveryUpdates(updates)).toEqual(0)
+    } finally {
+      clock.uninstall()
+      env.MOCK = initialMock
+    }
   })
 
   it('ignores updates without a timestamp', () => {

@@ -9,6 +9,7 @@ import {
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { moneroCakeWalletAdversaries } from './adversaries'
+import { moneroCakeWalletCompliance } from './compliance'
 import { moneroCakeWalletRiskSummary } from './riskSummary'
 
 export const moneroCakeWallet: BaseProject = {
@@ -47,7 +48,7 @@ export const moneroCakeWallet: BaseProject = {
       ],
       socialMedia: ['https://x.com/cakewallet', 'https://x.com/monero'],
       other: [
-        'https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/PRIVACY.md',
+        'https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/PRIVACY.md',
         'https://changenow.io/faq/kyc-aml',
         'https://kycnot.me/service/trocador',
       ],
@@ -64,14 +65,14 @@ export const moneroCakeWallet: BaseProject = {
         type: 'pinned',
         pin: {
           type: 'sha256',
-          file: 'Cake_Wallet_v6.6.1-arm64-v8a.apk',
-          hash: '66fe9e4a84655e701868d863d7b11d72c31e27572df502e6eb70d143240a60ee',
+          file: 'Cake_Wallet_v6.7.0-arm64-v8a.apk',
+          hash: 'cf0f85fd1f4d1bd2bd288cec46b522b575a23f4cee5c87e5df263bc5eee9dede',
         },
       },
-      version: '6.6.1',
+      version: '6.7.0',
       source: {
         repository: 'https://github.com/cake-tech/cake_wallet',
-        commit: 'aca188cc41874c86157f5bfa88364626188861b5',
+        commit: '4d7e5174139b25f47b0b2f2c86e8078b867e6c32',
       },
       checkedApps: [
         {
@@ -164,6 +165,7 @@ export const moneroCakeWallet: BaseProject = {
     ],
     adversaries: moneroCakeWalletAdversaries,
     riskSummary: moneroCakeWalletRiskSummary,
+    compliance: moneroCakeWalletCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown(
         'monero-cake-wallet',

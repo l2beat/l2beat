@@ -1,6 +1,6 @@
 {
   "name": "fluidkey",
-  "timestamp": 1797414342,
+  "timestamp": 1797886654,
   "configHash": "0x71d98b475cc05d2f3897c2b044b30e83e4e60ea0725c6b691d9b83dd4ee5dd36",
   "entries": [
     {
@@ -407,7 +407,7 @@
         "ENV": 0,
         "owner": "eth:0xdcC34c0da55cEF7AeD38Bb749AD97DAC12A9936C",
         "signers": ["eth:0x269fDaBd799179189C98D960C58C3793CcedDB85"],
-        "url": "https://a6jug47b4o4ogptizddm3kxuua0biayl.lambda-url.eu-west-1.on.aws/{sender}/{data}.json"
+        "url": "https://ens-offchain-resolver.fluidkey.com/{sender}/{data}.json"
       },
       "fieldMeta": {
         "url": {
@@ -503,7 +503,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 15,
+        "nonce": 17,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -1688,12 +1688,12 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": {
-    "arbitrum": 533804471,
-    "base": 71119836,
-    "ethereum": 26642074,
-    "gnosis": 49816577,
-    "optimism": 160907782,
-    "polygonpos": 99139214
+    "arbitrum": 535470564,
+    "base": 73481396,
+    "ethereum": 26681295,
+    "gnosis": 49908955,
+    "optimism": 161143938,
+    "polygonpos": 99454086
   },
   "permissionsConfigHash": "0x371809e28349e048c51f6e732bb69ecf4593111970edb74312c87cb44f07946e",
   "permissions": {
