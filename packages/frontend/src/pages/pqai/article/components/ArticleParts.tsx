@@ -135,7 +135,7 @@ export function SourceLinks({ sources }: { sources: Source[] }) {
       {sources.map((source, i) => (
         <Fragment key={source.href}>
           {i > 0 && DOT_SEPARATOR}
-          <CustomLink href={source.href}>
+          <CustomLink href={source.href} siteIcon>
             {withUnbrokenIdentifiers(source.label)}
           </CustomLink>
         </Fragment>

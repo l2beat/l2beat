@@ -113,6 +113,7 @@ function MilestonesBase(props: {
               <CustomLink
                 className="mt-2 text-label-value-15 md:text-label-value-16"
                 href={milestone.url}
+                siteIcon
               >
                 Learn more
               </CustomLink>

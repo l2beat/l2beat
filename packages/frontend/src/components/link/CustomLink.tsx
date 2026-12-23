@@ -1,6 +1,7 @@
 import type { VariantProps } from 'class-variance-authority'
 import { cva } from 'class-variance-authority'
 import type React from 'react'
+import { getLinkSite } from '~/utils/getLinkSite'
 import { isExternalUrl } from '~/utils/isExternalUrl'
 
 export type CustomLinkProps = Omit<React.ComponentProps<'a'>, 'href'> &
@@ -8,6 +9,8 @@ export type CustomLinkProps = Omit<React.ComponentProps<'a'>, 'href'> &
     children: React.ReactNode
     href: string
     className?: string
+    /** For links whose text does not say where they lead, such as sources. */
+    siteIcon?: boolean
   }
 
 // Make sure this is compatible with markdown.css
@@ -36,6 +39,7 @@ export function CustomLink({
   variant,
   underline,
   className,
+  siteIcon,
   ...rest
 }: CustomLinkProps) {
   if (isExternalUrl(rest.href)) {
@@ -43,6 +47,7 @@ export function CustomLink({
       <a
         target="_blank"
         rel="noreferrer noopener"
+        data-site={siteIcon ? getLinkSite(rest.href) : undefined}
         className={linkVariants({ variant, underline, className })}
         {...rest}
       />

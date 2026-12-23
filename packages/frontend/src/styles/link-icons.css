@@ -1,0 +1,53 @@
+/* The icon is padding on an inline box, and the word joiner glues it to the
+   first word: an inline-block could be left alone at the end of a line. */
+a[data-site]::before {
+  content: "\2060";
+  padding-right: 1em;
+  margin-right: 0.2em;
+  background-color: currentColor;
+  mask: var(--link-icon) center / 0.9em 0.9em no-repeat;
+}
+
+a[data-site="github"] {
+  --link-icon: url("./link-icons/github.svg?no-inline");
+}
+
+a[data-site="etherscan"] {
+  --link-icon: url("./link-icons/etherscan.svg?no-inline");
+}
+
+a[data-site="x"] {
+  --link-icon: url("./link-icons/x.svg?no-inline");
+}
+
+a[data-site="discord"] {
+  --link-icon: url("./link-icons/discord.svg?no-inline");
+}
+
+a[data-site="telegram"] {
+  --link-icon: url("./link-icons/telegram.svg?no-inline");
+}
+
+a[data-site="youtube"] {
+  --link-icon: url("./link-icons/youtube.svg?no-inline");
+}
+
+a[data-site="medium"] {
+  --link-icon: url("./link-icons/medium.svg?no-inline");
+}
+
+a[data-site="wikipedia"] {
+  --link-icon: url("./link-icons/wikipedia.svg?no-inline");
+}
+
+a[data-site="google-meet"] {
+  --link-icon: url("./link-icons/google-meet.svg?no-inline");
+}
+
+a[data-site="google-docs"] {
+  --link-icon: url("./link-icons/google-docs.svg?no-inline");
+}
+
+a[data-site="ethereum"] {
+  --link-icon: url("./link-icons/ethereum.svg?no-inline");
+}

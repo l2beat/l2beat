@@ -171,7 +171,7 @@ function AdversaryBlock({
               {cell.sources.map(
                 (source, i) =>
                   'url' in source && (
-                    <CustomLink key={i} href={source.url}>
+                    <CustomLink key={i} href={source.url} siteIcon>
                       {source.title}
                     </CustomLink>
                   ),

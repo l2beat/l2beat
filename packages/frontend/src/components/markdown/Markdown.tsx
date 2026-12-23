@@ -10,6 +10,7 @@ import {
   headingLevelPlugin,
 } from '~/utils/markdown/headingLevelPlugin'
 import { identifierBreaksPlugin } from '~/utils/markdown/identifierBreaksPlugin'
+import { linkSitePlugin } from '~/utils/markdown/linkSitePlugin'
 import { outLinksPlugin } from '~/utils/markdown/outlinksPlugin'
 import { useGlossaryContext } from './GlossaryContext'
 import { GlossaryTooltipWrapper } from './GlossaryTooltipWrapper'
@@ -24,6 +25,7 @@ interface MarkdownProps {
 
 const markdown = createMarkdown()
   .use(outLinksPlugin)
+  .use(linkSitePlugin)
   .use(glossaryPlugin)
   .use(headingLevelPlugin)
   .use(identifierBreaksPlugin)

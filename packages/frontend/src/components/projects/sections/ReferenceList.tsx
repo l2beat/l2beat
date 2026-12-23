@@ -21,7 +21,9 @@ export function ReferenceList({ references, tight }: ReferenceListProps) {
     >
       {references.map((reference, i) => (
         <li key={i}>
-          <CustomLink href={reference.url}>{reference.title}</CustomLink>
+          <CustomLink href={reference.url} siteIcon>
+            {reference.title}
+          </CustomLink>
         </li>
       ))}
     </ol>
