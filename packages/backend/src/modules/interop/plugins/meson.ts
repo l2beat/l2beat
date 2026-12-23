@@ -1,4 +1,5 @@
 import { Address32, assert, EthereumAddress } from '@l2beat/shared-pure'
+import { findParsedBefore } from './logScan'
 import {
   createEventParser,
   createInteropEventType,
@@ -27,10 +28,12 @@ const parseTransfer = createEventParser(
   'event Transfer(address indexed from, address indexed to, uint256 value)',
 )
 
-// Same address on every EVM chain, see https://relayer.meson.fi/api/v1/list
-const MESON_CONTRACT = EthereumAddress(
-  '0x25aB3Efd52e6470681CE037cD546Dc60726948D3',
-)
+// https://meson.dev/getting-started/supported
+const MESON_CONTRACTS = [
+  EthereumAddress('0x25aB3Efd52e6470681CE037cD546Dc60726948D3'),
+  // ZKsync Era
+  EthereumAddress('0x2DcC88Fa6b6950EE28245C3238B8993BE5feeA42'),
+]
 
 // Not captured, only resolved from the chain codes in a swap
 const MESON_ONE_SIDED_NETWORKS = defineNetworks('meson', [
@@ -94,10 +97,19 @@ export class MesonPlugin implements InteropPlugin {
       return
     }
 
-    const swapExecuted = parseSwapExecuted(input.log, [MESON_CONTRACT])
+    const swapExecuted = parseSwapExecuted(input.log, MESON_CONTRACTS)
     if (swapExecuted) {
+      // A liquidity provider can execute its own swap and take the tokens back in
+      // one transaction, so a deposit counts only if nothing leaves the contract
+      if (input.txLogs.some((log) => parseMesonTransfer(log, 'from'))) return
+
       const decoded = decodeSwap(swapExecuted.encodedSwap)
-      const tokenData = resolveSwapToken(input, decoded.amount, decoded.inToken)
+      const tokenData = resolveSwapToken(
+        input,
+        decoded.amount,
+        decoded.inToken,
+        'to',
+      )
       if (!tokenData) return
 
       return [
@@ -109,18 +121,19 @@ export class MesonPlugin implements InteropPlugin {
           outToken: decoded.outToken,
           tokenAddress: tokenData.tokenAddress,
           amount: tokenData.amount,
-          wasBurned: tokenData.wasBurned,
+          wasBurned: false,
         }),
       ]
     }
 
-    const swapReleased = parseSwapReleased(input.log, [MESON_CONTRACT])
+    const swapReleased = parseSwapReleased(input.log, MESON_CONTRACTS)
     if (swapReleased) {
       const decoded = decodeSwap(swapReleased.encodedSwap)
       const tokenData = resolveSwapToken(
         input,
         decoded.amount,
         decoded.outToken,
+        'from',
       )
       if (!tokenData) return
 
@@ -133,7 +146,7 @@ export class MesonPlugin implements InteropPlugin {
           outToken: decoded.outToken,
           tokenAddress: tokenData.tokenAddress,
           amount: tokenData.amount,
-          wasMinted: tokenData.wasMinted,
+          wasMinted: false,
         }),
       ]
     }
@@ -217,6 +230,9 @@ export class MesonPlugin implements InteropPlugin {
     }
 
     if (MesonSwapExecuted.checkType(event)) {
+      // No log shows whether native tokens stay in the contract
+      if (event.args.tokenAddress === Address32.NATIVE) return
+
       const dstChain = this.findOneSidedChain(event.args.outChain)
       if (!dstChain) return
 
@@ -289,18 +305,28 @@ function resolveSwapToken(
   input: LogToCapture,
   amount: bigint,
   tokenCode: number,
+  side: 'from' | 'to',
 ) {
-  // scale from 6 to 18 decimals for consistency
-  const tokenData = resolveTokenData(input, amount * 10n ** 12n)
-  // Without a Transfer the amount is read as the native token, which would turn
-  // 1,000 USDT into 1,000 ETH
-  if (
-    tokenData.tokenAddress === Address32.NATIVE &&
-    !NATIVE_TOKEN_CODES.includes(tokenCode)
-  ) {
-    return
+  if (NATIVE_TOKEN_CODES.includes(tokenCode)) {
+    // scale from 6 to 18 decimals
+    return { tokenAddress: Address32.NATIVE, amount: amount * 10n ** 12n }
   }
-  return tokenData
+
+  return findParsedBefore(input.txLogs, input.log.logIndex ?? -1, (log) => {
+    const transfer = parseMesonTransfer(log, side)
+    if (!transfer) return
+    return { tokenAddress: Address32.from(log.address), amount: transfer.value }
+  })
+}
+
+function parseMesonTransfer(
+  log: LogToCapture['txLogs'][number],
+  side: 'from' | 'to',
+) {
+  const transfer = parseTransfer(log, null)
+  if (!transfer) return
+  if (!MESON_CONTRACTS.includes(EthereumAddress(transfer[side]))) return
+  return transfer
 }
 
 function resolveTokenData(input: LogToCapture, targetAmount: bigint) {
