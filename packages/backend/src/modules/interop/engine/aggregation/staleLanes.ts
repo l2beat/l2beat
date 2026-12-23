@@ -16,10 +16,7 @@ import type { AggregationResult } from './InteropAggregationService'
  */
 export const MAX_CARRY_FORWARD_AGE = UnixTime.DAY
 
-/**
- * `${projectId}:${bridgeType}` -> chains on which those transfers lag. A chain
- * written `to:${chain}` lags only for transfers that arrive there.
- */
+/** `${projectId}:${bridgeType}` -> chains on which those transfers lag. */
 export type StaleChains = Map<string, Set<string>>
 
 /**
@@ -46,9 +43,8 @@ export function getStaleChains(
         const key = projectBridgeKey(config.id, type)
         const chains = new Set([...(result.get(key) ?? []), ...laggingChains])
         // CCTP deposits to Hyperliquid are seen when they arrive on HyperEVM.
-        // Withdrawals are seen on the chain they arrive on, so they don't lag.
         if (plugin === 'cctp-v2' && laggingChains.has('hyperevm')) {
-          chains.add('to:hyperliquid')
+          chains.add('hyperliquid')
         }
         result.set(key, chains)
       }
@@ -120,9 +116,7 @@ function isLaneStale(lane: InteropLane, stale: StaleChains): boolean {
   const chains = stale.get(projectBridgeKey(lane.id, lane.bridgeType))
   return (
     chains !== undefined &&
-    (chains.has(lane.srcChain) ||
-      chains.has(lane.dstChain) ||
-      chains.has(`to:${lane.dstChain}`))
+    (chains.has(lane.srcChain) || chains.has(lane.dstChain))
   )
 }
 
