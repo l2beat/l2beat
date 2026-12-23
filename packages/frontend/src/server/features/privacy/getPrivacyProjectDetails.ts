@@ -83,6 +83,7 @@ export interface PrivacyProjectDetails {
   /** Picks which `garden` verdict applies, see `ProjectGarden`. */
   ossificationHistory?: OssificationHistory
   trustedSetups: ProjectZkCatalogInfo['trustedSetups']
+  allProofsRequired: ProjectZkCatalogInfo['allProofsRequired']
   category: PrivacyCategory
   exitWindow: PrivacyExitWindow
   adversaries: ProjectPrivacyAdversaries
@@ -318,6 +319,7 @@ export async function getPrivacyProjectDetails(
     garden: project.garden,
     ossificationHistory: project.ossificationHistory,
     trustedSetups: project.trustedSetups,
+    allProofsRequired: project.allProofsRequired,
     category: project.privacyInfo.category,
     exitWindow: project.privacyInfo.exitWindow,
     adversaries: project.privacyInfo.adversaries,

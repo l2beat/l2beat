@@ -150,7 +150,7 @@ export function getPrivacyMethodologySections() {
       'Next to the adversary ratings, the [privacy summary](/privacy/summary) shows:',
       bulletList([
         `**Anonymity set**: For link privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS.deposits)} For recipient privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS['key-registrations'])}`,
-        `**Trusted setup**: ${COLUMNS.trustedSetup} Risks follow the ${TRUSTED_SETUP_FRAMEWORK_LINK}.`,
+        `**Trusted setup**: ${COLUMNS.trustedSetup} Risks follow the ${TRUSTED_SETUP_FRAMEWORK_LINK}. With several proof systems, the weakest setup counts, or the strongest when every proof is required.`,
         `**Walkaway test**: ${COLUMNS.walkawayTest}`,
         `**Reproducibility**: ${COLUMNS.reproducibility} Reproducible needs all of them, with the reference app as a ${lowerFirst(VERIFIED_BUILD.label)}. Services an operator runs count under the walkaway test.`,
       ]),

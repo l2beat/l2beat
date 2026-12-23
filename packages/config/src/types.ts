@@ -1028,6 +1028,12 @@ export interface ProjectZkCatalogInfo {
   trustedSetups: (TrustedSetup & {
     proofSystem: ZkCatalogTag
   })[]
+  /**
+   * Nothing is accepted without a valid proof from every proof system in
+   * `trustedSetups`, e.g. a 2-of-2. A summary of the setups then shows the
+   * strongest one instead of the weakest.
+   */
+  allProofsRequired?: boolean
   /** Projects that are used in the TVS calculations. */
   projectsForTvs?: {
     projectId: ProjectId

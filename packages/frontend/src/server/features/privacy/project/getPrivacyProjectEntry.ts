@@ -443,7 +443,7 @@ export async function getPrivacyProjectEntry(
     scalingProjects: details.scalingProjects,
     exitWindow: details.exitWindow,
     trustedSetup: toTrustedSetupSummaryValue(
-      getPrivacyTrustedSetup(details.trustedSetups),
+      getPrivacyTrustedSetup(details.trustedSetups, details.allProofsRequired),
     ),
     reproducibility: details.reproducibility,
     referenceApp,
