@@ -23,6 +23,7 @@ import { getGardenCropsSection } from '~/server/features/garden/getGardenCropsSe
 import { getUpdatesSection } from '~/server/features/projects/discovery-updates/getUpdatesSection'
 import { getProjectOssification } from '~/server/features/projects/ossification/getProjectOssification'
 import { countRecentDiscoveryUpdates } from '~/server/features/projects/recent-changes/discoveryUpdates'
+import { getServerNow } from '~/server/features/utils/getServerNow'
 import { ps } from '~/server/projects'
 import type { SsrHelpers } from '~/trpc/server'
 import type { PercentageChangePeriod } from '~/utils/calculatePercentageChange'
@@ -683,7 +684,7 @@ export async function getL2ProjectEntry(
           upgradesAndGovernance?.image ?? project.slug,
         ),
         governanceInfo: upgradesAndGovernance?.governanceInfo,
-        pastUpgrades: getPastUpgradesData(allPastUpgrades),
+        pastUpgrades: getPastUpgradesData(allPastUpgrades, getServerNow()),
         isUnderReview: !!project.statuses.reviewStatus,
       },
     })

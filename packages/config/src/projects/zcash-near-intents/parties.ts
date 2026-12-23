@@ -6,13 +6,14 @@ import type { PrivacyAdviceStep } from '../../types'
 const INTENTS =
   'https://github.com/near/intents/blob/fa44ede9e874931c39a6c4246de82bc40f4f8d99/'
 const BRIDGE =
-  'https://github.com/Near-One/btc-bridge/blob/66d239120981ba58ae92f73dc6860e0369b4ad28/contracts/satoshi-bridge/src/'
+  'https://github.com/Near-One/btc-bridge/blob/de9e030b33864fc4fafd0d645ba553e366a4bb1f/contracts/satoshi-bridge/src/'
 const VIZOR =
-  'https://github.com/chainapsis/vizor-wallet/blob/52dd6a584176e8b7ea5ff02796f1bdc21138d3fd/'
+  'https://github.com/chainapsis/vizor-wallet/blob/c4724921633f784a6086babc045b03a83a8d8d75/'
 const WALLET_LIBRARIES =
-  'https://github.com/zakura-core/wallet-libraries/blob/0074b990a635a3e53258c298ad976043a8d42c3e/'
+  'https://github.com/zakura-core/wallet-libraries/blob/3304b833d31d2a8a52ed52eeaad5a5bdc09d87eb/'
 const RESERVATIONS =
-  'https://github.com/zakura-core/wallet-libraries/blob/d441c8490e5fa4c0fa101d93f6e73206ad2555ca/librustzcash/zcash_client_sqlite/src/wallet/one_time_ivk/swap'
+  WALLET_LIBRARIES +
+  'librustzcash/zcash_client_sqlite/src/wallet/one_time_ivk/swap'
 const DOCS = 'https://docs.near-intents.org/'
 
 const ATOMIC_SETTLEMENT = {
@@ -32,11 +33,11 @@ export const zcashNearIntentsParties = defineParties({
       sources: [
         {
           title: 'Withdrawal message names the target Zcash address',
-          url: BRIDGE + 'api/token_receiver.rs#L12-L18',
+          url: BRIDGE + 'api/token_receiver.rs#L13-L19',
         },
         {
           title: 'Payouts are encrypted to an all-zero outgoing viewing key',
-          url: BRIDGE + 'zcash_utils/orchard_policy.rs#L11-L64',
+          url: BRIDGE + 'zcash_utils/orchard_policy.rs#L11-L65',
         },
         {
           title:
@@ -92,7 +93,7 @@ export const zcashNearIntentsParties = defineParties({
           title: 'Private queries keep transparent lookups from lightwalletd',
           url:
             VIZOR +
-            'rust/src/wallet/sync_engine/enhancement/README.md#L354-L366',
+            'rust/src/wallet/sync_engine/enhancement/README.md#L376-L388',
         },
         {
           title: 'Each PIR request takes its own Tor circuit',

@@ -27,6 +27,7 @@ import type {
   ProjectPrivacyToken,
 } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { privacyPoolsV2Compliance } from './compliance'
 import {
   MONOREPO_COMMIT,
   MONOREPO_REPOSITORY,
@@ -265,7 +266,7 @@ export const privacyPoolsV2: BaseProject = {
       text: 'Hides which deposit funds which withdrawal and who pays whom inside the pool, for deposits the ASP approves. Deposits and withdrawals are public.',
     },
     advice: privacyPoolsV2Advice,
-
+    compliance: privacyPoolsV2Compliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown(
         'privacy-pools-v2',

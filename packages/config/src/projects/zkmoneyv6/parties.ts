@@ -4,7 +4,7 @@ import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 const ZKMONEY_REPO =
-  'https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/'
+  'https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/'
 const OXIDE =
   'https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/'
 const AZTEC_NODE =
@@ -15,7 +15,7 @@ const HANDSHAKE_REGISTRY =
 
 export const zkmoneyv6Parties = defineParties({
   scope:
-    'Use Desktop to deposit DAI, pay privately on Aztec v6, move funds into sUSDS savings and withdraw to Ethereum.',
+    'Use Desktop to deposit DAI, pay privately on Aztec v6, move funds into sUSDS savings and withdraw to Ethereum. The ratings exclude ETH holdings.',
   public: {
     see: {
       sentiment: 'warning',
@@ -90,7 +90,7 @@ export const zkmoneyv6Parties = defineParties({
         },
         {
           title: 'Every L1 client reads the configured L1 RPC',
-          url: `${ZKMONEY_REPO}packages/front-core/src/engine/page/pageChain.ts#L76-L79`,
+          url: `${ZKMONEY_REPO}packages/front-core/src/engine/page/pageChain.ts#L128-L131`,
         },
         {
           title: 'Withdrawal recipients are checked on a fixed Optimism RPC',
@@ -98,15 +98,15 @@ export const zkmoneyv6Parties = defineParties({
         },
         {
           title: 'XMTP identity is the account bootstrap address',
-          url: `${ZKMONEY_REPO}packages/web-wallet/src/platform/xmtp/WebXmtpClient.ts#L88-L102`,
+          url: `${ZKMONEY_REPO}packages/web-wallet/src/platform/xmtp/WebXmtpClient.ts#L413-L414`,
         },
         {
           title: "Deposit claims ask the Aztec node for the deposit's message",
-          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/sipaClaim.ts#L139`,
+          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/sipaClaim.ts#L144`,
         },
         {
           title: 'The resolver derives addresses paid through a name',
-          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/resolverPayments.ts#L216-L217`,
+          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/resolverPayments.ts#L258-L259`,
         },
       ],
     },
@@ -123,7 +123,7 @@ export const zkmoneyv6Parties = defineParties({
           title: 'Screening and fee sponsorship before the withdrawal starts',
           url:
             ZKMONEY_REPO +
-            'packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L718-L742',
+            'packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L754-L788',
         },
         {
           title:
@@ -148,11 +148,11 @@ export const zkmoneyv6Parties = defineParties({
       sources: [
         {
           title: 'Portal and deposit factory selection',
-          url: ZKMONEY_REPO + 'packages/core/src/oxide/index.ts#L555-L575',
+          url: ZKMONEY_REPO + 'packages/core/src/oxide/index.ts#L565-L574',
         },
         {
           title: 'Checks on fetched addresses',
-          url: ZKMONEY_REPO + 'packages/core/src/oxide/index.ts#L248-L256',
+          url: ZKMONEY_REPO + 'packages/core/src/oxide/index.ts#L129-L174',
         },
       ],
     },
@@ -245,7 +245,7 @@ export const zkmoneyv6Parties = defineParties({
         },
         {
           title: "Each sweep announces the deposit's secret to its recipient",
-          url: `${ZKMONEY_REPO}packages/sdk/src/services/sipa/sipaIntents.ts#L429-L449`,
+          url: `${ZKMONEY_REPO}packages/sdk/src/services/sipa/sipaIntents.ts#L423-L444`,
         },
       ],
     },

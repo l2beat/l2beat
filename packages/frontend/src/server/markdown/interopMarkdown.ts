@@ -8,6 +8,10 @@ import type { InteropVolumeSectionProps } from '~/components/projects/sections/i
 import { getInteropTokenUrl } from '~/pages/interop/utils/getInteropTokenUrl'
 import type { AverageDuration } from '~/server/features/layer2s/interop/types'
 import type { TopItems } from '~/server/features/layer2s/interop/utils/getTopItems'
+import type {
+  InteropTopPathChain,
+  InteropTopPathData,
+} from '~/server/features/layer2s/interop/utils/getTopPath'
 import {
   bulletList,
   formatCount,
@@ -96,12 +100,12 @@ export function interopChainName(id: string) {
 }
 
 /** The path is undirected: its volume counts transfers both ways. */
-export function formatTopPath(topPath: {
-  chainA: string
-  chainB: string
-  volume: number
-}) {
-  return `${interopChainName(topPath.chainA)} ↔ ${interopChainName(topPath.chainB)} (${formatUsd(topPath.volume)})`
+export function formatTopPath(topPath: InteropTopPathData) {
+  return `${linkTopPathChain(topPath.chainA)} ↔ ${linkTopPathChain(topPath.chainB)} (${formatUsd(topPath.volume)})`
+}
+
+function linkTopPathChain(chain: InteropTopPathChain) {
+  return chain.href ? link(chain.name, chain.href) : chain.name
 }
 
 /** The unknown case carries the text of the HTML tooltip. */

@@ -8,6 +8,9 @@ import {
   table,
 } from '~/server/markdown/markdown'
 import { sources } from '../article/markdownSources'
+import { getOtherPqaiGuides } from '../guides'
+import { LEANSPHINCS_PATH } from '../pqaiPaths'
+import { renderPqaiGuidesMarkdown } from '../renderPqaiGuidesMarkdown'
 import {
   type Block,
   GUIDE_DESCRIPTION,
@@ -75,6 +78,10 @@ export function renderLeanSphincsMarkdown(pageUrl: string) {
         ),
       ),
       ...LEVELS.map((level, i) => levelMarkdown(level, i + 1, trace)),
+      renderPqaiGuidesMarkdown(
+        'More PQAI guides',
+        getOtherPqaiGuides(LEANSPHINCS_PATH),
+      ),
     ]),
     pageUrl,
   )

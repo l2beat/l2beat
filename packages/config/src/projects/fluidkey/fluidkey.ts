@@ -7,6 +7,7 @@ import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscov
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { fluidkeyCompliance } from './compliance'
 import { fluidkeyAdvice, fluidkeyParties } from './parties'
 
 const discovery = new ProjectDiscovery('fluidkey')
@@ -108,7 +109,7 @@ export const fluidkey: BaseProject = {
       delivery: { type: 'hosted' },
       // Expo web entry bundle of the served app.
       build: 'entrypoint-72526033d77a9d3a764bc9b0404dfd99',
-      checked: '2026-12-19',
+      checked: '2026-12-21',
     },
     trackedOn: [
       'ethereum',
@@ -141,7 +142,7 @@ export const fluidkey: BaseProject = {
         description: 'Interop with DeFi vaults through stealth Safes.',
       },
     ],
-
+    compliance: fluidkeyCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('fluidkey', 'upgradesAndGovernance', {
         resolverStats: discovery.getMultisigStats(resolver),

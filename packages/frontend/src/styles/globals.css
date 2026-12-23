@@ -904,6 +904,24 @@
   }
 }
 
+/* Tailwind's own `truncate` cuts off what hangs below the box as well. Much of
+   our text sits on a line as tall as its font size (`text-label-value-*`,
+   `leading-none`), and the tails of g, p and y reach under such a line. This
+   one cuts only the side the ellipsis is on. */
+@utility truncate {
+  overflow: clip visible;
+}
+
+/* A clipped box, unlike a hidden one, does not shrink below its text in a flex
+   or grid row unless told to. Apart from the block above, as Tailwind orders
+   rules by their properties: that one has to come after Tailwind's `truncate`,
+   and this one before `min-w-*`, so those can still set another minimum. It
+   repeats `text-overflow` for that: two properties go before one. */
+@utility truncate {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
 @utility word-break-word {
   word-break: break-word;
 }

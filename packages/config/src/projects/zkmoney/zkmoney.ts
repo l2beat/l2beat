@@ -23,6 +23,7 @@ import type {
   ZkMoneyFundingParams,
 } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { zkMoneyCompliance } from './compliance'
 import { zkmoneyParties } from './parties'
 
 const discovery = new ProjectDiscovery('zkmoney')
@@ -415,7 +416,7 @@ export const zkmoney: BaseProject = {
       protects: 'linkage',
       text: 'Hides senders, amounts and the link between deposits and withdrawals inside the ledger. Names, deposits and withdrawals are public.',
     },
-
+    compliance: zkMoneyCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown(
         'zkmoney',

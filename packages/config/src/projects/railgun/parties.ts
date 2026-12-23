@@ -9,9 +9,9 @@ import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 const RAILOXIDE =
-  'https://github.com/triamazikamno/railoxide/blob/ef96f15b6d288c17643dc541179f44bf2cf6bb47/'
+  'https://github.com/triamazikamno/railoxide/blob/07e644780d065f32dc9fb8cd891f7941955379a6/'
 const RAILGUN_RUST =
-  'https://github.com/triamazikamno/railgun-rust/blob/f5b18218b59f040b611ff6fe7bc14fd34423c412/crates/'
+  'https://github.com/triamazikamno/railgun-rust/blob/ef7cf63e977a26081003b88ea122365ec8da62b5/crates/'
 
 export function railgunParties(v: {
   keySetterAuthorized: boolean
@@ -106,7 +106,7 @@ export function railgunParties(v: {
           },
           {
             title: 'A custom RPC list replaces the public pool',
-            url: `${RAILOXIDE}crates/wallet-ops/src/settings/effective.rs#L274-L285`,
+            url: `${RAILOXIDE}crates/wallet-ops/src/settings/effective.rs#L295-L306`,
           },
         ],
       },

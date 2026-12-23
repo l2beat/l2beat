@@ -14,6 +14,7 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { zamaCwCompliance } from './compliance'
 import { zamaCwAdvice, zamaCwParties } from './parties'
 
 const discovery = new ProjectDiscovery('zama-cw')
@@ -392,8 +393,8 @@ export const zamaCw: BaseProject = {
       since: '2026-10-09',
       delivery: { type: 'hosted' },
       // Vercel deployment id of the served app, the data-dpl-id of its served HTML.
-      build: 'dpl_4Y1YTd3q6watQsWQnVvinmzezgGK',
-      checked: '2026-12-16',
+      build: 'dpl_3DPgZCxMK68JdPaSpUSao17FtxtZ',
+      checked: '2026-12-21',
       checkedApps: [
         {
           name: 'Zerion',
@@ -412,7 +413,7 @@ export const zamaCw: BaseProject = {
           fix: 'Let users create and use a wallet without giving a name or email.',
           source:
             'https://play.google.com/store/apps/datasafety?id=org.bron.mobile',
-          checked: '2026-12-16',
+          checked: '2026-12-21',
         },
       ],
     },
@@ -439,7 +440,7 @@ export const zamaCw: BaseProject = {
       text: 'Hides balances and transfer amounts. Senders, recipients and every wrap and unwrap amount are public.',
     },
     advice: zamaCwAdvice,
-
+    compliance: zamaCwCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('zama-cw', 'upgradesAndGovernance', {
         multisigAStats,

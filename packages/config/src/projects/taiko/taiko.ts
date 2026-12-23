@@ -250,11 +250,11 @@ export const taiko: ScalingProject = {
       websites: ['https://taiko.xyz'],
       bridges: ['https://bridge.taiko.xyz/'],
       documentation: ['https://docs.taiko.xyz/'],
-      explorers: ['https://taikoscan.io', 'https://taikoscan.network/'],
+      explorers: ['https://taikoscan.io'],
       repositories: ['https://github.com/taikoxyz'],
       socialMedia: [
         'https://twitter.com/taikoxyz',
-        'https://discord.gg/taikoxyz',
+        'https://discord.gg/taiko-984015101017346058',
         'https://taiko.mirror.xyz',
         'https://community.taiko.xyz',
         'https://youtube.com/@taikoxyz',
@@ -666,7 +666,7 @@ export const taiko: ScalingProject = {
           '[Taiko DAO](https://dao.taiko.xyz/) for onchain vetoes; proposals and temperature checks are discussed on the [Taiko forum](https://community.taiko.xyz/c/formal-governance-proposals-including-temperature-checks-drafts-and-proposals-for-on-chain-voting/9).',
         'Proposal threshold':
           '**No TAIKO threshold** — only a Security Council member can create an onchain proposal. Community members can submit forum proposals, but a council member must sponsor the idea and supply the executable payload.',
-        Quorum: `**No approval quorum; ${minVetoPercent}% veto threshold.** Standard proposals pass optimistically unless at least ${minVetoPercent}% of eligible TAIKO at the proposal snapshot vetoes. Unused and undelegated eligible tokens still count in the denominator.`,
+        Quorum: `**No approval quorum; ${minVetoPercent}% veto threshold.** Standard proposals pass optimistically unless at least ${minVetoPercent}% of eligible TAIKO at the proposal snapshot vetoes. Unused, undelegated and renounced votes still count in the denominator.`,
         'Execution model': `**Council-gated optimistic veto + permissionless execution.** The Security Council approves the exact onchain actions. Token holders can only veto; if the threshold is not reached and the ${timelockPeriod} timelock expires, anyone can call \`execute()\`. Emergency proposals skip the veto and delay.`,
       },
     },
@@ -744,11 +744,11 @@ export const taiko: ScalingProject = {
           {
             title:
               'Bridge - processMessage, retryMessage and whenRecallEnabled',
-            url: 'https://etherscan.io/address/0xe6BF63dCc936063caD2300f32DaA67d9eE5c57b6#code',
+            url: 'https://etherscan.io/address/0x56438dC221456De95fBFAe0161AADF0384690882#code',
           },
           {
             title: 'ERC20Vault - onMessageInvocation',
-            url: 'https://etherscan.io/address/0xd429A698d19b5789ce6Eb72d8B3ae9fad3b28A92#code',
+            url: 'https://etherscan.io/address/0x035D3Ae28fE53e064775F1BBb46be716b8D09C8D#code',
           },
         ],
       },

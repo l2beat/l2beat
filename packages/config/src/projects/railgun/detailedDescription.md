@@ -19,15 +19,11 @@ The user's wallet derives spending and viewing keys from a recovery phrase. The 
 
 ### App
 
-RailOxide routes sensitive calls over separate Tor circuits. It builds Private Proofs of Innocence (PPoI) from local copies of screening lists. You can submit from a public account that pays for gas. On Ethereum, a public account without ETH can submit too, and the transaction pays a [block builder](https://github.com/triamazikamno/railoxide/blob/ef96f15b6d288c17643dc541179f44bf2cf6bb47/crates/wallet-ops/src/settings/effective.rs#L12-L15) from the private balance.
+RailOxide routes sensitive calls over separate Tor circuits. It builds Private Proofs of Innocence (PPoI) from local copies of screening lists. You can submit from a public account that pays for gas. On Ethereum, a public account without ETH can submit too, and the transaction pays a [block builder](https://github.com/triamazikamno/railoxide/blob/07e644780d065f32dc9fb8cd891f7941955379a6/crates/wallet-ops/src/settings/effective.rs#L12-L15) from the private balance.
 
 ### Swaps
 
-The app swaps through [CoW Protocol](https://docs.cow.fi/). Each swap uses a fresh account. A broadcaster submits the account's EIP-7702 delegation to RelayAdapt7702. The account signs a CoW order. The app sends it over a separate Tor circuit. The order carries the signed unshield, so its nullifiers are public before it fills. At settlement the account unshields, trades and shields the proceeds back, or CoW pays them to an address the user names. [Across or NEAR Intents](https://github.com/triamazikamno/railoxide/blob/ef96f15b6d288c17643dc541179f44bf2cf6bb47/crates/wallet-ops/src/bridge/mod.rs#L1-L11) can deliver them on another chain instead. The account links the delegation to the swap. Published nullifiers link unfilled orders to later spends.
-
-### Compliance
-
-Screening happens offchain. A [PPoI](https://docs.railgun.org/wiki/assurance/private-proofs-of-innocence) proves that a note descends only from shields a list provider accepted. The default list screens shields with Chainalysis's sanctions API. Broadcasters on Ethereum require a PPoI. RailOxide checks the status of each note before selecting it for a payment or unshield.
+The app swaps through [CoW Protocol](https://docs.cow.fi/). By default, each swap uses a fresh account. A broadcaster submits the account's EIP-7702 delegation to RelayAdapt7702. The account signs a CoW order. The app sends it over a separate Tor circuit. The order carries the signed unshield, so its nullifiers are public before it fills. At settlement the account unshields, trades and shields the proceeds back, or CoW pays them to an address the user names. [Across or NEAR Intents](https://github.com/triamazikamno/railoxide/blob/07e644780d065f32dc9fb8cd891f7941955379a6/crates/wallet-ops/src/bridge/mod.rs#L1-L11) can deliver them on another chain instead. The account links the delegation to the swap. Published nullifiers link unfilled orders to later spends.
 
 ### If the list service disappears
 

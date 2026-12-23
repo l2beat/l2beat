@@ -3,6 +3,7 @@ import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { BN254_LIVE_FOR_SECONDS } from '~/pages/privacy/bn254-flows/bn254Advisory'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import { ps } from '~/server/projects'
 import { getLogger } from '~/server/utils/logger'
 import { FrontendInMemoryCache } from '~/utils/FrontendInMemoryCache'
@@ -34,7 +35,7 @@ export interface LiveBn254Response {
  */
 export async function getLiveBn254Tracker(): Promise<LiveBn254Response> {
   if (env.MOCK)
-    return { readAt: UnixTime.now(), live: undefined, hourly: undefined }
+    return { readAt: getMockNow(), live: undefined, hourly: undefined }
 
   try {
     const { hourly, live, snapshot } = await readLive()

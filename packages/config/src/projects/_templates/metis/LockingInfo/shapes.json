@@ -3,5 +3,11 @@
     "hash": "0x8b6e10cca8888556fcd3263162d736e6fc9167bfd16d4dc1e5d024873d47888f",
     "address": "eth:0x0D30F0d7934f53aaF6a1630A4c109AF4513a65cC",
     "blockNumber": 22517869
+  },
+  "LockingInfo_v2.sol": {
+    "hash": "0x1879588334c2a25a3b55b69b63c1dc161af51210e858e8ebb0b189865c57857b",
+    "address": "eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549",
+    "chain": "ethereum",
+    "blockNumber": 26664582
   }
 }

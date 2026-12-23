@@ -1,0 +1,20 @@
+{
+  "BridgedERC20V2": {
+    "hash": "0xe05fa77ab7cb6319e2d565a3f8f3dccb4365d32b733c68710ee287ee8d1b755c",
+    "address": "eth:0xA51B040b4E6eBB1c484131eF42589b26deCe74B9",
+    "chain": "ethereum",
+    "blockNumber": 26684483
+  },
+  "BridgedERC721": {
+    "hash": "0x1f80684503fb69ff6e40d9a3f85d6806c7daf4189d13ef5e9d906ac0c1f11fb7",
+    "address": "eth:0x94563F84f8B5Bb5d54695a4b875e64856b5e592A",
+    "chain": "ethereum",
+    "blockNumber": 26684483
+  },
+  "BridgedERC1155": {
+    "hash": "0xbbf6b49047d9db6ecc4461727661d49ce8ff5f81e6735bc6902fee59c1103e66",
+    "address": "eth:0x10050d29cD19a7B18D0A34106965FAf318694ABF",
+    "chain": "ethereum",
+    "blockNumber": 26684483
+  }
+}

@@ -108,6 +108,8 @@ export const zircuit: ScalingProject = {
   type: 'layer2',
   display: {
     name: 'Zircuit',
+    headerWarning:
+      'Zircuit shifted its focus from the L2 to a DeFi app in February 2026. See the [announcement](https://www.zircuit.com/blog/a-new-chapter-for-zircuit-from-l2-to-defi). The chain runs on a best-effort basis until further notice, and users are encouraged to withdraw their assets at their own pace.',
     warning:
       'The fault proof system is deployed but is not functional. The chain ID is not included in the superchain registry snapshot embedded in the op-program release that the dispute games commit to, causing the dispute game to panic during execution. Security relies entirely on the permissioned proposer and challengers.',
     slug: 'zircuit',

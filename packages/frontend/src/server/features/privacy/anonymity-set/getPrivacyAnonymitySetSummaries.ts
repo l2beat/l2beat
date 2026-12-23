@@ -6,6 +6,7 @@ import type {
 import { UnixTime, unique } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import type { PrivacyProject } from '../types'
 import {
   ANONYMITY_SET_WINDOW_DAYS,
@@ -190,7 +191,9 @@ function getMockSummaries(
           project.id,
           {
             status: 'available',
-            value: Math.round(Math.random() * 1_000),
+            value: Math.round(
+              seededNoise('privacy-anonymity-set', project.id) * 1_000,
+            ),
             syncingLabels: [],
             ...(state?.type === 'partially-attributed' && {
               coverage: { attributed: 90, total: 100 },

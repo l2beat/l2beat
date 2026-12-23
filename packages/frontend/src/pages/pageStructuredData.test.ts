@@ -4,6 +4,7 @@ import { getFaqData } from '~/pages/faq/getFaqData'
 import { getGlossaryData } from '~/pages/glossary/getGlossaryData'
 import { getPrivacyMethodologyData } from '~/pages/privacy/methodology/getPrivacyMethodologyData'
 import { getGovernancePublicationData } from '~/pages/publications/governance/getGovernancePublicationData'
+import { getRidingThePrivateLineData } from '~/pages/publications/riding-the-private-line/getRidingThePrivateLineData'
 import { identityManifest as manifest } from '~/test/identityManifest'
 
 // The builders are tested on their own; these check each page loader hands
@@ -43,6 +44,23 @@ describe('page structured data', () => {
         headline: 'How we assess privacy protocols',
       }),
     )
+  })
+
+  it('publication with interactive maps emits an Article', async () => {
+    const post = getCollectionEntry(
+      'other-publications',
+      'riding-the-private-line',
+    )
+    if (!post) throw new Error('riding-the-private-line is missing')
+
+    const data = await getRidingThePrivateLineData(
+      manifest,
+      post,
+      '/publications/riding-the-private-line',
+    )
+
+    expect(data.ssr.page).toEqual('RidingThePrivateLinePage')
+    expect(getTypes(data.head.metadata)).toEqual(['BreadcrumbList', 'Article'])
   })
 
   it('governance publication page emits an Article of the real post', async () => {

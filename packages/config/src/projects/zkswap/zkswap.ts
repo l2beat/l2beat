@@ -43,7 +43,6 @@ export const zkswap: ScalingProject = {
         'https://medium.com/@zkswapofficial',
         'https://twitter.com/ZKSwapOfficial',
         'https://discord.gg/rpjpeq4Y47',
-        'https://t.me/zkswapofficial',
         'https://reddit.com/r/ZKSwap_Official/',
       ],
     },

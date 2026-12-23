@@ -2,6 +2,8 @@
 
 A transaction counts as one user operation (UOPS), unless it goes through a contract the rules in `protocols` can read: ERC-4337 EntryPoints and smart accounts, Safe, Multicall3, EIP-7821 and others. Then each call inside it counts. For a selector, the counter uses the first rule listed for it.
 
+The work to read a call is limited by its length. Each ABI decode has a budget of bytes equal to the length of its input, which is enough for anything an encoder writes. A call that needs more counts as one. So does a call more than `MAX_CALL_DEPTH` calls deep. When an EntryPoint sent such a call, it is reported like any other the counter cannot read, see below. `defineMethod` applies the limit. A rule that decodes a part of the calldata itself has to use `decodeParameters`, not ethers' `defaultAbiCoder`.
+
 ## Coverage gaps
 
 While counting activity, the backend records two kinds of call it counts as one only because it does not read them:

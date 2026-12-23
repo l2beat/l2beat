@@ -6,6 +6,7 @@ import {
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { PRODUCTION_ORIGIN } from '~/consts/productionOrigin'
 import type { CropsAttestationsMeta } from '~/server/features/garden/getAttestationsMeta'
+import { getServerNow } from '~/server/features/utils/getServerNow'
 import { ps } from '~/server/projects'
 import {
   CROPS_API_BASE_PATH,
@@ -67,7 +68,7 @@ export async function getIntegrateExamples(
     select: ['garden'],
     optional: ['contracts', 'ossificationHistory'],
   })
-  const generatedAt = Math.floor(Date.now() / 1000)
+  const generatedAt = getServerNow()
   return buildIntegrateExamples(
     pickSample(projects, meta, generatedAt),
     meta,

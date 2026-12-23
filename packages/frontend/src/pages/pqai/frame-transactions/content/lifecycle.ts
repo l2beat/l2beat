@@ -93,7 +93,7 @@ export const LIFECYCLE: { title: string; body: string }[] = [
 ]
 
 export const PREFIX_NOTE =
-  'Every frame up to and including the one that approves payment forms the **validation prefix**, regardless of mode. Because nobody has committed to paying gas until that approval succeeds, the public mempool only relays a few restricted prefix shapes, which we walk through later on this page. Other valid transactions still work onchain through a private mempool or block builder.'
+  'Every frame up to and including the one that approves payment forms the **validation prefix**, regardless of mode. Because nobody has committed to paying gas until that approval succeeds, the public mempool only relays self-paying transactions where the sender approves execution and payment in one frame. Other valid transactions still work onchain through a private mempool or block builder.'
 
 export const LIFECYCLE_SOURCES = [
   eip8141('behavior', 'behavior'),

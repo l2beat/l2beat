@@ -1,3 +1,179 @@
+Generated with discovered.json: 0x5467746731e046be857e2fa48f11b47dc6a5be2c
+
+# Diff at Mon, 21 Dec 2026 22:11:05 GMT:
+
+- id: b788ee7b
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@190a858fda2900ca46e0b90e492e350256aa7da6 block: 1797852190
+- current timestamp: 1797891001
+
+## Description
+
+The bridge is open: the `L1CrossDomainMessenger` is unpaused, so deposits and withdrawals work, with two exceptions.
+- The 14 withdrawals from the forged blocks stay blocked. Only another implementation upgrade can unblock them.
+- `L1StandardBridge` withdrawals to `eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0` stay blocked until the Metis Security Council unblocks the address.
+- 12,054 forged METIS circulate without backing in the escrow.
+
+## Watched changes
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff) [metis/L1CrossDomainMessenger_v2] {
+    +++ description: The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1.
++++ description: True from the upgrade on until the pause authority calls unpause(), and again whenever it calls pause().
+      values.paused:
+-        true
++        false
+    }
+```
+
+Generated with discovered.json: 0x814afd53311ab5fbe78f2b6ed09f80190d0c9d37
+
+# Diff at Mon, 21 Dec 2026 11:25:03 GMT:
+
+- id: 5b5a4479
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@54a644d291495a89b2379d8382cbf538d6c902e6 block: 1767796662
+- current timestamp: 1797852190
+
+## Description
+
+The Metis Security Council upgraded `L1CrossDomainMessenger` three times via `Lib_AddressManager` on December 17 and 18, 2026 (`eth:0x1726ddeB41a42E771E716c92a99849d25E156F86`, `eth:0x891f3a15e880f757385575c4703890b04eB475aF`, and `eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D`). Metis has not published source code for these upgrades.
+
+Resulting state:
+- `L1CrossDomainMessenger` is paused (`paused() == true`), causing `L1StandardBridge` deposits and all messenger withdrawals to revert.
+- The Metis Security Council (`Lib_AddressManager` owner) can pause and unpause the contract (`pauseAuthority`) and block or unblock `L1StandardBridge` withdrawal recipients (`recipientBlockAuthority`), with `eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0` currently blocked.
+- 14 L2-to-L1 message hashes are blocked in `blockedMessages`. Because `owner()` remains the zero address, only another implementation upgrade can unblock them.
+- Withdrawals proven against four `StateCommitmentChain` batches (49581 and 49589-49591) are rejected.
+- On December 19, 2026, the Metis Security Council also upgraded `LockingInfo` (`eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549`) and `LockingPool` (`eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d`) so forced sequencer exits pay METIS rewards directly on Ethereum while the bridge remains paused, and force-exited three sequencers.
+
+## Watched changes
+
+```diff
+    contract L1CrossDomainMessenger (eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff) [metis/L1CrossDomainMessenger_v2] {
+    +++ description: The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1.
+      template:
+-        "metis/L1CrossDomainMessenger"
++        "metis/L1CrossDomainMessenger_v2"
+      sourceHashes.1:
+-        "0x6279aa3caf7d747212980426ebaf59b7d4ea2e7897c8f89a1651d18ff669c845"
++        "0xdbd7addc44afdd81a7e86072d6266f066c6d9ea7d38d0babc87064e0cfa7183b"
+      description:
+-        "The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1. In the event that a message sent from L1 to Metis is rejected for exceeding the Metis epoch gas limit, it can be resubmitted via this contract's replay function."
++        "The L1 Cross Domain Messenger (L1xDM) contract sends messages from L1 to Metis, and relays messages from Metis onto L1."
+      values.$bytecodeAddresses.0:
++        "eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff"
+      values.$bytecodeAddresses.1:
++        "eth:0x10739F09f6e62689c0aA8A1878816de9e166d6f9"
+      values.$bytecodeAddresses.3:
++        "eth:0x3980c9ed79d2c191A89E02Fa3529C60eD6e9c04b"
+      values.$bytecodeAddresses.5:
++        "eth:0x4200000000000000000000000000000000000010"
+      values.$bytecodeAddresses.6:
++        "eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0"
+      values.$bytecodeAddresses.7:
++        "eth:0x891f3a15e880f757385575c4703890b04eB475aF"
+      values.$bytecodeAddresses.8:
++        "eth:0x918778e825747a892b17C66fe7D24C618262867d"
+      values.$bytecodeAddresses.9:
++        "eth:0xA2FaAAC9120c1Ff75814F0c6DdB119496a12eEA6"
+      values.$bytecodeAddresses.10:
++        "eth:0xbf1752DE62d825aF0634F514226F881a449874b6"
+      values.$implementation:
+-        "eth:0xc1Ce5240B42AB158027095f658d530F9989b414F"
++        "eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D"
+      values.$pastUpgrades.2:
++        ["2026-12-17T12:11:59.000Z","0xd00319e529b21db8fecf88ff1b3f56b27f2530dec977ea4e800658862e27b7cc",["eth:0x1726ddeB41a42E771E716c92a99849d25E156F86"]]
+      values.$pastUpgrades.3:
++        ["2026-12-17T16:37:47.000Z","0x4aa3e1d74262fa4bd7a5590c7837da83025163cd062968d54f6e635bad20aea0",["eth:0x891f3a15e880f757385575c4703890b04eB475aF"]]
+      values.$pastUpgrades.4:
++        ["2026-12-18T10:12:47.000Z","0x6e7692753d2a2ad15fa2d6bebc84f96d535303143c57fbb53cc0d7810fc89897",["eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D"]]
+      values.$upgradeCount:
+-        2
++        5
++++ description: True from the upgrade on until the pause authority calls unpause(), and again whenever it calls pause().
+      values.paused:
+-        false
++        true
++++ description: Hashes of L2 to L1 messages that can no longer be relayed.
+      values.blockedMessages:
++        ["0x3deacf636d58fc245bb495b43e969c074a7aa6148ddd3e3cfe1a1c72b35fc5a9","0xb07d7d934d65efc4d69b56f5a64ede2f076183c6682eb7ed46111ef1d258ecf0","0x8f85618c1335919ca47d76303c1e896cc4a0ee8e8e90d41fbbd312db34015a6d","0x0e99d478fc2322bd7424d71c046a24174877a24e6c0fb12a029dbfea85638dee","0x68988cd8629f1b604d1db60b6135d36e2b027e255c54477346fe708103902b09","0xe28a056298613bd3e4b8f874ea03c0a88ae4779322bd98d62f3e50f84cc00038","0x967d51561629a592517a454d79d3f69da9fa9e7a4c4ac35c27863d1bdcdf0b8e","0x495d6e4ebd84b2d1ae51796e4fcaae424acce990b8e898d2b1cafcc8e77b5e91","0xa74cddd0f2e6218367eb738b1a2b3a459aed145a64cc2fc032482da0116ef2f8","0x8580db8d20d7e2f4f70af4609704ab8c054ac49462ecf5a8c14a928acb045075","0x4fd92defb4ff405767684e4b70721a1fa01794b74ae1673fa12588800ec70052","0x51c9c950871dc7fbc536964bfdce85bd53ac028dafbca5e2fba03067e56f6e2d","0xf3f9cb6c3739b652d07a1da4331fcee9ebb347ffa0c99df611c5b239509859cb","0x0176e6997294fd283f8aebdc1b5c834c6195dad2dff40e5470fc707fa259a158"]
++++ description: Recipients that withdrawals through the L1StandardBridge can no longer be sent to.
+      values.blockedWithdrawalRecipients:
++        ["eth:0x52425e1d32eF1e2282e2DC9cdfa5f6EAaA733fB0"]
+      values.pauseAuthority:
++        "eth:0xbf1752DE62d825aF0634F514226F881a449874b6"
+      values.recipientBlockAuthority:
++        "eth:0xbf1752DE62d825aF0634F514226F881a449874b6"
+      implementationNames.eth:0xc1Ce5240B42AB158027095f658d530F9989b414F:
+-        "L1CrossDomainMessenger"
+      implementationNames.eth:0x73391Ec13027A2694fa0f25576BAEE3fEc243D6D:
++        "L1CrossDomainMessenger"
+      fieldMeta:
++        {"blockedWithdrawalRecipients":{"description":"Recipients that withdrawals through the L1StandardBridge can no longer be sent to."},"paused":{"description":"True from the upgrade on until the pause authority calls unpause(), and again whenever it calls pause()."},"blockedMessages":{"description":"Hashes of L2 to L1 messages that can no longer be relayed."}}
+    }
+```
+
+```diff
+    contract LockingInfo (eth:0x0fe382b74C3894B65c10E5C12ae60Bbd8FAf5b48) [metis/LockingInfo] {
+    +++ description: Contract acting as an escrow for METIS tokens managed by LockingPool.
+      sourceHashes.1:
+-        "0x8b6e10cca8888556fcd3263162d736e6fc9167bfd16d4dc1e5d024873d47888f"
++        "0x1879588334c2a25a3b55b69b63c1dc161af51210e858e8ebb0b189865c57857b"
+      values.$implementation:
+-        "eth:0x0D30F0d7934f53aaF6a1630A4c109AF4513a65cC"
++        "eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549"
+      values.$pastUpgrades.2:
++        ["2026-12-19T13:03:11.000Z","0x70542544669298fd7bc395c6ca39b506a16435e97824719f5a4b6cb41c418022",["eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549"]]
+      values.$upgradeCount:
+-        2
++        3
+      implementationNames.eth:0x0D30F0d7934f53aaF6a1630A4c109AF4513a65cC:
+-        "LockingInfo"
+      implementationNames.eth:0x436B586d2E2706a0b21800cA7C45F59286EB5549:
++        "LockingInfo"
+    }
+```
+
+```diff
+    contract Metis Security Council (eth:0xbf1752DE62d825aF0634F514226F881a449874b6) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff","description":"block (censor) or unblock withdrawals through the L1StandardBridge to any recipient.","role":".recipientBlockAuthority"}
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x081D1101855bD523bA69A9794e0217F0DB6323ff","description":"pause and unpause the contract, which stops deposits through the L1StandardBridge and all withdrawals.","role":".pauseAuthority"}
+    }
+```
+
+```diff
+    contract LockingPool (eth:0xD54c868362C2098E0E46F12E7D924C6A332952Dd) [metis/LockingPool] {
+    +++ description: Contract allowing users to lock tokens to apply to become a sequencer, receive rewards, unlock tokens to exit the sequencer, reward distribution.
+      sourceHashes.1:
+-        "0x915496b47fde4721f0192e6b05a119b0f4c37c0e007183d2af90c9af98f40ff6"
++        "0x039d9e302bdc1cade673638c95d0d765c63587b65c33b08a03d05f491fedf39d"
+      values.$implementation:
+-        "eth:0xD8f38c831E5032d23065Eaaee8c0620e17c04D60"
++        "eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d"
+      values.$pastUpgrades.2:
++        ["2026-12-19T13:03:11.000Z","0x70542544669298fd7bc395c6ca39b506a16435e97824719f5a4b6cb41c418022",["eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d"]]
+      values.$upgradeCount:
+-        2
++        3
+      implementationNames.eth:0xD8f38c831E5032d23065Eaaee8c0620e17c04D60:
+-        "LockingPool"
+      implementationNames.eth:0xdeDa57A12f8669709243382cA1B2c09650cc854d:
++        "MainnetLockingPool"
+    }
+```
+
+## Source code changes
+
+```diff
+.../L1CrossDomainMessenger.sol                     | 1175 ++++++++++++--------
+ .../LockingInfo/LockingInfo.sol                    |   88 +-
+ .../LockingPool/MainnetLockingPool.sol}            |  110 +-
+ 3 files changed, 869 insertions(+), 504 deletions(-)
+```
+
 Generated with discovered.json: 0xe9136f04c9ebd9d5b4bec535dd7fd9156052dc1a
 
 # Diff at Mon, 14 Dec 2026 17:53:05 GMT:

@@ -20,21 +20,19 @@ Each deposit gets a label, a private ID that every note created from those funds
 
 ### Keys
 
-You can recover direct payments with the same wallet signature or your exported account key. [Passkey accounts](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/components/sdk-provider.tsx#L4009-L4041) cannot export that key. Sharing your private viewing key reveals payments sent to your registered address. A receipt reveals one payment. After you rotate the revocable key, the old one stays valid for {{rootLiveness}}.
+You can recover direct payments with the same wallet signature or your exported account key. [Passkey accounts](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/components/sdk-provider.tsx#L4009-L4041) cannot export that key. Sharing your private viewing key reveals payments sent to your registered address. A receipt reveals one payment. After you rotate the revocable key, the old one stays valid for {{rootLiveness}}.
 
 Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#check-which-payments-need-a-backup) if you request payment without registering a viewing key or leave “Include my wallet address” unchecked. The account key and shared link alone cannot restore those payments.
 
 ### App
 
-The rated app is the website's v1.9.0 release bundle, loaded by its CID. It reads the chain from public endpoints, PublicNode on Ethereum, unless the user sets an endpoint per chain. 0xbow also hosts the app at privacypools.com, which reads the chain from Alchemy under 0xbow's key. The app downloads the pool’s full event history and approved list from 0xbow.
+The rated app is the website's v1.9.1 release bundle, loaded by its CID. It reads the chain from public endpoints, PublicNode on Ethereum, unless the user sets an endpoint per chain. 0xbow also hosts the app at privacypools.com, which reads the chain from Alchemy under 0xbow's key. The app downloads the pool’s full event history and approved list from 0xbow.
 
 ETHBEAT does not track the deployments on BNB Chain, Citrea, Optimism, Base, Arbitrum or Robinhood Chain.
 
 ### Network privacy
 
-Version 1.9.0 can route requests through Tor if you run a gateway. Three chain reads and the download of the Tor client from jsDelivr bypass that route.
-
-The built-in Nym option in [1.9.0](https://github.com/0xbow-io/privacy-pools-website-v2/blob/b04611f6388424a2bf82442952dc0ff3ec4a6c9f/config/tor.ts#L130-L138) rejects the worker named in the [onchain registry](https://etherscan.io/tx/0x3ba4ca2d45d433c5da70893d75e1280530da435427db8472c0ada5008fe19291#eventlog). [Version 1.9.1](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/config/tor.ts#L130-L140) pins the matching worker. The recommended setup uses NymVPN to route the whole computer’s traffic.
+In the connection settings you can route requests through [Nym](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/config/tor.ts#L130-L140), or through Tor if you run a gateway. Three chain reads and the route's client code, served by jsDelivr, bypass it. The recommended setup uses NymVPN to route the whole computer’s traffic.
 
 ### Swaps and yield
 
@@ -47,10 +45,6 @@ As yield accrues, each share gains value while the number of shares stays fixed.
 **Claim link.** A payment to an unregistered address can only be claimed with the link the payer holds. Until then the funds can neither move nor exit.
 
 **Direct withdrawal.** Anyone can submit a proof to the ETH or USDC router. The proof fixes the recipient. Submitting it yourself requires another client.
-
-### Compliance
-
-The ASP screens each depositor under 0xbow’s due diligence rules. Revoking a deposit’s approval blocks private spending of every note that inherits its label.
 
 ### Fees
 

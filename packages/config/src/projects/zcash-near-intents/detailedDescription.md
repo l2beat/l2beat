@@ -12,29 +12,25 @@ Intents Technology runs the 1Click swap service. It holds the Ethereum funds, sc
 
 ### App
 
-The ratings cover Vizor 0.0.69 for Linux with Tor, Private queries and Enhance swap privacy enabled. All three settings default to off. Vizor’s server handles quotes, deposits and status checks. Vizor’s mobile builds have no published source pin.
+The ratings cover Vizor 0.0.72 for Linux with Tor, Private queries and Enhance swap privacy enabled. All three settings default to off. Vizor’s server handles quotes, deposits and status checks. Vizor’s mobile builds have no published source pin.
 
 ### Swap addresses
 
-Enhance swap privacy reserves a Zcash [payout address when buying ZEC and a refund address when selling it](https://github.com/chainapsis/vizor-wallet/blob/52dd6a584176e8b7ea5ff02796f1bdc21138d3fd/lib/src/features/swap/domain/swap_address_plan.dart#L38-L58). The setting works independently of Private queries. If a reservation [fails](https://github.com/chainapsis/vizor-wallet/blob/52dd6a584176e8b7ea5ff02796f1bdc21138d3fd/lib/src/features/swap/providers/swap_zec_staging_address_service.dart#L186-L215), Vizor stops the quote.
+Enhance swap privacy reserves a Zcash [payout address when buying ZEC and a refund address when selling it](https://github.com/chainapsis/vizor-wallet/blob/c4724921633f784a6086babc045b03a83a8d8d75/lib/src/features/swap/domain/swap_address_plan.dart#L38-L58). The setting works independently of Private queries. If a reservation [fails](https://github.com/chainapsis/vizor-wallet/blob/c4724921633f784a6086babc045b03a83a8d8d75/lib/src/features/swap/providers/swap_zec_staging_address_service.dart#L186-L215), Vizor stops the quote.
 
-Vizor can [reuse a payout address](https://github.com/zakura-core/wallet-libraries/blob/d441c8490e5fa4c0fa101d93f6e73206ad2555ca/librustzcash/zcash_client_sqlite/src/wallet/one_time_ivk/swap.rs#L88-L107) after an unfunded quote expires. For refunds, the wallet [allocates the next index](https://github.com/zakura-core/wallet-libraries/blob/d441c8490e5fa4c0fa101d93f6e73206ad2555ca/librustzcash/zcash_client_sqlite/src/wallet/one_time_ivk/swap.rs#L54-L68) after checking its funding history. Only funds in Zcash’s [Ironwood pool](https://github.com/chainapsis/vizor-wallet/blob/52dd6a584176e8b7ea5ff02796f1bdc21138d3fd/rust/src/wallet/sync/send.rs#L1333-L1349) can fund a swap with a one-time refund address. The change carries the information needed to recover a refund.
+Vizor can [reuse a payout address](https://github.com/zakura-core/wallet-libraries/blob/3304b833d31d2a8a52ed52eeaad5a5bdc09d87eb/librustzcash/zcash_client_sqlite/src/wallet/one_time_ivk/swap.rs#L88-L107) after an unfunded quote expires. For refunds, the wallet [allocates the next index](https://github.com/zakura-core/wallet-libraries/blob/3304b833d31d2a8a52ed52eeaad5a5bdc09d87eb/librustzcash/zcash_client_sqlite/src/wallet/one_time_ivk/swap.rs#L54-L68) after checking its funding history. Only funds in Zcash’s [Ironwood pool](https://github.com/chainapsis/vizor-wallet/blob/c4724921633f784a6086babc045b03a83a8d8d75/rust/src/wallet/sync/send.rs#L1333-L1349) can fund a swap with a one-time refund address. The change carries the information needed to recover a refund.
 
 ### Network
 
 Private queries use Valar Group’s experimental private information retrieval (PIR) service. It hides which transparent address or transaction the wallet looks up. Vizor gets blocks and broadcasts transactions through a lightwalletd server chosen from a public list. Each PIR request and 1Click call uses a separate Tor circuit.
 
-With both Tor and Private queries enabled, Vizor [downloads blocks directly](https://github.com/chainapsis/vizor-wallet/blob/52dd6a584176e8b7ea5ff02796f1bdc21138d3fd/rust/src/wallet/sync_engine/mod.rs#L684-L696) when at least 256 MiB are pending, roughly seven months of blocks. The server then sees your IP address.
+With both Tor and Private queries enabled, Vizor [downloads blocks directly](https://github.com/chainapsis/vizor-wallet/blob/c4724921633f784a6086babc045b03a83a8d8d75/rust/src/wallet/sync_engine/mod.rs#L684-L696) when at least 256 MiB are pending, roughly seven months of blocks. The server then sees your IP address.
 
 ### Custody
 
 The operator controls the Ethereum deposit and treasury accounts and mints the corresponding tokens on NEAR. The Verifier lets the NEAR Intents multisig and a single key freeze any account.
 
 A quorum of MPC signers can move the connector’s ZEC. Relayers post Zcash headers, credit deposits and request withdrawals. Becoming a relayer takes 1,000 NEAR and a seven-day wait. The Rainbow Bridge multisig can reject applicants. See [upgrades and governance](#upgrades-and-governance).
-
-### Compliance
-
-Intents Technology Ltd. (British Virgin Islands) screens every quote against the NEAR Intents AML portal, Binance AML, AMLBot, PureFi and TRM Labs. Its [terms](https://docs.near-intents.org/security-compliance/terms-of-service) let it delay, block or freeze bridged funds and collect IP and wallet addresses. Market makers pass KYB, end users swap without an account.
 
 ### Fees
 

@@ -10,7 +10,12 @@ import {
 import type { PartiesSectionProps } from '~/components/projects/sections/parties/PartiesSection'
 import type { PrivacyAdviceSectionProps } from '~/components/projects/sections/privacy/PrivacyAdviceSection'
 import type { PrivacyAssetsBreakdownSectionProps } from '~/components/projects/sections/privacy/PrivacyAssetsBreakdownSection'
+import type { PrivacyComplianceSectionProps } from '~/components/projects/sections/privacy/PrivacyComplianceSection'
 import { ADVICE, getWaitInstruction } from '~/pages/privacy/adviceUi'
+import {
+  COMPLIANCE,
+  getComplianceLayerLabel,
+} from '~/pages/privacy/complianceUi'
 import { PRIVACY_METHODOLOGY_PATH } from '~/pages/privacy/methodology/paths'
 import {
   formatBucketLabel,
@@ -100,6 +105,46 @@ export function renderPrivacyAdvice({
           .join(' '),
       ),
     ),
+  ])
+}
+
+/**
+ * Where the project stands on privacy and on funds, for the protocol and the
+ * reference app apart when they differ, then what a user can prove, like the
+ * HTML.
+ */
+export function renderPrivacyCompliance({
+  compliance,
+  referenceAppLabel,
+}: Pick<PrivacyComplianceSectionProps, 'compliance' | 'referenceAppLabel'>) {
+  const { disclosure } = compliance
+  return joinBlocks([
+    compliance.description,
+    ...compliance.ladders.flatMap((ladder) =>
+      ladder.layers.flatMap((layer) => {
+        const label = layer.id
+          ? `${ladder.label}, ${getComplianceLayerLabel(layer.id, referenceAppLabel)}`
+          : ladder.label
+        return layer.rungs.map((rung) =>
+          joinBlocks([
+            `**${label}:** ${rung.label}. ${rung.description}`,
+            bulletList(
+              rung.powers.map(({ text, source }) =>
+                'url' in source
+                  ? `${text} ${link(source.title, source.url)}`
+                  : text,
+              ),
+            ),
+          ]),
+        )
+      }),
+    ),
+    disclosure
+      ? joinBlocks([
+          `**${COMPLIANCE.disclosureLabel}:** ${disclosure.label}. ${disclosure.description} ${COMPLIANCE.disclosureTool} ${link(disclosure.tool.name, disclosure.tool.url)}.`,
+          renderSources([disclosure.source]),
+        ])
+      : `**${COMPLIANCE.disclosureLabel}:** ${COMPLIANCE.noDisclosure}`,
   ])
 }
 

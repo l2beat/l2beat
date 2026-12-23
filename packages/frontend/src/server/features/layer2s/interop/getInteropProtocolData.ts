@@ -1,6 +1,6 @@
-import { UnixTime } from '@l2beat/shared-pure'
 import uniq from 'lodash/uniq'
 import { env } from '~/env'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import { ps } from '~/server/projects'
 import type {
   AggregatedInteropTransferWithTokens,
@@ -88,7 +88,7 @@ export async function getInteropProtocolData(
     }),
     entry: projectEntry,
     flows,
-    topPath: getTopPath(flows),
+    topPath: await getTopPath(flows),
     transferSize: getTransferSizeChartData(records, [interopProject])?.[0],
   }
 }
@@ -112,7 +112,7 @@ async function getMockInteropProtocolData(
 
   const srcChain = params.from[0] ?? 'ethereum'
   const dstChain = params.to.find((c) => c !== srcChain) ?? 'optimism'
-  const snapshotTimestamp = UnixTime.now()
+  const snapshotTimestamp = getMockNow()
 
   const records: AggregatedInteropTransferWithTokens[] = [
     {
@@ -155,7 +155,7 @@ async function getMockInteropProtocolData(
   return {
     entry: entries[0],
     flows,
-    topPath: getTopPath(flows),
+    topPath: await getTopPath(flows),
     transferSize: undefined,
     topToken: undefined,
   }

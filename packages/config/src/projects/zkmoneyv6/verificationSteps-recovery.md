@@ -44,9 +44,9 @@ Both portals name the same [rollup](https://etherscan.io/address/0xE37A2663Cc9c1
 
 ## Start a new withdrawal
 
-The [wallet checks the recipient and loads a sponsor](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L718-L742) before burning the notes. The [account](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/packages/contracts/contracts/alpha/alpha_account/src/main.nr#L82-L94) accepts [Fee Juice already held or claimed in the transaction](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/packages/contracts/contracts/alpha/lib/src/utils.nr#L23-L33).
+The [wallet checks the recipient and loads a sponsor](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L754-L788) before burning the notes. The [account](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/contracts/contracts/alpha/alpha_account/src/main.nr#L82-L94) accepts [Fee Juice already held or claimed in the transaction](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/contracts/contracts/alpha/lib/src/utils.nr#L23-L33).
 
-The [wallet’s default send method](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/packages/sdk/src/obsidion/ObsidionWallet.ts#L548-L555) throws `FeeUnavailableError` without explicit fee options. Two checks show how far a replacement client can get.
+The [wallet’s default send method](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/obsidion/ObsidionWallet.ts#L556-L562) throws `FeeUnavailableError` without explicit fee options. Two checks show how far a replacement client can get.
 
 ### Fund the account
 

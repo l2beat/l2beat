@@ -57,7 +57,6 @@ export const loopring: ScalingProject = {
     purposes: ['NFT', 'Exchange'],
     stacks: ['Loopring'],
     links: {
-      websites: ['https://loopring.org'],
       bridges: ['https://loopring.io/#/trade'],
       documentation: [
         'https://github.com/Loopring/protocols/blob/master/packages/loopring_v3/DESIGN.md',
@@ -66,7 +65,6 @@ export const loopring: ScalingProject = {
       explorers: ['https://explorer.loopring.io/'],
       repositories: ['https://github.com/Loopring/protocols'],
       socialMedia: [
-        'https://loopring.org/#/blog',
         'https://medium.com/loopring-protocol',
         'https://twitter.com/loopringorg',
         'https://discord.com/invite/KkYccYp',

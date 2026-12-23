@@ -14,7 +14,7 @@ The user's keys come from a wallet signature and a four-digit PIN. On the web, t
 
 ### App
 
-Fluidkey also offers a closed mobile app, whose code updates from Expo between store releases. The web app reads the chain through Fluidkey's proxy to Alchemy. Over Tor, its 20 MB of code can take minutes to load. Outside services see a Google, Apple, email or Farcaster login (Privy), the username (Plausible, and Intercom for support) and app errors (Sentry). Banking and identity checks use Noah, Bridge, Persona and Sumsub.
+Fluidkey also offers a closed mobile app, whose code updates from Expo between store releases. The web app reads the chain through Fluidkey's proxy to Alchemy. Over Tor, its 20 MB of code can take minutes to load. Outside services see a Google, Apple, email or Farcaster login (Privy), the username (Plausible, and Intercom for support) and app errors (Sentry). Banking and identity checks use Noah, Bridge, Persona and Sumsub. [Fluidkey receives your identity details](https://www.fluidkey.com/privacy) after verification.
 
 ### Recovery
 
@@ -27,10 +27,6 @@ With auto-earn on, Fluidkey deposits incoming tokens into yield vaults without r
 ### Score
 
 Fluidkey computes a score for each account, partly from its balance. When the user claims it in the app, a token on Base that cannot be transferred goes to a separate stealth address of their account. That address holds nothing else, but it shows publicly that someone uses Fluidkey.
-
-### Compliance
-
-For bank transfers, [Fluidkey receives your identity details](https://www.fluidkey.com/privacy) after verification. [Hide Trail](https://docs.fluidkey.com/readme/advanced-privacy/) routes funds through two exchanges that screen transfers and can hold them.
 
 ### Fees
 

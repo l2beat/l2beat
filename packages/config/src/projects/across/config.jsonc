@@ -28,19 +28,7 @@
   },
   "overrides": {
     "eth:0xB524735356985D2f267FA010D681f061DfF03715": {
-      "category": "gov",
-      "fields": {
-        "GnosisSafe_modules": {
-          // OptimisticGovernor is the only module: its 2d optimistic challenge
-          // window (liveness) is the delay to force the Safe to act.
-          "permissions": [
-            {
-              "type": "act",
-              "delay": 172800
-            }
-          ]
-        }
-      }
+      "category": "gov"
     },
     "eth:0x0ec70777Ac388774041dD5A1778Cdf3AF3134D2B": {
       "description": "This adapter can be used to send messages / root bundles to HyperEVM. It stores calldata in the HubPoolStore on Ethereum, which can then be zk proven on a remote chain. This adapter also supports bridging OFTs via LayerZero and USDC via CCTP."

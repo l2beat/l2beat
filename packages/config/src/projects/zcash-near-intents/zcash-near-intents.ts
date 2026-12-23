@@ -4,6 +4,7 @@ import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
 
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { zcashNearIntentsCompliance } from './compliance'
 import { zcashNearIntentsAdvice, zcashNearIntentsParties } from './parties'
 
 // The route has no Ethereum contracts: the custodial bridge holds funds in plain
@@ -67,22 +68,22 @@ export const zcashNearIntents: BaseProject = {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
       name: 'Vizor for Linux',
-      url: 'https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.69',
+      url: 'https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.72',
       since: '2026-11-18',
       delivery: {
         type: 'pinned',
         pin: {
           type: 'sha256',
           file: 'Vizor-linux-x86_64.AppImage',
-          hash: '4d3b295d0f27b4b9175ff954a7b680e8449b4909ca2517604348b2bae78ec4b7',
+          hash: '3c9e49b7702ca1175b75358417a06fcf21d789ec374d97b873d74175cf46f342',
         },
         rebuild:
-          'https://github.com/chainapsis/vizor-wallet/blob/52dd6a584176e8b7ea5ff02796f1bdc21138d3fd/fastlane/linux/Fastfile',
+          'https://github.com/chainapsis/vizor-wallet/blob/c4724921633f784a6086babc045b03a83a8d8d75/fastlane/linux/Fastfile',
       },
-      version: '0.0.69',
+      version: '0.0.72',
       source: {
         repository: 'https://github.com/chainapsis/vizor-wallet',
-        commit: '52dd6a584176e8b7ea5ff02796f1bdc21138d3fd',
+        commit: 'c4724921633f784a6086babc045b03a83a8d8d75',
       },
       checkedApps: [
         {
@@ -115,7 +116,7 @@ export const zcashNearIntents: BaseProject = {
             "Its built-in Tor skips the Zcash wallet, so the lightwalletd server gets each transaction it sends with the user's IP.",
           fix: "Route the Zcash wallet's lightwalletd connections through the built-in Tor.",
           source:
-            'https://github.com/cake-tech/cake_wallet/blob/aca188cc41874c86157f5bfa88364626188861b5/cw_zcash/lib/src/zcash_wallet.dart#L171-L195',
+            'https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/cw_zcash/lib/src/zcash_wallet.dart#L172-L196',
         },
         {
           name: 'Brave Wallet',
@@ -167,7 +168,7 @@ export const zcashNearIntents: BaseProject = {
       text: 'Zcash hides the link between the Ethereum deposit and payout. Both swaps are public on NEAR.',
     },
     advice: zcashNearIntentsAdvice,
-
+    compliance: zcashNearIntentsCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown(
         'zcash-near-intents',

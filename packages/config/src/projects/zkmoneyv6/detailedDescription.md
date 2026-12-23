@@ -1,4 +1,4 @@
-zk.money lets users send DAI privately on Aztec and move it into sUSDS savings. Funds are escrowed on Ethereum. Names, deposits and withdrawals are public.
+zk.money lets users send DAI privately on Aztec, move it into sUSDS savings and hold ETH. Funds are escrowed on Ethereum. Names, deposits and withdrawals are public.
 
 Every withdrawal and refund needs a zk proof and a signature from a live AWS Nitro enclave (TEE). The enclave decrypts and reads the operations it handles. Aztec Labs controls names, the code of future deposit addresses and the contract lists the released wallets use.
 
@@ -14,17 +14,17 @@ The portal releases funds only after Aztec proves the withdrawal message and one
 
 ### Keys
 
-Accounts sign with a passkey. The released wallet creates it only in Apple's, Google's or 1Password's synced passkey manager, or on a security key. A deposit address can also carry an operation, signed by the account's current keys, that adds a passkey when the address is swept. Losing the last passkey can lock the user out of their account.
+Accounts sign with a passkey. The released wallet creates it only in an admitted synced passkey manager, such as Apple's, Google's or 1Password's, in Windows Hello or on a security key. A deposit address can also carry an operation, signed by the account's current keys, that adds a passkey when the address is swept. Losing the last passkey can lock the user out of their account.
 
-[Desktop 0.1.28](https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey) asks auth.zk.money for permission to use an existing passkey. Desktop 0.1.33 serves that permission file locally. In a browser test, a registered passkey signed after each reload without a public server.
+Passkeys are tied to auth.zk.money. Desktop serves that host's permission file itself, so a passkey keeps signing without a public server. We checked this in a [browser test](https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey).
 
 ### App
 
-Desktop lets you replace the Ethereum endpoint, the Aztec nodes and the enclave. Its account service still learns which account you open. PublicNode’s Optimism endpoint receives withdrawal addresses to check whether they belong to ether.fi Cash accounts. Aztec Labs supplies two unsigned lists of contract addresses. Changing them can redirect new deposits and payments.
+Desktop lets you replace the Ethereum endpoint, the Aztec nodes and the enclave. Its account service still learns which account you open. PublicNode’s Optimism endpoint receives each DAI withdrawal recipient and each address typed into a recipient search or new contact, to check for ether.fi Cash accounts. Aztec Labs supplies two unsigned lists of contract addresses. Changing them can redirect new deposits and payments.
 
 ### Other routes
 
-A separate unsigned list enables withdrawals through Across. Across receives the amount and route for a quote and the [transaction hash](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/packages/wallet-features/src/flows/withdraw/bridgeOutQuote.ts#L277-L290). The wallet reads the payout through the destination chain’s public endpoint. You cannot change that endpoint in settings.
+A separate unsigned list enables withdrawals through Across. Across receives the amount and route for a quote and the [transaction hash](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/bridgeOutQuote.ts#L278-L291). The wallet reads the payout through the destination chain’s public endpoint. You cannot change that endpoint in settings.
 
 The hosted wallet reloads code on every visit. Its owner can read viewing keys and request harmful passkey signatures through misleading prompts.
 
@@ -33,6 +33,10 @@ The hosted wallet reloads code on every visit. Its owner can read viewing keys a
 A second portal holds sUSDS and uses the same enclaves. SkyEscrow converts DAI through USDS into sUSDS shares and deposits them in that portal. Moving out reverses the process. Both amounts appear publicly under one escrow address. Withdrawing the entire position reveals the same share amount again. The wallet only moves savings to and from your own DAI balance.
 
 A third portal holds steakUSDC, shares of Steakhouse's Prime USDC vault on Morpho, moved in from DAI through Maker's PSM in one transaction.
+
+### ETH
+
+ETH sent to a deposit address is wrapped and escrowed in a WETH portal with its own L2 token. The app only deposits and withdraws ETH, while payments use DAI. A withdrawal unwraps the WETH and pays ETH to the recipient in one transaction. By 23 December 2026 the portal had 23 deposits, so a withdrawal has few others to hide among.
 
 ### Names
 
@@ -52,25 +56,21 @@ Balances of the frozen v5 deployment move here through refunds. The wallet direc
 
 ### Exits
 
-**Delayed withdrawal.** For a plain DAI payout, Desktop offers manual submission after [an hour waiting for Ethereum settlement](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L43-L103). The portal itself has no one-hour timer. You need ETH for gas and a registered enclave signature.
+**Delayed withdrawal.** For a plain DAI payout, Desktop offers manual submission after [an hour waiting for Ethereum settlement](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L61-L121). The portal itself has no one-hour timer. You need ETH for gas and a registered enclave signature.
 
 **Refund.** If Aztec Network governance changes its canonical rollup, anyone can freeze the portals, see [upgrades and governance](#upgrades-and-governance). Refunds then publish note or deposit amounts on Ethereum. An invalid execution or refund proof would also have to get past the enclave checks to release funds.
 
-### Compliance
-
-Desktop checks withdrawal recipients through Predicate via zk.money before burning any notes. A refusal or outage stops the withdrawal at this step. The relayer separately screens token movements against OFAC and optionally Predicate. Submitting a sweep or a proven withdrawal yourself skips only the relayer’s check.
-
 ### Fees
 
-A DAI sweep pays {{depositFee}}, or {{registrationSweepFee}} when claiming a name, and an sUSDS sweep {{susdsDepositFee}}. A drawn name is free, and one the user picks costs {{registrationFee}}. Each ordinary withdrawal pays {{withdrawalFee}} toward Aztec fees.
+A DAI sweep pays {{depositFee}}, or {{registrationSweepFee}} when claiming a name, an sUSDS sweep {{susdsDepositFee}} and an ETH sweep {{wethDepositFee}}. A drawn name is free, and one the user picks costs {{registrationFee}}. Each ordinary DAI withdrawal pays {{withdrawalFee}} toward Aztec fees, an ETH one [0.00007 ETH](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/core/src/constants/index.ts#L708).
 
-Gas sponsorship requires a registered name or a voucher from a registered account. Desktop stalls if the sponsor runs out of funds or fees exceed its allowance. A different client can pay directly in Aztec’s fee token, Fee Juice. We [tested fee selection](https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-independent-fee-options) through simulated payment and withdrawal submission. Bridging Fee Juice from Ethereum publicly links the funding transaction to the Aztec account.
+Gas sponsorship requires a registered name or a voucher from a registered account. Desktop stalls if the sponsor runs out of funds or fees exceed its allowance. A different client can [pay directly](https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-independent-fee-options) in Aztec’s fee token, Fee Juice. Bridging Fee Juice from Ethereum publicly links the funding transaction to the Aztec account.
 
 ### Limits
 
-DAI deposits share {{depositLimit}} of capacity, refilling over {{depositRefillTime}}. sUSDS deposits share {{susdsDepositLimit}}, refilling over {{susdsDepositRefillTime}}.
+DAI deposits share {{depositLimit}} of capacity, refilling over {{depositRefillTime}}. sUSDS deposits share {{susdsDepositLimit}}, refilling over {{susdsDepositRefillTime}}. ETH deposits share {{wethDepositLimit}}, refilling over {{wethDepositRefillTime}}.
 
-DAI deposits, payments and withdrawals are capped at {{transactionAmountCap}} each. sUSDS deposits and withdrawals are capped at {{susdsTransactionAmountCap}} each.
+DAI deposits, payments and withdrawals are capped at {{transactionAmountCap}} each. sUSDS deposits and withdrawals are capped at {{susdsTransactionAmountCap}} each, ETH ones at {{wethTransactionAmountCap}}.
 
 ### Anonymity set
 

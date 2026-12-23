@@ -1,5 +1,6 @@
 import type { Project, ProjectDiscoveryUpdate } from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
+import { getServerNow } from '~/server/features/utils/getServerNow'
 import { ps } from '~/server/projects'
 import { manifest } from '~/utils/Manifest'
 import { get7dTvsBreakdown } from '../../layer2s/tvs/get7dTvsBreakdown'
@@ -26,7 +27,7 @@ export async function getRecentChangesOverview(): Promise<RecentChangesOverview>
     whereNot: ['archivedAt'],
   })
 
-  const since = UnixTime.now() - RECENT_CHANGES_WINDOW
+  const since = getServerNow() - RECENT_CHANGES_WINDOW
 
   const grouped: { projectId: string; group: RecentChangesProjectGroup }[] = []
   for (const project of projects) {

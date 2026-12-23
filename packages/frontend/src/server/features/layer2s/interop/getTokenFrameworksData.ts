@@ -2,12 +2,12 @@ import type { Project } from '@l2beat/config'
 import {
   getInteropTransferValue,
   type InteropBridgeType,
-  UnixTime,
   unique,
 } from '@l2beat/shared-pure'
 import groupBy from 'lodash/groupBy'
 import sumBy from 'lodash/sumBy'
 import { env } from '~/env'
+import { getMockNow } from '~/server/features/utils/getMockNow'
 import { ps } from '~/server/projects'
 import type { PercentageChangePeriod } from '~/utils/calculatePercentageChange'
 import { manifest } from '~/utils/Manifest'
@@ -609,7 +609,7 @@ function getMockTokenFrameworksData(): TokenFrameworksData {
     topTokens,
     frameworkTable,
     transferSizeChartData,
-    snapshotTimestamp: UnixTime.now(),
+    snapshotTimestamp: getMockNow(),
     changePeriod: 'last24h',
   }
 }

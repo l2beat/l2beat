@@ -11,13 +11,18 @@ import type { BadgeWithParams } from '~/components/projects/ProjectBadge'
 import type { PrivacyFlowsFilterAsset } from '~/components/projects/sections/privacy/PrivacyFlowsFilter'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import { ADVICE } from '~/pages/privacy/adviceUi'
+import { COMPLIANCE } from '~/pages/privacy/complianceUi'
+import { getReferenceAppLabel } from '~/pages/privacy/referenceAppUi'
 import { getGardenCropsSection } from '~/server/features/garden/getGardenCropsSection'
 import { ANONYMITY_SET_WINDOW_DAYS } from '~/server/features/privacy/anonymity-set/calculateAnonymitySets'
 import type { PrivacyAnonymitySetType } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSeries'
 import type { PrivacyAnonymitySetSummary } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSummaries'
 import { getUpdatesSection } from '~/server/features/projects/discovery-updates/getUpdatesSection'
 import { countRecentDiscoveryUpdates } from '~/server/features/projects/recent-changes/discoveryUpdates'
-import { resolvePartySources } from '~/server/features/projects/resolvePartySources'
+import {
+  resolveComplianceSources,
+  resolvePartySources,
+} from '~/server/features/projects/resolvePartySources'
 import { ps } from '~/server/projects'
 import type { SsrHelpers } from '~/trpc/server'
 import { manifest } from '~/utils/Manifest'
@@ -334,6 +339,19 @@ export async function getPrivacyProjectEntry(
         id: 'contracts',
         title: 'Smart contracts',
         discoUi,
+      },
+    })
+  }
+
+  // Spliced before Sovereignty and advice, which then push it after them.
+  if (details.compliance) {
+    sections.splice(sovereigntyIndex, 0, {
+      type: 'PrivacyComplianceSection',
+      props: {
+        id: COMPLIANCE.sectionId,
+        title: COMPLIANCE.title,
+        compliance: resolveComplianceSources(details.compliance, sections),
+        referenceAppLabel: referenceApp && getReferenceAppLabel(referenceApp),
       },
     })
   }

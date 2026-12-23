@@ -19,10 +19,6 @@ The app is pinned on tornadocash.eth. Each proposal that changes it names the [s
 
 The app lists relayers from the registry and withdraws through one without a wallet. It accepts the user's own RPC endpoint, but deposit stats and the relayer list always go to The Graph. In 2024 a pinned version [sent users' notes to an attacker](https://www.coindesk.com/business/2024/02/26/tornado-cash-reportedly-suffers-backend-exploit-user-deposits-at-risk) ([code analysis here](https://github.com/sekuba/tornadocash-pwned)).
 
-### Compliance
-
-Tornado Cash has no screening or approval list. The app's [compliance page](https://github.com/tornado-dao/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/pages/compliance.vue) builds a report that links one of the user's withdrawals to its deposit, for the user to share.
-
 ### Fees
 
 The pools charge no fee. Relayers take their fee from the withdrawal. Registered relayers also burn part of their TORN stake on each withdrawal, at a rate governance sets.

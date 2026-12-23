@@ -777,6 +777,43 @@ describe('getProjects', () => {
       expect(problems).toEqual([])
     })
 
+    // A contract the project does not list leaves its power without a link, and nothing else catches it.
+    it('every compliance source names a known contract and a valid check date', () => {
+      const problems: string[] = []
+      for (const { project, privacyInfo } of privacyProjects) {
+        const compliance = privacyInfo.compliance
+        if (!compliance) continue
+        const contractNames = new Set(
+          Object.values(project.contracts?.addresses ?? {})
+            .flat()
+            .map((c) => c.name),
+        )
+        const sources = [
+          ...compliance.ladders.flatMap((ladder) =>
+            ladder.layers.flatMap((layer) =>
+              layer.rungs.flatMap((rung) =>
+                rung.powers.map((power) => power.source),
+              ),
+            ),
+          ),
+          ...(compliance.disclosure ? [compliance.disclosure.source] : []),
+        ]
+        for (const source of sources) {
+          if ('contract' in source && !contractNames.has(source.contract)) {
+            problems.push(`${project.id}: unknown contract ${source.contract}`)
+          }
+          if (
+            'url' in source &&
+            source.checked !== undefined &&
+            !isDay(source.checked)
+          ) {
+            problems.push(`${project.id}: ${source.checked}`)
+          }
+        }
+      }
+      expect(problems).toEqual([])
+    })
+
     // Round-trip, since Date.parse rolls 2026-02-30 over to March.
     const isDay = (value: string) => {
       const time = Date.parse(value)

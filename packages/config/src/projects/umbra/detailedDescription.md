@@ -17,10 +17,6 @@ The hosted app uses ScopeLift’s indexer to find payments and its relayer to wi
 
 You can build the reviewed source with a WalletConnect project ID and L2 subgraph URLs. Leave the indexer URL empty and point the app and wallet at your own node. Block walletconnect.org and web3modal.org and route traffic through an [IP-hiding route](/publications/privacy-methodology#routes). The ratings cover the hosted app.
 
-### Compliance
-
-Screening runs in the app only. It refuses wallets, recipients and withdrawal addresses on its blocklist or Chainalysis's sanctions oracle, and hides payments from or to listed addresses.
-
 ### Fees
 
 Each payment through the Umbra contract pays the owner's ETH toll, {{toll}}. Token withdrawals through the relayer pay its fee in the withdrawn token, and ETH withdrawals pay only gas. The owner can raise the toll without a cap. Fee-on-transfer and rebasing tokens can leave the contract holding less than it owes.

@@ -10,6 +10,7 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { umbraCompliance } from './compliance'
 import { umbraAdvice, umbraParties } from './parties'
 
 const discovery = new ProjectDiscovery('umbra')
@@ -154,7 +155,7 @@ export const umbra: BaseProject = {
       text: 'Hides which registered recipient a stealth payment is for. The payer knows; sender, asset, amount and where the funds go next are public.',
     },
     advice: umbraAdvice,
-
+    compliance: umbraCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('umbra', 'upgradesAndGovernance'),
     },
@@ -183,7 +184,7 @@ export const umbra: BaseProject = {
     privacy: {
       sentiment: 'warning',
       points: [
-        'Recipient privacy with no protocol-level compliance mechanism and no privileged view key.',
+        'Recipient privacy with no protocol-level compliance mechanism and no privileged view key. The hosted app screens addresses.',
       ],
       missing: [
         'Only who controls the receiving address is hidden - the sender, the amount and the stealth address stay public.',

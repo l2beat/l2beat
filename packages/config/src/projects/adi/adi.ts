@@ -92,11 +92,7 @@ export const adi: ScalingProject = {
       documentation: [
         'https://adi-foundation.gitbook.io/adi-chain-documentation',
       ],
-      socialMedia: [
-        'https://x.com/ADIChain_',
-        'https://discord.com/invite/adi-foundation',
-        'https://t.me/adifoundation',
-      ],
+      socialMedia: ['https://x.com/ADIChain_', 'https://t.me/adifoundation'],
     },
     // Do we need upgradesAndGovernanceImage? architectureImage? liveness?
   },

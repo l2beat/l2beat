@@ -3,6 +3,8 @@ import { UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import { env } from '~/env'
 import { getDb } from '~/server/database'
+import { getMockNow } from '~/server/features/utils/getMockNow'
+import { seededNoise } from '~/server/features/utils/seededNoise'
 import {
   ChartRange,
   type ChartResolution,
@@ -104,10 +106,14 @@ function getMockBlobFeeChart(
   resolution: ChartResolution,
 ): BlobFeeChartPoint[] {
   const days = rangeToDays(range) ?? 730
-  const to = UnixTime.toStartOf(UnixTime.now(), resolution)
+  const to = UnixTime.toStartOf(getMockNow(), resolution)
   const from = range[0] ?? to - days * UnixTime.DAY
   return generateTimestamps([from, to], resolution).map((timestamp) => {
-    const avg = 0.002 + Math.random() * 0.01
-    return [timestamp, avg, avg * (2 + Math.random() * 20)]
+    const avg = 0.002 + seededNoise('blob-fee', timestamp, 'avg') * 0.01
+    return [
+      timestamp,
+      avg,
+      avg * (2 + seededNoise('blob-fee', timestamp, 'max') * 20),
+    ]
   })
 }

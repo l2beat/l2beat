@@ -54,7 +54,7 @@ export function PostQuantumProgress({
         role="region"
         aria-label="Progress by project"
         tabIndex={0}
-        className="-mr-3 mt-5 max-h-[420px] pr-3 lg:max-h-[300px]"
+        className="-mr-3 mt-4 max-h-[420px] pr-3 lg:max-h-[300px]"
       >
         <ul className="flex flex-col divide-y divide-divider">
           {progress.map((step) => (
@@ -70,11 +70,12 @@ export function PostQuantumProgress({
 }
 
 /** The status sits under the project's name and not beside the step: it is
- *  the project's state today, not what the step achieved. */
+ *  the project's state today, not what the step achieved. Below `lg` the date
+ *  and the evidence sit across from them, so neither takes a line of its own. */
 function ProgressStep({ step }: { step: PostQuantumProgressEntry }) {
   return (
-    <li className="flex flex-col gap-3 py-5 first:pt-0 last:pb-0 lg:grid lg:grid-cols-[208px_minmax(0,1fr)_auto] lg:items-center lg:gap-6">
-      <div className="flex items-center gap-3">
+    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 py-4 first:pt-0 last:pb-0 lg:grid-cols-[208px_minmax(0,1fr)_auto] lg:gap-x-6 lg:py-3.5">
+      <div className="row-span-2 flex items-center gap-3">
         <img
           src={step.icon}
           width={32}
@@ -96,13 +97,13 @@ function ProgressStep({ step }: { step: PostQuantumProgressEntry }) {
           <StatusBadge status={step.status} />
         </div>
       </div>
-      <div className="flex min-w-0 flex-col gap-1.5">
-        <time
-          dateTime={step.date}
-          className="font-medium text-brand-deep text-label-value-12 uppercase"
-        >
-          {formatDate(step.date.slice(0, 'YYYY-MM-DD'.length))}
-        </time>
+      <time
+        dateTime={step.date}
+        className="whitespace-nowrap font-medium text-brand-deep text-label-value-12 uppercase max-lg:text-right lg:self-end"
+      >
+        {formatDate(step.date.slice(0, 'YYYY-MM-DD'.length))}
+      </time>
+      <div className="flex min-w-0 flex-col gap-1 max-lg:col-span-2 max-lg:row-start-3 lg:col-start-2 lg:self-start">
         <p className="font-medium text-label-value-15 leading-5">
           {step.title}
         </p>
@@ -118,7 +119,7 @@ function ProgressStep({ step }: { step: PostQuantumProgressEntry }) {
       </div>
       <CustomLink
         href={step.evidence.href}
-        className="whitespace-nowrap text-label-value-14 max-lg:self-start"
+        className="whitespace-nowrap text-label-value-14 max-lg:col-start-2 max-lg:row-start-2 max-lg:text-label-value-13 lg:col-start-3 lg:row-span-2 lg:row-start-1"
       >
         {POST_QUANTUM_EVIDENCE_LABELS[step.evidence.type]}
       </CustomLink>
@@ -140,7 +141,7 @@ function StatusBadge({ status }: { status: PostQuantumStatus }) {
                 ? 'gray'
                 : undefined,
         }),
-        'whitespace-nowrap uppercase',
+        'uppercase lg:whitespace-nowrap',
         status === 'vulnerable' &&
           'border border-icon-warning bg-icon-warning/20 text-warning',
       )}

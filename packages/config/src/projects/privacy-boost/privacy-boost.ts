@@ -19,6 +19,7 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { privacyBoostCompliance } from './compliance'
 import { privacyBoostAdvice, privacyBoostParties } from './parties'
 
 const discovery = new ProjectDiscovery('privacy-boost')
@@ -73,6 +74,10 @@ const withdrawFeeBps = discovery.getContractValue<number>(
   'PrivacyBoost',
   'withdrawFeeBps',
 )
+const auditorCount = discovery.getContractValue<string[]>(
+  'AuditGateway',
+  'getAllAuditors',
+).length
 // The pool's publicGiftExit verifies with the single-gift key (param 1),
 // relay-settled gift epochs with the padded three-slot key (param 3).
 const giftKeys = discovery.getContractValue<number[]>(
@@ -223,10 +228,6 @@ export const privacyBoost: BaseProject = {
         giftRoutes: publicGiftExitLive
           ? 'Either way runs privately through the relay or through a public gift exit.'
           : 'Either way runs privately through the relay. A public gift exit reverts, since the gift verifier holds no key for its proof.',
-        auditorCount: discovery.getContractValue<string[]>(
-          'AuditGateway',
-          'getAllAuditors',
-        ).length,
       },
     ),
     links: {
@@ -415,7 +416,7 @@ export const privacyBoost: BaseProject = {
       since: '2026-10-13',
       delivery: { type: 'hosted' },
       build: 'dpl_7SekJBGcp154uHXBgBZvDyT6ris1',
-      checked: '2026-12-16',
+      checked: '2026-12-21',
     },
     tokens: privacyTokens,
     trackedOn: ['base'],
@@ -436,7 +437,7 @@ export const privacyBoost: BaseProject = {
       text: 'Hides everything inside the ledger, including which deposits fund a withdrawal. Deposits and withdrawals are public.',
     },
     advice: privacyBoostAdvice,
-
+    compliance: privacyBoostCompliance(auditorCount),
     upgradesAndGovernance: {
       content: readProjectMarkdown('privacy-boost', 'upgradesAndGovernance', {
         adminMultisigStats,

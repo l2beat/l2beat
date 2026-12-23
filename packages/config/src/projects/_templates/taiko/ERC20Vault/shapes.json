@@ -4,5 +4,11 @@
     "address": "eth:0xd429A698d19b5789ce6Eb72d8B3ae9fad3b28A92",
     "chain": "ethereum",
     "blockNumber": 26174833
+  },
+  "ERC20VaultBeacon": {
+    "hash": "0x31e707f2de36122055d99537ef41a41f562c0e2cf48b29e567b22b9e879d75c5",
+    "address": "eth:0x035D3Ae28fE53e064775F1BBb46be716b8D09C8D",
+    "chain": "ethereum",
+    "blockNumber": 26684483
   }
 }

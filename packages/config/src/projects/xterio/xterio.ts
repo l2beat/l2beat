@@ -76,7 +76,6 @@ export const xterio: ScalingProject = opStackL2({
       repositories: ['https://github.com/XterioTech'],
       socialMedia: [
         'https://x.com/XterioGames',
-        'https://discord.gg/xterio',
         'https://medium.com/@XterioGames',
       ],
     },

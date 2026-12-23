@@ -1,5 +1,5 @@
 import { formatNumberWithCommas } from '@l2beat/shared-pure'
-import { eip8141, pr } from '../../article/content/sources'
+import { eip8141 } from '../../article/content/sources'
 import { coverBits, coverLifetime, instanceBits, PROVED_LIMITS } from '../cover'
 import { AUTOMATED_KEYGEN_PERMUTATIONS, laptopTime } from '../crypto/cost'
 import { formatDuration, formatLarge, pow2 } from '../format'
@@ -115,7 +115,6 @@ export const LEVEL_4: Level = {
         COST_MODEL,
         HYPERTREE_PRUNING,
         eip8141('leanSPHINCS signature limit', 'leansphincs-signature-limit'),
-        pr(12932),
       ],
     },
   ],

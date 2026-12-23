@@ -31,13 +31,12 @@ export const phala: ScalingProject = opStackL2({
       Phala rollup on Ethereum leverages the Op-Succinct stack, a combination of OP stack contracts and Zero-Knowledge Proofs (ZK) using the SP1 zkVM.`,
     links: {
       websites: ['https://phala.network/'],
-      bridges: ['https://subbridge.io'],
       documentation: ['https://docs.phala.network/'],
       explorers: ['https://explorer.phala.network'],
       repositories: ['https://github.com/Phala-Network/'],
       socialMedia: [
         'https://x.com/PhalaNetwork',
-        'https://discord.com/invite/phala-network',
+        'https://discord.com/invite/phala-697726436211163147',
         'https://t.me/phalanetwork',
         'https://phala.network/blog',
         'https://linkedin.com/company/phala-network',

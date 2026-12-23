@@ -31,7 +31,7 @@ export const REFERENCE_APP = {
         "Sends ten of the user's deposit addresses per request to Tacit's relay at every sign-in, with no setting for the user's own node.",
       fix: 'Read each deposit address in its own request and offer an own-node setting, as anon.wei does.',
       source: 'https://tacit.finance/pay/eth/',
-      checked: '2026-12-16',
+      checked: '2026-12-21',
     },
   ],
 } satisfies ProjectPrivacyReferenceApp

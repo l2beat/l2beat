@@ -14,6 +14,7 @@ import {
   isErc4337,
   isGnosisSafe,
   isMulticallv3,
+  MAX_CALL_DEPTH,
   type Method,
   MULTICALL_V3,
   MULTICALL_V3_ZKSYNCERA,
@@ -203,7 +204,10 @@ export class RpcCounter implements Counter {
       }
 
       const selector = operation.calldata.slice(0, 10)
-      const method = methods.find((m) => m.selector === selector)
+      const method =
+        level <= MAX_CALL_DEPTH
+          ? methods.find((m) => m.selector === selector)
+          : undefined
 
       if (!method) {
         return {

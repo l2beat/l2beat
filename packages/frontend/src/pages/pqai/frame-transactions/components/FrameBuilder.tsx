@@ -103,8 +103,8 @@ export function FrameBuilder({ initial }: { initial: FrameExample }) {
         )}
         <p className="border-divider border-t pt-3 text-paragraph-13 text-secondary">
           Assumes every proof holds and every VERIFY frame approves what its
-          flags allow, with leanSPHINCS at the 23,500 gas proposed in open
-          EIP-8141 PR #12932. Full mempool rules are covered further down.
+          flags allow, with leanSPHINCS at 23,500 gas. Full mempool rules are
+          covered further down.
         </p>
       </div>
       <ol className="flex flex-col gap-1.5">
@@ -306,7 +306,9 @@ function FieldSelect<T extends string>({
           if (option) onChange(option.value)
         }}
         className={cn(
-          'h-8 cursor-pointer appearance-none rounded-md bg-surface-primary pr-7 pl-2.5 font-medium text-label-value-14 text-primary',
+          // leading-5: Safari cuts a select's text to its line, and one as
+          // tall as the font size costs g, p and y their tails.
+          'h-8 cursor-pointer appearance-none rounded-md bg-surface-primary pr-7 pl-2.5 font-medium text-label-value-14 text-primary leading-5',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand',
           className,
         )}
