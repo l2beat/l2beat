@@ -176,17 +176,6 @@ const eraMultisigValidatorBlock = 24979735 // block with timestamp eraMultisigVa
 // https://etherscan.io/tx/0x6484be1f702c714db149150028500cc061799d40add9de611194c8d9d2e7bb01
 const airbenderV3ProofsTs = UnixTime(1797958151)
 
-// The registry that the verifier of the diamond reads Airbender proofs from, and the GkrWhirVerifier that writes to it.
-// Read from the diamond and not by name: both are in the shared ZK stack discovery under names with a version.
-const airbenderRegistry = discovery.getContractValue<ChainSpecificAddress>(
-  discovery.getContractValue<ChainSpecificAddress>('Diamond', 'getVerifier'),
-  'AIRBENDER_VERIFIER',
-)
-const gkrWhirVerifier = discovery.getContractValue<ChainSpecificAddress>(
-  airbenderRegistry,
-  'GKR_WHIR_VERIFIER',
-)
-
 export const zksync2: ScalingProject = zkStackL2({
   chainId,
   addedAt: UnixTime(1679616000), // 2023-03-24T00:00:00Z
@@ -749,11 +738,14 @@ export const zksync2: ScalingProject = zkStackL2({
       // before proveBatchesSharedBridge(). Only costs: the batch counts as proven with proveBatchesSharedBridge().
       // It is a transfer because the calldata is the raw proof, without a selector. `from` is the Era validator:
       // the verifier is shared by all Era chains and accepts proofs from anyone.
+      // The addresses here and in the next entry are fixed and not read from discovery: a changed address makes the
+      // backend delete the costs collected so far. When an upgrade replaces the verifier, set untilTimestamp on both
+      // and add new entries.
       uses: [{ type: 'l2costs', subtype: 'proofSubmissions' }],
       query: {
         formula: 'transfer',
         from: EthereumAddress('0x28942E6870612893B96F77De0F485fcE3497AAA8'),
-        to: ChainSpecificAddress.address(gkrWhirVerifier),
+        to: EthereumAddress('0xF1C0B250f1a2618D26944193f53CF424176fc9a6'), // GkrWhirVerifier_v34_2
         sinceTimestamp: airbenderV3ProofsTs,
       },
     },
@@ -765,7 +757,7 @@ export const zksync2: ScalingProject = zkStackL2({
       uses: [{ type: 'l2costs', subtype: 'proofSubmissions' }],
       query: {
         formula: 'functionCall',
-        address: ChainSpecificAddress.address(airbenderRegistry),
+        address: EthereumAddress('0x82DbEAaA3812A37120662Ec8AD9249566E62fA4b'), // EraAirbenderV3Verifier_v34_2
         selector: '0x7df1a8c6',
         functionSignature:
           'function recordAggregatedBatches(bytes32[] _batchPublicInputs)',

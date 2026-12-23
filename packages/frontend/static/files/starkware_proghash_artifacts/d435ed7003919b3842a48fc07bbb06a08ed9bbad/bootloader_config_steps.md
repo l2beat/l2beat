@@ -2,19 +2,24 @@
 
 This value is not a hash of a single program. It is a Pedersen hash chain over four commitments, listed in [bootloader_config_hash.json](https://github.com/starkware-libs/cairo-lang/blob/d435ed7003919b3842a48fc07bbb06a08ed9bbad/src/starkware/cairo/bootloaders/bootloader/bootloader_config_hash.json) at cairo-lang `d435ed7003919b3842a48fc07bbb06a08ed9bbad` (v0.14.4a0). The steps below reproduce every commitment from public source on Linux with Docker. Step 4 needs about 70 GB of memory (RAM plus swap).
 
-1. In an empty working directory, download cairo-lang and start a Python 3.9 container with the compiler of the same revision. The released `cairo-lang` package is only installed for its Python dependencies. The working directory is mounted at `/host`, so keep the proving checkout of step 2 and the two helper scripts in it:
+1. In an empty working directory, download cairo-lang and start a Python 3.9 container. The working directory is mounted at `/host`, so keep the proving checkout of step 2 and the two helper scripts in it:
 
 ```bash
 mkdir cairo-lang out && curl -sL https://codeload.github.com/starkware-libs/cairo-lang/tar.gz/d435ed7003919b3842a48fc07bbb06a08ed9bbad \
   | tar -xz -C cairo-lang --strip-components=1
 docker run --rm -it -v "$PWD/cairo-lang/src:/src:ro" -v "$PWD/out:/out" -v "$PWD:/host:ro" \
   python:3.9-bookworm bash
+```
+
+The last command opens a shell inside the container. Run the following there, not on the host. It sets up the compiler of the same revision; the released `cairo-lang` package is only installed for its Python dependencies:
+
+```bash
 apt-get update -qq && apt-get install -y -qq libgmp3-dev
 pip install -q cairo-lang==0.14.0.1 && pip uninstall -q -y cairo-lang
 export PYTHONPATH=/src
 ```
 
-Inside it, compile the two simple bootloaders and the circuit applicative bootloader in proof mode:
+Still inside the container, compile the two simple bootloaders and the circuit applicative bootloader in proof mode:
 
 ```bash
 B=/src/starkware/cairo/bootloaders
@@ -26,7 +31,9 @@ for P in simple_bootloader/simple_bootloader \
 done
 ```
 
-2. Reproduce the circuit verifier program hash in `circuit_applicative_bootloader/circuit_verifier_program_hash.json`. Install [scarb](https://docs.swmansion.com/scarb/) 2.18.0 and build the verifier from the [proving](https://github.com/starkware-libs/proving) repository at `e0035ffc8e08da270b8cb4a71f3708af70c2c775`:
+Keep the container open, the later steps use it again.
+
+2. Reproduce the circuit verifier program hash in `circuit_applicative_bootloader/circuit_verifier_program_hash.json`. Install [scarb](https://docs.swmansion.com/scarb/) 2.18.0 on the host. In a second terminal on the host, go to the working directory of step 1 and build the verifier from the [proving](https://github.com/starkware-libs/proving) repository at `e0035ffc8e08da270b8cb4a71f3708af70c2c775`:
 
 ```bash
 git clone https://github.com/starkware-libs/proving.git && cd proving
@@ -38,7 +45,7 @@ SCARB_TARGET_DIR=$PWD/target_circuit scarb \
 
 Hash `/host/proving/target_circuit/proving/stwo_circuit_verifier.executable.json` in the container of step 1 with [hash_stwo_verifiers.py](https://ethbeat.org/files/starkware_proghash_artifacts/cf9bf972bede402a125e8638bb258e77563ae933/hash_stwo_verifiers.py). Its blake hash should be the committed value.
 
-3. Reproduce `circuit_applicative_bootloader/production_circuit_registry.json`, which holds the five leaf verifier circuit hashes and the multiverifier circuit hash. In the same proving checkout, with the Rust toolchain from `rust-toolchain.toml`:
+3. Reproduce `circuit_applicative_bootloader/production_circuit_registry.json`, which holds the five leaf verifier circuit hashes and the multiverifier circuit hash. In the same proving checkout on the host, with the Rust toolchain from `rust-toolchain.toml`:
 
 ```bash
 cargo build --release -p circuit-params
@@ -52,7 +59,7 @@ The JSON content of `production.json` should equal the committed registry. The r
 4. Reproduce the 30 entries of `supported_cairo_verifier_program_hashes` in `bootloader/supported_program_hashes.json`:
 
 - Entries 1-7, 11-17 and 21-27 are the 21 Stone Cairo verifier hashes. They are the same as in v0.14.3, reproduce them following [these steps](https://ethbeat.org/files/starkware_proghash_artifacts/cf9bf972bede402a125e8638bb258e77563ae933/stone_verifier_steps.md).
-- Entries 8-10, 18-20 and 28-30 are the pedersen, poseidon and blake hashes of three Stwo Cairo verifier builds. StarkWare builds them from a `cairo-verifier-frozen` branch of the proving repository that is not public. The same programs build from `e580a502ca2a9a795ac6e971009ed899621df54a`, the last public commit that contains the verifier. Run this in the proving checkout of step 2:
+- Entries 8-10, 18-20 and 28-30 are the pedersen, poseidon and blake hashes of three Stwo Cairo verifier builds. StarkWare builds them from a `cairo-verifier-frozen` branch of the proving repository that is not public. The same programs build from `e580a502ca2a9a795ac6e971009ed899621df54a`, the last public commit that contains the verifier. Run this in the proving checkout of step 2, on the host:
 
 ```bash
 git checkout e580a502ca2a9a795ac6e971009ed899621df54a
