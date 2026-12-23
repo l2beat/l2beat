@@ -5,7 +5,6 @@ import type {
   PartyVerb,
   ProjectParties,
 } from '@l2beat/config'
-import groupBy from 'lodash/groupBy'
 import type { RosetteValue } from '~/components/rosette/types'
 import { externalLinks } from '~/consts/externalLinks'
 import { PARTIES } from './partiesUi'
@@ -73,12 +72,13 @@ export function getPartyImprovements(
       improvement ? [{ verb, from, ...improvement }] : [],
     )
     if (powers.length === 0) return []
-    const changes = Object.entries(groupBy(powers, (power) => power.text)).map(
-      ([text, powers]) => ({
-        text,
-        powers: powers.map(({ verb, from, to }) => ({ verb, from, to })),
-      }),
-    )
+    const texts = [...new Set(powers.map((power) => power.text))]
+    const changes = texts.map((text) => ({
+      text,
+      powers: powers
+        .filter((power) => power.text === text)
+        .map(({ verb, from, to }) => ({ verb, from, to })),
+    }))
     return [{ id, label, changes }]
   })
 }
