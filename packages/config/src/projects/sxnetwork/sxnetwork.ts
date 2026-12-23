@@ -68,7 +68,7 @@ export const sxnetwork: ScalingProject = orbitStackL2({
         url: 'https://rpc-rollup.sx.technology',
         callsPerMinute: 100,
       },
-      { type: 'blockscout', url: 'https://explorerl2.sx.technology/api' },
+      { type: 'sourcify', chainId: 4162 },
     ],
     gasTokens: ['SX'],
   },
