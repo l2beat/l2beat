@@ -85,7 +85,6 @@ export const kroma: ScalingProject = {
       ],
       repositories: ['https://github.com/kroma-network/'],
       socialMedia: [
-        'https://discord.com/invite/kroma-network',
         'https://twitter.com/kroma_network',
         'https://medium.com/@kroma-network',
       ],

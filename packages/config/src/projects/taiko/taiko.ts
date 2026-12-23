@@ -254,7 +254,7 @@ export const taiko: ScalingProject = {
       repositories: ['https://github.com/taikoxyz'],
       socialMedia: [
         'https://twitter.com/taikoxyz',
-        'https://discord.gg/taikoxyz',
+        'https://discord.gg/taiko-984015101017346058',
         'https://taiko.mirror.xyz',
         'https://community.taiko.xyz',
         'https://youtube.com/@taikoxyz',
