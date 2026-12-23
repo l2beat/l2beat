@@ -167,26 +167,26 @@
   @apply my-6 overflow-x-auto;
 }
 
-.article table {
+.article .article-table table {
   @apply w-full min-w-[520px] border-collapse text-left;
 }
 
-.article thead tr {
+.article .article-table thead tr {
   @apply border-divider border-b;
 }
 
-.article th {
+.article .article-table th {
   @apply py-2.5 pr-5 text-left align-bottom text-xs font-medium uppercase tracking-[0.04em] text-primary last:pr-0;
 }
 
-.article tbody tr {
+.article .article-table tbody tr {
   @apply border-divider border-b last:border-b-0;
 }
 
-.article td {
+.article .article-table td {
   @apply py-3 pr-5 align-top text-sm leading-[1.55] text-primary tabular-nums last:pr-0 md:text-[15px];
 }
 
-.article td code {
+.article .article-table td code {
   @apply text-[0.875em];
 }
