@@ -40,9 +40,9 @@ const DEFAULT_BATCH_SIZE = 10_000
 
 /**
  * Nobody receives far more than they paid, so a destination worth more than
- * this many times the source is a worthless token with a wrong price. A source
- * worth more than the destination can be real: Relay reports only what is left
- * after a contract call.
+ * this many times the source is almost always a worthless token with a wrong
+ * price. A source worth more than the destination can be real: Relay reports
+ * only what is left after a contract call.
  */
 const MAX_DST_TO_SRC_VALUE_RATIO = 10
 
