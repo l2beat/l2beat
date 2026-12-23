@@ -25,10 +25,7 @@ export const swan: ScalingProject = opStackL2({
       websites: ['https://swanchain.io/'],
       bridges: ['https://bridge.swanchain.io/'],
       documentation: ['https://docs.swanchain.io/'],
-      explorers: [
-        'https://mainnet-explorer.swanchain.io/',
-        'https://swanscan.io/',
-      ],
+      explorers: ['https://mainnet-explorer.swanchain.io/'],
       repositories: ['https://github.com/swanchain'],
       socialMedia: [
         'https://x.com/swan_chain',
