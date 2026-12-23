@@ -21,8 +21,8 @@ Pausers can halt the router. Unpausers resume it and control who can pause. Othe
 
 ### App
 
-The hosted app at swap.fynd.xyz has no public source. The routing server uses Tycho to index and simulate trades. Both server and indexer are available under the Fynd License.
+The hosted app at swap.fynd.xyz has no public source. The routing server uses Tycho to index and simulate trades. Both server and indexer are available under the Fynd License. It [requires](https://github.com/propeller-heads/fynd/blob/fc7a4abc7707beeadd21ae3efcb410a0c864ef2e/LICENSE.md#3-settlement-through-the-designated-router) swaps built with them to settle through Fynd’s router.
 
 ### Fees
 
-The fee receiver collects output above the quote. The fee setter can immediately change the output fee and the router’s share of integrator fees, each up to 100%. Replacing the FeeCalculator takes {{feeCalculatorDelay}}. The minimum output still applies.
+By default, the fee receiver collects all output above the quote. The fee setter can immediately change this share, the output fee and the router’s share of integrator fees, each up to 100%. It can also set them for a single integrator. Replacing the FeeCalculator takes two transactions, at least {{feeCalculatorDelay}} apart. The minimum output still applies.

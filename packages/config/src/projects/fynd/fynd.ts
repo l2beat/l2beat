@@ -18,6 +18,13 @@ assert(
   discovery.getContractValue<string[]>('TychoRouterV3', 'pausers').length > 0,
   'Review Fynd pause power',
 )
+assert(
+  discovery.getContractValue<number>(
+    'FeeCalculator',
+    'getRouterPositiveSlippageBps',
+  ) === discovery.getContractValue<number>('FeeCalculator', 'MAX_BPS'),
+  'Review who gets the output above the Fynd quote',
+)
 
 const executorDelay = formatSeconds(
   discovery.getContractValue<number>(

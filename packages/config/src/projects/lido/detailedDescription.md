@@ -32,4 +32,4 @@ The DAO Agent can upgrade LidoLocator to replace contracts. Proposals from Arago
 
 stETH and wstETH holders can delay proposals by locking {{vetoPercent}}% of supply in the signalling escrow. At {{rageQuitPercent}}%, the group can exit before the proposal executes. Smaller holders need others to join.
 
-Until {{emergencyEnd}}, the same signers control both emergency committees. They can freeze execution through the Activation Committee ({{activationThreshold}}). In emergency mode the Execution Committee ({{executionThreshold}}) can skip the wait after scheduling or switch to fallback governance without the collective veto.
+Until {{emergencyEnd}}, the Activation Committee ({{activationThreshold}}) can start emergency mode, which freezes execution. While it lasts, the Execution Committee ({{executionThreshold}}) can skip the wait after scheduling or switch to fallback governance without the collective veto. The same signers control both committees.
