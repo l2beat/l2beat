@@ -19,7 +19,7 @@ export const tacitStarfishRiskSummary = definePrivacyRisks({
       see: ['chainAnalyst'],
     },
     {
-      text: 'the leader leaves a spend out, so the user must force it through Ethereum, which publishes the whole spend with their address.',
+      text: 'the leader leaves a spend out and the user forces it through Ethereum, which publishes the whole spend with their address.',
       see: ['publicObserver'],
     },
     {

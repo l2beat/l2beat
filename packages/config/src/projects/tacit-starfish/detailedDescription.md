@@ -50,10 +50,6 @@ If the leader skips a withdrawal for an hour, or does not answer for about five 
 
 If it stays queued for 30 days, or up to a year behind a full queue, anyone can freeze the chain. The exodus then pays each note through hash checks alone, after its owner publishes two keys that link all their spends. The app covers every step with only an Ethereum node that serves old logs.
 
-### Compliance
-
-No contract, node or app page checks an address against a list. The app offers no viewing key or other tool to disclose a user's history.
-
 ### Fees
 
 Each spend pays a base fee that stays in the asset's pool and a tip to the leader that follows the gas price. A withdrawal also leaves 0.1% in the pool. Pool fees raise the value of every share.

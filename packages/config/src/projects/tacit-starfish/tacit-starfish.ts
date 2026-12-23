@@ -32,6 +32,7 @@ import {
   TACIT_REPOSITORY,
   tacitStarfishAdversaries,
 } from './adversaries'
+import { tacitStarfishCompliance } from './compliance'
 import { tacitStarfishRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('tacit-starfish')
@@ -557,6 +558,7 @@ export const tacitStarfish: ScalingProject = {
     ],
     adversaries: tacitStarfishAdversaries,
     riskSummary: tacitStarfishRiskSummary,
+    compliance: tacitStarfishCompliance,
     upgradesAndGovernance: {
       content: UPGRADES_AND_GOVERNANCE,
     },

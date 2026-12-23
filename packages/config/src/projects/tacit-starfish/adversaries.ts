@@ -166,7 +166,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
     privilegedInsider: {
       sentiment: 'warning',
       exposureShort:
-        'Tacit holds no key to any note, but its leader can leave out a spend, which the user must then force through Ethereum in public.',
+        'Tacit holds no key to any note, but its leader can leave out a spend, which then needs another leader or a public forced spend.',
       exposureContinued:
         "The leader's node sees each spend whole, with its asset and the user's IP. It also looks up the payee's full address when the payer enters a name or short address.",
       interior: {
