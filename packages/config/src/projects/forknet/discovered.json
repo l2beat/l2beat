@@ -2259,9 +2259,9 @@
     "polygon-cdk/AggchainECDSAMultisig": "0x167d25843b059c8a66e8ca209f4229f723b0321f20d52e190e4f658aed063690"
   },
   "usedBlockNumbers": { "ethereum": 25830861 },
-  "permissionsConfigHash": "0x2cc5d25ef18ea5216796e67b18c383279879914abba005897de2312bbf947c48",
+  "permissionsConfigHash": "0x975327f0dee74516dbbdb14ba59c0f24f7b617c9b96544a922e2246f36c197bd",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0xb745608dce0d23e8e44774043046c88c464c8619cd800d69a8d667fcd06b8e5f"
+    "shared-polygon-cdk": "0xe6dc05cf0601878d7e3689d589d78d67ff0f524efbae9a38cb1e16553e25b268"
   },
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {

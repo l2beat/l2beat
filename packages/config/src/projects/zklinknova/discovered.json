@@ -5854,7 +5854,7 @@
     "scroll": 17695863,
     "zksync2": 63447251
   },
-  "permissionsConfigHash": "0x3b856252e5cfda1e3fc8df3d7c5285c53ee34d07f179bcb84071a72bd8658c38",
+  "permissionsConfigHash": "0xf72705f857a9327a4fbb025586349fa2b9812a3568f092699841a627d8257e79",
   "permissions": {
     "arb1:0x48698A17D193bFc882395AC06a1DEdbb222F2917": {
       "directlyReceivedPermissions": [

@@ -1492,9 +1492,9 @@
     "sophon/SophonTransactionFilterer": "0x5af79cc105e47429633fc735f1601adf54bbd92b355c622bdab306600a542b7c"
   },
   "usedBlockNumbers": { "ethereum": 26549011 },
-  "permissionsConfigHash": "0x582127fa59bf853bf7cd0cec957f48e315552d6404ea8c33bf4efdf917bf97d9",
+  "permissionsConfigHash": "0xe6082fa040e72d7795c9aa8ea9e7fca7fa9665004e07a8ec0b0c129ea2f5d37b",
   "modelledAgainst": {
-    "shared-zk-stack": "0x5bac324ec9ebbae983efdc0f6da4b0bdfd22aa48e23c4057d3b2c89c58b141ba"
+    "shared-zk-stack": "0x83e656920efce93598929d2305025be4414888e81bda108715dee6679d23af1a"
   },
   "permissions": {
     "eth:0x006ea4836b5C3EB8694AE6D1e08207610E1d5e41": {

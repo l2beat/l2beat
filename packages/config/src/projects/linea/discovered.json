@@ -3754,7 +3754,7 @@
     "linea/YieldManager": "0x81618822c5f6142492897bb40b0042b6b278e7a79970835861b25e4ff087d3c0"
   },
   "usedBlockNumbers": { "ethereum": 26427278, "linea": 32622775 },
-  "permissionsConfigHash": "0xa153aaa86cd76bee2ee52830fdd1f9e62c5af8d13cb598132f59fe0ac69de46b",
+  "permissionsConfigHash": "0xa4cf91bf1d4479e9c6a81dbc98e683a7cff800dcedbe13dcd7c43b4c439424ff",
   "permissions": {
     "eth:0x2532bfdc9Ba58B13358A9C5C05136d6938Bc42d0": {
       "receivedPermissions": [

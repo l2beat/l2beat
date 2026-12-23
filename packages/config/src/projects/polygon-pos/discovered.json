@@ -5774,7 +5774,7 @@
     "polygonposbridge/WithdrawManager": "0x2e057300aef6cd9d7ab7f50230cb24293725eaad40a38964c8d974f5fdf12ec1"
   },
   "usedBlockNumbers": { "ethereum": 26642498 },
-  "permissionsConfigHash": "0xce8b3b8bda03e2655c42e3848b50915b1ac1cf6f67085665e49051ff20086ae6",
+  "permissionsConfigHash": "0xbeb9963e177bde20b96ffd3d587ea26bc079d16a3f2c4a7dbbfb02955236ea12",
   "permissions": {
     "eth:0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4": {
       "receivedPermissions": [

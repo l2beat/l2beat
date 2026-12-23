@@ -2043,7 +2043,7 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 25638270, "optimism": 154863342 },
-  "permissionsConfigHash": "0xe6aa4308bc4410cc985b6cb5d11e61e054b8166994bc55ab48f5f7119e39d7a6",
+  "permissionsConfigHash": "0xd0cc1da8b4b08c4922e870c0d25aae1fa695316f02176fda6798e76dc5ce579c",
   "permissions": {
     "eth:0xc534a745bFfaF9466Ed7B47fA23B0177b99A3e77": {
       "receivedPermissions": [

@@ -1168,9 +1168,9 @@
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": { "ethereum": 25595172 },
-  "permissionsConfigHash": "0x4e2a40c142dd08b05ac6ff2277f43f56fbb58c3657bbfb86de73edc6fdf6a8d3",
+  "permissionsConfigHash": "0xc511a66f20a9f73c13c41eecd21c3fea3229f3c428dbdedc0196de357b750bbc",
   "modelledAgainst": {
-    "shared-zk-stack": "0x5bac324ec9ebbae983efdc0f6da4b0bdfd22aa48e23c4057d3b2c89c58b141ba"
+    "shared-zk-stack": "0x83e656920efce93598929d2305025be4414888e81bda108715dee6679d23af1a"
   },
   "permissions": {
     "eth:0x1e4c534e7ce1FF5621Ea506D99b367D7d8EFbE3e": {

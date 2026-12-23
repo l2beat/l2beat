@@ -1,4 +1,2 @@
 msig(@self, &$threshold).
-member(@self, 
-  &$members
-).
+member(@self, &$members).

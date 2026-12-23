@@ -1700,7 +1700,7 @@
   "usedBlockNumbers": { "ethereum": 26478004 },
   "permissionsConfigHash": "0x52abf3ff1bcc7319d170003edd48aec5d32a563a96a13e5b0a71897683acb009",
   "modelledAgainst": {
-    "shared-aztec": "0xdea57281662ce1fbd8597611b3a10fb9c961e116dfb170dfa23a73cee233873f"
+    "shared-aztec": "0x3ce09af5c8820a36d3a878a24768377a2392af2ae2ca6fed9130c1bf71acb750"
   },
   "permissions": {
     "eth:0x02FAdF157d551aa6d761b2A2237D03Af68E41CA6": {

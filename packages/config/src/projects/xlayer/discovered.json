@@ -2553,10 +2553,10 @@
     "succinct/OPSuccinct/OPSuccinctFaultDisputeGame": "0x941ed16f5158ec2fcfd64540f5eff08a11a298d3514f88b190f9902846dbf225"
   },
   "usedBlockNumbers": { "ethereum": 25989455 },
-  "permissionsConfigHash": "0xe358865450dca2acf54b9db7dda8c7ef1986da9908318d9c2ba05a41cf3074c0",
+  "permissionsConfigHash": "0x6659fbe9c383cec91dd0993f094137ece53d92a931bba645bb616f5e6e5e64c7",
   "modelledAgainst": {
-    "shared-polygon-cdk": "0xb745608dce0d23e8e44774043046c88c464c8619cd800d69a8d667fcd06b8e5f",
-    "shared-sp1": "0x2dc205a7a9fab0f4b2920f2ca38bd4030cf05d763d8ff9e332b9e53214bccb6b"
+    "shared-polygon-cdk": "0xe6dc05cf0601878d7e3689d589d78d67ff0f524efbae9a38cb1e16553e25b268",
+    "shared-sp1": "0xa8b9002591c7e3837b4c86ec8bb84ab8f1d316527da62c2173fa8fc712190b46"
   },
   "permissions": {
     "eth:0x0F99738B2Fc14D77308337f3e2596b63aE7BCC4A": {

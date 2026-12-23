@@ -15987,7 +15987,7 @@
     "zama/ZamaProtocolConfig_v0_2_0": "0x7f8a1ee090861c2371d0205a652994f5d7be8d637a9a323e8e3a59a2238ef4c5"
   },
   "usedBlockNumbers": { "ethereum": 26681298, "zama": 5083297 },
-  "permissionsConfigHash": "0x708411fb34ce9e89a0a5c7c75b8eb00350ee58c6a27ff7ea1d0dc259f92ed641",
+  "permissionsConfigHash": "0x97f96e54d1b7c1fcd60bbc1b17ce792f7663ffb10a791ddd927a252aa22ecd57",
   "permissions": {
     "eth:0x0e25B8DB74c754C8275C0B219ba2A6CD7c59E31D": {
       "receivedPermissions": [

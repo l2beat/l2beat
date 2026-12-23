@@ -1384,7 +1384,7 @@
     "sweth/Timelock": "0x7c2f7bcdc529defadd9aa23ec93f9e053d90a74961474666e1b64019fab276c1"
   },
   "usedBlockNumbers": { "ethereum": 26631703 },
-  "permissionsConfigHash": "0xc7ba10b8f8c21087d7397a140ec50fe70455f3c711e4a720d91308225c788726",
+  "permissionsConfigHash": "0x99c98b7adb8a4ba261bedc10baa40eca038eb7e50edda0cbb18f15b913f21d97",
   "permissions": {
     "eth:0x1cDbB9337141060c943c5b11f3a0232e6ffdcB75": {
       "receivedPermissions": [
