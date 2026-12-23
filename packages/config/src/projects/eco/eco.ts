@@ -36,7 +36,7 @@ export const eco: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   interopConfig: {
     description:
-      "Intent framework that locks a user's tokens on the source chain until a crosschain message confirms that a solver delivered on the destination chain. The contracts have no owner and cannot be upgraded.",
+      "Intent framework that locks a user's tokens on the source chain until a crosschain message confirms that a solver delivered on the destination chain. Eco's contracts have no owner and cannot be upgraded.",
     detailedDescription: readProjectMarkdown('eco', 'detailedDescription', {
       memberBridges,
     }),
