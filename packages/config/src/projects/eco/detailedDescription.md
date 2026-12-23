@@ -14,7 +14,7 @@ Circle (CCTP), Chainlink (CCIP) and Hyperlane can change how their messages are 
 
 # If no delivery is confirmed
 
-After a deadline, anyone can send the locked tokens back to the creator of the intent. The deadline is part of the intent and usually 7 days. This is also possible when a solver did deliver but no confirmation arrived in time. That solver then loses what it delivered.
+After a deadline, anyone can send the locked tokens back to the creator of the intent, as long as no confirmation has arrived by then. The deadline is part of the intent and usually 7 days. This is also possible when a solver did deliver but no confirmation arrived in time. That solver then loses what it delivered. Before a refund, the `Portal` asks the contract that confirms deliveries. If that contract fails to answer, the tokens stay locked.
 
 If nothing was delivered, the refund can come sooner. Once the time for the delivery is over, usually after 5 minutes, anyone can cancel the intent on the destination chain, and a message that confirms the cancellation unlocks the refund.
 

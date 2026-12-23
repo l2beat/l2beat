@@ -12,7 +12,7 @@
         "0xb39d52c91c1e4290df8042a4406c13cb3dd91ef512a8bb76db660ea5908b0d8f"
       ],
       "proxyType": "immutable",
-      "description": "Makes the calls that deliver an intent, for example the transfer of the tokens to the recipient. Only the Portal can use it.",
+      "description": "Makes the calls that deliver an intent, for example the transfer of the tokens to the recipient. Only the contract that deployed it can use it.",
       "deployerAddress": "eth:0x6cae25455BF5fCF19cE737Ad50Ee3BC481fCDdD4",
       "sinceTimestamp": 1790663795,
       "sinceBlock": 26081371,
@@ -116,7 +116,7 @@
         "0x3ff35b5dd242a31decf0356c8fa8875642cae06d870e52870b2ac9a60d7c0c55"
       ],
       "proxyType": "immutable",
-      "description": "Combines several contracts that confirm deliveries: a confirmation from one of them is enough. The list is fixed at deployment.",
+      "description": "Combines a list of contracts that confirm deliveries: a confirmation from one of them is enough. The list is fixed at deployment.",
       "deployerAddress": "eth:0x6cae25455BF5fCF19cE737Ad50Ee3BC481fCDdD4",
       "sinceTimestamp": 1796169443,
       "sinceBlock": 26538694,

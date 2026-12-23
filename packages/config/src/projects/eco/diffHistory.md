@@ -1,6 +1,6 @@
-Generated with discovered.json: 0x1a73e3ced858935a7f77245ea81071d722e191ff
+Generated with discovered.json: 0xc998236fda0942e08c88ea807e1c7025d6385f94
 
-# Diff at Wed, 23 Dec 2026 14:57:48 GMT:
+# Diff at Wed, 23 Dec 2026 18:06:46 GMT:
 
 - id: 488dfe43
 - author: Luca Donno (<donnoh99@gmail.com>)
@@ -15,7 +15,7 @@ Initial discovery of Eco on Ethereum: the Portal, which locks the tokens and exe
 ```diff
 +   Status: CREATED
     contract Executor (eth:0x8B5D51AF4C4542f241C4e54CFd903CeEd145f082) [eco/Executor]
-    +++ description: Makes the calls that deliver an intent, for example the transfer of the tokens to the recipient. Only the Portal can use it.
+    +++ description: Makes the calls that deliver an intent, for example the transfer of the tokens to the recipient. Only the contract that deployed it can use it.
 ```
 
 ```diff
@@ -33,7 +33,7 @@ Initial discovery of Eco on Ethereum: the Portal, which locks the tokens and exe
 ```diff
 +   Status: CREATED
     contract AggregatorProver (eth:0xeC05E4851F6e3c8d260917c88bd244388449ba3B) [eco/AggregatorProver]
-    +++ description: Combines several contracts that confirm deliveries: a confirmation from one of them is enough. The list is fixed at deployment.
+    +++ description: Combines a list of contracts that confirm deliveries: a confirmation from one of them is enough. The list is fixed at deployment.
 ```
 
 ```diff

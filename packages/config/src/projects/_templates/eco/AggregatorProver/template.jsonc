@@ -1,5 +1,5 @@
 {
   "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
   "category": "core",
-  "description": "Combines several contracts that confirm deliveries: a confirmation from one of them is enough. The list is fixed at deployment."
+  "description": "Combines a list of contracts that confirm deliveries: a confirmation from one of them is enough. The list is fixed at deployment."
 }
