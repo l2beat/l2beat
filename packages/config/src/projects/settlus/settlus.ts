@@ -32,6 +32,8 @@ export const settlus: ScalingProject = opStackL2({
   display: {
     name: 'Settlus',
     slug: 'settlus',
+    headerWarning:
+      'Settlus is shutting down and stops producing blocks on January 10, 2027, 08:00 UTC. See the [notice](https://settlus.org/) and start your ETH withdrawal before then. Deposits from Ethereum are no longer supported.',
     stacks: ['OP Stack'],
     description:
       'Settlus is an OP stack L2 designed to provide a transparent settlement system for the creator economy.',

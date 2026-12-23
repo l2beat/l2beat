@@ -22,6 +22,8 @@ export const educhain: ScalingProject = orbitStackL3({
     name: 'EDU Chain',
     aliases: ['Open Campus'],
     slug: 'edu-chain',
+    headerWarning:
+      'EDU Chain is being sunset. Open Campus asked users to bridge their EDU, USDC and USDT to Arbitrum before December 23, 2026 and says that access to assets left on the chain will be lost. See the [announcement](https://opencampus-xyz.medium.com/open-campus-expands-multichain-to-accelerate-on-chain-education-network-effects-while-edu-chain-9fca99dd3d9b).',
     description:
       'EDU Chain is a Layer 3 on Arbitrum, built on the Orbit stack. It is designed to onboard real-world educational economies to the blockchain and establish an innovative "Learn Own Earn" model for education.',
     links: {

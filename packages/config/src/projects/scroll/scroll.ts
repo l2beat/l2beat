@@ -73,6 +73,8 @@ export const scroll: ScalingProject = {
   badges: [BADGES.VM.EVM, BADGES.DA.EthereumBlobs],
   display: {
     name: 'Scroll',
+    headerWarning:
+      'Scroll plans to turn its public network into a permissioned network for AI in early January 2027, subject to a DAO vote that ends on December 24, 2026. See the [proposal](https://forum.scroll.io/t/revised-proposal-evolving-scroll-into-a-privacy-focused-application-specific-network-for-ai/1887). The team asks users to close their DeFi positions and move their assets to Ethereum before January 1, 2027.',
     slug: 'scroll',
     description:
       'Scroll is a ZK Rollup that extends Ethereum’s capabilities through ZK tech and EVM compatibility.',
