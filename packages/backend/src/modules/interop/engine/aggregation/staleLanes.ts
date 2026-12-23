@@ -41,7 +41,12 @@ export function getStaleChains(
       const types: InteropBridgeType[] = [bridgeType, 'unknown']
       for (const type of types) {
         const key = projectBridgeKey(config.id, type)
-        result.set(key, new Set([...(result.get(key) ?? []), ...laggingChains]))
+        const chains = new Set([...(result.get(key) ?? []), ...laggingChains])
+        // CCTP deposits to Hyperliquid are seen when they arrive on HyperEVM.
+        if (plugin === 'cctp-v2' && laggingChains.has('hyperevm')) {
+          chains.add('hyperliquid')
+        }
+        result.set(key, chains)
       }
     }
   }

@@ -57,6 +57,22 @@ describe('staleLanes', () => {
       )
     })
 
+    it('marks CCTP lanes of hyperliquid when hyperevm lags', () => {
+      const stale = getStaleChains(
+        [
+          {
+            id: 'p',
+            plugins: [{ plugin: 'cctp-v2', bridgeType: 'burnAndMint' }],
+          },
+        ],
+        new Map([['cctp-v2', new Set(['hyperevm'])]]),
+      )
+
+      expect(stale.get('p:burnAndMint')).toEqual(
+        new Set(['hyperevm', 'hyperliquid']),
+      )
+    })
+
     it('ignores projects whose plugins do not lag', () => {
       const stale = getStaleChains(
         [{ id: 'p', plugins: [{ plugin: 'relay', bridgeType: 'nonMinting' }] }],

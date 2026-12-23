@@ -97,6 +97,11 @@ const HYPEREVM_USDC_TOKEN = Address32.from(
 const HYPEREVM_CORE_DEPOSIT_WALLET = Address32.from(
   '0x6B9E773128f453f5c2C60935Ee2DE2CBc5390A24',
 )
+// Mints to this contract are deposited to HyperCore in the same transaction.
+// https://developers.circle.com/cctp/references/hypercore-contract-addresses
+const HYPEREVM_CCTP_FORWARDER = Address32.from(
+  '0xb21D281DEdb17AE5B501F6AA8256fe38C4e45757',
+)
 const HYPERLIQUID_CCTP_FORWARD_MAGIC =
   '0x636374702d666f7277617264000000000000000000000000'
 const HYPERLIQUID_CCTP_ZERO_MAGIC =
@@ -207,10 +212,13 @@ export class CCTPV2Plugin implements InteropPluginResyncable {
           CCTPv2MessageSent.create(input, {
             // https://developers.circle.com/cctp/technical-guide#messages-and-finality
             fast: message.minFinalityThreshold <= 1000,
-            $dstChain: findChain(
-              networks,
-              (x) => x.domain,
-              Number(message.destinationDomain),
+            $dstChain: getCctpV2SentDestinationChain(
+              findChain(
+                networks,
+                (x) => x.domain,
+                Number(message.destinationDomain),
+              ),
+              burnMessage,
             ),
             app: burnMessage ? 'TokenMessengerV2' : undefined,
             hookData: burnMessage?.hookData,
@@ -337,9 +345,21 @@ export class CCTPV2Plugin implements InteropPluginResyncable {
           srcEvent: messageSent,
           srcTokenAddress: messageSent.args.tokenAddress,
           srcAmount: messageSent.args.amount,
-          dstEvent: event,
-          dstTokenAddress: event.args.dstTokenAddress,
-          dstAmount: event.args.dstAmount,
+          ...(messageSent.args.$dstChain === HYPERLIQUID_CHAIN
+            ? {
+                dstChain: HYPERLIQUID_CHAIN,
+                timestamp: event.ctx.timestamp,
+                duration: Math.max(
+                  event.ctx.timestamp - messageSent.ctx.timestamp,
+                  0,
+                ),
+                extraEvents: [event],
+              }
+            : {
+                dstEvent: event,
+                dstTokenAddress: event.args.dstTokenAddress,
+                dstAmount: event.args.dstAmount,
+              }),
           srcWasBurned: true,
           dstWasMinted: true,
           bridgeType: 'burnAndMint',
@@ -355,6 +375,8 @@ export class CCTPV2Plugin implements InteropPluginResyncable {
       if (hasCounterpart) return
 
       const dstChain = event.args.$dstChain
+      // Hyperliquid deposits wait for their mint on HyperEVM, matched above.
+      if (dstChain === HYPERLIQUID_CHAIN) return
       if (!this.oneSidedChains.includes(dstChain)) return
 
       // Without a destination event there is no mayan.Message, so the
@@ -388,6 +410,21 @@ export class CCTPV2Plugin implements InteropPluginResyncable {
       CCTP_V2_ONE_SIDED_SOURCE_CHAINS.has(chain)
     )
   }
+}
+
+function getCctpV2SentDestinationChain(
+  dstChain: string,
+  burnMessage: ReturnType<typeof decodeV2MessageBody>,
+) {
+  if (
+    dstChain === 'hyperevm' &&
+    burnMessage &&
+    Address32.from(burnMessage.mintRecipient) === HYPEREVM_CCTP_FORWARDER
+  ) {
+    return HYPERLIQUID_CHAIN
+  }
+
+  return dstChain
 }
 
 function getCctpV2ReceivedSourceChain(received: ParsedCctpV2ReceivedTransfer) {
