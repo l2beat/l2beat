@@ -32,7 +32,7 @@ export const zamaCwCompliance = definePrivacyCompliance({
       holders: [{ role: 'governance multisigs', entity: 'Zama' }],
       text: "Each token's owner, controlled by the governance multisigs, can block users, which freezes their balances.",
       source: {
-        title: 'Only the owner can block a user',
+        title: 'The owner can block any user',
         url: `${WRAPPER}#L228-L231`,
       },
     },
