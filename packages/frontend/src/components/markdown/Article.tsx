@@ -27,9 +27,6 @@ export function Article({ children, className }: ArticleProps) {
     <article
       className={cn('article', className)}
       dangerouslySetInnerHTML={innerHtml}
-      // A link's icon removes itself if it fails to load, which can happen
-      // before React compares the HTML
-      suppressHydrationWarning
     />
   )
 }

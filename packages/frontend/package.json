@@ -10,6 +10,7 @@
     "start:mock": "MOCK=true pnpm start",
     "og-images": "cd ../config && pnpm build && cd ../frontend && tsx scripts/opengraph-images/index.ts",
     "tinify": "tsx scripts/tinify",
+    "link-favicons": "tsx scripts/link-favicons",
     "new-project": "pnpm og-images && pnpm tinify",
     "build:dependencies": "cd ../.. && pnpm build:dependencies:frontend",
     "watch:dependencies": "cd ../.. && pnpm watch:dependencies:frontend",

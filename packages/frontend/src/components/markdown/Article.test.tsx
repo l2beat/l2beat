@@ -14,10 +14,10 @@ describe(Article.name, () => {
     )
 
     expect(html).toInclude(
-      '<a href="https://github.com/x" target="_blank" rel="noreferrer noopener"><span class="article-link-icon" aria-hidden="true">&#8288;<svg',
+      '<a href="https://github.com/x" target="_blank" rel="noreferrer noopener"><span class="article-link-start"><svg',
     )
     expect(html).toInclude(
-      '<a href="/stages"><span class="article-link-icon" aria-hidden="true">&#8288;<svg',
+      '<a href="/stages"><span class="article-link-start"><svg',
     )
     expect(html).toInclude('<a href="#top">top</a>')
   })

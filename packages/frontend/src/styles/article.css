@@ -128,11 +128,17 @@
   @apply rounded-none bg-transparent px-0 py-0;
 }
 
-/* Unlike <CustomLink />, links here have the weight of the text around them and
-   no underline until hovered or focused: the icon before them (linkIconsPlugin)
-   and their colour tell them apart. */
+/* Unlike <CustomLink />, links here have the weight of the text around them, and
+   the icon in front (see linkIconsPlugin) sets them apart instead of a line. */
 .article a {
-  @apply break-words text-link transition-colors hover:text-blue-550 hover:underline focus-visible:underline;
+  @apply break-words text-link decoration-1 underline-offset-[0.15em] transition-colors hover:text-blue-550 hover:underline focus-visible:underline;
+}
+
+/* Colour alone doesn't: on dark it is 1.7:1 against the text, and in a quote,
+   where the text is coloured too, about 1:1. WCAG asks for 3:1. */
+.article a:not(:has(.article-link-icon)),
+.article blockquote a {
+  @apply underline;
 }
 
 .article a strong {
@@ -143,15 +149,19 @@
   @apply my-6 w-full rounded-xl;
 }
 
-.article .article-link-icon {
-  @apply select-none whitespace-nowrap;
+.article .article-link-start {
+  @apply whitespace-nowrap;
 }
 
-/* Centred on Inter's capitals, which are 0.73em tall, and closer to the link's
-   text than to the word before it. */
-.article .article-link-icon > * {
-  @apply inline-block size-[1em];
-  margin: 0 0.2em 0 0.1em;
+/* Browsers may end a line right before an image, even after a bracket. A word
+   joiner prevents that, and from here it stays out of copied and searched text. */
+.article .article-link-start::before {
+  content: "\2060";
+}
+
+/* Centred on Inter's capitals, which are 0.73em tall. */
+.article .article-link-icon {
+  @apply mr-[0.2em] inline-block size-[1em] select-none;
   vertical-align: -0.14em;
 }
 

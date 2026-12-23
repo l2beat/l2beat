@@ -37,7 +37,7 @@ export function mixColors(from: string, to: string, t: number): string {
   return toHex([channel(0), channel(1), channel(2)])
 }
 
-function contrastRatio(a: string, b: string): number {
+export function contrastRatio(a: string, b: string): number {
   const la = luminance(parseColor(a))
   const lb = luminance(parseColor(b))
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)

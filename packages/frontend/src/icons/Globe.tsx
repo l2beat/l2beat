@@ -1,6 +1,10 @@
 import type { SvgIconProps } from './SvgIcon'
 import { SvgIcon } from './SvgIcon'
 
+/** Also drawn before links in articles, see linkIcons. */
+export const GLOBE_ICON_PATH =
+  'M8 14.875a6.875 6.875 0 100-13.75 6.875 6.875 0 000 13.75M8 14.875c1.38 0 2.5-3.078 2.5-6.875S9.38 1.125 8 1.125 5.5 4.203 5.5 8s1.12 6.875 2.5 6.875M1.125 8h13.75M1.89 4.875h12.22m-12.22 6.25h12.22'
+
 export function GlobeIcon(props: SvgIconProps) {
   return (
     <SvgIcon
@@ -11,14 +15,7 @@ export function GlobeIcon(props: SvgIconProps) {
       stroke="currentColor"
       {...props}
     >
-      <path
-        strokeMiterlimit="10"
-        d="M8 14.875a6.875 6.875 0 100-13.75 6.875 6.875 0 000 13.75"
-      />
-      <path
-        strokeMiterlimit="10"
-        d="M8 14.875c1.38 0 2.5-3.078 2.5-6.875S9.38 1.125 8 1.125 5.5 4.203 5.5 8s1.12 6.875 2.5 6.875M1.125 8h13.75M1.89 4.875h12.22m-12.22 6.25h12.22"
-      />
+      <path strokeMiterlimit="10" d={GLOBE_ICON_PATH} />
     </SvgIcon>
   )
 }

@@ -1,114 +1,79 @@
 import { expect } from 'earl'
 import { createMarkdown } from './createMarkdown'
 import { glossaryPlugin } from './glossaryPlugin'
+import { renderLinkIcon } from './linkIcons'
 import { linkIconsPlugin } from './linkIconsPlugin'
+import { mathPlugin } from './mathPlugin'
 import { outLinksPlugin } from './outlinksPlugin'
 
 // Why: articles don't underline links, so the icon has to be on every link that
-// leads to another page, and on no other. A favicon's address is built from
-// content, so nothing but a hostname may get into it.
-// How: render links the way articles do and compare what is in front of them.
+// leads to another page. It must stay with the link's first word, and the text
+// must stay as written, or readers can't find it with their browser's search.
+// How: render links the way articles do and compare the HTML.
 describe(linkIconsPlugin.name, () => {
   const markdown = createMarkdown().use(outLinksPlugin).use(linkIconsPlugin)
   const render = (text: string) => markdown.renderInline(text)
+  const icon = renderLinkIcon('github.com')
+  const start = (word: string) =>
+    `<span class="article-link-start">${icon}${word}</span>`
+  const link = (content: string) =>
+    `<a href="https://github.com" target="_blank" rel="noreferrer noopener">${content}</a>`
 
-  describe('marks', () => {
-    const ETHBEAT = iconOf('https://ethbeat.org')
-    const GITHUB = iconOf('https://github.com')
-    const X = iconOf('https://x.com')
-    const MEDIUM = iconOf('https://medium.com')
-    const NOTION = iconOf('https://notion.so')
-
-    it('take the colour of the link', () => {
-      const marks = [ETHBEAT, GITHUB, X, MEDIUM, NOTION]
-      expect(new Set(marks).size).toEqual(marks.length)
-      for (const mark of marks) {
-        expect(mark).toInclude('<svg width="16" height="16"')
-        expect(mark).toInclude('fill="currentColor"')
-      }
-    })
-
-    it('cover the other domains of a site and its subdomains', () => {
-      expect(iconOf('https://www.github.com/l2beat')).toEqual(GITHUB)
-      expect(iconOf('https://gist.github.com/x/1')).toEqual(GITHUB)
-      expect(iconOf('https://twitter.com/ethbeat')).toEqual(X)
-      expect(iconOf('https://mobile.twitter.com/ethbeat')).toEqual(X)
-      expect(iconOf('https://blog.medium.com/x')).toEqual(MEDIUM)
-      expect(iconOf('https://team-303.notion.site/x')).toEqual(NOTION)
-      expect(iconOf('https://l2beat.com/stages')).toEqual(ETHBEAT)
-      expect(iconOf('https://forum.ethbeat.org/t/x')).toEqual(ETHBEAT)
-    })
-
-    it('are not given to sites with a similar name', () => {
-      for (const hostname of [
-        'notgithub.com',
-        'github.com.example.org',
-        'l2beat.github.io',
-        'netflix.com',
-      ]) {
-        expect(iconOf(`https://${hostname}/`)).toEqual(favicon(hostname))
-      }
-    })
-
-    it('are the same for relative and full links to ETHBEAT', () => {
-      expect(iconOf('/publications/stages')).toEqual(ETHBEAT)
-      expect(iconOf('/scaling/summary?tab=rollups#top')).toEqual(ETHBEAT)
-      expect(iconOf('../stages')).toEqual(ETHBEAT)
-    })
+  it('keeps the icon and the first word together, and lets the rest wrap', () => {
+    expect(render('see [two words](https://github.com).')).toEqual(
+      `see ${link(`${start('two')} words`)}.`,
+    )
+    expect(render('**[bold](https://github.com)**')).toEqual(
+      `<strong>${link(start('bold'))}</strong>`,
+    )
   })
 
-  describe('favicons', () => {
-    it('are used for any other site, each subdomain having its own', () => {
-      expect(iconOf('https://etherscan.io/tx/0x1')).toEqual(
-        favicon('etherscan.io'),
-      )
-      expect(iconOf('http://www.uniswap.org/')).toEqual(
-        favicon('www.uniswap.org'),
-      )
-      expect(iconOf('https://gov.uniswap.org')).toEqual(
-        favicon('gov.uniswap.org'),
-      )
-      expect(iconOf('//example.org/x')).toEqual(favicon('example.org'))
-      expect(iconOf('https://éxample.org')).toEqual(
-        favicon('xn--xample-9ua.org'),
-      )
-    })
-
-    it('are asked for by hostname alone', () => {
-      expect(
-        iconOf('https://user:secret@ETHERSCAN.io:8443/address?a=0x1&b=2#code'),
-      ).toEqual(favicon('etherscan.io'))
-    })
-
-    it('keep what a hostname smuggles in inside the address', () => {
-      // URL accepts both as hostnames
-      expect(iconOf('https://a.org"onload="alert(1)')).toEqual(
-        favicon('a.org%22onload%3D%22alert%281%29'),
-      )
-      expect(iconOf('https://a.org&domain=b.org')).toEqual(
-        favicon('a.org%26domain%3Db.org'),
-      )
-    })
+  it('finds the first word inside code and emphasis', () => {
+    expect(render('[`a b` c](https://github.com)')).toEqual(
+      link(`<code>${start('a')} b</code> c`),
+    )
+    expect(render('[**a b** c](https://github.com)')).toEqual(
+      link(`<strong>${start('a')} b</strong> c`),
+    )
+    expect(render('[<b>a b</b> c](https://github.com)')).toEqual(
+      link(`<b>${start('a')} b</b> c`),
+    )
   })
 
-  it('goes inside the link, in front of whatever its text starts with', () => {
-    const link = `<a href="https://a.org" target="_blank" rel="noreferrer noopener"><span class="article-link-icon" aria-hidden="true">&#8288;${favicon('a.org')}&#8288;</span>`
-
-    expect(render('see [two words](https://a.org).')).toEqual(
-      `see ${link}two words</a>.`,
-    )
-    expect(render('[`code` first](https://a.org)')).toEqual(
-      `${link}<code>code</code> first</a>`,
-    )
-    expect(render('**[bold](https://a.org)**')).toEqual(
-      `<strong>${link}bold</a></strong>`,
-    )
-    expect(render('<https://a.org>')).toEqual(`${link}https://a.org</a>`)
+  it('goes before math that the link starts with', () => {
+    const html = createMarkdown()
+      .use(linkIconsPlugin)
+      .use(mathPlugin)
+      .renderInline('[$x$ is small](https://github.com)')
+    expect(html).toInclude(`>${icon}<span class="katex">`)
+    expect(html).toInclude(' is small</a>')
   })
 
   it('goes after a space that the link starts with', () => {
-    expect(render('Karma[ published a post](https://github.com), and')).toEqual(
-      `Karma ${render('[published a post](https://github.com)')}, and`,
+    expect(render('Karma[ published a post](https://github.com)')).toEqual(
+      `Karma${link(` ${start('published')} a post`)}`,
+    )
+  })
+
+  it('lets a long first word break, as phones are narrow', () => {
+    expect(
+      render('[ConfirmationResultMessage.scala:31](https://github.com)'),
+    ).toEqual(link(`${start('ConfirmationResultMessage.sc')}ala:31`))
+  })
+
+  it('adds nothing to the text, visible or not', () => {
+    for (const text of ['on [batch 69,081](/a) (first)', '([`x.rs`](/a))']) {
+      const plain = createMarkdown().renderInline(text)
+      expect(textOf(render(text))).toEqual(textOf(plain))
+    }
+  })
+
+  it('escapes the text it moves', () => {
+    expect(render('[<3 & "more" <](https://github.com)')).toEqual(
+      link(`${start('&lt;3')} &amp; “more” &lt;`),
+    )
+    expect(render('[`<script>` tag](https://github.com)')).toEqual(
+      link(`<code>${start('&lt;script&gt;')}</code> tag`),
     )
   })
 
@@ -119,27 +84,28 @@ describe(linkIconsPlugin.name, () => {
       'tel:+48123456789',
       '',
       'https://',
-      'https://a.org<script>',
     ]) {
-      expect(render(`[text](${href})`)).toInclude('>text</a>')
-      expect(render(`[text](${href})`)).not.toInclude('article-link-icon')
+      expect(render(`[some text](${href})`)).toInclude('>some text</a>')
     }
   })
 
-  it('skips linked images', () => {
+  it('skips links without text and linked images', () => {
     for (const content of [
+      '',
+      ' ',
+      '&nbsp;',
       '![alt](/a.png)',
       '<img src="/a.png">',
       'text and ![alt](/a.png)',
     ]) {
-      const html = render(`[${content}](https://a.org)`)
-      expect(html).toInclude('<img src="/a.png"')
+      const html = render(`[${content}](https://github.com)`)
+      expect(html).toInclude('<a href="https://github.com"')
       expect(html).not.toInclude('article-link-icon')
     }
     // but not the links after them
     expect(
-      render('[![alt](/a.png)](https://a.org) [text](https://a.org)'),
-    ).toInclude(`${favicon('a.org')}&#8288;</span>text</a>`)
+      render('[![a](/a.png)](https://github.com) [text](https://github.com)'),
+    ).toInclude(link(start('text')))
   })
 
   it('skips glossary terms, whichever plugin comes first', () => {
@@ -152,15 +118,8 @@ describe(linkIconsPlugin.name, () => {
       expect(html).not.toInclude('article-link-icon')
     }
   })
-
-  function iconOf(href: string) {
-    const html = render(`[text](${href})`)
-    const icon =
-      /<span class="article-link-icon" aria-hidden="true">&#8288;(.*)&#8288;<\/span>text/
-    return icon.exec(html)?.[1] ?? `no icon in ${html}`
-  }
 })
 
-function favicon(domain: string) {
-  return `<img class="article-link-favicon" src="https://www.google.com/s2/favicons?domain=${domain}&amp;sz=64" width="16" height="16" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="if(this.naturalWidth<=16)this.remove()" onerror="this.remove()">`
+function textOf(html: string) {
+  return html.replace(/<[^>]*>/g, '')
 }

@@ -26,6 +26,7 @@ pnpm build:dependencies
 - `pnpm start:mock` - start the production server with mock data
 - `pnpm og-images` - generate OpenGraph images
 - `pnpm tinify` - optimize images
+- `pnpm link-favicons` - save the favicons of the sites that articles link to (use after adding an article)
 - `pnpm new-project` - run og-images and tinify scripts (use after adding a new project in config)
 - `pnpm performance-test` - run performance tests
 - `pnpm size-test` - run data size tests
