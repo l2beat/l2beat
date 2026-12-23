@@ -43,6 +43,11 @@ const tacitPayInterface = new utils.Interface([
   'event Transact(bytes32 indexed nf0, bytes32 indexed nf1, bytes32 outLeaf0, bytes32 outLeaf1, uint256 firstIndex, bytes32 newRoot, address recipient, int256 extAmount, address relayer, uint256 fee, bytes memo0, bytes memo1)',
 ])
 
+const starfishInterface = new utils.Interface([
+  'event Deposited(bytes32 indexed asset, uint256 shares, uint256 amount, bytes32 body, address refund, address indexed from)',
+  'event Published(uint256 indexed height, bytes publicValues, tuple(bytes leaves, bytes memos, bytes32[] nullifiers, bytes32[] anchors, bytes deposits, bytes exits, address[] refunds, bytes migrations, bytes migrationTotals) lists)',
+])
+
 const ADDRESS = EthereumAddress.random()
 const TOKEN_ADDRESS = EthereumAddress(
   '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2',
@@ -443,6 +448,57 @@ describe(extractPrivacyFlow.name, () => {
     })
   })
 
+  describe('starfish', () => {
+    const ETH = 1
+    const DAI = 3
+    const deposit = {
+      extractor: 'starfishDeposit',
+      params: { asset: ETH },
+    } as const
+    const withdrawal = {
+      extractor: 'starfishWithdrawal',
+      params: { asset: ETH },
+    } as const
+    const leader = EthereumAddress.random()
+    const user = EthereumAddress.random()
+    const other = EthereumAddress.random()
+
+    it('scales a deposit from value units to base units', () => {
+      const log = starfishDeposited(ETH, 500_000n, user)
+      expect(
+        extractPrivacyFlow({ event: log.topics[0]!, ...deposit }, log),
+      ).toEqual({ count: 1, amount: 5_000_000_000_000_000n })
+    })
+
+    it("ignores another asset's deposit", () => {
+      const log = starfishDeposited(DAI, 500_000n, user)
+      expect(
+        extractPrivacyFlow({ event: log.topics[0]!, ...deposit }, log),
+      ).toEqual(undefined)
+    })
+
+    it("counts a block's exits of the asset without the leader's tip", () => {
+      const log = starfishPublished(leader, [
+        { asset: ETH, units: 10_768n, to: leader },
+        { asset: ETH, units: 199_799n, to: user },
+        { asset: ETH, units: 100n, to: other },
+        { asset: DAI, units: 7n, to: user },
+      ])
+      expect(
+        extractPrivacyFlow({ event: log.topics[0]!, ...withdrawal }, log),
+      ).toEqual({ count: 2, amount: 1_998_990_000_000_000n })
+    })
+
+    it('returns nothing for a block that pays only tips', () => {
+      const log = starfishPublished(leader, [
+        { asset: ETH, units: 10_768n, to: leader },
+      ])
+      expect(
+        extractPrivacyFlow({ event: log.topics[0]!, ...withdrawal }, log),
+      ).toEqual(undefined)
+    })
+  })
+
   describe('railgunShield', () => {
     const config: PrivacyFlowIndexerConfig = {
       ...baseFlowConfig,
@@ -754,6 +810,26 @@ describe(extractPrivacyAnonymitySetMember.name, () => {
     ).toEqual({ amount: 500n, origin: { type: 'transaction' } })
   })
 
+  it('takes the refund address of a Starfish deposit as the depositor', () => {
+    const user = EthereumAddress.random()
+    const log = starfishDeposited(1, 500_000n, user)
+    const source = {
+      event: log.topics[0]!,
+      extractor: 'starfishDeposit',
+      params: { asset: 1 },
+    } satisfies PrivacyAnonymitySetDepositSource
+    expect(extractPrivacyAnonymitySetMember(source, log)).toEqual({
+      amount: 5_000_000_000_000_000n,
+      origin: { type: 'event', sender: user },
+    })
+    expect(
+      extractPrivacyAnonymitySetMember(
+        { ...source, params: { asset: 2 } },
+        log,
+      ),
+    ).toEqual(undefined)
+  })
+
   it('requests the transaction sender for Tacit Pay deposits', () => {
     const log = tacitPayTransact(500n, 0n)
     expect(
@@ -848,5 +924,42 @@ function tacitPayTransact(extAmount: bigint, fee: bigint): PrivacyRpcLog {
     fee,
     '0x',
     '0x',
+  ])
+}
+
+function word(value: bigint | number): string {
+  return BigInt(value).toString(16).padStart(64, '0')
+}
+
+// A zap contract sends the deposit, so `from` differs from the refund address.
+function starfishDeposited(
+  asset: number,
+  units: bigint,
+  refund: EthereumAddress,
+): PrivacyRpcLog {
+  return encodeLog(starfishInterface, 'Deposited', [
+    `0x${word(asset)}`,
+    units,
+    units,
+    `0x${'22'.repeat(32)}`,
+    refund,
+    ADDRESS,
+  ])
+}
+
+function starfishPublished(
+  tipRecipient: EthereumAddress,
+  exits: { asset: number; units: bigint; to: EthereumAddress }[],
+): PrivacyRpcLog {
+  // Word 12 holds the entries passed over, the tip recipient and the time.
+  const words = Array.from({ length: 18 }, () => word(0))
+  words[12] = `00000000${tipRecipient.slice(2).toLowerCase()}000000006b23c8d1`
+  const list = exits
+    .map((e) => word(e.asset) + word(e.units) + word(BigInt(e.to)))
+    .join('')
+  return encodeLog(starfishInterface, 'Published', [
+    7n,
+    `0x${words.join('')}`,
+    ['0x', '0x', [], [], '0x', `0x${list}`, [], '0x', '0x'],
   ])
 }
