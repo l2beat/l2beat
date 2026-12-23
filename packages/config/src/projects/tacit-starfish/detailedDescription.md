@@ -1,6 +1,6 @@
 Tacit Starfish lets you deposit ETH, TAC, DAI or wstETH into a private balance, pay other users privately and withdraw to any address. Inside the chain, payer, payee and amount stay hidden, and no withdrawal shows which deposit paid it. Deposits and withdrawals show address, token and amount.
 
-No one can upgrade or pause the contracts or change the rated app, a page stored on Ethereum. Users trust Tacit's leader to include their spends. The Tacit Operations Multisig can replace TAC inside the chain and drop one of the two proof checks. Users can leave without Tacit through Ethereum, which is public and slow.
+No one can upgrade or pause the contracts or change the reference app, a page stored on Ethereum. Users trust Tacit's leader to include their spends. The Tacit Operations Multisig can replace TAC inside the chain and drop one of the two proof checks. Users can leave without Tacit through Ethereum, which is public and slow.
 
 ### Architecture
 
@@ -32,7 +32,7 @@ Notes, nullifiers and spend proofs use only hashes. A memo opens only with both 
 
 ### App
 
-The rated app, tacit.wei, is one HTML file stored as contract code on Ethereum, each version immutable. The reviewed version is the TacitV2Page8244 contract below. With IPFS Desktop running, `http://localhost:8080/ipfs/bafybeif3b6f6hew5yk7xrlkg66dw2hjrgxtbp25uxulfjcxwoantnsmwvm` loads the same file by its hash. Save it as HTML only. Your own node gives it too, with `cast call 0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > tacit.html`. The file's sha256 is `4e966f5265fb3f13d3f03abce64d6bde37f52fa5e24969b9bda3178216f4c756`. It runs from disk, Tor Browser included.
+The reference app, tacit.wei, is one HTML file stored as contract code on Ethereum, each version immutable. The reviewed version is the TacitV2Page8244 contract below. With IPFS Desktop running, `http://localhost:8080/ipfs/bafybeif3b6f6hew5yk7xrlkg66dw2hjrgxtbp25uxulfjcxwoantnsmwvm` loads the same file by its hash. Save it as HTML only. Your own node gives it too, with `cast call 0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > tacit.html`. The file's sha256 is `4e966f5265fb3f13d3f03abce64d6bde37f52fa5e24969b9bda3178216f4c756`. It runs from disk, Tor Browser included.
 
 Tacit also serves an app at tacit.finance, which has gift links and moves in ETH from a Tornado Cash note or TAC from Tacit V1, the earlier Tacit chain.
 

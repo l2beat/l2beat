@@ -88,11 +88,12 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       ],
     },
     chainAnalyst: {
-      sentiment: 'warning',
+      // Young protocol: rated on the design. The header warning names the set.
+      sentiment: 'good',
       exposureShort:
-        'With any amount and no enforced wait, amount and timing can pair a withdrawal with its deposit among fewer than 1,000 ETH depositors.',
+        'A withdrawal of a common amount hides among all earlier deposits of that asset.',
       exposureContinued:
-        "wstETH and DAI have fewer than 50 depositors each. A withdrawal without a swap is paid inside the leader's block, so no wallet of the user signs or pays gas for it.",
+        "Any amount is allowed and no wait is enforced, so an unusual amount or a quick exit pairs a withdrawal with its deposit. A withdrawal without a swap is paid inside the leader's block, so no wallet of the user signs or pays gas for it.",
       interior: {
         sender: 'private',
         recipient: 'private',
@@ -110,7 +111,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         {
           title:
             'Depositors are the refund addresses of Deposited events, per asset',
-          checked: '2026-12-21',
+          checked: '2026-12-23',
           url: 'https://etherscan.io/address/0x000000000000001a8f86d612db457d7c0252a282#events',
         },
         {
@@ -205,10 +206,10 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       ],
     },
     futureAdversary: {
-      sentiment: 'warning',
+      sentiment: 'good',
       exposureShort:
-        'An elliptic-curve break recovers every sign-in wallet key that a transaction published, and with it the notes and links of that account.',
-      exposureContinued: `${S.walletSignatureAccounts()} An account opened with 24 words has no such key, and reading its memos also takes a break of ML-KEM-768.`,
+        'An elliptic-curve break opens no account made from 24 words, since its notes are hashes and its memos also need a break of ML-KEM-768.',
+      exposureContinued: `${S.walletSignatureAccounts()} The break recovers that key once the wallet has sent a transaction, and with it the notes and links of the account.`,
       interior: {
         sender: 'atRisk',
         recipient: 'atRisk',
@@ -227,6 +228,10 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         {
           title: 'The 24 words are random and hold the account key itself',
           url: APP + 'phrase.js#L1-L10',
+        },
+        {
+          title: "A memo's secret takes both ML-KEM-768 and secp256k1",
+          url: SRC + 'contracts/starfish/wallet/src/memo.rs#L63-L65',
         },
       ],
     },

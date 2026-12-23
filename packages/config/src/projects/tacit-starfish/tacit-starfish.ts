@@ -231,7 +231,7 @@ export const tacitStarfish: ScalingProject = {
   display: {
     name: 'Tacit Starfish',
     slug: 'tacit-starfish',
-    headerWarning: `The risk assessment and Stage 2 rating exclude the TAC pool. The ${OPS_NAME} can replace TAC inside the chain with a new token ${opsApproval}. TAC already deposited then stays locked. It cannot move ETH, DAI or wstETH.`,
+    headerWarning: `The privacy ratings rest on the design and ignore the small number of users, since the chain launched on 2026-12-16. Amount and timing can reveal a withdrawal's deposit among fewer than 1,000 ETH depositors, and fewer than 50 in DAI or wstETH. The risk assessment and Stage 2 rating exclude the TAC pool. The ${OPS_NAME} can replace TAC inside the chain with a new token ${opsApproval}. TAC already deposited then stays locked. It cannot move ETH, DAI or wstETH.`,
     description:
       'A shielded ledger for ETH, TAC, DAI and wstETH that batches private spends into blocks, each verified on Ethereum with two proofs.',
     purposes: ['Payments', 'Privacy'],
