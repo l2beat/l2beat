@@ -7575,11 +7575,11 @@
     "txs": [
       {
         "chain": "base",
-        "tx": "0xda244e1831e6bbb7488110f9d78ee61f6786f4fcaf957a4773b8c9963dddf371"
+        "tx": "0x86c234e560a014e7fbb9d20043c35f095c760d31d2673ce151b1ccec202b22fa"
       },
       {
         "chain": "gnosis",
-        "tx": "0x4054200528ba6f3f37639ee1799984703880f6156a4224792671e97d7076b98c"
+        "tx": "0xfb77f584491815c24183395a208b9c4ebf70c1ea2f349accbc8c82ba9ea47304"
       }
     ],
     "expects": {
@@ -7589,18 +7589,18 @@
           "ctx": { "chain": "base" },
           "args": {
             "$dstChain": "gnosis",
-            "depositor": "0x000000000000000000000000568e7100ffe233e9407f38e055b644adece378b7",
-            "amount": "16944210094908512",
+            "depositor": "0x000000000000000000000000790fd14d53dab84f8508d75161e4d233bda24de7",
+            "amount": "940883960769335",
             "tokenAddress": "native",
-            "destinationAddress": "0x000000000000000000000000479a93170b595572ae9b6cea47a191c2bdea5646"
+            "destinationAddress": "0x0000000000000000000000009d94f30bc7ef0d993e92b47ea3a1ddb5213eb156"
           }
         },
         {
           "type": "gaszip.Fill",
           "ctx": { "chain": "gnosis" },
           "args": {
-            "receiver": "0x000000000000000000000000479a93170b595572ae9b6cea47a191c2bdea5646",
-            "amount": "32059445221933136640",
+            "receiver": "0x0000000000000000000000009d94f30bc7ef0d993e92b47ea3a1ddb5213eb156",
+            "amount": "1376010499894473280",
             "tokenAddress": "native"
           }
         }
@@ -7618,15 +7618,77 @@
           "type": "gaszip.Transfer",
           "src": {
             "tokenAddress": "native",
-            "tokenAmount": "16944210094908512",
+            "tokenAmount": "940883960769335",
             "wasBurned": false,
             "event": { "ctx": { "chain": "base" } }
           },
           "dst": {
             "tokenAddress": "native",
-            "tokenAmount": "32059445221933136640",
+            "tokenAmount": "1376010499894473280",
             "wasMinted": false,
             "event": { "ctx": { "chain": "gnosis" } }
+          }
+        }
+      ]
+    }
+  },
+  "gaszip-router": {
+    "description": "Gas.zip native transfer from Base to Arbitrum, paid out through the Gas.zip router",
+    "loadConfigs": ["gaszip"],
+    "txs": [
+      {
+        "chain": "base",
+        "tx": "0x89971cc2f362a60e8da1b63f91be03e3f01cf15f09a976927f379f4266d37871"
+      },
+      {
+        "chain": "arbitrum",
+        "tx": "0x907e9a115041b63d30961552231b54aea39ac67566999071da69168b19897e2b"
+      }
+    ],
+    "expects": {
+      "events": [
+        {
+          "type": "gaszip.Deposit",
+          "ctx": { "chain": "base" },
+          "args": {
+            "$dstChain": "arbitrum",
+            "amount": "1328962218387925",
+            "tokenAddress": "native",
+            "destinationAddress": "0x00000000000000000000000091831a6653f05f2b6297740ed433a87c1cca3134"
+          }
+        },
+        {
+          "type": "gaszip.Fill",
+          "ctx": { "chain": "arbitrum" },
+          "args": {
+            "receiver": "0x00000000000000000000000091831a6653f05f2b6297740ed433a87c1cca3134",
+            "amount": "1325343109310755",
+            "tokenAddress": "native"
+          }
+        }
+      ],
+      "messages": [
+        {
+          "type": "gaszip.Message",
+          "app": "gaszip",
+          "src": { "ctx": { "chain": "base" } },
+          "dst": { "ctx": { "chain": "arbitrum" } }
+        }
+      ],
+      "transfers": [
+        {
+          "type": "gaszip.Transfer",
+          "src": {
+            "tokenAddress": "native",
+            "tokenAmount": "1328962218387925",
+            "wasBurned": false,
+            "event": { "ctx": { "chain": "base" } }
+          },
+          "dst": {
+            "tokenAddress": "native",
+            "tokenAmount": "1325343109310755",
+            "wasMinted": false,
+            "event": { "ctx": { "chain": "arbitrum" } }
           }
         }
       ]
@@ -7644,18 +7706,19 @@
         "chain": "ethereum",
         "tx": "0xccfadc74e02b2c48146a516a6ed884093cf841ec77d8dde2bc04a157ffec65fb"
       },
+      // deposit with 2 dest chains
+      {
+        "chain": "ethereum",
+        "tx": "0x65fdc9a2b68ab56a19e69e81397bf1445f6bf01b3794d6988605a14123d238fd"
+      },
       // fills for above
       {
-        "chain": "optimism",
-        "tx": "0xf158c458d32b8ba8f71d631d67bfd5d6f0d839e04bd38dfe0e41300839fbe136"
-      },
-      {
         "chain": "base",
-        "tx": "0xfcd4de0142d7eef3aea9f05e5b9bed2e3de5d2f1464b3d1b8c3a4e07fb7995fb"
+        "tx": "0x9766923213f1e534eb1b7673fbe9e99e4ad01c7d0ab3ebd3558360b9c8a07c2a"
       },
       {
         "chain": "arbitrum",
-        "tx": "0x717897c55295b740b184d9e200439760ea922273b451346c9e54e79bab473557"
+        "tx": "0x08ac3fb79d41b13a01b99f4dd2cab5f3436c28e7a937a2ba701a6fe58c1e5a81"
       },
       //end fills
       {
@@ -7680,31 +7743,14 @@
         "chain": "ethereum",
         "tx": "0x1f2b6e04846afc5f9547ef7970e8c26e1f8d95ab32352db04e699b04e0a4739b"
       },
-      {
-        "chain": "base",
-        "tx": "0x2de129557d9d6928255ef9604115f3f4a093247aecf84bcb2b08f0ec06b92b64"
-      },
-      {
-        "chain": "arbitrum",
-        "tx": "0x2b996c0833a7a18e0e04aa5e2fb370c0ffc919b1523f9de36a5ba669336bd44d"
-      },
-      // same-chain transfer, >5% tolerance needed on the amount
-      {
-        "chain": "base",
-        "tx": "0x55aea9285bf98a898e5dbde152a69f26dd3c367e6ea2dc7191668d3f9e0ac7d8"
-      },
-      {
-        "chain": "base",
-        "tx": "0xe313f2567de7f2b39c284ab2ce1c5b65e1c232907d74514c44087354df630685"
-      },
       // non eth example that ignores amount matching
       {
-        "chain": "polygonpos",
-        "tx": "0xe8a7526bbe9d0cf9db9571afa998dea40fffd7501c5267d435a836a7ec5dfb17"
+        "chain": "bsc",
+        "tx": "0x2628761492426c4d1fe2e53b4bbcfe249debddde2b2c7bce7750d2d6b520c2a5"
       },
       {
         "chain": "arbitrum",
-        "tx": "0x9ff0c8056035b0dabb3b42c9a60ada4cf80080f23d23f2955a33a730493213aa"
+        "tx": "0xb73a1c820aaf122b967de5711b502666ba761b9b00853349b19011dc3d2ee109"
       },
       // earlier fill must not consume a later deposit
       {

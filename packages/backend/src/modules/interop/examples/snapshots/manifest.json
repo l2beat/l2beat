@@ -17,6 +17,14 @@
       "definitionHash": "5cd09ce4e407a7b329a21ba966e8a73e88bb5de13e386c584044654374d868f8",
       "sealedAt": "2026-09-28T16:52:21.412Z"
     },
+    "gaszip-gnosis": {
+      "definitionHash": "40448c46b2105638245e1d5c133faafbc8655cb627a742c388625d9d28251355",
+      "sealedAt": "2026-12-23T16:35:24.482Z"
+    },
+    "gaszip-router": {
+      "definitionHash": "efbdc965b7896520c3c4cce8594a41f610b0ffdf9923d16dc417c85307241530",
+      "sealedAt": "2026-12-23T16:40:42.652Z"
+    },
     "ccip-multi-message-tx": {
       "definitionHash": "86847905a125e6e147faa9bc0b2380688e194f77d9571ed0a8b276abc2eb7613",
       "sealedAt": "2026-09-28T16:52:27.129Z"
