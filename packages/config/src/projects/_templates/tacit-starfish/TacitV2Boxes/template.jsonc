@@ -1,0 +1,7 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "TacitV2Boxes",
+  "category": "core",
+  "description": "Deposit boxes for the Starfish chain. A box is an address fixed by its owner key and asset that anyone can pay by plain transfer. The owner's signature then deposits the balance into the chain or sends it back.",
+  "ignoreRelatives": ["LIVE", "LIVE_TAC", "CHAIN"]
+}
