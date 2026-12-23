@@ -31,7 +31,7 @@ export function railgunParties(v: {
     scope:
       'Shield a widely used token, pay in that token and withdraw on Ethereum. The ratings exclude swaps and bridges.',
     public: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'An unshield hides among the shields of the same token.',
         sources: [
@@ -56,7 +56,7 @@ export function railgunParties(v: {
       },
     },
     app: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'RailOxide rebuilds from public source. Masking automatic updates keeps the reviewed version installed.',
         sources: [
@@ -67,7 +67,7 @@ export function railgunParties(v: {
           updateOrigin,
         ],
       },
-      take: {
+      safety: {
         sentiment: 'good',
         text: 'With automatic updates disabled, only a release you install can replace the signing code.',
         sources: [
@@ -80,7 +80,7 @@ export function railgunParties(v: {
       },
     },
     servers: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'The default RPC can correlate deposits and withdrawals by timing. A local node handles reads privately. RailOxide routes other requests through Tor.',
         sources: [
@@ -110,7 +110,7 @@ export function railgunParties(v: {
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'warning',
         text: 'RailOxide requires a valid PPoI even if you pay for gas. Without the list service, both parties may need custom software to spend new notes.',
         improvement: {
@@ -139,7 +139,7 @@ export function railgunParties(v: {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'good',
         text: 'RailOxide builds the payment locally and limits the broadcaster fee. The broadcaster cannot change the signed payment.',
         sources: [
@@ -157,13 +157,13 @@ export function railgunParties(v: {
       },
     },
     keyholders: {
-      see: {
+      privacy: {
         sentiment,
         text: `RAIL voters can require new disclosures after ${notice}. Existing notes stay encrypted.`,
         improvement: LONGER_NOTICE,
         sources: [{ section: 'upgrades-and-governance' }],
       },
-      stop: {
+      liveness: {
         sentiment,
         text: `After ${notice}, RAIL voters can block shields and unshields of one token or pause the whole pool.`,
         improvement: LONGER_NOTICE,
@@ -175,7 +175,7 @@ export function railgunParties(v: {
           },
         ],
       },
-      take: v.keySetterAuthorized
+      safety: v.keySetterAuthorized
         ? {
             sentiment: 'bad',
             text: 'A vote has already authorized a key setter. Its owner can install the staged verification keys immediately.',
@@ -196,7 +196,7 @@ export function railgunParties(v: {
           },
     },
     codebreaker: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'An elliptic-curve break recovers viewing keys from shields and transfers, exposing every user’s notes.',
         improvement: {
@@ -223,7 +223,7 @@ export function railgunParties(v: {
           },
         ],
       },
-      take: setupPower(
+      safety: setupPower(
         TRUSTED_SETUPS.Railgun,
         'A compromised phase of the Groth16 setup could let someone forge withdrawal proofs.',
       ),

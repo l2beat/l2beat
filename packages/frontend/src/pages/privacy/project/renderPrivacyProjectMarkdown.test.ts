@@ -164,8 +164,8 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     expect(summary).toInclude(
       'Privacy promise: Hides which deposit funds which withdrawal.',
       'Public: Low risk',
-      'App: Can take',
-      'Codebreaker: Can see',
+      'App: Safety at risk',
+      'Codebreaker: Privacy at risk',
     )
   })
 
@@ -299,17 +299,17 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     const privacy = () =>
       getSection(renderPrivacyProjectMarkdown(ENTRY), 'Sovereignty')
 
-    it('keeps verification details and describes recovery under Stop', () => {
+    it('keeps verification details and describes recovery under Liveness', () => {
       expect(privacy()).toInclude(
         'We assume you follow the privacy steps with the reference app.',
         'The client can be built locally.',
-        '**Stop** Withdraw with a local node. (sentiment: good)',
+        '**Liveness** Withdraw with a local node. (sentiment: good)',
       )
     })
 
     it('lists what the project can improve before the reference app', () => {
       expect(privacy()).toInclude(
-        '**What Tornado Cash can improve**\n\nOnce a change is live and checked, its power gets the colour shown. Shipped one? [Tell us on the forum](https://forum.ethbeat.org/t/privacy-adversaries-framework/455).\n\n- **App** Take (bad to good): Publish a pinned release.\n\n**Apps**',
+        '**What Tornado Cash can improve**\n\nOnce a change is live and checked, its rating gets the colour shown. Shipped one? [Tell us on the forum](https://forum.ethbeat.org/t/privacy-adversaries-framework/455).\n\n- **App** Safety (bad to good): Publish a pinned release.\n\n**Apps**',
       )
     })
 
@@ -415,7 +415,7 @@ const low = { sentiment: 'good', text: 'No access.' } as const
 const PARTIES = defineParties({
   scope: 'Deposit and withdraw ETH on Ethereum.',
   public: {
-    see: {
+    privacy: {
       ...low,
       sources: [
         { title: '1 ETH pool', url: '#Pool_1_ETH' },
@@ -427,22 +427,22 @@ const PARTIES = defineParties({
     },
   },
   app: {
-    see: low,
-    take: {
+    privacy: low,
+    safety: {
       sentiment: 'bad',
       text: 'An update can steal notes.',
       improvement: { to: 'good', text: 'Publish a pinned release.' },
     },
   },
   servers: {
-    see: low,
-    take: low,
-    stop: { sentiment: 'good', text: 'Withdraw with a local node.' },
+    privacy: low,
+    safety: low,
+    liveness: { sentiment: 'good', text: 'Withdraw with a local node.' },
   },
-  keyholders: { see: low, take: low, stop: low },
+  keyholders: { privacy: low, safety: low, liveness: low },
   codebreaker: {
-    see: { sentiment: 'bad', text: 'The archive exposes deposits.' },
-    take: NO_TRUSTED_SETUP,
+    privacy: { sentiment: 'bad', text: 'The archive exposes deposits.' },
+    safety: NO_TRUSTED_SETUP,
   },
 })
 

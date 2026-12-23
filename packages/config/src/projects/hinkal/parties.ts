@@ -53,7 +53,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
     scope:
       'Deposit ETH, pay another user and withdraw ETH on Ethereum. This path skips scheduled sends, deposit addresses and bridges.',
     public: {
-      see: {
+      privacy: {
         sentiment: 'warning',
         text: 'A withdrawal hides among fewer than 1,000 depositors of its token.',
         improvement: {
@@ -86,7 +86,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
     },
     app: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'Hinkal can read your notes through extension updates that Chrome installs automatically.',
         improvement: RELEASE,
@@ -97,7 +97,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'bad',
         text: 'An extension update can copy your recovery phrase at the next unlock.',
         improvement: RELEASE,
@@ -110,7 +110,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
     },
     servers: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'Hinkal’s enclave key opens every note. Its relayers also learn which notes each payment spends.',
         improvement: {
@@ -144,7 +144,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'bad',
         text: 'Every released app needs Hinkal’s relayers. The SDK can submit directly, but a fresh sync still needs Hinkal’s snapshots.',
         improvement: {
@@ -164,7 +164,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'good',
         text: 'For an ETH payment on Ethereum, the wallet checks the enclave’s inputs, outputs, totals and message before signing.',
         sources: [
@@ -178,7 +178,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
     },
     keyholders: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'No contract role reads a note.',
         sources: [
@@ -190,7 +190,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'bad',
         text: `The ${v.multisig} Safe can install a verifier that rejects every proof after ${v.upgradeDelay}. Submitting your own transaction cannot bypass it.`,
         improvement: TIMELOCK,
@@ -199,7 +199,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           { contract: 'Hinkal' },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'bad',
         text: `After ${v.upgradeDelay}, the ${v.multisig} Safe can replace the verifier with one that accepts invalid withdrawals.`,
         improvement: TIMELOCK,
@@ -210,7 +210,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
     },
     codebreaker: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: "Whoever breaks elliptic curves recovers the enclave's note key and opens every note.",
         improvement: {
@@ -234,7 +234,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           },
         ],
       },
-      take: setupPower(
+      safety: setupPower(
         TRUSTED_SETUPS.Hinkal,
         'Each circuit has a single final contribution. Its maker could retain the secret and forge proofs.',
       ),

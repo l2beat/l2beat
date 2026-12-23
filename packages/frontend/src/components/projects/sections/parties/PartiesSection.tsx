@@ -4,8 +4,9 @@ import { PARTIES } from '~/components/parties/partiesUi'
 import {
   getPartyBlockId,
   PARTY_INTRO,
+  PARTY_PROPERTIES,
+  PARTY_RATING_LINK,
   PARTY_RISK,
-  PARTY_VERBS,
 } from '~/components/parties/partyDetails'
 import { GrissiniStick } from '~/components/rosette/grissini/GrissiniStick'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
@@ -64,7 +65,7 @@ export function PartiesSection({
             href={PRIVACY_METHODOLOGY_PATH}
             className="text-paragraph-13"
           >
-            How we rate each power
+            {PARTY_RATING_LINK}
           </CustomLink>
         </div>
       </div>
@@ -126,8 +127,8 @@ function Party({ slice }: { slice: PartySlice }) {
       <ul className="mt-1 divide-y divide-divider/60 md:mx-4">
         {slice.cells.map((cell) => (
           <Power
-            key={cell.verb}
-            id={`${getPartyBlockId(slice.id)}-${cell.verb}`}
+            key={cell.property}
+            id={`${getPartyBlockId(slice.id)}-${cell.property}`}
             cell={cell}
           />
         ))}
@@ -152,7 +153,7 @@ function Power({
       className="flex scroll-mt-section-nav-card items-start gap-2 py-3 md:gap-4"
     >
       <span
-        className="flex h-5.5 w-12 shrink-0 items-center gap-1.5 font-semibold text-label-value-12 uppercase tracking-wide md:h-6 md:w-14 md:gap-2"
+        className="flex h-5.5 w-20 shrink-0 items-center gap-1.5 font-semibold text-label-value-12 uppercase tracking-wide md:h-6 md:w-22 md:gap-2"
         title={PARTY_RISK[cell.sentiment]}
       >
         {cell.sentiment === 'UnderReview' ? (
@@ -165,7 +166,7 @@ function Power({
             )}
           />
         )}
-        {PARTY_VERBS[cell.verb]}
+        {PARTY_PROPERTIES[cell.property]}
         <span className="sr-only"> {PARTY_RISK[cell.sentiment]}</span>
       </span>
       <div className="min-w-0 grow text-paragraph-15 md:text-paragraph-16">

@@ -24,7 +24,7 @@ export function zkapiParties(
     scope:
       'Fund a note on Ethereum, query the default model through Open Anonymity chat and recover the unused balance.',
     public: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'Ordinary requests stay offchain. Challenging an escape links one request to its deposit.',
         sources: [
@@ -42,7 +42,7 @@ export function zkapiParties(
       },
     },
     app: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'Open Anonymity can change the hosted chat app at any visit to link your requests to your deposit.',
         improvement: RELEASE,
@@ -54,7 +54,7 @@ export function zkapiParties(
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'bad',
         text: 'The page can read the note secret and funding key from browser storage and spend your funds.',
         improvement: RELEASE,
@@ -73,7 +73,7 @@ export function zkapiParties(
       },
     },
     servers: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'The operator sees the price tier of each request. On 20 December 2026 only ten notes were active and unexpired. Some may lack enough credit.',
         improvement: {
@@ -99,7 +99,7 @@ export function zkapiParties(
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'bad',
         text: 'Open Anonymity can refuse to issue an API key, cutting off access to the models.',
         improvement: {
@@ -108,7 +108,7 @@ export function zkapiParties(
         },
         sources: [{ title: 'API key issuance', url: SRC + 'docs/api-spec.md' }],
       },
-      take: {
+      safety: {
         sentiment: 'good',
         text: 'The client builds the vault call locally. The API cannot substitute its own transaction.',
         sources: [
@@ -122,12 +122,12 @@ export function zkapiParties(
       },
     },
     keyholders: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'Contract permissions give no access to note secrets.',
         sources: [{ contract: 'ZkApiVault' }],
       },
-      stop: {
+      liveness: {
         sentiment: 'bad',
         text: 'The owner can pause deposits and new escape requests immediately. You can still finalize an unchallenged pending request.',
         improvement: SELF_RECOVERY,
@@ -138,7 +138,7 @@ export function zkapiParties(
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'bad',
         text: `The owner can block new escapes until notes expire after about ${v.noteTtl}, then send the balance to its treasury. The operator has ${v.challengePeriod} to cancel a pending escape with a matching request proof. It can then withhold the next signed balance.`,
         improvement: SELF_RECOVERY,
@@ -152,7 +152,7 @@ export function zkapiParties(
       },
     },
     codebreaker: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'Notes and nullifiers are hashes, and nothing encrypted is onchain.',
         sources: [
@@ -166,7 +166,7 @@ export function zkapiParties(
           },
         ],
       },
-      take: setupPower(
+      safety: setupPower(
         setup,
         'One party generated the keys. Retaining the setup secrets would let it forge withdrawal proofs.',
       ),

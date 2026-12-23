@@ -1,8 +1,8 @@
 import type {
   PartyId,
   PartyImprovement,
+  PartyProperty,
   PartySentiment,
-  PartyVerb,
   ProjectParties,
 } from '@l2beat/config'
 import type { RosetteValue } from '~/components/rosette/types'
@@ -10,10 +10,12 @@ import { externalLinks } from '~/consts/externalLinks'
 import { PARTIES } from './partiesUi'
 
 export const PARTY_INTRO =
-  'Who can see your activity, stop you or take control?'
+  'Who can see your activity (privacy), stop you (liveness) or take control (safety)?'
 
 export const PARTY_RATING =
   'Each slice shows the worst rating for one role. The same operator can hold several roles.'
+
+export const PARTY_RATING_LINK = 'How we rate privacy, liveness and safety'
 
 export const PARTY_RISK = {
   good: 'Low risk',
@@ -23,18 +25,18 @@ export const PARTY_RISK = {
   UnderReview: 'Not reviewed',
 } satisfies Record<PartySentiment, string>
 
-export const PARTY_VERBS = {
-  see: 'See',
-  stop: 'Stop',
-  take: 'Take',
-} satisfies Record<PartyVerb, string>
+export const PARTY_PROPERTIES = {
+  privacy: 'Privacy',
+  liveness: 'Liveness',
+  safety: 'Safety',
+} satisfies Record<PartyProperty, string>
 
 /** Copy of the improvements row, shared with the markdown alternate. */
 export const IMPROVEMENTS = {
   detailsId: `${PARTIES.sectionId}-improvements`,
   getTitle: (projectName: string) => `What ${projectName} can improve`,
   intro:
-    'Once a change is live and checked, its power gets the colour shown. Shipped one?',
+    'Once a change is live and checked, its rating gets the colour shown. Shipped one?',
   report: {
     title: 'Tell us on the forum',
     url: externalLinks.articles.privacyAdversariesFramework,
@@ -50,14 +52,14 @@ export interface PartyRosetteValue extends RosetteValue {
   id: PartyId
   href: string
   powers: Partial<
-    Record<PartyVerb, { sentiment: PartySentiment; text: string }>
+    Record<PartyProperty, { sentiment: PartySentiment; text: string }>
   >
 }
 
 interface PartyChange {
   text: string
   powers: {
-    verb: PartyVerb
+    property: PartyProperty
     from: PartySentiment
     to: PartyImprovement['to']
   }[]
@@ -68,8 +70,9 @@ export function getPartyImprovements(
   parties: ProjectParties,
 ): { id: PartyId; label: string; changes: PartyChange[] }[] {
   return parties.slices.flatMap(({ id, label, cells }) => {
-    const powers = cells.flatMap(({ verb, sentiment: from, improvement }) =>
-      improvement ? [{ verb, from, ...improvement }] : [],
+    const powers = cells.flatMap(
+      ({ property, sentiment: from, improvement }) =>
+        improvement ? [{ property, from, ...improvement }] : [],
     )
     if (powers.length === 0) return []
     const texts = [...new Set(powers.map((power) => power.text))]
@@ -77,7 +80,7 @@ export function getPartyImprovements(
       text,
       powers: powers
         .filter((power) => power.text === text)
-        .map(({ verb, from, to }) => ({ verb, from, to })),
+        .map(({ property, from, to }) => ({ property, from, to })),
     }))
     return [{ id, label, changes }]
   })
@@ -89,13 +92,14 @@ export function getPartyRosetteValues(
 ): PartyRosetteValue[] {
   return parties.slices.map((slice) => {
     const deciding =
-      slice.cells.find((cell) => cell.verb === slice.verb) ?? slice.cells[0]
+      slice.cells.find((cell) => cell.property === slice.property) ??
+      slice.cells[0]
     return {
       id: slice.id,
       name: slice.label,
       powers: Object.fromEntries(
-        slice.cells.map(({ verb, sentiment, text }) => [
-          verb,
+        slice.cells.map(({ property, sentiment, text }) => [
+          property,
           { sentiment, text },
         ]),
       ),

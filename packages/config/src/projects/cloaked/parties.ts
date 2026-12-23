@@ -16,7 +16,7 @@ export const cloakedParties = defineParties({
   scope:
     'Receive a payment at a fresh Ethereum address and spend it using a passkey account. This excludes payment links and Incognito.',
   public: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: 'A fee payment can identify a Cloaked address. Spending from several addresses together links them onchain.',
       sources: [
@@ -44,7 +44,7 @@ export const cloakedParties = defineParties({
     },
   },
   app: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'Cloaked serves a vault that derives your viewing key on each visit, including inside the extension.',
       improvement: RELEASE,
@@ -52,7 +52,7 @@ export const cloakedParties = defineParties({
         { section: 'reference-app', title: 'Hosted vault and delivery' },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'bad',
       text: 'A changed vault can copy your spending keys when you unlock it.',
       improvement: RELEASE,
@@ -66,7 +66,7 @@ export const cloakedParties = defineParties({
     },
   },
   servers: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: "Cloaked's servers hold each account's viewing key and create every receiving address.",
       improvement: {
@@ -86,7 +86,7 @@ export const cloakedParties = defineParties({
         },
       ],
     },
-    stop: {
+    liveness: {
       sentiment: 'bad',
       text: 'Cloaked can stop issuing new addresses and relaying payments. Its recovery tool lets you spend existing payments one address at a time.',
       improvement: {
@@ -101,7 +101,7 @@ export const cloakedParties = defineParties({
         { section: 'reference-app', title: 'Reference app and build details' },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'warning',
       text: 'Cloaked’s API supplies the address you share. A substituted address would divert that payment.',
       improvement: {
@@ -119,12 +119,12 @@ export const cloakedParties = defineParties({
     },
   },
   keyholders: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: 'The resolver plays no part when a payer uses the address directly.',
       sources: [{ contract: 'OffchainResolver' }],
     },
-    stop: {
+    liveness: {
       sentiment: 'good',
       text: 'You can spend an existing payment with its address key, even if Cloaked stops relaying transactions.',
       sources: [
@@ -134,7 +134,7 @@ export const cloakedParties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'good',
       text: 'A payment to a fresh address goes directly to that address. Neither the resolver signer nor the owner of clkd.eth can redirect it.',
       sources: [
@@ -147,7 +147,7 @@ export const cloakedParties = defineParties({
     },
   },
   codebreaker: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: 'With passkey signup, the chain publishes neither address announcements nor the secret that derives your addresses.',
       sources: [
@@ -172,7 +172,7 @@ export const cloakedParties = defineParties({
         },
       ],
     },
-    take: NO_TRUSTED_SETUP,
+    safety: NO_TRUSTED_SETUP,
   },
 })
 

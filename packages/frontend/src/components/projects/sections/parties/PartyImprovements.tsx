@@ -4,8 +4,8 @@ import { CustomLink } from '~/components/link/CustomLink'
 import {
   getPartyImprovements,
   IMPROVEMENTS,
+  PARTY_PROPERTIES,
   PARTY_RISK,
-  PARTY_VERBS,
 } from '~/components/parties/partyDetails'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
 import { ChevronIcon } from '~/icons/Chevron'
@@ -59,17 +59,19 @@ export function PartyImprovements({
                   key={change.text}
                   className="mt-2 flex items-start gap-2 md:gap-4"
                 >
-                  <ul className="w-19 shrink-0">
-                    {change.powers.map(({ verb, from, to }) => (
+                  <ul className="w-26 shrink-0">
+                    {change.powers.map(({ property, from, to }) => (
                       <li
-                        key={verb}
+                        key={property}
                         className="flex h-5 items-center gap-1 font-semibold text-label-value-12 uppercase tracking-wide"
                         title={`${PARTY_RISK[from]} to ${PARTY_RISK[to]}`}
                       >
                         <Stick sentiment={from} />
                         <ArrowRightIcon className="size-2.5 fill-current" />
                         <Stick sentiment={to} />
-                        <span className="ml-0.5">{PARTY_VERBS[verb]}</span>
+                        <span className="ml-0.5">
+                          {PARTY_PROPERTIES[property]}
+                        </span>
                         <span className="sr-only">
                           {`, ${PARTY_RISK[from]} to ${PARTY_RISK[to]}`}
                         </span>

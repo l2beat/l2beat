@@ -22,19 +22,19 @@ describe(defineParties.name, () => {
   const bad = { sentiment: 'bad', text: 'Visible.' } as const
   const config = {
     scope: 'Withdraw ETH on Ethereum.',
-    public: { see: good },
-    app: { see: bad, take: bad },
-    servers: { see: good, stop: good, take: unreviewed },
-    keyholders: { see: bad, stop: good, take: unreviewed },
-    codebreaker: { see: good, take: NO_TRUSTED_SETUP },
+    public: { privacy: good },
+    app: { privacy: bad, safety: bad },
+    servers: { privacy: good, liveness: good, safety: unreviewed },
+    keyholders: { privacy: bad, liveness: good, safety: unreviewed },
+    codebreaker: { privacy: good, safety: NO_TRUSTED_SETUP },
   }
-  it('breaks ties by power and preserves known exposures during a review', () => {
+  it('breaks ties by property and preserves known exposures during a review', () => {
     const { slices } = defineParties(config)
     expect(slices.map((s) => s.value)).toEqual([
       'Low risk',
-      'Can take',
+      'Safety at risk',
       'Not reviewed',
-      'Can see',
+      'Privacy at risk',
       'Low risk',
     ])
   })
@@ -42,25 +42,29 @@ describe(defineParties.name, () => {
     const { slices } = defineParties({
       ...config,
       servers: {
-        see: good,
-        stop: { sentiment: 'warning', text: 'You can submit directly.' },
-        take: good,
+        privacy: good,
+        liveness: { sentiment: 'warning', text: 'You can submit directly.' },
+        safety: good,
       },
       keyholders: {
-        see: good,
-        stop: { sentiment: 'bad', text: 'The signer can veto any ballot.' },
-        take: good,
+        privacy: good,
+        liveness: { sentiment: 'bad', text: 'The signer can veto any ballot.' },
+        safety: good,
       },
     })
     expect(slices.find((s) => s.id === 'servers')).toEqual(
       expect.subset({
-        verb: 'stop',
+        property: 'liveness',
         sentiment: 'warning',
-        value: 'Can disrupt',
+        value: 'Limited liveness',
       }),
     )
     expect(slices.find((s) => s.id === 'keyholders')).toEqual(
-      expect.subset({ verb: 'stop', sentiment: 'bad', value: 'Can stop' }),
+      expect.subset({
+        property: 'liveness',
+        sentiment: 'bad',
+        value: 'Liveness at risk',
+      }),
     )
   })
   it('accepts an improvement only for a colour below the one it names', () => {
@@ -72,14 +76,14 @@ describe(defineParties.name, () => {
         ...config,
         keyholders: {
           ...config.keyholders,
-          take: {
+          safety: {
             sentiment,
             text: 'The owner can upgrade the pool.',
             improvement: { to, text: 'Delay upgrades by 7 days.' },
           },
         },
       })
-    const error = 'keyholders take: the improvement must name a better colour'
+    const error = 'keyholders safety: the improvement must name a better colour'
     expect(() => define('bad', 'warning')).not.toThrow()
     expect(() => define('warning', 'good')).not.toThrow()
     expect(() => define('warning', 'warning')).toThrow(error)
@@ -87,8 +91,8 @@ describe(defineParties.name, () => {
     expect(() => define('UnderReview', 'good')).toThrow(error)
   })
   it('requires Codebreaker to include existing public information', () => {
-    expect(() => defineParties({ ...config, public: { see: bad } })).toThrow(
-      'Codebreaker must account for what Public can already see',
-    )
+    expect(() =>
+      defineParties({ ...config, public: { privacy: bad } }),
+    ).toThrow('Codebreaker must account for what Public can already see')
   })
 })

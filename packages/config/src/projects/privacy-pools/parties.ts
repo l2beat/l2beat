@@ -24,7 +24,7 @@ export function privacyPoolsParties(multisig: string) {
     scope:
       'Deposit ETH on Ethereum. After approval, withdraw 0.1 ETH including the relay fee to a fresh address. A public ragequit returns funds to the depositor.',
     public: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'The proof hides which deposit you spent. Over 1,000 addresses made approved deposits large enough to cover 0.1 ETH. Fewer than 1,000 qualified at 1 ETH and fewer than 50 at 20 ETH.',
         sources: [
@@ -39,7 +39,7 @@ export function privacyPoolsParties(multisig: string) {
       },
     },
     app: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'Installing the verified Ambire release unpacked in both profiles prevents automatic updates. A store update could read your private phrase.',
         sources: [
@@ -50,7 +50,7 @@ export function privacyPoolsParties(multisig: string) {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'good',
         text: 'The code that derives and spends your notes stays fixed until you install another release.',
         sources: [
@@ -62,7 +62,7 @@ export function privacyPoolsParties(multisig: string) {
       },
     },
     servers: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'After approval, a separate profile scans the whole pool without naming your deposit. By default, Ambire’s RPC sees your depositing account and recipient together.',
         sources: [
@@ -89,7 +89,7 @@ export function privacyPoolsParties(multisig: string) {
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'warning',
         text: 'If one relayer refuses, Ambire can use the other. If both disappear, you can withdraw directly with custom software and the latest approved list.',
         improvement: {
@@ -116,7 +116,7 @@ export function privacyPoolsParties(multisig: string) {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'good',
         text: 'The withdrawal proof binds the recipient and fee. Relayers cannot change them.',
         sources: [
@@ -128,7 +128,7 @@ export function privacyPoolsParties(multisig: string) {
       },
     },
     keyholders: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'The ASP postman can link the next withdrawal to a deposit by approving only that deposit. Ambire checks that the list matches the published root. It does not count real deposits.',
         improvement: {
@@ -146,7 +146,7 @@ export function privacyPoolsParties(multisig: string) {
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'bad',
         text: 'Private withdrawals require your deposit on the ASP’s latest list. If the ASP removes it or stops adding deposits, affected users can still ragequit publicly.',
         improvement: {
@@ -160,7 +160,7 @@ export function privacyPoolsParties(multisig: string) {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'warning',
         text: `The ${multisig} multisig can upgrade the Entrypoint immediately and divert new deposits or relayed withdrawals. Ragequit bypasses it.`,
         improvement: {
@@ -181,7 +181,7 @@ export function privacyPoolsParties(multisig: string) {
       },
     },
     codebreaker: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'The chain records hashes. The key that derives the note secrets signs no transaction, so a curve break reveals no link.',
         sources: [
@@ -193,7 +193,7 @@ export function privacyPoolsParties(multisig: string) {
           },
         ],
       },
-      take: setupPower(
+      safety: setupPower(
         TRUSTED_SETUPS.PrivacyPools,
         'A compromised phase of the Groth16 setup could let someone forge withdrawal proofs.',
       ),

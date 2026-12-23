@@ -44,7 +44,7 @@ export const tacitPayParties = defineParties({
   scope:
     'Deposit ETH, send a private payment and withdraw on Ethereum using a local copy of anon.wei.',
   public: {
-    see: {
+    privacy: {
       sentiment: 'warning',
       text: 'The pattern of unused outputs narrows the set to 56 possible funders. Excluding addresses that received at least 90% back leaves 49.',
       improvement: {
@@ -67,7 +67,7 @@ export const tacitPayParties = defineParties({
     },
   },
   app: {
-    see: {
+    privacy: {
       sentiment: 'warning',
       text: 'The page in the pinned contract cannot change. Loading a saved copy with its hash checked takes command-line work.',
       improvement: {
@@ -81,7 +81,7 @@ export const tacitPayParties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'good',
       text: 'The verified local copy fixes the signing code. Loading the page through a hosted gateway would let it replace that code.',
       sources: [
@@ -91,7 +91,7 @@ export const tacitPayParties = defineParties({
     },
   },
   servers: {
-    see: {
+    privacy: {
       sentiment: 'warning',
       text: 'Keeping deposit lookups and exits apart takes a local node in both wallets and a separate route that hides your IP.',
       improvement: {
@@ -121,7 +121,7 @@ export const tacitPayParties = defineParties({
         },
       ],
     },
-    stop: {
+    liveness: {
       sentiment: 'good',
       text: 'If the relay refuses, choose wallet submission on the same page. Pay gas from a wallet with no public link to your deposit.',
       sources: [
@@ -137,7 +137,7 @@ export const tacitPayParties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'good',
       text: 'The relay cannot change recipient, amount or fee, which your spend signature binds.',
       sources: [
@@ -149,24 +149,24 @@ export const tacitPayParties = defineParties({
     },
   },
   keyholders: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: 'The pool stores note hashes and encrypted memos. No administrator has a viewing key.',
       sources: [{ contract: 'TacitEvmPool' }],
     },
-    stop: {
+    liveness: {
       sentiment: 'good',
       text: 'Anyone can submit a proof. The pool has no pause function.',
       sources: [{ contract: 'TacitEvmPool' }],
     },
-    take: {
+    safety: {
       sentiment: 'good',
       text: 'Pool, router and verifier are immutable.',
       sources: [{ section: 'upgrades-and-governance' }],
     },
   },
   codebreaker: {
-    see: {
+    privacy: {
       sentiment: 'warning',
       text: 'An elliptic-curve break exposes notes derived from a wallet that has sent transactions. An independent secret avoids that link.',
       improvement: {
@@ -193,7 +193,7 @@ export const tacitPayParties = defineParties({
         },
       ],
     },
-    take: setupPower(
+    safety: setupPower(
       TRUSTED_SETUPS.TacitPay,
       'The final contributions are anonymous. One party could control them all and retain the ability to forge spends.',
     ),

@@ -675,7 +675,7 @@ describe('getProjects', () => {
             .map((c) => c.name),
         )
         for (const cell of cells) {
-          const location = `${project.id} ${cell.role} ${cell.verb}`
+          const location = `${project.id} ${cell.role} ${cell.property}`
           if (cell.sentiment !== 'neutral' && !cell.sources?.length) {
             problems.push(`${location}: missing evidence`)
           }
@@ -708,7 +708,7 @@ describe('getProjects', () => {
                   sentiment === 'warning' || sentiment === 'bad'
                 return improvable && !improvement
               })
-              .map(({ verb }) => `${id} ${slice.id} ${verb}`),
+              .map(({ property }) => `${id} ${slice.id} ${property}`),
           ),
         )
       expect(missing).toEqual([])
@@ -832,10 +832,10 @@ describe('getProjects', () => {
           for (const source of cell.sources ?? []) {
             if (!('url' in source)) continue
             if (source.checked !== undefined && !isDay(source.checked)) {
-              problems.push(`${project.id} ${cell.verb}: ${source.checked}`)
+              problems.push(`${project.id} ${cell.property}: ${source.checked}`)
             }
             if (/\(.*\d{4}-\d{2}-\d{2}\)$/.test(source.title)) {
-              problems.push(`${project.id} ${cell.verb}: ${source.title}`)
+              problems.push(`${project.id} ${cell.property}: ${source.title}`)
             }
           }
         }

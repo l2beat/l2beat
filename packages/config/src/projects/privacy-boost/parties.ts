@@ -15,7 +15,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
   return defineParties({
     scope: 'Deposit WETH or USDC, transfer privately and withdraw on Base.',
     public: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'One address made 4,985 of 5,084 processed WETH deposits. Even counting portal addresses separately, only 43 addresses funded WETH deposits and 41 funded USDC deposits.',
         improvement: {
@@ -46,7 +46,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
       },
     },
     app: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'Sunnyside Labs serves a closed vault at every visit and can change it to read your notes.',
         improvement: RELEASE,
@@ -57,7 +57,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'bad',
         text: 'A changed vault can copy the recovery phrase that controls your account.',
         improvement: RELEASE,
@@ -71,7 +71,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
       },
     },
     servers: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: "The operator's server gets the login wallet and each private send's recipient, and Alchemy the wallet that submits a withdrawal.",
         improvement: {
@@ -97,7 +97,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'bad',
         text: 'Sunnyside Labs can cut off the hosted wallet. It offers no way to switch the backend or the RPC provider.',
         improvement: {
@@ -112,7 +112,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
           { title: 'Wallet SDK and server configuration', url: SDK },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'good',
         text: 'The vault signs the spend locally. The relay cannot change the signed recipient.',
         sources: [
@@ -122,7 +122,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
       },
     },
     keyholders: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: "The operator's enclave, the only relay the contracts allow, decrypts every transfer and note. Its code is closed.",
         improvement: {
@@ -137,7 +137,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'bad',
         text: `The enclave can refuse transfers. Without it, you can request a public withdrawal that reveals your account and notes. It takes ${delay}.`,
         improvement: {
@@ -155,7 +155,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'bad',
         text: `The ${multisig} admin multisig can upgrade the pool immediately, even while a forced withdrawal waits.`,
         improvement: {
@@ -168,7 +168,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
       },
     },
     codebreaker: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'An elliptic-curve break recovers the enclave key, opening transfers and direct deposits. Portal deposits publish no ciphertext.',
         improvement: {
@@ -191,7 +191,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
           },
         ],
       },
-      take: setupPower(
+      safety: setupPower(
         TRUSTED_SETUPS.PrivacyBoostv3,
         'The circuit setup has few contributors. Compromising either phase would allow forged proofs.',
       ),

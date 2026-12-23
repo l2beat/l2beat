@@ -13,7 +13,7 @@ export function payyParties(multisig: string) {
     scope:
       'Payy has halted settlement. These ratings cover historical transfers and whether holders can recover USDC on Ethereum.',
     public: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'The public note graph links deposits to withdrawals and fixes amounts along paths without splits or merges.',
         sources: [
@@ -59,7 +59,7 @@ export function payyParties(multisig: string) {
       },
     },
     app: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'Payy distributes a closed wallet that knows the owner and amount of each note it receives.',
         sources: [
@@ -73,7 +73,7 @@ export function payyParties(multisig: string) {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'bad',
         text: 'The closed Payy wallet holds your spending key. A malicious update could copy it.',
         sources: [
@@ -85,7 +85,7 @@ export function payyParties(multisig: string) {
       },
     },
     servers: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: "Payy's backend stores per wallet the deposit address, KYC record and the owner of every note the app reports.",
         sources: [
@@ -112,7 +112,7 @@ export function payyParties(multisig: string) {
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'bad',
         text: 'The backend can deny access by wallet or IP. Switching endpoints cannot restore settlement.',
         sources: [
@@ -123,7 +123,7 @@ export function payyParties(multisig: string) {
           { contract: 'RollupV1' },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'warning',
         text: 'Payy holds keys to payment links and ramp notes. Opening a payment link also exposes its secret to analytics.',
         sources: [
@@ -139,7 +139,7 @@ export function payyParties(multisig: string) {
       },
     },
     keyholders: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'Batch proofs contain commitments. Payy learns note owners separately when the app reports notes to its backend.',
         sources: [
@@ -150,7 +150,7 @@ export function payyParties(multisig: string) {
           { contract: 'RollupV1' },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'bad',
         text: 'Only Payy can prove new batches. Settlement has halted.',
         sources: [
@@ -158,7 +158,7 @@ export function payyParties(multisig: string) {
           { section: 'upgrades-and-governance' },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'bad',
         text: `The ${multisig} Payy multisig can upgrade the escrow immediately. Without a proven update from Payy, you cannot withdraw on Ethereum.`,
         sources: [
@@ -170,7 +170,7 @@ export function payyParties(multisig: string) {
       },
     },
     codebreaker: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'The public spend graph already reveals amounts along paths without splits or merges. Breaking elliptic curves leaves the note hashes intact.',
         sources: [
@@ -198,7 +198,7 @@ export function payyParties(multisig: string) {
           },
         ],
       },
-      take: setupPower(
+      safety: setupPower(
         TRUSTED_SETUPS.AztecIgnition,
         'The proofs rely on the public Aztec Ignition ceremony.',
       ),

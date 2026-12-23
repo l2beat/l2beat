@@ -44,7 +44,7 @@ export function privacyPoolsV2Parties(multisig: string) {
     scope:
       'Deposit ETH or USDC on Ethereum, swap into the other asset and pay a registered user. The recipient redeems the yield shares. Both accounts use wallet signatures.',
     public: {
-      see: {
+      privacy: {
         sentiment: 'warning',
         text: 'The public relay fee reveals which asset you sent. A recipient can hash each note’s label and find the first approved list containing that hash.',
         improvement: {
@@ -92,7 +92,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
     },
     app: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'Loading the verified release by its IPFS hash prevents 0xbow from replacing the page.',
         sources: [
@@ -102,7 +102,7 @@ export function privacyPoolsV2Parties(multisig: string) {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'good',
         text: 'The release hash fixes the code that signs payments and the files that generate proofs.',
         sources: [
@@ -114,7 +114,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
     },
     servers: {
-      see: {
+      privacy: {
         sentiment: 'warning',
         text: '0xbow can substitute a viewing key and read the recipient’s note. After a reshield, its label alone cannot identify the original deposit.',
         improvement: {
@@ -145,7 +145,7 @@ export function privacyPoolsV2Parties(multisig: string) {
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'warning',
         text: 'If 0xbow’s relayer or LI.FI stops, you need custom software, the approved list and the ASP’s current public key. Paying gas from linked addresses can expose the payment.',
         improvement: {
@@ -172,7 +172,7 @@ export function privacyPoolsV2Parties(multisig: string) {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'warning',
         text: 'LI.FI supplies the swap instructions for a reshield. The app checks that they contain your deposit data, but LI.FI can redirect the output.',
         improvement: {
@@ -191,7 +191,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
     },
     keyholders: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'The ASP postman can link the next spend to a deposit by approving only that deposit alongside decoys.',
         improvement: {
@@ -210,7 +210,7 @@ export function privacyPoolsV2Parties(multisig: string) {
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'bad',
         text: 'The ASP can reject either deposit, before or after the swap. Rejection or a vault pause leaves only a public exit. An Aave reserve freeze stops new deposits.',
         improvement: {
@@ -225,7 +225,7 @@ export function privacyPoolsV2Parties(multisig: string) {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'bad',
         text: `The ${multisig} Safe can upgrade the vault immediately. It can lower the tree limit, blocking ragequit once the tree fills. An Aave reserve pause blocks redemption of the shares you recover.`,
         improvement: {
@@ -243,7 +243,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
     },
     codebreaker: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'An elliptic-curve break recovers viewing keys from the Keystore, revealing registered accounts’ notes and their deposit history.',
         improvement: {
@@ -282,7 +282,7 @@ export function privacyPoolsV2Parties(multisig: string) {
           },
         ],
       },
-      take: setupPower(
+      safety: setupPower(
         TRUSTED_SETUPS.PrivacyPoolsV2,
         'A compromised phase of the Groth16 setup could let someone forge withdrawal proofs.',
       ),

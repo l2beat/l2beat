@@ -17,7 +17,7 @@ export const zkmoneyv6Parties = defineParties({
   scope:
     'Use Desktop to deposit DAI, pay privately on Aztec v6, move funds into sUSDS savings and withdraw to Ethereum. The ratings exclude ETH holdings.',
   public: {
-    see: {
+    privacy: {
       sentiment: 'warning',
       text: "A withdrawal hides among its own portal's depositors.",
       improvement: {
@@ -56,7 +56,7 @@ export const zkmoneyv6Parties = defineParties({
     },
   },
   app: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: 'The Desktop release rebuilds from public source.',
       sources: [
@@ -66,7 +66,7 @@ export const zkmoneyv6Parties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'good',
       text: 'Desktop has no automatic updater. You choose when to install a new release.',
       sources: [
@@ -75,7 +75,7 @@ export const zkmoneyv6Parties = defineParties({
     },
   },
   servers: {
-    see: {
+    privacy: {
       sentiment: 'warning',
       text: "Aztec Labs' default node and Alchemy tie deposits and withdrawals per session. Own nodes for both chains avoid it.",
       improvement: {
@@ -110,7 +110,7 @@ export const zkmoneyv6Parties = defineParties({
         },
       ],
     },
-    stop: {
+    liveness: {
       sentiment: 'warning',
       text: 'Desktop blocks withdrawals if the recipient check fails. Without Aztec Labs’ services, you need your own nodes, contract lists and a client that pays fees directly.',
       improvement: {
@@ -138,7 +138,7 @@ export const zkmoneyv6Parties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'warning',
       text: 'Aztec Labs can redirect new deposits by changing the unsigned lists that supply the portal and deposit factory.',
       improvement: {
@@ -158,7 +158,7 @@ export const zkmoneyv6Parties = defineParties({
     },
   },
   keyholders: {
-    see: {
+    privacy: {
       sentiment: 'warning',
       text: 'Enclaves decrypt the operations they sign. Keeping that data from the host depends on AWS Nitro isolating the code the registry accepts. The image is reproducible.',
       improvement: {
@@ -178,7 +178,7 @@ export const zkmoneyv6Parties = defineParties({
         },
       ],
     },
-    stop: {
+    liveness: {
       sentiment: 'warning',
       text: 'If all registered signers disappear, withdrawals stop until someone registers a new enclave. Anyone with an AWS account can, but AWS can refuse them. Aztec’s escape hatch requires a bond, selection and a block proof.',
       improvement: {
@@ -209,7 +209,7 @@ export const zkmoneyv6Parties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'warning',
       text: 'Even a refund requires a registered signature. If all signers disappear, the portal keeps your funds until someone registers a new enclave on AWS.',
       improvement: {
@@ -229,7 +229,7 @@ export const zkmoneyv6Parties = defineParties({
     },
   },
   codebreaker: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'An elliptic-curve break opens notes sent to published Aztec addresses. Encrypted sweeps and withdrawals then link both ends.',
       improvement: {
@@ -257,7 +257,7 @@ export const zkmoneyv6Parties = defineParties({
         },
       ],
     },
-    take: setupPower(
+    safety: setupPower(
       TRUSTED_SETUPS.AztecIgnition,
       'The proofs rely on the Aztec Ignition ceremony. The portal also requires a registered enclave signature.',
     ),

@@ -15,9 +15,9 @@ describe(PartiesCell.name, () => {
     description: `Reason for ${id}`,
     sentiment: 'warning' as const,
     powers: {
-      see: { sentiment: 'good', text: '' },
-      stop: { sentiment: 'UnderReview', text: '' },
-      take: { sentiment: 'warning', text: '' },
+      privacy: { sentiment: 'good', text: '' },
+      liveness: { sentiment: 'UnderReview', text: '' },
+      safety: { sentiment: 'warning', text: '' },
     } as const,
   }))
 
@@ -43,9 +43,9 @@ describe(PartiesCell.name, () => {
   it('shows each power even when the worst one hides an incomplete review', () => {
     const text = description(false)
     for (const label of [
-      'See',
-      'Stop',
-      'Take',
+      'Privacy',
+      'Liveness',
+      'Safety',
       'Low risk',
       'Not reviewed',
       'Limited protection',

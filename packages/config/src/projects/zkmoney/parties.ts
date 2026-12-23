@@ -14,7 +14,7 @@ export const zkmoneyParties = defineParties({
   scope:
     'Desktop 0.5.0 handled DAI payments and sUSDS savings on Aztec v5. We assess Desktop 0.13.0 refunds to Ethereum or Aztec v6, including the alternative recovery tools in 0.1.33.',
   public: {
-    see: {
+    privacy: {
       sentiment: 'warning',
       text: 'Only zk.money users on Aztec v5 provide cover. Refunds publish amounts that can identify individual deposits.',
       sources: [
@@ -53,14 +53,14 @@ export const zkmoneyParties = defineParties({
     },
   },
   app: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'Aztec Labs distributed the Desktop wallet that reads your private notes. We could not verify the bundle against its published source.',
       sources: [
         { section: 'reference-app', title: 'Reference app and build details' },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'bad',
       text: 'Desktop does not show which payout contract your passkey authorizes. A malicious build could redirect the refund.',
       sources: [
@@ -87,7 +87,7 @@ export const zkmoneyParties = defineParties({
     },
   },
   servers: {
-    see: {
+    privacy: {
       sentiment: 'warning',
       text: 'The v5 node sees the note hashes and nullifiers your wallet checks together for a refund. Your own archive keeps these queries local.',
       sources: [
@@ -103,7 +103,7 @@ export const zkmoneyParties = defineParties({
         },
       ],
     },
-    stop: {
+    liveness: {
       sentiment: 'warning',
       text: 'If Aztec Labs stops serving the wallet, you need the v5 archive, a trusted contract list and a custom client. You can submit the signed refund from your own Ethereum wallet.',
       sources: [
@@ -123,7 +123,7 @@ export const zkmoneyParties = defineParties({
         { section: 'upgrades-and-governance' },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'warning',
       text: 'The wallet sets the recipient but loads the payout contract from an unsigned list. Aztec Labs can substitute that contract before you sign.',
       sources: [
@@ -151,7 +151,7 @@ export const zkmoneyParties = defineParties({
     },
   },
   keyholders: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'Registered enclaves read the refunds they sign. The approved sUSDS image is unpublished, so its handling of plaintext cannot be checked.',
       sources: [
@@ -161,7 +161,7 @@ export const zkmoneyParties = defineParties({
         },
       ],
     },
-    stop: {
+    liveness: {
       sentiment: 'bad',
       text: 'sUSDS refunds depend on existing signers while the approved image is unavailable. For DAI, you can run the published image on AWS Nitro and register your own enclave.',
       sources: [
@@ -188,7 +188,7 @@ export const zkmoneyParties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'bad',
       verdict: 'Can block exits',
       text: 'Without a registered signature, the portal keeps your funds. The missing sUSDS image prevents holders from registering their own replacement.',
@@ -200,7 +200,7 @@ export const zkmoneyParties = defineParties({
     },
   },
   codebreaker: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'Whoever breaks elliptic curves decrypts the notes and payment events published to Ethereum.',
       sources: [
@@ -218,7 +218,7 @@ export const zkmoneyParties = defineParties({
         },
       ],
     },
-    take: setupPower(
+    safety: setupPower(
       TRUSTED_SETUPS.AztecIgnition,
       'The proofs rely on the Aztec Ignition ceremony. The portal also requires a registered enclave signature.',
     ),

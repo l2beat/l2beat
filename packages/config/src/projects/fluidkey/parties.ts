@@ -21,7 +21,7 @@ export const fluidkeyParties = defineParties({
   scope:
     'Receive payments at fresh Safe addresses on Ethereum and spend them without auto-earn or Hide Trail.',
   public: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: 'Claims of Fluidkey’s score token show thousands of possible owners for a fresh Safe.',
       sources: [
@@ -69,7 +69,7 @@ export const fluidkeyParties = defineParties({
     },
   },
   app: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'Fluidkey, or whoever controls app.fluidkey.com, serves closed code at each visit that reads every address.',
       improvement: RELEASE,
@@ -82,7 +82,7 @@ export const fluidkeyParties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'bad',
       text: 'A changed Fluidkey page can copy your spending key.',
       improvement: RELEASE,
@@ -96,7 +96,7 @@ export const fluidkeyParties = defineParties({
     },
   },
   servers: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: "Fluidkey's server gets the viewing key at signup and regenerates every Safe of the account.",
       improvement: {
@@ -114,7 +114,7 @@ export const fluidkeyParties = defineParties({
         },
       ],
     },
-    stop: {
+    liveness: {
       sentiment: 'bad',
       text: 'Without Fluidkey you lose automatic address generation and payment discovery. You can recover existing Safes with SARA and spend through Eternal Safe.',
       improvement: {
@@ -132,7 +132,7 @@ export const fluidkeyParties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'bad',
       text: 'Fluidkey prepares the transfers for your payment. One confirmation signs the entire list, which can include transfers from every Safe.',
       improvement: {
@@ -153,7 +153,7 @@ export const fluidkeyParties = defineParties({
     },
   },
   keyholders: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: 'The Safe records a one-time owner. It does not record the Fluidkey account.',
       sources: [
@@ -163,7 +163,7 @@ export const fluidkeyParties = defineParties({
         },
       ],
     },
-    stop: {
+    liveness: {
       sentiment: 'good',
       text: 'You can sign and submit a transaction from a recovered Safe without Fluidkey’s permission.',
       sources: [
@@ -177,7 +177,7 @@ export const fluidkeyParties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'good',
       text: 'A fresh Safe receives the payment directly. Without auto-earn, no relayer has permission to invest it.',
       sources: [
@@ -191,7 +191,7 @@ export const fluidkeyParties = defineParties({
     },
   },
   codebreaker: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: 'No announcement links a Safe to your account. Use a fresh sign-in wallet that never sends a transaction.',
       sources: [
@@ -218,7 +218,7 @@ export const fluidkeyParties = defineParties({
         },
       ],
     },
-    take: NO_TRUSTED_SETUP,
+    safety: NO_TRUSTED_SETUP,
   },
 })
 

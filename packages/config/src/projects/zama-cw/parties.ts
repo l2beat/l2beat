@@ -29,7 +29,7 @@ export function zamaCwParties(v: {
     scope:
       'Wrap USDC, transfer cUSDC privately and unwrap it on Ethereum. The ratings exclude swaps and yield vaults.',
     public: {
-      see: {
+      privacy: {
         sentiment: 'warning',
         text: 'If a new address wraps 100 USDC and receives nothing else, anyone can tell that its first payment is at most 100 cUSDC.',
         improvement: {
@@ -63,7 +63,7 @@ export function zamaCwParties(v: {
       },
     },
     app: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'Zama serves the app on each visit. It can change the code to collect amounts before encryption.',
         improvement: RELEASE,
@@ -82,7 +82,7 @@ export function zamaCwParties(v: {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'bad',
         text: 'Zama can change the amount before encryption. Your wallet signs an opaque value and cannot check how much leaves your balance.',
         improvement: RELEASE,
@@ -96,7 +96,7 @@ export function zamaCwParties(v: {
       },
     },
     servers: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'The app encrypts the transfer amount on your device. The relay receives the encrypted input and its proof.',
         sources: [
@@ -110,7 +110,7 @@ export function zamaCwParties(v: {
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'warning',
         text: 'Zama can block the app through screening or refuse relay requests. A separate client can submit requests directly to the Gateway and pay in ETH and ZAMA.',
         improvement: {
@@ -132,7 +132,7 @@ export function zamaCwParties(v: {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'good',
         text: 'The app computes an identifier for each encrypted input and rejects any mismatch in the relay’s reply. The relay cannot substitute another amount.',
         sources: [
@@ -145,7 +145,7 @@ export function zamaCwParties(v: {
       },
     },
     keyholders: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: `Any ${v.kmsKeyThreshold} of ${v.kmsSignerCount} KMS operators can decrypt every amount. Governance can also appoint an observer immediately.`,
         improvement: {
@@ -165,7 +165,7 @@ export function zamaCwParties(v: {
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'bad',
         text: `Encrypted inputs need ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessor signatures. A Gateway pauser can stop new requests. The cUSDC wrapper checks USDC’s blacklist again after the burn, before paying out.`,
         improvement: {
@@ -178,7 +178,7 @@ export function zamaCwParties(v: {
           { section: 'upgrades-and-governance' },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'bad',
         text: `Governance can upgrade wrappers immediately. Any ${v.kmsThreshold} of ${v.kmsSignerCount} KMS signers can authorize an incorrect payout. Without a quorum, you cannot unwrap.`,
         improvement: {
@@ -193,7 +193,7 @@ export function zamaCwParties(v: {
       },
     },
     codebreaker: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'An elliptic-curve break recovers wallet and governance keys. While the KMS answers, those keys authorize decryption of past amounts.',
         improvement: {
@@ -221,7 +221,7 @@ export function zamaCwParties(v: {
           },
         ],
       },
-      take: NO_TRUSTED_SETUP,
+      safety: NO_TRUSTED_SETUP,
     },
   })
 }

@@ -153,7 +153,11 @@ function tracker(
       name: id,
       icon: '',
       href: '',
-      keyholders: { value: 'Can take', sentiment: 'bad', description: '' },
+      keyholders: {
+        value: 'Safety at risk',
+        sentiment: 'bad',
+        description: '',
+      },
       valueSecured: VALUE_AT_BASE - sum(WITHDRAWN.slice(0, valueHours)),
       flows: {
         depositsUsd: 0,
