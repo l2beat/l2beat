@@ -1,6 +1,5 @@
 import { Address32, EthereumAddress } from '@l2beat/shared-pure'
-import { keccak256 } from 'viem'
-import { findParsedBefore } from './logScan'
+import { keccak256, toEventSelector } from 'viem'
 import {
   createEventParser,
   createInteropEventType,
@@ -103,9 +102,11 @@ const parseEscrowWithdrawal = createEventParser(
   'event EscrowWithdrawal(bytes32 secret)',
 )
 
-const parseTransfer = createEventParser(
-  'event Transfer(address indexed from, address indexed to, uint256 value)',
-)
+// tokens leave a source escrow only with one of these events, or in a rescue after 8 days
+const ESCROW_END_TOPICS: (string | undefined)[] = [
+  toEventSelector('event EscrowWithdrawal(bytes32 secret)'),
+  toEventSelector('event EscrowCancelled()'),
+]
 
 const DstEscrowCreated = createInteropEventType<{
   escrow: EthereumAddress
@@ -118,7 +119,6 @@ const EscrowWithdrawal = createInteropEventType<{
 }>('oneinch-fusion-plus.EscrowWithdrawal', { direction: 'incoming' })
 
 const SrcEscrowCreated = createInteropEventType<{
-  escrow?: EthereumAddress
   hashlock: `0x${string}`
   srcTokenAddress: Address32
   srcAmount: bigint
@@ -202,17 +202,18 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
         (n) => n.chainId,
         Number(dstImmutablesComplement.chainId),
       )
+
+      // we do not see the other end on a one-sided chain, so somebody could swap borrowed tokens with themselves.
+      // those have to go back in the same transaction, so a swap counts only if no escrow pays out in it
+      if (
+        this.oneSidedChains.includes($dstChain) &&
+        input.txLogs.some((log) => ESCROW_END_TOPICS.includes(log.topics[0]))
+      ) {
+        return
+      }
+
       return [
         SrcEscrowCreated.create(input, {
-          // the event does not name the escrow, but the deposit goes there right before it
-          escrow: findParsedBefore(
-            input.txLogs,
-            input.log.logIndex ?? -1,
-            (log) => {
-              const transfer = parseTransfer(log, null)
-              return transfer && EthereumAddress(transfer.to)
-            },
-          ),
           hashlock: srcImmutables.hashlock,
           srcTokenAddress: toTokenAddress(srcImmutables.token),
           srcAmount: srcImmutables.amount,
@@ -277,14 +278,10 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
   }
 
   private matchOneSidedSwap(
-    escrowWithdrawal: InteropEvent<{
-      escrow: EthereumAddress
-      hashlock: `0x${string}`
-    }>,
+    escrowWithdrawal: InteropEvent<{ hashlock: `0x${string}` }>,
     db: InteropEventDb,
   ): MatchResult | undefined {
     const srcEscrowCreated = db.find(SrcEscrowCreated, {
-      escrow: escrowWithdrawal.args.escrow,
       hashlock: escrowWithdrawal.args.hashlock,
       ctx: { chain: escrowWithdrawal.ctx.chain },
     })
@@ -292,11 +289,6 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
 
     const dstChain = srcEscrowCreated.args.$dstChain
     if (!this.oneSidedChains.includes(dstChain)) return
-
-    // in one transaction, somebody could swap borrowed tokens with themselves
-    if (srcEscrowCreated.ctx.txHash === escrowWithdrawal.ctx.txHash) {
-      return [Result.Ignore([srcEscrowCreated, escrowWithdrawal])]
-    }
 
     return [
       Result.Transfer('oneinch-fusion-plus.Transfer', {
