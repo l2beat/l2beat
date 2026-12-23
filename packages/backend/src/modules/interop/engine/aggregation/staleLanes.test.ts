@@ -57,22 +57,6 @@ describe('staleLanes', () => {
       )
     })
 
-    it('marks CCTP lanes of hyperliquid when hyperevm lags', () => {
-      const stale = getStaleChains(
-        [
-          {
-            id: 'p',
-            plugins: [{ plugin: 'cctp-v2', bridgeType: 'burnAndMint' }],
-          },
-        ],
-        new Map([['cctp-v2', new Set(['hyperevm'])]]),
-      )
-
-      expect(stale.get('p:burnAndMint')).toEqual(
-        new Set(['hyperevm', 'hyperliquid']),
-      )
-    })
-
     it('ignores projects whose plugins do not lag', () => {
       const stale = getStaleChains(
         [{ id: 'p', plugins: [{ plugin: 'relay', bridgeType: 'nonMinting' }] }],
@@ -198,6 +182,39 @@ describe('staleLanes', () => {
       expect(result.aggregatedTransfers).toEqual([
         aggregatedTransfer('p', 'ethereum', 'avalanche', to, 1, {
           bridgeType: 'lockAndMint',
+        }),
+      ])
+    })
+
+    it('carries CCTP deposits to hyperliquid but not withdrawals when hyperevm lags', () => {
+      const bridgeType = 'burnAndMint'
+      const lanes = (timestamp: UnixTime, count: number) =>
+        snapshot({
+          transfers: [
+            ['arbitrum', 'hyperliquid'],
+            ['hyperliquid', 'arbitrum'],
+          ].map(([src, dst]) =>
+            aggregatedTransfer('p', src, dst, timestamp, count, { bridgeType }),
+          ),
+        })
+
+      const result = carryForwardStaleLanes(
+        lanes(to, 1),
+        lanes(previousTimestamp, 10),
+        getStaleChains(
+          [{ id: 'p', plugins: [{ plugin: 'cctp-v2', bridgeType }] }],
+          new Map([['cctp-v2', new Set(['hyperevm'])]]),
+        ),
+        to,
+      )
+
+      expect(result.aggregatedTransfers).toEqual([
+        aggregatedTransfer('p', 'hyperliquid', 'arbitrum', to, 1, {
+          bridgeType,
+        }),
+        aggregatedTransfer('p', 'arbitrum', 'hyperliquid', to, 10, {
+          bridgeType,
+          carriedFrom: previousTimestamp,
         }),
       ])
     })
