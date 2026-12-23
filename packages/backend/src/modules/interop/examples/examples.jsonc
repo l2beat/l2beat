@@ -2128,12 +2128,14 @@
         "chain": "base",
         "tx": "0x8c87a86b01aef7b90b8cd25d29b2103a6d3b5b97fc9b9a9b2768a8c0698891b5"
       },
-      // Messages of other contracts, Ethereum -> Arc and HyperEVM -> Arbitrum.
-      // They look like burns but move no USDC, so they must give no transfer
+      // The rest looks like a burn but was not sent by TokenMessengerV2, so it must
+      // give no transfer. Ethereum -> Arc: cirBTC through Circle's
+      // CrossChainTokenService, which uses another format
       {
         "chain": "ethereum",
         "tx": "0xe84d4cb76cab4441b643e7694a2c8988850d55a07eb7583e474221814088d0a6"
       },
+      // HyperEVM -> Arbitrum: a message of an app that moves no tokens
       {
         "chain": "hyperevm",
         "tx": "0x08e3f33251c9594d3d8b1d8d5b8134ce1e841e9c8c13f125c31effd993721188"

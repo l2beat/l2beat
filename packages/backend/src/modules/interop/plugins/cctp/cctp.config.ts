@@ -92,7 +92,7 @@ const OVERRIDES_V1 = [
 ]
 
 // https://developers.circle.com/cctp/evm-smart-contracts
-// A chain that is not EVM also needs its token contract in cctp-v2.plugin.ts
+// If TokenMessengerV2 has another address on a chain, add it to cctp-v2.plugin.ts too
 // chainconfeeg actual override
 const OVERRIDES_V2 = [
   { chain: 'solana', domain: 5 },

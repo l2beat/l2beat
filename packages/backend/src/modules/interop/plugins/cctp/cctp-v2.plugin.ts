@@ -87,9 +87,11 @@ import {
 } from './cctp.utils'
 
 // Anybody can send a message that looks like a burn, so we only capture the ones
-// from Circle's token contract. It has the same address on all EVM chains. The
-// others come from its `remoteTokenMessengers`, cut to the last 20 bytes.
-const EVM_TOKEN_MESSENGER = EthereumAddress(
+// from Circle's TokenMessengerV2. That leaves out its CrossChainTokenService (EURC,
+// cirBTC, WETH), which uses another format. Most EVM chains share the default
+// address, EDGE does not. The others are its `remoteTokenMessengers`, cut to the
+// last 20 bytes.
+const DEFAULT_TOKEN_MESSENGER = EthereumAddress(
   '0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d',
 )
 const TOKEN_MESSENGERS: Record<string, EthereumAddress> = {
@@ -101,7 +103,7 @@ const TOKEN_MESSENGERS: Record<string, EthereumAddress> = {
 function isTokenMessenger(chain: string, sender: EthereumAddress) {
   // Chains we do not support yet have to stay visible on the coverage page
   if (chain.startsWith('Unknown_')) return true
-  return sender === (TOKEN_MESSENGERS[chain] ?? EVM_TOKEN_MESSENGER)
+  return sender === (TOKEN_MESSENGERS[chain] ?? DEFAULT_TOKEN_MESSENGER)
 }
 
 // Some HyperEVM system-origin CCTP burns, e.g. Hyperliquid CoreDepositWallet
