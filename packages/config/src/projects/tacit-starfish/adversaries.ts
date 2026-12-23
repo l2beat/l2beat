@@ -240,7 +240,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
     },
     {
       name: 'Account',
-      text: 'Choose "Use a recovery phrase instead" and make a new account from 24 words, not from your wallet.',
+      text: 'Choose "Use a recovery phrase instead" and make a new account from 24 words, not from your wallet. Move the balance of an older account there with a private send.',
       against: ['networkObserver', 'futureAdversary'],
     },
     {
