@@ -21,7 +21,7 @@ describe(getPrivacyTrustedSetup.name, () => {
     longDescription: 'Long trusted setup description.',
   }
 
-  it('returns the first trusted setup without the proof system, labelled with its participants', () => {
+  it('returns the trusted setup without the proof system, labelled with its participants', () => {
     expect(
       getPrivacyTrustedSetup([
         { ...trustedSetup, participantCount: 123, proofSystem },
@@ -81,6 +81,72 @@ describe(getPrivacyTrustedSetup.name, () => {
     expect(noSetup.id).toEqual('NoSetup')
     expect(noSetup.risk).toEqual('None')
     expect(noSetup.label).toEqual('No setup')
+  })
+
+  describe('with several proof systems', () => {
+    const ziren = {
+      ...trustedSetup,
+      name: 'Transparent setup',
+      risk: 'N/A' as const,
+      proofSystem: { ...proofSystem, id: 'ziren', name: 'Ziren' },
+    }
+    const sp1 = {
+      ...trustedSetup,
+      name: 'SP1 ceremony',
+      risk: 'yellow' as const,
+      proofSystem: { ...proofSystem, id: 'sp1', name: 'SP1' },
+    }
+    const risc0 = {
+      ...trustedSetup,
+      name: 'Risc0 ceremony',
+      risk: 'red' as const,
+      proofSystem: { ...proofSystem, id: 'risc0', name: 'Risc0' },
+    }
+
+    it('takes the weakest setup when one proof is enough (1-of-2)', () => {
+      for (const setups of [
+        [ziren, sp1],
+        [sp1, ziren],
+      ]) {
+        const result = getPrivacyTrustedSetup(setups)
+        expect(result.name).toEqual('SP1 ceremony')
+        expect(result.risk).toEqual('yellow')
+        expect(result.shortDescription).toEqual(sp1.shortDescription)
+      }
+    })
+
+    it('takes the strongest setup when both proofs are required (2-of-2), and says why', () => {
+      for (const setups of [
+        [ziren, sp1],
+        [sp1, ziren],
+      ]) {
+        const result = getPrivacyTrustedSetup(setups, true)
+        expect(result.name).toEqual('Transparent setup')
+        expect(result.risk).toEqual('N/A')
+        expect(result.shortDescription).toEqual(
+          'Ziren and SP1 proofs are both required. Forging one is not enough, so the strongest setup counts. SP1 alone would be rated yellow.',
+        )
+      }
+    })
+
+    it('names every weaker proof system when more than two are required', () => {
+      expect(
+        getPrivacyTrustedSetup([sp1, ziren, risc0], true).shortDescription,
+      ).toEqual(
+        'Ziren, SP1, and Risc0 proofs are all required. Forging one is not enough, so the strongest setup counts. Risc0 alone would be rated red. SP1 alone would be rated yellow.',
+      )
+    })
+
+    it('rates a proof system by its weakest setup even when every proof is required', () => {
+      const zirenWrapped = {
+        ...ziren,
+        name: 'Wrap ceremony',
+        risk: 'red' as const,
+      }
+      expect(
+        getPrivacyTrustedSetup([ziren, zirenWrapped, sp1], true).name,
+      ).toEqual('SP1 ceremony')
+    })
   })
 })
 
