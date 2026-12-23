@@ -1,4 +1,4 @@
-import type { PartyVerb } from '@l2beat/config'
+import type { PartyProperty } from '@l2beat/config'
 import {
   Tooltip,
   TooltipContent,
@@ -12,7 +12,11 @@ import { TableLink } from '~/components/table/TableLink'
 import { cn } from '~/utils/cn'
 import { sentimentToOpaqueBgColor } from '~/utils/sentiment'
 import { PARTIES } from './partiesUi'
-import { PARTY_RISK, PARTY_VERBS, type PartyRosetteValue } from './partyDetails'
+import {
+  PARTY_PROPERTIES,
+  PARTY_RISK,
+  type PartyRosetteValue,
+} from './partyDetails'
 
 interface Props {
   isUnderReview: boolean
@@ -66,7 +70,7 @@ export function PartiesCell({
   )
 }
 
-const verbs = Object.keys(PARTY_VERBS) as PartyVerb[]
+const properties = Object.keys(PARTY_PROPERTIES) as PartyProperty[]
 
 function PowerTable({ values }: { values: PartyRosetteValue[] }) {
   return (
@@ -74,9 +78,9 @@ function PowerTable({ values }: { values: PartyRosetteValue[] }) {
       <thead>
         <tr>
           <th className="pr-4 text-heading-16">{PARTIES.title}</th>
-          {verbs.map((verb) => (
-            <th key={verb} className="px-2 text-center text-label-value-14">
-              {PARTY_VERBS[verb]}
+          {properties.map((property) => (
+            <th key={property} className="px-2 text-center text-label-value-14">
+              {PARTY_PROPERTIES[property]}
             </th>
           ))}
         </tr>
@@ -92,10 +96,10 @@ function PowerTable({ values }: { values: PartyRosetteValue[] }) {
                 </TooltipHtmlCopyOnly>
               )}
             </th>
-            {verbs.map((verb) => {
-              const risk = value.powers[verb]?.sentiment ?? 'neutral'
+            {properties.map((property) => {
+              const risk = value.powers[property]?.sentiment ?? 'neutral'
               return (
-                <td key={verb} className="pt-2.5 text-center">
+                <td key={property} className="pt-2.5 text-center">
                   <span className="sr-only">{PARTY_RISK[risk]}</span>
                   {risk === 'UnderReview' || risk === 'neutral' ? (
                     <span aria-hidden="true" className="text-secondary">

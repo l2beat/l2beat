@@ -4,9 +4,9 @@ import type {
   PartyCell,
   PartyId,
   PartyImprovement,
+  PartyProperty,
   PartySentiment,
   PartySlice,
-  PartyVerb,
   ProjectParties,
   TrustedSetup,
 } from '../types'
@@ -82,10 +82,14 @@ export const PARTY_ORDER: PartyId[] = [
   'codebreaker',
 ]
 
-/** A slice names the verb of its worst cell, in this order on a tie. */
-const VERB_PRIORITY: Record<PartyVerb, number> = { take: 3, see: 2, stop: 1 }
+/** A slice names the property of its worst cell, in this order on a tie. */
+const PROPERTY_PRIORITY: Record<PartyProperty, number> = {
+  safety: 3,
+  privacy: 2,
+  liveness: 1,
+}
 /** The order the cells are listed in. */
-const VERB_ORDER: PartyVerb[] = ['see', 'stop', 'take']
+const PROPERTY_ORDER: PartyProperty[] = ['privacy', 'liveness', 'safety']
 
 const SEVERITY: Record<PartySentiment, number> = {
   neutral: -1,
@@ -96,10 +100,19 @@ const SEVERITY: Record<PartySentiment, number> = {
   bad: 2,
 }
 
+const PROPERTY_VALUE: Record<
+  PartyProperty,
+  Record<'warning' | 'bad', string>
+> = {
+  privacy: { warning: 'Limited privacy', bad: 'Privacy at risk' },
+  liveness: { warning: 'Limited liveness', bad: 'Liveness at risk' },
+  safety: { warning: 'Limited safety', bad: 'Safety at risk' },
+}
+
 export function getPartyValue(
   id: PartyId,
   sentiment: PartySentiment,
-  verb: PartyVerb,
+  property: PartyProperty,
 ) {
   switch (sentiment) {
     case 'neutral':
@@ -112,20 +125,16 @@ export function getPartyValue(
     case 'warning':
       // Yellow can mean limited reach, advance notice or a costly workaround.
       // Neither the extent of disclosure nor the amount exposed follows from it.
-      if (verb === 'stop')
-        return sentiment === 'bad' ? 'Can stop' : 'Can disrupt'
-      if (verb === 'see')
-        return sentiment === 'bad' ? 'Can see' : 'Privacy at risk'
-      if (id === 'codebreaker') return 'Setup risk'
-      return sentiment === 'bad' ? 'Can take' : 'Funds at risk'
+      if (id === 'codebreaker' && property === 'safety') return 'Setup risk'
+      return PROPERTY_VALUE[property][sentiment]
   }
 }
 
-/** Derives each slice from its cells: the worst colour and the verb it names. */
+/** Derives each slice from its cells: the worst colour and the property it names. */
 export function defineParties(config: PartiesConfig): ProjectParties {
   // Breaking cryptography can only add to the public record.
-  const archived = config.codebreaker.see?.sentiment
-  const present = config.public.see.sentiment
+  const archived = config.codebreaker.privacy?.sentiment
+  const present = config.public.privacy.sentiment
   if (archived && archived !== 'UnderReview' && present !== 'UnderReview') {
     assert(
       SEVERITY[archived] >= SEVERITY[present],
@@ -135,21 +144,23 @@ export function defineParties(config: PartiesConfig): ProjectParties {
   return {
     scope: config.scope,
     slices: PARTY_ORDER.map((id): PartySlice => {
-      const byVerb: Partial<Record<PartyVerb, PartyCell>> = config[id]
-      const cells = VERB_ORDER.flatMap((verb) => {
-        const cell = byVerb[verb]
+      const byProperty: Partial<Record<PartyProperty, PartyCell>> = config[id]
+      const cells = PROPERTY_ORDER.flatMap((property) => {
+        const cell = byProperty[property]
         if (!cell) return []
         assert(
           !cell.improvement ||
             (cell.sentiment !== 'UnderReview' &&
               SEVERITY[cell.improvement.to] < SEVERITY[cell.sentiment]),
-          `${id} ${verb}: the improvement must name a better colour`,
+          `${id} ${property}: the improvement must name a better colour`,
         )
-        return [{ ...cell, verb }]
+        return [{ ...cell, property }]
       })
-      const { sentiment, verb, verdict } = cells.reduce((a, b) => {
+      const { sentiment, property, verdict } = cells.reduce((a, b) => {
         if (a.sentiment === b.sentiment) {
-          return VERB_PRIORITY[a.verb] > VERB_PRIORITY[b.verb] ? a : b
+          return PROPERTY_PRIORITY[a.property] > PROPERTY_PRIORITY[b.property]
+            ? a
+            : b
         }
         return SEVERITY[a.sentiment] > SEVERITY[b.sentiment] ? a : b
       })
@@ -157,9 +168,11 @@ export function defineParties(config: PartiesConfig): ProjectParties {
         id,
         ...PARTIES[id],
         sentiment,
-        verb:
-          sentiment === 'good' || sentiment === 'neutral' ? undefined : verb,
-        value: verdict ?? getPartyValue(id, sentiment, verb),
+        property:
+          sentiment === 'good' || sentiment === 'neutral'
+            ? undefined
+            : property,
+        value: verdict ?? getPartyValue(id, sentiment, property),
         cells,
       }
     }),

@@ -16,7 +16,7 @@ export const strk20Parties = defineParties({
   scope:
     'Deposit STRK or USDC from a Starknet address, pay an existing contact and withdraw on Starknet.',
   public: {
-    see: {
+    privacy: {
       sentiment: 'warning',
       text: 'By 19 December 2026, 1,053 addresses had deposited USDC. Excluding addresses that received at least 90% back leaves 575 for USDC and 1,985 for STRK.',
       improvement: {
@@ -42,14 +42,14 @@ export const strk20Parties = defineParties({
     },
   },
   app: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: 'The verified, unpacked Bramble release keeps automatic updates off. A store update could read your viewing keys.',
       sources: [
         { title: 'Bramble build instructions', url: BRAMBLE + 'BUILDING.md' },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'good',
       text: 'Loading the verified extension unpacked prevents automatic replacement of the code handling your account key.',
       sources: [
@@ -63,7 +63,7 @@ export const strk20Parties = defineParties({
     },
   },
   servers: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'Bramble sends your viewing key to the gateway by default. Even with local discovery, a screened deposit gives it to the prover.',
       improvement: {
@@ -95,7 +95,7 @@ export const strk20Parties = defineParties({
         },
       ],
     },
-    stop: {
+    liveness: {
       sentiment: 'bad',
       text: 'You can run discovery and proving locally. Depositing from Starknet still requires a credentialed prover to obtain the screening signature.',
       improvement: {
@@ -113,7 +113,7 @@ export const strk20Parties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'good',
       text: 'Bramble checks the paymaster’s reply against the calls it built. The proof checks the account signature before sending actions to the pool.',
       sources: [
@@ -139,7 +139,7 @@ export const strk20Parties = defineParties({
     },
   },
   keyholders: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'The auditor key decrypts every escrowed viewing key, and the governance multisig can replace it at once.',
       improvement: {
@@ -153,7 +153,7 @@ export const strk20Parties = defineParties({
         },
       ],
     },
-    stop: {
+    liveness: {
       sentiment: 'bad',
       text: 'The screener can refuse deposits from Starknet addresses. StarkWare can omit your transaction. Starknet’s Security Council can intervene but has no deadline.',
       improvement: {
@@ -172,7 +172,7 @@ export const strk20Parties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'bad',
       text: 'You cannot force Starknet to include a withdrawal. The governance multisig can upgrade the pool immediately.',
       improvement: {
@@ -190,7 +190,7 @@ export const strk20Parties = defineParties({
     },
   },
   codebreaker: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'An elliptic-curve break recovers each viewing key directly from the public key stored beside the account, revealing its history.',
       improvement: {
@@ -217,7 +217,7 @@ export const strk20Parties = defineParties({
         },
       ],
     },
-    take: NO_TRUSTED_SETUP,
+    safety: NO_TRUSTED_SETUP,
   },
 })
 

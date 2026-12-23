@@ -16,7 +16,7 @@ export const umbraParties = defineParties({
   scope:
     'Receive an ERC-20 payment at a stealth address and withdraw it on Ethereum using the hosted Umbra app.',
   public: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: 'A payment could belong to anyone registered when it was sent. Reusing a withdrawal address can identify the recipient.',
       sources: [
@@ -47,7 +47,7 @@ export const umbraParties = defineParties({
     },
   },
   app: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'ScopeLift can change the hosted page to read your viewing key and identify your payments.',
       improvement: RELEASE,
@@ -60,7 +60,7 @@ export const umbraParties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'bad',
       text: 'The page derives the key that signs withdrawals. A changed page can use it without a separate wallet prompt.',
       improvement: RELEASE,
@@ -75,7 +75,7 @@ export const umbraParties = defineParties({
     },
   },
   servers: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'The hosted app queries the indexer with your registered address. Its withdrawal requests let ScopeLift associate the payments you spend with that address.',
       improvement: {
@@ -123,7 +123,7 @@ export const umbraParties = defineParties({
         },
       ],
     },
-    stop: {
+    liveness: {
       sentiment: 'warning',
       text: 'If ScopeLift refuses to relay, export the stealth key and withdraw directly. Pay gas from a wallet with no link to you.',
       improvement: {
@@ -139,7 +139,7 @@ export const umbraParties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'warning',
       text: 'The payer’s RPC can substitute the recipient’s stealth keys and redirect that payment.',
       improvement: {
@@ -156,12 +156,12 @@ export const umbraParties = defineParties({
     },
   },
   keyholders: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: 'The registry publishes viewing keys in public form. Only the corresponding secret keys let recipients identify payments.',
       sources: [{ contract: 'StealthKeyRegistry' }],
     },
-    stop: {
+    liveness: {
       sentiment: 'bad',
       text: 'The owner can set a toll that stops new payments. The toll does not apply to withdrawals.',
       improvement: {
@@ -172,14 +172,14 @@ export const umbraParties = defineParties({
         { contract: 'Umbra', title: 'Toll on sends and direct withdrawals' },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'good',
       text: 'The owner sets the toll on new payments and cannot spend existing balances.',
       sources: [{ contract: 'Umbra' }],
     },
   },
   codebreaker: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'An elliptic-curve break decrypts each announcement and matches past payments to their recipients from public data alone.',
       improvement: {
@@ -206,7 +206,7 @@ export const umbraParties = defineParties({
         },
       ],
     },
-    take: NO_TRUSTED_SETUP,
+    safety: NO_TRUSTED_SETUP,
   },
 })
 

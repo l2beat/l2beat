@@ -202,7 +202,7 @@ function live(): LiveBn254Tracker {
   const protocol = {
     icon: '',
     href: '',
-    keyholders: { value: 'Can take', sentiment: 'bad', description: '' },
+    keyholders: { value: 'Safety at risk', sentiment: 'bad', description: '' },
     flows: 'notIndexed',
   } as const
   return {

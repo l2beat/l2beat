@@ -52,8 +52,8 @@ export function PrivacyRosetteLegend({ className }: { className?: string }) {
         <div className="lg:w-64 lg:shrink-0">
           <h2 className="font-semibold text-heading-16">Sovereignty</h2>
           <p className="mt-1 text-pretty text-label-value-13 text-secondary leading-4">
-            {PARTY_RATING} Select a power to compare projects. A dash means it
-            does not apply. A question mark means it is still under review.{' '}
+            {PARTY_RATING} Select a property to compare projects. A dash means
+            it does not apply. A question mark means it is still under review.{' '}
             <CustomLink href={PRIVACY_METHODOLOGY_PATH}>
               Read the methodology
             </CustomLink>

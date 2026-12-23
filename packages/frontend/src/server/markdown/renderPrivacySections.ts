@@ -5,7 +5,8 @@ import {
   getPartyImprovements,
   IMPROVEMENTS,
   PARTY_INTRO,
-  PARTY_VERBS,
+  PARTY_PROPERTIES,
+  PARTY_RATING_LINK,
 } from '~/components/parties/partyDetails'
 import type { PartiesSectionProps } from '~/components/projects/sections/parties/PartiesSection'
 import type { PrivacyAdviceSectionProps } from '~/components/projects/sections/privacy/PrivacyAdviceSection'
@@ -170,7 +171,7 @@ export function renderParties(
   return joinBlocks([
     PARTY_INTRO,
     parties.scope,
-    link('How we rate each power', PRIVACY_METHODOLOGY_PATH),
+    link(PARTY_RATING_LINK, PRIVACY_METHODOLOGY_PATH),
     hasAdvice
       ? `We assume you follow the privacy steps${referenceApp ? ' with the reference app' : ''}.`
       : '',
@@ -181,7 +182,7 @@ export function renderParties(
       joinBlocks([
         heading(level, slice.label),
         ...slice.cells.flatMap((cell) => [
-          `**${PARTY_VERBS[cell.verb]}** ${withSentiment(cell.text, cell.sentiment)}`,
+          `**${PARTY_PROPERTIES[cell.property]}** ${withSentiment(cell.text, cell.sentiment)}`,
           renderSources(cell.sources ?? []),
         ]),
       ]),
@@ -193,7 +194,8 @@ function renderImprovements(parties: ProjectParties, projectName: string) {
   const changes = getPartyImprovements(parties).flatMap((role) =>
     role.changes.map(({ powers, text }) => {
       const colours = powers.map(
-        ({ verb, from, to }) => `${PARTY_VERBS[verb]} (${from} to ${to})`,
+        ({ property, from, to }) =>
+          `${PARTY_PROPERTIES[property]} (${from} to ${to})`,
       )
       return `**${role.label}** ${colours.join(', ')}: ${text}`
     }),

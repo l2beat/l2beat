@@ -21,13 +21,13 @@ export function lidoParties(v: {
     scope:
       'Stake ETH and redeem stETH through the Ethereum withdrawal queue using stake.lido.fi (widget 0.168.0). We assume your wallet displays the target, spender, recipient and amount independently.',
     public: {
-      see: {
+      privacy: {
         sentiment: 'neutral',
         text: 'Stake amounts, withdrawal requests and claims are public.',
       },
     },
     app: {
-      take: {
+      safety: {
         sentiment: 'warning',
         text: 'The page can request a different payment or approval. Check the spender on the stETH approval and the owner of the withdrawal request.',
         improvement: {
@@ -47,7 +47,7 @@ export function lidoParties(v: {
       },
     },
     servers: {
-      stop: {
+      liveness: {
         sentiment: 'warning',
         text: 'The widget can reject your address. You can call the contracts directly to stake, request a withdrawal or claim a finalized request.',
         improvement: {
@@ -67,7 +67,7 @@ export function lidoParties(v: {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'good',
         text: 'The widget builds calls locally and supplies the expected contract addresses to the SDK. Queue hints from the node cannot change who receives ETH.',
         sources: [
@@ -92,12 +92,12 @@ export function lidoParties(v: {
       },
     },
     keyholders: {
-      stop: {
+      liveness: {
         sentiment: 'bad',
         text: v.pause,
         improvement: {
           to: 'warning',
-          text: 'Cap how long the Reseal Committee can extend a pause. This also needs the Take change below.',
+          text: 'Cap how long the Reseal Committee can extend a pause. This also needs the Safety change below.',
         },
         sources: [
           {
@@ -115,7 +115,7 @@ export function lidoParties(v: {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'bad',
         verdict: 'Can block exits',
         text: `Without ${v.oracleQuorum} of ${v.oracleMembers} oracle members, new withdrawals cannot finalize. ${v.upgradeTiming} To force a group exit before an upgrade, holders must lock ${v.rageQuitPercent}% of stETH together.`,
@@ -135,7 +135,7 @@ export function lidoParties(v: {
       },
     },
     codebreaker: {
-      take: NO_TRUSTED_SETUP,
+      safety: NO_TRUSTED_SETUP,
     },
   })
 }

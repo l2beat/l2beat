@@ -1602,11 +1602,12 @@ export type PartyId =
   | 'codebreaker'
 
 /**
- * see: learn what the app promises to hide.
- * stop: interrupt ordinary use or prevent the action altogether.
- * take: move or destroy funds, act for the user or block their last exit.
+ * What a party can break for the user.
+ * privacy: it learns what the app promises to hide.
+ * liveness: it interrupts ordinary use or prevents the action altogether.
+ * safety: it moves or destroys funds, acts for the user or blocks their last exit.
  */
-export type PartyVerb = 'see' | 'stop' | 'take'
+export type PartyProperty = 'privacy' | 'liveness' | 'safety'
 
 /**
  * neutral: the app has no privacy promise or there is no trusted setup.
@@ -1630,7 +1631,7 @@ export interface PartyCell<S extends PartySentiment = PartySentiment> {
   sentiment: S
   /** Evidence for this specific power. */
   sources?: PartySource[]
-  /** When the generic verb would misstate the effect, e.g. blocking an exit. */
+  /** When the generic value would misstate the effect, e.g. blocking an exit. */
   verdict?: string
   /** Name the actor, reach and any check or delay that limits it. */
   text: string
@@ -1641,21 +1642,21 @@ export interface PartyCell<S extends PartySentiment = PartySentiment> {
 type AssessedPower = PartyCell<Exclude<PartySentiment, 'neutral'>>
 
 // A privacy promise needs a verdict against all five parties. Otherwise only
-// Public explains what's visible. A blocked last exit belongs under take.
+// Public explains what's visible. A blocked last exit belongs under safety.
 type Visibility =
-  | Record<PartyId, { see: AssessedPower }>
-  | ({ public: { see: PartyCell<'neutral'> } } & Record<
+  | Record<PartyId, { privacy: AssessedPower }>
+  | ({ public: { privacy: PartyCell<'neutral'> } } & Record<
       Exclude<PartyId, 'public'>,
-      { see?: never }
+      { privacy?: never }
     >)
 
 export type PartiesConfig = Visibility & {
   /** One outcome, from entry through recovery, on the assessed deployment. */
   scope: string
-  app: { take: AssessedPower }
-  servers: { stop: AssessedPower; take: AssessedPower }
-  keyholders: { stop: AssessedPower; take: AssessedPower }
-  codebreaker: { take: PartyCell }
+  app: { safety: AssessedPower }
+  servers: { liveness: AssessedPower; safety: AssessedPower }
+  keyholders: { liveness: AssessedPower; safety: AssessedPower }
+  codebreaker: { safety: PartyCell }
 }
 
 export interface PartySlice {
@@ -1665,14 +1666,14 @@ export interface PartySlice {
   description: string
   /** Derived: the colour of the worst cell. */
   sentiment: PartySentiment
-  /** Derived: the verb of the worst cell, take before see before stop. Includes unreviewed cells. */
-  verb?: PartyVerb
-  /** Derived: what the slice says in a table, e.g. "Can take". */
+  /** Derived: the property of the worst cell, safety before privacy before liveness. Includes unreviewed cells. */
+  property?: PartyProperty
+  /** Derived: what the slice says in a table, e.g. "Safety at risk". */
   value: string
-  cells: (PartyCell & { verb: PartyVerb })[]
+  cells: (PartyCell & { property: PartyProperty })[]
 }
 
-/** Sovereignty: what each of five parties can see, stop or take. Author with defineParties. */
+/** Sovereignty: the user's privacy, liveness and safety against each of five parties. Author with defineParties. */
 export interface ProjectParties {
   scope: string
   slices: PartySlice[]

@@ -1,7 +1,7 @@
-import type { PartyVerb } from '@l2beat/config'
+import type { PartyProperty } from '@l2beat/config'
 import { useState } from 'react'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
-import { PARTY_VERBS } from '~/components/parties/partyDetails'
+import { PARTY_PROPERTIES } from '~/components/parties/partyDetails'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { TableSectionHeader } from '~/components/table/TableSectionHeader'
 import { PrivacyRosetteLegend } from '../../rosette/PrivacyRosetteLegend'
@@ -17,19 +17,19 @@ export function PrivacySummaryTables({
 }: {
   groups: PrivacySummaryGroup[]
 }) {
-  const [power, setPower] = useState<PartyVerb | 'all'>('all')
+  const [property, setProperty] = useState<PartyProperty | 'all'>('all')
   return (
     <div className="mt-4 flex flex-col gap-4">
       <PrivacyRosetteLegend />
       <RadioGroup
-        name="privacyPower"
-        aria-label="Compare powers"
-        value={power}
-        onValueChange={(value) => setPower(value as PartyVerb | 'all')}
+        name="sovereigntyProperty"
+        aria-label="Compare one property"
+        value={property}
+        onValueChange={(value) => setProperty(value as PartyProperty | 'all')}
       >
-        <RadioGroupItem value="all">All powers</RadioGroupItem>
-        {Object.entries(PARTY_VERBS).map(([verb, label]) => (
-          <RadioGroupItem key={verb} value={verb}>
+        <RadioGroupItem value="all">All</RadioGroupItem>
+        {Object.entries(PARTY_PROPERTIES).map(([id, label]) => (
+          <RadioGroupItem key={id} value={id}>
             {label}
           </RadioGroupItem>
         ))}
@@ -38,7 +38,7 @@ export function PrivacySummaryTables({
         <PrivacySummaryGroupCard
           key={group.field}
           group={group}
-          power={power}
+          property={property}
         />
       ))}
     </div>
@@ -47,10 +47,10 @@ export function PrivacySummaryTables({
 
 function PrivacySummaryGroupCard({
   group,
-  power,
+  property,
 }: {
   group: PrivacySummaryGroup
-  power: PartyVerb | 'all'
+  property: PartyProperty | 'all'
 }) {
   return (
     <PrimaryCard className="flex min-w-0 flex-col">
@@ -61,8 +61,8 @@ function PrivacySummaryGroupCard({
       />
       <div className="min-w-0">
         <PrivacySummaryTable
-          key={power}
-          power={power}
+          key={property}
+          property={property}
           entries={group.entries}
           hiddenColumns={group.hiddenColumns}
           anonymitySetTooltip={group.anonymitySetTooltip}

@@ -21,9 +21,9 @@ export function compareSovereignty(a: RankedProject, b: RankedProject): number {
 
 function ranking({ parties, isUnderReview }: RankedProject) {
   const ratings = parties.flatMap(({ id, powers }) => [
-    ...(id === 'codebreaker' ? [] : [powers.see?.sentiment]),
-    powers.stop?.sentiment,
-    powers.take?.sentiment,
+    ...(id === 'codebreaker' ? [] : [powers.privacy?.sentiment]),
+    powers.liveness?.sentiment,
+    powers.safety?.sentiment,
   ])
   const count = (sentiment: PartySentiment) =>
     ratings.filter((rating) => rating === sentiment).length

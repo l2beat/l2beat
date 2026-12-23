@@ -13,13 +13,13 @@ export function fyndParties(v: {
     scope:
       'Swap ERC-20 tokens through TychoRouterV3 on Ethereum using swap.fynd.xyz. Start without router allowances. Your wallet independently displays the target, token, spender and amount.',
     public: {
-      see: {
+      privacy: {
         sentiment: 'neutral',
         text: 'Completed swaps publish the tokens, amounts and receiver.',
       },
     },
     app: {
-      take: {
+      safety: {
         sentiment: 'warning',
         text: 'The page can request a different spender or amount. Check both the token approval and any Permit2 signature before signing.',
         improvement: {
@@ -30,7 +30,7 @@ export function fyndParties(v: {
       },
     },
     servers: {
-      stop: {
+      liveness: {
         sentiment: 'warning',
         text: 'If Fynd refuses a quote, you can build a swap from onchain pool data. You must choose an executor and set the minimum output.',
         improvement: {
@@ -49,7 +49,7 @@ export function fyndParties(v: {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'warning',
         text: 'Fynd can redirect your swap proceeds. The app checks the quoted minimum after waiting for signers. It does not check the receiver or minimum encoded in the transaction.',
         improvement: {
@@ -66,7 +66,7 @@ export function fyndParties(v: {
       },
     },
     keyholders: {
-      stop: {
+      liveness: {
         sentiment: 'bad',
         text: 'Any pauser can halt swaps immediately. You keep tokens in your wallet, but unused approvals remain active.',
         improvement: {
@@ -78,7 +78,7 @@ export function fyndParties(v: {
           { section: 'permissions' },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'bad',
         text: `The ${v.executorSetter} multisig can add an executor that spends unused router allowances after ${v.executorDelay}. Cancelling the swap leaves a confirmed direct approval in place.`,
         improvement: {
@@ -95,7 +95,7 @@ export function fyndParties(v: {
       },
     },
     codebreaker: {
-      take: NO_TRUSTED_SETUP,
+      safety: NO_TRUSTED_SETUP,
     },
   })
 }

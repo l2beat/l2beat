@@ -10,30 +10,30 @@ import { PartiesSection } from './PartiesSection'
 const low = { sentiment: 'good', text: 'No access.' } as const
 const parties = defineParties({
   scope: 'Deposit and withdraw ETH on Ethereum.',
-  public: { see: low },
+  public: { privacy: low },
   app: {
-    see: low,
-    take: {
+    privacy: low,
+    safety: {
       sentiment: 'bad',
       text: 'Updates can steal keys.',
       improvement: { to: 'good', text: 'Publish a pinned release.' },
     },
   },
   servers: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'The server reads your notes.',
       improvement: { to: 'warning', text: 'Move the notes to the device.' },
     },
-    stop: {
+    liveness: {
       sentiment: 'warning',
       text: 'You need custom software.',
       improvement: { to: 'good', text: 'Move the notes to the device.' },
     },
-    take: low,
+    safety: low,
   },
-  keyholders: { see: low, stop: low, take: low },
-  codebreaker: { see: low, take: NO_TRUSTED_SETUP },
+  keyholders: { privacy: low, liveness: low, safety: low },
+  codebreaker: { privacy: low, safety: NO_TRUSTED_SETUP },
 })
 
 function renderSection(isUnderReview = false) {
@@ -66,7 +66,7 @@ describe(PartiesSection.name, () => {
       )
       expect(html).toInclude(`id="${anchor}"`, parties.scope)
       for (const cell of slice.cells) {
-        expect(html).toInclude(`id="${anchor}-${cell.verb}"`)
+        expect(html).toInclude(`id="${anchor}-${cell.property}"`)
       }
     }
   })
@@ -92,6 +92,6 @@ describe(PartiesSection.name, () => {
       'href="#sovereignty-app"',
       'aria-label="App: Under review"',
     )
-    expect(html).not.toInclude('aria-label="App: Can take"')
+    expect(html).not.toInclude('aria-label="App: Safety at risk"')
   })
 })

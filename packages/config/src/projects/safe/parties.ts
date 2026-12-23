@@ -6,13 +6,13 @@ export const safeParties = defineParties({
   scope:
     'Send funds from an Ethereum Safe with no extra modules or guards. Owners use Safe{Wallet} web 1.110.0 and a wallet that displays raw calldata.',
   public: {
-    see: {
+    privacy: {
       sentiment: 'neutral',
       text: 'Owners, thresholds and transactions are public by design.',
     },
   },
   app: {
-    take: {
+    safety: {
       sentiment: 'bad',
       text: 'A changed page can ask owners to sign a call that transfers control of the Safe. Raw calldata hides that effect.',
       improvement: {
@@ -29,7 +29,7 @@ export const safeParties = defineParties({
     },
   },
   servers: {
-    stop: {
+    liveness: {
       sentiment: 'warning',
       text: 'Without the Client Gateway, owners can collect signatures offline. Anyone can submit the signed transaction to the Safe.',
       improvement: {
@@ -43,7 +43,7 @@ export const safeParties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'bad',
       text: 'The gateway supplies both the proposal and its decoded summary. A substituted call can transfer control if enough owners sign it.',
       improvement: {
@@ -59,7 +59,7 @@ export const safeParties = defineParties({
     },
   },
   keyholders: {
-    stop: {
+    liveness: {
       sentiment: 'good',
       text: 'Once enough owners sign, anyone can submit the transaction. No administrator can pause the Safe.',
       sources: [
@@ -68,7 +68,7 @@ export const safeParties = defineParties({
         { contract: 'Safe_v1_5_0' },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'good',
       text: 'Only the owners can grant a module authority over this account.',
       sources: [
@@ -79,6 +79,6 @@ export const safeParties = defineParties({
     },
   },
   codebreaker: {
-    take: NO_TRUSTED_SETUP,
+    safety: NO_TRUSTED_SETUP,
   },
 })

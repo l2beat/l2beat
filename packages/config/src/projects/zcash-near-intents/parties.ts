@@ -27,7 +27,7 @@ export const zcashNearIntentsParties = defineParties({
   scope:
     'Swap an Ethereum asset for shielded ZEC and back to a fresh Ethereum address. Use a Vizor software account on Linux with Enhance swap privacy enabled.',
   public: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: 'The bridge publishes the Zcash payout. A similar amount returning soon afterwards can link the two swaps.',
       sources: [
@@ -52,7 +52,7 @@ export const zcashNearIntentsParties = defineParties({
     },
   },
   app: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: "Vizor's Linux release rebuilds from public source.",
       sources: [
@@ -62,7 +62,7 @@ export const zcashNearIntentsParties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'good',
       text: 'You choose when to install a new release.',
       sources: [
@@ -71,7 +71,7 @@ export const zcashNearIntentsParties = defineParties({
     },
   },
   servers: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'Intents Technology receives both addresses and the amount for each quote. It can link requests when Vizor reuses an unpaid payout address.',
       improvement: {
@@ -124,7 +124,7 @@ export const zcashNearIntentsParties = defineParties({
         },
       ],
     },
-    stop: {
+    liveness: {
       sentiment: 'bad',
       text: 'Intents Technology can refuse a swap in either direction. You can still spend ZEC you already hold.',
       improvement: {
@@ -145,7 +145,7 @@ export const zcashNearIntentsParties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'warning',
       text: 'Vizor’s server supplies the deposit address. Intents Technology holds the funds during each swap.',
       improvement: {
@@ -168,7 +168,7 @@ export const zcashNearIntentsParties = defineParties({
     },
   },
   keyholders: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: 'Bridge operators have no viewing key for your other shielded payments.',
       sources: [
@@ -178,13 +178,13 @@ export const zcashNearIntentsParties = defineParties({
         },
       ],
     },
-    stop: {
+    liveness: {
       sentiment: 'bad',
       text: 'Single keys can immediately lock any Verifier account or pause all swaps. Relaying Zcash headers requires staking 1,000 NEAR and waiting seven days. The Rainbow Bridge multisig can reject applicants.',
       improvement: ATOMIC_SETTLEMENT,
       sources: [{ section: 'upgrades-and-governance' }],
     },
-    take: {
+    safety: {
       sentiment: 'warning',
       text: 'NEAR multisigs can replace the bridge contracts immediately and take funds in transit. Their authority ends once you receive shielded ZEC.',
       improvement: ATOMIC_SETTLEMENT,
@@ -202,7 +202,7 @@ export const zcashNearIntentsParties = defineParties({
     },
   },
   codebreaker: {
-    see: {
+    privacy: {
       sentiment: 'warning',
       text: 'A future observer could link payments that share a viewing key. Vizor reserves separate keys for payouts and refunds, but a late payout can reach an address already assigned to another quote.',
       improvement: {
@@ -228,7 +228,7 @@ export const zcashNearIntentsParties = defineParties({
         },
       ],
     },
-    take: NO_TRUSTED_SETUP,
+    safety: NO_TRUSTED_SETUP,
   },
 })
 

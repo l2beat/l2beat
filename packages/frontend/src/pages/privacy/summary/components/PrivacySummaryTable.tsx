@@ -1,4 +1,4 @@
-import type { PartyVerb } from '@l2beat/config'
+import type { PartyProperty } from '@l2beat/config'
 import { formatCurrency } from '@l2beat/shared-pure'
 import {
   createColumnHelper,
@@ -17,9 +17,9 @@ import { PartiesCell } from '~/components/parties/PartiesCell'
 import { PARTIES } from '~/components/parties/partiesUi'
 import {
   PARTY_INTRO,
+  PARTY_PROPERTIES,
   PARTY_RATING,
   PARTY_RISK,
-  PARTY_VERBS,
   type PartyRosetteValue,
 } from '~/components/parties/partyDetails'
 import { BasicTable } from '~/components/table/BasicTable'
@@ -55,19 +55,19 @@ function MetricCell({ children }: { children: React.ReactNode }) {
 }
 
 export function PrivacySummaryTable({
-  power,
+  property,
   entries,
   hiddenColumns,
   anonymitySetTooltip,
 }: {
-  power: PartyVerb | 'all'
+  property: PartyProperty | 'all'
   entries: PrivacySummaryEntry[]
   hiddenColumns: PrivacySummaryOptionalColumn[]
   anonymitySetTooltip: string | undefined
 }) {
   const columns = useMemo(
-    () => getColumns(anonymitySetTooltip, power, entries[0]?.parties ?? []),
-    [anonymitySetTooltip, power, entries],
+    () => getColumns(anonymitySetTooltip, property, entries[0]?.parties ?? []),
+    [anonymitySetTooltip, property, entries],
   )
   const table = useTable('PrivacySummaryTable', {
     data: entries,
@@ -83,8 +83,9 @@ export function PrivacySummaryTable({
       },
     },
     initialState: {
-      // The single power tables have no such column and keep the server's order.
-      sorting: power === 'all' ? [{ id: PARTIES.sectionId, desc: false }] : [],
+      // The single property tables have no such column and keep the server's order.
+      sorting:
+        property === 'all' ? [{ id: PARTIES.sectionId, desc: false }] : [],
     },
   })
 
@@ -93,7 +94,7 @@ export function PrivacySummaryTable({
 
 function getColumns(
   anonymitySetTooltip: string | undefined,
-  power: PartyVerb | 'all',
+  property: PartyProperty | 'all',
   parties: PartyRosetteValue[],
 ) {
   return [
@@ -125,7 +126,7 @@ function getColumns(
         headClassName: 'pl-4',
       },
     }),
-    ...(power === 'all'
+    ...(property === 'all'
       ? [
           columnHelper.accessor('parties', {
             id: PARTIES.sectionId,
@@ -146,7 +147,7 @@ function getColumns(
             },
           }),
         ]
-      : getPowerColumns(parties, power)),
+      : getPowerColumns(parties, property)),
     ...withChangeSort(
       columnHelper,
       columnHelper.accessor('totalValueLockedUsd', {
@@ -223,12 +224,15 @@ function getColumns(
 }
 
 // Privacy projects share the same roles and applicable powers.
-function getPowerColumns(parties: PartyRosetteValue[], verb: PartyVerb) {
+function getPowerColumns(
+  parties: PartyRosetteValue[],
+  property: PartyProperty,
+) {
   return parties.flatMap(({ id, name, href, powers }, index) => {
-    if (!powers[verb]) return []
+    if (!powers[property]) return []
     const title =
       id === 'codebreaker'
-        ? verb === 'take'
+        ? property === 'safety'
           ? 'Trusted setup'
           : 'Archive'
         : name
@@ -238,10 +242,10 @@ function getPowerColumns(parties: PartyRosetteValue[], verb: PartyVerb) {
           getPowerRank(
             entry.isUnderReview
               ? 'UnderReview'
-              : entry.parties[index]?.powers[verb]?.sentiment,
+              : entry.parties[index]?.powers[property]?.sentiment,
           ),
         {
-          id: `${verb}-${id}`,
+          id: `${property}-${id}`,
           header: title,
           sortDescFirst: false,
           sortUndefined: 'last',
@@ -250,15 +254,15 @@ function getPowerColumns(parties: PartyRosetteValue[], verb: PartyVerb) {
             const entry = row.original
             const cell = entry.isUnderReview
               ? undefined
-              : entry.parties[index]?.powers[verb]
+              : entry.parties[index]?.powers[property]
             const risk = cell?.sentiment ?? 'UnderReview'
-            const label = `${title}, ${PARTY_VERBS[verb]}, ${PARTY_RISK[risk]}`
+            const label = `${title}, ${PARTY_PROPERTIES[property]}, ${PARTY_RISK[risk]}`
             return (
               <Tooltip>
                 <TooltipTrigger asChild disabledOnTouch>
                   <TableLink
                     aria-label={label}
-                    href={`${entry.href}${href}-${verb}`}
+                    href={`${entry.href}${href}-${property}`}
                     className="justify-center"
                   >
                     {risk === 'neutral' || risk === 'UnderReview' ? (

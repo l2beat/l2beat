@@ -60,14 +60,15 @@ export interface Bn254Pool {
 function getKeyholderControl(
   project: PrivacyProject,
 ): Bn254Protocol['keyholders'] {
-  const take = project.parties.slices
+  const safety = project.parties.slices
     .find((s) => s.id === 'keyholders')
-    ?.cells.find((c) => c.verb === 'take')
-  assert(take, 'Missing Keyholders take assessment')
+    ?.cells.find((c) => c.property === 'safety')
+  assert(safety, 'Missing Keyholders safety assessment')
   return {
-    value: take.verdict ?? getPartyValue('keyholders', take.sentiment, 'take'),
-    sentiment: take.sentiment,
-    description: take.text,
+    value:
+      safety.verdict ?? getPartyValue('keyholders', safety.sentiment, 'safety'),
+    sentiment: safety.sentiment,
+    description: safety.text,
   }
 }
 

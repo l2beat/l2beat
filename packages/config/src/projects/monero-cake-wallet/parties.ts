@@ -26,7 +26,7 @@ export const moneroCakeWalletParties = defineParties({
   scope:
     'Swap an Ethereum asset for XMR in Cake Wallet on Android, hold it and swap back to a fresh Ethereum address.',
   public: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: 'Monero hides the path between swaps. Matching amounts and timing can still give you away.',
       sources: [
@@ -52,7 +52,7 @@ export const moneroCakeWalletParties = defineParties({
     },
   },
   app: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'Cake Wallet handles your viewing keys. No independent rebuild confirms the Android release matches the public source.',
       improvement: RELEASE,
@@ -64,7 +64,7 @@ export const moneroCakeWalletParties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'bad',
       text: 'A modified Android release could copy the wallet seed and spend your funds.',
       improvement: RELEASE,
@@ -78,7 +78,7 @@ export const moneroCakeWalletParties = defineParties({
     },
   },
   servers: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'A swap service can ask for identification before paying you. Using the same service twice can link both swaps to your identity.',
       improvement: {
@@ -94,7 +94,7 @@ export const moneroCakeWalletParties = defineParties({
         CHANGE_NOW,
       ],
     },
-    stop: {
+    liveness: {
       sentiment: 'bad',
       text: 'You can switch exchange services. If all refuse, you cannot complete the round trip.',
       improvement: {
@@ -108,7 +108,7 @@ export const moneroCakeWalletParties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'warning',
       text: 'The service holds the entire swap amount until it pays or refunds you. You cannot force either outcome.',
       improvement: {
@@ -127,7 +127,7 @@ export const moneroCakeWalletParties = defineParties({
     },
   },
   keyholders: {
-    see: {
+    privacy: {
       sentiment: 'good',
       text: 'No Monero administrator holds a viewing key for your wallet.',
       sources: [
@@ -141,7 +141,7 @@ export const moneroCakeWalletParties = defineParties({
         },
       ],
     },
-    stop: {
+    liveness: {
       sentiment: 'good',
       text: 'No administrator can pause transfers of the XMR you hold between swaps.',
       sources: [
@@ -151,7 +151,7 @@ export const moneroCakeWalletParties = defineParties({
         },
       ],
     },
-    take: {
+    safety: {
       sentiment: 'good',
       text: 'Your wallet holds the keys to XMR between swaps. The exchange services have no authority over that balance.',
       sources: [
@@ -163,7 +163,7 @@ export const moneroCakeWalletParties = defineParties({
     },
   },
   codebreaker: {
-    see: {
+    privacy: {
       sentiment: 'bad',
       text: 'An elliptic-curve break identifies the real spend in each Monero ring, revealing the path between swap services.',
       improvement: {
@@ -184,7 +184,7 @@ export const moneroCakeWalletParties = defineParties({
         },
       ],
     },
-    take: NO_TRUSTED_SETUP,
+    safety: NO_TRUSTED_SETUP,
   },
 })
 

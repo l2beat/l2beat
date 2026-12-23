@@ -24,7 +24,7 @@ export function interfoldParties(v: {
     scope:
       'Cast a private Interfold governance ballot on Ethereum before voting closes and recover the locked FOLD.',
     public: {
-      see: {
+      privacy: {
         sentiment: 'warning',
         text: 'Totals per option can reveal how a voter with outsized weight voted.',
         improvement: {
@@ -52,7 +52,7 @@ export function interfoldParties(v: {
       },
     },
     app: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: 'Interfold can change the page to read your choice before encryption.',
         improvement: RELEASE,
@@ -68,7 +68,7 @@ export function interfoldParties(v: {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'warning',
         verdict: 'Can change vote',
         text: 'The page can encrypt a different choice. Your wallet shows a commitment that conceals the vote.',
@@ -83,7 +83,7 @@ export function interfoldParties(v: {
       },
     },
     servers: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'The ballot leaves the browser only as ciphertext with its proof.',
         sources: [
@@ -97,7 +97,7 @@ export function interfoldParties(v: {
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'warning',
         text: 'Both read endpoints belong to Interfold. Using your own node requires modifying the app. You still need Interfold’s ballot signature.',
         improvement: {
@@ -111,7 +111,7 @@ export function interfoldParties(v: {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'good',
         text: 'The voter signs a commitment to the encrypted ballot. The server cannot substitute another ballot after signing.',
         sources: [
@@ -128,7 +128,7 @@ export function interfoldParties(v: {
       },
     },
     keyholders: {
-      see: {
+      privacy: {
         sentiment: 'bad',
         text: `Any ${v.decryptionThreshold} of ${v.members} ciphernodes can decrypt a round’s ballots. Either Interfold multisig can shrink future committees immediately.`,
         improvement: {
@@ -151,12 +151,12 @@ export function interfoldParties(v: {
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'bad',
         text: 'Interfold can withhold the CRISP signature a ballot needs, even if you submit it yourself.',
         improvement: {
           to: 'warning',
-          text: "Accept ballots onchain without Interfold's signature. This also needs the Take change below.",
+          text: "Accept ballots onchain without Interfold's signature. This also needs the Safety change below.",
         },
         sources: [
           {
@@ -174,7 +174,7 @@ export function interfoldParties(v: {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'bad',
         text: `The same people control Safe A (${v.safeA}) and Safe B (${v.safeB}). Either can upgrade the escrow immediately or charge the entire locked amount on new exit requests.`,
         improvement: {
@@ -189,7 +189,7 @@ export function interfoldParties(v: {
       },
     },
     codebreaker: {
-      see: {
+      privacy: {
         sentiment: 'warning',
         text: 'An elliptic-curve break leaves the lattice encryption intact. Vote totals still expose some large voters.',
         improvement: {
@@ -215,7 +215,7 @@ export function interfoldParties(v: {
           },
         ],
       },
-      take: setupPower(
+      safety: setupPower(
         TRUSTED_SETUPS.AztecIgnition,
         'The proofs rely on the public Aztec Ignition ceremony.',
       ),

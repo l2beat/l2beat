@@ -21,7 +21,7 @@ export function tornadoCashParties(governanceDelay: number) {
     scope:
       'Deposit a fixed denomination on Ethereum and withdraw to a fresh address without an onchain note backup.',
     public: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'A relayed withdrawal hides among all unspent deposits of its pool.',
         sources: [
@@ -42,7 +42,7 @@ export function tornadoCashParties(governanceDelay: number) {
       },
     },
     app: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'The reviewed release loads by its IPFS hash from your own node, and rebuilding it gives the same hash.',
         sources: [
@@ -52,7 +52,7 @@ export function tornadoCashParties(governanceDelay: number) {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'good',
         text: `Governance can redirect tornadocash.eth after ${notice}. Loading the reviewed IPFS hash directly keeps your signing code fixed.`,
         sources: [
@@ -62,7 +62,7 @@ export function tornadoCashParties(governanceDelay: number) {
       },
     },
     servers: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'The app downloads every deposit of a pool, so services learn the pool, not your note.',
         sources: [
@@ -85,7 +85,7 @@ export function tornadoCashParties(governanceDelay: number) {
           },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'good',
         text: 'You can switch relayers in settings. If all disappear, submit the withdrawal yourself. Paying gas from an address linked to your deposit breaks privacy.',
         sources: [
@@ -103,7 +103,7 @@ export function tornadoCashParties(governanceDelay: number) {
           },
         ],
       },
-      take: {
+      safety: {
         sentiment: 'good',
         text: 'Relayers cannot change recipient, relayer or fee, which the proof binds.',
         sources: [
@@ -116,7 +116,7 @@ export function tornadoCashParties(governanceDelay: number) {
       },
     },
     keyholders: {
-      see: {
+      privacy: {
         sentiment: 'good',
         text: 'The deployed pools have no upgrade mechanism. No administrator can change what a withdrawal reveals.',
         sources: [
@@ -124,12 +124,12 @@ export function tornadoCashParties(governanceDelay: number) {
           { contract: 'WithdrawVerifier' },
         ],
       },
-      stop: {
+      liveness: {
         sentiment: 'good',
         text: 'Anyone can withdraw with a valid proof. The pools have no pause function.',
         sources: [{ contract: 'Pool_0.1_ETH', title: '0.1 ETH pool' }],
       },
-      take: {
+      safety: {
         sentiment: noticeSentiment(governanceDelay, 'action'),
         text: `With approvals capped per deposit, a registry change reaches only later deposits and requires ${notice} of notice.`,
         sources: [
@@ -139,7 +139,7 @@ export function tornadoCashParties(governanceDelay: number) {
       },
     },
     codebreaker: {
-      see: {
+      privacy: {
         sentiment: 'warning',
         text: 'An elliptic-curve break rules out many candidate deposits for each withdrawal, even without an onchain note backup.',
         improvement: {
@@ -158,7 +158,7 @@ export function tornadoCashParties(governanceDelay: number) {
           { contract: 'TornadoRouter', title: 'Onchain note backups' },
         ],
       },
-      take: setupPower(
+      safety: setupPower(
         TRUSTED_SETUPS.TornadoCash,
         'A compromised phase of the Groth16 setup could let someone forge withdrawal proofs.',
       ),
