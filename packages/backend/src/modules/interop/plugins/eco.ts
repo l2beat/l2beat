@@ -11,7 +11,6 @@ import {
 } from '@l2beat/shared-pure'
 import {
   findParsedAround,
-  findParsedBefore,
   findTransferLogAfter,
   findTransferLogBefore,
 } from './logScan'
@@ -122,7 +121,7 @@ export class EcoPlugin implements InteropPluginResyncable {
     const funded = parseIntentFunded(input.log, [PORTAL])
     if (funded?.complete) {
       // Publishing is optional, and only it names the destination
-      const published = findParsedBefore(
+      const published = findParsedAround(
         input.txLogs,
         input.log.logIndex,
         (log) => {
@@ -222,7 +221,7 @@ export class EcoPlugin implements InteropPluginResyncable {
 
       const srcChain = event.args.$srcChain
       if (!srcChain || !this.oneSidedChains.includes(srcChain)) return
-      // Some intents deliver no tokens
+      // Some intents deliver no ERC-20 tokens
       if (!event.args.dstTokenAddress) return
       return [
         Result.Transfer('eco.Transfer', {

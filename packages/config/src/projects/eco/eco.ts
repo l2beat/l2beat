@@ -59,7 +59,7 @@ export const eco: BaseProject = {
       },
       settlement: {
         value: 'Any one of several bridges',
-        description: `A message from one bridge is enough to confirm the delivery and release the locked tokens. On Ethereum, most intents accept messages from ${memberBridges}.`,
+        description: `A message from any one of several bridges (on Ethereum: ${memberBridges}) confirms the delivery and releases the locked tokens. Not every bridge covers every destination chain.`,
       },
     },
     plugins: [
