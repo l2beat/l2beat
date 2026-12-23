@@ -368,10 +368,9 @@ export class InteropFinancialsLoop extends TimeLoop {
       }
     }
 
-    const marketCapLimitUsd =
-      circulatingSupply === undefined
-        ? Number.POSITIVE_INFINITY
-        : MAX_MARKET_CAP_MULTIPLE * price * circulatingSupply
+    const marketCapLimitUsd = circulatingSupply
+      ? MAX_MARKET_CAP_MULTIPLE * price * circulatingSupply
+      : Number.POSITIVE_INFINITY
     if (valueUsd > marketCapLimitUsd) {
       return {
         abstractTokenId: tokenInfo.abstractId,
