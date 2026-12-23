@@ -1034,7 +1034,7 @@ model AggregatedInteropTransfer {
   transferCount              Int
   transfersWithDurationCount Int       @default(0)
   identifiedCount            Int       @default(0)
-  totalDurationSum           Int
+  totalDurationSum           Float
   srcValueUsd                Float?    @db.Real
   dstValueUsd                Float?    @db.Real
   minTransferValueUsd        Float?    @db.Real
@@ -1068,7 +1068,7 @@ model AggregatedInteropToken {
   burnedValueUsd             Float?   @db.Real
   transferCount              Int
   transfersWithDurationCount Int      @default(0)
-  totalDurationSum           Int
+  totalDurationSum           Float
   volume                     Float    @db.Real
   minTransferValueUsd        Float?   @db.Real
   maxTransferValueUsd        Float?   @db.Real
@@ -1091,7 +1091,7 @@ model AggregatedInteropDeployedToken {
   burnedValueUsd             Float?   @db.Real
   transferCount              Int
   transfersWithDurationCount Int      @default(0)
-  totalDurationSum           Int
+  totalDurationSum           Float
   volume                     Float    @db.Real
   minTransferValueUsd        Float?   @db.Real
   maxTransferValueUsd        Float?   @db.Real
@@ -1121,7 +1121,7 @@ model AggregatedInteropTokensPair {
   transferTypeStats          Json?
   transferCount              Int
   transfersWithDurationCount Int      @default(0)
-  totalDurationSum           Int
+  totalDurationSum           Float
   volume                     Float    @db.Real
   minTransferValueUsd        Float?   @db.Real
   maxTransferValueUsd        Float?   @db.Real
