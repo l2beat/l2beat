@@ -13,4 +13,4 @@ A call of the multisig runs {{opsApproval}}. The owners can change the owners, t
 
 Seats decide only who may submit a block first. The Tacit EOA holds {{HOUSE_STANDING_SEATS}} seats without a stake and can hand them to another address or give them up.
 
-Tacit serves the web app from tacit.finance and can change it at any time.
+The app page that ETHBEAT reviewed is contract code that no one can change. The multisig owns the name tacit.wei and can point it at another page. It can also append one successor to the page and change the Ethereum endpoints that the page adds to its own. Tacit serves a second app from tacit.finance and can change it at any time.

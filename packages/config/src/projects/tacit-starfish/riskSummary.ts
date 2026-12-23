@@ -3,15 +3,15 @@ import { definePrivacyRisks } from '../../common/privacyRisks'
 export const tacitStarfishRiskSummary = definePrivacyRisks({
   stolen: [
     'the block program or the spend program has a bug, or both proof systems are broken, one of which rests on a [trusted setup](#trusted-setups).',
-    'Tacit, or whoever controls tacit.finance, serves a changed app, which reads the Starfish key at the next visit.',
+    'a user opens a changed copy of the app, such as one from tacit.wei.limo after Tacit points the name elsewhere.',
     'a user signs the Tacit v2 wallet message on another site, which can then spend their notes.',
   ],
   lost: [
-    'a user loses the wallet whose signature derives their keys.',
+    'a user loses the 24 words, or the wallet whose signature derives their keys.',
     'the Tacit Operations Multisig replaces TAC inside the chain with a new token, which all 5 owners can do immediately.',
   ],
   stopped: [
-    "Tacit's leader stops landing blocks, which leaves only the public exodus, 30 days or more after a forced spend.",
+    "Tacit's leader stops landing blocks and no one else runs one, which leaves only the public exodus, 30 days or more after a forced spend.",
   ],
   privacy: [
     {
@@ -23,15 +23,15 @@ export const tacitStarfishRiskSummary = definePrivacyRisks({
       see: ['publicObserver'],
     },
     {
-      text: "the RPC provider of the user's wallet sees its address online minutes before a withdrawal made without a gift link.",
+      text: 'a user withdraws from an account opened with the depositing wallet, whose RPC provider sees its address online at that time.',
       see: ['networkObserver'],
     },
     {
-      text: 'Tacit matches the client tokens of a deposit and a withdrawal, reads payee lookups or serves a changed app.',
+      text: "Tacit's leader matches the IPs of a deposit and a withdrawal, or reads the lookup of a payee's name or short address.",
       see: ['privilegedInsider'],
     },
     {
-      text: 'elliptic-curve cryptography is broken, which opens every account whose sign-in wallet has sent a transaction.',
+      text: 'elliptic-curve cryptography is broken, which opens every account made from the signature of a wallet that has sent a transaction.',
       see: ['futureAdversary'],
     },
   ],

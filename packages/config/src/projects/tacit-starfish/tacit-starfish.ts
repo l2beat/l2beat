@@ -28,6 +28,7 @@ import type { ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import {
   REFERENCE_APP,
+  REFERENCE_PAGE,
   TACIT_REPOSITORY,
   tacitStarfishAdversaries,
 } from './adversaries'
@@ -132,6 +133,25 @@ assert(
   'The chain must use the discovered hasher and seats',
 )
 
+// The ratings assume this page. A new name target needs a new review.
+assert(
+  discovery.getContractValue<string>('TacitV2Page8244', 'tacitWeiTarget') ===
+    REFERENCE_PAGE,
+  'tacit.wei must resolve to the reviewed page',
+)
+// The governance text and the app channel of the exit window rest on these.
+for (const [contract, field] of [
+  ['TacitV2Page8244', 'steward'],
+  ['TacitV2Page8244', 'tacitWeiOwner'],
+  ['TacitPayRegistry', 'owner'],
+] as const) {
+  assert(
+    discovery.getContractValue<string>(contract, field) === OPS.address,
+    'The multisig must hold every app role',
+    { contract, field },
+  )
+}
+
 const WINDOW = discovery.getContractValue<number>('TacitBlocksV2', 'WINDOW')
 const FORCE_DELAY = discovery.getContractValue<number>(
   'TacitBlocksV2',
@@ -215,7 +235,7 @@ export const tacitStarfish: ScalingProject = {
       'A shielded ledger for ETH, TAC, DAI and wstETH that batches private spends into blocks, each verified on Ethereum with two proofs.',
     purposes: ['Payments', 'Privacy'],
     links: {
-      websites: ['https://tacit.finance/starfish/'],
+      websites: ['https://tacit.finance/starfish/', 'https://tacit.wei.limo'],
       documentation: ['https://tacit.finance/starfish/docs/'],
       repositories: [TACIT_REPOSITORY],
     },
@@ -375,7 +395,7 @@ export const tacitStarfish: ScalingProject = {
     },
     operator: {
       name: 'Seat holders take turns, then anyone may submit',
-      description: `Leaders are drawn at random from seats. The leader of a turn is the only one who may submit a block in the first ${leaderWindow} after the last one. Then, or when a forced spend is overdue, anyone may submit one. Anyone can take a seat by locking ${seatStake} TAC, which comes back ${seatExitDelay} after leaving. The ${HOUSE_NAME} has ${HOUSE_SEATS} of the ${TOTAL_SEATS} seats, ${HOUSE_STANDING_SEATS} of them without a stake. Tacit has submitted every block so far.`,
+      description: `Leaders are drawn at random from seats. The leader of a turn is the only one who may submit a block in the first ${leaderWindow} after the last one. Then, or when a forced spend is overdue, anyone may submit one. Anyone can take a seat by locking ${seatStake} TAC, which comes back ${seatExitDelay} after leaving. The ${HOUSE_NAME} has ${HOUSE_SEATS} of the ${TOTAL_SEATS} seats, ${HOUSE_STANDING_SEATS} of them without a stake. Tacit has submitted most blocks so far.`,
       references: [
         {
           title: 'TacitSeatsV2.sol on Etherscan',
@@ -514,26 +534,21 @@ export const tacitStarfish: ScalingProject = {
           description: `No one can upgrade the contracts, and the ${OPS_NAME} can neither move ETH, DAI or wstETH nor stop their exits.`,
         },
         app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'tacit.finance can change the app at any visit, and a changed app reads the Starfish key that the page keeps for 7 days.',
+          ...PRIVACY_EXIT_WINDOW.infinite,
+          description: `The page in the pinned contract cannot change, while the ${OPS_NAME} can point the name tacit.wei at another page.`,
         },
         servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
+          ...PRIVACY_EXIT_WINDOW.infinite,
           description:
-            "Tacit's servers alone resolve the .wei name a private send pays, and the app shows only the address they return.",
+            "A leader can change neither recipient nor amount, which the user's proof binds, and a pasted address needs no lookup.",
         },
       },
-      walkawayTest: {
-        passed: false,
-        reason:
-          "The released app sends spends only to Tacit's node, and it cannot finish the exodus payout.",
-      },
+      walkawayTest: { passed: true },
     }),
     reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
+      ...PRIVACY_REPRODUCIBILITY.full,
       description:
-        'The served app equals its public source, and its WebAssembly core rebuilds byte for byte. The app is not pinned, so a user cannot check the code a later visit serves.',
+        'Every contract is verified. Both block programs, both verifiers and the app rebuild from public source to the deployed versions.',
     },
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
@@ -568,6 +583,16 @@ export const tacitStarfish: ScalingProject = {
   },
   permissions: discovery.getDiscoveredPermissions(),
   milestones: [
+    {
+      // TacitV2Page8244 0x…2E4Abb, generation 3 of the tacit.wei page, deployed
+      // in block 26690865 at 04:59 UTC.
+      title: 'Starfish app stored on Ethereum',
+      url: 'https://etherscan.io/tx/0x6f66c60131d02912003b3e0e7e5dc1aa5fced4fac25ecf10710c56a71e13ea1e',
+      date: '2026-12-23T00:00:00Z',
+      description:
+        'The tacit.wei page becomes contract code that no one can change.',
+      type: 'general',
+    },
     {
       // Commit 8db7ccc13 (2026-12-16 23:26 UTC) put the wallet page on main,
       // tacit.finance served it on 2026-12-17.

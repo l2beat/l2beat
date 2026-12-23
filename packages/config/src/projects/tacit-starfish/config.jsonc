@@ -9,7 +9,8 @@
     "eth:0x000000000001d6c63b3b5a3013ab50215c407afb",
     "eth:0x000000A04402Bf4D29ba783Fd385DFA1c7cFD836",
     "eth:0x00000231f50079Db98acd691211f2C64ACaA42B2",
-    "eth:0x0000000000016243148c63Bf552735cb4C57c562"
+    "eth:0x0000000000016243148c63Bf552735cb4C57c562",
+    "eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb"
   ],
   "names": {
     "eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2": "Tacit Operations Multisig",
@@ -17,6 +18,66 @@
     "eth:0x841d93ae315E3D9AF5Fd98C09299CA62148Ff65d": "Tacit EOA"
   },
   "overrides": {
+    "eth:0x0000000000029534a955A164223417fc5f4fA405": {
+      "ignoreMethods": ["keys"],
+      "fields": {
+        "ethereumEndpoints": {
+          "description": "Ethereum endpoints that the tacit.wei page adds to its own list.",
+          "handler": {
+            "type": "call",
+            "method": "function listOf(bytes32 service, uint256 chainId) view returns (string[])",
+            "args": [
+              "0x7270630000000000000000000000000000000000000000000000000000000000",
+              1
+            ]
+          }
+        },
+        "suggestedLeaders": {
+          "description": "Leaders that the tacit.wei page suggests in its settings.",
+          "handler": {
+            "type": "call",
+            "method": "function listOf(bytes32 service, uint256 chainId) view returns (string[])",
+            "args": [
+              "0x6c65616465727300000000000000000000000000000000000000000000000000",
+              1
+            ]
+          }
+        }
+      }
+    },
+    "eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb": {
+      "fields": {
+        "tacitWeiTarget": {
+          "description": "Contract the name tacit.wei resolves to in WNS, which tacit.wei.limo serves.",
+          "severity": "HIGH",
+          "handler": {
+            "type": "call",
+            "address": "0x0000000000696760e15f265e828db644a0c242eb",
+            "method": "function resolve(uint256 id) view returns (address)",
+            "args": [
+              "113292480170622909732312973706705750758176730294100225388738932934809517375637"
+            ]
+          }
+        },
+        "tacitWeiOwner": {
+          "description": "Owner of the name tacit.wei in WNS.",
+          "handler": {
+            "type": "call",
+            "address": "0x0000000000696760e15f265e828db644a0c242eb",
+            "method": "function ownerOf(uint256 id) view returns (address)",
+            "args": [
+              "113292480170622909732312973706705750758176730294100225388738932934809517375637"
+            ]
+          },
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "point the name tacit.wei, and with it tacit.wei.limo, at another page."
+            }
+          ]
+        }
+      }
+    },
     "eth:0x0578944c0Cf5F70F360b8B6C5527669f7b804547": {
       "ignoreMethods": ["getSeq", "nonceSequenceNumber"]
     },

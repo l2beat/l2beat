@@ -1,14 +1,14 @@
-Generated with discovered.json: 0x8161df92f9ad5b3e3b8bfcd1ddf4938118c9839c
+Generated with discovered.json: 0x3dadd625d91bb50ee67019a68a7859f222d7779f
 
-# Diff at Mon, 21 Dec 2026 14:07:00 GMT:
+# Diff at Wed, 23 Dec 2026 09:33:15 GMT:
 
 - id: 4930101f
 - author: sekuba (<29250140+sekuba@users.noreply.github.com>)
-- current timestamp: 1797861958
+- current timestamp: 1798018333
 
 ## Description
 
-Initial discovery of the Starfish beta chain: an immutable contract that holds ETH, TAC, DAI and wstETH and accepts a block only with both a Ziren and an SP1 proof. The Tacit Operations Multisig can set deposit caps, drop one verifier with 7 days' notice, retire the chain and replace TAC inside it, each 1 hour after 2 of 5 owners sign or immediately with all 5.
+Initial discovery of the Starfish beta chain: an immutable contract that holds ETH, TAC, DAI and wstETH and accepts a block only with both a Ziren and an SP1 proof. The Tacit Operations Multisig can set deposit caps, drop one verifier with 7 days' notice, retire the chain and replace TAC inside it, each 1 hour after 2 of 5 owners sign or immediately with all 5. The tacit.wei app is an immutable page, and the multisig can point the name at another one.
 
 ## Initial discovery
 
@@ -80,8 +80,26 @@ Initial discovery of the Starfish beta chain: an immutable contract that holds E
 
 ```diff
 +   Status: CREATED
+    contract TacitV2StableZap2 (eth:0x0000000000028bA55dCfb437AeddE0Bd7aE7d5d2) [tacit-starfish/TacitV2StableZap2]
+    +++ description: Swaps the USDe or BOLD a user signs over into DAI and deposits the result into the Starfish chain in the same transaction. It holds nothing between calls.
+```
+
+```diff
++   Status: CREATED
+    contract TacitPayRegistry (eth:0x0000000000029534a955A164223417fc5f4fA405) [tacit-starfish/TacitPayRegistry]
+    +++ description: Lists that the tacit.wei page reads: Ethereum endpoints it adds to its own and leaders it suggests.
+```
+
+```diff
++   Status: CREATED
     contract TimelockExecutor (eth:0x00000000a72A30AdBf38e14d36BCE2610ec3973F) [tacit-starfish/TimelockExecutor]
     +++ description: Executor shared by multisigs of this type. With the signatures of every owner it executes a call without the multisig's delay, if the multisig enabled forwarding, and with a threshold of signatures it cancels a queued call.
+```
+
+```diff
++   Status: CREATED
+    contract TacitV2Page8244 (eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb) [tacit-starfish/TacitV2Page8244]
+    +++ description: One version of the tacit.wei web app stored as contract code (ERC-8244). html() returns the page from immutable chunk contracts and checks it against PAGE_HASH. The steward can append one successor version, which latest() follows.
 ```
 
 ```diff

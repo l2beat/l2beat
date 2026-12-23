@@ -1,6 +1,6 @@
 Tacit Starfish lets you deposit ETH, TAC, DAI or wstETH into a private balance, pay other users privately and withdraw to any address. Inside the chain, payer, payee and amount stay hidden, and no withdrawal shows which deposit paid it. Deposits and withdrawals show address, token and amount.
 
-No one can upgrade or pause the contracts. Users trust Tacit's leader to include their spends and Tacit's website to serve the app that holds their key. The Tacit Operations Multisig can replace TAC inside the chain and drop one of the two proof checks. Users can leave without Tacit through Ethereum, which is public and slow.
+No one can upgrade or pause the contracts or change the rated app, a page stored on Ethereum. Users trust Tacit's leader to include their spends. The Tacit Operations Multisig can replace TAC inside the chain and drop one of the two proof checks. Users can leave without Tacit through Ethereum, which is public and slow.
 
 ### Architecture
 
@@ -8,35 +8,47 @@ A note is a private record of shares in one asset's pool. Only a hash of its own
 
 ### Blocks
 
-A leader collects spends into a block and proves it twice, with the Ziren and the SP1 proof system. The chain contract accepts the block only when both verifiers accept it. Each block posts its note hashes, memos, nullifiers, deposits and exits to Ethereum, so the state rebuilds from Ethereum alone. Seat holders take turns as leader. After 20 minutes without a block, anyone may land one. Tacit's leader has landed every block so far.
+A leader collects spends into a block and proves it twice, with the Ziren and the SP1 proof system. The chain contract accepts the block only when both verifiers accept it. Each block posts its note hashes, memos, nullifiers, deposits and exits to Ethereum, so the state rebuilds from Ethereum alone. Seat holders take turns as leader. After 20 minutes without a block, anyone may land one. Tacit's leader has landed most blocks and one other address the rest. Anyone can run a leader on a large server, since the code of both provers and the proving key are public.
 
 ### Flow
 
-1. **Sign in.** Your wallet signs a fixed message, and the app derives your Starfish key from the signature. Nothing goes onchain.
+1. **Open an account.** The app makes 24 random words, which are your account. Or your wallet signs a fixed message, and the app derives the account from the signature. Nothing goes onchain.
 2. **Deposit.** Your wallet sends the asset to the chain contract. Your address, the token and the amount are public. The note appears when the next block lands.
-3. **Receive.** You publish your Starfish address on a .wei name in a public transaction. Or you share a deposit box, an address anyone can pay publicly that your wallet then deposits into the chain. Or a payer sends a gift link, which whoever holds it claims with a private send.
+3. **Receive.** You give the payer your Tacit V2 address, a long text from the Receive tab. Or you publish it, and payers enter its short form or a .wei, .gwei or .eth name that points to it.
 4. **Send.** The app proves the spend on your device and hands it to the leader's node. The block publishes only note hashes, nullifiers and encrypted memos.
 5. **Withdraw.** A spend names an Ethereum address and an amount, and the chain contract pays that address when the block lands. Recipient, token and amount are public.
 
 ### Keys
 
-All keys derive from one signature of the user's wallet over a fixed message. Whoever obtains that signature controls the funds. The message names no website, so any site can request the same signature. Contract wallets cannot sign in. The app keeps the Starfish key in the browser for 7 days and reopens it only while the same wallet account is connected. A Starfish address holds an owner key, a scan key and an ML-KEM-768 key. The app does not display it.
+All keys derive from one secret, which the app keeps only while the page is open. For a new account it is 32 random bytes, written as 24 words. Whoever has the words controls the funds.
+
+The other way in is a wallet signature over a fixed message. The message names no website, so any site can request the same signature. Contract wallets cannot sign in this way.
+
+A Tacit V2 address holds an owner key, a scan key and an ML-KEM-768 key. Its short form is a hash that the app checks the full address against.
 
 ### Post-quantum design
 
-Notes, nullifiers and spend proofs use only hashes. A memo opens only with both an ML-KEM-768 key and a secp256k1 key. The Ziren block proof is hash-based, while the SP1 proof ends in Groth16 on BN254. Both are required, so breaking BN254 alone forges no block. The sign-in is the exception: an attacker who breaks elliptic curves can repeat the signature of any wallet that has sent a transaction.
+Notes, nullifiers and spend proofs use only hashes. A memo opens only with both an ML-KEM-768 key and a secp256k1 key. The Ziren block proof is hash-based, while the SP1 proof ends in Groth16 on BN254. Both are required, so breaking BN254 alone forges no block. An account from a wallet signature is the exception: an attacker who breaks elliptic curves can repeat the signature of any wallet that has sent a transaction.
 
 ### App
 
-The app is two pages on tacit.finance: a card on the Starfish page and a wallet page with the recovery tools. Tacit serves them at each visit. The repository holds the built pages, which a user can serve from their own computer instead. A deposit of TAC, DAI or wstETH can be paid in ETH, and one of DAI in USDC, USDT or USDS, swapped in the same transaction. The app also moves in ETH from a Tornado Cash note or TAC from Tacit V1, the earlier Tacit chain. Tacit's relay submits the move, so the user's wallet sends no transaction.
+The rated app, tacit.wei, is one HTML file stored as contract code on Ethereum, each version immutable. The reviewed version is the TacitV2Page8244 contract below. With IPFS Desktop running, `http://localhost:8080/ipfs/bafybeif3b6f6hew5yk7xrlkg66dw2hjrgxtbp25uxulfjcxwoantnsmwvm` loads the same file by its hash. Save it as HTML only. Your own node gives it too, with `cast call 0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > tacit.html`. The file's sha256 is `4e966f5265fb3f13d3f03abce64d6bde37f52fa5e24969b9bda3178216f4c756`. It runs from disk, Tor Browser included.
+
+A deposit of TAC, DAI or wstETH can be paid in ETH, and one of DAI in USDC, USDT, USDS, USDe or BOLD, swapped in the same transaction.
+
+Tacit also serves an app at tacit.finance, which has gift links and moves in ETH from a Tornado Cash note or TAC from Tacit V1, the earlier Tacit chain.
 
 ### Network
 
-Calls to the leader's node and reads of chain state go encrypted through Tacit's two forwarders, padded to fixed sizes. A forwarder stamps each call with a client token made from the caller's IP range and the UTC day. If the forwarders fail, the app refuses node calls and sends chain reads to public nodes. The app has no setting for the user's own Ethereum node.
+The app reads the chain from Ethereum endpoints: Tacit's, two public ones and those in an onchain registry that the Tacit Operations Multisig fills. It rebuilds every block from Ethereum's logs and compares the result with the chain contract. With "Trust only my own node" in the settings, one node of yours replaces all of them. A page opened from disk forgets its settings when it closes, and a saved settings file brings them back.
+
+Spends, fee quotes and address lookups go to the leaders the user has switched on, by default only Tacit's. The user can add any leader by its URL. These calls go out directly, so a leader sees the user's IP. Tacit's node passes waiting spends on to a second leader.
 
 ### Exits
 
-If the leader skips a withdrawal for an hour, the app offers a forced spend through Ethereum, public with the poster's address. Blocks must take it in queue order about an hour later. A block after a 7-day stall may skip it, and the user posts it again. If it stays queued for 30 days, or up to a year behind a full queue, anyone can freeze the chain. The exodus then pays each note through hash checks alone, after its owner publishes two keys that link all their spends. The app covers the freeze and the claim, not the final payout call.
+If the leader skips a withdrawal for an hour, or does not answer for about five minutes, the app offers a forced spend through Ethereum, public with the poster's address. Blocks must take it in queue order about an hour later. A block after a 7-day stall may skip it, and the user posts it again.
+
+If it stays queued for 30 days, or up to a year behind a full queue, anyone can freeze the chain. The exodus then pays each note through hash checks alone, after its owner publishes two keys that link all their spends. The app covers every step with only an Ethereum node that serves old logs.
 
 ### Compliance
 
