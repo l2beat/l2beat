@@ -207,7 +207,12 @@ export interface OrbitStackConfigL2 extends OrbitStackConfigCommon {
   interopConfig?: InteropConfig
 }
 
-function getSequencerInboxTiming(templateVars: OrbitStackConfigCommon) {
+export function getSequencerInboxTiming(
+  templateVars: Pick<
+    OrbitStackConfigCommon,
+    'discovery' | 'blockNumberOpcodeTimeSeconds'
+  >,
+) {
   const { discovery } = templateVars
   const isPostBoLD = discovery.getContractValue<boolean>(
     'RollupProxy',

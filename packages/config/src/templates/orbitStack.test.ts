@@ -1,17 +1,42 @@
-import { assert } from '@l2beat/shared-pure'
-import { expect } from 'earl'
-import { onyx } from '../projects/onyx/onyx'
+import type { ContractValue } from '@l2beat/discovery'
+import { expect, mockObject } from 'earl'
+import type { ProjectDiscovery } from '../discovery/ProjectDiscovery'
+import { getSequencerInboxTiming } from './orbitStack'
 
-describe('Orbit force inclusion', () => {
-  it('uses the block delay when the batch timestamp limit differs', () => {
-    // Onyx has a one-day timestamp limit but counts 34,560 two-second Base blocks.
-    const technology = onyx.technology
-    assert(technology?.sequencing)
-    assert(technology.forceTransactions)
-    expect(technology.sequencing.description).toInclude(
-      '34,560 blocks (about 19h 12m)',
-    )
-    expect(technology.forceTransactions.description).toInclude('19h 12m')
-    expect(onyx.riskView.sequencerFailure.secondLine).toEqual('19h 12m delay')
+describe(getSequencerInboxTiming.name, () => {
+  it('counts host chain blocks after BoLD', () => {
+    const { selfSequencingDelaySeconds } = getSequencerInboxTiming({
+      discovery: mockDiscovery({
+        isPostBoLD: true,
+        maxTimeVariation: {
+          delayBlocks: 100,
+          futureBlocks: 1,
+          delaySeconds: 5_000,
+          futureSeconds: 1,
+        },
+      }),
+      blockNumberOpcodeTimeSeconds: 2,
+    })
+
+    expect(selfSequencingDelaySeconds).toEqual(200)
+  })
+
+  it('uses the timestamp limit before BoLD', () => {
+    const { selfSequencingDelaySeconds } = getSequencerInboxTiming({
+      discovery: mockDiscovery({
+        isPostBoLD: false,
+        maxTimeVariation: [100, 1, 5_000, 1],
+      }),
+      blockNumberOpcodeTimeSeconds: 2,
+    })
+
+    expect(selfSequencingDelaySeconds).toEqual(5_000)
   })
 })
+
+function mockDiscovery(values: Record<string, ContractValue>) {
+  return mockObject<ProjectDiscovery>({
+    getContractValue: <T extends ContractValue>(_: string, key: string) =>
+      values[key] as T,
+  })
+}
