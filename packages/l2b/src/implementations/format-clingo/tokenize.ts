@@ -41,7 +41,11 @@ function isFieldChar(c: string) {
 // bare field must already be separated by whitespace, as in "X = &delay .".
 function fieldEnd(source: string, start: number) {
   let i = start + 1
-  while (isFieldChar(source[i])) i++
+  // Discovery expands @self before looking up the key and its filters.
+  while (isFieldChar(source[i]) || source.startsWith('@self', i)) {
+    i += source[i] === '@' ? 5 : 1
+  }
+  if (i === start + 1) return start
   for (const modifier of [':raw', '|lower', '|quote', '|orNil']) {
     if (source.startsWith(modifier, i)) i += modifier.length
   }
@@ -51,11 +55,10 @@ function fieldEnd(source: string, start: number) {
 // Adjacent substitutions and suffixes expand into one atom, e.g. &a:raw&b|lower_case.
 function substitutionEnd(source: string, start: number) {
   let i = start
-  while (
-    source.startsWith('@self', i) ||
-    (source[i] === '&' && isFieldChar(source[i + 1]))
-  ) {
-    i = source[i] === '&' ? fieldEnd(source, i) : i + 5
+  while (source.startsWith('@self', i) || source[i] === '&') {
+    const end = source[i] === '&' ? fieldEnd(source, i) : i + 5
+    if (end === i) break
+    i = end
     while (isNameChar(source[i]) || source[i] === "'") i++
   }
   return i
@@ -66,11 +69,17 @@ function substitutionEnd(source: string, start: number) {
 function substitutionAfterTerm(
   source: string,
   start: number,
-  topLevel: boolean,
+  root: { andChainEnd: number } | undefined,
 ) {
-  // In X=Y&mask. the final dot terminates the statement.
+  // In X=Y&mask&other. the final dot terminates the statement. Don't
+  // rescan the rest of the chain for every operand and ampersand.
+  if (root && start < root.andChainEnd) return start
   const end = substitutionEnd(source, start)
-  return topLevel && source[end - 1] === '.' ? start : end
+  if (root && source[end - 1] === '.') {
+    root.andChainEnd = end
+    return start
+  }
+  return end
 }
 
 export function isComment(token: Token) {
@@ -127,7 +136,7 @@ function tokenEnd(
   source: string,
   start: number,
   tokens: Token[],
-  topLevel: boolean,
+  root: { andChainEnd: number } | undefined,
 ): number {
   const c = source[start]
   let i = start + 1
@@ -166,7 +175,7 @@ function tokenEnd(
   }
   if (c === '@' || c === '&') {
     const end = followsTerm(tokens)
-      ? substitutionAfterTerm(source, start, topLevel)
+      ? substitutionAfterTerm(source, start, root)
       : substitutionEnd(source, start)
     return Math.max(i, end)
   }
@@ -174,7 +183,7 @@ function tokenEnd(
   if (isNameChar(c) || c === "'" || c === '#') {
     while (isNameChar(source[i]) || source[i] === "'") i++
     if (c === '#' || (source[i] !== '@' && source[i] !== '&')) return i
-    return substitutionAfterTerm(source, i, topLevel)
+    return substitutionAfterTerm(source, i, root)
   }
   return operators.has(source.slice(start, start + 2)) ? start + 2 : i
 }
@@ -183,6 +192,7 @@ function tokenEnd(
 // variables, strings, tuples and cons lists as discovery output values.
 export function tokenize(source: string): Token[] {
   const root: Token[] = []
+  const rootState = { andChainEnd: 0 }
   const stack: Token[] = []
   let absoluteDepth = 0
   let newlines = 0
@@ -200,7 +210,12 @@ export function tokenize(source: string): Token[] {
     }
 
     const current = stack.at(-1)?.children ?? root
-    const end = tokenEnd(source, i, current, current === root)
+    const end = tokenEnd(
+      source,
+      i,
+      current,
+      current === root ? rootState : undefined,
+    )
     const value = source.slice(i, end).trimEnd()
     if (value === '#script' || value === '#theory') {
       throw new Error('Unsupported Clingo directive ' + value)

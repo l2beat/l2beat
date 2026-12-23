@@ -74,6 +74,15 @@ describe(formatClingo.name, () => {
     check('p(@ self(X),@self).', 'p(@ self(X), @self).\n')
   })
 
+  it('keeps @self inside discovery keys before applying filters', () => {
+    check('p(&@self:raw).', 'p(&@self:raw).\n')
+    check('p(&prefix@self|quote).', 'p(&prefix@self|quote).\n')
+    check(
+      'p(&@self.key@self:raw|lower|quote|orNil,&@self).',
+      'p(&@self.key@self:raw|lower|quote|orNil, &@self).\n',
+    )
+  })
+
   it('keeps discovery placeholders, filters and empty tuples intact', () => {
     check(
       'member(@self,&$.foo.bar:raw|lower|quote|orNil):-&$members!=(),X=@self.',
@@ -164,6 +173,7 @@ describe(formatClingo.name, () => {
   })
 
   it('recognizes bitwise and after an operand', () => {
+    check('p(X):-X=7&3&1. q(3&1).', 'p(X) :- X = 7 & 3 & 1.\nq(3&1).\n')
     check('p(X) :- X = 3&1.', 'p(X) :- X = 3 & 1.\n')
     check('p(X) :- X = (1+2)&1.', 'p(X) :- X = (1 + 2) & 1.\n')
     check('p(X) :- X = |-3|&1.', 'p(X) :- X = | -3 | & 1.\n')
