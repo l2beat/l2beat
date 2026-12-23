@@ -1,5 +1,6 @@
 import { Address32, EthereumAddress } from '@l2beat/shared-pure'
 import { keccak256, toEventSelector } from 'viem'
+import { findParsedAfter } from './logScan'
 import {
   createEventParser,
   createInteropEventType,
@@ -81,8 +82,6 @@ const ONEINCH_FUSIONPLUS_ONE_SIDED_NETWORKS = defineNetworks(
     { chain: 'arc', chainId: 5042 },
   ],
 )
-const SOLANA_NATIVE =
-  0x069bf41084891b53903ce7c55099a26e78d4992837893e85abc93cf800000000n
 
 const parseSrcEscrowCreated = createEventParser(
   'event SrcEscrowCreated((bytes32 orderHash, bytes32 hashlock, uint256 maker, uint256 taker, uint256 token, uint256 amount, uint256 safetyDeposit, uint256 timelocks) srcImmutables, (uint256 maker, uint256 amount, uint256 token, uint256 safetyDeposit, uint256 chainId) dstImmutablesComplement)',
@@ -102,8 +101,9 @@ const parseEscrowWithdrawal = createEventParser(
   'event EscrowWithdrawal(bytes32 secret)',
 )
 
-// tokens leave a source escrow only with one of these events, or in a rescue after 8 days
-const ESCROW_END_TOPICS: (string | undefined)[] = [
+// tokens leave a source escrow only with one of these events, or in a rescue after 8 days.
+// topics, because createEventParser returns nothing for an event without arguments
+const ESCROW_END_TOPICS: string[] = [
   toEventSelector('event EscrowWithdrawal(bytes32 secret)'),
   toEventSelector('event EscrowCancelled()'),
 ]
@@ -132,12 +132,6 @@ function toTokenAddress(value: bigint): Address32 {
   const address = value & ((1n << 160n) - 1n)
   if (address === 0n) return Address32.NATIVE
   return Address32.from(`0x${address.toString(16).padStart(40, '0')}`)
-}
-
-// Solana addresses take all 256 bits, and SoNative11111111111111111111111111111111111 stands for native SOL
-function toSolanaAddress(value: bigint): Address32 {
-  if (value === SOLANA_NATIVE) return Address32.NATIVE
-  return Address32.from(`0x${value.toString(16)}`)
 }
 
 // A v1.1 destination escrow pays the protocol fee (word 0 of `parameters`)
@@ -203,24 +197,21 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
         Number(dstImmutablesComplement.chainId),
       )
 
-      // we do not see the other end on a one-sided chain, so somebody could swap borrowed tokens with themselves.
-      // those have to go back in the same transaction, so a swap counts only if no escrow pays out in it
-      if (
-        this.oneSidedChains.includes($dstChain) &&
-        input.txLogs.some((log) => ESCROW_END_TOPICS.includes(log.topics[0]))
-      ) {
-        return
-      }
+      // on a one-sided chain we do not see the other end, so somebody could swap borrowed tokens with themselves.
+      // those have to go back in the same transaction, so such a swap counts only if no escrow pays out later in it
+      const paysOut = findParsedAfter(
+        input.txLogs,
+        input.log.logIndex,
+        ({ topics: [topic] }) => topic && ESCROW_END_TOPICS.includes(topic),
+      )
+      if (paysOut && this.oneSidedChains.includes($dstChain)) return
 
       return [
         SrcEscrowCreated.create(input, {
           hashlock: srcImmutables.hashlock,
           srcTokenAddress: toTokenAddress(srcImmutables.token),
           srcAmount: srcImmutables.amount,
-          dstTokenAddress:
-            $dstChain === 'solana'
-              ? toSolanaAddress(dstImmutablesComplement.token)
-              : toTokenAddress(dstImmutablesComplement.token),
+          dstTokenAddress: toTokenAddress(dstImmutablesComplement.token),
           dstAmount: getMakerAmount(dstImmutablesComplement),
           $dstChain,
         }),
@@ -296,10 +287,8 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
         srcTokenAddress: srcEscrowCreated.args.srcTokenAddress,
         srcAmount: srcEscrowCreated.args.srcAmount,
         srcWasBurned: false,
+        // what arrives there is only a claim of the order, so it is left out
         dstChain,
-        dstTokenAddress: srcEscrowCreated.args.dstTokenAddress,
-        dstAmount: srcEscrowCreated.args.dstAmount,
-        dstWasMinted: false,
         bridgeType: 'nonMinting',
         timestamp: escrowWithdrawal.ctx.timestamp,
         extraEvents: [escrowWithdrawal],

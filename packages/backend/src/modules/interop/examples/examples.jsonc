@@ -7285,7 +7285,7 @@
   "oneinch-fusion-plus-onesided": {
     "description": "1inch Fusion+ swaps to chains we do not capture, counted at the source escrow withdrawal",
     "txs": [
-      // USDC on Solana
+      // to Solana
       {
         "chain": "ethereum",
         "tx": "0x6a34cd83ab662260304c7f6d5a05a814e5743bc9a7fc91c3944e8eafb4b23dd1"
@@ -7294,16 +7294,7 @@
         "chain": "ethereum",
         "tx": "0x93007bfa864318df68914e2a76d4191486e562c3291cd4981b4be2a728ec87a3"
       },
-      // native SOL
-      {
-        "chain": "polygonpos",
-        "tx": "0xc4c09a0aded9a94775f673906d0466ddbc5f75e0f7f3242c65787c621da3b576"
-      },
-      {
-        "chain": "polygonpos",
-        "tx": "0x0901352e8c3edccb2df4d29fb49f699af44d6ef2bffec40f648a814042cec343"
-      },
-      // USDC on Arc
+      // to Arc
       {
         "chain": "ethereum",
         "tx": "0x2ef42d02972fd63aec66ff3677b90c5fe476e31e016cd27e599de8efbcfb04fa"
@@ -7333,17 +7324,7 @@
             "tokenAddress": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
             "tokenAmount": "30000000"
           },
-          "dst": {
-            "chain": "solana",
-            "tokenAddress": "0xc6fa7af3bedbad3a3d65f36aabc97431b1bbe4c2d2f6e0e47ca60203452f5d61",
-            "tokenAmount": "29875016"
-          }
-        },
-        {
-          "type": "oneinch-fusion-plus.Transfer",
-          "bridgeType": "nonMinting",
-          "src": { "event": { "ctx": { "chain": "polygonpos" } } },
-          "dst": { "chain": "solana", "tokenAddress": "native" }
+          "dst": { "chain": "solana" }
         },
         {
           "type": "oneinch-fusion-plus.Transfer",
@@ -7352,11 +7333,7 @@
             "event": { "ctx": { "chain": "ethereum" } },
             "tokenAmount": "500000000"
           },
-          "dst": {
-            "chain": "arc",
-            "tokenAddress": "0x0000000000000000000000003600000000000000000000000000000000000000",
-            "tokenAmount": "499832147"
-          }
+          "dst": { "chain": "arc" }
         }
       ]
     }
