@@ -145,7 +145,7 @@ export class RpcUopsAnalyzer implements UopsAnalyzer {
         onUnread &&
         sentByEntryPoint &&
         selector.length === 10 &&
-        (!operations || operations.some(isFailedRead))
+        !operations
       ) {
         onUnread({
           kind: 'account',
@@ -191,8 +191,7 @@ export function findRule(selector: string): Method | undefined {
 /** Whether the rule for the call's method reads the call */
 export function readsCall(calldata: string): boolean {
   try {
-    const operations = findRule(calldata.slice(0, 10))?.count(calldata)
-    return operations !== undefined && !operations.some(isFailedRead)
+    return findRule(calldata.slice(0, 10))?.count(calldata) !== undefined
   } catch {
     return false
   }
@@ -232,9 +231,4 @@ function addUnread(
   if (stored.exampleCalldata === null && example.exampleCalldata !== null) {
     Object.assign(stored, example)
   }
-}
-
-/** The ERC-7579 rule returns this instead of failing */
-function isFailedRead(operation: Operation): boolean {
-  return operation.type === 'static' && operation.name === 'FAILED_TO_DECODE'
 }

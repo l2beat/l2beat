@@ -19,7 +19,7 @@ export const SAFE_MULTI_SEND_methods: Method[] = [
         return operations
       })
     },
-    'Safe:MultiSendCallOnly1.3.0',
+    'Safe:MultiSendCallOnly',
   ),
 ]
 
