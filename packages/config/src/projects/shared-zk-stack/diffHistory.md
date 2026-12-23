@@ -1,3 +1,141 @@
+Generated with discovered.json: 0xc52ceb4d9ea9e5644ddc698f8cd841c3a419d657
+
+# Diff at Wed, 23 Dec 2026 13:26:27 GMT:
+
+- id: cce87d24
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@3cb384ac1263d8ea5411eded31d8ad5c369e2ba0 block: 1797503547
+- current timestamp: 1798017875
+
+## Description
+
+Upgraded zk stack to v34.2 via an emergency upgrade. Airbender proofs are now checked by a post-quantum onchain verifier. New verifiers are not regenerated since the sources are not published.
+
+Also removed one ms signer.
+
+## Watched changes
+
+```diff
+-   Status: DELETED
+    contract EraVerifierAirbender_v34 (eth:0x30d7766E50db06aA53F4C785DD3aA46aB33CBc33) [shared-zk-stack/L1VerifierPlonk]
+    +++ description: Verifies a zk-SNARK proof using an implementation of the PlonK proof system.
+```
+
+```diff
+    contract GnosisSafe (eth:0x84BF0Ac41Eeb74373Ddddae8b7055Bf2bD3CE6E0) [GnosisSafe] {
+    +++ description: None
+      values.$members.1:
+-        "eth:0x2Fd57fdFba5aABbFdc43Fd450c2817D1401E72F2"
+      values.multisigThreshold:
+-        "2 of 5 (40%)"
++        "2 of 4 (50%)"
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract EraMultiProofVerifier_v34 (eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9) [shared-zk-stack/EraMultiProofVerifier]
+    +++ description: Verifies the batches of Era chains that run protocol version v34. Each batch needs two proofs, one verified by eth:0xFd04B4A61aD6FB5778A370ae39f6150017fb6533 and one by eth:0x30d7766E50db06aA53F4C785DD3aA46aB33CBc33, unless the chain admin disabled one of the two proof systems in the diamond of the chain.
+```
+
+```diff
+    contract EraChainTypeManager (eth:0xc2eE6b6af7d616f6e27ce7F4A451Aedc2b0F5f5C) [shared-zk-stack/ChainTypeManager_v31] {
+    +++ description: Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. Since v31 the verifier of each protocol version is registered here and written into a chain when it applies the upgrade. The current protocol version is 0,34,2.
+      description:
+-        "Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. Since v31 the verifier of each protocol version is registered here and written into a chain when it applies the upgrade. The current protocol version is 0,34,1."
++        "Defines L2 diamond contract versions, creation and upgrade data and the proof system for all ZK stack chains connected to it. ZK chains are children of this central contract and can only upgrade to versions that were previously registered here. Since v31 the verifier of each protocol version is registered here and written into a chain when it applies the upgrade. The current protocol version is 0,34,2."
++++ description: Verifier registered for the current protocol version. Chains receive it when they apply the upgrade to this version.
++++ severity: HIGH
+      values.currentProtocolVersionVerifier:
+-        "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9"
++        "eth:0xab9048c53AbA6CC84cD1EBe413Ad9Be4E30045e8"
+      values.getSemverProtocolVersion.2:
+-        1
++        2
+      values.protocolVersion:
+-        146028888065
++        146028888066
++++ description: Timestamp until which chains may still run the given protocol version (max uint256 means no deadline).
++++ severity: MEDIUM
+      values.protocolVersionDeadlines.146028888066:
++        "115792089237316195423570985008687907853269984665640564039457584007913129639935"
++++ description: Verifier registered for each protocol version (populated since v31).
++++ severity: HIGH
+      values.protocolVersionVerifiers.146028888066:
++        "eth:0xab9048c53AbA6CC84cD1EBe413Ad9Be4E30045e8"
++++ description: Hash of the diamond cut that chains on the given (old) protocol version must apply to upgrade. A new entry means a new upgrade was registered for all chains of this CTM.
++++ severity: HIGH
+      values.upgradeCutHashes.146028888065:
++        "0x2841bf8ae3cbb3d01bec4a1a34ecd8c2cb43663bb90556c0aec2493b76dae50a"
+    }
+```
+
+```diff
+    contract ProtocolUpgradeHandler (eth:0xE30Dca3047B37dc7d88849dE4A4Dc07937ad5Ab3) [shared-zk-stack/ProtocolUpgradeHandler] {
+    +++ description: The central upgrade contract and Governance proxy for all ZK stack contracts. Accepts non-vetoed council proposals from L2 and emergency proposals from the EmergencyUpgradeBoard. The two members of the EmergencyUpgradeBoard also have special roles and permissions in this contract.
+      values.emergencyUpgradesExecuted.20:
++        "0x91f2d54690da8768bd691c5e88be5afe988f133a33725ecfa427b2c78b88352b"
+    }
+```
+
+```diff
+    contract ServerNotifier (eth:0xfca808A744735D9919EEBe4660B8Fd897456Ce31) [shared-zk-stack/ServerNotifier] {
+    +++ description: A simple contract that can be called by the ChainAdmin to emit notifications about chain migrations.
+      sourceHashes.1:
+-        "0x3c0e5bd80bc25d2e6f4be57d2f37d84edafd89559cf83a704ad8545a8d5a05c8"
++        "0x248c981b7f91a9b1063e0d79127ad3b5840919c7375f26d6bac5bf5c080a2bb6"
+      values.$implementation:
+-        "eth:0x9B337e022d136e8F2b6d2d8331831fF5B108c209"
++        "eth:0x275d40f9d15A2D52b75824514B7d485D8CD878A4"
+      values.$pastUpgrades.3:
++        ["2026-12-21T12:15:23.000Z","0xc34248a45f8045d779efe2f95ffba4bcbc7c3c9d80ee03338f6c15e5a81adb38",["eth:0x275d40f9d15A2D52b75824514B7d485D8CD878A4"]]
+      values.$upgradeCount:
+-        3
++        4
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps.29:
++        {"chainId":324,"protocolVersion":141733920768,"upgradeTimestamp":1}
++++ description: Upgrade timestamps announced by chain admins, keyed by chainId and the protocol version the chain upgrades from.
++++ severity: HIGH
+      values.upgradeTimestamps.30:
++        {"chainId":324,"protocolVersion":146028888065,"upgradeTimestamp":1}
+      implementationNames.eth:0x9B337e022d136e8F2b6d2d8331831fF5B108c209:
+-        "ServerNotifier"
+      implementationNames.eth:0x275d40f9d15A2D52b75824514B7d485D8CD878A4:
++        "ServerNotifier"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract EraAirbenderV3Verifier_v34_2 (eth:0x82DbEAaA3812A37120662Ec8AD9249566E62fA4b) [shared-zk-stack/EraAirbenderV3Verifier]
+    +++ description: Records the statements about Era chain batches that eth:0xF1C0B250f1a2618D26944193f53CF424176fc9a6 verified with an Airbender proof. A statement is recorded only if the proof comes from the accepted EraVM program, directly or through the accepted aggregator program.
+```
+
+```diff
++   Status: CREATED
+    contract EraMultiProofVerifier_v34_2 (eth:0xab9048c53AbA6CC84cD1EBe413Ad9Be4E30045e8) [shared-zk-stack/EraMultiProofVerifier]
+    +++ description: Verifies the batches of Era chains that run protocol version v34. Each batch needs two proofs, one verified by eth:0xFd04B4A61aD6FB5778A370ae39f6150017fb6533 and one by eth:0x82DbEAaA3812A37120662Ec8AD9249566E62fA4b, unless the chain admin disabled one of the two proof systems in the diamond of the chain.
+```
+
+```diff
++   Status: CREATED
+    contract GkrWhirVerifier_v34_2 (eth:0xF1C0B250f1a2618D26944193f53CF424176fc9a6) [shared-zk-stack/GkrWhirVerifier]
+    +++ description: Verifies Airbender proofs with the GKR and WHIR protocols, which rely on hash functions only and need no trusted setup. Takes the raw proof as calldata, without a function selector, and reports the proven statement to the registry contract that deployed it. Reads its setup data from the code of a separate data contract, whose code hash it checked when it was deployed.
+```
+
+## Source code changes
+
+```diff
+.../.flat/EraAirbenderV3Verifier_v34_2.sol         |  265 ++
+ .../EraMultiProofVerifier_v34_2.sol}               |   64 +-
+ .../EraVerifierAirbender_v34.sol => /dev/null      | 1716 ------------
+ .../.flat/GkrWhirVerifier_v34_2.sol                | 2771 ++++++++++++++++++++
+ .../ServerNotifier/ServerNotifier.sol              |   27 +
+ 5 files changed, 3114 insertions(+), 1729 deletions(-)
+```
+
 Generated with discovered.json: 0x55f497fc151849adcebada6af09a8cf257439340
 
 # Diff at Thu, 17 Dec 2026 13:17:39 GMT:

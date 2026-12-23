@@ -61,5 +61,18 @@
     ],
     "chain": "ethereum",
     "blockNumber": 26348018
+  },
+  "ZKsync_v34_2": {
+    "hash": "0x8676f3d0732993d56e6807f1a06e249df629eb572c2b4e55a3f6c2bd10f30291",
+    "address": [
+      "eth:0x824395C2973754f3c40C0F5184FB97A576271848",
+      "eth:0x86549acE67BDE17EE5d09f09E32Cc4fe01b8dAbB",
+      "eth:0x00fF4192a6034e3C44a988FBc881857174f5e518",
+      "eth:0xB30393241484F503d1f052cCFC5F61f69bCd901c",
+      "eth:0x6b1bE316f7069A1434AFe1FD43f80ac1Bd0541Ef",
+      "eth:0x73ccd90E0098D605C7F6fFdBc38879C152621f52"
+    ],
+    "chain": "ethereum",
+    "blockNumber": 26692171
   }
 }

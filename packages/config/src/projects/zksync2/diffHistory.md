@@ -1,3 +1,221 @@
+Generated with discovered.json: 0xd10ebf35507f9b85752a05b26ed1688d12b3adc2
+
+# Diff at Wed, 23 Dec 2026 13:26:34 GMT:
+
+- id: 53a84efe
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@3cb384ac1263d8ea5411eded31d8ad5c369e2ba0 block: 1797510761
+- current timestamp: 1798017880
+
+## Description
+
+Era upgraded from v33 to v34.2. Each batch now needs two proofs, one from Boojum and one from Airbender. The chain admin can disable one of the two with the new `setProofSystemStatus()` function, without a delay.
+
+Airbender verifier checks a hash-based proof (GKR and WHIR) directly, without a SNARK wrap or a trusted setup. The proof is sent to the verifier in its own transaction before the batch is proven.
+
+Also, L1 -> L2 trx max gas reduced 72M -> 15M.
+
+## Watched changes
+
+```diff
+    contract Diamond (eth:0x32400084C286CF3E17e7B677ea9583e60a000324) [shared-zk-stack/Diamond] {
+    +++ description: The main contract defining the Layer 2. Operator actions like commiting blocks, providing ZK proofs and executing batches ultimately target this contract which then processes transactions. During batch execution it processes L1 --> L2 and L2 --> L1 transactions. isPermanentRollup was set to true in this contract which prevents changing the DA mode to Validium in the future.
+      sourceHashes.1:
+-        "0xc45d6e459ec289cf5e28239e8811fdb636e9948b65d9cc8e6df90783ddb8ba95"
++        "0x8676f3d0732993d56e6807f1a06e249df629eb572c2b4e55a3f6c2bd10f30291"
+      values.$bytecodeAddresses.2:
+-        "eth:0x4a9928907Fa80dd3c0cFBd2d30BF44160F092714"
++        "eth:0x772A384A2B38a2b4507B0FE733f1Dc8Acae6bd50"
+      values.$implementation.0:
+-        "eth:0x9Cfa4daEDbF2CDAbDBfF3776Ddd741e48380e6f2"
++        "eth:0x824395C2973754f3c40C0F5184FB97A576271848"
+      values.$implementation.1:
+-        "eth:0x218366567dBe28941889E17F7b029874731895f0"
++        "eth:0x86549acE67BDE17EE5d09f09E32Cc4fe01b8dAbB"
+      values.$implementation.2:
+-        "eth:0x7eD1e478dA92B3Fd33f7C566512f4a0b958cBBa8"
++        "eth:0x00fF4192a6034e3C44a988FBc881857174f5e518"
+      values.$implementation.3:
+-        "eth:0x826729003e0b35c5343eb5Bd19277B86BA2E7710"
++        "eth:0xB30393241484F503d1f052cCFC5F61f69bCd901c"
+      values.$implementation.4:
+-        "eth:0xC4fe5Fa76325F4C1014e0b11DdBD8aA441Db2af4"
++        "eth:0x6b1bE316f7069A1434AFe1FD43f80ac1Bd0541Ef"
+      values.$implementation.5:
+-        "eth:0xc188e345d448770750f0b40Cde84E9eCF327430A"
++        "eth:0x73ccd90E0098D605C7F6fFdBc38879C152621f52"
+      values.$pastUpgrades.30:
++        ["2026-12-22T13:13:35.000Z","0x1d29cb4cdb6996598cb9e5517b90c417b2fad38b07cc2885eb3d3f83c6da981d",["eth:0x824395C2973754f3c40C0F5184FB97A576271848","eth:0x86549acE67BDE17EE5d09f09E32Cc4fe01b8dAbB","eth:0x00fF4192a6034e3C44a988FBc881857174f5e518","eth:0xB30393241484F503d1f052cCFC5F61f69bCd901c","eth:0x6b1bE316f7069A1434AFe1FD43f80ac1Bd0541Ef","eth:0x73ccd90E0098D605C7F6fFdBc38879C152621f52"]]
+      values.$pastUpgrades.31:
++        ["2026-12-22T16:22:11.000Z","0x247bafd0a9425ecce36c3cea3ead4f251e04fb5f43fdfc5fc3f82d94e3b69473",["eth:0x824395C2973754f3c40C0F5184FB97A576271848","eth:0x86549acE67BDE17EE5d09f09E32Cc4fe01b8dAbB","eth:0x00fF4192a6034e3C44a988FBc881857174f5e518","eth:0xB30393241484F503d1f052cCFC5F61f69bCd901c","eth:0x6b1bE316f7069A1434AFe1FD43f80ac1Bd0541Ef","eth:0x73ccd90E0098D605C7F6fFdBc38879C152621f52"]]
+      values.$upgradeCount:
+-        30
++        32
+      values.facetAddresses.0:
+-        "eth:0x9Cfa4daEDbF2CDAbDBfF3776Ddd741e48380e6f2"
++        "eth:0x824395C2973754f3c40C0F5184FB97A576271848"
+      values.facetAddresses.1:
+-        "eth:0x218366567dBe28941889E17F7b029874731895f0"
++        "eth:0x86549acE67BDE17EE5d09f09E32Cc4fe01b8dAbB"
+      values.facetAddresses.2:
+-        "eth:0x7eD1e478dA92B3Fd33f7C566512f4a0b958cBBa8"
++        "eth:0x00fF4192a6034e3C44a988FBc881857174f5e518"
+      values.facetAddresses.3:
+-        "eth:0x826729003e0b35c5343eb5Bd19277B86BA2E7710"
++        "eth:0xB30393241484F503d1f052cCFC5F61f69bCd901c"
+      values.facetAddresses.4:
+-        "eth:0xC4fe5Fa76325F4C1014e0b11DdBD8aA441Db2af4"
++        "eth:0x6b1bE316f7069A1434AFe1FD43f80ac1Bd0541Ef"
+      values.facetAddresses.5:
+-        "eth:0xc188e345d448770750f0b40Cde84E9eCF327430A"
++        "eth:0x73ccd90E0098D605C7F6fFdBc38879C152621f52"
+      values.facets.eth:0x9Cfa4daEDbF2CDAbDBfF3776Ddd741e48380e6f2:
+-        ["setZKsyncOSPreV31TotalSupply(uint256)","acceptAdmin()","unfreezeDiamond()","ROLLUP_DA_MANAGER()","permanentlyAllowPriorityMode()","setPorterAvailability(bool)","setTransactionFilterer(address)","setTokenMultiplier(uint128,uint128)","deactivatePriorityMode()","setDAValidatorPair(address,uint8)","freezeDiamond()","genesisUpgrade(address,address,bytes,bytes[])","upgradeChainFromVersion(address,uint256,((address,uint8,bool,bytes4[])[],address,bytes))","setValidator(address,bool)","setPendingAdmin(address)","allowEvmEmulation()","activatePriorityMode()","changeFeeParams((uint8,uint32,uint32,uint32,uint32,uint64))","makePermanentRollup()","executeUpgrade(((address,uint8,bool,bytes4[])[],address,bytes))","getRollupDAManager()","setPriorityTxMaxGasLimit(uint256)","setPriorityModeTransactionFilterer(address)","setPubdataPricingMode(uint8)"]
+      values.facets.eth:0x218366567dBe28941889E17F7b029874731895f0:
+-        ["getPubdataPricingMode()","getPriorityTxMaxGasLimit()","getTotalBlocksCommitted()","getVerifierParams()","baseTokenGasPriceMultiplierDenominator()","getTransactionFilterer()","isDiamondStorageFrozen()","getProtocolVersion()","getChainId()","getBridgehub()","getTotalBlocksExecuted()","getPriorityTreeRoot()","baseTokenSupportsTotalSupply()","getVerifier()","facetAddresses()","getDAValidatorPair()","getPriorityQueueSize()","getSettlementLayer()","getAdmin()","storedBlockHash(uint256)","getFirstUnprocessedPriorityTx()","facets()","getL2SystemContractsUpgradeTxHash()","isPriorityQueueActive()","getChainTypeManager()","getBaseTokenAssetId()","getBaseToken()","l2LogsRootHash(uint256)","getL2SystemContractsUpgradeBlockNumber()","getTotalPriorityTxs()","facetFunctionSelectors(address)","getTotalBlocksVerified()","storedBatchHash(uint256)","getTotalBatchesExecuted()","isEthWithdrawalFinalized(uint256,uint256)","isFacetFreezable(address)","getZKsyncOS()","facetAddress(bytes4)","getPendingAdmin()","getL2BootloaderBytecodeHash()","getTotalBatchesCommitted()","getL2EvmEmulatorBytecodeHash()","getL2SystemContractsUpgradeBatchNumber()","isFunctionFreezable(bytes4)","baseTokenGasPriceMultiplierNominator()","getTotalBatchesVerified()","getPriorityTreeStartIndex()","getSemverProtocolVersion()","isValidator(address)","getL2DefaultAccountBytecodeHash()"]
+      values.facets.eth:0x7eD1e478dA92B3Fd33f7C566512f4a0b958cBBa8:
+-        ["proveL1ToL2TransactionStatus(bytes32,uint256,uint256,uint16,bytes32[],uint8)","requestL2TransactionToGatewayMailboxWithBalanceChange(uint256,bytes32,uint64,uint256,bool)","bridgehubRequestL2Transaction((address,address,uint256,uint256,bytes,uint256,uint256,bytes[],address))","requestL2Transaction(address,uint256,bytes,uint256,uint256,bytes[],address)","proveL2MessageInclusionShared(uint256,uint256,uint256,(uint16,address,bytes),bytes32[])","proveL2LogInclusion(uint256,uint256,(uint8,bool,uint16,address,bytes32,bytes32),bytes32[])","proveL2LeafInclusionSharedRecursive(uint256,uint256,uint256,bytes32,bytes32[],uint256)","depositsPaused()","proveL1DepositParamsInclusion((uint256,uint256,uint256,address,uint16,bytes,bytes32[]))","finalizeEthWithdrawal(uint256,uint256,uint16,bytes,bytes32[])","proveL2LeafInclusionShared(uint256,uint256,uint256,bytes32,bytes32[])","proveL2LeafInclusion(uint256,uint256,bytes32,bytes32[])","l2TransactionBaseCost(uint256,uint256,uint256)","requestL2ServiceTransaction(address,bytes)","proveL1ToL2TransactionStatusShared(uint256,bytes32,uint256,uint256,uint16,bytes32[],uint8)","bridgehubRequestL2TransactionOnGateway(bytes32,uint64)","proveL2MessageInclusion(uint256,uint256,(uint16,address,bytes),bytes32[])","proveL2LogInclusionShared(uint256,uint256,uint256,(uint8,bool,uint16,address,bytes32,bytes32),bytes32[])"]
+      values.facets.eth:0x826729003e0b35c5343eb5Bd19277B86BA2E7710:
+-        ["executeBatchesSharedBridge(address,uint256,uint256,bytes)","revertBatchesSharedBridge(address,uint256)","proveBatchesSharedBridge(address,uint256,uint256,bytes)"]
+      values.facets.eth:0xC4fe5Fa76325F4C1014e0b11DdBD8aA441Db2af4:
+-        ["forwardedBridgeConfirmTransferResult(uint256,uint8,bytes32,address,bytes)","pauseDepositsOnGateway(uint256)","forwardedBridgeMint(bytes,bool)","prepareChainCommitment()","pauseDepositsBeforeInitiatingMigration()","unpauseDeposits()","forwardedBridgeBurn(address,address,bytes)"]
+      values.facets.eth:0xc188e345d448770750f0b40Cde84E9eCF327430A:
+-        ["precommitSharedBridge(address,uint256,bytes)","commitBatchesSharedBridge(address,uint256,uint256,bytes)"]
+      values.facets.eth:0x824395C2973754f3c40C0F5184FB97A576271848:
++        ["setZKsyncOSPreV31TotalSupply(uint256)","acceptAdmin()","unfreezeDiamond()","ROLLUP_DA_MANAGER()","permanentlyAllowPriorityMode()","setPorterAvailability(bool)","setTransactionFilterer(address)","setTokenMultiplier(uint128,uint128)","deactivatePriorityMode()","setDAValidatorPair(address,uint8)","freezeDiamond()","genesisUpgrade(address,address,bytes,bytes[])","setZKsyncOSMaxTxGasLimit(uint64)","upgradeChainFromVersion(address,uint256,((address,uint8,bool,bytes4[])[],address,bytes))","setValidator(address,bool)","setPendingAdmin(address)","allowEvmEmulation()","activatePriorityMode()","changeFeeParams((uint8,uint32,uint32,uint32,uint32,uint64))","makePermanentRollup()","executeUpgrade(((address,uint8,bool,bytes4[])[],address,bytes))","getRollupDAManager()","setPriorityTxMaxGasLimit(uint256)","setPriorityModeTransactionFilterer(address)","setPubdataPricingMode(uint8)","setProofSystemStatus(uint8,bool)"]
+      values.facets.eth:0x86549acE67BDE17EE5d09f09E32Cc4fe01b8dAbB:
++        ["getPubdataPricingMode()","getPriorityTxMaxGasLimit()","getTotalBlocksCommitted()","getVerifierParams()","baseTokenGasPriceMultiplierDenominator()","getTransactionFilterer()","getUserPriorityTxMaxGasLimit()","isDiamondStorageFrozen()","getProtocolVersion()","getChainId()","getBridgehub()","getTotalBlocksExecuted()","getPriorityTreeRoot()","baseTokenSupportsTotalSupply()","getVerifier()","facetAddresses()","getDAValidatorPair()","getPriorityQueueSize()","getSettlementLayer()","getAdmin()","storedBlockHash(uint256)","disabledProofSystems()","getFirstUnprocessedPriorityTx()","facets()","getL2SystemContractsUpgradeTxHash()","isPriorityQueueActive()","getChainTypeManager()","getBaseTokenAssetId()","getBaseToken()","l2LogsRootHash(uint256)","getL2SystemContractsUpgradeBlockNumber()","getTotalPriorityTxs()","facetFunctionSelectors(address)","getTotalBlocksVerified()","storedBatchHash(uint256)","getTotalBatchesExecuted()","isEthWithdrawalFinalized(uint256,uint256)","isFacetFreezable(address)","getZKsyncOS()","facetAddress(bytes4)","getPendingAdmin()","getL2BootloaderBytecodeHash()","getTotalBatchesCommitted()","getZKsyncOSMaxTxGasLimit()","getL2EvmEmulatorBytecodeHash()","getL2SystemContractsUpgradeBatchNumber()","isFunctionFreezable(bytes4)","baseTokenGasPriceMultiplierNominator()","getTotalBatchesVerified()","getPriorityTreeStartIndex()","getSemverProtocolVersion()","isValidator(address)","getL2DefaultAccountBytecodeHash()"]
+      values.facets.eth:0x00fF4192a6034e3C44a988FBc881857174f5e518:
++        ["proveL1ToL2TransactionStatus(bytes32,uint256,uint256,uint16,bytes32[],uint8)","requestL2TransactionToGatewayMailboxWithBalanceChange(uint256,bytes32,uint64,uint256,bool)","bridgehubRequestL2Transaction((address,address,uint256,uint256,bytes,uint256,uint256,bytes[],address))","requestL2Transaction(address,uint256,bytes,uint256,uint256,bytes[],address)","proveL2MessageInclusionShared(uint256,uint256,uint256,(uint16,address,bytes),bytes32[])","proveL2LogInclusion(uint256,uint256,(uint8,bool,uint16,address,bytes32,bytes32),bytes32[])","proveL2LeafInclusionSharedRecursive(uint256,uint256,uint256,bytes32,bytes32[],uint256)","depositsPaused()","proveL1DepositParamsInclusion((uint256,uint256,uint256,address,uint16,bytes,bytes32[]))","finalizeEthWithdrawal(uint256,uint256,uint16,bytes,bytes32[])","proveL2LeafInclusionShared(uint256,uint256,uint256,bytes32,bytes32[])","proveL2LeafInclusion(uint256,uint256,bytes32,bytes32[])","l2TransactionBaseCost(uint256,uint256,uint256)","requestL2ServiceTransaction(address,bytes)","proveL1ToL2TransactionStatusShared(uint256,bytes32,uint256,uint256,uint16,bytes32[],uint8)","bridgehubRequestL2TransactionOnGateway(bytes32,uint64)","proveL2MessageInclusion(uint256,uint256,(uint16,address,bytes),bytes32[])","proveL2LogInclusionShared(uint256,uint256,uint256,(uint8,bool,uint16,address,bytes32,bytes32),bytes32[])"]
+      values.facets.eth:0xB30393241484F503d1f052cCFC5F61f69bCd901c:
++        ["executeBatchesSharedBridge(address,uint256,uint256,bytes)","revertBatchesSharedBridge(address,uint256)","proveBatchesSharedBridge(address,uint256,uint256,bytes)"]
+      values.facets.eth:0x6b1bE316f7069A1434AFe1FD43f80ac1Bd0541Ef:
++        ["forwardedBridgeConfirmTransferResult(uint256,uint8,bytes32,address,bytes)","pauseDepositsOnGateway(uint256)","forwardedBridgeMint(bytes,bool)","prepareChainCommitment()","pauseDepositsBeforeInitiatingMigration()","unpauseDeposits()","forwardedBridgeBurn(address,address,bytes)"]
+      values.facets.eth:0x73ccd90E0098D605C7F6fFdBc38879C152621f52:
++        ["precommitSharedBridge(address,uint256,bytes)","commitBatchesSharedBridge(address,uint256,uint256,bytes)"]
++++ severity: HIGH
+      values.getL2BootloaderBytecodeHash:
+-        "0x01000945a9e6fdfce3580e953a64ba79e437b579f8cff02cae89fbbf50886a37"
++        "0x010009873ba868c774ea7ec5261e5e885a6c2d8e2b9acd8dc75c77323958c1f2"
++++ severity: HIGH
+      values.getL2EvmEmulatorBytecodeHash:
+-        "0x01000c07b3db6af3a645759f181ee49ddba1a89e501796de176dde6b980d2a60"
++        "0x01000c21fdf0cd6c3ef0469a9f5f6e1ef9dbebbbeefef82551536da52dc83252"
+      values.getL2SystemContractsUpgradeBatchNumber:
+-        0
++        521968
+      values.getL2SystemContractsUpgradeBlockNumber:
+-        0
++        521968
+      values.getL2SystemContractsUpgradeTxHash:
+-        "0x0000000000000000000000000000000000000000000000000000000000000000"
++        "0x5ab9492c4a9be5de1cca09c879c727f88124fcab49776b5f648bd9d9f8cd6cab"
++++ description: Protocol version, increments with each protocol upgrade.
++++ severity: MEDIUM
+      values.getProtocolVersion:
+-        141733920768
++        146028888066
+      values.getSemverProtocolVersion.1:
+-        33
++        34
+      values.getSemverProtocolVersion.2:
+-        0
++        2
++++ severity: HIGH
+      values.getVerifier:
+-        "eth:0x5D5d33B16D9e79d9d9b8196ec760e70a31A44711"
++        "eth:0xab9048c53AbA6CC84cD1EBe413Ad9Be4E30045e8"
++++ description: Proof systems that the chain admin turned off with setProofSystemStatus(). Each batch needs a proof from every proof system that is not disabled, and at least one always stays enabled.
++++ severity: HIGH
+      values.disabledProofSystems:
++        {"boojum":false,"airbender":false}
+      values.getUserPriorityTxMaxGasLimit:
++        15000000
+      values.getZKsyncOSMaxTxGasLimit:
++        16777216
+      implementationNames.eth:0x9Cfa4daEDbF2CDAbDBfF3776Ddd741e48380e6f2:
+-        "AdminFacet"
+      implementationNames.eth:0x218366567dBe28941889E17F7b029874731895f0:
+-        "GettersFacet"
+      implementationNames.eth:0x7eD1e478dA92B3Fd33f7C566512f4a0b958cBBa8:
+-        "MailboxFacet"
+      implementationNames.eth:0x826729003e0b35c5343eb5Bd19277B86BA2E7710:
+-        "ExecutorFacet"
+      implementationNames.eth:0xC4fe5Fa76325F4C1014e0b11DdBD8aA441Db2af4:
+-        "MigratorFacet"
+      implementationNames.eth:0xc188e345d448770750f0b40Cde84E9eCF327430A:
+-        "CommitterFacet"
+      implementationNames.eth:0x824395C2973754f3c40C0F5184FB97A576271848:
++        "AdminFacet"
+      implementationNames.eth:0x86549acE67BDE17EE5d09f09E32Cc4fe01b8dAbB:
++        "GettersFacet"
+      implementationNames.eth:0x00fF4192a6034e3C44a988FBc881857174f5e518:
++        "MailboxFacet"
+      implementationNames.eth:0xB30393241484F503d1f052cCFC5F61f69bCd901c:
++        "ExecutorFacet"
+      implementationNames.eth:0x6b1bE316f7069A1434AFe1FD43f80ac1Bd0541Ef:
++        "MigratorFacet"
+      implementationNames.eth:0x73ccd90E0098D605C7F6fFdBc38879C152621f52:
++        "CommitterFacet"
+    }
+```
+
+```diff
+-   Status: DELETED
+    external contract EraDualVerifier_v33 (eth:0x5D5d33B16D9e79d9d9b8196ec760e70a31A44711)
+    +++ description: None
+```
+
+```diff
++   Status: CREATED
+    external contract EraMultiProofVerifier_v34_2 (eth:0xab9048c53AbA6CC84cD1EBe413Ad9Be4E30045e8)
+    +++ description: None
+```
+
+## Source code changes
+
+```diff
+.../Diamond/AdminFacet.1.sol                       | 254 ++++++++++++++++++-
+ .../Diamond/CommitterFacet.6.sol                   | 239 +++++++++++++++---
+ .../Diamond/ExecutorFacet.4.sol                    | 214 +++++++++++++---
+ .../Diamond/GettersFacet.2.sol                     | 194 +++++++++++++-
+ .../Diamond/MailboxFacet.3.sol                     | 280 ++++++++++++++++-----
+ .../Diamond/MigratorFacet.5.sol                    | 176 ++++++++++++-
+ 6 files changed, 1206 insertions(+), 151 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797510761 (main branch discovery), not current.
+
+```diff
+    external contract EraChainAdminProxy (eth:0x2cf3bD6a9056b39999F3883955E183F655345063) {
+    +++ description: None
+      directlyReceivedPermissions.2.description:
+-        "administrate operator roles for this chain in the ValidatorTimelock, manage fees, apply predefined upgrades, manage censorship through a TransactionFilterer, set DA mode, migrate the chain to whitelisted settlement layers and, from v31 while Priority Mode is not allowed, pause all new L1 --> L2 transactions including deposits (Chain Admin role)."
++        "administrate operator roles for this chain in the ValidatorTimelock, manage fees, apply predefined upgrades, manage censorship through a TransactionFilterer, set DA mode, migrate the chain to whitelisted settlement layers, disable or re-enable one of the two proof systems (Boojum and Airbender) that must both prove each batch and, while Priority Mode is not allowed, pause all new L1 --> L2 transactions including deposits (Chain Admin role)."
+    }
+```
+
+```diff
+    contract Diamond (eth:0x32400084C286CF3E17e7B677ea9583e60a000324) [shared-zk-stack/Diamond] {
+    +++ description: The main contract defining the Layer 2. Operator actions like commiting blocks, providing ZK proofs and executing batches ultimately target this contract which then processes transactions. During batch execution it processes L1 --> L2 and L2 --> L1 transactions. isPermanentRollup was set to true in this contract which prevents changing the DA mode to Validium in the future.
+      fieldMeta.disabledProofSystems:
++        {"severity":"HIGH","description":"Proof systems that the chain admin turned off with setProofSystemStatus(). Each batch needs a proof from every proof system that is not disabled, and at least one always stays enabled."}
+    }
+```
+
+```diff
+    external contract Matter Labs Multisig (eth:0x4e4943346848c4867F81dFb37c4cA9C5715A7828) {
+    +++ description: None
+      receivedPermissions.2.description:
+-        "administrate operator roles for this chain in the ValidatorTimelock, manage fees, apply predefined upgrades, manage censorship through a TransactionFilterer, set DA mode, migrate the chain to whitelisted settlement layers and, from v31 while Priority Mode is not allowed, pause all new L1 --> L2 transactions including deposits (Chain Admin role)."
++        "administrate operator roles for this chain in the ValidatorTimelock, manage fees, apply predefined upgrades, manage censorship through a TransactionFilterer, set DA mode, migrate the chain to whitelisted settlement layers, disable or re-enable one of the two proof systems (Boojum and Airbender) that must both prove each batch and, while Priority Mode is not allowed, pause all new L1 --> L2 transactions including deposits (Chain Admin role)."
+    }
+```
+
 Generated with discovered.json: 0x50d70b1f077d2b2b838dd6836df25bec097926c6
 
 # Diff at Thu, 17 Dec 2026 12:38:38 GMT:
