@@ -1,5 +1,6 @@
 import { Address32, EthereumAddress } from '@l2beat/shared-pure'
 import { keccak256 } from 'viem'
+import { findParsedBefore } from './logScan'
 import {
   createEventParser,
   createInteropEventType,
@@ -102,6 +103,10 @@ const parseEscrowWithdrawal = createEventParser(
   'event EscrowWithdrawal(bytes32 secret)',
 )
 
+const parseTransfer = createEventParser(
+  'event Transfer(address indexed from, address indexed to, uint256 value)',
+)
+
 const DstEscrowCreated = createInteropEventType<{
   escrow: EthereumAddress
   hashlock: `0x${string}`
@@ -113,6 +118,7 @@ const EscrowWithdrawal = createInteropEventType<{
 }>('oneinch-fusion-plus.EscrowWithdrawal', { direction: 'incoming' })
 
 const SrcEscrowCreated = createInteropEventType<{
+  escrow?: EthereumAddress
   hashlock: `0x${string}`
   srcTokenAddress: Address32
   srcAmount: bigint
@@ -198,6 +204,15 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
       )
       return [
         SrcEscrowCreated.create(input, {
+          // the event does not name the escrow, but the deposit goes there right before it
+          escrow: findParsedBefore(
+            input.txLogs,
+            input.log.logIndex ?? -1,
+            (log) => {
+              const transfer = parseTransfer(log, null)
+              return transfer && EthereumAddress(transfer.to)
+            },
+          ),
           hashlock: srcImmutables.hashlock,
           srcTokenAddress: toTokenAddress(srcImmutables.token),
           srcAmount: srcImmutables.amount,
@@ -218,8 +233,9 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
     db: InteropEventDb,
   ): MatchResult | undefined {
     if (EscrowWithdrawal.checkType(escrowWithdrawal)) {
-      // source escrows and other factories' clones emit EscrowWithdrawal too. only a destination escrow
-      // that the factory created earlier on the same chain counts, so anything else will never match
+      // source escrows and other factories' clones emit EscrowWithdrawal too. only a destination escrow that the
+      // factory created earlier on the same chain counts, or the source escrow of a swap to a one-sided chain,
+      // so anything else will never match
       const dstEscrowCreated = db.find(DstEscrowCreated, {
         escrow: escrowWithdrawal.args.escrow,
         hashlock: escrowWithdrawal.args.hashlock,
@@ -261,10 +277,14 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
   }
 
   private matchOneSidedSwap(
-    escrowWithdrawal: InteropEvent<{ hashlock: `0x${string}` }>,
+    escrowWithdrawal: InteropEvent<{
+      escrow: EthereumAddress
+      hashlock: `0x${string}`
+    }>,
     db: InteropEventDb,
   ): MatchResult | undefined {
     const srcEscrowCreated = db.find(SrcEscrowCreated, {
+      escrow: escrowWithdrawal.args.escrow,
       hashlock: escrowWithdrawal.args.hashlock,
       ctx: { chain: escrowWithdrawal.ctx.chain },
     })
@@ -272,6 +292,11 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
 
     const dstChain = srcEscrowCreated.args.$dstChain
     if (!this.oneSidedChains.includes(dstChain)) return
+
+    // in one transaction, somebody could swap borrowed tokens with themselves
+    if (srcEscrowCreated.ctx.txHash === escrowWithdrawal.ctx.txHash) {
+      return [Result.Ignore([srcEscrowCreated, escrowWithdrawal])]
+    }
 
     return [
       Result.Transfer('oneinch-fusion-plus.Transfer', {
