@@ -40,8 +40,12 @@ export function linkSitePlugin(md: MarkdownIt) {
 }
 
 function getLinkSite(href: string | null): string | undefined {
-  if (!href || !URL.canParse(href)) return undefined
-  return SITE_BY_HOST[new URL(href).hostname.replace(/^www\./, '')]
+  try {
+    // Not URL.canParse: Safari 16 and Chrome below 120 lack it.
+    return SITE_BY_HOST[new URL(href ?? '').hostname.replace(/^www\./, '')]
+  } catch {
+    return undefined // Relative links do not parse.
+  }
 }
 
 function wrapsImage(tokens: Token[], linkOpenIndex: number): boolean {
