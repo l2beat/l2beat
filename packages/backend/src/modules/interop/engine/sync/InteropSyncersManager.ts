@@ -78,6 +78,7 @@ export class InteropSyncersManager {
     private readonly db: Database,
     private readonly logger: Logger,
     private readonly rpcMetricsAggregator: RpcMetricsAggregator,
+    private readonly isRelayEnabled: boolean,
   ) {
     this.knownChains = new Set(knownChains)
     for (const cluster of pluginClusters) {
@@ -177,11 +178,12 @@ export class InteropSyncersManager {
       }
     }
 
-    if (relay && relay.safeHeight < threshold) {
+    const relayHeight = relay?.safeHeight ?? 0
+    if (this.isRelayEnabled && relayHeight < threshold) {
       this.logger.warn('Relay is behind the aggregation threshold', {
         target,
         threshold,
-        toTimestamp: relay.safeHeight,
+        toTimestamp: relayHeight,
       })
       result.set('relay', new Set(this.enabledChains))
     }
