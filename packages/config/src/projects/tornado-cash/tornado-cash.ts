@@ -213,7 +213,7 @@ export const tornadoCash: BaseProject = {
       url: 'https://www.coindesk.com/tech/2020/05/18/developers-of-ethereum-privacy-tool-tornado-cash-smash-their-keys',
       date: '2020-05-18T00:00:00Z',
       description:
-        'The developers set the operator of every pool to zero, so no one can change the pools.',
+        'The developers set the operator of every pool to zero. No one can change the pools since.',
       type: 'general',
     },
     {
