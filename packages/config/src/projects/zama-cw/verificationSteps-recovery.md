@@ -132,3 +132,14 @@ Fork the [Gateway](https://explorer.mainnet.zama.org/block/5023100) at block 5,0
 4. Compare each emitted request with the original. Only the IDs changed. The fee collector gained 1, 1 and 0.1 ZAMA. The payer’s final balance was zero.
 
 These three calls reused historical inputs. They isolate who can pay. The live receipts above show operator responses and a completed withdrawal. We did not send a funded payment.
+
+## Check what a forged input could do
+
+The common reference string proves that an encrypted amount is well formed. Whoever knows its secret could prove a malformed one.
+
+1. The 13 operators build the string in turn, each with its own secret ([ceremony.rs](https://github.com/zama-ai/threshold-fhe/blob/c668fdd32a33270fc3ad2fd92b49267b734463dd/src/execution/zk/ceremony.rs#L704-L745)). `KMSGeneration` lists 13 senders for the active string. One operator who erased their secret makes it safe. We found no public transcript.
+2. After the proof, the coprocessors [clean each block of the amount](https://github.com/zama-ai/tfhe-rs/blob/638f4c8bab899659374b98df766ea7eb8acfc55f/tfhe/src/integer/ciphertext/compact_list.rs#L37-L106). This step cannot repair every malformed block.
+3. We simulated the wrapper's burn with tfhe-rs 1.5.4 and a malformed input. A balance of 100 accepted a burn of 32,505,856.
+4. The [wrapper](https://etherscan.io/address/0xe978F22157048E5DB8E5d07971376e86671672B2#code) pays USDC for each burn it accepts.
+
+We produced no forged proof, which needs the secret. The deployed coprocessor code is private since December 2026.

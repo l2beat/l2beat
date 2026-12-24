@@ -67,7 +67,8 @@ export const tacitStarfishParties = defineParties({
       },
       sources: [
         {
-          title: '43 depositors of at least 0.1 ETH to block 26,696,515',
+          title:
+            '43 depositors of at least 0.1 ETH, returned deposits left out',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-anonymity.md',
           checked: '2026-12-24',
         },
@@ -92,7 +93,7 @@ export const tacitStarfishParties = defineParties({
     safety: {
       sentiment: 'good',
       text: 'You run a fixed release that matches its public source. Tacit can point the name tacit.wei at another page, which leaves your saved copy unchanged.',
-      sources: [REVIEWED_PAGE],
+      sources: [REVIEWED_PAGE, { section: 'upgrades-and-governance' }],
     },
   },
   servers: {
@@ -106,8 +107,8 @@ export const tacitStarfishParties = defineParties({
       },
       sources: [
         {
-          title: "The page rebuilds every block from the contract's logs",
-          url: SRC + 'build/tacit-v2-dapp/README.md#L88-L95',
+          title: 'The wallet scans every block in the browser',
+          url: WALLET + 'starfish-v2-wallet.js#L1396-L1406',
         },
         {
           title: 'What servers see of a local copy',
@@ -129,8 +130,8 @@ export const tacitStarfishParties = defineParties({
           url: WALLET + 'starfish-v2-wallet.js#L1283-L1291',
         },
         {
-          title: 'Your own node replaces the listed endpoints',
-          url: APP + 'entry.js#L56-L66',
+          title: "Tacit's leader is the only one listed, you can add your own",
+          url: SRC + 'build/tacit-v2-dapp/README.md?plain=1#L57',
         },
         { contract: 'TacitBlocksV2', title: 'force(): the public queue' },
       ],
@@ -178,10 +179,6 @@ export const tacitStarfishParties = defineParties({
         {
           title: 'Anyone may land a block once a posted payment is overdue',
           url: CHAIN + '#L1036-L1039',
-        },
-        {
-          title: 'Leaving a frozen chain links all your payments',
-          url: CHAIN + '#L1421-L1432',
         },
       ],
     },

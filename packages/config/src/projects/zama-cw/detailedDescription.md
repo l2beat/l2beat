@@ -42,4 +42,4 @@ The operators also generated the setup for the proofs that come with encrypted a
 
 ### Fees
 
-Users pay Ethereum gas. The relayer pays [Gateway gas in ETH](https://github.com/zama-ai/protocol-apps/blob/85eef95c797da20875fe7eeae7f8d212d760486f/docs/zama-token.md#L97-L117) and approves the Gateway’s payment contract to spend ZAMA. Each input verification request costs {{inputPrice}} ZAMA. Each decryption request costs {{decryptionPrice}} ZAMA. Transferring and then unwrapping with separate encrypted amounts takes two input checks and one public decryption.
+Users pay Ethereum gas. The relayer pays [Gateway gas in ETH](https://github.com/zama-ai/protocol-apps/blob/85eef95c797da20875fe7eeae7f8d212d760486f/docs/zama-token.md?plain=1#L97-L117) and approves the Gateway’s payment contract to spend ZAMA. Each input verification request costs {{inputPrice}} ZAMA. Each decryption request costs {{decryptionPrice}} ZAMA. Transferring and then unwrapping with separate encrypted amounts takes two input checks and one public decryption.

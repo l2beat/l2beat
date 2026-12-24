@@ -34,16 +34,17 @@ export function interfoldParties(v: {
         },
         sources: [
           {
-            contract: 'CRISPProgramV4',
-            title: 'Inputs carry only a commitment to the ciphertext',
+            title: 'Addresses per vote',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#count-the-addresses-in-a-vote',
+            checked: '2026-12-24',
           },
           {
             title: 'Random weight against subset-sum matching',
-            url: `${GOV}app/plugins/crispVoting/utils/ballotWeight.ts#L38-L65`,
+            url: GOV + 'app/plugins/crispVoting/utils/ballotWeight.ts#L38-L65',
           },
           {
             title: 'Interfold: the public result can show how a voter voted',
-            url: `${INTERFOLD}docs/pages/governance.mdx#L246-L248`,
+            url: INTERFOLD + 'docs/pages/governance.mdx?plain=1#L246-L248',
           },
         ],
       },
@@ -59,11 +60,6 @@ export function interfoldParties(v: {
             section: 'reference-app',
             title: 'Reference app and build details',
           },
-          {
-            title: 'Ballot fields signed by the voter',
-            url:
-              GOV + 'app/plugins/crispVoting/utils/ballotDigest.ts#L138-L160',
-          },
         ],
       },
       safety: {
@@ -75,7 +71,7 @@ export function interfoldParties(v: {
           {
             title: 'Ballot fields signed by the voter',
             url:
-              GOV + 'app/plugins/crispVoting/utils/ballotDigest.ts#L138-L160',
+              GOV + 'app/plugins/crispVoting/utils/ballotDigest.ts#L138-L162',
           },
         ],
       },
@@ -109,8 +105,9 @@ export function interfoldParties(v: {
         },
         sources: [
           {
-            title: 'Chain read endpoints',
-            url: GOV + 'app/constants.ts#L73-L85',
+            title:
+              'The app reads from the CRISP server, then from its own relay',
+            url: GOV + 'app/constants.ts#L73-L102',
           },
         ],
       },
@@ -121,11 +118,11 @@ export function interfoldParties(v: {
           {
             title: 'Ballot fields signed by the voter',
             url:
-              GOV + 'app/plugins/crispVoting/utils/ballotDigest.ts#L138-L160',
+              GOV + 'app/plugins/crispVoting/utils/ballotDigest.ts#L138-L162',
           },
           {
-            title: 'Ballot circuit',
-            url: CRISP + 'circuits/bin/crisp_onchain/src/main.nr#L28-L58',
+            title: "The circuit accepts a vote only with the voter's signature",
+            url: CRISP + 'circuits/bin/crisp_onchain/src/main.nr#L160-L176',
           },
         ],
       },
@@ -143,16 +140,15 @@ export function interfoldParties(v: {
           {
             title:
               'Interfold: T + 1 colluding members decrypt individual ballots',
-            url: `${INTERFOLD}docs/pages/governance.mdx#L244-L245`,
+            url: INTERFOLD + 'docs/pages/governance.mdx?plain=1#L244-L245',
           },
           {
             title: 'Committee sizes and decryption thresholds (T + 1)',
-            url: `${INTERFOLD}packages/interfold-contracts/contracts/lib/BfvProtocol.sol#L51-L64`,
+            url:
+              INTERFOLD +
+              'packages/interfold-contracts/contracts/lib/BfvProtocol.sol#L51-L64',
           },
-          {
-            contract: 'CiphernodeRegistry',
-            title: 'One seat per bond owner',
-          },
+          { section: 'upgrades-and-governance' },
         ],
       },
       liveness: {
@@ -168,13 +164,6 @@ export function interfoldParties(v: {
             url:
               CRISP +
               'packages/crisp-contracts/contracts/CRISPProgram.sol#L723-L733',
-          },
-          { contract: 'CRISPProgramV4' },
-          {
-            title: 'Ballot submission',
-            url:
-              GOV +
-              'app/plugins/crispVoting/utils/pendingSubmission.ts#L188-L202',
           },
         ],
       },
@@ -203,15 +192,20 @@ export function interfoldParties(v: {
         sources: [
           {
             title: 'Ciphernodes decrypt the total that the contract accepted',
-            url: `${INTERFOLD}crates/orchestration/keyshare/src/effects/create_decryption_share.rs#L16-L82`,
+            url:
+              INTERFOLD +
+              'crates/orchestration/keyshare/src/effects/create_decryption_share.rs#L16-L82',
           },
           {
             title: 'The ballot verifier is a zero-knowledge Honk verifier',
-            url: `${CRISP}packages/crisp-contracts/contracts/verifiers/CRISPOnchainVerifier.sol#L2510`,
+            url:
+              CRISP +
+              'packages/crisp-contracts/contracts/verifiers/CRISPOnchainVerifier.sol#L2510',
           },
           {
-            title: 'Each ballot is encrypted with fresh randomness',
-            url: `${INTERFOLD}crates/zk/witness/src/threshold/user_data_encryption.rs#L285-L287`,
+            title:
+              'Ballots are encrypted with BFV, whose security rests on lattices (RLWE)',
+            url: INTERFOLD + 'crates/bfv/params/README.md?plain=1#L130-L132',
           },
         ],
       },
@@ -225,21 +219,11 @@ export function interfoldParties(v: {
         ),
         sources: [
           {
-            title: 'OpenVM tally verifier',
-            url: 'https://etherscan.io/address/0x75cECF62f1ADe2C7b95d5a93460f450c6885F904#code',
+            title:
+              'The tally verifier holds the setup point after contribution 84',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#match-the-tally-verifier-to-its-trusted-setup',
             checked: '2026-12-24',
           },
-          {
-            title: 'OpenVM uses the setup after contribution 84',
-            url: 'https://github.com/openvm-org/openvm/blob/v2.0.2/crates/cli/src/commands/setup.rs#L290-L294',
-            checked: '2026-12-24',
-          },
-          {
-            title: 'Contributors to the Perpetual Powers of Tau',
-            url: 'https://github.com/privacy-scaling-explorations/perpetualpowersoftau#readme',
-            checked: '2026-12-24',
-          },
-          { section: 'trusted-setups' },
         ],
       },
     },

@@ -49,7 +49,10 @@ export const strk20Parties = defineParties({
       text: 'You run a fixed release that matches its public source. Chrome does not update an extension that you load unpacked.',
       sources: [
         { section: 'reference-app', title: 'Release hash and build recipe' },
-        { title: 'Bramble build recipe', url: BRAMBLE + 'BUILDING.md' },
+        {
+          title: 'The unpacked copy does not update itself',
+          url: BRAMBLE + 'README.md?plain=1#L185-L189',
+        },
       ],
     },
   },
@@ -69,7 +72,13 @@ export const strk20Parties = defineParties({
         },
         {
           title: 'Each proving request carries the viewing key',
-          url: `${SNP}sdk/src/internal/proof-invocation-factory.ts#L132-L136`,
+          url: SNP + 'sdk/src/internal/proof-invocation-factory.ts#L132-L136',
+        },
+        {
+          title: 'Settings for your own discovery service and prover',
+          url:
+            BRAMBLE +
+            'packages/presentation/wallet-ui/src/sidepanel/journeys/privacy/privacy-settings-view.ts#L19-L37',
         },
       ],
     },
@@ -82,12 +91,14 @@ export const strk20Parties = defineParties({
       },
       sources: [
         {
-          title: 'The screening service answers only registered provers',
-          url: SNP + 'proof-interceptor/src/screening-interceptor.ts#L184-L236',
+          title: 'The screening service refuses provers it has not registered',
+          url: SNP + 'elliptic-proxy/src/auth.ts#L32-L57',
         },
         {
-          title: 'Bramble accepts your own prover',
-          url: BRAMBLE + 'packages/features/privacy/src/config.ts#L106-L123',
+          title: 'Settings for your own discovery service and prover',
+          url:
+            BRAMBLE +
+            'packages/presentation/wallet-ui/src/sidepanel/journeys/privacy/privacy-settings-view.ts#L19-L37',
         },
       ],
     },
@@ -100,14 +111,12 @@ export const strk20Parties = defineParties({
       },
       sources: [
         {
-          title: 'The pool proof checks your signature',
-          url: SNP + 'packages/privacy/src/privacy.cairo#L197-L213',
+          title: 'The signed message holds the calls and no expiry',
+          url: SNP + 'packages/privacy/src/snip12.cairo#L131-L140',
         },
         {
-          title: "Bramble compares the paymaster's reply with its own calls",
-          url:
-            BRAMBLE +
-            'packages/features/privacy/src/paymaster/paymaster-typed-data.ts#L97-L150',
+          title: 'A second try spends the largest notes the service reports',
+          url: SNP + 'sdk/src/internal/compiler.ts#L711-L720',
         },
       ],
     },
@@ -131,6 +140,7 @@ export const strk20Parties = defineParties({
           url: 'https://www.starknet.io/blog/compliance-layer-onchain-privacy-strk20/',
           checked: '2026-12-24',
         },
+        { section: 'upgrades-and-governance' },
       ],
     },
     liveness: {
@@ -155,7 +165,7 @@ export const strk20Parties = defineParties({
         to: 'warning',
         text: "Give upgrade rights only to a public council that meets Stage 1. Remove the 2/4 multisig's right to upgrade.",
       },
-      sources: [{ section: 'upgrades-and-governance' }, FORCED_INCLUSION],
+      sources: [{ section: 'upgrades-and-governance' }],
     },
   },
   codebreaker: {

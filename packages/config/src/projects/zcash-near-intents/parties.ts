@@ -3,8 +3,6 @@ import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, adviceLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
-const INTENTS =
-  'https://github.com/near/intents/blob/fa44ede9e874931c39a6c4246de82bc40f4f8d99/'
 const BRIDGE =
   'https://github.com/Near-One/btc-bridge/blob/de9e030b33864fc4fafd0d645ba553e366a4bb1f/contracts/satoshi-bridge/src/'
 const VIZOR =
@@ -29,18 +27,14 @@ export const zcashNearIntentsParties = defineParties({
       text: 'Within a year 111,000 transfers of at least 0.26 ZEC, now 200 dollars, entered the shielded pool. Your payout could come from any of them. A similar amount returning soon after yours can still link both swaps.',
       sources: [
         {
-          title: '111,392 transfers in a year, block rewards left out',
-          url: 'https://api.blockchair.com/zcash/transactions?a=count()&q=time(2025-12-24..2026-12-24),is_coinbase(false),shielded_value_delta(26000000..)',
-          checked: '2026-12-24',
-        },
-        {
-          title: 'Payouts are encrypted to an all-zero outgoing viewing key',
-          url: BRIDGE + 'zcash_utils/orchard_policy.rs#L11-L65',
+          title: '110,765 transfers in a year, block rewards left out',
+          url: 'https://api.blockchair.com/zcash/transactions?a=count()&q=time(2025-12-24..2026-12-23),is_coinbase(false),shielded_value_delta(26000000..)',
+          checked: '2026-12-25',
         },
         {
           title:
-            'Kappos et al., An Empirical Analysis of Anonymity in Zcash (USENIX 2018)',
-          url: 'https://arxiv.org/abs/1805.03180',
+            'Kappos et al.: equal amounts in and out link a round trip (heuristic 5)',
+          url: 'https://arxiv.org/pdf/1805.03180#page=11',
         },
       ],
     },
@@ -82,12 +76,8 @@ export const zcashNearIntentsParties = defineParties({
             'lib/src/features/swap/domain/swap_address_plan.dart#L72-L84',
         },
         {
-          title: 'The block server sees the height a scan resumes from',
-          url: VIZOR + 'rust/src/wallet/sync_engine/mod.rs#L255-L259',
-        },
-        {
-          title: 'Private queries leak active block ranges and status timing',
-          url: WALLET_LIBRARIES + 'docs/pir-remaining-leaks-plan.md#L22-L36',
+          title: 'Each block request names its start height',
+          url: VIZOR + 'rust/src/wallet/sync_engine/lwd.rs#L1296-L1317',
         },
       ],
     },
@@ -106,7 +96,7 @@ export const zcashNearIntentsParties = defineParties({
             'lib/src/features/swap/providers/swap_provider_config.dart#L6-L15',
         },
         {
-          title: '1Click custody and refunds',
+          title: '1Click terms, 7.7: the bridge can block a swap',
           url: DOCS + 'security-compliance/terms-of-service',
           checked: '2026-12-24',
         },
@@ -127,13 +117,14 @@ export const zcashNearIntentsParties = defineParties({
             'lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L84',
         },
         {
-          title: 'Vizor swap service',
+          title:
+            'The amount sent and the amount shown come from separate fields',
           url:
             VIZOR +
-            'lib/src/features/swap/providers/swap_provider_config.dart#L6-L15',
+            'lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L465-L467',
         },
         {
-          title: '1Click custody and refunds',
+          title: '1Click terms, 7.7: the bridge holds funds in transit',
           url: DOCS + 'security-compliance/terms-of-service',
           checked: '2026-12-24',
         },
@@ -147,8 +138,8 @@ export const zcashNearIntentsParties = defineParties({
       text: 'Bridge operators hold no key to your shielded payments.',
       sources: [
         {
-          title: 'Orchard viewing keys',
-          url: 'https://zips.z.cash/protocol/protocol.pdf#concreteorchardkeyagreement',
+          title: "Orchard viewing keys derive from the wallet's spending key",
+          url: 'https://zips.z.cash/protocol/protocol.pdf#orchardkeycomponents',
         },
       ],
     },
@@ -158,8 +149,8 @@ export const zcashNearIntentsParties = defineParties({
       improvement: ATOMIC_SETTLEMENT,
       sources: [
         {
-          title: 'Role holders: acl_get_permissioned_accounts on intents.near',
-          url: 'https://nearblocks.io/address/intents.near?tab=contract',
+          title: 'The role holders and how to read them',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-roles.md',
           checked: '2026-12-24',
         },
         { section: 'upgrades-and-governance' },
@@ -169,17 +160,7 @@ export const zcashNearIntentsParties = defineParties({
       sentiment: 'warning',
       text: 'Either multisig or the MPC signers can take funds in transit without notice. The risk is limited to one swap at a time and ends once you hold shielded ZEC.',
       improvement: ATOMIC_SETTLEMENT,
-      sources: [
-        { section: 'upgrades-and-governance' },
-        {
-          title: 'The multisig or a locker can lock any account',
-          url: INTENTS + 'defuse/src/contract/accounts/force.rs#L19-L33',
-        },
-        {
-          title: 'Owner-only mint of the wrapped Ethereum assets',
-          url: INTENTS + 'poa-token/src/contract.rs#L79-L81',
-        },
-      ],
+      sources: [{ section: 'upgrades-and-governance' }],
     },
   },
   codebreaker: {
@@ -193,7 +174,7 @@ export const zcashNearIntentsParties = defineParties({
         },
         {
           title: 'Each address has its own incoming viewing key',
-          url: WALLET_LIBRARIES + 'zakura/one-time-ivk/README.md#L1-L8',
+          url: WALLET_LIBRARIES + 'zakura/one-time-ivk/README.md?plain=1#L1-L8',
         },
         {
           title:

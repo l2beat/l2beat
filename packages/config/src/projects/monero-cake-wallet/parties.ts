@@ -31,8 +31,8 @@ export const moneroCakeWalletParties = defineParties({
       text: 'Your payout could come from any Monero holder. The chain records about 28,000 transactions a day. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
         {
-          title: 'Transactions per block, sampled over 30 days',
-          url: 'https://xmrchain.net/',
+          title: 'Transactions a day, sampled over 30 days',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/monero-cake-wallet/verificationSteps-anonymity.md',
           checked: '2026-12-24',
         },
         {
@@ -57,7 +57,7 @@ export const moneroCakeWalletParties = defineParties({
       sources: [
         {
           title: 'Cake: release builds are not yet reproducible',
-          url: CAKE + 'docs/VERIFY.md#L232',
+          url: CAKE + 'docs/VERIFY.md?plain=1#L232',
         },
         {
           title: 'Wallet access to the Monero seed and keys',
@@ -134,8 +134,9 @@ export const moneroCakeWalletParties = defineParties({
       text: 'No key in Monero opens your wallet or its history.',
       sources: [
         {
-          title: 'Monero transaction validation',
-          url: MONERO + 'src/cryptonote_core/blockchain.cpp',
+          title:
+            'Zero to Monero 4.1 and 4.2: only your view key finds your outputs',
+          url: 'https://www.getmonero.org/library/Zero-to-Monero-2-0-0.pdf#page=45',
         },
       ],
     },
@@ -148,8 +149,8 @@ export const moneroCakeWalletParties = defineParties({
       },
       sources: [
         {
-          title: 'Monero transaction validation',
-          url: MONERO + 'src/cryptonote_core/blockchain.cpp',
+          title: 'Nodes accept any block with enough proof of work',
+          url: MONERO + 'src/cryptonote_core/blockchain.cpp#L4154-L4164',
         },
       ],
     },
@@ -158,8 +159,8 @@ export const moneroCakeWalletParties = defineParties({
       text: 'Only your wallet can spend your XMR between swaps.',
       sources: [
         {
-          title: 'Wallet access to the Monero seed and keys',
-          url: CAKE + 'cw_monero/lib/monero_wallet.dart#L206-L224',
+          title: 'Zero to Monero 4.1 and 4.2: only the spend key spends',
+          url: 'https://www.getmonero.org/library/Zero-to-Monero-2-0-0.pdf#page=45',
         },
       ],
     },
@@ -177,12 +178,6 @@ export const moneroCakeWalletParties = defineParties({
           title:
             'A key image is the output key hashed to a point times its private key',
           url: MONERO + 'src/crypto/crypto.cpp#L621-L628',
-        },
-        {
-          title:
-            'Zero to Monero: one-time addresses, amount encryption and key images (chapters 4 to 6)',
-          url: 'https://www.getmonero.org/library/Zero-to-Monero-2-0-0.pdf',
-          checked: '2026-12-19',
         },
       ],
     },

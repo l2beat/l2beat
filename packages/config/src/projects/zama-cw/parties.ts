@@ -8,8 +8,6 @@ const RECOVERY =
 const HOSTED_CLIENT = RECOVERY + '#check-the-hosted-client'
 const OZ =
   'https://github.com/OpenZeppelin/openzeppelin-confidential-contracts/blob/23ba15402346027f2416667acbb1e741179f8485/contracts/token/ERC7984/'
-const WRAPPER =
-  'https://github.com/zama-ai/protocol-apps/blob/85eef95c797da20875fe7eeae7f8d212d760486f/contracts/confidential-wrapper/contracts/ConfidentialWrapper.sol'
 const SDK =
   'https://github.com/zama-ai/sdk/blob/08b97711e611cc7d555b2fdb1cdeff80e5b90164/packages/sdk/src/'
 
@@ -42,16 +40,11 @@ export function zamaCwParties(v: {
         sources: [
           {
             title: 'Wrap event carries the clear amount',
-            url: `${OZ}extensions/ERC7984ERC20Wrapper.sol#L256`,
+            url: OZ + 'extensions/ERC7984ERC20Wrapper.sol#L256',
           },
           {
             title: 'Unwrap makes the burned amount publicly decryptable',
-            url: `${OZ}extensions/ERC7984ERC20Wrapper.sol#L262-L268`,
-          },
-          {
-            title: 'Explore the public amounts at wrapping and unwrapping',
-            url: 'https://sekuba.github.io/zama-graph/',
-            checked: '2026-12-19',
+            url: OZ + 'extensions/ERC7984ERC20Wrapper.sol#L262-L268',
           },
         ],
       },
@@ -63,17 +56,10 @@ export function zamaCwParties(v: {
         text: 'Zama can change the page at any visit and read your amounts before encryption.',
         improvement: RELEASE,
         sources: [
-          {
-            title: 'Reviewed deployment and delivery',
-            section: 'reference-app',
-          },
+          { section: 'reference-app', title: 'Hosted web app' },
           {
             title: 'Inputs are encrypted on the device',
-            url: `${SDK}worker/encrypt.worker.ts#L118-L134`,
-          },
-          {
-            title: 'Balance reads use a device ML-KEM key pair',
-            url: `${SDK}credentials/keypair-vault.ts#L118-L133`,
+            url: SDK + 'worker/encrypt.worker.ts#L118-L134',
           },
         ],
       },
@@ -82,11 +68,11 @@ export function zamaCwParties(v: {
         text: 'The same page can change the amount before encryption. Your wallet shows an opaque value and cannot check how much leaves your balance.',
         improvement: RELEASE,
         sources: [
+          { section: 'reference-app', title: 'Hosted web app' },
           {
-            section: 'reference-app',
-            title: 'Reference app and build details',
+            contract: 'ConfidentialUSDCWrapper',
+            title: 'confidentialTransfer takes an encrypted amount',
           },
-          { contract: 'ConfidentialUSDCWrapper' },
         ],
       },
     },
@@ -115,16 +101,12 @@ export function zamaCwParties(v: {
         },
         sources: [
           {
-            title: 'Caller-paid withdrawal and three-signature transfer checks',
-            url: RECOVERY,
+            title: 'One address paid the Gateway itself and withdrew 10 USDC',
+            url: RECOVERY + '#check-a-caller-paid-withdrawal',
           },
           {
             title: 'Wallet screening and the built-in relay address',
             url: HOSTED_CLIENT,
-          },
-          {
-            contract: 'ProtocolPayment',
-            title: 'The Gateway collects ZAMA from the caller',
           },
         ],
       },
@@ -151,14 +133,12 @@ export function zamaCwParties(v: {
         },
         sources: [
           {
-            title:
-              'The key is secret-shared among the operators and holds while at most a third collude',
-            url: 'https://docs.zama.org/protocol/protocol/overview/kms',
-            checked: '2026-12-19',
+            contract: 'ProtocolConfig',
+            title: 'getMpcThreshold is 4, five shares decrypt',
           },
           {
-            title: 'Observer gets a wildcard delegation without expiration',
-            url: `${WRAPPER}#L395-L403`,
+            contract: 'ConfidentialUSDCWrapper',
+            title: 'addObserver: the owner opens every amount to an address',
           },
         ],
       },
@@ -183,8 +163,12 @@ export function zamaCwParties(v: {
           text: 'Delay every governance change by 7 days. Accept only decryption operators and coprocessors that prove they run an enclave image users can rebuild.',
         },
         sources: [
+          {
+            contract: 'InputVerifier',
+            title:
+              '3 of 5 coprocessor signatures make an encrypted amount valid',
+          },
           { contract: 'KMSVerifier' },
-          { contract: 'ConfidentialUSDCWrapper' },
           { section: 'upgrades-and-governance' },
         ],
       },
@@ -208,13 +192,8 @@ export function zamaCwParties(v: {
             title: 'Permissions on past ciphertexts have no expiry',
           },
           {
-            title: 'Coprocessor ciphertext store (public listing)',
-            url: 'https://coprocessor-1.mainnet.zama.org/',
-            checked: '2026-12-04',
-          },
-          {
-            title: 'Observer gets a wildcard delegation without expiration',
-            url: `${WRAPPER}#L395-L403`,
+            contract: 'ConfidentialUSDCWrapper',
+            title: 'addObserver: the owner opens every amount to an address',
           },
         ],
       },
@@ -230,16 +209,9 @@ export function zamaCwParties(v: {
         },
         sources: [
           {
-            title: 'The 13 operators build the reference string in turn',
-            url: 'https://github.com/zama-ai/threshold-fhe/blob/c668fdd32a33270fc3ad2fd92b49267b734463dd/src/execution/zk/ceremony.rs#L704-L745',
-          },
-          {
-            contract: 'ConfidentialUSDCWrapper',
-            title: 'An unwrap pays what the encrypted comparison allows',
-          },
-          {
-            title: 'The only later check of an input drops carries',
-            url: 'https://github.com/zama-ai/tfhe-rs/blob/638f4c8bab899659374b98df766ea7eb8acfc55f/tfhe/src/integer/ciphertext/compact_list.rs#L37-L106',
+            title: 'From a forged input to a minted balance',
+            url: RECOVERY + '#check-what-a-forged-input-could-do',
+            checked: '2026-12-25',
           },
         ],
       },

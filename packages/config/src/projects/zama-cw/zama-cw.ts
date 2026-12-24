@@ -408,7 +408,7 @@ export const zamaCw: BaseProject = {
             "Decrypts the user's confidential balances on Zerion's servers, so Zerion sees every amount the user reveals.",
           fix: 'Decrypt balances on the device under a key only the device holds.',
           source:
-            'https://github.com/zeriontech/zerion-wallet-extension/blob/f6d7b5bd0326fb641e5d4a0f8609e1c2346a5910/docs/adr/0007-signed-permits-live-in-storage-session.md#L5',
+            'https://github.com/zeriontech/zerion-wallet-extension/blob/f6d7b5bd0326fb641e5d4a0f8609e1c2346a5910/docs/adr/0007-signed-permits-live-in-storage-session.md?plain=1#L5',
         },
         {
           name: 'Bron',

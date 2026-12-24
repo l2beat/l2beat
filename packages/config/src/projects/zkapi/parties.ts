@@ -30,11 +30,6 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
             title: 'Deposit and close events',
             url: `${SRC}protocol/contracts/src/libraries/Events.sol#L6-L10`,
           },
-          {
-            title:
-              'Request circuit keeps note id, balance and state signature private',
-            url: `${SRC}protocol/rust/crates/zkapi-proof/src/groth16.rs#L368-L485`,
-          },
         ],
       },
     },
@@ -46,9 +41,8 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
         improvement: RELEASE,
         sources: [
           {
-            title: 'The hosted app has no public release to compare it with',
-            checked: '2026-11-11',
-            url: 'https://chat.openanonymity.ai',
+            section: 'reference-app',
+            title: 'Hosted app, served anew at each visit',
           },
         ],
       },
@@ -58,14 +52,12 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
         improvement: RELEASE,
         sources: [
           {
-            title: 'Funding key and note storage',
-            url:
-              OA_CHAT +
-              'chat/zkapi/services/addressFundingProvider.mjs#L720-L960',
+            title: 'The app stores the funding key in the browser',
+            url: `${OA_CHAT}chat/zkapi/services/addressFundingProvider.mjs#L358-L374`,
           },
           {
-            section: 'reference-app',
-            title: 'Reference app and build details',
+            title: 'The SDK stores the deposit secret in the browser',
+            url: `${SRC}sdk/services/browserWalletRuntime.js#L954-L968`,
           },
         ],
       },
@@ -85,12 +77,12 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-anonymity.md',
           },
           {
-            title: 'Authorization is an HTTP request to the operator',
-            url: `${SRC}docs/api-spec.md`,
+            title: 'Each request reveals its time and budget',
+            url: `${SRC}protocol/rust/crates/zkapi-proof/src/groth16.rs#L382-L387`,
           },
           {
-            title: "OA Chat sets the budget tier from the model's price",
-            url: `${OA_CHAT}chat/zkapi/services/zkapiModelBudget.mjs#L6-L14`,
+            title: 'The provider sees the inference content',
+            url: `${SRC}zkapi-clientd/docs/PRIVACY.md?plain=1#L7`,
           },
         ],
       },
@@ -101,7 +93,12 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
           to: 'warning',
           text: 'In the next vault, let anyone issue API keys against the same deposits. Share the list of spent requests between issuers.',
         },
-        sources: [{ title: 'API key issuance', url: SRC + 'docs/api-spec.md' }],
+        sources: [
+          {
+            title: 'The operator verifies the proof and issues the key',
+            url: `${SRC}docs/api-spec.md?plain=1#L12`,
+          },
+        ],
       },
       safety: {
         sentiment: 'warning',
@@ -116,10 +113,8 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
             url: `${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L360-L366`,
           },
           {
-            title: 'Vault transaction construction',
-            url:
-              OA_CHAT +
-              'chat/zkapi/services/addressFundingProvider.mjs#L720-L960',
+            title: 'The app checks each vault call against your chosen action',
+            url: `${OA_CHAT}chat/zkapi/services/addressFundingProvider.mjs#L684-L723`,
           },
         ],
       },
@@ -129,7 +124,12 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
       privacy: {
         sentiment: 'good',
         text: 'No key in the vault reveals which deposit paid for a request.',
-        sources: [{ contract: 'ZkApiVault' }],
+        sources: [
+          {
+            title: "A request's public inputs name no deposit",
+            url: `${SRC}protocol/rust/crates/zkapi-proof/src/groth16.rs#L373-L399`,
+          },
+        ],
       },
       liveness: {
         sentiment: 'bad',

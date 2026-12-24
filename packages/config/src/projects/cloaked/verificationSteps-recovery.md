@@ -29,7 +29,15 @@ The app asks `POST /payment-address` on api.clkd.xyz for each new address. A cha
 
 The app shows a new address before you click. The check runs only on request.
 
-The vault's code for sends decodes each transfer that the server prepares. It compares recipient and amount with what you entered. It derives the funding and change addresses again from your keys and fixes the delegate contract. A name is resolved by the server, and the review shows the resulting address. We read this code and did not submit a funded send.
+## Check what the vault signs
+
+We read the signing vault v24, whose hash stands in the next section. We did not submit a funded send.
+
+The code for sends decodes each transfer that the server prepares. It compares recipient and amount with what you entered. It derives the funding and change addresses again from your keys and fixes the delegate contract. The server resolves names, and the review shows the resulting address.
+
+Each send also carries an `expiry` that the server chooses. The vault compares neither this field nor `seqKey` with anything. The Porto account contract treats an expiry of 0 as none. The server can therefore keep a signed send and submit it later.
+
+When you create a passkey account, the vault posts the viewing key and both public keys to `/accounts/{id}/signers`.
 
 ## Check how high an address number can go
 

@@ -36,13 +36,7 @@ export const cloakedParties = defineParties({
       sentiment: 'warning',
       text: 'Any account behind about 3,000 fee-paying addresses could own yours. One account can have many of them. Counting ten as one user leaves about 300.',
       improvement: CROWD,
-      sources: [
-        FEE_PAYERS,
-        {
-          title: 'Each address comes from a secret that stays offchain',
-          url: STEALTH + 'shared/deriveDeterministicEphemeralKey.ts#L35-L68',
-        },
-      ],
+      sources: [FEE_PAYERS],
     },
   },
   app: {
@@ -51,14 +45,14 @@ export const cloakedParties = defineParties({
       sentiment: 'bad',
       text: 'Cloaked can change the page at any visit and read your viewing key.',
       improvement: RELEASE,
-      sources: [{ section: 'reference-app', title: 'Hosted app and vault' }],
+      sources: [{ section: 'reference-app', title: 'Hosted web app' }],
     },
     safety: {
       sentiment: 'bad',
       text: 'A changed page can copy your spending key when you unlock the vault.',
       improvement: RELEASE,
       sources: [
-        { section: 'reference-app', title: 'Hosted app and vault' },
+        { section: 'reference-app', title: 'Hosted web app' },
         {
           title: 'The passkey output becomes the spending key',
           url: STEALTH + 'client/genKeys.ts#L7-L67',
@@ -78,7 +72,7 @@ export const cloakedParties = defineParties({
       sources: [
         {
           title: 'Viewing key and public spending key shared with the server',
-          url: STEALTH + 'client/deriveServerBoundKeys.ts#L16-L53',
+          url: STEALTH + 'client/deriveServerBoundKeys.ts#L10-L53',
         },
       ],
     },
@@ -109,16 +103,11 @@ export const cloakedParties = defineParties({
       },
       sources: [
         {
-          title: 'The vault rejects a substituted address',
+          title: 'What the vault checks before it signs a send',
           url:
             VERIFICATION +
-            'verificationSteps-recovery.md#check-a-substituted-address',
-          checked: '2026-12-24',
-        },
-        {
-          title: 'Signing vault v24',
-          url: 'https://auth.clkd.xyz/v24/vault.html',
-          checked: '2026-12-24',
+            'verificationSteps-recovery.md#check-what-the-vault-signs',
+          checked: '2026-12-25',
         },
       ],
     },
@@ -128,7 +117,7 @@ export const cloakedParties = defineParties({
     privacy: {
       sentiment: 'good',
       text: 'The two keys only decide how names resolve. A payer who has your address looks up no name.',
-      sources: [{ contract: 'OffchainResolver' }],
+      sources: [{ section: 'upgrades-and-governance' }],
     },
     liveness: {
       sentiment: 'good',
@@ -146,9 +135,9 @@ export const cloakedParties = defineParties({
       sources: [
         {
           title: 'The address is built from the recipient’s public key',
-          url: STEALTH + 'shared/genStealthAddress.ts#L17-L58',
+          url: STEALTH + 'shared/genStealthAddress.ts#L12-L46',
         },
-        { contract: 'OffchainResolver' },
+        { section: 'upgrades-and-governance' },
       ],
     },
   },

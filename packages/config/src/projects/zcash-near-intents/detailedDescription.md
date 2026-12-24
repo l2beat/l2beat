@@ -16,7 +16,7 @@ The ratings cover Vizor 0.0.72 for Linux with Tor, Private queries and Enhance s
 
 ### Swap addresses
 
-Each one-time address has its own viewing key. Its library [asks for a cryptographic review](https://github.com/zakura-core/wallet-libraries/blob/3304b833d31d2a8a52ed52eeaad5a5bdc09d87eb/zakura/one-time-ivk/README.md#L1-L8) of the derivation before live use.
+Each one-time address has its own viewing key. Its library [asks for a cryptographic review](https://github.com/zakura-core/wallet-libraries/blob/3304b833d31d2a8a52ed52eeaad5a5bdc09d87eb/zakura/one-time-ivk/README.md?plain=1#L1-L8) of the derivation before live use.
 
 Enhance swap privacy reserves a Zcash [payout address when buying ZEC and a refund address when selling it](https://github.com/chainapsis/vizor-wallet/blob/c4724921633f784a6086babc045b03a83a8d8d75/lib/src/features/swap/domain/swap_address_plan.dart#L38-L58). If a reservation [fails](https://github.com/chainapsis/vizor-wallet/blob/c4724921633f784a6086babc045b03a83a8d8d75/lib/src/features/swap/providers/swap_zec_staging_address_service.dart#L186-L215), Vizor stops the quote.
 

@@ -6,7 +6,6 @@ const PROTOCOL =
   'https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/'
 const ANONYMITY =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-anonymity.md'
-const APP = 'https://app.privacyboost.io'
 
 const RELEASE = {
   to: 'good',
@@ -64,15 +63,17 @@ export function privacyBoostParties(multisig: string, delay: string) {
         },
         sources: [
           {
-            title:
-              'The wallet sends the login wallet to base.privacyboost.io, and each recipient in the path of /api/v1/users',
-            url: APP,
-            checked: '2026-11-11',
+            title: 'The sign-in message names the login wallet',
+            url: 'https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/api/auth-client.js#L38-L54',
           },
           {
-            title: "Balances load through Sunnyside Labs' Alchemy account",
-            url: APP,
-            checked: '2026-11-11',
+            title: 'A server call names each recipient',
+            url: 'https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/api/indexer-client.js#L303-L327',
+          },
+          {
+            title: 'What Alchemy receives',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-wallet.md',
+            checked: '2026-12-25',
           },
         ],
       },
@@ -86,8 +87,8 @@ export function privacyBoostParties(multisig: string, delay: string) {
         sources: [
           {
             title: 'Server and RPC addresses are fixed in the page',
-            url: APP,
-            checked: '2026-12-16',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-wallet.md',
+            checked: '2026-12-25',
           },
         ],
       },
@@ -100,12 +101,12 @@ export function privacyBoostParties(multisig: string, delay: string) {
         },
         sources: [
           {
-            contract: 'PrivacyBoost',
-            title: 'The signed digest covers every output and the withdrawal',
+            title: 'The server answers a wallet address with the keys to pay',
+            url: 'https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/api/indexer-client.js#L303-L327',
           },
           {
-            title: 'Each spend needs a signature from a registered key',
-            url: `${PROTOCOL}frontend/epoch_circuit.go#L31-L32`,
+            contract: 'PrivacyBoost',
+            title: 'The signed digest covers every output and the withdrawal',
           },
         ],
       },
@@ -122,10 +123,9 @@ export function privacyBoostParties(multisig: string, delay: string) {
         sources: [
           {
             title: 'Every transfer carries a key for the enclave',
-            url: `${PROTOCOL}contracts/src/interfaces/IStructs.sol#L51-L56`,
+            url: PROTOCOL + 'contracts/src/interfaces/IStructs.sol#L51-L56',
           },
           { contract: 'PrivacyBoost', title: 'allowedRelays has one entry' },
-          { contract: 'AuditGateway' },
         ],
       },
       liveness: {
@@ -153,10 +153,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
           to: 'warning',
           text: 'Let users prove and submit private withdrawals themselves. Delay every change by both multisigs by 7 days.',
         },
-        sources: [
-          { section: 'upgrades-and-governance' },
-          { section: 'permissions', title: 'Owner of the pool proxy' },
-        ],
+        sources: [{ section: 'upgrades-and-governance' }],
       },
     },
     codebreaker: {
@@ -170,7 +167,11 @@ export function privacyBoostParties(multisig: string, delay: string) {
         sources: [
           {
             title: 'Each output carries keys for its receiver and the enclave',
-            url: `${PROTOCOL}contracts/src/interfaces/IStructs.sol#L33-L56`,
+            url: PROTOCOL + 'contracts/src/interfaces/IStructs.sol#L33-L56',
+          },
+          {
+            title: 'A portal note carries no ciphertext',
+            url: PROTOCOL + 'contracts/src/interfaces/IStructs.sol#L134-L141',
           },
         ],
       },

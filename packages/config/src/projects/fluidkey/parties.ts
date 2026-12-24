@@ -5,8 +5,6 @@ import type { PrivacyAdviceStep } from '../../types'
 
 const KIT =
   'https://github.com/fluidkey/fluidkey-stealth-account-kit/blob/2a4ccfafef127165c11ba16fc16235c919698ec2/src/'
-const EARN =
-  'https://github.com/fluidkey/fluidkey-earn-module/blob/122cde19940d06b94c0027f4cd2e22e7fa19129a/src/FluidkeyEarnModule.sol'
 const VERIFICATION =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/fluidkey/'
 
@@ -33,10 +31,6 @@ export const fluidkeyParties = (v: {
             title: '4,683 addresses held the score by 23 December 2026',
             url: VERIFICATION + 'verificationSteps-anonymity.md',
             checked: '2026-12-24',
-          },
-          {
-            title: 'A Safe address depends on a one-time owner',
-            url: KIT + 'predictStealthSafeAddress.ts#L32-L104',
           },
         ],
       },
@@ -73,12 +67,15 @@ export const fluidkeyParties = (v: {
         },
         sources: [
           {
-            title: 'Part of the viewing key that the service receives',
-            url: KIT + 'extractViewingPrivateKeyNode.ts#L14-L30',
+            title: 'The web app sends the viewing key node at signup',
+            url:
+              VERIFICATION +
+              'verificationSteps-recovery.md#check-what-the-app-sends-and-signs',
+            checked: '2026-12-25',
           },
           {
-            section: 'reference-app',
-            title: 'The web app sends it at signup',
+            title: 'Part of the viewing key that the service receives',
+            url: KIT + 'extractViewingPrivateKeyNode.ts#L4-L30',
           },
         ],
       },
@@ -114,9 +111,11 @@ export const fluidkeyParties = (v: {
         },
         sources: [
           {
-            section: 'reference-app',
-            title:
-              'useConfirmAction passes the quoted steps to buildAcceptStepApprovals',
+            title: 'One confirmation signs every step the server lists',
+            url:
+              VERIFICATION +
+              'verificationSteps-recovery.md#check-what-the-app-sends-and-signs',
+            checked: '2026-12-25',
           },
         ],
       },
@@ -136,8 +135,8 @@ export const fluidkeyParties = (v: {
         text: 'Your Safe obeys one key that only you can derive. None of Fluidkey’s keys can block it.',
         sources: [
           {
-            title: 'Owner and initial configuration of each Safe',
-            url: KIT + 'predictStealthSafeAddress.ts#L32-L104',
+            title: 'Each Safe has one owner and no other setup',
+            url: KIT + 'predictStealthSafeAddress.ts#L238-L252',
           },
         ],
       },
@@ -146,8 +145,11 @@ export const fluidkeyParties = (v: {
         text: 'Without auto-earn no module can move funds from your Safe. The resolver multisig can redirect payments sent to your name.',
         sources: [
           {
-            title: 'The Safe itself enables auto-earn',
-            url: EARN + '#L243-L260',
+            title: "The app's Safes match a 1/1 Safe without modules",
+            url:
+              VERIFICATION +
+              'verificationSteps-recovery.md#derive-safes-that-fluidkey-has-not-issued',
+            checked: '2026-12-24',
           },
           { contract: 'OffchainResolver' },
         ],

@@ -25,8 +25,8 @@ export const safeParties = defineParties({
       },
       sources: [
         {
-          title: 'The release build takes its settings from GitHub secrets',
-          url: WALLET + '.github/workflows/web-tag-release.yml',
+          title: 'Safe Labs uploads each release to its own storage',
+          url: WALLET + '.github/workflows/web-tag-release.yml#L288-L300',
         },
         {
           contract: 'Safe_v1_5_0',
@@ -64,7 +64,7 @@ export const safeParties = defineParties({
           title: 'The delegatecall warning trusts a flag from the gateway',
           url:
             WALLET +
-            'apps/web/src/components/transactions/Warning/index.tsx#L54-L62',
+            'apps/web/src/components/transactions/Warning/index.tsx#L54-L86',
         },
       ],
     },
