@@ -1,6 +1,6 @@
 # How many accounts hold the Fluidkey score?
 
-At [Base block 74,400,121](https://basescan.org/block/74400121) on 23 December 2026, 4,683 addresses had received the [score token](https://basescan.org/token/0x894c663757f6953544548EFA1aebc0846AC08bEa). About 2,350 of them received it one at a time over 19 months. On 23 November 2026 Fluidkey sent the score to 3,774 addresses within 14 minutes, to 2,348 for the first time.
+At [Base block 74,400,121](https://basescan.org/block/74400121) on 23 December 2026, 4,683 addresses had received the [score token](https://basescan.org/token/0x894c663757f6953544548EFA1aebc0846AC08bEa). On 23 November 2026 Fluidkey sent the score to about 3,800 addresses, to 2,349 of them for the first time. On other days since June 2025 it went to 2,352 addresses.
 
 ## Count the addresses
 
