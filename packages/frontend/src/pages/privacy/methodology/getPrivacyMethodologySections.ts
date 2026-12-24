@@ -113,7 +113,7 @@ export function getPrivacyMethodologySections() {
       '**Time.** We count from the public warning until the party can act and subtract the time you need to leave without help. A ten-day delay with a four-day withdrawal leaves six days and stays red. Leaving cannot undo what someone has already seen.',
       '**Reach.** A token approval that stays open or a signature over several payments reaches further than one payment.',
       '**Check.** The [Trusted Setups Risk Framework](#trusted-setup) also asks for an open ceremony and identified contributors.',
-      '**Crowd.** We count addresses that could have made the same payment, for the amount we name. Decoys and users who took their own deposit back do not count. A party that picks the crowd can shrink it to you alone.',
+      '**Crowd.** We count the addresses that could have made the same payment of 0.1 ETH or 200 dollars. Decoys and users who took their own deposit back do not count. A larger amount hides in a smaller crowd. A party that picks the crowd can shrink it to you alone.',
       heading(3, 'What we assume'),
       bulletList([
         'Each page names one action, network and asset. We follow it from a released app to settlement. A feature is out of scope if you get the same result without it.',
