@@ -56,16 +56,21 @@ export function tornadoCashParties(governanceDelay: number) {
     servers: {
       who: 'Registered relayers, The Graph and the listed RPC endpoints',
       privacy: {
-        sentiment: 'good',
-        text: 'The app downloads every deposit of a pool and builds the proof on your device. In Tor Browser no server can connect your withdrawal to your deposit.',
+        sentiment: 'warning',
+        text: 'The app builds the proof on your device and takes the deposit list from The Graph. The Graph can leave out one deposit. If your app then stops, The Graph learns that this deposit is yours.',
+        improvement: {
+          to: 'good',
+          text: "Read the deposits from the user's own Ethereum node when one is set.",
+        },
         sources: [
           {
             title: 'Deposits are fetched per pool and matched on your device',
             url: APP + 'services/events.js#L90-L115',
           },
           {
-            title: 'The relayer receives only the finished proof',
-            url: APP + 'store/relayer.js#L430-L460',
+            title: 'A missing deposit under test, and what servers see',
+            url: VERIFICATION + 'verificationSteps-network.md',
+            checked: '2026-12-24',
           },
         ],
       },
@@ -102,8 +107,12 @@ export function tornadoCashParties(governanceDelay: number) {
         sources: [{ contract: 'Pool_0.1_ETH' }],
       },
       liveness: {
-        sentiment: 'good',
-        text: `No one can pause the pools. Voters can close the app's route to them after ${notice}. The web app at tacit.finance reaches the pools directly.`,
+        sentiment: 'warning',
+        text: `No one can pause the pools. Voters can close the app's route to them after ${notice}. The website tacit.finance still reaches them, but its host can copy a note you paste.`,
+        improvement: {
+          to: 'good',
+          text: 'Let the app pay out of the pools directly when the router refuses.',
+        },
         sources: [
           {
             contract: 'InstanceRegistry',
@@ -169,8 +178,13 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
       outside: true,
     },
     {
+      name: 'Block other servers',
+      text: `Install ${toolLink('ublockOrigin')} in Firefox and add \`*$3p,from=localhost,to=~ethereum-rpc.publicnode.com\` under My filters. Otherwise each server sees that you run a local copy, which few people do. That can tie your withdrawal to your deposit.`,
+      outside: true,
+    },
+    {
       name: 'Deposit',
-      text: `Open \`${address}\` in your usual browser and connect your wallet. ${A.largestPool} Save the note yourself and leave the onchain backup off.`,
+      text: `Open \`${address}\` in Firefox, choose Custom under RPC endpoint in the settings and paste \`https://ethereum-rpc.publicnode.com\`. Connect your wallet and use the pool with the most depositors. Save the note yourself and leave the onchain backup off.`,
     },
     {
       name: 'Wait',
@@ -179,7 +193,7 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
     },
     {
       name: 'Connect Tor',
-      text: `In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`localhost:8080, .localhost:8080\`. This lets it read your local copy. Everything else still goes through Tor.`,
+      text: `In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`localhost:8080, .localhost:8080\`. This lets it read your local copy, while everything else goes through Tor. Clear the setting after your withdrawal, since any website can use it to detect your IPFS node.`,
       outside: true,
     },
     {

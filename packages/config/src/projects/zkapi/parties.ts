@@ -13,7 +13,7 @@ const SELF_RECOVERY = {
 } as const
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source and a release that users can rebuild and load by its hash.',
+  text: 'Publish the source. Put each release on IPFS with a build recipe that gives the same hash.',
 } as const
 
 export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
@@ -23,7 +23,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend. A disputed one also shows the time and budget of one request.',
+        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend.',
         sources: [
           { contract: 'ZkApiVault' },
           {

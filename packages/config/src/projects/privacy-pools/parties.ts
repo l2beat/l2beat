@@ -94,7 +94,7 @@ export function privacyPoolsParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: 'A private withdrawal needs the latest approval list (ASP). Only 0xbow supplies it. No one can rebuild it from Ethereum.',
+        text: 'A private withdrawal needs the latest approval list (ASP). Only 0xbow can supply it, since Ethereum shows only its root.',
         improvement: {
           to: 'warning',
           text: 'Publish every change to the approval list on Ethereum.',
@@ -204,7 +204,7 @@ export function privacyPoolsParties(multisig: string) {
 export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: 'Check the [Ambire release zip](https://github.com/AmbireTech/extension/releases/tag/v7.2.3) against the listed hash. Extract it and load it unpacked in your browser.',
+    text: 'Check the [Ambire release zip](https://github.com/AmbireTech/extension/releases/tag/v7.2.3) against the hash under [Reference app](#reference-app). Extract it and load it unpacked in your browser.',
   },
   {
     name: 'Deposit',

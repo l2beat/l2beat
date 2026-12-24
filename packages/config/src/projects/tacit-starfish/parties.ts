@@ -47,6 +47,9 @@ export const REFERENCE_APP = {
 // A public web3:// gateway that serves html() of the page contract unchanged.
 const PAGE_LINK = `https://${REFERENCE_PAGE.replace('eth:', '').toLowerCase()}.w4eth.io/`
 
+/** IPFS Desktop's CID of the reviewed page, which holds the file's sha256. */
+const PAGE_CID = 'bafkreicoszxvezp3h4j5h4b2xtte2266g72s7jpcjfu3tpndc6bbn5ghky'
+
 const REVIEWED_PAGE: PartySource = {
   section: 'reference-app',
   title: 'Reviewed page and rebuild',
@@ -95,20 +98,21 @@ export const tacitStarfishParties = defineParties({
   servers: {
     who: "Tacit's node and the Ethereum endpoints the page lists",
     privacy: {
-      sentiment: 'good',
-      text: 'The page downloads every block and finds your notes on your device. In Tor Browser with your 24 words, no server can connect your withdrawal to your deposit.',
+      sentiment: 'warning',
+      text: 'The page downloads every block and finds your notes on your device. Each request shows that it comes from a local copy, which few people run. That hints at your deposit.',
+      improvement: {
+        to: 'good',
+        text: 'Make requests from local copies look like those of the website.',
+      },
       sources: [
         {
           title: "The page rebuilds every block from the contract's logs",
           url: SRC + 'build/tacit-v2-dapp/README.md#L88-L95',
         },
         {
-          title: 'The account opens without a wallet',
-          url: APP + 'entry.js#L267-L300',
-        },
-        {
-          title: 'A withdrawal address is compared on your device',
-          url: WALLET + 'starfish-v2-wallet.js#L1618-L1624',
+          title: 'What servers see of a local copy',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md',
+          checked: '2026-12-24',
         },
       ],
     },
@@ -132,17 +136,21 @@ export const tacitStarfishParties = defineParties({
       ],
     },
     safety: {
-      sentiment: 'warning',
-      text: "Your proof fixes recipient and payout. All Ethereum endpoints together can understate the pool's rate. One payment then takes more from your balance than the page shows.",
-      improvement: { to: 'good', text: 'Let the page refuse a rate below 1.' },
+      sentiment: 'bad',
+      text: "Your proof fixes recipient and payout. All Ethereum endpoints together can understate the pool's rate. One payment can then take most of your balance while the page shows less.",
+      improvement: {
+        to: 'warning',
+        text: 'Let the page refuse a rate below 1.',
+      },
       sources: [
         {
           title: 'The proof is bound to recipient, amount and fee',
           url: SRC + 'contracts/starfish/spend/src/lib.rs#L268-L278',
         },
         {
-          title: 'Only names and short addresses are looked up',
-          url: WALLET + 'starfish-v2-wallet.js#L1809-L1862',
+          title: 'A false pool rate under test',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#a-false-pool-rate',
+          checked: '2026-12-24',
         },
       ],
     },
@@ -222,20 +230,20 @@ export const tacitStarfishParties = defineParties({
 export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Right-click the [reviewed page](${PAGE_LINK}) and save it as an HTML file. Check that its sha256 matches the hash in the App section.`,
+    text: `Right-click the [reviewed page](${PAGE_LINK}) and save it as "Web Page, HTML only". Import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
     outside: true,
   },
   {
     name: 'Account',
-    text: 'Open the file, choose "Use a recovery phrase instead" and make a new account from 24 words. An account from a wallet signature stays tied to that wallet.',
+    text: `In your usual browser open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\`. Choose "Use a recovery phrase instead" and make a new account from 24 words. An account from a wallet signature stays tied to that wallet.`,
   },
   {
     name: 'Deposit',
-    text: 'Connect a wallet and deposit a common amount of ETH. A browser wallet needs permission to access file URLs.',
+    text: 'Connect your wallet on the same page and deposit a common amount of ETH.',
   },
   {
     name: 'Pay',
-    text: `Open the file in ${toolLink('torBrowser')} and enter your 24 words with no wallet connected. Paste the payee's full Tacit V2 address instead of a name or short address.`,
+    text: `Open the saved file in ${toolLink('torBrowser')} and enter your 24 words with no wallet connected. Paste the payee's full Tacit V2 address instead of a name or short address.`,
     outside: true,
   },
   {
@@ -245,7 +253,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Open the file in ${toolLink('torBrowser')} again and withdraw ETH with no wallet connected and no swap. ${A.freshAddress} ${A.commonAmounts}`,
+    text: `Open the saved file in ${toolLink('torBrowser')} again and withdraw ETH with no wallet connected and no swap. ${A.freshAddress} ${A.commonAmounts}`,
     outside: true,
   },
 ]

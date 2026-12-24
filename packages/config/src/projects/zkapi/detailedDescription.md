@@ -6,7 +6,7 @@ Open Anonymity checks a proof before it issues an API key. The proof shows that 
 
 Your app stores the balance locally. Open Anonymity subtracts each charge from a hidden [balance commitment](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/docs/note-bound-commitments.md) and signs the result without reading the balance. The app checks the signature and that the charge stays within the request's budget.
 
-Open Anonymity also runs the indexer and a challenger that disputes escapes from outdated balances.
+Open Anonymity also runs the indexer and a challenger that disputes escapes from outdated balances. A disputed escape also publishes the time and budget of one request.
 
 ### Flow
 

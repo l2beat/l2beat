@@ -1,0 +1,29 @@
+# What servers learn from a local copy of tacit.wei
+
+Tested on 24 December 2026 with the reviewed page, SHA-256 `4e966f5265fb3f13d3f03abce64d6bde37f52fa5e24969b9bda3178216f4c756`. Mock servers answered in place of the real ones. No payment was sent.
+
+## Two copies of one file
+
+1. Save the page as "Web Page, HTML only" and import it in IPFS Desktop. The CID must be `bafkreicoszxvezp3h4j5h4b2xtte2266g72s7jpcjfu3tpndc6bbn5ghky`. It contains the file's SHA-256.
+2. Open `http://127.0.0.1:8080/ipfs/<CID>` in the usual browser. MetaMask 13.61.1 announced itself to the page and WalletConnect showed its pairing code. On the saved file neither worked in Firefox 150.
+3. Open the saved file in Tor Browser 16.0.4.
+
+| Copy | `Origin` header that each server receives |
+| --- | --- |
+| IPFS Desktop | `http://127.0.0.1:8080` |
+| Saved file | `null` |
+| Website | `https://tacit.wei.limo` |
+
+Deposits from one copy and withdrawals from the other carry different values. Both values are rare next to the website's. A server that sees both sessions can guess that they belong together.
+
+## A false pool rate
+
+We ran the page's own [send function](https://github.com/z0r0z/tacit/blob/623bb29f62b0f6029f15a47416fa394b94ec3301/dapp/starfish/wallet/starfish-v2-wallet.js#L197-L232) with made-up notes.
+
+| Answers for the rate | Shown | Taken from the balance |
+| --- | --- | --- |
+| All true | 0.1 ETH | 0.1 ETH |
+| One false | refused | – |
+| All one ninth of the true rate | 0.1 ETH | 0.9 ETH |
+
+The rate never falls below 1. A page that refuses lower values would limit the loss to 0.75% today.

@@ -92,10 +92,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       who: "0xbow's relayer and data feeds, public RPC endpoints",
       privacy: {
         sentiment: 'bad',
-        text: 'Every request tells 0xbow that it comes from the release bundle, which few people run. That links your deposit session to your withdrawal session, even with a hidden IP address.',
+        text: 'Every request tells 0xbow that you run the release bundle, which few people do. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
         improvement: {
           to: 'good',
-          text: 'Send every request through the built-in Nym client from the first load, without naming the bundle.',
+          text: 'Send every request through the built-in Nym client from the first load. Make requests from local copies look like those of the website.',
         },
         sources: [
           {
@@ -109,7 +109,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: 'A private withdrawal needs the latest approval list (ASP). Only 0xbow supplies it. No one can rebuild it from Ethereum. 0xbow also runs the only relayer in the app.',
+        text: 'A private withdrawal needs the latest approval list (ASP). Only 0xbow can supply it, since Ethereum shows only its root. 0xbow also runs the only relayer in the app.',
         improvement: {
           to: 'warning',
           text: 'Publish every change to the approval list on Ethereum.',
@@ -149,7 +149,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       who: `One key of 0xbow, the ${multisig} multisig and Aave governance`,
       privacy: {
         sentiment: 'bad',
-        text: '0xbow can publish an approval list (ASP) that holds only your deposit among decoys. Your next withdrawal then points to it. The app cannot tell decoys from deposits.',
+        text: `0xbow can publish an approval list (ASP) that holds your deposit and decoys the app cannot recognise. Your next withdrawal then reveals your deposit. The ${multisig} multisig can change the vault at once to the same effect.`,
         improvement: {
           to: 'warning',
           text: `Prove with each list that it covers at least 50 depositors of ETH and let the app refuse any other. Delay every change by the ${multisig} multisig by 7 days.`,
@@ -168,7 +168,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: `0xbow can drop your deposit from the approval list or never add it. The ${multisig} multisig can pause withdrawals at once. You can then only take the deposit back in public (ragequit).`,
+        text: `0xbow can keep your deposit off the approval list. The ${multisig} multisig can pause withdrawals at once, which leaves only the public exit (ragequit). Aave can block redeeming the shares that hold your ETH.`,
         improvement: {
           to: 'warning',
           text: `Let anyone post an approval list and let the app deposit plain ETH. Let each pause end by itself and delay every other change by the ${multisig} multisig by 7 days.`,
@@ -200,7 +200,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: 'Breaking elliptic curves opens the notes of every registered account and links its withdrawals to its deposits.',
         improvement: {
           to: 'warning',
-          text: 'Encrypt notes and deposit data to random post-quantum keys. Reach 50 depositors who use them.',
+          text: 'Encrypt notes and deposit data to post-quantum keys that do not come from a wallet signature. Reach 50 depositors who use them.',
         },
         sources: [
           {
@@ -255,6 +255,6 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Ragequit',
-    text: 'Ragequit only notes you deposited and never spent from.',
+    text: 'Use the public exit (ragequit) only for a deposit you never spent from.',
   },
 ]

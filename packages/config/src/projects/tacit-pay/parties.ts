@@ -101,7 +101,7 @@ export const tacitPayParties = defineParties({
       text: 'With one account the RPC endpoints see your deposit addresses and your recipient. Keeping them apart takes a second account from a key you make yourself, opened only in Tor Browser.',
       improvement: {
         to: 'good',
-        text: 'Let users create an account from a random key in the app.',
+        text: 'Let users create an account from a random key in the app. Make requests from local copies look like those of the website.',
       },
       sources: [
         {
@@ -133,9 +133,19 @@ export const tacitPayParties = defineParties({
       ],
     },
     safety: {
-      sentiment: 'good',
+      sentiment: 'warning',
       text: 'Your proof fixes recipient, amount and fee. After you confirm, the page accepts a relay fee up to 20% higher than shown.',
-      sources: [{ contract: 'TacitEvmPool' }],
+      improvement: {
+        to: 'good',
+        text: 'Ask the user again before the page accepts a higher fee.',
+      },
+      sources: [
+        {
+          title: 'The page accepts a higher fee by itself',
+          url: PAGE + '#L2771-L2779',
+        },
+        { contract: 'TacitEvmPool' },
+      ],
     },
   },
   keyholders: {
