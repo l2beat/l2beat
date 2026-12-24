@@ -23,7 +23,7 @@ export const moneroCakeWallet: BaseProject = {
   },
   display: {
     description:
-      "A shielded ledger round trip: Cake Wallet's swap screen moves Ethereum funds into Monero and back, handing each leg to a centralized instant exchange.",
+      'Cake Wallet swaps Ethereum assets into Monero and back through custodial exchange services. Monero hides the link between the two swaps.',
     detailedDescription: readProjectMarkdown(
       'monero-cake-wallet',
       'detailedDescription',
@@ -123,10 +123,10 @@ export const moneroCakeWallet: BaseProject = {
     anonymitySet: {
       type: 'not-applicable',
       description:
-        'Each Monero spend hides among the 16 members of its ring, and each self-transfer multiplies the candidates by about 30.',
+        'Each Monero spend names 16 possible outputs. Each transfer to yourself multiplies the candidates by about 30.',
     },
     software:
-      'Cake Wallet and Monero are open source, but Cake states that its release builds do not reproduce from that source.',
+      'Cake Wallet and Monero are open source. Cake states that its release builds are not reproducible.',
     attributes: [
       PRIVACY_ATTRIBUTES.bridged,
       PRIVACY_ATTRIBUTES.transfers,
@@ -134,7 +134,7 @@ export const moneroCakeWallet: BaseProject = {
     ],
     promise: {
       protects: 'linkage',
-      text: 'Hides which funds leaving Ethereum come back as which, by passing them through Monero between two custodial swaps. Both Ethereum legs are public.',
+      text: 'Hides which Ethereum deposit belongs to which later payout. Both Ethereum transfers are public.',
     },
     advice: moneroCakeWalletAdvice,
     compliance: moneroCakeWalletCompliance,

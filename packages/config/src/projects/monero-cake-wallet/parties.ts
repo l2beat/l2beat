@@ -17,10 +17,10 @@ const MONERO =
 
 const RELEASE = {
   to: 'good',
-  text: 'Make the Android release reproducible, so anyone can match it to the public source.',
+  text: 'Publish a release that users can rebuild and load by its hash.',
 } as const
 const ATOMIC_SWAPS =
-  'Offer atomic swaps, which settle or refund by themselves and which anyone can serve.'
+  'Offer atomic swaps, which either settle or refund both sides and which anyone can serve.'
 
 export const moneroCakeWalletParties = defineParties({
   scope:
@@ -28,21 +28,18 @@ export const moneroCakeWalletParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'Monero hides the path between swaps. Matching amounts and timing can still give you away.',
+      text: 'Your payout could come from any of about 32,000 Monero transactions a day. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
+        {
+          title: 'Transactions per block, sampled over 30 days',
+          url: 'https://xmrchain.net/',
+          checked: '2026-12-24',
+        },
         {
           title:
             'The deposit is a plain transfer from the wallet to the address the service returned',
           url:
             CAKE + 'lib/new-ui/viewmodels/swap/bloc/swap_bloc.dart#L843-L866',
-        },
-        {
-          title: 'An EVM wallet has a single address',
-          url: CAKE + 'cw_evm/lib/evm_chain_wallet_addresses.dart#L11-L38',
-        },
-        {
-          title: 'Every input names 16 ring members',
-          url: MONERO + 'src/cryptonote_core/blockchain.cpp#L3268',
         },
         {
           title: 'Amounts are encrypted to the recipient',
@@ -52,12 +49,16 @@ export const moneroCakeWalletParties = defineParties({
     },
   },
   app: {
+    who: 'Cake Labs, which builds the Android release',
     privacy: {
       sentiment: 'bad',
-      text: 'Cake Wallet handles your viewing keys. No independent rebuild confirms the Android release matches the public source.',
+      text: 'Cake Labs can read your keys through a release that differs from the public source. No one can rebuild its Android release to check.',
       improvement: RELEASE,
       sources: [
-        { section: 'reference-app', title: 'Reference app and build details' },
+        {
+          title: 'Cake: release builds are not yet reproducible',
+          url: CAKE + 'docs/VERIFY.md#L232',
+        },
         {
           title: 'Wallet access to the Monero seed and keys',
           url: CAKE + 'cw_monero/lib/monero_wallet.dart#L206-L224',
@@ -66,37 +67,37 @@ export const moneroCakeWalletParties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: 'A modified Android release could copy the wallet seed and spend your funds.',
+      text: 'The same release can copy your seed and spend your funds.',
       improvement: RELEASE,
       sources: [
         {
           title: 'Wallet access to the Monero seed and keys',
           url: CAKE + 'cw_monero/lib/monero_wallet.dart#L206-L224',
         },
-        { section: 'reference-app', title: 'Reference app and build details' },
       ],
     },
   },
   servers: {
+    who: "Swap services such as ChangeNOW, and Cake's default nodes",
     privacy: {
       sentiment: 'bad',
-      text: 'A swap service can ask for identification before paying you. Using the same service twice can link both swaps to your identity.',
+      text: 'Each swap service receives your addresses and the amount. Together, the services can match both swaps. Any of them can demand identification before it pays you.',
       improvement: {
         to: 'warning',
-        text: ATOMIC_SWAPS,
+        text: 'Offer atomic swaps that anyone can serve. Move the XMR through three transfers to yourself between swaps.',
       },
       sources: [
+        CHANGE_NOW,
         {
           title: 'ChangeNOW can put a swap on hold for identity verification',
           url: 'https://changenow.io/faq',
           checked: '2026-12-19',
         },
-        CHANGE_NOW,
       ],
     },
     liveness: {
       sentiment: 'bad',
-      text: 'You can switch exchange services. If all refuse, you cannot complete the round trip.',
+      text: 'If every swap service refuses you, you cannot return to Ethereum. You can still spend your XMR.',
       improvement: {
         to: 'warning',
         text: ATOMIC_SWAPS,
@@ -110,7 +111,7 @@ export const moneroCakeWalletParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'The service holds the entire swap amount until it pays or refunds you. You cannot force either outcome.',
+      text: 'A swap service holds your funds until it pays or refunds you. The risk is limited to one swap at a time.',
       improvement: {
         to: 'good',
         text: ATOMIC_SWAPS,
@@ -127,14 +128,11 @@ export const moneroCakeWalletParties = defineParties({
     },
   },
   keyholders: {
+    who: 'None. Monero has no administrator keys.',
     privacy: {
       sentiment: 'good',
-      text: 'No Monero administrator holds a viewing key for your wallet.',
+      text: 'No key in Monero opens your wallet or its history.',
       sources: [
-        {
-          title: 'Wallet access to the Monero seed and keys',
-          url: CAKE + 'cw_monero/lib/monero_wallet.dart#L206-L224',
-        },
         {
           title: 'Monero transaction validation',
           url: MONERO + 'src/cryptonote_core/blockchain.cpp',
@@ -143,7 +141,7 @@ export const moneroCakeWalletParties = defineParties({
     },
     liveness: {
       sentiment: 'good',
-      text: 'No administrator can pause transfers of the XMR you hold between swaps.',
+      text: 'No key can pause Monero transfers. Anyone can mine a block.',
       sources: [
         {
           title: 'Monero transaction validation',
@@ -153,7 +151,7 @@ export const moneroCakeWalletParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'Your wallet holds the keys to XMR between swaps. The exchange services have no authority over that balance.',
+      text: 'Only your wallet can spend your XMR between swaps.',
       sources: [
         {
           title: 'Wallet access to the Monero seed and keys',
@@ -165,10 +163,10 @@ export const moneroCakeWalletParties = defineParties({
   codebreaker: {
     privacy: {
       sentiment: 'bad',
-      text: 'An elliptic-curve break identifies the real spend in each Monero ring, revealing the path between swap services.',
+      text: 'Breaking elliptic curves reveals which output each Monero transaction spent and links both swaps.',
       improvement: {
         to: 'warning',
-        text: 'Adopt a Monero upgrade that hides the spent output even after an elliptic-curve break.',
+        text: 'Adopt the FCMP++ and Carrot upgrade of Monero, which keeps spent outputs hidden after such a break.',
       },
       sources: [
         {
@@ -191,7 +189,7 @@ export const moneroCakeWalletParties = defineParties({
 export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Install the APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) and check its hash, not the Google Play build, which updates itself. ${A.ipHidingRoute('Cake')}`,
+    text: `Install the APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) and check its hash. The Google Play build updates itself. ${A.ipHidingRoute('Cake')}`,
 
     outside: true,
   },
@@ -201,10 +199,10 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Wait',
-    text: 'Hold the XMR for days, and exit at a different time of day than you deposited.',
+    text: 'Hold the XMR for days and send it to yourself a few times. Exit at a different time of day than you deposited.',
   },
   {
     name: 'Exit',
-    text: "Reconnect the route. Back up the deposit wallet's seed and delete the wallet from Cake. Then exchange the XMR into a new Ethereum wallet made with Create New Recovery Phrase, a fresh address with its own seed.",
+    text: "Reconnect the route. Back up the deposit wallet's seed and delete that wallet from Cake. Exchange the XMR through a different swap service into a new Ethereum wallet made with Create New Recovery Phrase.",
   },
 ]

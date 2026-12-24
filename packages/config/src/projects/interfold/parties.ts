@@ -18,15 +18,16 @@ export function interfoldParties(v: {
   decryptionThreshold: number
   members: number
   safeA: string
-  safeB: string
+  exitDays: number
 }) {
+  const upgradeDelay = `Delay upgrades and exit fee changes by ${v.exitDays + 7} days. Leaving the escrow takes ${v.exitDays}.`
   return defineParties({
     scope:
-      'Cast a private Interfold governance ballot on Ethereum before voting closes and recover the locked FOLD.',
+      'Lock FOLD on Ethereum, cast a secret ballot in an Interfold governance vote and withdraw the FOLD.',
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'Totals per option can reveal how a voter with outsized weight voted.',
+        text: 'The total of each option is public and can reveal how a voter with outsized weight voted. The latest vote, in October 2026, had ballots for 52 addresses.',
         improvement: {
           to: 'good',
           text: 'Prove the winning option without publishing the total of each option.',
@@ -35,10 +36,6 @@ export function interfoldParties(v: {
           {
             contract: 'CRISPProgramV4',
             title: 'Inputs carry only a commitment to the ciphertext',
-          },
-          {
-            title: 'Votes, updates and masks share one circuit',
-            url: `${CRISP}circuits/bin/crisp_onchain/src/main.nr#L28-L58`,
           },
           {
             title: 'Random weight against subset-sum matching',
@@ -52,9 +49,10 @@ export function interfoldParties(v: {
       },
     },
     app: {
+      who: 'Interfold, built by Gnosis Guild, which hosts the governance app',
       privacy: {
         sentiment: 'bad',
-        text: 'Interfold can change the page to read your choice before encryption.',
+        text: 'Interfold can change the page at any visit and read your choice before encryption.',
         improvement: RELEASE,
         sources: [
           {
@@ -71,7 +69,7 @@ export function interfoldParties(v: {
       safety: {
         sentiment: 'warning',
         verdict: 'Can change vote',
-        text: 'The page can encrypt a different choice. Your wallet shows a commitment that conceals the vote.',
+        text: 'The same page can encrypt a different choice. Your wallet shows only a commitment to it. The risk is limited to one vote at a time.',
         improvement: RELEASE,
         sources: [
           {
@@ -83,9 +81,10 @@ export function interfoldParties(v: {
       },
     },
     servers: {
+      who: "Interfold's ballot server and its blockchain read endpoints",
       privacy: {
         sentiment: 'good',
-        text: 'The ballot leaves the browser only as ciphertext with its proof.',
+        text: 'No server sees your choice. The ballot leaves your browser encrypted, with a proof that it is valid.',
         sources: [
           {
             title: 'Chain reads go to the CRISP server first',
@@ -99,7 +98,7 @@ export function interfoldParties(v: {
       },
       liveness: {
         sentiment: 'warning',
-        text: 'Both read endpoints belong to Interfold. Using your own node requires modifying the app. You still need Interfold’s ballot signature.',
+        text: 'Interfold runs both endpoints that the app reads the blockchain from. Using your own node means changing and building the app yourself.',
         improvement: {
           to: 'good',
           text: "Publish a release with a setting for the user's own node.",
@@ -113,7 +112,7 @@ export function interfoldParties(v: {
       },
       safety: {
         sentiment: 'good',
-        text: 'The voter signs a commitment to the encrypted ballot. The server cannot substitute another ballot after signing.',
+        text: 'Your wallet signs a commitment to the encrypted ballot. The server cannot submit a different one.',
         sources: [
           {
             title: 'Ballot fields signed by the voter',
@@ -128,12 +127,13 @@ export function interfoldParties(v: {
       },
     },
     keyholders: {
+      who: `Two ${v.safeA} multisigs with the same signers, ${v.members} ciphernodes per vote`,
       privacy: {
         sentiment: 'bad',
-        text: `Any ${v.decryptionThreshold} of ${v.members} ciphernodes can decrypt a round’s ballots. Either Interfold multisig can shrink future committees immediately.`,
+        text: `Any ${v.decryptionThreshold} of the ${v.members} ciphernodes drawn for a vote can decrypt every ballot in it. Either Interfold multisig can shrink the committee of future votes without notice.`,
         improvement: {
           to: 'warning',
-          text: 'Accept only ciphernodes that prove they run a reproducible enclave image. Announce changes to committees and programs 7 days ahead.',
+          text: 'Accept only ciphernodes that prove they run a reproducible enclave image. Publish a tally program that users can rebuild. Delay changes to committees and programs by 7 days.',
         },
         sources: [
           {
@@ -153,10 +153,10 @@ export function interfoldParties(v: {
       },
       liveness: {
         sentiment: 'bad',
-        text: 'Interfold can withhold the CRISP signature a ballot needs, even if you submit it yourself.',
+        text: 'Every ballot needs a signature from Interfold’s server, even one you submit from your own wallet. Without it you cannot vote.',
         improvement: {
           to: 'warning',
-          text: "Accept ballots onchain without Interfold's signature. This also needs the Safety change below.",
+          text: `Accept ballots onchain without Interfold's signature. ${upgradeDelay}`,
         },
         sources: [
           {
@@ -176,10 +176,10 @@ export function interfoldParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        text: `The same people control Safe A (${v.safeA}) and Safe B (${v.safeB}). Either can upgrade the escrow immediately or charge the entire locked amount on new exit requests.`,
+        text: `Either Interfold multisig, both ${v.safeA} with the same signers, can upgrade the escrow without notice and take your locked FOLD.`,
         improvement: {
           to: 'warning',
-          text: "Give notice of upgrades and exit fee changes that outlasts the escrow's exit by at least 7 days.",
+          text: upgradeDelay,
         },
         sources: [
           { contract: 'VotingEscrow' },
@@ -191,23 +191,19 @@ export function interfoldParties(v: {
     codebreaker: {
       privacy: {
         sentiment: 'warning',
-        text: 'An elliptic-curve break leaves the lattice encryption intact. Vote totals still expose some large voters.',
+        text: 'Breaking elliptic curves leaves recorded ballots encrypted. It lets an attacker pass off one ballot per vote as the total, which the ciphernodes then decrypt.',
         improvement: {
           to: 'good',
-          text: 'The Public change above covers this too.',
+          text: 'Have ciphernodes recompute the total before they decrypt it. Prove the winning option without publishing the total of each option.',
         },
         sources: [
           {
-            title: 'Key shares are BFV-encrypted to each recipient',
-            url: `${INTERFOLD}docs/pages/internals/dkg.mdx#L54`,
+            title: 'Ciphernodes decrypt the total that the contract accepted',
+            url: `${INTERFOLD}crates/orchestration/keyshare/src/effects/create_decryption_share.rs#L16-L82`,
           },
           {
             title: 'The ballot verifier is a zero-knowledge Honk verifier',
             url: `${CRISP}packages/crisp-contracts/contracts/verifiers/CRISPOnchainVerifier.sol#L2510`,
-          },
-          {
-            title: 'The prover masks each witness with three random rows',
-            url: 'https://github.com/AztecProtocol/aztec-packages/blob/0219f11d8133970df3974fe5ae65e006bf8c193a/barretenberg/cpp/src/barretenberg/constants.hpp#L39-L44',
           },
           {
             title: 'Each ballot is encrypted with fresh randomness',
@@ -215,10 +211,33 @@ export function interfoldParties(v: {
           },
         ],
       },
-      safety: setupPower(
-        TRUSTED_SETUPS.AztecIgnition,
-        'The proofs rely on the public Aztec Ignition ceremony.',
-      ),
+      // The ballot and decryption proofs use Aztec Ignition (176 participants).
+      // The tally proof uses challenge_0085 of the Perpetual Powers of Tau, so
+      // 84 contributions. The weaker setup decides.
+      safety: {
+        ...setupPower(
+          TRUSTED_SETUPS.Halo2KZG,
+          'All 84 contributors to the setup behind the tally proof would have to collude to forge the result of a vote. The escrow checks no proofs.',
+        ),
+        sources: [
+          {
+            title: 'OpenVM tally verifier',
+            url: 'https://etherscan.io/address/0x75cECF62f1ADe2C7b95d5a93460f450c6885F904#code',
+            checked: '2026-12-24',
+          },
+          {
+            title: 'OpenVM uses the setup after contribution 84',
+            url: 'https://github.com/openvm-org/openvm/blob/v2.0.2/crates/cli/src/commands/setup.rs#L290-L294',
+            checked: '2026-12-24',
+          },
+          {
+            title: 'Contributors to the Perpetual Powers of Tau',
+            url: 'https://github.com/privacy-scaling-explorations/perpetualpowersoftau#readme',
+            checked: '2026-12-24',
+          },
+          { section: 'trusted-setups' },
+        ],
+      },
     },
   })
 }

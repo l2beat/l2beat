@@ -194,14 +194,17 @@ assert(
 )
 const minBatchAgeHours = Math.round(batcherMinAges[0] / 3600)
 const gatewaySafeStats = discovery.getMultisigStats('SafeL2')
-const aclPauserCount = discovery.getContractValue<string[]>(
-  'PauserSet',
-  'pausers',
-).length
-const gatewayPauserCount = discovery.getContractValue<string[]>(
-  'GatewayPauserSet',
-  'pausers',
-).length
+const [aclPausers, gatewayPausers] = ['PauserSet', 'GatewayPauserSet'].map(
+  (name) =>
+    discovery
+      .getContractValue<ChainSpecificAddress[]>(name, 'pausers')
+      .map((pauser) => ChainSpecificAddress.address(pauser))
+      .sort(),
+)
+assert(
+  aclPausers.join() === gatewayPausers.join(),
+  'The Ethereum and Gateway pausers differ: update the pauser texts.',
+)
 
 function formatZama(wei: string): string {
   return (Number(BigInt(wei) / 10n ** 14n) / 10_000).toString()
@@ -288,8 +291,7 @@ export const zamaCw: BaseProject = {
     unverifiedContracts: [],
   },
   display: {
-    description:
-      'Confidential amounts for ERC-20 tokens on Ethereum: wrappers that encrypt balances and transfer amounts with FHE, decrypted by a committee of KMS operators.',
+    description: `Wrap ERC-20 tokens on Ethereum to hide your balance and payment amounts. A group of ${kmsSignerCount} operators shares the key that decrypts them.`,
     detailedDescription: readProjectMarkdown('zama-cw', 'detailedDescription', {
       kmsThreshold,
       kmsSignerCount,
@@ -384,6 +386,9 @@ export const zamaCw: BaseProject = {
     kmsSignerCount,
     coprocessorThreshold,
     coprocessorSignerCount,
+    pauserCount: aclPausers.length,
+    multisigA: multisigAStats,
+    multisigB: multisigBStats,
   }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.confidentialAmounts,
@@ -437,7 +442,7 @@ export const zamaCw: BaseProject = {
     ],
     promise: {
       protects: 'amount',
-      text: 'Hides balances and transfer amounts. Senders, recipients and every wrap and unwrap amount are public.',
+      text: 'Hides your balance and the amounts you send. Senders, recipients and every wrap and unwrap amount are public.',
     },
     advice: zamaCwAdvice,
     compliance: zamaCwCompliance,
@@ -447,8 +452,7 @@ export const zamaCw: BaseProject = {
         multisigBStats,
         defiMultisigStats,
         gatewaySafeStats,
-        aclPauserCount,
-        gatewayPauserCount,
+        pauserCount: aclPausers.length,
       }),
     },
   },

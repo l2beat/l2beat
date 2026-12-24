@@ -13,20 +13,17 @@ const SELF_RECOVERY = {
 } as const
 const RELEASE = {
   to: 'good',
-  text: "Publish the app's full source and a release that users can rebuild and load by its hash.",
+  text: 'Publish the source and a release that users can rebuild and load by its hash.',
 } as const
 
-export function zkapiParties(
-  setup: TrustedSetup,
-  v: { challengePeriod: string; noteTtl: string },
-) {
+export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
   return defineParties({
     scope:
-      'Fund a note on Ethereum, query the default model through Open Anonymity chat and recover the unused balance.',
+      'Deposit ETH, query the default model through Open Anonymity chat and withdraw the unused balance.',
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'Ordinary requests stay offchain. Challenging an escape links one request to its deposit.',
+        text: 'Your requests never reach the blockchain. A disputed withdrawal publishes one request identifier, which only Open Anonymity can match to a request.',
         sources: [
           { contract: 'ZkApiVault' },
           {
@@ -42,13 +39,14 @@ export function zkapiParties(
       },
     },
     app: {
+      who: 'Open Anonymity, which hosts the chat app',
       privacy: {
         sentiment: 'bad',
-        text: 'Open Anonymity can change the hosted chat app at any visit to link your requests to your deposit.',
+        text: 'Open Anonymity can change the page at any visit and link your requests to your deposit.',
         improvement: RELEASE,
         sources: [
           {
-            title: 'Hosted app loads Fathom Analytics',
+            title: 'The hosted app has no public release to compare it with',
             checked: '2026-11-11',
             url: 'https://chat.openanonymity.ai',
           },
@@ -56,7 +54,7 @@ export function zkapiParties(
       },
       safety: {
         sentiment: 'bad',
-        text: 'The page can read the note secret and funding key from browser storage and spend your funds.',
+        text: 'The same page can read your deposit secret and funding key from browser storage and take your funds.',
         improvement: RELEASE,
         sources: [
           {
@@ -73,20 +71,17 @@ export function zkapiParties(
       },
     },
     servers: {
+      who: 'Open Anonymity, OpenRouter and the model provider',
       privacy: {
         sentiment: 'bad',
-        text: 'The operator sees the price tier of each request. On 20 December 2026 only ten notes were active and unexpired. Some may lack enough credit.',
+        text: 'Only ten active deposits could have paid for a request on 20 December 2026. Open Anonymity sees the time and price tier of each request. The model provider can read your prompts.',
         improvement: {
           to: 'warning',
-          text: 'Reach 50 active notes with enough credit for the same price tier.',
+          text: 'Reach 50 active deposits with enough credit for the same price tier.',
         },
         sources: [
           {
-            contract: 'ZkApiVault',
-            title: 'Note expiry and status',
-          },
-          {
-            title: 'Active notes at Ethereum block 26,670,654',
+            title: 'Active deposits at Ethereum block 26,670,654',
             url: 'https://github.com/l2beat/l2beat/blob/f97e06fa2764b82919dee81173671b06d8aa2314/packages/config/src/projects/zkapi/verificationSteps-anonymity.md',
           },
           {
@@ -101,17 +96,25 @@ export function zkapiParties(
       },
       liveness: {
         sentiment: 'bad',
-        text: 'Open Anonymity can refuse to issue an API key, cutting off access to the models.',
+        text: 'If Open Anonymity refuses to issue an API key, you cannot use your credit.',
         improvement: {
           to: 'warning',
-          text: 'Let anyone issue API keys against the same notes.',
+          text: 'Let anyone issue API keys against the same deposits.',
         },
         sources: [{ title: 'API key issuance', url: SRC + 'docs/api-spec.md' }],
       },
       safety: {
-        sentiment: 'good',
-        text: 'The client builds the vault call locally. The API cannot substitute its own transaction.',
+        sentiment: 'warning',
+        text: 'Open Anonymity can charge the full budget of a request, whatever you used. Your app refuses a larger charge and builds every vault transaction itself.',
+        improvement: {
+          to: 'good',
+          text: 'Have the model provider sign the usage of each key. Let the app refuse any other charge.',
+        },
         sources: [
+          {
+            title: 'The app checks a charge only against the request budget',
+            url: `${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L360-L366`,
+          },
           {
             title: 'Vault transaction construction',
             url:
@@ -122,14 +125,15 @@ export function zkapiParties(
       },
     },
     keyholders: {
+      who: "One owner key and Open Anonymity's signing keys",
       privacy: {
         sentiment: 'good',
-        text: 'Contract permissions give no access to note secrets.',
+        text: 'No key in the vault reveals which deposit paid for a request.',
         sources: [{ contract: 'ZkApiVault' }],
       },
       liveness: {
         sentiment: 'bad',
-        text: 'The owner can pause deposits and new escape requests immediately. You can still finalize an unchallenged pending request.',
+        text: 'The owner, a single key, can pause deposits and new withdrawals without notice. An escape requested before the pause still completes.',
         improvement: SELF_RECOVERY,
         sources: [
           {
@@ -140,7 +144,7 @@ export function zkapiParties(
       },
       safety: {
         sentiment: 'bad',
-        text: `The owner can block new escapes until notes expire after about ${v.noteTtl}, then send the balance to its treasury. The operator has ${v.challengePeriod} to cancel a pending escape with a matching request proof. It can then withhold the next signed balance.`,
+        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity reaches the same result by cancelling your escape with a request you sent it.`,
         improvement: SELF_RECOVERY,
         sources: [
           {
@@ -154,7 +158,7 @@ export function zkapiParties(
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'Notes and nullifiers are hashes, and nothing encrypted is onchain.',
+        text: 'Only hashes and zero-knowledge proofs reach the blockchain. Breaking elliptic curves opens none of them.',
         sources: [
           {
             title: 'Note-bound commitments and assumptions',
@@ -168,7 +172,7 @@ export function zkapiParties(
       },
       safety: setupPower(
         setup,
-        'One party generated the keys. Retaining the setup secrets would let it forge withdrawal proofs.',
+        'One party ran the setup alone. If it kept the secret, it can forge withdrawals and empty the vault.',
       ),
     },
   })
@@ -183,10 +187,10 @@ export const zkApiAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: 'Fund the address the app shows from any wallet, so no wallet connects to the session that sends your requests.',
+    text: 'Fund the address the app shows from any wallet. No wallet then connects to the session that sends your requests.',
   },
   {
     name: 'Chat',
-    text: 'Leave your name, addresses and other identifying details out of prompts, since the provider reads them.',
+    text: 'Leave your name, addresses and other identifying details out of prompts, since the provider can read them.',
   },
 ]

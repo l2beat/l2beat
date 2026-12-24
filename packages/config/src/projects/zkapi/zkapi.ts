@@ -127,7 +127,7 @@ export const zkapi: BaseProject = {
   },
   display: {
     description:
-      'Prepay AI requests with ETH. Your prompts stay offchain. The provider reads them, and the price tier narrows down which deposit paid for each request.',
+      'Prepay AI requests with ETH. No request names the deposit that pays for it. The model provider can read your prompts.',
     detailedDescription: readProjectMarkdown(
       'zkapi',
       'detailedDescription',
@@ -247,7 +247,7 @@ export const zkapi: BaseProject = {
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],
     promise: {
       protects: 'linkage',
-      text: 'Hides which deposit pays for which API request. Deposits and withdrawals are public, and the provider can read prompts.',
+      text: 'Hides which deposit pays for which API request. Deposits and withdrawals are public. The model provider can read your prompts.',
     },
     advice: zkApiAdvice,
     compliance: zkApiCompliance,

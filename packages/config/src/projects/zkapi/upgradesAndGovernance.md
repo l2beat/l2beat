@@ -1,3 +1,5 @@
-The vault, verifier, signing keys and exit parameters are immutable. The owner EOA can set the treasury, pause deposits, cooperative closes and the start of escapes, and transfer or renounce ownership, all without delay. Pending escapes still finalize during a pause. An instant pause with a subsequent sweep after expiry would steal all funds whose escape was not started before the pause.
+No key can change the vault, verifier, signing keys or exit parameters.
 
-The operator's services, the hosted app and the daemon releases are controlled by Open Anonymity and can change without notice.
+The owner is the EOA that deployed the vault. Its holder is not public. Without delay it can set the treasury, transfer or renounce ownership, and pause deposits, cooperative closes and new escapes. Escapes requested before a pause still complete. A pause that lasts until deposits expire lets the owner sweep every deposit whose escape had not started.
+
+Open Anonymity controls the API, the hosted app, the challenger and the daemon releases. It can change them without notice.

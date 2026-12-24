@@ -11,17 +11,14 @@ const VIZOR =
   'https://github.com/chainapsis/vizor-wallet/blob/c4724921633f784a6086babc045b03a83a8d8d75/'
 const WALLET_LIBRARIES =
   'https://github.com/zakura-core/wallet-libraries/blob/3304b833d31d2a8a52ed52eeaad5a5bdc09d87eb/'
-const RESERVATIONS =
-  WALLET_LIBRARIES +
-  'librustzcash/zcash_client_sqlite/src/wallet/one_time_ivk/swap'
 const DOCS = 'https://docs.near-intents.org/'
 
 const ATOMIC_SETTLEMENT = {
   to: 'good',
-  text: 'Settle each swap atomically, without a bridge, signer committee or pausable contract.',
+  text: 'Offer atomic swaps, which need no bridge, signer committee or pausable contract.',
 } as const
 const ATOMIC_SWAPS =
-  'Offer atomic swaps, which settle or refund by themselves and which anyone can serve.'
+  'Offer atomic swaps, which either settle or refund both sides and which anyone can serve.'
 
 export const zcashNearIntentsParties = defineParties({
   scope:
@@ -29,11 +26,12 @@ export const zcashNearIntentsParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'The bridge publishes the Zcash payout. A similar amount returning soon afterwards can link the two swaps.',
+      text: 'About 11,000 transfers of $100 to $400 enter the shielded pool each month. Your payout could come from any of them. A similar amount returning soon after yours can still link both swaps.',
       sources: [
         {
-          title: 'Withdrawal message names the target Zcash address',
-          url: BRIDGE + 'api/token_receiver.rs#L13-L19',
+          title: 'Transfers of 0.13 to 0.53 ZEC into the pool per day',
+          url: 'https://api.blockchair.com/zcash/transactions?a=date,count()&q=time(2026-11-24..2026-12-24),shielded_value_delta(13000000..53000000)&s=date(desc)',
+          checked: '2026-12-24',
         },
         {
           title: 'Payouts are encrypted to an all-zero outgoing viewing key',
@@ -44,17 +42,14 @@ export const zcashNearIntentsParties = defineParties({
             'Kappos et al., An Empirical Analysis of Anonymity in Zcash (USENIX 2018)',
           url: 'https://arxiv.org/abs/1805.03180',
         },
-        {
-          title: 'Deposit address derived per quote from the deposit message',
-          url: BRIDGE + 'deposit_msg.rs#L50-L53',
-        },
       ],
     },
   },
   app: {
+    who: 'Chainapsis, the developer of Vizor',
     privacy: {
       sentiment: 'good',
-      text: "Vizor's Linux release rebuilds from public source.",
+      text: 'You run a fixed release that matches its public source.',
       sources: [
         {
           section: 'reference-app',
@@ -64,19 +59,20 @@ export const zcashNearIntentsParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'You choose when to install a new release.',
+      text: 'You run a fixed release that matches its public source. An update reaches you only when you install it.',
       sources: [
         { section: 'reference-app', title: 'Reference app and build details' },
       ],
     },
   },
   servers: {
+    who: "Intents Technology, Vizor's server, a lightwalletd server and Valar Group",
     privacy: {
       sentiment: 'bad',
-      text: 'Intents Technology receives both addresses and the amount for each quote. It can link requests when Vizor reuses an unpaid payout address.',
+      text: "Intents Technology sees the addresses and amounts of both swaps. The block server sees where your wallet's last download stopped, which can date the first one.",
       improvement: {
         to: 'warning',
-        text: 'Use a new payout address and a separate Tor circuit for every quote.',
+        text: 'Start block downloads at a fixed weekly height. Send the same private queries and status checks whether or not the wallet has activity.',
       },
       sources: [
         {
@@ -86,47 +82,18 @@ export const zcashNearIntentsParties = defineParties({
             'lib/src/features/swap/domain/swap_address_plan.dart#L72-L84',
         },
         {
-          title: 'Payout addresses can repeat after unpaid quotes expire',
-          url: RESERVATIONS + '/tests/reservations.rs#L84-L103',
+          title: 'The block server sees the height a scan resumes from',
+          url: VIZOR + 'rust/src/wallet/sync_engine/mod.rs#L255-L259',
         },
         {
-          title: 'Private queries keep transparent lookups from lightwalletd',
-          url:
-            VIZOR +
-            'rust/src/wallet/sync_engine/enhancement/README.md#L376-L388',
-        },
-        {
-          title: 'Each PIR request takes its own Tor circuit',
-          url:
-            VIZOR +
-            'rust/src/wallet/sync_engine/enhancement/transport/mod.rs#L186-L187',
-        },
-        {
-          title: 'PIR leaks: active block ranges and status timing',
+          title: 'Private queries leak active block ranges and status timing',
           url: WALLET_LIBRARIES + 'docs/pir-remaining-leaks-plan.md#L22-L36',
-        },
-        {
-          title: 'Tor is off by default',
-          url:
-            VIZOR + 'lib/src/providers/network_privacy_provider.dart#L92-L95',
-        },
-        {
-          title: '1Click terms: IP and wallet data, screening, custody',
-          checked: '2026-10-30',
-          url: DOCS + 'security-compliance/terms-of-service',
-        },
-        {
-          title:
-            "1Click calls go through Vizor's server, which adds its referral",
-          url:
-            VIZOR +
-            'lib/src/features/swap/providers/swap_provider_config.dart#L6-L15',
         },
       ],
     },
     liveness: {
       sentiment: 'bad',
-      text: 'Intents Technology can refuse a swap in either direction. You can still spend ZEC you already hold.',
+      text: 'If Intents Technology refuses you, you cannot return to Ethereum. You can still spend your ZEC.',
       improvement: {
         to: 'warning',
         text: ATOMIC_SWAPS,
@@ -141,13 +108,13 @@ export const zcashNearIntentsParties = defineParties({
         {
           title: '1Click custody and refunds',
           url: DOCS + 'security-compliance/terms-of-service',
-          checked: '2026-10-30',
+          checked: '2026-12-24',
         },
       ],
     },
     safety: {
       sentiment: 'warning',
-      text: 'Vizor’s server supplies the deposit address. Intents Technology holds the funds during each swap.',
+      text: 'Vizor’s server supplies the deposit address. Intents Technology then holds your funds until it pays or refunds you. The risk is limited to one swap at a time.',
       improvement: {
         to: 'good',
         text: ATOMIC_SWAPS,
@@ -162,15 +129,16 @@ export const zcashNearIntentsParties = defineParties({
         {
           title: '1Click custody and refunds',
           url: DOCS + 'security-compliance/terms-of-service',
-          checked: '2026-10-30',
+          checked: '2026-12-24',
         },
       ],
     },
   },
   keyholders: {
+    who: 'Two 3/5 NEAR multisigs, 11/16 MPC signers and seven single-key pausers',
     privacy: {
       sentiment: 'good',
-      text: 'Bridge operators have no viewing key for your other shielded payments.',
+      text: 'Bridge operators hold no key to your shielded payments.',
       sources: [
         {
           title: 'Orchard viewing keys',
@@ -180,18 +148,25 @@ export const zcashNearIntentsParties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: 'Single keys can immediately lock any Verifier account or pause all swaps. Relaying Zcash headers requires staking 1,000 NEAR and waiting seven days. The Rainbow Bridge multisig can reject applicants.',
+      text: 'Any of seven single keys can halt all swaps at once. Only the 3/5 NEAR Intents multisig can resume them.',
       improvement: ATOMIC_SETTLEMENT,
-      sources: [{ section: 'upgrades-and-governance' }],
+      sources: [
+        {
+          title: 'Role holders: acl_get_permissioned_accounts on intents.near',
+          url: 'https://nearblocks.io/address/intents.near?tab=contract',
+          checked: '2026-12-24',
+        },
+        { section: 'upgrades-and-governance' },
+      ],
     },
     safety: {
       sentiment: 'warning',
-      text: 'NEAR multisigs can replace the bridge contracts immediately and take funds in transit. Their authority ends once you receive shielded ZEC.',
+      text: 'Either multisig or the MPC signers can take funds in transit without notice. The risk is limited to one swap at a time and ends once you hold shielded ZEC.',
       improvement: ATOMIC_SETTLEMENT,
       sources: [
         { section: 'upgrades-and-governance' },
         {
-          title: 'Any account can be locked by the multisig or a locker',
+          title: 'The multisig or a locker can lock any account',
           url: INTENTS + 'defuse/src/contract/accounts/force.rs#L19-L33',
         },
         {
@@ -203,28 +178,21 @@ export const zcashNearIntentsParties = defineParties({
   },
   codebreaker: {
     privacy: {
-      sentiment: 'warning',
-      text: 'A future observer could link payments that share a viewing key. Vizor reserves separate keys for payouts and refunds, but a late payout can reach an address already assigned to another quote.',
-      improvement: {
-        to: 'good',
-        text: 'Use each payout address for a single quote.',
-      },
+      sentiment: 'good',
+      text: 'Each swap uses a Zcash address with its own viewing key. Breaking elliptic curves opens only the payments to that address, which the bridge publishes anyway.',
       sources: [
-        {
-          title: 'Orchard key agreement',
-          url: 'https://zips.z.cash/protocol/protocol.pdf#concreteorchardkeyagreement',
-        },
         {
           title: 'Vizor selects the payout or refund key',
           url: VIZOR + 'rust/src/api/one_time_ivk.rs#L175-L208',
         },
         {
-          title: 'Refund keys advance separately from payout reservations',
-          url: RESERVATIONS + '.rs#L54-L107',
+          title: 'Each address has its own incoming viewing key',
+          url: WALLET_LIBRARIES + 'zakura/one-time-ivk/README.md#L1-L8',
         },
         {
-          title: 'Two payments to a recycled address in the wallet tests',
-          url: RESERVATIONS + '/tests/reservations.rs#L346-L376',
+          title:
+            'The bridge publishes each payout with an all-zero viewing key',
+          url: BRIDGE + 'zcash_utils/orchard_policy.rs#L11-L65',
         },
       ],
     },
@@ -243,7 +211,7 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Hold',
-    text: 'Hold the ZEC in the pool for days, and split or merge it with other shielded funds.',
+    text: 'Hold the ZEC for days. Split or merge it with other shielded funds. Open Vizor on other days too, which moves the point where its last download stopped.',
   },
   {
     name: 'Swap back',

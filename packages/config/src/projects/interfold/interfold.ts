@@ -5,9 +5,9 @@ import {
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
@@ -71,8 +71,15 @@ const safeSigners = ['InterfoldSafeA', 'InterfoldSafeB'].map((name) =>
   discovery.getContractValue<string[]>(name, '$members').slice().sort().join(),
 )
 assert(
-  safeSigners[0] === safeSigners[1],
-  'The Interfold multisigs no longer share their signers: update the governance text.',
+  safeSigners[0] === safeSigners[1] &&
+    discovery.getMultisigStats('InterfoldSafeA') ===
+      discovery.getMultisigStats('InterfoldSafeB'),
+  'The Interfold multisigs no longer share their signers and threshold: update the governance text.',
+)
+
+const escrowCooldown = discovery.getContractValue<number>(
+  'VotingEscrowExitQueue',
+  'cooldown',
 )
 
 export const interfold: BaseProject = {
@@ -83,8 +90,7 @@ export const interfold: BaseProject = {
   addedAt: UnixTime.fromDate(new Date('2026-10-19')),
   discoveryInfo: getDiscoveryInfo([discovery]),
   statuses: {
-    yellowWarning:
-      'Few votes have taken place. We have not measured how many voters could have cast each ballot. Small rounds can reveal more than the totals suggest.',
+    yellowWarning: `${BN254_ADVISORY} Interfold checks ballots and results with proofs on BN254. Whoever breaks the curve can forge ballots in your name and the result of a vote. The votes so far had ballots for 37 to 53 addresses, which limits how well a ballot hides.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -92,7 +98,7 @@ export const interfold: BaseProject = {
   },
   display: {
     description:
-      "A secret ballot on Interfold's encrypted-computation network: voters cast FHE-encrypted ballots, and a committee of ciphernodes decrypts only the totals.",
+      'Interfold votes on its governance proposals with encrypted ballots. A committee of ciphernodes decrypts only the total of each option.',
     detailedDescription: readProjectMarkdown(
       'interfold',
       'detailedDescription',
@@ -169,9 +175,9 @@ export const interfold: BaseProject = {
   ],
   parties: interfoldParties({
     safeA: discovery.getMultisigStats('InterfoldSafeA'),
-    safeB: discovery.getMultisigStats('InterfoldSafeB'),
     decryptionThreshold: voteCommittee.decryptionThreshold,
     members: voteCommittee.members,
+    exitDays: escrowCooldown / UnixTime.DAY,
   }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.secretBallot,
@@ -193,13 +199,13 @@ export const interfold: BaseProject = {
         'Every ballot names the address it counts for. Only the choice is hidden, among the voters of the same vote.',
     },
     software:
-      "The contracts, ciphernode software, circuits, CRISP server and app are open source, and every deployed contract is verified. A rebuild of the OpenVM program that sums the ballots misses its onchain commitment, since the binary embeds unpublished file paths from the builder's machine.",
+      "The contracts, ciphernode software, circuits, CRISP server and app are open source, and every deployed contract is verified. A rebuild of the OpenVM program that sums the ballots misses its onchain commitment, because the binary embeds unpublished file paths from the builder's machine.",
     attributes: [PRIVACY_ATTRIBUTES.fhe, PRIVACY_ATTRIBUTES.zk],
     // Ballot proofs are Noir/UltraHonk, verified with Barretenberg's Aztec Ignition setup.
     zkCatalogId: ProjectId('barretenberg'),
     promise: {
       protects: 'linkage',
-      text: 'Hides which option each voter chose. Every address that receives a ballot, its voting power, the timing and the totals per option are public.',
+      text: 'Hides which option you chose. Your address, voting power, the time of your ballot and the total of each option are public.',
     },
     advice: interfoldAdvice,
 
@@ -207,6 +213,7 @@ export const interfold: BaseProject = {
       content: readProjectMarkdown('interfold', 'upgradesAndGovernance', {
         safeAStats: discovery.getMultisigStats('InterfoldSafeA'),
         safeBStats: discovery.getMultisigStats('InterfoldSafeB'),
+        exitWait: formatSeconds(escrowCooldown, { fullUnit: true }),
         voteDuration: formatSeconds(ippStages[0][3], { fullUnit: true }),
         approvalWindow: formatSeconds(ippStages[1][1], { fullUnit: true }),
       }),

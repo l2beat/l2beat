@@ -1,12 +1,12 @@
 Zama Confidential Tokens let you send USDC on Ethereum while hiding your balance and payment amounts. You wrap USDC into cUSDC and unwrap it to get USDC back. Anyone can see who pays whom and how much each address wraps and unwraps.
 
-The app sends encrypted amounts through Zama’s relay. Payments depend on the {{coprocessorSignerCount}} coprocessors that process encrypted inputs. Unwrapping needs signatures from {{kmsThreshold}} of the {{kmsSignerCount}} key management service (KMS) operators. Any {{kmsKeyThreshold}} KMS operators together can decrypt every amount. Zama’s governance multisigs can upgrade the contracts immediately.
+Two groups of operators run the protocol. {{coprocessorSignerCount}} coprocessors compute on encrypted amounts. {{kmsSignerCount}} decryption operators, which Zama calls the key management service (KMS), share the key that decrypts them. Unwrapping needs signatures from {{kmsThreshold}} decryption operators.
 
 ![Zama Confidential Tokens architecture](/images/architecture/zama.png#center)
 
 ### Architecture
 
-The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fully homomorphic encryption (FHE), which lets contracts compute on encrypted amounts. One FHE key pair protects every balance and amount. Wallets encrypt with its public key, and the coprocessors compute on the ciphertexts without decrypting them. The KMS operators hold the secret key in shares and decrypt on request.
+The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fully homomorphic encryption (FHE), which lets contracts compute on encrypted amounts. One FHE key pair protects every balance and amount. Wallets encrypt with its public key, and the coprocessors compute on the ciphertexts without decrypting them. The decryption operators hold the secret key in shares and decrypt on request.
 
 ### Flow
 
@@ -16,23 +16,25 @@ The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fu
 
 ### App
 
-Before every write, the app checks the address with Zama's screening service, which refuses fresh addresses. Zama’s [hosted relay requires an API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys), including for the SDK’s encryption file lookup. Ethereum publishes the identifiers and digests needed to check copies from another source. A self-run relayer's wallet signs and pays for every request, which publicly links the accounts it serves. The vault deposit form shares the user's vault balance with Merkl for extra rewards, [on by default, opt-out available](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim).
+Before every transaction, the app checks your address with Zama's screening service, which refuses fresh addresses. Zama’s [hosted relay requires an API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys), including for the SDK’s encryption file lookup. Ethereum publishes the identifiers and digests needed to check copies from another source. A self-run relayer's wallet signs and pays for every request, which publicly links the accounts it serves. The vault deposit form shares your vault balance with Merkl for extra rewards, [on by default, opt-out available](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim).
 
 ### Yield vaults
 
-Vault deposits are batched. You join the open batch with an encrypted amount. After about {{minBatchAgeHours}} hours the batch total is unwrapped publicly, deposited into the Morpho vault and the shares wrapped back. Each depositor claims an encrypted share. The app also joins other vaults' batches with encrypted zero amounts as decoys to hide which vault the user actually joined.
+Vault deposits are batched. You join the open batch with an encrypted amount. After about {{minBatchAgeHours}} hours the batch total is unwrapped publicly, deposited into the Morpho vault and the shares wrapped back. Each depositor claims an encrypted share. The app also joins other vaults' batches with encrypted zero amounts as decoys to hide which vault you joined.
 
 ### Swaps
 
-A swap is a sealed-bid auction on ConfidentialSwap. It locks the user's tokens in the swap contract's escrow until it settles or is reclaimed. Approved market makers quote every order, including decoys. The winner is public, sees the real order and has to settle it within a time window.
+A swap is a sealed-bid auction on ConfidentialSwap. It locks your tokens in the swap contract's escrow until it settles or you reclaim them. Approved market makers quote every order, including decoys. The winner is public, sees the real order and must settle it within a time window.
 
-### KMS
+### Decryption operators
 
-The [KMS operators](https://docs.zama.org/protocol/protocol-apps/addresses/mainnet/ethereum#operator-staking) are Zama, Dfns, Figment, Fireblocks, InfStones, Unit410, LayerZero, Ledger, Omakase, Stake Capital, OpenZeppelin, Etherscan and Conduit. Each holds a share of the FHE secret key and a key that signs results for Ethereum. The protocol checks an onchain access list (ACL) before requesting decryption for an account. [Zama states](https://docs.zama.org/protocol/protocol/overview/kms) that they run in AWS Nitro enclaves, but Ethereum checks only their signatures. Removing an operator onchain leaves its key share intact.
+The [operators](https://docs.zama.org/protocol/protocol-apps/addresses/mainnet/ethereum#operator-staking) are Zama, Dfns, Figment, Fireblocks, InfStones, Unit410, LayerZero, Ledger, Omakase, Stake Capital, OpenZeppelin, Etherscan and Conduit. Each holds a share of the FHE secret key and a key that signs results for Ethereum. Any {{kmsKeyThreshold}} shares decrypt. An onchain access list (ACL) decides which account can request decryption of an amount. [Zama states](https://docs.zama.org/protocol/protocol/overview/kms) that the operators run in AWS Nitro enclaves. Ethereum checks only their signatures. Removing an operator onchain leaves its key share intact.
+
+The operators also generated the setup for the proofs that come with encrypted amounts. Only the coprocessors check these proofs.
 
 ### Coprocessors
 
-[Artifact, Blockscape, Luganodes, P2P and Zama](https://github.com/zama-ai/protocol-registry/blob/944485d168957ae5857e675281eec0329c7fb9ff/mainnet.md#operator-staking) run the coprocessors, which compute on ciphertexts and check every encrypted input. Ethereum accepts an input signed by {{coprocessorThreshold}} of {{coprocessorSignerCount}} of them, so they are trusted for validity. Zama stores all ciphertexts in a [public bucket](https://coprocessor-1.mainnet.zama.org/). The Zama Gateway, an L3 on Arbitrum, relays decryption requests and publishes who reads which balance and when. If all copies of a ciphertext disappear, even the KMS cannot recover that balance.
+[Artifact, Blockscape, Luganodes, P2P and Zama](https://github.com/zama-ai/protocol-registry/blob/944485d168957ae5857e675281eec0329c7fb9ff/mainnet.md#operator-staking) run the coprocessors, which compute on ciphertexts and check every encrypted input. Ethereum accepts an input signed by {{coprocessorThreshold}} of {{coprocessorSignerCount}} of them, and trusts them for validity. Zama stores all ciphertexts in a [public bucket](https://coprocessor-1.mainnet.zama.org/). The Zama Gateway, an L3 on Arbitrum, relays decryption requests and publishes who reads which balance and when. If all copies of a ciphertext disappear, even the decryption operators cannot recover that balance.
 
 ### Paying the Gateway directly
 
