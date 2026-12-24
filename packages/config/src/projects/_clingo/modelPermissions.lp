@@ -55,9 +55,42 @@ ultimatePermission(Receiver, OriginalPermission, Giver, OriginalDelay, OriginalD
 % ------------------------------------------------------------------------------------------------
 % BEGIN: Flag EOAs that have upgrade permissions
 
-eoaWithUpgradePermissions(Eoa) :-
+#defined burnAddress/1.
+#defined permissionGatedBy/7.
+
+unconditionalAct(Actor, Target) :-
+  permission(Actor, "act", Target, Delay, Description, Role),
+  defaultedPermissionCondition(Actor, "act", Target, Delay, Description, Role, nil).
+unconditionalAct(Actor, Target) :-
+  Actor != Via,
+  unconditionalAct(Via, Target),
+  permission(Actor, "act", Via, Delay, Description, Role),
+  defaultedPermissionCondition(Actor, "act", Via, Delay, Description, Role, nil).
+
+gateControlledByEoa(Gate) :-
+  addressType(Gate, eoa),
+  not burnAddress(Gate).
+gateControlledByEoa(Gate) :-
   addressType(Eoa, eoa),
-  ultimatePermission(Eoa, "upgrade", _, _, _, _, _, _, _, isFinal).
+  not burnAddress(Eoa),
+  unconditionalAct(Eoa, Gate).
+
+hasGatedBy(Giver, Permission, Delay, Description, Role, Condition) :-
+  permissionGatedBy(Giver, Permission, Delay, Description, Role, Condition, _).
+
+gatedByEoa(Giver, Permission, Delay, Description, Role, Condition) :-
+  permissionGatedBy(Giver, Permission, Delay, Description, Role, Condition, Gate),
+  gateControlledByEoa(Gate).
+
+gatedByNonEoa(Giver, Permission, Delay, Description, Role, Condition) :-
+  hasGatedBy(Giver, Permission, Delay, Description, Role, Condition),
+  not gatedByEoa(Giver, Permission, Delay, Description, Role, Condition).
+
+eoaWithUpgradePermissions(Eoa, Giver) :-
+  addressType(Eoa, eoa),
+  not burnAddress(Eoa),
+  ultimatePermission(Eoa, "upgrade", Giver, Delay, Description, Role, Condition, _, _, isFinal),
+  not gatedByNonEoa(Giver, "upgrade", Delay, Description, Role, Condition).
 
 % END
 % ------------------------------------------------------------------------------------------------
@@ -69,4 +102,4 @@ eoaWithUpgradePermissions(Eoa) :-
 % #show transitivePermission/9.
 #show ultimatePermission/10.
 
-#show eoaWithUpgradePermissions/1.
+#show eoaWithUpgradePermissions/2.

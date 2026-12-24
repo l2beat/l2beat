@@ -417,6 +417,7 @@ export interface ApiCodeSearchResponse {
 export interface UpgradeabilityActor {
   name: string
   delay: string
+  condition?: string
 }
 
 // Config health report types

@@ -1,3 +1,399 @@
+Generated with discovered.json: 0x86eeb14765d6da3d03a09a2690dbcd9325843a41
+
+# Diff at Thu, 17 Dec 2026 11:04:49 GMT:
+
+- id: e62c8a4a
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@3b8d25022de66cba8b5d575cd61f34f130fbc4f0 block: 1797289629
+- current timestamp: 1797289629
+
+## Description
+
+Model two-party gated upgrades on StakeWise vaults and SubVaultsRegistry proxies via each vault's VaultsRegistry owner, deriving SubVaultsRegistry's gate from its parent MetaVault. Split EthPrivVaultV3 from V5 vaults with accurate admin, validatorsManager, and fixed feePercent metadata, clarify the 0% to 1% initial fee increase exception on V5 vaults, and scope StakeWise DAO RealityModule's canActIndependently override to the StakeWise deployment.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797289629 (main branch discovery), not current.
+
+```diff
+    contract SubVaultsRegistry_3428 (eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7) [stakewise/SubVaultsRegistry] {
+    +++ description: Per-meta-vault list of sub-vaults and the curator that allocates among them. Only the meta vault's admin changes either, and adding a meta vault as a sub-vault needs the vault registry owner's acceptance.
+      values.implConstructorArgs:
++        {"curatorsRegistry":"eth:0xa23F7c8d25f4503cA4cEd84d9CC2428e8745933C","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59"}
+      values.keeper:
++        "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5"
++++ description: Admin of the parent meta vault.
++++ severity: HIGH
+      values.metaVaultAdmin:
++        "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae"
+      values.metaVaultImplConstructorArgs:
++        {"args":{"keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","osTokenVaultEscrow":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","subVaultsRegistryFactory":"eth:0xBB3aa7F8D85dB3e39aD859D8e4f295e0E8bDD647","exitingAssetsClaimDelay":"54000"}}
+      values.metaVaultImplementation:
++        "eth:0x3f2B82285907b4163ad8A600a7893D50d4eF85Ed"
+      values.vaultsRegistryOwner:
++        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+      fieldMeta.metaVaultAdmin:
++        {"severity":"HIGH","description":"Admin of the parent meta vault."}
+    }
+```
+
+```diff
+    contract MetaVault_1563 (eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3) [stakewise/EthMetaVault] {
+    +++ description: Vault holding shares of other vaults: deposits and exits are spread across the sub-vaults by a curator from the curators registry, the admin manages sub-vaults and curator through the vault's sub-vaults registry, and rewards, losses, exits and osToken minting pass through. Upgrades need the admin and a registry-approved implementation of the next version.
+      values.implConstructorArgs:
++        {"args":{"keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","osTokenVaultEscrow":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","subVaultsRegistryFactory":"eth:0xBB3aa7F8D85dB3e39aD859D8e4f295e0E8bDD647","exitingAssetsClaimDelay":"54000"}}
+      values.vaultsRegistryOwner:
++        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+    }
+```
+
+```diff
+    EOA (eth:0x23c910023a65A2a18f0B5C8aD1206530D75ce0f7) {
+    +++ description: None
+      receivedPermissions.0.description:
+-        "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay."
++        "appoint the validators manager, fee recipient and whitelister, with no delay."
+      receivedPermissions.2:
++        {"permission":"upgrade","from":"eth:0xB266274F55e784689e97b7E363B0666d92e6305B","description":"upgrade the vault to the next implementation approved in VaultsRegistry.","role":".admin","condition":"only to a next-version implementation approved in VaultsRegistry","via":[{"address":"eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222"}]}
+    }
+```
+
+```diff
+    contract Safe (eth:0x25854e2a49A6CDAeC7f0505b4179834509038549) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x663a8C9e88c5cdc565Cc4bF0b2BEC8d862D744a6","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
+      receivedPermissions.0.condition:
++        "only to a next-version implementation approved in VaultsRegistry"
+      receivedPermissions.0.description:
+-        "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay."
++        "upgrade the vault to the next implementation approved in VaultsRegistry."
+      receivedPermissions.0.permission:
+-        "interact"
++        "upgrade"
+      receivedPermissions.1.condition:
++        "only to a next-version implementation approved in VaultsRegistry"
+      receivedPermissions.1.description:
+-        "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay."
++        "upgrade the vault to the next implementation approved in VaultsRegistry."
+      receivedPermissions.1.permission:
+-        "interact"
++        "upgrade"
+    }
+```
+
+```diff
+    contract StakeWise Operations Multisig (eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7","description":"add and eject sub-vaults and appoint the sub-vaults curator.","role":".metaVaultAdmin"}
+      receivedPermissions.1:
++        {"permission":"interact","from":"eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3","description":"set the fee recipient, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
+      receivedPermissions.0.role:
+-        ".admin"
++        ".metaVaultAdmin"
+      receivedPermissions.0.description:
+-        "add and eject sub-vaults, appoint the curator that allocates deposits among them, set the fee recipient, raise the fee by at most a fifth every three days, and upgrade the vault to the next approved implementation, with no delay."
++        "add and eject sub-vaults and appoint the sub-vaults curator."
+      receivedPermissions.0.from:
+-        "eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3"
++        "eth:0x29626C6b7F09cc2B6164e48683f453223FFA8ae4"
+      receivedPermissions.1.description:
+-        "add and eject sub-vaults, appoint the curator that allocates deposits among them, set the fee recipient, raise the fee by at most a fifth every three days, and upgrade the vault to the next approved implementation, with no delay."
++        "set the fee recipient, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay."
+      receivedPermissions.5:
++        {"permission":"upgrade","from":"eth:0x1376D0233E70E021ecFFdcB2254519a66b8680E7","description":"upgrade the sub-vaults registry in place when upgrading the meta vault to the next implementation approved in VaultsRegistry.","role":".metaVaultAdmin","condition":"only when upgrading the meta vault to a next-version implementation approved in VaultsRegistry"}
+      receivedPermissions.6:
++        {"permission":"upgrade","from":"eth:0x15639E82d2072Fa510E5d2b5F0db361c823bCad3","description":"upgrade the vault to the next implementation approved in VaultsRegistry.","role":".admin","condition":"only to a next-version implementation approved in VaultsRegistry"}
+      receivedPermissions.7:
++        {"permission":"upgrade","from":"eth:0x29626C6b7F09cc2B6164e48683f453223FFA8ae4","description":"upgrade the sub-vaults registry in place when upgrading the meta vault to the next implementation approved in VaultsRegistry.","role":".metaVaultAdmin","condition":"only when upgrading the meta vault to a next-version implementation approved in VaultsRegistry"}
+      receivedPermissions.8:
++        {"permission":"upgrade","from":"eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039","description":"upgrade the vault to the next implementation approved in VaultsRegistry.","role":".admin","condition":"only to a next-version implementation approved in VaultsRegistry"}
+    }
+```
+
+```diff
+    contract SubVaultsRegistry_1563 (eth:0x29626C6b7F09cc2B6164e48683f453223FFA8ae4) [stakewise/SubVaultsRegistry] {
+    +++ description: Per-meta-vault list of sub-vaults and the curator that allocates among them. Only the meta vault's admin changes either, and adding a meta vault as a sub-vault needs the vault registry owner's acceptance.
+      values.implConstructorArgs:
++        {"curatorsRegistry":"eth:0xa23F7c8d25f4503cA4cEd84d9CC2428e8745933C","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59"}
+      values.keeper:
++        "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5"
++++ description: Admin of the parent meta vault.
++++ severity: HIGH
+      values.metaVaultAdmin:
++        "eth:0x2685C0e39EEAAd383fB71ec3F493991d532A87ae"
+      values.metaVaultImplConstructorArgs:
++        {"args":{"keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","osTokenVaultEscrow":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","subVaultsRegistryFactory":"eth:0xBB3aa7F8D85dB3e39aD859D8e4f295e0E8bDD647","exitingAssetsClaimDelay":"54000"}}
+      values.metaVaultImplementation:
++        "eth:0x3f2B82285907b4163ad8A600a7893D50d4eF85Ed"
+      values.vaultsRegistryOwner:
++        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+      fieldMeta.metaVaultAdmin:
++        {"severity":"HIGH","description":"Admin of the parent meta vault."}
+    }
+```
+
+```diff
+    contract MetaVault_3428 (eth:0x34284C27A2304132aF751b0dEc5bBa2CF98eD039) [stakewise/EthMetaVault] {
+    +++ description: Vault holding shares of other vaults: deposits and exits are spread across the sub-vaults by a curator from the curators registry, the admin manages sub-vaults and curator through the vault's sub-vaults registry, and rewards, losses, exits and osToken minting pass through. Upgrades need the admin and a registry-approved implementation of the next version.
+      values.implConstructorArgs:
++        {"args":{"keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","osTokenVaultEscrow":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","subVaultsRegistryFactory":"eth:0xBB3aa7F8D85dB3e39aD859D8e4f295e0E8bDD647","exitingAssetsClaimDelay":"54000"}}
+      values.vaultsRegistryOwner:
++        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+    }
+```
+
+```diff
+    EOA (eth:0x39e00F53Be8512b02F857723534e0e63241Cbb57) {
+    +++ description: None
+      receivedPermissions.0.description:
+-        "choose which staking keys the vault's ETH funds, subject to oracle approval, and exit or consolidate the vault's stakes."
++        "choose which staking keys the vault's ETH funds, subject to oracle approval."
+    }
+```
+
+```diff
+    contract EthPrivVault_47fD (eth:0x47fd7ac6C6bc73F2D419a18D0692F37Df3f48034) [stakewise/EthPrivVault] {
+    +++ description: Staking vault that only whitelisted accounts can deposit into. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after any claim delay set by its implementation.
+      values.implConstructorArgs:
++        {"args":{"keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","validatorsRegistry":"eth:0x00000000219ab540356cBB839Cbe05303d7705Fa","validatorsWithdrawals":"eth:0x00000961Ef480Eb55e80D19ad83579A64c007002","validatorsConsolidations":"eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251","consolidationsChecker":"eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","osTokenVaultEscrow":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","sharedMevEscrow":"eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86","depositDataRegistry":"eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e","exitingAssetsClaimDelay":"0"}}
+      values.keeper:
++        "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5"
+      values.vaultsRegistryOwner:
++        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+    }
+```
+
+```diff
+    contract EthVault_4aAf (eth:0x4AafdB911085dd7703e57951279744DD713f744d) [stakewise/EthVault] {
+    +++ description: Staking vault with open deposits. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after a delay fixed at deployment.
+      values.implConstructorArgs:
++        {"args":{"keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","validatorsRegistry":"eth:0x00000000219ab540356cBB839Cbe05303d7705Fa","validatorsWithdrawals":"eth:0x00000961Ef480Eb55e80D19ad83579A64c007002","validatorsConsolidations":"eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251","consolidationsChecker":"eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","osTokenVaultEscrow":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","sharedMevEscrow":"eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86","depositDataRegistry":"eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e","exitingAssetsClaimDelay":"54000"}}
+      values.keeper:
++        "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5"
+      values.vaultsRegistryOwner:
++        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+    }
+```
+
+```diff
+    contract FoxVault (eth:0x4FEF9D741011476750A243aC70b9789a63dd47Df) [stakewise/EthFoxVault] {
+    +++ description: First-generation vault with a blocklist and no osToken minting: deposits are open to anyone not barred, the keys manager publishes the root of staking keys that anyone can register with oracle approval, withdrawals return to the vault, and every harvest applies the keeper's root, minting 1500 basis points of gains (fixed at creation) to the fee recipient. Upgrades need the admin and a registry-approved implementation of the next version.
+      values.implConstructorArgs:
++        {"_keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","_vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","_validatorsRegistry":"eth:0x00000000219ab540356cBB839Cbe05303d7705Fa","sharedMevEscrow":"eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86","exitedAssetsClaimDelay":"86400"}
+      values.keeper:
++        "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5"
+      values.vaultsRegistryOwner:
++        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+    }
+```
+
+```diff
+    EOA (eth:0x63e7549Ea16F52Bcb0415B308F17f3FeE6415138) {
+    +++ description: None
+      receivedPermissions.0.description:
+-        "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay."
++        "appoint the validators manager, fee recipient and whitelister, with no delay."
+      receivedPermissions.2:
++        {"permission":"upgrade","from":"eth:0xB266274F55e784689e97b7E363B0666d92e6305B","description":"upgrade the vault to the next implementation approved in VaultsRegistry.","role":".admin","condition":"only to a next-version implementation approved in VaultsRegistry","via":[{"address":"eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222"}]}
+    }
+```
+
+```diff
+    contract EthPrivVault_663a (eth:0x663a8C9e88c5cdc565Cc4bF0b2BEC8d862D744a6) [stakewise/EthPrivVault] {
+    +++ description: Staking vault that only whitelisted accounts can deposit into. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after any claim delay set by its implementation.
+      values.implConstructorArgs:
++        {"args":{"keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","validatorsRegistry":"eth:0x00000000219ab540356cBB839Cbe05303d7705Fa","validatorsWithdrawals":"eth:0x00000961Ef480Eb55e80D19ad83579A64c007002","validatorsConsolidations":"eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251","consolidationsChecker":"eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","osTokenVaultEscrow":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","sharedMevEscrow":"eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86","depositDataRegistry":"eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e","exitingAssetsClaimDelay":"0"}}
+      values.keeper:
++        "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5"
+      values.vaultsRegistryOwner:
++        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+    }
+```
+
+```diff
+    contract Safe (eth:0x830B0c3F0b06cB0d72F3c26c449F3317Dbc230E2) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x47fd7ac6C6bc73F2D419a18D0692F37Df3f48034","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
+      receivedPermissions.0.condition:
++        "only to a next-version implementation approved in VaultsRegistry"
+      receivedPermissions.0.description:
+-        "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay."
++        "upgrade the vault to the next implementation approved in VaultsRegistry."
+      receivedPermissions.0.permission:
+-        "interact"
++        "upgrade"
+    }
+```
+
+```diff
+    contract Safe (eth:0x9136DE31D17Ce92563469a72CD9cc01F90BeCf89) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x4AafdB911085dd7703e57951279744DD713f744d","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
+      receivedPermissions.0.condition:
++        "only to a next-version implementation approved in VaultsRegistry"
+      receivedPermissions.0.description:
+-        "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay."
++        "upgrade the vault to the next implementation approved in VaultsRegistry."
+      receivedPermissions.0.permission:
+-        "interact"
++        "upgrade"
+    }
+```
+
+```diff
+    EOA (eth:0x9934cE3D368F320EFdC26c8eCe543B8C7FEF026e) {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
+      receivedPermissions.0.condition:
++        "only to a next-version implementation approved in VaultsRegistry"
+      receivedPermissions.0.description:
+-        "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay."
++        "upgrade the vault to the next implementation approved in VaultsRegistry."
+      receivedPermissions.0.permission:
+-        "interact"
++        "upgrade"
+    }
+```
+
+```diff
+    contract GnosisSafe (eth:0x9CE3027b2144e02ACD61bE66E81D48aE482A5222) [GnosisSafe] {
+    +++ description: None
+      directlyReceivedPermissions.0.description:
+-        "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay."
++        "appoint the validators manager, fee recipient and whitelister, with no delay."
+      directlyReceivedPermissions.2:
++        {"permission":"upgrade","from":"eth:0xB266274F55e784689e97b7E363B0666d92e6305B","description":"upgrade the vault to the next implementation approved in VaultsRegistry.","role":".admin","condition":"only to a next-version implementation approved in VaultsRegistry"}
+    }
+```
+
+```diff
+    EOA (eth:0xA54fBd150518B6131E15B1514466d89d08bdd54c) {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
+      receivedPermissions.0.condition:
++        "only to a next-version implementation approved in VaultsRegistry"
+      receivedPermissions.0.description:
+-        "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay."
++        "upgrade the vault to the next implementation approved in VaultsRegistry."
+      receivedPermissions.0.permission:
+-        "interact"
++        "upgrade"
+    }
+```
+
+```diff
+    contract EthVault_A8cB (eth:0xA8cB2e35F594b308726b242136f0a8995BF19E97) [stakewise/EthVault] {
+    +++ description: Staking vault with open deposits. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after a delay fixed at deployment.
+      values.implConstructorArgs:
++        {"args":{"keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","validatorsRegistry":"eth:0x00000000219ab540356cBB839Cbe05303d7705Fa","validatorsWithdrawals":"eth:0x00000961Ef480Eb55e80D19ad83579A64c007002","validatorsConsolidations":"eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251","consolidationsChecker":"eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","osTokenVaultEscrow":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","sharedMevEscrow":"eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86","depositDataRegistry":"eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e","exitingAssetsClaimDelay":"54000"}}
+      values.keeper:
++        "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5"
+      values.vaultsRegistryOwner:
++        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+    }
+```
+
+```diff
+    contract GenesisVault (eth:0xAC0F906E433d58FA868F936E8A43230473652885) [stakewise/EthGenesisVault] {
+    +++ description: Staking vault with open deposits that absorbed the StakeWise V2 pool: V2 reward-token holders migrate by burning their tokens for shares, and the V2 pool escrow that still receives the legacy stakes' withdrawals is owned by the vault and counted in its assets. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after a delay fixed at deployment.
+      values.implConstructorArgs:
++        {"args":{"keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","validatorsRegistry":"eth:0x00000000219ab540356cBB839Cbe05303d7705Fa","validatorsWithdrawals":"eth:0x00000961Ef480Eb55e80D19ad83579A64c007002","validatorsConsolidations":"eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251","consolidationsChecker":"eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","osTokenVaultEscrow":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","sharedMevEscrow":"eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86","depositDataRegistry":"eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e","exitingAssetsClaimDelay":"54000"},"poolEscrow":"eth:0x2296e122c1a20Fca3CAc3371357BdAd3be0dF079","rewardEthToken":"eth:0x20BC832ca081b91433ff6c17f85701B6e92486c5"}
+      values.keeper:
++        "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5"
+      values.vaultsRegistryOwner:
++        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+    }
+```
+
+```diff
+    contract EthPrivErc20Vault_ccmETH (eth:0xB144B3b2D2a7d82e53BC70659Be03Bcd21CD94e8) [stakewise/EthPrivErc20Vault] {
+    +++ description: Staking vault with ERC20 shares (ccmETH) that only whitelisted accounts can deposit, send or receive. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after any claim delay set by its implementation.
+      values.implConstructorArgs:
++        {"args":{"keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","validatorsRegistry":"eth:0x00000000219ab540356cBB839Cbe05303d7705Fa","validatorsWithdrawals":"eth:0x00000961Ef480Eb55e80D19ad83579A64c007002","validatorsConsolidations":"eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251","consolidationsChecker":"eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","osTokenVaultEscrow":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","sharedMevEscrow":"eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86","depositDataRegistry":"eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e","exitingAssetsClaimDelay":"0"}}
+      values.keeper:
++        "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5"
+      values.vaultsRegistryOwner:
++        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+    }
+```
+
+```diff
+    contract EthPrivVault_B266 (eth:0xB266274F55e784689e97b7E363B0666d92e6305B) [stakewise/EthPrivVaultV3] {
+    +++ description: Staking vault that only whitelisted accounts can deposit into or mint osToken from. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after a delay fixed at deployment.
+      template:
+-        "stakewise/EthPrivVault"
++        "stakewise/EthPrivVaultV3"
+      description:
+-        "Staking vault that only whitelisted accounts can deposit into. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after any claim delay set by its implementation."
++        "Staking vault that only whitelisted accounts can deposit into or mint osToken from. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after a delay fixed at deployment."
+      values.implConstructorArgs:
++        {"_keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","_vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","_validatorsRegistry":"eth:0x00000000219ab540356cBB839Cbe05303d7705Fa","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","osTokenVaultEscrow":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","sharedMevEscrow":"eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86","depositDataRegistry":"eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e","exitingAssetsClaimDelay":"86400"}
+      values.keeper:
++        "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5"
+      values.vaultsRegistryOwner:
++        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+      fieldMeta.feePercent.severity:
+-        "HIGH"
+      fieldMeta.feePercent.description:
+-        "Share of rewards minted to the fee recipient, in basis points."
++        "Share of rewards minted to the fee recipient, in basis points, fixed at creation."
+    }
+```
+
+```diff
+    contract EthVault_e6d8 (eth:0xe6d8d8aC54461b1C5eD15740EEe322043F696C08) [stakewise/EthVault] {
+    +++ description: Staking vault with open deposits. Validators it registers withdraw to the vault, its shares can back osToken, and each harvest applies the vault's reward or loss from the keeper's root and pays the exit queue from spare assets, claimable after a delay fixed at deployment.
+      values.implConstructorArgs:
++        {"args":{"keeper":"eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5","vaultsRegistry":"eth:0x3a0008a588772446f6e656133C2D5029CC4FC20E","validatorsRegistry":"eth:0x00000000219ab540356cBB839Cbe05303d7705Fa","validatorsWithdrawals":"eth:0x00000961Ef480Eb55e80D19ad83579A64c007002","validatorsConsolidations":"eth:0x0000BBdDc7CE488642fb579F8B00f3a590007251","consolidationsChecker":"eth:0x033E5BaE5bdc459CBb7d388b41a9d62020Be810F","osTokenVaultController":"eth:0x2A261e60FB14586B474C208b1B7AC6D0f5000306","osTokenConfig":"eth:0x287d1e2A8dE183A8bf8f2b09Fa1340fBd766eb59","osTokenVaultEscrow":"eth:0x09e84205DF7c68907e619D07aFD90143c5763605","sharedMevEscrow":"eth:0x48319f97E5Da1233c21c48b80097c0FB7a20Ff86","depositDataRegistry":"eth:0x75AB6DdCe07556639333d3Df1eaa684F5735223e","exitingAssetsClaimDelay":"54000"}}
+      values.keeper:
++        "eth:0x6B5815467da09DaA7DC83Db21c9239d98Bb487b5"
+      values.vaultsRegistryOwner:
++        "eth:0x144a98cb1CdBb23610501fE6108858D9B7D24934"
+    }
+```
+
+```diff
+    contract Genesis Vault Admin Multisig (eth:0xf330b5fE72E91d1a3782E65eED876CF3624c7802) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0xAC0F906E433d58FA868F936E8A43230473652885","description":"appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay.","role":".admin"}
+      receivedPermissions.0.condition:
++        "only to a next-version implementation approved in VaultsRegistry"
+      receivedPermissions.0.description:
+-        "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay."
++        "upgrade the vault to the next implementation approved in VaultsRegistry."
+      receivedPermissions.0.permission:
+-        "interact"
++        "upgrade"
+    }
+```
+
+```diff
+    contract Fox Vault Admin Multisig (eth:0xFD8100AA60F851e0EB585C7c893B8Ef6A7F88788) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.0:
++        {"permission":"interact","from":"eth:0x4FEF9D741011476750A243aC70b9789a63dd47Df","description":"appoint the keys manager, fee recipient and blocklist manager, with no delay.","role":".admin"}
+      receivedPermissions.0.condition:
++        "only to a next-version implementation approved in VaultsRegistry"
+      receivedPermissions.0.description:
+-        "appoint the keys manager, fee recipient and blocklist manager, and upgrade the vault to the next implementation approved by the vault registry, with no delay."
++        "upgrade the vault to the next implementation approved in VaultsRegistry."
+      receivedPermissions.0.permission:
+-        "interact"
++        "upgrade"
+    }
+```
+
 Generated with discovered.json: 0xb1a6bdcef4005816eb3a4152abae11d3edcd98ec
 
 # Diff at Wed, 16 Dec 2026 12:13:24 GMT:

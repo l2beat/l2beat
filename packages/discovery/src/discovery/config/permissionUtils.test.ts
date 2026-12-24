@@ -1,6 +1,50 @@
 import { expect } from 'earl'
-import { ContractPermission } from './PermissionConfig'
+import {
+  ContractPermission,
+  RawPermissionConfiguration,
+} from './PermissionConfig'
 import { mergePermissionContract } from './permissionUtils'
+
+describe('RawPermissionConfiguration', () => {
+  it('validates gatedBy constraints', () => {
+    expect(() =>
+      RawPermissionConfiguration.parse({
+        type: 'upgrade',
+        condition: 'only to approved implementations',
+        gatedBy: '',
+      }),
+    ).toThrow('gatedBy must be a non-empty field name')
+
+    expect(() =>
+      RawPermissionConfiguration.parse({
+        type: 'interact',
+        condition: 'only when approved',
+        gatedBy: 'registryOwner',
+      }),
+    ).toThrow('gatedBy is only supported on upgrade permissions')
+
+    expect(() =>
+      RawPermissionConfiguration.parse({
+        type: 'upgrade',
+        condition: '   ',
+        gatedBy: 'registryOwner',
+      }),
+    ).toThrow('gatedBy requires a non-empty condition describing the gate')
+
+    expect(
+      RawPermissionConfiguration.parse({
+        type: 'upgrade',
+        condition: 'only to approved implementations',
+        gatedBy: 'registryOwner',
+      }),
+    ).toEqual({
+      type: 'upgrade',
+      delay: 0,
+      condition: 'only to approved implementations',
+      gatedBy: 'registryOwner',
+    })
+  })
+})
 
 describe(mergePermissionContract.name, () => {
   it('replaces a field permission list wholesale so an empty override clears it', () => {

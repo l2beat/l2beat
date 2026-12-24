@@ -500,17 +500,29 @@ The latest version from two upgrade events, which both have a `version` paramete
 
 ### Constructor args handler
 
-Decodes the arguments the contract was deployed with, using the constructor in its ABI.
-The field must be named `constructorArgs`.
+Decodes the arguments a contract was deployed with, using the constructor in its ABI.
+When `address` is omitted, the field must be named `constructorArgs` and decodes this contract's own deployment arguments.
+When `address` is set, the field may have any name and decodes the constructor arguments of the referenced contract (for example `{{ $implementation }}`).
 
 **Parameters:**
 
 - `nameArgs` - (optional, default: false) if true, the arguments are decoded into an object keyed by their names.
+- `address` - (optional) address or field reference whose constructor arguments should be decoded instead of the current contract.
+- `ignoreRelative` - (optional) if true, discovered addresses inside the decoded arguments are not followed as relatives.
 
 **Examples:**
 
 ```json
 { "type": "constructorArgs", "nameArgs": true }
+```
+
+```json
+{
+  "type": "constructorArgs",
+  "nameArgs": true,
+  "address": "{{ $implementation }}",
+  "ignoreRelative": true
+}
 ```
 
 ### Hardcoded handler

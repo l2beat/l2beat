@@ -29,13 +29,43 @@
     "queuedShares"
   ],
   "ignoreRelatives": ["feeRecipient"],
+  "dependencies": {
+    "implConstructorArgs": false,
+    "vaultsRegistryOwner": false
+  },
   "fields": {
+    "implConstructorArgs": {
+      "handler": {
+        "type": "constructorArgs",
+        "nameArgs": true,
+        "address": "{{ $implementation }}",
+        "ignoreRelative": true
+      }
+    },
+    "keeper": {
+      "copy": "implConstructorArgs",
+      "edit": ["get", "args", "keeper"]
+    },
+    "vaultsRegistryOwner": {
+      "handler": {
+        "type": "call",
+        "address": "{{ implConstructorArgs.args.vaultsRegistry }}",
+        "method": "function owner() view returns (address)",
+        "args": []
+      }
+    },
     "admin": {
       "severity": "HIGH",
       "permissions": [
         {
+          "type": "upgrade",
+          "condition": "only to a next-version implementation approved in VaultsRegistry",
+          "gatedBy": "vaultsRegistryOwner",
+          "description": "upgrade the vault to the next implementation approved in VaultsRegistry."
+        },
+        {
           "type": "interact",
-          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, raise the fee by at most a fifth every three days, and upgrade the vault to the next registry-approved implementation, with no delay."
+          "description": "appoint the key manager, deposit data manager, fee recipient and access managers, and raise the fee by at most a fifth every three days, or from 0% up to 1% initially, with no delay."
         }
       ]
     },
