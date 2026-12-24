@@ -1,1 +1,5 @@
-RAIL stakers govern Railgun through a DAO. It can upgrade the core contract and its circuits, which changes the rules for every shielded token. It can also block tokens from new shields, mint RAIL and manage governance rewards. Two EOAs each own a key setter that stages verification keys. A vote authorizes a setter, and its owner then installs the staged keys. Unless the owner locks the setter first, they can change its keys until the vote executes, without an event. Neither setter was locked for its past vote. [Governance docs](https://docs.railgun.org/wiki/rail-token/protocol-governance).
+RAIL voters control every contract. No guardian or multisig can act faster than a vote. On 24 December 2026, [nine addresses](https://etherscan.io/address/0xEE6A649Aa3766bD117e12C161726b693A1B2Ee20#readContract) each held more votes than the quorum. The six largest held 52% of all votes.
+
+A vote can upgrade the pool, replace its verification keys and pause every shield, transfer and unshield. It can raise the fees to 50%, block new shields of a token, mint RAIL and spend the treasury.
+
+Two single-key accounts each own a contract that stages new verification keys. Once a vote authorizes it, the owner installs the keys. Before the vote takes effect the owner can swap the staged keys without an event. A lock would prevent that. Neither past vote used it.

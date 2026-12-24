@@ -107,7 +107,7 @@ export const strk20: BaseProject = {
   },
   display: {
     description:
-      "A shielded ledger on Starknet for any ERC-20 token, with private transfers and DeFi, where one auditor key can decrypt every user's history.",
+      "Hold ERC-20 tokens on Starknet in a shielded balance, pay other users privately and use DeFi. One auditor key opens every user's history.",
     detailedDescription: readProjectMarkdown('strk20', 'detailedDescription'),
     links: {
       documentation: [
@@ -211,7 +211,7 @@ export const strk20: BaseProject = {
     tokens: getPrivacyTokens(),
     zkCatalogId: ProjectId('stwo'),
     software:
-      "The pool contract, SDK, discovery service and prover are open source. The deployed pool, anonymizer and bridge helpers rebuild from their published source. Source for the Endur and escrow helpers is not published, and AVNU's helper is not rebuilt. Bramble’s release zip matches a rebuild of its tag.",
+      "The pool contract, the SDK, the discovery service and the prover are open source. The deployed pool, the anonymizer and the bridge helpers rebuild from source. Bramble's release rebuilds from its tag. The Endur and escrow helpers are unpublished. AVNU's helper is not rebuilt.",
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,

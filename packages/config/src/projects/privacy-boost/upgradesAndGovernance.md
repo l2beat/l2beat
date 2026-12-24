@@ -1,5 +1,5 @@
-The {{adminMultisigStats}} admin multisig can upgrade the pool, registries and AuditGateway immediately. It can replace all five verifiers and their keys, appoint auditors and change the treasury, operator and gateway route manager. It sets minimum portal sweeps and can raise withdrawal and portal fees to 10% each.
+A {{adminMultisigStats}} admin multisig can upgrade the pool, the registries and the AuditGateway without delay. It can replace all five verifiers and appoint auditors. It can raise the withdrawal fee and the portal fee to 10% each.
 
-The operator and treasury multisigs have the same signers and threshold ({{operatorMultisigStats}}). Two of those signers also sit on the admin multisig.
+A {{operatorMultisigStats}} operator multisig chooses which relays can submit payments. The treasury multisig has the same signers and threshold. Two of them also sit on the admin multisig.
 
-The gateway owner sets the allowed contracts and functions, appoints the guardian and can pause execution. The guardian can pause execution and remove permissions. Stranded tokens can return to the pool only while the gateway is paused.
+DeFi calls go through a gateway contract. The operator multisig chooses the gateways of the pool and can pause the current one. The admin multisig sets which contracts and functions it can call.

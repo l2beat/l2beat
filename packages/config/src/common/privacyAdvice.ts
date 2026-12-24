@@ -36,11 +36,11 @@ export function toolLink(id: PrivacyToolId, text?: string) {
 export const ADVICE_SNIPPETS = {
   /** Pools. `relayer` is the project's word for it. */
   relayer: (relayer: string) =>
-    `Use a ${relayer} for the exit, so no wallet of yours pays gas for the receiving address.`,
+    `Use a ${relayer} for the exit. No wallet of yours then pays gas for the receiving address.`,
   largestPool: 'Use the pool with the most depositors.',
-  commonAmounts: 'Move common amounts rather than everything at once.',
+  commonAmounts: 'Split your total into common amounts.',
   /** Set `randomWait` on its step, so the page draws the time. */
-  wait: 'Wait a random time before exiting, and exit only after many others have moved funds in and out.',
+  wait: 'Wait a random time before exiting. Exit only after many others have moved funds in and out.',
   freshAddress:
     'Send each exit to a fresh address and spend from it with a separate wallet.',
   /** Hosted web apps that work in Tor Browser. */
