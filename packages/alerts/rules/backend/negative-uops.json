@@ -14,7 +14,7 @@
   "params": {
     "searchConfiguration": {
       "query": {
-        "query": "error.message.keyword : *is negative*",
+        "query": "message.keyword : (\"txsCount is negative\" or \"uopsCount is negative\")",
         "language": "kuery"
       },
       "index": "5a26f8e1-4d53-4461-98da-1662344a9b3e"

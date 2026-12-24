@@ -130,6 +130,16 @@ export class TokenIngestionLoop {
     const startedAt = Date.now()
     let entry = await this.tokenDb.tokenIngestionQueue.findNextPending()
     if (!entry) {
+      // An empty queue is a finished drain too: a Kibana rule fires when the
+      // loop stops logging drains.
+      this.logDrainSummary({
+        processed: 0,
+        remainingPending: 0,
+        limitReached: false,
+        outcomeCounts: createOutcomeCounts(),
+        reprocessedAddressesCount: 0,
+        durationMs: Date.now() - startedAt,
+      })
       return
     }
 
@@ -199,6 +209,9 @@ export class TokenIngestionLoop {
       outcomes: summary.outcomeCounts,
       reprocessedAddressesCount: summary.reprocessedAddressesCount,
       durationMs: summary.durationMs,
+      // A Kibana rule divides durationMs by it, and 'Started' logs it only
+      // once per start.
+      intervalMs: this.config.intervalMs,
     }
 
     if (summary.limitReached) {
