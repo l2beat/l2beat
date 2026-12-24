@@ -83,13 +83,20 @@ export const fluidkeyParties = (v: {
         ],
       },
       liveness: {
-        sentiment: 'warning',
-        text: 'Without Fluidkey you derive Safes and their keys with its open recovery app SARA. You then spend through Eternal Safe. The gas must come from an address with no link to you.',
+        sentiment: 'bad',
+        text: "Fluidkey's server numbers your Safes. It can pick a number you would never find and lock the funds there. The open recovery app SARA derives all ordinary Safes and their keys without Fluidkey.",
         improvement: {
           to: 'good',
           text: "Let the app create addresses, find payments and spend them through any RPC, without Fluidkey's servers.",
         },
         sources: [
+          {
+            title: 'Safes at numbers that no search reaches',
+            url:
+              VERIFICATION +
+              'verificationSteps-recovery.md#check-how-high-a-safe-number-can-go',
+            checked: '2026-12-24',
+          },
           {
             title:
               'Deriving and spending from a Safe that Fluidkey never issued',

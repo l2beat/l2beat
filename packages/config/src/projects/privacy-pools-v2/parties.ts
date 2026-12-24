@@ -91,11 +91,15 @@ export function privacyPoolsV2Parties(multisig: string) {
     servers: {
       who: "0xbow's relayer and data feeds, public RPC endpoints",
       privacy: {
-        sentiment: 'good',
-        text: 'With Nym turned on in the app’s settings no server sees your IP address. No request names your account. The relayer learns recipient, amount and fee.',
+        sentiment: 'warning',
+        text: "By default 0xbow sees your IP address when you deposit and when you withdraw. The app's Nym setting takes effect only after the first requests. An IP-hiding route for the whole computer covers them all.",
+        improvement: {
+          to: 'good',
+          text: 'Ship the Nym client with the app. Send no request before it connects.',
+        },
         sources: [
           {
-            title: 'Requests seen with Nym turned on',
+            title: 'Requests before and after Nym is on',
             checked: '2026-12-24',
             url: VERIFICATION + 'verificationSteps-network.md',
           },
@@ -236,8 +240,9 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
     outside: true,
   },
   {
-    name: 'Connect Nym',
-    text: 'Open Connection settings, tick "Use anon-rpc" and choose Nym. Press Test and save once it says "Connected." The app then sends its requests through the Nym mixnet.',
+    name: 'Hide your IP',
+    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile before you open the app. 0xbow's relayer refuses most Tor exits.`,
+    outside: true,
   },
   {
     name: 'Deposit',
@@ -250,7 +255,7 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Open the app in a private window, connect Nym again and sign in with the account key instead of a wallet. Withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
+    text: `Open the app in a private window and sign in with the account key instead of a wallet. Withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
   },
   {
     name: 'Ragequit',

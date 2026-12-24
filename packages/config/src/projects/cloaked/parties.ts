@@ -83,17 +83,30 @@ export const cloakedParties = defineParties({
       ],
     },
     liveness: {
-      sentiment: 'warning',
-      text: 'Without Cloaked you derive addresses and their keys with its open recovery tool and spend from another wallet. The gas must come from an address with no link to you.',
+      sentiment: 'bad',
+      text: "Cloaked's server numbers your addresses. It can pick a number you would never find and lock the funds there. The open recovery tool derives all ordinary addresses and their keys without Cloaked.",
       improvement: {
-        to: 'good',
-        text: "Let the app create addresses, find payments and spend them through any RPC, without Cloaked's servers.",
+        to: 'warning',
+        text: 'Let the vault refuse address numbers far above the last one used.',
       },
-      sources: [RECOVERY],
+      sources: [
+        {
+          title: 'Addresses at numbers that no search reaches',
+          url:
+            VERIFICATION +
+            'verificationSteps-recovery.md#check-how-high-an-address-number-can-go',
+          checked: '2026-12-24',
+        },
+        RECOVERY,
+      ],
     },
     safety: {
-      sentiment: 'good',
-      text: 'The app can check that a new address belongs to your keys before you share it. For a send, its vault signs only the recipient and amount you entered.',
+      sentiment: 'warning',
+      text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed and still execute it next to your second try.',
+      improvement: {
+        to: 'good',
+        text: 'Give each signed send a short expiry and one shared nonce sequence.',
+      },
       sources: [
         {
           title: 'The vault rejects a substituted address',

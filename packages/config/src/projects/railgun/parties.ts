@@ -75,7 +75,7 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'good',
-        text: 'With your own Ethereum node, no server reads your addresses or balances. All other requests go through Tor. By default, public RPC providers can match your deposits and withdrawals by timing.',
+        text: 'With your own Ethereum node no server looks up your addresses or balances. The submission endpoint and the broadcaster see only what your transaction publishes. All other requests go through Tor.',
         sources: [
           {
             title: 'Reads that name you go only to endpoints you allow',
@@ -206,7 +206,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Connect',
-    text: `Before you unlock a wallet, add a ${toolLink('ethereumNode', 'local Ethereum node')} in RailOxide as the direct endpoint for reads. Keep one public endpoint for submissions.`,
+    text: `Before you unlock a wallet, add a ${toolLink('ethereumNode', 'local Ethereum node')} in RailOxide as the direct endpoint for reads. Remove all public endpoints except one and leave only Submit on for it.`,
     outside: true,
   },
   {

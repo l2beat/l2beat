@@ -139,12 +139,17 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       safety: {
         sentiment: 'good',
-        text: "The wallet rebuilds the enclave's transaction from your own request. It signs only when recipient, amounts and fee match.",
+        text: 'With ETH as gas token the wallet signs your recipient and amount plus gas and a fixed 0.25%. With another gas token Hinkal can raise the fee after you confirm.',
         sources: [
           {
             title:
               'Hinkal Wallet 0.0.65 recomputes the signed hash (ENCLAVE_PREPARE_TX_HASH_MISMATCH)',
             url: REFERENCE_APP.url,
+            checked: '2026-12-24',
+          },
+          {
+            title: 'The fee with false prices',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-fee.md',
             checked: '2026-12-24',
           },
         ],
@@ -219,7 +224,7 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Pay in ETH on Ethereum. Skip scheduled sends, deposit addresses and bridges. The wallet does not check the address that a NEAR Intents bridge quote returns.',
+    text: 'Pay in ETH on Ethereum. Send only if the wallet shows the gas fee in ETH. Skip scheduled sends, deposit addresses and bridges.',
   },
   {
     name: 'Wait',
@@ -228,6 +233,6 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `${A.commonAmounts} ${A.freshAddress}`,
+    text: `${A.commonAmounts} Send only if the gas fee is in ETH. ${A.freshAddress}`,
   },
 ]

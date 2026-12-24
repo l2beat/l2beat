@@ -113,9 +113,17 @@ export const tacitStarfishParties = defineParties({
       ],
     },
     liveness: {
-      sentiment: 'good',
-      text: "Your own Ethereum node can replace every endpoint in the settings. If Tacit's node refuses a payment, you can post it to Ethereum from the page.",
+      sentiment: 'warning',
+      text: 'The page sends a deposit only after a leader accepts it. Tacit runs the only listed one, which leaves running your own. You can post payments and withdrawals to Ethereum from the page.',
+      improvement: {
+        to: 'good',
+        text: 'Let the page deposit when no leader answers.',
+      },
       sources: [
+        {
+          title: 'A deposit waits for a leader',
+          url: WALLET + 'starfish-v2-wallet.js#L1283-L1291',
+        },
         {
           title: 'Your own node replaces the listed endpoints',
           url: APP + 'entry.js#L56-L66',

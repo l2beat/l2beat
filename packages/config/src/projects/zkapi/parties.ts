@@ -23,7 +23,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'Your requests never reach the blockchain. A disputed withdrawal publishes one request identifier, which only Open Anonymity can match to a request.',
+        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend. A disputed one also shows the time and budget of one request.',
         sources: [
           { contract: 'ZkApiVault' },
           {
@@ -77,7 +77,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
         text: 'Only ten active deposits could have paid for a request on 20 December 2026. Open Anonymity sees the time and price tier of each request. The model provider can read your prompts.',
         improvement: {
           to: 'warning',
-          text: 'Reach 50 active deposits with enough credit for the same price tier.',
+          text: 'Reach 50 active deposits with enough credit for the same price tier. Round charges so that a withdrawal does not reveal a single request.',
         },
         sources: [
           {
@@ -158,7 +158,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'Only hashes and zero-knowledge proofs reach the blockchain. Breaking elliptic curves opens none of them.',
+        text: 'The chain stores hashes, zero-knowledge proofs and, after a dispute, one masked balance commitment. Breaking elliptic curves opens none of them.',
         sources: [
           {
             title: 'Note-bound commitments and assumptions',

@@ -49,15 +49,6 @@ export function zamaCwParties(v: {
             url: `${OZ}extensions/ERC7984ERC20Wrapper.sol#L262-L268`,
           },
           {
-            title: 'Either party can disclose a transfer amount',
-            url: `${OZ}ERC7984.sol#L202-L209`,
-          },
-          {
-            title:
-              'ERC-7984: public sender, recipient and encrypted amount per transfer',
-            url: 'https://eips.ethereum.org/EIPS/eip-7984',
-          },
-          {
             title: 'Explore the public amounts at wrapping and unwrapping',
             url: 'https://sekuba.github.io/zama-graph/',
             checked: '2026-12-19',
@@ -228,29 +219,27 @@ export function zamaCwParties(v: {
         ],
       },
       // The 13 KMS nodes built the reference string for input proofs in turn
-      // (threshold-fhe ceremony, all 13 signed its digest on KMSGeneration).
-      // Inputs are bound to their sender and cleaned on expansion, so a forged
-      // proof reaches no funds. It lets the forger read other users' inputs.
+      // and publish no transcript. The coprocessors only drop the carries of an
+      // input, so a forged one can hold values that break the balance check.
       safety: {
-        sentiment: 'good',
-        text: 'A forged input proof cannot take your funds or act in your name. It can reveal the amounts other users encrypted. Forging needs the setup secrets of all 13 decryption operators, or an elliptic-curve break.',
+        sentiment: 'bad',
+        text: 'A forged input proof can mint cUSDC and drain the USDC behind it. Forging takes the setup secrets of the 13 decryption operators or a break of elliptic curves.',
+        improvement: {
+          to: 'warning',
+          text: 'Hold an announced, open ceremony with at least 30 publicly identified contributors. Publish every contribution.',
+        },
         sources: [
           {
             title: 'The 13 operators build the reference string in turn',
             url: 'https://github.com/zama-ai/threshold-fhe/blob/c668fdd32a33270fc3ad2fd92b49267b734463dd/src/execution/zk/ceremony.rs#L704-L745',
           },
           {
-            title: 'Every encrypted input is cleaned before use',
-            url: 'https://github.com/zama-ai/tfhe-rs/blob/638f4c8bab899659374b98df766ea7eb8acfc55f/tfhe/src/integer/ciphertext/compact_list.rs#L37-L80',
+            contract: 'ConfidentialUSDCWrapper',
+            title: 'An unwrap pays what the encrypted comparison allows',
           },
           {
-            contract: 'InputVerification',
-            title: 'The Gateway publishes every encrypted input',
-          },
-          {
-            title: 'Zama: the input proof is not post-quantum',
-            url: 'https://docs.zama.org/protocol/zama-protocol-litepaper',
-            checked: '2026-12-24',
+            title: 'The only later check of an input drops carries',
+            url: 'https://github.com/zama-ai/tfhe-rs/blob/638f4c8bab899659374b98df766ea7eb8acfc55f/tfhe/src/integer/ciphertext/compact_list.rs#L37-L106',
           },
         ],
       },

@@ -21,3 +21,13 @@ Number 3 was never requested from Fluidkey.
 SARA deploys from the wallet connected at that moment. Switch accounts after it has derived the Safes, or the deployment links your sign-in wallet to the Safe.
 
 This run signed the transfer with a script. [Eternal Safe](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/safe/verificationSteps-recovery.md) signs and executes payments from the same Safe version in a released app.
+
+## Check how high a Safe number can go
+
+Fluidkey's server assigns the number of each Safe. The app has no check of its own that would reveal a distant one.
+
+1. Install `@fluidkey/stealth-account-kit` 1.1.3.
+2. Derive a Safe owner with `generateEphemeralPrivateKey` and `generateStealthAddresses` at number 288,230,376,151,724,089. It returns a valid address. The library refuses numbers from 2^59 on.
+3. SARA [counts through the range you enter](https://github.com/fluidkey/sara/blob/749396ac6bd4f0415a7d2dd2de83a8632d759b3d/src/components/RecoverAddressesJourneyStep.tsx#L179-L186), one number at a time.
+
+Searching all numbers takes millions of years at the speed of the library. Funds at a distant number stay out of reach unless Fluidkey names it. We saw no such number in use.
