@@ -12,6 +12,8 @@ Most backend work is watched already, because the shared classes write the logs 
 - Every `TimeLoop` logs `Run failed`, which `rules/backend/loop-runs-failing-10-or-more-in-1h.json` counts per loop.
   A loop that runs every 10 minutes or slower can never fail 10 times in an hour, so `rules/backend/slow-loop-runs-failing.json` names those. Add a new slow loop there.
 - Every `Indexer` is also checked for falling behind while it still moves (`indexer-falling-behind.json`), for failing to start (`indexer-cannot-start.json`) and for no longer sending `Heartbeat` at all (`indexer-disappeared.json`).
+- A `TimeLoop` run that never returns logs `Run still going` after 30 minutes or 10 intervals, whichever is longer, which `rules/backend/loop-run-not-returning.json` lists per loop.
+- A process that dies of an uncaught error logs `Process crashed` as `CRITICAL` first, in the backend, the website, the public API and TokenDB. A new service gets this by calling `logCrashesBeforeExit` from `@l2beat/backend-tools` where it starts.
 - A `CRITICAL` log from the backend fires `rules/backend/critical-errors.json`, and an `ERROR` from the website or the public API fires a rule in their folders.
 
 A change needs its own rule when it can break without any of those noticing:
@@ -35,6 +37,8 @@ A rule's definition changes in its file and nowhere else:
 If you have access to Kibana, try the query there first: Discover runs a rule's ES|QL or KQL on the real logs.
 
 Name a rule `[Area] What is wrong`, with the threshold when there is one: `[Public API] Slow responses (p95 > 3s)`. A new file goes to `rules/<area>/`.
+
+A rule that fires when a log is missing, and whose log is new in the same pull request, fires from the merge until the service has deployed and logged once. Give it an `alert_delay` that covers a deploy (`rules/backend/live-activity-outage.json`). A rule must also read only fields that some log has already written: an ES|QL query that names a field Elastic has never seen fails, and does not count as zero.
 
 When the pull request is merged, the `Deploy alert rules` workflow creates, updates or deletes rules in Kibana until it has what the files say. Once a day it also compares every rule in Kibana with its file, so a rule that was switched off or edited there is found within a day. A failed run of either kind posts to Discord.
 

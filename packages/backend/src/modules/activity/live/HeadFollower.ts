@@ -13,6 +13,8 @@ import type { ActivityBlock } from '../services/txs/types'
 const INTERVAL_MS = 10_000
 /** Each run in a row that stores no block, failed ones too, waits one more interval, up to a minute */
 const MAX_IDLE_SKIPS = 5
+/** A project stores every few seconds; one line a minute is enough for a rule */
+const STORED_LOG_EVERY_MS = 60_000
 /** Stored blocks remembered to find where a reorg forked off */
 const REMEMBERED_BLOCKS = 64
 
@@ -42,6 +44,8 @@ export class HeadFollower extends TimeLoop {
   private remembered: StoredTip[] | undefined
   private idleRuns = 0
   private skips = 0
+  private storedSinceLog = 0
+  private lastStoredLogAt = 0
 
   constructor(
     private readonly $: {
@@ -89,6 +93,7 @@ export class HeadFollower extends TimeLoop {
     let stored = 0
     try {
       stored = await this.follow()
+      this.logStored(stored)
     } catch (error) {
       // the RPC named a block its node behind the load balancer has not got yet
       if (!(error instanceof NotFoundOnRpcError)) throw error
@@ -98,6 +103,26 @@ export class HeadFollower extends TimeLoop {
         stored > 0 ? 0 : Math.min(this.idleRuns + 1, MAX_IDLE_SKIPS)
       this.skips = this.idleRuns
     }
+  }
+
+  /** A Kibana rule watches for these to stop, for one project or for all */
+  private logStored(stored: number) {
+    this.storedSinceLog += stored
+    const now = Date.now()
+    if (
+      this.storedSinceLog === 0 ||
+      now - this.lastStoredLogAt < STORED_LOG_EVERY_MS
+    ) {
+      return
+    }
+    const tip = this.remembered?.at(-1)
+    this.logger.info('Stored live activity blocks', {
+      blocks: this.storedSinceLog,
+      head: tip?.number,
+      delaySeconds: tip && UnixTime.now() - tip.timestamp,
+    })
+    this.storedSinceLog = 0
+    this.lastStoredLogAt = now
   }
 
   /** Stores the blocks up to the latest one and returns how many it stored */

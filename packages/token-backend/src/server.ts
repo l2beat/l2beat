@@ -1,3 +1,4 @@
+import { logCrashesBeforeExit } from '@l2beat/backend-tools'
 import { ProjectService } from '@l2beat/config'
 import { config as dotenv } from 'dotenv'
 import express from 'express'
@@ -22,6 +23,7 @@ function main() {
   const tokenDb = getTokenDb(config)
   const db = getDb(config)
   const logger = getLogger()
+  logCrashesBeforeExit(logger)
 
   app.use(express.json({ limit: `${config.jsonBodyLimitMb}mb` }))
 

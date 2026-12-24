@@ -34,9 +34,28 @@ describe(LiveTipsLoop.name, () => {
       updatedAt: expect.a(Number),
     })
   })
+
+  // The alert on stale live tips counts these lines, so a run that stores
+  // nothing must not write one.
+  it('logs each head it stores, and nothing when the head has not moved', async () => {
+    const messages: string[] = []
+    const logger = new Logger({
+      level: 'INFO',
+      transports: [
+        { log: (entry) => messages.push(entry.message), flush() {} },
+      ],
+    })
+    const { loop, rpc } = createLoop(logger)
+
+    rpc.getLatestBlockNumber.resolvesTo(10_000)
+    await loop.run()
+    await loop.run()
+
+    expect(messages).toEqual(['Stored live tips'])
+  })
 })
 
-function createLoop() {
+function createLoop(logger = Logger.SILENT) {
   const liveTips = mockObject<Database['gasFeesLiveTips']>({
     replace: mockFn().resolvesTo(undefined),
   })
@@ -59,7 +78,7 @@ function createLoop() {
   }
   const loop = new LiveTipsLoop(
     { db: mockDatabase({ gasFeesLiveTips: liveTips }), rpc, intervalMs: 1 },
-    Logger.SILENT,
+    logger,
   )
   return { loop, rpc, liveTips }
 }

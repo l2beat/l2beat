@@ -1,3 +1,4 @@
+import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { describeTokenDatabase } from '../test/tokenDatabase'
 import { TokenIngestionQueueRepository } from './TokenIngestionQueueRepository'
@@ -115,6 +116,32 @@ describeTokenDatabase(TokenIngestionQueueRepository.name, (db) => {
       await repository.markConflict(conflict, 'needs review')
 
       expect(await repository.countPending()).toEqual(1)
+    })
+  })
+
+  describe(TokenIngestionQueueRepository.prototype.getStateSummary.name, () => {
+    // Two entries share a state, so the count and the oldest time are both
+    // taken over a group and not from a single row.
+    it('counts entries per state with the oldest time in it', async () => {
+      const before = UnixTime.now()
+      await repository.enqueue({ chain: 'ethereum', address: '0x111' })
+      await repository.enqueue({ chain: 'base', address: '0x222' })
+      await repository.enqueue(
+        { chain: 'arbitrum', address: '0x333' },
+        'staged',
+      )
+
+      const summary = await repository.getStateSummary()
+
+      expect(
+        summary.map(({ state, count }) => ({ state, count })),
+      ).toEqualUnsorted([
+        { state: 'pending', count: 2 },
+        { state: 'staged', count: 1 },
+      ])
+      for (const { oldestUpdatedAt } of summary) {
+        expect(oldestUpdatedAt).toBeGreaterThanOrEqual(before)
+      }
     })
   })
 

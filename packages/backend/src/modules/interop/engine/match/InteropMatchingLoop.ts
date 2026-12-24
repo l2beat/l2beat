@@ -41,6 +41,13 @@ export class InteropMatchingLoop extends TimeLoop {
 
   async run() {
     const tokenMap = await buildTokenMap(this.tokenDbClient)
+    const evicted = this.store.takeEvictedCount()
+    if (evicted > 0) {
+      this.logger.warn('Unmatched events dropped at the cap', {
+        evicted,
+        events: this.store.getEventCount(),
+      })
+    }
 
     const result = await match(
       this.store,

@@ -14,6 +14,7 @@ import { InMemoryEventDb } from './InMemoryEventDb'
 export class InteropEventStore implements InteropEventDb {
   readonly derivedTxStore: DerivedTxStore
   private readonly eventDb: InMemoryEventDb
+  private evicted = 0
 
   constructor(
     private db: Database,
@@ -30,6 +31,7 @@ export class InteropEventStore implements InteropEventDb {
       const event = fromDbRecord(record)
       const removed = this.eventDb.addEvent(event)
       if (removed) {
+        this.evicted += 1
         this.derivedTxStore.onEventsRemoved([removed])
       }
       if (!record.derivedFulfilled) {
@@ -48,6 +50,7 @@ export class InteropEventStore implements InteropEventDb {
     for (const event of events) {
       const removed = this.eventDb.addEvent(event)
       if (removed) {
+        this.evicted += 1
         this.derivedTxStore.onEventsRemoved([removed])
       }
       this.derivedTxStore.onEventCreated(event)
@@ -101,6 +104,16 @@ export class InteropEventStore implements InteropEventDb {
 
   getEventCount() {
     return this.eventDb.getEventCount()
+  }
+
+  /**
+   * How many events the in-memory cap pushed out since the last call. They
+   * stay in the database but are never matched, so the caller has to log it.
+   */
+  takeEvictedCount() {
+    const evicted = this.evicted
+    this.evicted = 0
+    return evicted
   }
 
   find<T>(

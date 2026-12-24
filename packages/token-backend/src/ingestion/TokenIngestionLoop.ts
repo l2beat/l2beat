@@ -12,6 +12,8 @@ import { normalizeInteropTokenAddress } from './tokenIngestionUtils'
 
 const INTEROP_TRANSFERS_LAST_SERIAL_ID_KEY = 'interop-transfers:lastSerialId'
 const DEFAULT_MAX_PROCESSED_PER_RUN = 1_000
+/** A pending entry is normally processed by the next drain, a minute later */
+const PENDING_TOO_LONG_SECONDS = 60 * 60
 
 export interface TokenIngestionLoopConfig {
   intervalMs: number
@@ -82,6 +84,35 @@ export class TokenIngestionLoop {
     }
     await this.enqueueNewInteropTransferTokens()
     await this.drainPendingQueue()
+  }
+
+  // The drain logs only while it runs. An entry that waits, for approval or
+  // because the drain never reaches it, is seen only by its age here.
+  async logQueueState() {
+    const summary = await this.tokenDb.tokenIngestionQueue.getStateSummary()
+    const now = Math.floor(Date.now() / 1000)
+    const of = (state: TokenIngestionQueueState) =>
+      summary.find((x) => x.state === state)
+    const ageSeconds = (state: TokenIngestionQueueState) => {
+      const oldest = of(state)?.oldestUpdatedAt
+      return oldest === undefined ? 0 : Math.max(0, now - oldest)
+    }
+
+    const state = {
+      pending: of('pending')?.count ?? 0,
+      staged: of('staged')?.count ?? 0,
+      conflict: of('conflict')?.count ?? 0,
+      error: of('error')?.count ?? 0,
+      oldestPendingAgeSeconds: ageSeconds('pending'),
+      oldestStagedAgeSeconds: ageSeconds('staged'),
+    }
+    // A message of its own, for a Kibana rule to count: a rule that read the
+    // age would fail until the first of these logs created the field.
+    if (state.oldestPendingAgeSeconds > PENDING_TOO_LONG_SECONDS) {
+      this.logger.warn('Token ingestion entry pending for too long', state)
+      return
+    }
+    this.logger.info('Token ingestion queue state', state)
   }
 
   private async enqueueNewInteropTransferTokens() {
@@ -233,6 +264,7 @@ export class TokenIngestionLoop {
     this.running = true
     try {
       await this.runOnce()
+      await this.logQueueState()
     } catch (error) {
       this.logger.error(error)
     } finally {

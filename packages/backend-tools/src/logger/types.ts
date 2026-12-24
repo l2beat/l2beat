@@ -15,5 +15,5 @@ export interface LogEntry {
 
 export interface LoggerTransport {
   log(entry: LogEntry): void
-  flush(): void
+  flush(): void | Promise<void>
 }

@@ -25,6 +25,13 @@ export interface TokenIngestionQueueRecord extends TokenIngestionQueueAddress {
   updatedAt: UnixTime
 }
 
+export interface TokenIngestionQueueStateSummary {
+  state: TokenIngestionQueueState
+  count: number
+  /** When the entry longest in this state entered it */
+  oldestUpdatedAt: UnixTime
+}
+
 export interface TokenIngestionQueuePage {
   entries: TokenIngestionQueueRecord[]
   totalCount: number
@@ -112,6 +119,25 @@ export class TokenIngestionQueueRepository extends BaseRepository {
       .executeTakeFirstOrThrow()
 
     return Number(count.count)
+  }
+
+  /** One row per state that has entries */
+  async getStateSummary(): Promise<TokenIngestionQueueStateSummary[]> {
+    const rows = await this.db
+      .selectFrom('TokenIngestionQueue')
+      .select((eb) => [
+        'state',
+        eb.fn.countAll<number>().as('count'),
+        eb.fn.min('updatedAt').as('oldestUpdatedAt'),
+      ])
+      .groupBy('state')
+      .execute()
+
+    return rows.map((row) => ({
+      state: row.state as TokenIngestionQueueState,
+      count: Number(row.count),
+      oldestUpdatedAt: UnixTime.fromDate(row.oldestUpdatedAt),
+    }))
   }
 
   async getByStates(

@@ -93,12 +93,14 @@ export class Logger {
     }
   }
 
-  flush() {
-    for (const transport of this.options.transports) {
-      try {
-        transport.flush()
-      } catch {}
-    }
+  /**
+   * Resolves once every transport has sent what it had buffered, so a process
+   * about to exit can wait for its last lines. Never rejects.
+   */
+  async flush(): Promise<void> {
+    await Promise.allSettled(
+      this.options.transports.map(async (transport) => transport.flush()),
+    )
   }
 }
 
