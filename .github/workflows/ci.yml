@@ -264,7 +264,7 @@ jobs:
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
       TURBO_API: ${{ github.event_name == 'push' && secrets.TURBO_API_RW || secrets.TURBO_API_RO }}
       TURBO_FORCE: ${{ github.event_name != 'pull_request' }}
-      PERF_2: token-graph-perf/|blobs-webkit-perf/
+      PERF_2: token-graph-perf/|webkit-perf/
     steps:
       - name: Check out code
         uses: actions/checkout@v6
