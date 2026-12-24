@@ -1,6 +1,6 @@
 Cloaked gives you a fresh receiving address for every payment and shows them all as one account. A payer sends to an address or to your name, such as ltwobeat.clkd.eth. Outsiders see separate payments. Cloaked sees all of them.
 
-Your keys control the addresses. Cloaked holds a second key that only finds them. It creates the addresses, reads their balances and submits every send.
+Your keys control the addresses. Cloaked holds a second key, the viewing key, that only finds them. It creates the addresses, reads their balances and submits every send.
 
 ### Flow
 

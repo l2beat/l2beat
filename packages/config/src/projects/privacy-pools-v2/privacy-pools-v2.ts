@@ -254,7 +254,7 @@ export const privacyPoolsV2: BaseProject = {
       extractor: 'privacyPoolsV2AspRootUpdated',
     },
     software:
-      'Contracts, circuits, relayer and website are public, the contracts under a Business Source License. The 27 verifiers and the release bundle match a rebuild. The bundle contains a prebuilt SDK 1.2.0 with readable source. The public SDK repository stops at 1.0.2.',
+      'Contracts, circuits, relayer and website are public, the contracts under a Business Source License. The 27 verifiers and the release bundle match a rebuild. The bundle contains SDK 1.2.0, which also rebuilds from public source.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,

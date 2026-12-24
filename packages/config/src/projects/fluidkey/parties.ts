@@ -5,8 +5,6 @@ import type { PrivacyAdviceStep } from '../../types'
 
 const KIT =
   'https://github.com/fluidkey/fluidkey-stealth-account-kit/blob/2a4ccfafef127165c11ba16fc16235c919698ec2/src/'
-const EARN =
-  'https://github.com/fluidkey/fluidkey-earn-module/blob/122cde19940d06b94c0027f4cd2e22e7fa19129a/src/FluidkeyEarnModule.sol'
 const VERIFICATION =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/fluidkey/'
 
@@ -27,16 +25,12 @@ export const fluidkeyParties = (v: {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'About 4,700 accounts hold Fluidkey’s score, each at one public address. Any of them could own a fresh Safe. Spending from several Safes together links them.',
+        text: "About 4,700 accounts hold Fluidkey's score, each at one public address. Any of them could own a fresh Safe. Spending from several Safes together links them.",
         sources: [
           {
             title: '4,683 addresses held the score by 23 December 2026',
             url: VERIFICATION + 'verificationSteps-anonymity.md',
             checked: '2026-12-24',
-          },
-          {
-            title: 'A Safe address depends on a one-time owner',
-            url: KIT + 'predictStealthSafeAddress.ts#L32-L104',
           },
         ],
       },
@@ -73,21 +67,24 @@ export const fluidkeyParties = (v: {
         },
         sources: [
           {
-            title: 'Part of the viewing key that the service receives',
-            url: KIT + 'extractViewingPrivateKeyNode.ts#L14-L30',
+            title: 'The web app sends the viewing key node at signup',
+            url:
+              VERIFICATION +
+              'verificationSteps-recovery.md#check-what-the-app-sends-and-signs',
+            checked: '2026-12-25',
           },
           {
-            section: 'reference-app',
-            title: 'The web app sends it at signup',
+            title: 'Part of the viewing key that the service receives',
+            url: KIT + 'extractViewingPrivateKeyNode.ts#L4-L30',
           },
         ],
       },
       liveness: {
         sentiment: 'bad',
-        text: "Fluidkey's server numbers your Safes. It can pick a number you would never find and lock the funds there. The open recovery app SARA derives all ordinary Safes and their keys without Fluidkey.",
+        text: "Fluidkey's server gives each Safe a number that you need to compute its key. It can pick one too high to search for and lock the funds. The open recovery app SARA tries numbers in order and finds only low ones.",
         improvement: {
-          to: 'good',
-          text: "Let the app create addresses, find payments and spend them through any RPC, without Fluidkey's servers.",
+          to: 'warning',
+          text: 'Let the app derive each Safe itself and refuse numbers far above the last one used.',
         },
         sources: [
           {
@@ -107,16 +104,18 @@ export const fluidkeyParties = (v: {
       },
       safety: {
         sentiment: 'bad',
-        text: "One confirmation signs every transfer in the list that Fluidkey's server returns. The list can name other recipients and all your Safes.",
+        text: "Fluidkey's server creates your receiving addresses and can return one that is not yours. One confirmation signs every transfer in its list, which can name other recipients and all your Safes.",
         improvement: {
           to: 'good',
           text: 'Let the app derive each receiving address itself. Before it signs, let it compare every transfer with the recipient and amount the user entered.',
         },
         sources: [
           {
-            section: 'reference-app',
-            title:
-              'useConfirmAction passes the quoted steps to buildAcceptStepApprovals',
+            title: 'One confirmation signs every step the server lists',
+            url:
+              VERIFICATION +
+              'verificationSteps-recovery.md#check-what-the-app-sends-and-signs',
+            checked: '2026-12-25',
           },
         ],
       },
@@ -133,21 +132,24 @@ export const fluidkeyParties = (v: {
       },
       liveness: {
         sentiment: 'good',
-        text: 'Your Safe obeys one key that only you can derive. None of Fluidkey’s keys can block it.',
+        text: "Your Safe obeys one key that only you can derive. None of Fluidkey's keys can block it.",
         sources: [
           {
-            title: 'Owner and initial configuration of each Safe',
-            url: KIT + 'predictStealthSafeAddress.ts#L32-L104',
+            title: 'Each Safe has one owner and no other setup',
+            url: KIT + 'predictStealthSafeAddress.ts#L238-L252',
           },
         ],
       },
       safety: {
         sentiment: 'good',
-        text: 'Without auto-earn no module can move funds from your Safe. The resolver multisig can redirect payments sent to your name.',
+        text: 'Without auto-earn no module can move funds from your Safe. The resolver multisig can redirect payments to your name, which the scope excludes.',
         sources: [
           {
-            title: 'The Safe itself enables auto-earn',
-            url: EARN + '#L243-L260',
+            title: "The app's Safes match a 1/1 Safe without modules",
+            url:
+              VERIFICATION +
+              'verificationSteps-recovery.md#derive-safes-that-fluidkey-has-not-issued',
+            checked: '2026-12-24',
           },
           { contract: 'OffchainResolver' },
         ],
@@ -156,7 +158,7 @@ export const fluidkeyParties = (v: {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'Breaking elliptic curves links none of your Safes while your sign-in wallet has never sent a transaction. The chain holds no announcements.',
+        text: 'Breaking elliptic curves links none of your Safes while your sign-in wallet has never sent a transaction. The app publishes nothing onchain that ties a Safe to your account.',
         sources: [
           {
             title: 'A hashed secret separates each one-time owner',
@@ -175,7 +177,7 @@ export const fluidkeyParties = (v: {
 export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Sign in',
-    text: `${A.torBrowser} Connect a new wallet that has never sent a transaction. With a Google, Apple, email or Farcaster login, Privy creates that wallet and holds part of its key.`,
+    text: `${A.torBrowser} Under Advanced choose Connect Wallet and scan the code with a phone wallet that has never sent a transaction. Skip the Google, Apple, email and Farcaster logins, since Privy then holds part of your key.`,
 
     outside: true,
   },

@@ -8,7 +8,7 @@ const ZKMONEY_REPO =
 const OXIDE =
   'https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/'
 const RECOVERY =
-  'https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md'
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md'
 const AZTEC_NODE =
   'https://github.com/aztec-labs-eng/aztec-node/blob/d2e67c1d938f06a6476dd7d4bd01e73771923dd1/'
 
@@ -28,10 +28,6 @@ export const zkmoneyv6Parties = defineParties({
           title: '91 depositors of at least 200 DAI to block 26,696,515',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-anonymity.md',
           checked: '2026-12-24',
-        },
-        {
-          contract: 'OxidePortal',
-          title: 'Each deposit and withdrawal shows address and amount',
         },
         {
           contract: 'AccountMetadataRegistry',
@@ -57,23 +53,15 @@ export const zkmoneyv6Parties = defineParties({
     who: "Aztec Labs' services, Alchemy, XMTP and PublicNode",
     privacy: {
       sentiment: 'warning',
-      text: "Desktop sends Aztec Labs your account's key ID every minute and each withdrawal address. Aztec Labs can match the two by time. Blocking two servers, running your own nodes and hiding your IP prevents that.",
+      text: "Desktop sends Aztec Labs your account's key ID while its home screen is open and later each withdrawal address. Aztec Labs can match the two by time. Blocking two servers, running your own nodes and hiding your IP prevents that.",
       improvement: {
         to: 'good',
         text: 'Stop sending the key ID, spent notes and withdrawal recipients to Aztec Labs and XMTP. Route all requests through a built-in IP-hiding network.',
       },
       sources: [
         {
-          title: 'The home screen sends the key ID every minute',
-          url: `${ZKMONEY_REPO}packages/wallet-features/src/flows/invite/loadInvite.ts#L9-L41`,
-        },
-        {
-          title: "Recipient checks go to Aztec Labs' wallet host",
-          url: `${ZKMONEY_REPO}packages/web-wallet-desktop/scripts/compose-config.js#L19`,
-        },
-        {
-          title: 'Desktop with both servers blocked, reproduced',
-          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-the-app-without-the-account-service',
+          title: 'What Desktop sends, and the test with both servers blocked',
+          url: RECOVERY + '#check-the-app-without-the-account-service',
           checked: '2026-12-24',
         },
       ],
@@ -91,8 +79,9 @@ export const zkmoneyv6Parties = defineParties({
           url: `${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L754-L788`,
         },
         {
-          title: 'Direct fee payment and settlement, reproduced',
+          title: 'Direct fee payment simulated, a past settlement replayed',
           url: RECOVERY,
+          checked: '2026-12-24',
         },
       ],
     },
@@ -106,7 +95,11 @@ export const zkmoneyv6Parties = defineParties({
       sources: [
         {
           title: 'On mainnet the list is checked only for its format',
-          url: `${ZKMONEY_REPO}packages/core/src/oxide/index.ts#L129-L174`,
+          url: `${ZKMONEY_REPO}packages/core/src/oxide/index.ts#L114-L181`,
+        },
+        {
+          title: 'A deposit goes through the contracts the list names',
+          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/sipaRoute.ts#L29-L56`,
         },
         {
           title: 'A withdrawal pays the contract the list names',
@@ -133,10 +126,6 @@ export const zkmoneyv6Parties = defineParties({
           title: 'Rebuild the image',
           url: 'https://github.com/aztec-labs-eng/zkmoney-public/blob/f90b3f24ad4dbe936070c6abc38bffea047006ba/README.md#reproduce-the-enclave-image',
         },
-        {
-          title: 'The wallet encrypts only to a registered enclave key',
-          url: `${OXIDE}yarn-project/oxide-client/src/fleet_signer.ts#L165-L191`,
-        },
       ],
     },
     liveness: {
@@ -157,7 +146,7 @@ export const zkmoneyv6Parties = defineParties({
         },
         {
           title: "Aztec's bonded escape hatch",
-          url: 'https://github.com/l2beat/l2beat/blob/2fdfb735f35d3ca1562723ce81893cc4afb9f5f6/packages/config/src/projects/aztecnetworkv6/censorshipResistance.md#blanket-censorship',
+          url: 'https://ethbeat.org/layer2s/projects/aztecnetworkv6#sequencing',
         },
       ],
     },

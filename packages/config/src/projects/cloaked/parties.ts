@@ -8,12 +8,12 @@ const VERIFICATION =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source. Put each release on IPFS with a build recipe that gives the same hash. Let the passkey or the backup file unlock that copy.',
+  text: 'Publish the source and a build recipe that gives the same hash. Put each release on IPFS and let the backup file unlock it there.',
 } as const
 
 const CROWD = {
   to: 'good',
-  text: 'Let each account claim one public token at an address of its own. Reach 1,000 claims.',
+  text: 'Let each account claim one public token at a separate address, which makes accounts countable. Reach 1,000 claims.',
 } as const
 
 const FEE_PAYERS = {
@@ -34,15 +34,9 @@ export const cloakedParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'Any account behind about 3,000 fee-paying addresses could own yours. One account can have many of them. Counting ten as one user leaves about 300.',
+      text: "About 3,000 addresses have paid Cloaked's fee account. We count ten addresses as one user, which leaves about 300. Any of them could own your address.",
       improvement: CROWD,
-      sources: [
-        FEE_PAYERS,
-        {
-          title: 'Each address comes from a secret that stays offchain',
-          url: STEALTH + 'shared/deriveDeterministicEphemeralKey.ts#L35-L68',
-        },
-      ],
+      sources: [FEE_PAYERS],
     },
   },
   app: {
@@ -51,14 +45,14 @@ export const cloakedParties = defineParties({
       sentiment: 'bad',
       text: 'Cloaked can change the page at any visit and read your viewing key.',
       improvement: RELEASE,
-      sources: [{ section: 'reference-app', title: 'Hosted app and vault' }],
+      sources: [{ section: 'reference-app', title: 'Hosted web app' }],
     },
     safety: {
       sentiment: 'bad',
       text: 'A changed page can copy your spending key when you unlock the vault.',
       improvement: RELEASE,
       sources: [
-        { section: 'reference-app', title: 'Hosted app and vault' },
+        { section: 'reference-app', title: 'Hosted web app' },
         {
           title: 'The passkey output becomes the spending key',
           url: STEALTH + 'client/genKeys.ts#L7-L67',
@@ -78,13 +72,13 @@ export const cloakedParties = defineParties({
       sources: [
         {
           title: 'Viewing key and public spending key shared with the server',
-          url: STEALTH + 'client/deriveServerBoundKeys.ts#L16-L53',
+          url: STEALTH + 'client/deriveServerBoundKeys.ts#L10-L53',
         },
       ],
     },
     liveness: {
       sentiment: 'bad',
-      text: "Cloaked's server numbers your addresses. It can pick a number you would never find and lock the funds there. The open recovery tool derives all ordinary addresses and their keys without Cloaked.",
+      text: "Cloaked's server gives each address a number that you need to compute its key. It can pick one too high to search for and lock the funds. The open recovery tool tries numbers in order and finds only low ones.",
       improvement: {
         to: 'warning',
         text: 'Let the vault refuse address numbers far above the last one used.',
@@ -102,23 +96,18 @@ export const cloakedParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed and still execute it next to your second try.',
+      text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed and still execute it. If you try again, you pay twice.',
       improvement: {
         to: 'good',
         text: 'Give each signed send a short expiry. Let a second try cancel the first.',
       },
       sources: [
         {
-          title: 'The vault rejects a substituted address',
+          title: 'What the vault checks before it signs a send',
           url:
             VERIFICATION +
-            'verificationSteps-recovery.md#check-a-substituted-address',
-          checked: '2026-12-24',
-        },
-        {
-          title: 'Signing vault v24',
-          url: 'https://auth.clkd.xyz/v24/vault.html',
-          checked: '2026-12-24',
+            'verificationSteps-recovery.md#check-what-the-vault-signs',
+          checked: '2026-12-25',
         },
       ],
     },
@@ -128,11 +117,11 @@ export const cloakedParties = defineParties({
     privacy: {
       sentiment: 'good',
       text: 'The two keys only decide how names resolve. A payer who has your address looks up no name.',
-      sources: [{ contract: 'OffchainResolver' }],
+      sources: [{ section: 'upgrades-and-governance' }],
     },
     liveness: {
       sentiment: 'good',
-      text: 'Your address is a plain account. None of Cloaked’s keys can block it.',
+      text: "Your address is a plain account. None of Cloaked's keys can block it.",
       sources: [
         {
           title: 'The spending key and a shared secret give the address key',
@@ -142,20 +131,20 @@ export const cloakedParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'Only a key derived from your spending key controls the address. The two keys can redirect payments sent to your name.',
+      text: 'Only a key derived from your spending key controls the address. The two keys can redirect payments to your name, which the scope excludes.',
       sources: [
         {
-          title: 'The address is built from the recipient’s public key',
-          url: STEALTH + 'shared/genStealthAddress.ts#L17-L58',
+          title: "The address is built from the recipient's public key",
+          url: STEALTH + 'shared/genStealthAddress.ts#L12-L46',
         },
-        { contract: 'OffchainResolver' },
+        { section: 'upgrades-and-governance' },
       ],
     },
   },
   codebreaker: {
     privacy: {
       sentiment: 'warning',
-      text: 'Breaking elliptic curves links none of a passkey account’s addresses. The chain holds no announcements. You hide among about 300 users.',
+      text: "Breaking elliptic curves links none of a passkey account's addresses. The app publishes nothing onchain that ties an address to an account. You hide among about 300 users.",
       improvement: CROWD,
       sources: [
         {
@@ -180,10 +169,10 @@ export const cloakedAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Receive',
-    text: 'Create a fresh address for each payment. Click "Verify this address is controlled by your Cloaked wallet" and share it only if it passes. Cloaked chooses the address behind a name or a payment link.',
+    text: 'Create a fresh address for each payment. Use it only if "Verify this address is controlled by your Cloaked wallet" passes. Share the address itself, since Cloaked chooses the address behind a name or a payment link.',
   },
   {
     name: 'Spend',
-    text: 'Pick one address at a time in Advanced Control. Send to an address with no public link to you, since Cloaked resolves names for you. Space out related payments and avoid distinctive amounts.',
+    text: 'Pick one address at a time in Advanced Control. Paste an address with no public link to you instead of a name, which Cloaked resolves. Space out related payments and avoid distinctive amounts.',
   },
 ]

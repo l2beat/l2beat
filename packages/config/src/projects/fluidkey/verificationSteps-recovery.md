@@ -22,6 +22,17 @@ SARA deploys from the wallet connected at that moment. Switch accounts after it 
 
 This run signed the transfer with a script. [Eternal Safe](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/safe/verificationSteps-recovery.md) signs and executes payments from the same Safe version in a released app.
 
+## Check what the app sends and signs
+
+On 25 December 2026 the [web app](https://app.fluidkey.com) loaded `entrypoint-72526033d77a9d3a764bc9b0404dfd99.js` (sha256 `f2d9eee79cece9174429b5b933b342a6270f4b6c9899b5704325a3e146a5ef3b`).
+
+1. Search for `buildAcceptStepApprovals`. When you confirm an action, the app asks the server for its steps with `GET_ACTION`. It signs every step in the answer. No code compares the steps with the recipient or amount on the screen.
+2. Search for `viewingKeyInitialNode`. At signup the app sends this node with both public keys. The server derives the viewing key of every payment from it.
+
+3. Search for `IsAddressOwnedBySmartAccount`. The address check in the app is this query. It asks the same server that created the address.
+
+We read this code and did not submit a funded payment.
+
 ## Check how high a Safe number can go
 
 Fluidkey's server assigns the number of each Safe. The app has no check of its own that would reveal a distant one.

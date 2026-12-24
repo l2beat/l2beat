@@ -24,7 +24,7 @@ import type {
 } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { zkMoneyCompliance } from './compliance'
-import { zkmoneyParties } from './parties'
+import { zkmoneyAdvice, zkmoneyParties } from './parties'
 
 const discovery = new ProjectDiscovery('zkmoney')
 
@@ -101,34 +101,6 @@ const fpcFundingCut = discovery.getContractValueBigInt(
   'ZkMoneyPortal',
   'FPC_FUNDING_CUT',
 )
-const depositLimit = discovery.getContractValueBigInt(
-  'ZkMoneyPortal',
-  'GLOBAL_LIMIT',
-)
-const depositRate = discovery.getContractValueBigInt('ZkMoneyPortal', 'RATE')
-const susdsDepositLimit = discovery.getContractValueBigInt(
-  susdsPortal.address,
-  'GLOBAL_LIMIT',
-)
-const susdsDepositRate = discovery.getContractValueBigInt(
-  susdsPortal.address,
-  'RATE',
-)
-const depositRefillTime = formatSeconds(Number(depositLimit / depositRate), {
-  fullUnit: true,
-})
-const depositFee = discovery.getContractValueBigInt(
-  'DepositSIPA',
-  'DEPOSIT_FEE',
-)
-const registrationSweepFee = discovery.getContractValueBigInt(
-  'RegistrationSIPA',
-  'DEPOSIT_FEE',
-)
-const registrationFee = discovery.getContractValueBigInt(
-  'RegistrationController',
-  'REGISTRATION_FEE',
-)
 const attestationMaxAge = formatSeconds(
   discovery.getContractValue<number>(
     'ZkMoneyPortal',
@@ -153,35 +125,16 @@ assert(
 )
 const transactionAmountCap = 2_583n * 10n ** BigInt(underlying.decimals)
 
-function formatToken(
-  amount: bigint,
-  token: ReturnType<typeof getTokenByAddress> = underlying,
-): string {
-  const value = Number(utils.formatUnits(amount, token.decimals))
+function formatToken(amount: bigint): string {
+  const value = Number(utils.formatUnits(amount, underlying.decimals))
   const digits = value.toLocaleString('en-US', {
-    maximumFractionDigits: token.decimals,
+    maximumFractionDigits: underlying.decimals,
   })
-  return `${digits} ${token.symbol}`
+  return `${digits} ${underlying.symbol}`
 }
 
 const descriptionValues = {
   transactionAmountCap: formatToken(transactionAmountCap),
-  fpcFundingCut: formatToken(fpcFundingCut),
-  depositLimit: formatToken(depositLimit),
-  depositRefillTime,
-  depositFee: formatToken(depositFee),
-  registrationSweepFee: formatToken(registrationSweepFee),
-  registrationFee: formatToken(registrationFee),
-  susdsTransactionAmountCap: formatToken(transactionAmountCap, susdsUnderlying),
-  susdsFpcFundingCut: formatToken(
-    discovery.getContractValueBigInt(susdsPortal.address, 'FPC_FUNDING_CUT'),
-    susdsUnderlying,
-  ),
-  susdsDepositLimit: formatToken(susdsDepositLimit, susdsUnderlying),
-  susdsDepositRefillTime: formatSeconds(
-    Number(susdsDepositLimit / susdsDepositRate),
-    { fullUnit: true },
-  ),
 }
 
 const governanceValues = {
@@ -414,6 +367,7 @@ export const zkmoney: BaseProject = {
       protects: 'linkage',
       text: 'Hides senders, amounts and the link between deposits and withdrawals inside the ledger. Names, deposits and withdrawals are public.',
     },
+    advice: zkmoneyAdvice,
     compliance: zkMoneyCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown(

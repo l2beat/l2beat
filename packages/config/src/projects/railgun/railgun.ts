@@ -365,7 +365,11 @@ export const railgun: BaseProject = {
     advice: railgunAdvice,
     compliance: railgunCompliance,
     upgradesAndGovernance: {
-      content: readProjectMarkdown('railgun', 'upgradesAndGovernance'),
+      content: readProjectMarkdown('railgun', 'upgradesAndGovernance', {
+        executionDelay: formatSeconds(executionStartOffset, {
+          fullUnit: true,
+        }),
+      }),
       governanceInfo: {
         upgrades: {
           'Normal upgrade path': {

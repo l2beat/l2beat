@@ -1,5 +1,4 @@
-import { defineParties, getForgingCost, setupPower } from '../../common/parties'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
+import { defineParties } from '../../common/parties'
 
 const PAYY =
   'https://github.com/polybase/payy/blob/2f95947f12981a838f6f0c9dddace825bf835502/'
@@ -46,12 +45,16 @@ export function payyParties(multisig: string) {
         sentiment: 'bad',
         text: 'The closed app holds your spending key. An update can copy it.',
         sources: [
-          { section: 'reference-app', title: 'Reference app and its stores' },
+          { section: 'reference-app', title: 'Closed app and its stores' },
+          {
+            title: "A spend needs the note's secret key",
+            url: PAYY + 'noir/common/src/note.nr#L24-L31',
+          },
         ],
       },
     },
     servers: {
-      who: "Payy's backend and node, and an analytics service",
+      who: "Payy's backend and node",
       privacy: {
         sentiment: 'bad',
         text: "Payy's backend stores your deposit address, identity check and country. It also learns the owner of every note the app reports.",
@@ -68,7 +71,7 @@ export function payyParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "Only Payy's servers deliver notes and accept payments. Its node has been offline since the halt. The backend can also block a single wallet.",
+        text: "Only Payy's servers deliver notes and accept payments. Its node is offline. The backend can also block a single wallet.",
         sources: [
           {
             title: "Payy's node answers every request with an error",
@@ -83,15 +86,16 @@ export function payyParties(multisig: string) {
       },
       safety: {
         sentiment: 'warning',
-        text: 'Payy holds the private keys of payment links and card top-ups and could take one such payment. Opening a payment link also sends its secret to an analytics service.',
+        text: 'Payy holds the private keys of payment links and card top-ups and could take one such payment.',
         sources: [
           {
-            title: 'Link and top-up notes reach the backend with their key',
+            title: "The backend receives a note's private key",
             url: PAYY + 'pkg/guild-interface/src/notes/create.rs#L36-L45',
           },
           {
-            title: 'The link page runs analytics with default settings',
-            url: PAYY + 'app/packages/link/src/config/posthog.ts#L10-L18',
+            title:
+              'Kinds of notes the backend holds: ramp, deposit link, withdraw link',
+            url: PAYY + 'pkg/notes-interface/src/data.rs#L123-L142',
           },
         ],
       },
@@ -110,7 +114,7 @@ export function payyParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: 'Only Payy can prove payments and withdrawals. It has stopped. Nothing else releases a balance.',
+        text: 'Only Payy can prove payments and withdrawals. It has stopped. You cannot release a balance on your own.',
         sources: [
           { contract: 'RollupV1', title: 'Only a prover can update the state' },
         ],
@@ -139,10 +143,17 @@ export function payyParties(multisig: string) {
           },
         ],
       },
-      safety: setupPower(
-        TRUSTED_SETUPS.AztecIgnition,
-        getForgingCost(TRUSTED_SETUPS.AztecIgnition, 'withdrawals'),
-      ),
+      safety: {
+        sentiment: 'bad',
+        text: 'In September 2026 a false proof passed the verifier and paid out almost all the USDC. The contract still uses the same verifier.',
+        sources: [
+          {
+            title: 'A withdrawal of 1,828,589 USDC that spent no note',
+            url: 'https://etherscan.io/tx/0xf43abdac5422087f645d77923eb1c825178bff3eb86d17d40fa18d89701e1814',
+          },
+          { contract: 'RollupV1', title: 'The verifier in use' },
+        ],
+      },
     },
   })
 }

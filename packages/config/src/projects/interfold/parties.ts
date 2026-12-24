@@ -34,16 +34,17 @@ export function interfoldParties(v: {
         },
         sources: [
           {
-            contract: 'CRISPProgramV4',
-            title: 'Inputs carry only a commitment to the ciphertext',
+            title: 'Addresses per vote',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#count-the-addresses-in-a-vote',
+            checked: '2026-12-24',
           },
           {
             title: 'Random weight against subset-sum matching',
-            url: `${GOV}app/plugins/crispVoting/utils/ballotWeight.ts#L38-L65`,
+            url: GOV + 'app/plugins/crispVoting/utils/ballotWeight.ts#L38-L65',
           },
           {
             title: 'Interfold: the public result can show how a voter voted',
-            url: `${INTERFOLD}docs/pages/governance.mdx#L246-L248`,
+            url: INTERFOLD + 'docs/pages/governance.mdx?plain=1#L246-L248',
           },
         ],
       },
@@ -59,11 +60,6 @@ export function interfoldParties(v: {
             section: 'reference-app',
             title: 'Reference app and build details',
           },
-          {
-            title: 'Ballot fields signed by the voter',
-            url:
-              GOV + 'app/plugins/crispVoting/utils/ballotDigest.ts#L138-L160',
-          },
         ],
       },
       safety: {
@@ -75,7 +71,7 @@ export function interfoldParties(v: {
           {
             title: 'Ballot fields signed by the voter',
             url:
-              GOV + 'app/plugins/crispVoting/utils/ballotDigest.ts#L138-L160',
+              GOV + 'app/plugins/crispVoting/utils/ballotDigest.ts#L138-L162',
           },
         ],
       },
@@ -84,7 +80,7 @@ export function interfoldParties(v: {
       who: "Interfold's ballot server and its blockchain read endpoints",
       privacy: {
         sentiment: 'bad',
-        text: "Interfold's node gives your browser the key that encrypts your ballot. With a false key Interfold reads your choice. The same node can hide that the ballot failed.",
+        text: "Interfold's node gives your browser the key that encrypts your ballot. With a false key Interfold can read your choice. Ethereum rejects such a ballot, which the same node can hide from you.",
         improvement: {
           to: 'good',
           text: "Publish a release with a setting for the user's own node.",
@@ -102,15 +98,16 @@ export function interfoldParties(v: {
       },
       liveness: {
         sentiment: 'warning',
-        text: 'Interfold runs both endpoints that the app reads the blockchain from. Using your own node means changing and building the app yourself.',
+        text: 'Interfold runs both endpoints that the app reads the blockchain from. Using your own node means building the app yourself.',
         improvement: {
           to: 'good',
           text: "Publish a release with a setting for the user's own node.",
         },
         sources: [
           {
-            title: 'Chain read endpoints',
-            url: GOV + 'app/constants.ts#L73-L85',
+            title:
+              'The app reads from the CRISP server, then from its own relay',
+            url: GOV + 'app/constants.ts#L73-L102',
           },
         ],
       },
@@ -121,11 +118,11 @@ export function interfoldParties(v: {
           {
             title: 'Ballot fields signed by the voter',
             url:
-              GOV + 'app/plugins/crispVoting/utils/ballotDigest.ts#L138-L160',
+              GOV + 'app/plugins/crispVoting/utils/ballotDigest.ts#L138-L162',
           },
           {
-            title: 'Ballot circuit',
-            url: CRISP + 'circuits/bin/crisp_onchain/src/main.nr#L28-L58',
+            title: "The circuit accepts a vote only with the voter's signature",
+            url: CRISP + 'circuits/bin/crisp_onchain/src/main.nr#L160-L176',
           },
         ],
       },
@@ -134,30 +131,29 @@ export function interfoldParties(v: {
       who: `Two ${v.safeA} multisigs with the same signers, ${v.members} ciphernodes per vote`,
       privacy: {
         sentiment: 'bad',
-        text: `Any ${v.decryptionThreshold} of the ${v.members} ciphernodes drawn for a vote can decrypt every ballot in it. Either Interfold multisig can shrink the committee of future votes without notice.`,
+        text: `Any ${v.decryptionThreshold} of the ${v.members} ciphernodes drawn for a vote can decrypt every ballot in it. Either Interfold multisig can shrink the committee of future votes or replace the program that adds up the ballots without notice.`,
         improvement: {
           to: 'warning',
-          text: 'Accept only ciphernodes that prove they run an enclave image users can rebuild. Publish the tally program and delay changes to it and to committees by 7 days.',
+          text: 'Let users rebuild the program that adds up the ballots and an enclave image that every ciphernode must prove it runs. Delay changes to the program and the committee size by 7 days.',
         },
         sources: [
           {
             title:
               'Interfold: T + 1 colluding members decrypt individual ballots',
-            url: `${INTERFOLD}docs/pages/governance.mdx#L244-L245`,
+            url: INTERFOLD + 'docs/pages/governance.mdx?plain=1#L244-L245',
           },
           {
             title: 'Committee sizes and decryption thresholds (T + 1)',
-            url: `${INTERFOLD}packages/interfold-contracts/contracts/lib/BfvProtocol.sol#L51-L64`,
+            url:
+              INTERFOLD +
+              'packages/interfold-contracts/contracts/lib/BfvProtocol.sol#L51-L64',
           },
-          {
-            contract: 'CiphernodeRegistry',
-            title: 'One seat per bond owner',
-          },
+          { section: 'upgrades-and-governance' },
         ],
       },
       liveness: {
         sentiment: 'bad',
-        text: 'Every ballot needs a signature from Interfold’s server, even one you submit from your own wallet. Without it you cannot vote.',
+        text: "Every ballot needs a signature from Interfold's server, even one you submit from your own wallet. Without it you cannot vote. Either Interfold multisig can also lock your FOLD by upgrading the escrow.",
         improvement: {
           to: 'warning',
           text: `Accept ballots onchain without Interfold's signature. ${upgradeDelay}`,
@@ -169,13 +165,7 @@ export function interfoldParties(v: {
               CRISP +
               'packages/crisp-contracts/contracts/CRISPProgram.sol#L723-L733',
           },
-          { contract: 'CRISPProgramV4' },
-          {
-            title: 'Ballot submission',
-            url:
-              GOV +
-              'app/plugins/crispVoting/utils/pendingSubmission.ts#L188-L202',
-          },
+          { section: 'upgrades-and-governance' },
         ],
       },
       safety: {
@@ -203,15 +193,20 @@ export function interfoldParties(v: {
         sources: [
           {
             title: 'Ciphernodes decrypt the total that the contract accepted',
-            url: `${INTERFOLD}crates/orchestration/keyshare/src/effects/create_decryption_share.rs#L16-L82`,
+            url:
+              INTERFOLD +
+              'crates/orchestration/keyshare/src/effects/create_decryption_share.rs#L16-L82',
           },
           {
             title: 'The ballot verifier is a zero-knowledge Honk verifier',
-            url: `${CRISP}packages/crisp-contracts/contracts/verifiers/CRISPOnchainVerifier.sol#L2510`,
+            url:
+              CRISP +
+              'packages/crisp-contracts/contracts/verifiers/CRISPOnchainVerifier.sol#L2510',
           },
           {
-            title: 'Each ballot is encrypted with fresh randomness',
-            url: `${INTERFOLD}crates/zk/witness/src/threshold/user_data_encryption.rs#L285-L287`,
+            title:
+              'Ballots are encrypted with BFV, whose security rests on lattices (RLWE)',
+            url: INTERFOLD + 'crates/bfv/params/README.md?plain=1#L130-L132',
           },
         ],
       },
@@ -225,21 +220,11 @@ export function interfoldParties(v: {
         ),
         sources: [
           {
-            title: 'OpenVM tally verifier',
-            url: 'https://etherscan.io/address/0x75cECF62f1ADe2C7b95d5a93460f450c6885F904#code',
+            title:
+              'The tally verifier holds the setup point after contribution 84',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#match-the-tally-verifier-to-its-trusted-setup',
             checked: '2026-12-24',
           },
-          {
-            title: 'OpenVM uses the setup after contribution 84',
-            url: 'https://github.com/openvm-org/openvm/blob/v2.0.2/crates/cli/src/commands/setup.rs#L290-L294',
-            checked: '2026-12-24',
-          },
-          {
-            title: 'Contributors to the Perpetual Powers of Tau',
-            url: 'https://github.com/privacy-scaling-explorations/perpetualpowersoftau#readme',
-            checked: '2026-12-24',
-          },
-          { section: 'trusted-setups' },
         ],
       },
     },

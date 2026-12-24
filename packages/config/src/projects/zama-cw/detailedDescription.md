@@ -1,6 +1,6 @@
 Zama Confidential Tokens let you send USDC on Ethereum while hiding your balance and payment amounts. You wrap USDC into cUSDC and unwrap it to get USDC back. Anyone can see who pays whom and how much each address wraps and unwraps.
 
-Two groups of operators run the protocol. {{coprocessorSignerCount}} coprocessors compute on encrypted amounts. {{kmsSignerCount}} decryption operators, which Zama calls the key management service (KMS), share the key that decrypts them. Unwrapping needs signatures from {{kmsThreshold}} decryption operators.
+Two groups of operators run the protocol. {{coprocessorSignerCount}} coprocessors compute on encrypted amounts. {{kmsSignerCount}} decryption operators, which Zama calls the key management service (KMS), share the key that decrypts them. Any {{kmsKeyThreshold}} of them together can decrypt every amount. Unwrapping needs signatures from {{kmsThreshold}}.
 
 ![Zama Confidential Tokens architecture](/images/architecture/zama.png#center)
 
@@ -16,7 +16,7 @@ The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fu
 
 ### App
 
-Before every transaction, the app checks your address with Zama's screening service, which refuses fresh addresses. Zama’s [hosted relay requires an API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys), including for the SDK’s encryption file lookup. Ethereum publishes the identifiers and digests needed to check copies from another source. A self-run relayer's wallet signs and pays for every request, which publicly links the accounts it serves. The vault deposit form shares your vault balance with Merkl for extra rewards, [on by default, opt-out available](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim).
+Before every transaction, the app checks your address with Zama's screening service. Zama’s [hosted relay requires an API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys). It also tells the app where to load the two public files that encrypt your amounts. Ethereum stores their hashes, which lets any client check a copy from another source. A self-run relayer's wallet signs and pays for every request, which publicly links the accounts it serves. The vault deposit form shares your vault balance with Merkl for extra rewards, [on by default, opt-out available](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim).
 
 ### Yield vaults
 
@@ -28,7 +28,7 @@ A swap is a sealed-bid auction on ConfidentialSwap. It locks your tokens in the 
 
 ### Decryption operators
 
-The [operators](https://docs.zama.org/protocol/protocol-apps/addresses/mainnet/ethereum#operator-staking) are Zama, Dfns, Figment, Fireblocks, InfStones, Unit410, LayerZero, Ledger, Omakase, Stake Capital, OpenZeppelin, Etherscan and Conduit. Each holds a share of the FHE secret key and a key that signs results for Ethereum. Any {{kmsKeyThreshold}} shares decrypt. An onchain access list (ACL) decides which account can request decryption of an amount. [Zama states](https://docs.zama.org/protocol/protocol/overview/kms) that the operators run in AWS Nitro enclaves. Ethereum checks only their signatures. Removing an operator onchain leaves its key share intact.
+The [operators](https://docs.zama.org/protocol/protocol-apps/addresses/mainnet/ethereum#operator-staking) are Zama, Dfns, Figment, Fireblocks, InfStones, Unit410, LayerZero, Ledger, Omakase, Stake Capital, OpenZeppelin, Etherscan and Conduit. Each holds a share of the FHE secret key and a key that signs results for Ethereum. An onchain access list (ACL) decides which account can request decryption of an amount. [Zama states](https://docs.zama.org/protocol/protocol/overview/kms) that the operators run in AWS Nitro enclaves. Ethereum checks only their signatures. Removing an operator onchain leaves its key share intact.
 
 The operators also generated the setup for the proofs that come with encrypted amounts. Only the coprocessors check these proofs.
 
@@ -38,8 +38,8 @@ The operators also generated the setup for the proofs that come with encrypted a
 
 ### Paying the Gateway directly
 
-[One caller](https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#check-a-caller-paid-withdrawal) paid the Gateway fees and received 10 USDC on Ethereum. At the time one coprocessor signature sufficed. We also tested two proofs with the three signatures required today. The wrapper accepted both in simulation. A successful transfer call alone cannot show how much the recipient received.
+You can skip Zama's relay and pay the Gateway yourself with your own client. [One caller](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#check-a-caller-paid-withdrawal) unwrapped 10 USDC this way. No released app offers it.
 
 ### Fees
 
-Users pay Ethereum gas. The relayer pays [Gateway gas in ETH](https://github.com/zama-ai/protocol-apps/blob/85eef95c797da20875fe7eeae7f8d212d760486f/docs/zama-token.md#L97-L117) and approves the Gateway’s payment contract to spend ZAMA. Each input verification request costs {{inputPrice}} ZAMA. Each decryption request costs {{decryptionPrice}} ZAMA. Transferring and then unwrapping with separate encrypted amounts takes two input checks and one public decryption.
+Users pay Ethereum gas. The relayer pays [Gateway gas in ETH](https://github.com/zama-ai/protocol-apps/blob/85eef95c797da20875fe7eeae7f8d212d760486f/docs/zama-token.md?plain=1#L97-L117) and approves the Gateway’s payment contract to spend ZAMA. Each input verification request costs {{inputPrice}} ZAMA. Each decryption request costs {{decryptionPrice}} ZAMA. Transferring and then unwrapping with separate encrypted amounts takes two input checks and one public decryption.

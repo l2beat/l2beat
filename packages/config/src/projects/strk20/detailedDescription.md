@@ -19,7 +19,7 @@ Payments travel over channels. The first payment to a contact opens one and name
 
 DeFi apps can act for you through a shadow account, a contract that the pool deploys for one user and one app. The pool sends tokens to it, runs the app's calls and returns the results as notes. Anyone with your viewing key can find your shadow accounts.
 
-The [anonymizer](https://voyager.online/contract/0x04f33230dc57855c6e7eabe66dfa0fde82c5458fd0e54827cdb7cb4c474888a7) contract owns every shadow account and can move what it holds. The app's own contracts can mishandle the funds sent to them.
+The [anonymizer](https://voyager.online/contract/0x04f33230dc57855c6e7eabe66dfa0fde82c5458fd0e54827cdb7cb4c474888a7) contract owns every shadow account. Whoever upgrades it can take what the accounts hold.
 
 ### Keys
 
@@ -35,7 +35,7 @@ Bramble is an open-source Chromium extension from Starknet Holdings. Each GitHub
 
 Bramble's gateway forwards note discovery to StarkWare and submits private transactions through AVNU's paymaster. Starknet Holdings' explorer Starkscan supplies activity, NFTs and staking.
 
-The settings accept your own RPC, discovery service, [prover](https://github.com/starkware-libs/sequencer/tree/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover) and paymaster. The prover needs heavy hardware. The gateway stays the fallback RPC. A deposit to your own balance always asks it for sponsorship.
+The settings accept your own RPC, discovery service, [prover](https://github.com/starkware-libs/sequencer/tree/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover) and paymaster. The prover needs heavy hardware. Bramble still falls back to the gateway's RPC and asks it to sponsor each deposit to your own balance.
 
 ### Fees
 

@@ -97,7 +97,7 @@ export const cloaked: BaseProject = {
     ],
     promise: {
       protects: 'recipient',
-      text: 'Hides which account a receiving address belongs to from everyone except the payer. Sender, asset, amount and next destination stay public.',
+      text: 'Hides from everyone except the payer and Cloaked which account a receiving address belongs to. Sender, asset, amount and next destination stay public.',
     },
     advice: cloakedAdvice,
     compliance: cloakedCompliance,

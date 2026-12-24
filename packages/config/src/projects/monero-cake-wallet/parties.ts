@@ -28,11 +28,11 @@ export const moneroCakeWalletParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'Your payout could come from any Monero holder. The chain records about 28,000 transactions a day. A similar amount returning soon after your deposit can still link both swaps.',
+      text: 'Your payout could come from any Monero holder. The chain records about 32,000 transactions a day. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
         {
-          title: 'Transactions per block, sampled over 30 days',
-          url: 'https://xmrchain.net/',
+          title: 'Transactions a day, sampled over 30 days',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/monero-cake-wallet/verificationSteps-anonymity.md',
           checked: '2026-12-24',
         },
         {
@@ -57,7 +57,7 @@ export const moneroCakeWalletParties = defineParties({
       sources: [
         {
           title: 'Cake: release builds are not yet reproducible',
-          url: CAKE + 'docs/VERIFY.md#L232',
+          url: CAKE + 'docs/VERIFY.md?plain=1#L232',
         },
         {
           title: 'Wallet access to the Monero seed and keys',
@@ -81,7 +81,7 @@ export const moneroCakeWalletParties = defineParties({
     who: "Swap services such as ChangeNOW, and Cake's default nodes",
     privacy: {
       sentiment: 'bad',
-      text: 'Each swap service receives your addresses and the amount. Together, the services can match both swaps. Any of them can demand identification before it pays you.',
+      text: 'Each swap service receives your addresses and the amount. Together, the services can match both swaps. A service such as ChangeNOW can demand identification before it pays you.',
       improvement: {
         to: 'warning',
         text: 'Offer atomic swaps that reach 50 users with similar amounts. Let the app send the XMR to itself three times between swaps.',
@@ -134,8 +134,9 @@ export const moneroCakeWalletParties = defineParties({
       text: 'No key in Monero opens your wallet or its history.',
       sources: [
         {
-          title: 'Monero transaction validation',
-          url: MONERO + 'src/cryptonote_core/blockchain.cpp',
+          title:
+            'Zero to Monero 4.1 and 4.2: only your view key finds your outputs',
+          url: 'https://www.getmonero.org/library/Zero-to-Monero-2-0-0.pdf#page=45',
         },
       ],
     },
@@ -148,8 +149,8 @@ export const moneroCakeWalletParties = defineParties({
       },
       sources: [
         {
-          title: 'Monero transaction validation',
-          url: MONERO + 'src/cryptonote_core/blockchain.cpp',
+          title: 'Nodes accept any block with enough proof of work',
+          url: MONERO + 'src/cryptonote_core/blockchain.cpp#L4154-L4164',
         },
       ],
     },
@@ -158,8 +159,8 @@ export const moneroCakeWalletParties = defineParties({
       text: 'Only your wallet can spend your XMR between swaps.',
       sources: [
         {
-          title: 'Wallet access to the Monero seed and keys',
-          url: CAKE + 'cw_monero/lib/monero_wallet.dart#L206-L224',
+          title: 'Zero to Monero 4.1 and 4.2: only the spend key spends',
+          url: 'https://www.getmonero.org/library/Zero-to-Monero-2-0-0.pdf#page=45',
         },
       ],
     },
@@ -178,12 +179,6 @@ export const moneroCakeWalletParties = defineParties({
             'A key image is the output key hashed to a point times its private key',
           url: MONERO + 'src/crypto/crypto.cpp#L621-L628',
         },
-        {
-          title:
-            'Zero to Monero: one-time addresses, amount encryption and key images (chapters 4 to 6)',
-          url: 'https://www.getmonero.org/library/Zero-to-Monero-2-0-0.pdf',
-          checked: '2026-12-19',
-        },
       ],
     },
     safety: NO_TRUSTED_SETUP,
@@ -193,7 +188,7 @@ export const moneroCakeWalletParties = defineParties({
 export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Install the APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) and check its hash. The Google Play build updates itself. ${A.ipHidingRoute('Cake')}`,
+    text: `Check the arm64-v8a APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) against the hash under [Reference app](#reference-app) and install it. The Google Play build updates itself. ${A.ipHidingRoute('Cake')}`,
 
     outside: true,
   },
@@ -206,7 +201,12 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
     text: 'Hold the XMR for days and send it to yourself a few times. Exit at a different time of day than you deposited.',
   },
   {
+    name: 'Separate',
+    text: "Back up the deposit wallet's seed and delete that wallet from Cake. Close Cake and reconnect the IP-hiding route until your IP address changes. Then open Cake again.",
+    outside: true,
+  },
+  {
     name: 'Exit',
-    text: "Reconnect the route. Back up the deposit wallet's seed and delete that wallet from Cake. Exchange the XMR through a different swap service into a new Ethereum wallet made with Create New Recovery Phrase. Check the amount on the last screen.",
+    text: 'Exchange the XMR through a different swap service into a new Ethereum wallet made with Create New Recovery Phrase. Check the amount on the last screen.',
   },
 ]

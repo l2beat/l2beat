@@ -1,5 +1,5 @@
 import { defineParties, setupPower } from '../../common/parties'
-import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
+import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep, TrustedSetup } from '../../types'
 
 const SRC =
@@ -30,11 +30,6 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
             title: 'Deposit and close events',
             url: `${SRC}protocol/contracts/src/libraries/Events.sol#L6-L10`,
           },
-          {
-            title:
-              'Request circuit keeps note id, balance and state signature private',
-            url: `${SRC}protocol/rust/crates/zkapi-proof/src/groth16.rs#L368-L485`,
-          },
         ],
       },
     },
@@ -46,9 +41,8 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
         improvement: RELEASE,
         sources: [
           {
-            title: 'The hosted app has no public release to compare it with',
-            checked: '2026-11-11',
-            url: 'https://chat.openanonymity.ai',
+            section: 'reference-app',
+            title: 'Hosted app, served anew at each visit',
           },
         ],
       },
@@ -58,14 +52,12 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
         improvement: RELEASE,
         sources: [
           {
-            title: 'Funding key and note storage',
-            url:
-              OA_CHAT +
-              'chat/zkapi/services/addressFundingProvider.mjs#L720-L960',
+            title: 'The app stores the funding key in the browser',
+            url: `${OA_CHAT}chat/zkapi/services/addressFundingProvider.mjs#L358-L374`,
           },
           {
-            section: 'reference-app',
-            title: 'Reference app and build details',
+            title: 'The SDK stores the deposit secret in the browser',
+            url: `${SRC}sdk/services/browserWalletRuntime.js#L954-L968`,
           },
         ],
       },
@@ -82,15 +74,16 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
         sources: [
           {
             title: 'Active deposits at Ethereum block 26,670,654',
-            url: 'https://github.com/l2beat/l2beat/blob/f97e06fa2764b82919dee81173671b06d8aa2314/packages/config/src/projects/zkapi/verificationSteps-anonymity.md',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-anonymity.md',
+            checked: '2026-12-20',
           },
           {
-            title: 'Authorization is an HTTP request to the operator',
-            url: `${SRC}docs/api-spec.md`,
+            title: 'Each request reveals its time and budget',
+            url: `${SRC}protocol/rust/crates/zkapi-proof/src/groth16.rs#L382-L387`,
           },
           {
-            title: "OA Chat sets the budget tier from the model's price",
-            url: `${OA_CHAT}chat/zkapi/services/zkapiModelBudget.mjs#L6-L14`,
+            title: 'The provider sees the inference content',
+            url: `${SRC}zkapi-clientd/docs/PRIVACY.md?plain=1#L7`,
           },
         ],
       },
@@ -101,7 +94,12 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
           to: 'warning',
           text: 'In the next vault, let anyone issue API keys against the same deposits. Share the list of spent requests between issuers.',
         },
-        sources: [{ title: 'API key issuance', url: SRC + 'docs/api-spec.md' }],
+        sources: [
+          {
+            title: 'The operator verifies the proof and issues the key',
+            url: `${SRC}docs/api-spec.md?plain=1#L12`,
+          },
+        ],
       },
       safety: {
         sentiment: 'warning',
@@ -116,10 +114,8 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
             url: `${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L360-L366`,
           },
           {
-            title: 'Vault transaction construction',
-            url:
-              OA_CHAT +
-              'chat/zkapi/services/addressFundingProvider.mjs#L720-L960',
+            title: 'The app checks each vault call against your chosen action',
+            url: `${OA_CHAT}chat/zkapi/services/addressFundingProvider.mjs#L684-L723`,
           },
         ],
       },
@@ -129,11 +125,16 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
       privacy: {
         sentiment: 'good',
         text: 'No key in the vault reveals which deposit paid for a request.',
-        sources: [{ contract: 'ZkApiVault' }],
+        sources: [
+          {
+            title: "A request's public inputs name no deposit",
+            url: `${SRC}protocol/rust/crates/zkapi-proof/src/groth16.rs#L373-L399`,
+          },
+        ],
       },
       liveness: {
         sentiment: 'bad',
-        text: 'The owner, a single key, can pause deposits and new withdrawals without notice. An escape requested before the pause still completes.',
+        text: 'The owner, a single key, can pause deposits and new withdrawals without notice. An escape, the exit without Open Anonymity, still completes if it started before the pause.',
         improvement: SELF_RECOVERY,
         sources: [
           {
@@ -144,7 +145,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can also hold you until then, because a request you sent it cancels your escape.`,
+        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can also hold it until then. It can withhold the signed balance after a request and cancel your escape with that request.`,
         improvement: SELF_RECOVERY,
         sources: [
           {
@@ -179,10 +180,10 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
   })
 }
 
-export const zkApiAdvice: PrivacyAdviceStep[] = [
+export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   {
     name: 'Set up',
-    text: A.torBrowser,
+    text: `${A.ipHidingRoute('a regular browser')} The app keeps your deposit secret only in that browser and offers no export. ${toolLink('torBrowser')} and private windows delete it when they close.`,
 
     outside: true,
   },
@@ -192,6 +193,10 @@ export const zkApiAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Chat',
-    text: 'Leave your name, addresses and other identifying details out of prompts, since the provider can read them.',
+    text: `Stop when the app shows "Key not verified". The app could not confirm that the provider's logging is off. Leave your name, addresses and other identifying details out of prompts.`,
+  },
+  {
+    name: 'Withdraw',
+    text: `Withdraw before the deposit expires, about ${v.noteTtl} after you made it. After that anyone can send the full deposit to the treasury.`,
   },
 ]

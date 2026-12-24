@@ -67,7 +67,8 @@ export const tacitStarfishParties = defineParties({
       },
       sources: [
         {
-          title: '43 depositors of at least 0.1 ETH to block 26,696,515',
+          title:
+            '43 depositors of at least 0.1 ETH, returned deposits left out',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-anonymity.md',
           checked: '2026-12-24',
         },
@@ -83,7 +84,7 @@ export const tacitStarfishParties = defineParties({
     },
   },
   app: {
-    who: 'Tacit, which publishes the page and owns the name tacit.wei',
+    who: 'Tacit, which publishes the page',
     privacy: {
       sentiment: 'good',
       text: 'You run a fixed release that matches its public source. The page is contract code that no one can change.',
@@ -91,23 +92,23 @@ export const tacitStarfishParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'You run a fixed release that matches its public source. Tacit can point the name tacit.wei at another page, which leaves your saved copy unchanged.',
-      sources: [REVIEWED_PAGE],
+      text: 'You run a fixed release that matches its public source. The 2/5 Tacit Operations Multisig can point the name tacit.wei at another page, which leaves your saved copy unchanged.',
+      sources: [REVIEWED_PAGE, { section: 'upgrades-and-governance' }],
     },
   },
   servers: {
     who: "Tacit's node and the Ethereum endpoints the page lists",
     privacy: {
       sentiment: 'warning',
-      text: 'The page downloads every block and finds your notes on your device. Each request shows that it comes from a local copy, which few people run. That hints at your deposit.',
+      text: 'The page downloads every block and finds your notes on your device. Each request shows that it comes from a saved copy, which few people run. Servers can guess that your withdrawal belongs to one of the few deposits made from such a copy.',
       improvement: {
         to: 'good',
         text: 'Make requests from local copies look like those of the website.',
       },
       sources: [
         {
-          title: "The page rebuilds every block from the contract's logs",
-          url: SRC + 'build/tacit-v2-dapp/README.md#L88-L95',
+          title: 'The wallet scans every block in the browser',
+          url: WALLET + 'starfish-v2-wallet.js#L1396-L1406',
         },
         {
           title: 'What servers see of a local copy',
@@ -118,7 +119,7 @@ export const tacitStarfishParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'The page sends a deposit only after a leader accepts it. Tacit runs the only listed one, which leaves running your own. You can post payments and withdrawals to Ethereum from the page.',
+      text: 'The page sends a deposit only after a leader, who builds the blocks, accepts it. Tacit runs the only one it lists. If Tacit refuses, you have to run a leader yourself on a large server.',
       improvement: {
         to: 'good',
         text: 'Let the page deposit when no leader answers.',
@@ -129,15 +130,14 @@ export const tacitStarfishParties = defineParties({
           url: WALLET + 'starfish-v2-wallet.js#L1283-L1291',
         },
         {
-          title: 'Your own node replaces the listed endpoints',
-          url: APP + 'entry.js#L56-L66',
+          title: "Tacit's leader is the only one listed, you can add your own",
+          url: SRC + 'build/tacit-v2-dapp/README.md?plain=1#L57',
         },
-        { contract: 'TacitBlocksV2', title: 'force(): the public queue' },
       ],
     },
     safety: {
       sentiment: 'bad',
-      text: "Your proof fixes recipient and payout. All Ethereum endpoints together can understate the pool's rate. One payment can then take most of your balance while the page shows less.",
+      text: 'Your proof fixes recipient and payout. The page asks Ethereum endpoints what a share of the pool is worth. If all of them understate it, one payment can take most of your balance while the page shows less.',
       improvement: {
         to: 'warning',
         text: 'Let the page refuse a rate below 1.',
@@ -178,10 +178,6 @@ export const tacitStarfishParties = defineParties({
         {
           title: 'Anyone may land a block once a posted payment is overdue',
           url: CHAIN + '#L1036-L1039',
-        },
-        {
-          title: 'Leaving a frozen chain links all your payments',
-          url: CHAIN + '#L1421-L1432',
         },
       ],
     },
@@ -230,7 +226,7 @@ export const tacitStarfishParties = defineParties({
 export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Right-click the [reviewed page](${PAGE_LINK}) and save it as "Web Page, HTML only". Import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
+    text: `Open the [reviewed page](${PAGE_LINK}) in ${toolLink('torBrowser')} and save it as "Web Page, HTML only". Import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
     outside: true,
   },
   {
@@ -243,7 +239,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: `Open the saved file in ${toolLink('torBrowser')} and enter your 24 words with no wallet connected. Paste the payee's full Tacit V2 address instead of a name or short address.`,
+    text: `Open the saved file in ${toolLink('torBrowser')} and enter your 24 words with no wallet connected. Paste the payee's full Tacit V2 address. A name or short address would tell Tacit whom you pay.`,
     outside: true,
   },
   {

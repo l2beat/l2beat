@@ -18,15 +18,15 @@ export const safeParties = defineParties({
     who: 'Safe Labs, which hosts app.safe.global',
     safety: {
       sentiment: 'bad',
-      text: 'Safe Labs can change the page at any visit and ask owners to sign a call that gives away the Safe. Raw calldata hides that effect.',
+      text: 'Safe Labs can change the page at any visit and ask owners to sign a call that gives away the Safe. A wallet that shows raw calldata does not explain that effect.',
       improvement: {
         to: 'good',
         text: 'Publish the build settings of the IPFS release so that users can rebuild it and check its hash.',
       },
       sources: [
         {
-          title: 'The release build takes its settings from GitHub secrets',
-          url: WALLET + '.github/workflows/web-tag-release.yml',
+          title: 'Safe Labs uploads each release to its own storage',
+          url: WALLET + '.github/workflows/web-tag-release.yml#L288-L300',
         },
         {
           contract: 'Safe_v1_5_0',
@@ -39,7 +39,7 @@ export const safeParties = defineParties({
     who: "Safe Labs' Client Gateway and transaction service",
     liveness: {
       sentiment: 'good',
-      text: 'Owners can collect signatures by link in Eternal Safe for Safe v1.3.0 and v1.4.1, or in localsafe.eth for v1.5.0. Neither app contacts Safe Labs.',
+      text: "If Safe Labs' services stop, owners can collect signatures by link. Eternal Safe does this for v1.3.0 and v1.4.1, localsafe.eth for v1.5.0. Neither app contacts Safe Labs.",
       sources: [
         {
           title: 'Payments from 2/2 Safes without Safe Labs',
@@ -50,7 +50,7 @@ export const safeParties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: 'The gateway supplies every field that owners sign and the summary they read. A substituted call can give away the Safe if enough owners sign it.',
+      text: 'When an owner signs from the queue, the gateway supplies every field and the summary they read. A substituted call can give away the Safe if enough owners sign it.',
       improvement: {
         to: 'good',
         text: 'Decode every signed field in the app from onchain data alone. Warn when a call could change owners, modules or code, or pay a refund.',
@@ -64,7 +64,7 @@ export const safeParties = defineParties({
           title: 'The delegatecall warning trusts a flag from the gateway',
           url:
             WALLET +
-            'apps/web/src/components/transactions/Warning/index.tsx#L54-L62',
+            'apps/web/src/components/transactions/Warning/index.tsx#L54-L86',
         },
       ],
     },

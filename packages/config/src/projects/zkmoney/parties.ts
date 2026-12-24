@@ -1,11 +1,11 @@
 import { defineParties, getForgingCost, setupPower } from '../../common/parties'
+import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
+import type { PrivacyAdviceStep } from '../../types'
 
 // Desktop v0.1.33, whose recovery client refunds v5 balances.
 const ZKMONEY_REPO =
   'https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/'
-const OXIDE =
-  'https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/'
 const VERIFICATION =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/'
 
@@ -24,7 +24,7 @@ export const zkmoneyParties = defineParties({
         },
         {
           contract: 'ZkMoneyPortal',
-          title: 'Each refund shows recipient and amount',
+          title: 'Each refund event shows its amount',
         },
       ],
     },
@@ -53,20 +53,16 @@ export const zkmoneyParties = defineParties({
     who: "Aztec Labs' services, Alchemy and XMTP",
     privacy: {
       sentiment: 'warning',
-      text: "Desktop sends Aztec Labs your account's key ID every minute and the address of your refund. Aztec Labs can match the two by time. Blocking two servers, running your own nodes and hiding your IP prevents that.",
+      text: "Desktop sends Aztec Labs your account's key ID while its home screen is open and later the address of your refund. Aztec Labs can match the two by time. Blocking two servers, running your own nodes and hiding your IP prevents that.",
       sources: [
         {
-          title: 'Requests of the v5 recovery client',
-          url: `${VERIFICATION}verificationSteps-recovery.md#check-the-recovery-client`,
+          title: 'What Desktop sends, and the test with both servers blocked',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-the-app-without-the-account-service',
           checked: '2026-12-24',
         },
         {
-          title: 'The home screen sends the key ID every minute',
-          url: `${ZKMONEY_REPO}packages/wallet-features/src/flows/invite/loadInvite.ts#L9-L41`,
-        },
-        {
-          title: "Recipient checks go to Aztec Labs' wallet host",
-          url: `${ZKMONEY_REPO}packages/web-wallet-desktop/scripts/compose-config.js#L19`,
+          title: 'The refund screen checks the recipient',
+          url: `${ZKMONEY_REPO}packages/web-wallet/src/ui/withdraw/OldVersionWithdrawScreen/OldVersionWithdrawScreen.tsx#L219-L232`,
         },
       ],
     },
@@ -75,7 +71,8 @@ export const zkmoneyParties = defineParties({
       text: 'Desktop asks Aztec Labs to screen the recipient and stops if the server refuses or fails. Without Aztec Labs you need the v5 archive, a saved contract list and a custom client. You can submit the refund from your own Ethereum wallet.',
       sources: [
         {
-          title: 'Direct refund, local archive and settlement, reproduced',
+          title:
+            'Direct refund simulated, archive rebuilt, past settlement replayed',
           url: `${VERIFICATION}verificationSteps-recovery.md`,
           checked: '2026-12-24',
         },
@@ -83,7 +80,7 @@ export const zkmoneyParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "Aztec Labs' unsigned list supplies the payout contract. A changed list can redirect a refund you sign while it is live.",
+      text: "Aztec Labs' unsigned list names the contract that pays your refund. A false entry can redirect it. The loss is limited to the amount you confirm.",
       sources: [
         {
           title: 'On mainnet the list is checked only for its format',
@@ -113,21 +110,21 @@ export const zkmoneyParties = defineParties({
         },
         {
           title: 'The wallet encrypts only to a registered enclave key',
-          url: `${OXIDE}yarn-project/oxide-client/src/fleet_signer.ts#L165-L191`,
+          url: 'https://github.com/aztec-labs-eng/oxide/blob/20fcd809361ad16497f28f5fe922351cb21318be/yarn-project/oxide-client/src/fleet_signer.ts#L172-L202',
         },
       ],
     },
     liveness: {
       sentiment: 'warning',
-      text: "Every refund needs a registered enclave's signature. If all signers stop, anyone whom AWS accepts as a customer can run the published image and register another.",
+      text: "Every refund needs a registered enclave's signature. If all signers stop, anyone whom AWS accepts as a customer can build the approved image and register another.",
       sources: [
         {
           contract: 'ZkMoneyPortal',
           title: 'Signature check on refunds, open registration',
         },
         {
-          title: 'Published image of the DAI portal',
-          url: 'https://cdn.oxide.zk.money/enclaves/f583969184257d4556ed52974847c7a427e593427fb2784763918b4734055979/measurements.json',
+          title: 'How to build the approved image',
+          url: `${VERIFICATION}verificationSteps-enclave.md`,
           checked: '2026-12-24',
         },
       ],
@@ -165,3 +162,20 @@ export const zkmoneyParties = defineParties({
     ),
   },
 })
+
+export const zkmoneyAdvice: PrivacyAdviceStep[] = [
+  {
+    name: 'Install',
+    text: 'Download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) and check it against the hash under [Reference app](#reference-app). Turn off any system proxy, or Desktop opens the hosted wallet.',
+    outside: true,
+  },
+  {
+    name: 'Hide',
+    text: `Before the first start, add as administrator \`0.0.0.0 account.zk.money\` and \`0.0.0.0 api.production.xmtp.network\` to \`/etc/hosts\`, or on Windows to \`C:\\Windows\\System32\\drivers\\etc\\hosts\`. Send all traffic through ${toolLink('nymVpn')} with the Random profile or ${toolLink('torSystems', 'Whonix')} with UDP blocked. Under Settings → Endpoints set your own ${toolLink('aztecNode')}, ${toolLink('ethereumNode')} and [v5 archive](${VERIFICATION}verificationSteps-recovery.md#restore-the-v5-snapshot).`,
+    outside: true,
+  },
+  {
+    name: 'Refund',
+    text: `Sign in with your passkey and withdraw your balance to Ethereum through the relay. If the recipient check fails, pick another exit country. ${A.freshAddress}`,
+  },
+]

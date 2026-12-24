@@ -249,7 +249,7 @@ export const zkapi: BaseProject = {
       protects: 'linkage',
       text: 'Hides which deposit pays for which API request. Deposits and withdrawals are public. The model provider can read your prompts.',
     },
-    advice: zkApiAdvice,
+    advice: zkApiAdvice(values),
     compliance: zkApiCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('zkapi', 'upgradesAndGovernance'),

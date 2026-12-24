@@ -98,7 +98,7 @@ export const interfold: BaseProject = {
   },
   display: {
     description:
-      'Interfold votes on its governance proposals with encrypted ballots. A committee of ciphernodes decrypts only the total of each option.',
+      'Interfold votes on its governance proposals with encrypted ballots. A committee of ciphernodes publishes only the total of each option.',
     detailedDescription: readProjectMarkdown(
       'interfold',
       'detailedDescription',

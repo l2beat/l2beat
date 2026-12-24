@@ -1,15 +1,12 @@
 import { defineParties } from '../../common/parties'
 
-import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
 const RECOVERY =
-  'https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zama-cw/verificationSteps-recovery.md'
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md'
 const HOSTED_CLIENT = RECOVERY + '#check-the-hosted-client'
 const OZ =
   'https://github.com/OpenZeppelin/openzeppelin-confidential-contracts/blob/23ba15402346027f2416667acbb1e741179f8485/contracts/token/ERC7984/'
-const WRAPPER =
-  'https://github.com/zama-ai/protocol-apps/blob/85eef95c797da20875fe7eeae7f8d212d760486f/contracts/confidential-wrapper/contracts/ConfidentialWrapper.sol'
 const SDK =
   'https://github.com/zama-ai/sdk/blob/08b97711e611cc7d555b2fdb1cdeff80e5b90164/packages/sdk/src/'
 
@@ -42,16 +39,11 @@ export function zamaCwParties(v: {
         sources: [
           {
             title: 'Wrap event carries the clear amount',
-            url: `${OZ}extensions/ERC7984ERC20Wrapper.sol#L256`,
+            url: OZ + 'extensions/ERC7984ERC20Wrapper.sol#L256',
           },
           {
             title: 'Unwrap makes the burned amount publicly decryptable',
-            url: `${OZ}extensions/ERC7984ERC20Wrapper.sol#L262-L268`,
-          },
-          {
-            title: 'Explore the public amounts at wrapping and unwrapping',
-            url: 'https://sekuba.github.io/zama-graph/',
-            checked: '2026-12-19',
+            url: OZ + 'extensions/ERC7984ERC20Wrapper.sol#L262-L268',
           },
         ],
       },
@@ -63,17 +55,10 @@ export function zamaCwParties(v: {
         text: 'Zama can change the page at any visit and read your amounts before encryption.',
         improvement: RELEASE,
         sources: [
-          {
-            title: 'Reviewed deployment and delivery',
-            section: 'reference-app',
-          },
+          { section: 'reference-app', title: 'Hosted web app' },
           {
             title: 'Inputs are encrypted on the device',
-            url: `${SDK}worker/encrypt.worker.ts#L118-L134`,
-          },
-          {
-            title: 'Balance reads use a device ML-KEM key pair',
-            url: `${SDK}credentials/keypair-vault.ts#L118-L133`,
+            url: SDK + 'worker/encrypt.worker.ts#L118-L134',
           },
         ],
       },
@@ -82,11 +67,11 @@ export function zamaCwParties(v: {
         text: 'The same page can change the amount before encryption. Your wallet shows an opaque value and cannot check how much leaves your balance.',
         improvement: RELEASE,
         sources: [
+          { section: 'reference-app', title: 'Hosted web app' },
           {
-            section: 'reference-app',
-            title: 'Reference app and build details',
+            contract: 'ConfidentialUSDCWrapper',
+            title: 'confidentialTransfer takes an encrypted amount',
           },
-          { contract: 'ConfidentialUSDCWrapper' },
         ],
       },
     },
@@ -108,23 +93,19 @@ export function zamaCwParties(v: {
       },
       liveness: {
         sentiment: 'warning',
-        text: 'Zama can refuse your address or your requests. A separate client can send them straight to the Gateway, the blockchain Zama uses for these requests, and pay the fees in ETH and ZAMA.',
+        text: 'Zama screens your address before every transaction and can refuse it. Your own client can send requests straight to the Gateway, the blockchain Zama uses for them, and pay the fees in ETH and ZAMA.',
         improvement: {
           to: 'good',
           text: "Release an app that skips Zama's screening and relay and submits to the Gateway itself.",
         },
         sources: [
           {
-            title: 'Caller-paid withdrawal and three-signature transfer checks',
-            url: RECOVERY,
+            title: 'One address paid the Gateway itself and withdrew 10 USDC',
+            url: RECOVERY + '#check-a-caller-paid-withdrawal',
           },
           {
             title: 'Wallet screening and the built-in relay address',
             url: HOSTED_CLIENT,
-          },
-          {
-            contract: 'ProtocolPayment',
-            title: 'The Gateway collects ZAMA from the caller',
           },
         ],
       },
@@ -151,14 +132,12 @@ export function zamaCwParties(v: {
         },
         sources: [
           {
-            title:
-              'The key is secret-shared among the operators and holds while at most a third collude',
-            url: 'https://docs.zama.org/protocol/protocol/overview/kms',
-            checked: '2026-12-19',
+            contract: 'ProtocolConfig',
+            title: 'getMpcThreshold is 4, five shares decrypt',
           },
           {
-            title: 'Observer gets a wildcard delegation without expiration',
-            url: `${WRAPPER}#L395-L403`,
+            contract: 'ConfidentialUSDCWrapper',
+            title: 'addObserver: the owner opens every amount to an address',
           },
         ],
       },
@@ -167,7 +146,7 @@ export function zamaCwParties(v: {
         text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Each transfer also needs signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, which check encrypted amounts. Circle can block a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
-          text: 'Let anyone join the coprocessors and decryption operators, let every pause end by itself and delay other changes by 7 days. Make WETH the default token, because Circle can freeze USDC.',
+          text: 'Let anyone who runs the rebuildable enclave join as coprocessor or decryption operator. Let every pause end by itself, delay other changes by 7 days and make WETH the default token.',
         },
         sources: [
           { contract: 'ConfidentialUSDCWrapper' },
@@ -183,8 +162,12 @@ export function zamaCwParties(v: {
           text: 'Delay every governance change by 7 days. Accept only decryption operators and coprocessors that prove they run an enclave image users can rebuild.',
         },
         sources: [
+          {
+            contract: 'InputVerifier',
+            title:
+              '3 of 5 coprocessor signatures make an encrypted amount valid',
+          },
           { contract: 'KMSVerifier' },
-          { contract: 'ConfidentialUSDCWrapper' },
           { section: 'upgrades-and-governance' },
         ],
       },
@@ -208,13 +191,8 @@ export function zamaCwParties(v: {
             title: 'Permissions on past ciphertexts have no expiry',
           },
           {
-            title: 'Coprocessor ciphertext store (public listing)',
-            url: 'https://coprocessor-1.mainnet.zama.org/',
-            checked: '2026-12-04',
-          },
-          {
-            title: 'Observer gets a wildcard delegation without expiration',
-            url: `${WRAPPER}#L395-L403`,
+            contract: 'ConfidentialUSDCWrapper',
+            title: 'addObserver: the owner opens every amount to an address',
           },
         ],
       },
@@ -223,23 +201,16 @@ export function zamaCwParties(v: {
       // input, so a forged one can hold values that break the balance check.
       safety: {
         sentiment: 'bad',
-        text: 'A forged input proof can mint cUSDC and drain the USDC behind it. Forging takes the setup secrets of the 13 decryption operators or a break of elliptic curves.',
+        text: 'Every encrypted amount carries a proof. A forged one can mint cUSDC and drain the USDC behind it. Forging takes the setup secrets of at most 13 decryption operators, fewer than the 30 we ask for.',
         improvement: {
           to: 'warning',
           text: 'Hold an announced, open ceremony with at least 30 publicly identified contributors. Publish every contribution.',
         },
         sources: [
           {
-            title: 'The 13 operators build the reference string in turn',
-            url: 'https://github.com/zama-ai/threshold-fhe/blob/c668fdd32a33270fc3ad2fd92b49267b734463dd/src/execution/zk/ceremony.rs#L704-L745',
-          },
-          {
-            contract: 'ConfidentialUSDCWrapper',
-            title: 'An unwrap pays what the encrypted comparison allows',
-          },
-          {
-            title: 'The only later check of an input drops carries',
-            url: 'https://github.com/zama-ai/tfhe-rs/blob/638f4c8bab899659374b98df766ea7eb8acfc55f/tfhe/src/integer/ciphertext/compact_list.rs#L37-L106',
+            title: 'From a forged input to a minted balance',
+            url: RECOVERY + '#check-what-a-forged-input-could-do',
+            checked: '2026-12-25',
           },
         ],
       },
@@ -250,7 +221,7 @@ export function zamaCwParties(v: {
 export const zamaCwAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: 'Decline the prompt to share analytics with Google Analytics and Sentry.',
+    text: "Connect an address with past transactions on Ethereum, since Zama's screening refuses unused ones. Decline the prompt to share analytics with Google Analytics and Sentry.",
   },
   {
     name: 'Pay',
@@ -258,6 +229,6 @@ export const zamaCwAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Unwrap',
-    text: `Unwrap only what you need and only after a while. ${A.commonAmounts}`,
+    text: 'Unwrap only what you need and only after a while. An unwrap right after a payment arrives can reveal its amount. Splitting does not help, since anyone can add up the unwraps of an address.',
   },
 ]

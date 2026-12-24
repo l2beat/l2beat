@@ -31,7 +31,8 @@ export const umbraParties = defineParties({
           checked: '2026-12-24',
         },
         {
-          title: 'Kovács and Seres, sections 6 and 7',
+          title:
+            'A 2023 study links 48.5% of mainnet payments to their recipient (Table 2)',
           url: 'https://arxiv.org/html/2308.01703v2#S7',
         },
       ],
@@ -47,8 +48,7 @@ export const umbraParties = defineParties({
         { section: 'reference-app', title: 'Hosted web app' },
         {
           title: 'The page holds the viewing and spending keys',
-          url:
-            UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L936-L947',
+          url: UMBRA + 'frontend/src/store/wallet.ts#L453-L457',
         },
       ],
     },
@@ -61,7 +61,7 @@ export const umbraParties = defineParties({
         {
           title: 'The page signs withdrawals without a wallet prompt',
           url:
-            UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L782-L819',
+            UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L784-L797',
         },
       ],
     },
@@ -110,13 +110,14 @@ export const umbraParties = defineParties({
       },
       sources: [
         {
-          title: 'The app takes the keys from the RPC, then from the indexer',
-          url: UMBRA + 'umbra-js/src/utils/utils.ts#L296-L326',
-        },
-        {
           title: 'A payment redirected by false keys',
           url: VERIFICATION + 'verificationSteps-recovery.md#swap-the-keys',
           checked: '2026-12-24',
+        },
+        {
+          title:
+            'The withdrawal takes its gas price from the RPC, without a cap',
+          url: UMBRA + 'umbra-js/src/utils/utils.ts#L781-L841',
         },
       ],
     },

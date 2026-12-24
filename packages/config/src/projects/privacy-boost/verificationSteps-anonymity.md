@@ -1,6 +1,6 @@
 # How many addresses could have made the same 0.1 ETH withdrawal?
 
-At [Base block 74,400,121](https://basescan.org/block/74400121), 24 December 2026, 11 addresses had deposited at least 0.1 WETH at once and not taken it back.
+At [Base block 74,400,121](https://basescan.org/block/74400121), 23 December 2026, 11 addresses had deposited at least 0.1 WETH at once and not taken it back.
 
 | Token | Amount | Addresses with one such deposit | Without addresses that got 90% back | Deposited in the last 90 days |
 | --- | --- | ---: | ---: | ---: |

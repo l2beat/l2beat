@@ -1,10 +1,10 @@
-CRISP (Coercion-Resistant Impartial Selection Protocol) is a secret ballot on Interfold, a network for encrypted computation. You lock FOLD to get voting power, pick an option and send an encrypted ballot. Only the total of each option is decrypted. Your address and voting power stay public.
+CRISP (Coercion-Resistant Impartial Selection Protocol) is a secret ballot on Interfold, a network for encrypted computation. You lock FOLD to get voting power, pick an option and send an encrypted ballot. A committee publishes only the total of each option. Any {{decryptionThreshold}} of its {{committeeMembers}} members can together decrypt single ballots. Your address and voting power stay public.
 
 Interfold uses CRISP for its own governance. Anyone else can open a CRISP vote too.
 
 ### Architecture
 
-Each vote is one E3 (encrypted execution environment), a computation over encrypted inputs that the Interfold contract coordinates. CiphernodeRegistry draws {{committeeMembers}} ciphernodes by a lottery weighted by their collateral. They generate a shared public key for BFV, a lattice-based fully homomorphic encryption scheme. Each keeps a share of the secret key, and any {{decryptionThreshold}} shares decrypt.
+The Interfold contract coordinates each vote. CiphernodeRegistry draws {{committeeMembers}} ciphernodes by a lottery weighted by their collateral. They generate a shared public key for BFV, a lattice-based fully homomorphic encryption scheme. Each keeps a share of the secret key.
 
 An OpenVM program adds up the encrypted ballots and proves the sum. The committee decrypts the sum that the contract accepted.
 
@@ -26,11 +26,11 @@ Interfold governance votes read voting power from a token at a snapshot. Other C
 
 In votes cast on Aztec, voters register an address with a ZKPassport proof of their ID document. Anyone who has read the document's chip, such as the issuing state, can link it to that address.
 
-Each voter counts with their token weight or with the same weight as everyone else. Equal weights leave nothing in the totals to match against.
+Each voter counts with their token weight or with the same weight as everyone else. With equal weights the totals single out no voter.
 
 ### App
 
-The ratings cover Interfold governance votes. By default the app counts a random 99 to 100% of your voting power, which keeps totals from matching balances exactly. A local build removes the trust in Interfold's hosted copy. The repository ships settings only for Sepolia. A mainnet build needs the settings from the hosted app's code. You can also send the signed ballot from your own wallet.
+The ratings cover Interfold governance votes. By default the app counts a random 99 to 100% of your voting power, which keeps totals from matching balances exactly. A local build removes the trust in Interfold's hosted copy. The repository ships settings only for Sepolia. A mainnet build needs the settings from the hosted app's code. You can also send the signed ballot from your own wallet. Interfold's server still has to sign it.
 
 ### Ciphernodes
 

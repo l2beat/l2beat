@@ -1,4 +1,5 @@
 import { defineParties, getForgingCost, setupPower } from '../../common/parties'
+import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
@@ -6,7 +7,6 @@ const PROTOCOL =
   'https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/'
 const ANONYMITY =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-anonymity.md'
-const APP = 'https://app.privacyboost.io'
 
 const RELEASE = {
   to: 'good',
@@ -64,15 +64,17 @@ export function privacyBoostParties(multisig: string, delay: string) {
         },
         sources: [
           {
-            title:
-              'The wallet sends the login wallet to base.privacyboost.io, and each recipient in the path of /api/v1/users',
-            url: APP,
-            checked: '2026-11-11',
+            title: 'The sign-in message names the login wallet',
+            url: 'https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/api/auth-client.js#L38-L54',
           },
           {
-            title: "Balances load through Sunnyside Labs' Alchemy account",
-            url: APP,
-            checked: '2026-11-11',
+            title: 'A server call names each recipient',
+            url: 'https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/api/indexer-client.js#L303-L327',
+          },
+          {
+            title: 'What Alchemy receives',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-wallet.md',
+            checked: '2026-12-25',
           },
         ],
       },
@@ -86,8 +88,8 @@ export function privacyBoostParties(multisig: string, delay: string) {
         sources: [
           {
             title: 'Server and RPC addresses are fixed in the page',
-            url: APP,
-            checked: '2026-12-16',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-wallet.md',
+            checked: '2026-12-25',
           },
         ],
       },
@@ -100,12 +102,12 @@ export function privacyBoostParties(multisig: string, delay: string) {
         },
         sources: [
           {
-            contract: 'PrivacyBoost',
-            title: 'The signed digest covers every output and the withdrawal',
+            title: 'The server answers a wallet address with the keys to pay',
+            url: 'https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/api/indexer-client.js#L303-L327',
           },
           {
-            title: 'Each spend needs a signature from a registered key',
-            url: `${PROTOCOL}frontend/epoch_circuit.go#L31-L32`,
+            contract: 'PrivacyBoost',
+            title: 'The signed digest covers every output and the withdrawal',
           },
         ],
       },
@@ -114,7 +116,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
       who: `Sunnyside Labs' enclave and relay, a ${multisig} admin multisig`,
       privacy: {
         sentiment: 'bad',
-        text: "Sunnyside Labs' enclave reads every transfer and note. Its code is unpublished. The contracts accept transfers only from the company's relay.",
+        text: `Sunnyside Labs' enclave, whose code is unpublished, reads every transfer and note. The contracts accept transfers only from the company's relay. The ${multisig} multisig can appoint auditors who can read past payments too.`,
         improvement: {
           to: 'warning',
           text: 'Let the contracts accept only an attested enclave that users can rebuild. Delay every admin change by 7 days and keep earlier activity closed to new auditors.',
@@ -122,40 +124,44 @@ export function privacyBoostParties(multisig: string, delay: string) {
         sources: [
           {
             title: 'Every transfer carries a key for the enclave',
-            url: `${PROTOCOL}contracts/src/interfaces/IStructs.sol#L51-L56`,
+            url: PROTOCOL + 'contracts/src/interfaces/IStructs.sol#L51-L56',
           },
           { contract: 'PrivacyBoost', title: 'allowedRelays has one entry' },
-          { contract: 'AuditGateway' },
+          {
+            contract: 'AuditGateway',
+            title: 'Only the owner can appoint auditors',
+          },
         ],
       },
       liveness: {
         sentiment: 'bad',
-        text: `The relay can refuse your payment or withdrawal. A forced withdrawal takes ${delay} and publishes your account and the notes it spends.`,
+        text: `The relay can refuse your payment or withdrawal. A forced withdrawal publishes your account and needs a proof that no released tool builds. The ${multisig} multisig can block every exit with an upgrade.`,
         improvement: {
           to: 'warning',
           text: 'Let users prove and submit private withdrawals themselves. Delay every change by both multisigs by 7 days.',
         },
         sources: [
           {
-            contract: 'PrivacyBoost',
-            title: 'requestForcedWithdrawal and submitEpoch',
-          },
-          {
             title: 'A forced withdrawal publishes account and notes',
-            url: `${PROTOCOL}contracts/src/interfaces/IPrivacyBoost.sol#L582-L591`,
+            url:
+              PROTOCOL + 'contracts/src/interfaces/IPrivacyBoost.sol#L582-L591',
           },
+          { section: 'upgrades-and-governance' },
         ],
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${multisig} multisig can upgrade the pool at once and take the pooled funds. A forced withdrawal takes ${delay}.`,
+        text: `The ${multisig} multisig can upgrade the pool at once and take the pooled funds. Leaving without the relay takes ${delay}.`,
         improvement: {
           to: 'warning',
           text: 'Let users prove and submit private withdrawals themselves. Delay every change by both multisigs by 7 days.',
         },
         sources: [
           { section: 'upgrades-and-governance' },
-          { section: 'permissions', title: 'Owner of the pool proxy' },
+          {
+            contract: 'PrivacyBoost',
+            title: 'forcedWithdrawalDelay is 3,024,000 blocks of 200 ms',
+          },
         ],
       },
     },
@@ -170,7 +176,11 @@ export function privacyBoostParties(multisig: string, delay: string) {
         sources: [
           {
             title: 'Each output carries keys for its receiver and the enclave',
-            url: `${PROTOCOL}contracts/src/interfaces/IStructs.sol#L33-L56`,
+            url: PROTOCOL + 'contracts/src/interfaces/IStructs.sol#L33-L56',
+          },
+          {
+            title: 'A portal note carries no ciphertext',
+            url: PROTOCOL + 'contracts/src/interfaces/IStructs.sol#L134-L141',
           },
         ],
       },
@@ -185,6 +195,6 @@ export function privacyBoostParties(multisig: string, delay: string) {
 export const privacyBoostAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Withdraw',
-    text: 'Withdraw through the relay. A forced withdrawal publishes your account and the notes it spends.',
+    text: `Withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
   },
 ]

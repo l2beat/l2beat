@@ -69,7 +69,7 @@ export const tacitPayParties = defineParties({
         },
         {
           title: 'The wallet code of tacit.finance leaves it empty',
-          url: TACIT + 'dapp/evm-pool-wallet.js#L933',
+          url: TACIT + 'dapp/evm-pool-wallet.js#L934',
         },
       ],
     },
@@ -98,7 +98,7 @@ export const tacitPayParties = defineParties({
     who: "Tacit's relay and the public RPC endpoints in the page",
     privacy: {
       sentiment: 'warning',
-      text: 'With one account the RPC endpoints see your deposit addresses and your recipient. Keeping them apart takes a second account from a key you make yourself, opened only in Tor Browser.',
+      text: 'With one account the RPC endpoints see your deposit addresses and your recipient. Keeping them apart takes a second account from a key you make yourself, opened only in Tor Browser. Requests also show that they come from a saved copy, which few people run.',
       improvement: {
         to: 'good',
         text: 'Let users create an account from a random key in the app. Make requests from local copies look like those of the website.',
@@ -127,6 +127,13 @@ export const tacitPayParties = defineParties({
       sources: [
         { title: 'Switch to your own wallet', url: PAGE + '#L5564-L5575' },
         {
+          title: 'Wallets on a saved file and on a local copy',
+          url:
+            VERIFICATION +
+            'verificationSteps-app.md#why-not-a-second-wallet-account',
+          checked: '2026-12-24',
+        },
+        {
           contract: 'TacitEvmPool',
           title: 'transact accepts a proof from any sender',
         },
@@ -144,7 +151,10 @@ export const tacitPayParties = defineParties({
           title: 'The page accepts a higher fee by itself',
           url: PAGE + '#L2771-L2779',
         },
-        { contract: 'TacitEvmPool' },
+        {
+          contract: 'TacitEvmPool',
+          title: 'transact checks recipient, amount and fee against the proof',
+        },
       ],
     },
   },
@@ -153,12 +163,14 @@ export const tacitPayParties = defineParties({
     privacy: {
       sentiment: 'good',
       text: 'Only its owner can open a note. The pool has no administrator.',
-      sources: [{ contract: 'TacitEvmPool' }],
+      sources: [
+        { contract: 'TacitEvmPool', title: 'No owner and no view key' },
+      ],
     },
     liveness: {
       sentiment: 'good',
       text: 'No one can pause the pool.',
-      sources: [{ contract: 'TacitEvmPool' }],
+      sources: [{ contract: 'TacitEvmPool', title: 'No pause function' }],
     },
     safety: {
       sentiment: 'good',
@@ -187,7 +199,7 @@ export const tacitPayParties = defineParties({
     },
     safety: setupPower(
       TRUSTED_SETUPS.TacitPay,
-      'Forging withdrawals takes the secrets of all 176 contributions to the second phase of the trusted setup. Almost all are anonymous and could come from one party.',
+      'The second phase of the trusted setup has 176 contributions. Almost all are anonymous and could come from one party, which could then forge withdrawals.',
       { immutable: true },
     ),
   },
@@ -201,7 +213,7 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Second account',
-    text: `Make a random 64-character key, for example with \`openssl rand -hex 32\`. Open the saved file in ${toolLink('torBrowser')}, choose "Paste a key instead" and copy the account's Tacit address. Keep the key, nothing else opens this account.`,
+    text: `Make a random key of 64 characters from 0-9 and a-f, for example with \`openssl rand -hex 32\`. Open the saved file in ${toolLink('torBrowser')}, choose "Paste a key instead" and copy the account's Tacit address. Keep the key, which alone opens this account.`,
     outside: true,
   },
   {

@@ -69,8 +69,8 @@ export function railgunParties(v: {
             title: 'Release hash and build recipe',
           },
           {
-            title: 'The Flatpak names the update server',
-            url: RAILOXIDE + 'scripts/package-wallet-flatpak-release#L199-L210',
+            title: 'The Flatpak sets up its update server',
+            url: RAILOXIDE + 'docs/flatpak.md?plain=1#L33-L39',
           },
         ],
       },
@@ -79,19 +79,25 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'good',
-        text: 'With your own Ethereum node no server looks up your addresses or balances. The submission endpoint and the broadcaster see only what your transaction publishes. All other requests go through Tor.',
+        text: 'With your own Ethereum node no server looks up your addresses or balances. The submission endpoint and the broadcaster see only your transaction and its screening proof. All other requests go through Tor.',
         sources: [
           {
-            title: 'Reads that name you go only to endpoints you allow',
-            url: `${RAILOXIDE}crates/wallet-ops/src/rpc_broker/model.rs#L861-L900`,
-          },
-          {
             title: 'Your own endpoints replace the public ones',
-            url: `${RAILOXIDE}crates/wallet-ops/src/settings/effective.rs#L295-L306`,
+            url:
+              RAILOXIDE +
+              'crates/wallet-ops/src/settings/effective.rs#L295-L306',
           },
           {
-            title: 'RailOxide builds each PPoI from local copies of the list',
-            url: RAILOXIDE + 'crates/wallet-ops/src/poi_contexts.rs#L116-L152',
+            title: 'What a broadcaster receives',
+            url:
+              RAILOXIDE +
+              'crates/wallet-ops/src/desktop/public_broadcaster_submit.rs#L211-L229',
+          },
+          {
+            title: 'Tor is the default network mode',
+            url:
+              RAILOXIDE +
+              'crates/wallet-ops/src/settings/network_chains.rs#L10-L43',
           },
         ],
       },
@@ -105,7 +111,7 @@ export function railgunParties(v: {
         sources: [
           {
             title: 'RailOxide leaves unaccepted notes out of a spend',
-            url: RAILOXIDE + 'crates/wallet-ops/src/utxos.rs#L178-L196',
+            url: RAILOXIDE + 'crates/wallet-ops/src/utxos.rs#L90-L98',
           },
           {
             title: 'The list is fixed in the code',
@@ -114,23 +120,23 @@ export function railgunParties(v: {
           {
             title: 'Payment and unshield reproduced without the list',
             checked: '2026-12-18',
-            url: 'https://github.com/l2beat/l2beat/blob/e280f03e454c61ab738a84076caae9fb3bd9da29/packages/config/src/projects/railgun/verificationSteps-recovery.md',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-recovery.md',
           },
         ],
       },
       safety: {
         sentiment: 'good',
-        text: 'Your proof fixes recipient, amount and fee. RailOxide builds it on your device.',
+        text: "Your proof fixes recipient, amount and fee. The broadcaster's fee stays below the maximum you approve.",
         sources: [
           {
             contract: 'RailgunSmartWallet',
             title: 'The proof binds outputs and transaction data',
           },
           {
-            title: 'RailOxide limits the broadcaster fee',
+            title: 'The review shows the maximum fee',
             url:
               RAILOXIDE +
-              'crates/wallet-ops/src/desktop/public_broadcaster/fee_amounts.rs#L76-L90',
+              'bins/wallet/src/root/private_action/generation.rs#L99-L122',
           },
         ],
       },

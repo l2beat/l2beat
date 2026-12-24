@@ -133,7 +133,7 @@ export const fluidkey: BaseProject = {
       'The web and mobile apps are closed source. The stealth account kit and the recovery app are open source.',
     promise: {
       protects: 'recipient',
-      text: 'Hides which account a receiving Safe belongs to from everyone except the payer. Sender, asset, amount and next destination stay public.',
+      text: 'Hides from everyone except the payer and Fluidkey which account a receiving Safe belongs to. Sender, asset, amount and next destination stay public.',
     },
     advice: fluidkeyAdvice,
     attributes: [
