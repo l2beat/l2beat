@@ -1,0 +1,27 @@
+{
+  "id": "17127ca4-eb72-4a49-915a-6744613ac997",
+  "name": "[ALERTS-TEST] [Backend] Loop runs failing (10 or more in 1h)",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "index": ["l2beat-production-*", "l2beat-tvs-production-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "top",
+    "termSize": 100,
+    "timeWindowSize": 1,
+    "timeWindowUnit": "h",
+    "thresholdComparator": ">=",
+    "threshold": [10],
+    "filterKuery": "message.keyword : \"Run failed\"",
+    "termField": "service.name.keyword"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "92fb93e9-e0af-40ea-ad8a-541d21e31b76",
+  "name": "[ALERTS-TEST] [Backend] Indexer updates failing (half or more in 24h)",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-production-*, l2beat-tvs-production-*",
+        "| WHERE message.keyword IN (\"Updating\", \"Update failed\")",
+        "| STATS updating = COUNT(*) WHERE message.keyword == \"Updating\", failed = COUNT(*) WHERE message.keyword == \"Update failed\" BY service.name.keyword",
+        "// the tile: ifelse(updating > 10, failed / updating, 0), red from 0.5",
+        "| WHERE updating > 10 AND failed * 2 >= updating",
+        "| EVAL failure_ratio = ROUND(TO_DOUBLE(failed) / updating, 3)"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

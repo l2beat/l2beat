@@ -1,0 +1,36 @@
+{
+  "id": "edbead87-fbb1-4985-a629-f4777ee5cc50",
+  "name": "[ALERTS-TEST] [Update Monitor] Under 95% of projects discovered",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-update-monitor-prod-*",
+        "| WHERE service.name.keyword == \"UpdateMonitor\" AND message.keyword == \"Full update finished\"",
+        "| STATS succeeded = LAST(parameters.successCount, @timestamp), total = LAST(parameters.totalCount, @timestamp)",
+        "| WHERE TO_DOUBLE(succeeded) / total < 0.95",
+        "| EVAL success_ratio = ROUND(TO_DOUBLE(succeeded) / total, 3)"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

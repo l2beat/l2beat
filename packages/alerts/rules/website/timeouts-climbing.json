@@ -1,0 +1,35 @@
+{
+  "id": "4e2de0d9-b699-4ad0-bb77-fc7b862f0ab8",
+  "name": "[WEBSITE] Timeouts climbing",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "parameters.error.keyword : \"Response timeout\"\n",
+        "language": "kuery"
+      },
+      "index": "5a26f8e1-4d53-4461-98da-1662344a9b3e"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 15,
+    "timeWindowUnit": "m",
+    "threshold": [10],
+    "thresholdComparator": ">",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

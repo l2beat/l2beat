@@ -1,0 +1,32 @@
+{
+  "id": "33c7241b-df69-4f75-af15-a1f9f5c16c44",
+  "name": "[Backend] UOPS notifications failing",
+  "enabled": true,
+  "tags": ["activity", "uops"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "searchSource",
+    "searchConfiguration": {
+      "query": {
+        "query": "message.keyword : (\"Could not deliver a UOPS backfill alert\" or \"Could not notify about UOPS coverage\")",
+        "language": "kuery"
+      },
+      "index": "5a26f8e1-4d53-4461-98da-1662344a9b3e"
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 6,
+    "timeWindowUnit": "h",
+    "threshold": [3],
+    "thresholdComparator": ">=",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

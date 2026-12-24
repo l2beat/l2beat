@@ -1,0 +1,10 @@
+[
+  {
+    "id": "26cb443c-ebe8-47c4-9e24-cfcb98b07726",
+    "reason": "An abuse limit of the public API. Publishing its threshold would tell an abuser how far they can go unnoticed."
+  },
+  {
+    "id": "13eb4228-2b43-4049-864c-63b4b6af013b",
+    "reason": "A disabled test rule that someone made in the Kibana UI."
+  }
+]

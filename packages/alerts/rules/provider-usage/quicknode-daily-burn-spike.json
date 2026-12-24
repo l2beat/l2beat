@@ -1,0 +1,47 @@
+{
+  "id": "82c1ecac-a102-460c-a87d-92da03ed7be4",
+  "name": "[Provider usage] Quicknode daily burn spike",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1h"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "timeWindowSize": 48,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "esqlQuery": {
+      "esql": [
+        "FROM provider-usage*",
+        "| WHERE message == \"Usage\" AND parameters.scope == \"account\"",
+        "    AND parameters.provider == \"quicknode\"",
+        "| EVAL day = DATE_TRUNC(1 day, @timestamp), today = DATE_TRUNC(1 day, NOW())",
+        "| STATS today_max = MAX(CASE(day == today, parameters.usage.used, NULL)),",
+        "        yesterday_max = MAX(CASE(day == today - 1 day, parameters.usage.used, NULL)),",
+        "        lim = MAX(parameters.usage.limit), latest = MAX(@timestamp),",
+        "        start = MAX(parameters.period.start), end = MAX(parameters.period.end)",
+        "| EVAL burn_today = CASE(yesterday_max IS NULL OR today_max < yesterday_max, today_max, today_max - yesterday_max),",
+        "       hours_elapsed = GREATEST(DATE_DIFF(\"hour\", DATE_TRUNC(1 day, latest), latest), 1),",
+        "       daily_budget = lim / DATE_DIFF(\"day\", start, end),",
+        "       burn_vs_budget = (burn_today / hours_elapsed * 24) / daily_budget",
+        "| KEEP burn_today, hours_elapsed, daily_budget, burn_vs_budget",
+        "| WHERE hours_elapsed >= 3 AND burn_vs_budget >= 1.5",
+        ""
+      ]
+    },
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "sourceFields": [],
+    "timeField": "@timestamp",
+    "excludeHitsFromPreviousRun": true
+  }
+}

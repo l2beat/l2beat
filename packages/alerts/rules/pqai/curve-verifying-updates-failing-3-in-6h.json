@@ -1,0 +1,35 @@
+{
+  "id": "905d2f03-e44d-42e5-bf79-aa57220a6e1a",
+  "name": "[PQAI] Curve verifying updates failing (3 in 6h)",
+  "enabled": true,
+  "tags": ["PQAI"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// Any failure but the Dune wait and the unknown-type rule: RPC, Dune or a data check such as \"Block range is not the day\".",
+        "// Every retry is a billed Dune read. Read error.message and error.cause.",
+        "FROM l2beat-production-*",
+        "| WHERE labels.feature.keyword == \"post-quantum\" AND message.keyword == \"Update failed\"",
+        "  AND COALESCE(error.message.keyword, \"\") NOT IN (\"Curve verifying day incomplete on Dune\", \"Unknown transaction types\")",
+        "| STATS failures = COUNT(*), latest = MAX(@timestamp), errors = VALUES(error.message.keyword)",
+        "| WHERE failures >= 3"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 6,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

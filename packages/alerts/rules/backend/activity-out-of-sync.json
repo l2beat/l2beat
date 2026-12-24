@@ -1,0 +1,35 @@
+{
+  "id": "300544c2-5821-45b3-b4b5-3244da5e98e9",
+  "name": "[Backend] Activity out of sync",
+  "enabled": true,
+  "tags": ["activity"],
+  "rule_type_id": ".es-query",
+  "consumer": "logs",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-production-*",
+        "| WHERE message.keyword == \"Metrics\" AND service.name.keyword LIKE \"BlockActivityIndexer:*\"",
+        "| STATS min_current = MIN(parameters.current), max_current = MAX(parameters.current), min_delay = MIN(parameters.delay), logs = COUNT(*) BY service.name.keyword",
+        "| WHERE min_current == max_current AND min_delay > 0"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 2,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 1000,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

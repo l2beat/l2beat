@@ -1,0 +1,32 @@
+{
+  "id": "18eda178-1201-41ab-a213-ed8233ba595b",
+  "name": "[Backend] Ethereum blob notifier not running",
+  "enabled": true,
+  "tags": ["DA"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "service.name.keyword : \"EthereumBlobNotifierIndexer\" and message.keyword : (\"No unmatched blob pairs found\" or \"Sent Discord notification\")",
+        "language": "kuery"
+      },
+      "index": "5a26f8e1-4d53-4461-98da-1662344a9b3e"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 26,
+    "timeWindowUnit": "h",
+    "threshold": [1],
+    "thresholdComparator": "<",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

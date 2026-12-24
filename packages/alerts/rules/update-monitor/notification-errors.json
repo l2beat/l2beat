@@ -1,0 +1,26 @@
+{
+  "id": "1d112094-2959-4740-96d3-b92cb0956e95",
+  "name": "[ALERTS-TEST] [Update Monitor] Notification errors",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "index": ["l2beat-update-monitor-prod-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "thresholdComparator": ">=",
+    "threshold": [1],
+    "filterKuery": "service.name: \"UpdateNotifier\" and (message: \"Discord API error\" or message: \"DiscordClient not setup, notification has not been sent. Did you provide correct .env variables?\" or log.level.keyword : \"ERROR\")"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "36b01228-3d9c-4ab1-b7d7-0a27eabf4b90",
+  "name": "[WEBSITE] 5xx spike",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "message.keyword : \"Request processed\" and parameters.status >= 500\n",
+        "language": "kuery"
+      },
+      "index": "055dfd6d-1826-44ff-9b5f-c41b3e44ecac"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 5,
+    "timeWindowUnit": "m",
+    "threshold": [20],
+    "thresholdComparator": ">",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

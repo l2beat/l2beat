@@ -1,0 +1,35 @@
+{
+  "id": "63165486-2ce4-4e2d-98bc-afc79a884756",
+  "name": "[ALERTS-TEST] [Website] Slow pages (p95 over 3s in 24h)",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-website-prod*",
+        "| WHERE message.keyword == \"Request processed\" AND parameters.status != 301 AND NOT parameters.url.keyword LIKE \"/api/*\"",
+        "| STATS p95_ms = PERCENTILE(parameters.duration, 95), requests = COUNT(*)",
+        "| WHERE p95_ms >= 3000"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

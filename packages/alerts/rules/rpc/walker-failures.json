@@ -1,0 +1,36 @@
+{
+  "id": "7becdd3a-e4e3-4731-ae86-64c64692918a",
+  "name": "[RPC] Walker failures",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "msg:\"Walker exited unexpectedly\" or \"Error inserting logs\" or \"Error resolving reorg\"",
+        "language": "kuery"
+      },
+      "index": "f75487ad-36fe-4ae7-a443-38ee1e85bc02"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 4,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "top",
+    "termField": "chain.keyword",
+    "termSize": 200,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

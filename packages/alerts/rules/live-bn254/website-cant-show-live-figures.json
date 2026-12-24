@@ -1,0 +1,35 @@
+{
+  "id": "74d16111-6442-4a9d-938b-9bc17ae613aa",
+  "name": "[Live BN254] Website can't show live figures",
+  "enabled": true,
+  "tags": ["Live BN254"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// Visitors of /privacy/bn254-flows get hourly figures. The reason is in parameters.reason of the warning.",
+        "// With [Live BN254] Outage firing too, fix the backend loop. Alone, it is the website's read or the hourly data being over 12 h behind.",
+        "FROM l2beat-website-prod*",
+        "| WHERE message.keyword == \"Live BN254 figures unavailable\"",
+        "  OR (message.keyword == \"Request processed\" AND parameters.url.keyword LIKE \"/api/trpc/privacy.liveBn254Tracker*\" AND parameters.status >= 500)",
+        "| STATS events = COUNT(*), last_seen = MAX(@timestamp)",
+        "| WHERE events >= 2"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 5,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

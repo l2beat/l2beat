@@ -1,0 +1,26 @@
+{
+  "id": "cdd47e8a-68f7-4f9d-b3d0-58e169eae07d",
+  "name": "[ALERTS-TEST] [Prices] Snapshot incomplete",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "index": ["l2beat-prices-prod-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 3,
+    "timeWindowUnit": "h",
+    "thresholdComparator": ">=",
+    "threshold": [1],
+    "filterKuery": "service.name.keyword : \"snapshot\" and message.keyword : \"snapshot finished\" and (not parameters.outcome.keyword : \"complete\" or parameters.failedChunks > 0)"
+  }
+}

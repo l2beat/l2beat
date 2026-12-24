@@ -1,0 +1,39 @@
+{
+  "id": "0032cd73-360c-4b16-9312-2609820b3142",
+  "name": "[Backend] Activity indexer silent for 6h",
+  "enabled": true,
+  "tags": ["activity"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword LIKE \"BlockActivityIndexer:*\"",
+        "  AND service.name.keyword != \"BlockActivityIndexer:appchain\" // idle since 2026-11-30, excluded on purpose",
+        "  AND message.keyword IN (\"Heartbeat\", \"Metrics\")",
+        "| EVAL hb_ts = CASE(message.keyword == \"Heartbeat\", @timestamp, NULL),",
+        "  ok_ts = CASE(message.keyword == \"Metrics\" AND parameters.success == true, @timestamp, NULL)",
+        "| STATS first_heartbeat = MIN(hb_ts), last_heartbeat = MAX(hb_ts), last_success = MAX(ok_ts) BY service.name.keyword",
+        "// Heartbeat = indexer is running (archived ones stop). Silent = no successful update since X",
+        "// (or since its first Heartbeat).",
+        "| WHERE last_heartbeat >= NOW() - 2 hours",
+        "  AND COALESCE(last_success, first_heartbeat) < NOW() - 6 hours"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 3,
+    "timeWindowUnit": "d",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 1000,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

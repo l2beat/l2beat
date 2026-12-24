@@ -1,0 +1,32 @@
+{
+  "id": "9243b9dc-0711-447f-aa8d-b8ea9a66bf9c",
+  "name": "[Interop] Partial lanes",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "labels.module: \"interop\" and service.name.keyword: \"InteropAggregatingIndexer\" and message: \"Aggregated interop transfers saved to db\" and parameters.partialLanes > 0",
+        "language": "kuery"
+      },
+      "index": "5a26f8e1-4d53-4461-98da-1662344a9b3e"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 1,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

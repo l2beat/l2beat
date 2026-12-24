@@ -1,0 +1,23 @@
+{
+  "name": "@l2beat/alerts",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "pull": "tsx --env-file-if-exists=.env src/cli.ts pull && biome format --write rules data-views.json",
+    "apply": "tsx --env-file-if-exists=.env src/cli.ts apply",
+    "rekey": "tsx --env-file-if-exists=.env src/cli.ts rekey",
+    "format": "biome format .",
+    "format:fix": "biome format --write .",
+    "lint": "biome check --formatter-enabled=false .",
+    "lint:fix": "biome check --formatter-enabled=false --write .",
+    "test": "mocha",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@l2beat/validate": "workspace:*"
+  },
+  "devDependencies": {
+    "@l2beat/typescript-config": "workspace:*",
+    "tsx": "^4.23.0"
+  }
+}
