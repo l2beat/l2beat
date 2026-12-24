@@ -1,0 +1,24 @@
+# Files where a mistake costs most: published assessments, TVS, the database,
+# public URLs and APIs, and the review process itself. A change here needs an
+# approval from one of its owners, who checks the evidence. docs/code-review.md
+# explains the process, and scripts/review/policy.mts reads this file.
+#
+# The last matching line wins. A line without owners takes its files out.
+
+/packages/config/src/ @sekuba @vincfurc @lucadonnoh @sergeyshemyakov
+/docs/mdbook/ @sekuba @vincfurc @lucadonnoh @sergeyshemyakov
+
+# Written by `l2b discover`. Still needs a reviewer, but any teammate can do it.
+/packages/config/src/projects/**/discovered.json
+/packages/config/src/projects/**/diffHistory.md
+
+/packages/backend/src/modules/tvs/ @mateuszradomski @sdlyy @torztomasz
+/packages/database/prisma/ @mateuszradomski @vilcht @torztomasz
+/packages/public-api/ @mateuszradomski @sdlyy @torztomasz
+/packages/frontend/src/server/routers/ @mateuszradomski @vilcht @torztomasz
+
+/.github/ @mateuszradomski @sdlyy @torztomasz
+/lint/ @mateuszradomski @sdlyy @torztomasz
+/scripts/review/ @mateuszradomski @sdlyy @torztomasz
+/AGENTS.md @mateuszradomski @sdlyy @torztomasz
+/CLAUDE.md @mateuszradomski @sdlyy @torztomasz

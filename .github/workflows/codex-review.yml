@@ -1,0 +1,63 @@
+name: Codex review
+
+# The bot that starts Codex on our own pull requests, and again once the
+# author has pushed fixes and resolved every thread. See docs/code-review.md.
+#
+# Like review-policy.yml, it runs only code from the default branch.
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review]
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: '*/10 * * * *'
+
+permissions: {}
+
+jobs:
+  ask:
+    if: >-
+      github.repository == 'l2beat/l2beat' &&
+      ((github.event_name == 'pull_request_target' &&
+          !github.event.pull_request.draft) ||
+        github.event_name == 'schedule' ||
+        (github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+          startsWith(github.event.comment.body, '/codex-review')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
+    # One at a time for each pull request, and one sweep, so none asks twice
+    concurrency:
+      group: codex-review-${{ github.event.pull_request.number || github.event.issue.number || 'sweep' }}
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/CODEOWNERS
+            .nvmrc
+            scripts/review
+          sparse-checkout-cone-mode: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - name: Ask Codex
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODEX_REVIEW_TOKEN: ${{ secrets.CODEX_REVIEW_TOKEN }}
+          EVENT: ${{ github.event_name }}
+          NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+          COMMENTER: ${{ github.event.comment.user.login }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          case "$EVENT" in
+            pull_request_target) node scripts/review/bot.mts start "$NUMBER" ;;
+            issue_comment) node scripts/review/bot.mts again "$NUMBER" "$COMMENTER" ;;
+            schedule) node scripts/review/bot.mts sweep ;;
+          esac
