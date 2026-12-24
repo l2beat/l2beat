@@ -5,10 +5,11 @@ const HOLD_MS = 150
 /**
  * How far a finger travels before its direction counts. iOS starts to scroll
  * after ~10px and cannot be stopped then, and one fast move can cover that,
- * so sideways counts almost at once.
+ * so a clearly sideways move counts almost at once. A slanted one waits: a
+ * thumb often starts a vertical swipe that way.
  */
 const SIDEWAYS_SLOP = 2
-const VERTICAL_SLOP = 6
+const SLOP = 6
 /** Parts of a chart that scroll by touch: a tall tooltip, a row's label. */
 const SCROLLS = '[data-chart-tooltip], [data-chart-row-labels]'
 
@@ -45,8 +46,11 @@ export function useHoldPageWhileScrubbing(ref: RefObject<HTMLElement | null>) {
         const dx = Math.abs(touch.clientX - start.x)
         const dy = Math.abs(touch.clientY - start.y)
         const rested = event.timeStamp - start.time >= HOLD_MS
-        if (rested || (dx >= SIDEWAYS_SLOP && dx >= dy)) gesture = 'scrub'
-        else if (dy >= VERTICAL_SLOP) gesture = 'scroll'
+        const sideways = dx >= SIDEWAYS_SLOP && dx >= 2 * dy
+        if (rested || sideways) gesture = 'scrub'
+        else if (Math.max(dx, dy) >= SLOP) {
+          gesture = dx >= dy ? 'scrub' : 'scroll'
+        }
       }
       if (gesture === 'scrub' && event.cancelable) event.preventDefault()
     }
