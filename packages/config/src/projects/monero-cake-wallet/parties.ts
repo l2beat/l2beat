@@ -28,7 +28,7 @@ export const moneroCakeWalletParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'Your payout could come from any Monero holder. The chain records about 28,000 transactions a day. A similar amount returning soon after your deposit can still link both swaps.',
+      text: 'Your payout could come from any Monero holder. The chain records about 32,000 transactions a day. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
         {
           title: 'Transactions a day, sampled over 30 days',
@@ -81,7 +81,7 @@ export const moneroCakeWalletParties = defineParties({
     who: "Swap services such as ChangeNOW, and Cake's default nodes",
     privacy: {
       sentiment: 'bad',
-      text: 'Each swap service receives your addresses and the amount. Together, the services can match both swaps. Any of them can demand identification before it pays you.',
+      text: 'Each swap service receives your addresses and the amount. Together, the services can match both swaps. A service such as ChangeNOW can demand identification before it pays you.',
       improvement: {
         to: 'warning',
         text: 'Offer atomic swaps that reach 50 users with similar amounts. Let the app send the XMR to itself three times between swaps.',

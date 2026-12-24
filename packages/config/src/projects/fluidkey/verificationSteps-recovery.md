@@ -29,6 +29,8 @@ On 25 December 2026 the [web app](https://app.fluidkey.com) loaded `entrypoint-7
 1. Search for `buildAcceptStepApprovals`. When you confirm an action, the app asks the server for its steps with `GET_ACTION`. It signs every step in the answer. No code compares the steps with the recipient or amount on the screen.
 2. Search for `viewingKeyInitialNode`. At signup the app sends this node with both public keys. The server derives the viewing key of every payment from it.
 
+3. Search for `IsAddressOwnedBySmartAccount`. The address check in the app is this query. It asks the same server that created the address.
+
 We read this code and did not submit a funded payment.
 
 ## Check how high a Safe number can go

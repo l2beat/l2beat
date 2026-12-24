@@ -98,7 +98,7 @@ export function interfoldParties(v: {
       },
       liveness: {
         sentiment: 'warning',
-        text: 'Interfold runs both endpoints that the app reads the blockchain from. Using your own node means changing and building the app yourself.',
+        text: 'Interfold runs both endpoints that the app reads the blockchain from. Using your own node means building the app yourself.',
         improvement: {
           to: 'good',
           text: "Publish a release with a setting for the user's own node.",

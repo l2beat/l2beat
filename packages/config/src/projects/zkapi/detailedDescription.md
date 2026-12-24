@@ -1,4 +1,4 @@
-With zkAPI you deposit ETH once and pay for AI requests from it. No request names the deposit that pays for it. Deposits and withdrawals are public. The model provider can read your prompts.
+With zkAPI you deposit ETH once and pay for AI requests from it. No request names the deposit that pays for it. Deposits and withdrawals are public.
 
 ### Architecture
 
@@ -18,7 +18,7 @@ Open Anonymity also runs the indexer and a challenger that disputes escapes from
 
 ### Keys
 
-Keep the deposit secret and the latest signed balance that the app saves. You need both to recover unused ETH on your own.
+The deposit secret and the latest signed balance are the only way to recover unused ETH on your own. The app keeps both in your browser and offers no export. Clearing the site data deletes them.
 
 ### App
 
@@ -26,13 +26,13 @@ OA Chat is a hosted browser app with local build instructions. It fetches the wh
 
 ### Providers and verifier
 
-OpenRouter and the model provider can [read prompts and responses](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/zkapi-clientd/docs/PRIVACY.md) and link requests under one key. Open Anonymity's stations hold the OpenRouter accounts. A verifier in an attestable Azure confidential container checks that each station's account disables provider logging. Its attested image rebuilds from [public source](https://github.com/OpenAnonymity/oa-verifier/tree/a2916c6af618ee46a851af28dee201606de895d8). A station whose settings it cannot read stays approved for up to seven days after its last pass. OA Chat pins only the verifier's address and leaves the attestation check to you. When the verifier is unreachable, OA Chat still accepts a station-signed key and shows "Key not verified".
+OpenRouter and the model provider can [read prompts and responses](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/zkapi-clientd/docs/PRIVACY.md) and link requests under one key. Open Anonymity's stations, which issue the keys, hold the OpenRouter accounts. A verifier in an attestable Azure confidential container checks that each station's account disables provider logging. Its attested image rebuilds from [public source](https://github.com/OpenAnonymity/oa-verifier/tree/a2916c6af618ee46a851af28dee201606de895d8). A station whose settings it cannot read stays approved for up to seven days. OA Chat pins only the verifier's address and leaves the attestation check to you. If the verifier does not answer or approve, OA Chat still uses the key and shows "Key not verified".
 
 ### Exits
 
 If Open Anonymity refuses to close your deposit, you can request an escape with your latest signed balance. The vault must be unpaused and the deposit active. Anyone can finalize the escape after {{challengePeriod}} unless Open Anonymity challenges it.
 
-A valid challenge shows that you used that balance for a request. It cancels the escape and lets Open Anonymity link that request to your deposit. You need a newer signature to try again. If the deposit expires while active, anyone can send its balance to the treasury.
+A valid challenge shows that you used that balance for a request. It cancels the escape and lets Open Anonymity link that request to your deposit. You need a newer signature to try again. After the expiry anyone can send the full deposit to the treasury, unless an escape is pending.
 
 ### Fees
 

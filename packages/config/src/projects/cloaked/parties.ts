@@ -8,12 +8,12 @@ const VERIFICATION =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source. Put each release on IPFS with a build recipe that gives the same hash. Let the passkey or the backup file unlock that copy.',
+  text: 'Publish the source and a build recipe that gives the same hash. Put each release on IPFS and let the backup file unlock it there.',
 } as const
 
 const CROWD = {
   to: 'good',
-  text: 'Let each account claim one public token at an address of its own. Reach 1,000 claims.',
+  text: 'Let each account claim one public token at a separate address, which makes accounts countable. Reach 1,000 claims.',
 } as const
 
 const FEE_PAYERS = {
@@ -34,7 +34,7 @@ export const cloakedParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'Any account behind about 3,000 fee-paying addresses could own yours. One account can have many of them. Counting ten as one user leaves about 300.',
+      text: 'About 3,000 addresses have paid Cloaked’s fee account. We count ten addresses as one user, which leaves about 300. Any of them could own your address.',
       improvement: CROWD,
       sources: [FEE_PAYERS],
     },
@@ -78,7 +78,7 @@ export const cloakedParties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: "Cloaked's server numbers your addresses. It can pick a number you would never find and lock the funds there. The open recovery tool derives all ordinary addresses and their keys without Cloaked.",
+      text: "Cloaked's server gives each address a number that you need to compute its key. It can pick one too high to search for and lock the funds. The open recovery tool tries numbers in order and finds only low ones.",
       improvement: {
         to: 'warning',
         text: 'Let the vault refuse address numbers far above the last one used.',
@@ -96,7 +96,7 @@ export const cloakedParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed and still execute it next to your second try.',
+      text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed and still execute it. If you try again, you pay twice.',
       improvement: {
         to: 'good',
         text: 'Give each signed send a short expiry. Let a second try cancel the first.',
@@ -131,7 +131,7 @@ export const cloakedParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'Only a key derived from your spending key controls the address. The two keys can redirect payments sent to your name.',
+      text: 'Only a key derived from your spending key controls the address. The two keys can redirect payments to your name, which the scope excludes.',
       sources: [
         {
           title: 'The address is built from the recipient’s public key',
@@ -144,7 +144,7 @@ export const cloakedParties = defineParties({
   codebreaker: {
     privacy: {
       sentiment: 'warning',
-      text: 'Breaking elliptic curves links none of a passkey account’s addresses. The chain holds no announcements. You hide among about 300 users.',
+      text: 'Breaking elliptic curves links none of a passkey account’s addresses. The app publishes nothing onchain that ties an address to an account. You hide among about 300 users.',
       improvement: CROWD,
       sources: [
         {
@@ -169,10 +169,10 @@ export const cloakedAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Receive',
-    text: 'Create a fresh address for each payment. Click "Verify this address is controlled by your Cloaked wallet" and share it only if it passes. Cloaked chooses the address behind a name or a payment link.',
+    text: 'Create a fresh address for each payment. Use it only if "Verify this address is controlled by your Cloaked wallet" passes. Share the address itself, since Cloaked chooses the address behind a name or a payment link.',
   },
   {
     name: 'Spend',
-    text: 'Pick one address at a time in Advanced Control. Send to an address with no public link to you, since Cloaked resolves names for you. Space out related payments and avoid distinctive amounts.',
+    text: 'Pick one address at a time in Advanced Control. Paste an address with no public link to you instead of a name, which Cloaked resolves. Space out related payments and avoid distinctive amounts.',
   },
 ]

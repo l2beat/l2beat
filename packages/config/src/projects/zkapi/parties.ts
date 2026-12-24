@@ -1,5 +1,5 @@
 import { defineParties, setupPower } from '../../common/parties'
-import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
+import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep, TrustedSetup } from '../../types'
 
 const SRC =
@@ -75,6 +75,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
           {
             title: 'Active deposits at Ethereum block 26,670,654',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-anonymity.md',
+            checked: '2026-12-20',
           },
           {
             title: 'Each request reveals its time and budget',
@@ -133,7 +134,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
       },
       liveness: {
         sentiment: 'bad',
-        text: 'The owner, a single key, can pause deposits and new withdrawals without notice. An escape requested before the pause still completes.',
+        text: 'The owner, a single key, can pause deposits and new withdrawals without notice. An escape, the exit without Open Anonymity, still completes if it started before the pause.',
         improvement: SELF_RECOVERY,
         sources: [
           {
@@ -144,7 +145,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can also hold you until then, because a request you sent it cancels your escape.`,
+        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can also hold it until then. It can withhold the signed balance after a request and cancel your escape with that request.`,
         improvement: SELF_RECOVERY,
         sources: [
           {
@@ -179,10 +180,10 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
   })
 }
 
-export const zkApiAdvice: PrivacyAdviceStep[] = [
+export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   {
     name: 'Set up',
-    text: A.torBrowser,
+    text: `${A.ipHidingRoute('a regular browser')} The app keeps your deposit secret only in that browser and offers no export. ${toolLink('torBrowser')} and private windows delete it when they close.`,
 
     outside: true,
   },
@@ -192,6 +193,10 @@ export const zkApiAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Chat',
-    text: 'Leave your name, addresses and other identifying details out of prompts, since the provider can read them.',
+    text: `Stop when the app shows "Key not verified". The app could not confirm that the provider's logging is off. Leave your name, addresses and other identifying details out of prompts.`,
+  },
+  {
+    name: 'Withdraw',
+    text: `Withdraw before the deposit expires, about ${v.noteTtl} after you made it. After that anyone can send the full deposit to the treasury.`,
   },
 ]

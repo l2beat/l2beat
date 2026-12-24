@@ -139,7 +139,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       safety: {
         sentiment: 'warning',
-        text: 'If you pay gas in another token than you send, Hinkal can inflate the fee. With ETH for both, the wallet signs recipient, amount and fee. Hinkal can still report a payment as failed and execute it, and you pay twice if you try again.',
+        text: 'If you pay gas in another token than you send, Hinkal can inflate the fee. With ETH for both, the wallet signs recipient, amount and fee. Hinkal can also report a payment as failed and still execute it next to your second try.',
         improvement: {
           to: 'good',
           text: 'Convert the fee at a price the user has seen. Give each payment a short expiry and let a second try cancel the first.',
@@ -231,7 +231,7 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Pay in ETH on Ethereum. Send only if the wallet shows the gas fee in ETH. If you pay gas in another token than you send, Hinkal can inflate the fee. Skip scheduled sends, deposit addresses and bridges.',
+    text: 'Pay in ETH on Ethereum. Send only if the wallet shows the gas fee in ETH too. Skip scheduled sends, deposit addresses and bridges.',
   },
   {
     name: 'Wait',

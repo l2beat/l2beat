@@ -81,10 +81,10 @@ export const fluidkeyParties = (v: {
       },
       liveness: {
         sentiment: 'bad',
-        text: "Fluidkey's server numbers your Safes. It can pick a number you would never find and lock the funds there. The open recovery app SARA derives all ordinary Safes and their keys without Fluidkey.",
+        text: "Fluidkey's server gives each Safe a number that you need to compute its key. It can pick one too high to search for and lock the funds. The open recovery app SARA tries numbers in order and finds only low ones.",
         improvement: {
-          to: 'good',
-          text: "Let the app create addresses, find payments and spend them through any RPC, without Fluidkey's servers.",
+          to: 'warning',
+          text: 'Let the app derive each Safe itself and refuse numbers far above the last one used.',
         },
         sources: [
           {
@@ -104,7 +104,7 @@ export const fluidkeyParties = (v: {
       },
       safety: {
         sentiment: 'bad',
-        text: "One confirmation signs every transfer in the list that Fluidkey's server returns. The list can name other recipients and all your Safes.",
+        text: "Fluidkey's server creates your receiving addresses and can return one that is not yours. One confirmation signs every transfer in its list, which can name other recipients and all your Safes.",
         improvement: {
           to: 'good',
           text: 'Let the app derive each receiving address itself. Before it signs, let it compare every transfer with the recipient and amount the user entered.',
@@ -142,7 +142,7 @@ export const fluidkeyParties = (v: {
       },
       safety: {
         sentiment: 'good',
-        text: 'Without auto-earn no module can move funds from your Safe. The resolver multisig can redirect payments sent to your name.',
+        text: 'Without auto-earn no module can move funds from your Safe. The resolver multisig can redirect payments to your name, which the scope excludes.',
         sources: [
           {
             title: "The app's Safes match a 1/1 Safe without modules",
@@ -158,7 +158,7 @@ export const fluidkeyParties = (v: {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'Breaking elliptic curves links none of your Safes while your sign-in wallet has never sent a transaction. The chain holds no announcements.',
+        text: 'Breaking elliptic curves links none of your Safes while your sign-in wallet has never sent a transaction. The app publishes nothing onchain that ties a Safe to your account.',
         sources: [
           {
             title: 'A hashed secret separates each one-time owner',
@@ -177,7 +177,7 @@ export const fluidkeyParties = (v: {
 export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Sign in',
-    text: `${A.torBrowser} Connect a new wallet that has never sent a transaction. With a Google, Apple, email or Farcaster login, Privy creates that wallet and holds part of its key.`,
+    text: `${A.torBrowser} Under Advanced choose Connect Wallet and scan the code with a phone wallet that has never sent a transaction. Skip the Google, Apple, email and Farcaster logins, since Privy then holds part of your key.`,
 
     outside: true,
   },

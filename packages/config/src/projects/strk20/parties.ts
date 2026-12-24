@@ -21,7 +21,7 @@ export const strk20Parties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 75 addresses could have made the same withdrawal of 200 dollars, in STRK or in USDC.',
+      text: 'About 75 addresses could have made the same withdrawal of 5,000 STRK or 200 USDC.',
       improvement: {
         to: 'good',
         text: 'Reach 1,000 depositors of at least 200 dollars who keep their funds in the pool.',
@@ -57,13 +57,13 @@ export const strk20Parties = defineParties({
     },
   },
   servers: {
-    who: "Starknet Holdings' gateway, StarkWare's discovery service and AVNU's paymaster",
+    who: "Starknet Holdings' gateway, StarkWare's discovery service, AVNU's paymaster and the screener",
     privacy: {
       sentiment: 'bad',
       text: "Starknet Holdings' gateway receives your viewing key, which opens your whole history. Payments and withdrawals can avoid that with your own discovery service and prover. Deposits cannot.",
       improvement: {
         to: 'warning',
-        text: 'Give the screening signature to users who prove their own deposits.',
+        text: 'Let the screener sign deposits that users prove themselves.',
       },
       sources: [
         {
@@ -84,10 +84,10 @@ export const strk20Parties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: 'The screening service signs deposits only for provers it accepts. If it refuses, you cannot deposit. You can run your own prover for payments and withdrawals.',
+      text: 'The screener signs deposits only from provers it has registered. If it refuses, you cannot deposit. You can run your own prover for payments and withdrawals.',
       improvement: {
         to: 'warning',
-        text: 'Give the screening signature to users who prove their own deposits.',
+        text: 'Let the screener sign deposits that users prove themselves.',
       },
       sources: [
         {
@@ -104,7 +104,7 @@ export const strk20Parties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'Your signature fixes recipient, amount and fee. The prover can report a payment as failed and still execute it next to your second try.',
+      text: 'Your signature fixes recipient, amount and fee, but never expires. Starknet Holdings can report a payment as failed, hide the note it spends and execute it next to your second try.',
       improvement: {
         to: 'good',
         text: 'Give each signed payment a short expiry. Let a second try cancel the first.',
@@ -125,7 +125,7 @@ export const strk20Parties = defineParties({
     who: "7/12 and 2/4 multisigs, the auditor, the screener, StarkWare's sequencers",
     privacy: {
       sentiment: 'bad',
-      text: "The auditor key opens every user's viewing key and history. StarkWare names Financial Privacy Inc as its holder. The 7/12 multisig can replace it at once.",
+      text: "The auditor key opens every user's viewing key and history. StarkWare says that Financial Privacy Inc holds it and the 7/12 multisig keeps a backup. That multisig can also replace the key at once.",
       improvement: {
         to: 'warning',
         text: 'Stop encrypting viewing keys and user addresses to the auditor and let users replace their viewing key. Delay every multisig change by 7 days.',
@@ -145,7 +145,7 @@ export const strk20Parties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: "StarkWare's sequencers can leave out your withdrawal. Starknet has no way to force it. The screener can refuse your deposit.",
+      text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 multisig can halt the pool with an upgrade.",
       improvement: {
         to: 'warning',
         text: 'Let users force transactions on Starknet and deposit without the screener. Delay every multisig change by 7 days.',
@@ -156,11 +156,12 @@ export const strk20Parties = defineParties({
           title: "Each deposit needs the screener's fresh signature",
           url: SNP + 'packages/privacy/src/privacy.cairo#L858-L943',
         },
+        { section: 'upgrades-and-governance' },
       ],
     },
     safety: {
       sentiment: 'bad',
-      text: 'The 7/12 multisig can upgrade the pool at once and take the pooled funds.',
+      text: 'The 7/12 multisig can upgrade the pool at once and take the pooled funds. Its threshold is below the 75% that Stage 1 asks of a security council. A 2/4 multisig can do the same after one day.',
       improvement: {
         to: 'warning',
         text: "Give upgrade rights only to a public council that meets Stage 1. Remove the 2/4 multisig's right to upgrade.",

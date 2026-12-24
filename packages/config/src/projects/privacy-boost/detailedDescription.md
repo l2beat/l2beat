@@ -12,7 +12,7 @@ The enclave, an isolated server, collects the payments and withdrawals that user
 
 1. **Deposit.** You deposit tokens yourself, or anyone sends them to a portal address that you create. A sweep then moves them into the pool. Depositor, token and amount are public.
 2. **Transfer.** You sign a payment. The enclave includes it in the next epoch.
-3. **Gift.** A gift note goes to its recipient, or back to you after a deadline. {{giftRoutes}}
+3. **Gift.** A gift can pay a wallet that has no account yet. The recipient claims it, or you take it back after a deadline. {{giftRoutes}}
 4. **Withdraw.** The pool pays any address and can call an approved DeFi contract. Recipient, token and amount are public.
 
 ### Keys
@@ -27,7 +27,7 @@ The hosted wallet at app.privacyboost.io is the only public app. Each visit load
 
 ### Exits
 
-If the relay stops serving you, you can prove a forced withdrawal of up to {{maxForcedInputs}} notes on your device. Anyone can execute it {{forcedWithdrawalDelay}} later. No open tool builds this proof yet. The circuits and proving keys are public.
+The contracts accept a forced withdrawal of up to {{maxForcedInputs}} notes without the relay. Anyone can execute it {{forcedWithdrawalDelay}} after the request. No released tool builds the proof it needs. The circuits and proving keys are public.
 
 ### Fees
 

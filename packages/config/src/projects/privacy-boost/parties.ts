@@ -1,4 +1,5 @@
 import { defineParties, getForgingCost, setupPower } from '../../common/parties'
+import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
@@ -115,7 +116,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
       who: `Sunnyside Labs' enclave and relay, a ${multisig} admin multisig`,
       privacy: {
         sentiment: 'bad',
-        text: "Sunnyside Labs' enclave reads every transfer and note. Its code is unpublished. The contracts accept transfers only from the company's relay.",
+        text: `Sunnyside Labs' enclave, whose code is unpublished, reads every transfer and note. The contracts accept transfers only from the company's relay. The ${multisig} multisig can appoint auditors who can read past payments too.`,
         improvement: {
           to: 'warning',
           text: 'Let the contracts accept only an attested enclave that users can rebuild. Delay every admin change by 7 days and keep earlier activity closed to new auditors.',
@@ -126,34 +127,42 @@ export function privacyBoostParties(multisig: string, delay: string) {
             url: PROTOCOL + 'contracts/src/interfaces/IStructs.sol#L51-L56',
           },
           { contract: 'PrivacyBoost', title: 'allowedRelays has one entry' },
+          {
+            contract: 'AuditGateway',
+            title: 'Only the owner can appoint auditors',
+          },
         ],
       },
       liveness: {
         sentiment: 'bad',
-        text: `The relay can refuse your payment or withdrawal. A forced withdrawal takes ${delay} and publishes your account and the notes it spends.`,
+        text: `The relay can refuse your payment or withdrawal. A forced withdrawal publishes your account and needs a proof that no released tool builds. The ${multisig} multisig can block every exit with an upgrade.`,
         improvement: {
           to: 'warning',
           text: 'Let users prove and submit private withdrawals themselves. Delay every change by both multisigs by 7 days.',
         },
         sources: [
           {
-            contract: 'PrivacyBoost',
-            title: 'requestForcedWithdrawal and submitEpoch',
-          },
-          {
             title: 'A forced withdrawal publishes account and notes',
-            url: `${PROTOCOL}contracts/src/interfaces/IPrivacyBoost.sol#L582-L591`,
+            url:
+              PROTOCOL + 'contracts/src/interfaces/IPrivacyBoost.sol#L582-L591',
           },
+          { section: 'upgrades-and-governance' },
         ],
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${multisig} multisig can upgrade the pool at once and take the pooled funds. A forced withdrawal takes ${delay}.`,
+        text: `The ${multisig} multisig can upgrade the pool at once and take the pooled funds. Leaving without the relay takes ${delay}.`,
         improvement: {
           to: 'warning',
           text: 'Let users prove and submit private withdrawals themselves. Delay every change by both multisigs by 7 days.',
         },
-        sources: [{ section: 'upgrades-and-governance' }],
+        sources: [
+          { section: 'upgrades-and-governance' },
+          {
+            contract: 'PrivacyBoost',
+            title: 'forcedWithdrawalDelay is 3,024,000 blocks of 200 ms',
+          },
+        ],
       },
     },
     codebreaker: {
@@ -186,6 +195,6 @@ export function privacyBoostParties(multisig: string, delay: string) {
 export const privacyBoostAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Withdraw',
-    text: 'Withdraw through the relay. A forced withdrawal publishes your account and the notes it spends.',
+    text: `Withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
   },
 ]

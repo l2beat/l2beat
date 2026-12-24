@@ -1,6 +1,5 @@
 import { defineParties } from '../../common/parties'
 
-import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
 const RECOVERY =
@@ -94,7 +93,7 @@ export function zamaCwParties(v: {
       },
       liveness: {
         sentiment: 'warning',
-        text: 'Zama can refuse your address or your requests. A separate client can send them straight to the Gateway, the blockchain Zama uses for these requests, and pay the fees in ETH and ZAMA.',
+        text: 'Zama screens your address before every transaction and can refuse it. Your own client can send requests straight to the Gateway, the blockchain Zama uses for them, and pay the fees in ETH and ZAMA.',
         improvement: {
           to: 'good',
           text: "Release an app that skips Zama's screening and relay and submits to the Gateway itself.",
@@ -147,7 +146,7 @@ export function zamaCwParties(v: {
         text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Each transfer also needs signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, which check encrypted amounts. Circle can block a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
-          text: 'Let anyone join the coprocessors and decryption operators, let every pause end by itself and delay other changes by 7 days. Make WETH the default token, because Circle can freeze USDC.',
+          text: 'Let anyone who runs the rebuildable enclave join as coprocessor or decryption operator. Let every pause end by itself, delay other changes by 7 days and make WETH the default token.',
         },
         sources: [
           { contract: 'ConfidentialUSDCWrapper' },
@@ -202,7 +201,7 @@ export function zamaCwParties(v: {
       // input, so a forged one can hold values that break the balance check.
       safety: {
         sentiment: 'bad',
-        text: 'A forged input proof can mint cUSDC and drain the USDC behind it. Forging takes the setup secrets of the 13 decryption operators or a break of elliptic curves.',
+        text: 'Every encrypted amount carries a proof. A forged one can mint cUSDC and drain the USDC behind it. Forging takes the setup secrets of at most 13 decryption operators, fewer than the 30 we ask for.',
         improvement: {
           to: 'warning',
           text: 'Hold an announced, open ceremony with at least 30 publicly identified contributors. Publish every contribution.',
@@ -222,7 +221,7 @@ export function zamaCwParties(v: {
 export const zamaCwAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: 'Decline the prompt to share analytics with Google Analytics and Sentry.',
+    text: "Connect an address with past transactions on Ethereum, since Zama's screening refuses unused ones. Decline the prompt to share analytics with Google Analytics and Sentry.",
   },
   {
     name: 'Pay',
@@ -230,6 +229,6 @@ export const zamaCwAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Unwrap',
-    text: `Unwrap only what you need and only after a while. ${A.commonAmounts}`,
+    text: 'Unwrap only what you need and only after a while. An unwrap right after a payment arrives can reveal its amount. Splitting does not help, since anyone can add up the unwraps of an address.',
   },
 ]

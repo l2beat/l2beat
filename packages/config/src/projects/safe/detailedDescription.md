@@ -22,8 +22,4 @@ No upgrade applies to all accounts. Only an account's owners, or a module they e
 
 Safe Labs runs the Safe{Wallet} app, its Client Gateway and the transaction service that stores proposals and signatures. The contracts need none of them.
 
-Two open apps work with only an Ethereum RPC and pass signatures by link. [Eternal Safe](https://github.com/eternalsafe/wallet) handles v{{v130}} and v{{v141}}. [localsafe.eth](https://github.com/Cyfrin/localsafe.eth) handles v{{v150}}. Its developers call it a project in early development.
-
-### L2 variants
-
-Each version's L2 variant also emits an event for every executed transaction. Apps can then index Safe activity on chains without transaction tracing.
+To sign without Safe Labs' page and gateway, create the payment in one of two open apps. They need only an Ethereum RPC and pass signatures by link. [Eternal Safe](https://github.com/eternalsafe/wallet) handles v{{v130}} and v{{v141}}. [localsafe.eth](https://github.com/Cyfrin/localsafe.eth) handles v{{v150}}. Its developers call it a project in early development.

@@ -71,7 +71,7 @@ export function payyParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "Only Payy's servers deliver notes and accept payments. Its node has been offline since the halt. The backend can also block a single wallet.",
+        text: "Only Payy's servers deliver notes and accept payments. Its node is offline. The backend can also block a single wallet.",
         sources: [
           {
             title: "Payy's node answers every request with an error",
@@ -86,7 +86,7 @@ export function payyParties(multisig: string) {
       },
       safety: {
         sentiment: 'warning',
-        text: 'Payy holds the private keys of payment links and card top-ups and could take one such payment. Opening a payment link also sends its secret to an analytics service.',
+        text: 'Payy holds the private keys of payment links and card top-ups and could take one such payment.',
         sources: [
           {
             title: "The backend receives a note's private key",
@@ -96,14 +96,6 @@ export function payyParties(multisig: string) {
             title:
               'Kinds of notes the backend holds: ramp, deposit link, withdraw link',
             url: PAYY + 'pkg/notes-interface/src/data.rs#L123-L142',
-          },
-          {
-            title: "The link's secret is the part after #",
-            url: PAYY + 'app/packages/payy-client/src/links.ts#L68-L80',
-          },
-          {
-            title: 'The link page runs analytics with default settings',
-            url: PAYY + 'app/packages/link/src/config/posthog.ts#L10-L18',
           },
         ],
       },
@@ -122,7 +114,7 @@ export function payyParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: 'Only Payy can prove payments and withdrawals. It has stopped. Nothing else releases a balance.',
+        text: 'Only Payy can prove payments and withdrawals. It has stopped. You cannot release a balance on your own.',
         sources: [
           { contract: 'RollupV1', title: 'Only a prover can update the state' },
         ],

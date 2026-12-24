@@ -1,6 +1,6 @@
 Fluidkey gives you a fresh receiving address for every payment and shows them all as one account. A payer sends to an address or to your name, such as l2beat.fkey.eth. Outsiders see separate payments. Fluidkey sees them all.
 
-Your keys control the addresses. Fluidkey holds a second key that only finds them. It creates the addresses, reads their balances and submits every send.
+Your keys control the addresses. Fluidkey holds a second key, the viewing key, that only finds them. It creates the addresses, reads their balances and submits every send.
 
 ### Flow
 
@@ -14,7 +14,7 @@ Your keys come from a wallet signature and a four-digit PIN. With a Google, Appl
 
 ### App
 
-The web app reads the chain through Fluidkey's proxy to Alchemy. Its "Verify address ownership" check asks Fluidkey's own server, which cannot expose a false address from that server. Plausible and Intercom receive your username. Sentry receives app errors. Over Tor the 20 MB of code can take minutes to load. The mobile app updates its code from Expo between store releases.
+The web app reads the chain through Fluidkey's proxy to Alchemy. Its "Verify address ownership" check asks the server that created the address. It cannot catch a false one. Plausible and Intercom receive your username. Sentry receives app errors. Over Tor the 20 MB of code can take minutes to load. The mobile app updates its code from Expo between store releases.
 
 Noah, Bridge, Persona and Sumsub handle banking and identity checks. [Fluidkey receives your identity details](https://www.fluidkey.com/privacy) after verification.
 
@@ -32,4 +32,4 @@ Fluidkey computes a score for each account, partly from its balance. Claiming it
 
 ### Fees
 
-On Ethereum you pay the gas shown in the app. Other chains include [20 free sends a day](https://docs.fluidkey.com/readme/fee-structure). Auto-earn is free, except for USDC on Base in the Yield profile, where a Morpho fee wrapper takes 1% APY. Bank transfers up to $3,000 a month carry no volume fee, or $20,000 from a score of 10,000. Above that it is [0.10% to 0.30%](https://docs.fluidkey.com/readme/bank). SWIFT and Fedwire transfers cost $25 each, with free ones from an average balance of $50,000.
+On Ethereum you pay the gas shown in the app. Other chains include [20 free sends a day](https://docs.fluidkey.com/readme/fee-structure). Auto-earn is free, except for 1% a year on USDC on Base in the Yield profile. Bank transfers have [their own fees](https://docs.fluidkey.com/readme/bank).
