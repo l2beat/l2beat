@@ -199,7 +199,13 @@ export class InteropFinancialsLoop extends TimeLoop {
           skippedValuations.push(skipped)
         }
       }
-      if (isDstValueImplausible(update)) {
+      if (isDstValueImplausible(t.transfer.srcRawAmount, update)) {
+        this.logger.info('Implausible destination value dropped', {
+          plugin: t.transfer.plugin,
+          transferId: t.transfer.transferId,
+          srcValueUsd: update.srcValueUsd,
+          dstValueUsd: update.dstValueUsd,
+        })
         update.dstValueUsd = null
       }
       return {
@@ -398,13 +404,19 @@ export class InteropFinancialsLoop extends TimeLoop {
   }
 }
 
-function isDstValueImplausible({
-  srcPrice,
-  srcValueUsd,
-  dstValueUsd,
-}: InteropTransferUpdate): boolean {
-  // A price that CoinGecko does not know is stored as 0.
-  if (!srcPrice || srcValueUsd === null || dstValueUsd === null) {
+function isDstValueImplausible(
+  srcRawAmount: bigint | undefined,
+  { srcPrice, srcValueUsd, dstValueUsd }: InteropTransferUpdate,
+): boolean {
+  // An amount that a plugin does not know can be 0, and so can a price that
+  // CoinGecko does not know. An amount that only rounds to 0 is known: orders
+  // that pay 1 wei have been used to send the same tokens in circles.
+  if (
+    !srcRawAmount ||
+    !srcPrice ||
+    srcValueUsd === null ||
+    dstValueUsd === null
+  ) {
     return false
   }
   return dstValueUsd > MAX_DST_TO_SRC_VALUE_RATIO * srcValueUsd

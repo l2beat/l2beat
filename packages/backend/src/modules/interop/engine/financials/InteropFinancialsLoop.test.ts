@@ -1017,6 +1017,10 @@ describe(InteropFinancialsLoop.name, () => {
         'ethereum',
         EthereumAddress.random(),
       )
+      const divisible = DeployedTokenId.from(
+        'ethereum',
+        EthereumAddress.random(),
+      )
       const received = DeployedTokenId.from(
         'arbitrum',
         EthereumAddress.random(),
@@ -1026,6 +1030,8 @@ describe(InteropFinancialsLoop.name, () => {
         { transferId: 'dst11x', src: paid, srcRaw: 5n, dstRaw: 55n },
         { transferId: 'src11x', src: paid, srcRaw: 55n, dstRaw: 5n },
         { transferId: 'srcUnpriced', src: unpriced, srcRaw: 5n, dstRaw: 55n },
+        { transferId: 'srcUnknown', src: paid, srcRaw: 0n, dstRaw: 55n },
+        { transferId: 'src1Wei', src: divisible, srcRaw: 1n, dstRaw: 55n },
       ]
       const interopTransfer = mockObject<Database['interopTransfer']>({
         getUnprocessed: mockFn().resolvesTo(
@@ -1059,6 +1065,7 @@ describe(InteropFinancialsLoop.name, () => {
               new Map([
                 ['paid', 1],
                 ['unpriced', 0],
+                ['divisible', 1],
                 ['received', 1],
               ]),
             ),
@@ -1068,6 +1075,12 @@ describe(InteropFinancialsLoop.name, () => {
         mockTokenDb([
           { id: paid, symbol: 'PAID', coingeckoId: 'paid' },
           { id: unpriced, symbol: 'UNPRICED', coingeckoId: 'unpriced' },
+          {
+            id: divisible,
+            symbol: 'DIVISIBLE',
+            coingeckoId: 'divisible',
+            decimals: 18,
+          },
           { id: received, symbol: 'RECEIVED', coingeckoId: 'received' },
         ]),
         Logger.SILENT,
@@ -1084,9 +1097,13 @@ describe(InteropFinancialsLoop.name, () => {
         ['dst11x', 5, null],
         ['src11x', 55, 5],
         ['srcUnpriced', 0, 55],
+        ['srcUnknown', 0, 55],
+        ['src1Wei', 0, null],
       ])
       const analyzed = analyzer.handleProcessedTransfers.calls[0]?.args[0]
-      expect(analyzed?.map((t) => t.dstValueUsd)).toEqual([50, 55, 5, 55])
+      expect(analyzed?.map((t) => t.dstValueUsd)).toEqual([
+        50, 55, 5, 55, 55, 55,
+      ])
     })
 
     it('passes processed transfers to the analyzer after assigning financials', async () => {
@@ -1337,18 +1354,23 @@ function mockPrices(
 }
 
 function mockTokenDb(
-  tokens: { id: DeployedTokenId; symbol: string; coingeckoId: string }[],
+  tokens: {
+    id: DeployedTokenId
+    symbol: string
+    coingeckoId: string
+    decimals?: number
+  }[],
 ) {
   return mockObject<TokenDbClient>({
     deployedTokens: {
       getByChainAndAddress: {
         query: mockFn().resolvesTo(
-          tokens.map(({ id, symbol, coingeckoId }) => ({
+          tokens.map(({ id, symbol, coingeckoId, decimals = 0 }) => ({
             deployedToken: {
               chain: DeployedTokenId.chain(id),
               address: DeployedTokenId.address(id),
               symbol,
-              decimals: 0,
+              decimals,
             },
             abstractToken: {
               id: coingeckoId,
