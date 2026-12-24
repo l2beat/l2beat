@@ -4134,6 +4134,59 @@
       ]
     }
   },
+  "wormhole-ntt-native": {
+    "description": "NTT transfers that the destination manager unwraps and pays out in the native token",
+    "loadConfigs": ["wormhole"],
+    "txs": [
+      // Unichain -> HyperEVM: burn HYPE, release HYPE
+      {
+        "chain": "unichain",
+        "tx": "0xbf6a79508f0501a19067464226e64fea118b7fa81b8e3ea101f207d7f805a493"
+      },
+      {
+        "chain": "hyperevm",
+        "tx": "0xf6802bfe0c61724bdd3bb0dcf1ceb6e9ae817d44dfa68922ef750da51b3591be"
+      },
+      // Solana -> Avalanche: release AVAX
+      {
+        "chain": "avalanche",
+        "tx": "0xe1bbcd42db9a6d1af7052bca8aa54b66c3e9750c11865b35c0b6b11421c10e1c"
+      }
+    ],
+    "expects": {
+      "transfers": [
+        {
+          "type": "wormhole-ntt.Transfer",
+          "plugin": "wormhole-ntt",
+          "bridgeType": "lockAndMint",
+          "src": {
+            "event": { "ctx": { "chain": "unichain" } },
+            "wasBurned": true,
+            "financials": { "symbol": "HYPE" }
+          },
+          "dst": {
+            "event": { "ctx": { "chain": "hyperevm" } },
+            "tokenAddress": "0x0000000000000000000000005555555555555555555555555555555555555555",
+            "tokenAmount": "30611700000000000000",
+            "wasMinted": false,
+            "financials": { "symbol": "WHYPE" }
+          }
+        },
+        {
+          "type": "wormhole-ntt.Transfer",
+          "plugin": "wormhole-ntt",
+          "bridgeType": "lockAndMint",
+          "src": { "chain": "solana" },
+          "dst": {
+            "event": { "ctx": { "chain": "avalanche" } },
+            "tokenAddress": "0x000000000000000000000000b31f66aa3c1e785363f0875a1b74e27b85fd66c7",
+            "wasMinted": false,
+            "financials": { "symbol": "WAVAX" }
+          }
+        }
+      ]
+    }
+  },
   "wormhole-nttonesided": {
     "loadConfigs": ["wormhole"],
     "txs": [

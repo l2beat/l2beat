@@ -37,6 +37,10 @@
       "definitionHash": "86847905a125e6e147faa9bc0b2380688e194f77d9571ed0a8b276abc2eb7613",
       "sealedAt": "2026-09-28T16:52:27.129Z"
     },
+    "wormhole-ntt-native": {
+      "definitionHash": "de45b61273d8cc888c01ff32c18ee3231a31f400fd036292fe2d92d12a3449c2",
+      "sealedAt": "2026-12-23T16:57:53.646Z"
+    },
     "ccip-router-only-offramp": {
       "definitionHash": "520827b3634db41ed4cd64e96fe63aa0e0d8befeb0d19f02fc42ffbdd9a8687a",
       "sealedAt": "2026-09-28T16:52:30.690Z"
