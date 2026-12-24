@@ -99,8 +99,8 @@ export function getPrivacyMethodologySections() {
           ],
           [
             '**Check**: Someone else would have to fail too.',
-            'A security council that meets [Stage 1](/stages), an enclave whose code anyone can rebuild, or all contributors to a trusted setup of at least 30.',
-            'A second independent proof, or all contributors to a trusted setup of at least 150.',
+            'A security council that meets [Stage 1](/stages), an enclave whose code anyone can rebuild, or a trusted setup with at least 30 contributions.',
+            'A second independent proof, or a trusted setup with at least 150 contributions.',
           ],
           [
             '**Crowd**: Others could have done the same.',
