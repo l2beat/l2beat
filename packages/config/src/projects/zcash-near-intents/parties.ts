@@ -6,9 +6,9 @@ import type { PrivacyAdviceStep } from '../../types'
 const BRIDGE =
   'https://github.com/Near-One/btc-bridge/blob/de9e030b33864fc4fafd0d645ba553e366a4bb1f/contracts/satoshi-bridge/src/'
 const VIZOR =
-  'https://github.com/chainapsis/vizor-wallet/blob/c4724921633f784a6086babc045b03a83a8d8d75/'
+  'https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/'
 const WALLET_LIBRARIES =
-  'https://github.com/zakura-core/wallet-libraries/blob/3304b833d31d2a8a52ed52eeaad5a5bdc09d87eb/'
+  'https://github.com/zakura-core/wallet-libraries/blob/a0f1e6781da9660137ef4c70d59f963cb15faaa3/'
 const DOCS = 'https://docs.near-intents.org/'
 
 const ATOMIC_SETTLEMENT = {
@@ -190,7 +190,7 @@ export const zcashNearIntentsParties = defineParties({
 export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download the AppImage of [Vizor 0.0.72](https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.72) and check it against the hash under [Reference app](#reference-app).',
+    text: 'Download the AppImage of [Vizor 0.0.73](https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.73) and check it against the hash under [Reference app](#reference-app).',
     outside: true,
   },
   {

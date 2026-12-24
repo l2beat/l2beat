@@ -196,22 +196,22 @@ export const privacyPools: BaseProject = {
     referenceApp: {
       name: 'Ambire extension',
       icon: 'ambire',
-      url: 'https://github.com/AmbireTech/extension/releases/tag/v7.2.3',
+      url: 'https://github.com/AmbireTech/extension/releases/tag/v7.3.2',
       since: '2026-12-16',
       delivery: {
         type: 'pinned',
         pin: {
           type: 'sha256',
-          file: 'ambire-extension-v7.2.3-webkit.zip',
-          hash: 'a1feef249d4ca45696e85eb2cac96dab7a4f46586ba937872c173543bc0eda27',
+          file: 'ambire-extension-v7.3.2-webkit.zip',
+          hash: '365e8626febaadec737e8fef2f9a33597e3a957128ee98048f7d58bd12bde35b',
         },
         rebuild:
-          'https://github.com/AmbireTech/extension/blob/4eb37040e8a275d508bf5b5413539fa5d6f508a7/.github/workflows/build-extensions.yml',
+          'https://github.com/AmbireTech/extension/blob/0dad3307d6e839bb04964b501e773e55bf723f4e/.github/workflows/build-extensions.yml',
       },
-      version: '7.2.3',
+      version: '7.3.2',
       source: {
         repository: 'https://github.com/AmbireTech/extension',
-        commit: '4eb37040e8a275d508bf5b5413539fa5d6f508a7',
+        commit: '0dad3307d6e839bb04964b501e773e55bf723f4e',
       },
       checkedApps: [
         {

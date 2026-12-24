@@ -3,13 +3,13 @@ import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
-// The ambire-common submodule of Ambire 7.2.3 (tag v7.2.3 at 4eb3704), whose
+// The ambire-common submodule of Ambire 7.3.2 (tag v7.3.2 at 0dad330), whose
 // release zip a rebuild matches.
 const AMBIRE =
-  'https://github.com/AmbireTech/extension/blob/4eb37040e8a275d508bf5b5413539fa5d6f508a7/'
+  'https://github.com/AmbireTech/extension/blob/0dad3307d6e839bb04964b501e773e55bf723f4e/'
 const AMBIRE_COMMON =
-  'https://github.com/AmbireTech/ambire-common/blob/b6449e735fd48165674ea1f810e3cb930e308cae/'
-// @kohaku-eth/privacy-pools 0.1.0-alpha.41, the SDK Ambire 7.2.3 bundles.
+  'https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/'
+// @kohaku-eth/privacy-pools 0.1.0-alpha.41, the SDK Ambire 7.3.2 bundles.
 const KOHAKU =
   'https://github.com/ethereum/kohaku/blob/1852494e902db7166ecd2eb48e2702cc09102f9b/packages/privacy-pools/src/'
 
@@ -192,7 +192,7 @@ export function privacyPoolsParties(multisig: string) {
 export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: 'Check the [Ambire release zip](https://github.com/AmbireTech/extension/releases/tag/v7.2.3) against the hash under [Reference app](#reference-app). Extract it and load it unpacked in your browser.',
+    text: 'Check the [Ambire release zip](https://github.com/AmbireTech/extension/releases/tag/v7.3.2) against the hash under [Reference app](#reference-app). Extract it and load it unpacked in your browser.',
   },
   {
     name: 'Deposit',

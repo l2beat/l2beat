@@ -14,7 +14,7 @@ All notes derive from one recovery phrase. One key under that phrase signs a mes
 
 ### App
 
-Ambire is an open-source wallet extension for Chromium browsers. The Chrome Web Store build updates itself. Each GitHub release ships the same build as a zip, from [public source](https://github.com/AmbireTech/extension/tree/4eb37040e8a275d508bf5b5413539fa5d6f508a7).
+Ambire is an open-source wallet extension for Chromium browsers. The Chrome Web Store build updates itself. Each GitHub release ships the same build as a zip, from [public source](https://github.com/AmbireTech/extension/tree/0dad3307d6e839bb04964b501e773e55bf723f4e).
 
 Max privacy turns off Ambire's other services and every network but Ethereum. The app syncs every pool from a signed copy on fatlabs' CDN, then from its RPC. It loads the approval list from 0xbow. Withdrawals go through Fast Relay or Cloaked Relay, whichever quotes less.
 
