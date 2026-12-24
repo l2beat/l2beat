@@ -1,4 +1,10 @@
-import { assert, formatSeconds, ProjectId, UnixTime } from '@l2beat/shared-pure'
+import {
+  assert,
+  type ChainSpecificAddress,
+  formatSeconds,
+  ProjectId,
+  UnixTime,
+} from '@l2beat/shared-pure'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
@@ -14,10 +20,20 @@ const executorSetters = discovery.getContractValue<string[]>(
 )
 assert(executorSetters.length === 1, 'Review who can add Fynd executors')
 const executorSetter = discovery.getMultisigStats(executorSetters[0])
-assert(
-  discovery.getContractValue<string[]>('TychoRouterV3', 'pausers').length > 0,
-  'Review Fynd pause power',
+const pausers = discovery.getContractValue<ChainSpecificAddress[]>(
+  'TychoRouterV3',
+  'pausers',
 )
+assert(
+  pausers.every((pauser) => discovery.isEOA(pauser)),
+  'Review who can pause Fynd',
+)
+const feeSetters = discovery.getContractValue<string[]>(
+  'TychoRouterV3',
+  'feeCalculatorSetters',
+)
+assert(feeSetters.length === 1, 'Review who sets the Fynd fees')
+const feeSetter = discovery.getMultisigStats(feeSetters[0])
 assert(
   discovery.getContractValue<number>(
     'FeeCalculator',
@@ -56,7 +72,8 @@ export const fynd: BaseProject = {
     unverifiedContracts: [],
   },
   display: {
-    description: `Fynd finds a swap route across exchanges. Your wallet signs the transaction supplied by its server. A ${executorSetter} multisig can add new executors to the router after ${executorDelay}.`,
+    description:
+      "Swap ERC-20 tokens along a route that Fynd finds across exchanges. Your wallet signs a transaction written by Fynd's server.",
     detailedDescription: readProjectMarkdown('fynd', 'detailedDescription', {
       executorDelay,
       feeCalculatorDelay,
@@ -75,7 +92,12 @@ export const fynd: BaseProject = {
     },
     badges: [],
   },
-  parties: fyndParties({ executorDelay, executorSetter }),
+  parties: fyndParties({
+    executorDelay,
+    executorSetter,
+    feeSetter,
+    pausers: pausers.length,
+  }),
   defiInfo: {
     category: 'DEX',
   },

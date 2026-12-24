@@ -1,4 +1,4 @@
-Fynd finds a route to swap tokens across exchanges. Its server chooses the trade terms. A multisig controls which contracts can run code inside the router.
+You choose two tokens and an amount. Fynd's server finds a route across exchanges and writes the swap transaction. Your wallet signs and sends it. A multisig decides which contracts can run code inside the router.
 
 ### From quote to settlement
 
@@ -7,13 +7,13 @@ Fynd finds a route to swap tokens across exchanges. Its server chooses the trade
 3. Fynd refreshes the quote and sends the transaction to your wallet. Check its receiver and minimum output before signing.
 4. TychoRouterV3 swaps your tokens and deducts fees. If the output falls short, the router can draw on the integrator’s vault up to the signed limit. The swap reverts if the final output falls below the encoded minimum.
 
-### What survives cancellation?
+### Approvals after a cancelled swap
 
 If the wallet has no code or the lookup fails, the app requests an unlimited token allowance for Permit2 when needed. A separate signed permit limits the router to the quoted amount. Check both spenders. Clearing the router’s allowance in Permit2 leaves unused signatures valid. Advance the permit nonce to invalidate a signed permit before it expires.
 
 Wallets with code approve the router directly for the quoted amount. The approval remains if you cancel or the swap reverts. Revoke any unused allowance.
 
-### Who controls execution?
+### Router roles
 
 TychoRouterV3 has no upgrade function. It runs each swap executor in the router’s own context using delegatecall. The executor setter can remove executors immediately or add them after {{executorDelay}}.
 

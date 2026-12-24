@@ -11,15 +11,18 @@ const SDK =
   'https://github.com/lidofinance/lido-ethereum-sdk/blob/b18995fc43483234fb17cfb3212e4daea67300e4/packages/sdk/src/'
 
 export function lidoParties(v: {
-  upgradeTiming: string
+  upgradeDays: number
+  emergencyUpgradeDays: number
   rageQuitPercent: number
   oracleQuorum: number
   oracleMembers: number
-  pause: string
+  pauseDays: number
+  circuitBreakerCommittee: string
+  resealCommittee: string
 }) {
   return defineParties({
     scope:
-      'Stake ETH and redeem stETH through the Ethereum withdrawal queue using stake.lido.fi (widget 0.168.0). We assume your wallet displays the target, spender, recipient and amount independently.',
+      'Stake ETH and redeem stETH through the Ethereum withdrawal queue with stake.lido.fi.',
     public: {
       privacy: {
         sentiment: 'neutral',
@@ -27,12 +30,13 @@ export function lidoParties(v: {
       },
     },
     app: {
+      who: 'Lido, which hosts stake.lido.fi',
       safety: {
         sentiment: 'warning',
-        text: 'The page can request a different payment or approval. Check the spender on the stETH approval and the owner of the withdrawal request.',
+        text: 'Lido can change the page at any visit and redirect a payment or an approval. Your wallet asks for each one and shows the address.',
         improvement: {
           to: 'good',
-          text: 'Publish each widget release on IPFS, with the values needed to rebuild it.',
+          text: 'Publish the build settings and a release that users can rebuild and load by its hash.',
         },
         sources: [
           {
@@ -47,16 +51,15 @@ export function lidoParties(v: {
       },
     },
     servers: {
+      who: "Lido's address screening and RPC endpoint",
       liveness: {
         sentiment: 'warning',
-        text: 'The widget can reject your address. You can call the contracts directly to stake, request a withdrawal or claim a finalized request.',
+        text: 'Lido can refuse your address. You can still stake, request a withdrawal and claim it by calling the contracts yourself.',
         improvement: {
           to: 'good',
-          text: "Publish a version on IPFS that skips the address check and takes the user's own RPC.",
+          text: "Publish a release that skips the address check and accepts the user's own RPC.",
         },
         sources: [
-          { contract: 'WithdrawalQueueERC721' },
-          { contract: 'LidoLocator' },
           {
             title: 'Address screening and the local fallback list',
             url: WIDGET + 'providers/address-validation-provider.tsx#L188-L224',
@@ -69,7 +72,7 @@ export function lidoParties(v: {
       },
       safety: {
         sentiment: 'good',
-        text: 'The widget builds calls locally and supplies the expected contract addresses to the SDK. Queue hints from the node cannot change who receives ETH.',
+        text: 'The page builds every transaction itself. No server can change the recipient or the amount.',
         sources: [
           {
             title: 'Stake amount and referral',
@@ -79,36 +82,21 @@ export function lidoParties(v: {
             title: 'Withdrawal amount and recipient',
             url: SDK + 'withdraw/request/request.ts#L192-L219',
           },
-          {
-            title: 'Claim request IDs and queue hints',
-            url: SDK + 'withdraw/claim/claim.ts#L99-L121',
-          },
-          {
-            title:
-              'The widget supplies the locator and expected addresses to the SDK',
-            url: WIDGET + 'modules/web3/web3-provider/lido-sdk.tsx#L115-L125',
-          },
         ],
       },
     },
     keyholders: {
+      who: `${v.oracleMembers} oracle members, LDO voters, the Circuit Breaker and Reseal committees`,
       liveness: {
         sentiment: 'bad',
-        text: v.pause,
+        text: `Without ${v.oracleQuorum} of ${v.oracleMembers} oracle members no withdrawal finalizes. The Circuit Breaker Committee (${v.circuitBreakerCommittee}) can pause withdrawals once for ${v.pauseDays} days. Outside normal governance the Reseal Committee (${v.resealCommittee}) can extend that pause without end.`,
         improvement: {
           to: 'warning',
-          text: 'Cap how long the Reseal Committee can extend a pause. This also needs the Safety change below.',
+          text: 'Let withdrawals finalize without the oracle committee. Cap how long the Reseal Committee can extend a pause. Give each holder 7 days beyond the queue to leave before an upgrade.',
         },
         sources: [
-          {
-            contract: 'WithdrawalQueueERC721',
-            title: 'Queue pause and resume roles',
-          },
-          { section: 'permissions' },
-          {
-            contract: 'DualGovernance',
-            title: 'resealSealable and the Reseal Committee',
-          },
+          { contract: 'AccountingOracle' },
+          { section: 'permissions', title: 'Who can pause withdrawals' },
           {
             contract: 'ResealManager',
             title: 'Extension of an existing pause',
@@ -117,15 +105,12 @@ export function lidoParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        verdict: 'Can block exits',
-        text: `Without ${v.oracleQuorum} of ${v.oracleMembers} oracle members, new withdrawals cannot finalize. ${v.upgradeTiming} To force a group exit before an upgrade, holders must lock ${v.rageQuitPercent}% of stETH together.`,
+        text: `LDO voters can upgrade the contracts that hold the ETH after ${v.upgradeDays} days, or ${v.emergencyUpgradeDays} in emergency mode. The withdrawal queue can take longer. Holders of ${v.rageQuitPercent}% of all stETH can force a group exit first.`,
         improvement: {
           to: 'warning',
-          text: 'Let withdrawals finalize without the oracle committee. Give each holder 7 days beyond the queue to leave before an upgrade.',
+          text: 'Give each holder 7 days beyond the queue to leave before an upgrade.',
         },
         sources: [
-          { contract: 'AccountingOracle' },
-          { contract: 'WithdrawalQueueERC721' },
           { contract: 'EmergencyProtectedTimelock' },
           {
             contract: 'ImmutableDualGovernanceConfigProvider',

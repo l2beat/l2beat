@@ -6,7 +6,7 @@ The StakingRouter distributes buffered ETH across {{stakingModules}} modules. So
 
 ![Lido deposit flow](/images/architecture/lido-deposits.png#center)
 
-### Who reports balances?
+### Oracle committee
 
 Lido needs agreement from {{oracleQuorum}} of {{oracleMembers}} oracle members to update balances and finalize withdrawals. The OracleReportSanityChecker limits how much reported balances and the share rate can change. Beacon root proofs (EIP-4788) verify facts about individual validators. They cannot replace the committee’s aggregate report.
 

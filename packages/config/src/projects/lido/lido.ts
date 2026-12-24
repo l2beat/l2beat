@@ -236,11 +236,14 @@ export const lido: BaseProject = {
     badges: [],
   },
   parties: lidoParties({
-    upgradeTiming,
+    upgradeDays: dgSubmitDays + dgScheduleDays,
+    emergencyUpgradeDays: dgSubmitDays,
     rageQuitPercent,
     oracleQuorum,
     oracleMembers,
-    pause,
+    pauseDays: circuitBreakerPauseDays,
+    circuitBreakerCommittee,
+    resealCommittee,
   }),
   defiInfo: {
     category: 'Liquid Staking',

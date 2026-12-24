@@ -8,10 +8,12 @@ const swapApp = {
 export function fyndParties(v: {
   executorDelay: string
   executorSetter: string
+  feeSetter: string
+  pausers: number
 }) {
   return defineParties({
     scope:
-      'Swap ERC-20 tokens through TychoRouterV3 on Ethereum using swap.fynd.xyz. Start without router allowances. Your wallet independently displays the target, token, spender and amount.',
+      'Swap ERC-20 tokens on Ethereum with swap.fynd.xyz, starting without open approvals.',
     public: {
       privacy: {
         sentiment: 'neutral',
@@ -19,20 +21,22 @@ export function fyndParties(v: {
       },
     },
     app: {
+      who: 'Propeller Heads, which hosts swap.fynd.xyz',
       safety: {
         sentiment: 'warning',
-        text: 'The page can request a different spender or amount. Check both the token approval and any Permit2 signature before signing.',
+        text: 'Propeller Heads can change the page at any visit and redirect your swap or approval. Your wallet asks for each one and shows who may spend how much.',
         improvement: {
           to: 'good',
-          text: "Publish the app's source and a release that users can rebuild and load by its hash.",
+          text: 'Publish the source and a release that users can rebuild and load by its hash.',
         },
         sources: [swapApp, { contract: 'Permit2' }],
       },
     },
     servers: {
+      who: "Fynd's quote server",
       liveness: {
         sentiment: 'warning',
-        text: 'If Fynd refuses a quote, you can build a swap from onchain pool data. You must choose an executor and set the minimum output.',
+        text: 'Without a quote from Fynd you can build a swap from onchain pool data and send it to the router with your own script.',
         improvement: {
           to: 'good',
           text: "Let the app find and build a route from onchain pool data, without Fynd's servers.",
@@ -51,7 +55,7 @@ export function fyndParties(v: {
       },
       safety: {
         sentiment: 'warning',
-        text: 'Fynd can redirect your swap proceeds. The app checks the quoted minimum after waiting for signers. It does not check the receiver or minimum encoded in the transaction.',
+        text: 'Fynd writes the transaction you sign and can redirect the output of that swap. The app does not check its receiver or minimum.',
         improvement: {
           to: 'good',
           text: 'Let the app check the receiver and minimum encoded in the transaction before the wallet opens.',
@@ -66,12 +70,13 @@ export function fyndParties(v: {
       },
     },
     keyholders: {
+      who: `${v.pausers} single-key pausers, a ${v.executorSetter} executor multisig and a ${v.feeSetter} fee multisig`,
       liveness: {
         sentiment: 'bad',
-        text: 'Any pauser can halt swaps immediately. You keep tokens in your wallet, but unused approvals remain active.',
+        text: `Any of ${v.pausers} pausers can stop all swaps at once. Your tokens stay in your wallet.`,
         improvement: {
           to: 'warning',
-          text: 'Let a pause expire without renewal. Announce executor removals and new fee calculators 7 days ahead.',
+          text: 'Let each pause end by itself. Delay executor removals and new fee calculators by 7 days.',
         },
         sources: [
           { contract: 'TychoRouterV3', title: 'Swap pause checks' },
@@ -80,7 +85,7 @@ export function fyndParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${v.executorSetter} multisig can add an executor that spends unused router allowances after ${v.executorDelay}. Cancelling the swap leaves a confirmed direct approval in place.`,
+        text: `The ${v.executorSetter} multisig can add code that spends every open approval to the router after ${v.executorDelay}. Cancelling a swap leaves its approval open.`,
         improvement: {
           to: 'warning',
           text: 'Approve and swap in one transaction, or delay new executors by 7 days.',
