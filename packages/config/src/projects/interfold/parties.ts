@@ -217,7 +217,7 @@ export function interfoldParties(v: {
       safety: {
         ...setupPower(
           TRUSTED_SETUPS.Halo2KZG,
-          'All 84 contributors to the setup behind the tally proof would have to collude to forge the result of a vote. The escrow checks no proofs.',
+          'Forging the result of a vote takes the secrets of all 84 contributions to the setup behind the tally proof. The escrow checks no proofs.',
         ),
         sources: [
           {

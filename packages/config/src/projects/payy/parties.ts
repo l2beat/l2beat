@@ -1,4 +1,4 @@
-import { defineParties, setupPower } from '../../common/parties'
+import { defineParties, getForgingCost, setupPower } from '../../common/parties'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 
 const PAYY =
@@ -141,7 +141,7 @@ export function payyParties(multisig: string) {
       },
       safety: setupPower(
         TRUSTED_SETUPS.AztecIgnition,
-        `All ${TRUSTED_SETUPS.AztecIgnition.participantCount} contributors to the setup would have to collude to forge withdrawals.`,
+        getForgingCost(TRUSTED_SETUPS.AztecIgnition, 'withdrawals'),
       ),
     },
   })

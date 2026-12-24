@@ -1,4 +1,4 @@
-import { defineParties, setupPower } from '../../common/parties'
+import { defineParties, getForgingCost, setupPower } from '../../common/parties'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 
 // Desktop v0.1.33, whose recovery client refunds v5 balances.
@@ -161,7 +161,7 @@ export const zkmoneyParties = defineParties({
     },
     safety: setupPower(
       TRUSTED_SETUPS.AztecIgnition,
-      `All ${TRUSTED_SETUPS.AztecIgnition.participantCount} contributors to the setup would have to collude to forge refunds. A forged one also needs a registered enclave's signature.`,
+      `${getForgingCost(TRUSTED_SETUPS.AztecIgnition, 'refunds')} A forged one also needs a registered enclave's signature.`,
     ),
   },
 })

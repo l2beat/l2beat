@@ -1,6 +1,7 @@
 import { formatSeconds } from '@l2beat/shared-pure'
 import {
   defineParties,
+  getForgingCost,
   noticeSentiment,
   setupPower,
 } from '../../common/parties'
@@ -191,7 +192,7 @@ export function railgunParties(v: {
       },
       safety: setupPower(
         TRUSTED_SETUPS.Railgun,
-        'All 20 contributors to the weaker phase of the setup would have to collude to forge withdrawals.',
+        getForgingCost(TRUSTED_SETUPS.Railgun, 'withdrawals'),
       ),
     },
   })

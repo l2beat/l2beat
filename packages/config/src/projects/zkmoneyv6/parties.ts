@@ -1,4 +1,4 @@
-import { defineParties, setupPower } from '../../common/parties'
+import { defineParties, getForgingCost, setupPower } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
@@ -209,7 +209,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     safety: setupPower(
       TRUSTED_SETUPS.AztecIgnition,
-      `All ${TRUSTED_SETUPS.AztecIgnition.participantCount} contributors to the setup would have to collude to forge withdrawals. A forged one also needs a registered enclave's signature.`,
+      `${getForgingCost(TRUSTED_SETUPS.AztecIgnition, 'withdrawals')} A forged one also needs a registered enclave's signature.`,
     ),
   },
 })

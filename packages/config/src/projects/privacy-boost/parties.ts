@@ -1,4 +1,4 @@
-import { defineParties, setupPower } from '../../common/parties'
+import { defineParties, getForgingCost, setupPower } from '../../common/parties'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
@@ -172,7 +172,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
       },
       safety: setupPower(
         TRUSTED_SETUPS.PrivacyBoostv3,
-        'All 16 contributors to the weaker phase of the setup would have to collude to forge withdrawals.',
+        getForgingCost(TRUSTED_SETUPS.PrivacyBoostv3, 'withdrawals'),
       ),
     },
   })
