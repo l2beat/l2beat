@@ -5,7 +5,7 @@ import type { PrivacyAdviceStep } from '../../types'
 const PROTOCOL =
   'https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/'
 const ANONYMITY =
-  'https://github.com/l2beat/l2beat/blob/rosette/packages/config/src/projects/privacy-boost/verificationSteps-anonymity.md'
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-anonymity.md'
 const APP = 'https://app.privacyboost.io'
 
 const RELEASE = {

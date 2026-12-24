@@ -9,7 +9,7 @@ export const CIRCUITS_COMMIT = '61b6839aa80fc0c33bfdcde0323753c83cb2ce67'
 const CIRCUITS = `${CIRCUITS_REPOSITORY}/blob/${CIRCUITS_COMMIT}/circuits/`
 const SDK = 'https://unpkg.com/@hinkal/common@0.4.1/common/src/'
 const ANONYMITY =
-  'https://github.com/l2beat/l2beat/blob/rosette/packages/config/src/projects/hinkal/verificationSteps-anonymity.md'
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-anonymity.md'
 export const REFERENCE_APP = {
   name: 'Hinkal Wallet',
   url: 'https://chromewebstore.google.com/detail/hinkal-wallet/khfjgapjfcdoffmklchibpepboholpbe',

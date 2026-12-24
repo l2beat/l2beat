@@ -8,7 +8,7 @@ const SNP =
 const BRAMBLE =
   'https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/'
 const ANONYMITY =
-  'https://github.com/l2beat/l2beat/blob/rosette/packages/config/src/projects/strk20/verificationSteps-anonymity.md'
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-anonymity.md'
 const FORCED_INCLUSION = {
   title: 'Starknet has no forced transactions',
   url: 'https://ethbeat.org/layer2s/projects/starknet#force-transactions',

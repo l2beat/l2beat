@@ -14,7 +14,7 @@ const RAILOXIDE =
 const RAILGUN_RUST =
   'https://github.com/triamazikamno/railgun-rust/blob/ef7cf63e977a26081003b88ea122365ec8da62b5/crates/'
 const ANONYMITY =
-  'https://github.com/l2beat/l2beat/blob/rosette/packages/config/src/projects/railgun/verificationSteps-anonymity.md'
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-anonymity.md'
 const RELEASE_PAGE =
   'https://github.com/triamazikamno/railoxide/releases/tag/v0.3.0-rc.4'
 
