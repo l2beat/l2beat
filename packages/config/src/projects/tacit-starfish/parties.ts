@@ -136,9 +136,12 @@ export const tacitStarfishParties = defineParties({
       ],
     },
     safety: {
-      sentiment: 'warning',
-      text: "Your proof fixes recipient and payout. All Ethereum endpoints together can understate the pool's rate. One payment then takes more from your balance than the page shows.",
-      improvement: { to: 'good', text: 'Let the page refuse a rate below 1.' },
+      sentiment: 'bad',
+      text: "Your proof fixes recipient and payout. All Ethereum endpoints together can understate the pool's rate. One payment can then take most of your balance while the page shows less.",
+      improvement: {
+        to: 'warning',
+        text: 'Let the page refuse a rate below 1.',
+      },
       sources: [
         {
           title: 'The proof is bound to recipient, amount and fee',

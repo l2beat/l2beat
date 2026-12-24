@@ -34,7 +34,7 @@ export const cloakedParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'Any account behind about 3,000 fee-paying addresses could own yours. One account can have many of them. Shared payments tie them to at most 1,700 owners.',
+      text: 'Any account behind about 3,000 fee-paying addresses could own yours. One account can have many of them. Counting ten as one user leaves about 300.',
       improvement: CROWD,
       sources: [
         FEE_PAYERS,
@@ -155,7 +155,7 @@ export const cloakedParties = defineParties({
   codebreaker: {
     privacy: {
       sentiment: 'warning',
-      text: 'Breaking elliptic curves links none of a passkey account’s addresses. The chain holds no announcements. The number of accounts to hide among stays unknown.',
+      text: 'Breaking elliptic curves links none of a passkey account’s addresses. The chain holds no announcements. You hide among about 300 users.',
       improvement: CROWD,
       sources: [
         {

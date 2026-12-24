@@ -84,7 +84,7 @@ export function interfoldParties(v: {
       who: "Interfold's ballot server and its blockchain read endpoints",
       privacy: {
         sentiment: 'bad',
-        text: "Interfold's node gives your browser the key that encrypts your ballot. A false key lets Interfold read your choice. The ballot then fails.",
+        text: "Interfold's node gives your browser the key that encrypts your ballot. With a false key Interfold reads your choice. The same node can hide that the ballot failed.",
         improvement: {
           to: 'good',
           text: "Publish a release with a setting for the user's own node.",
@@ -194,10 +194,10 @@ export function interfoldParties(v: {
     },
     codebreaker: {
       privacy: {
-        sentiment: 'bad',
-        text: 'Breaking elliptic curves lets an attacker present your ballot as the total of a vote. The ciphernodes then decrypt it. All other recorded ballots stay encrypted.',
+        sentiment: 'warning',
+        text: 'Breaking elliptic curves leaves recorded ballots encrypted. It lets an attacker pass off one ballot per vote as the total, which the ciphernodes then decrypt. The published result would be false.',
         improvement: {
-          to: 'warning',
+          to: 'good',
           text: 'Have ciphernodes recompute the total before they decrypt it. Accept only ballots with post-quantum signatures and proofs.',
         },
         sources: [

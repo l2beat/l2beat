@@ -23,7 +23,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend. A disputed one also shows the time and budget of one request.',
+        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend.',
         sources: [
           { contract: 'ZkApiVault' },
           {

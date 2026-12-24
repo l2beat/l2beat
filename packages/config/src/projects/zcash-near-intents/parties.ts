@@ -69,7 +69,7 @@ export const zcashNearIntentsParties = defineParties({
     who: "Intents Technology, Vizor's server, a lightwalletd server and Valar Group",
     privacy: {
       sentiment: 'bad',
-      text: "Intents Technology sees the addresses and amounts of both swaps. The block server sees where your wallet's last download stopped, which can date the first one.",
+      text: "Intents Technology sees the addresses and amounts of both swaps. When you return, the block server sees where your wallet's last download stopped. Together they can match the two.",
       improvement: {
         to: 'warning',
         text: "Start every wallet's block download at the same weekly height. Send private queries and status checks on a fixed schedule.",
