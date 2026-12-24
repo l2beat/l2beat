@@ -284,7 +284,7 @@ export const payy: ScalingProject = {
     ],
     promise: {
       protects: 'linkage',
-      text: 'Hides note amounts and owners. Which notes fund which, and every deposit and withdrawal, are public.',
+      text: 'Hides the owner and amount of each note. Every deposit, every withdrawal and the path between them are public.',
     },
     compliance: payyCompliance,
     upgradesAndGovernance: {
