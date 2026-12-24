@@ -84,7 +84,7 @@ export const strk20Parties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: 'The screener signs deposits only from provers it has registered. If it refuses, you cannot deposit. You can run your own prover for payments and withdrawals.',
+      text: 'A deposit needs a signature from the screener, which serves only provers it has registered. If it refuses, you cannot deposit. You can run your own prover for payments and withdrawals.',
       improvement: {
         to: 'warning',
         text: 'Let the screener sign deposits that users prove themselves.',

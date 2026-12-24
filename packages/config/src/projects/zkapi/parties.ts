@@ -145,7 +145,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can also hold it until then. It can withhold the signed balance after a request and cancel your escape with that request.`,
+        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can also hold it until then. It can keep back the signed balance after a request, then cancel your escape with that request.`,
         improvement: SELF_RECOVERY,
         sources: [
           {
