@@ -68,7 +68,7 @@ export function getPrivacyMethodologySections() {
       'We assume that each party turns against you or disappears, then rate what follows.',
       bulletList([
         '**Privacy**: It exposes what the app promises to hide.',
-        '**Liveness**: It stops you or locks your funds.',
+        '**Liveness**: It stops the rated action or locks your funds.',
         '**Safety**: It takes your funds or acts in your name.',
       ]),
       'The colour shows how far you depend on the party.',
@@ -94,7 +94,7 @@ export function getPrivacyMethodologySections() {
           ],
           [
             '**Reach**: The party gets only a part.',
-            'One payment or vote of any size, part of what the app hides, or a pause that ends by itself.',
+            'One payment of any size, clues that only narrow down what the app hides, or a pause that ends by itself.',
             '',
           ],
           [
@@ -110,10 +110,10 @@ export function getPrivacyMethodologySections() {
         ],
       ),
       '**Way around.** Effort is ordinary if released apps and their settings are enough, including another wallet, checking the hash of a file and a local Ethereum node. It is substantial if you need the command line, contract calls, exported keys, your own software or a system-wide IP-hiding route. A way out that reveals what the app hides does not count. Checking what you sign counts only if your wallet shows the full effect.',
-      '**Time.** We count from the public warning until the party can act and subtract the time you need to leave without help. A ten-day delay with a four-day withdrawal leaves six days and stays red. Leaving cannot undo what someone has already seen.',
-      '**Reach.** A token approval that stays open or a signature over several payments reaches further than one payment.',
-      '**Check.** The [Trusted Setups Risk Framework](#trusted-setup) also asks for an open ceremony and identified contributors.',
-      '**Crowd.** We count the addresses that could have made the same payment of 0.1 ETH or 200 dollars. Decoys and users who took their own deposit back do not count. A larger amount hides in a smaller crowd. A party that picks the crowd can shrink it to you alone.',
+      '**Time.** The clock runs from the public warning until the party can act. We subtract the time you need to leave without help. A ten-day delay with a four-day withdrawal leaves six days and stays red. Leaving cannot undo what someone has already seen.',
+      '**Reach.** A loss is limited to one payment if you would notice it before the next. A leak or a change you cannot see repeats with every payment and has no limit. An open token approval or a signature over several payments also reaches further than one.',
+      '**Check.** The [Trusted Setups Risk Framework](#trusted-setup) also asks for an open ceremony and identified contributors. A setup whose contributors could all be one person stays red.',
+      '**Crowd.** We count the addresses that could have made the same payment of 0.1 ETH or 200 dollars. Decoys and users who took their own deposit back do not count. A larger amount hides in a smaller crowd. A party that picks the crowd can shrink it to you alone and stays red.',
       heading(3, 'What we assume'),
       bulletList([
         'Each page names one action, network and asset. We follow it from a released app to settlement. A feature is out of scope if you get the same result without it.',
@@ -122,7 +122,7 @@ export function getPrivacyMethodologySections() {
         'Ethereum works: it includes your transactions and its signatures hold. We do not rate software bugs.',
       ]),
       heading(3, 'Reading the rosette'),
-      'A slice shows the worst colour of its party and what the party can do. On a tie, safety comes before privacy and privacy before liveness. A question mark replaces green while evidence is missing. A dash means the rating does not apply, such as privacy in an app that promises none.',
+      'A slice shows the worst colour of its party and what the party can do. On a tie, safety comes before privacy and privacy before liveness. We show a question mark instead of green until the evidence is complete. A dash means the rating does not apply, such as privacy in an app that promises none.',
       'Every yellow or red rating names the change that would improve it. The colour moves once the change is live and we have checked it.',
     ]),
     parties: joinBlocks([
@@ -136,7 +136,7 @@ export function getPrivacyMethodologySections() {
         ]),
       ),
       'One company can be several parties. We sort each power by its source. Changing your code falls under App, refusing to serve you under Servers and withholding a signature the protocol requires under Keyholders. We combine what one operator learns in different roles.',
-      'Codebreaker reads the same record as Public once elliptic curves are broken. The summary shows this privacy rating as Archive. Its safety rating covers proofs forged with the secret of a trusted setup. It does not yet cover proofs forged by breaking the curve itself, which the page warns about.',
+      'Codebreaker reads the same record as Public once elliptic curves are broken. Its privacy rating can never be better than that of Public and appears as Archive in the summary. Its safety rating covers proofs forged with the secret of a trusted setup. It does not yet cover proofs forged by breaking the curve itself, which the page warns about.',
     ]),
     // A raw heading, since markdown headings render without an id to link.
     ipHidingRoutes: joinBlocks([
