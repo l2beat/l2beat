@@ -104,7 +104,7 @@ export const cloakedParties = defineParties({
         },
         {
           title: 'Signing vault v24',
-          url: 'https://auth.clkd.xyz/v24',
+          url: 'https://auth.clkd.xyz/v24/vault.html',
           checked: '2026-12-24',
         },
       ],
