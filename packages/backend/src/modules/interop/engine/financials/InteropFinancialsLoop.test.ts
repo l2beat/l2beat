@@ -968,7 +968,7 @@ describe(InteropFinancialsLoop.name, () => {
           interopRecentPrices: mockObject<Database['interopRecentPrices']>({
             getClosestPricesAtOrBefore: mockPrices(
               new Map([['tiny-token', 2]]),
-              1_000,
+              new Map([['tiny-token', 1_000]]),
             ),
           }),
           interopTransfer,
@@ -1021,6 +1021,7 @@ describe(InteropFinancialsLoop.name, () => {
         'ethereum',
         EthereumAddress.random(),
       )
+      const scarce = DeployedTokenId.from('ethereum', EthereumAddress.random())
       const received = DeployedTokenId.from(
         'arbitrum',
         EthereumAddress.random(),
@@ -1032,6 +1033,7 @@ describe(InteropFinancialsLoop.name, () => {
         { transferId: 'srcUnpriced', src: unpriced, srcRaw: 5n, dstRaw: 55n },
         { transferId: 'srcUnknown', src: paid, srcRaw: 0n, dstRaw: 55n },
         { transferId: 'src1Wei', src: divisible, srcRaw: 1n, dstRaw: 55n },
+        { transferId: 'srcAboveCap', src: scarce, srcRaw: 11n, dstRaw: 111n },
       ]
       const interopTransfer = mockObject<Database['interopTransfer']>({
         getUnprocessed: mockFn().resolvesTo(
@@ -1066,8 +1068,10 @@ describe(InteropFinancialsLoop.name, () => {
                 ['paid', 1],
                 ['unpriced', 0],
                 ['divisible', 1],
+                ['scarce', 1],
                 ['received', 1],
               ]),
+              new Map([['scarce', 1]]),
             ),
           }),
           interopTransfer,
@@ -1081,6 +1085,7 @@ describe(InteropFinancialsLoop.name, () => {
             coingeckoId: 'divisible',
             decimals: 18,
           },
+          { id: scarce, symbol: 'SCARCE', coingeckoId: 'scarce' },
           { id: received, symbol: 'RECEIVED', coingeckoId: 'received' },
         ]),
         Logger.SILENT,
@@ -1099,10 +1104,11 @@ describe(InteropFinancialsLoop.name, () => {
         ['srcUnpriced', 0, 55],
         ['srcUnknown', 0, 55],
         ['src1Wei', 0, null],
+        ['srcAboveCap', null, 111],
       ])
       const analyzed = analyzer.handleProcessedTransfers.calls[0]?.args[0]
       expect(analyzed?.map((t) => t.dstValueUsd)).toEqual([
-        50, 55, 5, 55, 55, 55,
+        50, 55, 5, 55, 55, 55, 111,
       ])
     })
 
@@ -1334,7 +1340,7 @@ describe(InteropFinancialsLoop.name, () => {
 
 function mockPrices(
   pricesByCoin: Map<string, number>,
-  circulatingSupply?: number,
+  supplyByCoin = new Map<string, number>(),
 ) {
   return mockFn((requests: InteropRecentPriceRequest[]) =>
     Promise.resolve(
@@ -1345,7 +1351,10 @@ function mockPrices(
             request.requestId,
             priceUsd === undefined
               ? undefined
-              : { priceUsd, circulatingSupply },
+              : {
+                  priceUsd,
+                  circulatingSupply: supplyByCoin.get(request.coingeckoId),
+                },
           ]
         }),
       ),
