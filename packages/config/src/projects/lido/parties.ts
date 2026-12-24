@@ -36,7 +36,7 @@ export function lidoParties(v: {
         text: 'Lido can change the page at any visit and redirect a payment or an approval. Your wallet asks for each one and shows the address.',
         improvement: {
           to: 'good',
-          text: 'Publish the build settings and a release that users can rebuild and load by its hash.',
+          text: 'Publish the build settings. Put each release on IPFS with a build recipe that gives the same hash.',
         },
         sources: [
           {

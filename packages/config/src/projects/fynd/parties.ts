@@ -27,7 +27,7 @@ export function fyndParties(v: {
         text: 'Propeller Heads can change the page at any visit and redirect your swap or approval. Your wallet asks for each one and shows who may spend how much.',
         improvement: {
           to: 'good',
-          text: 'Publish the source and a release that users can rebuild and load by its hash.',
+          text: 'Publish the source. Put each release on IPFS with a build recipe that gives the same hash.',
         },
         sources: [swapApp, { contract: 'Permit2' }],
       },
