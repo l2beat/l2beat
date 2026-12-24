@@ -7462,6 +7462,62 @@
       ]
     }
   },
+  "oneinch-fusion-plus-onesided": {
+    "description": "1inch Fusion+ swaps to chains we do not capture, counted at the source escrow withdrawal",
+    "txs": [
+      // to Solana
+      {
+        "chain": "ethereum",
+        "tx": "0x6a34cd83ab662260304c7f6d5a05a814e5743bc9a7fc91c3944e8eafb4b23dd1"
+      },
+      {
+        "chain": "ethereum",
+        "tx": "0x93007bfa864318df68914e2a76d4191486e562c3291cd4981b4be2a728ec87a3"
+      },
+      // to Arc
+      {
+        "chain": "ethereum",
+        "tx": "0x2ef42d02972fd63aec66ff3677b90c5fe476e31e016cd27e599de8efbcfb04fa"
+      },
+      {
+        "chain": "ethereum",
+        "tx": "0xb61b24f9ccaa9f22e2fec684fb65ac28a03b56d0914cd951dc2eb3de3a110359"
+      },
+      // cancelled and refunded, so it gives no transfer
+      {
+        "chain": "ethereum",
+        "tx": "0x6a699d247000628d304fa0b2dac5511afc1bd285e590d6e04d4ab070be8fbf78"
+      },
+      {
+        "chain": "ethereum",
+        "tx": "0x64e8b8ff6e1cfcbb3773d008fc9b4c4df83ad5b08c30267c882eca97877350da"
+      }
+    ],
+    "expects": {
+      "messages": [],
+      "transfers": [
+        {
+          "type": "oneinch-fusion-plus.Transfer",
+          "bridgeType": "nonMinting",
+          "src": {
+            "event": { "ctx": { "chain": "ethereum" } },
+            "tokenAddress": "0x000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+            "tokenAmount": "30000000"
+          },
+          "dst": { "chain": "solana" }
+        },
+        {
+          "type": "oneinch-fusion-plus.Transfer",
+          "bridgeType": "nonMinting",
+          "src": {
+            "event": { "ctx": { "chain": "ethereum" } },
+            "tokenAmount": "500000000"
+          },
+          "dst": { "chain": "arc" }
+        }
+      ]
+    }
+  },
   "oneinch-fusion-plus-v1-1": {
     "description": "1inch Fusion+ Arbitrum to Ethereum swap through the v1.1 escrow factory",
     "txs": [
