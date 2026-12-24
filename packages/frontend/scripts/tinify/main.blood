@@ -1,0 +1,103 @@
+namespace tinify
+
+const METADATA: str = "metadata.json"
+const ICON_SIZE: u32 = 128
+
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Stdio } {
+    try {
+        provide { std.tasks.PoolTasks } { run("../..")? }
+    } catch {
+        std.sys.IoError { path, .. } => { std.sys.Stdio.eprintln("Can't read or write $path"); 1 }
+        std.json.Bad { .. } | std.Malformed { .. } => { std.sys.Stdio.eprintln("$METADATA is broken"); 1 }
+    }
+}
+
+struct Picture { path: str, bytes: Vec<u8> }
+
+enum Outcome { Keep, Replace { bytes: Vec<u8> }, Skip { reason: str } }
+
+/// Shrinks every PNG in `static` that changed since the last run. `metadata.json` has the MD5 of
+/// each file as this script left it. Paths are relative to this folder, where `pnpm tinify` runs.
+/// Returns the exit status.
+fn run(frontend: str) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { std.sys.IoError, std.json.Bad, std.Malformed } {
+    let hashes = std.json.decode<Map<str, str>>(std.sys.Fs.read_text(METADATA)?)?
+    let paths: Vec<str> = []
+    find_pngs(frontend, "static", mut paths)?
+    let changed: Vec<Picture> = []
+    for path in paths {
+        let bytes = std.sys.Fs.read("$frontend/$path")?
+        if hashes.get_cloned(path) != Option.Some(md5(bytes)) { changed.push(Picture { path: path.clone(), bytes }) }
+    }
+    if changed.is_empty() {
+        std.sys.Stdio.write_out("Nothing to tinify\n")?
+        return 0
+    }
+
+    let outcomes = std.tasks.par_map_dynamic(changed, 1, { p => tinify(p) })
+    let status: u8 = 0
+    for i in 0..changed.len() {
+        let path = changed[i].path.clone()
+        let before = changed[i].bytes.len()
+        match outcomes[i] {
+            .Skip { reason } => {
+                std.sys.Stdio.eprintln("Skipping $path: $reason")
+                status = 1
+            }
+            .Keep => {
+                std.sys.Stdio.write_out("$path: $before bytes, kept as is\n")?
+                hashes.insert(path, md5(changed[i].bytes))
+            }
+            .Replace { bytes } => {
+                std.sys.Fs.write_atomic("$frontend/$path", bytes.clone())?
+                std.sys.Stdio.write_out("$path: $before -> ${bytes.len()} bytes\n")?
+                hashes.insert(path, md5(bytes))
+            }
+        }
+    }
+    let text = std.json.format_pretty(std.json.encode(hashes))?
+    std.sys.write_text(METADATA, "$text\n")?
+    status
+}
+
+fn find_pngs(frontend: str, folder: str, mut found: Vec<str>) needs { std.sys.Fs } fails { std.sys.IoError } {
+    for entry in std.sys.Fs.list("$frontend/$folder")? {
+        let path = "$folder/${entry.name}"
+        if entry.kind == .Dir { find_pngs(frontend, path, mut found)? } else if path.ends_with(".png") { found.push(path) }
+    }
+}
+
+fn md5(bytes: [u8]) -> str { std.enc.hex_str(std.crypto.md5(bytes)) }
+
+fn tinify(p: Picture) -> Outcome {
+    try { shrink(p)? } catch {
+        image.Error.PixelLimit { w, h } => Outcome.Skip { reason: "${w}x${h} is too large" }
+        image.Error.Malformed => Outcome.Skip { reason: "the image or its color profile is broken" }
+        image.Error.Unsupported => Outcome.Skip { reason: "its format or color profile isn't supported, export it as an sRGB PNG" }
+    }
+}
+
+fn shrink(p: Picture) -> Outcome fails { image.Error } {
+    let is_icon = (std.path.parent(p.path) ?? "") == "static/icons"
+    let format = image.inspect(p.bytes, image.Caps.default())?.format
+    // Some .png files are really JPEGs, which are smaller than any PNG of the same photo.
+    if format != .Png && !is_icon { return .Keep }
+    if find_chunk(p.bytes, "acTL").is_some() { return .Skip { reason: "it's animated" } }
+
+    let img = image.decode(p.bytes, image.Caps.default())?
+    to_srgb(p.bytes, mut img.pixels)?
+    let resized = false
+    if is_icon {
+        if img.w != img.h { return .Skip { reason: "it's not square, provide a square logo" } }
+        if img.w < ICON_SIZE { return .Skip { reason: "it's too small, provide a logo of at least 128x128px" } }
+        if img.w > ICON_SIZE {
+            // Plain averaging is sharpest, but makes edges jagged if pixels don't divide evenly.
+            let filter = image.Filter.Hamming
+            if img.w % ICON_SIZE == 0 { filter = .Box }
+            img = image.resample(img, ICON_SIZE, ICON_SIZE, filter)?
+            resized = true
+        }
+    }
+    let bytes = compress(img)
+    if format == .Png && !resized && bytes.len() >= p.bytes.len() { return .Keep }
+    .Replace { bytes }
+}
