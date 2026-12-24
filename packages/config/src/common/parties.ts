@@ -16,27 +16,26 @@ export const PARTIES: Record<PartyId, { label: string; description: string }> =
   {
     public: {
       label: 'Public',
-      description:
-        'anyone comparing public records, timing, amounts and addresses.',
+      description: 'anyone who reads the blockchain.',
     },
     app: {
       label: 'App',
-      description: 'whoever controls the code you run or its updates.',
+      description: 'whoever controls the code you run and its updates.',
     },
     servers: {
       label: 'Servers',
       description:
-        'whoever carries your traffic, answers requests or holds funds in transit.',
+        'whoever answers your requests, relays your transactions or holds funds in transit.',
     },
     keyholders: {
       label: 'Keyholders',
       description:
-        'people the protocol authorises to act, including voters, signers and sequencers.',
+        'whoever the protocol lets act: multisigs, voters, signers and sequencers.',
     },
     codebreaker: {
       label: 'Codebreaker',
       description:
-        'whoever breaks elliptic curves or RSA, or recovers trusted setup secrets. This rating excludes software bugs.',
+        'whoever breaks elliptic curves or kept the secret of a trusted setup.',
     },
   }
 
@@ -104,9 +103,9 @@ const PROPERTY_VALUE: Record<
   PartyProperty,
   Record<'warning' | 'bad', string>
 > = {
-  privacy: { warning: 'Limited privacy', bad: 'Privacy at risk' },
-  liveness: { warning: 'Limited liveness', bad: 'Liveness at risk' },
-  safety: { warning: 'Limited safety', bad: 'Safety at risk' },
+  privacy: { warning: 'Limited privacy', bad: 'Can expose you' },
+  liveness: { warning: 'Limited liveness', bad: 'Can stop you' },
+  safety: { warning: 'Limited safety', bad: 'Can take funds' },
 }
 
 export function getPartyValue(
@@ -123,8 +122,6 @@ export function getPartyValue(
       return 'Low risk'
     case 'bad':
     case 'warning':
-      // Yellow can mean limited reach, advance notice or a costly workaround.
-      // Neither the extent of disclosure nor the amount exposed follows from it.
       if (id === 'codebreaker' && property === 'safety') return 'Setup risk'
       return PROPERTY_VALUE[property][sentiment]
   }
@@ -181,11 +178,11 @@ export function defineParties(config: PartiesConfig): ProjectParties {
 
 export const NOTICE_DAYS = { green: 30, yellow: 7 } as const
 
-/** Time left to start a unilateral exit, after any forced wait. */
-export function noticeSentiment(seconds: number, reach: 'holdings' | 'action') {
+/** Plausible users a private action hides among. */
+export const CROWD = { green: 1000, yellow: 50 } as const
+
+/** Time left to leave without help, after any forced wait. */
+export function noticeSentiment(seconds: number) {
   if (seconds >= NOTICE_DAYS.green * UnixTime.DAY) return 'good'
-  if (seconds >= NOTICE_DAYS.yellow * UnixTime.DAY) {
-    return reach === 'action' ? 'good' : 'warning'
-  }
-  return reach === 'action' ? 'warning' : 'bad'
+  return seconds >= NOTICE_DAYS.yellow * UnixTime.DAY ? 'warning' : 'bad'
 }

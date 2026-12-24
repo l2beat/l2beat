@@ -11,19 +11,17 @@ const LEGEND = [
   {
     sentiment: 'good',
     label: 'Low risk',
-    description:
-      'Protection may depend on the listed steps or acting before a deadline.',
+    description: 'You do not depend on this party.',
   },
   {
     sentiment: 'warning',
-    label: 'Limited protection',
-    description: 'You may need extra work or risk losing the entire payment.',
+    label: 'Limited risk',
+    description: 'You depend on it within a limit.',
   },
   {
     sentiment: 'bad',
     label: 'High risk',
-    description:
-      'Someone can learn the secret, block the action, take control or prevent recovery.',
+    description: 'You depend on it without a limit.',
   },
 ] as const
 const EXAMPLE_ROSETTE: RosetteValue[] = [

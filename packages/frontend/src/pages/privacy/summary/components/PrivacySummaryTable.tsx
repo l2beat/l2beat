@@ -16,7 +16,6 @@ import {
 import { PartiesCell } from '~/components/parties/PartiesCell'
 import { PARTIES } from '~/components/parties/partiesUi'
 import {
-  PARTY_INTRO,
   PARTY_PROPERTIES,
   PARTY_RATING,
   PARTY_RISK,
@@ -143,7 +142,7 @@ function getColumns(
             sortingFn: (a, b) => compareSovereignty(a.original, b.original),
             meta: {
               align: 'center',
-              tooltip: `${PARTY_INTRO} ${PARTY_RATING}`,
+              tooltip: PARTY_RATING,
             },
           }),
         ]

@@ -130,7 +130,7 @@ export function tornadoCashParties(governanceDelay: number) {
         sources: [{ contract: 'Pool_0.1_ETH', title: '0.1 ETH pool' }],
       },
       safety: {
-        sentiment: noticeSentiment(governanceDelay, 'action'),
+        sentiment: noticeSentiment(governanceDelay),
         text: `With approvals capped per deposit, a registry change reaches only later deposits and requires ${notice} of notice.`,
         sources: [
           { contract: 'Pool_0.1_ETH', title: '0.1 ETH pool (no operator)' },

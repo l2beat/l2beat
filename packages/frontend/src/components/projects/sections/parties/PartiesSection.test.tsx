@@ -76,8 +76,8 @@ describe(PartiesSection.name, () => {
     expect(html).toInclude('id="sovereignty-improvements"', '2 changes')
     expect(html.split('Move the notes to the device.').length - 1).toEqual(1)
     expect(html).toInclude(
-      'title="High risk to Limited protection"',
-      'title="Limited protection to Low risk"',
+      'title="High risk to Limited risk"',
+      'title="Limited risk to Low risk"',
     )
     expect(renderSection(true)).not.toInclude('sovereignty-improvements')
   })

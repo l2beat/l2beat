@@ -154,7 +154,7 @@ function tracker(
       icon: '',
       href: '',
       keyholders: {
-        value: 'Safety at risk',
+        value: 'Can take funds',
         sentiment: 'bad',
         description: '',
       },

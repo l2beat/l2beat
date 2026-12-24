@@ -142,7 +142,7 @@ const items: { question: string; answer: string | string[] }[] = [
   {
     question: 'How do you assess privacy protocols?',
     answer: [
-      'The [Privacy page](/privacy/summary) compares projects that hide the same information. Sovereignty rates your privacy, liveness and safety: who can see that information, interrupt ordinary use or take control of funds.',
+      'The [Privacy page](/privacy/summary) compares projects that hide the same information. Sovereignty rates privacy, liveness and safety: who can expose you, stop you or take your funds.',
       'The [privacy methodology](/publications/privacy-methodology) explains the five parties, the colours and the steps each assessment assumes.',
     ],
   },

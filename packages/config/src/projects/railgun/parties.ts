@@ -18,7 +18,7 @@ export function railgunParties(v: {
   upgradeDelay: number
 }) {
   const notice = formatSeconds(v.upgradeDelay, { fullUnit: true })
-  const sentiment = noticeSentiment(v.upgradeDelay, 'holdings')
+  const sentiment = noticeSentiment(v.upgradeDelay)
   const updateOrigin = {
     title: 'Flatpak update origin',
     url: RAILOXIDE + 'scripts/package-wallet-flatpak-release#L199-L210',

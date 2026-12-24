@@ -164,8 +164,8 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     expect(summary).toInclude(
       'Privacy promise: Hides which deposit funds which withdrawal.',
       'Public: Low risk',
-      'App: Safety at risk',
-      'Codebreaker: Privacy at risk',
+      'App: Can take funds',
+      'Codebreaker: Can expose you',
     )
   })
 
@@ -309,7 +309,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
 
     it('lists what the project can improve before the reference app', () => {
       expect(privacy()).toInclude(
-        '**What Tornado Cash can improve**\n\nOnce a change is live and checked, its rating gets the colour shown. Shipped one? [Tell us on the forum](https://forum.ethbeat.org/t/privacy-adversaries-framework/455).\n\n- **App** Safety (bad to good): Publish a pinned release.\n\n**Apps**',
+        '**What Tornado Cash can improve**\n\nA rating moves to the colour shown once the change is live and we have checked it. Report a change on [the forum](https://forum.ethbeat.org/t/privacy-adversaries-framework/455).\n\n- **App** Safety (bad to good): Publish a pinned release.\n\n**Apps**',
       )
     })
 

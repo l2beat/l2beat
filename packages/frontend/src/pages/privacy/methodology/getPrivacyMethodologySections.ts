@@ -1,4 +1,6 @@
+import type { PartyId } from '@l2beat/config'
 import {
+  CROWD,
   NOTICE_DAYS,
   PARTIES,
   PARTY_ORDER,
@@ -10,7 +12,12 @@ import {
 import lowerFirst from 'lodash/lowerFirst'
 import { ANONYMITY_SET_TOOLTIPS } from '~/server/features/privacy/anonymity-set/anonymitySetTooltips'
 import { ANONYMITY_SET_WINDOW_DAYS } from '~/server/features/privacy/anonymity-set/calculateAnonymitySets'
-import { bulletList, heading, joinBlocks } from '~/server/markdown/markdown'
+import {
+  bulletList,
+  heading,
+  joinBlocks,
+  table,
+} from '~/server/markdown/markdown'
 import { TRUSTED_SETUP_FRAMEWORK_LINK } from '~/server/markdown/zkSectionBodies'
 import { DELIVERY, VERIFIED_BUILD } from '../referenceAppUi'
 import {
@@ -25,51 +32,111 @@ export type PrivacyMethodologySections = ReturnType<
   typeof getPrivacyMethodologySections
 >
 
+/** One typical red and one typical green case per party. */
+const PARTY_EXAMPLES: Record<PartyId, { red: string; green: string }> = {
+  public: {
+    red: 'Fewer than 50 users could have made your withdrawal.',
+    green: 'More than 1,000 could have.',
+  },
+  app: {
+    red: 'The website can serve new code at each visit.',
+    green:
+      'You run a fixed release that anyone can rebuild from public source.',
+  },
+  servers: {
+    red: "Payments need one company's server.",
+    green: 'Your own node and wallet can do the same.',
+  },
+  keyholders: {
+    red: 'A multisig can replace the contract that holds your funds at once.',
+    green: 'No key can change the contracts.',
+  },
+  codebreaker: {
+    red: 'Your payments are onchain, encrypted with elliptic curves.',
+    green: 'The chain stores only hashes.',
+  },
+}
+
 export function getPrivacyMethodologySections() {
   return {
     intro: joinBlocks([
-      'Who can see your private activity, stop you from using an app or take your funds? The Sovereignty rosette rates your privacy, liveness and safety against each party.',
-      'A pool can hide which deposit funded a withdrawal even when both amounts are public. Try the example below to see how timing narrows the possibilities. The counter tracks how often at most two coins fit. For a real withdrawal, we count plausible users.',
+      'The Sovereignty rosette shows who can expose you, stop you or take your funds. It rates five parties around an app.',
+      'The example pool below shows how timing narrows which deposit could have funded a withdrawal. The counter tracks how often at most two coins fit.',
     ]),
     ratings: joinBlocks([
       heading(2, 'Sovereignty'),
-      `We name the action, deployment and asset we rate. For privacy projects, we say what should stay private and which [steps](#${PRIVACY_ADVICE_ANCHOR}) we assume you follow.`,
-      'We trace the action from a released app through settlement. A recovery tool must work with the account and funds you already have. We exclude a feature only if you can skip it, get the same result and leave no permissions behind.',
-      'We assume Ethereum includes and finalizes transactions normally and you can pay gas from a wallet you choose. We flag when the wallet must have no public link to you. We explain Ethereum’s own limits separately and rate each chain, asset or service the project requires.',
-      heading(3, 'Privacy, liveness and safety'),
-      'We rate the power each party has over three properties.',
+      'We assume that each party turns against you or disappears, then rate what follows.',
       bulletList([
-        '**Privacy** — Can this party learn what you expect to keep private? Green means the information stays private. Yellow means partial disclosure or substantial effort to protect it. Red means disclosure or too few plausible users.',
-        '**Liveness** — Can you finish in time if this party refuses to help? Green means you can finish with ordinary effort. Yellow means extra work, delay or reduced privacy. Red means you lose the action or the privacy essential to it.',
-        '**Safety** — How much control can you lose? Green means the party cannot take control. Yellow can cost you a whole payment or change your vote. Red puts existing balances, lasting permissions or your last way out at risk. Safety does not cover software bugs.',
+        '**Privacy**: It exposes what the app promises to hide.',
+        '**Liveness**: It stops you or locks your funds.',
+        '**Safety**: It takes your funds or acts in your name.',
       ]),
-      'For Liveness, we check what happens if one provider refuses you and if every provider in that role disappears. The worse result counts. A role anyone can join without permission is yellow at worst, because a new provider can take over. You need working tools, the right data and a way to pay fees before the deadline. A public refund recovers funds but cannot complete a private payment.',
-      'For Safety, ask what the party could spend if you stopped using the app after the next confirmation. A swap provider may control the entire payment in transit. An unused allowance can also expose other funds. A wallet protects you only against effects you can check independently before signing.',
-      'Each rating links to its evidence. A missing check leaves the power unreviewed unless the evidence already establishes the risk.',
-      heading(3, 'Reading a slice'),
-      'Each slice shows the highest known risk for one role. On a tie, the label gives priority to Safety, then Privacy, then Liveness. Missing evidence replaces green with a question mark. A known yellow or red risk stays visible. A dash means the power does not apply.',
-      'A project can remove one power while another keeps the slice red. For example, letting voters submit ballots directly can remove a service’s veto even while administrators retain control of the escrow.',
-      'Each project page lists what would improve every yellow or red power. Once a change is live and checked, the power gets the colour we named.',
-      heading(3, 'Time to leave'),
-      'Notice measures how long you have to start an exit. Count from the first public warning until the party can act. Subtract the time needed to finish leaving without help, a vote or a buyer. You must have the data, tools and any required bond. A blocked exit or a power already available gives zero notice.',
-      `A ten-day delay with four days needed to withdraw leaves six days to react. With ${NOTICE_DAYS.yellow} days to react, a delayed power is at most yellow. Safety turns green if the power affects only one action. With ${NOTICE_DAYS.green} days, any delayed power turns green. Leaving cannot undo past disclosure.`,
-      heading(3, 'Hiding in a crowd'),
-      'How many users could plausibly have taken the same action? We filter by time, asset, amount and eligibility and exclude decoys. With fewer than 50 candidates, Privacy is red. With 50 to 999, it is at best yellow. Reaching 1,000 clears this test alone. We use yellow when credible estimates fall on both sides of a threshold.',
-      'We give the date or block and explain how to reproduce the count. A rating for one withdrawal amount may not hold for a larger one. Where the count is missing, we say so and report any exposure we can establish independently.',
+      'The colour shows how far you depend on the party.',
+      bulletList([
+        '**Green**: You do not depend on it.',
+        '**Yellow**: You depend on it within a limit.',
+        '**Red**: You depend on it without a limit.',
+      ]),
+      heading(3, 'Limits'),
+      'Every power starts red. The strongest limit we can verify sets its colour.',
+      table(
+        ['Limit', 'Yellow', 'Green'],
+        [
+          [
+            '**Way around**: You get the same result without the party.',
+            'With substantial effort, or once someone else fills an open role.',
+            'With ordinary effort.',
+          ],
+          [
+            '**Time**: You can leave before the party can act.',
+            `With ${NOTICE_DAYS.yellow} days to leave.`,
+            `With ${NOTICE_DAYS.green} days to leave.`,
+          ],
+          [
+            '**Reach**: The party gets only a part.',
+            'One payment or vote of any size, a part of what the app hides, or a pause that ends by itself.',
+            '',
+          ],
+          [
+            '**Check**: The party cannot act alone.',
+            'It also needs a council that meets [Stage 1](/stages), a break of an enclave whose code anyone can rebuild, or every contributor to a trusted setup with at least 30.',
+            'It also needs a second independent proof, or every contributor to a trusted setup with at least 150.',
+          ],
+          [
+            '**Crowd**: Others could have done the same.',
+            `At least ${CROWD.yellow} users.`,
+            `At least ${CROWD.green.toLocaleString('en-US')} users.`,
+          ],
+        ],
+      ),
+      '**Way around.** Effort is ordinary if released apps and their settings are enough, including a local Ethereum node. It is substantial if you need the command line, contract calls, exported keys, your own software or a system-wide IP-hiding route. A way out that reveals what the app hides does not count. Checking what you sign counts only if your wallet shows the full effect.',
+      '**Time.** We count from the public warning until the party can act and subtract the time you need to leave without help. A ten-day delay with a four-day withdrawal leaves six days and stays red. Leaving cannot undo what someone has already seen.',
+      '**Reach.** A token approval that stays open or a signature over several payments reaches further than one payment.',
+      '**Check.** The [Trusted Setups Risk Framework](#trusted-setup) also asks for an open ceremony and identified contributors.',
+      '**Crowd.** We count addresses that could have made the same payment, for the amount we name. Decoys and users who took their own deposit back do not count. A party that picks the crowd can shrink it to you alone.',
+      heading(3, 'What we assume'),
+      bulletList([
+        'Each page names one action, network and asset. We follow it from a released app to settlement. A feature is out of scope if you get the same result without it.',
+        `You follow the [steps](#${PRIVACY_ADVICE_ANCHOR}) on the page with the [reference app](#${PRIVACY_REFERENCE_APP_ANCHOR}).`,
+        'A party is everyone in its role. If an app offers two relayers, we ask what happens when both refuse.',
+        'Ethereum works: it includes your transactions and its signatures hold. We do not rate software bugs.',
+      ]),
+      heading(3, 'Reading the rosette'),
+      'A slice shows the worst colour of its party and what the party can do. On a tie, safety comes before privacy and privacy before liveness. A question mark replaces green while evidence is missing. A dash means the question does not apply.',
+      'Every yellow or red rating names the change that would improve it. The colour moves once the change is live and we have checked it.',
     ]),
     parties: joinBlocks([
-      heading(2, 'Five roles'),
-      bulletList(
-        PARTY_ORDER.map(
-          (id) => `**${PARTIES[id].label}** — ${PARTIES[id].description}`,
-        ),
+      heading(2, 'Five parties'),
+      table(
+        ['Party', 'Red', 'Green'],
+        PARTY_ORDER.map((id) => [
+          `**${PARTIES[id].label}**: ${PARTIES[id].description}`,
+          PARTY_EXAMPLES[id].red,
+          PARTY_EXAMPLES[id].green,
+        ]),
       ),
-      'One operator can fill several roles. Changing the code you run falls under App. Refusing to serve it falls under Servers. A service signature that another client can bypass falls under Servers. A signature the protocol requires falls under Keyholders.',
-      'We identify the smallest group that can act and check for shared signers across committees. We combine what the same operator learns in different roles. When several parties must act together, we rate the role with the decisive permission.',
-      'The security council of the chain a project runs on counts as yellow if it meets the [Stage 1](/stages) requirements.',
-      'A provider can link requests by their contents, session or timing. It can also influence what you reveal. If a list contains just one real deposit, the operator can identify it when you withdraw, even among thousands of decoys.',
-      'Codebreaker Privacy (Archive) covers what a future observer could learn from public records if elliptic curves, pairings and RSA broke. It includes everything Public can see today.',
-      'Codebreaker Safety covers [trusted setups](#trusted-setup). We also check whether a separate signature protects payouts if someone can forge proofs. This rating excludes software bugs and future signature forgery.',
+      'One company can be several parties. We sort each power by its source. Changing your code falls under App, refusing to serve you under Servers and withholding a signature the protocol requires under Keyholders. We combine what one operator learns in different roles.',
+      'Codebreaker reads the same record as Public once elliptic curves are broken. The summary shows this privacy rating as Archive. Its safety rating covers proofs forged with the secret of a trusted setup. It does not yet cover proofs forged by breaking the curve itself, which the page warns about.',
     ]),
     // A raw heading, since markdown headings render without an id to link.
     ipHidingRoutes: joinBlocks([
@@ -117,22 +184,21 @@ export function getPrivacyMethodologySections() {
     referenceApp: joinBlocks([
       // A raw heading, since markdown headings render without an id to link.
       `<h2 id="${PRIVACY_REFERENCE_APP_ANCHOR}">Reference app</h2>`,
-      'Of the released apps we checked, we choose the one that reveals the least while completing the assessed action. Each project page names the release, compares other clients and explains when recovery requires a different app.',
-      'First, check how you get the app and whether you can identify the reviewed version.',
+      'We rate the released app that reveals the least while completing the action. The project page names the release, lists what other clients leak and says when recovery needs a different app.',
+      'The first label says how the app reaches you.',
       bulletList(
         Object.values(DELIVERY.kinds).map(
-          (kind) => `**${kind.label}** — ${kind.description}`,
+          (kind) => `**${kind.label}**: ${kind.description}`,
         ),
       ),
-      'Next, check whether the release matches public source code.',
+      'The second says how it relates to public source code.',
       bulletList(
         Object.values(DELIVERY.sources).map(
-          (source) => `**${source.label}** — ${source.description}`,
+          (source) => `**${source.label}**: ${source.description}`,
         ),
       ),
       `A pinned, reproducible app is shown as a **${VERIFIED_BUILD.label}**.`,
-      'Public source alone cannot protect a hosted app. Verify the release hash when loading or installing it and compare binaries with a public rebuild.',
-      'Installing an app, checking its hash and running a local Ethereum node count as ordinary effort. Writing software, using a second operating system or combining a node with an external privacy route takes substantial effort.',
+      'A hosted app stays red with public source, because the website can still serve different code.',
     ]),
 
     categories: joinBlocks([
@@ -142,10 +208,10 @@ export function getPrivacyMethodologySections() {
 
     columns: joinBlocks([
       heading(2, 'Summary table'),
-      'The [privacy summary](/privacy/summary) groups projects by privacy goal. Each group starts with the projects that have the fewest red powers, then the fewest yellow ones. The Archive rating does not count. Select Privacy, Liveness or Safety to compare it across roles. Open a rating to check the action and its evidence.',
+      'The [privacy summary](/privacy/summary) groups projects by privacy goal. Projects with the fewest red ratings come first, then those with the fewest yellow ones. Archive does not count. Select Privacy, Liveness or Safety to compare it across projects.',
       'The anonymity set column measures recent activity. A particular payment may have far fewer plausible senders. One person may also control several addresses.',
       bulletList([
-        `**Anonymity set** — For link privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS.deposits)} For recipient privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS['key-registrations'])}`,
+        `**Anonymity set**: For link privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS.deposits)} For recipient privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS['key-registrations'])}`,
         'Value locked measures funds in the protocol. Volume counts deposits over the last 30 days.',
       ]),
       '<h3 id="trusted-setup">Trusted setup</h3>',
@@ -165,7 +231,7 @@ function toolList(kind: PrivacyTool['kind']) {
       .filter((tool) => tool.kind === kind)
       .map(
         (tool) =>
-          `<span id="${tool.anchor}"></span>**${tool.head}** — ${tool.text}`,
+          `<span id="${tool.anchor}"></span>**${tool.head}**: ${tool.text}`,
       ),
   )
 }

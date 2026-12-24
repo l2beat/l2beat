@@ -3,7 +3,6 @@ import { CustomLink } from '~/components/link/CustomLink'
 import { PARTIES } from '~/components/parties/partiesUi'
 import {
   getPartyBlockId,
-  PARTY_INTRO,
   PARTY_PROPERTIES,
   PARTY_RATING_LINK,
   PARTY_RISK,
@@ -50,8 +49,7 @@ export function PartiesSection({
           isUnderReview={sectionProps.isUnderReview}
         />
         <div className="space-y-1 text-pretty text-paragraph-15 md:text-paragraph-16">
-          <p className="font-semibold">{PARTY_INTRO}</p>
-          <p>{parties.scope}</p>
+          <p className="font-semibold">{parties.scope}</p>
           {hasAdvice && (
             <p>
               We assume you follow the{' '}

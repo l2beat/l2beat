@@ -1610,8 +1610,8 @@ export type PartyId =
 /**
  * What a party can break for the user.
  * privacy: it learns what the app promises to hide.
- * liveness: it interrupts ordinary use or prevents the action altogether.
- * safety: it moves or destroys funds, acts for the user or blocks their last exit.
+ * liveness: it stops the user or locks their funds, the last way out included.
+ * safety: it takes funds or acts in the user's name.
  */
 export type PartyProperty = 'privacy' | 'liveness' | 'safety'
 
@@ -1637,7 +1637,7 @@ export interface PartyCell<S extends PartySentiment = PartySentiment> {
   sentiment: S
   /** Evidence for this specific power. */
   sources?: PartySource[]
-  /** When the generic value would misstate the effect, e.g. blocking an exit. */
+  /** When the generic value would misstate the effect, e.g. changing a vote. */
   verdict?: string
   /** Name the actor, reach and any check or delay that limits it. */
   text: string
@@ -1648,7 +1648,7 @@ export interface PartyCell<S extends PartySentiment = PartySentiment> {
 type AssessedPower = PartyCell<Exclude<PartySentiment, 'neutral'>>
 
 // A privacy promise needs a verdict against all five parties. Otherwise only
-// Public explains what's visible. A blocked last exit belongs under safety.
+// Public explains what's visible.
 type Visibility =
   | Record<PartyId, { privacy: AssessedPower }>
   | ({ public: { privacy: PartyCell<'neutral'> } } & Record<

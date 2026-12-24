@@ -4,7 +4,6 @@ import compact from 'lodash/compact'
 import {
   getPartyImprovements,
   IMPROVEMENTS,
-  PARTY_INTRO,
   PARTY_PROPERTIES,
   PARTY_RATING_LINK,
 } from '~/components/parties/partyDetails'
@@ -169,7 +168,6 @@ export function renderParties(
   level: number,
 ) {
   return joinBlocks([
-    PARTY_INTRO,
     parties.scope,
     link(PARTY_RATING_LINK, PRIVACY_METHODOLOGY_PATH),
     hasAdvice

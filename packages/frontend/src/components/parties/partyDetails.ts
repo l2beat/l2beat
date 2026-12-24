@@ -9,17 +9,14 @@ import type { RosetteValue } from '~/components/rosette/types'
 import { externalLinks } from '~/consts/externalLinks'
 import { PARTIES } from './partiesUi'
 
-export const PARTY_INTRO =
-  'Who can see your activity (privacy), stop you (liveness) or take control (safety)?'
-
 export const PARTY_RATING =
-  'Each slice shows the worst rating for one role. The same operator can hold several roles.'
+  'Each slice is one party. Its colour is the worst of three ratings: whether the party can expose you, stop you or take your funds.'
 
 export const PARTY_RATING_LINK = 'How we rate privacy, liveness and safety'
 
 export const PARTY_RISK = {
   good: 'Low risk',
-  warning: 'Limited protection',
+  warning: 'Limited risk',
   bad: 'High risk',
   neutral: 'Not applicable',
   UnderReview: 'Not reviewed',
@@ -36,9 +33,9 @@ export const IMPROVEMENTS = {
   detailsId: `${PARTIES.sectionId}-improvements`,
   getTitle: (projectName: string) => `What ${projectName} can improve`,
   intro:
-    'Once a change is live and checked, its rating gets the colour shown. Shipped one?',
+    'A rating moves to the colour shown once the change is live and we have checked it. Report a change on',
   report: {
-    title: 'Tell us on the forum',
+    title: 'the forum',
     url: externalLinks.articles.privacyAdversariesFramework,
   },
 } as const
