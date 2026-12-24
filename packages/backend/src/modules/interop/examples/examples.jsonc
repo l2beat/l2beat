@@ -1718,32 +1718,41 @@
     }
   },
   "butternetwork": {
-    "description": "Butter V3 token bridge, including native input and Base to Polygon PoS",
+    "description": "Butter transfers with a payout in a later transaction, the second one with ETH on both sides",
     "txs": [
       {
         "chain": "base",
-        "tx": "0x8dfc50a50a573514d0fc1d8f3c008b2b074972fdc812bb35aaac3377144f633d"
-      },
-      {
-        "chain": "polygonpos",
-        "tx": "0x622bc3a75845f7fed4b5507b74555d08cfb1873a87d9baa3fa1ffef24ccf7a13"
-      },
-      // Native ETH input, swapped to USDT on BSC.
-      {
-        "chain": "base",
-        "tx": "0x54c5a20ef0a5c1c559d0c21136a79e31b8d2011acb420aef140660c4a8ce7bde"
+        "tx": "0x3696b2465d7324640c6724160eb5456b2e0752c1ed55f3a140576d4236c602c9"
       },
       {
         "chain": "bsc",
-        "tx": "0xc816c7391f696bbb6549df5b33cf239d1d65f5016664006bdb1dcb2228d19a1a"
+        "tx": "0x3428507e7a7dc6d0689800bfc1e4bd1e2773302205ebe41165f9f1fb7424f27d"
+      },
+      {
+        "chain": "bsc",
+        "tx": "0x14df9ef2725ecf6807b8a1f1c84d2ee2d33b9595c4460e6420d35d71468a99ec"
+      },
+      {
+        "chain": "ethereum",
+        "tx": "0xf3e21e09612796fde2c8e46d15d6d8e39573eb7850d8f869365f21b79f8a19fe"
+      },
+      {
+        "chain": "base",
+        "tx": "0x11a2930ac27a4d1737d26f763887387a0bf5f1fae17f85a820926b484e75cb83"
+      },
+      {
+        "chain": "base",
+        "tx": "0x4572e34c23ae4c1ddd96c2174baf509f6178662a0cb09d3976212476850affa1"
       }
     ],
     "expects": {
       "events": [
         "butternetwork.MessageOut",
         "butternetwork.MessageIn",
+        "butternetwork.Paid",
         "butternetwork.MessageOut",
-        "butternetwork.MessageIn"
+        "butternetwork.MessageIn",
+        "butternetwork.Paid"
       ],
       "messages": [
         { "type": "butternetwork.Message", "app": "butternetwork" },
@@ -1757,20 +1766,74 @@
             "wasBurned": false
           },
           "dst": {
-            "event": { "ctx": { "chain": "polygonpos" } },
+            "event": {
+              "type": "butternetwork.Paid",
+              "ctx": { "chain": "bsc" }
+            },
+            "tokenAddress": "0x00000000000000000000000055d398326f99059ff775485246999027b3197955",
             "wasMinted": false
           }
         },
         {
           "type": "butternetwork.Transfer",
           "src": {
-            "event": { "ctx": { "chain": "base" } },
+            "event": { "ctx": { "chain": "ethereum" } },
             "tokenAddress": "native",
             "wasBurned": false
           },
           "dst": {
+            "event": {
+              "type": "butternetwork.Paid",
+              "ctx": { "chain": "base" }
+            },
+            "tokenAddress": "native",
+            "wasMinted": false
+          }
+        }
+      ]
+    }
+  },
+  "butternetwork-onesided": {
+    "description": "Butter transfers to Tron and from X Layer, which we do not capture",
+    "txs": [
+      {
+        "chain": "bsc",
+        "tx": "0xb05077b039f6fc71839d53a03c769024e15081f98a3ddcb36a97b1ab1b57fb32"
+      },
+      {
+        "chain": "bsc",
+        "tx": "0x93daef712e59a7c40ee971719166cfab619f916cc42af47f233da26b76fbe6e2"
+      },
+      {
+        "chain": "bsc",
+        "tx": "0xacbf81b45e85a9c6801d1027e09c2ad9c8856b75a18bc520965dd325f9e40f73"
+      }
+    ],
+    "expects": {
+      "events": [
+        "butternetwork.MessageOut",
+        "butternetwork.MessageIn",
+        "butternetwork.Paid"
+      ],
+      "messages": [],
+      "transfers": [
+        {
+          "type": "butternetwork.Transfer",
+          "bridgeType": "nonMinting",
+          "src": {
             "event": { "ctx": { "chain": "bsc" } },
-            "tokenAddress": "0x00000000000000000000000055d398326f99059ff775485246999027b3197955",
+            "tokenAmount": "24800000238079999995837",
+            "wasBurned": false
+          },
+          "dst": { "chain": "tron" }
+        },
+        {
+          "type": "butternetwork.Transfer",
+          "bridgeType": "nonMinting",
+          "src": { "chain": "xlayer" },
+          "dst": {
+            "event": { "ctx": { "chain": "bsc" } },
+            "tokenAmount": "825038532415813011860",
             "wasMinted": false
           }
         }
