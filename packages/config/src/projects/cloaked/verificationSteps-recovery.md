@@ -30,3 +30,13 @@ The app asks `POST /payment-address` on api.clkd.xyz for each new address. A cha
 The app shows a new address before you click. The check runs only on request.
 
 The vault's code for sends decodes each transfer that the server prepares. It compares recipient and amount with what you entered. It derives the funding and change addresses again from your keys and fixes the delegate contract. A name is resolved by the server, and the review shows the resulting address. We read this code and did not submit a funded send.
+
+## Check how high an address number can go
+
+Cloaked's server assigns the number of each address. The [signing vault](https://auth.clkd.xyz/v24/vault.html) v24 (sha256 `a677fbdf7b936d0f28b7a787894fdfc84075edbe4063aa615121c42be423fb22`) derives the address from your keys and that number. It accepts every number below 2^59.
+
+1. Install `@cloakedxyz/clkd-stealth` 1.1.1, the library of the recovery tool.
+2. Derive a key with `deriveDeterministicEphemeralKey` at number 288,230,376,151,724,089. It returns a valid key. The library refuses numbers from 2^59 on, the same limit as in the vault.
+3. Derive 500 numbers in a row. This took 0.4 seconds.
+
+At that speed a search through all numbers takes millions of years. The recovery tool starts with the [numbers up to the last one in your backup](https://github.com/cloakedxyz/clkd-recovery/blob/8637d8d6a138983f33d19c151cb93c81b707ea8b/src/app/page.tsx#L336-L340), or with 500, and counts on from there. Funds at a distant number stay out of reach unless Cloaked names it. We saw no such number in use.

@@ -1,5 +1,6 @@
 import type { PartySlice, ProjectParties } from '@l2beat/config'
 import { CustomLink } from '~/components/link/CustomLink'
+import { Markdown } from '~/components/markdown/Markdown'
 import { PARTIES } from '~/components/parties/partiesUi'
 import {
   getPartyBlockId,
@@ -175,7 +176,7 @@ function Power({
         {sources?.length ? (
           <details className="group/sources">
             <summary className="cursor-pointer list-none marker:hidden md:flex md:items-baseline md:justify-between md:gap-4 [&::-webkit-details-marker]:hidden">
-              <span>{cell.text}</span>{' '}
+              <Markdown inline>{cell.text}</Markdown>{' '}
               <span
                 className="inline-flex shrink-0 items-center gap-1 align-middle text-paragraph-13 text-secondary tabular-nums group-open/sources:text-link group-hover/sources:text-link"
                 title={sourceCount}
@@ -204,7 +205,7 @@ function Power({
             </ul>
           </details>
         ) : (
-          cell.text
+          <Markdown inline>{cell.text}</Markdown>
         )}
       </div>
     </li>

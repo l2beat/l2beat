@@ -18,7 +18,7 @@ const ATOMIC_SETTLEMENT = {
   text: 'Offer atomic swaps, which need no bridge, signer committee or pausable contract.',
 } as const
 const ATOMIC_SWAPS =
-  'Offer atomic swaps, which either settle or refund both sides and which anyone can serve.'
+  'Offer atomic swaps that anyone can serve. Each must settle or refund both sides.'
 
 export const zcashNearIntentsParties = defineParties({
   scope:
@@ -26,11 +26,11 @@ export const zcashNearIntentsParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'About 11,000 transfers of $100 to $400 enter the shielded pool each month. Your payout could come from any of them. A similar amount returning soon after yours can still link both swaps.',
+      text: 'Within a year 111,000 transfers of at least 0.26 ZEC, now 200 dollars, entered the shielded pool. Your payout could come from any of them. A similar amount returning soon after yours can still link both swaps.',
       sources: [
         {
-          title: 'Transfers of 0.13 to 0.53 ZEC into the pool per day',
-          url: 'https://api.blockchair.com/zcash/transactions?a=date,count()&q=time(2026-11-24..2026-12-24),shielded_value_delta(13000000..53000000)&s=date(desc)',
+          title: '111,392 transfers in a year, block rewards left out',
+          url: 'https://api.blockchair.com/zcash/transactions?a=count()&q=time(2025-12-24..2026-12-24),is_coinbase(false),shielded_value_delta(26000000..)',
           checked: '2026-12-24',
         },
         {
@@ -72,7 +72,7 @@ export const zcashNearIntentsParties = defineParties({
       text: "Intents Technology sees the addresses and amounts of both swaps. The block server sees where your wallet's last download stopped, which can date the first one.",
       improvement: {
         to: 'warning',
-        text: 'Start block downloads at a fixed weekly height. Send the same private queries and status checks whether or not the wallet has activity.',
+        text: "Start every wallet's block download at the same weekly height. Send private queries and status checks on a fixed schedule.",
       },
       sources: [
         {
@@ -113,13 +113,19 @@ export const zcashNearIntentsParties = defineParties({
       ],
     },
     safety: {
-      sentiment: 'warning',
-      text: 'Vizor’s server supplies the deposit address. Intents Technology then holds your funds until it pays or refunds you. The risk is limited to one swap at a time.',
+      sentiment: 'bad',
+      text: "Vizor's server says how many decimals a ZEC has. With a false number the wallet sends 10 or 100 times the amount it shows. Intents Technology holds each swap until it pays you.",
       improvement: {
-        to: 'good',
-        text: ATOMIC_SWAPS,
+        to: 'warning',
+        text: 'Fix ZEC at 8 decimals in the app.',
       },
       sources: [
+        {
+          title: 'The amount sent uses decimals from the server',
+          url:
+            VIZOR +
+            'lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L84',
+        },
         {
           title: 'Vizor swap service',
           url:
@@ -201,6 +207,11 @@ export const zcashNearIntentsParties = defineParties({
 })
 
 export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
+  {
+    name: 'Install',
+    text: 'Download the AppImage of [Vizor 0.0.72](https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.72) and check it against the listed hash.',
+    outside: true,
+  },
   {
     name: 'Set up',
     text: `Turn on Tor and Private queries in Vizor before its first sync. For a restore or a large download (256 MiB or more), use a system-wide ${adviceLink('IP-hiding route', 'routes')}.`,

@@ -8,12 +8,12 @@ const VERIFICATION =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source and a release that users can rebuild and load by its hash.',
+  text: 'Publish the source and a release that users can rebuild and load by its hash. Let the passkey or the backup file unlock that copy.',
 } as const
 
 const CROWD = {
   to: 'good',
-  text: 'Let anyone verify that at least 1,000 accounts use Cloaked.',
+  text: 'Let each account claim one public token at an address of its own. Reach 1,000 claims.',
 } as const
 
 const FEE_PAYERS = {
@@ -34,7 +34,7 @@ export const cloakedParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'Any account behind about 3,000 fee-paying addresses could own yours. One account can have many of them. The chain does not show the number of accounts.',
+      text: 'Any account behind about 3,000 fee-paying addresses could own yours. One account can have many of them. Shared payments tie them to at most 1,700 owners.',
       improvement: CROWD,
       sources: [
         FEE_PAYERS,
@@ -73,7 +73,7 @@ export const cloakedParties = defineParties({
       text: "Cloaked's server holds your viewing key and creates every address.",
       improvement: {
         to: 'good',
-        text: "Create addresses and keep the viewing key on the device. Read the chain through the user's own RPC. Relay payments through a built-in IP-hiding route without naming the account.",
+        text: "Create addresses and find payments on the device with a new viewing key that never leaves it. Read the chain and send payments through the user's own RPC or a built-in IP-hiding route.",
       },
       sources: [
         {
@@ -83,17 +83,30 @@ export const cloakedParties = defineParties({
       ],
     },
     liveness: {
-      sentiment: 'warning',
-      text: 'Without Cloaked you derive addresses and their keys with its open recovery tool and spend from another wallet. The gas must come from an address with no link to you.',
+      sentiment: 'bad',
+      text: "Cloaked's server numbers your addresses. It can pick a number you would never find and lock the funds there. The open recovery tool derives all ordinary addresses and their keys without Cloaked.",
       improvement: {
-        to: 'good',
-        text: "Let the app create addresses, find payments and spend them through any RPC, without Cloaked's servers.",
+        to: 'warning',
+        text: 'Let the vault refuse address numbers far above the last one used.',
       },
-      sources: [RECOVERY],
+      sources: [
+        {
+          title: 'Addresses at numbers that no search reaches',
+          url:
+            VERIFICATION +
+            'verificationSteps-recovery.md#check-how-high-an-address-number-can-go',
+          checked: '2026-12-24',
+        },
+        RECOVERY,
+      ],
     },
     safety: {
-      sentiment: 'good',
-      text: 'The app can check that a new address belongs to your keys before you share it. For a send, its vault signs only the recipient and amount you entered.',
+      sentiment: 'warning',
+      text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed and still execute it next to your second try.',
+      improvement: {
+        to: 'good',
+        text: 'Give each signed send a short expiry. Let a second try cancel the first.',
+      },
       sources: [
         {
           title: 'The vault rejects a substituted address',
@@ -104,7 +117,7 @@ export const cloakedParties = defineParties({
         },
         {
           title: 'Signing vault v24',
-          url: 'https://auth.clkd.xyz/v24',
+          url: 'https://auth.clkd.xyz/v24/vault.html',
           checked: '2026-12-24',
         },
       ],

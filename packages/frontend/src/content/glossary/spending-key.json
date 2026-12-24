@@ -1,0 +1,6 @@
+{
+  "term": "Spending key",
+  "match": ["Spending keys"],
+  "definition": "A key that moves your funds. Whoever holds it owns them.",
+  "isSpicy": false
+}

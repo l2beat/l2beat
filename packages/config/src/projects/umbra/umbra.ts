@@ -96,7 +96,7 @@ export const umbra: BaseProject = {
   },
   display: {
     description:
-      'A stealth-address payment protocol for an existing wallet: the user registers once, and anyone can pay them at a fresh address.',
+      'A payment app for an existing wallet. You register once and receive every payment at a fresh address.',
     detailedDescription: readProjectMarkdown('umbra', 'detailedDescription', {
       toll: `${Number(formatEther(discovery.getContractValue<number>('Umbra', 'toll')))} ETH`,
     }),
@@ -145,14 +145,14 @@ export const umbra: BaseProject = {
     },
 
     software:
-      'The contracts, the umbra-js library and the frontend are open source and build locally. The hosted app is not a pinned build, so a user cannot check the code it serves.',
+      'The contracts, the umbra-js library and the frontend are open source and build locally. You cannot check that the hosted app serves this code.',
     attributes: [
       PRIVACY_ATTRIBUTES.anyAmount,
       PRIVACY_ATTRIBUTES.stealthAddresses,
     ],
     promise: {
       protects: 'recipient',
-      text: 'Hides which registered recipient a stealth payment is for. The payer knows; sender, asset, amount and where the funds go next are public.',
+      text: 'Hides which registered account a payment is for from everyone except the payer. Sender, asset, amount and next destination stay public.',
     },
     advice: umbraAdvice,
     compliance: umbraCompliance,

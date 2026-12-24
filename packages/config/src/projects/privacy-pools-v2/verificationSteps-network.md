@@ -22,3 +22,11 @@ On 24 December 2026 we recorded every request of the [v1.9.1 release bundle](htt
 None of the 1,938 requests through Nym contained the account's address or the recipient. The recipient first leaves with the fee quote, which the form requests only for an account with funds. The [source](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/egress-fetch.ts#L74-L82) sends feeds and relayer requests over Nym without a direct fallback.
 
 The release accepts one hash of Nym's client. The app compares it with the hash that Nym publishes [onchain](https://etherscan.io/address/0x3aCD9742c68f6D993066AE25533e09b9e1F60eD0) and refuses to connect when they differ.
+
+## What each request says about the app
+
+A browser names the page that sends a request in the `Origin` header. For the release bundle it is `http://<CID>.ipfs.localhost:8080`, for the hosted app `https://privacypools.com`.
+
+We read the headers of a deposit and a withdrawal that we made on 10 December 2026 with an earlier release behind NymVPN. Each of the 732 and 440 requests to `api-v2.0xbow.io` carried the bundle's identifier. NymVPN used a different exit in each session.
+
+On 24 December 2026 GitHub counted five downloads of the v1.9.1 bundle, some of them ours. 0xbow can tell the few people who run it from everyone else and link their sessions. We did not check which header the built-in Nym client sends.

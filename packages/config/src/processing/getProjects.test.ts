@@ -698,6 +698,18 @@ describe('getProjects', () => {
       expect(problems).toEqual([])
     })
 
+    it('names who holds the app, the servers and the keys', () => {
+      const missing = projects.flatMap(({ id, parties }) =>
+        (parties?.slices ?? [])
+          .filter((slice) =>
+            ['app', 'servers', 'keyholders'].includes(slice.id),
+          )
+          .filter((slice) => !slice.who)
+          .map((slice) => `${id} ${slice.id}`),
+      )
+      expect(missing).toEqual([])
+    })
+
     it('names an improvement for every yellow and red power of a live project', () => {
       const missing = projects
         .filter((project) => project.archivedAt === undefined)

@@ -32,7 +32,7 @@ Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/co
 
 ### App
 
-The rated app is the website's release bundle v1.9.1, loaded by its CID. It contains 0xbow's SDK 1.2.0 as a prebuilt package with readable source. The public SDK repository stops at version 1.0.2.
+The rated app is the website's release bundle v1.9.1, loaded by its CID. It contains 0xbow's SDK 1.2.0, which rebuilds byte for byte from its [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0).
 
 A notice in the app says that deposits into Aave pools are paused. They have worked again since 30 October 2026.
 
@@ -42,7 +42,7 @@ ETHBEAT does not track the deployments on BNB Chain, Citrea, Optimism, Base, Arb
 
 The app reads the chain from public endpoints, PublicNode on Ethereum. You can set your own. It downloads the pool's full event history and the approval list from 0xbow.
 
-With [Nym](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/config/tor.ts#L130-L140) turned on, these requests leave through a mixnet. Only a version check at PublicNode and the download of Nym's client from jsDelivr go out directly. Each release accepts one version of that client. When Nym updates it, the option stops until the next release. NymVPN then hides the traffic of the whole computer.
+With [Nym](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/config/tor.ts#L130-L140) turned on, these requests leave through a mixnet. Only a version check at PublicNode and the download of Nym's client from jsDelivr go out directly. Each release accepts one version of that client. When Nym updates it, the option stops until the next release. Each new browser profile starts without the option and contacts 0xbow directly. NymVPN hides all traffic of the computer from the first request.
 
 ### Swaps and yield
 

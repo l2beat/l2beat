@@ -1,0 +1,6 @@
+{
+  "term": "Elliptic curves",
+  "match": ["Elliptic curve"],
+  "definition": "The mathematics behind Ethereum signatures and most encryption in use today. A large quantum computer would break it.",
+  "isSpicy": false
+}

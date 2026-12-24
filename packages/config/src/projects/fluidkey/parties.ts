@@ -27,10 +27,10 @@ export const fluidkeyParties = (v: {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'About 4,700 accounts claimed Fluidkey’s score, each at one public address. Any of them could own a fresh Safe. Spending from several Safes together links them.',
+        text: 'About 4,700 accounts hold Fluidkey’s score, each at one public address. Any of them could own a fresh Safe. Spending from several Safes together links them.',
         sources: [
           {
-            title: '4,683 addresses claimed the score by 23 December 2026',
+            title: '4,683 addresses held the score by 23 December 2026',
             url: VERIFICATION + 'verificationSteps-anonymity.md',
             checked: '2026-12-24',
           },
@@ -69,7 +69,7 @@ export const fluidkeyParties = (v: {
         text: "Fluidkey's server holds your viewing key and creates every Safe address.",
         improvement: {
           to: 'good',
-          text: "Create addresses and keep the viewing key on the device. Read the chain through the user's own RPC. Relay payments through a built-in IP-hiding route without naming the account.",
+          text: 'Create addresses and find payments on the device with a new viewing key that never leaves it. Let users set their own RPC and relay payments without naming the account.',
         },
         sources: [
           {
@@ -83,13 +83,20 @@ export const fluidkeyParties = (v: {
         ],
       },
       liveness: {
-        sentiment: 'warning',
-        text: 'Without Fluidkey you derive Safes and their keys with its open recovery app SARA. You then spend through Eternal Safe. The gas must come from an address with no link to you.',
+        sentiment: 'bad',
+        text: "Fluidkey's server numbers your Safes. It can pick a number you would never find and lock the funds there. The open recovery app SARA derives all ordinary Safes and their keys without Fluidkey.",
         improvement: {
           to: 'good',
           text: "Let the app create addresses, find payments and spend them through any RPC, without Fluidkey's servers.",
         },
         sources: [
+          {
+            title: 'Safes at numbers that no search reaches',
+            url:
+              VERIFICATION +
+              'verificationSteps-recovery.md#check-how-high-a-safe-number-can-go',
+            checked: '2026-12-24',
+          },
           {
             title:
               'Deriving and spending from a Safe that Fluidkey never issued',

@@ -5,7 +5,7 @@ import type { PrivacyAdviceStep } from '../../types'
 const PROTOCOL =
   'https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/'
 const ANONYMITY =
-  'https://github.com/l2beat/l2beat/blob/rosette/packages/config/src/projects/privacy-boost/verificationSteps-anonymity.md'
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-anonymity.md'
 const APP = 'https://app.privacyboost.io'
 
 const RELEASE = {
@@ -92,8 +92,12 @@ export function privacyBoostParties(multisig: string, delay: string) {
         ],
       },
       safety: {
-        sentiment: 'good',
-        text: 'Your signature fixes recipient, amount and fee.',
+        sentiment: 'warning',
+        text: "Sunnyside Labs' server names the keys behind your payee's wallet address. It can name its own keys and receive that payment. A withdrawal to a public address goes where you typed.",
+        improvement: {
+          to: 'good',
+          text: "Publish each user's receiving keys onchain, signed by their wallet. Check them before each payment.",
+        },
         sources: [
           {
             contract: 'PrivacyBoost',
@@ -113,7 +117,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
         text: "Sunnyside Labs' enclave reads every transfer and note. Its code is unpublished. The contracts accept transfers only from the company's relay.",
         improvement: {
           to: 'warning',
-          text: "Publish the enclave's code and let the contracts accept only its attested image. Delay upgrades by 7 days and give auditors no access to past activity.",
+          text: 'Let the contracts accept only an attested enclave that users can rebuild. Delay every admin change by 7 days and keep earlier activity closed to new auditors.',
         },
         sources: [
           {
@@ -129,7 +133,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
         text: `The relay can refuse your payment or withdrawal. A forced withdrawal takes ${delay} and publishes your account and the notes it spends.`,
         improvement: {
           to: 'warning',
-          text: 'Let users prove and submit private withdrawals themselves. Delay upgrades by 7 days.',
+          text: 'Let users prove and submit private withdrawals themselves. Delay every change by both multisigs by 7 days.',
         },
         sources: [
           {
@@ -147,7 +151,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
         text: `The ${multisig} multisig can upgrade the pool at once and take the pooled funds. A forced withdrawal takes ${delay}.`,
         improvement: {
           to: 'warning',
-          text: `Delay upgrades by 14 days. Release a tool for the forced withdrawal, which takes ${delay}.`,
+          text: 'Let users prove and submit private withdrawals themselves. Delay every change by both multisigs by 7 days.',
         },
         sources: [
           { section: 'upgrades-and-governance' },
@@ -161,7 +165,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
         text: 'Breaking elliptic curves links past payments. It opens every note except those from portal deposits.',
         improvement: {
           to: 'warning',
-          text: 'Encrypt notes with a post-quantum key exchange. This also needs the 50 depositors of the Public change.',
+          text: 'Encrypt notes to post-quantum keys. Reach 50 depositors who use them.',
         },
         sources: [
           {

@@ -20,7 +20,7 @@ Passkeys are tied to auth.zk.money. Desktop serves that host's permission file i
 
 ### App
 
-Desktop lets you replace the Ethereum endpoint, the Aztec nodes and the enclave. The account service stays with Aztec Labs. It receives your account's key ID when you sign up and whenever a screen shows your invite code. Each withdrawal recipient goes to Aztec Labs' screening proxy. The XMTP messaging network receives your account's messaging address.
+Desktop lets you replace the Ethereum endpoint, the Aztec nodes and the enclave. The account service stays with Aztec Labs. It receives your account's key ID when you sign up and every minute while the Accounts or Wallet screen is open. Each withdrawal recipient goes to Aztec Labs' screening proxy. The XMTP messaging network receives the same key ID.
 
 PublicNode's Optimism endpoint receives each DAI withdrawal recipient and each address typed into a recipient search or new contact. The wallet checks there for ether.fi Cash accounts.
 

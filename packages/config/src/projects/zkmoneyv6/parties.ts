@@ -54,30 +54,27 @@ export const zkmoneyv6Parties = defineParties({
     },
   },
   servers: {
-    who: "Aztec Labs' node, relay, account service and recipient check, and Alchemy",
+    who: "Aztec Labs' node, relay, account service and recipient check, Alchemy and XMTP",
     privacy: {
       sentiment: 'warning',
-      text: "The default Aztec node sees which transaction created each note you spend. Your own node and an IP-hiding route close that link. Aztec Labs still receives your account's key ID and, separately, each withdrawal recipient.",
+      text: 'By default Aztec Labs can match your open account to your withdrawal address by time. Blocking two servers, running your own nodes and hiding your IP prevents that.',
       improvement: {
         to: 'good',
-        text: "Fetch spent notes without naming them to the node. Stop sending the account's key ID and the withdrawal recipient to Aztec Labs. Route all requests through a built-in IP-hiding network.",
+        text: 'Stop sending the key ID, spent notes and withdrawal recipients to Aztec Labs and XMTP. Route all requests through a built-in IP-hiding network.',
       },
       sources: [
         {
-          title: "The wallet asks its node for each spent note's transaction",
-          url: `${OXIDE}yarn-project/oxide-client/src/token_operations_collector.ts#L216-L226`,
-        },
-        {
-          title: 'Invite status sends the key ID',
-          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/accountServiceClient.ts#L396-L412`,
+          title: 'The home screen sends the key ID every minute',
+          url: `${ZKMONEY_REPO}packages/wallet-features/src/flows/invite/loadInvite.ts#L9-L41`,
         },
         {
           title: "Recipient checks go to Aztec Labs' wallet host",
           url: `${ZKMONEY_REPO}packages/web-wallet-desktop/scripts/compose-config.js#L19`,
         },
         {
-          title: 'Endpoints you can replace',
-          url: `${ZKMONEY_REPO}packages/web-wallet/src/config/endpointOverrides.ts#L18`,
+          title: 'Desktop with both servers blocked, reproduced',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-the-app-without-the-account-service',
+          checked: '2026-12-24',
         },
       ],
     },
@@ -86,7 +83,7 @@ export const zkmoneyv6Parties = defineParties({
       text: 'Desktop stops a withdrawal when the recipient check refuses it or fails. Without Aztec Labs you need your own nodes, saved contract addresses and a client that pays fees directly.',
       improvement: {
         to: 'good',
-        text: 'Let Desktop pay fees from the account, ship its contract lists and offer nodes of several operators. Let users withdraw to a recipient that the check refuses.',
+        text: 'Let Desktop pay fees from the account, ship its contract lists and run without an outside Aztec node. Let users withdraw to a recipient that the check refuses.',
       },
       sources: [
         {
@@ -125,7 +122,7 @@ export const zkmoneyv6Parties = defineParties({
       text: 'The enclave reads every payment and withdrawal it signs. Anyone can rebuild the only image it may run. AWS Nitro keeps the contents from the host.',
       improvement: {
         to: 'good',
-        text: 'Settle payments and withdrawals without showing an enclave their contents.',
+        text: 'Deploy portals that settle on the Aztec proof alone.',
       },
       sources: [
         {
@@ -147,7 +144,7 @@ export const zkmoneyv6Parties = defineParties({
       text: "Every withdrawal and refund needs a registered enclave's signature. If all signers stop, anyone whom AWS accepts as a customer can register another. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof.",
       improvement: {
         to: 'good',
-        text: 'Let withdrawals and refunds settle without an enclave signature after a fixed wait. Let users force Aztec transactions without a bond.',
+        text: 'Deploy portals that release funds without an enclave after a fixed wait. Bring forced transactions without a bond to the next Aztec rollup.',
       },
       sources: [
         {
@@ -190,7 +187,7 @@ export const zkmoneyv6Parties = defineParties({
       text: 'Breaking elliptic curves opens every note sent to a published Aztec address and links past payments. Each zk.money name publishes one.',
       improvement: {
         to: 'warning',
-        text: 'Encrypt notes, sweeps and withdrawal records with a post-quantum key exchange.',
+        text: 'Encrypt notes, sweeps and withdrawal records to post-quantum keys. Reach 50 depositors who use them.',
       },
       sources: [
         {
@@ -209,7 +206,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     safety: setupPower(
       TRUSTED_SETUPS.AztecIgnition,
-      `${getForgingCost(TRUSTED_SETUPS.AztecIgnition, 'withdrawals')} A forged one also needs a registered enclave's signature.`,
+      getForgingCost(TRUSTED_SETUPS.AztecIgnition, 'withdrawals'),
     ),
   },
 })
@@ -217,22 +214,27 @@ export const zkmoneyv6Parties = defineParties({
 export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download the Desktop release and check that its sha256 matches the hash in the App section.',
+    text: 'Download the Desktop release and check that its sha256 matches the hash in the App section. Turn off any system proxy, or Desktop opens the hosted wallet.',
     outside: true,
   },
   {
     name: 'Hide your IP',
-    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile, which carries the app's UDP traffic. Contacts and payment requests fail on that route. ${toolLink('torSystems', 'Whonix')} with UDP blocked keeps them.`,
+    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile, which carries the app's UDP traffic, or through ${toolLink('torSystems', 'Whonix')} with UDP blocked. If the recipient check fails, pick another exit country.`,
     outside: true,
   },
   {
     name: 'Use your nodes',
-    text: `Set your own ${toolLink('aztecNode')} and ${toolLink('ethereumNode')} in the endpoint settings. They replace the nodes of Aztec Labs and Alchemy.`,
+    text: `Set your own ${toolLink('aztecNode')} and ${toolLink('ethereumNode')} in the endpoint settings. They replace the v6 node of Aztec Labs and Alchemy.`,
     outside: true,
   },
   {
     name: 'Register',
     text: 'Claim your name from a wallet without a public link to you.',
+  },
+  {
+    name: 'Block two servers',
+    text: 'Add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file of your computer. Restart Desktop before you deposit. Invites, payment requests and contacts by QR code or link stop working.',
+    outside: true,
   },
   {
     name: 'Deposit',

@@ -34,10 +34,10 @@ export function zamaCwParties(v: {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'The amounts you wrap and unwrap are public and limit what you can have paid. A new address that wraps 100 USDC pays at most 100 cUSDC.',
+        text: 'The amounts you wrap and unwrap are public. They cap what you can have paid. A new address that wraps 100 USDC pays at most 100 cUSDC.',
         improvement: {
           to: 'good',
-          text: 'Let users wrap and unwrap without publishing the amount of each address.',
+          text: 'Let users wrap and unwrap through a shared pool that hides which cUSDC account an amount belongs to.',
         },
         sources: [
           {
@@ -47,15 +47,6 @@ export function zamaCwParties(v: {
           {
             title: 'Unwrap makes the burned amount publicly decryptable',
             url: `${OZ}extensions/ERC7984ERC20Wrapper.sol#L262-L268`,
-          },
-          {
-            title: 'Either party can disclose a transfer amount',
-            url: `${OZ}ERC7984.sol#L202-L209`,
-          },
-          {
-            title:
-              'ERC-7984: public sender, recipient and encrypted amount per transfer',
-            url: 'https://eips.ethereum.org/EIPS/eip-7984',
           },
           {
             title: 'Explore the public amounts at wrapping and unwrapping',
@@ -156,7 +147,7 @@ export function zamaCwParties(v: {
         text: `Any ${v.kmsKeyThreshold} of the ${v.kmsSignerCount} decryption operators can decrypt every amount. Either governance multisig can also let an observer read all amounts without notice.`,
         improvement: {
           to: 'warning',
-          text: 'Accept only decryption operators that prove they run a reproducible enclave image. Keep past amounts closed to upgrades and new observers.',
+          text: 'Accept only decryption operators that prove they run an enclave image users can rebuild. Delay every governance change by 7 days and keep earlier amounts closed to new observers.',
         },
         sources: [
           {
@@ -176,7 +167,7 @@ export function zamaCwParties(v: {
         text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Each transfer also needs signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, which check encrypted amounts. Circle can block a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
-          text: 'Check encrypted amounts without a fixed committee. Let users unwrap when the decryption operators do not answer. Keep cUSDC usable for addresses that USDC blocks. Delay blocks, pauses and upgrades by 7 days.',
+          text: 'Let anyone join the coprocessors and decryption operators, let every pause end by itself and delay other changes by 7 days. Make WETH the default token, because Circle can freeze USDC.',
         },
         sources: [
           { contract: 'ConfidentialUSDCWrapper' },
@@ -189,7 +180,7 @@ export function zamaCwParties(v: {
         text: `Either governance multisig can upgrade the tokens without notice and take the deposits. Any ${v.kmsThreshold} of the ${v.kmsSignerCount} decryption operators can sign a false payout, and any ${v.coprocessorThreshold} of the ${v.coprocessorSignerCount} coprocessors can falsify balances.`,
         improvement: {
           to: 'warning',
-          text: 'Delay upgrades by 7 days. Accept only decryption operators and coprocessors that prove they run a reproducible enclave image.',
+          text: 'Delay every governance change by 7 days. Accept only decryption operators and coprocessors that prove they run an enclave image users can rebuild.',
         },
         sources: [
           { contract: 'KMSVerifier' },
@@ -204,7 +195,7 @@ export function zamaCwParties(v: {
         text: 'Breaking elliptic curves recovers wallet and governance keys. While the decryption operators answer, those keys open past amounts.',
         improvement: {
           to: 'warning',
-          text: 'Let each permission to decrypt an amount expire. Keep governance from granting new ones for past amounts.',
+          text: 'Let each permission to decrypt a past amount expire. Keep governance from granting new ones for past amounts.',
         },
         sources: [
           {
@@ -228,29 +219,27 @@ export function zamaCwParties(v: {
         ],
       },
       // The 13 KMS nodes built the reference string for input proofs in turn
-      // (threshold-fhe ceremony, all 13 signed its digest on KMSGeneration).
-      // Inputs are bound to their sender and cleaned on expansion, so a forged
-      // proof reaches no funds. It lets the forger read other users' inputs.
+      // and publish no transcript. The coprocessors only drop the carries of an
+      // input, so a forged one can hold values that break the balance check.
       safety: {
-        sentiment: 'good',
-        text: 'A forged input proof cannot take your funds or act in your name. It can reveal the amounts other users encrypted. Forging needs the setup secrets of all 13 decryption operators, or an elliptic-curve break.',
+        sentiment: 'bad',
+        text: 'A forged input proof can mint cUSDC and drain the USDC behind it. Forging takes the setup secrets of the 13 decryption operators or a break of elliptic curves.',
+        improvement: {
+          to: 'warning',
+          text: 'Hold an announced, open ceremony with at least 30 publicly identified contributors. Publish every contribution.',
+        },
         sources: [
           {
             title: 'The 13 operators build the reference string in turn',
             url: 'https://github.com/zama-ai/threshold-fhe/blob/c668fdd32a33270fc3ad2fd92b49267b734463dd/src/execution/zk/ceremony.rs#L704-L745',
           },
           {
-            title: 'Every encrypted input is cleaned before use',
-            url: 'https://github.com/zama-ai/tfhe-rs/blob/638f4c8bab899659374b98df766ea7eb8acfc55f/tfhe/src/integer/ciphertext/compact_list.rs#L37-L80',
+            contract: 'ConfidentialUSDCWrapper',
+            title: 'An unwrap pays what the encrypted comparison allows',
           },
           {
-            contract: 'InputVerification',
-            title: 'The Gateway publishes every encrypted input',
-          },
-          {
-            title: 'Zama: the input proof is not post-quantum',
-            url: 'https://docs.zama.org/protocol/zama-protocol-litepaper',
-            checked: '2026-12-24',
+            title: 'The only later check of an input drops carries',
+            url: 'https://github.com/zama-ai/tfhe-rs/blob/638f4c8bab899659374b98df766ea7eb8acfc55f/tfhe/src/integer/ciphertext/compact_list.rs#L37-L106',
           },
         ],
       },

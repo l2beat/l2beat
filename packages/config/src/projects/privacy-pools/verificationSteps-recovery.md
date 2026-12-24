@@ -30,3 +30,12 @@ For this separate test use the [18 December list, root and contracts at block 26
 7. Withdraw the first deposit in full. Withdraw 0.05 ETH twice from the second deposit, using a different caller each time. Check each balance increase plus gas against the requested amount. The pool should finish empty.
 
 The local pool accepted all three proofs, including the spend of change. This exercises the released key derivation and proving files against synthetic deposits. It does not establish that a future list will remain available or that a sender can fund gas privately.
+
+## Who keeps the approval list?
+
+On 24 December 2026 we asked the public IPFS router who serves the two latest lists of the Entrypoint, `bafybeif7a2ewnwgysbtzgwf5526p4o53duxtkykoh7rvc624l4xmxb7g3i` and `bafybeiebrzq5or57wwdamqoelu6ako6ib5ghjuvmlojil2qxtqt5pv5g7m`.
+
+1. Read the `RootUpdated` events of the last 30,000 blocks. There were 27, each with a new list.
+2. Open `https://delegated-ipfs.dev/routing/v1/providers/<CID>` for each identifier. Both answers named two nodes of Pinata and no one else.
+
+A withdrawal must prove against the latest root. The root does not reveal which deposits the list holds. An older copy stops working with the next update.

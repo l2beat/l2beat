@@ -20,7 +20,7 @@ const RELEASE = {
   text: 'Publish a release that users can rebuild and load by its hash.',
 } as const
 const ATOMIC_SWAPS =
-  'Offer atomic swaps, which either settle or refund both sides and which anyone can serve.'
+  'Offer atomic swaps that anyone can serve. Each must settle or refund both sides.'
 
 export const moneroCakeWalletParties = defineParties({
   scope:
@@ -28,7 +28,7 @@ export const moneroCakeWalletParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'Your payout could come from any of about 32,000 Monero transactions a day. A similar amount returning soon after your deposit can still link both swaps.',
+      text: 'Your payout could come from any Monero holder. The chain records about 28,000 transactions a day. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
         {
           title: 'Transactions per block, sampled over 30 days',
@@ -84,7 +84,7 @@ export const moneroCakeWalletParties = defineParties({
       text: 'Each swap service receives your addresses and the amount. Together, the services can match both swaps. Any of them can demand identification before it pays you.',
       improvement: {
         to: 'warning',
-        text: 'Offer atomic swaps that anyone can serve. Move the XMR through three transfers to yourself between swaps.',
+        text: 'Offer atomic swaps that reach 50 users with similar amounts. Let the app send the XMR to itself three times between swaps.',
       },
       sources: [
         CHANGE_NOW,
@@ -128,7 +128,7 @@ export const moneroCakeWalletParties = defineParties({
     },
   },
   keyholders: {
-    who: 'None. Monero has no administrator keys.',
+    who: "Monero's miners. No one holds an administrator key.",
     privacy: {
       sentiment: 'good',
       text: 'No key in Monero opens your wallet or its history.',
@@ -140,8 +140,12 @@ export const moneroCakeWalletParties = defineParties({
       ],
     },
     liveness: {
-      sentiment: 'good',
-      text: 'No key can pause Monero transfers. Anyone can mine a block.',
+      sentiment: 'warning',
+      text: 'Miners can leave out your transactions. Anyone can mine and include them. No key can pause Monero.',
+      improvement: {
+        to: 'good',
+        text: 'Let Monero nodes reject blocks that leave out waiting transactions.',
+      },
       sources: [
         {
           title: 'Monero transaction validation',
@@ -166,7 +170,7 @@ export const moneroCakeWalletParties = defineParties({
       text: 'Breaking elliptic curves reveals which output each Monero transaction spent and links both swaps.',
       improvement: {
         to: 'warning',
-        text: 'Adopt the FCMP++ and Carrot upgrade of Monero, which keeps spent outputs hidden after such a break.',
+        text: "Support Monero's FCMP++ and Carrot upgrade as soon as it activates. It keeps spent outputs hidden after such a break.",
       },
       sources: [
         {
@@ -195,7 +199,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: `Exchange from your Ethereum wallet into XMR. ${A.commonAmounts}`,
+    text: `Exchange from your Ethereum wallet into XMR. Check the amount on the last screen before you swipe. ${A.commonAmounts}`,
   },
   {
     name: 'Wait',
@@ -203,6 +207,6 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Exit',
-    text: "Reconnect the route. Back up the deposit wallet's seed and delete that wallet from Cake. Exchange the XMR through a different swap service into a new Ethereum wallet made with Create New Recovery Phrase.",
+    text: "Reconnect the route. Back up the deposit wallet's seed and delete that wallet from Cake. Exchange the XMR through a different swap service into a new Ethereum wallet made with Create New Recovery Phrase. Check the amount on the last screen.",
   },
 ]

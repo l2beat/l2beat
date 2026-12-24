@@ -8,7 +8,7 @@ const SNP =
 const BRAMBLE =
   'https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/'
 const ANONYMITY =
-  'https://github.com/l2beat/l2beat/blob/rosette/packages/config/src/projects/strk20/verificationSteps-anonymity.md'
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-anonymity.md'
 const FORCED_INCLUSION = {
   title: 'Starknet has no forced transactions',
   url: 'https://ethbeat.org/layer2s/projects/starknet#force-transactions',
@@ -57,10 +57,10 @@ export const strk20Parties = defineParties({
     who: "Starknet Holdings' gateway, StarkWare's discovery service and AVNU's paymaster",
     privacy: {
       sentiment: 'bad',
-      text: "Starknet Holdings' gateway receives your viewing key, which opens your whole history. With your own discovery service and prover, only deposits still send it.",
+      text: "Starknet Holdings' gateway receives your viewing key, which opens your whole history. Payments and withdrawals can avoid that with your own discovery service and prover. Deposits cannot.",
       improvement: {
         to: 'warning',
-        text: 'Discover notes and prove payments on the device. Screen deposits without sending the viewing key to the prover.',
+        text: 'Give the screening signature to users who prove their own deposits.',
       },
       sources: [
         {
@@ -75,7 +75,7 @@ export const strk20Parties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: "Each deposit needs a prover that the screening service accepts. Bramble uses the gateway's. You can run your own prover for payments and withdrawals.",
+      text: 'The screening service signs deposits only for provers it accepts. If it refuses, you cannot deposit. You can run your own prover for payments and withdrawals.',
       improvement: {
         to: 'warning',
         text: 'Give the screening signature to users who prove their own deposits.',
@@ -92,8 +92,12 @@ export const strk20Parties = defineParties({
       ],
     },
     safety: {
-      sentiment: 'good',
-      text: 'Your signature fixes recipient, amount and fee. Bramble signs only the calls it built itself.',
+      sentiment: 'warning',
+      text: 'Your signature fixes recipient, amount and fee. The prover can report a payment as failed and still execute it next to your second try.',
+      improvement: {
+        to: 'good',
+        text: 'Give each signed payment a short expiry. Let a second try cancel the first.',
+      },
       sources: [
         {
           title: 'The pool proof checks your signature',
@@ -115,7 +119,7 @@ export const strk20Parties = defineParties({
       text: "The auditor key opens every user's viewing key and history. StarkWare names Financial Privacy Inc as its holder. The 7/12 multisig can replace it at once.",
       improvement: {
         to: 'warning',
-        text: 'Stop encrypting viewing keys to the auditor. Delay upgrades by 7 days.',
+        text: 'Stop encrypting viewing keys and user addresses to the auditor and let users replace their viewing key. Delay every multisig change by 7 days.',
       },
       sources: [
         {
@@ -134,7 +138,7 @@ export const strk20Parties = defineParties({
       text: "StarkWare's sequencers can leave out your withdrawal. Starknet has no way to force it. The screener can refuse your deposit.",
       improvement: {
         to: 'warning',
-        text: 'Accept deposits without the screener. Delay upgrades and pauses by 7 days, once Starknet lets users force transactions.',
+        text: 'Let users force transactions on Starknet and deposit without the screener. Delay every multisig change by 7 days.',
       },
       sources: [
         FORCED_INCLUSION,
@@ -149,7 +153,7 @@ export const strk20Parties = defineParties({
       text: 'The 7/12 multisig can upgrade the pool at once and take the pooled funds.',
       improvement: {
         to: 'warning',
-        text: 'Delay upgrades by 7 days, once Starknet lets users force transactions.',
+        text: "Give upgrade rights only to a public council that meets Stage 1. Remove the 2/4 multisig's right to upgrade.",
       },
       sources: [{ section: 'upgrades-and-governance' }, FORCED_INCLUSION],
     },
@@ -160,7 +164,7 @@ export const strk20Parties = defineParties({
       text: 'Breaking elliptic curves opens every note and links past payments.',
       improvement: {
         to: 'warning',
-        text: 'Encrypt notes and viewing keys with a post-quantum key exchange. Use viewing keys that do not come from a wallet signature.',
+        text: 'Replace the onchain viewing keys with random post-quantum keys. Reach 50 depositors who use them.',
       },
       sources: [
         {

@@ -9,7 +9,7 @@ export const CIRCUITS_COMMIT = '61b6839aa80fc0c33bfdcde0323753c83cb2ce67'
 const CIRCUITS = `${CIRCUITS_REPOSITORY}/blob/${CIRCUITS_COMMIT}/circuits/`
 const SDK = 'https://unpkg.com/@hinkal/common@0.4.1/common/src/'
 const ANONYMITY =
-  'https://github.com/l2beat/l2beat/blob/rosette/packages/config/src/projects/hinkal/verificationSteps-anonymity.md'
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-anonymity.md'
 export const REFERENCE_APP = {
   name: 'Hinkal Wallet',
   url: 'https://chromewebstore.google.com/detail/hinkal-wallet/khfjgapjfcdoffmklchibpepboholpbe',
@@ -47,7 +47,7 @@ const RELEASE = {
 export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
   const TIMELOCK = {
     to: 'warning',
-    text: "Delay upgrades by 7 days. Let the wallet withdraw without Hinkal's servers.",
+    text: `Raise the timelock from ${v.upgradeDelay} to 7 days. Let the wallet withdraw without Hinkal's servers.`,
   } as const
   return defineParties({
     scope:
@@ -96,7 +96,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: "Hinkal's enclave holds a key that opens every note. The wallet accepts any enclave that Hinkal runs, whatever its code. The relayers learn which notes each payment spends.",
         improvement: {
           to: 'good',
-          text: "Stop encrypting notes to the enclave's key, prove on the device by default and hide spent notes from the relayers. Keep public accounts off Hinkal's servers and let users set their own RPC.",
+          text: 'Prove on the device and stop sending Hinkal note keys, spent notes and public accounts. Let users set their own RPC and send every request through a built-in IP-hiding route.',
         },
         sources: [
           {
@@ -122,7 +122,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: "Every withdrawal needs proving keys that only Hinkal's server provides. The extension also submits only through Hinkal's relayers.",
         improvement: {
           to: 'good',
-          text: "Ship the proving keys with the app. Let it sync from the chain and submit without Hinkal's servers.",
+          text: "Ship the proving keys with the app. Let it sync and submit through any RPC without Hinkal's servers.",
         },
         sources: [
           {
@@ -138,13 +138,22 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         ],
       },
       safety: {
-        sentiment: 'good',
-        text: "The wallet rebuilds the enclave's transaction from your own request. It signs only when recipient, amounts and fee match.",
+        sentiment: 'warning',
+        text: 'With ETH as gas token the wallet signs your recipient and amount plus gas and a fixed 0.25%. Hinkal can report a payment as failed and still execute it next to your second try.',
+        improvement: {
+          to: 'good',
+          text: 'Convert the fee at a price the user has seen. Give each payment a short expiry and let a second try cancel the first.',
+        },
         sources: [
           {
             title:
               'Hinkal Wallet 0.0.65 recomputes the signed hash (ENCLAVE_PREPARE_TX_HASH_MISMATCH)',
             url: REFERENCE_APP.url,
+            checked: '2026-12-24',
+          },
+          {
+            title: 'The fee with false prices',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-fee.md',
             checked: '2026-12-24',
           },
         ],
@@ -190,7 +199,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: 'Breaking elliptic curves opens every note and links past payments.',
         improvement: {
           to: 'warning',
-          text: "Encrypt notes with a post-quantum key exchange. Publish no curve points derived from the account's key.",
+          text: 'Encrypt notes to post-quantum keys and publish no curve points of the account. Reach 50 depositors who use them.',
         },
         sources: [
           {
@@ -206,7 +215,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       safety: setupPower(
         TRUSTED_SETUPS.Hinkal,
-        'One unnamed contributor ran the weaker phase of the setup. If they kept its secret, they can forge withdrawals and empty the pool.',
+        'One unnamed contributor ran the weaker phase of the trusted setup. If they kept its secret, they can forge withdrawals and empty the pool.',
       ),
     },
   })
@@ -219,7 +228,7 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Pay in ETH on Ethereum. Skip scheduled sends, deposit addresses and bridges. The wallet does not check the address that a NEAR Intents bridge quote returns.',
+    text: 'Pay in ETH on Ethereum. Send only if the wallet shows the gas fee in ETH. Skip scheduled sends, deposit addresses and bridges.',
   },
   {
     name: 'Wait',
@@ -228,6 +237,6 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `${A.commonAmounts} ${A.freshAddress}`,
+    text: `${A.commonAmounts} Send only if the gas fee is in ETH. ${A.freshAddress}`,
   },
 ]

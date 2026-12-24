@@ -73,7 +73,7 @@ export function privacyPoolsParties(multisig: string) {
         text: 'By default Ambire’s RPC sees your depositing account and your recipient. Keeping them apart takes a second browser profile and an IP-hiding route for the whole computer.',
         improvement: {
           to: 'good',
-          text: 'Send all requests of a private account through Tor or Nym inside Ambire.',
+          text: 'Send the requests of each private account through its own Tor or Nym route inside Ambire. Look up all approved depositors at once.',
         },
         sources: [
           {
@@ -93,16 +93,17 @@ export function privacyPoolsParties(multisig: string) {
         ],
       },
       liveness: {
-        sentiment: 'warning',
-        text: 'Ambire offers two relayers. Without both you need custom software and a copy of the latest approval list (ASP) to withdraw privately.',
+        sentiment: 'bad',
+        text: 'A private withdrawal needs the latest approval list (ASP). Only 0xbow supplies it. No one can rebuild it from Ethereum.',
         improvement: {
-          to: 'good',
-          text: 'Let Ambire submit a withdrawal without a relayer and load the approval list from IPFS.',
+          to: 'warning',
+          text: 'Publish every change to the approval list on Ethereum.',
         },
         sources: [
           {
-            title: 'Ambire lists two relayers',
-            url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L74-L80',
+            title: 'Only 0xbow hosts the approval list',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md#who-keeps-the-approval-list',
+            checked: '2026-12-24',
           },
           {
             title: 'Withdrawal without a relayer',
@@ -133,7 +134,7 @@ export function privacyPoolsParties(multisig: string) {
         text: '0xbow can publish an approval list (ASP) that holds only your deposit. Your next withdrawal then points to it. Ambire checks the list against the chain and does not count its depositors.',
         improvement: {
           to: 'good',
-          text: 'Let Ambire refuse a list with fewer than 1,000 depositors who could fund the withdrawal.',
+          text: 'Let Ambire refuse any approval list with fewer than 1,000 depositors of at least 0.1 ETH.',
         },
         sources: [
           {
@@ -151,7 +152,7 @@ export function privacyPoolsParties(multisig: string) {
         text: '0xbow can drop your deposit from the approval list or never add it. You can then only take it back publicly to the depositing address (ragequit).',
         improvement: {
           to: 'warning',
-          text: 'Approve deposits automatically after a fixed wait and delay removals and upgrades by 7 days.',
+          text: `Let anyone post an approval list that withdrawals accept. Delay every change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {
@@ -163,7 +164,10 @@ export function privacyPoolsParties(multisig: string) {
       safety: {
         sentiment: 'warning',
         text: `The ${multisig} multisig can replace the Entrypoint at once and keep a deposit or relayed withdrawal on its way through. It cannot touch funds that sit in a pool.`,
-        improvement: { to: 'good', text: 'Delay upgrades by 30 days.' },
+        improvement: {
+          to: 'good',
+          text: `Delay every change by the ${multisig} multisig by 30 days.`,
+        },
         sources: [
           {
             contract: 'PrivacyPoolsEntrypoint',
@@ -191,6 +195,7 @@ export function privacyPoolsParties(multisig: string) {
       safety: setupPower(
         TRUSTED_SETUPS.PrivacyPools,
         getForgingCost(TRUSTED_SETUPS.PrivacyPools, 'withdrawals'),
+        { immutable: true },
       ),
     },
   })

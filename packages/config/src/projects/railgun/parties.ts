@@ -14,7 +14,7 @@ const RAILOXIDE =
 const RAILGUN_RUST =
   'https://github.com/triamazikamno/railgun-rust/blob/ef7cf63e977a26081003b88ea122365ec8da62b5/crates/'
 const ANONYMITY =
-  'https://github.com/l2beat/l2beat/blob/rosette/packages/config/src/projects/railgun/verificationSteps-anonymity.md'
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-anonymity.md'
 const RELEASE_PAGE =
   'https://github.com/triamazikamno/railoxide/releases/tag/v0.3.0-rc.4'
 
@@ -26,15 +26,19 @@ export function railgunParties(v: {
   const sentiment = noticeSentiment(v.upgradeDelay)
   const LONGER_NOTICE = {
     to: 'good',
-    text: 'Delay upgrades by 30 days.',
+    text: 'Let every vote take effect 30 days after its call. Lock staged verification keys before the vote.',
   } as const
   return defineParties({
     scope:
       'Shield ETH, pay another Railgun user and unshield ETH to a fresh address on Ethereum with RailOxide.',
     public: {
       privacy: {
-        sentiment: 'good',
-        text: 'Up to 18,300 addresses could have made the same 0.1 ETH unshield. For 200 dollars it is 5,600 in USDT and 3,500 in USDC.',
+        sentiment: 'warning',
+        text: 'Each unshield names the note tree it spends from. In the current tree at most 915 addresses could have made the same 0.1 ETH unshield. Earlier trees have 2,500 to 6,400.',
+        improvement: {
+          to: 'good',
+          text: 'Hide which tree an unshield spends from.',
+        },
         sources: [
           {
             title: 'Count of depositors at Ethereum block 26,696,515',
@@ -75,7 +79,7 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'good',
-        text: 'With your own Ethereum node, no server reads your addresses or balances. All other requests go through Tor. By default, public RPC providers can match your deposits and withdrawals by timing.',
+        text: 'With your own Ethereum node no server looks up your addresses or balances. The submission endpoint and the broadcaster see only what your transaction publishes. All other requests go through Tor.',
         sources: [
           {
             title: 'Reads that name you go only to endpoints you allow',
@@ -144,7 +148,7 @@ export function railgunParties(v: {
         text: `RAIL voters can pause every withdrawal ${notice} after calling a vote.`,
         improvement: {
           to: 'good',
-          text: 'Delay upgrades and pauses by 30 days.',
+          text: 'Let every vote take effect 30 days after its call. Lock staged verification keys before the vote.',
         },
         sources: [
           { section: 'upgrades-and-governance' },
@@ -166,7 +170,7 @@ export function railgunParties(v: {
           }
         : {
             sentiment,
-            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. You can unshield until then.`,
+            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. A vote on new proof keys does not show the keys. You can unshield until it takes effect.`,
             improvement: LONGER_NOTICE,
             sources: [{ section: 'upgrades-and-governance' }],
           },
@@ -177,7 +181,7 @@ export function railgunParties(v: {
         text: 'Breaking elliptic curves opens every note and links past payments.',
         improvement: {
           to: 'good',
-          text: 'Encrypt notes with a post-quantum key exchange. Use shield keys that do not come from a wallet signature.',
+          text: 'Encrypt notes to random post-quantum keys in every wallet. Reach 1,000 depositors who use them.',
         },
         sources: [
           {
@@ -206,7 +210,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Connect',
-    text: `Before you unlock a wallet, add a ${toolLink('ethereumNode', 'local Ethereum node')} in RailOxide as the direct endpoint for reads. Keep one public endpoint for submissions.`,
+    text: `Before you unlock a wallet, add a ${toolLink('ethereumNode', 'local Ethereum node')} in RailOxide as the direct endpoint for reads. Remove all public endpoints except one and leave only Submit on for it.`,
     outside: true,
   },
   {
@@ -228,6 +232,6 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Watch',
-    text: 'Follow [governance votes](https://stakerail.fi/). Unshield before a vote you reject takes effect.',
+    text: 'Follow [governance votes](https://stakerail.fi/). Unshield before a vote takes effect that you reject or that lets someone change the proof keys.',
   },
 ]

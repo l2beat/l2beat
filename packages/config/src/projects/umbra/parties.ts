@@ -5,56 +5,49 @@ import type { PrivacyAdviceStep } from '../../types'
 
 const UMBRA =
   'https://github.com/ScopeLift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/'
-const ANALYSIS = 'https://arxiv.org/html/2308.01703v2'
+const VERIFICATION =
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/umbra/'
 
 const RELEASE = {
   to: 'good',
   text: 'Publish a release that users can rebuild and load by its hash.',
 } as const
 
+const RENOUNCE = {
+  to: 'good',
+  text: 'Renounce ownership of the contract while the toll is zero.',
+} as const
+
 export const umbraParties = defineParties({
   scope:
-    'Receive an ERC-20 payment at a stealth address and withdraw it on Ethereum using the hosted Umbra app.',
+    'Register once, receive ETH at a stealth address on Ethereum and withdraw it in the hosted app.',
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'A payment could belong to anyone registered when it was sent. Reusing a withdrawal address can identify the recipient.',
+      text: 'Your payment could belong to any of about 12,000 registered accounts. A 2023 study still traced 48.5% of withdrawals, most of them sent to the recipient’s registered address.',
       sources: [
         {
-          contract: 'Umbra',
-          title: 'Announcement and TokenWithdrawal publish the fund path',
+          title: '12,054 accounts registered by 23 December 2026',
+          url: VERIFICATION + 'verificationSteps-anonymity.md',
+          checked: '2026-12-24',
         },
         {
-          contract: 'StealthKeyRegistry',
-          title: 'StealthKeyChanged publishes recipients and key changes',
-        },
-        {
-          title:
-            'Matching decrypts the secret with the viewing key and checks the stealth address',
-          url: UMBRA + 'umbra-js/src/classes/Umbra.ts#L701-L715',
-        },
-        {
-          title:
-            'Kovács and Seres: reuse heuristics and their reach on mainnet (sections 6 and 7)',
-          url: ANALYSIS + '#S6',
-        },
-        {
-          title:
-            'The app warns about registered, named and sender destinations, and lets the user proceed',
-          url: UMBRA + 'frontend/src/utils/address.ts#L146-L234',
+          title: 'Kovács and Seres, sections 6 and 7',
+          url: 'https://arxiv.org/html/2308.01703v2#S7',
         },
       ],
     },
   },
   app: {
+    who: 'ScopeLift, which hosts app.umbra.cash',
     privacy: {
       sentiment: 'bad',
-      text: 'ScopeLift can change the hosted page to read your viewing key and identify your payments.',
+      text: 'ScopeLift can change the page at any visit and read your viewing key.',
       improvement: RELEASE,
       sources: [
-        { section: 'reference-app', title: 'Reference app and build details' },
+        { section: 'reference-app', title: 'Hosted web app' },
         {
-          title: 'Viewing and spending keys in the app',
+          title: 'The page holds the viewing and spending keys',
           url:
             UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L936-L947',
         },
@@ -62,147 +55,115 @@ export const umbraParties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: 'The page derives the key that signs withdrawals. A changed page can use it without a separate wallet prompt.',
+      text: 'A changed page can copy your spending key.',
       improvement: RELEASE,
       sources: [
+        { section: 'reference-app', title: 'Hosted web app' },
         {
-          title: 'Withdrawal key and local signing',
+          title: 'The page signs withdrawals without a wallet prompt',
           url:
             UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L782-L819',
         },
-        { section: 'reference-app', title: 'Reference app and build details' },
       ],
     },
   },
   servers: {
+    who: "ScopeLift's indexer, API and Alchemy endpoint, the wallet's RPC provider",
     privacy: {
       sentiment: 'bad',
-      text: 'The hosted app queries the indexer with your registered address. Its withdrawal requests let ScopeLift associate the payments you spend with that address.',
+      text: "ScopeLift's indexer learns your registered address. Its API learns the address you withdraw to. The chain shows which payment went there.",
       improvement: {
         to: 'good',
-        text: 'Look up announcements and balances in bulk, and keep the registered address out of every request.',
+        text: 'Download every announcement and match it on the device. Keep the matches, the registered address and the destination out of every request.',
       },
       sources: [
         {
-          title:
-            "Sending checks the recipient against a sanctions list through the app's mainnet RPC",
-          url: UMBRA + 'umbra-js/src/classes/Umbra.ts#L219-L227',
+          title: 'Each scan asks the indexer for your registration',
+          url: UMBRA + 'umbra-js/src/utils/utils.ts#L336-L347',
         },
         {
-          title: 'Connecting checks the wallet address through the same RPC',
-          url: UMBRA + 'frontend/src/store/wallet.ts#L335',
-        },
-        {
-          title: 'Withdrawing checks the destination through the same RPC',
-          url: UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L788',
-        },
-        {
-          title:
-            'Matched stealth addresses go to the wallet RPC in one balance call',
-          url:
-            UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L658-L677',
-        },
-        {
-          title: 'The wallet library sends the wallet address to Reown',
-          url: 'https://app.umbra.cash',
-          checked: '2026-12-02',
-        },
-        {
-          title:
-            "Each scan first asks the indexer for the connected wallet's registration",
-          url: UMBRA + 'umbra-js/src/utils/utils.ts#L336-L349',
-        },
-        {
-          title: "Every withdrawal sends the destination to the operator's API",
+          title: 'Each withdrawal sends the destination to the API',
           url: UMBRA + 'frontend/src/utils/address.ts#L195-L207',
-        },
-        {
-          title: 'Token withdrawals send the stealth address to the relayer',
-          url:
-            UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L819-L820',
         },
       ],
     },
     liveness: {
       sentiment: 'warning',
-      text: 'If ScopeLift refuses to relay, export the stealth key and withdraw directly. Pay gas from a wallet with no link to you.',
+      text: "The hosted app cannot connect or withdraw without ScopeLift's Alchemy endpoint. You can derive the payment's key from your wallet with a script and send the ETH through any RPC.",
       improvement: {
         to: 'good',
-        text: 'Let users pick another relayer, or submit a withdrawal from any wallet inside the app.',
+        text: 'Let users set every RPC endpoint in the app.',
       },
       sources: [
-        { contract: 'Umbra' },
         {
-          title: 'Withdrawal key and local signing',
-          url:
-            UMBRA + 'frontend/src/components/AccountReceiveTable.vue#L782-L819',
+          title: 'Withdrawing with only an RPC, and each outage in the app',
+          url: VERIFICATION + 'verificationSteps-recovery.md',
+          checked: '2026-12-24',
         },
       ],
     },
     safety: {
       sentiment: 'warning',
-      text: 'The payer’s RPC can substitute the recipient’s stealth keys and redirect that payment.',
+      text: "The payer's RPC provider can swap the public keys it returns and redirect that one payment. Your own provider can burn one withdrawal as gas.",
       improvement: {
         to: 'good',
-        text: "Let the payer's app check the recipient's keys with a light client, so its RPC cannot replace them.",
+        text: "Let the payer's app verify the registered keys with a light client. Drop the fallback to the indexer.",
       },
       sources: [
         {
-          title:
-            'The registry read stores no block, so the lookup repeats on every scan',
-          url: UMBRA + 'frontend/src/store/wallet.ts#L642-L652',
+          title: 'The app takes the keys from the RPC, then from the indexer',
+          url: UMBRA + 'umbra-js/src/utils/utils.ts#L296-L326',
+        },
+        {
+          title: 'A payment redirected by false keys',
+          url: VERIFICATION + 'verificationSteps-recovery.md#swap-the-keys',
+          checked: '2026-12-24',
         },
       ],
     },
   },
   keyholders: {
+    who: "One key, held by the contract's deployer",
     privacy: {
       sentiment: 'good',
-      text: 'The registry publishes viewing keys in public form. Only the corresponding secret keys let recipients identify payments.',
-      sources: [{ contract: 'StealthKeyRegistry' }],
+      text: 'The owner key only controls the toll on new payments. It opens no announcement.',
+      sources: [{ contract: 'Umbra' }],
     },
     liveness: {
       sentiment: 'bad',
-      text: 'The owner can set a toll that stops new payments. The toll does not apply to withdrawals.',
-      improvement: {
-        to: 'good',
-        text: 'Renounce ownership of the contract while the toll is zero.',
-      },
-      sources: [
-        { contract: 'Umbra', title: 'Toll on sends and direct withdrawals' },
-      ],
+      text: 'The owner can raise the toll without notice or limit and stop new payments. Withdrawals pay no toll.',
+      improvement: RENOUNCE,
+      sources: [{ contract: 'Umbra', title: 'setToll and sendEth' }],
     },
     safety: {
-      sentiment: 'good',
-      text: 'The owner sets the toll on new payments and cannot spend existing balances.',
-      sources: [{ contract: 'Umbra' }],
+      sentiment: 'warning',
+      text: "The owner can raise the toll while a payer sends and collect it from that payment. Only the payer's wallet shows the higher total. No key can touch ETH you received.",
+      improvement: RENOUNCE,
+      sources: [
+        { contract: 'Umbra', title: 'setToll and collectTolls' },
+        {
+          title: 'The app adds the current toll after the click',
+          url: UMBRA + 'umbra-js/src/classes/Umbra.ts#L230-L252',
+        },
+      ],
     },
   },
   codebreaker: {
     privacy: {
       sentiment: 'bad',
-      text: 'An elliptic-curve break decrypts each announcement and matches past payments to their recipients from public data alone.',
+      text: 'Breaking elliptic curves opens every announcement and links past payments.',
       improvement: {
         to: 'good',
-        text: 'Encrypt announcements with a post-quantum key exchange, using keys that do not come from a wallet signature.',
+        text: 'Deploy a registry and payment contract with a post-quantum key exchange and random keys. Reach 1,000 registered accounts there.',
       },
       sources: [
         {
-          contract: 'Umbra',
-          title: 'Announcement archives the one-time key and ciphertext',
-        },
-        {
-          contract: 'StealthKeyRegistry',
-          title: 'Historical public viewing and spending keys',
-        },
-        {
-          title: 'A shared secret from elliptic-curve keys encrypts the secret',
+          title: 'An elliptic-curve secret encrypts each announcement',
           url: UMBRA + 'umbra-js/src/classes/KeyPair.ts#L121-L157',
         },
         {
-          title:
-            'The standard public key option takes the key from a transaction the recipient sent',
-          url: UMBRA + 'umbra-js/src/utils/utils.ts#L328-L333',
+          contract: 'StealthKeyRegistry',
+          title: 'Public viewing and spending keys of every account',
         },
       ],
     },
@@ -223,6 +184,6 @@ export const umbraAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: 'Withdraw each payment to its own fresh address that is not registered and has no public link to you. For tokens, use the relayer, so no wallet of yours pays gas for the receiving address.',
+    text: 'Withdraw each payment to its own fresh address. It must not be registered or have a public link to you.',
   },
 ]

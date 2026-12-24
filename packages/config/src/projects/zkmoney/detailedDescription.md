@@ -12,6 +12,12 @@ The portal checks that you held unspent notes at the freeze. The enclave reads t
 
 To keep note lookups on your computer, [restore the v5 snapshot](https://github.com/l2beat/l2beat/blob/b6a91c9d0d0b95cddec267a749e01f4d02f359fc/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#restore-the-v5-snapshot) from Arweave. Set the old network node under Settings → Endpoints to the local URL that the service prints. The change starts a fresh scan for the notes you held at the freeze.
 
+### Hiding a refund from Aztec Labs
+
+Desktop tells Aztec Labs which account is open and later which address gets the refund. To keep them apart, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file of your computer before you start Desktop. A registered account signs in without them.
+
+Set your own nodes for Aztec, the old network and Ethereum under Settings → Endpoints. Send all traffic through [NymVPN](/publications/privacy-methodology#tool-nymvpn) or [Whonix](/publications/privacy-methodology#tool-tor-systems) with UDP blocked. Turn off any system proxy, or Desktop opens the hosted wallet.
+
 ### Withdrawing without the relay
 
 Your Ethereum wallet can [submit the refund and pay its gas](https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-direct-refund-route). The withdrawal screen still checks the recipient with Aztec Labs. The wallet's public code can build the refund without that check. We tested this flow with a simulated wallet and replayed earlier settlements. We did not refund a holder's note.

@@ -9,7 +9,7 @@ const OA_CHAT =
 
 const SELF_RECOVERY = {
   to: 'warning',
-  text: 'Renounce ownership of the vault. Let a challenged escape pay the last signed balance minus the disputed request.',
+  text: 'Renounce ownership of the vault. In the next vault, let a challenged escape pay the last signed balance minus the disputed request.',
 } as const
 const RELEASE = {
   to: 'good',
@@ -23,7 +23,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'Your requests never reach the blockchain. A disputed withdrawal publishes one request identifier, which only Open Anonymity can match to a request.',
+        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend. A disputed one also shows the time and budget of one request.',
         sources: [
           { contract: 'ZkApiVault' },
           {
@@ -77,7 +77,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
         text: 'Only ten active deposits could have paid for a request on 20 December 2026. Open Anonymity sees the time and price tier of each request. The model provider can read your prompts.',
         improvement: {
           to: 'warning',
-          text: 'Reach 50 active deposits with enough credit for the same price tier.',
+          text: 'Reach 50 active deposits with enough credit for the same price tier. Round charges so that a withdrawal does not reveal a single request.',
         },
         sources: [
           {
@@ -99,7 +99,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
         text: 'If Open Anonymity refuses to issue an API key, you cannot use your credit.',
         improvement: {
           to: 'warning',
-          text: 'Let anyone issue API keys against the same deposits.',
+          text: 'In the next vault, let anyone issue API keys against the same deposits. Share the list of spent requests between issuers.',
         },
         sources: [{ title: 'API key issuance', url: SRC + 'docs/api-spec.md' }],
       },
@@ -108,7 +108,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
         text: 'Open Anonymity can charge the full budget of a request, whatever you used. Your app refuses a larger charge and builds every vault transaction itself.',
         improvement: {
           to: 'good',
-          text: 'Have the model provider sign the usage of each key. Let the app refuse any other charge.',
+          text: 'Let the app compute the cost from the tokens it received. Refuse any higher charge.',
         },
         sources: [
           {
@@ -144,7 +144,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity reaches the same result by cancelling your escape with a request you sent it.`,
+        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can also hold you until then, because a request you sent it cancels your escape.`,
         improvement: SELF_RECOVERY,
         sources: [
           {
@@ -158,7 +158,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'Only hashes and zero-knowledge proofs reach the blockchain. Breaking elliptic curves opens none of them.',
+        text: 'The chain stores hashes, zero-knowledge proofs and, after a dispute, one masked balance commitment. Breaking elliptic curves opens none of them.',
         sources: [
           {
             title: 'Note-bound commitments and assumptions',
@@ -172,7 +172,8 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
       },
       safety: setupPower(
         setup,
-        'One party ran the setup alone. If it kept the secret, it can forge withdrawals and empty the vault.',
+        'One party ran the trusted setup alone. If it kept the secret, it can forge withdrawals and empty the vault.',
+        { immutable: true },
       ),
     },
   })

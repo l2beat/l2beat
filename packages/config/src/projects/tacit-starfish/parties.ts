@@ -51,11 +51,6 @@ const REVIEWED_PAGE: PartySource = {
   section: 'reference-app',
   title: 'Reviewed page and rebuild',
 }
-const CROWD_IMPROVEMENT = {
-  to: 'warning',
-  text: 'Reach 50 depositors of at least 0.1 ETH who keep their funds in the pool.',
-} as const
-
 export const tacitStarfishParties = defineParties({
   scope:
     'Deposit ETH, pay another user and withdraw on Ethereum with a saved copy of tacit.wei and an account from 24 words.',
@@ -63,7 +58,10 @@ export const tacitStarfishParties = defineParties({
     privacy: {
       sentiment: 'bad',
       text: 'About 40 addresses could have made the same 0.1 ETH withdrawal. An unusual amount or a quick exit narrows the set further.',
-      improvement: CROWD_IMPROVEMENT,
+      improvement: {
+        to: 'warning',
+        text: 'Reach 50 depositors of at least 0.1 ETH who keep their funds in the pool.',
+      },
       sources: [
         {
           title: '43 depositors of at least 0.1 ETH to block 26,696,515',
@@ -115,9 +113,17 @@ export const tacitStarfishParties = defineParties({
       ],
     },
     liveness: {
-      sentiment: 'good',
-      text: "Your own Ethereum node can replace every endpoint in the settings. If Tacit's node refuses a payment, you can post it to Ethereum from the page.",
+      sentiment: 'warning',
+      text: 'The page sends a deposit only after a leader accepts it. Tacit runs the only listed one, which leaves running your own. You can post payments and withdrawals to Ethereum from the page.',
+      improvement: {
+        to: 'good',
+        text: 'Let the page deposit when no leader answers.',
+      },
       sources: [
+        {
+          title: 'A deposit waits for a leader',
+          url: WALLET + 'starfish-v2-wallet.js#L1283-L1291',
+        },
         {
           title: 'Your own node replaces the listed endpoints',
           url: APP + 'entry.js#L56-L66',
@@ -126,8 +132,9 @@ export const tacitStarfishParties = defineParties({
       ],
     },
     safety: {
-      sentiment: 'good',
-      text: "Your proof fixes recipient, amount and fee. A payee's full address needs no lookup that a server could falsify.",
+      sentiment: 'warning',
+      text: "Your proof fixes recipient and payout. All Ethereum endpoints together can understate the pool's rate. One payment then takes more from your balance than the page shows.",
+      improvement: { to: 'good', text: 'Let the page refuse a rate below 1.' },
       sources: [
         {
           title: 'The proof is bound to recipient, amount and fee',
@@ -157,7 +164,7 @@ export const tacitStarfishParties = defineParties({
       text: 'Leaders can skip your payment. You can then post it to Ethereum from the page. After 80 minutes anyone with a large server can produce the block that includes it.',
       improvement: {
         to: 'good',
-        text: 'Let users prove a block on their own computer, or leave a frozen chain without linking their payments.',
+        text: 'In the next chain, let users settle an overdue payment on Ethereum with the proof from their own device.',
       },
       sources: [
         {
@@ -183,7 +190,10 @@ export const tacitStarfishParties = defineParties({
     privacy: {
       sentiment: 'bad',
       text: 'Breaking elliptic curves opens no note of an account made from 24 words. Your withdrawal still hides among only about 40 addresses.',
-      improvement: CROWD_IMPROVEMENT,
+      improvement: {
+        to: 'warning',
+        text: 'Reach 50 depositors of at least 0.1 ETH whose accounts come from 24 words.',
+      },
       sources: [
         {
           title: 'A note opens only with both ML-KEM-768 and secp256k1',
@@ -221,7 +231,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: 'Connect a wallet and deposit a common amount of ETH. A browser wallet needs permission to access file URLs. A phone wallet connects through WalletConnect.',
+    text: 'Connect a wallet and deposit a common amount of ETH. A browser wallet needs permission to access file URLs.',
   },
   {
     name: 'Pay',

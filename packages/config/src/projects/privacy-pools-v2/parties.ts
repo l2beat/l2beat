@@ -37,7 +37,7 @@ export const MONOREPO_REPOSITORY =
   'https://github.com/0xbow-io/privacy-pools-v2-monorepo'
 export const MONOREPO_COMMIT = '61fac03acd1fc306164ddc234f7fac4147d04493'
 const MONOREPO = `${MONOREPO_REPOSITORY}/blob/${MONOREPO_COMMIT}/`
-const DOCS = 'https://docs.privacypools.com/'
+
 const VERIFICATION =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/'
 const RECOVERY =
@@ -55,10 +55,10 @@ export function privacyPoolsV2Parties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'About 180 addresses have deposited enough for the same 0.1 ETH withdrawal. Only approved deposits give cover. The public list hides how many those are.',
+        text: 'About 180 addresses have deposited enough for the same 0.1 ETH withdrawal. Only approved deposits give cover. 0xbow reports 15 of 1,418 deposits as declined or undecided.',
         improvement: {
           to: 'good',
-          text: 'Reach 1,000 depositors of at least 0.1 ETH who keep their funds in the pool.',
+          text: 'Reach 1,000 approved depositors of at least 0.1 ETH. Publish a proof of their number with each approval list.',
         },
         sources: [
           {
@@ -91,31 +91,28 @@ export function privacyPoolsV2Parties(multisig: string) {
     servers: {
       who: "0xbow's relayer and data feeds, public RPC endpoints",
       privacy: {
-        sentiment: 'good',
-        text: 'With Nym turned on in the app’s settings no server sees your IP address. No request names your account. The relayer learns recipient, amount and fee.',
+        sentiment: 'bad',
+        text: 'Every request tells 0xbow that it comes from the release bundle, which few people run. That links your deposit session to your withdrawal session, even with a hidden IP address.',
+        improvement: {
+          to: 'good',
+          text: 'Send every request through the built-in Nym client from the first load, without naming the bundle.',
+        },
         sources: [
           {
-            title: 'Requests seen with Nym turned on',
+            title: 'What each request says about the app',
             checked: '2026-12-24',
-            url: VERIFICATION + 'verificationSteps-network.md',
-          },
-          {
-            title: 'Accounts are looked up on your device',
-            url: WEBSITE + 'services/keystore-registry-reads.ts#L29-L33',
-          },
-          {
-            title: 'What the relayer receives',
-            checked: '2026-10-30',
-            url: DOCS + 'introduction/threat-model',
+            url:
+              VERIFICATION +
+              'verificationSteps-network.md#what-each-request-says-about-the-app',
           },
         ],
       },
       liveness: {
-        sentiment: 'warning',
-        text: '0xbow runs the only relayer in the app. Without it you need custom software and a copy of the latest approval list (ASP) to withdraw privately.',
+        sentiment: 'bad',
+        text: 'A private withdrawal needs the latest approval list (ASP). Only 0xbow supplies it. No one can rebuild it from Ethereum. 0xbow also runs the only relayer in the app.',
         improvement: {
-          to: 'good',
-          text: "Let the app submit a withdrawal without a relayer. Load the approval list and 0xbow's encryption key from IPFS.",
+          to: 'warning',
+          text: 'Publish every change to the approval list on Ethereum.',
         },
         sources: [
           {
@@ -128,8 +125,11 @@ export function privacyPoolsV2Parties(multisig: string) {
             url: RECOVERY,
           },
           {
-            title: "Each deposit needs 0xbow's encryption key",
-            url: WEBSITE + 'services/sdk-setup.ts#L599-L610',
+            title: 'Only 0xbow hosts the approval list',
+            checked: '2026-12-24',
+            url:
+              VERIFICATION +
+              'verificationSteps-recovery.md#who-keeps-the-approval-list',
           },
         ],
       },
@@ -152,7 +152,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: '0xbow can publish an approval list (ASP) that holds only your deposit among decoys. Your next withdrawal then points to it. The app cannot tell decoys from deposits.',
         improvement: {
           to: 'warning',
-          text: 'Prove with each list that it covers at least 50 depositors of ETH. Let the app refuse any other list.',
+          text: `Prove with each list that it covers at least 50 depositors of ETH and let the app refuse any other. Delay every change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {
@@ -171,7 +171,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: `0xbow can drop your deposit from the approval list or never add it. The ${multisig} multisig can pause withdrawals at once. You can then only take the deposit back in public (ragequit).`,
         improvement: {
           to: 'warning',
-          text: 'Approve deposits automatically after a fixed wait and delay removals, pauses and upgrades by 7 days. Let the app deposit ETH without converting it to Aave shares.',
+          text: `Let anyone post an approval list and let the app deposit plain ETH. Let each pause end by itself and delay every other change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {
@@ -186,7 +186,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: `The ${multisig} multisig can replace the vault at once and take the pooled funds. Aave voters can take the ETH behind the shares after about 5 days.`,
         improvement: {
           to: 'warning',
-          text: 'Delay upgrades by 7 days. Let the app deposit ETH without converting it to Aave shares.',
+          text: `Delay every change by the ${multisig} multisig by 7 days. Let the app deposit plain ETH instead of Aave shares.`,
         },
         sources: [
           { contract: 'PoolVault', title: 'Upgradeable by the multisig' },
@@ -200,7 +200,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: 'Breaking elliptic curves opens the notes of every registered account and links its withdrawals to its deposits.',
         improvement: {
           to: 'warning',
-          text: 'Encrypt notes and deposit data with a post-quantum key exchange. Create keys at random instead of from a wallet signature.',
+          text: 'Encrypt notes and deposit data to random post-quantum keys. Reach 50 depositors who use them.',
         },
         sources: [
           {
@@ -232,12 +232,13 @@ export function privacyPoolsV2Parties(multisig: string) {
 export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Set up ${toolLink('ipfsDesktop')} as its entry says and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). Open the app at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
+    text: `Set up ${toolLink('ipfsDesktop')} as its entry says and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). The app is then at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
     outside: true,
   },
   {
-    name: 'Connect Nym',
-    text: 'Open Connection settings, tick "Use anon-rpc" and choose Nym. Press Test and save once it says "Connected." The app then sends its requests through the Nym mixnet.',
+    name: 'Hide your IP',
+    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile before you open the app. Reconnect before you withdraw. 0xbow's relayer refuses most Tor exits.`,
+    outside: true,
   },
   {
     name: 'Deposit',
@@ -250,7 +251,7 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Open the app in a private window, connect Nym again and sign in with the account key instead of a wallet. Withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
+    text: `Open the app in a private window and sign in with the account key instead of a wallet. Withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
   },
   {
     name: 'Ragequit',

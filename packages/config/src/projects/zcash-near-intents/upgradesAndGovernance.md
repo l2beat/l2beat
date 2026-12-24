@@ -2,7 +2,7 @@ The route uses three governed systems on NEAR. Each can change without notice. T
 
 ### NEAR Intents Verifier (`intents.near`)
 
-`intents.sputnik-dao.near`, a 3/5 multisig, holds the `DAO` role and is super admin, so it can grant every other role. Upgrades go through `ctl-intents.near`, a controller whose only admin is the same multisig, and deploy at once. Two EOAs there can apply a release the multisig added or roll back to the previous one. Seven single-key accounts hold `PauseManager` and can each halt all swaps and withdrawals. Four of them are signers of the multisig. Only the multisig can resume. Two EOAs hold `UnrestrictedAccountLocker` and can each lock any user account. A locked account keeps receiving deposits, while its intents and withdrawals stop until the multisig unlocks it.
+`intents.sputnik-dao.near`, a 3/5 multisig, holds the `DAO` role. As super admin it can grant every other role. Upgrades go through `ctl-intents.near`, a controller whose only admin is the same multisig, and deploy at once. Two EOAs there can apply a release the multisig added or roll back to the previous one. Seven single-key accounts hold `PauseManager` and can each halt all swaps and withdrawals. Four of them are signers of the multisig. Only the multisig can resume. Two EOAs hold `UnrestrictedAccountLocker` and can each lock any user account. A locked account keeps receiving deposits, while its intents and withdrawals stop until the multisig unlocks it.
 
 ### Custodial "PoA" bridge (`omft.near`, `eth.omft.near`)
 

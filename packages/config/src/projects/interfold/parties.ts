@@ -20,7 +20,7 @@ export function interfoldParties(v: {
   safeA: string
   exitDays: number
 }) {
-  const upgradeDelay = `Delay upgrades and exit fee changes by ${v.exitDays + 7} days. Leaving the escrow takes ${v.exitDays}.`
+  const upgradeDelay = `Delay every multisig change by ${v.exitDays + 7} days, 7 more than leaving the escrow takes.`
   return defineParties({
     scope:
       'Lock FOLD on Ethereum, cast a secret ballot in an Interfold governance vote and withdraw the FOLD.',
@@ -67,9 +67,9 @@ export function interfoldParties(v: {
         ],
       },
       safety: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         verdict: 'Can change vote',
-        text: 'The same page can encrypt a different choice. Your wallet shows only a commitment to it. The risk is limited to one vote at a time.',
+        text: 'The same page can encrypt a different choice. Your wallet shows only a commitment, which does not reveal the change.',
         improvement: RELEASE,
         sources: [
           {
@@ -83,16 +83,20 @@ export function interfoldParties(v: {
     servers: {
       who: "Interfold's ballot server and its blockchain read endpoints",
       privacy: {
-        sentiment: 'good',
-        text: 'No server sees your choice. The ballot leaves your browser encrypted, with a proof that it is valid.',
+        sentiment: 'bad',
+        text: "Interfold's node gives your browser the key that encrypts your ballot. A false key lets Interfold read your choice. The ballot then fails.",
+        improvement: {
+          to: 'good',
+          text: "Publish a release with a setting for the user's own node.",
+        },
         sources: [
+          {
+            title: 'The key is checked against a value from the same endpoint',
+            url: `${GOV}app/plugins/crispVoting/hooks/useCommitteeKeyCheck.ts#L68-L90`,
+          },
           {
             title: 'Chain reads go to the CRISP server first',
             url: `${GOV}app/constants.ts#L73-L85`,
-          },
-          {
-            title: 'Ballots are sent to the CRISP server',
-            url: `${GOV}app/plugins/crispVoting/utils/pendingSubmission.ts#L188-L202`,
           },
         ],
       },
@@ -133,7 +137,7 @@ export function interfoldParties(v: {
         text: `Any ${v.decryptionThreshold} of the ${v.members} ciphernodes drawn for a vote can decrypt every ballot in it. Either Interfold multisig can shrink the committee of future votes without notice.`,
         improvement: {
           to: 'warning',
-          text: 'Accept only ciphernodes that prove they run a reproducible enclave image. Publish a tally program that users can rebuild. Delay changes to committees and programs by 7 days.',
+          text: 'Accept only ciphernodes that prove they run an enclave image users can rebuild. Publish the tally program and delay changes to it and to committees by 7 days.',
         },
         sources: [
           {
@@ -190,11 +194,11 @@ export function interfoldParties(v: {
     },
     codebreaker: {
       privacy: {
-        sentiment: 'warning',
-        text: 'Breaking elliptic curves leaves recorded ballots encrypted. It lets an attacker pass off one ballot per vote as the total, which the ciphernodes then decrypt.',
+        sentiment: 'bad',
+        text: 'Breaking elliptic curves lets an attacker present your ballot as the total of a vote. The ciphernodes then decrypt it. All other recorded ballots stay encrypted.',
         improvement: {
-          to: 'good',
-          text: 'Have ciphernodes recompute the total before they decrypt it. Prove the winning option without publishing the total of each option.',
+          to: 'warning',
+          text: 'Have ciphernodes recompute the total before they decrypt it. Accept only ballots with post-quantum signatures and proofs.',
         },
         sources: [
           {
@@ -217,7 +221,7 @@ export function interfoldParties(v: {
       safety: {
         ...setupPower(
           TRUSTED_SETUPS.Halo2KZG,
-          'Forging the result of a vote takes the secrets of all 84 contributions to the setup behind the tally proof. The escrow checks no proofs.',
+          'Forging the result of a vote takes the secrets of all 84 contributions to the trusted setup of the tally proof. The escrow checks no proofs.',
         ),
         sources: [
           {
