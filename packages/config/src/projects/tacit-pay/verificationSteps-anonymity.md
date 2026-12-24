@@ -1,15 +1,29 @@
-# Which deposits look like anon.wei payments?
+# How many addresses share an anon.wei withdrawal?
 
-At [Ethereum block 26,670,654](https://etherscan.io/block/26670654) on 20 December 2026, 56 addresses had funded deposits consistent with anon.wei. Excluding addresses that received at least 90% back leaves 49. The two estimates fall on opposite sides of 50.
+At [Ethereum block 26,696,515](https://etherscan.io/block/26696515) on 23 December 2026, 12 addresses had deposited at least 0.1 ETH in a way that fits a withdrawal from anon.wei. In the whole pool it was 55. Both figures leave out addresses that got at least 90% of their funds back.
+
+| Deposits | At least | Depositing addresses | Without round trips |
+| --- | --- | ---: | ---: |
+| anon.wei pattern | 0.1 ETH | 12 | 12 |
+| anon.wei pattern | any amount | 56 | 49 |
+| Whole pool | 0.1 ETH | 94 | 55 |
+| Whole pool | 1 ETH | 57 | 21 |
+
+The pool opened in September 2026, which puts every deposit within the last 90 days.
+
+## Why the wallets differ
+
+A transaction can create two notes. [anon.wei fills an unused output](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/dapp/page.html#L2685-L2691) with a note of zero value. [tacit.finance](https://github.com/src-company/tacit/blob/389dd680cf18541eca1c0de922368fde2f5596f5/dapp/evm-pool-wallet.js#L933) leaves it empty, which anyone can see onchain. tacit.wei also fills both outputs and is part of the count.
+
+Sweeps of deposit addresses use one output in every wallet. They count as well, because the account behind them could withdraw with anon.wei.
 
 ## Count the addresses
 
-1. Read the [pool](https://etherscan.io/address/0x000000c2A20657CE25f2Ba99737933D031AFBEE9#code) from deployment at block 26,069,245 through the pinned block. Split its 2,882 `Transact` events by the sign of `extAmount`. There were 1,224 deposits, 1,238 withdrawals and 420 internal transfers.
-2. [anon.wei fills unused outputs](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/dapp/page.html#L2685-L2691) with zero-value notes. Both output leaves are nonzero in 116 deposits and 205 withdrawals. Other apps can produce the same pattern.
-3. Count each sender of a two-output deposit once. For a direct deposit use the transaction sender. For a bundled deposit follow the calls through the entry point to the account that funded it. This gives 45 addresses.
-4. Include the 30 [sweeps](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/dapp/page.html#L3098-L3110), which use one output. Match the [router’s](https://etherscan.io/address/0x0000006c96afa6f1cd4df8fe19bc0d8b6a6cd7b5#code) `Received` and `DepositBoxCompleted` events to the deposit in the same transaction. Trace ETH into each box since its last sweep. Count identifiable funders, excluding pool payouts and refunds from other boxes. This adds 11 addresses after deduplication.
-5. For each address, sum all its deposits across both output patterns. Sum withdrawals to that address or to a contract it called in the same transaction. Exclude addresses with withdrawals of at least 90% of deposits. This leaves 39 two-output depositors and 10 additional funders.
+1. Read the [pool's](https://etherscan.io/address/0x000000c2A20657CE25f2Ba99737933D031AFBEE9#code) `Transact` events from block 26,069,245 to the pinned block. The sign of `extAmount` splits the 2,936 events into 1,242 deposits, 1,272 withdrawals and 422 transfers inside the pool.
+2. Keep deposits with two nonzero output leaves. There are 116 of them. Add the 33 sweeps.
+3. Take the transaction sender as the depositor. For a bundled deposit follow the calls through the entry point to the account that funded it.
+4. For a sweep, match the [router's](https://etherscan.io/address/0x0000006c96afa6f1cd4df8fe19bc0d8b6a6cd7b5#code) `Received` and `DepositBoxCompleted` events. Count whoever paid the deposit address since its last sweep. Leave out payouts from pools and refunds from other deposit addresses.
+5. Count distinct depositors with one deposit of at least the row's amount.
+6. For each address sum its deposits. Sum the withdrawals to it or to a contract it called in the same transaction. Leave out an address that got back at least 90%.
 
-A [refund](https://etherscan.io/tx/0xda11325719a7d11d5fc7fec02a46aa78d9d5889343c6972920290766d50cfce8#eventlog) illustrates why the sender matters. The relay called `reclaimDeposit` on one box. The router sent the remainder to a second box, which the relay then [swept](https://etherscan.io/tx/0x16a0a34d6d89d1551c62ceaec7da6fdd84260487e900969a7a8395e72aadfffc). Counting the relay as a new funder would raise the filtered count to 50.
-
-Neither estimate counts people. A user may receive an unrelated payment or use several addresses. Amounts and timing can narrow the set for an individual withdrawal.
+The counts are upper bounds. One person can use several addresses. Amounts and timing can narrow the set for a single withdrawal.

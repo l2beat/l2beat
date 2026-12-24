@@ -1610,8 +1610,8 @@ export type PartyId =
 /**
  * What a party can break for the user.
  * privacy: it learns what the app promises to hide.
- * liveness: it interrupts ordinary use or prevents the action altogether.
- * safety: it moves or destroys funds, acts for the user or blocks their last exit.
+ * liveness: it stops the user or locks their funds, the last way out included.
+ * safety: it takes funds or acts in the user's name.
  */
 export type PartyProperty = 'privacy' | 'liveness' | 'safety'
 
@@ -1637,7 +1637,7 @@ export interface PartyCell<S extends PartySentiment = PartySentiment> {
   sentiment: S
   /** Evidence for this specific power. */
   sources?: PartySource[]
-  /** When the generic value would misstate the effect, e.g. blocking an exit. */
+  /** When the generic value would misstate the effect, e.g. changing a vote. */
   verdict?: string
   /** Name the actor, reach and any check or delay that limits it. */
   text: string
@@ -1648,7 +1648,7 @@ export interface PartyCell<S extends PartySentiment = PartySentiment> {
 type AssessedPower = PartyCell<Exclude<PartySentiment, 'neutral'>>
 
 // A privacy promise needs a verdict against all five parties. Otherwise only
-// Public explains what's visible. A blocked last exit belongs under safety.
+// Public explains what's visible.
 type Visibility =
   | Record<PartyId, { privacy: AssessedPower }>
   | ({ public: { privacy: PartyCell<'neutral'> } } & Record<
@@ -1659,17 +1659,19 @@ type Visibility =
 export type PartiesConfig = Visibility & {
   /** One outcome, from entry through recovery, on the assessed deployment. */
   scope: string
-  app: { safety: AssessedPower }
-  servers: { liveness: AssessedPower; safety: AssessedPower }
-  keyholders: { liveness: AssessedPower; safety: AssessedPower }
+  app: { who?: string; safety: AssessedPower }
+  servers: { who?: string; liveness: AssessedPower; safety: AssessedPower }
+  keyholders: { who?: string; liveness: AssessedPower; safety: AssessedPower }
   codebreaker: { safety: PartyCell }
 }
 
 export interface PartySlice {
   id: PartyId
   label: string
-  /** Who holds the position, as a sentence that completes the label. */
+  /** Who holds the position in general, as a sentence that completes the label. */
   description: string
+  /** Who holds it in this project, by name: "Hinkal", "the 2/3 multisig". */
+  who?: string
   /** Derived: the colour of the worst cell. */
   sentiment: PartySentiment
   /** Derived: the property of the worst cell, safety before privacy before liveness. Includes unreviewed cells. */

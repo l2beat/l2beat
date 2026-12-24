@@ -16,27 +16,26 @@ export const PARTIES: Record<PartyId, { label: string; description: string }> =
   {
     public: {
       label: 'Public',
-      description:
-        'anyone comparing public records, timing, amounts and addresses.',
+      description: 'anyone who reads the blockchain.',
     },
     app: {
       label: 'App',
-      description: 'whoever controls the code you run or its updates.',
+      description: 'whoever controls the code you run and its updates.',
     },
     servers: {
       label: 'Servers',
       description:
-        'whoever carries your traffic, answers requests or holds funds in transit.',
+        'whoever answers your requests, relays your transactions or holds funds in transit.',
     },
     keyholders: {
       label: 'Keyholders',
       description:
-        'people the protocol authorises to act, including voters, signers and sequencers.',
+        'whoever the protocol lets act: multisigs, voters, signers and sequencers.',
     },
     codebreaker: {
       label: 'Codebreaker',
       description:
-        'whoever breaks elliptic curves or RSA, or recovers trusted setup secrets. This rating excludes software bugs.',
+        'whoever breaks elliptic curves or kept the secret of a trusted setup.',
     },
   }
 
@@ -57,6 +56,22 @@ const SETUP_IMPROVEMENT: Partial<
     to: 'warning',
     text: 'Hold an announced, open ceremony with at least 30 publicly identified contributors. Publish its software and every contribution.',
   },
+}
+
+/** The number that decides the colour, in the same words on every page. */
+export function getForgingCost(setup: TrustedSetup, forged: string): string {
+  const { phase1, phase2 } = setup.phases ?? {}
+  const counts = [phase1?.count, phase2?.count].flatMap((count) =>
+    count === undefined ? [] : [typeof count === 'number' ? count : count.min],
+  )
+  const count =
+    counts.length > 0
+      ? Math.min(...counts)
+      : (setup.participantCount ?? setup.contributionCount)
+  assert(count, `${setup.id}: the setup names no number of contributions`)
+  const setupName =
+    counts.length > 1 ? 'the weaker phase of the setup' : 'the setup'
+  return `Forging ${forged} takes the secrets of all ${count} contributions to ${setupName}.`
 }
 
 export function setupPower(setup: TrustedSetup, text: string): PartyCell {
@@ -104,9 +119,9 @@ const PROPERTY_VALUE: Record<
   PartyProperty,
   Record<'warning' | 'bad', string>
 > = {
-  privacy: { warning: 'Limited privacy', bad: 'Privacy at risk' },
-  liveness: { warning: 'Limited liveness', bad: 'Liveness at risk' },
-  safety: { warning: 'Limited safety', bad: 'Safety at risk' },
+  privacy: { warning: 'Limited privacy', bad: 'Can expose you' },
+  liveness: { warning: 'Limited liveness', bad: 'Can stop you' },
+  safety: { warning: 'Limited safety', bad: 'Can take funds' },
 }
 
 export function getPartyValue(
@@ -123,12 +138,11 @@ export function getPartyValue(
       return 'Low risk'
     case 'bad':
     case 'warning':
-      // Yellow can mean limited reach, advance notice or a costly workaround.
-      // Neither the extent of disclosure nor the amount exposed follows from it.
-      if (id === 'codebreaker' && property === 'safety') return 'Setup risk'
       return PROPERTY_VALUE[property][sentiment]
   }
 }
+
+type PartyConfig = Partial<Record<PartyProperty, PartyCell>> & { who?: string }
 
 /** Derives each slice from its cells: the worst colour and the property it names. */
 export function defineParties(config: PartiesConfig): ProjectParties {
@@ -144,7 +158,7 @@ export function defineParties(config: PartiesConfig): ProjectParties {
   return {
     scope: config.scope,
     slices: PARTY_ORDER.map((id): PartySlice => {
-      const byProperty: Partial<Record<PartyProperty, PartyCell>> = config[id]
+      const { who, ...byProperty }: PartyConfig = config[id]
       const cells = PROPERTY_ORDER.flatMap((property) => {
         const cell = byProperty[property]
         if (!cell) return []
@@ -167,6 +181,7 @@ export function defineParties(config: PartiesConfig): ProjectParties {
       return {
         id,
         ...PARTIES[id],
+        who,
         sentiment,
         property:
           sentiment === 'good' || sentiment === 'neutral'
@@ -181,11 +196,11 @@ export function defineParties(config: PartiesConfig): ProjectParties {
 
 export const NOTICE_DAYS = { green: 30, yellow: 7 } as const
 
-/** Time left to start a unilateral exit, after any forced wait. */
-export function noticeSentiment(seconds: number, reach: 'holdings' | 'action') {
+/** Plausible users a private action hides among. */
+export const CROWD = { green: 1000, yellow: 50 } as const
+
+/** Time left to leave without help, after any forced wait. */
+export function noticeSentiment(seconds: number) {
   if (seconds >= NOTICE_DAYS.green * UnixTime.DAY) return 'good'
-  if (seconds >= NOTICE_DAYS.yellow * UnixTime.DAY) {
-    return reach === 'action' ? 'good' : 'warning'
-  }
-  return reach === 'action' ? 'warning' : 'bad'
+  return seconds >= NOTICE_DAYS.yellow * UnixTime.DAY ? 'warning' : 'bad'
 }

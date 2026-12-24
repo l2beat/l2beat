@@ -1,192 +1,190 @@
 import { formatSeconds } from '@l2beat/shared-pure'
-import {
-  defineParties,
-  noticeSentiment,
-  setupPower,
-} from '../../common/parties'
+import { defineParties, getForgingCost, setupPower } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 const CIRCUITS =
   'https://github.com/tornadocash/tornado-core/blob/a533ad9ffb62163a42d4fa9a09984c5dd4e5c41d/circuits/'
+const VERIFICATION =
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/'
 export const RECIPE =
   'https://github.com/l2beat/l2beat/blob/83a6c60b4c865197aca0fac4ed4476e9d955498e/packages/config/src/projects/tornado-cash/verificationSteps-app.md'
 const APP =
   'https://github.com/tornado-dao/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/'
 
+const REBUILD = {
+  title: 'Build recipe that gives the same IPFS hash',
+  url: RECIPE,
+}
+
 export function tornadoCashParties(governanceDelay: number) {
   const notice = formatSeconds(governanceDelay, { fullUnit: true })
   return defineParties({
     scope:
-      'Deposit a fixed denomination on Ethereum and withdraw to a fresh address without an onchain note backup.',
+      'Deposit 0.1 ETH on Ethereum and withdraw it to a fresh address through a relayer. The note stays with you, without an onchain backup.',
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'A relayed withdrawal hides among all unspent deposits of its pool.',
+        text: 'About 26,000 addresses could have made the same 0.1 ETH withdrawal. Pools for tokens have far smaller crowds.',
         sources: [
-          { title: 'Withdrawal circuit', url: CIRCUITS + 'withdraw.circom' },
           {
-            contract: 'Pool_1_ETH',
-            title: 'The 1 ETH pool pays the chosen relayer from the withdrawal',
+            title: 'Depositors per pool to block 26,696,515',
+            checked: '2026-12-24',
+            url: VERIFICATION + 'verificationSteps-anonymity.md',
           },
           {
-            title: 'Tutela (arXiv:2201.06811)',
-            url: 'https://arxiv.org/abs/2201.06811',
-          },
-          {
-            title: 'Blockchain is Watching You (arXiv:2005.14051)',
-            url: 'https://arxiv.org/abs/2005.14051',
+            title: 'A withdrawal proves one deposit without naming it',
+            url: CIRCUITS + 'withdraw.circom',
           },
         ],
       },
     },
     app: {
+      who: 'TORN voters, who choose the app on tornadocash.eth',
       privacy: {
         sentiment: 'good',
-        text: 'The reviewed release loads by its IPFS hash from your own node, and rebuilding it gives the same hash.',
-        sources: [
-          {
-            title: "Build recipe that recomputes the pinned app's IPFS hash",
-            url: RECIPE,
-          },
-        ],
+        text: 'You run a fixed release that matches its public source.',
+        sources: [REBUILD],
       },
       safety: {
         sentiment: 'good',
-        text: `Governance can redirect tornadocash.eth after ${notice}. Loading the reviewed IPFS hash directly keeps your signing code fixed.`,
-        sources: [
-          { title: 'Build and IPFS hash verification', url: RECIPE },
-          { section: 'upgrades-and-governance' },
-        ],
+        text: 'You run a fixed release that matches its public source. TORN voters can point tornadocash.eth at another app, which leaves your copy unchanged.',
+        sources: [REBUILD, { section: 'upgrades-and-governance' }],
       },
     },
     servers: {
+      who: 'Registered relayers, The Graph and the listed RPC endpoints',
       privacy: {
         sentiment: 'good',
-        text: 'The app downloads every deposit of a pool, so services learn the pool, not your note.',
+        text: 'The app downloads every deposit of a pool and builds the proof on your device. In Tor Browser no server can connect your withdrawal to your deposit.',
         sources: [
           {
-            title: 'Deposits fetched per pool and matched locally',
+            title: 'Deposits are fetched per pool and matched on your device',
             url: APP + 'services/events.js#L90-L115',
           },
           {
-            title:
-              "Tree slices download newest first and stop at the note's slice",
-            url: APP + 'services/merkleTree.js#L66-L102',
-          },
-          {
-            title: 'The relayer receives only the finished withdrawal',
+            title: 'The relayer receives only the finished proof',
             url: APP + 'store/relayer.js#L430-L460',
-          },
-          {
-            title: 'Only withdrawals without a relayer need a wallet',
-            url: APP + 'components/withdraw/Withdraw.vue#L224-L226',
           },
         ],
       },
       liveness: {
         sentiment: 'good',
-        text: 'You can switch relayers in settings. If all disappear, submit the withdrawal yourself. Paying gas from an address linked to your deposit breaks privacy.',
+        text: 'You can pick another relayer in the settings. Without any relayer you can send the withdrawal from your own wallet, which must have no link to the deposit.',
         sources: [
           {
-            title: 'Choosing a registered or custom relayer',
+            title: 'Choosing a listed or custom relayer',
             url: APP + 'store/relayer.js#L323-L393',
           },
           {
-            title: 'Relayer lookups share a one-minute cache',
-            url: APP + 'services/registry/index.js#L213-L220',
-          },
-          {
-            contract: 'Pool_1_ETH',
-            title: 'withdraw accepts proofs from any sender',
+            contract: 'Pool_0.1_ETH',
+            title: 'withdraw accepts a proof from any sender',
           },
         ],
       },
       safety: {
         sentiment: 'good',
-        text: 'Relayers cannot change recipient, relayer or fee, which the proof binds.',
+        text: 'Your proof fixes recipient, relayer and fee. The pool fixes the amount.',
         sources: [
           {
-            title: 'Public inputs bound to the proof',
+            title: 'Public inputs of the proof',
             url: CIRCUITS + 'withdraw.circom',
           },
-          { contract: 'Pool_0.1_ETH', title: '0.1 ETH pool' },
         ],
       },
     },
     keyholders: {
+      who: 'TORN voters',
       privacy: {
         sentiment: 'good',
-        text: 'The deployed pools have no upgrade mechanism. No administrator can change what a withdrawal reveals.',
-        sources: [
-          { contract: 'Pool_0.1_ETH', title: '0.1 ETH pool' },
-          { contract: 'WithdrawVerifier' },
-        ],
+        text: 'No key opens a deposit. Voters cannot change what a withdrawal shows.',
+        sources: [{ contract: 'Pool_0.1_ETH' }],
       },
       liveness: {
         sentiment: 'good',
-        text: 'Anyone can withdraw with a valid proof. The pools have no pause function.',
-        sources: [{ contract: 'Pool_0.1_ETH', title: '0.1 ETH pool' }],
+        text: `No one can pause the pools. Voters can close the app's route to them after ${notice}. The web app at tacit.finance reaches the pools directly.`,
+        sources: [
+          {
+            contract: 'InstanceRegistry',
+            title: 'The router refuses a pool that voters remove',
+          },
+          {
+            title: 'Withdrawal with the router closed',
+            checked: '2026-12-24',
+            url: VERIFICATION + 'verificationSteps-recovery.md',
+          },
+          {
+            title: 'tacit.finance deposits straight into the pool',
+            url: 'https://github.com/src-company/tacit/blob/6f7a3da0775742a85771ea8c8340b7cabb61f5cb/dapp/fixed-pool-notes.js#L264-L267',
+          },
+        ],
       },
       safety: {
-        sentiment: noticeSentiment(governanceDelay, 'action'),
-        text: `With approvals capped per deposit, a registry change reaches only later deposits and requires ${notice} of notice.`,
+        sentiment: 'good',
+        text: 'ETH goes straight into a pool that no one can change.',
         sources: [
-          { contract: 'Pool_0.1_ETH', title: '0.1 ETH pool (no operator)' },
-          { section: 'upgrades-and-governance' },
+          {
+            contract: 'TornadoRouter',
+            title: 'deposit forwards ETH to the pool you name',
+          },
+          { contract: 'Pool_0.1_ETH' },
         ],
       },
     },
     codebreaker: {
       privacy: {
-        sentiment: 'warning',
-        text: 'An elliptic-curve break rules out many candidate deposits for each withdrawal, even without an onchain note backup.',
-        improvement: {
-          to: 'good',
-          text: 'Deploy pools whose commitments use a hash that does not rely on elliptic curves.',
-        },
+        sentiment: 'good',
+        text: 'Breaking elliptic curves rules out most deposits for a given withdrawal. About 4,000 of the 26,000 addresses remain. A note backup stored onchain opens completely.',
         sources: [
           {
-            title: 'Pedersen hash circuit (pinned circomlib fork)',
-            url: 'https://github.com/tornadocash/circomlib/blob/c372f14d324d57339c88451834bf2824e73bbdbc/circuits/pedersen.circom',
+            title: 'Share of deposits that still fit',
+            checked: '2026-12-24',
+            url:
+              VERIFICATION +
+              'verificationSteps-anonymity.md#after-a-break-of-elliptic-curves',
           },
           {
-            title: 'Commitment and nullifier hashing',
-            url: CIRCUITS + 'withdraw.circom',
+            title: 'Deposits are Pedersen hashes on an elliptic curve',
+            url: 'https://github.com/tornadocash/circomlib/blob/c372f14d324d57339c88451834bf2824e73bbdbc/circuits/pedersen.circom',
           },
           { contract: 'TornadoRouter', title: 'Onchain note backups' },
         ],
       },
       safety: setupPower(
         TRUSTED_SETUPS.TornadoCash,
-        'A compromised phase of the Groth16 setup could let someone forge withdrawal proofs.',
+        getForgingCost(TRUSTED_SETUPS.TornadoCash, 'withdrawals'),
       ),
     },
   })
 }
 
 export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
+  const address = `http://localhost:8080/ipfs/${appCid}`
   return [
     {
       name: 'Load',
-      text: `Turn on ${toolLink('nymVpn')} with the Random profile, an IP-hiding route for all of the computer's traffic. Install ${toolLink('ipfsDesktop')}, set it up as its entry says, and open the reviewed release at \`http://localhost:8080/ipfs/${appCid}\`. A [rebuild](${RECIPE}) from the reviewed source gives the same hash.`,
-
+      text: `Set up ${toolLink('ipfsDesktop')} as its entry says. Under Files, import \`${appCid}\` from IPFS and set its pinning to the local node. A [rebuild](${RECIPE}) from the reviewed source gives the same hash.`,
       outside: true,
     },
     {
       name: 'Deposit',
-      text: `${A.largestPool} Deposit several notes at different times, not in one batch, capping each token approval at the deposit's amount. Save each note yourself and leave the onchain backup off.`,
+      text: `Open \`${address}\` in your usual browser and connect your wallet. ${A.largestPool} Save the note yourself and leave the onchain backup off.`,
     },
     {
       name: 'Wait',
       text: A.wait,
-
       randomWait: true,
     },
     {
-      name: 'Exit',
-      text: `${A.relayer('relayer')} Pick a popular one, connect no wallet and withdraw each note on its own. ${A.freshAddress}`,
+      name: 'Connect Tor',
+      text: `In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`localhost:8080, .localhost:8080\`. This lets it read your local copy. Everything else still goes through Tor.`,
+      outside: true,
+    },
+    {
+      name: 'Withdraw',
+      text: `Open the address from the Deposit step in ${toolLink('torBrowser')} without a wallet. Paste one note, choose a relayer and withdraw to a fresh address. Spend from it with a separate wallet.`,
+      outside: true,
     },
   ]
 }

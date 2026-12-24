@@ -1,10 +1,6 @@
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { defineParties, setupPower } from '../../common/parties'
-import {
-  ADVICE_SNIPPETS as A,
-  adviceLink,
-  toolLink,
-} from '../../common/privacyAdvice'
+import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
 
@@ -40,152 +36,138 @@ export const TACIT_REPOSITORY = 'https://github.com/src-company/tacit'
 export const TACIT_COMMIT = '389dd680cf18541eca1c0de922368fde2f5596f5'
 const TACIT = `${TACIT_REPOSITORY}/blob/${TACIT_COMMIT}/`
 
+const VERIFICATION =
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/'
+// The CID IPFS Desktop shows for html() of the reviewed page, saved as one file.
+const PAGE_CID = 'bafkreib3ssvzqaywi4dvmnc525km2ijn3zlqm7qo7fo44fjr7sxm7xu4ba'
+
+const REVIEWED_PAGE = {
+  section: 'reference-app',
+  title: 'Reviewed page and rebuild',
+} as const
+
 export const tacitPayParties = defineParties({
   scope:
-    'Deposit ETH, send a private payment and withdraw on Ethereum using a local copy of anon.wei.',
+    'Deposit ETH on Ethereum with a saved copy of anon.wei. Send it to a second account of yours and withdraw 0.1 ETH to a fresh address.',
   public: {
     privacy: {
-      sentiment: 'warning',
-      text: 'The pattern of unused outputs narrows the set to 56 possible funders. Excluding addresses that received at least 90% back leaves 49.',
+      sentiment: 'bad',
+      text: 'Only 12 addresses could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of other Tacit wallets. All wallets together have about 55 such depositors.',
       improvement: {
-        to: 'good',
-        text: 'Fill unused outputs the same way in every wallet, and reach 1,000 depositors who keep funds in the pool.',
+        to: 'warning',
+        text: 'Fill unused outputs the same way in every wallet.',
       },
       sources: [
-        { contract: 'TacitEvmPool' },
         {
-          title:
-            "Tacit's wallet library, which tacit.finance uses, leaves an unused output empty",
-          url: TACIT + 'dapp/evm-pool-wallet.js#L933',
+          title: 'Depositors by pattern to block 26,696,515',
+          checked: '2026-12-24',
+          url: VERIFICATION + 'verificationSteps-anonymity.md',
         },
         {
-          title:
-            'Deposit patterns, sweep funders and refunds at Ethereum block 26,670,654',
-          url: 'https://github.com/l2beat/l2beat/blob/f97e06fa2764b82919dee81173671b06d8aa2314/packages/config/src/projects/tacit-pay/verificationSteps-anonymity.md',
+          title: 'anon.wei fills an unused output with an empty note',
+          url: PAGE + '#L2685-L2691',
+        },
+        {
+          title: 'The wallet code of tacit.finance leaves it empty',
+          url: TACIT + 'dapp/evm-pool-wallet.js#L933',
         },
       ],
     },
   },
   app: {
+    who: 'The Z DAO, which picks the version shown at anon.wei',
     privacy: {
-      sentiment: 'warning',
-      text: 'The page in the pinned contract cannot change. Loading a saved copy with its hash checked takes command-line work.',
-      improvement: {
-        to: 'good',
-        text: 'Publish the pinned page on IPFS as well, so users can load it by its hash without the command line.',
-      },
+      sentiment: 'good',
+      text: 'You run a fixed release that matches its public source. The page is contract code that no one can change.',
       sources: [
+        REVIEWED_PAGE,
         {
-          contract: 'TacitPay8244',
-          title: 'html(): the page, fixed per version',
+          title: 'Check the saved page by its hash',
+          checked: '2026-12-24',
+          url: VERIFICATION + 'verificationSteps-app.md',
         },
       ],
     },
     safety: {
       sentiment: 'good',
-      text: 'The verified local copy fixes the signing code. Loading the page through a hosted gateway would let it replace that code.',
-      sources: [
-        { contract: 'TacitPay8244', title: 'html returns the fixed page' },
-        { section: 'reference-app', title: 'Reference app and build details' },
-      ],
+      text: 'You run a fixed release that matches its public source. The Z DAO can point the name anon.wei at another page, which leaves your saved copy unchanged.',
+      sources: [REVIEWED_PAGE, { section: 'upgrades-and-governance' }],
     },
   },
   servers: {
+    who: "Tacit's relay and the public RPC endpoints in the page",
     privacy: {
       sentiment: 'warning',
-      text: 'Keeping deposit lookups and exits apart takes a local node in both wallets and a separate route that hides your IP.',
+      text: 'With one account the RPC endpoints see your deposit addresses and your recipient. Keeping them apart takes a second account from a key you make yourself, opened only in Tor Browser.',
       improvement: {
         to: 'good',
-        text: 'Look deposits up in bulk and drop the recipient check, so users need no node of their own.',
+        text: 'Let users create an account from a random key in the app.',
       },
       sources: [
         {
-          title: 'Deposit addresses read one per request from random nodes',
+          title: 'RPC endpoints are asked for each deposit address',
           url: PAGE + '#L4760-L4790',
         },
         {
-          title: 'The recipient is checked for code at public nodes',
+          title: 'RPC endpoints are asked about the recipient',
           url: PAGE + '#L8485-L8492',
         },
         {
-          title: 'Own node and relay under Endpoints',
-          url: PAGE + '#L1673-L1690',
-        },
-        {
-          title: "Reads that name the wallet go to the wallet's own node",
-          url: PAGE + '#L4317',
-        },
-        {
-          title: 'What the relay sees',
-          url: TACIT + 'docs/EVM-POOL.md#the-relay',
+          title: 'A second account in Tor Browser',
+          checked: '2026-12-24',
+          url:
+            VERIFICATION +
+            'verificationSteps-app.md#open-a-second-account-in-tor-browser',
         },
       ],
     },
     liveness: {
       sentiment: 'good',
-      text: 'If the relay refuses, choose wallet submission on the same page. Pay gas from a wallet with no public link to your deposit.',
+      text: 'If the relay refuses, you can send the withdrawal from a wallet on the same page. That wallet must have no link to your deposit.',
       sources: [
-        { title: 'Switch to wallet submission', url: PAGE + '#L5564-L5575' },
-        {
-          title: 'Wallet submission skips the quote',
-          url: PAGE + '#L2840-L2849',
-        },
+        { title: 'Switch to your own wallet', url: PAGE + '#L5564-L5575' },
         {
           contract: 'TacitEvmPool',
-          title:
-            'The withdrawal proof binds the recipient independently of the sender',
+          title: 'transact accepts a proof from any sender',
         },
       ],
     },
     safety: {
       sentiment: 'good',
-      text: 'The relay cannot change recipient, amount or fee, which your spend signature binds.',
-      sources: [
-        {
-          title: 'Registry entries go ahead of the built-in relay host',
-          url: PAGE + '#L3135-L3139',
-        },
-      ],
+      text: 'Your proof fixes recipient, amount and fee.',
+      sources: [{ contract: 'TacitEvmPool' }],
     },
   },
   keyholders: {
+    who: 'No one, since the contracts have no owner',
     privacy: {
       sentiment: 'good',
-      text: 'The pool stores note hashes and encrypted memos. No administrator has a viewing key.',
+      text: 'Only its owner can open a note. The pool has no administrator.',
       sources: [{ contract: 'TacitEvmPool' }],
     },
     liveness: {
       sentiment: 'good',
-      text: 'Anyone can submit a proof. The pool has no pause function.',
+      text: 'No one can pause the pool.',
       sources: [{ contract: 'TacitEvmPool' }],
     },
     safety: {
       sentiment: 'good',
-      text: 'Pool, router and verifier are immutable.',
+      text: 'No key can change the contracts.',
       sources: [{ section: 'upgrades-and-governance' }],
     },
   },
   codebreaker: {
     privacy: {
-      sentiment: 'warning',
-      text: 'An elliptic-curve break exposes notes derived from a wallet that has sent transactions. An independent secret avoids that link.',
+      sentiment: 'bad',
+      text: 'Breaking elliptic curves opens the notes of every account that comes from the signature of a used wallet. Accounts from a random key still hide among only 12 addresses.',
       improvement: {
-        to: 'good',
-        text: 'Create a random key at sign-in by default. This also needs the Public change above.',
+        to: 'warning',
+        text: 'Let users create an account from a random key in the app. Fill unused outputs the same way in every wallet.',
       },
       sources: [
         {
           title: 'The key is a hash of one wallet signature',
           url: TACIT + 'dapp/identity-message.js',
-        },
-        {
-          title:
-            'A Tacit address holds the public key of the signature-derived key',
-          url: PAGE + '#L1479-L1485',
-        },
-        {
-          title: 'Names publish a Tacit address in a text record',
-          url: TACIT + 'docs/EVM-POOL.md#names',
         },
         {
           title: 'Sign-in also takes a 64-character key',
@@ -195,7 +177,7 @@ export const tacitPayParties = defineParties({
     },
     safety: setupPower(
       TRUSTED_SETUPS.TacitPay,
-      'The final contributions are anonymous. One party could control them all and retain the ability to forge spends.',
+      'Forging withdrawals takes the secrets of all 176 contributions to the second phase of the setup. Almost all are anonymous and could come from one party.',
     ),
   },
 })
@@ -203,34 +185,26 @@ export const tacitPayParties = defineParties({
 export const tacitPayAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: 'Save the reviewed page version from your own node, check its hash and serve it from localhost, as the App section describes, not from anon.wei.limo.',
-
+    text: `Open [anon.wei](https://anon.wei.limo/), save it as "Web Page, HTML only" and import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
     outside: true,
   },
   {
-    name: 'Sign in',
-    text: `Set your own ${toolLink('ethereumNode')} under Endpoints and in your wallet before signing in. Send all other traffic through an ${adviceLink('IP-hiding route', 'routes')}, so the relay sees no IP of yours.`,
-
-    outside: true,
-  },
-  {
-    name: 'Key',
-    text: 'Sign in with a random 64-character key of your own in place of the wallet signature. Keep your Tacit address out of name records and payment links.',
-
+    name: 'Second account',
+    text: `Make a random 64-character key, for example with \`openssl rand -hex 32\`. Open the saved file in ${toolLink('torBrowser')}, choose "Paste a key instead" and copy the account's Tacit address. Keep the key, nothing else opens this account.`,
     outside: true,
   },
   {
     name: 'Shield',
-    text: 'Shield your own funds from that wallet, not through a deposit address. Give each payer their own deposit address.',
+    text: `In your usual browser open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` and sign in with your wallet. Shield ETH from that wallet and send it to the Tacit address of the second account.`,
   },
   {
     name: 'Wait',
     text: A.wait,
-
     randomWait: true,
   },
   {
     name: 'Withdraw',
-    text: `${A.relayer('relay')} ${A.commonAmounts}`,
+    text: `Open the saved file in ${toolLink('torBrowser')} again with the second key. Withdraw a common amount such as 0.1 ETH through the relay. ${A.freshAddress}`,
+    outside: true,
   },
 ]

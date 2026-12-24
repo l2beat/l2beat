@@ -4,16 +4,10 @@ import { defineParties, NO_TRUSTED_SETUP, noticeSentiment } from './parties'
 
 describe(noticeSentiment.name, () => {
   it('uses the notice left after a forced wait', () => {
-    expect(noticeSentiment(7 * UnixTime.DAY - 1, 'holdings')).toEqual('bad')
-    expect(noticeSentiment(7 * UnixTime.DAY, 'holdings')).toEqual('warning')
-    expect(noticeSentiment(30 * UnixTime.DAY - 1, 'holdings')).toEqual(
-      'warning',
-    )
-    expect(noticeSentiment(30 * UnixTime.DAY, 'holdings')).toEqual('good')
-  })
-  it('limits exposure to the current action', () => {
-    expect(noticeSentiment(7 * UnixTime.DAY - 1, 'action')).toEqual('warning')
-    expect(noticeSentiment(7 * UnixTime.DAY, 'action')).toEqual('good')
+    expect(noticeSentiment(7 * UnixTime.DAY - 1)).toEqual('bad')
+    expect(noticeSentiment(7 * UnixTime.DAY)).toEqual('warning')
+    expect(noticeSentiment(30 * UnixTime.DAY - 1)).toEqual('warning')
+    expect(noticeSentiment(30 * UnixTime.DAY)).toEqual('good')
   })
 })
 describe(defineParties.name, () => {
@@ -32,9 +26,9 @@ describe(defineParties.name, () => {
     const { slices } = defineParties(config)
     expect(slices.map((s) => s.value)).toEqual([
       'Low risk',
-      'Safety at risk',
+      'Can take funds',
       'Not reviewed',
-      'Privacy at risk',
+      'Can expose you',
       'Low risk',
     ])
   })
@@ -63,7 +57,7 @@ describe(defineParties.name, () => {
       expect.subset({
         property: 'liveness',
         sentiment: 'bad',
-        value: 'Liveness at risk',
+        value: 'Can stop you',
       }),
     )
   })

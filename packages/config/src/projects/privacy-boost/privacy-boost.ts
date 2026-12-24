@@ -211,7 +211,7 @@ export const privacyBoost: BaseProject = {
   },
   display: {
     description:
-      "A shielded ledger for ERC-20 tokens on Base, aimed at institutional users, whose privacy rests on the operator's TEE.",
+      'Hold ERC-20 tokens on Base in a shielded balance and pay other users privately. The enclave of its operator, Sunnyside Labs, reads every payment.',
     detailedDescription: readProjectMarkdown(
       'privacy-boost',
       'detailedDescription',
@@ -226,8 +226,8 @@ export const privacyBoost: BaseProject = {
         portalSweepFee: formatBasisPoints(portalSweepFeeBps),
         maxForcedInputs: String(maxForcedInputs),
         giftRoutes: publicGiftExitLive
-          ? 'Either way runs privately through the relay or through a public gift exit.'
-          : 'Either way runs privately through the relay. A public gift exit reverts, since the gift verifier holds no key for its proof.',
+          ? 'Both run through the relay or through a public gift exit.'
+          : 'Both run through the relay. The public gift exit reverts because its verifier holds no key.',
       },
     ),
     links: {
@@ -416,7 +416,7 @@ export const privacyBoost: BaseProject = {
       since: '2026-10-13',
       delivery: { type: 'hosted' },
       build: 'dpl_7SekJBGcp154uHXBgBZvDyT6ris1',
-      checked: '2026-12-21',
+      checked: '2026-12-24',
     },
     tokens: privacyTokens,
     trackedOn: ['base'],
@@ -424,7 +424,7 @@ export const privacyBoost: BaseProject = {
     runsOn: [ProjectId('ink'), ProjectId('optimism'), ProjectId('soneium')],
     anonymitySet: { type: 'too-small' },
     software:
-      "The circuits and the trusted setup transcripts are published, and every deployed verification key reproduces from them. The source code of the TEE and of the SDK's compiled core is unpublished.",
+      'The circuits and the setup transcripts are published. Every deployed verification key rebuilds from them. The code of the enclave and of the wallet is unpublished.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.tee,
@@ -434,7 +434,7 @@ export const privacyBoost: BaseProject = {
     ],
     promise: {
       protects: 'linkage',
-      text: 'Hides everything inside the ledger, including which deposits fund a withdrawal. Deposits and withdrawals are public.',
+      text: 'Hides everything inside the pool, including which deposit funds which withdrawal. Deposits and withdrawals are public.',
     },
     advice: privacyBoostAdvice,
     compliance: privacyBoostCompliance(auditorCount),

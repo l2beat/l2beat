@@ -3,23 +3,22 @@ import type {
   PartyImprovement,
   PartyProperty,
   PartySentiment,
+  PartySlice,
   ProjectParties,
 } from '@l2beat/config'
+import upperFirst from 'lodash/upperFirst'
 import type { RosetteValue } from '~/components/rosette/types'
 import { externalLinks } from '~/consts/externalLinks'
 import { PARTIES } from './partiesUi'
 
-export const PARTY_INTRO =
-  'Who can see your activity (privacy), stop you (liveness) or take control (safety)?'
-
 export const PARTY_RATING =
-  'Each slice shows the worst rating for one role. The same operator can hold several roles.'
+  'Each slice is one party in the colour of its worst rating for privacy, liveness and safety.'
 
 export const PARTY_RATING_LINK = 'How we rate privacy, liveness and safety'
 
 export const PARTY_RISK = {
   good: 'Low risk',
-  warning: 'Limited protection',
+  warning: 'Limited risk',
   bad: 'High risk',
   neutral: 'Not applicable',
   UnderReview: 'Not reviewed',
@@ -35,10 +34,12 @@ export const PARTY_PROPERTIES = {
 export const IMPROVEMENTS = {
   detailsId: `${PARTIES.sectionId}-improvements`,
   getTitle: (projectName: string) => `What ${projectName} can improve`,
+  today: 'Rosette today',
+  after: 'Rosette after these changes',
   intro:
-    'Once a change is live and checked, its rating gets the colour shown. Shipped one?',
+    'A rating moves to the colour shown once the change is live and we have checked it. Report a change on',
   report: {
-    title: 'Tell us on the forum',
+    title: 'the forum',
     url: externalLinks.articles.privacyAdversariesFramework,
   },
 } as const
@@ -46,6 +47,11 @@ export const IMPROVEMENTS = {
 /** Anchor of one party's block, which its rosette slice links. */
 export function getPartyBlockId(id: PartyId): string {
   return `${PARTIES.sectionId}-${id}`
+}
+
+/** Who holds the position here, or who could in general. */
+export function getPartyHolder({ who, description }: PartySlice): string {
+  return who ?? upperFirst(description)
 }
 
 export interface PartyRosetteValue extends RosetteValue {
@@ -83,6 +89,32 @@ export function getPartyImprovements(
         .map(({ property, from, to }) => ({ property, from, to })),
     }))
     return [{ id, label, changes }]
+  })
+}
+
+const WORST_FIRST: PartySentiment[] = [
+  'bad',
+  'warning',
+  'UnderReview',
+  'good',
+  'neutral',
+]
+
+/** The rosette once every listed change is live. */
+export function getImprovedRosetteValues(
+  parties: ProjectParties,
+): RosetteValue[] {
+  return parties.slices.map(({ label, cells }) => {
+    const sentiments = cells.map(
+      ({ sentiment, improvement }) => improvement?.to ?? sentiment,
+    )
+    return {
+      name: label,
+      value: '',
+      sentiment:
+        WORST_FIRST.find((sentiment) => sentiments.includes(sentiment)) ??
+        'neutral',
+    }
   })
 }
 

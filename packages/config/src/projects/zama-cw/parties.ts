@@ -1,4 +1,4 @@
-import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
+import { defineParties } from '../../common/parties'
 
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
@@ -15,7 +15,7 @@ const SDK =
 
 const RELEASE = {
   to: 'good',
-  text: "Publish the app's source and a release that users can rebuild and load by its hash.",
+  text: 'Publish the source and a release that users can rebuild and load by its hash.',
 } as const
 
 export function zamaCwParties(v: {
@@ -24,6 +24,9 @@ export function zamaCwParties(v: {
   kmsSignerCount: number
   coprocessorThreshold: number
   coprocessorSignerCount: number
+  pauserCount: number
+  multisigA: string
+  multisigB: string
 }) {
   return defineParties({
     scope:
@@ -31,10 +34,10 @@ export function zamaCwParties(v: {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'If a new address wraps 100 USDC and receives nothing else, anyone can tell that its first payment is at most 100 cUSDC.',
+        text: 'The amounts you wrap and unwrap are public and limit what you can have paid. A new address that wraps 100 USDC pays at most 100 cUSDC.',
         improvement: {
           to: 'good',
-          text: 'Let users wrap without publishing the amount of each address.',
+          text: 'Let users wrap and unwrap without publishing the amount of each address.',
         },
         sources: [
           {
@@ -63,9 +66,10 @@ export function zamaCwParties(v: {
       },
     },
     app: {
+      who: 'Zama, which hosts the app',
       privacy: {
         sentiment: 'bad',
-        text: 'Zama serves the app on each visit. It can change the code to collect amounts before encryption.',
+        text: 'Zama can change the page at any visit and read your amounts before encryption.',
         improvement: RELEASE,
         sources: [
           {
@@ -84,7 +88,7 @@ export function zamaCwParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        text: 'Zama can change the amount before encryption. Your wallet signs an opaque value and cannot check how much leaves your balance.',
+        text: 'The same page can change the amount before encryption. Your wallet shows an opaque value and cannot check how much leaves your balance.',
         improvement: RELEASE,
         sources: [
           {
@@ -96,9 +100,10 @@ export function zamaCwParties(v: {
       },
     },
     servers: {
+      who: "Zama's relay and address screening, blockchain read providers",
       privacy: {
         sentiment: 'good',
-        text: 'The app encrypts the transfer amount on your device. The relay receives the encrypted input and its proof.',
+        text: "Zama's relay cannot see how much you send. The app encrypts the amount on your device.",
         sources: [
           {
             title: 'Encryption in the browser',
@@ -112,10 +117,10 @@ export function zamaCwParties(v: {
       },
       liveness: {
         sentiment: 'warning',
-        text: 'Zama can block the app through screening or refuse relay requests. A separate client can submit requests directly to the Gateway and pay in ETH and ZAMA.',
+        text: 'Zama can refuse your address or your requests. A separate client can send them straight to the Gateway, the blockchain Zama uses for these requests, and pay the fees in ETH and ZAMA.',
         improvement: {
           to: 'good',
-          text: "Release an app that works without Zama's screening and relay, and submits to the Gateway directly.",
+          text: "Release an app that skips Zama's screening and relay and submits to the Gateway itself.",
         },
         sources: [
           {
@@ -134,7 +139,7 @@ export function zamaCwParties(v: {
       },
       safety: {
         sentiment: 'good',
-        text: 'The app computes an identifier for each encrypted input and rejects any mismatch in the relay’s reply. The relay cannot substitute another amount.',
+        text: 'The relay cannot change the amount. The app computes the identifier of each encrypted amount itself and rejects a different one.',
         sources: [
           {
             title:
@@ -145,12 +150,13 @@ export function zamaCwParties(v: {
       },
     },
     keyholders: {
+      who: `${v.kmsSignerCount} decryption operators, ${v.coprocessorSignerCount} coprocessors, a ${v.multisigA} and a ${v.multisigB} multisig`,
       privacy: {
         sentiment: 'bad',
-        text: `Any ${v.kmsKeyThreshold} of ${v.kmsSignerCount} KMS operators can decrypt every amount. Governance can also appoint an observer immediately.`,
+        text: `Any ${v.kmsKeyThreshold} of the ${v.kmsSignerCount} decryption operators can decrypt every amount. Either governance multisig can also let an observer read all amounts without notice.`,
         improvement: {
           to: 'warning',
-          text: 'Keep past amounts closed to upgrades and new observers. Accept only KMS operators that prove they run a reproducible enclave image.',
+          text: 'Accept only decryption operators that prove they run a reproducible enclave image. Keep past amounts closed to upgrades and new observers.',
         },
         sources: [
           {
@@ -167,10 +173,10 @@ export function zamaCwParties(v: {
       },
       liveness: {
         sentiment: 'bad',
-        text: `Encrypted inputs need ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessor signatures. A Gateway pauser can stop new requests. The cUSDC wrapper checks USDC’s blacklist again after the burn, before paying out.`,
+        text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Each transfer also needs signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, which check encrypted amounts. Circle can block a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
-          text: 'Check encrypted inputs without a fixed committee, and let users unwrap when the KMS does not answer. Keep cUSDC usable for addresses that USDC blocks. Announce blocks, pauses and upgrades 7 days ahead.',
+          text: 'Check encrypted amounts without a fixed committee. Let users unwrap when the decryption operators do not answer. Keep cUSDC usable for addresses that USDC blocks. Delay blocks, pauses and upgrades by 7 days.',
         },
         sources: [
           { contract: 'ConfidentialUSDCWrapper' },
@@ -180,10 +186,10 @@ export function zamaCwParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        text: `Governance can upgrade wrappers immediately. Any ${v.kmsThreshold} of ${v.kmsSignerCount} KMS signers can authorize an incorrect payout. Without a quorum, you cannot unwrap.`,
+        text: `Either governance multisig can upgrade the tokens without notice and take the deposits. Any ${v.kmsThreshold} of the ${v.kmsSignerCount} decryption operators can sign a false payout, and any ${v.coprocessorThreshold} of the ${v.coprocessorSignerCount} coprocessors can falsify balances.`,
         improvement: {
           to: 'warning',
-          text: 'Delay upgrades by 7 days, prove KMS results onchain and let users unwrap when the KMS does not answer.',
+          text: 'Delay upgrades by 7 days. Accept only decryption operators and coprocessors that prove they run a reproducible enclave image.',
         },
         sources: [
           { contract: 'KMSVerifier' },
@@ -195,10 +201,10 @@ export function zamaCwParties(v: {
     codebreaker: {
       privacy: {
         sentiment: 'bad',
-        text: 'An elliptic-curve break recovers wallet and governance keys. While the KMS answers, those keys authorize decryption of past amounts.',
+        text: 'Breaking elliptic curves recovers wallet and governance keys. While the decryption operators answer, those keys open past amounts.',
         improvement: {
           to: 'warning',
-          text: 'Let each permission to decrypt an amount expire, and keep governance from granting new ones for past amounts.',
+          text: 'Let each permission to decrypt an amount expire. Keep governance from granting new ones for past amounts.',
         },
         sources: [
           {
@@ -221,7 +227,33 @@ export function zamaCwParties(v: {
           },
         ],
       },
-      safety: NO_TRUSTED_SETUP,
+      // The 13 KMS nodes built the reference string for input proofs in turn
+      // (threshold-fhe ceremony, all 13 signed its digest on KMSGeneration).
+      // Inputs are bound to their sender and cleaned on expansion, so a forged
+      // proof reaches no funds. It lets the forger read other users' inputs.
+      safety: {
+        sentiment: 'good',
+        text: 'A forged input proof cannot take your funds or act in your name. It can reveal the amounts other users encrypted. Forging needs the setup secrets of all 13 decryption operators, or an elliptic-curve break.',
+        sources: [
+          {
+            title: 'The 13 operators build the reference string in turn',
+            url: 'https://github.com/zama-ai/threshold-fhe/blob/c668fdd32a33270fc3ad2fd92b49267b734463dd/src/execution/zk/ceremony.rs#L704-L745',
+          },
+          {
+            title: 'Every encrypted input is cleaned before use',
+            url: 'https://github.com/zama-ai/tfhe-rs/blob/638f4c8bab899659374b98df766ea7eb8acfc55f/tfhe/src/integer/ciphertext/compact_list.rs#L37-L80',
+          },
+          {
+            contract: 'InputVerification',
+            title: 'The Gateway publishes every encrypted input',
+          },
+          {
+            title: 'Zama: the input proof is not post-quantum',
+            url: 'https://docs.zama.org/protocol/zama-protocol-litepaper',
+            checked: '2026-12-24',
+          },
+        ],
+      },
     },
   })
 }

@@ -48,7 +48,7 @@ describe(PartiesCell.name, () => {
       'Safety',
       'Low risk',
       'Not reviewed',
-      'Limited protection',
+      'Limited risk',
     ]) {
       expect(text).toInclude(label)
     }
@@ -59,6 +59,6 @@ describe(PartiesCell.name, () => {
     expect(text).toInclude('IN REVIEW')
     expect(text).not.toInclude('Rating for')
     expect(text).not.toInclude('Reason for')
-    expect(text).not.toInclude('Limited protection')
+    expect(text).not.toInclude('Limited risk')
   })
 })

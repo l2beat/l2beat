@@ -1,7 +1,11 @@
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
-import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
+import type {
+  PartySource,
+  PrivacyAdviceStep,
+  ProjectPrivacyReferenceApp,
+} from '../../types'
 
 export const TACIT_REPOSITORY = 'https://github.com/z0r0z/tacit'
 // html() of the reviewed page equals the file that build/tacit-v2-dapp/build.mjs
@@ -40,148 +44,135 @@ export const REFERENCE_APP = {
   ],
 } satisfies ProjectPrivacyReferenceApp
 
+// A public web3:// gateway that serves html() of the page contract unchanged.
+const PAGE_LINK = `https://${REFERENCE_PAGE.replace('eth:', '').toLowerCase()}.w4eth.io/`
+
+const REVIEWED_PAGE: PartySource = {
+  section: 'reference-app',
+  title: 'Reviewed page and rebuild',
+}
+const CROWD_IMPROVEMENT = {
+  to: 'warning',
+  text: 'Reach 50 depositors of at least 0.1 ETH who keep their funds in the pool.',
+} as const
+
 export const tacitStarfishParties = defineParties({
   scope:
-    'Deposit ETH, pay another user and withdraw on Ethereum using a local copy of tacit.wei and an account made from 24 words.',
+    'Deposit ETH, pay another user and withdraw on Ethereum with a saved copy of tacit.wei and an account from 24 words.',
   public: {
     privacy: {
-      sentiment: 'warning',
-      text: 'A withdrawal hides among fewer than 1,000 ETH depositors. An unusual amount or a quick exit narrows the set further.',
-      improvement: {
-        to: 'good',
-        text: 'Reach 1,000 ETH depositors who keep their funds in the pool.',
-      },
+      sentiment: 'bad',
+      text: 'About 40 addresses could have made the same 0.1 ETH withdrawal. An unusual amount or a quick exit narrows the set further.',
+      improvement: CROWD_IMPROVEMENT,
       sources: [
         {
+          title: '43 depositors of at least 0.1 ETH to block 26,696,515',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-anonymity.md',
+          checked: '2026-12-24',
+        },
+        {
           contract: 'TacitBlocksV2',
-          title: 'Deposited names the address, asset and amount',
+          title: 'Each deposit shows address, asset and amount',
         },
         {
-          title:
-            '130 ETH depositors, 99 without those who received at least 90% back',
-          url: 'https://etherscan.io/address/0x000000000000001a8f86d612db457d7c0252a282#events',
-          checked: '2026-12-23',
-        },
-        {
-          title: 'Note commitment and nullifier in the spend relation',
-          url: SRC + 'contracts/starfish/spend/src/lib.rs#L115-L165',
-        },
-        {
-          title: 'Amounts are typed freely, to eight decimals',
-          url: WALLET + 'starfish-v2.js#L948',
+          title: 'Notes and nullifiers are published as hashes',
+          url: SRC + 'contracts/starfish/spend/src/lib.rs#L154-L162',
         },
       ],
     },
   },
   app: {
+    who: 'Tacit, which publishes the page and owns the name tacit.wei',
     privacy: {
       sentiment: 'good',
-      text: 'The page is contract code that no one can change. IPFS Desktop loads the same file by its hash, and it rebuilds from public source.',
-      sources: [
-        {
-          contract: 'TacitV2Page8244',
-          title: 'html(): the page, fixed per version',
-        },
-        { section: 'reference-app', title: 'Reviewed page and rebuild' },
-      ],
+      text: 'You run a fixed release that matches its public source. The page is contract code that no one can change.',
+      sources: [REVIEWED_PAGE, { contract: 'TacitV2Page8244' }],
     },
     safety: {
       sentiment: 'good',
-      text: 'Your saved copy fixes the code that holds your 24 words. Tacit can point the name tacit.wei at another page.',
-      sources: [
-        {
-          contract: 'TacitV2Page8244',
-          title: 'html(): the page, fixed per version',
-        },
-        { section: 'reference-app', title: 'Reviewed page and rebuild' },
-      ],
+      text: 'You run a fixed release that matches its public source. Tacit can point the name tacit.wei at another page, which leaves your saved copy unchanged.',
+      sources: [REVIEWED_PAGE],
     },
   },
   servers: {
+    who: "Tacit's node and the Ethereum endpoints the page lists",
     privacy: {
       sentiment: 'good',
-      text: "Tacit's leader and the Ethereum endpoints see your deposit and your withdrawal. With 24 words and Tor Browser, no wallet or IP address connects the two.",
+      text: 'The page downloads every block and finds your notes on your device. In Tor Browser with your 24 words, no server can connect your withdrawal to your deposit.',
       sources: [
         {
-          title: 'An account from 24 words asks for a wallet only to deposit',
+          title: "The page rebuilds every block from the contract's logs",
+          url: SRC + 'build/tacit-v2-dapp/README.md#L88-L95',
+        },
+        {
+          title: 'The account opens without a wallet',
           url: APP + 'entry.js#L267-L300',
         },
         {
-          title: 'The node keeps each pending spend whole, with its client',
-          url: SRC + 'contracts/starfish/node/src/serve.rs#L210-L229',
-        },
-        {
-          title: 'The withdrawal address is compared on the device',
+          title: 'A withdrawal address is compared on your device',
           url: WALLET + 'starfish-v2-wallet.js#L1618-L1624',
-        },
-        {
-          title: 'A short address or name is looked up at the node',
-          url: WALLET + 'starfish-v2-wallet.js#L1809-L1862',
         },
       ],
     },
     liveness: {
       sentiment: 'good',
-      text: 'Your own node can replace every Ethereum endpoint. You can add any leader by its URL.',
+      text: "Your own Ethereum node can replace every endpoint in the settings. If Tacit's node refuses a payment, you can post it to Ethereum from the page.",
       sources: [
         {
-          title: "The page's own endpoints and those of the onchain registry",
-          url: APP + 'entry.js#L42-L66',
+          title: 'Your own node replaces the listed endpoints',
+          url: APP + 'entry.js#L56-L66',
         },
-        { section: 'reference-app', title: 'Settings of the reviewed page' },
+        { contract: 'TacitBlocksV2', title: 'force(): the public queue' },
       ],
     },
     safety: {
       sentiment: 'good',
-      text: 'Your proof binds recipient and amount, so no leader can change them. A pasted address needs no lookup that a server could falsify.',
+      text: "Your proof fixes recipient, amount and fee. A payee's full address needs no lookup that a server could falsify.",
       sources: [
         {
-          contract: 'TacitBlocksV2',
-          title: 'Each block pays the exits its proofs name',
+          title: 'The proof is bound to recipient, amount and fee',
+          url: SRC + 'contracts/starfish/spend/src/lib.rs#L268-L278',
         },
         {
-          title: 'A short address or name is looked up at the node',
+          title: 'Only names and short addresses are looked up',
           url: WALLET + 'starfish-v2-wallet.js#L1809-L1862',
         },
       ],
     },
   },
   keyholders: {
+    who: 'Two leaders and the 2/5 Tacit Operations Multisig',
     privacy: {
       sentiment: 'good',
-      text: "Only the recipient's keys open a note. No contract role or leader holds a viewing key.",
+      text: "Only the recipient's keys open a note. No leader or contract role holds a viewing key.",
       sources: [
         {
-          title: "A memo is sealed to the recipient's keys alone",
+          title: "A memo is sealed to the recipient's keys",
           url: SRC + 'contracts/starfish/wallet/src/memo.rs#L82-L100',
         },
       ],
     },
     liveness: {
       sentiment: 'warning',
-      text: 'If leaders skip your payment, you can force it through Ethereum, where all of it is public. If no one produces blocks, anyone can start one on a large server, or users leave publicly after 30 days or more.',
+      text: 'Leaders can skip your payment. You can then post it to Ethereum from the page. After 80 minutes anyone with a large server can produce the block that includes it.',
       improvement: {
         to: 'good',
         text: 'Let users prove a block on their own computer, or leave a frozen chain without linking their payments.',
       },
       sources: [
         {
-          title: 'A forced spend is public as a whole',
-          url: CHAIN + '#L934-L942',
+          title: 'Anyone may land a block once a posted payment is overdue',
+          url: CHAIN + '#L1036-L1039',
         },
         {
-          title: 'The exodus reveals the bind key and the nullifier key',
+          title: 'Leaving a frozen chain links all your payments',
           url: CHAIN + '#L1421-L1432',
-        },
-        {
-          contract: 'TacitSeatsV2',
-          title: 'Taking a seat is permissionless',
         },
       ],
     },
     safety: {
       sentiment: 'good',
-      text: 'No one can upgrade or pause the contracts or move your ETH. The multisig can drop one of the two proof systems after 7 days.',
+      text: 'No key can change the contracts or move your ETH. The 2/5 multisig can drop one of the two proof systems after 7 days. The other still checks every block.',
       sources: [
         { contract: 'TacitBlocksV2' },
         { section: 'upgrades-and-governance' },
@@ -190,32 +181,29 @@ export const tacitStarfishParties = defineParties({
   },
   codebreaker: {
     privacy: {
-      sentiment: 'warning',
-      text: 'An elliptic-curve break opens no account made from 24 words. Withdrawals still hide among fewer than 1,000 depositors.',
-      improvement: {
-        to: 'good',
-        text: 'The Public change above covers this too.',
-      },
+      sentiment: 'bad',
+      text: 'Breaking elliptic curves opens no note of an account made from 24 words. Your withdrawal still hides among only about 40 addresses.',
+      improvement: CROWD_IMPROVEMENT,
       sources: [
         {
-          title: 'The 24 words are random and hold the account key itself',
-          url: APP + 'phrase.js#L1-L10',
+          title: 'A note opens only with both ML-KEM-768 and secp256k1',
+          url: SRC + 'contracts/starfish/wallet/src/memo.rs#L63-L65',
         },
         {
-          title: "A memo's secret takes both ML-KEM-768 and secp256k1",
-          url: SRC + 'contracts/starfish/wallet/src/memo.rs#L63-L65',
+          title: 'The 24 words are random and hold the account key',
+          url: APP + 'phrase.js#L1-L10',
         },
       ],
     },
     safety: {
       sentiment: 'good',
-      text: 'Every block needs two proofs. Only one rests on a trusted setup, so a compromised ceremony alone cannot forge a block.',
+      text: 'Every block needs two independent proofs. Only the SP1 proof rests on a trusted setup and on elliptic curves.',
       sources: [
-        { section: 'trusted-setups' },
         {
           contract: 'TacitBlocksV2',
           title: 'A block lands only when both verifiers accept it',
         },
+        { section: 'trusted-setups' },
       ],
     },
   },
@@ -224,20 +212,20 @@ export const tacitStarfishParties = defineParties({
 export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Open the reviewed page by its CID in ${toolLink('ipfsDesktop')} and save the file, as the App section describes. A copy from tacit.wei.limo needs its hash checked.`,
+    text: `Right-click the [reviewed page](${PAGE_LINK}) and save it as an HTML file. Check that its sha256 matches the hash in the App section.`,
     outside: true,
   },
   {
     name: 'Account',
-    text: 'Choose "Use a recovery phrase instead" and make a new account from 24 words, not from your wallet. Move the balance of an older account there with a private send.',
+    text: 'Open the file, choose "Use a recovery phrase instead" and make a new account from 24 words. An account from a wallet signature stays tied to that wallet.',
   },
   {
     name: 'Deposit',
-    text: 'Connect a wallet and deposit a common amount of ETH, the rated asset with the most depositors.',
+    text: 'Connect a wallet and deposit a common amount of ETH. A browser wallet needs permission to access file URLs. A phone wallet connects through WalletConnect.',
   },
   {
     name: 'Pay',
-    text: `Open the saved file in ${toolLink('torBrowser')} and enter your 24 words with no wallet connected. Paste the payee's full Tacit V2 address instead of a name or short address.`,
+    text: `Open the file in ${toolLink('torBrowser')} and enter your 24 words with no wallet connected. Paste the payee's full Tacit V2 address instead of a name or short address.`,
     outside: true,
   },
   {
@@ -247,7 +235,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Open the saved file in ${toolLink('torBrowser')}, enter your 24 words with no wallet connected, and withdraw without a swap. ${A.freshAddress} ${A.commonAmounts}`,
+    text: `Open the file in ${toolLink('torBrowser')} again and withdraw ETH with no wallet connected and no swap. ${A.freshAddress} ${A.commonAmounts}`,
     outside: true,
   },
 ]

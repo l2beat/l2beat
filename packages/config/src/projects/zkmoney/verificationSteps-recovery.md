@@ -13,6 +13,15 @@ Desktop 0.13.0 [loads a separate Aztec 5.2.0 client](https://github.com/aztec-la
 
 The contract still requires the [holder’s authorization and the enclave signature](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L575-L624). We checked the archive, refund flow and historical Ethereum calls separately. We did not produce a new proof from a holder’s private note.
 
+## Rebuild the recovery client
+
+On 24 December 2026 we built the client of Desktop 0.1.33 from public source. Its manifest and all 113 listed files matched the release byte for byte.
+
+1. Start an amd64 Linux container with the toolchain of the [release workflow](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/.github/workflows/release-web-wallet-desktop.yml). Install Aztec 5.2.0 with `aztec-up install 5.2.0` and put its `bin`, `internal-bin` and `node_modules/.bin` folders first in `PATH`.
+2. Clone [the wallet](https://github.com/aztec-labs-eng/zkmoney) to `/home/runner/work/zkmoney/zkmoney` and check out `9213be557b5ebe906f739a0dac3032f38d554070`. The build puts absolute paths into its output.
+3. Run `node packages/generation-v5/scripts/build.mjs` with `CI=true`.
+4. Extract the [AppImage](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) and compare `packages/generation-v5/dist` with `resources/web/generations/v5`. The SHA-256 of `manifest.json` is `960f7cea2f99c87fb994fa41cd0dd03ff5bb7ef5c53cee00c6e266d09b74750d`.
+
 ## Check the recovery client
 
 Compare `resources/web/generations/v5` in the [Linux AppImage](https://github.com/aztec-labs-eng/zkmoney-public/releases/tag/desktop-v0.13.0) with the [published generation bundle](https://github.com/aztec-labs-eng/zkmoney/releases/tag/source-generations). Choose protocol 11 with input hash `ff7745c01b2a`. All 114 files matched byte for byte. This checks which bundle shipped. It does not establish a reproducible source build.

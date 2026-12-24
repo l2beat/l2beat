@@ -1,8 +1,8 @@
-Three parties change this swap route, each instantly and offchain since there are no onchain contracts.
+The route has no Ethereum contracts. Three parties can change it.
 
 ### Cake Labs LLC (the wallet)
 
-Cake picks the swap services, their defaults and its API keys with each app release. Cake Wallet is MIT-licensed and self-custodial.
+Cake picks the swap services, their defaults and its API keys with each app release. You choose when to install an APK release.
 
 ### The swap services (the custodians)
 

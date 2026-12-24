@@ -85,7 +85,7 @@ export const privacyPools: BaseProject = {
   },
   display: {
     description:
-      'A privacy pool system for any amount, where only centrally approved deposits can be withdrawn privately.',
+      'A privacy pool for any amount, where only deposits that 0xbow approves can be withdrawn privately.',
     detailedDescription: readProjectMarkdown(
       'privacy-pools',
       'detailedDescription',
@@ -276,7 +276,7 @@ export const privacyPools: BaseProject = {
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],
     promise: {
       protects: 'linkage',
-      text: 'Hides which deposit funds which withdrawal, for deposits the ASP approves. Everything else is public.',
+      text: 'Hides which deposit funds which withdrawal, for deposits that 0xbow approves. Everything else is public.',
     },
     advice: privacyPoolsAdvice,
     compliance: privacyPoolsCompliance,

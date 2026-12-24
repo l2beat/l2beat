@@ -119,7 +119,7 @@ export const hinkal: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger for ERC-20 tokens and ETH with private transfers and swaps, run by Hinkal, which can read every note.',
+      'Hold ETH and ERC-20 tokens on Ethereum in a shielded balance, pay other users privately and swap. Hinkal can read every note.',
     detailedDescription: readProjectMarkdown('hinkal', 'detailedDescription', {
       multisigStats,
       timelockDelay: formatSeconds(timelockDelay, { fullUnit: true }),
@@ -255,7 +255,7 @@ export const hinkal: BaseProject = {
     tokens: [],
     anonymitySet: { type: 'too-small' },
     software:
-      'The Hinkal contract and circuits are public, and every reachable verifier rebuilds from the circuits and the published proving keys. The apps and the enclave are closed.',
+      'The pool contract and the circuits are public. Every verifier in use rebuilds from the circuits and the published proving keys. The apps and the enclave are closed.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.tee,
@@ -265,7 +265,7 @@ export const hinkal: BaseProject = {
     ],
     promise: {
       protects: 'linkage',
-      text: 'Hides which deposit funds which withdrawal, and who pays whom inside the pool. Deposits, withdrawals and the tokens of every transaction are public.',
+      text: 'Hides who pays whom and which deposit funds which withdrawal. Deposits, withdrawals and the tokens of every transaction are public.',
     },
     advice: hinkalAdvice,
     compliance: hinkalCompliance,

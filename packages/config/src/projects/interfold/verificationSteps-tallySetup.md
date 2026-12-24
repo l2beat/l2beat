@@ -1,0 +1,27 @@
+## Match the tally verifier to its trusted setup
+
+`OpenVmHalo2Verifier` ([source](https://etherscan.io/address/0x75cECF62f1ADe2C7b95d5a93460f450c6885F904#code)) embeds the negated setup point `-[tau]_2` in its final pairing check. The point equals the one in Axiom's published setup file `challenge_0085`, the [Perpetual Powers of Tau](https://github.com/privacy-scaling-explorations/perpetualpowersoftau#readme) after contribution 84.
+
+1. Download a setup file: `curl -O https://axiom-crypto.s3.amazonaws.com/challenge_0085/kzg_bn254_8.srs`.
+2. Read the last 128 bytes as four little-endian field elements in Montgomery form: `x.c0`, `x.c1`, `y.c0`, `y.c1`.
+3. Compare them with the constants before the last pairing call in the verifier.
+
+| Value | Setup file and verifier |
+| --- | --- |
+| `x.c1` | `0x172aa93c41f16e1e04d62ac976a5d945f4be0acab990c6dc19ac4a7cf68bf77b` |
+| `x.c0` | `0x2ae0c8c3a090f7200ff398ee9845bbae8f8c1445ae7b632212775f60a0e21600` |
+| `-y.c1` | `0x190fa476a5b352809ed41d7a0d7fe12b8f685e3c12a6d83855dba27aaf469643` |
+| `-y.c0` | `0x1c0a500618907df9e4273d5181e31088deb1f05132de037cbfe73888f97f77c9` |
+
+Checked on 2026-12-24.
+
+## Count the addresses in a vote
+
+Read `InputPublished` (`topic0` `0xbeebd5a7…`) of the vote's CRISP program, filtered by the vote id in `topic1`. Count distinct `slotAddress` values in `topic2`. Anyone can add masks to an eligible address, which makes this an upper bound for voters.
+
+| Vote ended | Inputs | Addresses |
+| --- | --- | --- |
+| 2026-10-19 | 72 | 53 |
+| 2026-10-21 | 57 | 52 |
+
+No later vote took place before 2026-12-24.

@@ -28,7 +28,7 @@ export const cloaked: BaseProject = {
   },
   display: {
     description:
-      'A stealth-address wallet that receives every payment on a fresh address, with passkey login and an Incognito balance in Privacy Pools.',
+      'A wallet that receives every payment at a fresh Ethereum address, with passkey login and an Incognito balance in Privacy Pools.',
     detailedDescription: readProjectMarkdown('cloaked', 'detailedDescription'),
     links: {
       websites: ['https://app.clkd.xyz'],
@@ -58,7 +58,7 @@ export const cloaked: BaseProject = {
       // Vercel deployment id of the served app (app.clkd.xyz/api/version),
       // signing vault auth.clkd.xyz/v24.
       build: 'dpl_AkDBJN2tL447ZjUHTpYu4o4TsNqc',
-      checked: '2026-12-21',
+      checked: '2026-12-24',
       checkedApps: [
         {
           name: 'Cloaked browser extension',
@@ -82,7 +82,7 @@ export const cloaked: BaseProject = {
     ],
     // Cloaked balances live in arbitrary one-time EOAs and cannot be
     // attributed using public chain data. Its Privacy Pools integration uses
-    // pools that L2BEAT tracks on the separate Privacy Pools project page.
+    // pools that ETHBEAT tracks on the separate Privacy Pools project page.
     tokens: [],
     anonymitySet: {
       type: 'not-applicable',
@@ -90,14 +90,14 @@ export const cloaked: BaseProject = {
         'Cloaked sends funds to one-time stealth addresses instead of mixing deposits in a shared pool.',
     },
     software:
-      'The web app and the browser extension are closed source. The open stealth library and recovery tool derive keys and recover funds without Cloaked.',
+      'The web app and the browser extension are closed source. The stealth library and the recovery tool are open source.',
     attributes: [
       PRIVACY_ATTRIBUTES.stealthAddresses,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
     promise: {
       protects: 'recipient',
-      text: 'Hides which account a receiving address belongs to. The payer knows the address it was given; sender, asset, amount and where the funds go next are public.',
+      text: 'Hides which account a receiving address belongs to from everyone except the payer. Sender, asset, amount and next destination stay public.',
     },
     advice: cloakedAdvice,
     compliance: cloakedCompliance,

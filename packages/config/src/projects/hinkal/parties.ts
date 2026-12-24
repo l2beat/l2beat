@@ -8,14 +8,14 @@ export const CIRCUITS_REPOSITORY =
 export const CIRCUITS_COMMIT = '61b6839aa80fc0c33bfdcde0323753c83cb2ce67'
 const CIRCUITS = `${CIRCUITS_REPOSITORY}/blob/${CIRCUITS_COMMIT}/circuits/`
 const SDK = 'https://unpkg.com/@hinkal/common@0.4.1/common/src/'
-const POOL =
-  'https://etherscan.io/address/0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4'
+const ANONYMITY =
+  'https://github.com/l2beat/l2beat/blob/rosette/packages/config/src/projects/hinkal/verificationSteps-anonymity.md'
 export const REFERENCE_APP = {
   name: 'Hinkal Wallet',
   url: 'https://chromewebstore.google.com/detail/hinkal-wallet/khfjgapjfcdoffmklchibpepboholpbe',
   since: '2026-11-20',
   version: '0.0.65',
-  checked: '2026-11-26',
+  checked: '2026-12-24',
   delivery: { type: 'latestOnly', store: 'Chrome Web Store' },
   checkedApps: [
     {
@@ -41,124 +41,97 @@ export const REFERENCE_APP = {
 
 const RELEASE = {
   to: 'good',
-  text: "Publish the extension's source and a release that users can rebuild and load by its hash.",
+  text: 'Publish the source and a release that users can rebuild and load by its hash.',
 } as const
 
 export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
   const TIMELOCK = {
     to: 'warning',
-    text: `Extend the timelock from ${v.upgradeDelay} to 7 days, and release an app that withdraws without Hinkal's servers.`,
+    text: "Delay upgrades by 7 days. Let the wallet withdraw without Hinkal's servers.",
   } as const
   return defineParties({
     scope:
-      'Deposit ETH, pay another user and withdraw ETH on Ethereum. This path skips scheduled sends, deposit addresses and bridges.',
+      'Deposit ETH with the Hinkal Wallet extension, pay another Hinkal user and withdraw ETH to a fresh address on Ethereum. Scheduled sends, deposit addresses and bridges are not rated.',
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'A withdrawal hides among fewer than 1,000 depositors of its token.',
+        text: 'About 70 addresses could have made the same 0.1 ETH withdrawal. Only deposits of the same token count.',
         improvement: {
           to: 'good',
-          text: 'Reach 1,000 depositors per token who keep their funds in the pool.',
+          text: 'Reach 1,000 depositors of at least 0.1 ETH who keep their funds in the pool.',
         },
         sources: [
-          { contract: 'Hinkal', title: 'transact and prooflessDeposit' },
-          { title: 'Main circuit', url: `${CIRCUITS}MainEVMCircuit.circom` },
           {
-            title:
-              'A private send adds its 0.25% fee to the public flat fee (calculateModifiedFeeStructure)',
-            url: `${SDK}functions/utils/fees.utils.mjs`,
-            checked: '2026-11-24',
+            title: 'Count of depositors at Ethereum block 26,696,515',
+            url: ANONYMITY,
+            checked: '2026-12-24',
           },
-          { contract: 'LifiExternalAction', title: 'Swaps' },
-          {
-            title:
-              'Deposits since 2026-07-16 through every path: ETH 382 from 187 addresses, USDT 364 from 117, USDC 218 from 118',
-            url: POOL,
-            checked: '2026-11-24',
-          },
-          {
-            title:
-              'Deposits followed within ten minutes by a withdrawal of the same amount less up to 3%: USDT 68%, USDC 47%, ETH 39%. With such pairs of one day left out, 119 ETH, 55 USDT and 56 USDC addresses remain',
-            url: POOL,
-            checked: '2026-11-24',
-          },
+          { contract: 'Hinkal', title: 'Every transaction names its tokens' },
         ],
       },
     },
     app: {
+      who: 'Hinkal, through the Chrome Web Store',
       privacy: {
         sentiment: 'bad',
-        text: 'Hinkal can read your notes through extension updates that Chrome installs automatically.',
+        text: 'Hinkal can read your notes through an extension update. Chrome installs updates automatically.',
         improvement: RELEASE,
         sources: [
-          {
-            section: 'reference-app',
-            title: 'Hinkal Wallet extension and update channel',
-          },
+          { section: 'reference-app', title: 'Extension and update channel' },
         ],
       },
       safety: {
         sentiment: 'bad',
-        text: 'An extension update can copy your recovery phrase at the next unlock.',
+        text: 'Hinkal can take your funds through an extension update. The new code gets your recovery phrase at the next unlock.',
         improvement: RELEASE,
         sources: [
-          {
-            section: 'reference-app',
-            title: 'Reference app and build details',
-          },
+          { section: 'reference-app', title: 'Extension and update channel' },
         ],
       },
     },
     servers: {
+      who: "Hinkal's enclave, relayers and file server, and publicnode.com",
       privacy: {
         sentiment: 'bad',
-        text: 'Hinkal’s enclave key opens every note. Its relayers also learn which notes each payment spends.',
+        text: "Hinkal's enclave holds a key that opens every note. The wallet accepts any enclave that Hinkal runs, whatever its code. The relayers learn which notes each payment spends.",
         improvement: {
-          to: 'warning',
-          text: "Stop sealing notes to the enclave's key, prove on the device by default and hide from relayers which notes a payment spends. Keep public accounts from Hinkal's servers, and let users set their own RPC.",
+          to: 'good',
+          text: "Stop encrypting notes to the enclave's key, prove on the device by default and hide spent notes from the relayers. Keep public accounts off Hinkal's servers and let users set their own RPC.",
         },
         sources: [
           {
-            title:
-              'Hinkal Wallet 0.0.65 reads the balance of every public account at publicnode.com every 10 seconds',
-            url: REFERENCE_APP.url,
-            checked: '2026-11-26',
-          },
-          {
-            title:
-              'After a send it polls publicnode.com for new blocks until the transaction confirms (waitForTransaction)',
-            url: REFERENCE_APP.url,
-            checked: '2026-11-20',
-          },
-          {
-            title:
-              'Relay requests carry the commitments, amounts and nullifiers of the spent notes',
-            url: `${SDK}functions/pre-transaction/buildCommitmentValidationData.mjs`,
+            title: "Every note is encrypted to the enclave's key",
+            url: `${SDK}data-structures/crypto-keys/encryptDecryptUtxo.mjs`,
             checked: '2026-11-24',
           },
           {
             title:
-              'Hinkal Wallet 0.0.65 posts the sealed nullifying key to enclave-server.hinkal.io 6 seconds after wallet setup',
+              'Hinkal Wallet 0.0.65 accepts any enclave that runs under one Google service account',
             url: REFERENCE_APP.url,
-            checked: '2026-11-26',
+            checked: '2026-12-24',
+          },
+          {
+            title: 'Relay requests carry the spent notes and their amounts',
+            url: `${SDK}functions/pre-transaction/buildCommitmentValidationData.mjs`,
+            checked: '2026-11-24',
           },
         ],
       },
       liveness: {
         sentiment: 'bad',
-        text: 'Every released app needs Hinkal’s relayers. The SDK can submit directly, but a fresh sync still needs Hinkal’s snapshots.',
+        text: "Every withdrawal needs proving keys that only Hinkal's server provides. The extension also submits only through Hinkal's relayers.",
         improvement: {
           to: 'good',
-          text: "Let the wallet sync from the chain and submit transactions without Hinkal's snapshots and relayers.",
+          text: "Ship the proving keys with the app. Let it sync from the chain and submit without Hinkal's servers.",
         },
         sources: [
           {
-            title: 'Local proving loads both snapshots before syncing events',
-            url: `${SDK}data-structures/Hinkal/resetMerkleTrees.mjs#L36-L44`,
-            checked: '2026-12-15',
+            title: "The proving keys load from Hinkal's server",
+            url: `${SDK}functions/snarkjs/constant.mjs`,
+            checked: '2026-12-24',
           },
           {
-            title: 'Snapshot downloads start at Hinkal’s server',
+            title: "Local proving starts from Hinkal's snapshots",
             url: `${SDK}API/fetchCommitmentsCache.mjs#L1-L14`,
             checked: '2026-12-15',
           },
@@ -166,45 +139,47 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       safety: {
         sentiment: 'good',
-        text: 'For an ETH payment on Ethereum, the wallet checks the enclave’s inputs, outputs, totals and message before signing.',
+        text: "The wallet rebuilds the enclave's transaction from your own request. It signs only when recipient, amounts and fee match.",
         sources: [
           {
             title:
-              'Hinkal Wallet 0.0.65 checks the proposed spend (ENCLAVE_PREPARE_TX)',
+              'Hinkal Wallet 0.0.65 recomputes the signed hash (ENCLAVE_PREPARE_TX_HASH_MISMATCH)',
             url: REFERENCE_APP.url,
-            checked: REFERENCE_APP.checked,
+            checked: '2026-12-24',
           },
         ],
       },
     },
     keyholders: {
+      who: `Hinkal's ${v.multisig} multisig`,
       privacy: {
-        sentiment: 'good',
-        text: 'No contract role reads a note.',
+        sentiment: 'bad',
+        text: `The ${v.multisig} multisig can make the pool demand the deposit behind each withdrawal after ${v.upgradeDelay}. It cannot open the notes that the pool stores.`,
+        improvement: TIMELOCK,
         sources: [
           {
+            contract: 'Hinkal',
             title:
-              'Every note is sealed to the recipient and to ENCLAVE_PUBKEY',
-            url: `${SDK}data-structures/crypto-keys/encryptDecryptUtxo.mjs`,
-            checked: '2026-11-24',
+              'setHinkalHelper and registerVerifiers set what a proof reveals',
           },
+          { section: 'upgrades-and-governance' },
         ],
       },
       liveness: {
         sentiment: 'bad',
-        text: `The ${v.multisig} Safe can install a verifier that rejects every proof after ${v.upgradeDelay}. Submitting your own transaction cannot bypass it.`,
+        text: `The ${v.multisig} multisig can block every withdrawal after ${v.upgradeDelay} with a verifier that rejects all proofs.`,
         improvement: TIMELOCK,
         sources: [
+          { contract: 'Hinkal', title: 'registerVerifiers' },
           { section: 'upgrades-and-governance' },
-          { contract: 'Hinkal' },
         ],
       },
       safety: {
         sentiment: 'bad',
-        text: `After ${v.upgradeDelay}, the ${v.multisig} Safe can replace the verifier with one that accepts invalid withdrawals.`,
+        text: `The ${v.multisig} multisig can replace the verifier after ${v.upgradeDelay} and take the pooled funds.`,
         improvement: TIMELOCK,
         sources: [
-          { contract: 'Hinkal', title: 'Verifier selection' },
+          { contract: 'Hinkal', title: 'registerVerifiers' },
           { section: 'upgrades-and-governance' },
         ],
       },
@@ -212,31 +187,26 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
     codebreaker: {
       privacy: {
         sentiment: 'bad',
-        text: "Whoever breaks elliptic curves recovers the enclave's note key and opens every note.",
+        text: 'Breaking elliptic curves opens every note and links past payments.',
         improvement: {
           to: 'warning',
-          text: "Encrypt notes with a post-quantum key exchange, and publish no curve points derived from the account's key.",
+          text: "Encrypt notes with a post-quantum key exchange. Publish no curve points derived from the account's key.",
         },
         sources: [
           {
-            title: 'ENCLAVE_PUBKEY, a constant Curve25519 key',
+            title: 'One constant Curve25519 key opens every note',
             url: `${SDK}constants/protocol.constants.mjs`,
             checked: '2026-11-24',
           },
           {
-            title: 'H1 = k·H0 in the stealth address',
+            title: 'Each spend publishes two points tied to the account key',
             url: `${CIRCUITS}StealthAddressCalculator.circom#L22-L33`,
-          },
-          {
-            title: 'The note key derives from the nullifying key',
-            url: `${SDK}data-structures/crypto-keys/keys.mjs`,
-            checked: '2026-11-24',
           },
         ],
       },
       safety: setupPower(
         TRUSTED_SETUPS.Hinkal,
-        'Each circuit has a single final contribution. Its maker could retain the secret and forge proofs.',
+        'One unnamed contributor ran the weaker phase of the setup. If they kept its secret, they can forge withdrawals and empty the pool.',
       ),
     },
   })
@@ -245,16 +215,15 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
 export const hinkalAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Shield',
-    text: 'Shield ETH, the token with the most depositors who keep funds in the pool.',
+    text: 'Shield ETH, the token most depositors use.',
   },
   {
     name: 'Pay',
-    text: 'Pay ETH directly on Ethereum. Skip scheduled sends and deposit addresses. A NEAR Intents bridge quote can direct funds to an unchecked address.',
+    text: 'Pay in ETH on Ethereum. Skip scheduled sends, deposit addresses and bridges. The wallet does not check the address that a NEAR Intents bridge quote returns.',
   },
   {
     name: 'Wait',
     text: A.wait,
-
     randomWait: true,
   },
   {

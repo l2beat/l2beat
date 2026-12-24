@@ -1,4 +1,4 @@
-import { defineParties, setupPower } from '../../common/parties'
+import { defineParties, getForgingCost, setupPower } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
@@ -38,108 +38,73 @@ export const MONOREPO_REPOSITORY =
 export const MONOREPO_COMMIT = '61fac03acd1fc306164ddc234f7fac4147d04493'
 const MONOREPO = `${MONOREPO_REPOSITORY}/blob/${MONOREPO_COMMIT}/`
 const DOCS = 'https://docs.privacypools.com/'
+const VERIFICATION =
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/'
+const RECOVERY =
+  'https://github.com/l2beat/l2beat/blob/c9a1f4ccb1638d365b9d0e307c923d9c08e302de/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md'
+
+const RELEASE = {
+  section: 'reference-app',
+  title: 'Release hash and rebuild',
+} as const
 
 export function privacyPoolsV2Parties(multisig: string) {
   return defineParties({
     scope:
-      'Deposit ETH or USDC on Ethereum, swap into the other asset and pay a registered user. The recipient redeems the yield shares. Both accounts use wallet signatures.',
+      'Deposit ETH on Ethereum. After approval withdraw 0.1 ETH to a fresh address through the relayer.',
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'The public relay fee reveals which asset you sent. A recipient can hash each note’s label and find the first approved list containing that hash.',
+        text: 'About 180 addresses have deposited enough for the same 0.1 ETH withdrawal. Only approved deposits give cover. The public list hides how many those are.',
         improvement: {
           to: 'good',
-          text: 'Hide which asset pays the relay fee, keep labels from recipients and reach 1,000 depositors per asset.',
+          text: 'Reach 1,000 depositors of at least 0.1 ETH who keep their funds in the pool.',
         },
         sources: [
+          {
+            title: 'Depositors by asset to block 26,696,515',
+            checked: '2026-12-24',
+            url: VERIFICATION + 'verificationSteps-anonymity.md',
+          },
           { section: 'privacy-approved-list' },
-          { contract: 'PoolVault' },
           {
             title: 'Transact circuit',
             url:
               MONOREPO + 'packages/circuits/circuits/templates/Transact.circom',
           },
-          {
-            title: 'Relayed transfers pay the fee as a public output',
-            checked: '2026-10-30',
-            url: DOCS + 'operations/transfer',
-          },
-          {
-            title: 'Ragequit publishes the label and owner',
-            checked: '2026-10-30',
-            url: DOCS + 'operations/ragequit',
-          },
-          {
-            title: 'Every output note inherits the label of an input',
-            url:
-              MONOREPO +
-              'packages/circuits/circuits/templates/helpers/ValueConservation.circom',
-          },
-          {
-            contract: 'ASPRegistry',
-            title: 'Each root update links its list on IPFS',
-          },
-          {
-            title: 'Share counts encode the exchange rate at deposit',
-            checked: '2026-10-30',
-            url: DOCS + 'concepts/yield-shares',
-          },
-          {
-            title: 'Tutela (arXiv:2201.06811)',
-            url: 'https://arxiv.org/abs/2201.06811',
-          },
         ],
       },
     },
     app: {
+      who: '0xbow, which publishes the app',
       privacy: {
         sentiment: 'good',
-        text: 'Loading the verified release by its IPFS hash prevents 0xbow from replacing the page.',
-        sources: [
-          {
-            section: 'reference-app',
-            title: 'Release hash and reproducible build',
-          },
-        ],
+        text: 'You run a fixed release that matches its public source. The page at privacypools.com can change at any visit.',
+        sources: [RELEASE],
       },
       safety: {
         sentiment: 'good',
-        text: 'The release hash fixes the code that signs payments and the files that generate proofs.',
-        sources: [
-          {
-            section: 'reference-app',
-            title: 'Release bundle and build recipe',
-          },
-        ],
+        text: 'You run a fixed release that matches its public source. It signs your withdrawals and holds the files that prove them.',
+        sources: [RELEASE],
       },
     },
     servers: {
+      who: "0xbow's relayer and data feeds, public RPC endpoints",
       privacy: {
-        sentiment: 'warning',
-        text: '0xbow can substitute a viewing key and read the recipient’s note. After a reshield, its label alone cannot identify the original deposit.',
-        improvement: {
-          to: 'good',
-          text: "Let the app check the recipient's viewing key against the Keystore contract.",
-        },
+        sentiment: 'good',
+        text: 'With Nym turned on in the app’s settings no server sees your IP address. No request names your account. The relayer learns recipient, amount and fee.',
         sources: [
           {
-            title: 'Account reads come only from the local registry',
+            title: 'Requests seen with Nym turned on',
+            checked: '2026-12-24',
+            url: VERIFICATION + 'verificationSteps-network.md',
+          },
+          {
+            title: 'Accounts are looked up on your device',
             url: WEBSITE + 'services/keystore-registry-reads.ts#L29-L33',
           },
           {
-            title: 'Public node when the build has no Alchemy key',
-            url: WEBSITE + 'config/prod-deployments.ts#L99-L105',
-          },
-          {
-            title: "The deposit screen polls a connected wallet's balances",
-            url: WEBSITE + 'components/home/action-hub.tsx#L2381-L2396',
-          },
-          {
-            title: 'Viewing keys from the ASP feed are used unchecked',
-            url: WEBSITE + 'services/viewing-key-cache.ts#L276-L312',
-          },
-          {
-            title: 'What the relayer receives, the IP included',
+            title: 'What the relayer receives',
             checked: '2026-10-30',
             url: DOCS + 'introduction/threat-model',
           },
@@ -147,97 +112,84 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       liveness: {
         sentiment: 'warning',
-        text: 'If 0xbow’s relayer or LI.FI stops, you need custom software, the approved list and the ASP’s current public key. Paying gas from linked addresses can expose the payment.',
+        text: '0xbow runs the only relayer in the app. Without it you need custom software and a copy of the latest approval list (ASP) to withdraw privately.',
         improvement: {
           to: 'good',
-          text: "Let the app submit without a relayer, swap without LI.FI and read the approved list and the ASP's key from public sources.",
+          text: "Let the app submit a withdrawal without a relayer. Load the approval list and 0xbow's encryption key from IPFS.",
         },
         sources: [
           {
-            title: 'The app needs the ASP’s public key for each deposit',
-            url: WEBSITE + 'services/sdk-setup.ts#L599-L610',
-          },
-          {
-            title: 'Ethereum transfers always use the relayer',
-            url: WEBSITE + 'components/transfer-modal-provider.tsx#L552-L560',
-          },
-          {
-            title: 'The withdrawal screen requests a binding fee quote',
+            title: 'The withdrawal screen needs a quote from the relayer',
             url: WEBSITE + 'components/withdraw-modal-provider.tsx#L4504-L4518',
           },
           {
-            title: 'Swap and redeem both assets with simulated approvals',
+            title: 'Withdrawal without the relayer',
             checked: '2026-12-19',
-            url: 'https://github.com/l2beat/l2beat/blob/c9a1f4ccb1638d365b9d0e307c923d9c08e302de/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md',
+            url: RECOVERY,
+          },
+          {
+            title: "Each deposit needs 0xbow's encryption key",
+            url: WEBSITE + 'services/sdk-setup.ts#L599-L610',
           },
         ],
       },
       safety: {
-        sentiment: 'warning',
-        text: 'LI.FI supplies the swap instructions for a reshield. The app checks that they contain your deposit data, but LI.FI can redirect the output.',
-        improvement: {
-          to: 'good',
-          text: "Let the app decode LI.FI's instructions and refuse any swap whose output does not reach the deposit.",
-        },
+        sentiment: 'good',
+        text: 'Your proof fixes recipient, amount and fee.',
         sources: [
           {
-            title: 'Checks on the quoted transaction',
-            url:
-              MONOREPO +
-              'packages/core-sdk/src/services/poolSessions/PoolSessionReshield.ts#L1120-L1144',
+            title: 'What the payout contract accepts',
+            checked: '2026-12-19',
+            url: RECOVERY + '#check-what-the-router-accepts',
           },
-          { contract: 'RelaySwaps' },
         ],
       },
     },
     keyholders: {
+      who: `One key of 0xbow, the ${multisig} multisig and Aave governance`,
       privacy: {
         sentiment: 'bad',
-        text: 'The ASP postman can link the next spend to a deposit by approving only that deposit alongside decoys.',
+        text: '0xbow can publish an approval list (ASP) that holds only your deposit among decoys. Your next withdrawal then points to it. The app cannot tell decoys from deposits.',
         improvement: {
           to: 'warning',
-          text: 'Let the app refuse a list that approves fewer than 50 depositors of the asset, and delay vault upgrades by 7 days.',
+          text: 'Prove with each list that it covers at least 50 depositors of ETH. Let the app refuse any other list.',
         },
         sources: [
-          { section: 'privacy-approved-list' },
-          {
-            contract: 'PoolVault',
-            title: 'Spends must use the latest approved root',
-          },
           {
             contract: 'ASPRegistry',
-            title: 'updateASPRoot: the postman sets a new root with no delay',
+            title: 'updateASPRoot: a new list applies at once',
           },
+          {
+            contract: 'PoolVault',
+            title: 'transact accepts only the latest list',
+          },
+          { section: 'privacy-approved-list' },
         ],
       },
       liveness: {
         sentiment: 'bad',
-        text: 'The ASP can reject either deposit, before or after the swap. Rejection or a vault pause leaves only a public exit. An Aave reserve freeze stops new deposits.',
+        text: `0xbow can drop your deposit from the approval list or never add it. The ${multisig} multisig can pause withdrawals at once. You can then only take the deposit back in public (ragequit).`,
         improvement: {
           to: 'warning',
-          text: 'Approve deposits automatically after a fixed wait, and announce removals, pauses and upgrades 7 days ahead. Offer pools that hold the asset itself instead of Aave shares.',
+          text: 'Approve deposits automatically after a fixed wait and delay removals, pauses and upgrades by 7 days. Let the app deposit ETH without converting it to Aave shares.',
         },
         sources: [
-          { section: 'upgrades-and-governance' },
           {
             contract: 'PoolVault',
-            title: 'transact: only the latest ASP root is accepted',
+            title: 'transact needs the latest list and stops during a pause',
           },
+          { section: 'upgrades-and-governance' },
         ],
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${multisig} Safe can upgrade the vault immediately. It can lower the tree limit, blocking ragequit once the tree fills. An Aave reserve pause blocks redemption of the shares you recover.`,
+        text: `The ${multisig} multisig can replace the vault at once and take the pooled funds. Aave voters can take the ETH behind the shares after about 5 days.`,
         improvement: {
           to: 'warning',
-          text: "Put the Safe's powers behind a 7-day delay, and offer pools that hold the asset itself instead of Aave shares.",
+          text: 'Delay upgrades by 7 days. Let the app deposit ETH without converting it to Aave shares.',
         },
         sources: [
-          {
-            contract: 'PoolVault',
-            title: 'ragequit checks the remaining tree capacity',
-          },
-          { contract: 'AccessRouter' },
+          { contract: 'PoolVault', title: 'Upgradeable by the multisig' },
           { section: 'upgrades-and-governance' },
         ],
       },
@@ -245,24 +197,18 @@ export function privacyPoolsV2Parties(multisig: string) {
     codebreaker: {
       privacy: {
         sentiment: 'bad',
-        text: 'An elliptic-curve break recovers viewing keys from the Keystore, revealing registered accounts’ notes and their deposit history.',
+        text: 'Breaking elliptic curves opens the notes of every registered account and links its withdrawals to its deposits.',
         improvement: {
           to: 'warning',
-          text: "Encrypt notes and the ASP's deposit data with a post-quantum key exchange, using keys that do not come from a wallet signature.",
+          text: 'Encrypt notes and deposit data with a post-quantum key exchange. Create keys at random instead of from a wallet signature.',
         },
         sources: [
           {
             contract: 'Keystore',
-            title: 'viewingKeys: X25519 public key per account',
+            title: 'viewingKeys: one X25519 public key per account',
           },
           {
-            title: 'Notes encrypted with X25519 ECDH and XChaCha20',
-            url:
-              MONOREPO +
-              'packages/core-sdk/src/services/NoteComputationService.ts#L242-L260',
-          },
-          {
-            title: "Change notes go to the sender's own viewing key",
+            title: 'Change notes are encrypted to your own viewing key',
             url:
               MONOREPO +
               'packages/core-sdk/src/services/poolSessions/TransactOrchestrator.ts#L439-L462',
@@ -273,18 +219,11 @@ export function privacyPoolsV2Parties(multisig: string) {
               MONOREPO +
               'packages/evm-sdk/src/services/CryptoService.ts#L119-L154',
           },
-          {
-            title:
-              "Each deposit encrypts its note data to the ASP's public key",
-            url:
-              MONOREPO +
-              'packages/core-sdk/src/services/poolSessions/PoolSessionDeposit.ts#L656-L674',
-          },
         ],
       },
       safety: setupPower(
         TRUSTED_SETUPS.PrivacyPoolsV2,
-        'A compromised phase of the Groth16 setup could let someone forge withdrawal proofs.',
+        getForgingCost(TRUSTED_SETUPS.PrivacyPoolsV2, 'withdrawals'),
       ),
     },
   })
@@ -292,34 +231,26 @@ export function privacyPoolsV2Parties(multisig: string) {
 
 export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   {
-    name: 'Set up',
-    text: `Turn on ${toolLink('nymVpn')} with the Random profile, an IP-hiding route for all of the computer's traffic, and reconnect it before each session. 0xbow's relayer refuses Tor exits on the app's default settings.`,
-
+    name: 'Load',
+    text: `Set up ${toolLink('ipfsDesktop')} as its entry says and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). Open the app at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
     outside: true,
   },
   {
-    name: 'Load',
-    text: `Install ${toolLink('ipfsDesktop')}, set it up as its entry says, and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). Open the app at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
-
-    outside: true,
+    name: 'Connect Nym',
+    text: 'Open Connection settings, tick "Use anon-rpc" and choose Nym. Press Test and save once it says "Connected." The app then sends its requests through the Nym mixnet.',
   },
   {
     name: 'Deposit',
-    text: "Deposit one of the suggested amounts into ppETH or ppUSDC, the pools with the most depositors. Pay with ETH or USDC on the pool's chain, since a conversion deposits an uncommon amount.",
-  },
-  {
-    name: 'Pay',
-    text: 'Reshield into another asset before paying someone who should not learn the deposit, since the reshield deposits the funds again under a new label.',
+    text: 'Deposit one of the suggested amounts of ETH on Ethereum. The ETH pool has the most depositors. Then save the key that "Export account key" shows.',
   },
   {
     name: 'Wait',
     text: A.wait,
-
     randomWait: true,
   },
   {
     name: 'Withdraw',
-    text: `Sign in with the account key in a private window instead of with a wallet, and withdraw common amounts rather than everything at once. ${A.relayer('relayer')} ${A.freshAddress}`,
+    text: `Open the app in a private window, connect Nym again and sign in with the account key instead of a wallet. Withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
   },
   {
     name: 'Ragequit',

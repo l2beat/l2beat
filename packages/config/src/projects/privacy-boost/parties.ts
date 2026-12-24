@@ -1,199 +1,178 @@
-import { defineParties, setupPower } from '../../common/parties'
+import { defineParties, getForgingCost, setupPower } from '../../common/parties'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 const PROTOCOL =
-  'https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/contracts/src/'
-const SDK = 'https://www.npmjs.com/package/@sunnyside-io/privacy-boost/v/1.2.5'
+  'https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/'
+const ANONYMITY =
+  'https://github.com/l2beat/l2beat/blob/rosette/packages/config/src/projects/privacy-boost/verificationSteps-anonymity.md'
+const APP = 'https://app.privacyboost.io'
 
 const RELEASE = {
   to: 'good',
-  text: "Publish the vault's source and a release that users can rebuild and load by its hash.",
+  text: 'Publish the source and a release that users can rebuild and load by its hash.',
 } as const
 
+/**
+ * @param multisig threshold and size of the admin multisig
+ * @param delay wait of a forced withdrawal
+ */
 export function privacyBoostParties(multisig: string, delay: string) {
   return defineParties({
-    scope: 'Deposit WETH or USDC, transfer privately and withdraw on Base.',
+    scope:
+      'Deposit WETH with the hosted Privacy Boost wallet, pay another user and withdraw WETH to a fresh address on Base.',
     public: {
       privacy: {
         sentiment: 'bad',
-        text: 'One address made 4,985 of 5,084 processed WETH deposits. Even counting portal addresses separately, only 43 addresses funded WETH deposits and 41 funded USDC deposits.',
+        text: 'Only 11 addresses could have made the same 0.1 ETH withdrawal.',
         improvement: {
           to: 'warning',
-          text: 'Reach 50 independent depositors per token.',
+          text: 'Reach 50 depositors of at least 0.1 ETH who keep their funds in the pool.',
         },
         sources: [
-          { contract: 'PrivacyBoost' },
           {
-            title:
-              'Epoch calldata: withdrawals, nullifiers and transfer shapes',
-            url: `${PROTOCOL}interfaces/IPrivacyBoost.sol#L828-L852`,
-          },
-          {
-            title: 'Forced withdrawal publishes account and notes',
-            url: `${PROTOCOL}interfaces/IPrivacyBoost.sol#L582-L591`,
-          },
-          {
-            title: 'Public gift exit names the destination',
-            url: `${PROTOCOL}interfaces/IPrivacyBoost.sol#L707`,
-          },
-          {
-            title:
-              'Direct deposits and portal transfers at Base block 72,846,180',
-            url: 'https://github.com/l2beat/l2beat/blob/9610540f30b20067b23d0c469a4356090b6127aa/packages/config/src/projects/privacy-boost/verificationSteps-anonymity.md',
+            title: 'Count of depositors at Base block 74,400,121',
+            url: ANONYMITY,
+            checked: '2026-12-24',
           },
         ],
       },
     },
     app: {
+      who: 'Sunnyside Labs, which hosts the wallet',
       privacy: {
         sentiment: 'bad',
-        text: 'Sunnyside Labs serves a closed vault at every visit and can change it to read your notes.',
+        text: 'Sunnyside Labs can change the page at any visit and read your notes.',
         improvement: RELEASE,
-        sources: [
-          {
-            section: 'reference-app',
-            title: 'Reference app and build details',
-          },
-        ],
+        sources: [{ section: 'reference-app', title: 'Hosted wallet' }],
       },
       safety: {
         sentiment: 'bad',
-        text: 'A changed vault can copy the recovery phrase that controls your account.',
+        text: 'Sunnyside Labs can change the page at any visit and copy the recovery phrase that controls your funds.',
         improvement: RELEASE,
-        sources: [
-          {
-            section: 'reference-app',
-            title: 'Reference app and build details',
-          },
-          { contract: 'AuthRegistry' },
-        ],
+        sources: [{ section: 'reference-app', title: 'Hosted wallet' }],
       },
     },
     servers: {
+      who: 'Sunnyside Labs and its RPC provider Alchemy',
       privacy: {
         sentiment: 'bad',
-        text: "The operator's server gets the login wallet and each private send's recipient, and Alchemy the wallet that submits a withdrawal.",
+        text: "Sunnyside Labs' server learns your login wallet and the recipient of each private payment. Alchemy sees your wallet and account each time you connect.",
         improvement: {
           to: 'warning',
-          text: 'Keep the login wallet and recipients from the server, and let users set their own RPC.',
+          text: 'Keep the login wallet and recipients from the server. Let users set their own RPC.',
         },
         sources: [
           {
             title:
-              'The operator publishes the Base gateway and registry addresses',
-            url: 'https://base.privacyboost.io/api/v1/info',
-            checked: '2026-12-19',
+              'The wallet sends the login wallet to base.privacyboost.io, and each recipient in the path of /api/v1/users',
+            url: APP,
+            checked: '2026-11-11',
           },
           {
-            title:
-              'SDK 1.2.5 fetches the enclave key from its configured server',
-            url: SDK,
-          },
-          {
-            title:
-              'The compiled core builds and sends every request, its Rust source is unpublished',
-            url: SDK + '?activeTab=code',
+            title: "Balances load through Sunnyside Labs' Alchemy account",
+            url: APP,
+            checked: '2026-11-11',
           },
         ],
       },
       liveness: {
         sentiment: 'bad',
-        text: 'Sunnyside Labs can cut off the hosted wallet. It offers no way to switch the backend or the RPC provider.',
+        text: "The wallet works only while Sunnyside Labs' server and Alchemy answer. It has no setting to replace either.",
         improvement: {
           to: 'warning',
-          text: 'Let users run the backend themselves and choose their RPC provider.',
+          text: "Publish the server's code. Let users choose their own server and RPC provider.",
         },
         sources: [
           {
-            section: 'reference-app',
-            title: 'Reference app and build details',
+            title: 'Server and RPC addresses are fixed in the page',
+            url: APP,
+            checked: '2026-12-16',
           },
-          { title: 'Wallet SDK and server configuration', url: SDK },
         ],
       },
       safety: {
         sentiment: 'good',
-        text: 'The vault signs the spend locally. The relay cannot change the signed recipient.',
+        text: 'Your signature fixes recipient, amount and fee.',
         sources: [
-          { contract: 'AuthRegistry' },
-          { title: 'Payment authorisation in the SDK', url: SDK },
+          {
+            contract: 'PrivacyBoost',
+            title: 'The signed digest covers every output and the withdrawal',
+          },
+          {
+            title: 'Each spend needs a signature from a registered key',
+            url: `${PROTOCOL}frontend/epoch_circuit.go#L31-L32`,
+          },
         ],
       },
     },
     keyholders: {
+      who: `Sunnyside Labs' enclave and relay, a ${multisig} admin multisig`,
       privacy: {
         sentiment: 'bad',
-        text: "The operator's enclave, the only relay the contracts allow, decrypts every transfer and note. Its code is closed.",
+        text: "Sunnyside Labs' enclave reads every transfer and note. Its code is unpublished. The contracts accept transfers only from the company's relay.",
         improvement: {
           to: 'warning',
-          text: "Publish the enclave's code, let the contracts accept only its attested image and announce upgrades 7 days ahead. Give no auditor access to past activity.",
+          text: "Publish the enclave's code and let the contracts accept only its attested image. Delay upgrades by 7 days and give auditors no access to past activity.",
         },
         sources: [
-          { contract: 'AuditGateway' },
           {
-            title: 'Notes wrap a key for the enclave beside the receiver',
-            url: `${PROTOCOL}interfaces/IStructs.sol#L36-L56`,
+            title: 'Every transfer carries a key for the enclave',
+            url: `${PROTOCOL}contracts/src/interfaces/IStructs.sol#L51-L56`,
           },
+          { contract: 'PrivacyBoost', title: 'allowedRelays has one entry' },
+          { contract: 'AuditGateway' },
         ],
       },
       liveness: {
         sentiment: 'bad',
-        text: `The enclave can refuse transfers. Without it, you can request a public withdrawal that reveals your account and notes. It takes ${delay}.`,
+        text: `The relay can refuse your payment or withdrawal. A forced withdrawal takes ${delay} and publishes your account and the notes it spends.`,
         improvement: {
           to: 'warning',
-          text: 'Accept transfers that users prove and submit themselves, and announce upgrades 7 days ahead.',
+          text: 'Let users prove and submit private withdrawals themselves. Delay upgrades by 7 days.',
         },
         sources: [
           {
             contract: 'PrivacyBoost',
-            title: 'Forced withdrawal request and execution',
+            title: 'requestForcedWithdrawal and submitEpoch',
           },
           {
-            title: 'Forced withdrawal fields',
-            url: PROTOCOL + 'interfaces/IPrivacyBoost.sol#L828-L852',
+            title: 'A forced withdrawal publishes account and notes',
+            url: `${PROTOCOL}contracts/src/interfaces/IPrivacyBoost.sol#L582-L591`,
           },
         ],
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${multisig} admin multisig can upgrade the pool immediately, even while a forced withdrawal waits.`,
+        text: `The ${multisig} multisig can upgrade the pool at once and take the pooled funds. A forced withdrawal takes ${delay}.`,
         improvement: {
           to: 'warning',
-          text: 'Give notice of upgrades that outlasts a forced withdrawal by at least 7 days, and release a tool for that withdrawal.',
+          text: `Delay upgrades by 14 days. Release a tool for the forced withdrawal, which takes ${delay}.`,
         },
         sources: [
-          { section: 'permissions', title: 'Admin and operator multisigs' },
+          { section: 'upgrades-and-governance' },
+          { section: 'permissions', title: 'Owner of the pool proxy' },
         ],
       },
     },
     codebreaker: {
       privacy: {
         sentiment: 'bad',
-        text: 'An elliptic-curve break recovers the enclave key, opening transfers and direct deposits. Portal deposits publish no ciphertext.',
+        text: 'Breaking elliptic curves links past payments. It opens every note except those from portal deposits.',
         improvement: {
           to: 'warning',
-          text: 'Encrypt notes and deposits with a post-quantum key exchange. This also needs the Public change above.',
+          text: 'Encrypt notes with a post-quantum key exchange. This also needs the 50 depositors of the Public change.',
         },
         sources: [
           {
-            title: 'Every output and deposit ciphertext carries an enclave key',
-            url: `${PROTOCOL}interfaces/IStructs.sol#L36-L125`,
-          },
-          {
-            title: "Registration carries the owner's wallet signature",
-            url: `${PROTOCOL}interfaces/IAuthRegistry.sol#L300-L313`,
-          },
-          {
-            title: 'One wallet signature signs in and reads the account',
-            url: 'https://unpkg.com/@sunnyside-io/privacy-boost@1.2.5/dist/resources/Auth.js',
-            checked: '2026-12-04',
+            title: 'Each output carries keys for its receiver and the enclave',
+            url: `${PROTOCOL}contracts/src/interfaces/IStructs.sol#L33-L56`,
           },
         ],
       },
       safety: setupPower(
         TRUSTED_SETUPS.PrivacyBoostv3,
-        'The circuit setup has few contributors. Compromising either phase would allow forged proofs.',
+        getForgingCost(TRUSTED_SETUPS.PrivacyBoostv3, 'withdrawals'),
       ),
     },
   })
@@ -202,6 +181,6 @@ export function privacyBoostParties(multisig: string, delay: string) {
 export const privacyBoostAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Withdraw',
-    text: "Withdraw through the operator's relay, since a forced withdrawal publishes your account and the notes it spends.",
+    text: 'Withdraw through the relay. A forced withdrawal publishes your account and the notes it spends.',
   },
 ]

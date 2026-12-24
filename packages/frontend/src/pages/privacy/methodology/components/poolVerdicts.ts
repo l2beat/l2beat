@@ -1,9 +1,9 @@
 import type { Lens, PoolDesign } from './poolLensScene'
 
 export const POOL_VERDICT = {
-  good: 'Low exposure',
-  warning: 'At risk',
-  bad: 'High exposure',
+  good: 'Low risk',
+  warning: 'Limited risk',
+  bad: 'High risk',
 }
 export type PoolSentiment = keyof typeof POOL_VERDICT
 
