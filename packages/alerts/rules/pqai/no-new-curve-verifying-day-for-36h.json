@@ -14,9 +14,10 @@
       "esql": [
         "// The indexer runs (heartbeats) but has saved no day for 36h. Normally yesterday lands about 03:00 UTC,",
         "// and an incomplete day is read again only every 6h, so 30h can pass between two good days.",
+        "// A day stored as missing is no new day: \"[PQAI] Curve verifying day stored as missing\" reports each one.",
         "FROM l2beat-production-*",
         "| WHERE service.name.keyword == \"CurveVerifyingTxsIndexer\"",
-        "  AND message.keyword IN (\"Heartbeat\", \"Saved curve verifying day\", \"Saved missing curve verifying day\")",
+        "  AND message.keyword IN (\"Heartbeat\", \"Saved curve verifying day\")",
         "| EVAL heartbeat_at = CASE(message.keyword == \"Heartbeat\", @timestamp, NULL),",
         "  saved_at = CASE(message.keyword != \"Heartbeat\", @timestamp, NULL)",
         "| STATS first_heartbeat = MIN(heartbeat_at), last_heartbeat = MAX(heartbeat_at), last_saved = MAX(saved_at)",

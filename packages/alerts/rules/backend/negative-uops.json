@@ -23,7 +23,7 @@
     "searchType": "searchSource",
     "timeWindowSize": 2,
     "timeWindowUnit": "h",
-    "threshold": [1],
+    "threshold": [0],
     "thresholdComparator": ">",
     "size": 100,
     "aggType": "count",
