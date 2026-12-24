@@ -4,7 +4,7 @@ RAIL voters can change the pool's code or pause it. A vote takes effect {{execut
 
 ### Architecture
 
-Your balance is a set of encrypted notes. Their hashes sit in public trees shared by all tokens. Spending a note publishes its nullifier, a mark that blocks a second spend. A zero-knowledge proof shows that you own the note without revealing which one it is.
+Your balance is a set of encrypted notes. Their hashes sit in public trees shared by all tokens. A new tree starts after 65,536 notes. Spending a note publishes its nullifier, a mark that blocks a second spend, and the number of its tree. A zero-knowledge proof shows that you own the note without revealing which one it is.
 
 ### Flow
 

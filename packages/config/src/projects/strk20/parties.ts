@@ -96,7 +96,7 @@ export const strk20Parties = defineParties({
       text: 'Your signature fixes recipient, amount and fee. The prover can report a payment as failed and still execute it next to your second try.',
       improvement: {
         to: 'good',
-        text: 'Give each signed payment a short expiry and one shared nonce sequence.',
+        text: 'Give each signed payment a short expiry. Let a second try cancel the first.',
       },
       sources: [
         {

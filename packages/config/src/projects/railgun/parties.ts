@@ -34,7 +34,7 @@ export function railgunParties(v: {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'Each unshield names the note tree it spends from. In the current tree at most 915 addresses could have made the same 0.1 ETH unshield. Full trees hold 2,500 to 6,400.',
+        text: 'Each unshield names the note tree it spends from. In the current tree at most 915 addresses could have made the same 0.1 ETH unshield. Earlier trees have 2,500 to 6,400.',
         improvement: {
           to: 'good',
           text: 'Hide which tree an unshield spends from.',

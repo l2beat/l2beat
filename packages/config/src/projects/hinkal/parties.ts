@@ -142,7 +142,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: 'With ETH as gas token the wallet signs your recipient and amount plus gas and a fixed 0.25%. Hinkal can report a payment as failed and still execute it next to your second try.',
         improvement: {
           to: 'good',
-          text: 'Convert the fee at a price the user has seen. Give each signed payment a short expiry and one shared nonce sequence.',
+          text: 'Convert the fee at a price the user has seen. Give each payment a short expiry and let a second try cancel the first.',
         },
         sources: [
           {

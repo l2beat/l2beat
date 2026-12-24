@@ -105,7 +105,7 @@ export const cloakedParties = defineParties({
       text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed and still execute it next to your second try.',
       improvement: {
         to: 'good',
-        text: 'Give each signed send a short expiry and one shared nonce sequence.',
+        text: 'Give each signed send a short expiry. Let a second try cancel the first.',
       },
       sources: [
         {
