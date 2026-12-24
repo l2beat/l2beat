@@ -122,7 +122,7 @@ export function getPrivacyMethodologySections() {
         'Ethereum works: it includes your transactions and its signatures hold. We do not rate software bugs.',
       ]),
       heading(3, 'Reading the rosette'),
-      'A slice shows the worst colour of its party and what the party can do. On a tie, safety comes before privacy and privacy before liveness. A question mark replaces green while evidence is missing. A dash means the question does not apply.',
+      'A slice shows the worst colour of its party and what the party can do. On a tie, safety comes before privacy and privacy before liveness. A question mark replaces green while evidence is missing. A dash means the rating does not apply, such as privacy in an app that promises none.',
       'Every yellow or red rating names the change that would improve it. The colour moves once the change is live and we have checked it.',
     ]),
     parties: joinBlocks([
@@ -155,17 +155,17 @@ export function getPrivacyMethodologySections() {
     // Project pages link the section once, the habits carry no anchors.
     advice: joinBlocks([
       `<h2 id="${PRIVACY_ADVICE_ANCHOR}">${PRIVACY_ADVICE_TITLE}</h2>`,
-      'The steps reduce avoidable leaks in the reference app. Read the remaining risks before depositing. A service may still identify you even after every step.',
+      'The steps on a project page remove the leaks you control. Its ratings show what remains.',
       heading(3, 'Fresh address'),
-      'Exit to an address with no history and no public link to you, and use a new one for every exit.',
+      'Exit to an address with no history and no public link to you. Use a new one for every exit.',
       heading(3, 'Separate wallet'),
       'Keep the fresh address in a separate wallet app with its own seed. Some wallets send their servers all the addresses they manage, including unused ones. Your spending can reveal which wallet you use. A common wallet with default settings makes you less distinctive.',
       heading(3, 'Relayers'),
-      "A relayer submits the exit and takes its fee from the withdrawn funds. The receiving address then needs no gas from a wallet you own. Gas you pay yourself shows your wallet's fingerprint, such as its fee habits, even from a fresh address.",
+      "A relayer submits the exit and takes its fee from the withdrawn funds. The receiving address needs no gas from a wallet you own. Gas you pay yourself shows your wallet's fingerprint, such as its fee habits, even from a fresh address.",
       heading(3, 'Timing and amounts'),
-      `Avoid withdrawing immediately or after a predictable delay. Vary the wait and check whether other people have deposited and withdrawn comparable amounts. We count activity over ${ANONYMITY_SET_WINDOW_DAYS} days. Waiting that long cannot hide a distinctive amount or create cover in a quiet pool.`,
+      `Wait a random time before you withdraw. Project pages draw one of up to ${ANONYMITY_SET_WINDOW_DAYS} days, the period over which we count users. Check that others have deposited and withdrawn similar amounts since your deposit. A wait cannot hide a distinctive amount or create cover in a quiet pool.`,
       heading(3, 'Sessions'),
-      'Start a new session for each step. In Tor Browser, use New Identity. With a system-wide route, reconnect for a different exit and open a new private browsing session. Signing back into the same account can link both sessions. Remove the deposit wallet before exiting if the app loads all your wallets together.',
+      'Start a new session for each step. In Tor Browser, use New Identity. With a system-wide route, reconnect for a different exit and open a new private browsing session. Signing in to the same account again links both sessions. Remove the deposit wallet before exiting if the app loads all your wallets together.',
       heading(3, 'Wallet in Tor Browser'),
       'Tor Browser comes without a wallet. A wallet extension such as MetaMask can make your browser stand out to websites. The extension keeps its accounts across restarts. Keep only the account you need for this step. If you use WalletConnect, the phone needs its own IP-hiding route. Otherwise the relay and the wallet’s RPC provider can see the phone’s IP address.',
       heading(3, 'Own node'),
@@ -174,10 +174,9 @@ export function getPrivacyMethodologySections() {
       `A website can send different code to one visitor. The owner of an ENS name can change where it points. Load the [reviewed release](#${PRIVACY_REFERENCE_APP_ANCHOR}) using the hash or contract address in the steps. A public IPFS gateway can substitute other code. With [IPFS Desktop](#${PRIVACY_TOOLS.ipfsDesktop.anchor}), open http://localhost:8080/ipfs/ followed by the hash. For reproducible builds, you can also build the reviewed source yourself.`,
       // A raw heading, since markdown headings render without an id to link.
       `<h3 id="${PRIVACY_ROUTES_ANCHOR}">Routes</h3>`,
-      `The routes below meet our [IP-hiding](#${PRIVACY_IP_HIDING_ROUTES_ANCHOR}) and decentralisation requirements. We list the easiest first and recommend the simplest one that works with each app. Use Tor Browser for a website and a route that covers all traffic for a native app.`,
+      `These routes pass our [checks](#${PRIVACY_IP_HIDING_ROUTES_ANCHOR}), including decentralisation. The easiest comes first. Use Tor Browser for a website and a route that covers all traffic for a native app.`,
       toolList('route'),
       heading(3, 'Tools'),
-      'Each tool below has an official download link and a reason we recommend it.',
       toolList('tool'),
     ]),
 
@@ -203,7 +202,7 @@ export function getPrivacyMethodologySections() {
 
     categories: joinBlocks([
       heading(2, 'Categories'),
-      'Categories describe how a protocol tries to hide data. Pools, shielded ledgers and anonymous access usually promise to hide a link. Stealth addresses hide a recipient. Confidential amounts hide an amount. Secret ballots hide how each voter voted. A project keeps its category even when it fails that promise.',
+      'A category describes how a protocol hides data. Pools, shielded ledgers and anonymous access hide a link. Stealth addresses hide a recipient, confidential amounts an amount and secret ballots a vote. A project keeps its category even if it fails its promise.',
     ]),
 
     columns: joinBlocks([

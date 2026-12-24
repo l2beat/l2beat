@@ -12,7 +12,7 @@ import { externalLinks } from '~/consts/externalLinks'
 import { PARTIES } from './partiesUi'
 
 export const PARTY_RATING =
-  'Each slice is one party. Its colour is the worst of three ratings: whether the party can expose you, stop you or take your funds.'
+  'Each slice is one party in the colour of its worst rating for privacy, liveness and safety.'
 
 export const PARTY_RATING_LINK = 'How we rate privacy, liveness and safety'
 
