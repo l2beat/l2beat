@@ -36,7 +36,7 @@ export type PrivacyMethodologySections = ReturnType<
 const PARTY_EXAMPLES: Record<PartyId, { red: string; green: string }> = {
   public: {
     red: 'Fewer than 50 users could have made your withdrawal.',
-    green: 'More than 1,000 could have.',
+    green: 'At least 1,000 users could have made it.',
   },
   app: {
     red: 'The website can serve new code at each visit.',
@@ -84,28 +84,28 @@ export function getPrivacyMethodologySections() {
         [
           [
             '**Way around**: You get the same result without the party.',
-            'With substantial effort, or once someone else fills an open role.',
-            'With ordinary effort.',
+            'Substantial effort, or a role that anyone else can take over.',
+            'Ordinary effort.',
           ],
           [
             '**Time**: You can leave before the party can act.',
-            `With ${NOTICE_DAYS.yellow} days to leave.`,
-            `With ${NOTICE_DAYS.green} days to leave.`,
+            `${NOTICE_DAYS.yellow} days to leave.`,
+            `${NOTICE_DAYS.green} days to leave.`,
           ],
           [
             '**Reach**: The party gets only a part.',
-            'One payment or vote of any size, a part of what the app hides, or a pause that ends by itself.',
+            'One payment or vote of any size, part of what the app hides, or a pause that ends by itself.',
             '',
           ],
           [
-            '**Check**: The party cannot act alone.',
-            'It also needs a council that meets [Stage 1](/stages), a break of an enclave whose code anyone can rebuild, or every contributor to a trusted setup with at least 30.',
-            'It also needs a second independent proof, or every contributor to a trusted setup with at least 150.',
+            '**Check**: Someone else would have to fail too.',
+            'A security council that meets [Stage 1](/stages), an enclave whose code anyone can rebuild, or all contributors to a trusted setup of at least 30.',
+            'A second independent proof, or all contributors to a trusted setup of at least 150.',
           ],
           [
             '**Crowd**: Others could have done the same.',
-            `At least ${CROWD.yellow} users.`,
-            `At least ${CROWD.green.toLocaleString('en-US')} users.`,
+            `${CROWD.yellow} users or more.`,
+            `${CROWD.green.toLocaleString('en-US')} users or more.`,
           ],
         ],
       ),
@@ -208,10 +208,11 @@ export function getPrivacyMethodologySections() {
     columns: joinBlocks([
       heading(2, 'Summary table'),
       'The [privacy summary](/privacy/summary) groups projects by privacy goal. Projects with the fewest red ratings come first, then those with the fewest yellow ones. Archive does not count. Select Privacy, Liveness or Safety to compare it across projects.',
-      'The anonymity set column measures recent activity. A particular payment may have far fewer plausible senders. One person may also control several addresses.',
+      `The anonymity set column counts the last ${ANONYMITY_SET_WINDOW_DAYS} days. The Public rating counts every user who could have made the payment. One person can control several addresses.`,
       bulletList([
         `**Anonymity set**: For link privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS.deposits)} For recipient privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS['key-registrations'])}`,
-        'Value locked measures funds in the protocol. Volume counts deposits over the last 30 days.',
+        '**TVL**: Funds in the protocol today.',
+        '**30D vol.**: Deposits over the last 30 days.',
       ]),
       '<h3 id="trusted-setup">Trusted setup</h3>',
       `A compromised ceremony can let someone forge proofs. Each project page lists its ceremonies and links to the evidence. We use the ${TRUSTED_SETUP_FRAMEWORK_LINK}. A dash means the project uses no relevant trusted setup.`,
