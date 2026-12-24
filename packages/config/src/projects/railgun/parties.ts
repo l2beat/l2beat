@@ -26,7 +26,7 @@ export function railgunParties(v: {
   const sentiment = noticeSentiment(v.upgradeDelay)
   const LONGER_NOTICE = {
     to: 'good',
-    text: 'Delay upgrades by 30 days.',
+    text: 'Let every vote take effect 30 days after its call. Lock staged verification keys before the vote.',
   } as const
   return defineParties({
     scope:
@@ -144,7 +144,7 @@ export function railgunParties(v: {
         text: `RAIL voters can pause every withdrawal ${notice} after calling a vote.`,
         improvement: {
           to: 'good',
-          text: 'Delay upgrades and pauses by 30 days.',
+          text: 'Let every vote take effect 30 days after its call. Lock staged verification keys before the vote.',
         },
         sources: [
           { section: 'upgrades-and-governance' },
@@ -177,7 +177,7 @@ export function railgunParties(v: {
         text: 'Breaking elliptic curves opens every note and links past payments.',
         improvement: {
           to: 'good',
-          text: 'Encrypt notes with a post-quantum key exchange. Use shield keys that do not come from a wallet signature.',
+          text: 'Encrypt notes to random post-quantum keys in every wallet. Reach 1,000 depositors who use them.',
         },
         sources: [
           {

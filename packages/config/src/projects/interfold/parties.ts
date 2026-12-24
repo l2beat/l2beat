@@ -20,7 +20,7 @@ export function interfoldParties(v: {
   safeA: string
   exitDays: number
 }) {
-  const upgradeDelay = `Delay upgrades and exit fee changes by ${v.exitDays + 7} days. Leaving the escrow takes ${v.exitDays}.`
+  const upgradeDelay = `Delay every multisig change by ${v.exitDays + 7} days, 7 more than leaving the escrow takes.`
   return defineParties({
     scope:
       'Lock FOLD on Ethereum, cast a secret ballot in an Interfold governance vote and withdraw the FOLD.',
@@ -133,7 +133,7 @@ export function interfoldParties(v: {
         text: `Any ${v.decryptionThreshold} of the ${v.members} ciphernodes drawn for a vote can decrypt every ballot in it. Either Interfold multisig can shrink the committee of future votes without notice.`,
         improvement: {
           to: 'warning',
-          text: 'Accept only ciphernodes that prove they run a reproducible enclave image. Publish a tally program that users can rebuild. Delay changes to committees and programs by 7 days.',
+          text: 'Accept only ciphernodes that prove they run an enclave image users can rebuild. Publish the tally program and delay changes to it and to committees by 7 days.',
         },
         sources: [
           {
@@ -194,7 +194,7 @@ export function interfoldParties(v: {
         text: 'Breaking elliptic curves lets an attacker present your ballot as the total of a vote. The ciphernodes then decrypt it. All other recorded ballots stay encrypted.',
         improvement: {
           to: 'warning',
-          text: 'Have ciphernodes recompute the total before they decrypt it.',
+          text: 'Have ciphernodes recompute the total before they decrypt it. Accept only ballots with post-quantum signatures and proofs.',
         },
         sources: [
           {

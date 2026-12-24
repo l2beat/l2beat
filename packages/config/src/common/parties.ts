@@ -45,17 +45,27 @@ export const NO_TRUSTED_SETUP = {
 } as const
 
 /** What the next colour of the Trusted Setups Risk Framework requires. */
-const SETUP_IMPROVEMENT: Partial<
-  Record<TrustedSetup['risk'], PartyImprovement>
-> = {
-  yellow: {
-    to: 'good',
-    text: 'Collect at least 150 contributions in each phase, or use proofs without a trusted setup.',
-  },
-  red: {
-    to: 'warning',
-    text: 'Hold an announced, open ceremony with at least 30 publicly identified contributors. Publish its software and every contribution.',
-  },
+/** Contracts that no one can change need a new version to earn the next colour. */
+function getSetupImprovement(
+  risk: TrustedSetup['risk'],
+  immutable: boolean,
+): PartyImprovement | undefined {
+  if (risk === 'yellow') {
+    return {
+      to: 'good',
+      text: immutable
+        ? 'Deploy a new version whose proofs need no trusted setup. Offer it in the app next to the old one.'
+        : 'Use proofs that need no trusted setup.',
+    }
+  }
+  if (risk === 'red') {
+    return {
+      to: 'warning',
+      text: immutable
+        ? 'Deploy a new version after an announced, open ceremony with at least 30 publicly identified contributors. Publish every contribution.'
+        : 'Hold an announced, open ceremony with at least 30 publicly identified contributors. Publish every contribution and put the new keys into the contracts.',
+    }
+  }
 }
 
 /** The number that decides the colour, in the same words on every page. */
@@ -76,7 +86,11 @@ export function getForgingCost(setup: TrustedSetup, forged: string): string {
   return `Forging ${forged} takes the secrets of all ${count} contributions to ${setupName}.`
 }
 
-export function setupPower(setup: TrustedSetup, text: string): PartyCell {
+export function setupPower(
+  setup: TrustedSetup,
+  text: string,
+  { immutable = false } = {},
+): PartyCell {
   const sentiment = {
     green: 'good',
     yellow: 'warning',
@@ -86,7 +100,7 @@ export function setupPower(setup: TrustedSetup, text: string): PartyCell {
   return {
     sentiment: sentiment[setup.risk],
     text,
-    improvement: SETUP_IMPROVEMENT[setup.risk],
+    improvement: getSetupImprovement(setup.risk, immutable),
     sources: [{ section: 'trusted-setups' }],
   }
 }

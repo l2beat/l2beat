@@ -37,7 +37,7 @@ export function zamaCwParties(v: {
         text: 'The amounts you wrap and unwrap are public. They cap what you can have paid. A new address that wraps 100 USDC pays at most 100 cUSDC.',
         improvement: {
           to: 'good',
-          text: 'Let users wrap and unwrap without publishing the amount of each address.',
+          text: 'Let users wrap and unwrap through a shared pool that hides which cUSDC account an amount belongs to.',
         },
         sources: [
           {
@@ -156,7 +156,7 @@ export function zamaCwParties(v: {
         text: `Any ${v.kmsKeyThreshold} of the ${v.kmsSignerCount} decryption operators can decrypt every amount. Either governance multisig can also let an observer read all amounts without notice.`,
         improvement: {
           to: 'warning',
-          text: 'Accept only decryption operators that prove they run a reproducible enclave image. Keep past amounts closed to upgrades and new observers.',
+          text: 'Accept only decryption operators that prove they run an enclave image users can rebuild. Delay every governance change by 7 days and keep earlier amounts closed to new observers.',
         },
         sources: [
           {
@@ -176,7 +176,7 @@ export function zamaCwParties(v: {
         text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Each transfer also needs signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, which check encrypted amounts. Circle can block a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
-          text: 'Check encrypted amounts without a fixed committee. Let users unwrap when the decryption operators do not answer. Keep cUSDC usable for addresses that USDC blocks. Delay blocks, pauses and upgrades by 7 days.',
+          text: 'Let anyone join the coprocessors and decryption operators, let every pause end by itself and delay other changes by 7 days. Make WETH the default token, because Circle can freeze USDC.',
         },
         sources: [
           { contract: 'ConfidentialUSDCWrapper' },
@@ -189,7 +189,7 @@ export function zamaCwParties(v: {
         text: `Either governance multisig can upgrade the tokens without notice and take the deposits. Any ${v.kmsThreshold} of the ${v.kmsSignerCount} decryption operators can sign a false payout, and any ${v.coprocessorThreshold} of the ${v.coprocessorSignerCount} coprocessors can falsify balances.`,
         improvement: {
           to: 'warning',
-          text: 'Delay upgrades by 7 days. Accept only decryption operators and coprocessors that prove they run a reproducible enclave image.',
+          text: 'Delay every governance change by 7 days. Accept only decryption operators and coprocessors that prove they run an enclave image users can rebuild.',
         },
         sources: [
           { contract: 'KMSVerifier' },
@@ -204,7 +204,7 @@ export function zamaCwParties(v: {
         text: 'Breaking elliptic curves recovers wallet and governance keys. While the decryption operators answer, those keys open past amounts.',
         improvement: {
           to: 'warning',
-          text: 'Let each permission to decrypt an amount expire. Keep governance from granting new ones for past amounts.',
+          text: 'Let each permission to decrypt a past amount expire. Keep governance from granting new ones for past amounts.',
         },
         sources: [
           {

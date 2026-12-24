@@ -55,7 +55,7 @@ export const tacitPayParties = defineParties({
       text: 'Only 12 addresses could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of other Tacit wallets. All wallets together have about 55 such depositors.',
       improvement: {
         to: 'warning',
-        text: 'Fill unused outputs the same way in every wallet.',
+        text: 'Let tacit.finance fill every unused output with an empty note, as anon.wei does.',
       },
       sources: [
         {
@@ -162,7 +162,7 @@ export const tacitPayParties = defineParties({
       text: 'Breaking elliptic curves opens the notes of every account that comes from the signature of a used wallet. Accounts from a random key still hide among only 12 addresses.',
       improvement: {
         to: 'warning',
-        text: 'Let users create an account from a random key in the app. Fill unused outputs the same way in every wallet.',
+        text: 'Let tacit.finance fill every unused output with an empty note, as anon.wei does. Reach 50 depositors whose accounts come from a random key.',
       },
       sources: [
         {
@@ -178,6 +178,7 @@ export const tacitPayParties = defineParties({
     safety: setupPower(
       TRUSTED_SETUPS.TacitPay,
       'Forging withdrawals takes the secrets of all 176 contributions to the second phase of the trusted setup. Almost all are anonymous and could come from one party.',
+      { immutable: true },
     ),
   },
 })

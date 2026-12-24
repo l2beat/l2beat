@@ -69,7 +69,7 @@ export const fluidkeyParties = (v: {
         text: "Fluidkey's server holds your viewing key and creates every Safe address.",
         improvement: {
           to: 'good',
-          text: "Create addresses and keep the viewing key on the device. Read the chain through the user's own RPC. Relay payments through a built-in IP-hiding route without naming the account.",
+          text: 'Create addresses and find payments on the device with a new viewing key that never leaves it. Let users set their own RPC and relay payments without naming the account.',
         },
         sources: [
           {

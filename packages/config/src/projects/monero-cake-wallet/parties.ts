@@ -20,7 +20,7 @@ const RELEASE = {
   text: 'Publish a release that users can rebuild and load by its hash.',
 } as const
 const ATOMIC_SWAPS =
-  'Offer atomic swaps, which either settle or refund both sides and which anyone can serve.'
+  'Offer atomic swaps that anyone can serve. Each must settle or refund both sides.'
 
 export const moneroCakeWalletParties = defineParties({
   scope:
@@ -84,7 +84,7 @@ export const moneroCakeWalletParties = defineParties({
       text: 'Each swap service receives your addresses and the amount. Together, the services can match both swaps. Any of them can demand identification before it pays you.',
       improvement: {
         to: 'warning',
-        text: 'Offer atomic swaps that anyone can serve. Move the XMR through three transfers to yourself between swaps.',
+        text: 'Offer atomic swaps that reach 50 users with similar amounts. Let the app send the XMR to itself three times between swaps.',
       },
       sources: [
         CHANGE_NOW,
@@ -166,7 +166,7 @@ export const moneroCakeWalletParties = defineParties({
       text: 'Breaking elliptic curves reveals which output each Monero transaction spent and links both swaps.',
       improvement: {
         to: 'warning',
-        text: 'Adopt the FCMP++ and Carrot upgrade of Monero, which keeps spent outputs hidden after such a break.',
+        text: "Support Monero's FCMP++ and Carrot upgrade as soon as it activates. It keeps spent outputs hidden after such a break.",
       },
       sources: [
         {

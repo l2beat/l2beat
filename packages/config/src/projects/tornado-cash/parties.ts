@@ -154,6 +154,7 @@ export function tornadoCashParties(governanceDelay: number) {
       safety: setupPower(
         TRUSTED_SETUPS.TornadoCash,
         getForgingCost(TRUSTED_SETUPS.TornadoCash, 'withdrawals'),
+        { immutable: true },
       ),
     },
   })

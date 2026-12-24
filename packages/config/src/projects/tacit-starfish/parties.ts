@@ -51,11 +51,6 @@ const REVIEWED_PAGE: PartySource = {
   section: 'reference-app',
   title: 'Reviewed page and rebuild',
 }
-const CROWD_IMPROVEMENT = {
-  to: 'warning',
-  text: 'Reach 50 depositors of at least 0.1 ETH who keep their funds in the pool.',
-} as const
-
 export const tacitStarfishParties = defineParties({
   scope:
     'Deposit ETH, pay another user and withdraw on Ethereum with a saved copy of tacit.wei and an account from 24 words.',
@@ -63,7 +58,10 @@ export const tacitStarfishParties = defineParties({
     privacy: {
       sentiment: 'bad',
       text: 'About 40 addresses could have made the same 0.1 ETH withdrawal. An unusual amount or a quick exit narrows the set further.',
-      improvement: CROWD_IMPROVEMENT,
+      improvement: {
+        to: 'warning',
+        text: 'Reach 50 depositors of at least 0.1 ETH who keep their funds in the pool.',
+      },
       sources: [
         {
           title: '43 depositors of at least 0.1 ETH to block 26,696,515',
@@ -157,7 +155,7 @@ export const tacitStarfishParties = defineParties({
       text: 'Leaders can skip your payment. You can then post it to Ethereum from the page. After 80 minutes anyone with a large server can produce the block that includes it.',
       improvement: {
         to: 'good',
-        text: 'Let users prove a block on their own computer, or leave a frozen chain without linking their payments.',
+        text: 'In the next chain, let users settle an overdue payment on Ethereum with the proof from their own device.',
       },
       sources: [
         {
@@ -183,7 +181,10 @@ export const tacitStarfishParties = defineParties({
     privacy: {
       sentiment: 'bad',
       text: 'Breaking elliptic curves opens no note of an account made from 24 words. Your withdrawal still hides among only about 40 addresses.',
-      improvement: CROWD_IMPROVEMENT,
+      improvement: {
+        to: 'warning',
+        text: 'Reach 50 depositors of at least 0.1 ETH whose accounts come from 24 words.',
+      },
       sources: [
         {
           title: 'A note opens only with both ML-KEM-768 and secp256k1',

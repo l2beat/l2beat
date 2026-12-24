@@ -8,12 +8,12 @@ const VERIFICATION =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source and a release that users can rebuild and load by its hash.',
+  text: 'Publish the source and a release that users can rebuild and load by its hash. Let the passkey or the backup file unlock that copy.',
 } as const
 
 const CROWD = {
   to: 'good',
-  text: 'Let anyone verify that at least 1,000 accounts use Cloaked.',
+  text: 'Let each account claim one public token at an address of its own. Reach 1,000 claims.',
 } as const
 
 const FEE_PAYERS = {
@@ -73,7 +73,7 @@ export const cloakedParties = defineParties({
       text: "Cloaked's server holds your viewing key and creates every address.",
       improvement: {
         to: 'good',
-        text: "Create addresses and keep the viewing key on the device. Read the chain through the user's own RPC. Relay payments through a built-in IP-hiding route without naming the account.",
+        text: "Create addresses and find payments on the device with a new viewing key that never leaves it. Read the chain and send payments through the user's own RPC or a built-in IP-hiding route.",
       },
       sources: [
         {

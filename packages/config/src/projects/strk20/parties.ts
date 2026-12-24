@@ -60,7 +60,7 @@ export const strk20Parties = defineParties({
       text: "Starknet Holdings' gateway receives your viewing key, which opens your whole history. Payments and withdrawals can avoid that with your own discovery service and prover. Deposits cannot.",
       improvement: {
         to: 'warning',
-        text: 'Discover notes and prove payments on the device. Screen deposits without sending the viewing key to the prover.',
+        text: 'Give the screening signature to users who prove their own deposits.',
       },
       sources: [
         {
@@ -115,7 +115,7 @@ export const strk20Parties = defineParties({
       text: "The auditor key opens every user's viewing key and history. StarkWare names Financial Privacy Inc as its holder. The 7/12 multisig can replace it at once.",
       improvement: {
         to: 'warning',
-        text: 'Stop encrypting viewing keys to the auditor. Delay upgrades by 7 days.',
+        text: 'Stop encrypting viewing keys and user addresses to the auditor and let users replace their viewing key. Delay every multisig change by 7 days.',
       },
       sources: [
         {
@@ -134,7 +134,7 @@ export const strk20Parties = defineParties({
       text: "StarkWare's sequencers can leave out your withdrawal. Starknet has no way to force it. The screener can refuse your deposit.",
       improvement: {
         to: 'warning',
-        text: 'Accept deposits without the screener. Delay upgrades and pauses by 7 days, once Starknet lets users force transactions.',
+        text: 'Let users force transactions on Starknet and deposit without the screener. Delay every multisig change by 7 days.',
       },
       sources: [
         FORCED_INCLUSION,
@@ -149,7 +149,7 @@ export const strk20Parties = defineParties({
       text: 'The 7/12 multisig can upgrade the pool at once and take the pooled funds.',
       improvement: {
         to: 'warning',
-        text: 'Delay upgrades by 7 days, once Starknet lets users force transactions.',
+        text: "Give upgrade rights only to a public council that meets Stage 1. Remove the 2/4 multisig's right to upgrade.",
       },
       sources: [{ section: 'upgrades-and-governance' }, FORCED_INCLUSION],
     },
@@ -160,7 +160,7 @@ export const strk20Parties = defineParties({
       text: 'Breaking elliptic curves opens every note and links past payments.',
       improvement: {
         to: 'warning',
-        text: 'Encrypt notes and viewing keys with a post-quantum key exchange. Use viewing keys that do not come from a wallet signature.',
+        text: 'Replace the onchain viewing keys with random post-quantum keys. Reach 50 depositors who use them.',
       },
       sources: [
         {

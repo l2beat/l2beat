@@ -47,7 +47,7 @@ const RELEASE = {
 export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
   const TIMELOCK = {
     to: 'warning',
-    text: "Delay upgrades by 7 days. Let the wallet withdraw without Hinkal's servers.",
+    text: `Raise the timelock from ${v.upgradeDelay} to 7 days. Let the wallet withdraw without Hinkal's servers.`,
   } as const
   return defineParties({
     scope:
@@ -96,7 +96,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: "Hinkal's enclave holds a key that opens every note. The wallet accepts any enclave that Hinkal runs, whatever its code. The relayers learn which notes each payment spends.",
         improvement: {
           to: 'good',
-          text: "Stop encrypting notes to the enclave's key, prove on the device by default and hide spent notes from the relayers. Keep public accounts off Hinkal's servers and let users set their own RPC.",
+          text: 'Prove on the device and stop sending Hinkal note keys, spent notes and public accounts. Let users set their own RPC and send every request through a built-in IP-hiding route.',
         },
         sources: [
           {
@@ -122,7 +122,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: "Every withdrawal needs proving keys that only Hinkal's server provides. The extension also submits only through Hinkal's relayers.",
         improvement: {
           to: 'good',
-          text: "Ship the proving keys with the app. Let it sync from the chain and submit without Hinkal's servers.",
+          text: "Ship the proving keys with the app. Let it sync and submit through any RPC without Hinkal's servers.",
         },
         sources: [
           {
@@ -190,7 +190,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: 'Breaking elliptic curves opens every note and links past payments.',
         improvement: {
           to: 'warning',
-          text: "Encrypt notes with a post-quantum key exchange. Publish no curve points derived from the account's key.",
+          text: 'Encrypt notes to post-quantum keys and publish no curve points of the account. Reach 50 depositors who use them.',
         },
         sources: [
           {

@@ -18,7 +18,7 @@ const ATOMIC_SETTLEMENT = {
   text: 'Offer atomic swaps, which need no bridge, signer committee or pausable contract.',
 } as const
 const ATOMIC_SWAPS =
-  'Offer atomic swaps, which either settle or refund both sides and which anyone can serve.'
+  'Offer atomic swaps that anyone can serve. Each must settle or refund both sides.'
 
 export const zcashNearIntentsParties = defineParties({
   scope:
@@ -72,7 +72,7 @@ export const zcashNearIntentsParties = defineParties({
       text: "Intents Technology sees the addresses and amounts of both swaps. The block server sees where your wallet's last download stopped, which can date the first one.",
       improvement: {
         to: 'warning',
-        text: 'Start block downloads at a fixed weekly height. Send the same private queries and status checks whether or not the wallet has activity.',
+        text: "Start every wallet's block download at the same weekly height. Send private queries and status checks on a fixed schedule.",
       },
       sources: [
         {

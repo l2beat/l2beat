@@ -113,7 +113,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
         text: "Sunnyside Labs' enclave reads every transfer and note. Its code is unpublished. The contracts accept transfers only from the company's relay.",
         improvement: {
           to: 'warning',
-          text: "Publish the enclave's code and let the contracts accept only its attested image. Delay upgrades by 7 days and give auditors no access to past activity.",
+          text: 'Let the contracts accept only an attested enclave that users can rebuild. Delay every admin change by 7 days and keep earlier activity closed to new auditors.',
         },
         sources: [
           {
@@ -129,7 +129,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
         text: `The relay can refuse your payment or withdrawal. A forced withdrawal takes ${delay} and publishes your account and the notes it spends.`,
         improvement: {
           to: 'warning',
-          text: 'Let users prove and submit private withdrawals themselves. Delay upgrades by 7 days.',
+          text: 'Let users prove and submit private withdrawals themselves. Delay every change by both multisigs by 7 days.',
         },
         sources: [
           {
@@ -147,7 +147,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
         text: `The ${multisig} multisig can upgrade the pool at once and take the pooled funds. A forced withdrawal takes ${delay}.`,
         improvement: {
           to: 'warning',
-          text: `Delay upgrades by 14 days. Release a tool for the forced withdrawal, which takes ${delay}.`,
+          text: 'Let users prove and submit private withdrawals themselves. Delay every change by both multisigs by 7 days.',
         },
         sources: [
           { section: 'upgrades-and-governance' },
@@ -161,7 +161,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
         text: 'Breaking elliptic curves links past payments. It opens every note except those from portal deposits.',
         improvement: {
           to: 'warning',
-          text: 'Encrypt notes with a post-quantum key exchange. This also needs the 50 depositors of the Public change.',
+          text: 'Encrypt notes to post-quantum keys. Reach 50 depositors who use them.',
         },
         sources: [
           {

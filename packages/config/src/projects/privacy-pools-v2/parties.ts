@@ -58,7 +58,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: 'About 180 addresses have deposited enough for the same 0.1 ETH withdrawal. Only approved deposits give cover. The public list hides how many those are.',
         improvement: {
           to: 'good',
-          text: 'Reach 1,000 depositors of at least 0.1 ETH who keep their funds in the pool.',
+          text: 'Reach 1,000 approved depositors of at least 0.1 ETH. Publish a proof of their number with each approval list.',
         },
         sources: [
           {
@@ -115,7 +115,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: '0xbow runs the only relayer in the app. Without it you need custom software and a copy of the latest approval list (ASP) to withdraw privately.',
         improvement: {
           to: 'good',
-          text: "Let the app submit a withdrawal without a relayer. Load the approval list and 0xbow's encryption key from IPFS.",
+          text: "Let the app submit a withdrawal without a relayer. Ship 0xbow's encryption key with the app and load the approval list from IPFS copies that others keep.",
         },
         sources: [
           {
@@ -152,7 +152,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: '0xbow can publish an approval list (ASP) that holds only your deposit among decoys. Your next withdrawal then points to it. The app cannot tell decoys from deposits.',
         improvement: {
           to: 'warning',
-          text: 'Prove with each list that it covers at least 50 depositors of ETH. Let the app refuse any other list.',
+          text: `Prove with each list that it covers at least 50 depositors of ETH and let the app refuse any other. Delay every change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {
@@ -171,7 +171,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: `0xbow can drop your deposit from the approval list or never add it. The ${multisig} multisig can pause withdrawals at once. You can then only take the deposit back in public (ragequit).`,
         improvement: {
           to: 'warning',
-          text: 'Approve deposits automatically after a fixed wait and delay removals, pauses and upgrades by 7 days. Let the app deposit ETH without converting it to Aave shares.',
+          text: `Let anyone post an approval list and let the app deposit plain ETH. Let each pause end by itself and delay every other change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {
@@ -186,7 +186,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: `The ${multisig} multisig can replace the vault at once and take the pooled funds. Aave voters can take the ETH behind the shares after about 5 days.`,
         improvement: {
           to: 'warning',
-          text: 'Delay upgrades by 7 days. Let the app deposit ETH without converting it to Aave shares.',
+          text: `Delay every change by the ${multisig} multisig by 7 days. Let the app deposit plain ETH instead of Aave shares.`,
         },
         sources: [
           { contract: 'PoolVault', title: 'Upgradeable by the multisig' },
@@ -200,7 +200,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: 'Breaking elliptic curves opens the notes of every registered account and links its withdrawals to its deposits.',
         improvement: {
           to: 'warning',
-          text: 'Encrypt notes and deposit data with a post-quantum key exchange. Create keys at random instead of from a wallet signature.',
+          text: 'Encrypt notes and deposit data to random post-quantum keys. Reach 50 depositors who use them.',
         },
         sources: [
           {
