@@ -1921,6 +1921,72 @@
       }
     ]
   },
+  "meson-onesided": {
+    "description": "Meson swaps with chains we do not capture",
+    "txs": [
+      // Arbitrum -> Tron
+      {
+        "chain": "arbitrum",
+        "tx": "0x0623ebd360131e12b148c495eb47c08f5c297d78be7a2d813f085b4e4bafe460"
+      },
+      // Ethereum -> Solana
+      {
+        "chain": "ethereum",
+        "tx": "0x0fbcda4015f7b30931c2e4283267b0bed99ebd7e16082438940c85f6c9236f18"
+      },
+      // X Layer -> BNB Smart Chain
+      {
+        "chain": "bsc",
+        "tx": "0x0e46637659823f885382d1bf7f1b75a124776933acfd7a5ad39e7f01c13a40b0"
+      },
+      // Plasma -> BNB Smart Chain
+      {
+        "chain": "bsc",
+        "tx": "0x77ad97b65c6cb59e6710656cfa57bae4c88e998adf724a5dde08275b484a4927"
+      }
+    ],
+    "expects": {
+      "messages": [],
+      "transfers": [
+        {
+          "type": "mesonSwap.Transfer",
+          "bridgeType": "nonMinting",
+          "src": {
+            "event": { "ctx": { "chain": "arbitrum" } },
+            "financials": { "symbol": "USD₮0" }
+          },
+          "dst": { "chain": "tron" }
+        },
+        {
+          "type": "mesonSwap.Transfer",
+          "bridgeType": "nonMinting",
+          "src": {
+            "event": { "ctx": { "chain": "ethereum" } },
+            "financials": { "symbol": "USDT" }
+          },
+          "dst": { "chain": "solana" }
+        },
+        {
+          "type": "mesonSwap.Transfer",
+          "bridgeType": "nonMinting",
+          "src": { "chain": "xlayer" },
+          "dst": {
+            "event": { "ctx": { "chain": "bsc" } },
+            "financials": { "symbol": "USDT" }
+          }
+        },
+        {
+          "type": "mesonSwap.Transfer",
+          "bridgeType": "nonMinting",
+          "src": { "chain": "plasma" },
+          "dst": {
+            "event": { "ctx": { "chain": "bsc" } },
+            "financials": { "symbol": "USDT" }
+          }
+        }
+      ]
+    }
+  },
   "cctpv1": {
     "loadConfigs": ["cctp-v1"],
     "txs": [

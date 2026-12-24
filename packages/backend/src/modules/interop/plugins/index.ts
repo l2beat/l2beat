@@ -188,7 +188,7 @@ export function createInteropPlugins(
       new CircleGatewayPlugIn(deps.configs, deps.oneSidedChains),
       new CelerPlugIn(),
       new ButterNetworkPlugin(deps.oneSidedChains),
-      new MesonPlugin(),
+      new MesonPlugin(deps.oneSidedChains),
       new CCIPPlugin(deps.configs, deps.oneSidedChains),
       new CentriFugePlugin(deps.oneSidedChains),
       {
