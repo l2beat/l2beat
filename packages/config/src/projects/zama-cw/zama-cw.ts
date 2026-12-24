@@ -405,7 +405,7 @@ export const zamaCw: BaseProject = {
           name: 'Zerion',
           icon: 'zerion',
           finding:
-            "Decrypts the user's confidential balances on Zerion's servers, so Zerion sees every amount the user reveals.",
+            "Decrypts your confidential balances on Zerion's servers. Zerion sees every amount you reveal.",
           fix: 'Decrypt balances on the device under a key only the device holds.',
           source:
             'https://github.com/zeriontech/zerion-wallet-extension/blob/f6d7b5bd0326fb641e5d4a0f8609e1c2346a5910/docs/adr/0007-signed-permits-live-in-storage-session.md?plain=1#L5',
@@ -414,7 +414,7 @@ export const zamaCw: BaseProject = {
           name: 'Bron',
           icon: 'bron',
           finding:
-            "Ties the wallet to the user's name and email in a Bron account, which its store listing says Bron shares with other companies.",
+            'Ties your wallet to a Bron account with your name and email. Its store listing says that Bron shares them with other companies.',
           fix: 'Let users create and use a wallet without giving a name or email.',
           source:
             'https://play.google.com/store/apps/datasafety?id=org.bron.mobile',

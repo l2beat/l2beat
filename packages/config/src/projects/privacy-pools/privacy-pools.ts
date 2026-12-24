@@ -218,8 +218,8 @@ export const privacyPools: BaseProject = {
           name: 'v1.privacypools.com',
           icon: 'privacy-pools',
           finding:
-            "0xbow serves the website anew at each visit, so a changed build could read the user's recovery phrase.",
-          fix: 'Serve each build under an onchain pin, such as an ENS contenthash, so every code change shows onchain.',
+            '0xbow can change the page at any visit and read your recovery phrase.',
+          fix: 'Put each release on IPFS with a build recipe that gives the same hash.',
           source: 'https://v1.privacypools.com',
           checked: '2026-12-21',
         },
@@ -227,7 +227,7 @@ export const privacyPools: BaseProject = {
           name: 'Cloaked web app',
           icon: 'cloaked',
           finding:
-            'Its relay submits both the deposit and the withdrawal, and Cloaked keeps which belong together.',
+            'Its relay submits both your deposit and your withdrawal. Cloaked records which belong together.',
           fix: 'Track notes on the device and send withdrawals to a relayer with no tie to the Cloaked account.',
           source: 'https://clkd.xyz/docs/privacy',
           checked: '2026-12-21',
@@ -235,7 +235,7 @@ export const privacyPools: BaseProject = {
         {
           name: 'moneysurfer',
           finding:
-            'Resumes each sync where its last run stopped, so the RPC can tie the deposit run to the withdrawal run across IPs.',
+            'Resumes each sync where the last one stopped. The RPC can match your deposit session to your withdrawal session, even from another IP address.',
           fix: "Start every sync at the pool's deployment block.",
           source:
             'https://github.com/microprivacy/moneysurfer/blob/82ee3fab36e02c4c0018d3f7a095bfb9fd737b25/src/v1/chain.ts#L456-L493',
@@ -244,7 +244,7 @@ export const privacyPools: BaseProject = {
           name: 'kohaku-cli',
           icon: 'kohaku-cli',
           finding:
-            'Its release rebuilds from public source, but it cannot withdraw deposits made on v1.privacypools.com. It withdraws only through its own paymaster contract, which marks each withdrawal onchain as made with this app.',
+            'Withdraws only through its own paymaster contract. Each withdrawal shows onchain that it was made with this app. It cannot withdraw deposits made on v1.privacypools.com.',
           fix: 'Offer the relayers Ambire uses as a withdrawal path.',
           source:
             'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/plugins.ts#L252-L256',

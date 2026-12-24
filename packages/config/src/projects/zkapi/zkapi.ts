@@ -190,8 +190,8 @@ export const zkapi: BaseProject = {
           name: 'openzk.app',
           icon: 'openzk-app',
           finding:
-            "Sends request proofs and withdrawals through OpenZK's own server, so OpenZK also sees each request's time and budget.",
-          fix: "Send zkAPI calls straight to Open Anonymity's servers, so only the operator sees them, as in OA Chat.",
+            "Sends request proofs and withdrawals through OpenZK's server. OpenZK also sees the time and budget of each request.",
+          fix: "Send zkAPI calls straight to Open Anonymity's servers, as OA Chat does.",
           source: 'https://openzk.app/zkapi/browser-config.json',
           checked: '2026-12-21',
         },

@@ -290,7 +290,7 @@ export const railgun: BaseProject = {
           name: 'Railway',
           icon: 'railway',
           finding:
-            "Asks a PPoI node about the user's notes in batches without Tor, so the node can tie them together and to the user's IP.",
+            'Asks a PPoI node about your notes in batches and without Tor. The node can link them to each other and to your IP address.',
           fix: 'Build PPoI from a local copy of the lists, as RailOxide does.',
           source:
             'https://github.com/Railgun-Community/wallet/blob/5c9d04c844879b8377d91775052e88c836b48730/src/services/poi/wallet-poi-node-interface.ts#L140-L176',
@@ -299,7 +299,7 @@ export const railgun: BaseProject = {
           name: 'Anon Wallet',
           icon: 'anon-wallet',
           finding:
-            "Asks Anon's server for every stealth account's balance in one burst per chain, so Anon can link them to each other and to the user's IP.",
+            "Asks Anon's server for the balances of all your stealth accounts at once. Anon can link them to each other and to your IP address.",
           fix: "Read stealth account balances from the user's RPC only.",
           source:
             'https://chromewebstore.google.com/detail/anon-wallet-private-evm-w/gnkbgepgknkbhnnbaihklcfkjhbclajk',
@@ -309,7 +309,7 @@ export const railgun: BaseProject = {
           name: 'Terminal Wallet',
           icon: 'terminal-wallet',
           finding:
-            "Asks a PPoI node about the user's notes in batches without Tor, so the node can tie them together and to the user's IP.",
+            'Asks a PPoI node about your notes in batches and without Tor. The node can link them to each other and to your IP address.',
           fix: 'Build PPoI from a local copy of the lists, as RailOxide does.',
           source:
             'https://github.com/Terminal-Wallet/terminal-wallet-cli/blob/503d322dda11da81b47178bbd514dc258825a2bc/src/railgun/engine/engine.ts#L144-L155',
@@ -318,7 +318,7 @@ export const railgun: BaseProject = {
           name: 'Faceless',
           icon: 'faceless',
           finding:
-            "Asks a PPoI node about the user's notes in batches, so the node can tie them together.",
+            'Asks a PPoI node about your notes in batches. The node can link them to each other.',
           fix: 'Build PPoI from a local copy of the lists, as RailOxide does.',
           source: 'https://facelessprivacy.eth.limo',
           checked: '2026-10-30',
@@ -327,7 +327,7 @@ export const railgun: BaseProject = {
           name: 'kohaku-cli',
           icon: 'kohaku-cli',
           finding:
-            'Unshields only through its own paymaster contract, which marks each unshield onchain as made with this app, among few others.',
+            'Unshields only through its own paymaster contract. Each unshield shows onchain that it was made with this app, which few people use.',
           fix: 'Offer the public broadcasters as an unshield path, as RailOxide does.',
           source:
             'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/plugins.ts#L342-L358',

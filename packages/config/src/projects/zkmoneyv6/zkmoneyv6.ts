@@ -582,8 +582,8 @@ export const zkmoneyv6: BaseProject = {
           name: 'zk.money web wallet',
           icon: 'zkmoney',
           finding:
-            "Runs whatever code Aztec Labs' server sends on each visit, so a changed build could read the user's viewing keys.",
-          fix: 'Serve each build under an onchain pin, such as an ENS contenthash, so every code change shows onchain.',
+            'Aztec Labs can change the page at any visit and read your viewing keys.',
+          fix: 'Put each release on IPFS with a build recipe that gives the same hash.',
           source: 'https://wallet.zk.money',
           checked: '2026-12-21',
         },

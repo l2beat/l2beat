@@ -37,7 +37,7 @@ export const REFERENCE_APP = {
       name: 'tacit.finance',
       icon: 'tacit-finance',
       finding:
-        'Opens an account only from a wallet signature, so a withdrawal without a gift link needs the depositing wallet connected, and its RPC provider sees that address.',
+        'Opens an account only from a wallet signature. Without a gift link you withdraw with the depositing wallet connected, whose address its RPC provider sees.',
       fix: 'Offer an account from 24 words, as tacit.wei does.',
       source: WALLET + 'remember.js#L45-L60',
     },
