@@ -6,10 +6,9 @@ import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
 export const CIRCUITS_REPOSITORY =
   'https://github.com/Hinkal-Protocol/Hinkal-Contracts-Circuits'
 export const CIRCUITS_COMMIT = '61b6839aa80fc0c33bfdcde0323753c83cb2ce67'
-const CIRCUITS = `${CIRCUITS_REPOSITORY}/blob/${CIRCUITS_COMMIT}/circuits/`
-const SDK = 'https://unpkg.com/@hinkal/common@0.4.1/common/src/'
-const ANONYMITY =
-  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-anonymity.md'
+const SDK = 'https://app.unpkg.com/@hinkal/common@0.4.1/files/common/src/'
+const VERIFICATION =
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/'
 export const REFERENCE_APP = {
   name: 'Hinkal Wallet',
   url: 'https://chromewebstore.google.com/detail/hinkal-wallet/khfjgapjfcdoffmklchibpepboholpbe',
@@ -63,7 +62,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         sources: [
           {
             title: 'Count of depositors at Ethereum block 26,696,515',
-            url: ANONYMITY,
+            url: VERIFICATION + 'verificationSteps-anonymity.md',
             checked: '2026-12-24',
           },
           { contract: 'Hinkal', title: 'Every transaction names its tokens' },
@@ -105,15 +104,16 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
             checked: '2026-11-24',
           },
           {
-            title:
-              'Hinkal Wallet 0.0.65 accepts any enclave that runs under one Google service account',
-            url: REFERENCE_APP.url,
-            checked: '2026-12-24',
+            title: 'The wallet checks who runs the enclave and skips its code',
+            url:
+              VERIFICATION +
+              'verificationSteps-wallet.md#which-enclaves-does-the-wallet-accept',
+            checked: '2026-12-25',
           },
           {
-            title: 'Relay requests carry the spent notes and their amounts',
-            url: `${SDK}functions/pre-transaction/buildCommitmentValidationData.mjs`,
-            checked: '2026-11-24',
+            title: 'Each relay request names the spent notes',
+            url: `${SDK}functions/web3/functionCalls/transactCallRelayer.mjs#L12-L27`,
+            checked: '2026-12-25',
           },
         ],
       },
@@ -131,31 +131,33 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
             checked: '2026-12-24',
           },
           {
-            title: "Local proving starts from Hinkal's snapshots",
-            url: `${SDK}API/fetchCommitmentsCache.mjs#L1-L14`,
-            checked: '2026-12-15',
+            title: "Payments go to Hinkal's relay API",
+            url: `${SDK}functions/web3/functionCalls/transactCallRelayer.mjs#L12-L27`,
+            checked: '2026-12-25',
           },
         ],
       },
       safety: {
         sentiment: 'warning',
-        text: 'If you pay gas in any token but ETH, Hinkal can inflate the fee. With ETH the wallet signs recipient, amount and fee. Hinkal can still report a payment as failed and execute it next to your second try.',
+        text: 'If you pay gas in another token than you send, Hinkal can inflate the fee. With ETH for both, the wallet signs recipient, amount and fee. Hinkal can still report a payment as failed and execute it, and you pay twice if you try again.',
         improvement: {
           to: 'good',
           text: 'Convert the fee at a price the user has seen. Give each payment a short expiry and let a second try cancel the first.',
         },
         sources: [
           {
-            title:
-              'Hinkal Wallet 0.0.65 recomputes the signed hash (ENCLAVE_PREPARE_TX_HASH_MISMATCH)',
-            url: REFERENCE_APP.url,
+            title: 'The fee with false prices',
+            url: VERIFICATION + 'verificationSteps-fee.md',
             checked: '2026-12-24',
           },
           {
-            title: 'The fee with false prices',
-            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-fee.md',
-            checked: '2026-12-24',
+            title: 'The wallet recomputes the hash it signs',
+            url:
+              VERIFICATION +
+              'verificationSteps-wallet.md#what-does-the-wallet-sign',
+            checked: '2026-12-25',
           },
+          { contract: 'Hinkal', title: 'transact checks no deadline' },
         ],
       },
     },
@@ -203,13 +205,14 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         },
         sources: [
           {
-            title: 'One constant Curve25519 key opens every note',
-            url: `${SDK}constants/protocol.constants.mjs`,
-            checked: '2026-11-24',
+            title: 'Each note is sealed to Curve25519 keys',
+            url: `${SDK}crypto/ecdh-sealed-keys.mjs#L21-L28`,
+            checked: '2026-12-25',
           },
           {
-            title: 'Each spend publishes two points tied to the account key',
-            url: `${CIRCUITS}StealthAddressCalculator.circom#L22-L33`,
+            contract: 'HinkalHelper',
+            title:
+              'Two points tied to the account key are public inputs of every proof',
           },
         ],
       },
@@ -228,7 +231,7 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Pay in ETH on Ethereum. Send only if the wallet shows the gas fee in ETH, since Hinkal can inflate it in any other token. Skip scheduled sends, deposit addresses and bridges.',
+    text: 'Pay in ETH on Ethereum. Send only if the wallet shows the gas fee in ETH. If you pay gas in another token than you send, Hinkal can inflate the fee. Skip scheduled sends, deposit addresses and bridges.',
   },
   {
     name: 'Wait',

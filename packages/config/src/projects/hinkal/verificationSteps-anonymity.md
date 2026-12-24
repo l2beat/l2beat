@@ -1,6 +1,6 @@
 # How many addresses could have made the same 0.1 ETH withdrawal?
 
-At [Ethereum block 26,696,515](https://etherscan.io/block/26696515), 24 December 2026, 72 addresses had deposited at least 0.1 ETH at once and not taken it back.
+At [Ethereum block 26,696,515](https://etherscan.io/block/26696515), 23 December 2026, 72 addresses had deposited at least 0.1 ETH at once and not taken it back.
 
 | Token | Amount | Addresses with one such deposit | Without addresses that got 90% back | Deposited in the last 90 days |
 | --- | --- | ---: | ---: | ---: |

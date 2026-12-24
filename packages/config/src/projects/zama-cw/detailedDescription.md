@@ -38,7 +38,7 @@ The operators also generated the setup for the proofs that come with encrypted a
 
 ### Paying the Gateway directly
 
-[One caller](https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#check-a-caller-paid-withdrawal) paid the Gateway fees and received 10 USDC on Ethereum. At the time one coprocessor signature sufficed. We also tested two proofs with the three signatures required today. The wrapper accepted both in simulation. A successful transfer call alone cannot show how much the recipient received.
+[One caller](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#check-a-caller-paid-withdrawal) paid the Gateway fees and received 10 USDC on Ethereum. At the time one coprocessor signature sufficed. We also tested two proofs with the three signatures required today. The wrapper accepted both in simulation. A successful transfer call alone cannot show how much the recipient received.
 
 ### Fees
 

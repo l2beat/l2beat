@@ -36,12 +36,11 @@ const WEBSITE = `${REFERENCE_APP.source.repository}/blob/${REFERENCE_APP.source.
 export const MONOREPO_REPOSITORY =
   'https://github.com/0xbow-io/privacy-pools-v2-monorepo'
 export const MONOREPO_COMMIT = '61fac03acd1fc306164ddc234f7fac4147d04493'
-const MONOREPO = `${MONOREPO_REPOSITORY}/blob/${MONOREPO_COMMIT}/`
+/** Source of SDK 1.2.0, the version in the release bundle. */
+const SDK = `${MONOREPO_REPOSITORY}/blob/c06c4b984da848cf517ee4a3e9b933d3188c06e0/`
 
 const VERIFICATION =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/'
-const RECOVERY =
-  'https://github.com/l2beat/l2beat/blob/c9a1f4ccb1638d365b9d0e307c923d9c08e302de/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md'
 
 const RELEASE = {
   section: 'reference-app',
@@ -66,11 +65,10 @@ export function privacyPoolsV2Parties(multisig: string) {
             checked: '2026-12-24',
             url: VERIFICATION + 'verificationSteps-anonymity.md',
           },
-          { section: 'privacy-approved-list' },
           {
-            title: 'Transact circuit',
-            url:
-              MONOREPO + 'packages/circuits/circuits/templates/Transact.circom',
+            title: "0xbow's feed of declined deposits",
+            url: 'https://api-v2.0xbow.io/labels/rejected?chainId=1',
+            checked: '2026-12-25',
           },
         ],
       },
@@ -84,7 +82,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       safety: {
         sentiment: 'good',
-        text: 'You run a fixed release that matches its public source. It signs your withdrawals and holds the files that prove them.',
+        text: 'You run a fixed release that matches its public source. It holds the key that authorises your withdrawals and the files that prove them.',
         sources: [RELEASE],
       },
     },
@@ -92,7 +90,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       who: "0xbow's relayer and data feeds, public RPC endpoints",
       privacy: {
         sentiment: 'bad',
-        text: 'Every request tells 0xbow that you run the release bundle, which few people do. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
+        text: 'Requests to 0xbow name the release bundle, which few people run. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
         improvement: {
           to: 'good',
           text: 'Send every request through the built-in Nym client from the first load. Make requests from local copies look like those of the website.',
@@ -109,27 +107,22 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: 'A private withdrawal needs the latest approval list (ASP). Only 0xbow can supply it, since Ethereum shows only its root. 0xbow also runs the only relayer in the app.',
+        text: "0xbow publishes the approval list (ASP) that every private withdrawal needs and runs the only relayer in the app. Ethereum shows only the list's root and IPFS address. We found no other copy.",
         improvement: {
           to: 'warning',
           text: 'Publish every change to the approval list on Ethereum.',
         },
         sources: [
           {
-            title: 'The withdrawal screen needs a quote from the relayer',
-            url: WEBSITE + 'components/withdraw-modal-provider.tsx#L4504-L4518',
-          },
-          {
-            title: 'Withdrawal without the relayer',
-            checked: '2026-12-19',
-            url: RECOVERY,
-          },
-          {
-            title: 'Only 0xbow hosts the approval list',
+            title: 'Who serves the approval list',
             checked: '2026-12-24',
             url:
               VERIFICATION +
               'verificationSteps-recovery.md#who-keeps-the-approval-list',
+          },
+          {
+            title: 'The app knows one relayer',
+            url: WEBSITE + 'config/prod-deployments.ts#L42-L55',
           },
         ],
       },
@@ -138,9 +131,12 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: 'Your proof fixes recipient, amount and fee.',
         sources: [
           {
-            title: 'What the payout contract accepts',
-            checked: '2026-12-19',
-            url: RECOVERY + '#check-what-the-router-accepts',
+            contract: 'PoolVault',
+            title: 'transact binds the proof to amount and payout data',
+          },
+          {
+            contract: 'PPRouterETH',
+            title: 'Recipient and fee come from the bound data',
           },
         ],
       },
@@ -164,6 +160,7 @@ export function privacyPoolsV2Parties(multisig: string) {
             title: 'transact accepts only the latest list',
           },
           { section: 'privacy-approved-list' },
+          { section: 'upgrades-and-governance' },
         ],
       },
       liveness: {
@@ -183,7 +180,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${multisig} multisig can replace the vault at once and take the pooled funds. Aave voters can take the ETH behind the shares after about 5 days.`,
+        text: `The ${multisig} multisig can replace the vault at once and take the pooled funds. Aave voters can take the ETH behind the shares after at least 5 days.`,
         improvement: {
           to: 'warning',
           text: `Delay every change by the ${multisig} multisig by 7 days. Let the app deposit plain ETH instead of Aave shares.`,
@@ -210,14 +207,13 @@ export function privacyPoolsV2Parties(multisig: string) {
           {
             title: 'Change notes are encrypted to your own viewing key',
             url:
-              MONOREPO +
-              'packages/core-sdk/src/services/poolSessions/TransactOrchestrator.ts#L439-L462',
+              SDK +
+              'packages/core-sdk/src/services/poolSessions/TransactOrchestrator.ts#L458-L482',
           },
           {
             title: 'Account keys come from a wallet signature',
             url:
-              MONOREPO +
-              'packages/evm-sdk/src/services/CryptoService.ts#L119-L154',
+              SDK + 'packages/evm-sdk/src/services/CryptoService.ts#L119-L154',
           },
         ],
       },

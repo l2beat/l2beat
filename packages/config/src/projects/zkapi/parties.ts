@@ -82,7 +82,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
         sources: [
           {
             title: 'Active deposits at Ethereum block 26,670,654',
-            url: 'https://github.com/l2beat/l2beat/blob/f97e06fa2764b82919dee81173671b06d8aa2314/packages/config/src/projects/zkapi/verificationSteps-anonymity.md',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-anonymity.md',
           },
           {
             title: 'Authorization is an HTTP request to the operator',

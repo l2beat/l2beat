@@ -10,7 +10,7 @@ The portal checks that you held unspent notes at the freeze. The enclave reads t
 
 ### Choosing a recovery node
 
-To keep note lookups on your computer, [restore the v5 snapshot](https://github.com/l2beat/l2beat/blob/b6a91c9d0d0b95cddec267a749e01f4d02f359fc/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#restore-the-v5-snapshot) from Arweave. Set the old network node under Settings → Endpoints to the local URL that the service prints. The change starts a fresh scan for the notes you held at the freeze.
+To keep note lookups on your computer, [restore the v5 snapshot](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#restore-the-v5-snapshot) from Arweave. Set the old network node under Settings → Endpoints to the local URL that the service prints. The change starts a fresh scan for the notes you held at the freeze.
 
 ### Hiding a refund from Aztec Labs
 
@@ -20,7 +20,7 @@ Set your own nodes for Aztec, the old network and Ethereum under Settings → En
 
 ### Withdrawing without the relay
 
-Your Ethereum wallet can [submit the refund and pay its gas](https://github.com/l2beat/l2beat/blob/f14dc1c7fc7debf119d5d5e3cc6f640ee5e9de4a/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-direct-refund-route). The withdrawal screen still checks the recipient with Aztec Labs. The wallet's public code can build the refund without that check. We tested this flow with a simulated wallet and replayed earlier settlements. We did not refund a holder's note.
+Your Ethereum wallet can [submit the refund and pay its gas](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-direct-refund-route). The withdrawal screen still checks the recipient with Aztec Labs. The wallet's public code can build the refund without that check. We tested this flow with a simulated wallet and replayed earlier settlements. We did not refund a holder's note.
 
 ### Enclave images
 
@@ -42,4 +42,4 @@ DAI deposits, payments and withdrawals were capped at {{transactionAmountCap}} e
 
 ### Source verification
 
-The [token verification steps](https://github.com/l2beat/l2beat/blob/4ea7512d30aced1892a2dc406b3f7b81143e9420/packages/config/src/projects/zkmoney/verificationSteps-token.md) compare a fresh source build with the DAI and sUSDS L2 contracts pinned by their Ethereum portals. The [verifier steps](/zk-catalog/barretenberg#verifiers) regenerate the keys and Solidity verifiers of the refund and resolver circuits. The [recovery client](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#rebuild-the-recovery-client) of Desktop rebuilds from source byte for byte.
+The [token verification steps](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-token.md) compare a fresh source build with the DAI and sUSDS L2 contracts pinned by their Ethereum portals. The [verifier steps](/zk-catalog/barretenberg#verifiers) regenerate the keys and Solidity verifiers of the refund and resolver circuits. The [recovery client](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#rebuild-the-recovery-client) of Desktop rebuilds from source byte for byte.

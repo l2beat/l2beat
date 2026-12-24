@@ -69,7 +69,7 @@ export const tacitPayParties = defineParties({
         },
         {
           title: 'The wallet code of tacit.finance leaves it empty',
-          url: TACIT + 'dapp/evm-pool-wallet.js#L933',
+          url: TACIT + 'dapp/evm-pool-wallet.js#L934',
         },
       ],
     },
@@ -144,7 +144,10 @@ export const tacitPayParties = defineParties({
           title: 'The page accepts a higher fee by itself',
           url: PAGE + '#L2771-L2779',
         },
-        { contract: 'TacitEvmPool' },
+        {
+          contract: 'TacitEvmPool',
+          title: 'transact checks recipient, amount and fee against the proof',
+        },
       ],
     },
   },
@@ -153,12 +156,14 @@ export const tacitPayParties = defineParties({
     privacy: {
       sentiment: 'good',
       text: 'Only its owner can open a note. The pool has no administrator.',
-      sources: [{ contract: 'TacitEvmPool' }],
+      sources: [
+        { contract: 'TacitEvmPool', title: 'No owner and no view key' },
+      ],
     },
     liveness: {
       sentiment: 'good',
       text: 'No one can pause the pool.',
-      sources: [{ contract: 'TacitEvmPool' }],
+      sources: [{ contract: 'TacitEvmPool', title: 'No pause function' }],
     },
     safety: {
       sentiment: 'good',
@@ -187,7 +192,7 @@ export const tacitPayParties = defineParties({
     },
     safety: setupPower(
       TRUSTED_SETUPS.TacitPay,
-      'Forging withdrawals takes the secrets of all 176 contributions to the second phase of the trusted setup. Almost all are anonymous and could come from one party.',
+      'The second phase of the trusted setup has 176 contributions. Almost all are anonymous and could come from one party, which could then forge withdrawals.',
       { immutable: true },
     ),
   },

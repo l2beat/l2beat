@@ -12,17 +12,16 @@ const AMBIRE_COMMON =
 // @kohaku-eth/privacy-pools 0.1.0-alpha.41, the SDK Ambire 7.2.3 bundles.
 const KOHAKU =
   'https://github.com/ethereum/kohaku/blob/1852494e902db7166ecd2eb48e2702cc09102f9b/packages/privacy-pools/src/'
+
 // v1.2.1, the circuits behind the verified verifiers.
 const CIRCUITS =
   'https://github.com/0xbow-io/privacy-pools-core/blob/a80836a47451e662f127af17e11430ffa976c234/packages/circuits/circuits/'
-
 const VERIFICATION =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/'
 
 const RELEASE = {
-  title: 'Ambire release archive and checksums',
-  url: 'https://github.com/AmbireTech/extension/releases/tag/v7.2.3',
-  checked: '2026-12-21',
+  section: 'reference-app',
+  title: 'Release hash and rebuild',
 } as const
 
 export function privacyPoolsParties(multisig: string) {
@@ -40,7 +39,6 @@ export function privacyPoolsParties(multisig: string) {
             url: VERIFICATION + 'verificationSteps-anonymity.md',
           },
           { section: 'privacy-approved-list' },
-          { title: 'Withdrawal circuit', url: CIRCUITS + 'withdraw.circom' },
         ],
       },
     },
@@ -49,10 +47,7 @@ export function privacyPoolsParties(multisig: string) {
       privacy: {
         sentiment: 'good',
         text: 'You run a fixed release that matches its public source. The store version updates itself and could then read your notes.',
-        sources: [
-          RELEASE,
-          { section: 'reference-app', title: 'Release hash and rebuild' },
-        ],
+        sources: [RELEASE],
       },
       safety: {
         sentiment: 'good',
@@ -70,7 +65,7 @@ export function privacyPoolsParties(multisig: string) {
       who: "Ambire's RPC, 0xbow's list feed, Fast Relay and Cloaked Relay",
       privacy: {
         sentiment: 'warning',
-        text: 'By default Ambire’s RPC sees your depositing account and your recipient. Keeping them apart takes a second browser profile and an IP-hiding route for the whole computer.',
+        text: 'By default Ambire’s RPC sees your depositing account and your recipient. Each relayer you ask sees recipient and amount. Keeping deposit and recipient apart takes a second browser profile and an IP-hiding route for the whole computer.',
         improvement: {
           to: 'good',
           text: 'Send the requests of each private account through its own Tor or Nym route inside Ambire. Look up all approved depositors at once.',
@@ -80,35 +75,28 @@ export function privacyPoolsParties(multisig: string) {
             title: 'The RPC looks up the recipient as you type it',
             url:
               AMBIRE +
-              'src/common/hooks/useReverseLookup/useReverseLookup.tsx#L33-L57',
+              'src/common/components/AddressBookContact/AddressBookContact.tsx#L83-L90',
           },
           {
             title: 'Every relayer gets recipient and amount with a quote',
             url: KOHAKU + 'state/thunks/quoteThunk.ts#L124-L135',
           },
-          {
-            title: 'Pools are read whole, without naming your deposit',
-            url: AMBIRE_COMMON + 'src/libs/privacyPools/dataService.ts#L45-L74',
-          },
         ],
       },
       liveness: {
         sentiment: 'bad',
-        text: 'A private withdrawal needs the latest approval list (ASP). Only 0xbow can supply it, since Ethereum shows only its root.',
+        text: '0xbow publishes the approval list (ASP) that every private withdrawal needs. Ethereum shows only its root and IPFS address. We found no other copy.',
         improvement: {
           to: 'warning',
           text: 'Publish every change to the approval list on Ethereum.',
         },
         sources: [
           {
-            title: 'Only 0xbow hosts the approval list',
-            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md#who-keeps-the-approval-list',
+            title: 'Who serves the approval list',
+            url:
+              VERIFICATION +
+              'verificationSteps-recovery.md#who-keeps-the-approval-list',
             checked: '2026-12-24',
-          },
-          {
-            title: 'Withdrawal without a relayer',
-            url: 'https://github.com/l2beat/l2beat/blob/a2914390526811ce8d539d66bf07702ab260fc91/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md',
-            checked: '2026-12-18',
           },
         ],
       },
@@ -183,7 +171,7 @@ export function privacyPoolsParties(multisig: string) {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'Notes are hashes onchain, which a break of elliptic curves does not open. The key behind the note secrets signs no transaction.',
+        text: 'Notes are hashes onchain, which a break of elliptic curves does not open. The note secrets come from a key apart from your Ethereum accounts.',
         sources: [
           { title: 'Commitment circuit', url: CIRCUITS + 'commitment.circom' },
           {

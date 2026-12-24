@@ -64,8 +64,8 @@ export function tornadoCashParties(governanceDelay: number) {
         },
         sources: [
           {
-            title: 'Deposits are fetched per pool and matched on your device',
-            url: APP + 'services/events.js#L90-L115',
+            title: 'The browser generates the proof',
+            url: APP + 'store/application.js#L694-L703',
           },
           {
             title: 'A missing deposit under test, and what servers see',
@@ -115,17 +115,13 @@ export function tornadoCashParties(governanceDelay: number) {
         },
         sources: [
           {
-            contract: 'InstanceRegistry',
-            title: 'The router refuses a pool that voters remove',
+            contract: 'TornadoRouter',
+            title: 'The router refuses a pool that is off the list',
           },
           {
             title: 'Withdrawal with the router closed',
             checked: '2026-12-24',
             url: VERIFICATION + 'verificationSteps-recovery.md',
-          },
-          {
-            title: 'tacit.finance deposits straight into the pool',
-            url: 'https://github.com/src-company/tacit/blob/6f7a3da0775742a85771ea8c8340b7cabb61f5cb/dapp/fixed-pool-notes.js#L264-L267',
           },
         ],
       },
@@ -154,10 +150,10 @@ export function tornadoCashParties(governanceDelay: number) {
               'verificationSteps-anonymity.md#after-a-break-of-elliptic-curves',
           },
           {
-            title: 'Deposits are Pedersen hashes on an elliptic curve',
-            url: 'https://github.com/tornadocash/circomlib/blob/c372f14d324d57339c88451834bf2824e73bbdbc/circuits/pedersen.circom',
+            title: 'Note backups are encrypted with X25519',
+            url:
+              APP + 'modules/account/store/actions/getEncryptedNote.js#L5-L15',
           },
-          { contract: 'TornadoRouter', title: 'Onchain note backups' },
         ],
       },
       safety: setupPower(
