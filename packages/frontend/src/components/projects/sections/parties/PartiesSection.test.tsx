@@ -6,6 +6,7 @@ import { expect } from 'earl'
 import upperFirst from 'lodash/upperFirst'
 import { IMPROVEMENTS } from '~/components/parties/partyDetails'
 import { renderOnServer } from '~/test/tooltipMarkup'
+import { withEmptyGlossary } from '~/test/withEmptyGlossary'
 import { PartiesSection } from './PartiesSection'
 
 const low = { sentiment: 'good', text: 'No access.' } as const
@@ -39,14 +40,16 @@ const parties = defineParties({
 
 function renderSection(isUnderReview = false) {
   return renderOnServer(
-    <PartiesSection
-      id="sovereignty"
-      title="Sovereignty"
-      sectionOrder="2"
-      projectName="Example"
-      parties={parties}
-      isUnderReview={isUnderReview}
-    />,
+    withEmptyGlossary(
+      <PartiesSection
+        id="sovereignty"
+        title="Sovereignty"
+        sectionOrder="2"
+        projectName="Example"
+        parties={parties}
+        isUnderReview={isUnderReview}
+      />,
+    ),
   )
 }
 

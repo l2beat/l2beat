@@ -1,6 +1,7 @@
 import type { PartySentiment, ProjectParties } from '@l2beat/config'
 import sumBy from 'lodash/sumBy'
 import { CustomLink } from '~/components/link/CustomLink'
+import { Markdown } from '~/components/markdown/Markdown'
 import {
   getImprovedRosetteValues,
   getPartyImprovements,
@@ -95,9 +96,9 @@ export function PartyImprovements({
                       </li>
                     ))}
                   </ul>
-                  <p className="min-w-0 grow text-paragraph-14 md:text-paragraph-15">
-                    {change.text}
-                  </p>
+                  <div className="min-w-0 grow text-paragraph-14 md:text-paragraph-15">
+                    <Markdown inline>{change.text}</Markdown>
+                  </div>
                 </li>
               ))}
             </ul>
