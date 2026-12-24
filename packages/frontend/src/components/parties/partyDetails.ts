@@ -3,8 +3,10 @@ import type {
   PartyImprovement,
   PartyProperty,
   PartySentiment,
+  PartySlice,
   ProjectParties,
 } from '@l2beat/config'
+import upperFirst from 'lodash/upperFirst'
 import type { RosetteValue } from '~/components/rosette/types'
 import { externalLinks } from '~/consts/externalLinks'
 import { PARTIES } from './partiesUi'
@@ -43,6 +45,11 @@ export const IMPROVEMENTS = {
 /** Anchor of one party's block, which its rosette slice links. */
 export function getPartyBlockId(id: PartyId): string {
   return `${PARTIES.sectionId}-${id}`
+}
+
+/** Who holds the position here, or who could in general. */
+export function getPartyHolder({ who, description }: PartySlice): string {
+  return who ?? upperFirst(description)
 }
 
 export interface PartyRosetteValue extends RosetteValue {

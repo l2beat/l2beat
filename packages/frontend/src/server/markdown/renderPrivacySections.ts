@@ -2,6 +2,7 @@
 import type { PartySource, ProjectParties } from '@l2beat/config'
 import compact from 'lodash/compact'
 import {
+  getPartyHolder,
   getPartyImprovements,
   IMPROVEMENTS,
   PARTY_PROPERTIES,
@@ -179,6 +180,7 @@ export function renderParties(
     ...parties.slices.map((slice) =>
       joinBlocks([
         heading(level, slice.label),
+        getPartyHolder(slice),
         ...slice.cells.flatMap((cell) => [
           `**${PARTY_PROPERTIES[cell.property]}** ${withSentiment(cell.text, cell.sentiment)}`,
           renderSources(cell.sources ?? []),

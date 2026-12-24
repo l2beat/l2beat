@@ -1659,17 +1659,19 @@ type Visibility =
 export type PartiesConfig = Visibility & {
   /** One outcome, from entry through recovery, on the assessed deployment. */
   scope: string
-  app: { safety: AssessedPower }
-  servers: { liveness: AssessedPower; safety: AssessedPower }
-  keyholders: { liveness: AssessedPower; safety: AssessedPower }
+  app: { who?: string; safety: AssessedPower }
+  servers: { who?: string; liveness: AssessedPower; safety: AssessedPower }
+  keyholders: { who?: string; liveness: AssessedPower; safety: AssessedPower }
   codebreaker: { safety: PartyCell }
 }
 
 export interface PartySlice {
   id: PartyId
   label: string
-  /** Who holds the position, as a sentence that completes the label. */
+  /** Who holds the position in general, as a sentence that completes the label. */
   description: string
+  /** Who holds it in this project, by name: "Hinkal", "the 2/3 multisig". */
+  who?: string
   /** Derived: the colour of the worst cell. */
   sentiment: PartySentiment
   /** Derived: the property of the worst cell, safety before privacy before liveness. Includes unreviewed cells. */

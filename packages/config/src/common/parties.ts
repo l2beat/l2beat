@@ -127,6 +127,8 @@ export function getPartyValue(
   }
 }
 
+type PartyConfig = Partial<Record<PartyProperty, PartyCell>> & { who?: string }
+
 /** Derives each slice from its cells: the worst colour and the property it names. */
 export function defineParties(config: PartiesConfig): ProjectParties {
   // Breaking cryptography can only add to the public record.
@@ -141,7 +143,7 @@ export function defineParties(config: PartiesConfig): ProjectParties {
   return {
     scope: config.scope,
     slices: PARTY_ORDER.map((id): PartySlice => {
-      const byProperty: Partial<Record<PartyProperty, PartyCell>> = config[id]
+      const { who, ...byProperty }: PartyConfig = config[id]
       const cells = PROPERTY_ORDER.flatMap((property) => {
         const cell = byProperty[property]
         if (!cell) return []
@@ -164,6 +166,7 @@ export function defineParties(config: PartiesConfig): ProjectParties {
       return {
         id,
         ...PARTIES[id],
+        who,
         sentiment,
         property:
           sentiment === 'good' || sentiment === 'neutral'

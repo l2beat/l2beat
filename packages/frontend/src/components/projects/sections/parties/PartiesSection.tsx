@@ -3,6 +3,7 @@ import { CustomLink } from '~/components/link/CustomLink'
 import { PARTIES } from '~/components/parties/partiesUi'
 import {
   getPartyBlockId,
+  getPartyHolder,
   PARTY_PROPERTIES,
   PARTY_RATING_LINK,
   PARTY_RISK,
@@ -100,7 +101,7 @@ function Party({ slice }: { slice: PartySlice }) {
           sentiment={slice.sentiment}
           className="h-auto w-1.5 shrink-0 rounded-none"
         />
-        <div className="flex grow items-center justify-between gap-2 px-3 py-2.5 md:px-4 md:py-3">
+        <div className="flex grow flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-3 py-2.5 md:px-4 md:py-3">
           <h3 className="flex items-center gap-2 font-bold text-heading-18">
             {slice.label}
             <a
@@ -120,6 +121,9 @@ function Party({ slice }: { slice: PartySlice }) {
           >
             {slice.value}
           </span>
+          <p className="w-full text-paragraph-13 text-secondary md:text-paragraph-14">
+            {getPartyHolder(slice)}
+          </p>
         </div>
       </div>
       <ul className="mt-1 divide-y divide-divider/60 md:mx-4">
