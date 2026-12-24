@@ -1,6 +1,7 @@
 import type { Logger } from '@l2beat/backend-tools'
 import type {
   Database,
+  InteropRecentPrice,
   InteropRecentPriceRequest,
   InteropTransferRecord,
   InteropTransferUpdate,
@@ -36,6 +37,20 @@ export type TokenInfos = Map<
 >
 
 const DEFAULT_BATCH_SIZE = 10_000
+
+/**
+ * Nobody receives far more than they paid, so a destination worth more than
+ * this many times the source is almost always a worthless token with a wrong
+ * price. A source worth more than the destination can be real: Relay reports
+ * only what is left after a contract call.
+ */
+const MAX_DST_TO_SRC_VALUE_RATIO = 10
+
+/**
+ * Real transfers have reached 5 times the market cap, as CoinGecko's supply
+ * lags behind new mints. Worthless tokens have reached 13,000 times.
+ */
+const MAX_MARKET_CAP_MULTIPLE = 10
 
 interface InteropFinancialsLoopOptions {
   analyzer?: InteropTransferAnalyzer
@@ -184,6 +199,15 @@ export class InteropFinancialsLoop extends TimeLoop {
           skippedValuations.push(skipped)
         }
       }
+      if (isDstValueImplausible(t.transfer.srcRawAmount, update)) {
+        this.logger.info('Implausible destination value dropped', {
+          plugin: t.transfer.plugin,
+          transferId: t.transfer.transferId,
+          srcValueUsd: update.srcValueUsd,
+          dstValueUsd: update.dstValueUsd,
+        })
+        update.dstValueUsd = null
+      }
       return {
         id: t.transfer.transferId,
         update,
@@ -219,7 +243,7 @@ export class InteropFinancialsLoop extends TimeLoop {
 
   private applyTokenUpdate(
     tokenInfos: TokenInfos,
-    prices: Map<number, number | undefined>,
+    prices: Map<number, InteropRecentPrice | undefined>,
     priceRequestId: number | undefined,
     id: DeployedTokenId,
     rawAmount: bigint | undefined,
@@ -275,7 +299,7 @@ export class InteropFinancialsLoop extends TimeLoop {
 
   private generateTokenUpdate(
     tokenInfos: TokenInfos,
-    prices: Map<number, number | undefined>,
+    prices: Map<number, InteropRecentPrice | undefined>,
     priceRequestId: number | undefined,
     id: DeployedTokenId,
     rawAmount: bigint | undefined,
@@ -299,9 +323,9 @@ export class InteropFinancialsLoop extends TimeLoop {
       }
     }
 
-    const price =
+    const recentPrice =
       priceRequestId === undefined ? undefined : prices.get(priceRequestId)
-    if (price === undefined) {
+    if (recentPrice === undefined) {
       this.logger.warn('Missing price data', {
         id,
         coingeckoId: tokenInfo.coingeckoId,
@@ -314,6 +338,7 @@ export class InteropFinancialsLoop extends TimeLoop {
       }
     }
 
+    const { priceUsd: price, circulatingSupply } = recentPrice
     if (price > this.maxTokenPriceUsd) {
       return {
         abstractTokenId: tokenInfo.abstractId,
@@ -349,6 +374,26 @@ export class InteropFinancialsLoop extends TimeLoop {
       }
     }
 
+    const marketCapLimitUsd = circulatingSupply
+      ? MAX_MARKET_CAP_MULTIPLE * price * circulatingSupply
+      : Number.POSITIVE_INFINITY
+    if (valueUsd > marketCapLimitUsd) {
+      return {
+        abstractTokenId: tokenInfo.abstractId,
+        symbol: tokenInfo.symbol,
+        price,
+        amount,
+        skippedValuation: {
+          coingeckoId: tokenInfo.coingeckoId,
+          priceUsd: price,
+          amount,
+          valueUsd,
+          reason: 'valueAboveMarketCap',
+          thresholdUsd: marketCapLimitUsd,
+        },
+      }
+    }
+
     return {
       abstractTokenId: tokenInfo.abstractId,
       symbol: tokenInfo.symbol,
@@ -357,6 +402,24 @@ export class InteropFinancialsLoop extends TimeLoop {
       valueUsd,
     }
   }
+}
+
+function isDstValueImplausible(
+  srcRawAmount: bigint | undefined,
+  { srcPrice, srcValueUsd, dstValueUsd }: InteropTransferUpdate,
+): boolean {
+  // An amount that a plugin does not know can be 0, and so can a price that
+  // CoinGecko does not know. An amount that only rounds to 0 is known: orders
+  // that pay 1 wei have been used to send the same tokens in circles.
+  if (
+    !srcRawAmount ||
+    !srcPrice ||
+    srcValueUsd === null ||
+    dstValueUsd === null
+  ) {
+    return false
+  }
+  return dstValueUsd > MAX_DST_TO_SRC_VALUE_RATIO * srcValueUsd
 }
 
 function calculateAmount(rawAmount: bigint, decimals: number): number {
@@ -393,13 +456,24 @@ function toAnalyzerRecord(
     srcTxHash: transfer.srcTxHash,
     srcTokenAddress: transfer.srcTokenAddress,
     srcSymbol: update.srcSymbol ?? undefined,
-    srcValueUsd: update.srcValueUsd ?? undefined,
+    srcValueUsd: getPricedAmount(update.srcPrice, update.srcAmount),
     dstChain: transfer.dstChain,
     dstTxHash: transfer.dstTxHash,
     dstTokenAddress: transfer.dstTokenAddress,
     dstSymbol: update.dstSymbol ?? undefined,
-    dstValueUsd: update.dstValueUsd ?? undefined,
+    dstValueUsd: getPricedAmount(update.dstPrice, update.dstAmount),
   }
+}
+
+/**
+ * The analyzer reports sides that differ, so it also needs the values that were
+ * dropped. The suspicious transfers page in the backoffice does the same.
+ */
+function getPricedAmount(
+  price: number | null,
+  amount: number | null,
+): number | undefined {
+  return price === null || amount === null ? undefined : price * amount
 }
 
 export async function getTokenInfos(

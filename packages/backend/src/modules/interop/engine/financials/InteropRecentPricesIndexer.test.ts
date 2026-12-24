@@ -21,10 +21,10 @@ describe(InteropRecentPricesIndexer.name, () => {
             'very-long-token-name-that-exceeds-64-characters-and-should-be-filtered',
           ),
         ],
-        getLatestPrices: async () =>
+        getLatestMarketData: async () =>
           new Map([
-            ['bitcoin', 50000],
-            ['ethereum', 3000],
+            ['bitcoin', { price: 50000, circulating: 20_000_000 }],
+            ['ethereum', { price: 3000, circulating: 0 }],
           ]),
       })
       const indexer = mockIndexer(repository, priceProvider)
@@ -36,7 +36,7 @@ describe(InteropRecentPricesIndexer.name, () => {
 
       expect(result).toEqual(to)
       expect(priceProvider.getAllCoingeckoIds).toHaveBeenCalledTimes(1)
-      expect(priceProvider.getLatestPrices).toHaveBeenCalledWith([
+      expect(priceProvider.getLatestMarketData).toHaveBeenCalledWith([
         CoingeckoId('bitcoin'),
         CoingeckoId('ethereum'),
       ])
@@ -44,11 +44,13 @@ describe(InteropRecentPricesIndexer.name, () => {
         {
           coingeckoId: 'bitcoin',
           priceUsd: 50000,
+          circulatingSupply: 20_000_000,
           timestamp: UnixTime.fromDate(new Date('2025-10-10T14:00:00Z')),
         },
         {
           coingeckoId: 'ethereum',
           priceUsd: 3000,
+          circulatingSupply: undefined,
           timestamp: UnixTime.fromDate(new Date('2025-10-10T14:00:00Z')),
         },
       ])
@@ -60,7 +62,7 @@ describe(InteropRecentPricesIndexer.name, () => {
       })
       const priceProvider = mockObject<PriceProvider>({
         getAllCoingeckoIds: async () => [],
-        getLatestPrices: async () => new Map(),
+        getLatestMarketData: async () => new Map(),
       })
       const indexer = mockIndexer(repository, priceProvider)
 
@@ -71,7 +73,7 @@ describe(InteropRecentPricesIndexer.name, () => {
 
       expect(result).toEqual(to)
       expect(priceProvider.getAllCoingeckoIds).not.toHaveBeenCalled()
-      expect(priceProvider.getLatestPrices).not.toHaveBeenCalled()
+      expect(priceProvider.getLatestMarketData).not.toHaveBeenCalled()
       expect(repository.insertMany).not.toHaveBeenCalled()
     })
   })
