@@ -109,7 +109,7 @@ export function getPrivacyMethodologySections() {
           ],
         ],
       ),
-      '**Way around.** Effort is ordinary if released apps and their settings are enough, including another wallet, a file's hash and a local Ethereum node. It is substantial if you need the command line, contract calls, exported keys, your own software or a system-wide IP-hiding route. A way out that reveals what the app hides does not count. Checking what you sign counts only if your wallet shows the full effect.',
+      '**Way around.** Effort is ordinary if released apps and their settings are enough, including another wallet, checking the hash of a file and a local Ethereum node. It is substantial if you need the command line, contract calls, exported keys, your own software or a system-wide IP-hiding route. A way out that reveals what the app hides does not count. Checking what you sign counts only if your wallet shows the full effect.',
       '**Time.** We count from the public warning until the party can act and subtract the time you need to leave without help. A ten-day delay with a four-day withdrawal leaves six days and stays red. Leaving cannot undo what someone has already seen.',
       '**Reach.** A token approval that stays open or a signature over several payments reaches further than one payment.',
       '**Check.** The [Trusted Setups Risk Framework](#trusted-setup) also asks for an open ceremony and identified contributors.',
