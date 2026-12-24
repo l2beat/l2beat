@@ -1,10 +1,13 @@
-// Safe{Wallet} web-v1.110.0 (59e5ff41), with a separate wallet displaying raw fields.
+// Safe{Wallet} web-v1.117.0 (37ffe790), with a separate wallet displaying raw fields.
 
 import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
+const WALLET =
+  'https://github.com/safe-global/safe-wallet-monorepo/blob/37ffe790823fb6c4b80cdd89b6126f3fa866f5fa/'
+
 export const safeParties = defineParties({
   scope:
-    'Send funds from an Ethereum Safe with no extra modules or guards. Owners use Safe{Wallet} web 1.110.0 and a wallet that displays raw calldata.',
+    'Send funds from an Ethereum Safe without modules or guards. The owners use Safe{Wallet} web 1.117.0 and a wallet that shows raw calldata.',
   public: {
     privacy: {
       sentiment: 'neutral',
@@ -12,56 +15,65 @@ export const safeParties = defineParties({
     },
   },
   app: {
+    who: 'Safe Labs, which hosts app.safe.global',
     safety: {
       sentiment: 'bad',
-      text: 'A changed page can ask owners to sign a call that transfers control of the Safe. Raw calldata hides that effect.',
+      text: 'Safe Labs can change the page at any visit and ask owners to sign a call that gives away the Safe. Raw calldata hides that effect.',
       improvement: {
         to: 'good',
-        text: 'Publish the build settings, so anyone can rebuild the release pinned on IPFS.',
+        text: 'Publish the build settings of the IPFS release so that users can rebuild it and check its hash.',
       },
       sources: [
         {
-          title: 'Safe transaction hashes computed in the browser',
-          url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/59e5ff4115989627bc2492a9172a200daa311293/packages/utils/src/utils/safe-hashes.ts',
+          title: 'The release build takes its settings from GitHub secrets',
+          url: WALLET + '.github/workflows/web-tag-release.yml',
         },
-        { contract: 'Safe_v1_5_0', title: 'Execution by delegatecall' },
+        {
+          contract: 'Safe_v1_5_0',
+          title: 'A delegatecall can rewrite the Safe',
+        },
       ],
     },
   },
   servers: {
+    who: "Safe Labs' Client Gateway and transaction service",
     liveness: {
-      sentiment: 'warning',
-      text: 'Without the Client Gateway, owners can collect signatures offline. Anyone can submit the signed transaction to the Safe.',
-      improvement: {
-        to: 'good',
-        text: 'Let owners collect signatures in the app without the Client Gateway.',
-      },
+      sentiment: 'good',
+      text: 'Owners can collect signatures by link in Eternal Safe for Safe v1.3.0 and v1.4.1, or in localsafe.eth for v1.5.0. Neither app contacts Safe Labs.',
       sources: [
         {
-          contract: 'Safe_v1_5_0',
-          title: 'execTransaction and signature checks',
+          title: 'Payments from 2/2 Safes without Safe Labs',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/safe/verificationSteps-recovery.md',
+          checked: '2026-12-24',
         },
       ],
     },
     safety: {
       sentiment: 'bad',
-      text: 'The gateway supplies both the proposal and its decoded summary. A substituted call can transfer control if enough owners sign it.',
+      text: 'The gateway supplies every field that owners sign and the summary they read. A substituted call can give away the Safe if enough owners sign it.',
       improvement: {
         to: 'good',
-        text: 'Decode each proposal from its raw data in the app, and warn when it could change owners, modules or code.',
+        text: 'Decode every signed field in the app from onchain data alone. Warn when a call could change owners, modules or code, or pay a refund.',
       },
       sources: [
         {
-          title: 'Safe{Wallet} rebuilds the proposal from gateway data',
-          url: 'https://github.com/safe-global/safe-wallet-monorepo/blob/59e5ff4115989627bc2492a9172a200daa311293/apps/web/src/services/tx/extractTxInfo.ts',
+          title: 'The app builds the signed transaction from gateway data',
+          url: WALLET + 'apps/web/src/services/tx/extractTxInfo.ts#L12-L57',
+        },
+        {
+          title: 'The delegatecall warning trusts a flag from the gateway',
+          url:
+            WALLET +
+            'apps/web/src/components/transactions/Warning/index.tsx#L54-L62',
         },
       ],
     },
   },
   keyholders: {
+    who: 'None. A Safe obeys only its own owners.',
     liveness: {
       sentiment: 'good',
-      text: 'Once enough owners sign, anyone can submit the transaction. No administrator can pause the Safe.',
+      text: 'No administrator can pause a Safe. Once enough owners sign, anyone can submit the transaction.',
       sources: [
         { contract: 'GnosisSafe' },
         { contract: 'Safe_v1_4_1' },
@@ -70,7 +82,7 @@ export const safeParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'Only the owners can grant a module authority over this account.',
+      text: 'No key can change the contracts. Only the owners can replace the code of their Safe or add a module that spends from it.',
       sources: [
         { contract: 'GnosisSafe' },
         { contract: 'Safe_v1_4_1' },

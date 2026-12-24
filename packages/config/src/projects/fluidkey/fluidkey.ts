@@ -32,6 +32,8 @@ assert(
   earnSigners.filter((signer) => resolverSigners.includes(signer)).length === 2,
   'Fluidkey signer overlap changed. Review governance.',
 )
+const resolverStats = discovery.getMultisigStats(resolver)
+const earnStats = discovery.getMultisigStats(earnOwner.address)
 
 export const fluidkey: BaseProject = {
   id: ProjectId('fluidkey'),
@@ -49,7 +51,7 @@ export const fluidkey: BaseProject = {
   },
   display: {
     description:
-      'A stealth-address wallet that receives every payment on a fresh Safe, with optional yield and bank transfers.',
+      'A wallet that receives every payment at a fresh Safe address, with optional yield and bank transfers.',
     detailedDescription: readProjectMarkdown('fluidkey', 'detailedDescription'),
     links: {
       websites: ['https://app.fluidkey.com'],
@@ -99,7 +101,7 @@ export const fluidkey: BaseProject = {
       type: 'general',
     },
   ],
-  parties: fluidkeyParties,
+  parties: fluidkeyParties({ resolverStats, earnStats }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.stealthAddress,
     referenceApp: {
@@ -109,7 +111,7 @@ export const fluidkey: BaseProject = {
       delivery: { type: 'hosted' },
       // Expo web entry bundle of the served app.
       build: 'entrypoint-72526033d77a9d3a764bc9b0404dfd99',
-      checked: '2026-12-21',
+      checked: '2026-12-24',
     },
     trackedOn: [
       'ethereum',
@@ -128,10 +130,10 @@ export const fluidkey: BaseProject = {
         'Fluidkey sends funds to individual stealth Safes instead of mixing deposits in a shared pool.',
     },
     software:
-      'The web and mobile apps are closed source. The open stealth account kit and recovery app derive keys, verify addresses and recover funds without Fluidkey.',
+      'The web and mobile apps are closed source. The stealth account kit and the recovery app are open source.',
     promise: {
       protects: 'recipient',
-      text: 'Hides which account a receiving Safe belongs to. The payer knows the address it was given; sender, asset, amount and where the funds go next are public.',
+      text: 'Hides which account a receiving Safe belongs to from everyone except the payer. Sender, asset, amount and next destination stay public.',
     },
     advice: fluidkeyAdvice,
     attributes: [
@@ -145,8 +147,8 @@ export const fluidkey: BaseProject = {
     compliance: fluidkeyCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('fluidkey', 'upgradesAndGovernance', {
-        resolverStats: discovery.getMultisigStats(resolver),
-        earnStats: discovery.getMultisigStats(earnOwner.address),
+        resolverStats,
+        earnStats,
       }),
     },
   },
