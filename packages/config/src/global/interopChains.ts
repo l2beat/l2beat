@@ -262,6 +262,22 @@ export const INTEROP_CHAINS: InteropChain[] = [
     color: '#1B3158',
     explorerUrl: 'https://explorer.arc.io',
   },
+  {
+    id: 'sui',
+    name: 'Sui',
+    type: 'evm',
+    display: 'SUI',
+    color: '#4DA2FF',
+    explorerUrl: 'https://suiscan.xyz/mainnet',
+  },
+  {
+    id: 'aptos',
+    name: 'Aptos',
+    type: 'evm',
+    display: 'APT',
+    color: '#FE805C',
+    explorerUrl: 'https://explorer.aptoslabs.com',
+  },
 ] as const
 
 export const INTEROP_ONE_SIDED_CHAINS = [
@@ -273,4 +289,6 @@ export const INTEROP_ONE_SIDED_CHAINS = [
   'hyperliquid',
   'lighter',
   'arc',
+  'sui',
+  'aptos',
 ] as const

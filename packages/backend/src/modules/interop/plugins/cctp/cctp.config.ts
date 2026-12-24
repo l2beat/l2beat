@@ -92,6 +92,7 @@ const OVERRIDES_V1 = [
 ]
 
 // https://developers.circle.com/cctp/evm-smart-contracts
+// If TokenMessengerV2 has another address on a chain, add it to cctp-v2.plugin.ts too
 // chainconfeeg actual override
 const OVERRIDES_V2 = [
   { chain: 'solana', domain: 5 },
@@ -102,6 +103,8 @@ const OVERRIDES_V2 = [
   { chain: 'worldchain', domain: 14 },
   { chain: 'plasma', domain: 33 },
   { chain: 'arc', domain: 26 },
+  { chain: 'sui', domain: 8 },
+  { chain: 'aptos', domain: 9 },
 ]
 
 export class CCTPConfigPlugin extends TimeLoop implements InteropConfigPlugin {
