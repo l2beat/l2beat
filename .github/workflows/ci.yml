@@ -448,6 +448,20 @@ jobs:
       - name: Run Biome
         run: biome ci
 
+  test-review-policy:
+    name: Test review policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - name: Run tests
+        run: node --test scripts/review/*.test.mts
+
   test-gha-timeouts:
     name: Test if all GH Action jobs have timeout defined
     runs-on: ubuntu-latest

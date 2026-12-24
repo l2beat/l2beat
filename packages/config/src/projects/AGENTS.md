@@ -99,3 +99,16 @@ Events before the project start or `sinceTimestamp` do not count. Events after `
 The newest change starts the clock, so it must be exact. `ossificationUncertainty.test.ts` fails while it is only known to lie between two runs. Date it with an event, or list the update in `acceptedIntervals` of the discovery whose `diffHistory.md` has it.
 
 `l2b ossification <project> [--history]` prints the result, or with `--history` the derived perimeter and changes. Build `packages/config` first. For an opted-in project it uses the config build, with its project start and module adoptions. For any other project it derives the history from discovery without them.
+
+## Code Review Rules
+
+Check each changed claim against `discovered.json` and the linked evidence. Report as P1:
+
+- A number, delay, role, address or threshold in the text that differs from the discovered value.
+- Arguments of the same type in the wrong order. Compare the call with the function's signature, delays above all.
+- Wrong units: seconds and blocks, or L1 blocks where the contract's `block.number` counts another chain's.
+- A threshold that prints members before required signatures. It reads "3/5", not "5/3".
+- A date that contradicts its linked transaction or post, or comes before the project's genesis. `(id >> 22) + 1288834974657` is the time of a tweet in milliseconds.
+- A link, repository or name copied from another project.
+- A HIGH severity field or a verified contract's code that changes in `discovered.json` while the page still describes the old behaviour.
+- An archived project whose chain or tokens have no `untilTimestamp`.

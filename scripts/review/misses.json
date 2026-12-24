@@ -1,0 +1,66 @@
+[
+  {
+    "name": "arbitrum-upgrade-delays",
+    "pr": 9487,
+    "commit": "719d9fab1cf3c490b539ca30fd76bcf0056dc7a5",
+    "file": "packages/config/src/projects/arbitrum/arbitrum.ts",
+    "bug": "ARBITRUM_DAO() gets the grace period as its last argument, but its signature takes the grace period before the L2 delay, so the page swaps the two delays.",
+    "fixedIn": 14348
+  },
+  {
+    "name": "snaxchain-cartesi-link",
+    "pr": 9456,
+    "commit": "955a64b202590b92e7d9c4f4f332505a64fb4e65",
+    "file": "packages/config/src/projects/snaxchain/snaxchain.ts",
+    "bug": "SNAXchain's sunset warning links the Cartesi honeypot's tweet.",
+    "fixedIn": 14348
+  },
+  {
+    "name": "forknet-launch-before-genesis",
+    "pr": 9877,
+    "commit": "d263f3b9350b1452098cac782be9ce09723ca017",
+    "file": "packages/config/src/projects/forknet/forknet.ts",
+    "bug": "The launch milestone is dated 2024-09-25, a year before the linked tweet and before the chain's genesis on 2025-08-26.",
+    "fixedIn": 14342
+  },
+  {
+    "name": "linea-milestone-year",
+    "pr": 7994,
+    "commit": "e85613e551f0fd0f0ea1ba3465b4e2a053ff4e31",
+    "file": "packages/config/src/projects/linea/linea.ts",
+    "bug": "The \"Proof system is complete\" milestone is dated 2024-06-09. The linked tweet is from 2025-06-09.",
+    "fixedIn": 14342
+  },
+  {
+    "name": "fuel-node-link",
+    "pr": 2348,
+    "commit": "a3072b28d1ebd7d5075dec0f943c01ce3d577f32",
+    "file": "packages/config/src/layer2s/fuelv1.ts",
+    "bug": "Fuel v1's node source link points to cartesi/rollups.",
+    "fixedIn": 14348
+  },
+  {
+    "name": "tvs-test-assigns",
+    "pr": 7434,
+    "commit": "4e7f499e416434aaaa3f66941193db58154fc564",
+    "file": "packages/config/src/tvs/tvs.test.ts",
+    "bug": "The check for diff formulas assigns arguments.length = 2 instead of comparing it, so it never fails and it cuts longer formulas short.",
+    "fixedIn": 14250
+  },
+  {
+    "name": "lightlink-challenge-period",
+    "pr": 7388,
+    "commit": "5babe14e8f393d0ec9c84e5322b45618b68552f2",
+    "file": "packages/config/src/projects/_templates/lightlink/Challenge/template.jsonc",
+    "bug": "The text says the challenge period can be set between 3h and 3 weeks. The contract requires at least 12 hours.",
+    "fixedIn": 14348
+  },
+  {
+    "name": "dac-threshold-order",
+    "pr": 6640,
+    "commit": "191c77c206b4c146fd9268f455301bdcff817228",
+    "file": "packages/backend/discovery/_templates/polygon-cdk/PolygonDataCommittee/template.jsonc",
+    "bug": "The committee threshold prints members before required signatures, for example 5/3 instead of 3/5.",
+    "fixedIn": 14348
+  }
+]

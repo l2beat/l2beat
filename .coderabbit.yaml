@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Codex is the reviewer for every PR (docs/code-review.md). CodeRabbit still
+# answers when someone comments "@coderabbitai review".
+reviews:
+  review_status: false
+  auto_review:
+    enabled: false

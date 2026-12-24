@@ -27,3 +27,20 @@ Researchers, builders and the projects we assess reuse and scrutinize our work, 
 - Add nothing to this file unless a developer explicitly asks. Even then, first check whether a lint rule can enforce it instead.
 
 @AGENTS.local.md
+
+## Code Review Rules
+
+Codex reviews every PR by these rules, with more in nested `AGENTS.md` files. `docs/code-review.md` has the rest of the process.
+
+A failure here is a page that says something false. Report as P1, with the line and the value or input that goes wrong:
+
+- A risk, stage, warning, TVS figure or project claim that changes without evidence for the new value in the PR. This holds in both directions and for any author.
+- Text that reads like a security audit or a promise of safety.
+- Stale, partial or failed data shown as if it were current and complete.
+- A public URL, API field or badge that is renamed or removed without a redirect or the old shape, or a page change that its `.md` version misses.
+- A bug fix that leaves the cause in place, or the same mistake elsewhere. Report the class once and list every place.
+- A description that claims something the diff does not do.
+
+Leave formatting, types and lint to CI. When you review a new push, review what changed since your last review and do not repeat findings.
+
+When you author a PR: fix each finding or resolve its thread with the reason. After three rounds of findings, stop patching and ask the author whether the approach is right.
