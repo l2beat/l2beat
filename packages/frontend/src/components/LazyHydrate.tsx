@@ -11,6 +11,7 @@ interface Props {
 }
 
 const SKIP_WHILE_OFFSCREEN = '[content-visibility:auto]'
+const EXCLUDE_CONTENTS_AS_ANCHOR = '*:[overflow-anchor:none]'
 // `content-visibility: auto` contains the wrapper's paint and layout even
 // while it is on screen: it clips whatever overflows the wrapper (a tooltip,
 // a popover, a highlighted card's glow), traps their z-index below the next
@@ -43,7 +44,9 @@ const KEEP_SERVER_MARKUP = { __html: '' }
  * the server markup or force every section to hydrate at once.
  */
 export function LazyHydrate({ children, eager = false, className }: Props) {
-  const [nearViewportRef, isNear] = useIsNearViewport()
+  const [nearViewportRef, isNear] = useIsNearViewport({
+    onNear: holdForMount,
+  })
   const isServer = typeof window === 'undefined'
   // Its own block formatting context whether it skips or not, so the
   // section's margins never collapse through it and its height stays the
@@ -55,6 +58,8 @@ export function LazyHydrate({ children, eager = false, className }: Props) {
 
   const ref = useCallback(
     (element: HTMLDivElement | null) => {
+      // Attached anew once the section has mounted, see `holdForMount`
+      if (element?.style.height) releaseOnceSettled(element)
       const stopObserving = nearViewportRef(element)
       if (!element) return stopObserving
       const stopSkipping = skipWhileOffscreen(element)
@@ -83,9 +88,50 @@ export function LazyHydrate({ children, eager = false, className }: Props) {
   )
 }
 
+/**
+ * Stops Safari from scrolling the page by itself while a wrapper's contents
+ * are laid out anew, that is when its section mounts or stops being skipped.
+ * Safari lays out query containers (`@container`) in several passes, empty at
+ * first. When its scroll anchoring needs a new anchor then (the page has just
+ * scrolled, or the old anchor was replaced), it picks one before the last
+ * pass, takes a container filling up for content growing above the reader, and
+ * scrolls the page by the container's height. A held wrapper keeps its height,
+ * so no pass moves what is below it, and the anchor can be its top edge but
+ * nothing inside it, so the page still follows real changes above.
+ */
+function hold(element: HTMLElement, height: number) {
+  element.style.height = `${height}px`
+  element.classList.add(EXCLUDE_CONTENTS_AS_ANCHOR)
+}
+
+// Held from before the section mounts, as nothing runs between React
+// replacing the server markup and the first layout of what replaced it.
+function holdForMount(entry: IntersectionObserverEntry) {
+  hold(entry.target as HTMLElement, entry.boundingClientRect.height)
+}
+
+function release(elements: HTMLElement[]) {
+  // Lays out all the new contents while every wrapper is still held.
+  elements[0]?.getBoundingClientRect()
+  for (const element of elements) {
+    element.style.height = ''
+    element.classList.remove(EXCLUDE_CONTENTS_AS_ANCHOR)
+  }
+}
+
+// A mounted section still changes in its layout effects, and once more in the
+// first frame, when parts of it measure themselves. Released before that, the
+// page would follow those changes too.
+function releaseOnceSettled(element: HTMLElement) {
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => release([element]))
+  })
+}
+
 const wrappers = new Set<HTMLElement>()
 let offscreenObserver: IntersectionObserver | undefined
 let resizeSettleTimer: ReturnType<typeof setTimeout> | undefined
+let measuredWidth: number | undefined
 
 // An observer first reports an element after the browser lays out the next
 // frame, which also records each wrapper's height, so a wrapper never skips
@@ -94,16 +140,18 @@ function skipWhileOffscreen(element: HTMLElement) {
   if (typeof IntersectionObserver === 'undefined') return () => {}
   offscreenObserver ??= new IntersectionObserver(
     (entries) => {
+      const near: HTMLElement[] = []
       for (const entry of entries) {
-        entry.target.classList.toggle(
-          SKIP_WHILE_OFFSCREEN,
-          !entry.isIntersecting,
-        )
+        const wrapper = entry.target as HTMLElement
+        if (entry.isIntersecting) near.push(wrapper)
+        else wrapper.classList.add(SKIP_WHILE_OFFSCREEN)
       }
+      unskip(near)
     },
     { rootMargin: OFFSCREEN_MARGIN },
   )
   if (wrappers.size === 0) {
+    measuredWidth = window.innerWidth
     window.addEventListener('resize', remeasureWhenResizeSettles)
   }
   wrappers.add(element)
@@ -119,18 +167,45 @@ function skipWhileOffscreen(element: HTMLElement) {
   }
 }
 
+function unskip(elements: Iterable<HTMLElement>) {
+  const skipped = Array.from(elements).filter((element) =>
+    element.classList.contains(SKIP_WHILE_OFFSCREEN),
+  )
+  // All measured before any changes, as measuring after a change lays out anew.
+  const measured = skipped.map((element) => ({
+    element,
+    height: element.getBoundingClientRect().height,
+  }))
+  for (const { element, height } of measured) {
+    hold(element, height)
+    element.classList.remove(SKIP_WHILE_OFFSCREEN)
+  }
+  release(skipped)
+}
+
 // A skipped section keeps the height it had at the viewport it was last laid
-// out in (below `md`, charts are sized in vh), so after any resize every
-// wrapper is laid out once more before it may skip again; otherwise a jump
-// to a deep section lands off by the reflow of everything above it.
+// out in, so after a resize every wrapper is laid out once more before it may
+// skip again; otherwise a jump to a deep section lands off by the reflow of
+// everything above it.
 function remeasureWhenResizeSettles() {
+  if (isBrowserBarResize()) return
   clearTimeout(resizeSettleTimer)
   resizeSettleTimer = setTimeout(remeasureAll, RESIZE_SETTLE_MS)
 }
 
+// On touch screens the browser's bars hide and show as the page scrolls, and
+// each time resize the viewport. No section's height follows them.
+function isBrowserBarResize() {
+  return (
+    window.matchMedia('(pointer: coarse)').matches &&
+    window.innerWidth === measuredWidth
+  )
+}
+
 function remeasureAll() {
+  measuredWidth = window.innerWidth
+  unskip(wrappers)
   for (const element of wrappers) {
-    element.classList.remove(SKIP_WHILE_OFFSCREEN)
     offscreenObserver?.unobserve(element)
     offscreenObserver?.observe(element)
   }
