@@ -95,7 +95,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: 'Every request tells 0xbow that it comes from the release bundle, which few people run. That links your deposit session to your withdrawal session, even with a hidden IP address.',
         improvement: {
           to: 'good',
-          text: 'Send every request through the built-in Nym client from the first load, without naming the bundle.',
+          text: 'Send every request through the built-in Nym client from the first load. Make requests from local copies look like those of the website.',
         },
         sources: [
           {

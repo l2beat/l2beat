@@ -40,7 +40,7 @@ An account from a wallet signature is weaker. An attacker who breaks elliptic cu
 
 ### App
 
-The reference app, tacit.wei, is one HTML file stored as code of the TacitV2Page8244 contract. A new version needs a new contract. The gateway w4eth.io [serves the file](https://0x00000009daff44d0496aa5e2c3c0ef133b2e4abb.w4eth.io/) straight from that contract. It runs from disk, Tor Browser included.
+The reference app, tacit.wei, is one HTML file stored as code of the TacitV2Page8244 contract. A new version needs a new contract. The gateway w4eth.io [serves the file](https://0x00000009daff44d0496aa5e2c3c0ef133b2e4abb.w4eth.io/) straight from that contract. It runs from disk, Tor Browser included. Wallets reach it only through a copy in IPFS Desktop.
 
 The sha256 of the file is `4e966f5265fb3f13d3f03abce64d6bde37f52fa5e24969b9bda3178216f4c756`. Your own Ethereum node returns the same file with `cast call 0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > tacit.html`.
 

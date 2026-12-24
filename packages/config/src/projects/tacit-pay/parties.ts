@@ -101,7 +101,7 @@ export const tacitPayParties = defineParties({
       text: 'With one account the RPC endpoints see your deposit addresses and your recipient. Keeping them apart takes a second account from a key you make yourself, opened only in Tor Browser.',
       improvement: {
         to: 'good',
-        text: 'Let users create an account from a random key in the app.',
+        text: 'Let users create an account from a random key in the app. Make requests from local copies look like those of the website.',
       },
       sources: [
         {
