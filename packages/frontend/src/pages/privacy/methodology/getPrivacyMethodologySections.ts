@@ -113,7 +113,7 @@ export function getPrivacyMethodologySections() {
       '**Time.** The clock runs from the public warning until the party can act. We subtract the time you need to leave without help. A ten-day delay with a four-day withdrawal leaves six days and stays red. Leaving cannot undo what someone has already seen.',
       '**Reach.** A loss is limited to one payment if you would notice it before the next. A leak or a change you cannot see repeats with every payment and has no limit. An open token approval or a signature over several payments also reaches further than one.',
       '**Check.** The [Trusted Setups Risk Framework](#trusted-setup) also asks for an open ceremony and identified contributors. A setup whose contributors could all be one person stays red.',
-      '**Crowd.** We count the addresses that could have made the same payment of 0.1 ETH or 200 dollars. Decoys and users who took their own deposit back do not count. A larger amount hides in a smaller crowd. A party that picks the crowd can shrink it to you alone and stays red.',
+      '**Crowd.** We count the addresses that could have made the same payment of 0.1 ETH or 200 dollars. Decoys and users who took their own deposit back do not count. Where an app gives each user many addresses or a chain shows only transactions, ten of them count as one user. A larger amount hides in a smaller crowd. A party that picks the crowd can shrink it to you alone and stays red.',
       heading(3, 'What we assume'),
       bulletList([
         'Each page names one action, network and asset. We follow it from a released app to settlement. A feature is out of scope if you get the same result without it.',
