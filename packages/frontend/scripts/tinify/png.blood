@@ -1,0 +1,73 @@
+namespace tinify
+
+/// Writes an indexed PNG.
+pub fn encode_png(img: Indexed, width: u32, height: u32) -> Vec<u8> {
+    let depth: u8 = 8
+    let data = std.compress.deflate.deflate_zlib_level(rows(img.pixels, width.to_u64(), 8), 9)
+    let small = small_depth(img.palette.len())
+    if small < 8 {
+        let packed = std.compress.deflate.deflate_zlib_level(rows(img.pixels, width.to_u64(), small), 9)
+        if packed.len() < data.len() {
+            data = packed
+            depth = small
+        }
+    }
+
+    let header = std.bytes.Bytes.new()
+    header.push_u32_be(width)
+    header.push_u32_be(height)
+    // Bit depth, indexed color, then the only compression, filter and interlace-free modes.
+    header.push_bytes([depth, 3, 0, 0, 0])
+    let colors = std.bytes.Bytes.new()
+    let alphas = std.bytes.Bytes.new()
+    for c in img.palette {
+        colors.push_bytes(c[0..3])
+        if c[3] < 255 { alphas.push_byte(c[3]) }
+    }
+
+    let out = std.bytes.Bytes.new()
+    out.push_bytes([0x89, 'P', 'N', 'G', '\r', '\n', 0x1a, '\n'])
+    push_chunk(mut out, "IHDR", header)
+    push_chunk(mut out, "PLTE", colors)
+    if alphas.len() > 0 { push_chunk(mut out, "tRNS", alphas) }
+    push_chunk(mut out, "IDAT", data)
+    push_chunk(mut out, "IEND", [])
+    std.bytes.Bytes.into_vec(move out)
+}
+
+/// The fewest bits per pixel PNG allows for this many colors.
+fn small_depth(colors: u64) -> u8 {
+    if colors <= 2 { 1 } else if colors <= 4 { 2 } else if colors <= 16 { 4 } else { 8 }
+}
+
+/// Packs pixels into rows. Each row starts with a 0, meaning no filter: filters hurt indexed images.
+fn rows(pixels: [u8], width: u64, depth: u8) -> Vec<u8> {
+    let bits = depth.to_u64()
+    let out = Vec.with_capacity<u8>(pixels.len() + pixels.len() / width)
+    for y in 0..pixels.len() / width {
+        out.push(0)
+        let row = pixels[y * width..(y + 1) * width]
+        let byte: u64 = 0
+        let used: u64 = 0
+        for p in row {
+            byte = byte << bits | p.to_u64()
+            used += bits
+            if used == 8 {
+                out.push(byte.to_u8())
+                byte = 0
+                used = 0
+            }
+        }
+        if used > 0 { out.push((byte << (8 - used)).to_u8()) }
+    }
+    out
+}
+
+fn push_chunk(mut out: std.bytes.Bytes, name: str, data: [u8]) {
+    out.push_u32_be(data.len().to_u32())
+    let start = out.len()
+    out.push_str(name)
+    out.push_bytes(data)
+    let crc = std.hash.crc32(out.view_of()[start..])
+    out.push_u32_be(crc)
+}

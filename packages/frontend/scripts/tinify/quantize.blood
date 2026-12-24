@@ -1,0 +1,343 @@
+namespace tinify
+
+// Tuned to beat tinypng.com on both size and quality for social cards, logos, diagrams and photos.
+// Errors are squared distances between [[Point]]s.
+
+/// The average error allowed in the first palette tried. Each next one gets `STEP` times that.
+const COARSEST: f64 = 0.00004
+const STEP: f64 = 0.75
+const TRIES: u64 = 10
+/// How many bytes it's worth spending to remove one unit of total error.
+const CARE: f64 = 2100.0
+/// How much of a pixel's error is passed on to its neighbors. More hides banding, but adds noise.
+const DITHER: f64 = 0.5
+/// Repeat the previous color if it's at most this much worse than the best one.
+const SLACK: f64 = 0.0001
+
+/// An image with at most 256 colors: RGBA palette entries and one palette index per pixel.
+pub struct Indexed { pub palette: Vec<[u8; 4]>, pub pixels: Vec<u8> }
+
+/// A color placed so that plain Euclidean distance is the visible difference averaged over a
+/// black and a white background. Green counts most, then red, then blue. Sums over a million pixels
+/// need f64: with f32, rounding errors spoil the palette.
+@derive(Copy)
+struct Point { r: f64, g: f64, b: f64, a: f64 }
+
+const RED: f64 = 0.7
+const GREEN: f64 = 1.0
+const BLUE: f64 = 0.6
+/// sqrt(RED^2 + GREEN^2 + BLUE^2) / 2
+const ALPHA: f64 = 0.68007353
+
+fn Point.from_rgba(r: u8, g: u8, b: u8, a: u8) -> Point {
+    let alpha = a.to_f64() / 255.0
+    let half = alpha / 2.0
+    Point {
+        r: (r.to_f64() / 255.0 * alpha - half) * RED,
+        g: (g.to_f64() / 255.0 * alpha - half) * GREEN,
+        b: (b.to_f64() / 255.0 * alpha - half) * BLUE,
+        a: alpha * ALPHA,
+    }
+}
+
+fn Point.to_rgba(p: Point) -> [u8; 4] {
+    let alpha = p.a / ALPHA
+    if alpha < 0.002 { return [0, 0, 0, 0] }
+    [
+        to_byte((p.r / RED + alpha / 2.0) / alpha),
+        to_byte((p.g / GREEN + alpha / 2.0) / alpha),
+        to_byte((p.b / BLUE + alpha / 2.0) / alpha),
+        to_byte(alpha),
+    ]
+}
+
+fn to_byte(x: f64) -> u8 { std.f64.clamp(x * 255.0 + 0.5, 0.0, 255.0).to_u8() }
+
+@inline
+fn Point.plus(p: Point, q: Point, times: f64) -> Point {
+    Point { r: p.r + q.r * times, g: p.g + q.g * times, b: p.b + q.b * times, a: p.a + q.a * times }
+}
+
+@inline
+fn Point.length2(p: Point) -> f64 { p.r * p.r + p.g * p.g + p.b * p.b + p.a * p.a }
+
+@inline
+fn Point.axis(p: Point, i: u64) -> f64 {
+    match i { 0 => p.r, 1 => p.g, 2 => p.b, _ => p.a }
+}
+
+const ZERO: Point = Point { r: 0.0, g: 0.0, b: 0.0, a: 0.0 }
+
+/// A distinct color, or the average of several merged ones, and the number of pixels that have it.
+@derive(Copy)
+struct Color { at: Point, count: f64 }
+
+/// The distinct colors of an image, and for each pixel the position of its color.
+struct Histogram { colors: Vec<Color>, slots: Vec<u32> }
+
+/// Images with more distinct colors than this have nearly equal ones merged.
+const MAX_COLORS: u64 = 60_000
+
+/// Tries palettes from coarse to fine and returns the PNG with the best balance of size and error.
+/// Extra colors cost little in a flat diagram but a lot in a grainy photo, so no one size fits all.
+pub fn compress(img: image.Image) -> Vec<u8> {
+    let seen = histogram(img.pixels)
+    let best: Vec<u8> = []
+    let best_cost = std.f64.MAX
+    let target = COARSEST
+    for _ in 0..TRIES {
+        let colors = [Point.to_rgba(c) for c in refine(seen.colors, split(seen.colors, target))]
+        let palette = Palette.new(colors)
+        let error: f64 = 0.0
+        for c in seen.colors { error += palette.nearest(c.at).error * c.count }
+        let png = encode_png(by_use(colors, remap(img.pixels, seen, palette, img.w.to_u64())), img.w, img.h)
+        let cost = png.len().to_f64() + error * CARE
+        if cost < best_cost {
+            best_cost = cost
+            best = move png
+        }
+        if colors.len() == 256 { break }
+        target = target * STEP
+    }
+    best
+}
+
+fn histogram(rgba: [u8]) -> Histogram {
+    let drop: u32 = 0
+    loop {
+        let h = Histogram { colors: [], slots: Vec.with_capacity<u32>(rgba.len() / 4) }
+        if count_colors(rgba, drop, mut h) { return h }
+        drop += 1
+    }
+}
+
+/// Counts colors, ignoring the lowest `drop` bits of each channel. False if there are too many.
+fn count_colors(rgba: [u8], drop: u32, mut h: Histogram) -> bool {
+    let low = (1u32 << drop) - 1
+    let mask = (low * 0x01010101) ^ std.u32.MAX
+    let known: Map<u32, u32> = Map.new()
+    let last_key: u32 = 0
+    let last_slot = std.u32.MAX
+    for i in 0..rgba.len() / 4 {
+        let r = rgba[i * 4]
+        let g = rgba[i * 4 + 1]
+        let b = rgba[i * 4 + 2]
+        let a = rgba[i * 4 + 3]
+        let key: u32 = 0
+        if a > 0 { key = (r.to_u32() | g.to_u32() << 8 | b.to_u32() << 16 | a.to_u32() << 24) & mask }
+        if key != last_key || last_slot == std.u32.MAX {
+            last_key = key
+            if known.get_cloned(key) is .Some(slot) {
+                last_slot = slot
+            } else {
+                if h.colors.len() == MAX_COLORS { return false }
+                last_slot = h.colors.len().to_u32()
+                known.insert(key, last_slot)
+                h.colors.push(Color { at: ZERO, count: 0.0 })
+            }
+        }
+        let slot = last_slot.to_u64()
+        let color = h.colors[slot]
+        color.count += 1.0
+        color.at = color.at.plus(Point.from_rgba(r, g, b, a).plus(color.at, -1.0), 1.0 / color.count)
+        h.colors[slot] = color
+        h.slots.push(last_slot)
+    }
+    true
+}
+
+/// A run of colors that will share one palette entry, and its total squared error.
+@derive(Copy)
+struct Group { start: u64, end: u64, error: f64 }
+
+/// Median cut: keep splitting the group with the largest error until the average error reaches
+/// `target` or there are 256 groups. Returns the average color of each group.
+fn split(all: [Color], target: f64) -> Vec<Point> {
+    let colors = all.to_vec()
+    let pixels: f64 = 0.0
+    for c in colors { pixels += c.count }
+    let groups: Vec<Group> = [measure(colors, 0, colors.len())]
+    loop {
+        let worst: u64 = 0
+        let error: f64 = 0.0
+        for i in 0..groups.len() {
+            error += groups[i].error
+            if groups[i].error > groups[worst].error { worst = i }
+        }
+        if groups.len() == 256 || error <= target * pixels || groups[worst].error <= 0.0 { break }
+        let g = groups[worst]
+        let at = cut(mut colors.items.slice_mut(g.start, g.end)) + g.start
+        groups[worst] = measure(colors, g.start, at)
+        groups.push(measure(colors, at, g.end))
+    }
+    [average(colors[g.start..g.end]) for g in groups]
+}
+
+fn average(colors: [Color]) -> Point {
+    let sum = ZERO
+    let count: f64 = 0.0
+    for c in colors {
+        sum = sum.plus(c.at, c.count)
+        count += c.count
+    }
+    ZERO.plus(sum, 1.0 / count)
+}
+
+fn measure(colors: [Color], start: u64, end: u64) -> Group {
+    if end - start < 2 { return Group { start, end, error: 0.0 } }
+    let mean = average(colors[start..end])
+    let error: f64 = 0.0
+    for c in colors[start..end] { error += c.at.plus(mean, -1.0).length2() * c.count }
+    Group { start, end, error }
+}
+
+/// Sorts at least two colors along the axis they vary most on, and returns where to cut them so
+/// the two parts have the least error.
+fn cut(mut colors: [Color]) -> u64 {
+    let mean = average(colors)
+    let spread: [f64; 4] = [0.0, 0.0, 0.0, 0.0]
+    for c in colors {
+        let d = c.at.plus(mean, -1.0)
+        for i in 0..4u64 { spread[i] += d.axis(i) * d.axis(i) * c.count }
+    }
+    let axis: u64 = 0
+    for i in 1..4u64 { if spread[i] > spread[axis] { axis = i } }
+    std.slice.sort_unstable_by(mut colors, { (x: Color, y: Color) -> Ordering => x.at.axis(axis).cmp(y.at.axis(axis)) })
+
+    // Relative to the mean, both parts have opposite sums, so one running sum is enough.
+    let total: f64 = 0.0
+    for c in colors { total += c.count }
+    let sum = ZERO
+    let count: f64 = 0.0
+    let best: u64 = 1
+    let best_gain: f64 = -1.0
+    for i in 0..colors.len() - 1 {
+        sum = sum.plus(colors[i].at.plus(mean, -1.0), colors[i].count)
+        count += colors[i].count
+        let gain = sum.length2() * (1.0 / count + 1.0 / std.f64.max(total - count, 1.0))
+        if gain > best_gain {
+            best_gain = gain
+            best = i + 1
+        }
+    }
+    best
+}
+
+/// k-means: move each palette color to the average of the colors nearest to it, a few times.
+fn refine(colors: [Color], move centers: Vec<Point>) -> Vec<Point> {
+    for _ in 0..8 {
+        let palette = Palette.from_points(centers)
+        let sums = Vec.filled(centers.len(), ZERO)
+        let counts = Vec.filled(centers.len(), 0.0f64)
+        for c in colors {
+            let i = palette.nearest(c.at).index
+            sums[i] = sums[i].plus(c.at, c.count)
+            counts[i] += c.count
+        }
+        for i in 0..centers.len() {
+            if counts[i] > 0.0 { centers[i] = ZERO.plus(sums[i], 1.0 / counts[i]) }
+        }
+    }
+    centers
+}
+
+/// Palette colors stored by channel, padded to 256, so eight can be compared at once.
+struct Palette { points: Vec<Point>, r: Vec<f32>, g: Vec<f32>, b: Vec<f32>, a: Vec<f32> }
+
+@derive(Copy)
+struct Match { index: u64, error: f64 }
+
+fn Palette.new(colors: [[u8; 4]]) -> Palette {
+    Palette.from_points([Point.from_rgba(c[0], c[1], c[2], c[3]) for c in colors])
+}
+
+fn Palette.from_points(points: [Point]) -> Palette {
+    let p = Palette {
+        points: points.to_vec(),
+        r: Vec.filled(256, 1000.0f32), g: Vec.filled(256, 1000.0f32),
+        b: Vec.filled(256, 1000.0f32), a: Vec.filled(256, 1000.0f32),
+    }
+    for i in 0..points.len() {
+        p.r[i] = points[i].r.to_f32()
+        p.g[i] = points[i].g.to_f32()
+        p.b[i] = points[i].b.to_f32()
+        p.a[i] = points[i].a.to_f32()
+    }
+    p
+}
+
+fn Palette.nearest(p: Palette, to: Point) -> Match {
+    let r = std.simd.f32x8.splat(to.r.to_f32())
+    let g = std.simd.f32x8.splat(to.g.to_f32())
+    let b = std.simd.f32x8.splat(to.b.to_f32())
+    let a = std.simd.f32x8.splat(to.a.to_f32())
+    let index: u64 = 0
+    let error = std.f32.MAX
+    for block in 0..(p.points.len() + 7) / 8 {
+        let at = block * 8
+        let dr = std.simd.f32x8.load_slice(p.r, at).sub(r)
+        let dg = std.simd.f32x8.load_slice(p.g, at).sub(g)
+        let db = std.simd.f32x8.load_slice(p.b, at).sub(b)
+        let da = std.simd.f32x8.load_slice(p.a, at).sub(a)
+        let errors = dr.mul(dr).add(dg.mul(dg)).add(db.mul(db)).add(da.mul(da))
+        if errors.reduce_min() < error {
+            for i in 0..8u64 {
+                if errors.lane(i) < error {
+                    index = at + i
+                    error = errors.lane(i)
+                }
+            }
+        }
+    }
+    Match { index, error: error.to_f64() }
+}
+
+/// Gives every pixel a palette index. Where the palette misses the exact color, the error is
+/// passed on to nearby pixels (Floyd-Steinberg), which hides banding in gradients.
+fn remap(rgba: [u8], seen: Histogram, palette: Palette, width: u64) -> Vec<u8> {
+    let plain = [palette.nearest(c.at).index for c in seen.colors]
+    let out = Vec.with_capacity<u8>(seen.slots.len())
+    // One spare cell on each side, so edge pixels need no special case.
+    let here = Vec.filled(width + 2, ZERO)
+    let below = Vec.filled(width + 2, ZERO)
+    let previous: u64 = 0
+    for y in 0..seen.slots.len() / width {
+        for x in 0..width {
+            let i = y * width + x
+            let own = Point.from_rgba(rgba[i * 4], rgba[i * 4 + 1], rgba[i * 4 + 2], rgba[i * 4 + 3])
+            let choice = plain[seen.slots[i].to_u64()]
+            // A color the palette has needs no dithering, so flat areas stay flat.
+            if own.plus(palette.points[choice], -1.0).length2() > EXACT {
+                let wanted = own.plus(here[x + 1], DITHER)
+                let found = palette.nearest(wanted)
+                choice = found.index
+                if wanted.plus(palette.points[previous], -1.0).length2() <= found.error + SLACK { choice = previous }
+                let miss = wanted.plus(palette.points[choice], -1.0)
+                here[x + 2] = here[x + 2].plus(miss, 7.0 / 16.0)
+                below[x] = below[x].plus(miss, 3.0 / 16.0)
+                below[x + 1] = below[x + 1].plus(miss, 5.0 / 16.0)
+                below[x + 2] = below[x + 2].plus(miss, 1.0 / 16.0)
+            }
+            out.push(choice.to_u8())
+            previous = choice
+        }
+        std.mem.swap(mut here, mut below)
+        std.slice.fill(mut below, ZERO)
+    }
+    out
+}
+
+/// About one step of one 8-bit channel.
+const EXACT: f64 = 0.000008
+
+/// Orders the palette for the PNG: see-through colors first, since PNG only stores alpha up to
+/// the last of them, then the most used. Drops unused colors.
+fn by_use(palette: [[u8; 4]], pixels: [u8]) -> Indexed {
+    let uses = Vec.filled(palette.len(), 0u64)
+    for p in pixels { uses[p.to_u64()] += 1 }
+    let order = [i for i in 0..palette.len() if uses[i] > 0]
+    order.sort_by_key { i => (palette[i][3] == 255, std.u64.MAX - uses[i]) }
+    let position = Vec.filled(palette.len(), 0u8)
+    for i in 0..order.len() { position[order[i]] = i.to_u8() }
+    Indexed { palette: [palette[i] for i in order], pixels: [position[p.to_u64()] for p in pixels] }
+}

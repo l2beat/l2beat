@@ -1,0 +1,6 @@
+Package {
+    name: "tinify"
+    toolchain: "0.0.22"
+    entry: "tinify.main"
+    deps: [Dep { name: "image", source: .Blood }]
+}
