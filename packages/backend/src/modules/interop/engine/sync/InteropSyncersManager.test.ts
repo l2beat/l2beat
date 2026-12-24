@@ -13,6 +13,7 @@ import {
 } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
 import type { ChainApi } from '../../../../config/chain/ChainApi'
+import { INDEXER_NAMES } from '../../../../tools/uif/indexerIdentity'
 import type { PluginCluster } from '../../plugins'
 import type {
   InteropPlugin,
@@ -842,10 +843,11 @@ function mockDb(params?: {
   return mockObject<Database>({
     transaction: mockFn().executes(async (cb) => await cb()),
     indexerState: mockObject<Database['indexerState']>({
-      findByIndexerId: mockFn().resolvesTo(
-        params?.relayHeight === undefined
+      findByIndexerId: mockFn(async (indexerId) =>
+        params?.relayHeight === undefined ||
+        indexerId !== INDEXER_NAMES.INTEROP_RELAY
           ? undefined
-          : { indexerId: 'relay_indexer', safeHeight: params.relayHeight },
+          : { indexerId, safeHeight: params.relayHeight },
       ),
     }),
     interopPluginSyncedRange: mockObject<Database['interopPluginSyncedRange']>({

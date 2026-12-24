@@ -170,11 +170,18 @@ export class InteropSyncersManager {
 
     const laggingBlocks = this.findChainsWithLaggingBlocks(indexes, threshold)
     if (laggingBlocks.length > 0) {
-      for (const plugin of this.pluginClusters.flatMap((c) => c.plugins)) {
-        const capturesBlocks = plugin.capture ?? plugin.captureTx
-        if (capturesBlocks && !isPluginResyncable(plugin)) {
-          result.set(plugin.name, new Set(laggingBlocks))
-        }
+      const plugins = this.pluginClusters
+        .flatMap((c) => c.plugins)
+        .filter((p) => (p.capture ?? p.captureTx) && !isPluginResyncable(p))
+        .map((p) => p.name)
+      this.logger.warn('Blocks are behind the aggregation threshold', {
+        target,
+        threshold,
+        chains: laggingBlocks,
+        plugins,
+      })
+      for (const plugin of plugins) {
+        result.set(plugin, new Set(laggingBlocks))
       }
     }
 
