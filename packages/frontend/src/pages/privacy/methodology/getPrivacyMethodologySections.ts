@@ -64,7 +64,7 @@ export function getPrivacyMethodologySections() {
       'The example pool below shows how timing narrows which deposit could have funded a withdrawal. The counter tracks how often at most two coins fit.',
     ]),
     ratings: joinBlocks([
-      heading(2, 'Sovereignty'),
+      heading(2, 'Ratings'),
       'We assume that each party turns against you or disappears, then rate what follows.',
       bulletList([
         '**Privacy**: It exposes what the app promises to hide.',
