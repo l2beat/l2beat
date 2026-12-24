@@ -1,0 +1,34 @@
+{
+  "id": "0db30a4b-8786-5d2b-a102-93c42df19e91",
+  "name": "[Anomalies] Liveness transactions dropped, grouping key unreadable",
+  "enabled": true,
+  "tags": ["indexers"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// A tracked transaction whose calldata no longer fits its config is dropped, which can read as a liveness failure.",
+        "// Usually the project changed a function signature: update its tracked transactions config.",
+        "FROM l2beat-production-*",
+        "| WHERE message.keyword == \"Failed to derive liveness grouping key\"",
+        "| STATS dropped = COUNT(*), last_dropped = MAX(@timestamp) BY service.name.keyword",
+        "| WHERE dropped >= 3"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 6,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "4bbc148b-916f-5a23-8cdd-3c44be3114cd",
+  "name": "[TVS] Price or supply newly stale",
+  "enabled": true,
+  "tags": ["TVS"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1h"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// When CoinGecko has no data for an hour, the indexer moves on and TVS is valued from the last stored point,",
+        "// however old. Listed while that point is 6h to 72h old: a config that just lost its source.",
+        "// Older ones are a standing list. See packages/backend/src/modules/tvs/tools/DBStorage.ts",
+        "FROM l2beat-tvs-production-*",
+        "| WHERE message.keyword IN (\"Price fallback triggered\", \"Amount fallback triggered\")",
+        "| EVAL age_hours = (parameters.timestamp - parameters.fallbackTimestamp) / 3600.0",
+        "| STATS age_hours = MAX(age_hours), last_seen = MAX(@timestamp) BY message.keyword, parameters.configurationId.keyword",
+        "| WHERE age_hours >= 6 AND age_hours < 72"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 3,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

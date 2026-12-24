@@ -1,0 +1,33 @@
+{
+  "id": "5e6a8b08-9eef-57f4-9c0e-68a44998b858",
+  "name": "[Interop] Snapshot shrank by 30%",
+  "enabled": true,
+  "tags": ["Interop"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The newest snapshot has under 70% of the records of the largest one in the last day.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"InteropAggregatingIndexer\" AND message.keyword == \"Aggregated interop transfers saved to db\"",
+        "| STATS newest = LAST(parameters.aggregatedRecords, @timestamp), largest = MAX(parameters.aggregatedRecords)",
+        "| WHERE newest < 0.7 * largest"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 26,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

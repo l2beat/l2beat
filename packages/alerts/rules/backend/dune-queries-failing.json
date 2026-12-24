@@ -1,0 +1,34 @@
+{
+  "id": "b378e289-d9f2-5a8e-8e95-7f0ccb22b374",
+  "name": "[Backend] Dune queries failing",
+  "enabled": true,
+  "tags": ["providers"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// A query that times out is not cancelled on Dune, and the indexer's retry starts another billed one.",
+        "// \"[Backend] Tracked txs credits\" counts tracked-txs only; gas fees, staking and post-quantum query Dune too.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"DuneQueryService\" AND message.keyword IN (\"Query timeout exceeded\", \"Query failed:\")",
+        "| STATS failures = COUNT(*), last_failure = MAX(@timestamp) BY labels.module.keyword",
+        "| WHERE failures >= 3"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 1,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

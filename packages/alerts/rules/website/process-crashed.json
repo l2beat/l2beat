@@ -1,0 +1,26 @@
+{
+  "id": "ea1efcbe-3b72-5602-a174-44bc0a60fcef",
+  "name": "[Website] Process crashed",
+  "enabled": true,
+  "tags": ["health"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "index": ["l2beat-website-prod*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 10,
+    "timeWindowUnit": "m",
+    "thresholdComparator": ">",
+    "threshold": [0],
+    "filterKuery": "log.level.keyword : \"CRITICAL\""
+  }
+}

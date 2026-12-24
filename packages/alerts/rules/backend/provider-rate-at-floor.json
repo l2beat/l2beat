@@ -1,0 +1,33 @@
+{
+  "id": "f2826292-0cdc-5303-b3bf-04bb81947607",
+  "name": "[Backend] Provider rate at its floor",
+  "enabled": true,
+  "tags": ["providers"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// A client that keeps getting 429 steps its rate down to a tenth and stays there until the process restarts.",
+        "// Its indexers still succeed, slowly. Steps above the floor are normal for a few small chains.",
+        "FROM l2beat-production-*, l2beat-tvs-production-*",
+        "| WHERE message.keyword == \"Rate stepped down\" AND parameters.atFloor == true",
+        "| STATS steps = COUNT(*), last_step = MAX(@timestamp) BY service.name.keyword, labels.source.keyword"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 1,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

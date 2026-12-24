@@ -1,0 +1,34 @@
+{
+  "id": "4431ef9b-024c-5a42-af72-789b664172e5",
+  "name": "[TokenDB] Coverage snapshot not built for 26h",
+  "enabled": true,
+  "tags": ["TokenDB"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1h"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// A failed build is an ERROR and has a rule. A build that never returns leaves the old snapshot and no log.",
+        "FROM tokens-backend-*",
+        "| WHERE service.name.keyword == \"TvsCoverageService\" AND message.keyword == \"Snapshot built\"",
+        "// Without BY, STATS gives one row even when nothing matched.",
+        "| STATS last_built = MAX(@timestamp)",
+        "| WHERE last_built IS NULL OR last_built < NOW() - 26 hours"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 3,
+    "timeWindowUnit": "d",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

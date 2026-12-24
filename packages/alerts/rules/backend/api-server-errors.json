@@ -1,0 +1,33 @@
+{
+  "id": "336e629b-f951-510e-a25f-77d92af6578e",
+  "name": "[Backend] API server errors",
+  "enabled": true,
+  "tags": ["health"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The backend's own HTTP server: backoffice tRPC, flat sources, the update and watch monitor pages.",
+        "FROM l2beat-production-*, l2beat-update-monitor-prod-*",
+        "| WHERE service.name.keyword == \"ApiServer\" AND (message.keyword == \"Request failed\" OR parameters.status >= 500)",
+        "| STATS errors = COUNT(*), last_error = MAX(@timestamp)",
+        "| WHERE errors >= 5"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 15,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}
