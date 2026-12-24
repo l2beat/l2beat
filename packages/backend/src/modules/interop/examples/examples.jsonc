@@ -7612,6 +7612,134 @@
       ]
     }
   },
+  "eco": {
+    "description": "Eco intents between chains we capture",
+    "tags": ["eco"],
+    "txs": [
+      // Published and funded in one tx
+      {
+        "chain": "ethereum",
+        "tx": "0x797098a29d744736c732fe5bf53d7434b279a600062642834a2ea59826f21ae1"
+      },
+      {
+        "chain": "base",
+        "tx": "0x5469ef83f09fc8e48e6ffd635a746e9347e4370deb38911188b3c7c7fe855156"
+      },
+      // Funded without publishing, USDC to USDT
+      {
+        "chain": "arbitrum",
+        "tx": "0xfdd878844bf1eb322c21a647a501934d1f2eb9b1fb4dc41452056aa854005c8e"
+      },
+      {
+        "chain": "ethereum",
+        "tx": "0xf8187d9793962c0caec087264a8233e74bca7818699216a772d3a806c5a2f48c"
+      },
+      // The token also emits an Approval between its Transfer and IntentFunded
+      {
+        "chain": "bsc",
+        "tx": "0xea7aaae84fc190bf9d31f362b7cb108b50aceceb8354cc077d2e02a93bcef230"
+      },
+      {
+        "chain": "robinhood",
+        "tx": "0xb3f05103a8314b794309cf544c2478f06743c1fc700cb6ae81e9b80447306707"
+      },
+      // Same-chain intent that swaps 500k USDT to USDC: no Eco events
+      {
+        "chain": "ethereum",
+        "tx": "0x8072d0e20b7b8b46f418f9902178fdec29b7d2ff607d59a7e8d445b0974a1c26"
+      },
+      {
+        "chain": "ethereum",
+        "tx": "0x41d1afc53cff63d583ed4fbc27cdf8d13a8eed11a815087fb195d7415dd1e6c2"
+      }
+    ],
+    "expects": {
+      "events": [
+        "eco.IntentFunded",
+        "eco.IntentFulfilled",
+        "eco.IntentFunded",
+        "eco.IntentFulfilled",
+        "eco.IntentFunded",
+        "eco.IntentFulfilled"
+      ],
+      "messages": [
+        {
+          "type": "eco.Message",
+          "app": "eco",
+          "src": { "ctx": { "chain": "ethereum" } },
+          "dst": { "ctx": { "chain": "base" } }
+        },
+        {
+          "type": "eco.Message",
+          "app": "eco",
+          "src": { "ctx": { "chain": "arbitrum" } },
+          "dst": { "ctx": { "chain": "ethereum" } }
+        },
+        {
+          "type": "eco.Message",
+          "app": "eco",
+          "src": { "ctx": { "chain": "bsc" } },
+          "dst": { "ctx": { "chain": "robinhood" } }
+        }
+      ],
+      "transfers": [
+        {
+          "type": "eco.Transfer",
+          "src": { "event": { "ctx": { "chain": "ethereum" } } },
+          "dst": { "event": { "ctx": { "chain": "base" } } }
+        },
+        {
+          "type": "eco.Transfer",
+          "src": { "event": { "ctx": { "chain": "arbitrum" } } },
+          "dst": { "event": { "ctx": { "chain": "ethereum" } } }
+        },
+        {
+          "type": "eco.Transfer",
+          "src": { "event": { "ctx": { "chain": "bsc" } } },
+          "dst": { "event": { "ctx": { "chain": "robinhood" } } }
+        }
+      ]
+    }
+  },
+  "eco-onesided": {
+    "description": "Eco intents to and from chains we do not capture",
+    "tags": ["eco"],
+    "txs": [
+      {
+        "chain": "optimism",
+        "tx": "0x9a0c970e8054bf0148a794fc579fb7fc7fac602cc1c62f38c2e8a1a392fc9ac3" // outgoing solana
+      },
+      {
+        "chain": "ethereum",
+        "tx": "0x5d30cc4d40ae9a760e1378c4dea583526497629d0521773e1be57d3c52fb7a22" // incoming solana
+      },
+      {
+        "chain": "arbitrum",
+        "tx": "0x370dec5915c9095b7bd627806da4c29c5cad0ca841fd105e39a38c2c627a684f" // outgoing arc
+      }
+    ],
+    "expects": {
+      "events": ["eco.IntentFunded", "eco.IntentFulfilled", "eco.IntentFunded"],
+      "messages": [],
+      "transfers": [
+        {
+          "type": "eco.Transfer",
+          "src": { "event": { "ctx": { "chain": "optimism" } } },
+          "dst": { "chain": "solana" }
+        },
+        {
+          "type": "eco.Transfer",
+          "src": { "chain": "solana" },
+          "dst": { "event": { "ctx": { "chain": "ethereum" } } }
+        },
+        {
+          "type": "eco.Transfer",
+          "src": { "event": { "ctx": { "chain": "arbitrum" } } },
+          "dst": { "chain": "arc" }
+        }
+      ]
+    }
+  },
   "gasziponesided": {
     "loadConfigs": ["gaszip"],
     "txs": [

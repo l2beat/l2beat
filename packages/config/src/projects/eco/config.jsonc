@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../../discovery/schemas/config.v2.schema.json",
+  "name": "eco",
+  "import": ["../globalConfig.jsonc"],
+  "maxAddresses": 20,
+  "initialAddresses": [
+    "eth:0xEC000769A73b70e16f361a442292500b3BCf4A85",
+    // Each intent names its prover, no contract lists them. Most of the value used
+    // the first one until 2026-12-22, and nearly all uses the second one since.
+    "eth:0xEC08fb4647f3f50d1162a578d481266687C60fc5",
+    "eth:0xeC05E4851F6e3c8d260917c88bd244388449ba3B"
+  ],
+  "names": {
+    "eth:0xEC03ABb6dE97b153cC31724cd8dA9aA897d1b075": "HyperProver (AggregatorProver member)"
+  },
+  "overrides": {
+    "eth:0xeC0BfBc759810Fa1b45CB8B49C759382dc32A914": {
+      "fields": {
+        "delegate": {
+          "description": "The address that can change how LayerZero verifies messages to this prover. After the role is given up, it is the prover itself, which has no code to use it.",
+          "handler": {
+            "type": "call",
+            "method": "function delegates(address oapp) view returns (address)",
+            "address": "{{ ENDPOINT }}",
+            "args": ["0xeC0BfBc759810Fa1b45CB8B49C759382dc32A914"]
+          }
+        }
+      }
+    }
+  }
+}
