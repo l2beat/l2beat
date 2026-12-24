@@ -37,7 +37,7 @@ export const MONOREPO_REPOSITORY =
   'https://github.com/0xbow-io/privacy-pools-v2-monorepo'
 export const MONOREPO_COMMIT = '61fac03acd1fc306164ddc234f7fac4147d04493'
 const MONOREPO = `${MONOREPO_REPOSITORY}/blob/${MONOREPO_COMMIT}/`
-const DOCS = 'https://docs.privacypools.com/'
+
 const VERIFICATION =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/'
 const RECOVERY =
@@ -55,7 +55,7 @@ export function privacyPoolsV2Parties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'About 180 addresses have deposited enough for the same 0.1 ETH withdrawal. Only approved deposits give cover. The public list hides how many those are.',
+        text: 'About 180 addresses have deposited enough for the same 0.1 ETH withdrawal. Only approved deposits give cover. 0xbow reports 15 of 1,418 deposits as declined or undecided.',
         improvement: {
           to: 'good',
           text: 'Reach 1,000 approved depositors of at least 0.1 ETH. Publish a proof of their number with each approval list.',
@@ -91,35 +91,28 @@ export function privacyPoolsV2Parties(multisig: string) {
     servers: {
       who: "0xbow's relayer and data feeds, public RPC endpoints",
       privacy: {
-        sentiment: 'warning',
-        text: "By default 0xbow sees your IP address when you deposit and when you withdraw. The app's Nym setting takes effect only after the first requests. An IP-hiding route for the whole computer covers them all.",
+        sentiment: 'bad',
+        text: 'Every request tells 0xbow that it comes from the release bundle, which few people run. That links your deposit session to your withdrawal session, even with a hidden IP address.',
         improvement: {
           to: 'good',
-          text: 'Ship the Nym client with the app. Send no request before it connects.',
+          text: 'Send every request through the built-in Nym client from the first load, without naming the bundle.',
         },
         sources: [
           {
-            title: 'Requests before and after Nym is on',
+            title: 'What each request says about the app',
             checked: '2026-12-24',
-            url: VERIFICATION + 'verificationSteps-network.md',
-          },
-          {
-            title: 'Accounts are looked up on your device',
-            url: WEBSITE + 'services/keystore-registry-reads.ts#L29-L33',
-          },
-          {
-            title: 'What the relayer receives',
-            checked: '2026-10-30',
-            url: DOCS + 'introduction/threat-model',
+            url:
+              VERIFICATION +
+              'verificationSteps-network.md#what-each-request-says-about-the-app',
           },
         ],
       },
       liveness: {
-        sentiment: 'warning',
-        text: '0xbow runs the only relayer in the app. Without it you need custom software and a copy of the latest approval list (ASP) to withdraw privately.',
+        sentiment: 'bad',
+        text: 'A private withdrawal needs the latest approval list (ASP). Only 0xbow supplies it. No one can rebuild it from Ethereum. 0xbow also runs the only relayer in the app.',
         improvement: {
-          to: 'good',
-          text: "Let the app submit a withdrawal without a relayer. Ship 0xbow's encryption key with the app and load the approval list from IPFS copies that others keep.",
+          to: 'warning',
+          text: 'Publish every change to the approval list on Ethereum.',
         },
         sources: [
           {
@@ -132,8 +125,11 @@ export function privacyPoolsV2Parties(multisig: string) {
             url: RECOVERY,
           },
           {
-            title: "Each deposit needs 0xbow's encryption key",
-            url: WEBSITE + 'services/sdk-setup.ts#L599-L610',
+            title: 'Only 0xbow hosts the approval list',
+            checked: '2026-12-24',
+            url:
+              VERIFICATION +
+              'verificationSteps-recovery.md#who-keeps-the-approval-list',
           },
         ],
       },
@@ -236,12 +232,12 @@ export function privacyPoolsV2Parties(multisig: string) {
 export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Set up ${toolLink('ipfsDesktop')} as its entry says and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). Open the app at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
+    text: `Set up ${toolLink('ipfsDesktop')} as its entry says and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). The app is then at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
     outside: true,
   },
   {
     name: 'Hide your IP',
-    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile before you open the app. 0xbow's relayer refuses most Tor exits.`,
+    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile before you open the app. Reconnect before you withdraw. 0xbow's relayer refuses most Tor exits.`,
     outside: true,
   },
   {

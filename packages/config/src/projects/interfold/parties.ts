@@ -83,16 +83,20 @@ export function interfoldParties(v: {
     servers: {
       who: "Interfold's ballot server and its blockchain read endpoints",
       privacy: {
-        sentiment: 'good',
-        text: 'No server sees your choice. The ballot leaves your browser encrypted, with a proof that it is valid.',
+        sentiment: 'bad',
+        text: "Interfold's node gives your browser the key that encrypts your ballot. A false key lets Interfold read your choice. The ballot then fails.",
+        improvement: {
+          to: 'good',
+          text: "Publish a release with a setting for the user's own node.",
+        },
         sources: [
+          {
+            title: 'The key is checked against a value from the same endpoint',
+            url: `${GOV}app/plugins/crispVoting/hooks/useCommitteeKeyCheck.ts#L68-L90`,
+          },
           {
             title: 'Chain reads go to the CRISP server first',
             url: `${GOV}app/constants.ts#L73-L85`,
-          },
-          {
-            title: 'Ballots are sent to the CRISP server',
-            url: `${GOV}app/plugins/crispVoting/utils/pendingSubmission.ts#L188-L202`,
           },
         ],
       },

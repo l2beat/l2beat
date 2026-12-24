@@ -32,7 +32,7 @@ Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/co
 
 ### App
 
-The rated app is the website's release bundle v1.9.1, loaded by its CID. It contains 0xbow's SDK 1.2.0 as a prebuilt package with readable source. The public SDK repository stops at version 1.0.2.
+The rated app is the website's release bundle v1.9.1, loaded by its CID. It contains 0xbow's SDK 1.2.0, which rebuilds byte for byte from its [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0).
 
 A notice in the app says that deposits into Aave pools are paused. They have worked again since 30 October 2026.
 

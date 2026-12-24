@@ -132,8 +132,9 @@ export const tacitStarfishParties = defineParties({
       ],
     },
     safety: {
-      sentiment: 'good',
-      text: "Your proof fixes recipient, amount and fee. A payee's full address needs no lookup that a server could falsify.",
+      sentiment: 'warning',
+      text: "Your proof fixes recipient and payout. All Ethereum endpoints together can understate the pool's rate. One payment then takes more from your balance than the page shows.",
+      improvement: { to: 'good', text: 'Let the page refuse a rate below 1.' },
       sources: [
         {
           title: 'The proof is bound to recipient, amount and fee',
@@ -230,7 +231,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: 'Connect a wallet and deposit a common amount of ETH. A browser wallet needs permission to access file URLs. A phone wallet connects through WalletConnect.',
+    text: 'Connect a wallet and deposit a common amount of ETH. A browser wallet needs permission to access file URLs.',
   },
   {
     name: 'Pay',

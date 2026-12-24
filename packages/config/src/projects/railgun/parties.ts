@@ -33,8 +33,12 @@ export function railgunParties(v: {
       'Shield ETH, pay another Railgun user and unshield ETH to a fresh address on Ethereum with RailOxide.',
     public: {
       privacy: {
-        sentiment: 'good',
-        text: 'Up to 18,300 addresses could have made the same 0.1 ETH unshield. For 200 dollars it is 5,600 in USDT and 3,500 in USDC.',
+        sentiment: 'warning',
+        text: 'Each unshield names the note tree it spends from. In the current tree at most 915 addresses could have made the same 0.1 ETH unshield. Full trees hold 2,500 to 6,400.',
+        improvement: {
+          to: 'good',
+          text: 'Hide which tree an unshield spends from.',
+        },
         sources: [
           {
             title: 'Count of depositors at Ethereum block 26,696,515',
@@ -166,7 +170,7 @@ export function railgunParties(v: {
           }
         : {
             sentiment,
-            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. You can unshield until then.`,
+            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. A vote on new proof keys does not show the keys. You can unshield until it takes effect.`,
             improvement: LONGER_NOTICE,
             sources: [{ section: 'upgrades-and-governance' }],
           },
@@ -228,6 +232,6 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Watch',
-    text: 'Follow [governance votes](https://stakerail.fi/). Unshield before a vote you reject takes effect.',
+    text: 'Follow [governance votes](https://stakerail.fi/). Unshield before a vote takes effect that you reject or that lets someone change the proof keys.',
   },
 ]

@@ -138,8 +138,12 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         ],
       },
       safety: {
-        sentiment: 'good',
-        text: 'With ETH as gas token the wallet signs your recipient and amount plus gas and a fixed 0.25%. With another gas token Hinkal can raise the fee after you confirm.',
+        sentiment: 'warning',
+        text: 'With ETH as gas token the wallet signs your recipient and amount plus gas and a fixed 0.25%. Hinkal can report a payment as failed and still execute it next to your second try.',
+        improvement: {
+          to: 'good',
+          text: 'Convert the fee at a price the user has seen. Give each signed payment a short expiry and one shared nonce sequence.',
+        },
         sources: [
           {
             title:

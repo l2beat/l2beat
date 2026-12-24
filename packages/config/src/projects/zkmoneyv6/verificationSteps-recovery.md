@@ -80,3 +80,14 @@ Use the DAI settlement above. Retrieve both proposals’ blobs from an archive a
 At that block the rollup’s latest proven checkpoint was 61,984. Read `archiveAt(61984)` and compare it with the second proposal. Compute the full SHA-256 digest of `abi.encodePacked(uint8(2), address(TEE_REGISTRY), archiveRoot, withdrawalId, messageHash)`. Recover the signer from `teeSignature` with that digest. The registry’s `isTeeRegistered` returned true for `0x04Ffc6aD66934937737DD5Fea303bd0903B7625e`.
 
 The replay reuses this signature. A new withdrawal needs its own authorization.
+
+## Check the app without the account service
+
+On 24 December 2026 we ran Desktop 0.1.33 for Linux with an unfunded test account. A local Ethereum endpoint answered as if its name were registered. One reply of the Aztec node was changed the same way.
+
+1. Open the Wallet screen with no server blocked. `account.zk.money` received the key ID every 60 seconds. Entering a recipient sent it to `wallet.zk.money/svc/predicate` within a second. Returning to Wallet sent the key ID again.
+2. Point `account.zk.money` and `api.production.xmtp.network` to `0.0.0.0` in the hosts file and start Desktop. It opened the saved account and showed the balance. The withdrawal accepted a recipient and reached the amount. No DNS query and no connection went to either host.
+3. Repeat with an empty profile and only the account service blocked. The passkey of the account signed in.
+4. Repeat over NymVPN with a random exit and only the account service blocked. The withdrawal reached the amount again. Two of nine exits got HTTP 403 from `wallet.zk.money`, which stops the recipient check. Another exit worked.
+
+We did not submit a withdrawal. In the source, the [withdrawal](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L754-L788) never calls the account service. After you sign, the app [returns to Wallet](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/withdrawScreenFlow.ts#L564-L575) by itself.

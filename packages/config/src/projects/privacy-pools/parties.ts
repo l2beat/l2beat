@@ -93,16 +93,17 @@ export function privacyPoolsParties(multisig: string) {
         ],
       },
       liveness: {
-        sentiment: 'warning',
-        text: 'Ambire offers two relayers. Without both you need custom software and a copy of the latest approval list (ASP) to withdraw privately.',
+        sentiment: 'bad',
+        text: 'A private withdrawal needs the latest approval list (ASP). Only 0xbow supplies it. No one can rebuild it from Ethereum.',
         improvement: {
-          to: 'good',
-          text: 'Let Ambire submit a withdrawal without a relayer. Load the approval list from IPFS copies that others keep.',
+          to: 'warning',
+          text: 'Publish every change to the approval list on Ethereum.',
         },
         sources: [
           {
-            title: 'Ambire lists two relayers',
-            url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L74-L80',
+            title: 'Only 0xbow hosts the approval list',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md#who-keeps-the-approval-list',
+            checked: '2026-12-24',
           },
           {
             title: 'Withdrawal without a relayer',

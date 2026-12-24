@@ -92,8 +92,12 @@ export const strk20Parties = defineParties({
       ],
     },
     safety: {
-      sentiment: 'good',
-      text: 'Your signature fixes recipient, amount and fee. Bramble signs only the calls it built itself.',
+      sentiment: 'warning',
+      text: 'Your signature fixes recipient, amount and fee. The prover can report a payment as failed and still execute it next to your second try.',
+      improvement: {
+        to: 'good',
+        text: 'Give each signed payment a short expiry and one shared nonce sequence.',
+      },
       sources: [
         {
           title: 'The pool proof checks your signature',

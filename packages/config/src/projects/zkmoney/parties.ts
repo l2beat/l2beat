@@ -50,10 +50,10 @@ export const zkmoneyParties = defineParties({
     },
   },
   servers: {
-    who: "Aztec Labs' archive node, relay, account service and recipient check, and Alchemy",
+    who: "Aztec Labs' archive node, relay, account service and recipient check, Alchemy and XMTP",
     privacy: {
       sentiment: 'warning',
-      text: "The default archive node sees the hashes and nullifiers of the notes you refund. Your own copy of the archive and an IP-hiding route close that link. Aztec Labs still receives your account's key ID and, separately, the refund's recipient.",
+      text: 'By default Aztec Labs can match your open account to the address of your refund by time. Blocking two servers, running your own nodes and hiding your IP prevents that.',
       sources: [
         {
           title: 'Requests of the v5 recovery client',
@@ -61,8 +61,8 @@ export const zkmoneyParties = defineParties({
           checked: '2026-12-24',
         },
         {
-          title: 'Endpoints you can replace, the old-network node included',
-          url: `${ZKMONEY_REPO}packages/web-wallet/src/config/endpointOverrides.ts#L18`,
+          title: 'The home screen sends the key ID every minute',
+          url: `${ZKMONEY_REPO}packages/wallet-features/src/flows/invite/loadInvite.ts#L9-L41`,
         },
         {
           title: "Recipient checks go to Aztec Labs' wallet host",
@@ -139,7 +139,7 @@ export const zkmoneyParties = defineParties({
         { contract: 'ZkMoneyPortal', title: 'Immutable, ownership renounced' },
         {
           title: 'The proof checks the signature over the payout',
-          url: `${OXIDE}noir-projects/frozen_notes_refund/src/main.nr#L28-L137`,
+          url: 'https://github.com/aztec-labs-eng/oxide/blob/a534df2ff35b22d11bf38ed06c0c22ed6b3a2cd9/noir-projects/frozen_notes_refund/src/main.nr#L44-L154',
         },
       ],
     },

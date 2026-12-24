@@ -123,7 +123,7 @@ export const tacitPayParties = defineParties({
     },
     liveness: {
       sentiment: 'good',
-      text: 'If the relay refuses, you can send the withdrawal from a wallet on the same page. That wallet must have no link to your deposit.',
+      text: 'If the relay refuses, you can send the withdrawal from a wallet that has no link to your deposit. Open the page from your own IPFS node for that. Wallets do not reach a saved file.',
       sources: [
         { title: 'Switch to your own wallet', url: PAGE + '#L5564-L5575' },
         {
@@ -134,7 +134,7 @@ export const tacitPayParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'Your proof fixes recipient, amount and fee.',
+      text: 'Your proof fixes recipient, amount and fee. After you confirm, the page accepts a relay fee up to 20% higher than shown.',
       sources: [{ contract: 'TacitEvmPool' }],
     },
   },

@@ -137,3 +137,9 @@ For ETH input, the test contract swapped the ETH it received from the router and
 We checked the swap and payment calldata and logs for both registered addresses, the initial payer and the final payout address. None appeared. The swap publicly links the withdrawal to the new deposit. The recipient sees the new label. Timing, amounts or common gas funding can still link the parties.
 
 The fork funded the gas accounts independently. It did not test live screening, ASP key rotation or the continued availability of the IPFS file. The ASP can stop either deposit as a Keyholder. The Servers rating covers the work of replacing the services while the ASP continues to approve deposits.
+
+## Who keeps the approval list?
+
+On 24 December 2026 we asked the public IPFS router who serves the latest list and the one of 18 December above. Open `https://delegated-ipfs.dev/routing/v1/providers/<CID>` for each identifier. Both answers named two nodes of Pinata and no one else.
+
+The registry posted 995 roots between 3 September and 11 December 2026, about ten a day. A proof must use the latest one. The list holds hashes of private labels and random fillers, which Ethereum does not show. An older copy stops working with the next update.

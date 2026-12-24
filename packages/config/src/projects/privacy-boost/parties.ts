@@ -92,8 +92,12 @@ export function privacyBoostParties(multisig: string, delay: string) {
         ],
       },
       safety: {
-        sentiment: 'good',
-        text: 'Your signature fixes recipient, amount and fee.',
+        sentiment: 'warning',
+        text: "Sunnyside Labs' server names the keys behind your payee's wallet address. It can name its own keys and receive that payment. A withdrawal to a public address goes where you typed.",
+        improvement: {
+          to: 'good',
+          text: "Publish each user's receiving keys onchain, signed by their wallet. Check them before each payment.",
+        },
         sources: [
           {
             contract: 'PrivacyBoost',

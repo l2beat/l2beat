@@ -207,6 +207,6 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Exit',
-    text: "Reconnect the route. Back up the deposit wallet's seed and delete that wallet from Cake. Exchange the XMR through a different swap service into a new Ethereum wallet made with Create New Recovery Phrase.",
+    text: "Reconnect the route. Back up the deposit wallet's seed and delete that wallet from Cake. Exchange the XMR through a different swap service into a new Ethereum wallet made with Create New Recovery Phrase. Check the amount on the last screen.",
   },
 ]
