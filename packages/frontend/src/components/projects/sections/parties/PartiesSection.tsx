@@ -50,7 +50,7 @@ export function PartiesSection({
           isUnderReview={sectionProps.isUnderReview}
         />
         <div className="space-y-1 text-pretty text-paragraph-15 md:text-paragraph-16">
-          <p className="font-semibold">{parties.scope}</p>
+          <p>{parties.scope}</p>
           {hasAdvice && (
             <p>
               We assume you follow the{' '}

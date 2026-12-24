@@ -122,7 +122,6 @@ export function getPartyValue(
       return 'Low risk'
     case 'bad':
     case 'warning':
-      if (id === 'codebreaker' && property === 'safety') return 'Setup risk'
       return PROPERTY_VALUE[property][sentiment]
   }
 }
