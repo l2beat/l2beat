@@ -17,7 +17,7 @@ const MONERO =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish a release that users can rebuild and load by its hash.',
+  text: 'Publish a build recipe that gives the same hash as the release.',
 } as const
 const ATOMIC_SWAPS =
   'Offer atomic swaps that anyone can serve. Each must settle or refund both sides.'

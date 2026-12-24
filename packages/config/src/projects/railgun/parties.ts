@@ -26,7 +26,7 @@ export function railgunParties(v: {
   const sentiment = noticeSentiment(v.upgradeDelay)
   const LONGER_NOTICE = {
     to: 'good',
-    text: 'Let every vote take effect 30 days after its call. Lock staged verification keys before the vote.',
+    text: 'Let every vote take effect 30 days after its call. Fix new proof keys onchain before the vote on them starts.',
   } as const
   return defineParties({
     scope:
@@ -97,7 +97,7 @@ export function railgunParties(v: {
       },
       liveness: {
         sentiment: 'warning',
-        text: 'RailOxide spends only notes that one fixed screening list has accepted (PPoI). The contracts accept any valid proof. Without the list, you and the recipient need your own software to spend.',
+        text: 'RailOxide spends a note only with a proof that one fixed screening list accepted its origin (PPoI). The contracts do not ask for it. Without the list, you and the recipient need your own software to spend.',
         improvement: {
           to: 'good',
           text: 'Let users spend notes in RailOxide without a PPoI.',
@@ -139,7 +139,7 @@ export function railgunParties(v: {
       who: 'RAIL voters. Nine addresses can each reach the quorum alone.',
       privacy: {
         sentiment,
-        text: `RAIL voters can make the pool demand the shield behind each unshield. The change takes effect ${notice} after they call the vote.`,
+        text: `RAIL voters can change the pool to make every unshield name the shield it came from. The change takes effect ${notice} after they call the vote.`,
         improvement: LONGER_NOTICE,
         sources: [{ section: 'upgrades-and-governance' }],
       },
@@ -148,7 +148,7 @@ export function railgunParties(v: {
         text: `RAIL voters can pause every withdrawal ${notice} after calling a vote.`,
         improvement: {
           to: 'good',
-          text: 'Let every vote take effect 30 days after its call. Lock staged verification keys before the vote.',
+          text: 'Let every vote take effect 30 days after its call. Fix new proof keys onchain before the vote on them starts.',
         },
         sources: [
           { section: 'upgrades-and-governance' },
@@ -180,8 +180,8 @@ export function railgunParties(v: {
         sentiment: 'bad',
         text: 'Breaking elliptic curves opens every note and links past payments.',
         improvement: {
-          to: 'good',
-          text: 'Encrypt notes to random post-quantum keys in every wallet. Reach 1,000 depositors who use them.',
+          to: 'warning',
+          text: 'Encrypt notes to random post-quantum keys in every wallet. Reach 50 depositors who use them.',
         },
         sources: [
           {
@@ -205,7 +205,7 @@ export function railgunParties(v: {
 export const railgunAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: `Download the [x86-64 Flatpak](${RELEASE_PAGE}) and check it against the listed hash. Set your software centre to manual updates and open the file with it.`,
+    text: `On Linux, download the [x86-64 Flatpak](${RELEASE_PAGE}) and check it against the hash under [Reference app](#reference-app). Set your software centre to manual updates and open the file with it.`,
     outside: true,
   },
   {
@@ -224,7 +224,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Pay in ETH on Ethereum. A swap through NEAR Intents hands the amount to 1Click until delivery.',
+    text: 'Pay in ETH on Ethereum. In a swap through NEAR Intents the operator 1Click holds your funds until delivery.',
   },
   {
     name: 'Unshield',
@@ -232,6 +232,6 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Watch',
-    text: 'Follow [governance votes](https://stakerail.fi/). Unshield before a vote takes effect that you reject or that lets someone change the proof keys.',
+    text: 'Check [governance votes](https://stakerail.fi/) twice a week. Unshield before a vote takes effect if you reject it or if it changes the proof keys.',
   },
 ]

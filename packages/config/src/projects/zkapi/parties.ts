@@ -13,7 +13,7 @@ const SELF_RECOVERY = {
 } as const
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source and a release that users can rebuild and load by its hash.',
+  text: 'Publish the source. Put each release on IPFS with a build recipe that gives the same hash.',
 } as const
 
 export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {

@@ -15,11 +15,11 @@ Each deposit has its own note, which the app shows once. Whoever holds the note 
 
 Each proposal that changes the app names the [source commit](https://github.com/tornado-dao/classic-ui/tree/4b1fbc421fbee5b9450e61f455c47686d70bb18a) and a [build recipe](https://github.com/tornado-dao/tornado-ipfs-ui/tree/d2aa401746e1b1195ff692a051636b8c5c43d2e5) for its IPFS hash, currently `{{appCid}}`.
 
-Gateways like eth.limo also serve the app. A gateway can change the page and sees which deposit files you download. A pinned copy in IPFS Desktop holds the app and all deposit files, about 150 MB. Tor Browser opens it after one change in its settings. Undo that change afterwards, since any website can use it to detect your IPFS node.
+Gateways like eth.limo also serve the app. A gateway can change the page and sees which deposit files you download. A pinned copy in IPFS Desktop holds the app and all deposit files, about 150 MB. Tor Browser opens it after one change in its settings.
 
 ### Network
 
-The app lists relayers from the registry and withdraws through one without a wallet. You can set your own RPC endpoint. Deposit statistics and the relayer list always come from The Graph. In 2024 a pinned version [sent users' notes to an attacker](https://www.coindesk.com/business/2024/02/26/tornado-cash-reportedly-suffers-backend-exploit-user-deposits-at-risk) ([code analysis here](https://github.com/sekuba/tornadocash-pwned)).
+The app lists relayers from the registry and withdraws through one without a wallet. You can set your own RPC endpoint. Deposits newer than the app's own files, statistics and the relayer list come from The Graph. In 2024 a malicious version of the app [sent users' notes to an attacker](https://www.coindesk.com/business/2024/02/26/tornado-cash-reportedly-suffers-backend-exploit-user-deposits-at-risk) ([code analysis here](https://github.com/sekuba/tornadocash-pwned)).
 
 ### Another app
 

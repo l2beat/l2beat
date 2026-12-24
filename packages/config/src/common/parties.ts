@@ -44,8 +44,10 @@ export const NO_TRUSTED_SETUP = {
   text: 'No trusted setup.',
 } as const
 
-/** What the next colour of the Trusted Setups Risk Framework requires. */
-/** Contracts that no one can change need a new version to earn the next colour. */
+/**
+ * What the next colour of the Trusted Setups Risk Framework requires.
+ * Contracts that no one can change need a new version to earn it.
+ */
 function getSetupImprovement(
   risk: TrustedSetup['risk'],
   immutable: boolean,
@@ -54,8 +56,8 @@ function getSetupImprovement(
     return {
       to: 'good',
       text: immutable
-        ? 'Deploy a new version whose proofs need no trusted setup. Offer it in the app next to the old one.'
-        : 'Use proofs that need no trusted setup.',
+        ? 'Deploy a new version whose proofs need no trusted setup, or one with at least 150 publicly identified contributors. Offer it in the app next to the old one.'
+        : 'Use proofs that need no trusted setup, or hold an open ceremony with at least 150 publicly identified contributors.',
     }
   }
   if (risk === 'red') {
@@ -83,7 +85,8 @@ export function getForgingCost(setup: TrustedSetup, forged: string): string {
     counts.length > 1
       ? 'the weaker phase of the trusted setup'
       : 'the trusted setup'
-  return `Forging ${forged} takes the secrets of all ${count} contributions to ${setupName}.`
+  const text = `Forging ${forged} takes the secrets of all ${count} contributions to ${setupName}.`
+  return count < 30 ? `${text} We ask for at least 30.` : text
 }
 
 export function setupPower(

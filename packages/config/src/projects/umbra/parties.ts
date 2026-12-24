@@ -1,6 +1,5 @@
 import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
-
-import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
+import { toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
 const UMBRA =
@@ -10,7 +9,7 @@ const VERIFICATION =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish a release that users can rebuild and load by its hash.',
+  text: 'Publish each release on IPFS with a build recipe that gives the same hash.',
 } as const
 
 const RENOUNCE = {
@@ -24,7 +23,7 @@ export const umbraParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'Your payment could belong to any of about 12,000 registered accounts. A 2023 study still traced 48.5% of withdrawals, most of them sent to the recipient’s registered address.',
+      text: "If you withdraw to a fresh address, your payment could belong to any of about 12,000 registered accounts. A 2023 study traced 48.5% of withdrawals. Most of those went to the recipient's registered address.",
       sources: [
         {
           title: '12,054 accounts registered by 23 December 2026',
@@ -104,10 +103,10 @@ export const umbraParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "The payer's RPC provider can swap the public keys it returns and redirect that one payment. Your own provider can burn one withdrawal as gas.",
+      text: "The payer's RPC provider can swap the public keys it returns and redirect that one payment. Your own provider can quote a false gas price and burn one withdrawal as fees.",
       improvement: {
         to: 'good',
-        text: "Let the payer's app verify the registered keys with a light client. Drop the fallback to the indexer.",
+        text: "Let the payer's app verify the registered keys with a light client, without the fallback to the indexer. Cap the gas a withdrawal can spend.",
       },
       sources: [
         {
@@ -126,12 +125,12 @@ export const umbraParties = defineParties({
     who: "One key, held by the contract's deployer",
     privacy: {
       sentiment: 'good',
-      text: 'The owner key only controls the toll on new payments. It opens no announcement.',
+      text: 'The owner key only sets a fee on new payments (toll). It decrypts nothing.',
       sources: [{ contract: 'Umbra' }],
     },
     liveness: {
       sentiment: 'bad',
-      text: 'The owner can raise the toll without notice or limit and stop new payments. Withdrawals pay no toll.',
+      text: 'The owner can raise the fee on new payments (toll) without notice or limit. A high toll stops them. Withdrawals pay none.',
       improvement: RENOUNCE,
       sources: [{ contract: 'Umbra', title: 'setToll and sendEth' }],
     },
@@ -154,7 +153,7 @@ export const umbraParties = defineParties({
       text: 'Breaking elliptic curves opens every announcement and links past payments.',
       improvement: {
         to: 'good',
-        text: 'Deploy a registry and payment contract with a post-quantum key exchange and random keys. Reach 1,000 registered accounts there.',
+        text: 'Deploy a registry and payment contract with post-quantum keys that do not come from a wallet signature. Reach 1,000 registered accounts there.',
       },
       sources: [
         {
@@ -174,13 +173,12 @@ export const umbraParties = defineParties({
 export const umbraAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: A.torBrowser,
-
+    text: `Install your wallet's extension in ${toolLink('torBrowser')} and open the app there.`,
     outside: true,
   },
   {
     name: 'Register',
-    text: 'Register long before anyone pays you.',
+    text: 'Register weeks before your first payment. A payment soon after a registration points to the new account.',
   },
   {
     name: 'Withdraw',

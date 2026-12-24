@@ -209,7 +209,7 @@ export const zcashNearIntentsParties = defineParties({
 export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download the AppImage of [Vizor 0.0.72](https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.72) and check it against the listed hash.',
+    text: 'Download the AppImage of [Vizor 0.0.72](https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.72) and check it against the hash under [Reference app](#reference-app).',
     outside: true,
   },
   {

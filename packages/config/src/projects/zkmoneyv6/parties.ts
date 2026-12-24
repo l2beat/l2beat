@@ -54,10 +54,10 @@ export const zkmoneyv6Parties = defineParties({
     },
   },
   servers: {
-    who: "Aztec Labs' node, relay, account service and recipient check, Alchemy and XMTP",
+    who: "Aztec Labs' services, Alchemy, XMTP and PublicNode",
     privacy: {
       sentiment: 'warning',
-      text: 'By default Aztec Labs can match your open account to your withdrawal address by time. Blocking two servers, running your own nodes and hiding your IP prevents that.',
+      text: "Desktop sends Aztec Labs your account's key ID every minute and each withdrawal address. Aztec Labs can match the two by time. Blocking two servers, running your own nodes and hiding your IP prevents that.",
       improvement: {
         to: 'good',
         text: 'Stop sending the key ID, spent notes and withdrawal recipients to Aztec Labs and XMTP. Route all requests through a built-in IP-hiding network.',
@@ -80,7 +80,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Desktop stops a withdrawal when the recipient check refuses it or fails. Without Aztec Labs you need your own nodes, saved contract addresses and a client that pays fees directly.',
+      text: 'Desktop asks Aztec Labs to screen each recipient and stops if the server refuses or fails. Without Aztec Labs you need your own nodes, saved contract addresses and a client that pays fees directly.',
       improvement: {
         to: 'good',
         text: 'Let Desktop pay fees from the account, ship its contract lists and run without an outside Aztec node. Let users withdraw to a recipient that the check refuses.',
@@ -116,7 +116,7 @@ export const zkmoneyv6Parties = defineParties({
     },
   },
   keyholders: {
-    who: "Registered enclave signers, one Aztec Labs key and Aztec's sequencers",
+    who: "Registered enclave signers, one Aztec Labs key, Aztec's sequencers and governance",
     privacy: {
       sentiment: 'warning',
       text: 'The enclave reads every payment and withdrawal it signs. Anyone can rebuild the only image it may run. AWS Nitro keeps the contents from the host.',
@@ -214,7 +214,7 @@ export const zkmoneyv6Parties = defineParties({
 export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download the Desktop release and check that its sha256 matches the hash in the App section. Turn off any system proxy, or Desktop opens the hosted wallet.',
+    text: 'Download the Desktop release and check it against the hash under [Reference app](#reference-app). Turn off any system proxy, or Desktop opens the hosted wallet.',
     outside: true,
   },
   {
@@ -233,7 +233,7 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Block two servers',
-    text: 'Add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file of your computer. Restart Desktop before you deposit. Invites, payment requests and contacts by QR code or link stop working.',
+    text: 'As administrator, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to `/etc/hosts`, or on Windows to `C:\\Windows\\System32\\drivers\\etc\\hosts`. Restart Desktop before you deposit. Invites, payment requests and contacts by QR code or link stop working.',
     outside: true,
   },
   {

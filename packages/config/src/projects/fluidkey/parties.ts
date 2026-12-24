@@ -12,7 +12,7 @@ const VERIFICATION =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source and a release that users can rebuild and load by its hash.',
+  text: 'Publish the source. Put each release on IPFS with a build recipe that gives the same hash.',
 } as const
 
 export const fluidkeyParties = (v: {

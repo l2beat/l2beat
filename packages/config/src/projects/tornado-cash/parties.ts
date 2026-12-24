@@ -57,7 +57,7 @@ export function tornadoCashParties(governanceDelay: number) {
       who: 'Registered relayers, The Graph and the listed RPC endpoints',
       privacy: {
         sentiment: 'warning',
-        text: 'The app downloads every deposit of a pool and builds the proof on your device. The Graph can leave one deposit out of its answer. If the app then stops, that deposit is yours.',
+        text: 'The app builds the proof on your device and takes the deposit list from The Graph. The Graph can leave out one deposit. If your app then stops, The Graph learns that this deposit is yours.',
         improvement: {
           to: 'good',
           text: "Read the deposits from the user's own Ethereum node when one is set.",
@@ -107,8 +107,12 @@ export function tornadoCashParties(governanceDelay: number) {
         sources: [{ contract: 'Pool_0.1_ETH' }],
       },
       liveness: {
-        sentiment: 'good',
-        text: `No one can pause the pools. Voters can close the app's route to them after ${notice}. The web app at tacit.finance reaches the pools directly.`,
+        sentiment: 'warning',
+        text: `No one can pause the pools. Voters can close the app's route to them after ${notice}. The website tacit.finance still reaches them, but its host can copy a note you paste.`,
+        improvement: {
+          to: 'good',
+          text: 'Let the app pay out of the pools directly when the router refuses.',
+        },
         sources: [
           {
             contract: 'InstanceRegistry',
@@ -189,7 +193,7 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
     },
     {
       name: 'Connect Tor',
-      text: `In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`localhost:8080, .localhost:8080\`. This lets it read your local copy. Everything else still goes through Tor.`,
+      text: `In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`localhost:8080, .localhost:8080\`. This lets it read your local copy, while everything else goes through Tor. Clear the setting after your withdrawal, since any website can use it to detect your IPFS node.`,
       outside: true,
     },
     {

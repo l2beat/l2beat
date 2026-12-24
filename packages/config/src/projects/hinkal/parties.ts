@@ -41,13 +41,13 @@ export const REFERENCE_APP = {
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source and a release that users can rebuild and load by its hash.',
+  text: 'Publish the source and a build recipe that gives the same hash. Let users install that build outside the Chrome Web Store.',
 } as const
 
 export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
   const TIMELOCK = {
     to: 'warning',
-    text: `Raise the timelock from ${v.upgradeDelay} to 7 days. Let the wallet withdraw without Hinkal's servers.`,
+    text: `Raise the timelock from ${v.upgradeDelay} to 7 days. Let users leave in that time without Hinkal's servers.`,
   } as const
   return defineParties({
     scope:
@@ -96,7 +96,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: "Hinkal's enclave holds a key that opens every note. The wallet accepts any enclave that Hinkal runs, whatever its code. The relayers learn which notes each payment spends.",
         improvement: {
           to: 'good',
-          text: 'Prove on the device and stop sending Hinkal note keys, spent notes and public accounts. Let users set their own RPC and send every request through a built-in IP-hiding route.',
+          text: "Prove on the device, without encrypting notes to the enclave's key or naming spent notes and public accounts to Hinkal. Let users set their own RPC and hide their IP through a built-in network.",
         },
         sources: [
           {
@@ -139,7 +139,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       safety: {
         sentiment: 'warning',
-        text: 'With ETH as gas token the wallet signs your recipient and amount plus gas and a fixed 0.25%. Hinkal can report a payment as failed and still execute it next to your second try.',
+        text: 'If you pay gas in any token but ETH, Hinkal can inflate the fee. With ETH the wallet signs recipient, amount and fee. Hinkal can still report a payment as failed and execute it next to your second try.',
         improvement: {
           to: 'good',
           text: 'Convert the fee at a price the user has seen. Give each payment a short expiry and let a second try cancel the first.',
@@ -163,7 +163,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       who: `Hinkal's ${v.multisig} multisig`,
       privacy: {
         sentiment: 'bad',
-        text: `The ${v.multisig} multisig can make the pool demand the deposit behind each withdrawal after ${v.upgradeDelay}. It cannot open the notes that the pool stores.`,
+        text: `With ${v.upgradeDelay} of notice the ${v.multisig} multisig can make every withdrawal name its deposit. It cannot decrypt the notes in the pool.`,
         improvement: TIMELOCK,
         sources: [
           {
@@ -228,7 +228,7 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Pay in ETH on Ethereum. Send only if the wallet shows the gas fee in ETH. Skip scheduled sends, deposit addresses and bridges.',
+    text: 'Pay in ETH on Ethereum. Send only if the wallet shows the gas fee in ETH, since Hinkal can inflate it in any other token. Skip scheduled sends, deposit addresses and bridges.',
   },
   {
     name: 'Wait',

@@ -8,7 +8,7 @@ A note is a private record of value in one asset, owned by an Ethereum address. 
 
 ### Labels
 
-Each deposit gets a label, a private ID that every note made from those funds inherits. The [approval list](#privacy-approved-list) contains hashes of approved labels and decoys. Your app encrypts the data that links label and deposit to 0xbow's key. A payee also sees the label. The payee can find the first list with its hash and narrow the search to deposits of that time.
+Each deposit gets a label, a private ID that every note made from those funds inherits. The [approval list](#privacy-approved-list) contains hashes of approved labels and decoys. Your app encrypts the data that links label and deposit to 0xbow's key. A payee also sees the label. The first approval list that contains it shows the payee roughly when you deposited.
 
 ### Flow
 

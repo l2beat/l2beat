@@ -152,7 +152,7 @@ export const umbra: BaseProject = {
     ],
     promise: {
       protects: 'recipient',
-      text: 'Hides which registered account a payment is for from everyone except the payer. Sender, asset, amount and next destination stay public.',
+      text: 'Hides which registered account receives a payment. Only the payer knows it. Sender, asset, amount and next destination stay public.',
     },
     advice: umbraAdvice,
     compliance: umbraCompliance,

@@ -50,10 +50,10 @@ export const zkmoneyParties = defineParties({
     },
   },
   servers: {
-    who: "Aztec Labs' archive node, relay, account service and recipient check, Alchemy and XMTP",
+    who: "Aztec Labs' services, Alchemy and XMTP",
     privacy: {
       sentiment: 'warning',
-      text: 'By default Aztec Labs can match your open account to the address of your refund by time. Blocking two servers, running your own nodes and hiding your IP prevents that.',
+      text: "Desktop sends Aztec Labs your account's key ID every minute and the address of your refund. Aztec Labs can match the two by time. Blocking two servers, running your own nodes and hiding your IP prevents that.",
       sources: [
         {
           title: 'Requests of the v5 recovery client',
@@ -72,7 +72,7 @@ export const zkmoneyParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Desktop stops a refund when the recipient check refuses it or fails. Without Aztec Labs you need the v5 archive, a saved contract list and a custom client. You can submit the refund from your own Ethereum wallet.',
+      text: 'Desktop asks Aztec Labs to screen the recipient and stops if the server refuses or fails. Without Aztec Labs you need the v5 archive, a saved contract list and a custom client. You can submit the refund from your own Ethereum wallet.',
       sources: [
         {
           title: 'Direct refund, local archive and settlement, reproduced',
