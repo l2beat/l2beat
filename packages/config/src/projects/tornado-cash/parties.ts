@@ -57,7 +57,7 @@ export function tornadoCashParties(governanceDelay: number) {
       who: 'Registered relayers, The Graph and the listed RPC endpoints',
       privacy: {
         sentiment: 'warning',
-        text: 'The app builds the proof on your device and takes the deposit list from The Graph. The Graph can leave out one deposit. If your app then stops, The Graph learns that this deposit is yours.',
+        text: 'The app builds the proof on your device and takes the deposit list from The Graph. The Graph can leave out one deposit to test whether it is yours. If so, you see an error before you withdraw.',
         improvement: {
           to: 'good',
           text: "Read the deposits from the user's own Ethereum node when one is set.",
@@ -198,7 +198,7 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
     },
     {
       name: 'Withdraw',
-      text: `Open the address from the Deposit step in ${toolLink('torBrowser')} without a wallet. Paste one note, choose a relayer and withdraw to a fresh address. Spend from it with a separate wallet.`,
+      text: `Open the address from the Deposit step in ${toolLink('torBrowser')} without a wallet and paste one note. If the app finds no deposit for it, stop and wait again. Otherwise choose a relayer, withdraw to a fresh address and spend from it with a separate wallet.`,
       outside: true,
     },
   ]
