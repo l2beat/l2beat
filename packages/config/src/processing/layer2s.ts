@@ -146,6 +146,7 @@ import { swan } from '../projects/swan/swan'
 import { swell } from '../projects/swell/swell'
 import { sxnetwork } from '../projects/sxnetwork/sxnetwork'
 import { syndicate } from '../projects/syndicate/syndicate'
+import { tacitStarfish } from '../projects/tacit-starfish/tacit-starfish'
 import { taiko } from '../projects/taiko/taiko'
 import { termstructure } from '../projects/termstructure/termstructure'
 import { ternoa } from '../projects/ternoa/ternoa'
@@ -317,6 +318,7 @@ export const layer2s: ScalingProject[] = [
   swell,
   syndicate,
   sxnetwork,
+  tacitStarfish,
   taiko,
   brine,
   termstructure,

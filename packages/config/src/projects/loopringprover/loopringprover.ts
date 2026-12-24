@@ -22,7 +22,6 @@ export const loopringprover: BaseProject = {
     description:
       'A Groth16-based proof system designed by Loopring for proving custom predefined state transitions of their L2.',
     links: {
-      websites: ['https://loopring.org'],
       documentation: [
         'https://github.com/Loopring/whitepaper',
         'https://github.com/degatedev/protocols/blob/degate_mainnet/Smart%20Contract%20Design.md',

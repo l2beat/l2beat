@@ -49,7 +49,7 @@ export const soon: ScalingProject = opStackL2({
       repositories: ['https://github.com/soonlabs'],
       socialMedia: [
         'https://x.com/soon_svm',
-        'https://discord.gg/soon-svm',
+        'https://discord.gg/5eaQcRkQ4j',
         'https://medium.com/@soon_SVM',
       ],
     },

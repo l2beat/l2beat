@@ -54,7 +54,6 @@ export const eclipse: ScalingProject = {
       repositories: ['https://github.com/Eclipse-Laboratories-Inc'],
       socialMedia: [
         'https://twitter.com/eclipsefnd',
-        'https://discord.com/invite/eclipse-fnd',
         'https://mirror.xyz/eclipsemainnet.eth',
       ],
     },

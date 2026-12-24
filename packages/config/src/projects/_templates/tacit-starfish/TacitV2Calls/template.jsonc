@@ -1,0 +1,7 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "TacitV2Calls",
+  "category": "core",
+  "description": "Escrows for exits that continue into other contracts. An exit pays a one-time address derived from the full intent, and anyone can then run the intent's calls once, with the output going to its recipient and any rest to its refund address.",
+  "ignoreRelatives": ["CORE"]
+}

@@ -121,10 +121,7 @@ export const facet: ScalingProject = {
       explorers: ['https://explorer.facet.org/'],
       bridges: ['https://facet-no-admin-eth-bridge.vercel.app'],
       repositories: ['https://github.com/0xFacet'],
-      socialMedia: [
-        'https://x.com/0xFacet',
-        'https://discord.com/invite/facet',
-      ],
+      socialMedia: ['https://x.com/0xFacet'],
     },
   },
   config: {

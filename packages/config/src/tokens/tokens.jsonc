@@ -1,6 +1,13 @@
 {
   "ethereum": [
     {
+      // Tacit's own token, held by the Tacit Starfish escrow
+      "symbol": "TAC",
+      "address": "0xA1313eb9f3A445606D9583bcAc3ebeB56a858279",
+      "coingeckoId": "tacit-token",
+      "category": "other"
+    },
+    {
       "symbol": "ZAMA",
       "address": "0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3"
     },

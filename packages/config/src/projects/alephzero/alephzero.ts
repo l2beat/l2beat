@@ -31,7 +31,6 @@ export const alephzero: ScalingProject = orbitStackL2({
       repositories: ['https://github.com/Cardinal-Cryptography'],
       socialMedia: [
         'https://x.com/Aleph__Zero',
-        'https://discord.com/invite/alephzero',
         'https://t.me/AlephZeroFoundation',
         'https://youtube.com/@AlephZero',
       ],

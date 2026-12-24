@@ -24,7 +24,6 @@ export const molten: ScalingProject = orbitStackL3({
     description:
       'Molten is an Orbit stack L3 on Arbitrum with Celestia DA, created by the UniDex team.',
     links: {
-      websites: ['https://moltennetwork.com/'],
       bridges: [
         'https://molten.calderabridge.xyz/',
         'https://leverage.unidex.exchange/',

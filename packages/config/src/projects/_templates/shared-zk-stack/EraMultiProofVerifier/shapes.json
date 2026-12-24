@@ -4,5 +4,11 @@
     "address": "eth:0xaAE6C46842C44AFC66539b97353E17337cCBB8A9",
     "chain": "ethereum",
     "blockNumber": 26649481
+  },
+  "EraMultiProofVerifier_v34_2": {
+    "hash": "0xc3b40bce57d3b32b00afeede4d170a2517edc460f6d90ee820d232e8cf21e16b",
+    "address": "eth:0xab9048c53AbA6CC84cD1EBe413Ad9Be4E30045e8",
+    "chain": "ethereum",
+    "blockNumber": 26692171
   }
 }

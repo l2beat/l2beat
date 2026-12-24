@@ -1,0 +1,7 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "ZirenBlockVerifier",
+  "category": "core",
+  "critical": true,
+  "description": "Hash-based leg of the Starfish block proof. It accepts a block when the pinned Ziren shrink verifier has recorded a verified proof for the block's public values."
+}
