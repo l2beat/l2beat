@@ -8,6 +8,7 @@ If you want to add a new project to ZK Catalog or update the information for an 
    - `techStack`
    - `proofSystemInfo`
    - `trustedSetups`
+   - `allProofsRequired` when a proof from every proof system in `trustedSetups` is required, e.g. a 2-of-2
    - `verifierHashes`
    - `projectsForTvs` when relevant
    - `formalVerificationLinks` and `audits` when available

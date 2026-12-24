@@ -1,5 +1,6 @@
 import { Address32, EthereumAddress } from '@l2beat/shared-pure'
-import { keccak256 } from 'viem'
+import { keccak256, toEventSelector } from 'viem'
+import { findParsedAfter } from './logScan'
 import {
   createEventParser,
   createInteropEventType,
@@ -17,6 +18,8 @@ import {
  * tracks the 1inch Fusion+ HTLC-based intent protocol.
  * a swap counts only once the destination escrow is withdrawn to the user. swaps whose escrows are cancelled
  * and refunded produce no transfer, and their escrow creation events are left to expire.
+ * a swap to a one-sided chain counts once the source escrow is withdrawn, which takes the same secret.
+ * a swap from a one-sided chain is not counted, because the destination escrow does not tell where it came from.
  * escrow timelocks are minutes (cancellation within ~10 min of creation onchain), well within the default TTL.
  */
 
@@ -71,6 +74,15 @@ const ONEINCH_FUSIONPLUS_NETWORKS = defineNetworks('oneinch-fusion-plus', [
   // tempo unsupported
 ])
 
+// Not captured, only resolved as swap destinations
+const ONEINCH_FUSIONPLUS_ONE_SIDED_NETWORKS = defineNetworks(
+  'oneinch-fusion-plus',
+  [
+    { chain: 'solana', chainId: 501 },
+    { chain: 'arc', chainId: 5042 },
+  ],
+)
+
 const parseSrcEscrowCreated = createEventParser(
   'event SrcEscrowCreated((bytes32 orderHash, bytes32 hashlock, uint256 maker, uint256 taker, uint256 token, uint256 amount, uint256 safetyDeposit, uint256 timelocks) srcImmutables, (uint256 maker, uint256 amount, uint256 token, uint256 safetyDeposit, uint256 chainId) dstImmutablesComplement)',
 )
@@ -88,6 +100,13 @@ const parseDstEscrowCreated = createEventParser(
 const parseEscrowWithdrawal = createEventParser(
   'event EscrowWithdrawal(bytes32 secret)',
 )
+
+// tokens leave a source escrow only with one of these events, or in a rescue after 8 days.
+// topics, because createEventParser returns nothing for an event without arguments
+const ESCROW_END_TOPICS: string[] = [
+  toEventSelector('event EscrowWithdrawal(bytes32 secret)'),
+  toEventSelector('event EscrowCancelled()'),
+]
 
 const DstEscrowCreated = createInteropEventType<{
   escrow: EthereumAddress
@@ -136,6 +155,8 @@ function getMakerAmount(complement: {
 export class OneinchFusionPlusPlugin implements InteropPlugin {
   readonly name = 'oneinch-fusion-plus'
 
+  constructor(private oneSidedChains: string[] = []) {}
+
   capture(input: LogToCapture) {
     const network = ONEINCH_FUSIONPLUS_NETWORKS.find(
       (n) => n.chain === input.chain,
@@ -167,6 +188,24 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
       parseSrcEscrowCreatedV1_1(input.log, network.factories)
     if (srcEscrowCreated) {
       const { srcImmutables, dstImmutablesComplement } = srcEscrowCreated
+      const $dstChain = findChain(
+        [
+          ...ONEINCH_FUSIONPLUS_NETWORKS,
+          ...ONEINCH_FUSIONPLUS_ONE_SIDED_NETWORKS,
+        ],
+        (n) => n.chainId,
+        Number(dstImmutablesComplement.chainId),
+      )
+
+      // on a one-sided chain we do not see the other end, so somebody could swap borrowed tokens with themselves.
+      // those have to go back in the same transaction, so such a swap counts only if no escrow pays out later in it
+      const paysOut = findParsedAfter(
+        input.txLogs,
+        input.log.logIndex,
+        ({ topics: [topic] }) => topic && ESCROW_END_TOPICS.includes(topic),
+      )
+      if (paysOut && this.oneSidedChains.includes($dstChain)) return
+
       return [
         SrcEscrowCreated.create(input, {
           hashlock: srcImmutables.hashlock,
@@ -174,11 +213,7 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
           srcAmount: srcImmutables.amount,
           dstTokenAddress: toTokenAddress(dstImmutablesComplement.token),
           dstAmount: getMakerAmount(dstImmutablesComplement),
-          $dstChain: findChain(
-            ONEINCH_FUSIONPLUS_NETWORKS,
-            (n) => n.chainId,
-            Number(dstImmutablesComplement.chainId),
-          ),
+          $dstChain,
         }),
       ]
     }
@@ -190,14 +225,21 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
     db: InteropEventDb,
   ): MatchResult | undefined {
     if (EscrowWithdrawal.checkType(escrowWithdrawal)) {
-      // source escrows and other factories' clones emit EscrowWithdrawal too. only a destination escrow
-      // that the factory created earlier on the same chain counts, so anything else will never match
+      // source escrows and other factories' clones emit EscrowWithdrawal too. only a destination escrow that the
+      // factory created earlier on the same chain counts, or the source escrow of a swap to a one-sided chain,
+      // so anything else will never match
       const dstEscrowCreated = db.find(DstEscrowCreated, {
         escrow: escrowWithdrawal.args.escrow,
         hashlock: escrowWithdrawal.args.hashlock,
         ctx: { chain: escrowWithdrawal.ctx.chain },
       })
-      if (!dstEscrowCreated) return [Result.Ignore([escrowWithdrawal])]
+      if (!dstEscrowCreated) {
+        return (
+          this.matchOneSidedSwap(escrowWithdrawal, db) ?? [
+            Result.Ignore([escrowWithdrawal]),
+          ]
+        )
+      }
 
       const srcEscrowCreated = db.find(SrcEscrowCreated, {
         hashlock: escrowWithdrawal.args.hashlock,
@@ -224,5 +266,33 @@ export class OneinchFusionPlusPlugin implements InteropPlugin {
         }),
       ]
     }
+  }
+
+  private matchOneSidedSwap(
+    escrowWithdrawal: InteropEvent<{ hashlock: `0x${string}` }>,
+    db: InteropEventDb,
+  ): MatchResult | undefined {
+    const srcEscrowCreated = db.find(SrcEscrowCreated, {
+      hashlock: escrowWithdrawal.args.hashlock,
+      ctx: { chain: escrowWithdrawal.ctx.chain },
+    })
+    if (!srcEscrowCreated) return
+
+    const dstChain = srcEscrowCreated.args.$dstChain
+    if (!this.oneSidedChains.includes(dstChain)) return
+
+    return [
+      Result.Transfer('oneinch-fusion-plus.Transfer', {
+        srcEvent: srcEscrowCreated,
+        srcTokenAddress: srcEscrowCreated.args.srcTokenAddress,
+        srcAmount: srcEscrowCreated.args.srcAmount,
+        srcWasBurned: false,
+        // what arrives there is only a claim of the order, so it is left out
+        dstChain,
+        bridgeType: 'nonMinting',
+        timestamp: escrowWithdrawal.ctx.timestamp,
+        extraEvents: [escrowWithdrawal],
+      }),
+    ]
   }
 }

@@ -65,6 +65,7 @@ import { sp1turbo } from '../projects/sp1turbo/sp1turbo'
 import { splitsv2 } from '../projects/splitsv2/splitsv2'
 import { stader } from '../projects/stader/stader'
 import { stakewise } from '../projects/stakewise/stakewise'
+import { starfishprover } from '../projects/starfishprover/starfishprover'
 import { stargate } from '../projects/stargate/stargate'
 import { stone } from '../projects/stone/stone'
 import { strk20 } from '../projects/strk20/strk20'
@@ -109,6 +110,7 @@ export const refactored: BaseProject[] = [
   aztecv1prover,
   espressoprover,
   lighterprover,
+  starfishprover,
   stwo,
   barretenberg,
   zcash,

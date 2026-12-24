@@ -28,7 +28,9 @@ slowest one. That is about 1.5 min now.
     run one at a time (`workers: 1`) after the rest. CI splits them over
     two runners by folder (see below); the second installs WebKit
     (`webkit: true` in its matrix entry). Locally, run
-    `pnpm exec playwright install webkit` once.
+    `pnpm exec playwright install webkit` once. `project-page-webkit-perf`
+    is no ratchet: it is here for WebKit, and checks that Safari does not
+    scroll a project page by itself.
   - `blobs perf`: the ratchet in `blobs-perf`. It watches the chain for a few
     12 s slots, so it takes about 50 s however fast the machine is.
 - The `test-e2e-shard` job in `/.github/workflows/ci.yml` has one matrix entry
@@ -47,7 +49,7 @@ The current runners:
 | blobs perf        | `--project "blobs perf" --no-deps`                 |
 
 `PERF_2` lists the perf folders the second perf runner takes
-(`token-graph-perf/|blobs-webkit-perf/`, about 50 s); the first takes every
+(`token-graph-perf/|webkit-perf/`, about 60 s); the first takes every
 other perf folder (`hydration-perf`, `nav-perf`, `resize-perf`, also about
 50 s). The perf tests run one at a time, so `--shard` would split them by
 count, not time; the folders were split by their measured times instead. A
@@ -114,6 +116,8 @@ bars: 31 ms a change, 3 ms fixed; boxes under a percent height, 68 and 0).
   `blobs perf N/M` entries with `--shard N/M` and set
   `fullyParallel: true` on the project, so a shard can take one test of the
   file. Otherwise two tests share a runner and take twice as long.
+- **A test in WebKit**: end its folder's name in `webkit-perf`, which sends it
+  to `perf 2/2`, the only runner with WebKit.
 - **A new perf folder** (`*-perf`): it is picked up by `perf`. If it runs as
   long as the blobs ratchets, give it a project and runners of its own, as
   `blobs perf` has.

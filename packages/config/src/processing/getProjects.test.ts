@@ -319,6 +319,17 @@ describe('getProjects', () => {
     it('every TVS project is detected in verifier usage', () => {
       expect(undetectedTvsProjects).toEqual([])
     })
+
+    it('allProofsRequired is only set with several proof systems', () => {
+      const invalid = projects.flatMap(({ id, zkCatalogInfo }) => {
+        if (!zkCatalogInfo?.allProofsRequired) return []
+        const proofSystems = zkCatalogInfo.trustedSetups.map(
+          ({ proofSystem }) => `${proofSystem.type}-${proofSystem.id}`,
+        )
+        return uniq(proofSystems).length < 2 ? [id] : []
+      })
+      expect(invalid).toEqual([])
+    })
   })
 
   it('every proofSystem zkCatalogIds entry references a zk catalog project', () => {
@@ -537,16 +548,6 @@ describe('getProjects', () => {
         )
       })
       expect(problems.map((p) => p.project.id)).toEqual([])
-    })
-
-    it('every project has at most one zk catalog trusted setup entry', () => {
-      const invalid = privacyProjects
-        .filter(({ project }) => {
-          const trustedSetups = project.zkCatalogInfo?.trustedSetups ?? []
-          return trustedSetups.length > 1
-        })
-        .map(({ project }) => project.id)
-      expect(invalid).toEqual([])
     })
 
     it('every project has valid anonymity-set configuration', () => {

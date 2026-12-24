@@ -18,6 +18,7 @@ export function FontStyles({
           'font-display: swap;',
           `src: url('${manifest.getUrl(source.path)}') format('woff2');`,
           source.unicodeRange && `unicode-range: ${source.unicodeRange};`,
+          source.sizeAdjust && `size-adjust: ${source.sizeAdjust};`,
         ].filter(Boolean)
         return `\n  @font-face {\n    ${descriptors.join('\n    ')}\n  }`
       }),
