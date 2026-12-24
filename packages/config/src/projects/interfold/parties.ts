@@ -67,9 +67,9 @@ export function interfoldParties(v: {
         ],
       },
       safety: {
-        sentiment: 'warning',
+        sentiment: 'bad',
         verdict: 'Can change vote',
-        text: 'The same page can encrypt a different choice. Your wallet shows only a commitment to it. The risk is limited to one vote at a time.',
+        text: 'The same page can encrypt a different choice. Your wallet shows only a commitment, which does not reveal the change.',
         improvement: RELEASE,
         sources: [
           {
@@ -190,11 +190,11 @@ export function interfoldParties(v: {
     },
     codebreaker: {
       privacy: {
-        sentiment: 'warning',
-        text: 'Breaking elliptic curves leaves recorded ballots encrypted. It lets an attacker pass off one ballot per vote as the total, which the ciphernodes then decrypt.',
+        sentiment: 'bad',
+        text: 'Breaking elliptic curves lets an attacker present your ballot as the total of a vote. The ciphernodes then decrypt it. All other recorded ballots stay encrypted.',
         improvement: {
-          to: 'good',
-          text: 'Have ciphernodes recompute the total before they decrypt it. Prove the winning option without publishing the total of each option.',
+          to: 'warning',
+          text: 'Have ciphernodes recompute the total before they decrypt it.',
         },
         sources: [
           {
@@ -217,7 +217,7 @@ export function interfoldParties(v: {
       safety: {
         ...setupPower(
           TRUSTED_SETUPS.Halo2KZG,
-          'Forging the result of a vote takes the secrets of all 84 contributions to the setup behind the tally proof. The escrow checks no proofs.',
+          'Forging the result of a vote takes the secrets of all 84 contributions to the trusted setup of the tally proof. The escrow checks no proofs.',
         ),
         sources: [
           {

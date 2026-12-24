@@ -177,7 +177,7 @@ export const tacitPayParties = defineParties({
     },
     safety: setupPower(
       TRUSTED_SETUPS.TacitPay,
-      'Forging withdrawals takes the secrets of all 176 contributions to the second phase of the setup. Almost all are anonymous and could come from one party.',
+      'Forging withdrawals takes the secrets of all 176 contributions to the second phase of the trusted setup. Almost all are anonymous and could come from one party.',
     ),
   },
 })

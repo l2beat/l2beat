@@ -144,7 +144,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity reaches the same result by cancelling your escape with a request you sent it.`,
+        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can also hold you until then, because a request you sent it cancels your escape.`,
         improvement: SELF_RECOVERY,
         sources: [
           {
@@ -172,7 +172,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
       },
       safety: setupPower(
         setup,
-        'One party ran the setup alone. If it kept the secret, it can forge withdrawals and empty the vault.',
+        'One party ran the trusted setup alone. If it kept the secret, it can forge withdrawals and empty the vault.',
       ),
     },
   })

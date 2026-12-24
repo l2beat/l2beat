@@ -57,7 +57,7 @@ export const strk20Parties = defineParties({
     who: "Starknet Holdings' gateway, StarkWare's discovery service and AVNU's paymaster",
     privacy: {
       sentiment: 'bad',
-      text: "Starknet Holdings' gateway receives your viewing key, which opens your whole history. With your own discovery service and prover, only deposits still send it.",
+      text: "Starknet Holdings' gateway receives your viewing key, which opens your whole history. Payments and withdrawals can avoid that with your own discovery service and prover. Deposits cannot.",
       improvement: {
         to: 'warning',
         text: 'Discover notes and prove payments on the device. Screen deposits without sending the viewing key to the prover.',
@@ -75,7 +75,7 @@ export const strk20Parties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: "Each deposit needs a prover that the screening service accepts. Bramble uses the gateway's. You can run your own prover for payments and withdrawals.",
+      text: 'The screening service signs deposits only for provers it accepts. If it refuses, you cannot deposit. You can run your own prover for payments and withdrawals.',
       improvement: {
         to: 'warning',
         text: 'Give the screening signature to users who prove their own deposits.',

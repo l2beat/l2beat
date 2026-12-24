@@ -11,7 +11,7 @@ export function payyParties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'bad',
-        text: 'Anyone can trace every withdrawal back to the deposits that funded it. Each payment names the notes it spends. No crowd hides the path.',
+        text: 'Each payment names the notes it spends. Anyone can follow a withdrawal back to its deposits. Where notes never split or merge, this also reveals the hidden amounts.',
         sources: [
           {
             title: 'Each payment publishes the notes it spends and creates',

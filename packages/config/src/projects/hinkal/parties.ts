@@ -206,7 +206,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       safety: setupPower(
         TRUSTED_SETUPS.Hinkal,
-        'One unnamed contributor ran the weaker phase of the setup. If they kept its secret, they can forge withdrawals and empty the pool.',
+        'One unnamed contributor ran the weaker phase of the trusted setup. If they kept its secret, they can forge withdrawals and empty the pool.',
       ),
     },
   })
