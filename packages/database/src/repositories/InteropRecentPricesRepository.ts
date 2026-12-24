@@ -8,7 +8,13 @@ export interface InteropRecentPricesRecord {
   coingeckoId: string
   timestamp: UnixTime
   priceUsd: number
+  circulatingSupply: number | undefined
 }
+
+export type InteropRecentPrice = Pick<
+  InteropRecentPricesRecord,
+  'priceUsd' | 'circulatingSupply'
+>
 
 export interface InteropRecentPriceRequest {
   requestId: number
@@ -23,6 +29,7 @@ export function toRecord(
     coingeckoId: row.coingeckoId,
     timestamp: UnixTime.fromDate(row.timestamp),
     priceUsd: row.priceUsd,
+    circulatingSupply: row.circulatingSupply ?? undefined,
   }
 }
 
@@ -33,6 +40,7 @@ export function toRow(
     coingeckoId: record.coingeckoId,
     timestamp: UnixTime.toDate(record.timestamp),
     priceUsd: record.priceUsd,
+    circulatingSupply: record.circulatingSupply,
   }
 }
 
@@ -50,8 +58,8 @@ export class InteropRecentPricesRepository extends BaseRepository {
   async getClosestPricesAtOrBefore(
     requests: InteropRecentPriceRequest[],
     errorMargin: UnixTime,
-  ): Promise<Map<number, number | undefined>> {
-    const result = new Map<number, number | undefined>()
+  ): Promise<Map<number, InteropRecentPrice | undefined>> {
+    const result = new Map<number, InteropRecentPrice | undefined>()
     if (requests.length === 0) {
       return result
     }
@@ -67,14 +75,15 @@ export class InteropRecentPricesRepository extends BaseRepository {
       const rows = await sql<{
         requestId: number
         priceUsd: number | null
+        circulatingSupply: number | null
       }>`
         WITH "Requests" ("requestId", "coingeckoId", "timestamp") AS (
           VALUES ${values}
         )
-        SELECT "Requests"."requestId", "Price"."priceUsd"
+        SELECT "Requests"."requestId", "Price"."priceUsd", "Price"."circulatingSupply"
         FROM "Requests"
         LEFT JOIN LATERAL (
-          SELECT "priceUsd"
+          SELECT "priceUsd", "circulatingSupply"
           FROM "InteropRecentPrices"
           WHERE "coingeckoId" = "Requests"."coingeckoId"
             AND "timestamp" <= "Requests"."timestamp"
@@ -85,7 +94,15 @@ export class InteropRecentPricesRepository extends BaseRepository {
       `.execute(this.db)
 
       for (const row of rows.rows) {
-        result.set(row.requestId, row.priceUsd ?? undefined)
+        result.set(
+          row.requestId,
+          row.priceUsd === null
+            ? undefined
+            : {
+                priceUsd: row.priceUsd,
+                circulatingSupply: row.circulatingSupply ?? undefined,
+              },
+        )
       }
     })
 
