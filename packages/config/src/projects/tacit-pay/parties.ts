@@ -127,6 +127,13 @@ export const tacitPayParties = defineParties({
       sources: [
         { title: 'Switch to your own wallet', url: PAGE + '#L5564-L5575' },
         {
+          title: 'Wallets on a saved file and on a local copy',
+          url:
+            VERIFICATION +
+            'verificationSteps-app.md#why-not-a-second-wallet-account',
+          checked: '2026-12-24',
+        },
+        {
           contract: 'TacitEvmPool',
           title: 'transact accepts a proof from any sender',
         },

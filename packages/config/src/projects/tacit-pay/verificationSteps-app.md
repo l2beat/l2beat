@@ -31,4 +31,6 @@ A Tacit address pasted into Send is [read on your device](https://github.com/ERC
 
 ## Why not a second wallet account
 
+A wallet does not connect to the saved file. In Firefox 150 WalletConnect refused this page as a file, and MetaMask did not appear on Starfish's page as a file. Both connected to a page served from `http://127.0.0.1`.
+
 WalletConnect works in Tor Browser when the page comes from a local IPFS node. The page then [asks its RPC endpoints](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/dapp/page.html#L4234-L4238) about the wallet account you signed in with. Your wallet app asks its own provider about that account next to your others. Together they can connect your first wallet to your recipient.

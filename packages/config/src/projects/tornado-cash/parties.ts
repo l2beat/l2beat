@@ -104,7 +104,9 @@ export function tornadoCashParties(governanceDelay: number) {
       privacy: {
         sentiment: 'good',
         text: 'No key opens a deposit. Voters cannot change what a withdrawal shows.',
-        sources: [{ contract: 'Pool_0.1_ETH' }],
+        sources: [
+          { contract: 'Pool_0.1_ETH', title: 'Immutable, no operator is left' },
+        ],
       },
       liveness: {
         sentiment: 'warning',
@@ -133,7 +135,7 @@ export function tornadoCashParties(governanceDelay: number) {
             contract: 'TornadoRouter',
             title: 'deposit forwards ETH to the pool you name',
           },
-          { contract: 'Pool_0.1_ETH' },
+          { contract: 'Pool_0.1_ETH', title: 'Immutable, no operator is left' },
         ],
       },
     },

@@ -146,7 +146,7 @@ export const zkmoneyv6Parties = defineParties({
         },
         {
           title: "Aztec's bonded escape hatch",
-          url: 'https://github.com/l2beat/l2beat/blob/2fdfb735f35d3ca1562723ce81893cc4afb9f5f6/packages/config/src/projects/aztecnetworkv6/censorshipResistance.md#blanket-censorship',
+          url: 'https://ethbeat.org/layer2s/projects/aztecnetworkv6#sequencing',
         },
       ],
     },
