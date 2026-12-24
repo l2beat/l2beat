@@ -102,6 +102,8 @@ export function LazyHydrate({ children, eager = false, className }: Props) {
 function hold(element: HTMLElement, height: number) {
   element.style.height = `${height}px`
   element.classList.add(EXCLUDE_CONTENTS_AS_ANCHOR)
+  // No longer skipped, so `unskip` never releases a wrapper held for its mount
+  element.classList.remove(SKIP_WHILE_OFFSCREEN)
 }
 
 // Held from before the section mounts, as nothing runs between React
@@ -131,7 +133,7 @@ function releaseOnceSettled(element: HTMLElement) {
 const wrappers = new Set<HTMLElement>()
 let offscreenObserver: IntersectionObserver | undefined
 let resizeSettleTimer: ReturnType<typeof setTimeout> | undefined
-let measuredWidth: number | undefined
+let measuredViewport: string | undefined
 
 // An observer first reports an element after the browser lays out the next
 // frame, which also records each wrapper's height, so a wrapper never skips
@@ -151,7 +153,7 @@ function skipWhileOffscreen(element: HTMLElement) {
     { rootMargin: OFFSCREEN_MARGIN },
   )
   if (wrappers.size === 0) {
-    measuredWidth = window.innerWidth
+    measuredViewport = getViewport()
     window.addEventListener('resize', remeasureWhenResizeSettles)
   }
   wrappers.add(element)
@@ -176,10 +178,7 @@ function unskip(elements: Iterable<HTMLElement>) {
     element,
     height: element.getBoundingClientRect().height,
   }))
-  for (const { element, height } of measured) {
-    hold(element, height)
-    element.classList.remove(SKIP_WHILE_OFFSCREEN)
-  }
+  for (const { element, height } of measured) hold(element, height)
   release(skipped)
 }
 
@@ -198,12 +197,18 @@ function remeasureWhenResizeSettles() {
 function isBrowserBarResize() {
   return (
     window.matchMedia('(pointer: coarse)').matches &&
-    window.innerWidth === measuredWidth
+    getViewport() === measuredViewport
   )
 }
 
+// All that sections' heights follow: charts are taller on phones held upright
+function getViewport() {
+  const isPortrait = window.matchMedia('(orientation: portrait)').matches
+  return `${window.innerWidth}px ${isPortrait ? 'portrait' : 'landscape'}`
+}
+
 function remeasureAll() {
-  measuredWidth = window.innerWidth
+  measuredViewport = getViewport()
   unskip(wrappers)
   for (const element of wrappers) {
     offscreenObserver?.unobserve(element)
