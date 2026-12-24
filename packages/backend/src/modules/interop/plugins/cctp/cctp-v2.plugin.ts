@@ -51,7 +51,7 @@ import {
   Address32,
   assert,
   ChainSpecificAddress,
-  type EthereumAddress,
+  EthereumAddress,
 } from '@l2beat/shared-pure'
 import type { InteropConfigStore } from '../../engine/config/InteropConfigStore'
 import {
@@ -96,6 +96,11 @@ const HYPEREVM_USDC_TOKEN = Address32.from(
 )
 const HYPEREVM_CORE_DEPOSIT_WALLET = Address32.from(
   '0x6B9E773128f453f5c2C60935Ee2DE2CBc5390A24',
+)
+// Deposits what it mints to HyperCore in the same transaction.
+// https://developers.circle.com/cctp/references/hypercore-contract-addresses
+const HYPEREVM_CCTP_FORWARDER = EthereumAddress(
+  '0xb21D281DEdb17AE5B501F6AA8256fe38C4e45757',
 )
 const HYPERLIQUID_CCTP_FORWARD_MAGIC =
   '0x636374702d666f7277617264000000000000000000000000'
@@ -323,6 +328,14 @@ export class CCTPV2Plugin implements InteropPluginResyncable {
         )
       }
 
+      const isHyperliquidDeposit =
+        event.ctx.chain === 'hyperevm' &&
+        event.args.caller === HYPEREVM_CCTP_FORWARDER
+      const receivedAt = Math.max(
+        messageSent.ctx.timestamp,
+        event.ctx.timestamp,
+      )
+
       return [
         ...wrappers,
         Result.Message(
@@ -337,9 +350,18 @@ export class CCTPV2Plugin implements InteropPluginResyncable {
           srcEvent: messageSent,
           srcTokenAddress: messageSent.args.tokenAddress,
           srcAmount: messageSent.args.amount,
-          dstEvent: event,
-          dstTokenAddress: event.args.dstTokenAddress,
-          dstAmount: event.args.dstAmount,
+          ...(isHyperliquidDeposit
+            ? {
+                dstChain: HYPERLIQUID_CHAIN,
+                timestamp: receivedAt,
+                duration: receivedAt - messageSent.ctx.timestamp,
+                extraEvents: [event],
+              }
+            : {
+                dstEvent: event,
+                dstTokenAddress: event.args.dstTokenAddress,
+                dstAmount: event.args.dstAmount,
+              }),
           srcWasBurned: true,
           dstWasMinted: true,
           bridgeType: 'burnAndMint',

@@ -13,13 +13,33 @@
       "definitionHash": "231ebc88de713749f681dd795e5332221d53b3eb011baefdb81de5e3d329821f",
       "sealedAt": "2026-09-28T16:52:14.359Z"
     },
+    "butternetwork": {
+      "definitionHash": "832eacbb6fd3c7b1ae043c5b3aff009ba656c40838b4d2005721edde31091d5e",
+      "sealedAt": "2026-12-23T17:04:55.964Z"
+    },
+    "butternetwork-onesided": {
+      "definitionHash": "02465547368603f19de03f3fce09d3efb6c27bb75c4a9f8e255a5c22ca24ae58",
+      "sealedAt": "2026-12-23T17:05:22.741Z"
+    },
     "ccip-v2-usdc-ccv": {
       "definitionHash": "5cd09ce4e407a7b329a21ba966e8a73e88bb5de13e386c584044654374d868f8",
       "sealedAt": "2026-09-28T16:52:21.412Z"
     },
+    "gaszip-gnosis": {
+      "definitionHash": "40448c46b2105638245e1d5c133faafbc8655cb627a742c388625d9d28251355",
+      "sealedAt": "2026-12-23T16:35:24.482Z"
+    },
+    "gaszip-router": {
+      "definitionHash": "efbdc965b7896520c3c4cce8594a41f610b0ffdf9923d16dc417c85307241530",
+      "sealedAt": "2026-12-23T16:40:42.652Z"
+    },
     "ccip-multi-message-tx": {
       "definitionHash": "86847905a125e6e147faa9bc0b2380688e194f77d9571ed0a8b276abc2eb7613",
       "sealedAt": "2026-09-28T16:52:27.129Z"
+    },
+    "wormhole-ntt-native": {
+      "definitionHash": "de45b61273d8cc888c01ff32c18ee3231a31f400fd036292fe2d92d12a3449c2",
+      "sealedAt": "2026-12-23T16:57:53.646Z"
     },
     "ccip-router-only-offramp": {
       "definitionHash": "520827b3634db41ed4cd64e96fe63aa0e0d8befeb0d19f02fc42ffbdd9a8687a",
@@ -36,6 +56,10 @@
     "mayan-mctp-partial-solana": {
       "definitionHash": "3374b0f2a007806b80e66c71ce1af5932de6dc95461ca69cb738dccbc78735cd",
       "sealedAt": "2026-11-01T11:38:21.576Z"
+    },
+    "cctpv2-hyperliquid": {
+      "definitionHash": "623f477520b30b0b572b574a19bd3fcd0cb1de5e6c748ce293832d66d6b81864",
+      "sealedAt": "2026-12-23T13:26:48.115Z"
     }
   }
 }

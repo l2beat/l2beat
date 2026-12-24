@@ -187,7 +187,7 @@ export function createInteropPlugins(
       new AgglayerPlugin(deps.oneSidedChains),
       new CircleGatewayPlugIn(deps.configs, deps.oneSidedChains),
       new CelerPlugIn(),
-      new ButterNetworkPlugin(),
+      new ButterNetworkPlugin(deps.oneSidedChains),
       new MesonPlugin(deps.oneSidedChains),
       new CCIPPlugin(deps.configs, deps.oneSidedChains),
       new CentriFugePlugin(deps.oneSidedChains),

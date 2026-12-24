@@ -977,9 +977,11 @@ model TokenRelation {
 }
 
 model InteropRecentPrices {
-  coingeckoId String   @db.VarChar(64)
-  timestamp   DateTime @db.Timestamp(6)
-  priceUsd    Float    @db.Real
+  coingeckoId       String   @db.VarChar(64)
+  timestamp         DateTime @db.Timestamp(6)
+  priceUsd          Float    @db.Real
+  /// Null when CoinGecko does not know it.
+  circulatingSupply Float?
 
   @@id([coingeckoId, timestamp])
   @@index([timestamp])
