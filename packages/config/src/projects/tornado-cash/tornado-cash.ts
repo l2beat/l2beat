@@ -188,7 +188,7 @@ export const tornadoCash: BaseProject = {
   },
   display: {
     description:
-      'An unconditional privacy pool of fixed amounts with immutable contracts, and an app pinned on ENS by token governance.',
+      'A privacy pool for fixed amounts of ETH and tokens, with contracts that no one can change.',
     detailedDescription: readProjectMarkdown(
       'tornado-cash',
       'detailedDescription',
@@ -387,7 +387,7 @@ export const tornadoCash: BaseProject = {
     },
 
     software:
-      'The circuits, contracts, app and relayer are open source. Each app release names its commit and a build recipe for its IPFS hash, and rebuilding the current release reproduces it.',
+      'Circuits, contracts, app and relayer are open source. Each app release names its commit and a build recipe. A rebuild of the current release gives the same IPFS hash.',
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.fixedAmounts],
     promise: {
       protects: 'linkage',

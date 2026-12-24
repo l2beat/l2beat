@@ -1,10 +1,12 @@
-import { defineParties, setupPower } from '../../common/parties'
+import { defineParties, getForgingCost, setupPower } from '../../common/parties'
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 // The ambire-common submodule of Ambire 7.2.3 (tag v7.2.3 at 4eb3704), whose
 // release zip a rebuild matches.
+const AMBIRE =
+  'https://github.com/AmbireTech/extension/blob/4eb37040e8a275d508bf5b5413539fa5d6f508a7/'
 const AMBIRE_COMMON =
   'https://github.com/AmbireTech/ambire-common/blob/b6449e735fd48165674ea1f810e3cb930e308cae/'
 // @kohaku-eth/privacy-pools 0.1.0-alpha.41, the SDK Ambire 7.2.3 bundles.
@@ -14,87 +16,88 @@ const KOHAKU =
 const CIRCUITS =
   'https://github.com/0xbow-io/privacy-pools-core/blob/a80836a47451e662f127af17e11430ffa976c234/packages/circuits/circuits/'
 
-const WITHDRAWAL_SIZES = {
-  title: 'ETH withdrawals by amount through Ethereum block 26,670,654',
-  url: 'https://github.com/l2beat/l2beat/blob/a2914390526811ce8d539d66bf07702ab260fc91/packages/config/src/projects/privacy-pools/verificationSteps-anonymity.md',
-}
+const VERIFICATION =
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/'
+
+const RELEASE = {
+  title: 'Ambire release archive and checksums',
+  url: 'https://github.com/AmbireTech/extension/releases/tag/v7.2.3',
+  checked: '2026-12-21',
+} as const
 
 export function privacyPoolsParties(multisig: string) {
   return defineParties({
     scope:
-      'Deposit ETH on Ethereum. After approval, withdraw 0.1 ETH including the relay fee to a fresh address. A public ragequit returns funds to the depositor.',
+      'Deposit ETH on Ethereum in the Ambire extension. After approval withdraw 0.1 ETH to a fresh address through a relayer.',
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'The proof hides which deposit you spent. Over 1,000 addresses made approved deposits large enough to cover 0.1 ETH. Fewer than 1,000 qualified at 1 ETH and fewer than 50 at 20 ETH.',
+        text: 'About 1,440 addresses with an approved deposit could have made the same 0.1 ETH withdrawal. At 1 ETH about 460 remain.',
         sources: [
-          WITHDRAWAL_SIZES,
+          {
+            title: 'Depositors by amount to block 26,696,515',
+            checked: '2026-12-24',
+            url: VERIFICATION + 'verificationSteps-anonymity.md',
+          },
           { section: 'privacy-approved-list' },
           { title: 'Withdrawal circuit', url: CIRCUITS + 'withdraw.circom' },
-          {
-            contract: 'PrivacyPoolETH',
-            title: 'A withdrawal spends one note and creates one change note',
-          },
         ],
       },
     },
     app: {
+      who: 'Ambire, which publishes the extension',
       privacy: {
         sentiment: 'good',
-        text: 'Installing the verified Ambire release unpacked in both profiles prevents automatic updates. A store update could read your private phrase.',
+        text: 'You run a fixed release that matches its public source. The store version updates itself and could then read your notes.',
         sources: [
-          {
-            title: 'Ambire release archive and checksums',
-            url: 'https://github.com/AmbireTech/extension/releases/tag/v7.2.3',
-            checked: '2026-12-21',
-          },
+          RELEASE,
+          { section: 'reference-app', title: 'Release hash and rebuild' },
         ],
       },
       safety: {
         sentiment: 'good',
-        text: 'The code that derives and spends your notes stays fixed until you install another release.',
+        text: 'You run a fixed release that matches its public source. It holds the recovery phrase that spends your notes.',
         sources: [
+          RELEASE,
           {
-            title: 'Private account signing key',
+            title: 'The key behind the note secrets',
             url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L22-L37',
           },
         ],
       },
     },
     servers: {
+      who: "Ambire's RPC, 0xbow's list feed, Fast Relay and Cloaked Relay",
       privacy: {
-        sentiment: 'good',
-        text: 'After approval, a separate profile scans the whole pool without naming your deposit. By default, Ambire’s RPC sees your depositing account and recipient together.',
+        sentiment: 'warning',
+        text: 'By default Ambire’s RPC sees your depositing account and your recipient. Keeping them apart takes a second browser profile and an IP-hiding route for the whole computer.',
+        improvement: {
+          to: 'good',
+          text: 'Send all requests of a private account through Tor or Nym inside Ambire.',
+        },
         sources: [
           {
-            title:
-              'Max privacy turns off every other service and every network but Ethereum',
-            url: AMBIRE_COMMON + 'src/controllers/main/main.ts#L3032-L3046',
-          },
-          {
-            title:
-              "Pools read whole from fatlabs' signed copy, then from the RPC",
-            url: AMBIRE_COMMON + 'src/libs/privacyPools/dataService.ts#L45-L74',
-          },
-          {
-            title: 'Depositor checks ask about all new depositors at once',
+            title: 'The RPC looks up the recipient as you type it',
             url:
-              AMBIRE_COMMON +
-              'src/controllers/privacyPools/privacyPools.ts#L397-L432',
+              AMBIRE +
+              'src/common/hooks/useReverseLookup/useReverseLookup.tsx#L33-L57',
           },
           {
-            title:
-              'Every listed relayer gets recipient and amount with a quote',
+            title: 'Every relayer gets recipient and amount with a quote',
             url: KOHAKU + 'state/thunks/quoteThunk.ts#L124-L135',
+          },
+          {
+            title: 'Pools are read whole, without naming your deposit',
+            url: AMBIRE_COMMON + 'src/libs/privacyPools/dataService.ts#L45-L74',
           },
         ],
       },
       liveness: {
         sentiment: 'warning',
-        text: 'If one relayer refuses, Ambire can use the other. If both disappear, you can withdraw directly with custom software and the latest approved list.',
+        text: 'Ambire offers two relayers. Without both you need custom software and a copy of the latest approval list (ASP) to withdraw privately.',
         improvement: {
           to: 'good',
-          text: 'Let Ambire submit a withdrawal without a relayer and load the approved list from IPFS.',
+          text: 'Let Ambire submit a withdrawal without a relayer and load the approval list from IPFS.',
         },
         sources: [
           {
@@ -102,80 +105,73 @@ export function privacyPoolsParties(multisig: string) {
             url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L74-L80',
           },
           {
-            title: 'The SDK drops failed quotes',
-            url: KOHAKU + 'state/thunks/quoteThunk.ts#L124-L191',
-          },
-          {
-            contract: 'PrivacyPoolETH',
-            title: 'withdraw pays the caller bound to the proof',
-          },
-          {
-            title: 'Reproduce a direct withdrawal and recovery of change',
-            checked: '2026-12-18',
+            title: 'Withdrawal without a relayer',
             url: 'https://github.com/l2beat/l2beat/blob/a2914390526811ce8d539d66bf07702ab260fc91/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md',
+            checked: '2026-12-18',
           },
         ],
       },
       safety: {
         sentiment: 'good',
-        text: 'The withdrawal proof binds the recipient and fee. Relayers cannot change them.',
+        text: 'Your proof fixes recipient, amount and fee.',
         sources: [
           {
             title: 'Checks on the relayed withdrawal',
             url: AMBIRE_COMMON + 'src/libs/privacyPools/relayedWithdrawal.ts',
           },
+          {
+            contract: 'PrivacyPoolETH',
+            title: 'The proof is bound to the withdrawal data',
+          },
         ],
       },
     },
     keyholders: {
+      who: `One key of 0xbow and the ${multisig} Privacy Pools multisig`,
       privacy: {
         sentiment: 'bad',
-        text: 'The ASP postman can link the next withdrawal to a deposit by approving only that deposit. Ambire checks that the list matches the published root. It does not count real deposits.',
+        text: '0xbow can publish an approval list (ASP) that holds only your deposit. Your next withdrawal then points to it. Ambire checks the list against the chain and does not count its depositors.',
         improvement: {
           to: 'good',
-          text: 'Let Ambire refuse a list that approves fewer than 1,000 depositors with deposits large enough for the withdrawal.',
+          text: 'Let Ambire refuse a list with fewer than 1,000 depositors who could fund the withdrawal.',
         },
         sources: [
           {
             contract: 'PrivacyPoolsEntrypoint',
-            title: 'updateRoot: the postman sets a new root with no delay',
+            title: 'updateRoot: a new list applies at once',
           },
           {
-            title: 'Checks on the published list',
+            title: 'What Ambire checks on the list',
             url: KOHAKU + 'state/thunks/syncAspThunk.ts#L22-L57',
           },
         ],
       },
       liveness: {
         sentiment: 'bad',
-        text: 'Private withdrawals require your deposit on the ASP’s latest list. If the ASP removes it or stops adding deposits, affected users can still ragequit publicly.',
+        text: '0xbow can drop your deposit from the approval list or never add it. You can then only take it back publicly to the depositing address (ragequit).',
         improvement: {
           to: 'warning',
-          text: 'Approve deposits automatically after a fixed wait, and announce removals and other Entrypoint changes 7 days ahead.',
+          text: 'Approve deposits automatically after a fixed wait and delay removals and upgrades by 7 days.',
         },
         sources: [
           {
             contract: 'PrivacyPoolETH',
-            title: 'validWithdrawal: only the latest ASP root is accepted',
+            title: 'validWithdrawal accepts only the latest list',
           },
         ],
       },
       safety: {
         sentiment: 'warning',
-        text: `The ${multisig} multisig can upgrade the Entrypoint immediately and divert new deposits or relayed withdrawals. Ragequit bypasses it.`,
-        improvement: {
-          to: 'good',
-          text: 'Put Entrypoint upgrades behind a 7-day delay.',
-        },
+        text: `The ${multisig} multisig can replace the Entrypoint at once and keep a deposit or relayed withdrawal on its way through. It cannot touch funds that sit in a pool.`,
+        improvement: { to: 'good', text: 'Delay upgrades by 30 days.' },
         sources: [
           {
             contract: 'PrivacyPoolsEntrypoint',
-            title: 'Upgrade authority over deposits and relayed withdrawals',
+            title: 'Deposits and relayed withdrawals pass through it',
           },
-          { section: 'upgrades-and-governance' },
           {
             contract: 'PrivacyPoolETH',
-            title: 'Public exit to the depositing address',
+            title: 'ragequit pays the depositor without the Entrypoint',
           },
         ],
       },
@@ -183,19 +179,18 @@ export function privacyPoolsParties(multisig: string) {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'The chain records hashes. The key that derives the note secrets signs no transaction, so a curve break reveals no link.',
+        text: 'Notes are hashes onchain, which a break of elliptic curves does not open. The key behind the note secrets signs no transaction.',
         sources: [
-          WITHDRAWAL_SIZES,
           { title: 'Commitment circuit', url: CIRCUITS + 'commitment.circom' },
           {
-            title: 'Dedicated signing key',
+            title: 'The key behind the note secrets',
             url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L22-L37',
           },
         ],
       },
       safety: setupPower(
         TRUSTED_SETUPS.PrivacyPools,
-        'A compromised phase of the Groth16 setup could let someone forge withdrawal proofs.',
+        getForgingCost(TRUSTED_SETUPS.PrivacyPools, 'withdrawals'),
       ),
     },
   })
@@ -204,11 +199,11 @@ export function privacyPoolsParties(multisig: string) {
 export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: 'Check the [Ambire release zip](https://github.com/AmbireTech/extension/releases/tag/v7.2.3) against the listed hash. Extract it and load it unpacked before creating your private account.',
+    text: 'Check the [Ambire release zip](https://github.com/AmbireTech/extension/releases/tag/v7.2.3) against the listed hash. Extract it and load it unpacked in your browser.',
   },
   {
     name: 'Deposit',
-    text: `Give the private account its own recovery phrase. Deposit from your usual account. ${A.largestPool}`,
+    text: `Create a private account with its own recovery phrase. Deposit into it from your usual account. ${A.largestPool}`,
   },
   {
     name: 'Wait',
@@ -217,15 +212,15 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Separate',
-    text: `Wait for approval before loading the same verified extension unpacked in a new browser profile. ${A.ipHidingRoute('Ambire')} Turn on max privacy and import only the private account’s phrase.`,
+    text: `Once your deposit is approved, load the same extension in a new browser profile. ${A.ipHidingRoute('Ambire')} Turn on max privacy and import only the private account’s phrase.`,
     outside: true,
   },
   {
     name: 'Withdraw',
-    text: `${A.relayer('relayer')} Choose a common amount such as 0.1 ETH, counting the relay fee. ${A.freshAddress}`,
+    text: `Withdraw a common amount such as 0.1 ETH through a relayer. ${A.freshAddress}`,
   },
   {
     name: 'Ragequit',
-    text: 'Ragequit only deposits you never withdrew from, since ragequitting a change note reveals the withdrawal that left it.',
+    text: 'Ragequit only deposits you never withdrew from. For a change note it reveals the withdrawal that left it.',
   },
 ]

@@ -135,7 +135,7 @@ export const privacyPoolsV2: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger with private transfers, swaps and Aave yield inside the pool, where only deposits the ASP approves can be spent privately.',
+      'A shielded ledger with private transfers, swaps and Aave yield, where only deposits that 0xbow approves can be spent privately.',
     detailedDescription: readProjectMarkdown(
       'privacy-pools-v2',
       'detailedDescription',
@@ -254,7 +254,7 @@ export const privacyPoolsV2: BaseProject = {
       extractor: 'privacyPoolsV2AspRootUpdated',
     },
     software:
-      "Contracts, circuits, SDK, relayer and website are public and build locally, the contracts under a Business Source License. The 27 verifiers rebuild from the circuit sources and ceremony keys, and the website's release bundle byte for byte.",
+      'Contracts, circuits, relayer and website are public, the contracts under a Business Source License. The 27 verifiers and the release bundle match a rebuild. The bundle contains a prebuilt SDK 1.2.0 with readable source. The public SDK repository stops at 1.0.2.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
@@ -263,7 +263,7 @@ export const privacyPoolsV2: BaseProject = {
     ],
     promise: {
       protects: 'linkage',
-      text: 'Hides which deposit funds which withdrawal and who pays whom inside the pool, for deposits the ASP approves. Deposits and withdrawals are public.',
+      text: 'Hides which deposit funds which withdrawal and who pays whom inside the pool, for deposits that 0xbow approves. Deposits and withdrawals are public.',
     },
     advice: privacyPoolsV2Advice,
     compliance: privacyPoolsV2Compliance,

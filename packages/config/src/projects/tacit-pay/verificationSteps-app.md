@@ -1,0 +1,34 @@
+# Load the reviewed anon.wei page and keep two accounts apart
+
+Tested on 24 December 2026 with Tor Browser 16.0.1 and accounts without funds. No payment was sent.
+
+## Check the saved page by its hash
+
+1. Open [anon.wei.limo](https://anon.wei.limo/) and save it as "Web Page, HTML only".
+2. Import the file in IPFS Desktop. The CID must be `bafkreib3ssvzqaywi4dvmnc525km2ijn3zlqm7qo7fo44fjr7sxm7xu4ba`.
+3. The file's SHA-256 is `3b94ab980316470756345dd754cd212dde57067e0ef95dce1531fcaecfde9c08`.
+
+The same bytes come out of the [contract](https://etherscan.io/address/0x0000000d42137547140b0812E1178F025e08bc49#readContract#F15) through your own Ethereum node:
+
+```sh
+cast call 0x0000000d42137547140b0812E1178F025e08bc49 "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > anon.html
+```
+
+A [rebuild](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/deploy/repin.sh) from the public source gives the same hash.
+
+## Open a second account in Tor Browser
+
+1. Run `openssl rand -hex 32` and keep the result. It is the only key to the second account.
+2. Open the saved file in Tor Browser. Under Sign in choose "Paste a key instead" and paste the key. The page shows a red warning about its address, which concerns wallet signatures.
+3. The page opens the account, reads the pool's history and offers a withdrawal through the relay with its fee.
+
+A Tacit address pasted into Send is [read on your device](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/dapp/page.html#L6102-L6166). No server learns that the payment goes to your second account.
+
+| Session | What RPC endpoints and the relay can see |
+| --- | --- |
+| First account, usual browser | your IP address, your wallet, the first account's deposit addresses |
+| Second account, Tor Browser | an address of the Tor network, the second account's deposit addresses, your recipient |
+
+## Why not a second wallet account
+
+WalletConnect works in Tor Browser when the page comes from a local IPFS node. The page then [asks its RPC endpoints](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/dapp/page.html#L4234-L4238) about the wallet account you signed in with. Your wallet app asks its own provider about that account next to your others. Together they can connect your first wallet to your recipient.

@@ -1,0 +1,36 @@
+# How many addresses share a Tornado Cash withdrawal?
+
+At [Ethereum block 26,696,515](https://etherscan.io/block/26696515) on 23 December 2026, 25,952 addresses could have made a 0.1 ETH withdrawal. This leaves out addresses that got at least 90% of their notes back.
+
+| Pool | Depositing addresses | In the last 90 days | Without round trips | Notes still in the pool |
+| --- | ---: | ---: | ---: | ---: |
+| 0.1 ETH | 27,892 | 2,365 | 25,952 | 6,500 |
+| 1 ETH | 30,694 | 1,594 | 28,904 | 3,979 |
+| 10 ETH | 25,786 | 1,112 | 23,957 | 1,779 |
+| 100 ETH | 10,777 | 674 | 9,825 | 1,824 |
+
+The largest token pool, 10,000 DAI, reached 1,178 depositors. Pools for 100 DAI, USDC or USDT reached between 246 and 632.
+
+## Count the addresses
+
+1. Take the pool addresses from the [InstanceRegistry](https://etherscan.io/address/0xB20c66C4DE72433F3cE747b58B86830c459CA911#code).
+2. Read each pool's `Deposit` events (topic `0xa945e51eec50ab98c161376f0db4cf2aeba3ec92755fe2fcd388bdbbb80ff196`) and `Withdrawal` events (topic `0xe9e508bad6d4c3227e881ca19068f099da81b5164dd6d62b2eaf1e8bc6c34931`) from block 9,116,966 to the pinned block.
+3. Take the sender of each deposit transaction as the depositor. Count distinct senders. The 90-day column starts at block 26,050,748.
+4. Count the notes that each address deposited and the withdrawals sent to it. Leave out an address when it got back at least 90% of its notes.
+
+One person can use several addresses. Timing can narrow the set for a single withdrawal.
+
+## After a break of elliptic curves
+
+A deposit is a [Pedersen hash](https://github.com/tornadocash/circomlib/blob/c372f14d324d57339c88451834bf2824e73bbdbc/circuits/pedersen.circom) of a 248-bit nullifier and a 248-bit secret. A withdrawal publishes a Pedersen hash of the nullifier alone. Whoever can compute discrete logarithms learns the nullifier's part and subtracts it from any deposit.
+
+The rest must be the hash of some 248-bit secret. The curve group has r ≈ 2.74 × 10⁷⁵ elements, and the 2²⁴⁸ secrets cover 1 − e^(−2²⁴⁸/r) ≈ 15.2% of them. An unrelated deposit therefore still fits a withdrawal with a chance of 15.2%.
+
+| Pool | Addresses | Expected to still fit |
+| --- | ---: | ---: |
+| 0.1 ETH | 25,952 | 3,954 |
+| 1 ETH | 28,904 | 4,404 |
+| 10 ETH | 23,957 | 3,650 |
+| 100 ETH | 9,825 | 1,497 |
+
+The figure counts one deposit per address. Addresses with several deposits fit more often. Comparing several withdrawals of one user can narrow the set further.

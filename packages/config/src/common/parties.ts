@@ -58,6 +58,22 @@ const SETUP_IMPROVEMENT: Partial<
   },
 }
 
+/** The number that decides the colour, in the same words on every page. */
+export function getForgingCost(setup: TrustedSetup, forged: string): string {
+  const { phase1, phase2 } = setup.phases ?? {}
+  const counts = [phase1?.count, phase2?.count].flatMap((count) =>
+    count === undefined ? [] : [typeof count === 'number' ? count : count.min],
+  )
+  const count =
+    counts.length > 0
+      ? Math.min(...counts)
+      : (setup.participantCount ?? setup.contributionCount)
+  assert(count, `${setup.id}: the setup names no number of contributions`)
+  const setupName =
+    counts.length > 1 ? 'the weaker phase of the setup' : 'the setup'
+  return `Forging ${forged} takes the secrets of all ${count} contributions to ${setupName}.`
+}
+
 export function setupPower(setup: TrustedSetup, text: string): PartyCell {
   const sentiment = {
     green: 'good',

@@ -134,7 +134,7 @@ export const tacitPay: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger for ETH with private transfers, proven in the browser, with immutable contracts and an app stored on Ethereum.',
+      'A shielded ledger for ETH with private transfers, immutable contracts and an app stored on Ethereum.',
     detailedDescription: readProjectMarkdown(
       'tacit-pay',
       'detailedDescription',
@@ -248,7 +248,7 @@ export const tacitPay: BaseProject = {
     },
 
     software:
-      'The contracts, circuit, app and relay are public under MIT, and every contract is verified. The verifier rebuilds from the circuit and the ceremony key, and the deployed app rebuilds byte for byte from its readable source.',
+      'Contracts, circuit, app and relay are public under MIT. The verifier rebuilds from the circuit and the ceremony key. The deployed app rebuilds byte for byte from its readable source.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
@@ -256,7 +256,7 @@ export const tacitPay: BaseProject = {
     ],
     promise: {
       protects: 'linkage',
-      text: 'Hides which deposit funds which withdrawal, and who pays whom and how much inside the pool. Deposits and withdrawals show address and amount.',
+      text: 'Hides which deposit funds which withdrawal and who pays whom how much inside the pool. Deposits and withdrawals show address and amount.',
     },
     advice: tacitPayAdvice,
     compliance: tacitPayCompliance,
@@ -275,7 +275,7 @@ export const tacitPay: BaseProject = {
         ),
       ],
       missing: [
-        "A private exit without Tacit's relay needs another relay, and none runs today.",
+        "A private exit without Tacit's relay takes another relay or a wallet with no link to your deposit.",
       ],
       additionalConsiderations: [
         'This evaluation covers Ethereum. The same contracts run on Base, Robinhood Chain and MegaETH, where the chain decides whether a withdrawal can be forced in.',
@@ -295,7 +295,7 @@ export const tacitPay: BaseProject = {
         'Privacy is unconditional: nothing screens users, only the user holds viewing keys, and proofs are made on the device.',
       ],
       missing: [
-        "anon.wei's transactions differ in shape from other apps', so its withdrawals hide among its own deposits and sweeps, from fewer than 1,000 wallets, and timing and amounts can pair the two ends.",
+        "anon.wei's transactions differ in shape from other apps'. A withdrawal of 0.1 ETH hides among 12 addresses, and timing and amounts can pair the two ends.",
         "Tacit's relay, the default, sees the recipient of every exit with the user's IP.",
       ],
     },
