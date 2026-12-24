@@ -34,7 +34,7 @@ export const cloakedParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'Any account behind about 3,000 fee-paying addresses could own yours. One account can have many of them. The chain does not show the number of accounts.',
+      text: 'Any account behind about 3,000 fee-paying addresses could own yours. One account can have many of them. Shared payments tie them to at most 1,700 owners.',
       improvement: CROWD,
       sources: [
         FEE_PAYERS,

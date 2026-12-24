@@ -13,8 +13,8 @@ The same query at an earlier block returned 2,631 addresses on 29 October 2026.
 
 ## What the number proves
 
-It counts addresses. Cloaked gives an account a new address for each payment, and one account can own many of the 3,029. The chain does not show which addresses share an owner unless they spend together.
+It counts addresses. Cloaked gives an account a new address for each payment, and one account can own many of the 3,029. The chain does not show which addresses share an owner unless they spend together. Joining addresses that paid the fee in one transaction leaves 1,704 groups. Six of the addresses are contracts such as the Privacy Pools Entrypoint.
 
-Fewer than 50 accounts would need more than 60 fee-paying addresses each. Showing 1,000 accounts takes evidence that the chain does not hold. The cell is yellow for that reason.
+We count ten addresses as one user where an app gives each user many. That makes about 300 users, between the limits of 50 and 1,000.
 
 Addresses that have never paid a fee are missing from the count.

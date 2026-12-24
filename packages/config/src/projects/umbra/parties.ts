@@ -13,6 +13,11 @@ const RELEASE = {
   text: 'Publish a release that users can rebuild and load by its hash.',
 } as const
 
+const RENOUNCE = {
+  to: 'good',
+  text: 'Renounce ownership of the contract while the toll is zero.',
+} as const
+
 export const umbraParties = defineParties({
   scope:
     'Register once, receive ETH at a stealth address on Ethereum and withdraw it in the hosted app.',
@@ -99,7 +104,7 @@ export const umbraParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "The payer's RPC provider can swap the public keys it returns and redirect that one payment.",
+      text: "The payer's RPC provider can swap the public keys it returns and redirect that one payment. Your own provider can burn one withdrawal as gas.",
       improvement: {
         to: 'good',
         text: "Let the payer's app verify the registered keys with a light client. Drop the fallback to the indexer.",
@@ -127,16 +132,20 @@ export const umbraParties = defineParties({
     liveness: {
       sentiment: 'bad',
       text: 'The owner can raise the toll without notice or limit and stop new payments. Withdrawals pay no toll.',
-      improvement: {
-        to: 'good',
-        text: 'Renounce ownership of the contract while the toll is zero.',
-      },
+      improvement: RENOUNCE,
       sources: [{ contract: 'Umbra', title: 'setToll and sendEth' }],
     },
     safety: {
-      sentiment: 'good',
-      text: 'No key can change the contracts. ETH goes straight to your stealth address.',
-      sources: [{ contract: 'Umbra', title: 'sendEth forwards the payment' }],
+      sentiment: 'warning',
+      text: "The owner can raise the toll while a payer sends and collect it from that payment. Only the payer's wallet shows the higher total. No key can touch ETH you received.",
+      improvement: RENOUNCE,
+      sources: [
+        { contract: 'Umbra', title: 'setToll and collectTolls' },
+        {
+          title: 'The app adds the current toll after the click',
+          url: UMBRA + 'umbra-js/src/classes/Umbra.ts#L230-L252',
+        },
+      ],
     },
   },
   codebreaker: {

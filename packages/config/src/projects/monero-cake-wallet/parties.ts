@@ -28,7 +28,7 @@ export const moneroCakeWalletParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'Your payout could come from any of about 32,000 Monero transactions a day. A similar amount returning soon after your deposit can still link both swaps.',
+      text: 'Your payout could come from any Monero holder. The chain records about 28,000 transactions a day. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
         {
           title: 'Transactions per block, sampled over 30 days',
@@ -128,7 +128,7 @@ export const moneroCakeWalletParties = defineParties({
     },
   },
   keyholders: {
-    who: 'None. Monero has no administrator keys.',
+    who: "Monero's miners. No one holds an administrator key.",
     privacy: {
       sentiment: 'good',
       text: 'No key in Monero opens your wallet or its history.',
@@ -140,8 +140,12 @@ export const moneroCakeWalletParties = defineParties({
       ],
     },
     liveness: {
-      sentiment: 'good',
-      text: 'No key can pause Monero transfers. Anyone can mine a block.',
+      sentiment: 'warning',
+      text: 'Miners can leave out your transactions. Anyone can mine and include them. No key can pause Monero.',
+      improvement: {
+        to: 'good',
+        text: 'Let Monero nodes reject blocks that leave out waiting transactions.',
+      },
       sources: [
         {
           title: 'Monero transaction validation',
@@ -195,7 +199,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: `Exchange from your Ethereum wallet into XMR. ${A.commonAmounts}`,
+    text: `Exchange from your Ethereum wallet into XMR. Check the amount on the last screen before you swipe. ${A.commonAmounts}`,
   },
   {
     name: 'Wait',

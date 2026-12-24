@@ -27,10 +27,10 @@ export const fluidkeyParties = (v: {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'About 4,700 accounts claimed Fluidkey’s score, each at one public address. Any of them could own a fresh Safe. Spending from several Safes together links them.',
+        text: 'About 4,700 accounts hold Fluidkey’s score, each at one public address. Any of them could own a fresh Safe. Spending from several Safes together links them.',
         sources: [
           {
-            title: '4,683 addresses claimed the score by 23 December 2026',
+            title: '4,683 addresses held the score by 23 December 2026',
             url: VERIFICATION + 'verificationSteps-anonymity.md',
             checked: '2026-12-24',
           },
