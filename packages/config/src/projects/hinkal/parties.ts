@@ -58,7 +58,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: 'About 70 addresses could have made the same 0.1 ETH withdrawal. Only deposits of the same token count.',
         improvement: {
           to: 'good',
-          text: 'Reach 1,000 depositors who keep their funds in the pool.',
+          text: 'Reach 1,000 depositors of at least 0.1 ETH who keep their funds in the pool.',
         },
         sources: [
           {

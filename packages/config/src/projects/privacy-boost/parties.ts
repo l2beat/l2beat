@@ -27,7 +27,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
         text: 'Only 11 addresses could have made the same 0.1 ETH withdrawal.',
         improvement: {
           to: 'warning',
-          text: 'Reach 50 depositors who keep their funds in the pool.',
+          text: 'Reach 50 depositors of at least 0.1 ETH who keep their funds in the pool.',
         },
         sources: [
           {
@@ -161,7 +161,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
         text: 'Breaking elliptic curves links past payments. It opens every note except those from portal deposits.',
         improvement: {
           to: 'warning',
-          text: 'Encrypt notes with a post-quantum key exchange. This also needs 50 depositors who keep their funds in the pool.',
+          text: 'Encrypt notes with a post-quantum key exchange. This also needs the 50 depositors of the Public change.',
         },
         sources: [
           {

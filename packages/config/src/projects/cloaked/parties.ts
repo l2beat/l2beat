@@ -142,7 +142,7 @@ export const cloakedParties = defineParties({
   codebreaker: {
     privacy: {
       sentiment: 'warning',
-      text: 'A codebreaker faces the same crowd of unknown size as the public. Breaking elliptic curves links none of a passkey account’s addresses. The chain holds no announcements.',
+      text: 'Breaking elliptic curves links none of a passkey account’s addresses. The chain holds no announcements. The number of accounts to hide among stays unknown.',
       improvement: CROWD,
       sources: [
         {

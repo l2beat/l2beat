@@ -58,7 +58,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: 'About 180 addresses have deposited enough for the same 0.1 ETH withdrawal. Only approved deposits give cover. The public list hides how many those are.',
         improvement: {
           to: 'good',
-          text: 'Reach 1,000 depositors who keep their funds in the pool.',
+          text: 'Reach 1,000 depositors of at least 0.1 ETH who keep their funds in the pool.',
         },
         sources: [
           {

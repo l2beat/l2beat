@@ -24,7 +24,7 @@ export const strk20Parties = defineParties({
       text: 'About 75 addresses could have made the same withdrawal of 200 dollars, in STRK or in USDC.',
       improvement: {
         to: 'good',
-        text: 'Reach 1,000 depositors who keep their funds in the pool.',
+        text: 'Reach 1,000 depositors of at least 200 dollars who keep their funds in the pool.',
       },
       sources: [
         {

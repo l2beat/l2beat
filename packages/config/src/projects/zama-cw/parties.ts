@@ -176,7 +176,7 @@ export function zamaCwParties(v: {
         text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Each transfer also needs signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, which check encrypted amounts. Circle can block a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
-          text: 'Check encrypted amounts without a fixed committee, and let users unwrap when the decryption operators do not answer. Keep cUSDC usable for addresses that USDC blocks. Delay blocks, pauses and upgrades by 7 days.',
+          text: 'Check encrypted amounts without a fixed committee. Let users unwrap when the decryption operators do not answer. Keep cUSDC usable for addresses that USDC blocks. Delay blocks, pauses and upgrades by 7 days.',
         },
         sources: [
           { contract: 'ConfidentialUSDCWrapper' },
@@ -204,7 +204,7 @@ export function zamaCwParties(v: {
         text: 'Breaking elliptic curves recovers wallet and governance keys. While the decryption operators answer, those keys open past amounts.',
         improvement: {
           to: 'warning',
-          text: 'Let each permission to decrypt an amount expire, and keep governance from granting new ones for past amounts.',
+          text: 'Let each permission to decrypt an amount expire. Keep governance from granting new ones for past amounts.',
         },
         sources: [
           {
