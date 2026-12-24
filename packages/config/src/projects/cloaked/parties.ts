@@ -34,7 +34,7 @@ export const cloakedParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 3,000 addresses have paid Cloaked’s fee account. We count ten addresses as one user, which leaves about 300. Any of them could own your address.',
+      text: "About 3,000 addresses have paid Cloaked's fee account. We count ten addresses as one user, which leaves about 300. Any of them could own your address.",
       improvement: CROWD,
       sources: [FEE_PAYERS],
     },
@@ -121,7 +121,7 @@ export const cloakedParties = defineParties({
     },
     liveness: {
       sentiment: 'good',
-      text: 'Your address is a plain account. None of Cloaked’s keys can block it.',
+      text: "Your address is a plain account. None of Cloaked's keys can block it.",
       sources: [
         {
           title: 'The spending key and a shared secret give the address key',
@@ -134,7 +134,7 @@ export const cloakedParties = defineParties({
       text: 'Only a key derived from your spending key controls the address. The two keys can redirect payments to your name, which the scope excludes.',
       sources: [
         {
-          title: 'The address is built from the recipient’s public key',
+          title: "The address is built from the recipient's public key",
           url: STEALTH + 'shared/genStealthAddress.ts#L12-L46',
         },
         { section: 'upgrades-and-governance' },
@@ -144,7 +144,7 @@ export const cloakedParties = defineParties({
   codebreaker: {
     privacy: {
       sentiment: 'warning',
-      text: 'Breaking elliptic curves links none of a passkey account’s addresses. The app publishes nothing onchain that ties an address to an account. You hide among about 300 users.',
+      text: "Breaking elliptic curves links none of a passkey account's addresses. The app publishes nothing onchain that ties an address to an account. You hide among about 300 users.",
       improvement: CROWD,
       sources: [
         {

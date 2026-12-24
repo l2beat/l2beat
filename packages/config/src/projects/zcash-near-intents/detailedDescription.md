@@ -16,11 +16,9 @@ The ratings cover Vizor 0.0.73 for Linux with Tor, Private queries and Enhance s
 
 ### Swap addresses
 
-Each one-time address has its own viewing key. Its library [asks for a cryptographic review](https://github.com/zakura-core/wallet-libraries/blob/a0f1e6781da9660137ef4c70d59f963cb15faaa3/zakura/one-time-ivk/README.md?plain=1#L1-L8) of the derivation before live use.
+With Enhance swap privacy, each swap uses a one-time Zcash address with its own viewing key. Vizor reserves [a payout address when you buy ZEC and a refund address when you sell it](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/lib/src/features/swap/domain/swap_address_plan.dart#L38-L58). If it [cannot reserve one](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/lib/src/features/swap/providers/swap_zec_staging_address_service.dart#L186-L215), it stops the quote. Only funds in Zcash’s [Ironwood pool](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/rust/src/wallet/sync/send.rs#L1377-L1393) can use a one-time refund address.
 
-Enhance swap privacy reserves a Zcash [payout address when buying ZEC and a refund address when selling it](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/lib/src/features/swap/domain/swap_address_plan.dart#L38-L58). If a reservation [fails](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/lib/src/features/swap/providers/swap_zec_staging_address_service.dart#L186-L215), Vizor stops the quote.
-
-Vizor can [reuse a payout address](https://github.com/zakura-core/wallet-libraries/blob/a0f1e6781da9660137ef4c70d59f963cb15faaa3/librustzcash/zcash_client_sqlite/src/wallet/one_time_ivk/swap.rs#L88-L107) after an unfunded quote expires. For refunds, the wallet [allocates the next index](https://github.com/zakura-core/wallet-libraries/blob/a0f1e6781da9660137ef4c70d59f963cb15faaa3/librustzcash/zcash_client_sqlite/src/wallet/one_time_ivk/swap.rs#L54-L68) after checking its funding history. Only funds in Zcash’s [Ironwood pool](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/rust/src/wallet/sync/send.rs#L1377-L1393) can fund a swap with a one-time refund address. The change carries the information needed to recover a refund.
+The authors of the address library say that its derivation [still needs a cryptographic review](https://github.com/zakura-core/wallet-libraries/blob/a0f1e6781da9660137ef4c70d59f963cb15faaa3/zakura/one-time-ivk/README.md?plain=1#L1-L8) before live use.
 
 ### Network
 

@@ -4,7 +4,7 @@ Tested on 24 December 2026 with the reviewed page, SHA-256 `4e966f5265fb3f13d3f0
 
 ## Two copies of one file
 
-1. Save the page as "Web Page, HTML only" and import it in IPFS Desktop. The CID must be `bafkreicoszxvezp3h4j5h4b2xtte2266g72s7jpcjfu3tpndc6bbn5ghky`. It contains the file's SHA-256.
+1. Save the page as "Web Page, HTML only" and import it in IPFS Desktop. The CID must be `bafkreicoszxvezp3h4j5h4b2xtte2266g72s7jpcjfu3tpndc6bbn5ghky`. It contains the file's SHA-256. Your own Ethereum node returns the same file with `cast call 0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > tacit.html`.
 2. Open `http://127.0.0.1:8080/ipfs/<CID>` in the usual browser. MetaMask 13.61.1 announced itself to the page and WalletConnect showed its pairing code. On the saved file neither worked in Firefox 150.
 3. Open the saved file in Tor Browser 16.0.4.
 
@@ -25,5 +25,11 @@ We ran the page's own [send function](https://github.com/z0r0z/tacit/blob/623bb2
 | All true | 0.1 ETH | 0.1 ETH |
 | One false | refused | – |
 | All one ninth of the true rate | 0.1 ETH | 0.9 ETH |
+
+With "Trust only my own node" the page [asks only your node](https://github.com/z0r0z/tacit/blob/623bb29f62b0f6029f15a47416fa394b94ec3301/build/tacit-v2-dapp/src/entry.js#L58-L61) for the rate. The same test with one true answer took 0.1 ETH.
+
+On 25 December 2026 we opened the saved file in Tor Browser 16.0.4 with that setting. A mock node on this computer passed calls to our own provider and accepted requests from any page. By default the page showed "Not verified" and no request reached the node.
+
+We then added the node's address, such as `127.0.0.1:8545`, to `network.proxy.no_proxies_on` in `about:config`. In NoScript's options we ticked LAN under Default. The page showed "Verified by your node" and asked no other Ethereum endpoint. A real node must also accept requests from a browser page.
 
 The rate never falls below 1. A page that refuses lower values would limit the loss to 0.75% today.

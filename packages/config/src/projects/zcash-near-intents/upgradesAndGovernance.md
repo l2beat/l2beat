@@ -6,8 +6,10 @@ The route uses three governed systems on NEAR. Each can change without notice. T
 
 ### Custodial "PoA" bridge (`omft.near`, `eth.omft.near`)
 
-The `poa-factory` contract `omft.near` deploys one token per bridged asset. Two holders of `TokenDepositer` can mint: `bridge-mng.near`, an EOA, and `int-mnt-dao.sputnik-dao.near`, a 3/3 multisig. NEAR verifies no Ethereum deposit. The NEAR Intents multisig is super admin.
+Intents Technology [operates this bridge](https://docs.near-intents.org/security-compliance/terms-of-service). NEAR verifies no Ethereum deposit. `bridge-mng.near`, a single key, can mint any amount of the wrapped Ethereum assets. So can `int-mnt-dao.sputnik-dao.near`, a 3/3 multisig with unnamed signers, and the NEAR Intents multisig, which can also replace the other two.
 
 ### Zcash connector (`zcash-connector.bridge.near`, `zec.omft.near`, `zcash-client.bridge.near`)
 
-`rainbowbridge.sputnik-dao.near`, a 3/5 multisig, governs the connector, the token's controller and the light client, and sets the bridge fees. `bridge-ops.near` can stage code and pause the connector, and `pm.bridge.near` can pause it. `omni-relayer.bridge.near`, `intents-relayer.near` and `bridge-ops.near` prove deposits against the light client, whose headers `zcash-relayer.near` relays. Withdrawals are signed by the NEAR MPC network `v1.signer` (11/16, see the [MPC operators page](https://mpc.nearone.org)) on request of a relayer. These four hold roles that make them relayers, and the multisig can reject anyone else who applies. Anyone can refund a deposit the connector never credited, once the light client holds its block. The refund waits two days. Without a refund address in the deposit message, it waits 100 years unless the multisig shortens that. The multisig or `omni-relayer.bridge.near` can reject the refund until then.
+`rainbowbridge.sputnik-dao.near`, a 3/5 multisig, can replace the code of the connector and the light client at once and set the bridge fees. The NEAR MPC network `v1.signer` (11/16, see the [MPC operators page](https://mpc.nearone.org)) signs every ZEC payout that a relayer requests. `bridge-ops.near` and `pm.bridge.near` can each pause the connector until the multisig resumes it.
+
+If a deposit is never credited, anyone can request a refund and execute it two days later. Without a refund address in the deposit message the wait is 100 years, unless the multisig shortens it. The multisig or `omni-relayer.bridge.near` can reject a refund until then.

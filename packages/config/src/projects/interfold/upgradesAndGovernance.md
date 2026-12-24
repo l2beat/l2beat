@@ -1,4 +1,6 @@
-InterfoldSafeA ({{safeAStats}}) belongs to the Interfold Foundation. InterfoldSafeB ({{safeBStats}}) has the same signers. Interfold does not name them. Through the Admin plugin, either can execute any InterfoldGovCore action without a vote or delay. InterfoldGovCore owns the coordinator, the ciphernode and bonding registries and their proxy admins. The multisigs can upgrade these contracts and change the committee size of future votes. They cannot upgrade CRISPProgram, and can replace the OpenVM program that sums the ballots of future votes.
+InterfoldSafeA ({{safeAStats}}) and InterfoldSafeB ({{safeBStats}}) have the same signers, whom Interfold does not name. Each can change Interfold without a vote or delay. InterfoldSafeA belongs to the Interfold Foundation.
+
+Through InterfoldGovCore the multisigs can upgrade the coordinator, the ciphernode registry and the bonding registry. They can also change the committee size of future votes and replace the OpenVM program that sums their ballots. No one can upgrade CRISPProgram.
 
 Interfold Protocol Proposals on the [Interfold governance portal](https://governance.theinterfold.com) pass a CRISP vote of {{voteDuration}}, then need InterfoldSafeB's approval within {{approvalWindow}}.
 

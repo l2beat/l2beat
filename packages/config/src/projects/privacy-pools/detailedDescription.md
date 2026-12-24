@@ -24,7 +24,7 @@ Accounts do not move between Ambire and v1.privacypools.com, because the two der
 
 **Direct withdrawal.** You can rebuild an approved note from your recovery phrase and Ethereum logs. The proof also needs the approval list, whose IPFS address the Entrypoint publishes. The ETH pool pays the address that submits the proof. Gas for that address must not come from your depositing wallet.
 
-**Ragequit.** The depositing address can take out a note's funds at any time, approved or not, directly from the pool. This reveals which deposit the funds belong to. For a change note it also reveals the withdrawal that left it.
+**Ragequit.** The depositing address can take out a note's funds at any time, approved or not, directly from the pool. This reveals which deposit the funds belong to.
 
 ### Fees
 

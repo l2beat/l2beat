@@ -63,7 +63,7 @@ export const zcashNearIntentsParties = defineParties({
     who: "Intents Technology, Vizor's server, a lightwalletd server and Valar Group",
     privacy: {
       sentiment: 'bad',
-      text: "Intents Technology sees the addresses and amounts of both swaps. When you return, the block server sees where your wallet's last download stopped. Together they can match the two.",
+      text: 'Intents Technology sees the addresses and amounts of both swaps. The lightwalletd server, which sends your wallet its blocks, sees when your wallet last synced. Together they can match the two.',
       improvement: {
         to: 'warning',
         text: "Start every wallet's block download at the same weekly height. Send private queries and status checks on a fixed schedule.",
@@ -195,7 +195,7 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Set up',
-    text: `Turn on Tor and Private queries in Vizor before its first sync. For a restore or a large download (256 MiB or more), use a system-wide ${adviceLink('IP-hiding route', 'routes')}.`,
+    text: `Turn on Tor and Private queries in Vizor before its first sync. If you restore a wallet or have not synced for about seven months, add a system-wide ${adviceLink('IP-hiding route', 'routes')}. Vizor downloads that many blocks outside Tor.`,
   },
   {
     name: 'Swap in',
@@ -203,7 +203,7 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Hold',
-    text: 'Hold the ZEC for days. Split or merge it with other shielded funds. Open Vizor on other days too, which moves the point where its last download stopped.',
+    text: 'Hold the ZEC for days. Split or merge it with other shielded funds. Open Vizor on other days too, since the lightwalletd server sees when it last synced.',
   },
   {
     name: 'Swap back',

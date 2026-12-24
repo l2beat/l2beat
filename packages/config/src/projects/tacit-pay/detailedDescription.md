@@ -19,7 +19,9 @@ A deposit address is an ordinary address derived from your keys. Anyone can pay 
 
 ### Keys
 
-All keys come from one wallet signature over a fixed message. Anyone with that signature controls the funds. Contract wallets cannot sign in. Sign-in also takes a pasted 64-character key instead of the signature. Such a key has no onchain history that a break of elliptic curves could start from. Lose it and the funds are lost.
+By default all keys come from one wallet signature over a fixed message. Anyone with that signature controls the funds. Breaking elliptic curves lets an attacker repeat it for any wallet that has sent a transaction. Contract wallets cannot sign in.
+
+You can paste a random 64-character key instead, which leaves no such trace onchain. If you lose it, the funds are lost.
 
 A .wei, .gwei or .eth name can publish your Tacit address in its `finance.tacit` text record. Payers can then pay the name.
 
@@ -27,13 +29,9 @@ A .wei, .gwei or .eth name can publish your Tacit address in its `finance.tacit`
 
 anon.wei is one HTML page stored as contract code on Ethereum. No one can change a published version. The reviewed one is the TacitPay8244 contract below. anon.wei.limo is a gateway that serves whichever version the Z DAO names. [Check the page by its hash](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-app.md) and open your saved copy. It checks the proving files against hashes in the page.
 
-### Recognizing withdrawals
-
-anon.wei fills every unused output of a transaction with a note of zero value. Other wallets such as tacit.finance leave it empty. Each transaction shows onchain which kind of wallet made it. Sweeps of deposit addresses look the same in every wallet. A withdrawal from anon.wei hides among deposits of its own kind and all sweeps.
-
 ### Network
 
-The page reads the chain through public RPC endpoints and syncs from the relay's history feed. It accepts a page of the feed only if the resulting tree matches a root the pool has held. The feed can leave out a note. Rebuild recovers it from the chain's logs.
+The app reads the chain through public RPC endpoints and gets its history from the relay. It checks every note hash against the pool. The relay can still hold back a note's memo, which makes the note look missing. The Rebuild button finds it in Ethereum's logs.
 
 Under Endpoints you can set your own node and another relay or none. A wallet that uses your node also sends the shield through it, which shows the node's IP address to its peers.
 
@@ -47,4 +45,6 @@ The contracts take no fee. The relay charges gas plus a margin, which the page c
 
 ### Anonymity set
 
-The chart counts every account that deposited ETH on Ethereum, whichever wallet it used. A sweep counts the account that sent it, usually the relay. Accounts that withdrew to themselves still count, although they hide no one.
+anon.wei fills every unused output of a transaction with a note of zero value. Wallets such as tacit.finance leave it empty, which anyone can see onchain. A withdrawal from anon.wei hides only among deposits of the same kind and sweeps, which look the same in every wallet.
+
+The chart shows more accounts than the rating counts. It includes depositors from every wallet and those who later withdrew to themselves. For a sweep it counts the sender, usually the relay.

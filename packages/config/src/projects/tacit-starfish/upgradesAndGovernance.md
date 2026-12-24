@@ -9,7 +9,7 @@ The Tacit Operations Multisig, fixed at deployment as the chain's governance, ha
 
 The multisig cannot move ETH, DAI or wstETH, change a withdrawal or interfere with a frozen chain.
 
-A call of the multisig runs {{opsApproval}}. The owners can change the owners, the threshold and the delay the same way. They are the Z DAO, the accounts behind z0r0z.eth and deployer.nani.eth, and two addresses without a public name. z0r0z.eth held 18% of the DAO's votes on 24 December 2026, and the DAO's quorum is 10%. One person can therefore sign for two owners unless other members vote against.
+A call of the multisig runs {{opsApproval}}. The owners can change the owners, the threshold and the delay the same way. They are the Z DAO, the accounts behind z0r0z.eth and deployer.nani.eth, and two addresses without a public name. z0r0z.eth held 18% of the Z DAO's votes on 24 December 2026. That passes a proposal unless others outvote it. Whoever controls z0r0z.eth can then supply two signatures, as many as the multisig needs.
 
 Seats decide only who may submit a block first. The Tacit EOA holds {{HOUSE_STANDING_SEATS}} seats without a stake and can hand them to another address or give them up.
 

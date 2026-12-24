@@ -1,5 +1,7 @@
 import { defineParties, getForgingCost, setupPower } from '../../common/parties'
+import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
+import type { PrivacyAdviceStep } from '../../types'
 
 // Desktop v0.1.33, whose recovery client refunds v5 balances.
 const ZKMONEY_REPO =
@@ -78,7 +80,7 @@ export const zkmoneyParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "Aztec Labs' unsigned list supplies the payout contract. A changed list can redirect a refund you sign while it is live.",
+      text: "Aztec Labs' unsigned list names the contract that pays your refund. A false entry can redirect it. The loss is limited to the amount you confirm.",
       sources: [
         {
           title: 'On mainnet the list is checked only for its format',
@@ -160,3 +162,20 @@ export const zkmoneyParties = defineParties({
     ),
   },
 })
+
+export const zkmoneyAdvice: PrivacyAdviceStep[] = [
+  {
+    name: 'Install',
+    text: 'Download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) and check it against the hash under [Reference app](#reference-app). Turn off any system proxy, or Desktop opens the hosted wallet.',
+    outside: true,
+  },
+  {
+    name: 'Hide',
+    text: `Before the first start, add as administrator \`0.0.0.0 account.zk.money\` and \`0.0.0.0 api.production.xmtp.network\` to \`/etc/hosts\`, or on Windows to \`C:\\Windows\\System32\\drivers\\etc\\hosts\`. Send all traffic through ${toolLink('nymVpn')} with the Random profile or ${toolLink('torSystems', 'Whonix')} with UDP blocked. Under Settings → Endpoints set your own ${toolLink('aztecNode')}, ${toolLink('ethereumNode')} and [v5 archive](${VERIFICATION}verificationSteps-recovery.md#restore-the-v5-snapshot).`,
+    outside: true,
+  },
+  {
+    name: 'Refund',
+    text: `Sign in with your passkey and withdraw your balance to Ethereum through the relay. If the recipient check fails, pick another exit country. ${A.freshAddress}`,
+  },
+]

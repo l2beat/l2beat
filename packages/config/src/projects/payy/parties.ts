@@ -54,7 +54,7 @@ export function payyParties(multisig: string) {
       },
     },
     servers: {
-      who: "Payy's backend and node, and an analytics service",
+      who: "Payy's backend and node",
       privacy: {
         sentiment: 'bad',
         text: "Payy's backend stores your deposit address, identity check and country. It also learns the owner of every note the app reports.",

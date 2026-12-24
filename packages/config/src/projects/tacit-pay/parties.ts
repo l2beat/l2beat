@@ -98,7 +98,7 @@ export const tacitPayParties = defineParties({
     who: "Tacit's relay and the public RPC endpoints in the page",
     privacy: {
       sentiment: 'warning',
-      text: 'With one account the RPC endpoints see your deposit addresses and your recipient. Keeping them apart takes a second account from a key you make yourself, opened only in Tor Browser.',
+      text: 'With one account the RPC endpoints see your deposit addresses and your recipient. Keeping them apart takes a second account from a key you make yourself, opened only in Tor Browser. Requests also show that they come from a saved copy, which few people run.',
       improvement: {
         to: 'good',
         text: 'Let users create an account from a random key in the app. Make requests from local copies look like those of the website.',
@@ -213,7 +213,7 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Second account',
-    text: `Make a random 64-character key, for example with \`openssl rand -hex 32\`. Open the saved file in ${toolLink('torBrowser')}, choose "Paste a key instead" and copy the account's Tacit address. Keep the key, nothing else opens this account.`,
+    text: `Make a random key of 64 characters from 0-9 and a-f, for example with \`openssl rand -hex 32\`. Open the saved file in ${toolLink('torBrowser')}, choose "Paste a key instead" and copy the account's Tacit address. Keep the key, which alone opens this account.`,
     outside: true,
   },
   {

@@ -80,7 +80,7 @@ export function interfoldParties(v: {
       who: "Interfold's ballot server and its blockchain read endpoints",
       privacy: {
         sentiment: 'bad',
-        text: "Interfold's node gives your browser the key that encrypts your ballot. With a false key Interfold reads your choice. The same node can hide that the ballot failed.",
+        text: "Interfold's node gives your browser the key that encrypts your ballot. With a false key Interfold can read your choice. Ethereum rejects such a ballot, which the same node can hide from you.",
         improvement: {
           to: 'good',
           text: "Publish a release with a setting for the user's own node.",
@@ -131,10 +131,10 @@ export function interfoldParties(v: {
       who: `Two ${v.safeA} multisigs with the same signers, ${v.members} ciphernodes per vote`,
       privacy: {
         sentiment: 'bad',
-        text: `Any ${v.decryptionThreshold} of the ${v.members} ciphernodes drawn for a vote can decrypt every ballot in it. Either Interfold multisig can shrink the committee of future votes without notice.`,
+        text: `Any ${v.decryptionThreshold} of the ${v.members} ciphernodes drawn for a vote can decrypt every ballot in it. Either Interfold multisig can shrink the committee of future votes or replace the program that adds up the ballots without notice.`,
         improvement: {
           to: 'warning',
-          text: 'Accept only ciphernodes that prove they run an enclave image users can rebuild. Publish the tally program and delay changes to it and to committees by 7 days.',
+          text: 'Let users rebuild the program that adds up the ballots and an enclave image that every ciphernode must prove it runs. Delay changes to the program and the committee size by 7 days.',
         },
         sources: [
           {
@@ -153,7 +153,7 @@ export function interfoldParties(v: {
       },
       liveness: {
         sentiment: 'bad',
-        text: 'Every ballot needs a signature from Interfold’s server, even one you submit from your own wallet. Without it you cannot vote.',
+        text: "Every ballot needs a signature from Interfold's server, even one you submit from your own wallet. Without it you cannot vote. Either Interfold multisig can also lock your FOLD by upgrading the escrow.",
         improvement: {
           to: 'warning',
           text: `Accept ballots onchain without Interfold's signature. ${upgradeDelay}`,
@@ -165,6 +165,7 @@ export function interfoldParties(v: {
               CRISP +
               'packages/crisp-contracts/contracts/CRISPProgram.sol#L723-L733',
           },
+          { section: 'upgrades-and-governance' },
         ],
       },
       safety: {

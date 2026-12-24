@@ -29,6 +29,8 @@ A Tacit address pasted into Send is [read on your device](https://github.com/ERC
 | First account, usual browser | your IP address, your wallet, the first account's deposit addresses |
 | Second account, Tor Browser | an address of the Tor network, the second account's deposit addresses, your recipient |
 
+Requests also name the copy they come from in the `Origin` header. Mock servers read `http://127.0.0.1:8080` from the copy in IPFS Desktop and `null` from the saved file in Tor Browser 16.0.4. The website sends `https://anon.wei.limo`. Few people send the first two values.
+
 ## Why not a second wallet account
 
 A wallet does not connect to the saved file. In Firefox 150 WalletConnect refused this page as a file, and MetaMask did not appear on Starfish's page as a file. Both connected to a page served from `http://127.0.0.1`.

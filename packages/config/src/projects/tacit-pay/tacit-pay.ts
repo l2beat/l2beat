@@ -101,7 +101,7 @@ assert(
   'Anyone must be able to mint shares one for one with ZAMM',
 )
 // Votes of the previous app owner in basis points of the share supply. The
-// text says about a fifth, which passes a proposal alone.
+// text says 18%, which passes a proposal alone.
 const PREVIOUS_OWNER_VOTES_BPS =
   (BigInt(
     discovery.getContractValue<string>('Shares', 'previousAppOwnerVotes'),

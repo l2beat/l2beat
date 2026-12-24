@@ -25,7 +25,7 @@ export const fluidkeyParties = (v: {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'About 4,700 accounts hold Fluidkey’s score, each at one public address. Any of them could own a fresh Safe. Spending from several Safes together links them.',
+        text: "About 4,700 accounts hold Fluidkey's score, each at one public address. Any of them could own a fresh Safe. Spending from several Safes together links them.",
         sources: [
           {
             title: '4,683 addresses held the score by 23 December 2026',
@@ -132,7 +132,7 @@ export const fluidkeyParties = (v: {
       },
       liveness: {
         sentiment: 'good',
-        text: 'Your Safe obeys one key that only you can derive. None of Fluidkey’s keys can block it.',
+        text: "Your Safe obeys one key that only you can derive. None of Fluidkey's keys can block it.",
         sources: [
           {
             title: 'Each Safe has one owner and no other setup',

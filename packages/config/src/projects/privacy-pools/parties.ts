@@ -65,7 +65,7 @@ export function privacyPoolsParties(multisig: string) {
       who: "Ambire's RPC, 0xbow's list feed, Fast Relay and Cloaked Relay",
       privacy: {
         sentiment: 'warning',
-        text: 'By default Ambire’s RPC sees your depositing account and your recipient. Each relayer you ask sees recipient and amount. Keeping deposit and recipient apart takes a second browser profile and an IP-hiding route for the whole computer.',
+        text: "By default Ambire's RPC sees your depositing account and your recipient. Each relayer you ask sees recipient and amount. Keeping deposit and recipient apart takes a second browser profile and an IP-hiding route for the whole computer.",
         improvement: {
           to: 'good',
           text: 'Send the requests of each private account through its own Tor or Nym route inside Ambire. Look up all approved depositors at once.',
@@ -137,7 +137,7 @@ export function privacyPoolsParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: '0xbow can drop your deposit from the approval list or never add it. You can then only take it back publicly to the depositing address (ragequit).',
+        text: `0xbow can drop your deposit from the approval list or never add it. The ${multisig} multisig can stop all private withdrawals at once. You can then only take the deposit back publicly to the depositing address (ragequit).`,
         improvement: {
           to: 'warning',
           text: `Let anyone post an approval list that withdrawals accept. Delay every change by the ${multisig} multisig by 7 days.`,
@@ -147,11 +147,12 @@ export function privacyPoolsParties(multisig: string) {
             contract: 'PrivacyPoolETH',
             title: 'validWithdrawal accepts only the latest list',
           },
+          { section: 'upgrades-and-governance' },
         ],
       },
       safety: {
         sentiment: 'warning',
-        text: `The ${multisig} multisig can replace the Entrypoint at once and keep a deposit or relayed withdrawal on its way through. It cannot touch funds that sit in a pool.`,
+        text: `The ${multisig} multisig can replace the Entrypoint at once and steal deposits and relayed withdrawals that pass through it. It cannot touch funds that sit in a pool.`,
         improvement: {
           to: 'good',
           text: `Delay every change by the ${multisig} multisig by 30 days.`,
@@ -205,7 +206,7 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Separate',
-    text: `Once your deposit is approved, load the same extension in a new browser profile. ${A.ipHidingRoute('Ambire')} Turn on max privacy and import only the private account’s phrase.`,
+    text: `Once your deposit is approved, load the same extension in a new browser profile. ${A.ipHidingRoute('Ambire')} Turn on max privacy and import only the private account's phrase.`,
     outside: true,
   },
   {
@@ -214,6 +215,6 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Ragequit',
-    text: 'Ragequit only deposits you never withdrew from. For a change note it reveals the withdrawal that left it.',
+    text: 'Ragequit only a deposit you have not withdrawn from. After a partial withdrawal, a ragequit links that withdrawal to your deposit.',
   },
 ]

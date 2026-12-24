@@ -188,7 +188,7 @@ export const moneroCakeWalletParties = defineParties({
 export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Install the APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) and check its hash. The Google Play build updates itself. ${A.ipHidingRoute('Cake')}`,
+    text: `Check the arm64-v8a APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) against the hash under [Reference app](#reference-app) and install it. The Google Play build updates itself. ${A.ipHidingRoute('Cake')}`,
 
     outside: true,
   },
@@ -201,7 +201,12 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
     text: 'Hold the XMR for days and send it to yourself a few times. Exit at a different time of day than you deposited.',
   },
   {
+    name: 'Separate',
+    text: "Back up the deposit wallet's seed and delete that wallet from Cake. Close Cake and reconnect the IP-hiding route until your IP address changes. Then open Cake again.",
+    outside: true,
+  },
+  {
     name: 'Exit',
-    text: "Reconnect the route. Back up the deposit wallet's seed and delete that wallet from Cake. Exchange the XMR through a different swap service into a new Ethereum wallet made with Create New Recovery Phrase. Check the amount on the last screen.",
+    text: 'Exchange the XMR through a different swap service into a new Ethereum wallet made with Create New Recovery Phrase. Check the amount on the last screen.',
   },
 ]
