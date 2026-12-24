@@ -32,6 +32,10 @@
     "mayan-mctp-partial-solana": {
       "definitionHash": "3374b0f2a007806b80e66c71ce1af5932de6dc95461ca69cb738dccbc78735cd",
       "sealedAt": "2026-11-01T11:38:21.576Z"
+    },
+    "cctpv2-hyperliquid": {
+      "definitionHash": "623f477520b30b0b572b574a19bd3fcd0cb1de5e6c748ce293832d66d6b81864",
+      "sealedAt": "2026-12-23T13:26:48.115Z"
     }
   }
 }

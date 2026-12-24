@@ -2017,6 +2017,70 @@
       ]
     }
   },
+  "cctpv2-hyperliquid": {
+    "description": "CCTP v2 USDC sent through HyperEVM to Hyperliquid, and to HyperEVM itself",
+    "loadConfigs": ["cctp-v2"],
+    "txs": [
+      // Arbitrum -> HyperEVM -> Hyperliquid. The mint goes to Circle's
+      // CctpForwarder, which deposits to HyperCore in the same transaction.
+      {
+        "chain": "arbitrum",
+        "tx": "0x4341ceafdce5018c37a2b977e78270822c0c97968e274da7a2061fe1d2b9479b"
+      },
+      {
+        "chain": "hyperevm",
+        "tx": "0x9e6d4518add930de86804f99bc54f2734e51ef2913f59ce871cd32981089a022"
+      },
+      // Base -> HyperEVM. The hook has the same "cctp-forward" marker, but no
+      // HyperCore recipient, and the mint goes to the user.
+      {
+        "chain": "base",
+        "tx": "0xff2d9aeb459384684f65d2d95d3fd93b36012ce3cf175b4565a0141da2c91bcc"
+      },
+      {
+        "chain": "hyperevm",
+        "tx": "0xe781f80764a087e8c01e624e8b5483cc47d2e489f1007f68fe2120157011fe09"
+      }
+    ],
+    "expects": {
+      "events": [
+        {
+          "type": "cctp-v2.MessageSent",
+          "args": { "$dstChain": "hyperevm", "amount": "3231720000" }
+        },
+        {
+          "type": "hyperliquid-bridge.CoreDeposit",
+          "args": { "srcAmount": "3231520000" }
+        },
+        {
+          "type": "cctp-v2.MessageSent",
+          "args": { "$dstChain": "hyperevm", "amount": "14492750000" }
+        }
+      ],
+      "messages": ["cctp-v2.FastMessage", "cctp-v2.FastMessage"],
+      "transfers": [
+        {
+          "type": "cctp-v2.Transfer",
+          "bridgeType": "burnAndMint",
+          "duration": 7,
+          "src": {
+            "event": { "ctx": { "chain": "arbitrum" } },
+            "financials": { "symbol": "USDC", "amount": 3231.72 }
+          },
+          "dst": { "chain": "hyperliquid" }
+        },
+        {
+          "type": "cctp-v2.Transfer",
+          "bridgeType": "burnAndMint",
+          "src": {
+            "event": { "ctx": { "chain": "base" } },
+            "financials": { "symbol": "USDC", "amount": 14492.75 }
+          },
+          "dst": { "event": { "ctx": { "chain": "hyperevm" } } }
+        }
+      ]
+    }
+  },
   "cctpv2-plasma": {
     "description": "CCTP v2 USDC to and from Plasma (domain 33, one-sided)",
     "loadConfigs": ["cctp-v2"],
