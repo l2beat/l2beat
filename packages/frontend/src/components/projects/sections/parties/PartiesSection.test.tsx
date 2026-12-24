@@ -4,6 +4,7 @@ import {
 } from '@l2beat/config/build/common/parties'
 import { expect } from 'earl'
 import upperFirst from 'lodash/upperFirst'
+import { IMPROVEMENTS } from '~/components/parties/partyDetails'
 import { renderOnServer } from '~/test/tooltipMarkup'
 import { PartiesSection } from './PartiesSection'
 
@@ -73,7 +74,11 @@ describe(PartiesSection.name, () => {
 
   it('lists each change once with every power it improves', () => {
     const html = renderSection()
-    expect(html).toInclude('id="sovereignty-improvements"', '2 changes')
+    expect(html).toInclude(
+      'id="sovereignty-improvements"',
+      '2 changes',
+      IMPROVEMENTS.after,
+    )
     expect(html.split('Move the notes to the device.').length - 1).toEqual(1)
     expect(html).toInclude(
       'title="High risk to Limited risk"',

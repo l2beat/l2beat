@@ -34,6 +34,8 @@ export const PARTY_PROPERTIES = {
 export const IMPROVEMENTS = {
   detailsId: `${PARTIES.sectionId}-improvements`,
   getTitle: (projectName: string) => `What ${projectName} can improve`,
+  today: 'Rosette today',
+  after: 'Rosette after these changes',
   intro:
     'A rating moves to the colour shown once the change is live and we have checked it. Report a change on',
   report: {
@@ -87,6 +89,32 @@ export function getPartyImprovements(
         .map(({ property, from, to }) => ({ property, from, to })),
     }))
     return [{ id, label, changes }]
+  })
+}
+
+const WORST_FIRST: PartySentiment[] = [
+  'bad',
+  'warning',
+  'UnderReview',
+  'good',
+  'neutral',
+]
+
+/** The rosette once every listed change is live. */
+export function getImprovedRosetteValues(
+  parties: ProjectParties,
+): RosetteValue[] {
+  return parties.slices.map(({ label, cells }) => {
+    const sentiments = cells.map(
+      ({ sentiment, improvement }) => improvement?.to ?? sentiment,
+    )
+    return {
+      name: label,
+      value: '',
+      sentiment:
+        WORST_FIRST.find((sentiment) => sentiments.includes(sentiment)) ??
+        'neutral',
+    }
   })
 }
 

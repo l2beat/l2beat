@@ -2,11 +2,15 @@ import type { PartySentiment, ProjectParties } from '@l2beat/config'
 import sumBy from 'lodash/sumBy'
 import { CustomLink } from '~/components/link/CustomLink'
 import {
+  getImprovedRosetteValues,
   getPartyImprovements,
+  getPartyRosetteValues,
   IMPROVEMENTS,
   PARTY_PROPERTIES,
   PARTY_RISK,
 } from '~/components/parties/partyDetails'
+import { PizzaRosetteIcon } from '~/components/rosette/pizza/PizzaRosetteIcon'
+import type { RosetteValue } from '~/components/rosette/types'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
 import { ChevronIcon } from '~/icons/Chevron'
 import { cn } from '~/utils/cn'
@@ -32,12 +36,25 @@ export function PartyImprovements({
       className="group/improvements mt-4 scroll-mt-section-nav rounded-lg border border-divider"
     >
       <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg px-4 py-2.5 marker:hidden hover:bg-surface-secondary [&::-webkit-details-marker]:hidden">
-        <span className="flex min-w-0 grow flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+        <span className="flex min-w-0 grow flex-wrap items-center justify-between gap-x-4 gap-y-0.5">
           <strong className="text-paragraph-14">
             {IMPROVEMENTS.getTitle(projectName)}
           </strong>
-          <span className="text-paragraph-13 text-secondary">
-            {count === 1 ? '1 change' : `${count} changes`}
+          <span className="flex items-center gap-3">
+            <span className="text-paragraph-13 text-secondary">
+              {count === 1 ? '1 change' : `${count} changes`}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Rosette
+                title={IMPROVEMENTS.today}
+                values={getPartyRosetteValues(parties)}
+              />
+              <ArrowRightIcon className="size-3 fill-current" />
+              <Rosette
+                title={IMPROVEMENTS.after}
+                values={getImprovedRosetteValues(parties)}
+              />
+            </span>
           </span>
         </span>
         <ChevronIcon className="size-3.5 shrink-0 transition-transform group-open/improvements:rotate-180" />
@@ -88,6 +105,20 @@ export function PartyImprovements({
         ))}
       </ul>
     </details>
+  )
+}
+
+function Rosette({ title, values }: { title: string; values: RosetteValue[] }) {
+  return (
+    <span title={title}>
+      <PizzaRosetteIcon
+        values={values}
+        className="size-6"
+        background={false}
+        disableSectionLinking
+      />
+      <span className="sr-only">{title}</span>
+    </span>
   )
 }
 
