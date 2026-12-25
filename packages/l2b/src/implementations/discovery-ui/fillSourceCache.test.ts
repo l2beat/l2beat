@@ -27,17 +27,24 @@ describe(fillSourceCache.name, () => {
     expect(stats).toEqual({ fetched: 1, unverified: 0, failed: 0 })
   })
 
-  it('skips sources discovery found unverified', async () => {
+  // Discovery marks the whole proxy when only its implementation is unverified.
+  it('skips an unverified contract but not an unverified proxy', async () => {
     const client = mockClient({})
+    const proxy = { ...contract(B), values: { $implementation: OTHER_CHAIN } }
 
     await fillSourceCache(
-      mockConfigReader([[{ ...contract(A), unverified: true }, contract(B)]]),
+      mockConfigReader([
+        [
+          { ...contract(A), unverified: true },
+          { ...proxy, unverified: true },
+        ],
+      ]),
       client,
       new AbortController().signal,
       0,
     )
 
-    expect(client.fetched).toEqual([B])
+    expect(client.fetched).toEqual([B, OTHER_CHAIN])
   })
 
   it('asks once for a source that turns out unverified', async () => {

@@ -31,7 +31,7 @@ export async function fillSourceCache(
 
   for (const project of configReader.readAllDiscoveredProjects()) {
     const uncached = await flatSourceClient.findUncachedSources(
-      verifiedSources(configReader.readDiscovery(project).entries),
+      cacheableSources(configReader.readDiscovery(project).entries),
     )
     for (const address of uncached) {
       const chain = ChainSpecificAddress.chain(address)
@@ -57,12 +57,17 @@ export async function fillSourceCache(
   return stats
 }
 
-// Unverified sources are never cached, so asking for the ones discovery
-// already found unverified would repeat on every restart.
-function verifiedSources(entries: EntryParameters[]): ChainSpecificAddress[] {
+// Unverified sources are never cached, so asking for them would repeat on every
+// restart. Discovery marks an entry unverified when any of its sources is, so
+// only one with a single source is sure to have nothing to cache.
+function cacheableSources(entries: EntryParameters[]): ChainSpecificAddress[] {
   const addresses = entries
-    .filter((e) => e.type === 'Contract' && !e.unverified)
-    .flatMap((e) => entrySourceLinks(e).map((link) => link.address))
+    .filter((e) => e.type === 'Contract')
+    .flatMap((e) => {
+      const links = entrySourceLinks(e)
+      return e.unverified && links.length === 1 ? [] : links
+    })
+    .map((link) => link.address)
   return [...new Set(addresses)]
 }
 
