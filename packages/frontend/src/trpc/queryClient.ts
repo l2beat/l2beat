@@ -12,7 +12,8 @@ export const createQueryClient = () => {
         // Data older than this client came with the page. The server can send
         // it 30 minutes old (ttl + staleWhileRevalidate of the page caches),
         // and Cloudflare holds the page a few minutes more. With a shorter
-        // time, the browser would download it all again right after load.
+        // time, the browser would download it all again right after load. A
+        // page behind two of those caches can be older, and still does.
         // What the browser fetched itself can hold the latest activity, so it
         // goes stale sooner.
         staleTime: (query) =>
