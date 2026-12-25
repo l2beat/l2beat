@@ -1,6 +1,6 @@
 import type { ConfigReader, DiscoveryOutput } from '@l2beat/discovery'
 import { ChainSpecificAddress, Hash256 } from '@l2beat/shared-pure'
-import { expect, mockObject } from 'earl'
+import { expect, mockFn, mockObject } from 'earl'
 import type {
   FlatSource,
   FlatSourceClient,
@@ -55,6 +55,7 @@ describe(RemoteWorkspaces.name, () => {
     const flatSourceClient = mockObject<FlatSourceClient>({
       getContractFlat: async (address: ChainSpecificAddress) =>
         flat(address === IMPLEMENTATION ? BOX : 'contract Proxy {}\n'),
+      getCachedContractFlat: async () => undefined,
     })
     const workspaces = new RemoteWorkspaces(
       configReader,
@@ -105,6 +106,22 @@ describe(RemoteWorkspaces.name, () => {
     const workspace = await workspaces.get('a')
 
     expect(workspace.entryAt(PROXY)?.sourcePaths.length).toEqual(2)
+  })
+
+  // Explorers allow a call every 0.4 s, so one call per cached source would
+  // make a large project slow. Here one of its two sources is cached.
+  it('asks explorers only for sources missing from the cache', async () => {
+    const { flatSourceClient, workspaces } = setup(1)
+    flatSourceClient.getCachedContractFlat = mockFn(
+      async (address: ChainSpecificAddress) =>
+        address === IMPLEMENTATION ? flat(BOX) : undefined,
+    )
+
+    const workspace = await workspaces.get('a')
+
+    expect(flatSourceClient.getContractFlat).toHaveBeenOnlyCalledWith(PROXY)
+    const texts = workspace.sourcePaths.map((path) => workspace.text(path))
+    expect(texts).toEqual([BOX, 'contract Proxy {}\n'])
   })
 
   it('shares one load between concurrent lookups', async () => {

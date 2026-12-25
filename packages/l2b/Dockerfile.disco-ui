@@ -90,6 +90,12 @@ COPY --from=builder --chown=appuser:appgroup /src .
 RUN mkdir -p packages/config/cache && \
   chown appuser:appgroup packages/config/cache
 
+# Fills that cache in the background. Off unless the build asks for it, because
+# a preview starts with an empty volume. Setting the variable to false on the
+# container turns it off without a new image.
+ARG FILL_SOURCE_CACHE=false
+ENV FILL_SOURCE_CACHE=${FILL_SOURCE_CACHE}
+
 USER appuser
 
 CMD ["node", "packages/l2b/dist/cli.js", "ui", "--readonly"]
