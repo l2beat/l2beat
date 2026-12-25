@@ -116,7 +116,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "Every withdrawal needs proving keys that only Hinkal's server provides. The extension also submits only through Hinkal's relayers.",
+        text: "Every withdrawal needs proving keys that only Hinkal's server provides. The extension submits only through Hinkal's relayers.",
         improvement: {
           to: 'good',
           text: "Ship the proving keys for payments in one token (73 MB) with the app. Let it sync and submit through any RPC without Hinkal's servers.",

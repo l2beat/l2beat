@@ -51,7 +51,7 @@ export const tacitPayParties = defineParties({
   public: {
     privacy: {
       sentiment: 'bad',
-      text: 'Only 12 addresses could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of other Tacit wallets. If all wallets looked alike, it would be about 55.',
+      text: 'Only 12 addresses could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of other Tacit wallets. With one format for all wallets there would be about 55.',
       improvement: {
         to: 'warning',
         text: 'Let tacit.finance fill every unused output with an empty note, as anon.wei does.',
@@ -114,7 +114,7 @@ export const tacitPayParties = defineParties({
     },
     liveness: {
       sentiment: 'good',
-      text: 'If the relay refuses, you can send the withdrawal from a wallet that has no link to your deposit. A relayed withdrawal from another privacy app can pay its gas. Open the page in Tor Browser from your own IPFS node, since a wallet cannot connect to a file opened from disk.',
+      text: 'If the relay refuses, the page can send the withdrawal from another wallet of yours without a link to the deposit. A relayed withdrawal from another privacy app can give that wallet its gas. Open the page in Tor Browser from your own IPFS node, since a wallet cannot connect to a file opened from disk.',
       sources: [
         { title: 'Switch to your own wallet', url: PAGE + '#L5564-L5575' },
         {

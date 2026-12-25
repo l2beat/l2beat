@@ -177,7 +177,7 @@ export const tacitStarfishParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'No key can change the contracts or move your ETH. The 2/5 multisig can drop one of the two proof systems after 7 days. The other still checks every block.',
+      text: 'No key can change the contracts or move your ETH. The 2/5 multisig can drop one of the two proof systems after 7 days. The other still checks every block and suffices to refuse a false one.',
       sources: [
         { contract: 'TacitBlocksV2' },
         { section: 'upgrades-and-governance' },

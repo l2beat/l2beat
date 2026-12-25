@@ -103,7 +103,7 @@ export const umbraParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "The payer's RPC provider can return false public keys and redirect one payment, which you would miss. Your own provider can quote a false gas price and burn one withdrawal as fees.",
+      text: "The payer's RPC provider can return false public keys and redirect one payment before you notice. Your own provider can quote a false gas price and burn one withdrawal as fees.",
 
       improvement: {
         to: 'good',

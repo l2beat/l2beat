@@ -165,7 +165,7 @@ export function railgunParties(v: {
           }
         : {
             sentiment,
-            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. If a vote installs new verification keys, one account can swap them unseen until it takes effect. You can unshield until then.`,
+            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. If a vote installs new verification keys, the account that uploads them can change them unnoticed until the vote takes effect. You can unshield before that.`,
             improvement: LONGER_NOTICE,
             sources: [{ section: 'upgrades-and-governance' }],
           },

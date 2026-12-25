@@ -79,7 +79,7 @@ export const cloakedParties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: "Cloaked's server gives each address a number that you need to compute its key. It can pick one too high to search for and lock the funds. The open recovery tool tries numbers in order and finds only low ones.",
+      text: "Cloaked's server gives each address a number that you need to compute its key. It can pick a number too high to search for, which locks the funds. The open recovery tool tries numbers in order and finds only low ones.",
 
       improvement: {
         to: 'warning',

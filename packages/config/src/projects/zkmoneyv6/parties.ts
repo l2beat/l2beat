@@ -152,7 +152,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'One Aztec Labs key can point a zk.money name at another account at once. A payment to that name then misses your contact. No key can change the portal or take its DAI.',
+      text: 'One Aztec Labs key can point a zk.money name at another account at once and redirect one payment before your contact notices. No key can change the portal or take its DAI.',
       improvement: {
         to: 'good',
         text: "Let Desktop open payment request links, which already hold the payee's address. Or delay changes to the name registry by 30 days.",
