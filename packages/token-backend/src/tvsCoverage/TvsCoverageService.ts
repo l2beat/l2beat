@@ -68,6 +68,7 @@ export class TvsCoverageService {
         ({ snapshot, stats }) => {
           this.latest = snapshot
           this.failedAt = undefined
+          clearTimeout(this.retryHandle)
           this.logger.info('Snapshot built', stats)
           return snapshot
         },

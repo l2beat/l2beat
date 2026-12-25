@@ -41,6 +41,7 @@ describe(exitOnLostConnection.name, () => {
       'Exiting, so that a restart resumes all jobs',
       'flush',
       'Idle database connection closed',
+      'flush',
       'exit 1',
     ])
   })

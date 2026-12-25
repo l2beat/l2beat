@@ -21,12 +21,11 @@ export function exitOnLostConnection(
 
   return (event: IdleConnectionError) => {
     logConnection(event)
-    if (exiting) {
-      return
+    if (!exiting) {
+      exiting = true
+      logger.warn('Exiting, so that a restart resumes all jobs')
+      setTimeout(() => exit(1), LOG_FLUSH_MS)
     }
-    exiting = true
-    logger.warn('Exiting, so that a restart resumes all jobs')
     logger.flush()
-    setTimeout(() => exit(1), LOG_FLUSH_MS)
   }
 }
