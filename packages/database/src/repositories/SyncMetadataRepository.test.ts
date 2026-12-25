@@ -286,12 +286,18 @@ describeDatabase(SyncMetadataRepository.name, (db) => {
       expect(await repository.getVersion('tvs')).not.toEqual(before)
     })
 
-    // How: the first transaction writes first, so it has the lower id, but
-    // commits second.
+    // How: the slow transaction writes first, so it has the lower id, but
+    // commits second and lowers the id the fast one left. Before and after,
+    // the ids add up to the same number.
     it('changes when a transaction commits after a newer one', async () => {
       await seed(
         record({ feature: 'tvs', id: 'slow-ETH' }),
         record({ feature: 'tvs', id: 'fast-ETH' }),
+      )
+      await repository.updateSyncedUntil(
+        'tvs',
+        ['slow-ETH', 'fast-ETH'],
+        roundedHour,
       )
       let slowWrote = () => {}
       let commitSlow = () => {}
@@ -306,6 +312,7 @@ describeDatabase(SyncMetadataRepository.name, (db) => {
         await repository.updateSyncedUntil('tvs', ['slow-ETH'], roundedHour)
         slowWrote()
         await released
+        await repository.updateSyncedUntil('tvs', ['fast-ETH'], roundedHour)
       })
       let before: string | undefined
       try {

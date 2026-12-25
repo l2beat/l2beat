@@ -177,19 +177,21 @@ export class SyncMetadataRepository extends BaseRepository {
    * commits, also when it wrote the values they already had: Postgres stamps
    * every row version with the id of the transaction that wrote it (xmin).
    *
-   * It is a sum because max() would miss a transaction that started before
-   * the newest one but committed after it. Undefined without records.
+   * Hashed with the row's id, because a transaction that commits after a newer
+   * one lowers xmin: max(xmin) or sum(xmin) could end up at a value they had
+   * before. Undefined without records.
    */
   async getVersion(feature: SyncMetadataFeature): Promise<string | undefined> {
     const row = await this.db
       .selectFrom('SyncMetadata')
-      .select([
-        this.db.fn.countAll<string>().as('records'),
-        sql<string | null>`sum(xmin::text::bigint)`.as('writes'),
-      ])
+      .select(
+        sql<
+          string | null
+        >`sum(hashtextextended(id || ':' || xmin::text, 0))`.as('version'),
+      )
       .where('feature', '=', feature)
       .executeTakeFirstOrThrow()
-    return row.writes === null ? undefined : `${row.records}:${row.writes}`
+    return row.version ?? undefined
   }
 
   async deleteAll(): Promise<number> {

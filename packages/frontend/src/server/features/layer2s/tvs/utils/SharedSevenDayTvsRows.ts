@@ -30,7 +30,7 @@ interface Snapshot {
 
 interface ProjectLoad {
   rows: Promise<Rows>
-  /** Whether the version was still the same after the rows were read. */
+  /** Whether the rows loaded and the version was still the same after. */
   isCurrent: Promise<boolean>
   startedAt: UnixTime
   isLoaded: boolean
@@ -111,14 +111,11 @@ export class SharedSevenDayTvsRows {
         isLoaded: false,
       }
       projects.set(id, load)
-      load.rows.catch(() => {
-        if (projects.get(id) === load) {
+      isCurrent.then((current) => {
+        load.isLoaded = current
+        if (!current && projects.get(id) === load) {
           projects.delete(id)
         }
-      })
-      // Not when the rows arrive: a check that never ends would block callers
-      isCurrent.then(() => {
-        load.isLoaded = true
       })
     }
   }
