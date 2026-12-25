@@ -28,3 +28,34 @@ The public totals are in the `PlaintextOutputPublished` event of the [Interfold 
 | [2026-10-21](https://etherscan.io/tx/0x27250151215568eefedbf0242cf7e406b6eaf6e4496bb608edb36dce568ceef4#eventlog) | 57 | 52 | 497103, 800, 0 |
 
 No later vote took place before 2026-12-24.
+
+## Seats per draw
+
+A committee has 19 seats, and ten members can decrypt. Each ticket of an active operator draws a random score. The lowest scores win, and each bond owner gets at most one seat.
+
+1. Take the active operators from the [BondingRegistry](https://etherscan.io/address/0x0ec90465095C21830BEcED07e032809A2Bd2915F). `BondOwnerSet` events list the candidates and `isActive` filters them.
+2. Add up `availableTickets` per `bondOwnerOf`. At block 26,705,866 on 25 December 2026, 27 owners held the 130 tickets of 35 active operators.
+3. Simulate the draws:
+
+```python
+import random
+tickets = [10] + [8] * 8 + [6] * 3 + [5] * 4 + [3] * 2 + [2] * 3 + [1] * 6
+random.seed(1)
+draws = 200000
+for largest in (10, 11, 12, 14):
+    hits = 0
+    for _ in range(draws):
+        # the lowest of t random scores
+        scores = sorted((1 - random.random() ** (1 / t), i < largest) for i, t in enumerate(tickets))
+        hits += sum(big for _, big in scores[:19]) >= 10
+    print(largest, hits / draws)
+```
+
+| Owners with the most tickets | Draws in which they get ten seats |
+| --- | --- |
+| 10 | 48% |
+| 11 | 83% |
+| 12 | 96% |
+| 14 | 99.9% |
+
+Who stands behind an owner address is unknown. One group can hold several.
