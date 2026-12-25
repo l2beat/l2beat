@@ -10,7 +10,7 @@ A program in the zkVM OpenVM adds up the encrypted ballots and proves the sum. T
 
 ### Proofs
 
-Ethereum checks four kinds of proof for a vote. They cover the committee key, each signed ballot, the sum and its decryption. All rely on the BN254 curve. The escrow that holds your FOLD checks no proofs. All but the sum proof use the trusted setup Aztec Ignition with 176 participants. The sum proof uses the [Perpetual Powers of Tau after 84 contributions](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#trusted-setup-of-the-tally).
+Ethereum checks four kinds of proof for a vote. They cover the committee key, each signed ballot, the sum and its decryption. All rely on the BN254 curve. The escrow that holds your FOLD checks no proofs. All but the sum proof use the trusted setup Aztec Ignition with 176 participants. The sum proof uses the [Perpetual Powers of Tau with 65 contributions](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#trusted-setup-of-the-tally).
 
 ### Flow
 

@@ -1,6 +1,6 @@
 ## Trusted setup of the tally
 
-`OpenVmHalo2Verifier` ([source](https://etherscan.io/address/0x75cECF62f1ADe2C7b95d5a93460f450c6885F904#code)) embeds the negated setup point `-[tau]_2` in its final pairing check. The point equals the one in Axiom's published setup file `challenge_0085`, the [Perpetual Powers of Tau](https://github.com/privacy-scaling-explorations/perpetualpowersoftau#readme) after contribution 84.
+`OpenVmHalo2Verifier` ([source](https://etherscan.io/address/0x75cECF62f1ADe2C7b95d5a93460f450c6885F904#code)) embeds the negated setup point `-[tau]_2` in its final pairing check. The point equals the one in Axiom's published setup file `challenge_0085`, the [Perpetual Powers of Tau](https://github.com/privacy-scaling-explorations/perpetualpowersoftau#readme) after contribution 0084. That state rests on 65 contributions, since 0078 [continues from 0058](https://github.com/privacy-scaling-explorations/perpetualpowersoftau#note-on-chain-fork).
 
 1. Download a setup file: `curl -O https://axiom-crypto.s3.amazonaws.com/challenge_0085/kzg_bn254_8.srs`.
 2. Read the last 128 bytes as four little-endian field elements in Montgomery form: `x.c0`, `x.c1`, `y.c0`, `y.c1`.
