@@ -166,8 +166,35 @@ export class AggregatedInteropTokenRepository extends BaseRepository {
   }
 
   /**
-   * Filters rows like `getByChainsAndTimestamp`, so that method returns the
-   * token's rows for the snapshot found here.
+   * Ordered by lane so that the winner of a tie, such as the top protocol of a
+   * token without a price, does not depend on how the rows are stored.
+   */
+  async getByTokenChainsAndTimestamp(
+    abstractTokenId: string,
+    timestamp: UnixTime,
+    sourceChains: string[],
+    destinationChains: string[],
+  ): Promise<AggregatedInteropTokenRecord[]> {
+    if (sourceChains.length === 0 || destinationChains.length === 0) {
+      return []
+    }
+
+    const rows = await this.db
+      .selectFrom('AggregatedInteropToken')
+      .selectAll()
+      .where('abstractTokenId', '=', abstractTokenId)
+      .where('timestamp', '=', UnixTime.toDate(timestamp))
+      .where('srcChain', 'in', sourceChains)
+      .where('dstChain', 'in', destinationChains)
+      .whereRef('srcChain', '!=', 'dstChain')
+      .orderBy(['srcChain', 'dstChain', 'id', 'bridgeType'])
+      .execute()
+    return rows.map(toRecord)
+  }
+
+  /**
+   * Filters rows like `getByTokenChainsAndTimestamp`, so that method returns
+   * the token's rows for the snapshot found here.
    */
   async getLatestPromotedTimestampForToken(
     abstractTokenId: string,

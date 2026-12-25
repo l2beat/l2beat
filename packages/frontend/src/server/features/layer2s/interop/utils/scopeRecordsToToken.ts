@@ -1,3 +1,4 @@
+import type { AggregatedInteropTokenRecord } from '@l2beat/database'
 import { assert } from '@l2beat/shared-pure'
 import type {
   AggregatedInteropTransferWithTokens,
@@ -5,7 +6,10 @@ import type {
 } from '../types'
 
 export function scopeRecordsToToken(
-  records: AggregatedInteropTransferWithTokens[],
+  records: Pick<
+    AggregatedInteropTransferWithTokens,
+    'id' | 'timestamp' | 'bridgeType' | 'srcChain' | 'dstChain' | 'tokens'
+  >[],
   tokenId: string,
 ): ScopedInteropTransfer[] {
   return records
@@ -47,4 +51,15 @@ export function scopeRecordsToToken(
       }
     })
     .filter((record) => record !== undefined)
+}
+
+/** Same records as scoping the full snapshot, from the token's own rows alone. */
+export function scopeTokenRows(
+  rows: AggregatedInteropTokenRecord[],
+  tokenId: string,
+): ScopedInteropTransfer[] {
+  return scopeRecordsToToken(
+    rows.map((row) => ({ ...row, tokens: [row] })),
+    tokenId,
+  )
 }
