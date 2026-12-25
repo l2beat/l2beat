@@ -141,7 +141,7 @@ export function privacyPoolsParties(multisig: string) {
         text: `0xbow can drop your deposit from the approval list or never add it. The ${multisig} multisig can stop all private withdrawals at once. You can then only take the deposit back publicly to the depositing address (ragequit).`,
         improvement: {
           to: 'warning',
-          text: `Let withdrawals also accept approval lists from other publishers. Delay every change by the ${multisig} multisig by 7 days.`,
+          text: `Deploy pools that also accept approval lists from other publishers. Delay every change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {

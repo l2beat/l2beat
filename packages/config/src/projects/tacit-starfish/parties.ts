@@ -234,12 +234,12 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Own node',
-    text: `Run an ${toolLink('ethereumNode')} that accepts requests from web pages. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. Tick LAN under Default in NoScript's options. In the settings of the page enter \`http://127.0.0.1:8545\`, turn on "Trust only my own node" and save the settings to a file.`,
+    text: `Run an ${toolLink('ethereumNode')} that accepts requests from web pages. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. Tick LAN under Default in NoScript's options. Open the saved file there. In its settings enter \`http://127.0.0.1:8545\`, turn on "Trust only my own node" and save the settings to a file.`,
     outside: true,
   },
   {
     name: 'Account',
-    text: `In your usual browser open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\`. Choose "Use a recovery phrase instead", make a new account and write down its 24 words. If you lose them, the funds are lost.`,
+    text: `In your usual browser open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` and load your settings file. Choose "Use a recovery phrase instead", make a new account and write down its 24 words. If you lose them, the funds are lost.`,
   },
   {
     name: 'Deposit',
@@ -247,7 +247,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: `Open the saved file in ${toolLink('torBrowser')} and enter your 24 words with no wallet connected. Paste the payee's full Tacit V2 address. A name or short address would tell Tacit whom you pay.`,
+    text: `Open the saved file in ${toolLink('torBrowser')}, load your settings file and enter your 24 words with no wallet connected. Paste the payee's full Tacit V2 address. A name or short address would tell Tacit whom you pay.`,
     outside: true,
   },
   {
@@ -257,7 +257,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Open the saved file in ${toolLink('torBrowser')} again and withdraw ETH with no wallet connected and no swap. ${A.freshAddress} ${A.commonAmounts}`,
+    text: `Open the saved file and your settings in ${toolLink('torBrowser')} again. Withdraw ETH with no wallet connected and no swap. ${A.freshAddress} ${A.commonAmounts}`,
     outside: true,
   },
 ]
