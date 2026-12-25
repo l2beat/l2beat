@@ -97,8 +97,8 @@ export const zkmoneyParties = defineParties({
       ],
     },
     safety: {
-      sentiment: 'warning',
-      text: "Aztec Labs' unsigned lists name the contract that pays your refund. A false entry can redirect it. Desktop refunds your whole v5 balance in one run.",
+      sentiment: 'bad',
+      text: "Aztec Labs' unsigned list names the contract that pays your refund. A false entry can redirect your whole v5 balance, since Desktop refunds it in one run.",
       sources: [
         {
           title: 'On mainnet the list is checked only for its format',

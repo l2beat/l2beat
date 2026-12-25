@@ -9,7 +9,7 @@ At [Ethereum block 26,696,515](https://etherscan.io/block/26696515) on 23 Decemb
 | 10 ETH | 25,786 | 1,112 | 23,957 | 1,779 |
 | 100 ETH | 10,777 | 674 | 9,825 | 1,824 |
 
-The largest token pool, 10,000 DAI, reached 1,178 depositors. Pools for 100 DAI, USDC or USDT reached between 246 and 632.
+The largest token pool, 10,000 DAI, had 1,178 depositing addresses without round trips. Pools for 100 DAI, USDC or USDT had between 246 and 632.
 
 ## Count the addresses
 
@@ -17,6 +17,7 @@ The largest token pool, 10,000 DAI, reached 1,178 depositors. Pools for 100 DAI,
 2. Read each pool's `Deposit` events (topic `0xa945e51eec50ab98c161376f0db4cf2aeba3ec92755fe2fcd388bdbbb80ff196`) and `Withdrawal` events (topic `0xe9e508bad6d4c3227e881ca19068f099da81b5164dd6d62b2eaf1e8bc6c34931`) from block 9,116,966 to the pinned block.
 3. Take the sender of each deposit transaction as the depositor. Count distinct senders. The 90-day column starts at block 26,050,748.
 4. Count the notes that each address deposited and the withdrawals sent to it. Leave out an address when it got back at least 90% of its notes.
+5. For the last column subtract the number of withdrawals from the number of deposits.
 
 One person can use several addresses. Timing can narrow the set for a single withdrawal.
 

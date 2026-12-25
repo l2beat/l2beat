@@ -16,7 +16,7 @@ Pin every read to [block 26,670,654](https://etherscan.io/block/26670654). Use a
 
 ## Check the withdrawal locally
 
-For this separate test use the [18 December list, root and contracts at block 26,659,296](https://github.com/l2beat/l2beat/blob/0c86b613eff449d96bf43b8b29de0aa4d74ca298/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md#both-trees-on-ethereum). Use disposable phrases on an isolated Anvil chain with empty storage. Copy the runtime bytecode at the pinned block to the same addresses with `anvil_setCode`.
+For this separate test use the 18 December list `bafybeid7rpxeeabk4cda5j6l45cund3zo7keuvykl3onj6b4sntlguldai` with its [root and contracts at block 26,659,296](https://github.com/l2beat/l2beat/blob/0c86b613eff449d96bf43b8b29de0aa4d74ca298/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md#both-trees-on-ethereum). Use disposable phrases on an isolated Anvil chain with empty storage. Copy the runtime bytecode at the pinned block to the same addresses with `anvil_setCode`.
 
 - The pool above and its [withdrawal verifier](https://etherscan.io/address/0x022891F938Ae7fDC8Ab9Ead0FBf50aBA8C897D6d#code)
 - The linked libraries at [0x8ffd…](https://etherscan.io/address/0x8ffdA7Ed8B4aD98C2C34f54B76821711F4a6f2C5#code) and [0xe393…](https://etherscan.io/address/0xe393dd7287Db9982e6f845824854Baf8b8e823AF#code)
@@ -35,7 +35,7 @@ The local pool accepted all three proofs, including the spend of change. This ex
 
 On 24 December 2026 we asked the public IPFS router who serves the two latest lists of the Entrypoint, `bafybeif7a2ewnwgysbtzgwf5526p4o53duxtkykoh7rvc624l4xmxb7g3i` and `bafybeiebrzq5or57wwdamqoelu6ako6ib5ghjuvmlojil2qxtqt5pv5g7m`.
 
-1. Read the `RootUpdated` events of the last 30,000 blocks. There were 27, each with a new list.
+1. Read the `RootUpdated` events of the 30,000 blocks up to block 26,703,000. There were 27, each with a new list.
 2. Open `https://delegated-ipfs.dev/routing/v1/providers/<CID>` for each identifier. Both answers named two nodes of Pinata and no one else.
 
 A withdrawal must prove against the latest root. The root does not reveal which deposits the list holds. An older copy stops working with the next update.

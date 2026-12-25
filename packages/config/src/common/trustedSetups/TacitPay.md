@@ -9,6 +9,8 @@ We found no public announcement by the organizer. One contributor's post, 12 hou
 The transcript lists 176 contributions. 171 are named "anonymous" and 5 are Tacit test entries. The coordinator's records, which the sealed bundle does not contain, assign
 the contributions to 120 public keys. One key contributed 20 times. Only contribution #114 is tied to a public account, which posted its hash and key. Nothing shows who made the other 175. One party could have made all of them.
 
+Contributors can still identify themselves. They sign a statement with the recorded key and publish it from an account or website that names them. At 30 identified contributions the setup turns yellow, the best rating that the 54 contributions of Phase 1 allow.
+
 - Phase 1 file description (54 contributions and a beacon): <https://github.com/iden3/snarkjs#7-prepare-phase-2>.
 - Ceremony bundle with transcript, keys and verifier: [IPFS bafybeia4yvn…ypfy](https://ipfs.filebase.io/ipfs/bafybeia4yvn2zoggvgpjwg5vpwpt6aivjbcm6tgzxoxsukao2nm5yyypfy)
 - Transcript, 171 contributions named "anonymous": [transcript.json](https://ipfs.filebase.io/ipfs/bafybeia4yvn2zoggvgpjwg5vpwpt6aivjbcm6tgzxoxsukao2nm5yyypfy/transcript.json)

@@ -6,9 +6,9 @@ At [Ethereum block 26,696,515](https://etherscan.io/block/26696515) on 23 Decemb
 | --- | ---: | ---: | ---: | ---: |
 | 0.1 ETH | 2,285 | 143 | 1,451 | 1,438 |
 | 1 ETH | 525 | 79 | 462 | 457 |
-| 10 ETH | 76 | 8 | 73 | not counted |
+| 10 ETH | 76 | 8 | 73 | 71 |
 
-The USDC pool had 321 such addresses at 200 USDC and the USDT pool 266 at 200 USDT.
+Without round trips, the [USDC pool](https://etherscan.io/address/0xb419c2867ab3cbc78921660cb95150d95a94ce86) had 321 addresses at 200 USDC and the [USDT pool](https://etherscan.io/address/0xe859c0bd25f260baee534fb52e307d3b64d24572) 266 at 200 USDT.
 
 A withdrawal spends one note and leaves change under the same deposit label. A large deposit can fund many smaller withdrawals. The [withdrawal circuit](https://github.com/0xbow-io/privacy-pools-core/blob/a80836a47451e662f127af17e11430ffa976c234/packages/circuits/circuits/withdraw.circom) cannot combine deposits.
 

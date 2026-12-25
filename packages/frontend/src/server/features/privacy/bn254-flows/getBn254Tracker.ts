@@ -11,7 +11,7 @@ import { getLogger } from '~/server/utils/logger'
 import { manifest } from '~/utils/Manifest'
 import { TOKEN_PLACEHOLDER_ICON_URL } from '~/utils/tokenPlaceholderIconUrl'
 import { pinTvsRange } from '../../layer2s/tvs/utils/pinTvsRange'
-import { getPrivacyProjects } from '../getPrivacyProjects'
+import { getPrivacyProjects, getZkCatalogInfos } from '../getPrivacyProjects'
 import type { PrivacyProject } from '../types'
 import { getBucketValues } from '../utils/getPrivacyBucketTvls'
 import {
@@ -143,20 +143,18 @@ async function getBn254PrivacyProjects(): Promise<PrivacyProject[]> {
       !WITHDRAWALS_NEED_MORE_THAN_A_PROOF.includes(project.id),
   )
   const catalogIds = projects.flatMap((p) =>
-    p.zkCatalogInfo ? [] : (p.privacyInfo.zkCatalogId ?? []),
+    p.zkCatalogInfo ? [] : (p.privacyInfo.zkCatalogIds ?? []),
   )
   const catalog =
     catalogIds.length === 0
       ? []
       : await ps.getProjects({ ids: catalogIds, select: ['zkCatalogInfo'] })
 
-  return projects.filter((project) => {
-    const zkCatalogInfo =
-      project.zkCatalogInfo ??
-      catalog.find((p) => p.id === project.privacyInfo.zkCatalogId)
-        ?.zkCatalogInfo
-    return usesBn254(zkCatalogInfo?.techStack)
-  })
+  return projects.filter((project) =>
+    getZkCatalogInfos(project, catalog).some((info) =>
+      usesBn254(info.techStack),
+    ),
+  )
 }
 
 /**

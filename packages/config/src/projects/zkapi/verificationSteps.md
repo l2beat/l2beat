@@ -1,6 +1,6 @@
 ### Contracts and proof artifacts
 
-Reviewed [ethereum/zkapi revision](https://github.com/ethereum/zkapi/tree/045b444ea1b52538d1b40273c7cb6ed09468a052), whose vault, adapter and circuits match the deployment revision reported by the production manifest. Compile with the checked-in configuration: solc 0.8.28, optimizer 200, viaIR and Prague.
+Reviewed [ethereum/zkapi revision](https://github.com/ethereum/zkapi/tree/045b444ea1b52538d1b40273c7cb6ed09468a052), whose vault, adapter and circuits equal those of revision `95b022f`, which the [production manifest](https://zkapi-mainnet.openanonymity.ai/config.json) reports. Set `ZKAPI_RESEARCH_RPC_URL` to any Ethereum RPC. Compile with the checked-in configuration: solc 0.8.28, optimizer 200, viaIR and Prague.
 
 ```bash
 git clone https://github.com/ethereum/zkapi.git
@@ -12,7 +12,7 @@ cast tx 0xf753fd93c7e672f7b851f261f600e06930e502bdfd73be29ce8a065643df6985 --jso
 cast tx 0x45f2f5259476afd5f64a6a62a36c9012c3a26efcdd35b048a7fac5ae1ba43780 --json --rpc-url "$ZKAPI_RESEARCH_RPC_URL" > verifier-tx.json
 ```
 
-The adapter creation bytecode matches exactly, including metadata. The vault matches after linking the discovered Poseidon address. Decode its ten constructor arguments from the remaining transaction input. Sources are verified on Etherscan: [vault](https://etherscan.io/address/0x4386FDbdA35D995beB3BF8625118Ec5982ec81fe#code), [adapter](https://etherscan.io/address/0x8e92013Dd7cc86f75b539DBD3814B2e603e0F9C1#code), [Poseidon](https://etherscan.io/address/0xc6B55e86668d8c446B3D81273AAb9CBb20F28c7f#code).
+The creation code is `.data.input` in both files. That of the adapter matches exactly, including metadata. The vault matches after linking the discovered Poseidon address. Decode its ten constructor arguments from the remaining transaction input. Sources are verified on Etherscan: [vault](https://etherscan.io/address/0x4386FDbdA35D995beB3BF8625118Ec5982ec81fe#code), [adapter](https://etherscan.io/address/0x8e92013Dd7cc86f75b539DBD3814B2e603e0F9C1#code), [Poseidon](https://etherscan.io/address/0xc6B55e86668d8c446B3D81273AAb9CBb20F28c7f#code).
 
 The deployed verification-key coordinates and public inputs match the [published setup artifacts](https://github.com/ethereum/zkapi/tree/045b444ea1b52538d1b40273c7cb6ed09468a052/protocol/setup/v2), and the proving-key hashes match the SDK and production pins. A single-party setup with fresh randomness yields different keys each time, so matching artifacts show that the deployed keys are the published ones. Only the setup party knows whether its secrets were erased.
 
@@ -26,14 +26,14 @@ The mainnet verifier is `verifier-production-20260917.openanonymity.ai`, pinned 
 
 ```bash
 curl -sS "https://verifier-production-20260917.openanonymity.ai/attestation?nonce=$(date +%s)" > attestation.json
-# 1. the JWT in .token is signed by Azure Attestation (.verify_at), its x-ms-sevsnpvm-hostdata equals sha256 of the decoded .policy
+# 1. the JWT in .token is signed by Azure Attestation (.verify_at), its x-ms-sevsnpvm-hostdata equals sha256 of the decoded .policy.base64
 # 2. the policy lists one dm-verity layer hash for the verifier container
 git clone https://github.com/OpenAnonymity/oa-verifier && cd oa-verifier
 git checkout a2916c6af618ee46a851af28dee201606de895d8
-nix build --no-update-lock-file .#container && gunzip -c result > image.tar
+nix --extra-experimental-features 'nix-command flakes' build --no-update-lock-file .#container && gunzip -c result > image.tar
 # 3. the layer root hash equals the attested one
-go install github.com/Microsoft/hcsshim/cmd/dmverity-vhd@v0.12.9
+CGO_ENABLED=0 go install github.com/Microsoft/hcsshim/cmd/dmverity-vhd@v0.12.9
 dmverity-vhd -t image.tar roothash -i oa-verifier:latest
 ```
 
-The attested policy lists the verifier layer `3e18df8a…` and the Rekor entry `3489318725` of the image signature. That signature comes from the `deploy-production-verifier` workflow of OpenAnonymity/oa-verifier on branch `release/verifier-provider-grace-20261026`. The rebuilt layer root hash equals that layer. The attestation also binds the TLS key of the live endpoint. Both clients pin only the verifier's address, so repeat the check when it matters.
+The attested policy lists the verifier layer `3e18df8a…` and the Rekor entry `3489318725` of the image signature. The logged hash `60e76d8b…` is the sha256 of the cosign payload that names the image. That signature comes from the `deploy-production-verifier` workflow of OpenAnonymity/oa-verifier on branch `release/verifier-provider-grace-20261026`. The rebuilt layer root hash equals that layer. The attestation also binds the TLS key of the live endpoint. `tls_hash` is the sha256 of its public key in DER form. Both clients pin only the verifier's address, so repeat the check when it matters.

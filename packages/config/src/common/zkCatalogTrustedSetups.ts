@@ -150,11 +150,11 @@ export const TRUSTED_SETUPS = {
   Halo2KZG: {
     id: 'Halo2KZG',
     name: 'Halo2 KZG over BN254',
-    contributionCount: 71,
-    phases: { phase1: { count: 71, unit: 'contributions' } },
+    contributionCount: 84,
+    phases: { phase1: { count: 84, unit: 'contributions' } },
     risk: 'yellow',
     shortDescription:
-      'Trusted setup for KZG commitments managed by Halo2 team on the base of the first 71 contributions to the Perpetual Powers of Tau contributions.',
+      'Trusted setup for KZG commitments of Halo2 proofs, based on the first 84 contributions to the Perpetual Powers of Tau.',
     longDescription: readMarkdown('common/trustedSetups/Halo2KZG.md'),
   },
   Zircuit: {

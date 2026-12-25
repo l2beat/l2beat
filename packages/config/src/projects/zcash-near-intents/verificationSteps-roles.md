@@ -1,13 +1,13 @@
 ## Roles in the swap contract
 
-Call `acl_get_permissioned_accounts` with no arguments on `intents.near` through any NEAR RPC. Then read `view_account` and `view_access_key_list` for each holder.
+Call `acl_get_permissioned_accounts` with no arguments on `intents.near` through any NEAR RPC. Then read `view_account` and `view_access_key_list` for each holder. `get_policy` on `intents.sputnik-dao.near` returns the signers and the threshold.
 
 On 2026-12-24:
 
 - `DAO`: `intents.sputnik-dao.near`, 3 of 5.
 - `PauseManager`: `8e69c33b…55d3`, `5024319f…692c`, `9600c0ec…63ae`, `ac39364a…f538`, `e33d30ea…68d0`, `c98fb45f…1c34` and `pm.bridge.near`. None holds contract code, and each has one full-access key. The first four are signers of the multisig.
 - `UnrestrictedAccountLocker`: `b6be0928…00fc` and `ac39364a…f538`.
-- `UnpauseManager` and `UnrestrictedAccountUnlocker`: no holders. Only the multisig can resume or unlock.
+- `UnpauseManager` and `UnrestrictedAccountUnlocker`: no holders. The [deployed source](https://github.com/near/intents/tree/16d04f6ec4401263f8914638710260da50bb46b0) also lets `DAO` resume and unlock, which leaves only the multisig.
 
 ## Roles in the Zcash connector
 
@@ -15,4 +15,4 @@ Make the same calls on `zcash-connector.bridge.near`. On 2026-12-25, at NEAR blo
 
 - `DAO`: `rainbowbridge.sputnik-dao.near`, also the only super admin.
 - `PauseManager`: `bridge-ops.near` with five full-access keys and `pm.bridge.near` with one. Neither holds contract code.
-- `UnpauseManager`: no holder. Only the multisig can resume.
+- `UnpauseManager`: no holder. The [deployed source](https://github.com/Near-One/btc-bridge/tree/de9e030b33864fc4fafd0d645ba553e366a4bb1f) gives no other role this right. The multisig must first grant the role to an account, which can then resume.

@@ -353,7 +353,7 @@ export const zkmoney: BaseProject = {
     trackedOn: ['ethereum'],
     runsOn: [ProjectId('aztecnetwork')],
     tokens: privacyTokens,
-    zkCatalogId: ProjectId('barretenberg'),
+    zkCatalogIds: [ProjectId('barretenberg')],
     // The sUSDS image 52b123e5 is in no public ref.
     software:
       'The Ethereum contracts, the wallet, the DAI enclave image, the v5 archive service and the circuit sources are public. The refund and resolver verifiers, the DAI enclave image and the Desktop app reproduce from them. The sUSDS enclave image and its source are unpublished.',

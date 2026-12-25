@@ -5,7 +5,7 @@ We used the released SDK, Ethereum logs and a custom swap contract to complete p
 ## Retrieve the list independently
 
 1. Pin Ethereum reads to [block 26,659,296](https://etherscan.io/block/26659296) on 18 December 2026. Match the last [ASPRootUpdated](https://etherscan.io/tx/0xf106818b04e2d4eed7ebf0e305f1b3ecfa022bcee0be2e40a192c3d404cc6319#eventlog) with [ASPRegistry.latestASPRoot()](https://etherscan.io/address/0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0#readProxyContract). The event contains the IPFS identifier as UTF-8 bytes.
-2. Save the [published file](https://gateway.pinata.cloud/ipfs/bafybeifxxclgymc5oahwiy5uimhjyrof7qoxnrwgatevf67gbrepvcldgi) as `list.json` without reformatting it. Run `ipfs add --offline --only-hash --cid-version=1 -Q list.json`. The result must match the event identifier below.
+2. Save the [published file](https://gateway.pinata.cloud/ipfs/bafybeifxxclgymc5oahwiy5uimhjyrof7qoxnrwgatevf67gbrepvcldgi) as `list.json` without reformatting it. Run `ipfs init` once, then `ipfs add --offline --only-hash --cid-version=1 -Q list.json`. The result must match the event identifier below.
 3. Parse the first row as 11,129 decimal integers in order. This count includes padding. Rebuild the LeanIMT with Poseidon over ordered pairs, carrying odd nodes unchanged.
 
 ## Check the released SDK
@@ -84,7 +84,7 @@ Use the [release artifacts](https://github.com/0xbow-io/privacy-pools-website-v2
 1. Create two account keys using the [wallet signature](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/sdk-setup.ts#L220-L269). For each account, call `Keystore.setAuthPolicy` then `setViewingKey`. Read back both keys through `viewingKeys`. Extend the rebuilt trees after each transaction.
 2. Call `PPRouterETH.depositExactSharesNative` with 0.2 ETH, a fresh label and empty ASP data. Request 0.1 ppETH and let the router refund the excess ETH. Recover the note from the vault’s `Note` event in a fresh SDK instance. Check its commitment timestamp and confirm `spentNullifiers` is zero for its nullifier.
 3. Prepare a payment of 0.06 ppETH to the second account with 0.04 ppETH change. Use the recipient’s onchain viewing key. Set a separate transaction sender as processor, with empty data and zero public withdrawal. Use a test approval tree containing a dummy leaf followed by the deposit label hash.
-4. The unmodified vault rejected this proof with `PoolVault_InvalidASPRoot`. On the fork only, replace the registry with a stub returning the test root. Keep the vault, verifiers, routers and Aave contracts unchanged.
+4. The unmodified vault rejected this proof with `PoolVault_InvalidASPRoot`. On the fork only, replace the registry with a stub returning the test root. Set it with `anvil_setCode`. Keep the vault, verifiers, routers and Aave contracts unchanged.
 5. Submit the same proof to `PoolVault.transact`. The vault’s ppETH balance stayed constant. The input nullifier was marked spent. Repeating the call failed with `PoolVault_CommitmentAlreadyUsed`. Restore each account separately from its account key and the receipt. Check both output amounts.
 6. Redeem the recipient’s entire note through `withdrawToUnderlying` with a zero-value change note. Name the ETH router as processor and encode a fresh payout address, zero fee recipient, zero fee and zero gas funding. Use a separate submitter. The vault lost exactly 0.06 ppETH. The address gained 60,180,341,851,000,232 wei, matching `WithdrawnToUnderlying`. The payout varies with Aave yield.
 
@@ -143,7 +143,7 @@ The fork funded the gas accounts independently. It did not test live screening, 
 On 25 December 2026 we measured how long 48 deposits waited for the approved list. Only a public exit (ragequit) shows the label of a deposit. The sample therefore leans towards slow approvals.
 
 1. Up to block 26,705,800 read `Deposited` and `Ragequit` of the PoolVault and `ASPRootUpdated` of the ASPRegistry. Match each `Ragequit` to its deposit by commitment. One of 49 has no matching deposit and is left out.
-2. Hash each label with Poseidon. Fetch the lists by their IPFS identifiers and find the first one after the deposit that contains the hash.
+2. Hash each label with Poseidon. Fetch the lists by their IPFS identifiers and find the first one after the deposit that contains the hash. Search by halves, since a listed hash stays listed and public gateways refuse after a few hundred files.
 
 The latest list contains 40 of the 48. Half of these waited at most 27 hours. The longest wait was 9.4 days, from this [deposit](https://etherscan.io/tx/0x32a294d6e550ee320fce2f1f29e21fd7ec67ca6255dd22eed4391a3819b49360) to this [list](https://etherscan.io/tx/0x2edaf0c7d2456d578474aeeab7d9cbd8197be5b611c3a7a73821cacdd7ecc26f).
 
@@ -151,4 +151,4 @@ The latest list contains 40 of the 48. Half of these waited at most 27 hours. Th
 
 On 24 December 2026 we asked the public IPFS router who serves the latest list and the one of 18 December above. Open `https://delegated-ipfs.dev/routing/v1/providers/<CID>` for each identifier. Both answers named two nodes of Pinata and no one else.
 
-The registry posted 995 roots between 3 September and 11 December 2026, about ten a day. A proof must use the latest one. The list holds hashes of private labels and random fillers, which Ethereum does not show. An older copy stops working with the next update.
+The registry posted 993 roots from 3 September to the end of 10 December 2026, about ten a day. A proof must use the latest one. The list holds hashes of private labels and random fillers, which Ethereum does not show. An older copy stops working with the next update.

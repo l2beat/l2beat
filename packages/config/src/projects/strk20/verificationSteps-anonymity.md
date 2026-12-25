@@ -1,13 +1,13 @@
 # Crowd at 5,000 STRK
 
-At [Starknet block 19,978,780](https://voyager.online/block/19978780), 24 December 2026, 76 addresses had deposited at least 5,000 STRK at once, about 260 dollars, and not taken it back.
+At [Starknet block 19,978,780](https://voyager.online/block/19978780), the last one before 24 December 2026, 00:00 UTC, 76 addresses had deposited at least 5,000 STRK at once and not taken it back. That amount was worth about 275 dollars.
 
-| Token | Amount | Addresses with one such deposit | Without addresses that got 90% back | Deposited in the last 90 days |
+| Token | Amount | Addresses with one such deposit | Of those, in the last 90 days | Without addresses that got 90% back |
 | --- | --- | ---: | ---: | ---: |
-| STRK | 5,000 | 156 | 76 | 44 |
-| USDC | 200 | 107 | 76 | 50 |
-| ETH | 0.1 | 45 | 39 | 15 |
-| strkBTC | 0.0025 | 41 | 34 | 2 |
+| STRK | 5,000 | 156 | 44 | 76 |
+| USDC | 200 | 107 | 50 | 76 |
+| ETH | 0.1 | 45 | 15 | 39 |
+| strkBTC | 0.0025 | 41 | 2 | 34 |
 
 For any amount, 2,695 addresses had deposited STRK and 1,062 USDC. One person can control several addresses.
 
@@ -19,10 +19,10 @@ The [relay contract](https://voyager.online/contract/0x0127021a1b5a52d3174c2ab07
 | --- | ---: | ---: |
 | Ready, mark `0x3b39…3ec7` | 64 | 59 |
 | Xverse, mark `0x4bdd…b92c` | 6 | 6 |
-| other relayed transactions | 5 | 7 |
-| the account itself, as Bramble does | 4 | 5 |
+| other transactions through the relay | 5 | 7 |
+| an account without the relay, as Bramble does | 4 | 5 |
 
-An address counts in each row it used. Withdrawals from Bramble carry the mark `0x7817…5041` since block 17,544,814. We infer this from the accounts that receive them.
+The table covers the 76 addresses per token that did not take their deposit back. An address counts in each row it used. Withdrawals from Bramble carry the mark `0x7817…5041` since block 17,544,814. We infer this from the accounts that receive them.
 
 ## Reproduce the count
 

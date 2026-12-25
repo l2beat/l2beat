@@ -596,7 +596,7 @@ export const zkmoneyv6: BaseProject = {
     trackedOn: ['ethereum'],
     runsOn: [ProjectId('aztecnetworkv6')],
     tokens: privacyTokens,
-    zkCatalogId: ProjectId('barretenberg'),
+    zkCatalogIds: [ProjectId('barretenberg')],
     software:
       'The Ethereum contracts, the wallet, the enclave and the circuit sources are public. The refund and resolver verifiers, the DAI and sUSDS contracts on Aztec, the approved enclave image and the Desktop app reproduce from them.',
     attributes: [

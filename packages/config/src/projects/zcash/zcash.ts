@@ -7,7 +7,7 @@ import { readProjectMarkdown } from '../../utils/readMarkdown'
 // Orchard proofs are verified by Zcash consensus nodes, not by a contract on
 // a chain L2BEAT indexes, so there are no verifier IDs and no TVS projects.
 // The entry exists so that privacy projects that settle into the Zcash
-// shielded pool can reference its (transparent) setup via zkCatalogId.
+// shielded pool can reference its (transparent) setup via zkCatalogIds.
 export const zcash: BaseProject = {
   id: ProjectId('zcash'),
   slug: 'zcash',

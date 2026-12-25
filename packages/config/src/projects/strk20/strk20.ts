@@ -209,7 +209,7 @@ export const strk20: BaseProject = {
     },
     trackedOn: ['starknet'],
     tokens: getPrivacyTokens(),
-    zkCatalogId: ProjectId('stwo'),
+    zkCatalogIds: [ProjectId('stwo')],
     software:
       "The pool contract, the SDK, the discovery service and the prover are open source. The deployed pool, the anonymizer and the helper contracts for bridges rebuild from source. Bramble's release rebuilds from its tag. The helpers for the staking app Endur and for escrow are unpublished. AVNU's helper is not rebuilt.",
     attributes: [
