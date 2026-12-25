@@ -5,10 +5,10 @@
 Use an Ethereum archive node and stop at [block 26,696,515](https://etherscan.io/block/26696515), the last one before 24 December 2026, 00:00 UTC.
 
 1. Read every DAI `Transfer` into the [portal](https://etherscan.io/address/0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042#code).
-2. Check the code of each sender. A minimal proxy of a deposit or registration implementation is a deposit address. Take the senders of DAI, USDC and USDT to it as the depositors.
-3. Skip the swap pools [`0xbEbc…F1C7`](https://etherscan.io/address/0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7) and [`0xf6e7…3042`](https://etherscan.io/address/0xf6e72Db5454dd049d0788e411b06CfAF16853042) and zk.money's own executors and escrows.
+2. Check the code of each sender. A minimal proxy of a `DepositSIPA`, `RegistrationSIPA` or `AddPasskeySIPA` implementation is a deposit address. Take the senders of DAI, USDC and USDT to it as the depositors. Any other sender is itself the depositor.
+3. Skip the swap pools [`0xbEbc…F1C7`](https://etherscan.io/address/0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7) and [`0xf6e7…3042`](https://etherscan.io/address/0xf6e72Db5454dd049d0788e411b06CfAF16853042) and zk.money's own executors and escrow clones, named in [`discovered.json`](./discovered.json). Skip the zero address too. It marks USDC bridged from another chain, which has no depositor on Ethereum.
 4. List deposits from the [migration contract](https://etherscan.io/address/0x70E9c762B02Ec645DF4BC2456271805cba80126c) apart. They bring balances from Aztec v5 and name no funder.
-5. Count the distinct depositors with one deposit of at least 200 DAI. Leave out each address that received at least 90% of its deposits back.
+5. Count the distinct depositors with one deposit of at least 200 DAI. Leave out each address that received at least 90% of its deposits back. Withdrawals reach users through the executors. Read the DAI, USDC and USDT transfers out of them.
 
 | Depositors of DAI | Count |
 | --- | --- |

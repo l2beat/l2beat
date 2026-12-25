@@ -2,10 +2,10 @@
 
 At [Base block 74,400,121](https://basescan.org/block/74400121), 23 December 2026, 11 addresses had deposited at least 0.1 WETH at once and not taken it back.
 
-| Token | Amount | Addresses with one such deposit | Without addresses that got 90% back | Deposited in the last 90 days |
+| Token | Amount | Addresses with one such deposit | Of those, in the last 90 days | Without addresses that got 90% back |
 | --- | --- | ---: | ---: | ---: |
-| WETH | 0.1 | 11 | 11 | 7 |
-| USDC | 200 | 7 | 7 | 5 |
+| WETH | 0.1 | 11 | 7 | 11 |
+| USDC | 200 | 7 | 5 | 7 |
 
 For any amount, 45 addresses had deposited WETH and 44 USDC. One person can control several addresses.
 

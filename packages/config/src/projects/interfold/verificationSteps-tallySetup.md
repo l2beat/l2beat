@@ -4,7 +4,7 @@
 
 1. Download a setup file: `curl -O https://axiom-crypto.s3.amazonaws.com/challenge_0085/kzg_bn254_8.srs`.
 2. Read the last 128 bytes as four little-endian field elements in Montgomery form: `x.c0`, `x.c1`, `y.c0`, `y.c1`.
-3. Compare them with the constants before the last pairing call in the verifier.
+3. Negate both parts of `y` modulo the BN254 base field. Compare the result and `x` with the constants before the last pairing call in the verifier.
 
 | Value | Setup file and verifier |
 | --- | --- |
@@ -17,9 +17,9 @@ Checked on 2026-12-24.
 
 ## Addresses per vote
 
-Read `InputPublished` (`topic0` `0xbeebd5a7…`) of the vote's CRISP program, filtered by the vote id in `topic1`. Count distinct `slotAddress` values in `topic2`. Anyone can add masks to an eligible address, which makes this an upper bound for voters.
+Take the vote id from `topic1` of `PlaintextOutputPublished`. `getE3(voteId).e3Program` on the Interfold contract names the vote's CRISP program. Read its `InputPublished` events (`topic0` `0xbeebd5a7…`) from block 25,900,000, filtered by the vote id in `topic1`. Count distinct `slotAddress` values in `topic2`. Anyone can add masks to an eligible address, which makes this an upper bound for voters.
 
-The public totals are in the `PlaintextOutputPublished` event of the [Interfold contract](https://etherscan.io/address/0x28cF63B459e6218C69EA97ea7D90541cf648c715). Since 19 October each option is one little-endian `uint64`. On 2 October each option took 33 of them, read as binary digits.
+The public totals are in the `PlaintextOutputPublished` event of the [Interfold contract](https://etherscan.io/address/0x28cF63B459e6218C69EA97ea7D90541cf648c715). Since 19 October each option is one little-endian `uint64`. On 2 October each option took 33 of them, highest digit first. Multiply digit `i`, counted from zero, by 2^(32−i) and add them up.
 
 | Totals published | Inputs | Addresses | Yes, no, abstain |
 | --- | --- | --- | --- |
@@ -31,9 +31,9 @@ No later vote took place before 2026-12-24.
 
 ## Seats per draw
 
-A committee has 19 seats, and ten members can decrypt. Each ticket of an active operator draws a random score. The lowest scores win, and each bond owner gets at most one seat.
+A committee has 19 seats, and ten members can decrypt. `threshold()` of the vote's `decryptionVerifier` returns 9, and decryption takes one member more. Each ticket of an active operator draws a random score. The lowest scores win, and each bond owner gets at most one seat.
 
-1. Take the active operators from the [BondingRegistry](https://etherscan.io/address/0x0ec90465095C21830BEcED07e032809A2Bd2915F). `BondOwnerSet` events list the candidates and `isActive` filters them.
+1. Use an archive node. Take the active operators from the [BondingRegistry](https://etherscan.io/address/0x0ec90465095C21830BEcED07e032809A2Bd2915F). `BondOwnerSet` events list the candidates and `isActive` filters them.
 2. Add up `availableTickets` per `bondOwnerOf`. At block 26,705,866 on 25 December 2026, 27 owners held the 130 tickets of 35 active operators.
 3. Simulate the draws:
 

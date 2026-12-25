@@ -13,4 +13,4 @@ We recorded the requests of the wallet on 11 November 2026. After each connectio
 
 ## Forced withdrawal
 
-On 25 December 2026 we searched the published SDK, [version 1.3.8](https://www.npmjs.com/package/@sunnyside-io/privacy-boost/v/1.3.8). For a forced withdrawal it prepares [the approval that a Safe signs](https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/resources/Vault.js#L1960-L1968). We found no code that builds the proof and no call to `requestForcedWithdrawal`. The same holds for the beta 2.0.0-rc.2.
+On 25 December 2026 we searched the published SDK, [version 1.3.8](https://www.npmjs.com/package/@sunnyside-io/privacy-boost/v/1.3.8). For a forced withdrawal it prepares [the approval that a Safe signs](https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/resources/Vault.js#L1960-L1968). We found no code that builds the proof and no call to `requestForcedWithdrawal`. The beta 2.0.0-rc.2 can also export the public terms of the withdrawal. It has no proof code and no such call either.

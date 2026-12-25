@@ -53,7 +53,7 @@ export function privacyPoolsV2Parties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'About 180 addresses have deposited enough for the same 0.1 ETH withdrawal. 0xbow reports 13 deposits on Ethereum as declined and 2 as undecided, which give no cover.',
+        text: 'About 200 addresses have deposited enough for the same 0.1 ETH withdrawal. 0xbow reports 13 deposits on Ethereum as declined and 2 as undecided, which give no cover.',
         improvement: {
           to: 'good',
           text: 'Reach 1,000 approved depositors of at least 0.1 ETH.',
