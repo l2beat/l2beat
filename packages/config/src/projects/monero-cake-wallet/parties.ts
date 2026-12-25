@@ -217,7 +217,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Create wallets',
-    text: 'Create an Ethereum wallet and a Monero wallet in Cake. Under Settings, Monero Settings, Accounts, add one Monero account for each swap.',
+    text: 'Create an Ethereum wallet and a Monero wallet in Cake and write down the Monero seed. Under Settings, Monero Settings, Accounts, add one Monero account for each swap.',
   },
   {
     name: 'Deposit',
