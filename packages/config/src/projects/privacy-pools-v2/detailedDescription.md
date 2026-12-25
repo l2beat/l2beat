@@ -1,4 +1,4 @@
-You deposit ETH, USDC or USDT and earn yield on Aave. When you send, swap or withdraw, the proof hides which deposit you spent. Deposit and withdrawal addresses, amounts and timing stay public.
+You deposit ETH, USDC or USDT and earn yield on Aave. When you send, swap or withdraw, the proof hides which deposit you spent.
 
 0xbow runs the website and the only relayer in the app. As the association set provider (ASP) it also keeps a list of deposits that can move privately, the approved list. It can leave a deposit out or remove it later. A multisig can upgrade every core contract without delay. Your deposit goes into Aave and the pool holds yield shares for it.
 

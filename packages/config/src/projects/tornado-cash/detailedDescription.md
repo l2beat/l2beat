@@ -1,6 +1,6 @@
-You deposit a fixed amount of ETH or a token and later withdraw it to an address with no visible link to the deposit. Each pool takes one amount, like 0.1 ETH. Within a pool amounts reveal nothing. Depositors, recipients and timing stay public.
+You deposit a fixed amount of ETH or a token and later withdraw it to an address with no visible link to the deposit. Each pool takes one amount, like 0.1 ETH. Within a pool amounts reveal nothing.
 
-No one can pause or change the pools. Anyone can send a withdrawal proof straight to a pool. Holders of the TORN token vote on the app at tornadocash.eth, on the relayers it lists and on the pools its router contract serves.
+Anyone can send a withdrawal proof straight to a pool. Holders of the TORN token vote on the app at tornadocash.eth, on the relayers it lists and on the pools its router contract serves.
 
 ### Flow
 

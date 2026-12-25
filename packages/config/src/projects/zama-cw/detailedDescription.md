@@ -1,6 +1,6 @@
-Zama Confidential Tokens let you send USDC on Ethereum while hiding your balance and payment amounts. You wrap USDC into cUSDC and unwrap it to get USDC back. Anyone can see who pays whom and how much each address wraps and unwraps.
+You wrap USDC into cUSDC, pay with it on Ethereum and unwrap it to get USDC back. cUSDC keeps balances and payment amounts encrypted.
 
-Two groups of operators run the protocol. {{coprocessorSignerCount}} coprocessors compute on encrypted amounts. {{kmsSignerCount}} decryption operators, which Zama calls the key management service (KMS), share the key that decrypts them. Any {{kmsKeyThreshold}} of them together can decrypt every amount. Unwrapping needs signatures from {{kmsThreshold}}.
+Two groups of operators run the protocol. {{coprocessorSignerCount}} coprocessors compute on encrypted amounts. {{kmsSignerCount}} decryption operators, which Zama calls the key management service (KMS), share the key that decrypts them. Decrypting takes {{kmsKeyThreshold}} of them. Unwrapping needs signatures from {{kmsThreshold}}.
 
 ![Zama Confidential Tokens architecture](/images/architecture/zama.png#center)
 

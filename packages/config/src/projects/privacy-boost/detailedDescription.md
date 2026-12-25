@@ -1,6 +1,6 @@
-You deposit ERC-20 tokens on Base, send them privately to other users, use them in DeFi and withdraw to any address. Payments inside the pool stay hidden from the chain, including which deposit funds which withdrawal. Deposits and withdrawals are public.
+You deposit ERC-20 tokens on Base, send them privately to other users, use them in DeFi and withdraw to any address. Outsiders cannot read payments inside the pool.
 
-The operator, Sunnyside Labs, reads every payment in its enclave and submits every payment and private withdrawal through its relay. An admin multisig can upgrade the pool and the registries of keys and tokens without delay.
+The operator, Sunnyside Labs, runs the enclave that receives every payment and the relay that submits it. An admin multisig can upgrade the pool and the registries of keys and tokens without delay.
 
 ### Architecture
 

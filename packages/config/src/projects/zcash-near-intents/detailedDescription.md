@@ -1,6 +1,6 @@
-Vizor, a Zcash wallet, lets you swap Ethereum assets for shielded ZEC and later swap back to a different Ethereum address. Zcash hides the path between the two swaps. Both Ethereum transfers and both swaps on the NEAR blockchain are public.
+Vizor, a Zcash wallet, lets you swap Ethereum assets for shielded ZEC and later swap back to a different Ethereum address. Zcash hides the path between the two swaps.
 
-Intents Technology runs 1Click, the swap service of NEAR Intents. It holds the Ethereum funds, screens each swap and can freeze balances. NEAR’s multiparty computation (MPC) network signs the Zcash payouts. You can spend shielded ZEC without either. Returning to Ethereum from Vizor needs Intents Technology and the contracts on NEAR.
+Intents Technology runs 1Click, the swap service of NEAR Intents, which settles on the NEAR blockchain. It holds the Ethereum funds, screens each swap and can freeze balances. NEAR’s multiparty computation (MPC) network signs the Zcash payouts. You can spend shielded ZEC without either. Returning to Ethereum from Vizor needs Intents Technology and the contracts on NEAR.
 
 ### Flow
 

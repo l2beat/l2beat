@@ -23,7 +23,7 @@ export const moneroCakeWallet: BaseProject = {
   },
   display: {
     description:
-      'Cake Wallet swaps Ethereum assets into Monero and back through custodial exchange services. Monero hides the link between the two swaps.',
+      'Cake Wallet swaps Ethereum assets into Monero and back through custodial exchange services.',
     detailedDescription: readProjectMarkdown(
       'monero-cake-wallet',
       'detailedDescription',

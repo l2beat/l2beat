@@ -1,12 +1,12 @@
-You shield ERC-20 tokens on Starknet, send them privately to other users, use them in DeFi and withdraw to any address. Senders, amounts and which deposit funds which withdrawal stay hidden. Deposits, withdrawals and DeFi calls are public. The first payment to each new contact names the recipient.
+You shield ERC-20 tokens on Starknet, send them privately to other users, use them in DeFi and withdraw to any address. Senders, amounts and which deposit funds which withdrawal stay hidden. Deposits, withdrawals and DeFi calls are public.
 
-One auditor key opens every user's history. Every deposit from a Starknet address needs a signature from the screener, a service that checks the address. A multisig can upgrade the [pool](https://voyager.online/contract/0x040337b1af3c663e86e333bab5a4b28da8d4652a15a69beee2b677776ffe812a) at once.
+Every deposit from a Starknet address needs a signature from the screener, a service that checks the address. A multisig can upgrade the [pool](https://voyager.online/contract/0x040337b1af3c663e86e333bab5a4b28da8d4652a15a69beee2b677776ffe812a) at once.
 
 ### Architecture
 
 Your balance is a set of encrypted notes in one pool for all tokens. Spending a note publishes its nullifier, a mark that blocks a second spend. A zero-knowledge proof shows that you own the note without revealing which one it is.
 
-Payments travel over channels. The first payment to a contact opens one. Later payments only add encrypted notes. A recipient must register first, from their own Starknet account.
+Payments travel over channels. The first payment to a contact opens one and names the recipient. Later payments only add encrypted notes. A recipient must register first, from their own Starknet account.
 
 ### Flow
 

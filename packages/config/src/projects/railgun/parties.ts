@@ -77,7 +77,7 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'good',
-        text: 'With your own Ethereum node no server sees which addresses and balances you look up. The submission endpoint sees only your transaction. The broadcaster also sees its screening proof. Every request except those to your node goes through Tor.',
+        text: 'Your own Ethereum node answers every lookup of your addresses and balances. The submission endpoint sees only your transaction. The broadcaster also sees its screening proof. Every other request goes through Tor.',
         sources: [
           {
             title: 'Your own endpoints replace the public ones',

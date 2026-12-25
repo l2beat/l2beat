@@ -1,6 +1,6 @@
-You hold ETH and ERC-20 tokens in a private balance on Ethereum, send them to other Hinkal users, swap them and withdraw to any address. Who pays whom and which deposit funds which withdrawal stay hidden. Deposits and withdrawals are public. Private payments show their token and a fee that reveals roughly the amount.
+You hold ETH and ERC-20 tokens in a private balance on Ethereum, send them to other Hinkal users, swap them and withdraw to any address. The chain does not show who pays whom or which deposit funds which withdrawal.
 
-Hinkal runs the wallet, the enclave that can read every note and the relayers that submit every payment. Its {{multisigStats}} multisig can replace the proof checks after {{timelockDelay}}.
+Hinkal runs the wallet, the relayers that submit every payment and an enclave with a key to every note. Its {{multisigStats}} multisig can replace the proof checks after {{timelockDelay}}.
 
 ### Architecture
 

@@ -1,4 +1,4 @@
-Tacit Starfish lets you deposit ETH, TAC, DAI or wstETH into a private balance, pay other users and withdraw to any Ethereum address. Payer, payee and amount stay hidden inside the chain. No withdrawal shows which deposit paid it. Deposits and withdrawals show address, token and amount.
+Tacit Starfish lets you deposit ETH, TAC, DAI or wstETH into a private balance, pay other users and withdraw to any Ethereum address. Payer, payee and amount stay hidden inside the chain. No withdrawal shows which deposit paid it.
 
 Ethereum accepts a block only with two validity proofs and all data needed to rebuild the chain. No key can change the contracts or the code of the reference app, a page stored on Ethereum. Leaders decide which payments enter a block. Tacit, the publisher of the app, runs the main one.
 

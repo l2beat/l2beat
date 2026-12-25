@@ -96,7 +96,7 @@ export const umbra: BaseProject = {
   },
   display: {
     description:
-      'A payment app for an existing wallet. You register once and receive every payment at a fresh address.',
+      'A payment app that gives an existing wallet a fresh receiving address for every payment.',
     detailedDescription: readProjectMarkdown('umbra', 'detailedDescription', {
       toll: `${Number(formatEther(discovery.getContractValue<number>('Umbra', 'toll')))} ETH`,
     }),

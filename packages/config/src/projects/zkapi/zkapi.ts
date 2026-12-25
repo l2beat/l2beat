@@ -122,8 +122,7 @@ export const zkapi: BaseProject = {
     unverifiedContracts: [],
   },
   display: {
-    description:
-      'Prepay AI requests with ETH. No request names the deposit that pays for it. The model provider can read your prompts.',
+    description: 'Prepay AI requests with ETH and send them from a chat app.',
     detailedDescription: readProjectMarkdown(
       'zkapi',
       'detailedDescription',

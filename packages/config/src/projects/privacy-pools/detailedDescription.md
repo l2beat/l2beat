@@ -1,4 +1,4 @@
-You deposit ETH or ERC-20 tokens and withdraw to a fresh address, all at once or in parts. The withdrawal hides which deposit paid for it. Depositors, recipients, amounts and timing stay public.
+You deposit ETH or ERC-20 tokens and withdraw to a fresh address, all at once or in parts. The withdrawal hides which deposit paid for it.
 
 0xbow is the association set provider (ASP). It keeps a list of deposits that can leave privately, the approved list. It can leave a deposit out or remove it later. A {{multisigStats}} multisig can at once replace the Entrypoint, the contract that deposits and relayed withdrawals pass through. The pools themselves cannot change. They pay any deposit back to its depositing address in public (ragequit).
 

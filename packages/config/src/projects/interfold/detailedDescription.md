@@ -1,4 +1,4 @@
-CRISP (Coercion-Resistant Impartial Selection Protocol) is a secret ballot on Interfold, a network for encrypted computation. You lock the network's token FOLD to get voting power, pick an option and send an encrypted ballot. A committee publishes only the total of each option. Any {{decryptionThreshold}} of its {{committeeMembers}} members can together decrypt every ballot. Your address and voting power stay public.
+CRISP (Coercion-Resistant Impartial Selection Protocol) is a secret ballot on Interfold, a network for encrypted computation. You lock the network's token FOLD to get voting power, pick an option and send an encrypted ballot. A committee of {{committeeMembers}} members decrypts the totals. Any {{decryptionThreshold}} of them can together decrypt every ballot.
 
 Interfold uses CRISP for its own governance. A multisig has to approve each passed proposal and can also act without a vote. Anyone else can open a CRISP vote too.
 

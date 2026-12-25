@@ -1,7 +1,5 @@
 Payy let you send USDC to other users, share a payment link or top up a Payy card. Settlement has been halted since 24 September 2026. You cannot withdraw a balance today. [Refund claims](https://x.com/payy_link/status/2124267989553803611) closed on 21 November 2026. The escrow holds 711 USDC.
 
-Owners and most amounts stay hidden. Anyone can follow which notes funded which, from each deposit to each withdrawal. Deposits and withdrawals show address and amount.
-
 Payy ran the only validator, prover and node. It holds the keys of link and card top-up notes. The {{multisigStats}} multisig can upgrade the escrow at once.
 
 ### Architecture
