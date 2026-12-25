@@ -66,21 +66,6 @@ describe('client build', function () {
     }
   })
 
-  it('points the manifest and the entry script at files that exist', () => {
-    const manifest = JSON.parse(read('.vite/manifest.json')) as Record<
-      string,
-      { file: string }
-    >
-    const entry = read('index.html').match(
-      / src="\/static\/assets\/(.+?)"/,
-    )?.[1]
-
-    expect(original).toInclude(entry ?? 'no entry script')
-    for (const { file } of Object.values(manifest)) {
-      expect(original).toInclude(path.basename(file))
-    }
-  })
-
   // Older browsers ignore an import map that comes after a module or a preload.
   it('puts the import map before the preloads and the entry script', () => {
     const html = read('index.html')

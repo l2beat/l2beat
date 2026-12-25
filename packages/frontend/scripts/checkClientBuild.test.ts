@@ -68,6 +68,14 @@ describe('checkClientBuild', () => {
       },
       problem: 'exports no b',
     },
+    'a re-export asks for a name the chunk does not export': {
+      change: {
+        files: {
+          'Page-real0000.js': 'export{b as c}from"./shared-stable00.js"',
+        },
+      },
+      problem: 'exports no b',
+    },
     'a preload list has a missing file': {
       change: {
         files: { 'Page-real0000.js': 'x=["assets/gone-stable00.js"]' },
@@ -103,10 +111,9 @@ describe('checkClientBuild', () => {
       change: { manifest: { x: { file: 'assets/shared-stable00.js' } } },
       problem: 'shared-stable00.js is not in the import map',
     },
-    'the entry script is missing': {
-      change: { entry: '/static/assets/index-gone0000.js' },
-      problem:
-        'the entry /static/assets/index-gone0000.js is not in the import map',
+    'the entry script is another chunk': {
+      change: { entry: real('shared') },
+      problem: 'shared-real0000.js is not the entry in the manifest',
     },
   }
   for (const [name, { change, problem }] of Object.entries(breaks)) {
@@ -135,6 +142,7 @@ describe('checkClientBuild', () => {
     write(
       '.vite/manifest.json',
       JSON.stringify({
+        'index.html': { file: 'assets/index-real0000.js' },
         page: { file: 'assets/Page-real0000.js', imports: ['shared'] },
         shared: { file: 'assets/shared-real0000.js' },
         ...change.manifest,

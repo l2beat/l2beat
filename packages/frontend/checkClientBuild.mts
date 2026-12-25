@@ -72,7 +72,7 @@ function* checkImportMap({ importMap, mapped, assets }: ClientBuild) {
   }
 }
 
-function* checkHtml({ html, mapped, assets }: ClientBuild) {
+function* checkHtml({ html, manifest, assets }: ClientBuild) {
   const body = html.replace(/<script type="importmap">.*?<\/script>/s, '')
   for (const [, url = ''] of body.matchAll(
     / (?:src|href)="(\/static\/.+?)"/g,
@@ -80,8 +80,8 @@ function* checkHtml({ html, mapped, assets }: ClientBuild) {
     if (!assets.has(url)) yield `index.html: ${url} does not exist`
   }
   const entry = html.match(/<script type="module"[^>]* src="(.+?)"/)?.[1]
-  if (!entry || !mapped.has(entry)) {
-    yield `index.html: the entry ${entry} is not in the import map`
+  if (entry !== `${CLIENT_BASE_PATH}${manifest['index.html']?.file}`) {
+    yield `index.html: ${entry} is not the entry in the manifest`
   }
 }
 
@@ -154,6 +154,13 @@ function parseModule(url: string, code: string) {
         return importName.name ? [importName.name] : []
       }),
     })),
+    ...module.staticExports
+      .flatMap(({ entries }) => entries)
+      .flatMap(({ moduleRequest, importName }) => {
+        if (!moduleRequest) return []
+        const names = importName.name ? [importName.name] : []
+        return { specifier: moduleRequest.value, names }
+      }),
     ...module.dynamicImports.map(({ moduleRequest }) => ({
       specifier: code
         .slice(moduleRequest.start, moduleRequest.end)
