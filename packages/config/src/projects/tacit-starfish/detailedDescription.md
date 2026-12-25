@@ -18,7 +18,7 @@ Whoever locks TAC gets a seat. Seat holders take turns as leader. After 20 minut
 
 1. **Open an account**: The app makes 24 random words, which are your account. Nothing goes onchain.
 2. **Deposit**: Your wallet sends the asset to the chain contract. Your address, the token and the amount are public. The note appears when the next block lands.
-3. **Receive**: You give the payer your Tacit V2 address, a long text from the Receive tab. Once you publish it, payers can enter its short form. They can also enter a .wei, .gwei or .eth name whose `tacit2` text record holds the short form.
+3. **Receive**: You give the payer your Tacit V2 address, a long text from the Receive tab. Once you publish it, payers can enter its short form or a .wei, .gwei or .eth name whose `tacit2` text record holds it.
 4. **Send**: The app proves the payment on your device and hands it to the leader. The block publishes note hashes, nullifiers, encrypted memos and the new pool totals.
 5. **Withdraw**: A payment names an Ethereum address and an amount. The chain contract pays that address when the block lands. Recipient, token and amount are public. The withdrawal hides only among depositors of that token.
 

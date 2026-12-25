@@ -1,6 +1,6 @@
 # Crowd at 5,000 STRK
 
-By [Starknet block 19,978,780](https://voyager.online/block/19978780) 76 addresses had deposited at least 5,000 STRK at once and not taken it back. It is the last block before 24 December 2026, 00:00 UTC. 5,000 STRK were worth about 275 dollars.
+76 addresses had deposited at least 5,000 STRK at once and not taken it back by [Starknet block 19,978,780](https://voyager.online/block/19978780). This is the last block before 24 December 2026, 00:00 UTC. 5,000 STRK were worth about 275 dollars.
 
 | Token | Amount | Addresses with one such deposit | Of those, in the last 90 days | Without addresses that got 90% back |
 | --- | --- | ---: | ---: | ---: |
