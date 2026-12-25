@@ -141,7 +141,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
 
         improvement: {
           to: 'warning',
-          text: 'Let users prove and submit private payments and withdrawals themselves. Delay every change by the admin and operator multisigs by 7 days.',
+          text: 'Let users prove and submit private payments and withdrawals themselves at any time. Delay every change by the admin and operator multisigs by 7 days.',
         },
         sources: [
           {
@@ -158,7 +158,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
 
         improvement: {
           to: 'warning',
-          text: 'Let users prove and submit private payments and withdrawals themselves. Delay every change by the admin and operator multisigs by 7 days.',
+          text: 'Let users prove and submit private payments and withdrawals themselves at any time. Delay every change by the admin and operator multisigs by 7 days.',
         },
         sources: [
           { section: 'upgrades-and-governance' },

@@ -150,7 +150,7 @@ export function privacyPoolsV2Parties(multisig: string) {
 
         improvement: {
           to: 'warning',
-          text: 'Prove with each list that it covers at least 50 depositors of 0.1 ETH or more and let the app refuse any other. Delay every change by the 2/4 multisig by 7 days.',
+          text: 'Prove with each list that it keeps at least 50 earlier approved depositors of 0.1 ETH or more. Let the app refuse any other list and delay every change by the 2/4 multisig by 7 days.',
         },
         sources: [
           {

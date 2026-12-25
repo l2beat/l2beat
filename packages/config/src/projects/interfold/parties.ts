@@ -189,7 +189,7 @@ export function interfoldParties(v: {
 
         improvement: {
           to: 'good',
-          text: 'Prove the winning option without publishing the total of each option. Have ciphernodes recompute that total before they decrypt it and accept only post-quantum signatures and proofs.',
+          text: 'Prove the winning option without publishing the total of each option. Have ciphernodes recompute that total before they decrypt it and accept only ballots with post-quantum signatures and proofs.',
         },
         sources: [
           {

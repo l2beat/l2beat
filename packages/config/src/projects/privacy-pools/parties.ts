@@ -88,8 +88,8 @@ export function privacyPoolsParties(multisig: string) {
         text: '0xbow publishes the approval list (ASP) that every private withdrawal needs. Ethereum shows only its root and IPFS address. We found no other copy.',
 
         improvement: {
-          to: 'warning',
-          text: 'Publish every change to the approval list on Ethereum and let the app read it there.',
+          to: 'good',
+          text: 'Publish every change to the approval list on Ethereum. Let Ambire read it there and withdraw without a relayer.',
         },
         sources: [
           {
@@ -121,9 +121,10 @@ export function privacyPoolsParties(multisig: string) {
       privacy: {
         sentiment: 'bad',
         text: '0xbow can publish an approval list (ASP) that holds only your deposit. Your next withdrawal then points to it. Ambire checks the list against the chain and does not count its depositors.',
+
         improvement: {
           to: 'good',
-          text: 'Let Ambire refuse any approval list with fewer than 1,000 depositors of at least 0.1 ETH.',
+          text: 'Let Ambire refuse any approval list that keeps fewer than 1,000 earlier approved depositors of at least 0.1 ETH.',
         },
         sources: [
           {

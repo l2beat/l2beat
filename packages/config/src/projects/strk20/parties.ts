@@ -165,7 +165,7 @@ export const strk20Parties = defineParties({
 
       improvement: {
         to: 'warning',
-        text: "Give upgrade rights only to a public council with a threshold of at least 75%, as Stage 1 asks. Remove the 2/4 multisig's right to upgrade.",
+        text: "Give upgrade rights only to a public council that meets Stage 1, with a threshold of at least 75%. Remove the 2/4 multisig's right to upgrade.",
       },
       sources: [{ section: 'upgrades-and-governance' }],
     },
