@@ -128,7 +128,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       who: "One owner key and Open Anonymity's signing keys",
       privacy: {
         sentiment: 'good',
-        text: 'The signing keys sign your balance without reading it. Withholding a signature blocks your exit and reveals nothing, since the app refuses to leave from an older balance.',
+        text: 'The signing keys sign your balance without reading it. If Open Anonymity withholds a signature, the app refuses to exit from an older balance. That blocks you and reveals nothing.',
         sources: [
           {
             title: 'The server signs a hidden balance',
@@ -153,7 +153,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result by withholding your new balance after a request. The app then starts no escape, and a dispute cancels any from the old balance.`,
+        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result by withholding your new balance after a request. Without it the app starts no escape, and Open Anonymity can dispute one from the old balance.`,
         improvement: SELF_RECOVERY,
         sources: [
           {
