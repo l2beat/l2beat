@@ -187,7 +187,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${v.multisig} multisig can replace the verifier after ${v.upgradeDelay} and take the pooled funds.`,
+        text: `The ${v.multisig} multisig can replace the verifier after ${v.upgradeDelay} and take the pooled funds. It can also empty the public accounts of your wallet.`,
         improvement: TIMELOCK,
         sources: [
           { contract: 'Hinkal', title: 'registerVerifiers' },
