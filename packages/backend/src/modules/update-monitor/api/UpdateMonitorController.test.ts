@@ -6,6 +6,7 @@ import type {
   ConfigRegistry,
   DiscoveryOutput,
 } from '@l2beat/discovery'
+import { ChainSpecificAddress, ProjectId } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
 import { UpdateMonitorController } from './UpdateMonitorController'
 
@@ -65,6 +66,23 @@ describe(UpdateMonitorController.name, () => {
       expect(aave?.includes('- **High severity**: No')).toEqual(true)
     })
 
+    // Methodology: every project has one contract that its stored discovery
+    // lacks, so each has a change and could trigger a tracked txs lookup.
+    it('looks up tracked txs of the requested project only', async () => {
+      const { controller, getProject } = setup({
+        projects: ['aave', 'base'],
+        newContract: ChainSpecificAddress.random(),
+      })
+
+      const markdown = await controller.getProjectMarkdown('base')
+
+      expect(markdown?.includes('- **Status**: Changes detected')).toEqual(true)
+      expect(getProject).toHaveBeenOnlyCalledWith({
+        id: ProjectId('base'),
+        select: ['trackedTxsConfig'],
+      })
+    })
+
     it('returns null for unknown and archived projects without database reads', async () => {
       const { controller, findLatest, getAll } = setup({
         projects: ['aave', 'base'],
@@ -83,11 +101,20 @@ function setup(options: {
   projects: string[]
   archived?: string[]
   highSeverity?: string[]
+  newContract?: ChainSpecificAddress
 }) {
+  const { newContract } = options
   const readDiscovery = mockFn((name: string) =>
-    mockObject<DiscoveryOutput>({ name, entries: [] }),
+    mockObject<DiscoveryOutput>({
+      name,
+      entries: newContract ? [{ type: 'Contract', address: newContract }] : [],
+      permissions: undefined,
+    }),
   )
-  const findLatest = mockFn().resolvesTo(undefined)
+  const findLatest = mockFn().resolvesTo(
+    newContract ? { discovery: { entries: [] } } : undefined,
+  )
+  const getProject = mockFn().resolvesTo(undefined)
   const getAll = mockFn().resolvesTo(
     (options.highSeverity ?? []).map((projectId) => ({ projectId })),
   )
@@ -105,10 +132,10 @@ function setup(options: {
         }),
       readDiscovery,
     }),
-    mockObject<ProjectService>(),
+    mockObject<ProjectService>({ getProject }),
     { startedAt: '2026-12-02T00:00:00.000Z' },
     undefined,
     Logger.SILENT,
   )
-  return { controller, readDiscovery, findLatest, getAll }
+  return { controller, readDiscovery, findLatest, getAll, getProject }
 }
