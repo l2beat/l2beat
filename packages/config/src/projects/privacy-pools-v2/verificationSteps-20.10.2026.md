@@ -8,3 +8,12 @@ Steps, all on monorepo tag `v1.0.2` (commit `61fac03acd1fc306164ddc234f7fac4147d
 4. Run `snarkjs zkey verify <circuit>.r1cs ppot_0080_18.ptau <circuit>.zkey` (snarkjs 0.7.5) for all 27 circuits. Each key verifies with 500 contributions and the beacon contribution 501. For `deposit`, the 500 contribution hashes equal the transcript's `serverContributionHash` values in order and contribution 501 equals its `finalContributionHash`.
 5. Read the runtime bytecode of the 27 verifiers the PoolVault names at block 26235496 and check that every coordinate of `vk_alpha_1`, `vk_beta_2`, `vk_gamma_2`, `vk_delta_2` and `IC` in the committed `groth16_vkey.json` appears in it as a PUSH constant (values with leading zero bytes use shorter pushes). All 27 match.
 6. Build `packages/contracts/src/verifiers/VerifierArtifacts.sol` with `forge build` under `packages/contracts/foundry.toml` (solc 0.8.32, via-IR, 10,000 optimizer runs, EVM version prague). The runtime bytecode of each verifier equals the deployed one, metadata hash included.
+
+## Contributors
+
+The transcript names participants only as `participant-0001` and so on. The ceremony page let them publish a record of each contribution as a GitHub gist under their own account.
+
+1. Search [public gists](https://gist.github.com/search?q=ppv2-ceremony+deposit) for `ppv2-ceremony` and the name of a circuit.
+2. Compare `circuit`, `index` and `h_k` of each gist with `circuitId`, `contributionIndex` and `clientContributionHash` in `transcript.json`.
+
+On 25 December 2026 we read the first pages of results for all 27 circuits. All 1,080 records matched the transcript. They came from 220 accounts, and each account stood for one participant. The circuit with the fewest had 40 accounts. A sample of ten gists dated from 9 to 13 July 2026, during the ceremony.
