@@ -22,7 +22,7 @@ Each portal accepts one enclave image. The DAI image is published and [rebuilds 
 
 ### Public records
 
-Names publish Aztec addresses and keys on Ethereum. Reusing a deposit address linked those deposits. Each move into or out of savings published the DAI and share amounts under one escrow address. The operator that resolved names for other wallets could tie payments made through a name to its owner.
+Names publish Aztec addresses and keys on Ethereum. Reusing a deposit address linked those deposits. Each move into or out of savings published the DAI and share amounts under one escrow address. Other wallets asked a resolver operator for the address behind a name. That operator could tie those payments to the owner of the name.
 
 ### Source verification
 

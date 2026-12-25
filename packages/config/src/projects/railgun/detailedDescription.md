@@ -21,7 +21,7 @@ Your recovery phrase derives a spending key and a viewing key. You can share the
 
 RailOxide is a desktop wallet with built-in Tor. Each read that names one of your addresses gets its own Tor circuit.
 
-A Private Proof of Innocence (PPoI) shows that your notes descend only from shields a screening list has accepted. RailOxide requires one for every spend and builds it from a local copy of the list.
+A Private Proof of Innocence (PPoI) shows that your notes descend only from shields a screening list has accepted. RailOxide adds such a proof to every spend and builds it from a local copy of the list.
 
 Without a broadcaster, your own public account can submit. On Ethereum that account needs no ETH: the transaction pays a [block builder](https://github.com/triamazikamno/railoxide/blob/07e644780d065f32dc9fb8cd891f7941955379a6/crates/wallet-ops/src/settings/effective.rs#L12-L15) from the private balance.
 

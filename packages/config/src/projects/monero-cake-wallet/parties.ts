@@ -190,7 +190,7 @@ export const moneroCakeWalletParties = defineParties({
       sources: [
         {
           title:
-            'A key image is the output key hashed to a point times its private key',
+            'How the mark of a spend (key image) follows from the private key',
           url: MONERO + 'src/crypto/crypto.cpp#L621-L628',
         },
       ],

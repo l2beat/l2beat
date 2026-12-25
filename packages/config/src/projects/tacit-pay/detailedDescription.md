@@ -45,6 +45,6 @@ The contracts take no fee. The relay charges gas plus a margin, which the page c
 
 ### Anonymity set
 
-anon.wei fills every unused output of a transaction with a note of zero value. Wallets such as tacit.finance leave it empty, which anyone can see onchain. A withdrawal from anon.wei hides only among deposits of the same kind and sweeps, which look the same in every wallet.
+A transaction has fixed slots for new notes (outputs). anon.wei fills an unused slot with a note of zero value. Wallets such as tacit.finance leave it empty, which anyone can see onchain. A withdrawal from anon.wei hides only among deposits of the same kind and sweeps, which look the same in every wallet.
 
-The chart shows more accounts than the rating counts. It includes depositors from every wallet and those who later withdrew to themselves. For a sweep it counts the sender, usually the relay.
+The chart shows more accounts than the rating counts. It includes depositors from every wallet and those who later withdrew to themselves. When a deposit address is swept, it counts the account that sent the sweep, usually the relay.

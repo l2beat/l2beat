@@ -33,4 +33,4 @@ The pools charge no fee. Relayers take their fee from the withdrawal. Each withd
 
 Each pool has its own set: every address that deposited that token and amount. The pool does not show which of these deposits are already withdrawn.
 
-Five more ETH pools from 0.01 to 30 ETH run the same code outside the router's list. They were deployed in 2026 without a vote. The app does not offer them and few deposits use them.
+Five more ETH pools from 0.01 to 30 ETH, deployed in 2026, run the same code. No vote has added them to the router's list. The app does not offer them and few deposits use them.

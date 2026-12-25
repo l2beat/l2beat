@@ -10,7 +10,7 @@ export function payyParties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'bad',
-        text: 'Each payment names the notes it spends. Anyone can follow a withdrawal back to its deposits. Where notes never split or merge, this also reveals the hidden amounts.',
+        text: 'Each payment names the notes it spends. Anyone can follow a withdrawal back to its deposits. If a note is never split or merged on the way, its public deposit or withdrawal also reveals its amount.',
         sources: [
           {
             title: 'Each payment publishes the notes it spends and creates',

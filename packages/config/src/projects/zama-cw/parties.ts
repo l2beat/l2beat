@@ -135,7 +135,7 @@ export function zamaCwParties(v: {
         sources: [
           {
             contract: 'ProtocolConfig',
-            title: 'getMpcThreshold is 4, five shares decrypt',
+            title: 'Five shares decrypt, one more than getMpcThreshold',
           },
           {
             contract: 'ConfidentialUSDCWrapper',

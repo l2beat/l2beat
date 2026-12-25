@@ -154,7 +154,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result by withholding your new balance after a request. Without it no escape succeeds, since Open Anonymity can dispute one from the old balance.`,
+        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result by withholding your new balance after a request. Without it an escape fails, because Open Anonymity can dispute one that uses the old balance.`,
         improvement: SELF_RECOVERY,
         sources: [
           {
@@ -213,7 +213,7 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   },
   {
     name: 'Check',
-    text: `Look at your balance before you withdraw. If it has not fallen since your last chat, chat once more. Until then a withdrawal [carries the number of that chat](${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L416-L418), which links it to your deposit.`,
+    text: `Look at your balance before you withdraw. If it has not fallen since your last chat, chat once more. Otherwise the withdrawal [carries the number of your last chat](${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L416-L418) and ties that chat to your deposit.`,
   },
   {
     name: 'Withdraw',
