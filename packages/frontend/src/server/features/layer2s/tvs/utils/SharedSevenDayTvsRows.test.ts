@@ -120,6 +120,26 @@ describe(SharedSevenDayTvsRows.name, () => {
     expect(await shared.get(['a'], RANGE)).toEqual(late)
   })
 
+  // Why: the total would add up projects from before and after a sync.
+  // How: the data changes after the version read, before "b" is loaded.
+  it('never mixes rows from before and after a change', async () => {
+    let changesBeforeLoad = false
+    const { shared, loadedIds } = create((ids) => {
+      if (changesBeforeLoad) {
+        version = 'v2'
+        value = 2
+      }
+      return loadRows(ids)
+    })
+    await shared.get(['a'], RANGE)
+    changesBeforeLoad = true
+
+    const rows = await shared.get(['a', 'b'], RANGE)
+
+    expect(rows).toEqual([...rowsOf(['a', 'b'], 2)])
+    expect(loadedIds()).toEqual([['a'], ['b'], ['a', 'b']])
+  })
+
   it('shares a load in flight', async () => {
     const { shared, loadedIds } = create()
 

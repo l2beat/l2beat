@@ -30,6 +30,8 @@ interface Snapshot {
 
 interface ProjectLoad {
   rows: Promise<Rows>
+  /** Whether the version was still the same after the rows were read. */
+  isCurrent: Promise<boolean>
   startedAt: UnixTime
   isLoaded: boolean
 }
@@ -58,12 +60,19 @@ export class SharedSevenDayTvsRows {
     const { projects } = this.getSnapshot([version, ...range].join('/'))
     const missing = projectIds.filter((id) => !isUsable(projects.get(id)))
     if (missing.length > 0) {
-      this.startLoad(projects, missing, range)
+      this.startLoad(projects, missing, range, version)
     }
 
-    const rows = await Promise.all(
-      projectIds.map((id) => projects.get(id)?.rows ?? []),
-    )
+    const loads = projectIds.flatMap((id) => projects.get(id) ?? [])
+    const rows = await Promise.all(loads.map((load) => load.rows))
+
+    // One query sees one state of the data. Rows of several queries belong
+    // together only if the data did not change until the last of them ended.
+    const checks = new Set(loads.map((load) => load.isCurrent))
+    if (checks.size > 1 && (await Promise.all(checks)).includes(false)) {
+      return [...(await this.$.load(projectIds, range))]
+    }
+
     // The query sorts by timestamp, and callers rely on it
     return sortBy(rows.flat(), (row) => row.timestamp)
   }
@@ -82,28 +91,35 @@ export class SharedSevenDayTvsRows {
     projects: Snapshot['projects'],
     projectIds: string[],
     range: Range,
+    version: string,
   ) {
     const rowsByProject = this.$.load(projectIds, range).then((rows) =>
       groupBy(rows, (row) => row.project),
     )
+    const isCurrent = rowsByProject
+      .then(() => this.$.getVersion())
+      .then(
+        (after) => after === version,
+        () => false,
+      )
 
     for (const id of projectIds) {
       const load: ProjectLoad = {
         rows: rowsByProject.then((byProject) => byProject[id] ?? []),
+        isCurrent,
         startedAt: UnixTime.now(),
         isLoaded: false,
       }
       projects.set(id, load)
-      load.rows.then(
-        () => {
-          load.isLoaded = true
-        },
-        () => {
-          if (projects.get(id) === load) {
-            projects.delete(id)
-          }
-        },
-      )
+      load.rows.catch(() => {
+        if (projects.get(id) === load) {
+          projects.delete(id)
+        }
+      })
+      // Not when the rows arrive: a check that never ends would block callers
+      isCurrent.then(() => {
+        load.isLoaded = true
+      })
     }
   }
 }
