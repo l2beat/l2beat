@@ -77,7 +77,7 @@ export const privacyPools: BaseProject = {
   statuses: {
     yellowWarning: undefined,
     redWarning: {
-      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254, and the pools and their verifiers are immutable, so anyone who can break the curve can forge withdrawals. The multisig can upgrade the Entrypoint, not the pools.`,
+      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254. No one can change the pools or their verifiers. Whoever breaks the curve can forge withdrawals.`,
     },
     emergencyWarning: undefined,
     reviewStatus: undefined,

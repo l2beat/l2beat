@@ -248,7 +248,7 @@ export const zkmoney: BaseProject = {
   ossificationHistory: discovery.getOssificationHistory(PORTAL_SINCE),
   statuses: {
     yellowWarning:
-      'Both portals are frozen since Aztec made its v6 rollup canonical, and deposits revert. Balances leave only through refunds. The current zk.money wallet refunds them into zk.money on Aztec v6 or to Ethereum.',
+      'Both portals have been frozen since Aztec made its v6 rollup canonical. Deposits revert. Balances leave only through refunds. The current zk.money wallet refunds them into zk.money on Aztec v6 or to Ethereum.',
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,

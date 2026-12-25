@@ -111,9 +111,9 @@ export const zkapi: BaseProject = {
   // Starts at the vault deployment: the linked Bn254Poseidon library is older.
   ossificationHistory: discovery.getOssificationHistory(sinceTimestamp),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} An immutable verifier checks Groth16 request and withdrawal proofs on BN254, and the operator's signatures are checked only inside them, so anyone who can break the curve can forge withdrawals. The owner can pause new withdrawals at once.`,
+    yellowWarning: `${BN254_ADVISORY} An immutable verifier checks Groth16 request and withdrawal proofs on BN254. The operator's signatures are checked only inside them. Whoever breaks the curve can forge withdrawals. The owner can pause new withdrawals at once.`,
     redWarning: {
-      text: 'The vault owner can block withdrawals until deposits expire and become sweepable to the treasury.',
+      text: 'The vault owner can block withdrawals until your deposit expires. Anyone can then send it to the treasury.',
       detailAnchor: 'permissions',
     },
     emergencyWarning: discovery.getContractValue<boolean>(

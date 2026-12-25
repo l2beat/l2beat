@@ -180,7 +180,7 @@ export const tornadoCash: BaseProject = {
   statuses: {
     yellowWarning: undefined,
     redWarning: {
-      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254 and no one can change or pause them, so anyone who can break the curve can forge withdrawals.`,
+      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254. No one can change or pause them. Whoever breaks the curve can forge withdrawals.`,
     },
     emergencyWarning: undefined,
     reviewStatus: undefined,
