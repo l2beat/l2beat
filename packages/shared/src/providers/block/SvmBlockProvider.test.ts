@@ -5,6 +5,18 @@ import { SvmBlockProvider } from './SvmBlockProvider'
 
 describe(SvmBlockProvider.name, () => {
   describe(SvmBlockProvider.prototype.getBlockWithTransactions.name, () => {
+    it('returns block', async () => {
+      const client = mockObject<SvmBlockClient>({
+        getBlockWithTransactions: async () => svmBlock(1),
+      })
+      const provider = new SvmBlockProvider('chain', [client])
+
+      const result = await provider.getBlockWithTransactions(1)
+
+      expect(client.getBlockWithTransactions).toHaveBeenOnlyCalledWith(1)
+      expect(result).toEqual(svmBlock(1))
+    })
+
     it('calls other client when there are errors', async () => {
       const client_one = mockObject<SvmBlockClient>({
         getBlockWithTransactions: mockFn().rejectsWith(new Error()),

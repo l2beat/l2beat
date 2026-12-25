@@ -116,6 +116,15 @@ describeDatabase(InteropEventRepository.name, (db) => {
 
         expect(result).toEqual(undefined)
       })
+
+      it('returns undefined when plugin list is empty', async () => {
+        const result = await repository.getOldestEventForPluginAndChain(
+          [],
+          'chainA',
+        )
+
+        expect(result).toEqual(undefined)
+      })
     },
   )
 

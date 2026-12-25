@@ -133,6 +133,16 @@ describe(linkAddresses.name, () => {
   })
 
   describe('edge cases', () => {
+    it('should return original content when contracts and permissions are empty', () => {
+      const emptyContracts: ProjectContracts = {
+        addresses: {},
+        risks: [],
+      }
+      const input = 'See eth:0x1234567890123456789012345678901234567890.'
+      const output = linkAddresses(input, emptyContracts, undefined)
+      expect(output).toEqual(input)
+    })
+
     it('should handle multiple chains', () => {
       const ethAddress = ChainSpecificAddress(
         'eth:0x1111111111111111111111111111111111111111',

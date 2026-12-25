@@ -1187,6 +1187,21 @@ describeDatabase(DataAvailabilityRepository.name, (db) => {
       })
     },
   )
+
+  describe(DataAvailabilityRepository.prototype.deleteAll.name, () => {
+    it('should delete all rows', async () => {
+      await repository.upsertMany([
+        record('project-a', 'layer-a', 'config-id', START, 100n),
+        record('project-b', 'layer-a', 'config-id', START, 200n),
+      ])
+
+      const deleteResult = await repository.deleteAll()
+      const results = await repository.getAll()
+
+      expect(deleteResult).toEqual(2)
+      expect(results).toEqual([])
+    })
+  })
 })
 
 const HOUR = UnixTime.HOUR

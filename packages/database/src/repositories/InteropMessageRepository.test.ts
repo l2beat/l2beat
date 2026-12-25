@@ -177,6 +177,11 @@ describeDatabase(InteropMessageRepository.name, (database) => {
 
       expect(result.map((r) => r.messageId)).toEqual(['msg1'])
     })
+
+    it('returns empty array for empty input', async () => {
+      const result = await repository.getExistingItems([])
+      expect(result).toEqual([])
+    })
   })
 
   describe(InteropMessageRepository.prototype.deleteForPlugin.name, () => {

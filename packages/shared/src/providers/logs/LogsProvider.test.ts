@@ -5,6 +5,18 @@ import { LogsProvider } from './LogsProvider'
 
 describe(LogsProvider.name, () => {
   describe(LogsProvider.prototype.getLogs.name, () => {
+    it('returns log', async () => {
+      const rpc = mockObject<IRpcClient>({
+        getLogs: async () => [log(1)],
+      })
+      const provider = new LogsProvider('chain', [rpc])
+
+      const result = await provider.getLogs(1, 1)
+
+      expect(rpc.getLogs).toHaveBeenOnlyCalledWith(1, 1, undefined, undefined)
+      expect(result).toEqual([log(1)])
+    })
+
     it('calls other client when there are errors', async () => {
       const rpc_one = mockObject<IRpcClient>({
         getLogs: mockFn().rejectsWith(new Error()),

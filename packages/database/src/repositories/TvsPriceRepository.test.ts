@@ -207,6 +207,11 @@ describeDatabase(TvsPriceRepository.name, (db) => {
         tvsPrice('c', 'btc', UnixTime(2), 20000),
       ])
     })
+
+    it('returns 0 for empty configs', async () => {
+      const deleted = await repository.deleteByConfigs([])
+      expect(deleted).toEqual(0)
+    })
   })
 
   describe('archived cleaning methods', () => {

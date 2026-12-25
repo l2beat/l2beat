@@ -67,6 +67,14 @@ describeDatabase(AggregatedInteropTransferRepository.name, (db) => {
         expect(await repository.getAll()).toEqualUnsorted([carried, partial])
       })
 
+      it('handles empty array', async () => {
+        const inserted = await repository.insertMany([])
+        expect(inserted).toEqual(0)
+
+        const result = await repository.getAll()
+        expect(result).toEqual([])
+      })
+
       it('performs batch insert when more than 1000 records', async () => {
         const records = []
         for (let i = 0; i < 1500; i++) {
