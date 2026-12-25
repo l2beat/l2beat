@@ -167,7 +167,7 @@ export const hinkal: BaseProject = {
       url: 'https://etherscan.io/tx/0x53c7a4490fe7beab196b44365edd991ed9497d308bbc0843adda15aa50919195',
       date: '2026-07-24T00:00:00Z',
       description:
-        "Hinkal's owner removes the 2023 pool's helper, which blocks every withdrawal.",
+        "Hinkal's owner removes the 2023 pool's helper and blocks every withdrawal.",
       type: 'incident',
     },
     {

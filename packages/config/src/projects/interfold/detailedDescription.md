@@ -31,7 +31,7 @@ Each voter counts by token weight or equally. With equal weights only a unanimou
 
 ### App
 
-By default the app counts a random 99 to 100% of your voting power, which keeps totals from matching balances exactly. A local build removes the trust in Interfold's hosted copy. The repository ships the app's settings only for the testnet Sepolia. A mainnet build needs the settings from the hosted app's code. You can also send the signed ballot from your own wallet. Interfold's server still has to sign it.
+By default the app counts a random 99 to 100% of your voting power. Totals then match no balance exactly. A local build removes the trust in Interfold's hosted copy. The repository ships the app's settings only for the testnet Sepolia. A mainnet build needs the settings from the hosted app's code. You can also send the signed ballot from your own wallet. Interfold's server still has to sign it.
 
 ### Ciphernodes
 

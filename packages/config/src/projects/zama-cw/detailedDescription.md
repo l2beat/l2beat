@@ -16,7 +16,7 @@ The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fu
 
 ### App
 
-Before every transaction, the app sends your address to Zama, which has the analytics company [Elliptic](https://www.zama.org/legal/zama-app-privacy-notice) screen it. The app sends encrypted amounts and decryption requests through Zama's relay to the Gateway, a separate blockchain. Other clients need an [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) for the relay. The relay also tells the app where to load the two public files that encrypt your amounts. Ethereum stores their hashes, which lets any client check a copy from another source. In vaults with a campaign of the reward service Merkl, the deposit form shares your vault balance with it [unless you opt out](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim).
+Before every transaction, the app sends your address to Zama, which has the analytics company [Elliptic](https://www.zama.org/legal/zama-app-privacy-notice) screen it. The app sends encrypted amounts and decryption requests through Zama's relay to the Gateway, a separate blockchain. Other clients need an [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) for the relay. The relay also tells the app where to load the two public files that encrypt your amounts. Ethereum stores their hashes. Any client can check a copy from another source. In vaults with a campaign of the reward service Merkl, the deposit form shares your vault balance with it [unless you opt out](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim).
 
 ### Yield vaults
 
@@ -38,7 +38,7 @@ The operators also generated the setup for the proofs that come with encrypted a
 
 ### Paying the Gateway directly
 
-You can skip Zama's relay and pay the Gateway yourself with your own client. [One caller](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#check-a-caller-paid-withdrawal) unwrapped 10 USDC this way. No released app offers it. The wallet that pays also signs every request, which publicly links the accounts it serves.
+You can skip Zama's relay and pay the Gateway yourself with your own client. [One caller](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#check-a-caller-paid-withdrawal) unwrapped 10 USDC this way. No released app offers it. The wallet that pays also signs every request. That publicly links all accounts it serves.
 
 ### Fees
 

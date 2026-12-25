@@ -6,7 +6,7 @@ The operator, Sunnyside Labs, runs the enclave that receives every payment and t
 
 Your balance is a set of encrypted notes. The pool stores their hashes in a public tree. Spending a note publishes its nullifier, a mark that blocks a second spend.
 
-The enclave, an isolated server, collects the payments and withdrawals that users sign. It proves them in one batch, an epoch, which the relay submits. Its code is unpublished, which leaves its handling of your data unchecked.
+The enclave, an isolated server, collects the payments and withdrawals that users sign. It proves them in one batch, an epoch, which the relay submits. Its code is unpublished. No one outside can check how it handles your data.
 
 ### Flow
 

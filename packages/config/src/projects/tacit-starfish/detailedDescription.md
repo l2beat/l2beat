@@ -26,7 +26,7 @@ Whoever locks TAC gets a seat. Seat holders take turns as leader. After 20 minut
 
 All keys derive from one secret, which the app keeps only while the page is open. For a new account it is 32 random bytes, written as 24 words. Whoever has the words controls the funds.
 
-An account can also come from a wallet signature over a fixed message. The message names no website, which lets any site request the same signature. An attacker who breaks elliptic curves can repeat it for any wallet that has sent a transaction. Contract wallets cannot sign in this way.
+An account can also come from a wallet signature over a fixed message. The message names no website. Any site can request the same signature. An attacker who breaks elliptic curves can repeat it for any wallet that has sent a transaction. Contract wallets cannot sign in this way.
 
 ### App
 
@@ -48,7 +48,7 @@ A page opened from disk forgets its settings when it closes. A saved settings fi
 
 ### Swaps
 
-The app can swap other tokens into a deposit and a withdrawal into other tokens. After a withdrawal, a wallet finishes the swap in a public transaction, which links that wallet to the withdrawal. If no one finishes the swap within 6 hours, the recipient can be refunded in the withdrawn token.
+The app can swap other tokens into a deposit and a withdrawal into other tokens. After a withdrawal, a wallet finishes the swap in a public transaction. That links the wallet to the withdrawal. If no one finishes the swap within 6 hours, the recipient can be refunded in the withdrawn token.
 
 ### Exits
 

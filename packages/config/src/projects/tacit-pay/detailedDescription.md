@@ -31,9 +31,9 @@ anon.wei is one HTML page stored as contract code on Ethereum. No one can change
 
 ### Network
 
-The app reads the chain through public RPC endpoints and gets the pool's history from the relay. It checks every note hash against the pool. The relay can still hold back a note's memo, which makes the note look missing. The Rebuild button finds it in Ethereum's logs.
+The app reads the chain through public RPC endpoints and gets the pool's history from the relay. It checks every note hash against the pool. The relay can still hold back a note's memo. The note then looks missing. The Rebuild button finds it in Ethereum's logs.
 
-Under Endpoints you can set your own node and another relay or none. A wallet that uses your node also sends the shield through it, which shows the node's IP address to its peers.
+Under Endpoints you can set your own node and another relay or none. A wallet that uses your node also sends the shield through it. The node's peers then see its IP address.
 
 ### Exits
 

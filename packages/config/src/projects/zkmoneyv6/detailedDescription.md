@@ -16,7 +16,7 @@ A withdrawal is a message from Aztec. Once it is proven and signed, anyone can s
 
 Accounts sign with a passkey. The wallet creates it in Windows Hello, on a security key or in a syncing manager on its list, such as Apple's, Google's or 1Password's. Losing the last passkey can lock you out of your account.
 
-Passkeys are tied to auth.zk.money. The desktop app (Desktop) serves that site's permission file itself, which lets a passkey sign without a public server. We checked this in a [browser test](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey).
+Passkeys are tied to auth.zk.money. The desktop app (Desktop) serves that site's permission file itself. A passkey can then sign without a public server. We checked this in a [browser test](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey).
 
 ### App
 
@@ -36,7 +36,7 @@ A third portal holds steakUSDC, shares of Steakhouse's Prime USDC vault on the l
 
 ### ETH
 
-ETH sent to a deposit address is wrapped and escrowed in a WETH portal with its own L2 token. The app only deposits and withdraws ETH, while payments use DAI. A withdrawal unwraps the WETH and pays ETH to the recipient in one transaction. By 24 December 2026 the portal had 25 deposits, which leaves a withdrawal few others to hide among.
+ETH sent to a deposit address is wrapped and escrowed in a WETH portal with its own L2 token. The app only deposits and withdraws ETH, while payments use DAI. A withdrawal unwraps the WETH and pays ETH to the recipient in one transaction. By 24 December 2026 the portal had only 25 deposits for a withdrawal to hide among.
 
 ### Names
 
@@ -44,7 +44,7 @@ A registered name publishes your Aztec address and keys on Ethereum. ENS-compati
 
 ### Resolver
 
-For ENS lookups, the resolver operator derives each deposit address from a secret shared with the recipient. Desktop derives its own deposit addresses on your device. The onchain Resolver checks a zk proof on every lookup, which stops the operator from redirecting payments. Aztec Labs can still [replace the Resolver](#upgrades-and-governance).
+For ENS lookups, the resolver operator derives each deposit address from a secret shared with the recipient. Desktop derives its own deposit addresses on your device. The onchain Resolver checks a zk proof on every lookup. The operator cannot redirect payments. Aztec Labs can still [replace the Resolver](#upgrades-and-governance).
 
 ### Migration from v5
 

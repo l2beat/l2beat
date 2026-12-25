@@ -48,7 +48,7 @@ export function tornadoCashParties(governanceDelay: number) {
       },
       safety: {
         sentiment: 'good',
-        text: 'You run a fixed release that matches its public source. TORN voters can point tornadocash.eth at another app, which leaves your copy unchanged.',
+        text: 'You run a fixed release that matches its public source. TORN voters can point tornadocash.eth at another app. Your copy stays the same.',
         sources: [REBUILD, { section: 'upgrades-and-governance' }],
       },
     },

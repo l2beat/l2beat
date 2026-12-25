@@ -87,7 +87,7 @@ export const tacitStarfishParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'You run a fixed release that matches its public source. The 2/5 Tacit Operations Multisig can point the name tacit.wei at another page, which leaves your saved copy unchanged.',
+      text: 'You run a fixed release that matches its public source. The 2/5 Tacit Operations Multisig can point the name tacit.wei at another page. Your saved copy stays the same.',
       sources: [REVIEWED_PAGE, { section: 'upgrades-and-governance' }],
     },
   },

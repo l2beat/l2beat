@@ -4,4 +4,4 @@ Through the governance contract InterfoldGovCore the multisigs can upgrade the I
 
 Interfold Protocol Proposals on the [Interfold governance portal](https://governance.theinterfold.com) pass a CRISP vote of {{voteDuration}}, then need InterfoldSafeB's approval within {{approvalWindow}}.
 
-InterfoldGovCore also controls VotingEscrow, which holds locked FOLD, through VotingEscrowGovCore. It can upgrade the escrow or pause it, which blocks withdrawals. It can set the exit fee in VotingEscrowExitQueue as high as the entire locked amount. An exit request pays the fee that applied when it entered the queue.
+InterfoldGovCore also controls VotingEscrow, which holds locked FOLD, through VotingEscrowGovCore. It can upgrade the escrow or block withdrawals by pausing it. It can set the exit fee in VotingEscrowExitQueue as high as the entire locked amount. An exit request pays the fee that applied when it entered the queue.

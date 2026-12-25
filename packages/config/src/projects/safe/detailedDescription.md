@@ -4,7 +4,7 @@ Each account is a small proxy contract that runs the code of its version, v{{v13
 
 ### Transactions
 
-A transaction executes once enough owners have signed it. Anyone can submit it. Signatures cover the account's nonce, which prevents a replay. A signature can come from a key, from a contract owner through EIP-1271, or from an onchain approval.
+A transaction executes once enough owners have signed it. Anyone can submit it. Signatures cover the account's nonce and cannot be replayed. A signature can come from a key, from a contract owner through EIP-1271, or from an onchain approval.
 
 A transaction can also be a delegatecall, which runs another contract's code inside the account. Safe's libraries use this to batch transactions, deploy contracts and sign messages. A delegatecall can also rewrite the account's settings.
 

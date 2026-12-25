@@ -116,7 +116,7 @@ export const moneroCakeWalletParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'A swap service holds your funds until it pays or refunds you. The service sets the amount you send and the Monero node sets the network fee. The last screen shows both, which limits the risk to one swap.',
+      text: 'A swap service holds the funds of one swap until it pays or refunds you. It sets the amount you send and the Monero node sets the network fee. The last screen shows both.',
       improvement: {
         to: 'good',
         text: ATOMIC_SWAPS,

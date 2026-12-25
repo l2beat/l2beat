@@ -86,7 +86,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       safety: {
         sentiment: 'good',
-        text: 'You run a fixed release that matches its public source. The page at privacypools.com can change at any visit, which leaves your copy unchanged.',
+        text: 'You run a fixed release that matches its public source. The page at privacypools.com can change at any visit. Your copy stays the same.',
         sources: [RELEASE],
       },
     },
@@ -243,7 +243,7 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: "Under Shield pick one of the suggested amounts of ETH on Ethereum. Take more than you plan to withdraw, since the relayer's fee comes on top. Ignore the notice that deposits of yield assets are paused, which is outdated.",
+    text: "Under Shield pick one of the suggested amounts of ETH on Ethereum. Take more than you plan to withdraw, since the relayer's fee comes on top. Ignore the outdated notice that deposits of yield assets are paused.",
   },
   {
     name: 'Wait',
