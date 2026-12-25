@@ -138,7 +138,7 @@ export const zkmoneyParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: "Every refund needs a registered enclave's signature. If all signers stop, anyone whom AWS accepts as a customer can build the approved image and register another.",
+      text: "Every refund needs a registered enclave's signature. If all signers stop, any AWS customer can build the approved image and register another.",
       sources: [
         {
           contract: 'ZkMoneyPortal',
