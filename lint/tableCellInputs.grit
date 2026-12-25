@@ -1,7 +1,7 @@
 or {
   or {
-    JsStaticMemberExpression() as $read where {
-      $read <: r"(?s).*\.\s*(?:table|getContext|getIsSorted|getSortIndex|getNextSortingOrder|getIsFiltered|getFilterValue|getFilterIndex|getFaceted\w+|getIsGrouped|getGroupedIndex|getIsSelected|getIsSomeSelected|getIsAllSubRowsSelected|getPinnedIndex|getIsAllParentsExpanded|getSize|getStart|getAfter)"
+    JsName() as $read where {
+      $read <: r"table|getContext|getIsSorted|getSortIndex|getNextSortingOrder|getIsFiltered|getFilterValue|getFilterIndex|getFaceted\w+|getIsGrouped|getGroupedIndex|getIsSelected|getIsSomeSelected|getIsAllSubRowsSelected|getPinnedIndex|getIsAllParentsExpanded|getSize|getStart|getAfter"
     },
     JsObjectBindingPatternShorthandProperty() as $read where {
       $read <: r"table"

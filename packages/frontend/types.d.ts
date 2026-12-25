@@ -1,3 +1,4 @@
+// biome-ignore-all lint/plugin: column types have to name the context that cells get
 /// <reference types="vite/client" />
 
 import '@tanstack/react-table'
