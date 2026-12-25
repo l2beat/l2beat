@@ -183,17 +183,22 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
   return [
     {
       name: 'Load',
-      text: `Set up ${toolLink('ipfsDesktop')} as its entry says. Under Files, import \`${appCid}\` from IPFS and set its pinning to the local node.`,
+      text: `Set up ${toolLink('ipfsDesktop')} as its entry says. Under Files, import \`${appCid}\` from IPFS and set its pinning to the local node. If you already hold a note, continue with Connect Tor.`,
       outside: true,
     },
     {
       name: 'Block other servers',
-      text: `Install ${toolLink('ublockOrigin')} in Firefox and add \`*$3p,from=localhost,to=~ethereum-rpc.publicnode.com\` under My filters. Otherwise each server sees that you run a local copy, which few people do. That can tie your withdrawal to your deposit.`,
+      text: `Install ${toolLink('ublockOrigin')} in Firefox and add \`*$3p,from=localhost,to=~ethereum-rpc.publicnode.com\` under My filters, then choose Apply changes. Otherwise each server sees that you run a local copy, which few people do. That can tie your withdrawal to your deposit.`,
+      outside: true,
+    },
+    {
+      name: 'Set the endpoint',
+      text: `Open \`${address}\` in Firefox. In the settings choose Custom under RPC endpoint, paste \`https://ethereum-rpc.publicnode.com\` and save it once the app shows "RPC status: OK".`,
       outside: true,
     },
     {
       name: 'Deposit',
-      text: `Skip this step if you already hold a note. Open \`${address}\` in Firefox, choose Custom under RPC endpoint in the settings and paste \`https://ethereum-rpc.publicnode.com\`. Connect your wallet and use an ETH pool, since token pools have far fewer depositors. Save the note yourself and leave the onchain backup off.`,
+      text: 'Connect a wallet extension and choose an ETH pool, since token pools have far fewer depositors. Save the note yourself. If the app offers an onchain backup of the note, untick it.',
     },
     {
       name: 'Wait',
@@ -207,7 +212,7 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
     },
     {
       name: 'Withdraw',
-      text: `Open the address from the Deposit step in ${toolLink('torBrowser')} without a wallet and paste one note. If the app finds no deposit for it, stop and wait again. Otherwise choose a relayer, withdraw to a fresh address and spend from it with a separate wallet.`,
+      text: `Open \`${address}\` in ${toolLink('torBrowser')} without a wallet and paste one note. If the app says "There is no related deposit", stop and wait again. Otherwise pick a relayer with the settings icon above the note and withdraw to a fresh address in a separate wallet.`,
     },
   ]
 }

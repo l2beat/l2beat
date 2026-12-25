@@ -184,15 +184,15 @@ export const cloakedAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Sign up',
-    text: "Create your account with a passkey. Download the backup file and keep its password, since the passkey works only on Cloaked's domain. Link no ENS name of yours.",
+    text: "Create your account with a passkey and a username that says nothing about you. Open Backup under the gear icon, download the file and keep its password, since the passkey works only on Cloaked's domain. Link no ENS name of yours.",
   },
   {
     name: 'Receive',
-    text: 'Create a fresh address for each payment. Use it only if "Verify this address is controlled by your Cloaked wallet" passes. Share the address itself, since Cloaked chooses the address behind a name or a payment link.',
+    text: 'Create a fresh address for each payment. Click its shield icon and use the address only if "Address matched your keys on this device" appears. Share the address itself, since Cloaked chooses the address behind a name or a payment link.',
   },
   {
     name: 'Spend',
-    text: 'Pick one address at a time in Advanced Control. Paste an address with no public link to you instead of a name, which Cloaked resolves. Space out related payments and avoid distinctive amounts.',
+    text: 'On the send screen open "Select addresses" and tick a single address. Paste an address with no public link to you instead of a name, which Cloaked resolves. Space out related payments and avoid distinctive amounts.',
   },
   {
     name: 'Check',

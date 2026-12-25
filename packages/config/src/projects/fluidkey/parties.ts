@@ -198,21 +198,26 @@ export const fluidkeyParties = (v: {
 
 export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   {
+    name: 'Phone wallet',
+    text: 'Create a new wallet on your phone and never send a transaction from it. Give the phone its own IP-hiding route.',
+    outside: true,
+  },
+  {
     name: 'Sign in',
-    text: `${A.torBrowser} Under Advanced choose Connect Wallet and scan the code with a phone wallet that has never sent a transaction. Give the phone its own IP-hiding route. Skip the Google, Apple, email and Farcaster logins, since Privy then [holds part of your key](https://docs.privy.io/security/wallet-infrastructure/architecture).`,
+    text: `${A.torBrowser} Under Advanced choose Connect Wallet, pick the phone wallet from the list and scan the code. Skip the Google, Apple, email and Farcaster logins, since Privy then [holds part of your key](https://docs.privy.io/security/wallet-infrastructure/architecture).`,
     outside: true,
   },
   {
     name: 'Back up',
-    text: "Keep the wallet's recovery phrase and your PIN. They recover your Safes without Fluidkey, unless it gave one a number too high to search for. Never send a transaction from this wallet.",
+    text: 'Set a PIN, leave "Backup PIN with Fluidkey" off and skip auto-earn. Keep the PIN and the recovery phrase of the wallet. They recover your Safes without Fluidkey, unless it gave one a number too high to search for.',
     outside: true,
   },
   {
     name: 'Receive',
-    text: 'Create a fresh Safe address for each payment and label it by payer. Share the address itself, since Fluidkey can redirect a name. Leave auto-earn off.',
+    text: 'Choose "Refresh one-time address" for each payment. Share the address itself, since Fluidkey can redirect a name. Once a payment arrives, open it in the activity list and add its payer under "Select Labels".',
   },
   {
     name: 'Spend',
-    text: 'Send from one label at a time, to an address with no public link to you.',
+    text: 'Change "Using labels: All" to a single label and send to an address with no public link to you.',
   },
 ]

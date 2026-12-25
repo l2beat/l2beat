@@ -252,7 +252,15 @@ export const interfoldAdvice: PrivacyAdviceStep[] = [
     text: 'Lock FOLD in the app and activate its voting power before a proposal is created. FOLD you activate later does not count in that vote.',
   },
   {
+    name: 'Find the proposal',
+    text: "Once a vote is open, open the newest ProposalCreated event of the [proposal contract](https://etherscan.io/address/0x39c19c224a7B3F444a3C117605096ca9F1FC82ed#events) on Etherscan. Its proposalId must equal the last number in the app's address.",
+  },
+  {
+    name: 'Compare the text',
+    text: 'In the data of the event, switch the row that starts with 6970 and the two rows below it to Text. Together they give an address that starts with ipfs://. Open the part after it at `https://gateway.pinata.cloud/ipfs/` and compare the text with the page.',
+  },
+  {
     name: 'Vote',
-    text: 'On Etherscan, open the ProposalCreated event of the [proposal contract](https://etherscan.io/address/0x39c19c224a7B3F444a3C117605096ca9F1FC82ed#events). Compare the text at its IPFS address with the page. The first option counts as Yes, the second as No and the third as Abstain, whatever the page calls them. Keep the random weight on, which blurs your exact voting power in the totals.',
+    text: 'The first option counts as Yes, the second as No and the third as Abstain, whatever the page calls them. Leave "Adjust voting power" on Random, which blurs your exact voting power in the totals.',
   },
 ]
