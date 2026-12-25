@@ -99,7 +99,7 @@ export const tacitStarfishParties = defineParties({
       text: 'Each request to the leader shows that it comes from a saved copy, which few people run. Tacit can guess that your withdrawal belongs to one of the few deposits made from such a copy. Your notes stay on your device.',
       improvement: {
         to: 'good',
-        text: 'Send all requests from a sandboxed frame. Local copies and the website then send the same Origin header.',
+        text: 'Let tacit.wei and tacit.finance send all requests over the same route from a sandboxed frame. Every app and copy then sends the same Origin header.',
       },
       sources: [
         {
@@ -119,7 +119,7 @@ export const tacitStarfishParties = defineParties({
 
       improvement: {
         to: 'good',
-        text: 'Let the page deposit when no leader accepts.',
+        text: 'Let the page deposit when no leader accepts and post the deposit to Ethereum, as it does for payments.',
       },
       sources: [
         {

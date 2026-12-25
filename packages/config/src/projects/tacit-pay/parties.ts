@@ -100,7 +100,7 @@ export const tacitPayParties = defineParties({
       text: 'Each request shows that it comes from a saved copy, which few people run. The RPC endpoints can guess that your withdrawal belongs to one of the few deposits made from such a copy. A second account in Tor Browser hides only the direct link.',
       improvement: {
         to: 'good',
-        text: 'Let users create an account from a random key in the app. Send all requests from a sandboxed frame. Local copies and the website then send the same Origin header.',
+        text: 'Offer an account from 24 words, as tacit.wei does. Let anon.wei and tacit.finance send all requests over the same route from a sandboxed frame. Every app and copy then sends the same Origin header.',
       },
       sources: [
         {
@@ -114,7 +114,7 @@ export const tacitPayParties = defineParties({
     },
     liveness: {
       sentiment: 'good',
-      text: 'If the relay refuses, you can send the withdrawal from a wallet that has no link to your deposit. A relayed withdrawal from another privacy app can pay its gas. Open the page from your own IPFS node for that, since a wallet cannot connect to a file opened from disk.',
+      text: 'If the relay refuses, you can send the withdrawal from a wallet that has no link to your deposit. A relayed withdrawal from another privacy app can pay its gas. Open the page in Tor Browser from your own IPFS node, since a wallet cannot connect to a file opened from disk.',
       sources: [
         { title: 'Switch to your own wallet', url: PAGE + '#L5564-L5575' },
         {

@@ -63,7 +63,7 @@ export const strk20Parties = defineParties({
       text: "Starknet Holdings' gateway receives your viewing key, which opens your whole history. Payments and withdrawals can avoid that with your own discovery service and prover. Deposits cannot.",
       improvement: {
         to: 'warning',
-        text: 'Let the screener sign deposits that users prove themselves.',
+        text: 'Let wallets ask the screener for its signature directly. It covers only the address and the time.',
       },
       sources: [
         {
@@ -87,7 +87,7 @@ export const strk20Parties = defineParties({
       text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses to prove yours, you cannot deposit. For payments and withdrawals you can run your own prover on a strong PC.',
       improvement: {
         to: 'good',
-        text: 'Prove every transaction in the app. Let the screener sign deposits that users prove themselves.',
+        text: 'Find notes and prove in the app. Let wallets ask the screener for its signature directly and send payments without the paymaster.',
       },
       sources: [
         {
@@ -106,7 +106,7 @@ export const strk20Parties = defineParties({
       text: 'Your signature fixes recipient, amount and fee, but never expires. Starknet Holdings can report a payment as failed, hide the note it spends and still execute it. If you try again, you pay twice.',
       improvement: {
         to: 'good',
-        text: 'Give each signed payment a short expiry. Let a second try cancel the first.',
+        text: 'Put an expiry into the signed AdditionalData field, which the pool leaves empty today. Let a second try spend the same notes as the first.',
       },
       sources: [
         {
@@ -160,13 +160,24 @@ export const strk20Parties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: 'The 7/12 multisig can upgrade the pool at once and take the pooled funds. Its threshold is below the 75% that Stage 1 asks of a security council. A 2/4 multisig can do the same after one day.',
-
+      text: "Ethereum does not check the proof behind a payment. StarkWare's sequencers can accept a false one and take the pooled funds. The 7/12 multisig can take them with an upgrade at once, a 2/4 multisig after one day.",
       improvement: {
         to: 'warning',
-        text: 'Delay every multisig change by 7 days. Let users force transactions on Starknet.',
+        text: "Let Ethereum's proof of Starknet cover the proof behind each payment. Let only a security council that meets Stage 1 upgrade the pool.",
       },
-      sources: [{ section: 'upgrades-and-governance' }],
+      sources: [
+        {
+          title:
+            "Starknet's program on Ethereum checks only the header of a payment proof",
+          url: 'https://github.com/starkware-libs/sequencer/blob/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/apollo_starknet_os_program/src/cairo/starkware/starknet/core/os/execution/execution_constraints.cairo#L36-L87',
+          checked: '2026-12-25',
+        },
+        {
+          title: 'The pool trusts the proof facts that the sequencer passes on',
+          url: SNP + 'packages/privacy/src/privacy.cairo#L808-L843',
+        },
+        { section: 'upgrades-and-governance' },
+      ],
     },
   },
   codebreaker: {
@@ -176,7 +187,7 @@ export const strk20Parties = defineParties({
 
       improvement: {
         to: 'warning',
-        text: 'Stop publishing viewing keys under elliptic curves and use post-quantum keys that do not come from a wallet signature. Reach 50 depositors who use them.',
+        text: 'Stop publishing viewing keys and user addresses under elliptic curves and use post-quantum keys that do not come from a wallet signature. Reach 50 depositors who use them.',
       },
       sources: [
         {
@@ -191,7 +202,7 @@ export const strk20Parties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'Starknet checks each payment with a STARK proof, which rests on hashes. It needs no trusted setup and no elliptic curve.',
+      text: 'Starknet's sequencers check each payment with a STARK proof, which rests on hashes. It needs no trusted setup and no elliptic curve.',
       sources: [
         {
           title: 'The prover makes a STARK proof for each transaction',
