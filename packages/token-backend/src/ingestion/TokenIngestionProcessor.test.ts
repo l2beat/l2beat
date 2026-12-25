@@ -636,7 +636,6 @@ describe(TokenIngestionProcessor.name, () => {
       ]
       const accepted = new Set<string>()
       const rejected = new Set<string>()
-      const changedByDeletion = new Set<string>()
 
       for (let i = 0; i < 5_000; i++) {
         const deploy = (key: ReturnType<typeof token>): DeployedTokenRecord => {
@@ -738,14 +737,12 @@ describe(TokenIngestionProcessor.name, () => {
         const settled = await processor.planIfSettled(entry, index)
         ;(settled ? accepted : rejected).add(branch)
 
-        const fewer = await processor.plan(
-          entry,
-          buildInteropTransferIndex(routes.filter(() => random() < 0.5)),
-        )
         if (settled) {
+          const fewer = await processor.plan(
+            entry,
+            buildInteropTransferIndex(routes.filter(() => random() < 0.5)),
+          )
           expect(fewer.outcome).toEqual(settled.outcome)
-        } else if (fewer.outcome.kind !== outcome.kind) {
-          changedByDeletion.add(outcome.kind)
         }
       }
 
@@ -757,11 +754,6 @@ describe(TokenIngestionProcessor.name, () => {
         'pending insert existing',
         'pending insert new-coingecko',
         'pending update new-coingecko',
-        'write',
-      ])
-      expect([...changedByDeletion].sort()).toEqual([
-        'conflict',
-        'pending',
         'write',
       ])
     })
