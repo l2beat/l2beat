@@ -1,5 +1,6 @@
 import type {
   Database,
+  DeployedTokenRecord,
   InteropTokenRouteRecord,
   InteropTransferRecord,
   TokenDatabase,
@@ -14,6 +15,9 @@ import type { IngestionTrace } from './IngestionTrace'
 import { TokenIngestionProcessor } from './TokenIngestionProcessor'
 import { buildInteropTransferIndex } from './tokenIngestionUtils'
 
+// Makes every read of the routes a full one.
+const UNSETTLED = { settledSerialId: undefined, deletedCount: undefined }
+
 describe(TokenIngestionProcessor.name, () => {
   describe(
     TokenIngestionProcessor.prototype.getInteropTransferIndex.name,
@@ -24,6 +28,7 @@ describe(TokenIngestionProcessor.name, () => {
         const processor = createProcessor({
           db: mockObject<Database>({
             interopTransfer: mockObject<Database['interopTransfer']>({
+              getReadMark: mockFn().resolvesTo(UNSETTLED),
               getTokenRoutes,
             }),
           }),
@@ -45,6 +50,7 @@ describe(TokenIngestionProcessor.name, () => {
         const processor = createProcessor({
           db: mockObject<Database>({
             interopTransfer: mockObject<Database['interopTransfer']>({
+              getReadMark: mockFn().resolvesTo(UNSETTLED),
               getTokenRoutes,
             }),
           }),
@@ -63,6 +69,7 @@ describe(TokenIngestionProcessor.name, () => {
         const processor = createProcessor({
           db: mockObject<Database>({
             interopTransfer: mockObject<Database['interopTransfer']>({
+              getReadMark: mockFn().resolvesTo(UNSETTLED),
               getTokenRoutes,
             }),
           }),
@@ -606,6 +613,149 @@ describe(TokenIngestionProcessor.name, () => {
       })
       expect(getCoinDataById).toHaveBeenCalledTimes(0)
       expect(getCoinMarketChartRange).toHaveBeenCalledTimes(0)
+    })
+  })
+
+  // Why: the ingestion loop acts on these plans without a full read of the
+  // transfers, so a plan that rests on deleted transfers must not get through.
+  // How: seeded random cases over every branch of plan(). Each one is planned
+  // with some routes, then again with fewer; an accepted plan must not change.
+  // The outcomes seen are asserted too, so that no branch drops out unnoticed.
+  describe(TokenIngestionProcessor.prototype.planIfSettled.name, () => {
+    it('accepts only plans that fewer transfers cannot change', async () => {
+      const random = seededRandom(1)
+      const pick = <T>(values: T[]) =>
+        values[Math.floor(random() * values.length)] as T
+      const address = token('ethereum', '0xaaa')
+      const neighbors = ['0xb1', '0xb2', '0xb3', '0xb4'].map((a) =>
+        token('base', a),
+      )
+      const abstracts = [
+        { ...abstractTokenRecord('AAAAAA', 'USDC'), isPriceUnreliable: false },
+        { ...abstractTokenRecord('BBBBBB', 'DAI'), isPriceUnreliable: false },
+      ]
+      const accepted = new Set<string>()
+      const rejected = new Set<string>()
+
+      for (let i = 0; i < 5_000; i++) {
+        const deploy = (key: ReturnType<typeof token>): DeployedTokenRecord => {
+          const abstractTokenId = pick([null, 'AAAAAA', 'AAAAAA', 'BBBBBB'])
+          return {
+            ...key,
+            symbol: pick(['USDC', 'usdc', 'DAI']),
+            comment: null,
+            abstractTokenId,
+            decimals: 6,
+            deploymentTimestamp: UnixTime(1),
+            metadata: null,
+            ignored: false,
+            abstractTokenAssignmentProof: abstractTokenId
+              ? pick([null, { kind: 'coingecko' }, nonSwappingProof()])
+              : null,
+          }
+        }
+        const existing = pick([undefined, deploy(address)])
+        const others = neighbors.filter(() => random() < 0.6).map(deploy)
+        const coin = pick([undefined, undefined, 'coin'])
+        const coinAbstract = pick([undefined, abstracts[0]])
+        const processor = createProcessor({
+          db: mockObject<Database>({
+            interopTransfer: mockObject<Database['interopTransfer']>({
+              findByTransferId: async (transferId) => transfer({ transferId }),
+            }),
+          }),
+          tokenDb: mockObject<TokenDatabase>({
+            chain: mockObject<TokenDatabase['chain']>({
+              getAll: async () => [
+                {
+                  name: 'ethereum',
+                  chainId: 1,
+                  aliases: null,
+                  apis: null,
+                  explorerUrl: null,
+                },
+              ],
+            }),
+            deployedToken: mockObject<TokenDatabase['deployedToken']>({
+              findByChainAndAddress: async () => existing,
+              getByPrimaryKeys: async (keys) =>
+                others.filter((o) => keys.some((k) => k.address === o.address)),
+            }),
+            abstractToken: mockObject<TokenDatabase['abstractToken']>({
+              findById: async (id) => abstracts.find((a) => a.id === id),
+              getByIds: async (ids) =>
+                abstracts.filter((a) => ids.includes(a.id)),
+              findByCoingeckoId: async () => coinAbstract,
+            }),
+          }),
+          coingeckoClient: mockObject<CoingeckoClient>({
+            getCoinList: async () =>
+              coin
+                ? [
+                    {
+                      id: coin,
+                      symbol: 'usdc',
+                      name: 'USDC',
+                      platforms: { ethereum: address.address },
+                    },
+                  ]
+                : [],
+          }),
+        })
+        const routes = Array.from({ length: Math.floor(random() * 5) }, () => {
+          const other = pick([...neighbors, address, undefined])
+          const sides = [address, other]
+          const [src, dst] = random() < 0.5 ? sides : sides.reverse()
+          return route({
+            srcChain: src?.chain ?? 'base',
+            srcTokenAddress: src?.address,
+            dstChain: dst?.chain ?? 'base',
+            dstTokenAddress: dst?.address,
+            bridgeType: pick([
+              undefined,
+              'lockAndMint',
+              'burnAndMint',
+              'nonMinting',
+            ]),
+            srcWasBurned: pick([undefined, true, false]),
+            dstWasMinted: pick([undefined, true, false]),
+          })
+        })
+        const entry =
+          random() < 0.02
+            ? { ...queueEntry(address), address: '0x' }
+            : queueEntry(address)
+        const index = buildInteropTransferIndex(routes)
+
+        const { outcome } = await processor.plan(entry, index)
+        const branch =
+          outcome.kind === 'conflict'
+            ? conflictKind(outcome.message)
+            : outcome.kind === 'pending'
+              ? `pending ${outcome.operation} ${outcome.abstract.kind}`
+              : outcome.kind
+        const settled = await processor.planIfSettled(entry, index)
+        ;(settled ? accepted : rejected).add(branch)
+
+        if (settled) {
+          const fewer = await processor.plan(
+            entry,
+            buildInteropTransferIndex(routes.filter(() => random() < 0.5)),
+          )
+          expect(fewer.outcome).toEqual(settled.outcome)
+        }
+      }
+
+      expect([...accepted].sort()).toEqual(['noop', 'skip'])
+      expect([...rejected].sort()).toEqual([
+        'conflict: existing token has another abstract token',
+        'conflict: multiple abstract tokens',
+        'conflict: symbol',
+        'pending insert existing',
+        'pending insert new-coingecko',
+        'pending update new-coingecko',
+        'write',
+      ])
     })
   })
 
@@ -1528,6 +1678,7 @@ describe(TokenIngestionProcessor.name, () => {
         const processor = createProcessor({
           db: mockObject<Database>({
             interopTransfer: mockObject<Database['interopTransfer']>({
+              getReadMark: mockFn().resolvesTo(UNSETTLED),
               getTokenRoutes,
             }),
           }),
@@ -1560,6 +1711,7 @@ describe(TokenIngestionProcessor.name, () => {
         const processor = createProcessor({
           db: mockObject<Database>({
             interopTransfer: mockObject<Database['interopTransfer']>({
+              getReadMark: mockFn().resolvesTo(UNSETTLED),
               getTokenRoutes,
             }),
           }),
@@ -1575,6 +1727,21 @@ describe(TokenIngestionProcessor.name, () => {
     },
   )
 })
+
+function conflictKind(message: string) {
+  if (message.includes('multiple')) return 'conflict: multiple abstract tokens'
+  return message.includes('already has')
+    ? 'conflict: existing token has another abstract token'
+    : 'conflict: symbol'
+}
+
+function seededRandom(seed: number) {
+  let state = seed
+  return () => {
+    state = (state * 48271) % 2147483647
+    return state / 2147483647
+  }
+}
 
 function createProcessor(deps: {
   db?: Database
@@ -1656,6 +1823,7 @@ function route(
     srcWasBurned: false,
     dstWasMinted: true,
     transferCount: 1,
+    latestSerialId: '1',
     sampleTransferId: 'transfer-id',
     sampleSrcTxHash: '0xsrc',
     sampleDstTxHash: '0xdst',

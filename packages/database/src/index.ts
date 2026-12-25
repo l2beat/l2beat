@@ -154,6 +154,7 @@ export {
   type InteropTransferFinancialsFilter,
   type InteropTransferFinancialsStats,
   type InteropTransferPluginVolumeRecord,
+  type InteropTransferReadMark,
   type InteropTransferRecord,
   type InteropTransferSupplyChangeRecord,
   type InteropTransfersDetailedStatsRecord,

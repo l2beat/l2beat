@@ -20,6 +20,7 @@ describe(buildInteropTransferIndex.name, () => {
         srcWasBurned: true,
         dstWasMinted: true,
         transferCount: 3,
+        latestSerialId: '1',
         sampleTransferId: 'transfer-1',
         sampleSrcTxHash: '0xsrc',
         sampleDstTxHash: '0xdst',
