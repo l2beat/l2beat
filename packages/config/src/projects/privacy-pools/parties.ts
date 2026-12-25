@@ -62,7 +62,7 @@ export function privacyPoolsParties(multisig: string) {
       },
     },
     servers: {
-      who: "Ambire's RPC, 0xbow's list feed, Fast Relay and Cloaked Relay",
+      who: "Ambire's RPC, fatlabs' CDN, 0xbow's list feed, Fast Relay and Cloaked Relay",
       privacy: {
         sentiment: 'warning',
         text: "By default Ambire's RPC sees your depositing account and your recipient. Each relayer you ask sees recipient and amount. Keeping deposit and recipient apart takes a second browser profile and an IP-hiding route for the whole computer.",
@@ -85,7 +85,7 @@ export function privacyPoolsParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: '0xbow publishes the approval list (ASP) that every private withdrawal needs. Ethereum shows only its root and IPFS address. We found no other copy.',
+        text: "0xbow publishes the approval list (ASP) that every private withdrawal needs. Ethereum stores only its root and IPFS address. On IPFS we found only 0xbow's copy.",
 
         improvement: {
           to: 'good',
@@ -120,11 +120,11 @@ export function privacyPoolsParties(multisig: string) {
       who: `One key of 0xbow and the ${multisig} Privacy Pools multisig`,
       privacy: {
         sentiment: 'bad',
-        text: '0xbow can publish an approval list (ASP) that holds only your deposit. Your next withdrawal then points to it. Ambire checks the list against the chain and does not count its depositors.',
+        text: '0xbow can publish an approval list (ASP) that holds only your deposit. Your next withdrawal then reveals your deposit. Ambire checks the list against the chain and does not count its depositors.',
 
         improvement: {
           to: 'good',
-          text: 'Let Ambire refuse any approval list that keeps fewer than 1,000 earlier approved depositors of at least 0.1 ETH.',
+          text: 'Let Ambire refuse an approval list unless at least 1,000 earlier approved depositors remain on it. Count only deposits of at least 0.1 ETH.',
         },
         sources: [
           {
@@ -142,7 +142,7 @@ export function privacyPoolsParties(multisig: string) {
         text: `0xbow can drop your deposit from the approval list or never add it. The ${multisig} multisig can stop all private withdrawals at once. You can then only take the deposit back publicly to the depositing address (ragequit).`,
         improvement: {
           to: 'warning',
-          text: `Let anyone post an approval list that withdrawals accept. Delay every change by the ${multisig} multisig by 7 days.`,
+          text: `Let withdrawals also accept approval lists from other publishers. Delay every change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {
@@ -199,7 +199,7 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: `Create a private account with its own recovery phrase. Deposit into it from your usual account. ${A.largestPool}`,
+    text: 'Create a private account with its own recovery phrase. Deposit ETH into it from your usual account.',
   },
   {
     name: 'Wait',
@@ -217,6 +217,6 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Ragequit',
-    text: 'Ragequit only a deposit you have not withdrawn from. After a partial withdrawal, a ragequit links that withdrawal to your deposit.',
+    text: 'If 0xbow declines your deposit, take it back publicly (ragequit). Do so only before any withdrawal, since a later ragequit links the two.',
   },
 ]

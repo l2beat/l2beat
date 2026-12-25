@@ -1,4 +1,4 @@
-With zkAPI you deposit ETH once and pay for AI requests from it. No request names the deposit that pays for it. Deposits and withdrawals are public.
+With zkAPI you deposit ETH and pay for AI requests from it for about {{noteTtl}}. No request names the deposit that pays for it. Deposits and withdrawals are public.
 
 ### Architecture
 

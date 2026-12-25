@@ -10,7 +10,7 @@ You deposit ETH or ERC-20 tokens and withdraw to a fresh address, all at once or
 
 ### Keys
 
-All notes derive from one recovery phrase. One key under that phrase signs a message for each note, and the signatures determine the note secrets. A private account can have a phrase of its own, apart from the wallet's. Losing the phrase loses the funds.
+Your recovery phrase restores all your notes. A private account can have a phrase of its own, apart from the wallet's. Losing the phrase loses the funds.
 
 ### App
 
@@ -22,9 +22,9 @@ Accounts do not move between Ambire and v1.privacypools.com, because the two der
 
 ### Exits
 
-**Direct withdrawal.** You can rebuild an approved note from your recovery phrase and Ethereum logs. The proof also needs the approval list, whose IPFS address the Entrypoint publishes. The ETH pool pays the address that submits the proof. Gas for that address must not come from your depositing wallet.
+**Direct withdrawal.** You can rebuild an approved note from your recovery phrase and Ethereum logs. The proof also needs the approval list, whose IPFS address the Entrypoint publishes. The ETH pool pays the address that submits the proof. Gas for that address must not come from your depositing wallet. Ambire does not offer this route.
 
-**Ragequit.** The depositing address can take out a note's funds at any time, approved or not, directly from the pool. This reveals which deposit the funds belong to.
+**Ragequit.** The depositing address can take out a note's funds at any time, approved or not, directly from the pool. It also needs the recovery phrase and reveals which deposit the funds belong to.
 
 ### Fees
 

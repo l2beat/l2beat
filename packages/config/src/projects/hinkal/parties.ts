@@ -50,7 +50,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
   } as const
   return defineParties({
     scope:
-      'Deposit ETH with the Hinkal Wallet extension, pay another Hinkal user and withdraw ETH to a fresh address on Ethereum. Scheduled sends, deposit addresses and bridges are not rated.',
+      'Deposit ETH with the Hinkal Wallet extension, pay another Hinkal user and withdraw ETH to a fresh address on Ethereum. The ratings exclude swaps, scheduled sends, deposit addresses and bridges.',
     public: {
       privacy: {
         sentiment: 'warning',
@@ -165,7 +165,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       who: `Hinkal's ${v.multisig} multisig`,
       privacy: {
         sentiment: 'bad',
-        text: `With ${v.upgradeDelay} of notice the ${v.multisig} multisig can make every withdrawal name its deposit. It cannot decrypt the notes in the pool.`,
+        text: `After ${v.upgradeDelay} the ${v.multisig} multisig can make every withdrawal name its deposit. It holds no key that opens notes.`,
         improvement: TIMELOCK,
         sources: [
           {
@@ -225,6 +225,10 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
 }
 
 export const hinkalAdvice: PrivacyAdviceStep[] = [
+  {
+    name: 'Set up',
+    text: 'Create the wallet with a recovery phrase. A Google sign-up leaves the encrypted phrase with Hinkal.',
+  },
   {
     name: 'Shield',
     text: 'Shield ETH, the token most depositors use.',

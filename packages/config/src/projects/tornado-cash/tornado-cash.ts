@@ -188,7 +188,7 @@ export const tornadoCash: BaseProject = {
   },
   display: {
     description:
-      'A privacy pool for fixed amounts of ETH and tokens, with contracts that no one can change.',
+      'Deposit a fixed amount of ETH or a token and later withdraw it to a fresh address. No one can change or pause the pools.',
     detailedDescription: readProjectMarkdown(
       'tornado-cash',
       'detailedDescription',

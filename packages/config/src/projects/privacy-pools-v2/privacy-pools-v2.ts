@@ -127,7 +127,7 @@ export const privacyPoolsV2: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   ossificationHistory: discovery.getOssificationHistory(SINCE_TIMESTAMP),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 spend proofs on BN254. Whoever breaks the curve can forge withdrawals and empty the pool. The admin Safe can replace the verifiers and pause deposits and spends at once.`,
+    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 spend proofs on BN254. Whoever breaks the curve can forge withdrawals and empty the pool. The 2/4 multisig can replace the verifiers and pause deposits and spends at once.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,

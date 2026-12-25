@@ -39,7 +39,7 @@ export const fluidkeyParties = (v: {
       who: 'Fluidkey, which hosts app.fluidkey.com',
       privacy: {
         sentiment: 'bad',
-        text: 'Fluidkey can change the page at any visit and read your viewing key.',
+        text: 'Fluidkey can change the page at any visit. The page shows every payment you receive.',
         improvement: RELEASE,
         sources: [{ section: 'reference-app', title: 'Hosted web app' }],
       },
@@ -60,11 +60,11 @@ export const fluidkeyParties = (v: {
       who: "Fluidkey's API, indexer and relayer",
       privacy: {
         sentiment: 'bad',
-        text: "Fluidkey's server holds your viewing key and creates every Safe address.",
+        text: "Fluidkey's server holds your viewing key and sees every payment you receive.",
 
         improvement: {
           to: 'good',
-          text: "Create addresses and find payments on the device with a new viewing key that never leaves it. Read the chain and send payments through the user's own RPC or a built-in IP-hiding route.",
+          text: "Create each address and find payments on the device with a new viewing key that never leaves it. Read the chain and send payments through the user's own RPC or a built-in IP-hiding route.",
         },
         sources: [
           {
@@ -83,9 +83,10 @@ export const fluidkeyParties = (v: {
       liveness: {
         sentiment: 'bad',
         text: "Fluidkey's server gives each Safe a number that you need to compute its key. It can pick one too high to search for and lock the funds. The open recovery app SARA tries numbers in order and finds only low ones.",
+
         improvement: {
           to: 'warning',
-          text: 'Let the app derive each Safe itself and refuse numbers far above the last one used.',
+          text: 'Create each address on the device. Refuse numbers more than 1,000 above the last one used.',
         },
         sources: [
           {
@@ -105,10 +106,11 @@ export const fluidkeyParties = (v: {
       },
       safety: {
         sentiment: 'bad',
-        text: "Fluidkey's server creates your receiving addresses and can return one that is not yours. One confirmation signs every transfer in its list, which can name other recipients and all your Safes.",
+        text: "Fluidkey's server creates your receiving addresses and can return one that is not yours. You confirm once and the app signs every transfer the server lists. The list can name other recipients and all your Safes.",
+
         improvement: {
           to: 'good',
-          text: 'Let the app derive each receiving address itself. Before it signs, let it compare every transfer with the recipient and amount the user entered.',
+          text: 'Create each address on the device. Before the app signs, let it compare every transfer with the recipient and amount the user entered.',
         },
         sources: [
           {
@@ -133,7 +135,7 @@ export const fluidkeyParties = (v: {
       },
       liveness: {
         sentiment: 'good',
-        text: "Your Safe obeys one key that only you can derive. None of Fluidkey's keys can block it.",
+        text: 'Your Safe obeys one key that only you can derive. The two multisigs have no power over it.',
         sources: [
           {
             title: 'Each Safe has one owner and no other setup',
@@ -159,7 +161,7 @@ export const fluidkeyParties = (v: {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'Breaking elliptic curves links none of your Safes while your sign-in wallet has never sent a transaction. The app publishes nothing onchain that ties a Safe to your account.',
+        text: 'If your sign-in wallet has never sent a transaction, breaking elliptic curves links none of your Safes. The app publishes nothing onchain that ties a Safe to your account.',
         sources: [
           {
             title: 'A hashed secret separates each one-time owner',
@@ -180,6 +182,11 @@ export const fluidkeyAdvice: PrivacyAdviceStep[] = [
     name: 'Sign in',
     text: `${A.torBrowser} Under Advanced choose Connect Wallet and scan the code with a phone wallet that has never sent a transaction. Skip the Google, Apple, email and Farcaster logins, since Privy then holds part of your key.`,
 
+    outside: true,
+  },
+  {
+    name: 'Back up',
+    text: "Keep the wallet's recovery phrase and your PIN, which recover your funds without Fluidkey. Never send a transaction from this wallet.",
     outside: true,
   },
   {

@@ -136,7 +136,7 @@ export function getPrivacyMethodologySections() {
         ]),
       ),
       'One company can be several parties. We sort each power by its source. Changing your code falls under App, refusing to serve you under Servers and withholding a signature the protocol requires under Keyholders. We combine what one operator learns in different roles.',
-      'Codebreaker reads the same record as Public once elliptic curves are broken. Its privacy rating can never be better than that of Public and appears as Archive in the summary. Its safety rating covers proofs forged with the secret of a trusted setup. It does not yet cover proofs forged by breaking the curve itself. Affected projects carry a warning.',
+      'Codebreaker reads the same record as Public once elliptic curves are broken. Its privacy rating can never be better than that of Public and appears as Archive in the summary. Its safety rating covers proofs forged with the secret of a trusted setup. It does not yet cover proofs forged by breaking the curve itself. Projects whose funds rest on such proofs alone carry a warning.',
     ]),
     // A raw heading, since markdown headings render without an id to link.
     ipHidingRoutes: joinBlocks([

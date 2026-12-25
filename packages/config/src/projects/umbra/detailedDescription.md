@@ -17,13 +17,13 @@ Connecting a wallet sends your address to Reown. The app reports errors to Scope
 
 ### Without ScopeLift
 
-The app reads payments from your wallet's RPC when the indexer fails. It stops without the Alchemy endpoint. Advanced mode shows the private key of each payment, which any wallet can import. The [recovery steps](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/umbra/verificationSteps-recovery.md) derive it from your wallet alone.
+The app reads payments from your wallet's RPC when the indexer fails. It stops when ScopeLift's Alchemy endpoint fails. Advanced mode shows the private key of each payment, which any wallet can import. The [recovery steps](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/umbra/verificationSteps-recovery.md) derive it from your wallet alone.
 
 You can also build the reviewed source with your own RPC endpoints, a WalletConnect project ID and L2 subgraph URLs. Leave the indexer URL empty. Block walletconnect.org and web3modal.org and use an [IP-hiding route](/publications/privacy-methodology#routes). The ratings cover the hosted app.
 
 ### Tokens
 
-Tokens wait in the Umbra contract until the stealth key signs a withdrawal. The app sends it only through ScopeLift's relayer, which learns the stealth address and takes a fee in the token. Without the relayer, export the key, add ETH from an address with no link to you and call `withdrawToken`. Fee-on-transfer and rebasing tokens can leave the contract holding less than it owes.
+Tokens wait in the Umbra contract until the stealth key signs a withdrawal. The app sends it only through ScopeLift's relayer, which learns the stealth address and takes a fee in the token. Without the relayer, export the key, add ETH from an address with no link to you and call `withdrawToken`. Avoid tokens that take a fee on transfer or change balances. The contract can end up holding less than it owes.
 
 ### Fees
 

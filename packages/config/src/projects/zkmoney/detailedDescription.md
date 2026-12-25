@@ -1,10 +1,10 @@
 zk.money on Aztec v5 let you pay privately in DAI and hold savings in sUSDS. Payments hid who paid whom and how much. Both Ethereum portals froze when Aztec switched to v6. Deposits revert since. You recover a balance through a refund.
 
-A refund needs a proof of your notes and the signature of a registered enclave, an isolated program on AWS Nitro. Recipient and amount become public on Ethereum.
+A refund needs a proof of your notes, your passkey's signature and the signature of a registered enclave, an isolated program on AWS Nitro. Recipient and amount become public on Ethereum.
 
 ### Recovering funds
 
-Desktop's recovery client pays your balance to an Ethereum address or moves it to zk.money on Aztec v6. The portal checks that you held unspent notes at the freeze. The enclave reads the refund before it signs. One refund pays at most {{transactionAmountCap}}. Desktop sends a larger balance in several.
+Desktop's recovery client pays your balance to an Ethereum address or moves it to zk.money on Aztec v6. The portal pays the notes that were unspent at the freeze. The enclave reads the refund before it signs. One refund pays at most {{transactionAmountCap}}. Desktop sends a larger balance in several.
 
 The portal charges nothing for a refund. The relay deducts its fee from the amount. If you [send the refund from your own wallet](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-direct-refund-route), you pay the gas and that wallet becomes public. We tested this route with a simulated wallet and did not refund a holder's note.
 

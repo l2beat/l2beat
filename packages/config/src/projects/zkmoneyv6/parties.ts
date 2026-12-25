@@ -53,10 +53,11 @@ export const zkmoneyv6Parties = defineParties({
     who: "Aztec Labs' services, Alchemy, XMTP and PublicNode",
     privacy: {
       sentiment: 'warning',
-      text: "Desktop sends Aztec Labs your account's key ID while its home screen is open and later each withdrawal address. Aztec Labs can match the two by time. Blocking two servers, running your own nodes and hiding your IP prevents that.",
+      text: "Desktop sends Aztec Labs your account's key ID while its home screen is open and later each withdrawal address. Aztec Labs can match the two by time. Keeping them apart takes two blocked servers, your own nodes and an IP-hiding route.",
+
       improvement: {
         to: 'good',
-        text: 'Stop sending the key ID, spent notes and withdrawal recipients to Aztec Labs and XMTP. Route all requests through a built-in IP-hiding network.',
+        text: 'Stop sending the key ID and withdrawal recipients to Aztec Labs and XMTP. Route all requests, including lookups of spent notes, through a built-in IP-hiding network.',
       },
       sources: [
         {
@@ -113,9 +114,10 @@ export const zkmoneyv6Parties = defineParties({
     privacy: {
       sentiment: 'warning',
       text: 'The enclave reads every payment and withdrawal it signs. Anyone can rebuild the only image it may run. AWS Nitro keeps the contents from the host.',
+
       improvement: {
         to: 'good',
-        text: 'Deploy portals that settle on the Aztec proof alone.',
+        text: 'Deploy a version whose payments, withdrawals and refunds need no enclave.',
       },
       sources: [
         {
@@ -130,7 +132,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: "Every withdrawal and refund needs a registered enclave's signature. If all signers stop, anyone whom AWS accepts as a customer can register another. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof.",
+      text: 'Every payment, withdrawal and refund needs a registered enclave. Anyone whom AWS accepts as a customer can register one. If Aztec governance switches to a new rollup, only public refunds release your funds.',
 
       improvement: {
         to: 'good',
@@ -196,7 +198,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     safety: setupPower(
       TRUSTED_SETUPS.AztecIgnition,
-      getForgingCost(TRUSTED_SETUPS.AztecIgnition, 'withdrawals'),
+      `${getForgingCost(TRUSTED_SETUPS.AztecIgnition, 'withdrawals')} A forged one also needs a registered enclave's signature.`,
     ),
   },
 })
@@ -204,7 +206,7 @@ export const zkmoneyv6Parties = defineParties({
 export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download the Desktop release and check it against the hash under [Reference app](#reference-app). Turn off any system proxy, or Desktop opens the hosted wallet.',
+    text: 'Download the Desktop release for Linux and check it against the hash under [Reference app](#reference-app). We rebuilt no other release. Turn off any system proxy, or Desktop opens the hosted wallet.',
     outside: true,
   },
   {
@@ -219,7 +221,7 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Register',
-    text: 'Claim your name from a wallet without a public link to you.',
+    text: 'Claim a drawn name, which is free and lets the app pay your Aztec fees. Use a wallet without a public link to you.',
   },
   {
     name: 'Block two servers',

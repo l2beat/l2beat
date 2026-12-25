@@ -85,7 +85,7 @@ export function getForgingCost(setup: TrustedSetup, forged: string): string {
     counts.length > 1
       ? 'the weaker phase of the trusted setup'
       : 'the trusted setup'
-  const text = `Forging ${forged} takes the secrets of all ${count} contributions to ${setupName}.`
+  const text = `Whoever holds the secrets of all ${count} contributions to ${setupName} can forge ${forged}.`
   return count < 30 ? `${text} We ask for at least 30 contributions.` : text
 }
 

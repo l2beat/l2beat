@@ -57,7 +57,7 @@ export function tornadoCashParties(governanceDelay: number) {
       who: 'Registered relayers, The Graph and the listed RPC endpoints',
       privacy: {
         sentiment: 'warning',
-        text: 'The app builds the proof on your device and takes the deposit list from The Graph. The Graph can leave out one deposit to test whether it is yours. If it is yours, you see an error before you withdraw.',
+        text: 'The app takes deposits newer than its own files from The Graph. The Graph can leave out one deposit to test whether it is yours. If it is, you see an error before you withdraw.',
         improvement: {
           to: 'good',
           text: "Read the deposits from the user's own Ethereum node when one is set.",
@@ -110,7 +110,7 @@ export function tornadoCashParties(governanceDelay: number) {
       },
       liveness: {
         sentiment: 'warning',
-        text: `No one can pause the pools. Voters can close the app's route to them after ${notice}. The website tacit.finance still reaches them, but its host can copy a note you paste.`,
+        text: `No one can pause the pools. Voters can close the app's route to them after ${notice}. The website tacit.finance still reaches them, but its host can copy your note and take the deposit.`,
         improvement: {
           to: 'good',
           text: 'Let the app pay out of the pools directly when the router refuses.',
@@ -182,7 +182,7 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
     },
     {
       name: 'Deposit',
-      text: `Open \`${address}\` in Firefox, choose Custom under RPC endpoint in the settings and paste \`https://ethereum-rpc.publicnode.com\`. Connect your wallet and use the pool with the most depositors. Save the note yourself and leave the onchain backup off.`,
+      text: `Open \`${address}\` in Firefox, choose Custom under RPC endpoint in the settings and paste \`https://ethereum-rpc.publicnode.com\`. Connect your wallet and use an ETH pool, since token pools have far fewer depositors. Save the note yourself and leave the onchain backup off.`,
     },
     {
       name: 'Wait',
@@ -197,7 +197,6 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
     {
       name: 'Withdraw',
       text: `Open the address from the Deposit step in ${toolLink('torBrowser')} without a wallet and paste one note. If the app finds no deposit for it, stop and wait again. Otherwise choose a relayer, withdraw to a fresh address and spend from it with a separate wallet.`,
-      outside: true,
     },
   ]
 }

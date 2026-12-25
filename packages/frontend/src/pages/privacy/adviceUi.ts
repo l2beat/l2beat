@@ -33,7 +33,7 @@ export function getWaitNote(windowDays: number): string {
 
 /** The markdown alternate cannot draw, so it says how to. */
 export function getWaitInstruction(windowDays: number): string {
-  return `Pick one random moment within the next ${windowDays} days.`
+  return `The draw covers the next ${windowDays} days.`
 }
 
 /** "12 days 7 hours", "7 hours", and minutes only under an hour: "42 minutes". */

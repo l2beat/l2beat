@@ -50,11 +50,11 @@ const RELEASE = {
 export function privacyPoolsV2Parties(multisig: string) {
   return defineParties({
     scope:
-      'Deposit ETH on Ethereum. After approval withdraw 0.1 ETH to a fresh address through the relayer.',
+      'Deposit ETH on Ethereum. After approval withdraw 0.1 ETH to a fresh address through the relayer. The ratings exclude payments, claim links and swaps.',
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'About 180 addresses have deposited enough for the same 0.1 ETH withdrawal. Only approved deposits give cover. 0xbow reports 15 of 1,418 deposits as declined or undecided.',
+        text: 'About 180 addresses have deposited enough for the same 0.1 ETH withdrawal. 0xbow reports 15 of 1,418 deposits as declined or undecided, which give no cover.',
         improvement: {
           to: 'good',
           text: 'Reach 1,000 approved depositors of at least 0.1 ETH. Publish a proof of their number with each approval list.',
@@ -107,7 +107,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "0xbow publishes the approval list (ASP) that every private withdrawal needs and runs the only relayer in the app. Ethereum shows only the list's root and IPFS address. We found no other copy.",
+        text: "0xbow publishes the approval list (ASP) that every private withdrawal needs and runs the only relayer in the app. Ethereum stores only the list's root and IPFS address. On IPFS we found only 0xbow's copy.",
 
         improvement: {
           to: 'warning',
@@ -143,7 +143,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
     },
     keyholders: {
-      who: `One key of 0xbow, the ${multisig} multisig and Aave governance`,
+      who: `One key of 0xbow, the ${multisig} multisig, Aave governance and its guardian`,
       privacy: {
         sentiment: 'bad',
         text: `0xbow can publish an approval list (ASP) that holds your deposit and decoys the app cannot recognise. Your next withdrawal then reveals your deposit. The ${multisig} multisig can change the vault at once to the same effect.`,
@@ -167,10 +167,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: `0xbow can keep your deposit off the approval list. The ${multisig} multisig can pause withdrawals at once, which leaves only the public exit (ragequit). Aave can block redeeming the shares that hold your ETH.`,
+        text: `0xbow can keep your deposit off the approval list. The ${multisig} multisig can pause withdrawals at once, which leaves only the public exit (ragequit). Aave's guardian can block redeeming the shares that hold your ETH.`,
         improvement: {
           to: 'warning',
-          text: `Let anyone post an approval list and let the app deposit plain ETH. Let each pause end by itself and delay every other change by the ${multisig} multisig by 7 days.`,
+          text: `Let withdrawals also accept approval lists from other publishers and let the app deposit plain ETH. Let each pause end by itself and delay every other change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {
@@ -240,7 +240,7 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: 'Deposit one of the suggested amounts of ETH on Ethereum. The ETH pool has the most depositors. Then save the key that "Export account key" shows.',
+    text: 'Sign in with a wallet, since a passkey account cannot export its key. Deposit one of the suggested amounts of ETH on Ethereum. Save the key that "Export account key" shows.',
   },
   {
     name: 'Wait',
@@ -249,10 +249,10 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Open the app in a private window and sign in with the account key instead of a wallet. Withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
+    text: `Once 0xbow has approved your deposit, open the app in a private window and sign in with the account key. Withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
   },
   {
     name: 'Ragequit',
-    text: 'Use the public exit (ragequit) only for a deposit you never spent from.',
+    text: 'If 0xbow declines your deposit, take it back through the public exit (ragequit). Do so only if you never spent from it.',
   },
 ]

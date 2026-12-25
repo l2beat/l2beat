@@ -6,7 +6,7 @@ Hinkal runs the wallet, the enclave that can read every note and the relayers th
 
 Your balance is a set of encrypted notes. The pool stores their hashes in one tree for all tokens. Spending a note publishes its nullifier, a mark that blocks a second spend. A zero-knowledge proof shows that you own the note without revealing which one it is.
 
-Each note is encrypted to its recipient and to a fixed key of Hinkal's enclave, an isolated server in Google Cloud. The pool's code is fixed. It trusts a verifier that the multisig can replace after {{timelockDelay}}. A second contract, the HinkalHelper, prepares the inputs for each proof check and lists the relayers.
+Each note is encrypted to its recipient and to a fixed key of Hinkal's enclave, a server in Google Cloud whose code the wallet does not check. The pool's code is fixed. It trusts a verifier that the multisig can replace after {{timelockDelay}}. A second contract, the HinkalHelper, prepares the inputs for each proof check and lists the relayers.
 
 ### Flow
 
@@ -21,7 +21,7 @@ Your recovery phrase derives your public accounts and one private account. The p
 
 ### App
 
-[Hinkal Wallet](https://chromewebstore.google.com/detail/khfjgapjfcdoffmklchibpepboholpbe) is a closed-source Chrome extension. Seconds after you create a wallet, it sends the nullifying key to the enclave, which finds your notes and builds your proofs. With Remote Proving off in Settings, the wallet downloads the pool's notes and proves on your device.
+[Hinkal Wallet](https://chromewebstore.google.com/detail/khfjgapjfcdoffmklchibpepboholpbe) is a closed-source Chrome extension. Seconds after you create a wallet, it sends the nullifying key to the enclave, which finds your notes and builds your proofs. With Remote Proving off in Settings, the wallet downloads the pool's notes and proves on your device. Hinkal can read your notes with either setting.
 
 The wallet reads the chain through fixed public RPC nodes. Hinkal's servers store the list of your public accounts.
 

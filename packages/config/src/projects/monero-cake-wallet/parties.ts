@@ -28,7 +28,7 @@ export const moneroCakeWalletParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'Your payout could come from any Monero holder. The chain records about 32,000 transactions a day. A similar amount returning soon after your deposit can still link both swaps.',
+      text: 'Each Monero spend names 16 possible outputs. After three transfers to yourself your payout could come from tens of thousands of transactions. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
         {
           title: 'Transactions a day, sampled over 30 days',
@@ -52,7 +52,7 @@ export const moneroCakeWalletParties = defineParties({
     who: 'Cake Labs, which builds the Android release',
     privacy: {
       sentiment: 'bad',
-      text: 'Cake Labs can read your keys through a release that differs from the public source. No one can rebuild its Android release to check.',
+      text: "No one can rebuild Cake Labs' Android release from its public source. A hidden change could send Cake Labs your keys.",
       improvement: RELEASE,
       sources: [
         {
@@ -82,9 +82,10 @@ export const moneroCakeWalletParties = defineParties({
     privacy: {
       sentiment: 'bad',
       text: 'Each swap service receives your addresses and the amount. Together, the services can match both swaps. A service such as ChangeNOW can demand identification before it pays you.',
+
       improvement: {
         to: 'warning',
-        text: 'Offer atomic swaps that reach 50 users with similar amounts. Let the app send the XMR to itself three times between swaps.',
+        text: 'Offer atomic swaps that at least 50 users make within 30 days with similar amounts. Let the app send the XMR to itself three times between swaps.',
       },
       sources: [
         CHANGE_NOW,
@@ -143,9 +144,10 @@ export const moneroCakeWalletParties = defineParties({
     liveness: {
       sentiment: 'warning',
       text: 'Miners can leave out your transactions. Anyone can mine and include them. No key can pause Monero.',
+
       improvement: {
         to: 'good',
-        text: 'Let Monero nodes reject blocks that leave out waiting transactions.',
+        text: "Change Monero's rules to make nodes reject blocks that leave out long-waiting transactions.",
       },
       sources: [
         {
@@ -198,7 +200,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Wait',
-    text: 'Hold the XMR for days and send it to yourself a few times. Exit at a different time of day than you deposited.',
+    text: 'Hold the XMR for days and send it to yourself three times. Exit at a different time of day than you deposited.',
   },
   {
     name: 'Separate',

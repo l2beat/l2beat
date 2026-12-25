@@ -13,7 +13,7 @@ const SELF_RECOVERY = {
 } as const
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source. Put each release on IPFS with a build recipe that gives the same hash.',
+  text: 'Publish the private layer of the hosted app or drop it. Put each release on IPFS with a build recipe that gives the same hash.',
 } as const
 
 export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
@@ -23,7 +23,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend.',
+        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend. Only a disputed escape publishes the time and budget of one request.',
         sources: [
           { contract: 'ZkApiVault' },
           {
@@ -69,7 +69,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
         text: 'Only ten active deposits could have paid for a request on 20 December 2026. Open Anonymity sees the time and price tier of each request. The model provider can read your prompts.',
         improvement: {
           to: 'warning',
-          text: 'Reach 50 active deposits with enough credit for the same price tier. Round charges so that a withdrawal does not reveal a single request.',
+          text: 'Reach 50 active deposits with enough credit for the same price tier. Round charges, since the total spend at withdrawal can match known requests.',
         },
         sources: [
           {
@@ -145,7 +145,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can also hold it until then. It can keep back the signed balance after a request, then cancel your escape with that request.`,
+        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result alone. It withholds your new balance after a request, then disputes your escape because the old one is outdated.`,
         improvement: SELF_RECOVERY,
         sources: [
           {
@@ -189,7 +189,7 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   },
   {
     name: 'Deposit',
-    text: 'Fund the address the app shows from any wallet. No wallet then connects to the session that sends your requests.',
+    text: 'Send ETH from any wallet to the address the app shows. Connect no wallet to the app, which would tie it to your requests.',
   },
   {
     name: 'Chat',

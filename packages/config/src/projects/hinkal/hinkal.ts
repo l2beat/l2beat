@@ -111,7 +111,7 @@ export const hinkal: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   ossificationHistory: discovery.getOssificationHistory(SINCE_TIMESTAMP),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 transaction proofs on BN254. Whoever breaks the curve can forge withdrawals and empty the pool. A Safe can replace the verifiers after a timelock of ${formatSeconds(timelockDelay, { fullUnit: true })}.`,
+    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 transaction proofs on BN254. Whoever breaks the curve can forge withdrawals and empty the pool. Hinkal's multisig can replace the verifiers after a timelock of ${formatSeconds(timelockDelay, { fullUnit: true })}.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -255,7 +255,7 @@ export const hinkal: BaseProject = {
     tokens: [],
     anonymitySet: { type: 'too-small' },
     software:
-      'The pool contract and the circuits are public. Every verifier in use rebuilds from the circuits and the published proving keys. The apps and the enclave are closed.',
+      "The pool contract and the circuits are public. Every verifier in use rebuilds from the circuits and the proving keys on Hinkal's server. The apps and the enclave are closed.",
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.tee,

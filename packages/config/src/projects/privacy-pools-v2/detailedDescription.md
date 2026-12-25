@@ -8,7 +8,7 @@ A note is a private record of value in one asset, owned by an Ethereum address. 
 
 ### Labels
 
-Each deposit gets a label, a private ID that every note made from those funds inherits. The [approval list](#privacy-approved-list) contains hashes of approved labels and decoys. Your app encrypts the data that links label and deposit to 0xbow's key. A payee also sees the label. The first approval list that contains it shows the payee roughly when you deposited.
+Each deposit gets a label, a private ID that every note made from those funds inherits. The [approval list](#privacy-approved-list) contains hashes of approved labels and decoys. Your app encrypts which deposit a label belongs to. Only 0xbow can read it. A payee also sees the label. The first approval list that contains it shows the payee roughly when you deposited.
 
 ### Flow
 
@@ -22,7 +22,7 @@ Each deposit gets a label, a private ID that every note made from those funds in
 
 The app takes a payee's viewing key from 0xbow's feed [without checking it](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/viewing-key-cache.ts#L276-L312) against the Keystore. With a false key 0xbow could read the payment. Swapping into another asset first gives your funds a new label, which the payee cannot tie to your first deposit.
 
-Payees without an account need a claim link, which the payer holds. Until they use it the funds can neither move nor exit.
+To pay someone without an account, you send them a claim link. Until they use it, neither of you can move the funds.
 
 ### Keys
 
@@ -34,9 +34,9 @@ Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/co
 
 The rated app is the website's release bundle v1.9.1, loaded by its CID. It contains 0xbow's SDK 1.2.0, which rebuilds byte for byte from its [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0).
 
-A notice in the app says that deposits into Aave pools are paused. They have worked again since 30 October 2026.
+Ignore the app's notice that deposits into Aave pools are paused. They have worked again since 30 October 2026.
 
-ETHBEAT does not track the deployments on BNB Chain, Citrea, Optimism, Base, Arbitrum or Robinhood Chain.
+ETHBEAT tracks only the deployment on Ethereum.
 
 ### Network
 
@@ -52,7 +52,7 @@ Each share gains value as yield accrues. A known deposit amount and share count 
 
 ### Exits
 
-**Ragequit.** You can withdraw a note's full value in shares without approval, even during a pause. This reveals owner, amount, label and the commitment that identifies the transaction that made the note. A full state tree blocks this exit.
+**Ragequit.** You can withdraw a note's full value in shares without approval, even during a pause. This shows everyone your address, the amount, the label and the transaction that made the note. A full state tree or an upgrade of the vault can block this exit.
 
 **Direct withdrawal.** Anyone can submit a proof to the vault's routers. The proof fixes the recipient. Submitting it yourself requires another client.
 

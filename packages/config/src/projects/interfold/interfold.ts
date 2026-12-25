@@ -103,6 +103,7 @@ export const interfold: BaseProject = {
       'interfold',
       'detailedDescription',
       {
+        exitWait: formatSeconds(escrowCooldown, { fullUnit: true }),
         committeeMembers: voteCommittee.members,
         decryptionThreshold: voteCommittee.decryptionThreshold,
         bond: (

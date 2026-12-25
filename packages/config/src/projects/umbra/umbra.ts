@@ -152,7 +152,7 @@ export const umbra: BaseProject = {
     ],
     promise: {
       protects: 'recipient',
-      text: 'Hides which registered account receives a payment. Only the payer knows it. Sender, asset, amount and next destination stay public.',
+      text: "Hides from everyone except the payer, ScopeLift and your wallet's RPC provider which registered account receives a payment. Sender, asset, amount and next destination stay public.",
     },
     advice: umbraAdvice,
     compliance: umbraCompliance,

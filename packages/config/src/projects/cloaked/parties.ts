@@ -43,7 +43,7 @@ export const cloakedParties = defineParties({
     who: 'Cloaked, which hosts the web app and its signing vault',
     privacy: {
       sentiment: 'bad',
-      text: 'Cloaked can change the page at any visit and read your viewing key.',
+      text: 'Cloaked can change the page at any visit. The page shows every payment you receive.',
       improvement: RELEASE,
       sources: [{ section: 'reference-app', title: 'Hosted web app' }],
     },
@@ -64,10 +64,11 @@ export const cloakedParties = defineParties({
     who: "Cloaked's API, indexer and relayer",
     privacy: {
       sentiment: 'bad',
-      text: "Cloaked's server holds your viewing key and creates every address.",
+      text: "Cloaked's server holds your viewing key and sees every payment you receive.",
+
       improvement: {
         to: 'good',
-        text: "Create addresses and find payments on the device with a new viewing key that never leaves it. Read the chain and send payments through the user's own RPC or a built-in IP-hiding route.",
+        text: "Create each address and find payments on the device with a new viewing key that never leaves it. Read the chain and send payments through the user's own RPC or a built-in IP-hiding route.",
       },
       sources: [
         {
@@ -79,9 +80,10 @@ export const cloakedParties = defineParties({
     liveness: {
       sentiment: 'bad',
       text: "Cloaked's server gives each address a number that you need to compute its key. It can pick one too high to search for and lock the funds. The open recovery tool tries numbers in order and finds only low ones.",
+
       improvement: {
         to: 'warning',
-        text: 'Let the vault refuse address numbers far above the last one used.',
+        text: 'Let the vault refuse address numbers more than 1,000 above the last one used.',
       },
       sources: [
         {
@@ -121,7 +123,7 @@ export const cloakedParties = defineParties({
     },
     liveness: {
       sentiment: 'good',
-      text: "Your address is a plain account. None of Cloaked's keys can block it.",
+      text: 'Your address is a plain account. The two name keys have no power over it.',
       sources: [
         {
           title: 'The spending key and a shared secret give the address key',
@@ -174,5 +176,10 @@ export const cloakedAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Spend',
     text: 'Pick one address at a time in Advanced Control. Paste an address with no public link to you instead of a name, which Cloaked resolves. Space out related payments and avoid distinctive amounts.',
+  },
+  {
+    name: 'Check',
+    text: 'If a send shows as failed, look up the address on a block explorer before you try again.',
+    outside: true,
   },
 ]

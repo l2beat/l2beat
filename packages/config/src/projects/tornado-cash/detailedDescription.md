@@ -23,7 +23,7 @@ The app lists relayers from the registry and withdraws through one without a wal
 
 ### Another app
 
-The Pay page of [tacit.finance](https://tacit.finance/pay/eth/) deposits into the four ETH pools and withdraws from them without the router. It takes a note from the Tornado Cash app. The fee and gas come out of the note through an ERC-4337 paymaster. Tacit hosts the page and could change it to copy a note you paste.
+The Pay page of [tacit.finance](https://tacit.finance/pay/eth/) deposits into the four ETH pools and withdraws from them without the router. It takes a note from the Tornado Cash app. The fee and gas come out of the note through an ERC-4337 paymaster. Tacit hosts the page and could change it to copy your note and take the deposit.
 
 ### Fees
 
@@ -31,6 +31,6 @@ The pools charge no fee. Relayers take their fee from the withdrawal. Each relay
 
 ### Anonymity set
 
-Each pool has its own set, the deposits of that token and amount not yet withdrawn. The ETH pools on Ethereum are by far the largest.
+Each pool has its own set: every address that deposited that token and amount. No one can tell which of these deposits are already withdrawn. The ETH pools on Ethereum are by far the largest.
 
 Five more ETH pools from 0.01 to 30 ETH run the same code outside the router's list. They were deployed in 2026 without a vote. The app does not offer them and few deposits use them.

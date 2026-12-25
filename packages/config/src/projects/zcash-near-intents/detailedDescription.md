@@ -1,14 +1,14 @@
 Vizor lets you swap Ethereum assets for shielded ZEC and later swap back to a different Ethereum address. Zcash hides the path between the two swaps. Both Ethereum transfers and both swaps on NEAR are public.
 
-Intents Technology runs the 1Click swap service. It holds the Ethereum funds, screens each swap and can freeze balances. NEAR’s multiparty computation (MPC) network signs Zcash payouts. You can spend shielded ZEC without any of them. Returning to Ethereum needs all of them.
+Intents Technology runs the 1Click swap service. It holds the Ethereum funds, screens each swap and can freeze balances. NEAR’s multiparty computation (MPC) network signs the Zcash payouts. You can spend shielded ZEC without either. Returning to Ethereum needs Intents Technology and the contracts on NEAR.
 
 ### Flow
 
-1. **Deposit.** Send ETH or an ERC-20 to the address in your 1Click quote. The operator moves it to its [treasury](https://etherscan.io/address/0x2CfF890f0378a11913B6129B2E97417a2c302680) and mints a wrapped token on NEAR. The [mint memo](https://nearblocks.io/address/eth.omft.near) identifies your Ethereum transaction.
-2. **Swap to ZEC.** Market makers quote through the operator’s relay. The winning quote settles in the [Verifier](https://nearblocks.io/address/intents.near), where balances and swaps are public.
-3. **Receive ZEC.** The [connector](https://nearblocks.io/address/zcash-connector.bridge.near) burns the wrapped ZEC. The burn message names your shielded address. The connector requires an all-zero outgoing viewing key, which lets anyone read the payout address and amount.
+1. **Deposit.** Send ETH or an ERC-20 to the address in your 1Click quote. Intents Technology moves it to its [treasury](https://etherscan.io/address/0x2CfF890f0378a11913B6129B2E97417a2c302680) and mints a wrapped token on NEAR. The [mint memo](https://nearblocks.io/address/eth.omft.near) identifies your Ethereum transaction.
+2. **Swap to ZEC.** Market makers quote through Intents Technology’s relay. The winning quote settles in the [Verifier](https://nearblocks.io/address/intents.near), where balances and swaps are public.
+3. **Receive ZEC.** The [connector](https://nearblocks.io/address/zcash-connector.bridge.near) burns the wrapped ZEC. The burn message names your shielded address. Anyone can read the address and amount of this payout, because the connector encrypts them to an all-zero key.
 4. **Hold or spend.** Shielded transfers hide the sender, recipient and amount. The amounts entering and leaving the pool are public.
-5. **Return to Ethereum.** Pay ZEC to the connector’s transparent deposit address. A relayer proves the deposit to `zcash-client.bridge.near`. The wrapped ZEC is minted and swapped. The operator pays your Ethereum address from its treasury.
+5. **Return to Ethereum.** Pay ZEC to the connector’s transparent deposit address. A relayer proves the deposit to `zcash-client.bridge.near`. The wrapped ZEC is minted and swapped. Intents Technology pays your Ethereum address from its treasury.
 
 ### App
 
@@ -22,13 +22,13 @@ The authors of the address library say that its derivation [still needs a crypto
 
 ### Network
 
-Private queries use Valar Group’s experimental private information retrieval (PIR) service. It hides which transparent address or transaction the wallet looks up. Vizor gets blocks and broadcasts transactions through a lightwalletd server chosen from a public list. Each PIR request and 1Click call uses a separate Tor circuit.
+Private queries use Valar Group’s experimental private information retrieval (PIR) service. It hides which transparent address or transaction the wallet looks up. Vizor gets blocks and broadcasts transactions through a lightwalletd server chosen from a public list. Each PIR request and each call to Vizor's swap server uses a separate Tor circuit.
 
-With both Tor and Private queries enabled, Vizor [downloads blocks directly](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/rust/src/wallet/sync_engine/mod.rs#L686-L698) when at least 256 MiB are pending, roughly seven months of blocks. The server then sees your IP address.
+With both Tor and Private queries enabled, Vizor [skips Tor for blocks](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/rust/src/wallet/sync_engine/mod.rs#L686-L698) when at least 256 MiB are pending, roughly seven months of blocks. The server then sees your IP address.
 
 ### Custody
 
-The operator controls the Ethereum deposit and treasury accounts and mints the corresponding tokens on NEAR. The NEAR Intents multisig and two single keys can lock any account in the Verifier.
+Intents Technology controls the Ethereum deposit and treasury accounts and mints the corresponding tokens on NEAR.
 
 A quorum of MPC signers can move the connector’s ZEC. Relayers post Zcash headers, credit deposits and request withdrawals. New relayers stake 1,000 NEAR and wait seven days, during which the Rainbow Bridge multisig can reject them. See [upgrades and governance](#upgrades-and-governance).
 

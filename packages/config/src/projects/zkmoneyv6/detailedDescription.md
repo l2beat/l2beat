@@ -4,7 +4,7 @@ Portals on Ethereum hold the funds. Every withdrawal and refund needs a zk proof
 
 ### Architecture
 
-The portal releases funds only after Aztec proves the withdrawal message and one registered enclave signs it. Anyone can submit both to the portal. For a plain DAI withdrawal, the message fixes the recipient and the tip. The caller chooses who receives the tip.
+The portal releases funds only after Aztec proves the withdrawal message and one registered enclave signs it. Anyone can submit both to the portal. For a plain DAI withdrawal, the message fixes the recipient and the tip. Whoever submits it decides who receives the tip.
 
 ### Flow
 
@@ -14,7 +14,7 @@ The portal releases funds only after Aztec proves the withdrawal message and one
 
 ### Keys
 
-Accounts sign with a passkey. The released wallet creates it only in an admitted synced passkey manager, such as Apple's, Google's or 1Password's, in Windows Hello or on a security key. A deposit address can also add a passkey when it is swept, if the account's current keys signed for it. Losing the last passkey can lock you out of your account.
+Accounts sign with a passkey. The released wallet creates it only in an admitted synced passkey manager, such as Apple's, Google's or 1Password's, in Windows Hello or on a security key. Losing the last passkey can lock you out of your account.
 
 Passkeys are tied to auth.zk.money. Desktop serves that host's permission file itself, which keeps a passkey signing without a public server. We checked this in a [browser test](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey).
 
@@ -27,8 +27,6 @@ PublicNode's Optimism endpoint receives each DAI withdrawal recipient and each a
 ### Other routes
 
 A separate unsigned list enables withdrawals through Across. Across receives the amount and route for a quote and the [transaction hash](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/bridgeOutQuote.ts#L278-L291). The wallet reads the payout through a public endpoint of the destination chain, which the settings cannot change.
-
-Aztec Labs can change the hosted wallet at any visit, read your viewing keys and ask your passkey to sign a different payment.
 
 ### Savings
 
@@ -50,7 +48,7 @@ Name claims need the domain owner's signature. XMTP, an encrypted offchain messa
 
 ### Resolver
 
-For ENS lookups, the resolver operator derives each deposit address from a secret shared with the recipient. The assessed wallet derives its own deposit addresses privately. The onchain Resolver checks a zk proof on every lookup, which stops the operator from redirecting payments. You can choose another operator for payments to your name.
+For ENS lookups, the resolver operator derives each deposit address from a secret shared with the recipient. The assessed wallet derives its own deposit addresses privately. The onchain Resolver checks a zk proof on every lookup, which stops the operator from redirecting payments. The Aztec Labs key that owns the names can still replace the Resolver. You can choose another operator for payments to your name.
 
 ### Migration from v5
 
