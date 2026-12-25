@@ -11,6 +11,17 @@ On 24 December 2026 we derived Safes for a disposable wallet with Fluidkey's [st
 
 Number 3 was never requested from Fluidkey.
 
+## Your own copy of SARA
+
+SARA can show whether a new address is yours before you share it. On 25 December 2026 we built it at commit `749396a` and opened it in Chromium with every outside request blocked.
+
+1. Run `yarn install --frozen-lockfile` and `npx vite build --outDir build` in the repository. Serve the folder `build` on your computer. After this step SARA needs no internet.
+2. Connect the sign-in wallet as a browser wallet. A QR code for a phone wallet needs a WalletConnect project ID, which the source leaves empty.
+3. Enter your PIN and choose "Generate Stealth Keys", then "Recover Stealth Accounts". Leave the auto-earn profile on "Disabled".
+4. Compare the list with the address in the Fluidkey app. Numbers 1 and 2 matched the two addresses the app had handed out for our test account on 11 November 2026.
+
+The list also shows the owner key of each Safe.
+
 ## Spending
 
 1. Fork Ethereum with Anvil from block 26,702,487.
