@@ -71,8 +71,9 @@ export function privacyPoolsParties(multisig: string) {
         },
         sources: [
           {
-            title: "Ambire's RPC is the default",
-            url: AMBIRE_COMMON + 'src/consts/networks.ts#L12-L14',
+            title: 'Requests of both profiles',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-network.md#two-browser-profiles',
+            checked: '2026-12-25',
           },
           {
             title: 'The RPC looks up the recipient as you type it',
