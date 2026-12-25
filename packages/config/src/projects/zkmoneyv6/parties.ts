@@ -132,16 +132,16 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Every payment, withdrawal and refund needs a registered enclave. Anyone whom AWS accepts as a customer can register one. If Aztec governance switches to a new rollup, only public refunds release your funds.',
+      text: "Every payment, withdrawal and refund needs a registered enclave, which anyone whom AWS accepts as a customer can supply. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof. If Aztec governance switches to a new rollup, only public refunds release your funds.",
 
       improvement: {
         to: 'good',
-        text: 'Deploy portals that release funds without an enclave after at most 7 days. Let the next Aztec rollup force transactions without a bond or a block proof from the user.',
+        text: 'Deploy a version that works without an enclave after at most 7 days and freezes at the earliest 30 days after a new rollup. Let the next Aztec rollup force transactions without a bond or a block proof from the user.',
       },
       sources: [
         {
-          contract: 'OxidePortal',
-          title: 'withdraw() and all three refunds check the signature',
+          title: 'Every transaction needs the signature of an enclave',
+          url: 'https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/guide/introduction.md?plain=1#L5',
         },
         {
           title: 'How to register an enclave on AWS',
@@ -151,6 +151,7 @@ export const zkmoneyv6Parties = defineParties({
           title: "Aztec's bonded escape hatch",
           url: 'https://ethbeat.org/layer2s/projects/aztecnetworkv6#sequencing',
         },
+        { section: 'upgrades-and-governance' },
       ],
     },
     safety: {
