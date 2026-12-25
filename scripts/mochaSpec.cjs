@@ -7,14 +7,29 @@ module.exports.suiteUnlessNamed = function suiteUnlessNamed(...suite) {
   return namesTestFiles(process.argv.slice(2)) ? [] : suite
 }
 
-// Options that take a file which is not a test
-const FILE_OPTIONS = ['--require', '-r', '--file', '--import', '--node-option']
+// Ends in .ts, .tsx or a brace glob such as .{ts,tsx}
+const TEST_FILE = /\.(tsx?|\{[^}]+\})$/
+
+// Options whose value is a file but not a test to run
+const FILE_OPTIONS = [
+  '--config',
+  '--exclude',
+  '--file',
+  '--ignore',
+  '--import',
+  '--node-option',
+  '--package',
+  '--require',
+  '--watch-files',
+  '--watch-ignore',
+  '-r',
+]
 
 function namesTestFiles(args) {
   return args.some((arg, i) => {
     const isOption = arg.startsWith('-') && !arg.startsWith('--spec=')
     return (
-      /\.tsx?$/.test(arg) && !isOption && !FILE_OPTIONS.includes(args[i - 1])
+      TEST_FILE.test(arg) && !isOption && !FILE_OPTIONS.includes(args[i - 1])
     )
   })
 }
