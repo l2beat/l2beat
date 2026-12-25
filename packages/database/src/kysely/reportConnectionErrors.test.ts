@@ -1,16 +1,17 @@
+import { EventEmitter } from 'node:events'
 import type { Logger } from '@l2beat/backend-tools'
 import FakeTimers from '@sinonjs/fake-timers'
 import { expect, mockFn, mockObject } from 'earl'
 import { Pool } from 'pg'
 import {
-  createIdleConnectionErrorLogger,
-  type IdleConnectionError,
-  reportIdleConnectionErrors,
-} from './reportIdleConnectionErrors'
+  type ConnectionError,
+  createConnectionErrorLogger,
+  reportConnectionErrors,
+} from './reportConnectionErrors'
 
 // Drives the pool's events by hand: no connection is ever opened, so the test
 // needs no Postgres. The pool's counts are therefore zero.
-describe(reportIdleConnectionErrors.name, () => {
+describe(reportConnectionErrors.name, () => {
   let clock: FakeTimers.InstalledClock
   beforeEach(() => {
     clock = FakeTimers.install({ now: 0, toFake: ['Date'] })
@@ -21,9 +22,9 @@ describe(reportIdleConnectionErrors.name, () => {
 
   it('reports how long the connection lived and sat idle', () => {
     const pool = new Pool()
-    const reported: IdleConnectionError[] = []
-    reportIdleConnectionErrors(pool, (event) => reported.push(event))
-    const client = {}
+    const reported: ConnectionError[] = []
+    reportConnectionErrors(pool, (event) => reported.push(event))
+    const client = new FakeClient()
     const error = new Error(
       'terminating connection due to idle-session timeout',
     )
@@ -37,6 +38,7 @@ describe(reportIdleConnectionErrors.name, () => {
     expect(reported).toEqual([
       {
         error,
+        inUse: false,
         ageMs: 3_605_000,
         idleMs: 3_600_000,
         poolTotalCount: 0,
@@ -52,13 +54,13 @@ describe(reportIdleConnectionErrors.name, () => {
     expect(() => new Pool().emit('error', error, {})).toThrow(error.message)
 
     const pool = new Pool()
-    reportIdleConnectionErrors(pool, () => {})
+    reportConnectionErrors(pool, () => {})
     expect(() => pool.emit('error', error, {})).not.toThrow()
   })
 
   it('keeps a reporter that throws from becoming an uncaught exception', () => {
     const pool = new Pool()
-    reportIdleConnectionErrors(pool, () => {
+    reportConnectionErrors(pool, () => {
       throw new Error('logger failed')
     })
     const savedConsoleError = console.error
@@ -72,10 +74,45 @@ describe(reportIdleConnectionErrors.name, () => {
     expect(printed.length).toEqual(1)
   })
 
+  // Why: pg-pool stops listening to a connection it hands out, and a reset
+  // socket emits a second error once it closes. How: the events in the order pg
+  // emits them, with the second error before and after the release.
+  for (const releasedFirst of [false, true]) {
+    it(`reports a connection lost in use once, ${releasedFirst ? 'after' : 'before'} its release`, () => {
+      const pool = new Pool()
+      const reported: ConnectionError[] = []
+      reportConnectionErrors(pool, (event) => reported.push(event))
+      const client = new FakeClient()
+      const error = new Error('read ECONNRESET')
+
+      pool.emit('connect', client)
+      pool.emit('acquire', client)
+      clock.tick(1_000)
+      client.emit('error', error)
+      if (releasedFirst) {
+        pool.emit('release', undefined, client)
+        pool.emit('error', new Error('closed'), client)
+      } else {
+        client.emit('error', new Error('closed'))
+      }
+
+      expect(reported).toEqual([
+        {
+          error,
+          inUse: true,
+          ageMs: 1_000,
+          idleMs: undefined,
+          poolTotalCount: 0,
+          poolIdleCount: 0,
+        },
+      ])
+    })
+  }
+
   it('leaves the ages undefined for a connection it never saw', () => {
     const pool = new Pool()
-    const reported: IdleConnectionError[] = []
-    reportIdleConnectionErrors(pool, (event) => reported.push(event))
+    const reported: ConnectionError[] = []
+    reportConnectionErrors(pool, (event) => reported.push(event))
 
     pool.emit('error', new Error('closed'), {})
 
@@ -84,7 +121,15 @@ describe(reportIdleConnectionErrors.name, () => {
   })
 })
 
-describe(createIdleConnectionErrorLogger.name, () => {
+class FakeClient extends EventEmitter {
+  connection = new EventEmitter()
+
+  end() {
+    return Promise.resolve()
+  }
+}
+
+describe(createConnectionErrorLogger.name, () => {
   // Why: surviving the error must not hide it, and the code and ages are what
   // tell an idle timeout from a real failure. How: one event, a mocked logger.
   it('warns with the Postgres code and the connection ages', () => {
@@ -94,16 +139,18 @@ describe(createIdleConnectionErrorLogger.name, () => {
     })
     const event = {
       error,
+      inUse: false,
       ageMs: 3_605_000,
       idleMs: 3_600_000,
       poolTotalCount: 19,
       poolIdleCount: 18,
     }
 
-    createIdleConnectionErrorLogger(mockObject<Logger>({ warn }))(event)
+    createConnectionErrorLogger(mockObject<Logger>({ warn }))(event)
 
+    const { inUse: _, ...fields } = event
     expect(warn).toHaveBeenOnlyCalledWith('Idle database connection closed', {
-      ...event,
+      ...fields,
       code: '57P05',
     })
   })

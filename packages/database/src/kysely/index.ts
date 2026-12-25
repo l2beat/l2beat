@@ -6,16 +6,18 @@ import {
   type LogConfig,
   type LogEvent,
   PostgresDialect,
+  type PostgresDialectConfig,
+  PostgresDriver,
 } from 'kysely'
 import { defaults, Pool, type PoolConfig, types } from 'pg'
 import type { DB as GeneratedDB } from './generated/types'
 import {
-  type IdleConnectionError,
-  printIdleConnectionError,
-  reportIdleConnectionErrors,
-} from './reportIdleConnectionErrors'
+  type ConnectionError,
+  printConnectionError,
+  reportConnectionErrors,
+} from './reportConnectionErrors'
 
-export type { IdleConnectionError }
+export type { ConnectionError }
 
 export type KyselyLogEvent = LogEvent
 export type DB = GeneratedDB
@@ -29,7 +31,7 @@ export type QueryBuilder = Omit<Kysely<DB>, 'transaction'>
 export type DatabaseConfig = PoolConfig & {
   log?: LogConfig
   /** Prints to stderr by default. A service should pass its own logger. */
-  onIdleConnectionError?: (event: IdleConnectionError) => void
+  onConnectionError?: (event: ConnectionError) => void
 }
 
 export class DatabaseClient {
@@ -41,13 +43,13 @@ export class DatabaseClient {
 
   constructor({
     log,
-    onIdleConnectionError = printIdleConnectionError,
+    onConnectionError = printConnectionError,
     ...config
   }: DatabaseConfig) {
     const pool = new Pool({ types, ...config })
-    reportIdleConnectionErrors(pool, onIdleConnectionError)
+    reportConnectionErrors(pool, onConnectionError)
     this.kysely = new Kysely<DB>({
-      dialect: new PostgresDialect({ pool }),
+      dialect: new Dialect({ pool }),
       log,
     })
   }
@@ -86,5 +88,29 @@ export class DatabaseClient {
 
   close() {
     return this.kysely.destroy()
+  }
+}
+
+class Dialect extends PostgresDialect {
+  constructor(private readonly config: PostgresDialectConfig) {
+    super(config)
+  }
+
+  override createDriver() {
+    return new Driver(this.config)
+  }
+}
+
+/**
+ * On a lost connection the rollback fails too, and Kysely would throw that
+ * error in place of the one that caused the rollback.
+ */
+class Driver extends PostgresDriver {
+  override async rollbackTransaction(
+    ...args: Parameters<PostgresDriver['rollbackTransaction']>
+  ) {
+    try {
+      await super.rollbackTransaction(...args)
+    } catch {}
   }
 }

@@ -6,8 +6,8 @@ import {
 import { env } from '~/env'
 import {
   createConnectionTag,
+  makeConnectionErrorLogger,
   makeDbLogger,
-  makeIdleConnectionErrorLogger,
   pool,
   statementTimeout,
 } from './database'
@@ -30,8 +30,7 @@ export function getTokenDb() {
             log: env.TOKENS_DATABASE_LOG_ENABLED
               ? makeDbLogger('TokenDatabase')
               : undefined,
-            onIdleConnectionError:
-              makeIdleConnectionErrorLogger('TokenDatabase'),
+            onConnectionError: makeConnectionErrorLogger('TokenDatabase'),
           }),
         )
       : createThrowingProxy()
