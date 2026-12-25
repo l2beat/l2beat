@@ -1,4 +1,8 @@
-export { getTokenDbClient, type TokenDbClient } from './client'
+export {
+  getTokenDbClient,
+  isProcedureMissing,
+  type TokenDbClient,
+} from './client'
 export type { Command } from './commands'
 export type {
   AbstractTokenRef,

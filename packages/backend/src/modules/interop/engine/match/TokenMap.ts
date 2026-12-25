@@ -1,6 +1,6 @@
 import type { AbstractTokenRecord } from '@l2beat/database'
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
-import type { TokenDbClient } from '@l2beat/token-backend'
+import { isProcedureMissing, type TokenDbClient } from '@l2beat/token-backend'
 
 export type TokenMap = ReadonlyMap<ChainSpecificAddress, AbstractTokenRecord>
 
@@ -14,16 +14,28 @@ export class TokenMapLoader {
     // Read before the tokens: a change in between then costs one extra
     // download, while the other order would hide it until the next change.
     const version = await this.fetchVersion()
+    if (version === undefined) {
+      return await buildTokenMap(this.tokenDb)
+    }
     if (this.loaded?.version !== version) {
       this.loaded = { version, tokenMap: await buildTokenMap(this.tokenDb) }
     }
     return this.loaded.tokenMap
   }
 
-  private async fetchVersion(): Promise<string> {
+  /** Undefined when token-backend is older than the version procedure. */
+  private async fetchVersion(): Promise<string | undefined> {
     try {
       return await this.tokenDb.abstractTokens.getAllWithDeployedTokensVersion.query()
     } catch (error) {
+      if (
+        isProcedureMissing(
+          error,
+          'abstractTokens.getAllWithDeployedTokensVersion',
+        )
+      ) {
+        return undefined
+      }
       throw new Error('Token DB unavailable for matching', { cause: error })
     }
   }

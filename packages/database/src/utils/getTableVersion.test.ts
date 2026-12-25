@@ -3,8 +3,7 @@ import { describeTokenDatabase } from '../test/tokenDatabase'
 import { getTableVersion } from './getTableVersion'
 
 // Why: a version that misses a change leaves interop matching on stale tokens
-// until the next change. How: real Postgres, because the version is made of
-// the transaction ids Postgres itself assigns.
+// until the next change. How: real Postgres, because it computes the version.
 describeTokenDatabase(getTableVersion.name, (db) => {
   beforeEach(async () => {
     await clear()
@@ -61,9 +60,22 @@ describeTokenDatabase(getTableVersion.name, (db) => {
     expect(await read()).toEqual(versions.at(-1)!)
   })
 
+  it('stays the same when the same rows are written again', async () => {
+    // Why: after a dump and restore or a failover, new transaction ids must
+    // neither force a download nor hide a change. How: rewriting equal rows
+    // gives them new ids, as a restore does.
+    await db.deployedToken.insert(deployedToken('0x01'))
+    const version = await db.deployedToken.getVersion()
+
+    await db.deployedToken.deleteAll()
+    await db.deployedToken.insert(deployedToken('0x01'))
+
+    expect(await db.deployedToken.getVersion()).toEqual(version)
+  })
+
   it('changes when an older transaction commits after a newer one', async () => {
-    // The highest xmin or history id stays the same here, so it would miss
-    // the late commit.
+    // The highest history id stays the same here, so it would miss the late
+    // commit.
     await db.deployedToken.insert(deployedToken('0x01'))
     await db.deployedToken.insert(deployedToken('0x02'))
 

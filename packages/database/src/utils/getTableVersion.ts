@@ -2,24 +2,19 @@ import { sql } from 'kysely'
 import type { DB, QueryBuilder } from '../kysely'
 
 /**
- * Fingerprint of a small table's rows, computed without sending them.
+ * Hash of a small table's contents, computed without sending the rows.
  *
- * Postgres stamps every row version with the transaction that wrote it (xmin),
- * so hashing the primary key with xmin catches writes that skip our code. The
- * highest xmin or history id alone would miss a transaction that started
- * earlier but committed later than one already seen.
+ * It reads whole rows because cheaper marks can miss a change: the highest
+ * history id skips a transaction that commits late, and a failover that loses
+ * the last writes hands their transaction ids (xmin) out again.
  */
-export async function getTableVersion<T extends keyof DB & string>(
+export async function getTableVersion(
   db: QueryBuilder,
-  table: T,
-  primaryKey: (keyof DB[T] & string)[],
+  table: keyof DB & string,
 ): Promise<string> {
-  const key = sql.join(primaryKey.map((column) => sql.ref(column)))
   const { rows } = await sql<{ version: string }>`
-    SELECT coalesce(
-      sum(hashtextextended(concat_ws(':', ${key}, xmin::text), 0)), 0
-    )::text AS version
-    FROM ${sql.table(table)}
+    SELECT coalesce(sum(hash_record_extended(record, 0)), 0)::text AS version
+    FROM ${sql.table(table)} AS record
   `.execute(db)
   return rows[0]?.version ?? '0'
 }

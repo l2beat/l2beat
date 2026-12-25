@@ -197,7 +197,7 @@ export class AbstractTokenRepository extends BaseRepository {
 
   /** Differs after any committed insert, update or delete, raw SQL included. */
   async getVersion(): Promise<string> {
-    return await getTableVersion(this.db, 'AbstractToken', ['id'])
+    return await getTableVersion(this.db, 'AbstractToken')
   }
 
   async getAllSummaries(): Promise<AbstractTokenSummary[]> {

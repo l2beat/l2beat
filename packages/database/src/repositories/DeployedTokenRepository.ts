@@ -272,7 +272,7 @@ export class DeployedTokenRepository extends BaseRepository {
 
   /** Differs after any committed insert, update or delete, raw SQL included. */
   async getVersion(): Promise<string> {
-    return await getTableVersion(this.db, 'DeployedToken', ['chain', 'address'])
+    return await getTableVersion(this.db, 'DeployedToken')
   }
 
   async getAllAssignments(): Promise<DeployedTokenAssignment[]> {
