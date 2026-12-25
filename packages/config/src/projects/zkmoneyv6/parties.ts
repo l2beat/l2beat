@@ -152,10 +152,10 @@ export const zkmoneyv6Parties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'One Aztec Labs key can point a zk.money name at another account at once and redirect a payment you send to it, which your contact would miss. No key can change the portal or take its DAI.',
+      text: 'One Aztec Labs key can point a zk.money name at another account at once. A payment to that name then misses your contact. No key can change the portal or take its DAI.',
       improvement: {
         to: 'good',
-        text: 'Renounce the key that owns the name registry, or delay its changes by 30 days.',
+        text: 'Let Desktop pay an address that the payee shares. Or delay changes to the name registry by 30 days.',
       },
       sources: [
         {
@@ -163,8 +163,8 @@ export const zkmoneyv6Parties = defineParties({
           title: 'The owner can replace the registration contract at once',
         },
         {
-          title: "Each visit to the contact list takes the registry's address",
-          url: `${ZKMONEY_REPO}packages/wallet-features/src/flows/contacts/notUpgradedTags.ts#L15-L40`,
+          title: "Each payment looks up the payee's address in the registry",
+          url: `${ZKMONEY_REPO}packages/wallet-features/src/flows/contacts/contactPay.ts#L148-L172`,
         },
         { contract: 'OxidePortal', title: 'Immutable, without an owner' },
       ],
@@ -218,7 +218,7 @@ export const zkmoneyv6Parties = defineParties({
 export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) for Linux and check it against the hash under [Reference app](#reference-app). We did not rebuild the versions for Windows and macOS. Turn off any system proxy, or Desktop opens the hosted wallet.',
+    text: 'Download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) for Linux and check it against the hash under [Reference app](#reference-app). The [Windows and macOS versions](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#windows-and-macos-builds) hold the same code without a developer signature. Turn off any system proxy, or Desktop opens the hosted wallet.',
     outside: true,
   },
   {
@@ -237,12 +237,16 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Block two servers',
-    text: 'As administrator, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to `/etc/hosts`. Restart Desktop before you deposit. Invites, payment requests and contacts by QR code or link stop working.',
+    text: 'As administrator, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file (`/etc/hosts`, on Windows `C:\\Windows\\System32\\drivers\\etc\\hosts`). Restart Desktop before you deposit. Invites, payment requests and contacts by QR code or link stop working.',
     outside: true,
   },
   {
     name: 'Deposit',
     text: 'Fund each deposit address once. Give outside payers an address your wallet created instead of your name.',
+  },
+  {
+    name: 'Pay',
+    text: 'Desktop looks the name up again for every payment and does not show the address behind it. Start small. Ask your contact on another channel whether each payment arrived before you send the next.',
   },
   {
     name: 'Wait',

@@ -21,7 +21,7 @@ Your recovery phrase derives your public accounts and one private account. The p
 
 ### App
 
-[Hinkal Wallet](https://chromewebstore.google.com/detail/khfjgapjfcdoffmklchibpepboholpbe) is a closed-source Chrome extension. Seconds after you create a wallet, it sends the nullifying key to the enclave, which finds your notes and builds your proofs. With Remote Proving off in Settings, the wallet downloads the pool's notes and proves on your device. Hinkal can read your notes with either setting.
+[Hinkal Wallet](https://chromewebstore.google.com/detail/khfjgapjfcdoffmklchibpepboholpbe) is a closed-source Chrome extension. Seconds after you create a wallet, it sends the nullifying key to the enclave, which finds your notes and builds your proofs. With Remote Proving off in Settings, the wallet downloads the pool's notes and proves on your device. This hides nothing from Hinkal, whose enclave still opens every note. An IP-hiding route does not help either, because the wallet's requests name your accounts.
 
 The wallet reads the chain through fixed public RPC nodes. Hinkal's servers store the list of your public accounts.
 

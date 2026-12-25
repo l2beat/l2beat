@@ -134,7 +134,7 @@ export const tacitStarfishParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'By default Ethereum endpoints tell the page what a share of the pool is worth. If all understate it, one payment can spend most of your balance. The steps replace them with your own node. That takes a command line option of the node and changed settings in Tor Browser.',
+      text: 'By default Ethereum endpoints tell the page what a share of the pool is worth. If all understate it, one payment can spend most of your balance. The steps replace them with your own node, which takes a command line option and changed settings in Tor Browser.',
       improvement: {
         to: 'good',
         text: 'Let the page refuse a share value below 1, where every share starts. Show the most a payment can take before the user confirms it.',
@@ -226,8 +226,12 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Own node',
-    text: `Run an ${toolLink('ethereumNode')} that accepts requests from web pages. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. Tick LAN under Default in NoScript's options. Open the saved file there. In its settings enter \`http://127.0.0.1:8545\`, turn on "Trust only my own node" and save the settings to a file.`,
+    text: `Run an ${toolLink('ethereumNode')} that accepts requests from web pages. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. Tick LAN under Default in NoScript's options.`,
     outside: true,
+  },
+  {
+    name: 'Page settings',
+    text: `Open the saved file in Tor Browser. In its settings replace all endpoints with \`http://127.0.0.1:8545\`, turn on "Trust only my own node" and save the settings to a file. Whenever you load that file, wait until the page shows "Verified by your node".`,
   },
   {
     name: 'Account',

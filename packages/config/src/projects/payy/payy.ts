@@ -39,7 +39,7 @@ export const payy: ScalingProject = {
   reasonsForBeingOther: [REASON_FOR_BEING_OTHER.NO_DA_ORACLE],
   display: {
     redWarning: {
-      text: 'The escrow was [drained](https://x.com/payy_link/status/2105047468639658317) on 24 September 2026. The network has been halted since. Do not deposit funds.',
+      text: 'The escrow was [drained](https://x.com/payy_link/status/2105047468639658317) on 24 September 2026. The network has been halted since. Do not deposit. Two deposits made after the halt are stuck.',
     },
     name: 'Payy',
     slug: 'payy',
@@ -334,6 +334,14 @@ export const payy: ScalingProject = {
       description:
         'Two state updates pay out almost all escrowed USDC for an invalid burn. Payy halts the network.',
       type: 'incident',
+    },
+    {
+      title: 'Refund claims closed',
+      url: 'https://x.com/payy_link/status/2124267989553803611',
+      date: '2026-11-21T00:00:00Z',
+      description:
+        'Payy says it has paid every valid claim above 10 dollars in USDC on Ethereum.',
+      type: 'general',
     },
   ],
   discoveryInfo: getDiscoveryInfo([discovery]),
