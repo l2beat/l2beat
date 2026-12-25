@@ -1,4 +1,4 @@
-import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
+import { defineParties } from '../../common/parties'
 
 import { ADVICE_SNIPPETS as A, adviceLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
@@ -24,7 +24,7 @@ export const zcashNearIntentsParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'Within a year 111,000 transfers of at least 0.26 ZEC, now 200 dollars, entered the shielded pool. Your payout could come from any of them. A similar amount returning soon after yours can still link both swaps.',
+      text: 'In the past year 111,000 transfers of at least 0.26 ZEC, now 200 dollars, entered the shielded pool. Your Ethereum payout could come from any of them. If you swap back a similar amount soon after, the amounts can still link both swaps.',
       sources: [
         {
           title: '110,765 transfers in a year, block rewards left out',
@@ -43,7 +43,7 @@ export const zcashNearIntentsParties = defineParties({
     who: 'Chainapsis, the developer of Vizor',
     privacy: {
       sentiment: 'good',
-      text: 'You run a fixed release that matches its public source.',
+      text: 'You run a fixed release that matches its public source. Its publisher cannot change your copy.',
       sources: [
         {
           section: 'reference-app',
@@ -63,7 +63,7 @@ export const zcashNearIntentsParties = defineParties({
     who: "Intents Technology, Vizor's server, a lightwalletd server and Valar Group",
     privacy: {
       sentiment: 'bad',
-      text: 'Intents Technology sees the addresses and amounts of both swaps. The lightwalletd server, which sends your wallet its blocks, sees when your wallet last synced. Together they can match the two.',
+      text: "Vizor's server and Intents Technology see the addresses and amounts of both swaps. The lightwalletd server, which sends your wallet its blocks, and Valar Group see when it last synced. Together these servers can match your swap into ZEC with your swap back.",
       improvement: {
         to: 'warning',
         text: "Start every wallet's block download at the same weekly height. Send private queries and status checks on a fixed schedule.",
@@ -104,7 +104,7 @@ export const zcashNearIntentsParties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: "Vizor's server says how many decimals a ZEC has. With a false number the wallet sends 10 or 100 times the amount it shows. Intents Technology holds each swap until it pays you.",
+      text: "Vizor's server tells the wallet how to convert your ZEC amount. With a false number the wallet sends 10 or 100 times the amount it shows. Intents Technology holds each swap until it pays you.",
       improvement: {
         to: 'warning',
         text: 'Fix ZEC at 8 decimals in the app.',
@@ -135,7 +135,7 @@ export const zcashNearIntentsParties = defineParties({
     who: 'Two 3/5 NEAR multisigs, 11/16 MPC signers and seven single-key pausers',
     privacy: {
       sentiment: 'good',
-      text: 'Bridge operators hold no key to your shielded payments.',
+      text: 'No keyholder can read what you do with your shielded ZEC. The payout that brings it to you is public.',
       sources: [
         {
           title: "Orchard viewing keys derive from the wallet's spending key",
@@ -145,8 +145,9 @@ export const zcashNearIntentsParties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: 'Any of seven single keys can halt all swaps at once. Only the 3/5 NEAR Intents multisig can resume them.',
-      improvement: ATOMIC_SETTLEMENT,
+      text: 'Any of seven single keys can halt all swaps at once. Two more can each pause the Zcash connector. Only two 3/5 multisigs can resume them.',
+      // Miners of Zcash could still skip a transaction, as on the Monero page.
+      improvement: { ...ATOMIC_SETTLEMENT, to: 'warning' },
       sources: [
         {
           title: 'The role holders and how to read them',
@@ -183,14 +184,24 @@ export const zcashNearIntentsParties = defineParties({
         },
       ],
     },
-    safety: NO_TRUSTED_SETUP,
+    safety: {
+      sentiment: 'good',
+      text: "Zcash's proofs (Halo 2) need no trusted setup and do not use the BN254 curve.",
+      sources: [
+        {
+          title: 'Halo 2 in the current shielded pool (Ironwood)',
+          url: 'https://zips.z.cash/zip-0229',
+          checked: '2026-12-25',
+        },
+      ],
+    },
   },
 })
 
 export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download the AppImage of [Vizor 0.0.73](https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.73) and check it against the hash under [Reference app](#reference-app).',
+    text: 'Download the AppImage of [Vizor 0.0.73](https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.73) and check it against the hash under [Reference app](#reference-app). Write down the recovery phrase before your first swap.',
     outside: true,
   },
   {
@@ -203,10 +214,10 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Hold',
-    text: 'Hold the ZEC for days. Split or merge it with other shielded funds. Open Vizor on other days too, since the lightwalletd server sees when it last synced.',
+    text: 'Hold the ZEC for days. Split or merge it with other shielded funds. Open Vizor on other days too, since the lightwalletd server and Valar Group see when it last synced.',
   },
   {
     name: 'Swap back',
-    text: `Check the available Ironwood balance. Choose an amount that differs from your ZEC payout. ${A.freshAddress}`,
+    text: `Choose an amount that differs from your ZEC payout. ${A.freshAddress}`,
   },
 ]

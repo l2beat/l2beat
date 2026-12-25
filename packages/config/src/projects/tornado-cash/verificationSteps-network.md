@@ -1,8 +1,8 @@
-# What servers learn from the local copy of Tornado Cash
+# Requests of the local copy
 
 Tested on 24 December 2026 with the [reviewed copy](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-app.md) served from `localhost:8080`. Mock servers answered in place of the real ones. No deposit or withdrawal was sent.
 
-## The local copy names itself
+## Origin header
 
 A browser adds the address of the page to each request. For the local copy that is `http://<CID>.ipfs.localhost:8080` in the `Origin` and `Referer` headers.
 
@@ -13,7 +13,7 @@ A browser adds the address of the page to each request. For the local copy that 
 
 Tor Browser's settings for these headers remove `Referer` only. A walk of the IPFS network found ten nodes that announce the copy. Nodes set up as we advise do not announce it, which leaves the number of users unknown.
 
-## Keep the deposit session quiet
+## Quiet deposit session
 
 1. Use Firefox with uBlock Origin 1.78.2 and the filter `*$3p,from=localhost,to=~ethereum-rpc.publicnode.com`.
 2. Open the app. Without the filter it contacted The Graph and Pocket. With the filter it contacted no one and reported that its RPC endpoints are down.
@@ -21,7 +21,7 @@ Tor Browser's settings for these headers remove `Referer` only. A walk of the IP
 
 The app does not use PublicNode by itself. The withdrawal session therefore reaches none of the servers that saw the deposit.
 
-## Leave one deposit out
+## Missing deposit
 
 1. Make a note with the app and add its deposit to 3,000 made-up ones that are newer than the copy's own list.
 2. Paste the note in Tor Browser while The Graph returns all deposits. The app finds the deposit and asks The Graph for the withdrawals.

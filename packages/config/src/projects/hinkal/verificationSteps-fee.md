@@ -1,4 +1,4 @@
-# Can Hinkal raise the fee after you confirm?
+# Fee after confirmation
 
 Hinkal Wallet 0.0.65 charges gas plus 0.25% of the amount. If you pay gas in another token than you send, the wallet converts the 0.25% with prices from Hinkal's server. It asks for them after you confirm.
 

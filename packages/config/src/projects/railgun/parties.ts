@@ -1,12 +1,10 @@
 import { formatSeconds } from '@l2beat/shared-pure'
 import {
+  curvePower,
   defineParties,
-  getForgingCost,
   noticeSentiment,
-  setupPower,
 } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 const RAILOXIDE =
@@ -30,11 +28,11 @@ export function railgunParties(v: {
   } as const
   return defineParties({
     scope:
-      'Shield ETH, pay another Railgun user and unshield ETH to a fresh address on Ethereum with RailOxide.',
+      'Shield ETH, pay another Railgun user and unshield ETH to a fresh address on Ethereum with RailOxide for Linux.',
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'Each unshield names the note tree it spends from. In the current tree at most 915 addresses could have made the same 0.1 ETH unshield. Earlier trees have 2,500 to 6,400.',
+        text: 'Each unshield names the note tree it spends from. New shields enter the current tree, where at most 915 addresses could have made the same 0.1 ETH unshield. Earlier trees have 2,500 to 6,400.',
         improvement: {
           to: 'good',
           text: 'Hide which tree an unshield spends from.',
@@ -52,7 +50,7 @@ export function railgunParties(v: {
       who: 'triamazikamno, the pseudonymous developer of RailOxide',
       privacy: {
         sentiment: 'good',
-        text: 'You run a fixed release that matches its public source.',
+        text: 'You run a fixed release that matches its public source. Its publisher cannot change your copy.',
         sources: [
           {
             section: 'reference-app',
@@ -79,7 +77,7 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'good',
-        text: 'With your own Ethereum node no server looks up your addresses or balances. The submission endpoint and the broadcaster see only your transaction and its screening proof. All other requests go through Tor.',
+        text: 'With your own Ethereum node no server looks up your addresses or balances. The submission endpoint and the broadcaster see only your transaction and its screening proof. Every request except those to your node goes through Tor.',
         sources: [
           {
             title: 'Your own endpoints replace the public ones',
@@ -88,7 +86,7 @@ export function railgunParties(v: {
               'crates/wallet-ops/src/settings/effective.rs#L295-L306',
           },
           {
-            title: 'What a broadcaster receives',
+            title: 'Data a broadcaster receives',
             url:
               RAILOXIDE +
               'crates/wallet-ops/src/desktop/public_broadcaster_submit.rs#L211-L229',
@@ -142,7 +140,7 @@ export function railgunParties(v: {
       },
     },
     keyholders: {
-      who: 'RAIL voters. Nine addresses can each reach the quorum alone.',
+      who: 'RAIL voters (nine each reach the quorum), two single keys',
       privacy: {
         sentiment,
         text: `RAIL voters can change the pool to make every unshield name the shield it came from. The change takes effect ${notice} after they call the vote.`,
@@ -176,7 +174,7 @@ export function railgunParties(v: {
           }
         : {
             sentiment,
-            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. A vote on new proof keys does not show the keys. You can unshield until it takes effect.`,
+            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. After a vote on new proof keys, a single key can still swap them unseen. You can unshield until a vote takes effect.`,
             improvement: LONGER_NOTICE,
             sources: [{ section: 'upgrades-and-governance' }],
           },
@@ -185,9 +183,10 @@ export function railgunParties(v: {
       privacy: {
         sentiment: 'bad',
         text: 'Breaking elliptic curves opens every note and links past payments.',
+
         improvement: {
           to: 'warning',
-          text: 'Encrypt notes to random post-quantum keys in every wallet. Reach 50 depositors who use them.',
+          text: 'Encrypt notes to random post-quantum keys. Reach 50 depositors who use them.',
         },
         sources: [
           {
@@ -200,9 +199,8 @@ export function railgunParties(v: {
           },
         ],
       },
-      safety: setupPower(
-        TRUSTED_SETUPS.Railgun,
-        getForgingCost(TRUSTED_SETUPS.Railgun, 'withdrawals'),
+      safety: curvePower(
+        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool.',
       ),
     },
   })
@@ -216,7 +214,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Connect',
-    text: `Before you unlock a wallet, add a ${toolLink('ethereumNode', 'local Ethereum node')} in RailOxide as the direct endpoint for reads. Remove all public endpoints except one and leave only Submit on for it.`,
+    text: `Before you unlock a wallet, add a ${toolLink('ethereumNode', 'local Ethereum node')} in RailOxide as the direct endpoint for reads. Keep one public endpoint and switch off everything on it except Submit.`,
     outside: true,
   },
   {
@@ -230,7 +228,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Pay in ETH on Ethereum. In a swap through NEAR Intents the operator 1Click holds your funds until delivery.',
+    text: 'Pay in ETH on Ethereum. Skip swaps through NEAR Intents, where the operator 1Click holds your funds until delivery.',
   },
   {
     name: 'Unshield',

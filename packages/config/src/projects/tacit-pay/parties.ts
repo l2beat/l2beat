@@ -1,7 +1,6 @@
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
-import { defineParties, setupPower } from '../../common/parties'
+import { curvePower, defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
 
 export const REFERENCE_PAGE = 'eth:0x0000000d42137547140b0812E1178F025e08bc49'
@@ -95,7 +94,7 @@ export const tacitPayParties = defineParties({
     },
   },
   servers: {
-    who: "Tacit's relay and the public RPC endpoints in the page",
+    who: "Tacit's relay and public RPC endpoints, which the Z DAO can swap",
     privacy: {
       sentiment: 'warning',
       text: 'With one account the RPC endpoints see your deposit addresses and your recipient. Keeping them apart takes a second account from a key you make yourself, opened only in Tor Browser. Requests also show that they come from a saved copy, which few people run.',
@@ -117,20 +116,20 @@ export const tacitPayParties = defineParties({
           checked: '2026-12-24',
           url:
             VERIFICATION +
-            'verificationSteps-app.md#open-a-second-account-in-tor-browser',
+            'verificationSteps-app.md#second-account-in-tor-browser',
         },
       ],
     },
     liveness: {
       sentiment: 'good',
-      text: 'If the relay refuses, you can send the withdrawal from a wallet that has no link to your deposit. Open the page from your own IPFS node for that. Wallets do not reach a saved file.',
+      text: 'If the relay refuses, you can send the withdrawal from a wallet that has no link to your deposit. Open the page from your own IPFS node for that. A wallet cannot connect to a file opened from disk.',
       sources: [
         { title: 'Switch to your own wallet', url: PAGE + '#L5564-L5575' },
         {
           title: 'Wallets on a saved file and on a local copy',
           url:
             VERIFICATION +
-            'verificationSteps-app.md#why-not-a-second-wallet-account',
+            'verificationSteps-app.md#limits-of-a-wallet-account',
           checked: '2026-12-24',
         },
         {
@@ -182,9 +181,10 @@ export const tacitPayParties = defineParties({
     privacy: {
       sentiment: 'bad',
       text: 'Breaking elliptic curves opens the notes of every account that comes from the signature of a used wallet. Accounts from a random key still hide among only 12 addresses.',
+
       improvement: {
         to: 'warning',
-        text: 'Let tacit.finance fill every unused output with an empty note, as anon.wei does. Reach 50 depositors whose accounts come from a random key.',
+        text: 'Open new accounts only from a random key and let every wallet fill unused outputs. Reach 50 new depositors of at least 0.1 ETH.',
       },
       sources: [
         {
@@ -197,9 +197,8 @@ export const tacitPayParties = defineParties({
         },
       ],
     },
-    safety: setupPower(
-      TRUSTED_SETUPS.TacitPay,
-      'The second phase of the trusted setup has 176 contributions. Almost all are anonymous and could come from one party, which could then forge withdrawals.',
+    safety: curvePower(
+      'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool. The trusted setup is weak too, since one party could have made 175 of its 176 contributions.',
       { immutable: true },
     ),
   },
@@ -208,12 +207,12 @@ export const tacitPayParties = defineParties({
 export const tacitPayAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Open [anon.wei](https://anon.wei.limo/) in ${toolLink('torBrowser')}, save it as "Web Page, HTML only" and import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
+    text: `Open [anon.wei](https://anon.wei.limo/) in ${toolLink('torBrowser')}, save it as "Web Page, HTML only" and import the file into ${toolLink('ipfsDesktop')}. The name can move to another version, a saved copy stays the same. Its CID must be \`${PAGE_CID}\`.`,
     outside: true,
   },
   {
     name: 'Second account',
-    text: `Make a random key of 64 characters from 0-9 and a-f, for example with \`openssl rand -hex 32\`. Open the saved file in ${toolLink('torBrowser')}, choose "Paste a key instead" and copy the account's Tacit address. Keep the key, which alone opens this account.`,
+    text: `Make a random key of 64 characters from 0-9 and a-f, for example with \`openssl rand -hex 32\`. Open the saved file in ${toolLink('torBrowser')}, choose "Paste a key instead" and copy the account's Tacit address. Keep the key. If you lose it, the funds are lost.`,
     outside: true,
   },
   {

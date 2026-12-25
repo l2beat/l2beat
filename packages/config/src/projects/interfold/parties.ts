@@ -1,5 +1,4 @@
-import { defineParties, setupPower } from '../../common/parties'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
+import { curvePower, defineParties } from '../../common/parties'
 import type { PrivacyAdviceStep } from '../../types'
 
 const GOV =
@@ -20,7 +19,7 @@ export function interfoldParties(v: {
   safeA: string
   exitDays: number
 }) {
-  const upgradeDelay = `Delay every multisig change by ${v.exitDays + 7} days, 7 more than leaving the escrow takes.`
+  const upgradeDelay = `Delay every change to the escrow and its exit fee by ${v.exitDays + 7} days, 7 more than leaving takes.`
   return defineParties({
     scope:
       'Lock FOLD on Ethereum, cast a secret ballot in an Interfold governance vote and withdraw the FOLD.',
@@ -35,7 +34,7 @@ export function interfoldParties(v: {
         sources: [
           {
             title: 'Addresses per vote',
-            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#count-the-addresses-in-a-vote',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#addresses-per-vote',
             checked: '2026-12-24',
           },
           {
@@ -80,7 +79,7 @@ export function interfoldParties(v: {
       who: "Interfold's ballot server and its blockchain read endpoints",
       privacy: {
         sentiment: 'bad',
-        text: "Interfold's node gives your browser the key that encrypts your ballot. With a false key Interfold can read your choice. Ethereum rejects such a ballot, which the same node can hide from you.",
+        text: "Interfold's node gives your browser the key that encrypts your ballot. With a false key Interfold can read your choice. Your ballot then does not count, which the same node can hide from you.",
         improvement: {
           to: 'good',
           text: "Publish a release with a setting for the user's own node.",
@@ -98,7 +97,7 @@ export function interfoldParties(v: {
       },
       liveness: {
         sentiment: 'warning',
-        text: 'Interfold runs both endpoints that the app reads the blockchain from. Using your own node means building the app yourself.',
+        text: "The app reads the blockchain only through Interfold's two endpoints. Your own node replaces them only in a build you make yourself. With a false key they can also void your ballot and hide that from you.",
         improvement: {
           to: 'good',
           text: "Publish a release with a setting for the user's own node.",
@@ -128,13 +127,14 @@ export function interfoldParties(v: {
       },
     },
     keyholders: {
-      who: `Two ${v.safeA} multisigs with the same signers, ${v.members} ciphernodes per vote`,
+      who: `Two ${v.safeA} multisigs with the same signers, Interfold's ballot signer, ${v.members} ciphernodes`,
       privacy: {
         sentiment: 'bad',
         text: `Any ${v.decryptionThreshold} of the ${v.members} ciphernodes drawn for a vote can decrypt every ballot in it. Either Interfold multisig can shrink the committee of future votes or replace the program that adds up the ballots without notice.`,
+
         improvement: {
           to: 'warning',
-          text: 'Let users rebuild the program that adds up the ballots and an enclave image that every ciphernode must prove it runs. Delay changes to the program and the committee size by 7 days.',
+          text: 'Publish a build recipe for the program that adds up the ballots and for an enclave image that every ciphernode proves it runs. Delay changes to the program and the committee size by 7 days.',
         },
         sources: [
           {
@@ -154,6 +154,7 @@ export function interfoldParties(v: {
       liveness: {
         sentiment: 'bad',
         text: "Every ballot needs a signature from Interfold's server, even one you submit from your own wallet. Without it you cannot vote. Either Interfold multisig can also lock your FOLD by upgrading the escrow.",
+
         improvement: {
           to: 'warning',
           text: `Accept ballots onchain without Interfold's signature. ${upgradeDelay}`,
@@ -171,6 +172,7 @@ export function interfoldParties(v: {
       safety: {
         sentiment: 'bad',
         text: `Either Interfold multisig, both ${v.safeA} with the same signers, can upgrade the escrow without notice and take your locked FOLD.`,
+
         improvement: {
           to: 'warning',
           text: upgradeDelay,
@@ -185,10 +187,11 @@ export function interfoldParties(v: {
     codebreaker: {
       privacy: {
         sentiment: 'warning',
-        text: 'Breaking elliptic curves leaves recorded ballots encrypted. It lets an attacker submit one ballot per vote as the total. The ciphernodes then decrypt that ballot and publish a false result.',
+        text: 'Breaking elliptic curves opens no recorded ballot directly. An attacker can pass off one ballot per vote as the total, which the ciphernodes then decrypt and publish.',
+
         improvement: {
           to: 'good',
-          text: 'Have ciphernodes recompute the total before they decrypt it. Accept only ballots with post-quantum signatures and proofs.',
+          text: 'Prove the winning option without publishing the total of each option. Have ciphernodes recompute that total before they decrypt it and accept only ballots with post-quantum signatures and proofs.',
         },
         sources: [
           {
@@ -210,23 +213,9 @@ export function interfoldParties(v: {
           },
         ],
       },
-      // The ballot and decryption proofs use Aztec Ignition (176 participants).
-      // The tally proof uses challenge_0085 of the Perpetual Powers of Tau, so
-      // 84 contributions. The weaker setup decides.
-      safety: {
-        ...setupPower(
-          TRUSTED_SETUPS.Halo2KZG,
-          'Forging the result of a vote takes the secrets of all 84 contributions to the trusted setup of the tally proof. The escrow checks no proofs.',
-        ),
-        sources: [
-          {
-            title:
-              'The tally verifier holds the setup point after contribution 84',
-            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#match-the-tally-verifier-to-its-trusted-setup',
-            checked: '2026-12-24',
-          },
-        ],
-      },
+      safety: curvePower(
+        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge ballots in your name and the result of a vote. A forged proof cannot touch your locked FOLD.',
+      ),
     },
   })
 }

@@ -1,6 +1,6 @@
-import { defineParties, setupPower } from '../../common/parties'
+import { curvePower, defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
-import type { PrivacyAdviceStep, TrustedSetup } from '../../types'
+import type { PrivacyAdviceStep } from '../../types'
 
 const SRC =
   'https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/'
@@ -13,17 +13,17 @@ const SELF_RECOVERY = {
 } as const
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source. Put each release on IPFS with a build recipe that gives the same hash.',
+  text: 'Publish the private layer of the hosted app or drop it. Put each release on IPFS with a build recipe that gives the same hash.',
 } as const
 
-export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
+export function zkapiParties(v: { noteTtl: string }) {
   return defineParties({
     scope:
       'Deposit ETH, query the default model through Open Anonymity chat and withdraw the unused balance.',
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend.',
+        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend. Only a disputed escape publishes the time and budget of one request.',
         sources: [
           { contract: 'ZkApiVault' },
           {
@@ -66,10 +66,10 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
       who: 'Open Anonymity, OpenRouter and the model provider',
       privacy: {
         sentiment: 'bad',
-        text: 'Only ten active deposits could have paid for a request on 20 December 2026. Open Anonymity sees the time and price tier of each request. The model provider can read your prompts.',
+        text: 'Only ten active deposits could have paid for a request on 20 December 2026. Open Anonymity sees the time and price tier of each request. OpenRouter and the model provider can read your prompts.',
         improvement: {
           to: 'warning',
-          text: 'Reach 50 active deposits with enough credit for the same price tier. Round charges so that a withdrawal does not reveal a single request.',
+          text: 'Reach 50 active deposits with enough credit for the same price tier. Round charges, since the total spend at withdrawal can match known requests.',
         },
         sources: [
           {
@@ -123,19 +123,24 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
     keyholders: {
       who: "One owner key and Open Anonymity's signing keys",
       privacy: {
-        sentiment: 'good',
-        text: 'No key in the vault reveals which deposit paid for a request.',
+        sentiment: 'warning',
+        text: 'Open Anonymity can withhold your new balance after a request. An escape with the old balance then shows it which request was yours. No key reveals any other request.',
+        improvement: {
+          to: 'good',
+          text: 'In the next vault, let an escape prove that its balance is unspent without a number that a past request also carries.',
+        },
         sources: [
           {
-            title: "A request's public inputs name no deposit",
-            url: `${SRC}protocol/rust/crates/zkapi-proof/src/groth16.rs#L373-L399`,
+            contract: 'ZkApiVault',
+            title:
+              'initiateEscapeWithdrawal publishes the nullifier, challengeEscapeWithdrawal matches it to a request',
           },
         ],
       },
       liveness: {
         sentiment: 'bad',
         text: 'The owner, a single key, can pause deposits and new withdrawals without notice. An escape, the exit without Open Anonymity, still completes if it started before the pause.',
-        improvement: SELF_RECOVERY,
+        improvement: { ...SELF_RECOVERY, to: 'good' },
         sources: [
           {
             contract: 'ZkApiVault',
@@ -145,7 +150,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can also hold it until then. It can keep back the signed balance after a request, then cancel your escape with that request.`,
+        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result alone. It withholds your new balance after a request, then disputes your escape because the old one is outdated.`,
         improvement: SELF_RECOVERY,
         sources: [
           {
@@ -171,9 +176,8 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
           },
         ],
       },
-      safety: setupPower(
-        setup,
-        'One party ran the trusted setup alone. If it kept the secret, it can forge withdrawals and empty the vault.',
+      safety: curvePower(
+        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the vault. The one party that ran the trusted setup can too, if it kept the secret.',
         { immutable: true },
       ),
     },
@@ -189,7 +193,7 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   },
   {
     name: 'Deposit',
-    text: 'Fund the address the app shows from any wallet. No wallet then connects to the session that sends your requests.',
+    text: 'Send ETH from any wallet to the address the app shows. Connect no wallet to the app, which would tie it to your requests.',
   },
   {
     name: 'Chat',

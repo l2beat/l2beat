@@ -123,7 +123,7 @@ export const moneroCakeWallet: BaseProject = {
     anonymitySet: {
       type: 'not-applicable',
       description:
-        'Each Monero spend names 16 possible outputs. Each transfer to yourself multiplies the candidates by about 30.',
+        'Each Monero spend names 16 possible outputs. Each transfer to yourself multiplies the candidates by at least 16.',
     },
     software:
       'Cake Wallet and Monero are open source. Cake states that its release builds are not reproducible.',

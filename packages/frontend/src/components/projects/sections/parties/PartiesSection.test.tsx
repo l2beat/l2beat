@@ -1,7 +1,4 @@
-import {
-  defineParties,
-  NO_TRUSTED_SETUP,
-} from '@l2beat/config/build/common/parties'
+import { defineParties } from '@l2beat/config/build/common/parties'
 import { expect } from 'earl'
 import upperFirst from 'lodash/upperFirst'
 import { IMPROVEMENTS } from '~/components/parties/partyDetails'
@@ -35,7 +32,7 @@ const parties = defineParties({
     safety: low,
   },
   keyholders: { privacy: low, liveness: low, safety: low },
-  codebreaker: { privacy: low, safety: NO_TRUSTED_SETUP },
+  codebreaker: { privacy: low, safety: low },
 })
 
 function renderSection(isUnderReview = false) {
@@ -45,7 +42,6 @@ function renderSection(isUnderReview = false) {
         id="sovereignty"
         title="Sovereignty"
         sectionOrder="2"
-        projectName="Example"
         parties={parties}
         isUnderReview={isUnderReview}
       />,

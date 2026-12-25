@@ -1,6 +1,6 @@
-import { defineParties, getForgingCost, setupPower } from '../../common/parties'
+import { BN254_ADVISORY_SOURCE } from '../../common/bn254Advisory'
+import { defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 const ZKMONEY_REPO =
@@ -18,7 +18,7 @@ export const zkmoneyv6Parties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 90 addresses could have made the same 200 DAI withdrawal. Your zk.money name and its Aztec address are public too.',
+      text: 'About 90 addresses could have made the same 200 DAI withdrawal.',
       improvement: {
         to: 'good',
         text: 'Reach 1,000 depositors of at least 200 DAI who keep their funds in the pool.',
@@ -53,15 +53,16 @@ export const zkmoneyv6Parties = defineParties({
     who: "Aztec Labs' services, Alchemy, XMTP and PublicNode",
     privacy: {
       sentiment: 'warning',
-      text: "Desktop sends Aztec Labs your account's key ID while its home screen is open and later each withdrawal address. Aztec Labs can match the two by time. Blocking two servers, running your own nodes and hiding your IP prevents that.",
+      text: "Desktop sends Aztec Labs your account's key ID while the Accounts or Wallet screen is open and later each withdrawal address. Aztec Labs can match the two by time. Keeping them apart takes two blocked servers, your own nodes and an IP-hiding route.",
+
       improvement: {
         to: 'good',
-        text: 'Stop sending the key ID, spent notes and withdrawal recipients to Aztec Labs and XMTP. Route all requests through a built-in IP-hiding network.',
+        text: 'Stop sending the key ID and withdrawal recipients to Aztec Labs and XMTP. Route all requests, including lookups of spent notes, through a built-in IP-hiding network.',
       },
       sources: [
         {
-          title: 'What Desktop sends, and the test with both servers blocked',
-          url: RECOVERY + '#check-the-app-without-the-account-service',
+          title: 'Requests of Desktop with and without both servers',
+          url: RECOVERY + '#app-without-the-account-service',
           checked: '2026-12-24',
         },
       ],
@@ -113,9 +114,10 @@ export const zkmoneyv6Parties = defineParties({
     privacy: {
       sentiment: 'warning',
       text: 'The enclave reads every payment and withdrawal it signs. Anyone can rebuild the only image it may run. AWS Nitro keeps the contents from the host.',
+
       improvement: {
         to: 'good',
-        text: 'Deploy portals that settle on the Aztec proof alone.',
+        text: 'Deploy a version whose payments, withdrawals and refunds need no enclave.',
       },
       sources: [
         {
@@ -130,24 +132,26 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: "Every withdrawal and refund needs a registered enclave's signature. If all signers stop, anyone whom AWS accepts as a customer can register another. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof.",
+      text: "Every payment, withdrawal and refund needs a registered enclave, which anyone whom AWS accepts as a customer can supply. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof. If Aztec governance switches to a new rollup, only public refunds release your funds.",
+
       improvement: {
         to: 'good',
-        text: 'Deploy portals that release funds without an enclave after a fixed wait. Bring forced transactions without a bond to the next Aztec rollup.',
+        text: 'Deploy a version that works without an enclave after at most 7 days and freezes at the earliest 30 days after a new rollup. Let the next Aztec rollup force transactions without a bond or a block proof from the user.',
       },
       sources: [
         {
-          contract: 'OxidePortal',
-          title: 'withdraw() and all three refunds check the signature',
+          title: 'Every transaction needs the signature of an enclave',
+          url: 'https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/guide/introduction.md?plain=1#L5',
         },
         {
-          title: 'How to register an enclave on AWS',
+          title: 'Registering an enclave on AWS',
           url: 'https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/enclave/register.md?plain=1#L3-L9',
         },
         {
           title: "Aztec's bonded escape hatch",
           url: 'https://ethbeat.org/layer2s/projects/aztecnetworkv6#sequencing',
         },
+        { section: 'upgrades-and-governance' },
       ],
     },
     safety: {
@@ -193,17 +197,32 @@ export const zkmoneyv6Parties = defineParties({
         },
       ],
     },
-    safety: setupPower(
-      TRUSTED_SETUPS.AztecIgnition,
-      getForgingCost(TRUSTED_SETUPS.AztecIgnition, 'withdrawals'),
-    ),
+    safety: {
+      sentiment: 'warning',
+      text: "The proofs rest on the BN254 curve, which counts as insecure. A forged withdrawal still needs a registered enclave, which checks every balance itself. Anyone can rebuild the enclave's code.",
+      improvement: {
+        to: 'good',
+        text: 'Deploy a version whose withdrawals need a second proof that does not rest on BN254.',
+      },
+      sources: [
+        {
+          contract: 'OxidePortal',
+          title: 'A withdrawal needs the proof and an enclave signature',
+        },
+        BN254_ADVISORY_SOURCE,
+        {
+          title: 'The enclave compares what goes in and out',
+          url: `${OXIDE}yarn-project/tee-enclave/src/signer.ts#L502-L507`,
+        },
+      ],
+    },
   },
 })
 
 export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download the Desktop release and check it against the hash under [Reference app](#reference-app). Turn off any system proxy, or Desktop opens the hosted wallet.',
+    text: 'Download the Desktop release for Linux and check it against the hash under [Reference app](#reference-app). We rebuilt no other release. Turn off any system proxy, or Desktop opens the hosted wallet.',
     outside: true,
   },
   {
@@ -218,11 +237,11 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Register',
-    text: 'Claim your name from a wallet without a public link to you.',
+    text: 'Claim a drawn name, which lets the app pay the gas on Aztec for you. Use a wallet without a public link to you.',
   },
   {
     name: 'Block two servers',
-    text: 'As administrator, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to `/etc/hosts`, or on Windows to `C:\\Windows\\System32\\drivers\\etc\\hosts`. Restart Desktop before you deposit. Invites, payment requests and contacts by QR code or link stop working.',
+    text: 'As administrator, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to `/etc/hosts`. Restart Desktop before you deposit. Invites, payment requests and contacts by QR code or link stop working.',
     outside: true,
   },
   {

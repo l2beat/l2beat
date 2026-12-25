@@ -1,6 +1,5 @@
-import { defineParties, setupPower } from '../../common/parties'
+import { curvePower, defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
 
 export const CIRCUITS_REPOSITORY =
@@ -50,7 +49,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
   } as const
   return defineParties({
     scope:
-      'Deposit ETH with the Hinkal Wallet extension, pay another Hinkal user and withdraw ETH to a fresh address on Ethereum. Scheduled sends, deposit addresses and bridges are not rated.',
+      'Deposit ETH with the Hinkal Wallet extension, pay another Hinkal user and withdraw ETH to a fresh address on Ethereum. The ratings exclude swaps, scheduled sends, deposit addresses and bridges.',
     public: {
       privacy: {
         sentiment: 'warning',
@@ -105,9 +104,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           },
           {
             title: 'The wallet checks who runs the enclave and skips its code',
-            url:
-              VERIFICATION +
-              'verificationSteps-wallet.md#which-enclaves-does-the-wallet-accept',
+            url: VERIFICATION + 'verificationSteps-wallet.md#accepted-enclaves',
             checked: '2026-12-25',
           },
           {
@@ -152,9 +149,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           },
           {
             title: 'The wallet recomputes the hash it signs',
-            url:
-              VERIFICATION +
-              'verificationSteps-wallet.md#what-does-the-wallet-sign',
+            url: VERIFICATION + 'verificationSteps-wallet.md#signed-fields',
             checked: '2026-12-25',
           },
           { contract: 'Hinkal', title: 'transact checks no deadline' },
@@ -165,7 +160,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       who: `Hinkal's ${v.multisig} multisig`,
       privacy: {
         sentiment: 'bad',
-        text: `With ${v.upgradeDelay} of notice the ${v.multisig} multisig can make every withdrawal name its deposit. It cannot decrypt the notes in the pool.`,
+        text: `After ${v.upgradeDelay} the ${v.multisig} multisig can make every withdrawal name its deposit. It holds no key that opens notes.`,
         improvement: TIMELOCK,
         sources: [
           {
@@ -187,7 +182,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${v.multisig} multisig can replace the verifier after ${v.upgradeDelay} and take the pooled funds.`,
+        text: `The ${v.multisig} multisig can replace the verifier after ${v.upgradeDelay} and take the pooled funds. It can also empty the public accounts of your wallet.`,
         improvement: TIMELOCK,
         sources: [
           { contract: 'Hinkal', title: 'registerVerifiers' },
@@ -216,15 +211,18 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           },
         ],
       },
-      safety: setupPower(
-        TRUSTED_SETUPS.Hinkal,
-        'One unnamed contributor ran the weaker phase of the trusted setup. If they kept its secret, they can forge withdrawals and empty the pool.',
+      safety: curvePower(
+        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool. The one unnamed contributor to the weaker phase of the trusted setup can too, if they kept its secret.',
       ),
     },
   })
 }
 
 export const hinkalAdvice: PrivacyAdviceStep[] = [
+  {
+    name: 'Set up',
+    text: 'Create the wallet with a recovery phrase. A Google sign-up leaves the encrypted phrase with Hinkal.',
+  },
   {
     name: 'Shield',
     text: 'Shield ETH, the token most depositors use.',

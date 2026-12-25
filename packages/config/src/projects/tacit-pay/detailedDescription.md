@@ -1,6 +1,6 @@
 You shield ETH into a private balance, pay any Tacit address and withdraw any part to any address. Who pays whom and how much stays hidden inside the pool. A withdrawal does not show which deposit paid for it. Deposits and withdrawals show address and amount.
 
-The contracts have no owner, pause or upgrade. Tacit's relay submits your transactions by default. You can also send them from a wallet. The Z DAO, a token vote, controls the app's name and the RPC endpoints the app reads.
+The contracts have no owner, pause or upgrade. Tacit's relay submits your transactions by default. You can also send them from a wallet. The Z DAO, a token vote, controls the app's name, its default relay and its RPC endpoints.
 
 ### Architecture
 
@@ -12,10 +12,10 @@ A deposit address is an ordinary address derived from your keys. Anyone can pay 
 
 ### Flow
 
-1. **Sign in.** Your wallet signs a fixed message. The page derives your Tacit keys from the signature. Nothing goes onchain.
-2. **Shield.** You deposit from your wallet, or pay one of your deposit addresses from any wallet and let the relay sweep it. Your address and the amount are public.
-3. **Send.** The page makes the proof on your device and the relay submits it. Nullifiers, note hashes and encrypted memos become public.
-4. **Withdraw.** The relay submits your proof. The pool pays the address you chose and takes the relay's fee from your balance. Recipient and amount are public. The change stays a note.
+1. **Sign in**: Your wallet signs a fixed message. The page derives your Tacit keys from the signature. Nothing goes onchain.
+2. **Shield**: You deposit from your wallet, or pay one of your deposit addresses from any wallet and let the relay sweep it. Your address and the amount are public.
+3. **Send**: The page makes the proof on your device and the relay submits it. Nullifiers, note hashes and encrypted memos become public.
+4. **Withdraw**: The relay submits your proof. The pool pays the address you chose and takes the relay's fee from your balance. Recipient and amount are public. The change stays a note.
 
 ### Keys
 

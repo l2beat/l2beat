@@ -1,4 +1,4 @@
-import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
+import { defineParties, noProofs } from '../../common/parties'
 
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
@@ -21,7 +21,7 @@ export const fluidkeyParties = (v: {
 }) =>
   defineParties({
     scope:
-      'Sign in with your own wallet, receive a payment at a fresh Safe address on Ethereum and spend it in the web app. The ratings exclude names, auto-earn, Hide Trail and bank transfers.',
+      'Sign in with your own wallet, receive a payment at a fresh Safe address on Ethereum and spend it in the web app. The ratings exclude names, auto-earn, sends through exchanges (Hide Trail) and bank transfers.',
     public: {
       privacy: {
         sentiment: 'good',
@@ -39,7 +39,7 @@ export const fluidkeyParties = (v: {
       who: 'Fluidkey, which hosts app.fluidkey.com',
       privacy: {
         sentiment: 'bad',
-        text: 'Fluidkey can change the page at any visit and read your viewing key.',
+        text: 'Fluidkey can change the page at any visit. The page shows every payment you receive.',
         improvement: RELEASE,
         sources: [{ section: 'reference-app', title: 'Hosted web app' }],
       },
@@ -60,17 +60,18 @@ export const fluidkeyParties = (v: {
       who: "Fluidkey's API, indexer and relayer",
       privacy: {
         sentiment: 'bad',
-        text: "Fluidkey's server holds your viewing key and creates every Safe address.",
+        text: "Fluidkey's server holds your viewing key and sees every payment you receive.",
+
         improvement: {
           to: 'good',
-          text: 'Create addresses and find payments on the device with a new viewing key that never leaves it. Let users set their own RPC and relay payments without naming the account.',
+          text: "Create each address and find payments on the device with a new viewing key that never leaves it. Read the chain and send payments through the user's own RPC or a built-in IP-hiding route.",
         },
         sources: [
           {
             title: 'The web app sends the viewing key node at signup',
             url:
               VERIFICATION +
-              'verificationSteps-recovery.md#check-what-the-app-sends-and-signs',
+              'verificationSteps-recovery.md#data-sent-and-signed',
             checked: '2026-12-25',
           },
           {
@@ -81,17 +82,18 @@ export const fluidkeyParties = (v: {
       },
       liveness: {
         sentiment: 'bad',
-        text: "Fluidkey's server gives each Safe a number that you need to compute its key. It can pick one too high to search for and lock the funds. The open recovery app SARA tries numbers in order and finds only low ones.",
+        text: "Fluidkey's server gives each Safe a number that you need to compute its key. It can pick one too high to search for and lock the funds. The open recovery app SARA cannot find a high number that you do not know.",
+
         improvement: {
           to: 'warning',
-          text: 'Let the app derive each Safe itself and refuse numbers far above the last one used.',
+          text: 'Create each address on the device. Refuse numbers more than 1,000 above the last one used.',
         },
         sources: [
           {
             title: 'Safes at numbers that no search reaches',
             url:
               VERIFICATION +
-              'verificationSteps-recovery.md#check-how-high-a-safe-number-can-go',
+              'verificationSteps-recovery.md#highest-safe-number',
             checked: '2026-12-24',
           },
           {
@@ -104,17 +106,18 @@ export const fluidkeyParties = (v: {
       },
       safety: {
         sentiment: 'bad',
-        text: "Fluidkey's server creates your receiving addresses and can return one that is not yours. One confirmation signs every transfer in its list, which can name other recipients and all your Safes.",
+        text: "Fluidkey's server creates your receiving addresses and can return one that is not yours. You confirm once and the app signs every transfer the server lists. The list can name other recipients and all your Safes.",
+
         improvement: {
           to: 'good',
-          text: 'Let the app derive each receiving address itself. Before it signs, let it compare every transfer with the recipient and amount the user entered.',
+          text: 'Create each address on the device. Before the app signs, let it compare every transfer with the recipient and amount the user entered.',
         },
         sources: [
           {
             title: 'One confirmation signs every step the server lists',
             url:
               VERIFICATION +
-              'verificationSteps-recovery.md#check-what-the-app-sends-and-signs',
+              'verificationSteps-recovery.md#data-sent-and-signed',
             checked: '2026-12-25',
           },
         ],
@@ -132,7 +135,7 @@ export const fluidkeyParties = (v: {
       },
       liveness: {
         sentiment: 'good',
-        text: "Your Safe obeys one key that only you can derive. None of Fluidkey's keys can block it.",
+        text: 'Your Safe obeys one key that only you can derive. The two multisigs have no power over it.',
         sources: [
           {
             title: 'Each Safe has one owner and no other setup',
@@ -148,7 +151,7 @@ export const fluidkeyParties = (v: {
             title: "The app's Safes match a 1/1 Safe without modules",
             url:
               VERIFICATION +
-              'verificationSteps-recovery.md#derive-safes-that-fluidkey-has-not-issued',
+              'verificationSteps-recovery.md#safes-fluidkey-never-issued',
             checked: '2026-12-24',
           },
           { contract: 'OffchainResolver' },
@@ -158,7 +161,7 @@ export const fluidkeyParties = (v: {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'Breaking elliptic curves links none of your Safes while your sign-in wallet has never sent a transaction. The app publishes nothing onchain that ties a Safe to your account.',
+        text: 'If your sign-in wallet has never sent a transaction, breaking elliptic curves links none of your Safes. The app publishes nothing onchain that ties a Safe to your account.',
         sources: [
           {
             title: 'A hashed secret separates each one-time owner',
@@ -170,7 +173,10 @@ export const fluidkeyParties = (v: {
           },
         ],
       },
-      safety: NO_TRUSTED_SETUP,
+      safety: noProofs({
+        title: 'Each Safe has one owner and no other setup',
+        url: KIT + 'predictStealthSafeAddress.ts#L238-L252',
+      }),
     },
   })
 
@@ -179,6 +185,11 @@ export const fluidkeyAdvice: PrivacyAdviceStep[] = [
     name: 'Sign in',
     text: `${A.torBrowser} Under Advanced choose Connect Wallet and scan the code with a phone wallet that has never sent a transaction. Skip the Google, Apple, email and Farcaster logins, since Privy then holds part of your key.`,
 
+    outside: true,
+  },
+  {
+    name: 'Back up',
+    text: "Keep the wallet's recovery phrase and your PIN. Without Fluidkey they recover every Safe whose number a search can reach. Never send a transaction from this wallet.",
     outside: true,
   },
   {

@@ -291,7 +291,7 @@ export const zamaCw: BaseProject = {
     unverifiedContracts: [],
   },
   display: {
-    description: `Wrap ERC-20 tokens on Ethereum to hide your balance and payment amounts. A group of ${kmsSignerCount} operators shares the key that decrypts them.`,
+    description: `Wrap ERC-20 tokens on Ethereum to hide your balance and payment amounts. Any ${kmsKeyThreshold} of ${kmsSignerCount} operators together can decrypt them.`,
     detailedDescription: readProjectMarkdown('zama-cw', 'detailedDescription', {
       kmsThreshold,
       kmsSignerCount,
@@ -389,6 +389,7 @@ export const zamaCw: BaseProject = {
     pauserCount: aclPausers.length,
     multisigA: multisigAStats,
     multisigB: multisigBStats,
+    gatewayMultisig: gatewaySafeStats,
   }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.confidentialAmounts,

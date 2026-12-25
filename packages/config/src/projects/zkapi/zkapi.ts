@@ -111,9 +111,9 @@ export const zkapi: BaseProject = {
   // Starts at the vault deployment: the linked Bn254Poseidon library is older.
   ossificationHistory: discovery.getOssificationHistory(sinceTimestamp),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} An immutable verifier checks Groth16 request and withdrawal proofs on BN254, and the operator's signatures are checked only inside them, so anyone who can break the curve can forge withdrawals. The owner can pause new withdrawals at once.`,
+    yellowWarning: `${BN254_ADVISORY} An immutable verifier checks Groth16 request and withdrawal proofs on BN254. Whoever breaks the curve can forge withdrawals and empty the vault. The owner can pause new withdrawals at once.`,
     redWarning: {
-      text: 'The vault owner can block withdrawals until deposits expire and become sweepable to the treasury.',
+      text: 'The vault owner can block withdrawals until your deposit expires. Anyone can then send it to a treasury that the owner chooses.',
       detailAnchor: 'permissions',
     },
     emergencyWarning: discovery.getContractValue<boolean>(
@@ -172,7 +172,7 @@ export const zkapi: BaseProject = {
       },
     ],
   },
-  parties: zkapiParties(setup, values),
+  parties: zkapiParties(values),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.anonymousAccess,
     referenceApp: {
@@ -247,7 +247,7 @@ export const zkapi: BaseProject = {
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],
     promise: {
       protects: 'linkage',
-      text: 'Hides which deposit pays for which API request. Deposits and withdrawals are public. The model provider can read your prompts.',
+      text: 'Hides which deposit pays for which API request. Deposits and withdrawals are public. OpenRouter and the model provider can read your prompts.',
     },
     advice: zkApiAdvice(values),
     compliance: zkApiCompliance,

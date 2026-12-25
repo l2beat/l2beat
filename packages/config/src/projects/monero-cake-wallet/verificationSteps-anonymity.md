@@ -1,4 +1,4 @@
-## Estimate Monero's daily transactions
+## Daily Monero transactions
 
 1. Read 120 blocks, every 180th block down from 3,835,170, with `https://xmrchain.net/api/block/<height>`.
 2. Count the transactions of each block without its coinbase.

@@ -37,12 +37,12 @@ export const ADVICE_SNIPPETS = {
   /** Pools. `relayer` is the project's word for it. */
   relayer: (relayer: string) =>
     `Use a ${relayer} for the exit. No wallet of yours then pays gas for the receiving address.`,
-  largestPool: 'Use the pool with the most depositors.',
-  commonAmounts: 'Split your total into common amounts.',
+  commonAmounts:
+    'Split your total into common amounts such as 0.1 ETH or 200 dollars.',
   /** Set `randomWait` on its step, so the page draws the time. */
-  wait: 'Wait a random time before exiting. Exit only after many others have moved funds in and out.',
+  wait: 'Draw a random time and withdraw then. If few others have used the pool by then, draw again.',
   freshAddress:
-    'Send each exit to a fresh address and spend from it with a separate wallet.',
+    'Use a fresh address each time and spend from it with a separate wallet.',
   /** Hosted web apps that work in Tor Browser. */
   torBrowser: `Open the app in ${toolLink('torBrowser')}.`,
   /** Native apps and anything else Tor Browser cannot run. */

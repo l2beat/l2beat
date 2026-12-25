@@ -24,6 +24,7 @@ export function zamaCwParties(v: {
   pauserCount: number
   multisigA: string
   multisigB: string
+  gatewayMultisig: string
 }) {
   return defineParties({
     scope:
@@ -31,10 +32,11 @@ export function zamaCwParties(v: {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'The amounts you wrap and unwrap are public. They cap what you can have paid. A new address that wraps 100 USDC pays at most 100 cUSDC.',
+        text: 'The amounts you wrap and unwrap are public. They cap what you can have paid. A new address that wraps 100 USDC and receives nothing pays at most 100 cUSDC.',
+
         improvement: {
           to: 'good',
-          text: 'Let users wrap and unwrap through a shared pool that hides which cUSDC account an amount belongs to.',
+          text: 'Let users wrap and unwrap through a shared pool that hides which cUSDC account an amount belongs to. Reach 1,000 users in it.',
         },
         sources: [
           {
@@ -78,8 +80,8 @@ export function zamaCwParties(v: {
     servers: {
       who: "Zama's relay and address screening, blockchain read providers",
       privacy: {
-        sentiment: 'good',
-        text: "Zama's relay cannot see how much you send. The app encrypts the amount on your device.",
+        sentiment: 'UnderReview',
+        text: "The app encrypts the amount on your device with files that Zama's relay names. It checks them against Ethereum. We have not confirmed whose server answers that check.",
         sources: [
           {
             title: 'Encryption in the browser',
@@ -122,7 +124,7 @@ export function zamaCwParties(v: {
       },
     },
     keyholders: {
-      who: `${v.kmsSignerCount} decryption operators, ${v.coprocessorSignerCount} coprocessors, a ${v.multisigA} and a ${v.multisigB} multisig`,
+      who: `${v.kmsSignerCount} decryption operators, ${v.coprocessorSignerCount} coprocessors, ${v.multisigA}, ${v.multisigB} and ${v.gatewayMultisig} multisigs`,
       privacy: {
         sentiment: 'bad',
         text: `Any ${v.kmsKeyThreshold} of the ${v.kmsSignerCount} decryption operators can decrypt every amount. Either governance multisig can also let an observer read all amounts without notice.`,
@@ -143,7 +145,7 @@ export function zamaCwParties(v: {
       },
       liveness: {
         sentiment: 'bad',
-        text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Each transfer also needs signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, which check encrypted amounts. Circle can block a payout after your cUSDC is burned.`,
+        text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Transfers need signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, unwraps from ${v.kmsThreshold} of ${v.kmsSignerCount} decryption operators. Circle can block a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
           text: 'Let anyone who runs the rebuildable enclave join as coprocessor or decryption operator. Let every pause end by itself, delay other changes by 7 days and make WETH the default token.',
@@ -175,7 +177,7 @@ export function zamaCwParties(v: {
     codebreaker: {
       privacy: {
         sentiment: 'bad',
-        text: 'Breaking elliptic curves recovers wallet and governance keys. While the decryption operators answer, those keys open past amounts.',
+        text: 'Breaking elliptic curves reveals your wallet key and the governance keys. With either, an attacker can ask the operators to decrypt your past amounts.',
         improvement: {
           to: 'warning',
           text: 'Let each permission to decrypt a past amount expire. Keep governance from granting new ones for past amounts.',
@@ -201,7 +203,7 @@ export function zamaCwParties(v: {
       // input, so a forged one can hold values that break the balance check.
       safety: {
         sentiment: 'bad',
-        text: 'Every encrypted amount carries a proof. A forged one can mint cUSDC and drain the USDC behind it. Forging takes the setup secrets of at most 13 decryption operators, fewer than the 30 we ask for.',
+        text: 'At most 13 operators ran the trusted setup of the proofs behind encrypted amounts. Whoever holds all their secrets can mint cUSDC and drain the USDC. We ask for at least 30 contributions.',
         improvement: {
           to: 'warning',
           text: 'Hold an announced, open ceremony with at least 30 publicly identified contributors. Publish every contribution.',
@@ -209,7 +211,7 @@ export function zamaCwParties(v: {
         sources: [
           {
             title: 'From a forged input to a minted balance',
-            url: RECOVERY + '#check-what-a-forged-input-could-do',
+            url: RECOVERY + '#effect-of-a-forged-input',
             checked: '2026-12-25',
           },
         ],

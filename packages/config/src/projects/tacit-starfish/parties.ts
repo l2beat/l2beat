@@ -111,7 +111,7 @@ export const tacitStarfishParties = defineParties({
           url: WALLET + 'starfish-v2-wallet.js#L1396-L1406',
         },
         {
-          title: 'What servers see of a local copy',
+          title: 'Requests from a local copy',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md',
           checked: '2026-12-24',
         },
@@ -120,9 +120,10 @@ export const tacitStarfishParties = defineParties({
     liveness: {
       sentiment: 'warning',
       text: 'The page sends a deposit only after a leader, who builds the blocks, accepts it. Tacit runs the only one it lists. If Tacit refuses, you have to run a leader yourself on a large server.',
+
       improvement: {
         to: 'good',
-        text: 'Let the page deposit when no leader answers.',
+        text: 'Let the page deposit when no leader accepts.',
       },
       sources: [
         {
@@ -137,7 +138,7 @@ export const tacitStarfishParties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: 'Your proof fixes recipient and payout. The page asks Ethereum endpoints what a share of the pool is worth. If all of them understate it, one payment can take most of your balance while the page shows less.',
+      text: 'The page asks Ethereum endpoints what a share of the pool is worth. If all of them understate it, one payment can spend most of your balance while the page shows a small amount.',
       improvement: {
         to: 'warning',
         text: 'Let the page refuse a rate below 1.',
@@ -149,7 +150,7 @@ export const tacitStarfishParties = defineParties({
         },
         {
           title: 'A false pool rate under test',
-          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#a-false-pool-rate',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#false-pool-rate',
           checked: '2026-12-24',
         },
       ],
@@ -169,16 +170,17 @@ export const tacitStarfishParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Leaders can skip your payment. You can then post it to Ethereum from the page. After 80 minutes anyone with a large server can produce the block that includes it.',
+      text: 'If leaders skip your payment, you can post it to Ethereum from the page. After 80 minutes anyone with a large server can produce the block that includes it. The 2/5 multisig can end new deposits.',
       improvement: {
         to: 'good',
-        text: 'In the next chain, let users settle an overdue payment on Ethereum with the proof from their own device.',
+        text: 'In the next chain, let users settle an overdue payment on Ethereum with the proof from their own device. Give no one the power to end deposits.',
       },
       sources: [
         {
           title: 'Anyone may land a block once a posted payment is overdue',
           url: CHAIN + '#L1036-L1039',
         },
+        { section: 'upgrades-and-governance' },
       ],
     },
     safety: {
@@ -194,9 +196,10 @@ export const tacitStarfishParties = defineParties({
     privacy: {
       sentiment: 'bad',
       text: 'Breaking elliptic curves opens no note of an account made from 24 words. Your withdrawal still hides among only about 40 addresses.',
+
       improvement: {
         to: 'warning',
-        text: 'Reach 50 depositors of at least 0.1 ETH whose accounts come from 24 words.',
+        text: 'Open new accounts only from 24 words. Reach 50 new depositors of at least 0.1 ETH.',
       },
       sources: [
         {
@@ -211,7 +214,7 @@ export const tacitStarfishParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'Every block needs two independent proofs. Only the SP1 proof rests on a trusted setup and on elliptic curves.',
+      text: 'Every block needs two independent proofs today. Only the SP1 proof rests on a trusted setup and on elliptic curves.',
       sources: [
         {
           contract: 'TacitBlocksV2',
@@ -226,7 +229,7 @@ export const tacitStarfishParties = defineParties({
 export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Open the [reviewed page](${PAGE_LINK}) in ${toolLink('torBrowser')} and save it as "Web Page, HTML only". Import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
+    text: `Open the [reviewed page](${PAGE_LINK}) in ${toolLink('torBrowser')} and save it as "Web Page, HTML only", since the gateway can serve another page. Import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
     outside: true,
   },
   {

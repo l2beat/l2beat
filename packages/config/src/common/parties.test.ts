@@ -1,6 +1,6 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import { defineParties, NO_TRUSTED_SETUP, noticeSentiment } from './parties'
+import { defineParties, noticeSentiment } from './parties'
 
 describe(noticeSentiment.name, () => {
   it('uses the notice left after a forced wait', () => {
@@ -20,7 +20,7 @@ describe(defineParties.name, () => {
     app: { privacy: bad, safety: bad },
     servers: { privacy: good, liveness: good, safety: unreviewed },
     keyholders: { privacy: bad, liveness: good, safety: unreviewed },
-    codebreaker: { privacy: good, safety: NO_TRUSTED_SETUP },
+    codebreaker: { privacy: good, safety: good },
   }
   it('breaks ties by property and preserves known exposures during a review', () => {
     const { slices } = defineParties(config)

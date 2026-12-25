@@ -1,4 +1,4 @@
-import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
+import { defineParties, noProofs } from '../../common/parties'
 import { toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
@@ -19,11 +19,11 @@ const RENOUNCE = {
 
 export const umbraParties = defineParties({
   scope:
-    'Register once, receive ETH at a stealth address on Ethereum and withdraw it in the hosted app.',
+    'Register once, receive ETH at a stealth address on Ethereum and withdraw it in the hosted app. The ratings exclude tokens, which the app withdraws only through ScopeLift’s relayer.',
   public: {
     privacy: {
       sentiment: 'good',
-      text: "If you withdraw to a fresh address, your payment could belong to any of about 12,000 registered accounts. A 2023 study traced 48.5% of withdrawals. Most of those went to the recipient's registered address.",
+      text: "If you withdraw to a fresh address, your payment could belong to any of about 12,000 registered accounts. A 2023 study traced 48.5% of withdrawals, mostly those sent to the recipient's registered address.",
       sources: [
         {
           title: '12,054 accounts registered by 23 December 2026',
@@ -71,9 +71,10 @@ export const umbraParties = defineParties({
     privacy: {
       sentiment: 'bad',
       text: "ScopeLift's indexer learns your registered address. Its API learns the address you withdraw to. The chain shows which payment went there.",
+
       improvement: {
         to: 'good',
-        text: 'Download every announcement and match it on the device. Keep the matches, the registered address and the destination out of every request.',
+        text: 'Download every announcement since the contract was deployed. Give no server the registered address and broadcast withdrawals over a separate IP-hiding route.',
       },
       sources: [
         {
@@ -104,9 +105,10 @@ export const umbraParties = defineParties({
     safety: {
       sentiment: 'warning',
       text: "The payer's RPC provider can swap the public keys it returns and redirect that one payment. Your own provider can quote a false gas price and burn one withdrawal as fees.",
+
       improvement: {
         to: 'good',
-        text: "Let the payer's app verify the registered keys with a light client, without the fallback to the indexer. Cap the gas a withdrawal can spend.",
+        text: "Let the payer's app verify the registered keys with a light client, without the fallback to the indexer. Refuse a gas cost above the one the user has seen.",
       },
       sources: [
         {
@@ -130,14 +132,14 @@ export const umbraParties = defineParties({
       sources: [{ contract: 'Umbra' }],
     },
     liveness: {
-      sentiment: 'bad',
+      sentiment: 'warning',
       text: 'The owner can raise the fee on new payments (toll) without notice or limit. A high toll stops them. Withdrawals pay none.',
       improvement: RENOUNCE,
       sources: [{ contract: 'Umbra', title: 'setToll and sendEth' }],
     },
     safety: {
       sentiment: 'warning',
-      text: "The owner can raise the toll while a payer sends and collect it from that payment. Only the payer's wallet shows the higher total. No key can touch ETH you received.",
+      text: "The app adds the current toll after the payer's last click. If the owner raises it just before, only the total in the payer's wallet shows it. No key can touch ETH you received.",
       improvement: RENOUNCE,
       sources: [
         { contract: 'Umbra', title: 'setToll and collectTolls' },
@@ -167,7 +169,7 @@ export const umbraParties = defineParties({
         },
       ],
     },
-    safety: NO_TRUSTED_SETUP,
+    safety: noProofs({ contract: 'Umbra' }),
   },
 })
 

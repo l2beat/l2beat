@@ -1,7 +1,7 @@
 ---
 title: "How we assess privacy protocols"
 shortTitle: "Privacy methodology"
-description: "How Sovereignty measures who can see private activity, stop ordinary use or take control of funds."
+description: "How the Sovereignty rosette rates who can expose you, stop you or take your funds."
 publishedOn: "2026-10-20"
 authorId: l2beat_research
 tag: Research

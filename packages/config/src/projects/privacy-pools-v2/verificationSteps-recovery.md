@@ -1,4 +1,4 @@
-# Checking recovery in Privacy Pools v2
+# Recovery in Privacy Pools v2
 
 We used the released SDK, Ethereum logs and a custom swap contract to complete payments in both directions on an Ethereum fork. Neither 0xbow’s relayer nor the LI.FI API took part. We used a saved ASP public key and simulated both deposit approvals. A real payment still depends on the ASP publishing both approvals.
 
@@ -65,7 +65,7 @@ Read through the same block. Sort logs by block and log index. Use the same orde
 - [Keystore](https://etherscan.io/address/0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71#readProxyContract) from block 25,884,231. Append `LeafInserted._newLeaf` and replace the indexed leaf on `LeafUpdated`. There were 787 insertions and no updates. The [last insertion](https://etherscan.io/tx/0x6d8cee4eb1d485aa10d889180bd41efe86d990d58c2bdea682316fa7856dc35a#eventlog) and `currentRoot()` both gave `14984146437677681512220202214161392056491622543843031316818049928888641276026`.
 - [PoolVault](https://etherscan.io/address/0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed#readProxyContract) from block 25,884,277. Append each `LeavesInserted._newLeaves` array in order, including spent nullifiers. The 3,274 batches contained 6,537 leaves. The [last batch](https://etherscan.io/tx/0x6b21cde2c7b68b383b3d7e12278c3a38dd1c5adfdafb19c73abb240f451e9c7e#eventlog) and `roots(currentRootIndex())` at index 9 both gave `2282888411125135399962250456379031331942941588421846656769170557258263200269`.
 
-## Check which payments need a backup
+## Payments that need a backup
 
 Restore a fresh SDK instance from the [account key](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/account-key.ts#L19-L74). Pass its address, signature, the Keccak hash of the address bytes and initial revocable key index `0x0` to `KeystoreManager.fromSignature`.
 
@@ -75,7 +75,7 @@ Restore a fresh SDK instance from the [account key](https://github.com/0xbow-io/
 
 The [shared link](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/payment-request-codec.ts#L1001-L1027) replaces the note secrets with placeholders. Save the [request backup](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/components/payment-request-modal-provider.tsx#L797-L807) for requests that hide your address. This also applies if you include your address without [registering a viewing key](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/components/payment-request-modal-provider.tsx#L1654-L1702). We tested SDK storage recovery, not the browser’s file import.
 
-## Test a direct payment on a fork
+## Direct payment on a fork
 
 Fork Ethereum at block 26,659,296 with chain ID 31337. Use fresh test accounts with no code. Advance the timestamp by 12 seconds per transaction. Use SDK 1.2.0 directly without the website or its services.
 
@@ -84,11 +84,11 @@ Use the [release artifacts](https://github.com/0xbow-io/privacy-pools-website-v2
 1. Create two account keys using the [wallet signature](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/sdk-setup.ts#L220-L269). For each account, call `Keystore.setAuthPolicy` then `setViewingKey`. Read back both keys through `viewingKeys`. Extend the rebuilt trees after each transaction.
 2. Call `PPRouterETH.depositExactSharesNative` with 0.2 ETH, a fresh label and empty ASP data. Request 0.1 ppETH and let the router refund the excess ETH. Recover the note from the vault’s `Note` event in a fresh SDK instance. Check its commitment timestamp and confirm `spentNullifiers` is zero for its nullifier.
 3. Prepare a payment of 0.06 ppETH to the second account with 0.04 ppETH change. Use the recipient’s onchain viewing key. Set a separate transaction sender as processor, with empty data and zero public withdrawal. Use a test approval tree containing a dummy leaf followed by the deposit label hash.
-4. **Check the approval boundary.** The unmodified vault rejected this proof with `PoolVault_InvalidASPRoot`. On the fork only, replace the registry with a stub returning the test root. Keep the vault, verifiers, routers and Aave contracts unchanged.
+4. The unmodified vault rejected this proof with `PoolVault_InvalidASPRoot`. On the fork only, replace the registry with a stub returning the test root. Keep the vault, verifiers, routers and Aave contracts unchanged.
 5. Submit the same proof to `PoolVault.transact`. The vault’s ppETH balance stayed constant. The input nullifier was marked spent. Repeating the call failed with `PoolVault_CommitmentAlreadyUsed`. Restore each account separately from its account key and the receipt. Check both output amounts.
 6. Redeem the recipient’s entire note through `withdrawToUnderlying` with a zero-value change note. Name the ETH router as processor and encode a fresh payout address, zero fee recipient, zero fee and zero gas funding. Use a separate submitter. The vault lost exactly 0.06 ppETH. The address gained 60,180,341,851,000,232 wei, matching `WithdrawnToUnderlying`. The payout varies with Aave yield.
 
-## Check what the router accepts
+## Router checks
 
 Open the [withdrawal in block 26,301,248](https://etherscan.io/tx/0x46ba8b71b6f85fc63f5066a6666900bcf0f1aa67a7eecfee3c1a367a1f0f97dc#eventlog). The sender called [PPRouterETH.withdrawToUnderlying](https://etherscan.io/address/0x77613D670BB9fD48A9898D0eac8ebf21B566F960#code) directly. In `WithdrawnToUnderlying`, the recipient matches the sender and the relay fee is zero. The proof names the router as the processor because the router calls the vault.
 
@@ -100,15 +100,15 @@ In [block 26,650,573](https://etherscan.io/tx/0x083d5310c8d92711361f31fc073c22af
 
 Call [RelaySwaps.executeUnwrapped](https://etherscan.io/address/0xd0395c08DD8eA7671a7A65bDca8E473e8E8260a8#code) with the original transaction input, zero value and sender `0x0000000000000000000000000000000000001234` using `eth_call`. At block 26,650,572 it succeeded. At 26,650,573 it returned `PoolVault_CommitmentAlreadyUsed`. Another sender could submit the prepared route. The receipt cannot establish how the route was obtained or whether the ASP approved the new label.
 
-## Prepare a fresh reshield without 0xbow or LI.FI APIs
+## Fresh reshield without APIs
 
-### What to save
+### Saved inputs
 
 A new deposit needs the ASP’s public key to encrypt the data for screening. The [app](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/sdk-setup.ts#L599-L610) checks its [public feed](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/public-asp-cache.ts#L73-L90) and a configured fallback. The onchain list root authenticates the list, not this key.
 
 On 19 December 2026 the [public endpoint](https://api-v2.0xbow.io/public-key) returned `0x3f651e2321b9b78c3690064b025b610942cbf755e28d44726378cf853cfd8f34`. This is a historical test input. With the provider offline, `ASPClient.getASPPublicKey()` raised `ASPUnavailable`. Passing the saved key as `publicKey` let the SDK return it without calling the provider. If the ASP rotates the key, users need a current copy.
 
-### What to replay
+### Replay
 
 Start each direction on a fresh copy of the same fork. Use the account setup and proof files above. Give the deposit, swap, private transfer and redemption separate gas payers. Use another address to receive the final payout.
 
@@ -132,13 +132,13 @@ Start each direction on a fresh copy of the same fork. Use the account setup and
 
 For ETH input, the test contract swapped the ETH it received from the router and called [PPRouterUSDC.depositExactShares](https://etherscan.io/address/0xe76E793d776c1e207aD7a7fa7C57d27420d85110#code). For USDC input, first buy test USDC on the fork with 0.12 ETH and approve the USDC router. The test contract called the USDC router to redeem, swapped into WETH and called [PPRouterETH.depositExactShares](https://etherscan.io/address/0x77613D670BB9fD48A9898D0eac8ebf21B566F960#code). Each swap and new deposit settled in one transaction.
 
-### What the test establishes
+### Result
 
 We checked the swap and payment calldata and logs for both registered addresses, the initial payer and the final payout address. None appeared. The swap publicly links the withdrawal to the new deposit. The recipient sees the new label. Timing, amounts or common gas funding can still link the parties.
 
 The fork funded the gas accounts independently. It did not test live screening, ASP key rotation or the continued availability of the IPFS file. The ASP can stop either deposit as a Keyholder. The Servers rating covers the work of replacing the services while the ASP continues to approve deposits.
 
-## Who keeps the approval list?
+## Hosts of the approval list
 
 On 24 December 2026 we asked the public IPFS router who serves the latest list and the one of 18 December above. Open `https://delegated-ipfs.dev/routing/v1/providers/<CID>` for each identifier. Both answers named two nodes of Pinata and no one else.
 

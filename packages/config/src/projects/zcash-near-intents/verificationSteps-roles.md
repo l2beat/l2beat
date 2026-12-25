@@ -1,4 +1,4 @@
-## Read the role holders of the swap contract
+## Roles in the swap contract
 
 Call `acl_get_permissioned_accounts` with no arguments on `intents.near` through any NEAR RPC. Then read `view_account` and `view_access_key_list` for each holder.
 

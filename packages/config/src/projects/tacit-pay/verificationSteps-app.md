@@ -1,8 +1,8 @@
-# Load the reviewed anon.wei page and keep two accounts apart
+# Saved page and second account
 
 Tested on 24 December 2026 with Tor Browser 16.0.1 and accounts without funds. No payment was sent.
 
-## Check the saved page by its hash
+## Hash of the saved page
 
 1. Open [anon.wei.limo](https://anon.wei.limo/) and save it as "Web Page, HTML only".
 2. Import the file in IPFS Desktop. The CID must be `bafkreib3ssvzqaywi4dvmnc525km2ijn3zlqm7qo7fo44fjr7sxm7xu4ba`.
@@ -16,7 +16,7 @@ cast call 0x0000000d42137547140b0812E1178F025e08bc49 "html()(string)" --rpc-url 
 
 A [rebuild](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/deploy/repin.sh) from the public source gives the same hash.
 
-## Open a second account in Tor Browser
+## Second account in Tor Browser
 
 1. Run `openssl rand -hex 32` and keep the result. It is the only key to the second account.
 2. Open the saved file in Tor Browser. Under Sign in choose "Paste a key instead" and paste the key. The page shows a red warning about its address, which concerns wallet signatures.
@@ -31,7 +31,7 @@ A Tacit address pasted into Send is [read on your device](https://github.com/ERC
 
 Requests also name the copy they come from in the `Origin` header. Mock servers read `http://127.0.0.1:8080` from the copy in IPFS Desktop and `null` from the saved file in Tor Browser 16.0.4. The website sends `https://anon.wei.limo`. Few people send the first two values.
 
-## Why not a second wallet account
+## Limits of a wallet account
 
 A wallet does not connect to the saved file. In Firefox 150 WalletConnect refused this page as a file, and MetaMask did not appear on Starfish's page as a file. Both connected to a page served from `http://127.0.0.1`.
 

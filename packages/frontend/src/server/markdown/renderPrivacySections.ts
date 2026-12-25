@@ -7,6 +7,7 @@ import {
   IMPROVEMENTS,
   PARTY_PROPERTIES,
   PARTY_RATING_LINK,
+  PARTY_SCOPE_LABEL,
 } from '~/components/parties/partyDetails'
 import type { PartiesSectionProps } from '~/components/projects/sections/parties/PartiesSection'
 import type { PrivacyAdviceSectionProps } from '~/components/projects/sections/privacy/PrivacyAdviceSection'
@@ -152,29 +153,23 @@ export function renderPrivacyCompliance({
 export function renderParties(
   {
     parties,
-    projectName,
     referenceApp,
     software,
     hasAdvice,
     isUnderReview,
   }: Pick<
     PartiesSectionProps,
-    | 'parties'
-    | 'projectName'
-    | 'referenceApp'
-    | 'software'
-    | 'hasAdvice'
-    | 'isUnderReview'
+    'parties' | 'referenceApp' | 'software' | 'hasAdvice' | 'isUnderReview'
   >,
   level: number,
 ) {
   return joinBlocks([
-    parties.scope,
+    `**${PARTY_SCOPE_LABEL}:** ${parties.scope}`,
     link(PARTY_RATING_LINK, PRIVACY_METHODOLOGY_PATH),
     hasAdvice
       ? `We assume you follow the privacy steps${referenceApp ? ' with the reference app' : ''}.`
       : '',
-    isUnderReview ? '' : renderImprovements(parties, projectName),
+    isUnderReview ? '' : renderImprovements(parties),
     referenceApp ? renderReferenceApps(referenceApp) : '',
     software ? joinBlocks(['**Software**', software]) : '',
     ...parties.slices.map((slice) =>
@@ -190,7 +185,7 @@ export function renderParties(
   ])
 }
 
-function renderImprovements(parties: ProjectParties, projectName: string) {
+function renderImprovements(parties: ProjectParties) {
   const changes = getPartyImprovements(parties).flatMap((role) =>
     role.changes.map(({ powers, text }) => {
       const colours = powers.map(
@@ -202,7 +197,7 @@ function renderImprovements(parties: ProjectParties, projectName: string) {
   )
   if (changes.length === 0) return ''
   return joinBlocks([
-    `**${IMPROVEMENTS.getTitle(projectName)}**`,
+    `**${IMPROVEMENTS.title}**`,
     `${IMPROVEMENTS.intro} ${link(IMPROVEMENTS.report.title, IMPROVEMENTS.report.url)}.`,
     bulletList(changes),
   ])

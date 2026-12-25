@@ -10,9 +10,9 @@ Each balance is a set of notes. A note holds an amount of USDC and an owner key.
 
 ### Flow
 
-1. **Deposit.** The app gave each wallet one fixed deposit address. You sent USDC there. Payy's relayer moved it into the RollupV1 contract with your signed authorization. Address and amount were public.
-2. **Send.** Your phone proved the payment and submitted it to Payy's node. The note reached the recipient through Payy's registry, encrypted to the recipient's key, or as a payment link whose URL held the note's secret.
-3. **Withdraw.** You burned notes for a public Ethereum payout. The next state update paid the recipient or reimbursed a whitelisted account that had advanced the funds. Card top-ups paid the issuer's contract. The amount was public.
+1. **Deposit**: The app gave each wallet one fixed deposit address. You sent USDC there. Payy's relayer moved it into the RollupV1 contract with your signed authorization. Address and amount were public.
+2. **Send**: Your phone proved the payment and submitted it to Payy's node. The note reached the recipient through Payy's registry, encrypted to the recipient's key, or as a payment link whose URL held the note's secret.
+3. **Withdraw**: You burned notes for a public Ethereum payout. The next state update paid the recipient or reimbursed a whitelisted account that had advanced the funds. Card top-ups paid the issuer's contract. The amount was public.
 
 ### Keys
 

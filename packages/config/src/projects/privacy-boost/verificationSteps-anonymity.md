@@ -1,4 +1,4 @@
-# How many addresses could have made the same 0.1 ETH withdrawal?
+# Crowd at 0.1 ETH
 
 At [Base block 74,400,121](https://basescan.org/block/74400121), 23 December 2026, 11 addresses had deposited at least 0.1 WETH at once and not taken it back.
 

@@ -1,4 +1,4 @@
-# Sending from a Safe without Safe Labs
+# Payments without Safe Labs
 
 On 24 December 2026 two owners sent payments from 2/2 Safes on a local fork of Ethereum. They used two released apps other than Safe{Wallet}. Neither app contacted Safe Labs.
 

@@ -1,4 +1,4 @@
-# Which servers does the wallet use?
+# Wallet servers
 
 The [Privacy Boost wallet](https://app.privacyboost.io) fixes its servers in the page. We read the scripts it served on 25 December 2026. To repeat this, open the page, search the loaded scripts for the strings below and compare the SHA-256.
 

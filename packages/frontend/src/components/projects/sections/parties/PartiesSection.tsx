@@ -8,6 +8,7 @@ import {
   PARTY_PROPERTIES,
   PARTY_RATING_LINK,
   PARTY_RISK,
+  PARTY_SCOPE_LABEL,
 } from '~/components/parties/partyDetails'
 import { GrissiniStick } from '~/components/rosette/grissini/GrissiniStick'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
@@ -29,7 +30,6 @@ import { PartyNavigation } from './PartyNavigation'
 
 export interface PartiesSectionProps extends ProjectSectionProps {
   parties: ProjectParties
-  projectName: string
   referenceApp?: PrivacyReferenceApp
   software?: string
   hasAdvice?: boolean
@@ -37,7 +37,6 @@ export interface PartiesSectionProps extends ProjectSectionProps {
 
 export function PartiesSection({
   parties,
-  projectName,
   referenceApp,
   software,
   hasAdvice,
@@ -51,7 +50,9 @@ export function PartiesSection({
           isUnderReview={sectionProps.isUnderReview}
         />
         <div className="space-y-1 text-pretty text-paragraph-15 md:text-paragraph-16">
-          <p>{parties.scope}</p>
+          <p>
+            <strong>{PARTY_SCOPE_LABEL}:</strong> {parties.scope}
+          </p>
           {hasAdvice && (
             <p>
               We assume you follow the{' '}
@@ -69,9 +70,7 @@ export function PartiesSection({
           </CustomLink>
         </div>
       </div>
-      {!sectionProps.isUnderReview && (
-        <PartyImprovements parties={parties} projectName={projectName} />
-      )}
+      {!sectionProps.isUnderReview && <PartyImprovements parties={parties} />}
       {referenceApp ? (
         <PrivacyReferenceApps app={referenceApp} software={software} />
       ) : software ? (

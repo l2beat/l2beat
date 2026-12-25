@@ -203,7 +203,7 @@ export const privacyBoost: BaseProject = {
   addedAt: UnixTime.fromDate(new Date('2026-08-18')),
   discoveryInfo: getDiscoveryInfo([discovery]),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} The pool checks its Groth16 proofs on BN254. The admin multisig can replace all five verifiers at once.`,
+    yellowWarning: `${BN254_ADVISORY} The pool checks its Groth16 proofs on BN254. Whoever breaks the curve can forge withdrawals and empty the pool. The admin multisig can replace all five verifiers at once.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -226,8 +226,8 @@ export const privacyBoost: BaseProject = {
         portalSweepFee: formatBasisPoints(portalSweepFeeBps),
         maxForcedInputs: String(maxForcedInputs),
         giftRoutes: publicGiftExitLive
-          ? 'Both run through the relay or through a public gift exit.'
-          : 'Both run through the relay. The public gift exit reverts because its verifier holds no key.',
+          ? 'Both work through the relay or a public gift exit.'
+          : 'Both need the relay, since the verification key of the public route was never set.',
       },
     ),
     links: {
@@ -404,10 +404,11 @@ export const privacyBoost: BaseProject = {
       },
     ],
   },
-  parties: privacyBoostParties(
-    adminMultisigStats,
-    formatSeconds(forcedWithdrawalDelay, { fullUnit: true }),
-  ),
+  parties: privacyBoostParties({
+    adminMultisig: adminMultisigStats,
+    operatorMultisig: operatorMultisigStats,
+    delay: formatSeconds(forcedWithdrawalDelay, { fullUnit: true }),
+  }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {

@@ -1,4 +1,4 @@
-# Checking Railgun recovery without a list service
+# Recovery without the list service
 
 The [RailOxide 0.3.0-rc.4 planner](https://github.com/triamazikamno/railoxide/blob/07e644780d065f32dc9fb8cd891f7941955379a6/crates/wallet-ops/src/utxos.rs#L90-L111) excludes notes without a valid Private Proof of Innocence (PPoI) status. The [wallet library](https://github.com/triamazikamno/railgun-rust/blob/ef7cf63e977a26081003b88ea122365ec8da62b5/crates/core/src/utxo.rs#L110-L116) treats a missing status as ineligible. Changing the gas payer leaves that check in place.
 

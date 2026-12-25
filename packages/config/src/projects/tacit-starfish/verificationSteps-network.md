@@ -1,4 +1,4 @@
-# What servers learn from a local copy of tacit.wei
+# Local copy of tacit.wei
 
 Tested on 24 December 2026 with the reviewed page, SHA-256 `4e966f5265fb3f13d3f03abce64d6bde37f52fa5e24969b9bda3178216f4c756`. Mock servers answered in place of the real ones. No payment was sent.
 
@@ -16,7 +16,7 @@ Tested on 24 December 2026 with the reviewed page, SHA-256 `4e966f5265fb3f13d3f0
 
 Deposits from one copy and withdrawals from the other carry different values. Both values are rare next to the website's. A server that sees both sessions can guess that they belong together.
 
-## A false pool rate
+## False pool rate
 
 We ran the page's own [send function](https://github.com/z0r0z/tacit/blob/623bb29f62b0f6029f15a47416fa394b94ec3301/dapp/starfish/wallet/starfish-v2-wallet.js#L197-L232) with made-up notes.
 

@@ -1,6 +1,5 @@
-import { defineParties, getForgingCost, setupPower } from '../../common/parties'
+import { curvePower, defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 // The ambire-common submodule of Ambire 7.3.2 (tag v7.3.2 at 0dad330), whose
@@ -62,13 +61,13 @@ export function privacyPoolsParties(multisig: string) {
       },
     },
     servers: {
-      who: "Ambire's RPC, 0xbow's list feed, Fast Relay and Cloaked Relay",
+      who: "Ambire's RPC, fatlabs' CDN, 0xbow's list feed, Fast Relay and Cloaked Relay",
       privacy: {
         sentiment: 'warning',
         text: "By default Ambire's RPC sees your depositing account and your recipient. Each relayer you ask sees recipient and amount. Keeping deposit and recipient apart takes a second browser profile and an IP-hiding route for the whole computer.",
         improvement: {
           to: 'good',
-          text: 'Send the requests of each private account through its own Tor or Nym route inside Ambire. Look up all approved depositors at once.',
+          text: 'Send the requests of each private account through its own Tor or Nym route inside Ambire. Use another route for the check of which depositors use Ambire.',
         },
         sources: [
           {
@@ -85,17 +84,18 @@ export function privacyPoolsParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: '0xbow publishes the approval list (ASP) that every private withdrawal needs. Ethereum shows only its root and IPFS address. We found no other copy.',
+        text: "0xbow publishes the approval list (ASP) that every private withdrawal needs. Ethereum stores only its root and IPFS address. On IPFS we found only 0xbow's copy.",
+
         improvement: {
-          to: 'warning',
-          text: 'Publish every change to the approval list on Ethereum.',
+          to: 'good',
+          text: 'Publish every change to the approval list on Ethereum. Let Ambire read it there and withdraw without a relayer.',
         },
         sources: [
           {
-            title: 'Who serves the approval list',
+            title: 'Hosts of the approval list',
             url:
               VERIFICATION +
-              'verificationSteps-recovery.md#who-keeps-the-approval-list',
+              'verificationSteps-recovery.md#hosts-of-the-approval-list',
             checked: '2026-12-24',
           },
         ],
@@ -119,10 +119,11 @@ export function privacyPoolsParties(multisig: string) {
       who: `One key of 0xbow and the ${multisig} Privacy Pools multisig`,
       privacy: {
         sentiment: 'bad',
-        text: '0xbow can publish an approval list (ASP) that holds only your deposit. Your next withdrawal then points to it. Ambire checks the list against the chain and does not count its depositors.',
+        text: '0xbow and the 2/4 multisig can each publish an approval list (ASP) that holds only your deposit. Your next withdrawal then reveals your deposit. Ambire checks the list against the chain and does not count its depositors.',
+
         improvement: {
           to: 'good',
-          text: 'Let Ambire refuse any approval list with fewer than 1,000 depositors of at least 0.1 ETH.',
+          text: 'Let Ambire refuse an approval list unless at least 1,000 earlier approved depositors remain on it. Count only deposits of at least 0.1 ETH.',
         },
         sources: [
           {
@@ -130,7 +131,7 @@ export function privacyPoolsParties(multisig: string) {
             title: 'updateRoot: a new list applies at once',
           },
           {
-            title: 'What Ambire checks on the list',
+            title: "Ambire's checks of the list",
             url: KOHAKU + 'state/thunks/syncAspThunk.ts#L22-L57',
           },
         ],
@@ -140,7 +141,7 @@ export function privacyPoolsParties(multisig: string) {
         text: `0xbow can drop your deposit from the approval list or never add it. The ${multisig} multisig can stop all private withdrawals at once. You can then only take the deposit back publicly to the depositing address (ragequit).`,
         improvement: {
           to: 'warning',
-          text: `Let anyone post an approval list that withdrawals accept. Delay every change by the ${multisig} multisig by 7 days.`,
+          text: `Let withdrawals also accept approval lists from other publishers. Delay every change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {
@@ -181,9 +182,8 @@ export function privacyPoolsParties(multisig: string) {
           },
         ],
       },
-      safety: setupPower(
-        TRUSTED_SETUPS.PrivacyPools,
-        getForgingCost(TRUSTED_SETUPS.PrivacyPools, 'withdrawals'),
+      safety: curvePower(
+        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pools.',
         { immutable: true },
       ),
     },
@@ -193,11 +193,11 @@ export function privacyPoolsParties(multisig: string) {
 export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: 'Check the [Ambire release zip](https://github.com/AmbireTech/extension/releases/tag/v7.3.2) against the hash under [Reference app](#reference-app). Extract it and load it unpacked in your browser.',
+    text: "Check the [Ambire release zip](https://github.com/AmbireTech/extension/releases/tag/v7.3.2) against the hash under [Reference app](#reference-app) and extract it. On Chrome's extensions page turn on Developer mode, choose Load unpacked and pick the folder.",
   },
   {
     name: 'Deposit',
-    text: `Create a private account with its own recovery phrase. Deposit into it from your usual account. ${A.largestPool}`,
+    text: 'Create a private account with its own recovery phrase and back it up. Deposit ETH into it from your usual account.',
   },
   {
     name: 'Wait',
@@ -215,6 +215,6 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Ragequit',
-    text: 'Ragequit only a deposit you have not withdrawn from. After a partial withdrawal, a ragequit links that withdrawal to your deposit.',
+    text: 'If 0xbow declines your deposit, take it back publicly (ragequit). Do so only before any withdrawal, since a later ragequit links the two.',
   },
 ]

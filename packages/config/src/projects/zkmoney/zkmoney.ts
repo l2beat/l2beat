@@ -248,7 +248,7 @@ export const zkmoney: BaseProject = {
   ossificationHistory: discovery.getOssificationHistory(PORTAL_SINCE),
   statuses: {
     yellowWarning:
-      'Both portals are frozen since Aztec made its v6 rollup canonical, and deposits revert. Balances leave only through refunds. The current zk.money wallet refunds them into zk.money on Aztec v6 or to Ethereum.',
+      'Both portals have been frozen since Aztec made its v6 rollup canonical. Deposits revert. Balances leave only through refunds. The current zk.money wallet refunds them into zk.money on Aztec v6 or to Ethereum.',
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -356,7 +356,7 @@ export const zkmoney: BaseProject = {
     zkCatalogId: ProjectId('barretenberg'),
     // The sUSDS image 52b123e5 is in no public ref.
     software:
-      'The Ethereum contracts, the wallet, the DAI enclave image, the frozen-chain snapshot service and the circuit sources are public. The refund and resolver verifiers, the DAI enclave image and the Desktop app reproduce from them. The sUSDS enclave image and its source are unpublished.',
+      'The Ethereum contracts, the wallet, the DAI enclave image, the v5 archive service and the circuit sources are public. The refund and resolver verifiers, the DAI enclave image and the Desktop app reproduce from them. The sUSDS enclave image and its source are unpublished.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.tee,

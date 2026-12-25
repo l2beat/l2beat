@@ -1,4 +1,4 @@
-## Match the tally verifier to its trusted setup
+## Trusted setup of the tally
 
 `OpenVmHalo2Verifier` ([source](https://etherscan.io/address/0x75cECF62f1ADe2C7b95d5a93460f450c6885F904#code)) embeds the negated setup point `-[tau]_2` in its final pairing check. The point equals the one in Axiom's published setup file `challenge_0085`, the [Perpetual Powers of Tau](https://github.com/privacy-scaling-explorations/perpetualpowersoftau#readme) after contribution 84.
 
@@ -15,7 +15,7 @@
 
 Checked on 2026-12-24.
 
-## Count the addresses in a vote
+## Addresses per vote
 
 Read `InputPublished` (`topic0` `0xbeebd5a7…`) of the vote's CRISP program, filtered by the vote id in `topic1`. Count distinct `slotAddress` values in `topic2`. Anyone can add masks to an eligible address, which makes this an upper bound for voters.
 

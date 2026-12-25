@@ -1,4 +1,4 @@
-# Checking the DAI anonymity set
+# Crowd at 200 DAI
 
 ## Trace the depositors
 

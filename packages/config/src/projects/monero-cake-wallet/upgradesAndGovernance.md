@@ -10,4 +10,4 @@ Each service sets its own terms, limits and compliance rules and can change them
 
 ### Monero (the chain)
 
-Rules change through scheduled hard forks. The mainnet table ends at version 16, active since block 2,689,608 (August 2022), with a ring size of 16.
+Rules change through scheduled hard forks. The last one, version 16, took effect in August 2022. The released node software schedules no further one.

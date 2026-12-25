@@ -69,7 +69,7 @@ export const DELIVERY = {
       label: 'Closed',
       sentiment: 'bad',
       description:
-        "The source is not public, so our review rests on the app's observed behaviour.",
+        "No public source matches this build. Our review rests on the app's observed behaviour.",
     },
   },
 } as const

@@ -1,4 +1,4 @@
-# Checking zk.money v6 withdrawal recovery
+# Withdrawal recovery on v6
 
 ## Check a registered passkey
 
@@ -62,7 +62,7 @@ In the wallet’s pinned SDK, call [BaseWallet.completeFeeOptions](https://githu
 
 Build a [claim](https://github.com/aztec-labs-eng/aztec-node/blob/d2e67c1d938f06a6476dd7d4bd01e73771923dd1/yarn-project/aztec.js/src/fee/fee_juice_payment_method_with_claim.ts) with a test secret, amount 1 and leaf index 1. Its execution payload calls `claim_and_end_setup` on address 3 with the sender and secret. This checks call construction only.
 
-## Distinguish the burn from the signed checkpoint
+## Burn and signed checkpoint
 
 Use the DAI settlement above. Retrieve both proposals’ blobs from an archive and check their versioned hashes against Ethereum and the rollup’s `CheckpointProposed` events. Decode each with `decodeCheckpointBlobDataFromBuffer` from `@aztec-labs/blob-lib@6.0.0`.
 
@@ -81,7 +81,7 @@ At that block the rollup’s latest proven checkpoint was 61,984. Read `archiveA
 
 The replay reuses this signature. A new withdrawal needs its own authorization.
 
-## Check the app without the account service
+## App without the account service
 
 On 24 December 2026 we ran Desktop 0.1.33 for Linux with an unfunded test account. A local Ethereum endpoint answered as if its name were registered. One reply of the Aztec node was changed the same way.
 

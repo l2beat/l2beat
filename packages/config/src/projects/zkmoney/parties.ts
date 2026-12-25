@@ -1,6 +1,6 @@
-import { defineParties, getForgingCost, setupPower } from '../../common/parties'
+import { BN254_ADVISORY_SOURCE } from '../../common/bn254Advisory'
+import { defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 // Desktop v0.1.33, whose recovery client refunds v5 balances.
@@ -53,11 +53,11 @@ export const zkmoneyParties = defineParties({
     who: "Aztec Labs' services, Alchemy and XMTP",
     privacy: {
       sentiment: 'warning',
-      text: "Desktop sends Aztec Labs your account's key ID while its home screen is open and later the address of your refund. Aztec Labs can match the two by time. Blocking two servers, running your own nodes and hiding your IP prevents that.",
+      text: "Desktop sends Aztec Labs your account's key ID while the Accounts or Wallet screen is open and later the address of your refund. Aztec Labs can match the two by time. Keeping them apart takes two blocked servers, your own nodes and an IP-hiding route.",
       sources: [
         {
-          title: 'What Desktop sends, and the test with both servers blocked',
-          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-the-app-without-the-account-service',
+          title: 'Requests of Desktop with and without both servers',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#app-without-the-account-service',
           checked: '2026-12-24',
         },
         {
@@ -68,7 +68,7 @@ export const zkmoneyParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Desktop asks Aztec Labs to screen the recipient and stops if the server refuses or fails. Without Aztec Labs you need the v5 archive, a saved contract list and a custom client. You can submit the refund from your own Ethereum wallet.',
+      text: 'Desktop asks Aztec Labs to screen the recipient and stops if the server refuses or fails. Without Aztec Labs you need the v5 archive, saved contract lists and a custom client. You can submit the refund from your own Ethereum wallet.',
       sources: [
         {
           title:
@@ -80,7 +80,7 @@ export const zkmoneyParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "Aztec Labs' unsigned list names the contract that pays your refund. A false entry can redirect it. The loss is limited to the amount you confirm.",
+      text: "Aztec Labs' unsigned lists name the contract that pays your refund. A false entry can redirect it. The loss is limited to the amount you confirm.",
       sources: [
         {
           title: 'On mainnet the list is checked only for its format',
@@ -123,7 +123,7 @@ export const zkmoneyParties = defineParties({
           title: 'Signature check on refunds, open registration',
         },
         {
-          title: 'How to build the approved image',
+          title: 'Rebuild of the approved image',
           url: `${VERIFICATION}verificationSteps-enclave.md`,
           checked: '2026-12-24',
         },
@@ -131,7 +131,7 @@ export const zkmoneyParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: "No key can change the portal or take its DAI. A refund needs a proof of your notes and your passkey's signature.",
+      text: "No key can change the portal or take its DAI. A refund needs a proof of your notes, your passkey's signature and a registered enclave's signature.",
       sources: [
         { contract: 'ZkMoneyPortal', title: 'Immutable, ownership renounced' },
         {
@@ -156,22 +156,29 @@ export const zkmoneyParties = defineParties({
         },
       ],
     },
-    safety: setupPower(
-      TRUSTED_SETUPS.AztecIgnition,
-      `${getForgingCost(TRUSTED_SETUPS.AztecIgnition, 'refunds')} A forged one also needs a registered enclave's signature.`,
-    ),
+    safety: {
+      sentiment: 'warning',
+      text: "The proofs rest on the BN254 curve, which counts as insecure. A forged refund still needs a registered enclave, which checks the refunded notes itself. Anyone can rebuild the enclave's code.",
+      sources: [
+        BN254_ADVISORY_SOURCE,
+        {
+          contract: 'ZkMoneyPortal',
+          title: 'A refund needs the proof and an enclave signature',
+        },
+      ],
+    },
   },
 })
 
 export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) and check it against the hash under [Reference app](#reference-app). Turn off any system proxy, or Desktop opens the hosted wallet.',
+    text: 'Download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) for Linux and check it against the hash under [Reference app](#reference-app). We rebuilt no other release. Turn off any system proxy, or Desktop opens the hosted wallet.',
     outside: true,
   },
   {
     name: 'Hide',
-    text: `Before the first start, add as administrator \`0.0.0.0 account.zk.money\` and \`0.0.0.0 api.production.xmtp.network\` to \`/etc/hosts\`, or on Windows to \`C:\\Windows\\System32\\drivers\\etc\\hosts\`. Send all traffic through ${toolLink('nymVpn')} with the Random profile or ${toolLink('torSystems', 'Whonix')} with UDP blocked. Under Settings → Endpoints set your own ${toolLink('aztecNode')}, ${toolLink('ethereumNode')} and [v5 archive](${VERIFICATION}verificationSteps-recovery.md#restore-the-v5-snapshot).`,
+    text: `Before the first start, add as administrator \`0.0.0.0 account.zk.money\` and \`0.0.0.0 api.production.xmtp.network\` to \`/etc/hosts\`. Send all traffic through ${toolLink('nymVpn')} with the Random profile or ${toolLink('torSystems', 'Whonix')} with UDP blocked. Under Settings → Endpoints set your own ${toolLink('aztecNode')}, ${toolLink('ethereumNode')} and [v5 archive](${VERIFICATION}verificationSteps-recovery.md#restore-the-v5-snapshot).`,
     outside: true,
   },
   {

@@ -1,8 +1,5 @@
 // biome-ignore-all lint/plugin/dotSeparator: Markdown for agents, which is not wrapped by us
-import {
-  defineParties,
-  NO_TRUSTED_SETUP,
-} from '@l2beat/config/build/common/parties'
+import { defineParties } from '@l2beat/config/build/common/parties'
 import { definePrivacyCompliance } from '@l2beat/config/build/common/privacyCompliance'
 import { assert, ProjectId } from '@l2beat/shared-pure'
 import { expect } from 'earl'
@@ -309,7 +306,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
 
     it('lists what the project can improve before the reference app', () => {
       expect(privacy()).toInclude(
-        '**What Tornado Cash can improve**\n\nA rating moves to the colour shown once the change is live and we have checked it. Report a change on [the forum](https://forum.ethbeat.org/t/privacy-adversaries-framework/455).\n\n- **App** Safety (bad to good): Publish a pinned release.\n\n**Apps**',
+        '**Improvements**\n\nA rating moves to the colour shown once the change is live and we have checked it. Report a change on [the forum](https://forum.ethbeat.org/t/privacy-adversaries-framework/455).\n\n- **App** Safety (bad to good): Publish a pinned release.\n\n**Apps**',
       )
     })
 
@@ -341,7 +338,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
         ),
       })
       expect(getSection(markdown, 'Sovereignty')).toInclude(
-        "(Reference): The ratings assume this app, since 2026-10-13 · Closed source, build 99da543, checked 2026-10-22 · Hosted: The website serves the code at each visit and can change it at any time, even for one user alone. · Closed: The source is not public, so our review rests on the app's observed behaviour.\n",
+        "(Reference): The ratings assume this app, since 2026-10-13 · Closed source, build 99da543, checked 2026-10-22 · Hosted: The website serves the code at each visit and can change it at any time, even for one user alone. · Closed: No public source matches this build. Our review rests on the app's observed behaviour.\n",
       )
     })
 
@@ -349,7 +346,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       expect(
         getSection(renderPrivacyProjectMarkdown(ENTRY), 'How to stay private'),
       ).toInclude(
-        '1. **Wait** Wait before withdrawing. Draw the wait once, at random between 0 and 30 days, the window the anonymity set counts.',
+        '1. **Wait** Wait before withdrawing. The draw covers the next 30 days.',
       )
     })
 
@@ -442,7 +439,7 @@ const PARTIES = defineParties({
   keyholders: { privacy: low, safety: low, liveness: low },
   codebreaker: {
     privacy: { sentiment: 'bad', text: 'The archive exposes deposits.' },
-    safety: NO_TRUSTED_SETUP,
+    safety: { sentiment: 'good', text: 'No proof to forge.' },
   },
 })
 
@@ -541,7 +538,6 @@ const SECTIONS: ProjectDetailsSection[] = [
       id: 'sovereignty',
       title: 'Sovereignty',
       parties: PARTIES,
-      projectName: 'Tornado Cash',
       software: 'The client can be built locally.',
       hasAdvice: true,
       referenceApp: REFERENCE_APP,

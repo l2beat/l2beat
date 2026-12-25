@@ -1,4 +1,4 @@
-import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
+import { defineParties } from '../../common/parties'
 
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
@@ -39,7 +39,7 @@ export const strk20Parties = defineParties({
     who: 'Starknet Holdings, which publishes Bramble',
     privacy: {
       sentiment: 'good',
-      text: 'You run a fixed release that matches its public source.',
+      text: 'You run a fixed release that matches its public source. Its publisher cannot change your copy.',
       sources: [
         { section: 'reference-app', title: 'Release hash and build recipe' },
       ],
@@ -57,7 +57,7 @@ export const strk20Parties = defineParties({
     },
   },
   servers: {
-    who: "Starknet Holdings' gateway, StarkWare's discovery service, AVNU's paymaster and the screener",
+    who: "Starknet Holdings' gateway, StarkWare's discovery service and AVNU's paymaster",
     privacy: {
       sentiment: 'bad',
       text: "Starknet Holdings' gateway receives your viewing key, which opens your whole history. Payments and withdrawals can avoid that with your own discovery service and prover. Deposits cannot.",
@@ -83,11 +83,11 @@ export const strk20Parties = defineParties({
       ],
     },
     liveness: {
-      sentiment: 'bad',
-      text: 'A deposit needs a signature from the screener, which serves only provers it has registered. If it refuses, you cannot deposit. You can run your own prover for payments and withdrawals.',
+      sentiment: 'warning',
+      text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses to prove yours, you cannot deposit. You can run your own prover for payments and withdrawals.',
       improvement: {
-        to: 'warning',
-        text: 'Let the screener sign deposits that users prove themselves.',
+        to: 'good',
+        text: 'Prove every transaction in the app. Let the screener sign deposits that users prove themselves.',
       },
       sources: [
         {
@@ -104,7 +104,7 @@ export const strk20Parties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'Your signature fixes recipient, amount and fee, but never expires. Starknet Holdings can report a payment as failed, hide the note it spends and execute it next to your second try.',
+      text: 'Your signature fixes recipient, amount and fee, but never expires. Starknet Holdings can report a payment as failed, hide the note it spends and still execute it. If you try again, you pay twice.',
       improvement: {
         to: 'good',
         text: 'Give each signed payment a short expiry. Let a second try cancel the first.',
@@ -122,10 +122,10 @@ export const strk20Parties = defineParties({
     },
   },
   keyholders: {
-    who: "7/12 and 2/4 multisigs, the auditor, the screener, StarkWare's sequencers",
+    who: "7/12, 3/4 and 2/4 multisigs, the auditor, the screener, StarkWare's sequencers",
     privacy: {
       sentiment: 'bad',
-      text: "The auditor key opens every user's viewing key and history. StarkWare says that Financial Privacy Inc holds it and the 7/12 multisig keeps a backup. That multisig can also replace the key at once.",
+      text: "The auditor key opens every user's viewing key and history. StarkWare says that Financial Privacy Inc holds it and two multisigs keep backups. The 7/12 multisig can also replace the key at once.",
       improvement: {
         to: 'warning',
         text: 'Stop encrypting viewing keys and user addresses to the auditor and let users replace their viewing key. Delay every multisig change by 7 days.',
@@ -145,10 +145,10 @@ export const strk20Parties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 multisig can halt the pool with an upgrade.",
+      text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 multisig can halt the pool with an upgrade at once, the 2/4 multisig after one day.",
       improvement: {
         to: 'warning',
-        text: 'Let users force transactions on Starknet and deposit without the screener. Delay every multisig change by 7 days.',
+        text: 'Let users force transactions on Starknet. Delay every multisig change by 7 days.',
       },
       sources: [
         FORCED_INCLUSION,
@@ -162,9 +162,10 @@ export const strk20Parties = defineParties({
     safety: {
       sentiment: 'bad',
       text: 'The 7/12 multisig can upgrade the pool at once and take the pooled funds. Its threshold is below the 75% that Stage 1 asks of a security council. A 2/4 multisig can do the same after one day.',
+
       improvement: {
         to: 'warning',
-        text: "Give upgrade rights only to a public council that meets Stage 1. Remove the 2/4 multisig's right to upgrade.",
+        text: "Give upgrade rights only to a public council that meets Stage 1, with a threshold of at least 75%. Remove the 2/4 multisig's right to upgrade.",
       },
       sources: [{ section: 'upgrades-and-governance' }],
     },
@@ -173,9 +174,10 @@ export const strk20Parties = defineParties({
     privacy: {
       sentiment: 'bad',
       text: 'Breaking elliptic curves opens every note and links past payments.',
+
       improvement: {
         to: 'warning',
-        text: 'Replace the onchain viewing keys with post-quantum keys that do not come from a wallet signature. Reach 50 depositors who use them.',
+        text: 'Stop publishing viewing keys under elliptic curves and use post-quantum keys that do not come from a wallet signature. Reach 50 depositors who use them.',
       },
       sources: [
         {
@@ -188,14 +190,23 @@ export const strk20Parties = defineParties({
         },
       ],
     },
-    safety: NO_TRUSTED_SETUP,
+    safety: {
+      sentiment: 'good',
+      text: 'Starknet checks each payment with a STARK proof, which rests on hashes. It needs no trusted setup and no elliptic curve.',
+      sources: [
+        {
+          title: 'The prover makes a STARK proof for each transaction',
+          url: 'https://github.com/starkware-libs/sequencer/blob/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover/README.md?plain=1#L3-L4',
+        },
+      ],
+    },
   },
 })
 
 export const strk20Advice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Check the [release zip](https://github.com/starknet-innovation/bramble/releases/tag/v0.10.13) against the hash under [Reference app](#reference-app). Extract it and load it unpacked before creating your account. ${A.ipHidingRoute('Bramble')}`,
+    text: `Check the [release zip](https://github.com/starknet-innovation/bramble/releases/tag/v0.10.13) against the hash under [Reference app](#reference-app) and extract it. On Chrome's extensions page turn on Developer mode, choose Load unpacked and pick the folder. ${A.ipHidingRoute('Bramble')}`,
     outside: true,
   },
   {
@@ -204,7 +215,7 @@ export const strk20Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Submit every private action through a paymaster. The first payment to a new contact and every DeFi action are public.',
+    text: 'Submit every private action through a paymaster. The first payment to a new contact names the recipient. DeFi actions are public.',
   },
   {
     name: 'Wait',

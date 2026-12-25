@@ -1,4 +1,4 @@
-# How many addresses show that they belong to Cloaked?
+# Addresses linked to Cloaked
 
 At [Ethereum block 26,696,515](https://etherscan.io/block/26696515) on 23 December 2026, 3,029 addresses had paid the [fee Safe](https://etherscan.io/address/0x145444c66A32A0464059D400Dc488CCf4704f9B5). In the preceding 90 days 714 addresses paid it.
 
@@ -11,7 +11,7 @@ At [Ethereum block 26,696,515](https://etherscan.io/block/26696515) on 23 Decemb
 
 The same query at an earlier block returned 2,631 addresses on 29 October 2026.
 
-## What the number proves
+## Limits of the count
 
 It counts addresses. Cloaked gives an account a new address for each payment, and one account can own many of the 3,029. The chain does not show which addresses share an owner unless they spend together. Joining addresses that paid the fee in one transaction leaves 1,704 groups. Six of the addresses are contracts such as the Privacy Pools Entrypoint.
 

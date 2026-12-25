@@ -19,13 +19,7 @@ import { sentimentToOpaqueBgColor } from '~/utils/sentiment'
 import { openLinkedDetails } from '../openLinkedDetails'
 
 /** What the project can change, per role, and the colour each change earns. */
-export function PartyImprovements({
-  parties,
-  projectName,
-}: {
-  parties: ProjectParties
-  projectName: string
-}) {
+export function PartyImprovements({ parties }: { parties: ProjectParties }) {
   const roles = getPartyImprovements(parties)
   const count = sumBy(roles, (role) => role.changes.length)
   if (count === 0) return null
@@ -38,9 +32,7 @@ export function PartyImprovements({
     >
       <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg px-4 py-2.5 marker:hidden hover:bg-surface-secondary [&::-webkit-details-marker]:hidden">
         <span className="flex min-w-0 grow flex-wrap items-center justify-between gap-x-4 gap-y-0.5">
-          <strong className="text-paragraph-14">
-            {IMPROVEMENTS.getTitle(projectName)}
-          </strong>
+          <strong className="text-paragraph-14">{IMPROVEMENTS.title}</strong>
           <span className="flex items-center gap-3">
             <span className="text-paragraph-13 text-secondary">
               {count === 1 ? '1 change' : `${count} changes`}

@@ -1,6 +1,6 @@
 // Safe{Wallet} web-v1.117.0 (37ffe790), with a separate wallet displaying raw fields.
 
-import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
+import { defineParties, noProofs } from '../../common/parties'
 
 const WALLET =
   'https://github.com/safe-global/safe-wallet-monorepo/blob/37ffe790823fb6c4b80cdd89b6126f3fa866f5fa/'
@@ -91,6 +91,6 @@ export const safeParties = defineParties({
     },
   },
   codebreaker: {
-    safety: NO_TRUSTED_SETUP,
+    safety: noProofs({ contract: 'Safe_v1_5_0' }),
   },
 })

@@ -4,39 +4,39 @@ You deposit ETH, USDC or USDT and earn yield on Aave. When you send, swap or wit
 
 ### Architecture
 
-A note is a private record of value in one asset, owned by an Ethereum address. The PoolVault holds all assets, the tree of note hashes and the spent nullifiers. The Keystore records a nullifying key hash, an authorization policy and an X25519 viewing key for each account. The ASPRegistry holds the root of the approval list. Assets enter as yield shares, ppETH, ppUSDC and ppUSDT, which wrap Aave v3 deposits.
+A note is a private record of value in one asset, owned by an Ethereum address. The PoolVault holds all assets, the tree of note hashes and the marks of spent notes (nullifiers). The Keystore records a nullifying key hash, an authorization policy and an X25519 viewing key for each account. The ASPRegistry holds the root of the approval list. Assets enter as yield shares, ppETH, ppUSDC and ppUSDT, which wrap Aave v3 deposits.
 
 ### Labels
 
-Each deposit gets a label, a private ID that every note made from those funds inherits. The [approval list](#privacy-approved-list) contains hashes of approved labels and decoys. Your app encrypts the data that links label and deposit to 0xbow's key. A payee also sees the label. The first approval list that contains it shows the payee roughly when you deposited.
+Each deposit gets a label, a private ID that every note made from those funds inherits. The [approval list](#privacy-approved-list) contains hashes of approved labels and decoys. Only 0xbow can read which deposit a label belongs to. A payee sees the label without that link. The first approval list that contains it shows the payee roughly when you deposited.
 
 ### Flow
 
-1. **Register.** Two transactions add your account and your public viewing key to the Keystore.
-2. **Deposit.** The router supplies your assets to Aave and deposits the shares. Your address and the amount are public.
-3. **Approval.** 0xbow adds the hash of your label to its list on IPFS and posts the root onchain.
-4. **Send.** Your proof spends notes and returns change. The payee gets one encrypted note per label. The relayer's fee is public and shows the asset.
-5. **Withdraw.** The relayer submits your proof. The router redeems the shares and pays your chosen address, minus the fee.
+1. **Register**: Two transactions add your account and your public viewing key to the Keystore.
+2. **Deposit**: The router supplies your assets to Aave and deposits the shares. Your address and the amount are public.
+3. **Approval**: 0xbow adds the hash of your label to its list on IPFS and posts the root onchain.
+4. **Send**: Your proof spends notes and returns change. The payee gets one encrypted note per label. The relayer's fee is public and shows the asset.
+5. **Withdraw**: The relayer submits your proof. The router redeems the shares and pays your chosen address, minus the fee.
 
 ### Payments
 
 The app takes a payee's viewing key from 0xbow's feed [without checking it](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/viewing-key-cache.ts#L276-L312) against the Keystore. With a false key 0xbow could read the payment. Swapping into another asset first gives your funds a new label, which the payee cannot tie to your first deposit.
 
-Payees without an account need a claim link, which the payer holds. Until they use it the funds can neither move nor exit.
+To pay someone without an account, you send them a claim link. Until they use it, neither of you can move the funds.
 
 ### Keys
 
-All keys come from one wallet signature. The app can export it as your account key and sign in with it without a wallet. [Passkey accounts](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/components/sdk-provider.tsx#L4009-L4041) cannot export it. Whoever has your private viewing key can read payments sent to your registered address. After you rotate the revocable key, the old one stays valid for {{rootLiveness}}.
+All keys come from one wallet signature or a passkey. The app can export the signature as your account key and sign in with it without a wallet. [Passkey accounts](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/components/sdk-provider.tsx#L4009-L4041) have no such key. Whoever has your private viewing key can read payments sent to your registered address. If you replace the key that authorizes your spends, the old one stays valid for {{rootLiveness}}.
 
-Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#check-which-payments-need-a-backup) if you request payment without a registered viewing key or leave “Include my wallet address” unchecked. The account key alone cannot restore those payments.
+Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#payments-that-need-a-backup) if you request payment without a registered viewing key or leave “Include my wallet address” unchecked. The account key alone cannot restore those payments.
 
 ### App
 
 The rated app is the website's release bundle v1.9.1, loaded by its CID. It contains 0xbow's SDK 1.2.0, which rebuilds byte for byte from its [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0).
 
-A notice in the app says that deposits into Aave pools are paused. They have worked again since 30 October 2026.
+Ignore the app's notice that deposits into Aave pools are paused. They have worked again since 30 October 2026.
 
-ETHBEAT does not track the deployments on BNB Chain, Citrea, Optimism, Base, Arbitrum or Robinhood Chain.
+ETHBEAT tracks only the deployment on Ethereum.
 
 ### Network
 
@@ -52,9 +52,9 @@ Each share gains value as yield accrues. A known deposit amount and share count 
 
 ### Exits
 
-**Ragequit.** You can withdraw a note's full value in shares without approval, even during a pause. This reveals owner, amount, label and the commitment that identifies the transaction that made the note. A full state tree blocks this exit.
+The public exit (**ragequit**) pays out a note's full value in shares without approval, even during a pause. This shows everyone your address, the amount, the label and the transaction that made the note. A full state tree or an upgrade of the vault can block this exit.
 
-**Direct withdrawal.** Anyone can submit a proof to the vault's routers. The proof fixes the recipient. Submitting it yourself requires another client.
+For a **direct withdrawal** without the relayer, anyone can submit a proof to the vault's routers. The proof fixes the recipient. Submitting it yourself requires another client.
 
 ### Fees
 

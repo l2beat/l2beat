@@ -1,4 +1,4 @@
-With zkAPI you deposit ETH once and pay for AI requests from it. No request names the deposit that pays for it. Deposits and withdrawals are public.
+With zkAPI you deposit ETH and pay for AI requests from it for about {{noteTtl}}. No request names the deposit that pays for it. Deposits and withdrawals are public.
 
 ### Architecture
 
@@ -11,18 +11,18 @@ Open Anonymity also runs the indexer and a challenger that disputes escapes from
 ### Flow
 
 1. **Deposit** ETH from your wallet. The vault records its amount and an expiry about {{noteTtl}} later.
-2. **Request access.** The app proves that an active deposit covers the budget tier of your chosen model. Open Anonymity returns a short-lived OpenRouter key.
-3. **Chat.** Send prompts to OpenRouter with that key.
-4. **Settle.** Open Anonymity bills the key's usage.
-5. **Withdraw.** A cooperative close needs Open Anonymity's clearance. The vault publishes the deposit id and remaining balance. It pays the remainder to your chosen address and the usage to the treasury.
+2. **Request access**: The app proves that an active deposit covers the budget tier of your chosen model. Open Anonymity returns a short-lived OpenRouter key.
+3. **Chat**: Send prompts to OpenRouter with that key.
+4. **Settle**: Open Anonymity bills the key's usage.
+5. **Withdraw**: A cooperative close needs Open Anonymity's clearance. The vault publishes the deposit id and remaining balance. It pays the remainder to your chosen address and the usage to the treasury.
 
 ### Keys
 
-The deposit secret and the latest signed balance are the only way to recover unused ETH on your own. The app keeps both in your browser and offers no export. Clearing the site data deletes them.
+The deposit secret and the latest signed balance are the only way to recover unused ETH on your own. Your browser stores them with the key of the address you fund. The app offers no export. Clearing the site data deletes all three.
 
 ### App
 
-OA Chat is a hosted browser app with local build instructions. It fetches the whole note tree and proves in the browser. By default, it routes prompts and chain reads through refraction.network. It can [fall back to direct connections](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/networkProxy.js#L7-L10). The hosted build serves the [public source](https://github.com/OpenAnonymity/oa-chat/tree/d2aefeee1d2a8d89f085c9cde3b4073b82804489) with a private layer for the sign-in pages, including Google sign-in, and Fathom analytics.
+OA Chat is a hosted browser app with local build instructions. It fetches the whole note tree and proves in the browser. By default, it routes prompts and chain reads through refraction.network. It can [fall back to direct connections](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/networkProxy.js#L7-L10). To its [public source](https://github.com/OpenAnonymity/oa-chat/tree/d2aefeee1d2a8d89f085c9cde3b4073b82804489) the hosted build adds private code for sign-in and Fathom analytics.
 
 ### Providers and verifier
 
@@ -32,7 +32,7 @@ OpenRouter and the model provider can [read prompts and responses](https://githu
 
 If Open Anonymity refuses to close your deposit, you can request an escape with your latest signed balance. The vault must be unpaused and the deposit active. Anyone can finalize the escape after {{challengePeriod}} unless Open Anonymity challenges it.
 
-A valid challenge shows that you used that balance for a request. It cancels the escape and lets Open Anonymity link that request to your deposit. You need a newer signature to try again. After the expiry anyone can send the full deposit to the treasury, unless an escape is pending.
+A valid challenge shows that you used that balance for a request. It cancels the escape. The escape and the request carry the same one-time number (nullifier), which lets Open Anonymity link the request to your deposit. You need a newer signature to try again. After the expiry anyone can send the full deposit to the treasury, unless an escape is pending.
 
 ### Fees
 

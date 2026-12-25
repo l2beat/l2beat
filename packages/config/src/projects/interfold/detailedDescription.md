@@ -1,6 +1,6 @@
-CRISP (Coercion-Resistant Impartial Selection Protocol) is a secret ballot on Interfold, a network for encrypted computation. You lock FOLD to get voting power, pick an option and send an encrypted ballot. A committee publishes only the total of each option. Any {{decryptionThreshold}} of its {{committeeMembers}} members can together decrypt single ballots. Your address and voting power stay public.
+CRISP (Coercion-Resistant Impartial Selection Protocol) is a secret ballot on Interfold, a network for encrypted computation. You lock FOLD to get voting power, pick an option and send an encrypted ballot. A committee publishes only the total of each option. Any {{decryptionThreshold}} of its {{committeeMembers}} members can together decrypt every ballot. Your address and voting power stay public.
 
-Interfold uses CRISP for its own governance. Anyone else can open a CRISP vote too.
+Interfold uses CRISP for its own governance. A multisig has to approve each passed proposal and can also act without a vote. Anyone else can open a CRISP vote too.
 
 ### Architecture
 
@@ -14,15 +14,16 @@ Ethereum checks three kinds of proof for a vote: that each ballot is valid and s
 
 ### Flow
 
-1. **Request.** The requester opens a CRISP vote and pays for it. Voting power is fixed at that moment.
-2. **Vote.** Your browser encrypts the ballot to the committee key and proves that it is well formed and signed by your wallet. The CRISP server stores the ciphertext on Avail, signs that it is available and submits it.
-3. **Mask.** Anyone can add an encrypted zero to any eligible address. It looks like a vote. The app sends masks only when you add them.
-4. **Re-vote.** A later ballot from your wallet replaces the earlier one.
-5. **Tally.** The committee decrypts the sum and publishes the total of each option.
+1. **Lock**: You lock FOLD in the escrow to get voting power. Leaving takes {{exitWait}}.
+2. **Request**: The requester opens a CRISP vote and pays for it. Voting power is fixed at that moment.
+3. **Vote**: Your browser encrypts the ballot to the committee key and proves that it is well formed and signed by your wallet. The CRISP server stores the ciphertext on Avail, signs that it is available and submits it.
+4. **Mask**: Anyone can add an encrypted zero to any eligible address. It looks like a vote. The app sends masks only when you add them.
+5. **Re-vote**: A later ballot from your wallet replaces the earlier one.
+6. **Tally**: The committee decrypts the sum and publishes the total of each option.
 
 ### Voting
 
-Interfold governance votes read voting power from a token at a snapshot. Other CRISP votes can use an address list, built from token holders or supplied by the requester. Interfold's governance controls these lists, because it posts each list's Merkle root.
+Interfold governance votes read the voting power of your locked FOLD at a snapshot. Other CRISP votes can use an address list, built from token holders or supplied by the requester. A list counts only after a passed vote or one of Interfold's multisigs posts its Merkle root.
 
 In votes cast on Aztec, voters register an address with a ZKPassport proof of their ID document. Anyone who has read the document's chip, such as the issuing state, can link it to that address.
 

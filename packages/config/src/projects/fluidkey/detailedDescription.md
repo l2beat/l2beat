@@ -1,12 +1,12 @@
 Fluidkey gives you a fresh receiving address for every payment and shows them all as one account. A payer sends to an address or to your name, such as l2beat.fkey.eth. Outsiders see separate payments. Fluidkey sees them all.
 
-Your keys control the addresses. Fluidkey holds a second key, the viewing key, that only finds them. It creates the addresses, reads their balances and submits every send.
+Your keys control the addresses. Fluidkey creates them and finds your payments with a second key, the viewing key. It reads the balances and prepares every send that your app signs.
 
 ### Flow
 
-1. **Request an address.** The app asks Fluidkey for a new address. A lookup of your name returns a new one each time, signed by Fluidkey's server.
-2. **Receive.** Each address belongs to a new Safe with a one-time owner that only you can derive. It holds funds before the Safe is deployed. The transfer shows the payer, token and amount.
-3. **Send.** Fluidkey picks Safes with enough balance and builds the transfers. You confirm with your PIN. Your app signs them and Fluidkey submits them.
+1. **Request an address**: The app asks Fluidkey for a new address. A lookup of your name returns a new one each time, signed by Fluidkey's server.
+2. **Receive**: Each address belongs to a new Safe with a one-time owner that only you can derive. It holds funds before the Safe is deployed. The transfer shows the payer, token and amount.
+3. **Send**: Fluidkey picks Safes with enough balance and builds the transfers. You confirm with your PIN. Your app signs them and Fluidkey submits them.
 
 ### Keys
 
@@ -20,7 +20,7 @@ Noah, Bridge, Persona and Sumsub handle banking and identity checks. [Fluidkey r
 
 ### Recovery
 
-The open recovery app [SARA](https://github.com/fluidkey/sara) derives your Safes and their owner keys from your sign-in wallet and PIN. It deploys a Safe from whichever wallet is connected. Switch to another account first, or the deployment links your sign-in wallet to the Safe. [Eternal Safe](https://github.com/eternalsafe/wallet) then sends the funds with the owner key.
+The open recovery app [SARA](https://github.com/fluidkey/sara) derives your Safes and their owner keys from your sign-in wallet and PIN. It tries the address numbers in a range you enter and cannot find a high number you do not know. It deploys a Safe from whichever wallet is connected. Switch to another account first, or the deployment links your sign-in wallet to the Safe. [Eternal Safe](https://github.com/eternalsafe/wallet) then sends the funds with the owner key.
 
 ### Auto-earn
 

@@ -1,6 +1,6 @@
 Tacit Starfish lets you deposit ETH, TAC, DAI or wstETH into a private balance, pay other users and withdraw to any Ethereum address. Payer, payee and amount stay hidden inside the chain. No withdrawal shows which deposit paid it. Deposits and withdrawals show address, token and amount.
 
-Ethereum accepts a block only with two validity proofs and all data needed to rebuild the chain. No key can change the contracts or the reference app, a page stored on Ethereum. Leaders decide which payments enter a block. Tacit, the publisher of the app, runs the main one.
+Ethereum accepts a block only with two validity proofs and all data needed to rebuild the chain. No key can change the contracts or the code of the reference app, a page stored on Ethereum. Leaders decide which payments enter a block. Tacit, the publisher of the app, runs the main one.
 
 ### Architecture
 
@@ -16,11 +16,11 @@ Seat holders take turns as leader. After 20 minutes without a block, anyone can 
 
 ### Flow
 
-1. **Open an account.** The app makes 24 random words, which are your account. It can also derive the account from a wallet signature. Nothing goes onchain.
-2. **Deposit.** Your wallet sends the asset to the chain contract. Your address, the token and the amount are public. The note appears when the next block lands.
-3. **Receive.** You give the payer your Tacit V2 address, a long text from the Receive tab. Once you publish it, payers can enter its short form or your .wei, .gwei or .eth name.
-4. **Send.** The app proves the payment on your device and hands it to the leader. The block publishes note hashes, nullifiers, encrypted memos and the new pool totals.
-5. **Withdraw.** A payment names an Ethereum address and an amount. The chain contract pays that address when the block lands. Recipient, token and amount are public. The withdrawal hides only among depositors of that token.
+1. **Open an account**: The app makes 24 random words, which are your account. It can also derive the account from a wallet signature. Nothing goes onchain.
+2. **Deposit**: Your wallet sends the asset to the chain contract. Your address, the token and the amount are public. The note appears when the next block lands.
+3. **Receive**: You give the payer your Tacit V2 address, a long text from the Receive tab. Once you publish it, payers can enter its short form or your .wei, .gwei or .eth name.
+4. **Send**: The app proves the payment on your device and hands it to the leader. The block publishes note hashes, nullifiers, encrypted memos and the new pool totals.
+5. **Withdraw**: A payment names an Ethereum address and an amount. The chain contract pays that address when the block lands. Recipient, token and amount are public. The withdrawal hides only among depositors of that token.
 
 ### Keys
 
@@ -38,11 +38,11 @@ Wallets do not connect to a file opened from disk. They connect to a copy in IPF
 
 The app reads the chain from Tacit's Ethereum endpoint, two public ones and those in an onchain registry. It rebuilds every block from Ethereum's logs and compares the result with the chain contract. The endpoints also report what a pool share is worth.
 
-Payments, fee quotes and address lookups go to the leaders you switch on, by default only Tacit's. You can add a leader by its URL. Tacit's node passes waiting payments on to a second leader.
+Payments, fee quotes and address lookups go to the leaders you switch on, by default only Tacit's. You can add a leader by its URL. Tacit's node passes waiting payments on to a second leader, which announces no address for users.
 
 ### Your own node
 
-With "Trust only my own node" in the settings, your node replaces all Ethereum endpoints. Tor Browser blocks a local node [until you change two settings](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#a-false-pool-rate).
+With "Trust only my own node" in the settings, your node replaces all Ethereum endpoints. No one else can then understate what your share is worth. Tor Browser blocks a local node [until you change two settings](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#false-pool-rate).
 
 A page opened from disk forgets its settings when it closes. A saved settings file restores them.
 
@@ -52,9 +52,9 @@ The app can swap other tokens into a deposit and a withdrawal into other tokens.
 
 ### Exits
 
-If the leader skips a payment for an hour or does not answer, the app lets you post it to Ethereum for 0.001 to 0.01 ETH. This shows the sending wallet and a withdrawal's recipient and amount. Blocks must take it in queue order after an hour. After a 7-day stall a block can skip it.
+If the leader skips a payment for an hour or does not answer, the app lets you post it to Ethereum for 0.001 to 0.01 ETH. This shows the sending wallet and a withdrawal's recipient and amount. After an hour the next block has to include it in queue order. Only a block after a 7-day standstill can leave it out.
 
-If it waits 30 days, or up to a year behind a full queue, anyone can freeze the chain. You then withdraw each note from the contract with an Ethereum node that serves old logs. It publishes two keys that link all your payments.
+If it waits 30 days, or up to a year behind a full queue, anyone can close the chain for good. Everyone then withdraws each note from the contract, which takes an Ethereum node that serves old logs. Such a withdrawal publishes two keys that link all your payments.
 
 ### Fees
 

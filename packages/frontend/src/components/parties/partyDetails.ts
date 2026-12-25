@@ -14,7 +14,10 @@ import { PARTIES } from './partiesUi'
 export const PARTY_RATING =
   'Each slice is one party in the colour of its worst rating for privacy, liveness and safety.'
 
-export const PARTY_RATING_LINK = 'How we rate privacy, liveness and safety'
+/** Introduces the one action a project's ratings cover. */
+export const PARTY_SCOPE_LABEL = 'Rated action'
+
+export const PARTY_RATING_LINK = 'Rating rules'
 
 export const PARTY_RISK = {
   good: 'Low risk',
@@ -33,7 +36,7 @@ export const PARTY_PROPERTIES = {
 /** Copy of the improvements row, shared with the markdown alternate. */
 export const IMPROVEMENTS = {
   detailsId: `${PARTIES.sectionId}-improvements`,
-  getTitle: (projectName: string) => `What ${projectName} can improve`,
+  title: 'Improvements',
   today: 'Rosette today',
   after: 'Rosette after these changes',
   intro:
