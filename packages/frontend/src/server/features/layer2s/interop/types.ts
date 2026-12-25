@@ -281,11 +281,14 @@ export type InteropProtocolTransfersResponse = {
   carriedFrom?: number
 }
 
+/** Readonly, as requests share the records kept in `InteropSnapshotCache`. */
 export type AggregatedInteropTransferWithTokens =
-  AggregatedInteropTransferRecord & {
-    tokens: Omit<
-      AggregatedInteropTokenRecord,
-      'id' | 'timestamp' | 'srcChain' | 'dstChain' | 'bridgeType'
+  Readonly<AggregatedInteropTransferRecord> & {
+    readonly tokens: readonly Readonly<
+      Omit<
+        AggregatedInteropTokenRecord,
+        'id' | 'timestamp' | 'srcChain' | 'dstChain' | 'bridgeType'
+      >
     >[]
   }
 

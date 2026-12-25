@@ -2,10 +2,28 @@ import type {
   AggregatedInteropTokenRecord,
   AggregatedInteropTransferRecord,
 } from '@l2beat/database'
-import { type InteropLane, UnixTime } from '@l2beat/shared-pure'
+import { type InteropLane, interopLaneKey, UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
+import {
+  dropCanonicalSideInLockAndMint,
+  getUnknownTokenItemsByFramework,
+} from '../getTokenFrameworksData'
+import type { AggregatedInteropTransferWithTokens } from '../types'
 import { buildTokensDataMap } from './buildTokensDataMap'
-import { joinTokensToTransfers } from './getLatestAggregatedInteropTransferWithTokens'
+import { getInteropFlowAggregates } from './getInteropFlowAggregates'
+import {
+  filterSnapshot,
+  joinTokensToTransfers,
+} from './getLatestAggregatedInteropTransferWithTokens'
+import {
+  getProtocolsDataMap,
+  getProtocolsDataMapByBridgeType,
+} from './getProtocolsDataMap'
+import {
+  aggregateTransferSize,
+  aggregateTransferType,
+  getTransferSizeChartData,
+} from './getTransferSizeChartData'
 import { scopeRecordsToToken, scopeTokenRows } from './scopeRecordsToToken'
 
 const LANE: InteropLane = {
@@ -26,7 +44,7 @@ describe(joinTokensToTransfers.name, () => {
   // Why: a token on the wrong lane shows up in another protocol's numbers.
   // How: lanes that differ in one part each, plus a lane without tokens and a
   // token without a lane.
-  it('gives each lane its own tokens, in order', () => {
+  it('gives each lane its own tokens', () => {
     const result = joinTokensToTransfers(
       [...LANES.map(transfer), transfer({ ...LANE, id: 'empty' })],
       [
@@ -36,9 +54,29 @@ describe(joinTokensToTransfers.name, () => {
       ],
     )
 
+    expect(tokensByLane(result)).toEqual(
+      new Map<string, string[]>([
+        ...LANES.map((lane, i): [string, string[]] => [
+          interopLaneKey(lane),
+          [`first${i}`, `second${i}`],
+        ]),
+        [interopLaneKey({ ...LANE, id: 'empty' }), []],
+      ]),
+    )
+  })
+
+  // Why: the first of two equal volumes wins, so the storage order of the rows
+  // used to pick a page's top protocol. How: the same rows in two orders.
+  it('does not depend on the order of the rows', () => {
+    const transfers = LANES.map(transfer)
+    const tokens = LANES.flatMap((lane) => [
+      token(lane, 'usdc'),
+      token(lane, 'eth'),
+    ])
+
     expect(
-      result.map((record) => record.tokens.map((t) => t.abstractTokenId)),
-    ).toEqual([...LANES.map((_, i) => [`first${i}`, `second${i}`]), []])
+      joinTokensToTransfers(transfers.toReversed(), tokens.toReversed()),
+    ).toEqual(joinTokensToTransfers(transfers, tokens))
   })
 
   // Why: scanning every token for every lane blocked the server on each page.
@@ -58,6 +96,61 @@ describe(joinTokensToTransfers.name, () => {
     joinTokensToTransfers(lanes, [counted])
 
     expect(reads).toEqual(1)
+  })
+})
+
+describe(filterSnapshot.name, () => {
+  // Why: pages get either these rows or the ones the database selects, and both
+  // must be the same. How: lanes that differ from the selection in one part.
+  it('keeps only the selected lanes', () => {
+    const snapshot = joinTokensToTransfers(
+      [...LANES, { ...LANE, dstChain: 'ethereum' }].map(transfer),
+      [],
+    )
+    const chains = { from: ['ethereum'], to: ['ethereum', 'base'] }
+    const lanes = (filter: Parameters<typeof filterSnapshot>[1]) =>
+      filterSnapshot(snapshot, filter).map((r) => `${r.id} ${r.bridgeType}`)
+
+    expect(lanes({ selection: chains })).toEqualUnsorted([
+      'protocol lockAndMint',
+      'other lockAndMint',
+      'protocol nonMinting',
+    ])
+    expect(lanes({ selection: chains, types: ['nonMinting'] })).toEqualUnsorted(
+      ['protocol nonMinting'],
+    )
+    expect(
+      lanes({ selection: chains, protocolIds: ['other'] }),
+    ).toEqualUnsorted(['other lockAndMint'])
+  })
+})
+
+// Why: requests share the records in memory, so a page that changed one would
+// change the numbers on every page after it. How: frozen records, which throw
+// when changed, with several lanes per protocol, token and chain to sum up.
+describe('records shared between requests', () => {
+  it('are not changed by what pages build from them', () => {
+    const stats = { taxi: { transferCount: 1, totalDurationSum: 10 } }
+    const records = joinTokensToTransfers(
+      LANES.map((lane) => ({ ...transfer(lane), transferTypeStats: stats })),
+      LANES.map((lane) => ({
+        ...token(lane, 'usdc'),
+        transferTypeStats: stats,
+      })),
+    )
+    deepFreeze(records)
+
+    expect(() => {
+      buildTokensDataMap(records)
+      getProtocolsDataMap(records)
+      getProtocolsDataMapByBridgeType(records)
+      getInteropFlowAggregates(records, new Set())
+      getTransferSizeChartData(records, [])
+      aggregateTransferSize(records)
+      aggregateTransferType(records)
+      dropCanonicalSideInLockAndMint(records)
+      getUnknownTokenItemsByFramework(records)
+    }).not.toThrow()
   })
 })
 
@@ -83,7 +176,9 @@ describe(scopeTokenRows.name, () => {
     )
 
     expect(fromRows).toHaveLength(LANES.length)
-    expect(fromRows.map(withoutTokens)).toEqual(fromSnapshot.map(withoutTokens))
+    expect(fromRows.map(withoutTokens)).toEqualUnsorted(
+      fromSnapshot.map(withoutTokens),
+    )
     expect(buildTokensDataMap(fromRows)).toEqual(
       buildTokensDataMap(fromSnapshot),
     )
@@ -96,6 +191,21 @@ describe(scopeTokenRows.name, () => {
     return rest
   }
 })
+
+function deepFreeze(value: unknown): void {
+  if (typeof value !== 'object' || value === null) return
+  Object.freeze(value)
+  Object.values(value).forEach(deepFreeze)
+}
+
+function tokensByLane(records: AggregatedInteropTransferWithTokens[]) {
+  return new Map(
+    records.map((record) => [
+      interopLaneKey(record),
+      record.tokens.map((t) => t.abstractTokenId),
+    ]),
+  )
+}
 
 function transfer(lane: InteropLane): AggregatedInteropTransferRecord {
   return {

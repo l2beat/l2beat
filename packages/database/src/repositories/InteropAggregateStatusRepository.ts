@@ -212,6 +212,39 @@ export class InteropAggregateStatusRepository extends BaseRepository {
     return row ? toRecord(row) : undefined
   }
 
+  /**
+   * Changes whenever a snapshot's lane and token rows are written again, even
+   * under the same timestamp. Undefined when the snapshot has no lanes.
+   *
+   * `updatedAt` can't tell: a re-run leaves a manual verdict as it is. Postgres
+   * stamps every row with the transaction that wrote it (`xmin`), and a
+   * snapshot is always replaced whole in one transaction, so one row of each
+   * table is enough. Rows changed by hand one at a time can go unnoticed.
+   */
+  async getAggregatesVersion(timestamp: UnixTime): Promise<string | undefined> {
+    const at = UnixTime.toDate(timestamp)
+    const writtenBy = sql<string>`xmin::text`.as('writtenBy')
+    const result = await this.db
+      .selectNoFrom((eb) => [
+        eb
+          .selectFrom('AggregatedInteropTransfer')
+          .select(writtenBy)
+          .where('timestamp', '=', at)
+          .limit(1)
+          .as('transfers'),
+        eb
+          .selectFrom('AggregatedInteropToken')
+          .select(writtenBy)
+          .where('timestamp', '=', at)
+          .limit(1)
+          .as('tokens'),
+      ])
+      .executeTakeFirst()
+    return result?.transfers
+      ? `${result.transfers}-${result.tokens ?? 'none'}`
+      : undefined
+  }
+
   async getRecent(limit: number): Promise<InteropAggregateStatusRecord[]> {
     const rows = await this.db
       .selectFrom('InteropAggregateStatus')
