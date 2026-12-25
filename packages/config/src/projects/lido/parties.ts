@@ -117,7 +117,7 @@ export function lidoParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Let withdrawals finalize without the oracle committee and every pause end by itself. Give each holder 7 days beyond the queue to leave before any vote takes effect.',
+          text: 'Let withdrawals finalize without the oracle committee. Let each pause work once and end within 30 days. Give each holder 7 days beyond the queue to leave before any vote takes effect.',
         },
         sources: [
           {

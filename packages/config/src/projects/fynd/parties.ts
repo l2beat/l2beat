@@ -93,7 +93,7 @@ export function fyndParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Let each pause end by itself and work only once. Delay executor removals, fee increases and new fee calculators by 7 days.',
+          text: 'Let each pause work once and end within 30 days. Delay executor removals, fee increases and new fee calculators by 7 days.',
         },
         sources: [
           {
