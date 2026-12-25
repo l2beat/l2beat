@@ -35,12 +35,12 @@ test('the canvas shows what the SVG particles would', async ({ page }) => {
   )
 })
 
-test('the canvas moves only while the graph is on screen', async ({ page }) => {
+test('the canvas stops when the <svg> is paused', async ({ page }) => {
   await openGraph(page)
   await expectOnCanvas(page)
   expect(await isMoving(page)).toBe(true)
 
-  // Paused as the <svg> is off screen, see pauseOffscreen.e2e.ts
+  // Off screen the <svg> is paused too, see pauseOffscreen.e2e.ts
   await freezeAt(page, 20)
   expect(await isMoving(page)).toBe(false)
 })

@@ -28,15 +28,21 @@ export function drawParticles(
   for (const flow of flows) {
     context.fillStyle = flow.color
     context.globalAlpha = PARTICLE_OPACITY * flow.opacity
+    // Dimmed particles would add up to a bright line where they overlap, so
+    // they are filled as one shape. SVG dims the whole flow at once instead.
+    const isDimmed = flow.opacity < 1
+    context.beginPath()
     for (const begin of flow.begins) {
       const { x, y } = getPointAlong(
         flow.curve,
         getTravelledShare(flow, begin, time),
       )
-      context.beginPath()
+      if (!isDimmed) context.beginPath()
+      context.moveTo(flow.x + x + particleRadius, flow.y + y)
       context.arc(flow.x + x, flow.y + y, particleRadius, 0, 2 * Math.PI)
-      context.fill()
+      if (!isDimmed) context.fill()
     }
+    if (isDimmed) context.fill()
   }
 }
 

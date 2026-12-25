@@ -153,6 +153,9 @@ export function createParticlePainter(
     if (next !== isOnCanvas) {
       isOnCanvas = next
       flushSync(() => setIsOnCanvas(next))
+      // Without this, new SVG particles wait at their source for the next
+      // frame, and a print comes before it
+      if (!next) svg.setCurrentTime(svg.getCurrentTime())
     }
     syncClock()
   }
