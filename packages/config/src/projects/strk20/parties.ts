@@ -237,7 +237,7 @@ export const strk20Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: 'Send STRK to your Bramble account. Choose Shield to move it into your own private balance and leave some for fees. Do not pay a new contact straight from the public balance, since that transaction names you both.',
+    text: 'Send STRK to your Bramble account. Choose Shield to move it into your own private balance and leave some public for fees. Do not pay a new contact straight from the public balance, since that transaction names you both.',
   },
   {
     name: 'Pay',

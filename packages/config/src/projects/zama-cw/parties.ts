@@ -227,7 +227,7 @@ export function zamaCwParties(v: {
 export const zamaCwAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: 'Choose Reject on the prompt "Help us improve the app", which shares analytics with Google Analytics and Sentry. Sign in with an address that has past transactions on Ethereum, since the screening by Zama refuses unused ones.',
+    text: `Reject the prompt "Help us improve the app", which asks to share analytics with Google Analytics and Sentry. Sign in with an address that has past transactions on Ethereum, since Zama's screening refuses unused ones.`,
   },
   {
     name: 'Pay',
