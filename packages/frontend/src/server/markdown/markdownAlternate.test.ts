@@ -35,7 +35,7 @@ describe(`${serveMarkdown.name} and ${serveMarkdownIfPreferred.name}`, () => {
       'public, max-age=0, s-maxage=60, stale-while-revalidate=300, stale-if-error=3600',
     )
     expect(response.headers.get('cloudflare-cdn-cache-control')).toEqual(
-      'public, max-age=60, stale-while-revalidate=300, stale-if-error=3600',
+      'public, max-age=60, stale-while-revalidate=120, stale-if-error=120',
     )
   })
 

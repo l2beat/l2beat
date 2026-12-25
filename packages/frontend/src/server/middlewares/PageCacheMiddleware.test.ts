@@ -5,6 +5,7 @@ import { fetchFromRouter } from '~/test/fetchFromRouter'
 import { ErrorHandler } from './ErrorHandler'
 import {
   ClearPageCacheMiddleware,
+  LIVE_PAGES,
   PageCacheMiddleware,
 } from './PageCacheMiddleware'
 import { SafeSendHandler } from './SafeSendHandler'
@@ -12,7 +13,7 @@ import { SafeSendHandler } from './SafeSendHandler'
 const PAGE_CACHE_CONTROL =
   'public, max-age=0, s-maxage=60, stale-while-revalidate=300, stale-if-error=3600'
 const EDGE_CACHE_CONTROL =
-  'public, max-age=60, stale-while-revalidate=300, stale-if-error=3600'
+  'public, max-age=60, stale-while-revalidate=120, stale-if-error=120'
 
 // Why: Cloudflare obeys its own header over Cache-Control, so a response that
 // must not be cached but still carries it would be served to every visitor.
@@ -44,6 +45,19 @@ describe(PageCacheMiddleware.name, () => {
     expect(await fetchCacheHeaders('/page', { method: 'POST' })).toEqual(
       uncached,
     )
+  })
+
+  it('keeps live pages and their markdown out of stale serving', async () => {
+    const live = {
+      browser: 'public, max-age=0, s-maxage=60, stale-if-error=3600',
+      edge: null,
+    }
+    for (const page of LIVE_PAGES) {
+      expect(await fetchCacheHeaders(page)).toEqual(live)
+      expect(await fetchCacheHeaders(`${page}.md`)).toEqual(live)
+      expect(await fetchCacheHeaders(page.toUpperCase())).toEqual(live)
+      expect(await fetchCacheHeaders(`${page}?error`)).toEqual(uncached)
+    }
   })
 
   it('drops the edge header when a route overrides Cache-Control', async () => {
@@ -109,6 +123,12 @@ function createRouter() {
   router.all('/page', (_, res) => {
     res.status(200).send('ok')
   })
+  router.get(
+    LIVE_PAGES.flatMap((page) => [page, `${page}.md`]),
+    (req, res) => {
+      res.status('error' in req.query ? 500 : 200).send('live')
+    },
+  )
   router.get('/no-cache', (_, res) => {
     res.set('Cache-Control', 'no-cache').send('ok')
   })

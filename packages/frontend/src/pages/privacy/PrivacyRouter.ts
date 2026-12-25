@@ -6,7 +6,6 @@ import {
   serveMarkdown,
   serveMarkdownIfPreferred,
 } from '~/server/markdown/markdownAlternate'
-import { LIVE_PAGE_CACHE_CONTROL } from '~/server/middlewares/PageCacheMiddleware'
 import type { RenderFunction } from '~/ssr/types'
 import type { Manifest } from '~/utils/Manifest'
 import { validateRoute } from '~/utils/validateRoute'
@@ -63,10 +62,7 @@ export function createPrivacyRouter(
       ),
     )
 
-  router.get(
-    `${BN254_FLOWS_PATH}.md`,
-    serveMarkdown(getBn254FlowsMarkdown, LIVE_PAGE_CACHE_CONTROL),
-  )
+  router.get(`${BN254_FLOWS_PATH}.md`, serveMarkdown(getBn254FlowsMarkdown))
 
   router.get(
     BN254_FLOWS_PATH,
@@ -74,7 +70,6 @@ export function createPrivacyRouter(
     async (req, res) => {
       const data = await getBn254FlowsData(manifest, req.originalUrl, cache)
       const html = await render(data, req.originalUrl)
-      res.set('Cache-Control', LIVE_PAGE_CACHE_CONTROL)
       res.status(200).send(html)
     },
   )

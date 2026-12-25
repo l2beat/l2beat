@@ -18,10 +18,19 @@ const PAGE_CACHE_CONTROL =
   'public, max-age=0, s-maxage=60, stale-while-revalidate=300, stale-if-error=3600'
 
 /**
- * For pages with live figures: without EDGE_CACHE_CONTROL, as the edge would
- * open a quiet page on figures from minutes ago.
+ * Pages read for what happens right now, and their .md versions. They go
+ * without EDGE_CACHE_CONTROL, as the edge would open a quiet page on figures
+ * from minutes ago.
  */
-export const LIVE_PAGE_CACHE_CONTROL =
+export const LIVE_PAGES = [
+  '/blobs',
+  '/gas-fees',
+  '/gas-fees/overpay',
+  '/layer2s/activity',
+  '/layer2s/liveness',
+  '/privacy/bn254-flows',
+]
+const LIVE_PAGE_CACHE_CONTROL =
   'public, max-age=0, s-maxage=60, stale-if-error=3600'
 
 /** Only Cloudflare reads this header, instead of Cache-Control, and strips it from the response. */
@@ -32,14 +41,15 @@ const EDGE_CACHE_CONTROL_HEADER = 'Cloudflare-CDN-Cache-Control'
  * https://developers.cloudflare.com/cache/concepts/cache-control/
  *
  * - max-age=60: the edge TTL.
- * - stale-while-revalidate=300: the edge keeps serving the expired copy for
- *   up to 5 min while a single request refreshes it from the origin. So
- *   a page can be 6 min old at the edge, plus its age in FrontendInMemoryCache.
- * - stale-if-error=3600: the edge keeps serving the expired copy for up to
- *   1 h if the origin returns 5xx, so the site stays up.
+ * - stale-while-revalidate=120: the edge keeps serving the expired copy for
+ *   up to 2 min while a single request refreshes it from the origin. So a
+ *   page can be 3 min old at the edge, plus its age in FrontendInMemoryCache.
+ *   Most repeat requests come within that time.
+ * - stale-if-error=120: the same limit while the origin returns 5xx. Most
+ *   pages do not say how old they are, so a longer outage must show as an error.
  */
 const EDGE_CACHE_CONTROL =
-  'public, max-age=60, stale-while-revalidate=300, stale-if-error=3600'
+  'public, max-age=60, stale-while-revalidate=120, stale-if-error=120'
 
 /**
  * Makes GET and HEAD responses cacheable as pages. Routes that must not be
@@ -62,25 +72,33 @@ export function PageCacheMiddleware() {
  * when the final Cache-Control and status are known.
  */
 export function setPageCacheHeaders(res: Response) {
-  res.set('Cache-Control', PAGE_CACHE_CONTROL)
+  const cacheControl = isLivePage(res.req.path)
+    ? LIVE_PAGE_CACHE_CONTROL
+    : PAGE_CACHE_CONTROL
+  res.set('Cache-Control', cacheControl)
 
   const send = res.send.bind(res)
   res.send = (body) => {
     // SafeSendHandler ignores a second send; setting a header then would throw.
-    if (!res.headersSent) settlePageCacheHeaders(res)
+    if (!res.headersSent) settlePageCacheHeaders(res, cacheControl)
     return send(body)
   }
 }
 
-function settlePageCacheHeaders(res: Response) {
-  if (res.getHeader('Cache-Control') !== PAGE_CACHE_CONTROL) return
+function settlePageCacheHeaders(res: Response, cacheControl: string) {
+  if (res.getHeader('Cache-Control') !== cacheControl) return
 
   if (res.statusCode >= 400) {
     // Stored, an error would replace the good copy the edge could still serve.
     res.removeHeader('Cache-Control')
-  } else {
+  } else if (cacheControl === PAGE_CACHE_CONTROL) {
     res.set(EDGE_CACHE_CONTROL_HEADER, EDGE_CACHE_CONTROL)
   }
+}
+
+function isLivePage(path: string) {
+  // Express matches routes in any letter case.
+  return LIVE_PAGES.includes(path.toLowerCase().replace(/\.md$/, ''))
 }
 
 /** Removes the page cache header from requests no page route handled. */

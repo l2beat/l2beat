@@ -1,7 +1,6 @@
 import type { ProjectPrivacyAdversaries } from '@l2beat/config'
 import { type InMemoryCache, ProjectId } from '@l2beat/shared-pure'
 import { expect, mockObject } from 'earl'
-import type { Bn254Tracker } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
 import { fetchFromRouter } from '~/test/fetchFromRouter'
 import type { Manifest } from '~/utils/Manifest'
@@ -48,35 +47,11 @@ describe(createPrivacyRouter.name, () => {
 
     expect(await response.text()).toEqual('<html />')
   })
-
-  // Why: the page shows live figures, and markdown gets the page cache headers
-  // by default, which let the edge answer with figures from minutes ago.
-  // Method: the page cache holds a tracker without data; read the headers.
-  it('keeps the edge from serving stale BN254 flows as markdown', async () => {
-    const tracker: Bn254Tracker = {
-      protocols: [],
-      totals: { valueSecured: undefined, flows: undefined },
-      tvsTimestamp: undefined,
-      flowsUntil: undefined,
-    }
-
-    const { status, headers } = await fetchFromRouter(
-      createRouter(tracker),
-      '/privacy/bn254-flows.md',
-    )
-
-    expect(status).toEqual(200)
-    expect(headers.get('cache-control')).toEqual(
-      'public, max-age=0, s-maxage=60, stale-if-error=3600',
-    )
-    expect(headers.get('cloudflare-cdn-cache-control')).toEqual(null)
-  })
 })
 
-function createRouter(
-  cachedPage: unknown = { head: {}, props: { entry: ENTRY } },
-) {
+function createRouter() {
   const manifest = mockObject<Manifest>({})
+  const cachedPage = { head: {}, props: { entry: ENTRY } }
   const cache = mockObject<InMemoryCache>({
     get: (async () => cachedPage) as InMemoryCache['get'],
   })
