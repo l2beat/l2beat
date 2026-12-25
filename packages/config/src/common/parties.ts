@@ -56,16 +56,16 @@ function getSetupImprovement(
     return {
       to: 'good',
       text: immutable
-        ? 'Deploy a new version whose proofs need no trusted setup, or one with at least 150 publicly identified contributors. Offer it in the app next to the old one.'
-        : 'Use proofs that need no trusted setup, or hold an open ceremony with at least 150 publicly identified contributors.',
+        ? 'Deploy a new version whose proofs need no trusted setup, or one on a stronger curve with at least 150 publicly identified contributors. Offer it in the app next to the old one.'
+        : 'Use proofs that need no trusted setup, or hold an open ceremony on a stronger curve with at least 150 publicly identified contributors.',
     }
   }
   if (risk === 'red') {
     return {
       to: 'warning',
       text: immutable
-        ? 'Deploy a new version after an announced, open ceremony with at least 30 publicly identified contributors. Publish every contribution.'
-        : 'Hold an announced, open ceremony with at least 30 publicly identified contributors. Publish every contribution and put the new keys into the contracts.',
+        ? 'Deploy a new version after an announced, open ceremony on a stronger curve with at least 30 publicly identified contributors. Publish every contribution.'
+        : 'Hold an announced, open ceremony on a stronger curve with at least 30 publicly identified contributors. Publish every contribution and put the new keys into the contracts.',
     }
   }
 }
