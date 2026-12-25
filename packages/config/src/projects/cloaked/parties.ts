@@ -35,7 +35,7 @@ export const cloakedParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: "About 7,000 addresses have paid Cloaked's fee account on five chains. We count ten addresses as one user, which leaves about 700. Any of them could own your address.",
+      text: "About 7,000 addresses have paid Cloaked's fee account on five chains. At ten addresses per user that makes about 700 users. Any of them could own your address.",
       improvement: CROWD,
       sources: [FEE_PAYERS],
     },
@@ -87,7 +87,7 @@ export const cloakedParties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: "Cloaked's server gives each address a number that you need to compute its key. It can pick a number too high to search for, which locks the funds. The open recovery tool tries numbers in order and finds only low ones.",
+      text: "Cloaked's server gives each address a number that you need to compute its key. It can lock your funds behind a number too high to search for. The open recovery tool tries numbers in order and finds only low ones.",
 
       improvement: {
         to: 'warning',

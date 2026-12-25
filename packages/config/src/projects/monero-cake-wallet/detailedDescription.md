@@ -28,7 +28,7 @@ With Tor on, requests can [share a circuit](https://github.com/cake-tech/cake_wa
 
 ### Swap services
 
-The app contacts each service directly. One service that handles both swaps can compare amounts, timing and identity records, even when you use a fresh wallet. You can choose a different service on the way out. [ChangeNOW](https://changenow.io/faq/kyc-aml) forbids hiding your IP address, which the steps on this page do. [XOSwap](https://www.xoswap.com) and [Trocador](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/lib/exchange/provider/trocador/trocador_exchange_provider.dart#L28-L51) pass orders to other exchanges, whose terms apply. [WhyNot](https://y-not.io) publishes no terms.
+The app contacts each service directly. One service that handles both swaps can compare amounts, timing and identity records, even when you use a fresh wallet. You can choose a different service on the way out. [ChangeNOW](https://changenow.io/faq/kyc-aml) forbids hiding your IP address. The steps on this page hide it. [XOSwap](https://www.xoswap.com) and [Trocador](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/lib/exchange/provider/trocador/trocador_exchange_provider.dart#L28-L51) pass orders to other exchanges, whose terms apply. [WhyNot](https://y-not.io) publishes no terms.
 
 ### Fees
 

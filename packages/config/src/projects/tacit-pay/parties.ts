@@ -93,7 +93,7 @@ export const tacitPayParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'You run a fixed release that matches its public source. The Z DAO can point the name anon.wei at another page, which leaves your saved copy unchanged.',
+      text: 'You run a fixed release that matches its public source. The Z DAO can point the name anon.wei at another page. Your saved copy stays the same.',
       sources: [REVIEWED_PAGE, { section: 'upgrades-and-governance' }],
     },
   },

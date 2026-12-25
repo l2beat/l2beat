@@ -4,7 +4,7 @@ The Tacit Operations Multisig, fixed at deployment as the chain's governance, ha
 
 - **Deposit caps**: It sets how much of each asset the chain may hold, at most once per hour. Withdrawals have no cap.
 - **Dropping a proof system**: After 7 days' notice it can remove the SP1 verifier. It can remove the Ziren verifier only after retiring the chain, once a posted payment has waited at least 8 days with no block. One verifier always stays. No one can add another.
-- **Retiring the chain**: It can name one successor contract, which ends deposits. Blocks and withdrawals go on. You can move your notes to the successor privately.
+- **Retiring the chain**: It can name one successor contract. Deposits then end. Blocks and withdrawals go on. You can move your notes to the successor privately.
 - **Replacing TAC**: It can replace TAC inside the chain one time, with a new token of fixed supply. The deposited TAC then stays locked.
 
 The multisig cannot move ETH, DAI or wstETH, change a withdrawal or interfere with a closed chain.

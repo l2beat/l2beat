@@ -149,7 +149,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: "Every payment, withdrawal and refund needs a registered enclave. Anyone whom AWS accepts as a customer can register one. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof. Once Aztec governance moves to a new rollup, after at least 12 days, only refunds release your funds.",
+      text: "Every payment, withdrawal and refund needs an enclave that any AWS customer can register. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof. Once Aztec governance moves to a new rollup, after at least 12 days, only refunds release your funds.",
 
       improvement: {
         to: 'good',
@@ -258,7 +258,7 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Register',
-    text: 'The first deposit registers the name, which lets the app pay your gas on Aztec. Send it from a wallet without a public link to you.',
+    text: 'The first deposit registers the name. The app can then pay your gas on Aztec. Send it from a wallet without a public link to you.',
   },
   {
     name: 'Block two servers',

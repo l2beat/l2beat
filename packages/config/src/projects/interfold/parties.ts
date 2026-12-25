@@ -72,7 +72,7 @@ export function interfoldParties(v: {
       who: "Interfold's CRISP server and blockchain read endpoints",
       privacy: {
         sentiment: 'bad',
-        text: "Interfold's server gives your browser the key that encrypts your ballot. With a false key Interfold can read your choice. Your ballot then does not count, which the same server can hide from you.",
+        text: "Interfold's server gives your browser the key that encrypts your ballot. With a false key Interfold can read your choice. Your ballot then does not count, and the same server can hide that from you.",
         improvement: {
           to: 'good',
           text: "Publish a release with a setting for the user's own node.",
@@ -172,7 +172,7 @@ export function interfoldParties(v: {
       },
       liveness: {
         sentiment: 'bad',
-        text: "Every ballot needs a signature from Interfold's server, even one you submit from your own wallet. Without it you cannot vote. Either Interfold multisig can also stop new votes and pause or upgrade the escrow, which locks your FOLD.",
+        text: "Every ballot needs a signature from Interfold's server, even one you submit from your own wallet. Without it you cannot vote. Either Interfold multisig can also stop new votes and lock your FOLD by a pause or upgrade of the escrow.",
 
         improvement: {
           to: 'warning',
@@ -205,7 +205,7 @@ export function interfoldParties(v: {
     codebreaker: {
       privacy: {
         sentiment: 'bad',
-        text: 'Breaking elliptic curves opens no recorded ballot. The public totals still reveal every choice in a unanimous vote. With a forged proof the ciphernodes decrypt one ballot instead of the total, which publishes a false result.',
+        text: 'Breaking elliptic curves opens no recorded ballot. The public totals still reveal every choice in a unanimous vote. With a forged proof the ciphernodes decrypt one ballot instead of the total and publish a false result.',
 
         improvement: {
           to: 'good',
@@ -261,6 +261,6 @@ export const interfoldAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Vote',
-    text: 'The first option counts as Yes, the second as No and the third as Abstain, whatever the page calls them. Leave "Adjust voting power" on Random, which blurs your exact voting power in the totals.',
+    text: 'The first option counts as Yes, the second as No and the third as Abstain, whatever the page calls them. Leave "Adjust voting power" on Random. It blurs your exact voting power in the totals.',
   },
 ]

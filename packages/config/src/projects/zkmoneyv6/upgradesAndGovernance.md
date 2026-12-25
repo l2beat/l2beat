@@ -6,7 +6,7 @@ Anyone can register a signer with an AWS Nitro attestation of the approved image
 
 ### Names and deposit addresses
 
-One Aztec Labs EOA owns the NameRegistry, the ForwardingTable and zk.money in ENS. It can replace the resolver and the registration contract at once, which can reassign names and redirect future payments to them. It can also add deposit routes for new tokens and approve new code for the previous deposit address factory. Existing deposit addresses keep the code and table they were created with.
+One Aztec Labs EOA owns the NameRegistry, the ForwardingTable and zk.money in ENS. It can replace the resolver and the registration contract at once. A new contract can reassign names and redirect future payments to them. The EOA can also add deposit routes for new tokens and approve new code for the previous deposit address factory. Existing deposit addresses keep the code and table they were created with.
 
 The DNS holder can reclaim zk.money in ENS. A second EOA, the key of Aztec Labs' account service, signs each name claim.
 

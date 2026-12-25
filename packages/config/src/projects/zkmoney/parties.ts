@@ -221,7 +221,7 @@ export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Choose the exit',
-    text: `Log in with your passkey. Choose "Withdraw instead", then "Publicly, pay with your wallet". The choice "Privately, pay with zk.money" first [moves your name to v6](${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/zkMoneyExit.ts#L1-L5), which ties the payout address to the name.`,
+    text: `Log in with your passkey. Choose "Withdraw instead", then "Publicly, pay with your wallet". The choice "Privately, pay with zk.money" first [moves your name to v6](${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/zkMoneyExit.ts#L1-L5) and publicly ties the payout address to it.`,
   },
   {
     name: 'Refund',

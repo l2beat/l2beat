@@ -4,6 +4,8 @@ On 24 December 2026 we paid and withdrew ETH in the [hosted app](https://app.umb
 
 ## Withdraw in the app
 
+The app's indexer does not know payments on a fork. Block `app.umbra.cash/api/ponder` first. The app then reads the payments from your wallet's RPC.
+
 The stealth address signed a plain ETH transfer. The wallet's RPC broadcast it. The gas came out of the payment. The rest arrived at the destination. No relayer took part.
 
 We then made requests fail inside the page:
@@ -12,7 +14,7 @@ We then made requests fail inside the page:
 | --- | --- |
 | Indexer at `app.umbra.cash/api/ponder` | The app reads the logs from the wallet's RPC and finds the payment |
 | API at `mainnet.api.umbra.cash`, with the indexer | The withdrawal succeeds |
-| Broadcast at the wallet's RPC | The app retries through ScopeLift's Alchemy endpoint, which then learns the stealth address |
+| Broadcast at the wallet's RPC | The app retries through ScopeLift's Alchemy endpoint, which then learns the stealth address. On a fork the retry fails, since that endpoint sees the real chain |
 | ScopeLift's Alchemy endpoint | A wallet cannot connect. An open session refuses to withdraw |
 
 The app checks your wallet and the destination against a [sanctions list](https://github.com/ScopeLift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/umbra-js/src/utils/utils.ts#L1183-L1188) through that endpoint. A failed check stops both steps.
@@ -29,7 +31,7 @@ The script found all three payments to our wallet and rejected a fourth. It with
 
 ## Swap the keys
 
-1. Put a proxy between the payer's wallet and its RPC. Let it answer `stealthKeys` of the [StealthKeyRegistry](https://etherscan.io/address/0x31fe56609C65Cd0C510E7125f051D440424D38f3) with the public key of an attacker.
+1. Put a proxy between the payer's wallet and its RPC. Let it answer `stealthKeys` of the [StealthKeyRegistry](https://etherscan.io/address/0x31fe56609C65Cd0C510E7125f051D440424D38f3) with the spending and viewing keys of an attacker.
 2. Enter the recipient's registered address and send 0.2 ETH in the hosted app.
 
 The app paid an address that only the attacker's key controls. It showed no warning.

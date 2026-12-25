@@ -5,8 +5,8 @@ On 24 December 2026 we derived Safes for a disposable wallet with Fluidkey's [st
 ## Safes Fluidkey never issued
 
 1. Sign the message from `generateFluidkeyMessage` with the sign-in wallet and the PIN. Pass the signature to `generateKeysFromSignature`.
-2. For each number, derive the one-time owner with `generateEphemeralPrivateKey` and `generateStealthAddresses`. Use chain ID 0, as SARA does.
-3. Predict the address of a 1/1 Safe v1.3.0 with that owner and no modules.
+2. Pass the viewing key to `extractViewingPrivateKeyNode` with node 0. For each number, derive the one-time owner from the result with `generateEphemeralPrivateKey` and `generateStealthAddresses`. Use chain ID 0, as SARA does.
+3. Predict the address of a 1/1 Safe v1.3.0 with that owner and no modules. Use `predictStealthSafeAddressWithBytecode` with the proxy bytecode from [SARA](https://github.com/fluidkey/sara/blob/749396ac6bd4f0415a7d2dd2de83a8632d759b3d/src/utils/fluidkey.ts).
 4. Compare numbers 1 and 2 with the addresses the web app had handed out for this account. Both matched.
 
 Number 3 was never requested from Fluidkey.
@@ -37,9 +37,8 @@ This run signed the transfer with a script. [Eternal Safe](https://github.com/l2
 
 On 25 December 2026 the [web app](https://app.fluidkey.com) loaded `entrypoint-72526033d77a9d3a764bc9b0404dfd99.js` (sha256 `f2d9eee79cece9174429b5b933b342a6270f4b6c9899b5704325a3e146a5ef3b`).
 
-1. Search for `buildAcceptStepApprovals`. When you confirm an action, the app asks the server for its steps with `GET_ACTION`. It signs every step in the answer. No code compares the steps with the recipient or amount on the screen.
+1. Search for `buildAcceptStepApprovals`. When you confirm an action, the app asks the server for its steps with `GET_ACTION`. It signs every step with the status `Quote`. `buildAcceptStepTypedData` copies recipient and amount from the answer into the signed message. We found no comparison with the recipient or amount on the screen.
 2. Search for `viewingKeyInitialNode`. At signup the app sends this node with both public keys. The server derives the viewing key of every payment from it.
-
 3. Search for `IsAddressOwnedBySmartAccount`. The address check in the app is this query. It asks the same server that created the address.
 
 We read this code and did not submit a funded payment.
