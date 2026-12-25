@@ -1,11 +1,16 @@
+# Token contracts on Aztec v5
+
 The Ethereum portals pin the DAI and sUSDS token addresses. Compare each token's contract class at the freeze with a fresh build from public source.
 
-1. Clone [zkmoney-public](https://github.com/aztec-labs-eng/zkmoney-public) and check out `1ac7d607e2a524aa7e6ab881a7f14c0a7a02d585`. Install its dependencies with `pnpm install --frozen-lockfile`, using pnpm `9.14.4` and the Aztec `5.2.0` toolchain.
+1. Clone [zkmoney-public](https://github.com/aztec-labs-eng/zkmoney-public) and check out `1ac7d607e2a524aa7e6ab881a7f14c0a7a02d585`. Install its dependencies with `pnpm install --frozen-lockfile`, using pnpm `9.14.4`. Install the Aztec toolchain with `aztec-up install 5.2.0`.
 2. Compile the token from the checkout root:
    ```bash
-   VERSION=5.2.0 pnpm build-contracts -c oxide_token_contract
+   SKIP_CONTRACTS_DIST_REBUILD=1 VERSION=5.2.0 pnpm build-contracts -c oxide_token_contract
    ```
-   The build script uses `--inliner-aggressiveness 0`, matching the deployment pipeline. The output is `packages/contracts/src/artifacts/target/oxide_token_contract/oxide_token_contract-OxideToken.json`. Derive the class id from this fresh artifact, rather than trusting the id embedded in a wallet release. Without the monorepo, `aztec compile --inliner-aggressiveness 0` in `vendor/oxide/noir-projects/oxide_token_contract`, run in the `aztecprotocol/aztec:5.2.0` image, yields the same class.
+   The build script uses `--inliner-aggressiveness 0`, matching the deployment pipeline. The output is `packages/contracts/src/artifacts/target/oxide_token_contract/oxide_token_contract-OxideToken.json`. Derive the class id from this fresh artifact, rather than trusting the id embedded in a wallet release. The Aztec image yields the same class without the monorepo:
+   ```bash
+   docker run --rm -e PATH=/usr/src/noir/noir-repo/target/release:/usr/local/bin:/usr/bin:/bin -v "$PWD/vendor/oxide:/src" -w /src/noir-projects/oxide_token_contract aztecprotocol/aztec:5.2.0 compile --inliner-aggressiveness 0
+   ```
 3. Set `ETHEREUM_RPC_URL` to an Ethereum mainnet node and `AZTEC_NODE_URL` to the [restored v5 snapshot](./verificationSteps-recovery.md#restore-the-v5-snapshot). Read both token addresses from the portals, DAI first and sUSDS second:
    ```bash
    unset ZKMONEY_L2_TOKENS
