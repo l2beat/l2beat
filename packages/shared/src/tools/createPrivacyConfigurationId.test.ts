@@ -25,6 +25,15 @@ describe(createPrivacyAnonymitySetConfigurationId.name, () => {
       'a=two,z=1',
     )
   })
+
+  it('serializes lists and the fields of nested objects', () => {
+    expect(
+      stringifyPrivacyConfigurationParams({
+        tokens: ['0x1', '0x2'],
+        factories: [{ kind: 'new', address: '0x3' }, { address: '0x4' }],
+      }),
+    ).toEqual('factories={address=0x3,kind=new},{address=0x4},tokens=0x1,0x2')
+  })
 })
 
 describe(createPrivacyApprovedListConfigurationId.name, () => {
