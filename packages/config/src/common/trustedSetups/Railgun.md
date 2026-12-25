@@ -1,23 +1,10 @@
-Circuit-specific Phase 2 trusted setup for Railgun's 54 Groth16 circuits (parameterised by
-transaction input/output counts) over the BN254 curve. It [builds on the
-Hermez ceremony](https://github.com/Railgun-Privacy/circuits-v2/blob/d0ec02dea0cbc8cd02a3b727b28de16e51f9a741/prepare_for_ceremony.sh#L13) as Phase 1, using `powersOfTau28_hez_final_20.ptau`.
-This contains 54 Perpetual Powers of Tau participant contributions and one public
-randomness beacon, for 55 transcript records. The beacon is not an additional participant.
+Circuit-specific phase 2 for Railgun's 91 Groth16 circuits (parameterised by transaction input and output counts) over the BN254 curve. It [builds on the Hermez ceremony](https://github.com/Railgun-Privacy/circuits-v2/blob/0aa2d13763a9fcfbb7b7ea9c02e004e71f1394bb/scripts/prepare_ceremony#L20-L24) as phase 1, using `powersOfTau28_hez_final_20.ptau`. That file contains 54 Perpetual Powers of Tau contributions and one public randomness beacon. The beacon is not an additional participant.
 
-A separate Phase 2 ceremony was publicly announced,
-open to anonymous and identified participants, and wrapped up in late December 2022.
+Every proving key in the [setup archive](https://trusted-setup-hosting.ethbeat.org/privacy/railgun/trusted_setup_railgun.zip) holds the same 20 phase 2 contributions and a beacon. Nineteen contributors left a name. The keys of all 91 circuits match the ones the pool returns from `getVerificationKey`.
 
-Verified against the ceremony artifact IPFS hash
-`QmWAySHYhaZqioKi1ufrPJC1n1ZVtHP2w4hLA9XqqJCFne`: the
-`/contributors` directory contains 328 sequentially-numbered attestation files with
-GitHub or Twitter handles, and the `/zkeys` directory contains 54 final zkey files (one
-per circuit). Parsing the final zkey binary for the 1x1 circuit shows 304 Phase 2
-contributions on that circuit.
+Governance replaced the keys of all circuits on 28 July 2025. The earlier keys came from a public ceremony in December 2022 with 328 attestations. The pool no longer uses them.
 
-- Phase 1 ceremony: <https://github.com/iden3/snarkjs/tree/master?tab=readme-ov-file>.
-- Prepared file description (54 contributions and a beacon): <https://github.com/iden3/snarkjs#7-prepare-phase-2>.
-- Ceremony artifacts on IPFS: [https://ipfs.io/ipfs/QmWAySHYhaZqioKi1ufrPJC1n1ZVtHP2w4hLA9XqqJCFne](https://ipfs.io/ipfs/QmWAySHYhaZqioKi1ufrPJC1n1ZVtHP2w4hLA9XqqJCFne)
-- Ceremony announcement: [https://medium.com/@Railgun_Project/railgun-project-begins-setup-ceremony-with-an-emphasis-on-security-d1c63117c312](https://medium.com/@Railgun_Project/railgun-project-begins-setup-ceremony-with-an-emphasis-on-security-d1c63117c312)
-- Advanced Circuit ceremony user guide: [https://medium.com/@Railgun_Project/railgun-advanced-circuit-setup-ceremony-user-guide-32361c54242](https://medium.com/@Railgun_Project/railgun-advanced-circuit-setup-ceremony-user-guide-32361c54242)
-- Docs overview of the trusted setup: [https://docs.railgun.org/wiki/learn/privacy-system/trusted-setup-ceremony](https://docs.railgun.org/wiki/learn/privacy-system/trusted-setup-ceremony)
-- Railgun circuits repository with ceremony scripts: [https://github.com/Railgun-Privacy/circuits-v2](https://github.com/Railgun-Privacy/circuits-v2)
+- Setup archive on IPFS: [QmUsmnK4PFc7zDp2cmC4wBZxYLjNyRgWfs5GNcJJ2uLcpU](https://ipfs.io/ipfs/QmUsmnK4PFc7zDp2cmC4wBZxYLjNyRgWfs5GNcJJ2uLcpU)
+- Ceremony of December 2022 on IPFS: [QmWAySHYhaZqioKi1ufrPJC1n1ZVtHP2w4hLA9XqqJCFne](https://ipfs.io/ipfs/QmWAySHYhaZqioKi1ufrPJC1n1ZVtHP2w4hLA9XqqJCFne)
+- Phase 1 file (54 contributions and a beacon): <https://github.com/iden3/snarkjs#7-prepare-phase-2>
+- Docs overview: [docs.railgun.org](https://docs.railgun.org/wiki/learn/privacy-system/trusted-setup-ceremony)
