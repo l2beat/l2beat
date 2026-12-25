@@ -155,7 +155,7 @@ export class InteropEventSyncer extends TimeLoop {
   public readonly blockProcessingStats = new BlockProcessingStats()
   // Number of times the log range has been halved due to size-limit errors.
   public logRangeDivider?: number
-  private readonly exclusiveExecutionMutex = new AsyncMutex()
+  readonly exclusiveExecutionMutex = new AsyncMutex()
 
   constructor(
     readonly chain: LongChainName,

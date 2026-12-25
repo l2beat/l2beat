@@ -342,12 +342,29 @@ export class InteropSyncersManager {
 
   /**
    * Stores, in one statement, the ranges that advanced over blocks with nothing
-   * to save. It runs without the syncers' locks, so a wipe or resync may start
-   * meanwhile. `extendMany` leaves alone any range they changed.
+   * to save. It holds the syncers' locks, because a late save could extend a
+   * range that a resync is rebuilding, and the resync would skip those blocks.
    */
   async saveUnsavedRanges(chain: LongChainName) {
-    const unsaved = this.getSyncersForChain(chain).flatMap((syncer) => {
-      const { state, cluster } = syncer
+    // A syncer that is catching up can hold its lock for minutes.
+    const following = this.getSyncersForChain(chain).filter(
+      (syncer) => syncer.state instanceof FollowingState,
+    )
+    const releases = await Promise.all(
+      following.map((syncer) => syncer.exclusiveExecutionMutex.acquire()),
+    )
+    try {
+      await this.extendStoredRanges(chain, following)
+    } finally {
+      for (const release of releases) release()
+    }
+  }
+
+  private async extendStoredRanges(
+    chain: LongChainName,
+    syncers: InteropEventSyncer[],
+  ) {
+    const unsaved = syncers.flatMap(({ state, cluster }) => {
       if (!(state instanceof FollowingState)) {
         return []
       }

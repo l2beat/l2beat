@@ -151,39 +151,47 @@ describeDatabase('synced ranges saved once per batch', (db) => {
     expect(await storedToBlocks(db)).toEqual({ busy: 12, quiet: 12 })
   })
 
-  it('does not recreate a range that a wipe deletes during the flush', async () => {
-    const app = createApp(db, {})
-    await app.processBatch(1, 2)
-    const extendMany = spyOnExtendMany(db, async (run) => {
-      await db.interopPluginSyncState.upsert({
-        pluginName: QUIET,
-        chain: CHAIN,
-        lastError: null,
-        resyncRequestedFrom: null,
-        wipeRequired: true,
-      })
+  // Why: a resync may capture events that following missed, for example after
+  // a config refresh, so a late flush must not mark its blocks as synced.
+  // How: a resync is attempted during the flush and stops after the first
+  // 10,000 blocks, just before the block whose event following had missed.
+  it('does not let a flush skip blocks of a resync', async () => {
+    const quietBlocks: number[] = []
+    const app = createApp(db, { [QUIET]: quietBlocks })
+    const quiet = app.syncer(QUIET)
+    const { getLogs } = quiet
+    const wipeAndResync = async () => {
       await app.runSyncers() // notices the request
       await app.runSyncers() // waits for the wipe
       await app.cleaner(QUIET).run()
+      await app.runSyncers()
+    }
+
+    await app.processBatch(9_997, 9_998)
+    const extendMany = spyOnExtendMany(db, async (run) => {
+      quietBlocks.push(10_001)
+      await db.interopPluginSyncState.setResyncRequestedFrom(
+        QUIET,
+        CHAIN,
+        timestampOf(1),
+      )
+      quiet.getLogs = async (filter) => {
+        if (filter.fromBlock > 10_000n) throw new Error('rpc down')
+        return await getLogs(filter)
+      }
+      await wipeAndResync()
+      quiet.getLogs = getLogs
       return await run()
     })
-    await app.processBatch(3, 10)
+    await app.processBatch(9_999, 10_002)
     extendMany.restore()
+    await wipeAndResync()
 
-    expect(await storedToBlocks(db)).toEqual({ busy: 10 })
-
-    // restart from now: the range begins again at the first block after it
-    await app.runSyncers()
-    await app.processBatch(11, 12)
-    const range = await db.interopPluginSyncedRange.findByPluginNameAndChain(
-      QUIET,
-      CHAIN,
-    )
-    expect(range?.fromBlock).toEqual(11n)
-    expect(range?.toBlock).toEqual(12n)
+    expect(await storedToBlocks(db)).toEqual({ busy: 10_002, quiet: 10_002 })
+    await expectClaimedEventsStoredOnce(db, { [QUIET]: [10_001] })
   })
 
-  it('does not move a range that a resync rewound during the flush', async () => {
+  it('does not move a range that was rewound outside the syncer', async () => {
     const events = { [QUIET]: [6] }
     const app = createApp(db, events)
     await app.processBatch(1, 2)
