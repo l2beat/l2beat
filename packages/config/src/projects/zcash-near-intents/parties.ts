@@ -66,7 +66,7 @@ export const zcashNearIntentsParties = defineParties({
       text: "Vizor's server and Intents Technology see the addresses and amounts of both swaps. The lightwalletd server, your source of Zcash blocks, and Valar Group see when your wallet last synced. Together these servers can match your swap into ZEC with your swap back.",
       improvement: {
         to: 'warning',
-        text: "Start every wallet's block download at the same weekly height. Send private queries and status checks on a fixed schedule.",
+        text: "Start every wallet's block download and swap payment checks at the same weekly height. Send private queries and status checks on a fixed schedule.",
       },
       sources: [
         {
@@ -112,7 +112,7 @@ export const zcashNearIntentsParties = defineParties({
       text: "Vizor's server tells the wallet how to convert your ZEC amount. With a false number the wallet sends 10 or 100 times the amount it shows. Intents Technology holds each swap until it pays you.",
       improvement: {
         to: 'warning',
-        text: 'Fix ZEC at 8 decimals in the app.',
+        text: 'Convert ZEC amounts with the 8 decimals the app already defines.',
       },
       sources: [
         {

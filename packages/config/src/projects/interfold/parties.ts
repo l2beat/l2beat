@@ -126,7 +126,7 @@ export function interfoldParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Run every ciphernode in an enclave that proves its image. Publish build recipes for that image and for the program that adds up the ballots. Delay every upgrade and every change to the program and the committee size by 7 days.',
+          text: 'Accept only ciphernodes that prove they run an enclave image users can rebuild. Publish a build recipe for the program that adds up the ballots. Delay every upgrade and every change to the program and the committee size by 7 days.',
         },
         sources: [
           {
@@ -145,11 +145,11 @@ export function interfoldParties(v: {
       },
       liveness: {
         sentiment: 'bad',
-        text: "Every ballot needs a signature from Interfold's server, even one you submit from your own wallet. Without it you cannot vote. Either Interfold multisig can also lock your FOLD by upgrading the escrow.",
+        text: "Every ballot needs a signature from Interfold's server, even one you submit from your own wallet. Without it you cannot vote. Either Interfold multisig can also stop new votes and pause or upgrade the escrow, which locks your FOLD.",
 
         improvement: {
           to: 'warning',
-          text: `Accept ballots onchain without Interfold's signature. ${upgradeDelay}`,
+          text: `Accept each ballot with a proof that Avail stores it, without Interfold's signature. Let a pause work once, end within 30 days and leave the escrow open. ${upgradeDelay} Delay other changes by 7 days.`,
         },
         sources: [
           {

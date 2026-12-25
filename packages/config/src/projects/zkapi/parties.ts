@@ -9,7 +9,7 @@ const OA_CHAT =
 
 const SELF_RECOVERY = {
   to: 'warning',
-  text: 'Renounce ownership of the vault. In the next vault, let a challenged escape pay the last signed balance minus the disputed request. Let the app start an escape at any time.',
+  text: 'Deploy the concession vault from the zkAPI repository, where a disputed escape still pays all but the budget of the last request. Renounce its ownership. Let the app start an escape at any time.',
 } as const
 const RELEASE = {
   to: 'good',
@@ -65,10 +65,10 @@ export function zkapiParties(v: { noteTtl: string }) {
       who: 'Open Anonymity, OpenRouter and the model provider',
       privacy: {
         sentiment: 'bad',
-        text: 'Only ten active deposits could have paid for a request on 20 December 2026. Open Anonymity sees the time and price tier of each request. OpenRouter and the model provider can read your prompts.',
+        text: 'Only ten active deposits could have paid for a request on 20 December 2026. Open Anonymity supplies the list of deposits for each proof and can cut it down to one. OpenRouter and the model provider can read your prompts.',
         improvement: {
           to: 'warning',
-          text: 'Reach 50 active deposits with enough credit for the same price tier. Round charges, since the total spend at withdrawal can match known requests.',
+          text: 'Let the app check the list of deposits against the vault before each request. Reach 50 active deposits with enough credit for the same price tier. Round charges, since the total spend at withdrawal can match known requests.',
         },
         sources: [
           {
@@ -77,8 +77,9 @@ export function zkapiParties(v: { noteTtl: string }) {
             checked: '2026-12-20',
           },
           {
-            title: 'Each request reveals its time and budget',
-            url: `${SRC}protocol/rust/crates/zkapi-proof/src/groth16.rs#L382-L387`,
+            title:
+              'Requests use the list without checking it against the vault',
+            url: `${SRC}sdk/services/browserWalletRuntime.js#L1637`,
           },
           {
             title: 'The provider sees the inference content',
@@ -105,7 +106,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: 'Open Anonymity can charge the full budget of a request, whatever you used. Your app refuses a larger charge and shows how much you have used. It builds every vault transaction itself.',
         improvement: {
           to: 'good',
-          text: 'Let the app compute the cost from the tokens it received. Refuse any higher charge.',
+          text: 'Let the app compare each charge with the cost OpenRouter reported to it. Refuse any higher charge.',
         },
         sources: [
           {
@@ -142,7 +143,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       liveness: {
         sentiment: 'bad',
         text: 'The owner, a single key, can pause deposits and new withdrawals without notice. An escape still completes if it started before the pause.',
-        improvement: { ...SELF_RECOVERY, to: 'good' },
+        improvement: SELF_RECOVERY,
         sources: [
           {
             contract: 'ZkApiVault',
@@ -153,10 +154,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       safety: {
         sentiment: 'bad',
         text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result by withholding your new balance after a request. The app then starts no escape, and a dispute cancels any from the old balance.`,
-        improvement: {
-          ...SELF_RECOVERY,
-          text: `${SELF_RECOVERY.text} That request stays at risk.`,
-        },
+        improvement: SELF_RECOVERY,
         sources: [
           {
             contract: 'ZkApiVault',

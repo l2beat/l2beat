@@ -85,7 +85,7 @@ export const moneroCakeWalletParties = defineParties({
 
       improvement: {
         to: 'warning',
-        text: 'Offer atomic swaps that at least 50 users make within 30 days with similar amounts. Let the app send the XMR to itself three times between swaps.',
+        text: 'Offer atomic swaps that at least 50 users make within 30 days with similar amounts.',
       },
       sources: [
         CHANGE_NOW,
