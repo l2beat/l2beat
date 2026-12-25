@@ -73,7 +73,7 @@ export const umbraParties = defineParties({
 
       improvement: {
         to: 'good',
-        text: 'Download every announcement since the contract was deployed. Give no server the registered address and broadcast withdrawals over a separate IP-hiding route.',
+        text: 'Download every announcement since the contract was deployed and give no server the registered address. Check stealth balances and broadcast withdrawals over a separate IP-hiding route.',
       },
       sources: [
         {
@@ -107,7 +107,7 @@ export const umbraParties = defineParties({
 
       improvement: {
         to: 'good',
-        text: "Let the payer's app verify the registered keys with a light client, without the fallback to the indexer. Refuse a gas cost above the one the user has seen.",
+        text: "Put the payee's public keys in the app's payment links and pay them without a lookup. Refuse a gas cost above the one the user has seen.",
       },
       sources: [
         {

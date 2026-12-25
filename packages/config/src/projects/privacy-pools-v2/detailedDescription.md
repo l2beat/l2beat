@@ -32,7 +32,7 @@ Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/co
 
 ### App
 
-The rated app is the website's release bundle v1.9.1, loaded by its IPFS hash. On privacypools.com you blend in with more visitors, but 0xbow can change the page and take your account key and funds. It contains 0xbow's SDK 1.2.0, which rebuilds byte for byte from its [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0).
+The rated app is the website's release bundle v1.9.1, loaded by its IPFS hash. On privacypools.com you blend in with more visitors, but 0xbow can change the page and take your account key and funds. The bundle contains 0xbow's SDK 1.2.0, which rebuilds byte for byte from its [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0).
 
 The app still shows a notice that deposits into Aave pools are paused. They have worked again since 30 October 2026.
 

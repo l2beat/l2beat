@@ -56,7 +56,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: 'About 180 addresses have deposited enough for the same 0.1 ETH withdrawal. Of all 1,418 deposits on Ethereum 0xbow reports 15 as declined or undecided, which give no cover.',
         improvement: {
           to: 'good',
-          text: 'Reach 1,000 approved depositors of at least 0.1 ETH. Publish a proof of their number with each approval list.',
+          text: 'Reach 1,000 approved depositors of at least 0.1 ETH.',
         },
         sources: [
           {
@@ -92,7 +92,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: 'Each request to 0xbow names the release bundle, which had five downloads on GitHub by 24 December 2026. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
         improvement: {
           to: 'good',
-          text: 'Send every request through the built-in Nym client from the first load. Send all requests from a sandboxed frame. Local copies and the website then send the same Origin header.',
+          text: 'Send every request through the built-in Nym client from the first load. Ship that client in the bundle, since its download names the bundle to other servers.',
         },
         sources: [
           {
@@ -106,7 +106,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "0xbow publishes the approval list that every private withdrawal needs and runs the only relayer in the app. Ethereum stores only the list's root and IPFS address. On IPFS we found only 0xbow's copy.",
+        text: "0xbow publishes the approval list that every private withdrawal needs and runs the only relayer in the app. Ethereum stores only the list's root and IPFS address. On IPFS we found it only at the hosting company Pinata.",
 
         improvement: {
           to: 'warning',
@@ -149,7 +149,7 @@ export function privacyPoolsV2Parties(multisig: string) {
 
         improvement: {
           to: 'warning',
-          text: `Prove with each list that it keeps at least 50 earlier approved depositors of 0.1 ETH or more. Let the app refuse any other list. Delay every change by the ${multisig} multisig by 7 days.`,
+          text: `Let the app refuse an approval list that drops more than 10 entries of the list shipped with its release. Delay every change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {
@@ -169,7 +169,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: `0xbow can keep your deposit off the approval list. The ${multisig} multisig can pause withdrawals at once and block the public exit (ragequit) by upgrading the vault. Aave's guardian can stop you from redeeming your Aave shares for ETH.`,
         improvement: {
           to: 'warning',
-          text: `Let withdrawals also accept approval lists from other publishers and let the app deposit plain ETH. Let each pause work once and end within 30 days. Delay every other change by the ${multisig} multisig by 7 days.`,
+          text: `Accept each approval list for 7 days after a newer one and let a pause stop only deposits. Delay every other change by the ${multisig} multisig by 7 days. Let the app deposit plain ETH instead of Aave shares.`,
         },
         sources: [
           {
@@ -198,7 +198,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: 'Breaking elliptic curves opens the notes of every registered account and links its withdrawals to its deposits.',
         improvement: {
           to: 'warning',
-          text: 'Encrypt notes and deposit data to post-quantum keys that do not come from a wallet signature. Reach 50 depositors who use them.',
+          text: "Encrypt a user's own notes with a symmetric key from a random account secret. Encrypt deposit data to a post-quantum key of 0xbow. Reach 50 depositors who use both.",
         },
         sources: [
           {
