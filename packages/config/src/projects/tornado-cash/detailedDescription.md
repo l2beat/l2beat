@@ -23,7 +23,7 @@ You can withdraw through a listed relayer without connecting a wallet. The relay
 
 ### Another app
 
-The Pay page of [tacit.finance](https://tacit.finance/pay/eth/) deposits into the four ETH pools and withdraws from them without the router. You can paste a note from the Tornado Cash app there. A paymaster contract pays the gas and takes gas and fee out of the note. Tacit hosts the page and could change it to copy your note and take the deposit.
+The Pay page of [tacit.finance](https://tacit.finance/pay/eth/) deposits into the four ETH pools and withdraws from them without the router. You can paste a note from the Tornado Cash app there. A paymaster contract pays the gas and takes gas and fee out of the note. The page works only while Tacit's servers answer. Tacit could also change it to copy your note and take the deposit.
 
 ### Fees
 

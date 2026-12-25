@@ -1,11 +1,11 @@
 # Saved page and second account
 
-Tested on 24 December 2026 with Tor Browser 16.0.1 and accounts without funds. No payment was sent.
+Tested on 24 December 2026 with accounts without funds. No payment was sent. The sign-in ran in Tor Browser 16.0.1, the `Origin` test in 16.0.4.
 
 ## Hash of the saved page
 
 1. Open [anon.wei.limo](https://anon.wei.limo/) and save it as "Web Page, HTML only".
-2. Import the file in IPFS Desktop. The CID must be `bafkreib3ssvzqaywi4dvmnc525km2ijn3zlqm7qo7fo44fjr7sxm7xu4ba`.
+2. Import the file in IPFS Desktop. The CID must be `bafkreib3ssvzqaywi4dvmnc525km2ijn3zlqm7qo7fo44fjr7sxm7xu4ba`. On the command line use `ipfs add --only-hash --cid-version=1 --chunker=size-1048576 -Q anon.html`.
 3. The file's SHA-256 is `3b94ab980316470756345dd754cd212dde57067e0ef95dce1531fcaecfde9c08`.
 
 The same bytes come out of the [contract](https://etherscan.io/address/0x0000000d42137547140b0812E1178F025e08bc49#readContract#F15) through your own Ethereum node:
@@ -14,7 +14,7 @@ The same bytes come out of the [contract](https://etherscan.io/address/0x0000000
 cast call 0x0000000d42137547140b0812E1178F025e08bc49 "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > anon.html
 ```
 
-A [rebuild](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/deploy/repin.sh) from the public source gives the same hash.
+A [rebuild](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/deploy/repin.sh) from the public source gives the same hash. Run `npm ci` first. On Linux the script stops with a `sed` error after it has written the page.
 
 ## Second account in Tor Browser
 
@@ -29,7 +29,7 @@ A Tacit address pasted into Send is [read on your device](https://github.com/ERC
 | First account, usual browser | your IP address, your wallet, the first account's deposit addresses |
 | Second account, Tor Browser | an address of the Tor network, the second account's deposit addresses, your recipient |
 
-Requests also name the copy they come from in the `Origin` header. Mock servers read `http://127.0.0.1:8080` from the copy in IPFS Desktop and `null` from the saved file in Tor Browser 16.0.4. The website sends `https://anon.wei.limo`. Few people send the first two values.
+Requests also name the copy they come from in the `Origin` header. Mock servers read `http://127.0.0.1:8080` from the copy in IPFS Desktop and `null` from the saved file in Tor Browser. The website sends `https://anon.wei.limo`. Few people send the first two values.
 
 ## Limits of a wallet account
 
