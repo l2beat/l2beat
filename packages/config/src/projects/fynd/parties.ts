@@ -24,7 +24,7 @@ export function fyndParties(v: {
       who: 'PropellerHeads, which hosts swap.fynd.xyz',
       safety: {
         sentiment: 'bad',
-        text: 'PropellerHeads can change the page at any visit and ask for an unlimited approval or a swap that pays someone else. MetaMask shows that receiver only in its advanced details. Rabby warns about it but does not explain every call.',
+        text: 'PropellerHeads can change the page at any visit and ask for an unlimited approval or a swap that pays someone else. MetaMask shows that receiver only in its advanced details. Rabby marks it as a danger and blocks signing until you dismiss the alert.',
         improvement: {
           to: 'good',
           text: 'Publish the source. Put each release on IPFS with a build recipe that gives the same hash.',
@@ -57,6 +57,11 @@ export function fyndParties(v: {
           text: "Let the app find and build a route from onchain pool data, without Fynd's servers.",
         },
         sources: [
+          {
+            title: "Fynd's terms on refused access",
+            url: 'https://swap.fynd.xyz/terms#eligibility',
+            checked: '2026-12-25',
+          },
           {
             title: 'Anyone can call the swap functions',
             url: TYCHO + 'TychoRouterV3.sol#L576-L585',
@@ -97,17 +102,14 @@ export function fyndParties(v: {
         },
         sources: [
           {
-            title: 'Pause of the router',
-            url: TYCHO + 'TychoRouterV3.sol#L1170-L1172',
+            title: 'Pause of the router and removal of executors',
+            url: TYCHO + 'TychoRouterV3.sol#L1170-L1220',
           },
           {
-            title: 'Executors can be removed at once',
-            url: TYCHO + 'TychoRouterV3.sol#L1215-L1220',
+            title: 'The fee can rise to 100% without delay',
+            url: TYCHO + 'FeeCalculator.sol#L386-L398',
           },
-          {
-            title: 'The fee can change without delay',
-            url: TYCHO + 'FeeCalculator.sol#L390-L398',
-          },
+          { section: 'permissions', title: 'Holders of these roles' },
         ],
       },
       safety: {

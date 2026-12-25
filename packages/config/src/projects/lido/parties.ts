@@ -79,8 +79,13 @@ export function lidoParties(v: {
             url: WIDGET + 'modules/web3/tx-flow/run-tx-flow.ts#L213',
           },
           {
-            title: 'Staking and withdrawing in Rabby and by contract call',
+            title: 'Staking and withdrawing in Rabby',
             url: VERIFICATION + '#withdrawal-in-rabby',
+            checked: '2026-12-25',
+          },
+          {
+            title: 'Claim, stake and withdrawal by contract call',
+            url: VERIFICATION + '#claim-an-existing-request',
             checked: '2026-12-25',
           },
         ],
@@ -126,19 +131,19 @@ export function lidoParties(v: {
             checked: '2026-12-25',
           },
           {
-            title: 'Length of the pause',
-            url: 'https://etherscan.io/address/0x6019CB557978296BA3C08a7B73225C0975DFB2F7#readContract',
+            title: 'Pause, committees and objection threshold',
+            url: VERIFICATION + '#pause-of-the-queue',
             checked: '2026-12-25',
           },
           {
             title: 'Rule for a permanent pause',
-            url: DUAL_GOVERNANCE + 'contracts/DualGovernance.sol#L524-L531',
+            url: DUAL_GOVERNANCE + 'contracts/DualGovernance.sol#L521-L531',
           },
         ],
       },
       safety: {
         sentiment: 'bad',
-        text: `LDO voters can upgrade the contracts that hold the ETH ${v.upgradeDays} days after calling a vote, or ${v.emergencyUpgradeDays} in emergency mode. Withdrawals paid on 24 December 2026 had waited 17 days. Holders of ${v.rageQuitPercent}% of all stETH can force a group exit first.`,
+        text: `LDO voters can upgrade the contracts that hold the ETH ${v.upgradeDays} days after calling a vote, or ${v.emergencyUpgradeDays} in emergency mode. Withdrawals finalized on 24 December 2026 had waited 16.7 days. Holders of ${v.rageQuitPercent}% of all stETH can force a group exit first.`,
 
         improvement: {
           to: 'warning',
@@ -146,8 +151,8 @@ export function lidoParties(v: {
         },
         sources: [
           {
-            title: 'Delays after a vote',
-            url: 'https://etherscan.io/address/0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316#readContract',
+            title: 'Length of the vote and the delays after it',
+            url: VERIFICATION + '#time-before-an-upgrade',
             checked: '2026-12-25',
           },
           {

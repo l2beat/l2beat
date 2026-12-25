@@ -22,9 +22,27 @@ The two requests separate access to the queue from finalization. The staking web
 
 Compare the time of each `WithdrawalsFinalized` event with the request times from `getWithdrawalStatus`. Requests finalized on 24 December 2026 had waited 16.7 days. In samples since June 2025 the longest waits were 15 to 16 days in August and September 2025 and in May 2026. Most other samples show one to two days.
 
+## Pause of the queue
+
+On 25 December 2026 we read these values on Ethereum.
+
+1. On the [CircuitBreaker](https://etherscan.io/address/0x6019CB557978296BA3C08a7B73225C0975DFB2F7#readContract), `getPauser(queue)` returns the [Circuit Breaker Committee](https://etherscan.io/address/0x8772E3a2D86B9347A2688f9bc1808A6d8917760C#readProxyContract), a Safe with 3 of 6 signers. `pauseDuration()` returns 1,814,400 seconds, or 21 days. The [code](https://etherscan.io/address/0x6019CB557978296BA3C08a7B73225C0975DFB2F7#code) removes the pauser with its first pause.
+2. On [DualGovernance](https://etherscan.io/address/0xC1db28B3301331277e307FDCfF8DE28242A4486E#readContract), `getResealCommittee()` returns the [Reseal Committee](https://etherscan.io/address/0xFFe21561251c49AdccFad065C94Fb4931dF49081#readProxyContract), a Safe with 5 of 6 signers. It can extend a running pause without end while governance is outside its normal state.
+3. On the [governance settings](https://etherscan.io/address/0xa1692Af6FDfdD1030E4E9c4Bc429986FA64CB5EF#readContract), `FIRST_SEAL_RAGE_QUIT_SUPPORT()` returns 10^16, or 1%. Governance leaves its normal state when this share of stETH is locked against a proposal.
+
+## Time before an upgrade
+
+On 25 December 2026 we read these values on Ethereum.
+
+1. On [Voting](https://etherscan.io/address/0x2e59A20f205bB85a89C53f1936454680651E618e#readProxyContract), `voteTime()` returns 432,000 seconds, or 5 days.
+2. On the [timelock](https://etherscan.io/address/0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316#readContract), `getAfterSubmitDelay()` returns 3 days and `getAfterScheduleDelay()` returns 1 day. Vote and delays add up to 9 days.
+3. In emergency mode, `emergencyExecute` in the [timelock code](https://etherscan.io/address/0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316#code) skips the delay after scheduling. That leaves 8 days.
+
 ## False network fee
 
 On 25 December 2026 we opened stake.lido.fi 0.172.0 with a mock wallet that leaves reads to Lido's endpoint. After the click we returned a false `eth_feeHistory`. The page showed a cost of $0.02 for a stake of 0.1 ETH. The wallet was asked for up to 0.46 ETH in fees.
+
+The app [reads through a connected browser wallet](https://github.com/lidofinance/ethereum-staking-widget/blob/33ff8328c4de5da3c7f11b3864cba6a86770ecd4/modules/web3/web3-provider/web3-transport/use-web3-transport.ts#L45-L71) and through Lido's endpoint without one. It [stops a withdrawal](https://github.com/lidofinance/ethereum-staking-widget/blob/33ff8328c4de5da3c7f11b3864cba6a86770ecd4/features/withdrawals/hooks/contract/useRequest.ts#L86-L91) when the requests do not add up to your amount.
 
 ## Withdrawal in Rabby
 
