@@ -1,4 +1,4 @@
-# Checking the cUSDC relay’s role
+# Role of the cUSDC relay
 
 The Gateway takes requests directly. One address paid for its own input verification and public decryption, then received 10 USDC on Ethereum. The signature threshold has changed since that withdrawal.
 
@@ -67,7 +67,7 @@ On 19 December 2026 the [relay’s file lookup](https://relayer.mainnet.zama.org
 
 Append the corresponding ID without `0x`. Both files downloaded without credentials and matched the onchain digests. Check the active IDs again before using these paths.
 
-## Request a fresh input proof locally
+## Fresh input proof
 
 1. Use the TFHE 1.6.2 module in `@fhevm/sdk@0.13.9`. Load the files with `TfheCompactPublicKey.safe_deserialize` and `CompactPkeCrs.safe_deserialize`.
 2. Follow the [SDK’s metadata layout](https://unpkg.com/@fhevm/sdk@0.13.9/core/coprocessor/ZkProofBuilder-p.ts). Concatenate the [cUSDC wrapper](https://etherscan.io/address/0xe978F22157048E5DB8E5d07971376e86671672B2#code), test sender `0x0000000000000000000000000000000000001234` and [Ethereum ACL](https://etherscan.io/address/0xcA2E8f1F656CD25C01F05d0b243Ab1ecd4a8ffb6#code) as 20 bytes each. Append Ethereum chain ID 1 as 32 big-endian bytes.
@@ -96,7 +96,7 @@ Use the first row’s sender, recipient, handle and reconstructed proof. At Ethe
 
 The wrapper accepted the proof and returned an encrypted amount handle. In `_update`, a failed balance check selects encrypted zero. Neither a successful call nor a transfer event proves that the recipient received a positive amount.
 
-## Finish the payout from another address
+## Payout from another address
 
 Re-encode the third row’s `finalizeUnwrap` using the original unwrap ID, 7,718,043,948 base units and the reconstructed proof. Call the wrapper from `0x0000000000000000000000000000000000001234` with historical `eth_call`. The call succeeded at Ethereum block 26,662,793. After settlement at 26,662,794 it reverted with `InvalidUnwrapRequest` (`0xd1630f8e`).
 
@@ -133,7 +133,7 @@ Fork the [Gateway](https://explorer.mainnet.zama.org/block/5023100) at block 5,0
 
 These three calls reused historical inputs. They isolate who can pay. The live receipts above show operator responses and a completed withdrawal. We did not send a funded payment.
 
-## Check what a forged input could do
+## Effect of a forged input
 
 The common reference string proves that an encrypted amount is well formed. Whoever knows its secret could prove a malformed one.
 

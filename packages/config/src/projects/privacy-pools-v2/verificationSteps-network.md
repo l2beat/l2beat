@@ -1,4 +1,4 @@
-# Who sees your requests in Privacy Pools v2?
+# Recipients of each request
 
 On 24 December 2026 we recorded every request of the [v1.9.1 release bundle](https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.9.1) with Nym turned on. We used a disposable account without funds and sent no withdrawal.
 
@@ -9,7 +9,7 @@ On 24 December 2026 we recorded every request of the [v1.9.1 release bundle](htt
 3. Under Connection settings tick "Use anon-rpc", choose Nym and press Test. It reports "Connected." after about a minute. Save, which reloads the page.
 4. Sign in with an account key. Open Withdraw and enter a recipient. The balance took about five minutes to load.
 
-## What left the browser
+## Recorded requests
 
 | Request | Direct | Through Nym |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ None of the 1,938 requests through Nym contained the account's address or the re
 
 The release accepts one hash of Nym's client. The app compares it with the hash that Nym publishes [onchain](https://etherscan.io/address/0x3aCD9742c68f6D993066AE25533e09b9e1F60eD0) and refuses to connect when they differ.
 
-## What each request says about the app
+## App markers in requests
 
 A browser names the page that sends a request in the `Origin` header. For the release bundle it is `http://<CID>.ipfs.localhost:8080`, for the hosted app `https://privacypools.com`.
 

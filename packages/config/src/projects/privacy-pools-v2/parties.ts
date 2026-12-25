@@ -97,11 +97,11 @@ export function privacyPoolsV2Parties(multisig: string) {
         },
         sources: [
           {
-            title: 'What each request says about the app',
+            title: 'App markers in requests',
             checked: '2026-12-24',
             url:
               VERIFICATION +
-              'verificationSteps-network.md#what-each-request-says-about-the-app',
+              'verificationSteps-network.md#app-markers-in-requests',
           },
         ],
       },
@@ -115,11 +115,11 @@ export function privacyPoolsV2Parties(multisig: string) {
         },
         sources: [
           {
-            title: 'Who serves the approval list',
+            title: 'Hosts of the approval list',
             checked: '2026-12-24',
             url:
               VERIFICATION +
-              'verificationSteps-recovery.md#who-keeps-the-approval-list',
+              'verificationSteps-recovery.md#hosts-of-the-approval-list',
           },
           {
             title: 'The app knows one relayer',

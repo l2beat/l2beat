@@ -42,7 +42,7 @@ Payments, fee quotes and address lookups go to the leaders you switch on, by def
 
 ### Your own node
 
-With "Trust only my own node" in the settings, your node replaces all Ethereum endpoints. No one else can then understate what your share is worth. Tor Browser blocks a local node [until you change two settings](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#a-false-pool-rate).
+With "Trust only my own node" in the settings, your node replaces all Ethereum endpoints. No one else can then understate what your share is worth. Tor Browser blocks a local node [until you change two settings](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#false-pool-rate).
 
 A page opened from disk forgets its settings when it closes. A saved settings file restores them.
 

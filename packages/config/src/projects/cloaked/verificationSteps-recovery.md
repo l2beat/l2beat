@@ -1,8 +1,8 @@
-# Receiving and spending without Cloaked
+# Recovery without Cloaked
 
 On 24 December 2026 we created an unfunded passkey account in the [web app](https://app.clkd.xyz) and exported its password-encrypted backup. The [recovery tool](https://github.com/cloakedxyz/clkd-recovery/tree/8637d8d6a138983f33d19c151cb93c81b707ea8b) at commit 8637d8d opened that backup offline.
 
-## Derive addresses that Cloaked has not issued
+## Addresses Cloaked never issued
 
 1. Create the account, request one address and export the backup. The file records the last address number that Cloaked used, here 1.
 2. Decrypt the file with the tool's `decryptRecoveryKit`. Derive address numbers 0 to 5 with `deriveStealthKeysFromRaw`. The tool's page does the same with Derive More.
@@ -11,7 +11,7 @@ On 24 December 2026 we created an unfunded passkey account in the [web app](http
 
 Address number 5 was never requested from Cloaked. The tool gave its address and private key.
 
-## Spend from one of them
+## Spending
 
 1. Fork Ethereum with Anvil from block 26,702,487.
 2. Send 200 USDC to address number 5.
@@ -20,7 +20,7 @@ Address number 5 was never requested from Cloaked. The tool gave its address and
 
 The gas transfer is public. An address with a link to you would connect you to the payment.
 
-## Check a substituted address
+## Substituted address
 
 The app asks `POST /payment-address` on api.clkd.xyz for each new address. A changed answer simulates a hostile server.
 
@@ -29,7 +29,7 @@ The app asks `POST /payment-address` on api.clkd.xyz for each new address. A cha
 
 The app shows a new address before you click. The check runs only on request.
 
-## Check what the vault signs
+## Fields the vault signs
 
 We read the signing vault v24, whose hash stands in the next section. We did not submit a funded send.
 
@@ -39,7 +39,7 @@ Each send also carries an `expiry` that the server chooses. The vault compares n
 
 When you create a passkey account, the vault posts the viewing key and both public keys to `/accounts/{id}/signers`.
 
-## Check how high an address number can go
+## Highest address number
 
 Cloaked's server assigns the number of each address. The [signing vault](https://auth.clkd.xyz/v24/vault.html) v24 (sha256 `a677fbdf7b936d0f28b7a787894fdfc84075edbe4063aa615121c42be423fb22`) derives the address from your keys and that number. It accepts every number below 2^59.
 

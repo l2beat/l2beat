@@ -1,4 +1,4 @@
-# Withdrawing after voters close the router
+# Withdrawal without the router
 
 On 24 December 2026 a 0.1 ETH note left the pool on a local fork of Ethereum after governance had closed the router. The released web app at [tacit.finance](https://tacit.finance/pay/eth/) made the withdrawal. Source: [src-company/tacit at 6f7a3da](https://github.com/src-company/tacit/blob/6f7a3da0775742a85771ea8c8340b7cabb61f5cb/dapp/fixed-pool-pay.js).
 

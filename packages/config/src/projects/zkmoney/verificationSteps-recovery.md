@@ -1,8 +1,8 @@
-# Checking a frozen zk.money v5 refund
+# Frozen refund on v5
 
 Desktop 0.13.0 [loads a separate Aztec 5.2.0 client](https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/packages/generation-v5/source.json). Its [adapter](https://github.com/aztec-labs-eng/zkmoney-public/blob/516d90660400aee97166376ba69c5b61ce82a7e4/packages/generation-v5/adapter/index.ts#L344-L367) looks up the freeze block by archive root. Using the latest block would give the wrong state.
 
-## Check the direct refund route
+## Direct refund route
 
 [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) includes a recovery client for the v5 portals. It [serves the passkey policy locally](../zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey). Under `resources/web/generations/v5`, compare the 113 files listed in `manifest.json` with their SHA-256 digests. All matched. This bundle uses Aztec 5.2.0, protocol 12 and input hash `7924c2d0bd29`. The older bundle below uses protocol 11.
 
@@ -51,7 +51,7 @@ On 20 December 2026 we rebuilt all five trees from genesis using the Arweave blo
 
 Our run stopped after block 84535. We pointed the verifier at the locally built trees to resume at 84536. We repeated `assertBlockMatchesTrees` for blocks 84501 through 84585 to cover the interruption.
 
-### Check the archive, notes and logs separately
+### Archive, notes and logs
 
 The following checks use the block records directly. They cover every indexed private log.
 
@@ -93,7 +93,7 @@ These totals cover all v5 applications. The tip archive root was `0x0f1b26d4cb24
 | [118,925](https://etherscan.io/tx/0xbb49533d6515377a3fd4d493c0dc1fcb6dd995459dbae99e1a9969c3b6b27061#eventlog) | 140,331 | 0 | 0 | 0 |
 | [118,926](https://etherscan.io/tx/0xaabb04fe990537217c99ba81ce43f8d3f8da421668c57372b8a9731b1177dd52#eventlog) | 140,332 | 0 | 2 | 0 |
 
-## Trace earlier note hashes into the frozen state
+## Earlier note hashes
 
 Take the first note hash in each of blocks 129,496 through 129,499. These are public Aztec records. We do not know which application created them or who owned the notes.
 
@@ -103,7 +103,7 @@ Take the first note hash in each of blocks 129,496 through 129,499. These are pu
 
 All eight note paths, the archive path and the sample nullifier path matched the [hosted snapshot](https://v5-snapshot.oxide.zk.money) byte for byte. Establishing that a particular note was unspent also requires its owner’s nullifier and an absence proof at the freeze.
 
-## Check who can submit an existing proof
+## Open proof submission
 
 Use historical `eth_call` with sender `0x0000000000000000000000000000000000001234`. Preserve the proof, recipient data and enclave signature. No transaction needs broadcasting.
 

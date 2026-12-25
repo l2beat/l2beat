@@ -45,7 +45,6 @@ function renderSection(isUnderReview = false) {
         id="sovereignty"
         title="Sovereignty"
         sectionOrder="2"
-        projectName="Example"
         parties={parties}
         isUnderReview={isUnderReview}
       />,

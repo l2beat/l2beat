@@ -1,4 +1,4 @@
-# How many addresses share a Privacy Pools v2 withdrawal?
+# Crowd at 0.1 ETH
 
 At [Ethereum block 26,696,515](https://etherscan.io/block/26696515) on 23 December 2026, 184 addresses had deposited at least 0.1 ETH. This leaves out addresses that got at least 90% of their funds back.
 
@@ -21,6 +21,6 @@ All of these deposits fall in the last 90 days.
 
 The count is an upper bound. Only approved deposits give cover. The approval list holds hashes of private labels and decoys, which hides how many deposits it approves. One person can use several addresses.
 
-## Why a withdrawal of ETH
+## Choice of asset
 
 Up to the pinned block 1,999 transactions spent private notes. More than 800 withdrew ETH, the largest group. 78 swapped into another pool asset.

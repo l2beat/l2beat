@@ -72,7 +72,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
             url: 'https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/api/indexer-client.js#L303-L327',
           },
           {
-            title: 'What Alchemy receives',
+            title: 'Data Alchemy receives',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-wallet.md',
             checked: '2026-12-25',
           },

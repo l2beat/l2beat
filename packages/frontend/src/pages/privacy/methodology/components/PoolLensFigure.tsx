@@ -1,4 +1,5 @@
 import * as Tabs from '@radix-ui/react-tabs'
+import upperFirst from 'lodash/upperFirst'
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
 import { PizzaRosetteIcon } from '~/components/rosette/pizza/PizzaRosetteIcon'
@@ -204,7 +205,7 @@ function PoolLens({ data }: { data: PrivacyMethodologyFigureData }) {
               />
             )}
             <p className="mt-1 text-paragraph-13 text-secondary">
-              {party.label} {party.text}
+              {upperFirst(party.text)}
             </p>
           </div>
         </div>

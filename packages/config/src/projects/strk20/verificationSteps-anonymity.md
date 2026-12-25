@@ -1,4 +1,4 @@
-# How many addresses could have made the same withdrawal of 5,000 STRK?
+# Crowd at 5,000 STRK
 
 At [Starknet block 19,978,780](https://voyager.online/block/19978780), 24 December 2026, 76 addresses had deposited at least 5,000 STRK at once, about 260 dollars, and not taken it back.
 

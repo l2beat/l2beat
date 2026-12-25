@@ -93,10 +93,10 @@ export function privacyPoolsParties(multisig: string) {
         },
         sources: [
           {
-            title: 'Who serves the approval list',
+            title: 'Hosts of the approval list',
             url:
               VERIFICATION +
-              'verificationSteps-recovery.md#who-keeps-the-approval-list',
+              'verificationSteps-recovery.md#hosts-of-the-approval-list',
             checked: '2026-12-24',
           },
         ],
@@ -132,7 +132,7 @@ export function privacyPoolsParties(multisig: string) {
             title: 'updateRoot: a new list applies at once',
           },
           {
-            title: 'What Ambire checks on the list',
+            title: "Ambire's checks of the list",
             url: KOHAKU + 'state/thunks/syncAspThunk.ts#L22-L57',
           },
         ],

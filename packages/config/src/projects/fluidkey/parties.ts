@@ -71,7 +71,7 @@ export const fluidkeyParties = (v: {
             title: 'The web app sends the viewing key node at signup',
             url:
               VERIFICATION +
-              'verificationSteps-recovery.md#check-what-the-app-sends-and-signs',
+              'verificationSteps-recovery.md#data-sent-and-signed',
             checked: '2026-12-25',
           },
           {
@@ -93,7 +93,7 @@ export const fluidkeyParties = (v: {
             title: 'Safes at numbers that no search reaches',
             url:
               VERIFICATION +
-              'verificationSteps-recovery.md#check-how-high-a-safe-number-can-go',
+              'verificationSteps-recovery.md#highest-safe-number',
             checked: '2026-12-24',
           },
           {
@@ -117,7 +117,7 @@ export const fluidkeyParties = (v: {
             title: 'One confirmation signs every step the server lists',
             url:
               VERIFICATION +
-              'verificationSteps-recovery.md#check-what-the-app-sends-and-signs',
+              'verificationSteps-recovery.md#data-sent-and-signed',
             checked: '2026-12-25',
           },
         ],
@@ -151,7 +151,7 @@ export const fluidkeyParties = (v: {
             title: "The app's Safes match a 1/1 Safe without modules",
             url:
               VERIFICATION +
-              'verificationSteps-recovery.md#derive-safes-that-fluidkey-has-not-issued',
+              'verificationSteps-recovery.md#safes-fluidkey-never-issued',
             checked: '2026-12-24',
           },
           { contract: 'OffchainResolver' },

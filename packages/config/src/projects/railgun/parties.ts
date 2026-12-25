@@ -88,7 +88,7 @@ export function railgunParties(v: {
               'crates/wallet-ops/src/settings/effective.rs#L295-L306',
           },
           {
-            title: 'What a broadcaster receives',
+            title: 'Data a broadcaster receives',
             url:
               RAILOXIDE +
               'crates/wallet-ops/src/desktop/public_broadcaster_submit.rs#L211-L229',

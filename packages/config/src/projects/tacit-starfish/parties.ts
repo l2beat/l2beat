@@ -111,7 +111,7 @@ export const tacitStarfishParties = defineParties({
           url: WALLET + 'starfish-v2-wallet.js#L1396-L1406',
         },
         {
-          title: 'What servers see of a local copy',
+          title: 'Requests from a local copy',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md',
           checked: '2026-12-24',
         },
@@ -150,7 +150,7 @@ export const tacitStarfishParties = defineParties({
         },
         {
           title: 'A false pool rate under test',
-          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#a-false-pool-rate',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#false-pool-rate',
           checked: '2026-12-24',
         },
       ],

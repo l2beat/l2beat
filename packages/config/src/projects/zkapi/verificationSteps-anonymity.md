@@ -1,4 +1,4 @@
-# How many notes could pay for a new request?
+# Active deposits
 
 At [Ethereum block 26,670,654](https://etherscan.io/block/26670654) on 20 December 2026, the vault had ten active, unexpired notes. The operator sees the request’s budget tier. A note with too little remaining credit cannot cover that tier.
 

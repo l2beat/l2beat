@@ -210,7 +210,7 @@ export function zamaCwParties(v: {
         sources: [
           {
             title: 'From a forged input to a minted balance',
-            url: RECOVERY + '#check-what-a-forged-input-could-do',
+            url: RECOVERY + '#effect-of-a-forged-input',
             checked: '2026-12-25',
           },
         ],

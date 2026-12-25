@@ -114,7 +114,7 @@ export function getPrivacyMethodologySections() {
       '**Reach.** A loss is limited to one payment if it stays within the amount you confirmed and you would notice it before the next. A leak or a change you cannot see repeats with every payment and has no limit. A clue leaves several candidates, a match between your deposit and your withdrawal does not. An open token approval or a signature over several payments reaches further than one payment.',
       '**Check.** The [Trusted Setups Risk Framework](#trusted-setup) also asks for an open ceremony and identified contributors. If a setup has two phases, we count the weaker one. A setup whose contributors could all be one person stays red.',
       '**Crowd.** We count the addresses that could have made the same payment of 0.1 ETH or 200 dollars, or the registered accounts if the app hides the recipient. Decoys and users who took their own deposit back do not count. Ten count as one user where an app gives each user many addresses or a chain shows only transactions. A larger amount hides in a smaller crowd. A party that picks the crowd stays red, since it can shrink it to you alone.',
-      heading(3, 'What we assume'),
+      heading(3, 'Assumptions'),
       bulletList([
         'Each page names one action, network and asset. We follow it from a released app to settlement. A feature is out of scope if you get the same result without it.',
         `You follow the [steps](#${PRIVACY_ADVICE_ANCHOR}) on the page with the [reference app](#${PRIVACY_REFERENCE_APP_ANCHOR}).`,

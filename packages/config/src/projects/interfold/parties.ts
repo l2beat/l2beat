@@ -35,7 +35,7 @@ export function interfoldParties(v: {
         sources: [
           {
             title: 'Addresses per vote',
-            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#count-the-addresses-in-a-vote',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#addresses-per-vote',
             checked: '2026-12-24',
           },
           {
@@ -226,7 +226,7 @@ export function interfoldParties(v: {
           {
             title:
               'The tally verifier holds the setup point after contribution 84',
-            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#match-the-tally-verifier-to-its-trusted-setup',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#trusted-setup-of-the-tally',
             checked: '2026-12-24',
           },
         ],

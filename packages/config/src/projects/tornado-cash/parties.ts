@@ -68,7 +68,7 @@ export function tornadoCashParties(governanceDelay: number) {
             url: APP + 'store/application.js#L694-L703',
           },
           {
-            title: 'A missing deposit under test, and what servers see',
+            title: 'Test with a missing deposit',
             url: VERIFICATION + 'verificationSteps-network.md',
             checked: '2026-12-24',
           },

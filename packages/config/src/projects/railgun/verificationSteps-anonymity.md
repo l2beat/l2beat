@@ -1,4 +1,4 @@
-# How many addresses could have made the same 0.1 ETH unshield?
+# Crowd at 0.1 ETH
 
 At [Ethereum block 26,696,515](https://etherscan.io/block/26696515), 23 December 2026, about 18,300 addresses had shielded at least 0.1 WETH at once and not taken it back.
 
@@ -11,7 +11,7 @@ At [Ethereum block 26,696,515](https://etherscan.io/block/26696515), 23 December
 
 The fourth column is an upper bound. ETH unshields leave through the RelayAdapt contracts, and 53,824 of 58,876 could be followed to a payout address. Payouts through the EIP-7702 adapters were not followed. One person can control several addresses.
 
-## Which of them share your tree?
+## Crowd per note tree
 
 Notes sit in trees of 65,536 entries. Each unshield publishes the number of the tree it spends from. Only notes in that tree give cover.
 

@@ -117,7 +117,7 @@ export const tacitPayParties = defineParties({
           checked: '2026-12-24',
           url:
             VERIFICATION +
-            'verificationSteps-app.md#open-a-second-account-in-tor-browser',
+            'verificationSteps-app.md#second-account-in-tor-browser',
         },
       ],
     },
@@ -130,7 +130,7 @@ export const tacitPayParties = defineParties({
           title: 'Wallets on a saved file and on a local copy',
           url:
             VERIFICATION +
-            'verificationSteps-app.md#why-not-a-second-wallet-account',
+            'verificationSteps-app.md#limits-of-a-wallet-account',
           checked: '2026-12-24',
         },
         {

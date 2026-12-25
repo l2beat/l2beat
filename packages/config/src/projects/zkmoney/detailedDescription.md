@@ -6,7 +6,7 @@ A refund needs a proof of your notes, your passkey's signature and the signature
 
 Desktop's recovery client pays your balance to an Ethereum address or moves it to zk.money on Aztec v6. The portal pays the notes that were unspent at the freeze. The enclave reads the refund before it signs. One refund pays at most {{transactionAmountCap}}. Desktop sends a larger balance in several.
 
-The portal charges nothing for a refund. The relay deducts its fee from the amount. If you [send the refund from your own wallet](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#check-the-direct-refund-route), you pay the gas and that wallet becomes public. We tested this route with a simulated wallet and did not refund a holder's note.
+The portal charges nothing for a refund. The relay deducts its fee from the amount. If you [send the refund from your own wallet](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#direct-refund-route), you pay the gas and that wallet becomes public. We tested this route with a simulated wallet and did not refund a holder's note.
 
 ### The v5 archive
 

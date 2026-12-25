@@ -61,8 +61,8 @@ export const zkmoneyv6Parties = defineParties({
       },
       sources: [
         {
-          title: 'What Desktop sends, and the test with both servers blocked',
-          url: RECOVERY + '#check-the-app-without-the-account-service',
+          title: 'Requests of Desktop with and without both servers',
+          url: RECOVERY + '#app-without-the-account-service',
           checked: '2026-12-24',
         },
       ],
@@ -144,7 +144,7 @@ export const zkmoneyv6Parties = defineParties({
           url: 'https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/guide/introduction.md?plain=1#L5',
         },
         {
-          title: 'How to register an enclave on AWS',
+          title: 'Registering an enclave on AWS',
           url: 'https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/enclave/register.md?plain=1#L3-L9',
         },
         {

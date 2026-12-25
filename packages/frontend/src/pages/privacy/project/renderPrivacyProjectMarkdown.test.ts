@@ -309,7 +309,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
 
     it('lists what the project can improve before the reference app', () => {
       expect(privacy()).toInclude(
-        '**What Tornado Cash can improve**\n\nA rating moves to the colour shown once the change is live and we have checked it. Report a change on [the forum](https://forum.ethbeat.org/t/privacy-adversaries-framework/455).\n\n- **App** Safety (bad to good): Publish a pinned release.\n\n**Apps**',
+        '**Improvements**\n\nA rating moves to the colour shown once the change is live and we have checked it. Report a change on [the forum](https://forum.ethbeat.org/t/privacy-adversaries-framework/455).\n\n- **App** Safety (bad to good): Publish a pinned release.\n\n**Apps**',
       )
     })
 
@@ -541,7 +541,6 @@ const SECTIONS: ProjectDetailsSection[] = [
       id: 'sovereignty',
       title: 'Sovereignty',
       parties: PARTIES,
-      projectName: 'Tornado Cash',
       software: 'The client can be built locally.',
       hasAdvice: true,
       referenceApp: REFERENCE_APP,

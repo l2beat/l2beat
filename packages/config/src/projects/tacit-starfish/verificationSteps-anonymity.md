@@ -1,4 +1,4 @@
-# Checking the Starfish anonymity set
+# Crowd at 0.1 ETH
 
 ## Count the depositors of an asset
 

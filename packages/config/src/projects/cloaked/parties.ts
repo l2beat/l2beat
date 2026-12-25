@@ -90,7 +90,7 @@ export const cloakedParties = defineParties({
           title: 'Addresses at numbers that no search reaches',
           url:
             VERIFICATION +
-            'verificationSteps-recovery.md#check-how-high-an-address-number-can-go',
+            'verificationSteps-recovery.md#highest-address-number',
           checked: '2026-12-24',
         },
         RECOVERY,
@@ -105,10 +105,10 @@ export const cloakedParties = defineParties({
       },
       sources: [
         {
-          title: 'What the vault checks before it signs a send',
+          title: 'Checks of the vault before a send',
           url:
             VERIFICATION +
-            'verificationSteps-recovery.md#check-what-the-vault-signs',
+            'verificationSteps-recovery.md#fields-the-vault-signs',
           checked: '2026-12-25',
         },
       ],

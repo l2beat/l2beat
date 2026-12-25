@@ -1,4 +1,4 @@
-# Withdrawing ETH without ScopeLift
+# Withdrawal without ScopeLift
 
 On 24 December 2026 we paid and withdrew ETH in the [hosted app](https://app.umbra.cash) at commit [8def54a](https://github.com/ScopeLift/umbra-protocol/tree/8def54a0df702f9b45ca7c33b4a38cef934ed95e). The wallets were disposable. Their RPC was a local fork of Ethereum from block 26,702,777.
 

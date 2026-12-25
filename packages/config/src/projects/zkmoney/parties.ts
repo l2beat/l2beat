@@ -56,8 +56,8 @@ export const zkmoneyParties = defineParties({
       text: "Desktop sends Aztec Labs your account's key ID while its home screen is open and later the address of your refund. Aztec Labs can match the two by time. Keeping them apart takes two blocked servers, your own nodes and an IP-hiding route.",
       sources: [
         {
-          title: 'What Desktop sends, and the test with both servers blocked',
-          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-the-app-without-the-account-service',
+          title: 'Requests of Desktop with and without both servers',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#app-without-the-account-service',
           checked: '2026-12-24',
         },
         {
@@ -123,7 +123,7 @@ export const zkmoneyParties = defineParties({
           title: 'Signature check on refunds, open registration',
         },
         {
-          title: 'How to build the approved image',
+          title: 'Rebuild of the approved image',
           url: `${VERIFICATION}verificationSteps-enclave.md`,
           checked: '2026-12-24',
         },
