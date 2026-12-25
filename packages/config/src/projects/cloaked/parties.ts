@@ -98,7 +98,7 @@ export const cloakedParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed and still execute it. It can prepare your second try so that you pay twice.',
+      text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed, execute it anyway and let your second try go through as well. You then pay twice.',
       improvement: {
         to: 'good',
         text: 'Let the vault sign a second try only from the same address with the sequence number of the first.',

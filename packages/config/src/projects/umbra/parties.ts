@@ -138,7 +138,7 @@ export const umbraParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "The app adds the current toll after the payer's last click. Only the total in the payer's wallet shows a sudden raise. No key can touch ETH you received.",
+      text: "The app adds the current toll after the payer's last click. A sudden raise shows only in the total that the payer's wallet asks to confirm. No key can touch ETH you received.",
       improvement: RENOUNCE,
       sources: [
         { contract: 'Umbra', title: 'setToll and collectTolls' },
