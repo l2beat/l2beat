@@ -195,6 +195,15 @@ export const zkapi: BaseProject = {
           source: 'https://openzk.app/zkapi/browser-config.json',
           checked: '2026-12-21',
         },
+        {
+          name: 'zkapi-clientd',
+          finding:
+            "Asks Open Anonymity's server about your deposit by its number before each request. Open Anonymity can match the two by time.",
+          fix: 'Download the list of all deposits instead, as OA Chat does.',
+          source:
+            'https://github.com/ethereum/zkapi/blob/20aa542ae98e767c0507133fd34b12a56f5ccd3d/crates/zkapi-clientd/src/indexer.rs#L71-L80',
+          checked: '2026-12-25',
+        },
       ],
     },
     trackedOn: ['ethereum'],
