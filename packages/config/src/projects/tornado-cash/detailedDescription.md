@@ -1,6 +1,6 @@
 You deposit a fixed amount of ETH or a token and later withdraw it to an address with no visible link to the deposit. Each pool takes one amount, like 0.1 ETH. Within a pool amounts reveal nothing. Depositors, recipients and timing stay public.
 
-No one can pause or change the pools. Anyone can send a withdrawal proof straight to a pool. TORN holders vote on the app at tornadocash.eth, the router's list of pools and the relayer registry.
+No one can pause or change the pools. Anyone can send a withdrawal proof straight to a pool. TORN holders vote on the app at tornadocash.eth, on the relayers it lists and on the pools its router contract serves.
 
 ### Flow
 
@@ -19,7 +19,7 @@ Gateways like eth.limo also serve the app. A gateway can change the page and see
 
 ### Network
 
-The app lists relayers from the registry and withdraws through one without a wallet. You can set your own RPC endpoint. Deposits newer than the app's own files, statistics and the relayer list come from The Graph. In 2024 a malicious version of the app [sent users' notes to an attacker](https://www.coindesk.com/business/2024/02/26/tornado-cash-reportedly-suffers-backend-exploit-user-deposits-at-risk) ([code analysis here](https://github.com/sekuba/tornadocash-pwned)).
+The app lists relayers from the registry and withdraws through one without a wallet. You can set your own RPC endpoint. The relayer list, statistics and deposits newer than the app's own files still come from The Graph. In 2024 a malicious version of the app [sent users' notes to an attacker](https://www.coindesk.com/business/2024/02/26/tornado-cash-reportedly-suffers-backend-exploit-user-deposits-at-risk) ([code analysis here](https://github.com/sekuba/tornadocash-pwned)).
 
 ### Another app
 

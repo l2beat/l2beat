@@ -244,7 +244,7 @@ export const privacyPools: BaseProject = {
           name: 'kohaku-cli',
           icon: 'kohaku-cli',
           finding:
-            'Withdraws only through its own paymaster contract. Each withdrawal shows onchain that it was made with this app. It cannot withdraw deposits made on v1.privacypools.com.',
+            'Withdraws only through its own paymaster contract. Each withdrawal shows onchain that it was made with this app.',
           fix: 'Offer the relayers Ambire uses as a withdrawal path.',
           source:
             'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/plugins.ts#L252-L256',

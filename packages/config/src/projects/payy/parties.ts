@@ -86,7 +86,7 @@ export function payyParties(multisig: string) {
       },
       safety: {
         sentiment: 'warning',
-        text: 'Payy holds the private keys of payment links and card top-ups and could take one such payment.',
+        text: 'Payy holds the private keys of payment links and card top-ups and can take one such payment.',
         sources: [
           {
             title: "The backend receives a note's private key",

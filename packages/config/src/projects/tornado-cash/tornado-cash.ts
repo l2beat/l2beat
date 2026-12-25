@@ -213,7 +213,7 @@ export const tornadoCash: BaseProject = {
       url: 'https://www.coindesk.com/tech/2020/05/18/developers-of-ethereum-privacy-tool-tornado-cash-smash-their-keys',
       date: '2020-05-18T00:00:00Z',
       description:
-        'The developers set the operator of every pool to zero. No one can change the pools since.',
+        'The developers set the operator of every pool to zero. Since then no one can change the pools.',
       type: 'general',
     },
     {
@@ -387,7 +387,7 @@ export const tornadoCash: BaseProject = {
     },
 
     software:
-      'Circuits, contracts, app and relayer are open source. Each app release names its commit and a build recipe. A rebuild of the current release gives the same IPFS hash.',
+      'Circuits, contracts, app and relayer are open source. A rebuild of the current app release gives the same IPFS hash.',
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.fixedAmounts],
     promise: {
       protects: 'linkage',
@@ -428,7 +428,7 @@ export const tornadoCash: BaseProject = {
             ],
             note: 'TORN voters cannot change the pools.',
           },
-          'Exit window': `**${formatSeconds(executionDelay)}** from the end of a successful vote to its execution. The pools themselves cannot change.`,
+          'Exit window': `**${formatSeconds(governanceDelay)}** from the submission of a proposal to its earliest execution. The pools themselves cannot change.`,
         },
         tokenGovernance: {
           'Governance token': `\`TORN\`, 1 token = 1 vote, delegated. Total supply: **${formatNumber(Number(tornTotalSupply / 10n ** 18n))} TORN**, DAO-owned TORN (unavailable for voting): **${formatNumber(Number(tornTreasury / 10n ** 18n))} TORN**, staked for voting: **${formatNumber(Number(tornStaked / 10n ** 18n))} TORN**, the rest is circulating supply.`,

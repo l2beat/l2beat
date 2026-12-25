@@ -27,7 +27,7 @@ The wallet reads the chain through fixed public RPC nodes. Hinkal's servers stor
 
 ### Swaps and public accounts
 
-A swap hands shielded funds to a contract registered on the pool, which returns the result as new notes. Tokens and amounts are public. A faulty contract can lose only what that transaction sent it. Swaps use LI.FI. Bridges use NEAR Intents. The wallet does not check the deposit address in the quote.
+A swap hands shielded funds to a contract registered on the pool, which returns the result as new notes. Tokens and amounts are public. A faulty contract can lose only what that transaction sent it. Swaps use LI.FI. Bridges use NEAR Intents. Its quote names a deposit address that the wallet does not check.
 
 Your public accounts connect to dapps. They delegate control to the HinkalWallet contract, which takes orders from an upgradeable contract, the Emporium. An Emporium upgrade can move everything these accounts hold.
 

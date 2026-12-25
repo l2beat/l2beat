@@ -21,7 +21,7 @@ export const zkmoneyv6Parties = defineParties({
       text: 'About 90 addresses could have made the same 200 DAI withdrawal.',
       improvement: {
         to: 'good',
-        text: 'Reach 1,000 depositors of at least 200 DAI who keep their funds in the pool.',
+        text: 'Reach 1,000 depositors of at least 200 DAI. Deposits that return to their own address do not count.',
       },
       sources: [
         {
@@ -132,11 +132,11 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: "Every payment, withdrawal and refund needs a registered enclave, which anyone whom AWS accepts as a customer can supply. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof. If Aztec governance switches to a new rollup, only public refunds release your funds.",
+      text: "Every payment, withdrawal and refund needs a registered enclave, which anyone whom AWS accepts as a customer can supply. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof. If Aztec governance switches to a new rollup, with at least 12 days' notice, only refunds release your funds.",
 
       improvement: {
         to: 'good',
-        text: 'Deploy a version that works without an enclave after at most 7 days and freezes at the earliest 30 days after a new rollup. Let the next Aztec rollup force transactions without a bond or a block proof from the user.',
+        text: 'Deploy a version that needs no enclave and freezes at the earliest 30 days after a new rollup. Let the next Aztec rollup force transactions without a bond or a block proof from the user.',
       },
       sources: [
         {
@@ -222,22 +222,22 @@ export const zkmoneyv6Parties = defineParties({
 export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download the Desktop release for Linux and check it against the hash under [Reference app](#reference-app). We rebuilt no other release. Turn off any system proxy, or Desktop opens the hosted wallet.',
+    text: 'Download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) for Linux and check it against the hash under [Reference app](#reference-app). We did not rebuild the versions for Windows and macOS. Turn off any system proxy, or Desktop opens the hosted wallet.',
     outside: true,
   },
   {
     name: 'Hide your IP',
-    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile, which carries the app's UDP traffic, or through ${toolLink('torSystems', 'Whonix')} with UDP blocked. If the recipient check fails, pick another exit country.`,
+    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile, which carries the app's UDP traffic, or through ${toolLink('torSystems', 'Whonix')}, which carries none.`,
     outside: true,
   },
   {
     name: 'Use your nodes',
-    text: `Set your own ${toolLink('aztecNode')} and ${toolLink('ethereumNode')} in the endpoint settings. They replace the v6 node of Aztec Labs and Alchemy.`,
+    text: `Set your own ${toolLink('aztecNode')} and ${toolLink('ethereumNode')} under Settings, Advanced, Endpoints. They replace Aztec Labs' v6 node and Alchemy.`,
     outside: true,
   },
   {
     name: 'Register',
-    text: 'Claim a drawn name, which lets the app pay the gas on Aztec for you. Use a wallet without a public link to you.',
+    text: 'Keep the random name (tag) the app offers. A registered name lets the app pay your gas on Aztec. Send the first deposit from a wallet without a public link to you.',
   },
   {
     name: 'Block two servers',
@@ -255,6 +255,6 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `${A.commonAmounts} ${A.freshAddress}`,
+    text: `Split your total into common amounts such as 200 DAI. ${A.freshAddress} If the recipient check fails, pick another exit country.`,
   },
 ]

@@ -121,6 +121,10 @@ const kmsThreshold = discovery.getContractValue<number>(
   'KMSVerifier',
   'getThreshold',
 )
+const userDecryptionThreshold = discovery.getContractValue<number>(
+  'ProtocolConfig',
+  'getUserDecryptionThreshold',
+)
 const kmsSignerCount = discovery.getContractValue<string[]>(
   'KMSVerifier',
   'getKmsSigners',
@@ -296,6 +300,7 @@ export const zamaCw: BaseProject = {
       kmsThreshold,
       kmsSignerCount,
       kmsKeyThreshold,
+      userDecryptionThreshold,
       coprocessorThreshold,
       coprocessorSignerCount,
       minBatchAgeHours,
@@ -430,7 +435,8 @@ export const zamaCw: BaseProject = {
       description:
         'Only amounts are hidden. Every transfer names its sender and recipient.',
     },
-    software: "Zama's app is closed source.",
+    software:
+      "Zama's app is closed source. The software of the coprocessors and the decryption operators is not public.",
     attributes: [
       PRIVACY_ATTRIBUTES.fhe,
       PRIVACY_ATTRIBUTES.privateAmounts,

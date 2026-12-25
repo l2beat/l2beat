@@ -29,6 +29,18 @@ import { zkMoneyV6Compliance } from './compliance'
 import { zkMoneyV6Advice, zkmoneyv6Parties } from './parties'
 
 const discovery = new ProjectDiscovery('zkmoneyv6')
+const aztecVote = new ProjectDiscovery('shared-aztec').getContractValue<{
+  votingDelay: number
+  votingDuration: number
+  executionDelay: number
+}>('Governance', 'getConfiguration')
+assert(
+  aztecVote.votingDelay +
+    aztecVote.votingDuration +
+    aztecVote.executionDelay ===
+    12 * UnixTime.DAY,
+  'Aztec votes no longer take 12 days: update the liveness and governance texts.',
+)
 
 // Portal events measure credited deposits and payouts, excluding prover tips.
 // ERC-20 transfers would also count direct donations.

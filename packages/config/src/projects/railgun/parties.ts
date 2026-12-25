@@ -24,7 +24,7 @@ export function railgunParties(v: {
   const sentiment = noticeSentiment(v.upgradeDelay)
   const LONGER_NOTICE = {
     to: 'good',
-    text: 'Let every vote take effect 30 days after its call. Fix new proof keys onchain before the vote on them starts.',
+    text: 'Let every vote take effect 30 days after its call. Lock new verification keys onchain before the vote on them starts.',
   } as const
   return defineParties({
     scope:
@@ -77,7 +77,7 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'good',
-        text: 'With your own Ethereum node no server looks up your addresses or balances. The submission endpoint and the broadcaster see only your transaction and its screening proof. Every request except those to your node goes through Tor.',
+        text: 'With your own Ethereum node no server sees which addresses and balances you look up. The submission endpoint and the broadcaster see only your transaction and its screening proof. Every request except those to your node goes through Tor.',
         sources: [
           {
             title: 'Your own endpoints replace the public ones',
@@ -140,7 +140,7 @@ export function railgunParties(v: {
       },
     },
     keyholders: {
-      who: 'RAIL voters (nine each reach the quorum), two single keys',
+      who: 'RAIL voters (nine can each reach the quorum) and two single keys',
       privacy: {
         sentiment,
         text: `RAIL voters can change the pool to make every unshield name the shield it came from. The change takes effect ${notice} after they call the vote.`,
@@ -150,10 +150,7 @@ export function railgunParties(v: {
       liveness: {
         sentiment,
         text: `RAIL voters can pause every withdrawal ${notice} after calling a vote.`,
-        improvement: {
-          to: 'good',
-          text: 'Let every vote take effect 30 days after its call. Fix new proof keys onchain before the vote on them starts.',
-        },
+        improvement: LONGER_NOTICE,
         sources: [
           { section: 'upgrades-and-governance' },
           {
@@ -174,7 +171,7 @@ export function railgunParties(v: {
           }
         : {
             sentiment,
-            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. After a vote on new proof keys, a single key can still swap them unseen. You can unshield until a vote takes effect.`,
+            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. If a vote installs new verification keys, one account can swap them unseen until it takes effect. You can unshield until then.`,
             improvement: LONGER_NOTICE,
             sources: [{ section: 'upgrades-and-governance' }],
           },
@@ -186,7 +183,7 @@ export function railgunParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Encrypt notes to random post-quantum keys. Reach 50 depositors who use them.',
+          text: 'Encrypt notes to post-quantum keys that do not come from a wallet signature. Reach 50 depositors who use them.',
         },
         sources: [
           {
@@ -200,7 +197,7 @@ export function railgunParties(v: {
         ],
       },
       safety: curvePower(
-        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool.',
+        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool. The trusted setup is weak too, with only 20 contributions to its second phase.',
       ),
     },
   })
@@ -236,6 +233,6 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Watch',
-    text: 'Check [governance votes](https://stakerail.fi/) twice a week. Unshield before a vote takes effect if you reject it or if it changes the proof keys.',
+    text: 'Check [governance votes](https://stakerail.fi/) twice a week. Unshield before a vote takes effect if you disagree with it or if it changes the verification keys.',
   },
 ]

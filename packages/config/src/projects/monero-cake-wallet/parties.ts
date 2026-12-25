@@ -31,6 +31,10 @@ export const moneroCakeWalletParties = defineParties({
       text: 'Each Monero spend names 16 possible outputs. After three transfers to yourself your payout could come from tens of thousands of transactions. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
         {
+          title: 'Nodes require 15 decoys beside each real output',
+          url: MONERO + 'src/cryptonote_core/blockchain.cpp#L3268',
+        },
+        {
           title: 'Transactions a day, sampled over 30 days',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/monero-cake-wallet/verificationSteps-anonymity.md',
           checked: '2026-12-24',
@@ -41,10 +45,6 @@ export const moneroCakeWalletParties = defineParties({
           url:
             CAKE + 'lib/new-ui/viewmodels/swap/bloc/swap_bloc.dart#L843-L866',
         },
-        {
-          title: 'Amounts are encrypted to the recipient',
-          url: MONERO + 'src/ringct/rctOps.cpp#L672-L720',
-        },
       ],
     },
   },
@@ -52,7 +52,7 @@ export const moneroCakeWalletParties = defineParties({
     who: 'Cake Labs, which builds the Android release',
     privacy: {
       sentiment: 'bad',
-      text: "No one can rebuild Cake Labs' Android release from its public source. A hidden change could send Cake Labs your keys.",
+      text: "No one can rebuild Cake Labs' Android release from its public source. A hidden change can send Cake Labs your keys.",
       improvement: RELEASE,
       sources: [
         {
@@ -112,7 +112,7 @@ export const moneroCakeWalletParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'A swap service holds your funds until it pays or refunds you. The risk is limited to one swap at a time.',
+      text: 'A swap service holds your funds until it pays or refunds you. Services such as ChangeNOW also set the amount you send, which the last screen shows. The risk is limited to one swap at a time.',
       improvement: {
         to: 'good',
         text: ATOMIC_SWAPS,
@@ -124,6 +124,11 @@ export const moneroCakeWalletParties = defineParties({
             'ChangeNOW can hold swaps for identity checks and deduct fees from refunds',
           url: 'https://changenow.io/faq',
           checked: '2026-12-19',
+        },
+        {
+          title: "Cake sends the amount from the service's reply",
+          url:
+            CAKE + 'lib/new-ui/viewmodels/swap/bloc/swap_bloc.dart#L843-L866',
         },
       ],
     },
@@ -147,7 +152,7 @@ export const moneroCakeWalletParties = defineParties({
 
       improvement: {
         to: 'good',
-        text: "Change Monero's rules to make nodes reject blocks that leave out long-waiting transactions.",
+        text: "Monero's developers can make nodes reject blocks that leave out long-waiting transactions.",
       },
       sources: [
         {
@@ -173,7 +178,7 @@ export const moneroCakeWalletParties = defineParties({
       text: 'Breaking elliptic curves reveals which output each Monero transaction spent and links both swaps.',
       improvement: {
         to: 'warning',
-        text: "Support Monero's FCMP++ and Carrot upgrade as soon as it activates. It keeps spent outputs hidden after such a break.",
+        text: "Support Monero's FCMP++ and Carrot upgrade as soon as it activates. It keeps spent outputs hidden even if elliptic curves break.",
       },
       sources: [
         {
@@ -205,7 +210,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: `Exchange from your Ethereum wallet into XMR. Check the amount on the last screen before you swipe. ${A.commonAmounts}`,
+    text: `Exchange from your Ethereum wallet into XMR, with a new Monero account for each swap. Check the amount on the last screen before you swipe. ${A.commonAmounts}`,
   },
   {
     name: 'Wait',
@@ -213,7 +218,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Separate',
-    text: "Back up the deposit wallet's seed and delete that wallet from Cake. Close Cake and reconnect the IP-hiding route until your IP address changes. Then open Cake again.",
+    text: 'Back up the seed of the Ethereum wallet you deposited from and delete that wallet from Cake. Close Cake and reconnect the IP-hiding route until your IP address changes. Then open Cake again.',
     outside: true,
   },
   {

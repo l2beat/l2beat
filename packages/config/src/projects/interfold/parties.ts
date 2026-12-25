@@ -25,15 +25,15 @@ export function interfoldParties(v: {
       'Lock FOLD on Ethereum, cast a secret ballot in an Interfold governance vote and withdraw the FOLD.',
     public: {
       privacy: {
-        sentiment: 'warning',
-        text: 'The total of each option is public and can reveal how a voter with outsized weight voted. The latest vote, in October 2026, had ballots for 52 addresses.',
+        sentiment: 'bad',
+        text: 'The total of each option is public. A unanimous vote reveals every choice, as in two of the three votes of October 2026. The latest had at most 52 voters.',
         improvement: {
           to: 'good',
           text: 'Prove the winning option without publishing the total of each option.',
         },
         sources: [
           {
-            title: 'Addresses per vote',
+            title: 'Totals and addresses per vote',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#addresses-per-vote',
             checked: '2026-12-24',
           },
@@ -64,7 +64,7 @@ export function interfoldParties(v: {
       safety: {
         sentiment: 'bad',
         verdict: 'Can change vote',
-        text: 'The same page can encrypt a different choice. Your wallet shows only a commitment, which does not reveal the change.',
+        text: 'A changed page can encrypt a different choice. Your wallet shows only a commitment, which does not reveal the change.',
         improvement: RELEASE,
         sources: [
           {
@@ -76,10 +76,10 @@ export function interfoldParties(v: {
       },
     },
     servers: {
-      who: "Interfold's ballot server and its blockchain read endpoints",
+      who: "Interfold's CRISP server and blockchain read endpoints",
       privacy: {
         sentiment: 'bad',
-        text: "Interfold's node gives your browser the key that encrypts your ballot. With a false key Interfold can read your choice. Your ballot then does not count, which the same node can hide from you.",
+        text: "Interfold's server gives your browser the key that encrypts your ballot. With a false key Interfold can read your choice. Your ballot then does not count, which the same server can hide from you.",
         improvement: {
           to: 'good',
           text: "Publish a release with a setting for the user's own node.",
@@ -96,8 +96,8 @@ export function interfoldParties(v: {
         ],
       },
       liveness: {
-        sentiment: 'warning',
-        text: "The app reads the blockchain only through Interfold's two endpoints. Your own node replaces them only in a build you make yourself. With a false key they can also void your ballot and hide that from you.",
+        sentiment: 'bad',
+        text: "The app reads the blockchain only through Interfold's two endpoints. To use your own node you have to build the app yourself. With a false key the endpoints can also void your ballot and hide that from you.",
         improvement: {
           to: 'good',
           text: "Publish a release with a setting for the user's own node.",
@@ -134,7 +134,7 @@ export function interfoldParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Publish a build recipe for the program that adds up the ballots and for an enclave image that every ciphernode proves it runs. Delay changes to the program and the committee size by 7 days.',
+          text: 'Run every ciphernode in an enclave that proves its image. Publish build recipes for that image and for the program that adds up the ballots. Delay every upgrade and every change to the program and the committee size by 7 days.',
         },
         sources: [
           {
@@ -171,7 +171,7 @@ export function interfoldParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        text: `Either Interfold multisig, both ${v.safeA} with the same signers, can upgrade the escrow without notice and take your locked FOLD.`,
+        text: 'Either Interfold multisig can upgrade the escrow at once and take your locked FOLD. It can also raise the exit fee to the entire amount.',
 
         improvement: {
           to: 'warning',
@@ -186,8 +186,8 @@ export function interfoldParties(v: {
     },
     codebreaker: {
       privacy: {
-        sentiment: 'warning',
-        text: 'Breaking elliptic curves opens no recorded ballot directly. An attacker can pass off one ballot per vote as the total, which the ciphernodes then decrypt and publish.',
+        sentiment: 'bad',
+        text: 'Breaking elliptic curves opens no recorded ballot. The public totals still reveal every choice in a unanimous vote. An attacker can also pass off one ballot per vote as the total, which everyone can notice.',
 
         improvement: {
           to: 'good',
@@ -213,9 +213,12 @@ export function interfoldParties(v: {
           },
         ],
       },
-      safety: curvePower(
-        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge ballots in your name and the result of a vote. A forged proof cannot touch your locked FOLD.',
-      ),
+      safety: {
+        ...curvePower(
+          'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge ballots in your name and the result of a vote. A forged proof cannot touch your locked FOLD.',
+        ),
+        verdict: 'Can change vote',
+      },
     },
   })
 }

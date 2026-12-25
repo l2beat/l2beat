@@ -39,7 +39,7 @@ export const payy: ScalingProject = {
   reasonsForBeingOther: [REASON_FOR_BEING_OTHER.NO_DA_ORACLE],
   display: {
     redWarning: {
-      text: 'The escrow was [drained](https://x.com/payy_link/status/2105047468639658317) on September 24, 2026, and the network has been halted since. Do not deposit funds.',
+      text: 'The escrow was [drained](https://x.com/payy_link/status/2105047468639658317) on 24 September 2026. The network has been halted since. Do not deposit funds.',
     },
     name: 'Payy',
     slug: 'payy',
@@ -276,7 +276,7 @@ export const payy: ScalingProject = {
     tokens: [],
     zkCatalogId: ProjectId('barretenberg'),
     software:
-      'The Payy app is closed source. The contracts, circuits and node are published without a license and can be built locally. Transaction data is not public. No one else can rebuild the state.',
+      'The Payy app is closed source. The contracts, circuits and node are published without a license and can be built locally. Ethereum holds no transaction data. The node that served it is offline.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,

@@ -21,10 +21,10 @@ export const strk20Parties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 75 addresses could have made the same withdrawal of 5,000 STRK or 200 USDC.',
+      text: 'About 75 addresses could have made the same withdrawal of 5,000 STRK, about 260 dollars. The count for 200 USDC is the same.',
       improvement: {
         to: 'good',
-        text: 'Reach 1,000 depositors of at least 200 dollars who keep their funds in the pool.',
+        text: 'Reach 1,000 depositors of at least 200 dollars. Deposits that return to their own address do not count.',
       },
       sources: [
         {
@@ -165,7 +165,7 @@ export const strk20Parties = defineParties({
 
       improvement: {
         to: 'warning',
-        text: "Give upgrade rights only to a public council that meets Stage 1, with a threshold of at least 75%. Remove the 2/4 multisig's right to upgrade.",
+        text: 'Delay every multisig change by 7 days. Let users force transactions on Starknet.',
       },
       sources: [{ section: 'upgrades-and-governance' }],
     },
@@ -215,7 +215,7 @@ export const strk20Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Submit every private action through a paymaster. The first payment to a new contact names the recipient. DeFi actions are public.',
+    text: 'Pay from your shielded balance. The first payment to a new contact names the recipient, later ones hide it. DeFi actions are public.',
   },
   {
     name: 'Wait',
@@ -224,6 +224,6 @@ export const strk20Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `${A.commonAmounts} ${A.freshAddress}`,
+    text: `Split your total into common amounts such as 5,000 STRK. ${A.freshAddress}`,
   },
 ]

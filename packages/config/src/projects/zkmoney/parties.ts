@@ -173,16 +173,16 @@ export const zkmoneyParties = defineParties({
 export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) for Linux and check it against the hash under [Reference app](#reference-app). We rebuilt no other release. Turn off any system proxy, or Desktop opens the hosted wallet.',
+    text: 'Download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) for Linux and check it against the hash under [Reference app](#reference-app). We did not rebuild the versions for Windows and macOS. Turn off any system proxy, or Desktop opens the hosted wallet.',
     outside: true,
   },
   {
     name: 'Hide',
-    text: `Before the first start, add as administrator \`0.0.0.0 account.zk.money\` and \`0.0.0.0 api.production.xmtp.network\` to \`/etc/hosts\`. Send all traffic through ${toolLink('nymVpn')} with the Random profile or ${toolLink('torSystems', 'Whonix')} with UDP blocked. Under Settings → Endpoints set your own ${toolLink('aztecNode')}, ${toolLink('ethereumNode')} and [v5 archive](${VERIFICATION}verificationSteps-recovery.md#restore-the-v5-snapshot).`,
+    text: `Before the first start, add as administrator \`0.0.0.0 account.zk.money\` and \`0.0.0.0 api.production.xmtp.network\` to \`/etc/hosts\`. Send all traffic through ${toolLink('nymVpn')} with the Random profile or ${toolLink('torSystems', 'Whonix')}. Under Settings, Advanced, Endpoints set your own ${toolLink('aztecNode')}, ${toolLink('ethereumNode')} and [v5 archive](${VERIFICATION}verificationSteps-recovery.md#restore-the-v5-snapshot).`,
     outside: true,
   },
   {
     name: 'Refund',
-    text: `Sign in with your passkey and withdraw your balance to Ethereum through the relay. If the recipient check fails, pick another exit country. ${A.freshAddress}`,
+    text: `Sign in with your passkey and choose "Withdraw instead", then "Privately, pay with zk.money", which sends the refund through a relay. If the recipient check fails, pick another exit country. ${A.freshAddress}`,
   },
 ]

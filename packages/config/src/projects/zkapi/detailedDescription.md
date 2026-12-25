@@ -2,15 +2,15 @@ With zkAPI you deposit ETH and pay for AI requests from it for about {{noteTtl}}
 
 ### Architecture
 
-Open Anonymity checks a proof before it issues an API key. The proof shows that your balance covers a budget of at least {{requestChargeCap}} ETH.
+Open Anonymity runs the service. It issues API keys for OpenRouter, which forwards prompts to the model provider. Your app first proves that your balance covers a budget of at least {{requestChargeCap}} ETH.
 
 Your app stores the balance locally. Open Anonymity subtracts each charge from a hidden [balance commitment](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/docs/note-bound-commitments.md) and signs the result without reading the balance. The app checks the signature and that the charge stays within the request's budget.
 
-Open Anonymity also runs the indexer and a challenger that disputes escapes from outdated balances. A disputed escape also publishes the time and budget of one request.
+Open Anonymity also runs the indexer and a challenger that disputes exits from outdated balances.
 
 ### Flow
 
-1. **Deposit** ETH from your wallet. The vault records its amount and an expiry about {{noteTtl}} later.
+1. **Deposit**: You send ETH to the vault contract. It records the amount and an expiry about {{noteTtl}} later.
 2. **Request access**: The app proves that an active deposit covers the budget tier of your chosen model. Open Anonymity returns a short-lived OpenRouter key.
 3. **Chat**: Send prompts to OpenRouter with that key.
 4. **Settle**: Open Anonymity bills the key's usage.
@@ -22,7 +22,7 @@ The deposit secret and the latest signed balance are the only way to recover unu
 
 ### App
 
-OA Chat is a hosted browser app with local build instructions. It fetches the whole note tree and proves in the browser. By default, it routes prompts and chain reads through refraction.network. It can [fall back to direct connections](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/networkProxy.js#L7-L10). To its [public source](https://github.com/OpenAnonymity/oa-chat/tree/d2aefeee1d2a8d89f085c9cde3b4073b82804489) the hosted build adds private code for sign-in and Fathom analytics.
+OA Chat is a hosted browser app with local build instructions. It downloads the list of all deposits (the note tree) and creates the proofs in the browser. By default, it routes prompts and chain reads through refraction.network, a relay that sees which hosts you contact. It can [fall back to direct connections](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/networkProxy.js#L7-L10). The hosted build adds private code for sign-in and Fathom analytics to its [public source](https://github.com/OpenAnonymity/oa-chat/tree/d2aefeee1d2a8d89f085c9cde3b4073b82804489).
 
 ### Providers and verifier
 
@@ -30,9 +30,9 @@ OpenRouter and the model provider can [read prompts and responses](https://githu
 
 ### Exits
 
-If Open Anonymity refuses to close your deposit, you can request an escape with your latest signed balance. The vault must be unpaused and the deposit active. Anyone can finalize the escape after {{challengePeriod}} unless Open Anonymity challenges it.
+If Open Anonymity refuses to close your deposit, use the escape hatch in the withdrawal form. The vault must be unpaused and the deposit active. OA Chat [starts it only after](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/zkapi/services/withdrawalRecovery.mjs#L58-L67) Open Anonymity has settled your last chat. Anyone can finalize the escape after {{challengePeriod}} unless Open Anonymity challenges it.
 
-A valid challenge shows that you used that balance for a request. It cancels the escape. The escape and the request carry the same one-time number (nullifier), which lets Open Anonymity link the request to your deposit. You need a newer signature to try again. After the expiry anyone can send the full deposit to the treasury, unless an escape is pending.
+A challenge shows a request paid from the balance you claimed and cancels the escape. Both carry the same one-time number (nullifier), which links the request to your deposit. You need a newer signature to try again. A pending escape also protects the deposit after its expiry.
 
 ### Fees
 

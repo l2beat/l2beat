@@ -1,6 +1,6 @@
 No contract of Starfish can be paused or upgraded. A new version needs a new chain. You decide whether to move your funds to it.
 
-The Tacit Operations Multisig, fixed at deployment as the chain's governance, has four powers:
+The Tacit Operations Multisig, fixed at deployment as the chain's governance, has four powers over the chain:
 
 - **Deposit caps**: It sets how much of each asset the chain may hold, at most once per hour. Withdrawals have no cap.
 - **Dropping a proof system**: After 7 days' notice it can remove the SP1 verifier. It can remove the Ziren verifier only after retiring the chain, once a posted payment has waited at least 8 days with no block. One verifier always stays. No one can add another.

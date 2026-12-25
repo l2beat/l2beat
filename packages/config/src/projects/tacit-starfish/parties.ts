@@ -37,7 +37,7 @@ export const REFERENCE_APP = {
       name: 'tacit.finance',
       icon: 'tacit-finance',
       finding:
-        'Opens an account only from a wallet signature. Without a gift link you withdraw with the depositing wallet connected, whose address its RPC provider sees.',
+        'Opens an account only from a wallet signature. A withdrawal then connects the depositing wallet, whose address its RPC provider sees. Only a gift link pays out without a wallet.',
       fix: 'Offer an account from 24 words, as tacit.wei does.',
       source: WALLET + 'remember.js#L45-L60',
     },
@@ -63,7 +63,7 @@ export const tacitStarfishParties = defineParties({
       text: 'About 40 addresses could have made the same 0.1 ETH withdrawal. An unusual amount or a quick exit narrows the set further.',
       improvement: {
         to: 'warning',
-        text: 'Reach 50 depositors of at least 0.1 ETH who keep their funds in the pool.',
+        text: 'Reach 50 depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',
       },
       sources: [
         {
@@ -99,11 +99,11 @@ export const tacitStarfishParties = defineParties({
   servers: {
     who: "Tacit's node and the Ethereum endpoints the page lists",
     privacy: {
-      sentiment: 'warning',
-      text: 'The page downloads every block and finds your notes on your device. Each request shows that it comes from a saved copy, which few people run. Servers can guess that your withdrawal belongs to one of the few deposits made from such a copy.',
+      sentiment: 'bad',
+      text: 'Each request to the leader shows that it comes from a saved copy, which few people run. Tacit can guess that your withdrawal belongs to one of the few deposits made from such a copy. Your notes stay on your device.',
       improvement: {
         to: 'good',
-        text: 'Make requests from local copies look like those of the website.',
+        text: 'Send all requests from a sandboxed frame. Local copies and the website then send the same Origin header.',
       },
       sources: [
         {
@@ -137,11 +137,11 @@ export const tacitStarfishParties = defineParties({
       ],
     },
     safety: {
-      sentiment: 'bad',
-      text: 'The page asks Ethereum endpoints what a share of the pool is worth. If all of them understate it, one payment can spend most of your balance while the page shows a small amount.',
+      sentiment: 'warning',
+      text: 'By default Ethereum endpoints tell the page what a share of the pool is worth. If all understate it, one payment can spend most of your balance. The steps replace them with your own node, which has to accept requests from Tor Browser.',
       improvement: {
-        to: 'warning',
-        text: 'Let the page refuse a rate below 1.',
+        to: 'good',
+        text: 'Let the page refuse a share value below 1, where every share starts. Show the most a payment can take before the user confirms it.',
       },
       sources: [
         {
@@ -233,8 +233,13 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
     outside: true,
   },
   {
+    name: 'Own node',
+    text: `Run an ${toolLink('ethereumNode')} that accepts requests from web pages. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. Tick LAN under Default in NoScript's options. In the settings of the page enter \`http://127.0.0.1:8545\`, turn on "Trust only my own node" and save the settings to a file.`,
+    outside: true,
+  },
+  {
     name: 'Account',
-    text: `In your usual browser open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\`. Choose "Use a recovery phrase instead" and make a new account from 24 words. An account from a wallet signature stays tied to that wallet.`,
+    text: `In your usual browser open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\`. Choose "Use a recovery phrase instead", make a new account and write down its 24 words. If you lose them, the funds are lost.`,
   },
   {
     name: 'Deposit',

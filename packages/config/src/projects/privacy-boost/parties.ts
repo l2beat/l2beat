@@ -30,7 +30,7 @@ export function privacyBoostParties(v: {
         text: 'Only 11 addresses could have made the same 0.1 ETH withdrawal.',
         improvement: {
           to: 'warning',
-          text: 'Reach 50 depositors of at least 0.1 ETH who keep their funds in the pool.',
+          text: 'Reach 50 depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',
         },
         sources: [
           {
@@ -51,7 +51,7 @@ export function privacyBoostParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        text: 'Sunnyside Labs can change the page at any visit and copy the recovery phrase that controls your funds.',
+        text: 'A changed page can copy the recovery phrase that controls your funds.',
         improvement: RELEASE,
         sources: [{ section: 'reference-app', title: 'Hosted wallet' }],
       },
@@ -124,7 +124,7 @@ export function privacyBoostParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Accept only an attested enclave that users can rebuild and open only later payments to a new auditor. Delay every admin change by 7 days and let users withdraw privately without the relay.',
+          text: 'Accept only an attested enclave that users can rebuild. Let a new auditor read only later payments. Delay every admin change by 7 days and let users withdraw privately without the relay.',
         },
         sources: [
           {
@@ -192,7 +192,7 @@ export function privacyBoostParties(v: {
         ],
       },
       safety: curvePower(
-        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool.',
+        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool. The trusted setup is weak too, with only 16 contributions per circuit.',
       ),
     },
   })
@@ -210,6 +210,6 @@ export const privacyBoostAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
+    text: `Withdraw a common amount such as 0.1 WETH. ${A.freshAddress}`,
   },
 ]

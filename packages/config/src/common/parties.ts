@@ -57,7 +57,7 @@ export function curvePower(
   { immutable = false } = {},
 ): PartyCell {
   const setup =
-    'A new trusted setup needs at least 150 publicly identified contributors.'
+    'A new trusted setup needs at least 150 contributions by publicly identified people.'
   return {
     sentiment: 'bad',
     text,

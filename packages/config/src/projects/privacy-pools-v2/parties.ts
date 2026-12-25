@@ -53,7 +53,7 @@ export function privacyPoolsV2Parties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'About 180 addresses have deposited enough for the same 0.1 ETH withdrawal. 0xbow reports 15 of 1,418 deposits as declined or undecided, which give no cover.',
+        text: 'About 180 addresses have deposited enough for the same 0.1 ETH withdrawal. Of all 1,418 deposits on Ethereum 0xbow reports 15 as declined or undecided, which give no cover.',
         improvement: {
           to: 'good',
           text: 'Reach 1,000 approved depositors of at least 0.1 ETH. Publish a proof of their number with each approval list.',
@@ -76,12 +76,12 @@ export function privacyPoolsV2Parties(multisig: string) {
       who: '0xbow, which publishes the app',
       privacy: {
         sentiment: 'good',
-        text: 'You run a fixed release that matches its public source. The page at privacypools.com can change at any visit.',
+        text: 'You run a fixed release that matches its public source. Its publisher cannot change your copy.',
         sources: [RELEASE],
       },
       safety: {
         sentiment: 'good',
-        text: 'You run a fixed release that matches its public source. It holds the key that authorises your withdrawals and the files that prove them.',
+        text: 'You run a fixed release that matches its public source. The page at privacypools.com can change at any visit, which leaves your copy unchanged.',
         sources: [RELEASE],
       },
     },
@@ -89,10 +89,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       who: "0xbow's relayer and data feeds, public RPC endpoints",
       privacy: {
         sentiment: 'bad',
-        text: 'Requests to 0xbow name the release bundle, which few people run. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
+        text: 'Each request to 0xbow names the release bundle, which had five downloads on GitHub by 24 December 2026. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
         improvement: {
           to: 'good',
-          text: 'Send every request through the built-in Nym client from the first load. Make requests from local copies look like those of the website.',
+          text: 'Send every request through the built-in Nym client from the first load. Send all requests from a sandboxed frame. Local copies and the website then send the same Origin header.',
         },
         sources: [
           {
@@ -106,7 +106,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "0xbow publishes the approval list (ASP) that every private withdrawal needs and runs the only relayer in the app. Ethereum stores only the list's root and IPFS address. On IPFS we found only 0xbow's copy.",
+        text: "0xbow publishes the approval list that every private withdrawal needs and runs the only relayer in the app. Ethereum stores only the list's root and IPFS address. On IPFS we found only 0xbow's copy.",
 
         improvement: {
           to: 'warning',
@@ -145,11 +145,11 @@ export function privacyPoolsV2Parties(multisig: string) {
       who: `One key of 0xbow, the ${multisig} multisig, Aave governance and its guardian`,
       privacy: {
         sentiment: 'bad',
-        text: `0xbow can publish an approval list (ASP) that holds your deposit and decoys the app cannot recognise. Your next withdrawal then reveals your deposit. The ${multisig} multisig can change the vault at once to the same effect.`,
+        text: `0xbow can publish an approval list with only your deposit and decoys that look real to the app. Your next withdrawal then reveals your deposit. The ${multisig} multisig can change the vault at once to the same effect.`,
 
         improvement: {
           to: 'warning',
-          text: 'Prove with each list that it keeps at least 50 earlier approved depositors of 0.1 ETH or more. Let the app refuse any other list and delay every change by the 2/4 multisig by 7 days.',
+          text: `Prove with each list that it keeps at least 50 earlier approved depositors of 0.1 ETH or more. Let the app refuse any other list. Delay every change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {
@@ -166,10 +166,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: `0xbow can keep your deposit off the approval list. The ${multisig} multisig can pause withdrawals at once and block the public exit (ragequit) by upgrading the vault. Aave's guardian can block redeeming the shares that hold your ETH.`,
+        text: `0xbow can keep your deposit off the approval list. The ${multisig} multisig can pause withdrawals at once and block the public exit (ragequit) by upgrading the vault. Aave's guardian can stop you from redeeming your Aave shares for ETH.`,
         improvement: {
           to: 'warning',
-          text: `Let withdrawals also accept approval lists from other publishers and let the app deposit plain ETH. Let each pause end by itself and delay every other change by the ${multisig} multisig by 7 days.`,
+          text: `Let withdrawals also accept approval lists from other publishers and let the app deposit plain ETH. Let each pause work once and end within 30 days. Delay every other change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {
@@ -228,17 +228,17 @@ export function privacyPoolsV2Parties(multisig: string) {
 export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Set up ${toolLink('ipfsDesktop')} as its entry says and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). The app is then at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same CID.`,
+    text: `Set up ${toolLink('ipfsDesktop')} as its entry says and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). The app is then at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same hash.`,
     outside: true,
   },
   {
     name: 'Hide your IP',
-    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile before you open the app. Reconnect before you withdraw. 0xbow's relayer refuses most Tor exits.`,
+    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile before you open the app. 0xbow's relayer refuses most Tor exits.`,
     outside: true,
   },
   {
     name: 'Deposit',
-    text: 'Sign in with a wallet, since a passkey account cannot export its key. Deposit one of the suggested amounts of ETH on Ethereum. Save the key that "Export account key" shows.',
+    text: 'Sign in with a wallet, since a passkey account cannot export its key. Deposit one of the suggested amounts of ETH on Ethereum and ignore the outdated notice that Aave deposits are paused. Save the key that "Export account key" shows.',
   },
   {
     name: 'Wait',
@@ -247,7 +247,7 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Once 0xbow has approved your deposit, open the app in a private window and sign in with the account key. Withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
+    text: `Once 0xbow has approved your deposit, reconnect ${toolLink('nymVpn')} and open the app in a private window. Sign in with the account key and withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
   },
   {
     name: 'Ragequit',

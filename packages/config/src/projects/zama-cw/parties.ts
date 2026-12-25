@@ -66,7 +66,7 @@ export function zamaCwParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        text: 'The same page can change the amount before encryption. Your wallet shows an opaque value and cannot check how much leaves your balance.',
+        text: 'A changed page can change the amount before encryption. Your wallet shows an opaque value and cannot check how much leaves your balance.',
         improvement: RELEASE,
         sources: [
           { section: 'reference-app', title: 'Hosted web app' },
@@ -124,7 +124,7 @@ export function zamaCwParties(v: {
       },
     },
     keyholders: {
-      who: `${v.kmsSignerCount} decryption operators, ${v.coprocessorSignerCount} coprocessors, ${v.multisigA}, ${v.multisigB} and ${v.gatewayMultisig} multisigs`,
+      who: `${v.kmsSignerCount} decryption operators, ${v.coprocessorSignerCount} coprocessors, ${v.multisigA}, ${v.multisigB} and ${v.gatewayMultisig} multisigs, Circle`,
       privacy: {
         sentiment: 'bad',
         text: `Any ${v.kmsKeyThreshold} of the ${v.kmsSignerCount} decryption operators can decrypt every amount. Either governance multisig can also let an observer read all amounts without notice.`,
@@ -148,7 +148,7 @@ export function zamaCwParties(v: {
         text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Transfers need signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, unwraps from ${v.kmsThreshold} of ${v.kmsSignerCount} decryption operators. Circle can block a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
-          text: 'Let anyone who runs the rebuildable enclave join as coprocessor or decryption operator. Let every pause end by itself, delay other changes by 7 days and make WETH the default token.',
+          text: 'Let anyone who runs the rebuildable enclave join as coprocessor or decryption operator. Let every pause work once and end within 30 days. Delay other changes by 7 days and make WETH, which no issuer can freeze, the default token.',
         },
         sources: [
           { contract: 'ConfidentialUSDCWrapper' },
@@ -158,7 +158,7 @@ export function zamaCwParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        text: `Either governance multisig can upgrade the tokens without notice and take the deposits. Any ${v.kmsThreshold} of the ${v.kmsSignerCount} decryption operators can sign a false payout, and any ${v.coprocessorThreshold} of the ${v.coprocessorSignerCount} coprocessors can falsify balances.`,
+        text: `Either governance multisig can upgrade the tokens at once and take the deposits. Any ${v.kmsThreshold} of the ${v.kmsSignerCount} decryption operators can sign a false payout. Any ${v.coprocessorThreshold} of the ${v.coprocessorSignerCount} coprocessors can falsify balances.`,
         improvement: {
           to: 'warning',
           text: 'Delay every governance change by 7 days. Accept only decryption operators and coprocessors that prove they run an enclave image users can rebuild.',
@@ -203,10 +203,10 @@ export function zamaCwParties(v: {
       // input, so a forged one can hold values that break the balance check.
       safety: {
         sentiment: 'bad',
-        text: 'At most 13 operators ran the trusted setup of the proofs behind encrypted amounts. Whoever holds all their secrets can mint cUSDC and drain the USDC. We ask for at least 30 contributions.',
+        text: 'At most 13 operators ran the trusted setup of the proofs behind encrypted amounts. Whoever holds all their secrets can mint cUSDC and drain the USDC.',
         improvement: {
-          to: 'warning',
-          text: 'Hold an announced, open ceremony with at least 30 publicly identified contributors. Publish every contribution.',
+          to: 'good',
+          text: 'Hold an announced, open ceremony with at least 150 contributions by publicly identified people. Publish every contribution.',
         },
         sources: [
           {
@@ -227,7 +227,7 @@ export const zamaCwAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Skip swaps because quotes disclose the amount to Zama. Avoid vaults that share balances with Merkl by default.',
+    text: 'Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Skip swaps because quotes disclose the amount to Zama. Before a vault deposit, opt out of sharing your balance with Merkl.',
   },
   {
     name: 'Unwrap',

@@ -63,7 +63,7 @@ export const zcashNearIntentsParties = defineParties({
     who: "Intents Technology, Vizor's server, a lightwalletd server and Valar Group",
     privacy: {
       sentiment: 'bad',
-      text: "Vizor's server and Intents Technology see the addresses and amounts of both swaps. The lightwalletd server, which sends your wallet its blocks, and Valar Group see when it last synced. Together these servers can match your swap into ZEC with your swap back.",
+      text: "Vizor's server and Intents Technology see the addresses and amounts of both swaps. The lightwalletd server, your source of Zcash blocks, and Valar Group see when your wallet last synced. Together these servers can match your swap into ZEC with your swap back.",
       improvement: {
         to: 'warning',
         text: "Start every wallet's block download at the same weekly height. Send private queries and status checks on a fixed schedule.",
@@ -132,7 +132,7 @@ export const zcashNearIntentsParties = defineParties({
     },
   },
   keyholders: {
-    who: 'Two 3/5 NEAR multisigs, 11/16 MPC signers and seven single-key pausers',
+    who: 'Two 3/5 NEAR multisigs, 11/16 MPC signers and eight pauser accounts',
     privacy: {
       sentiment: 'good',
       text: 'No keyholder can read what you do with your shielded ZEC. The payout that brings it to you is public.',
@@ -145,9 +145,12 @@ export const zcashNearIntentsParties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: 'Any of seven single keys can halt all swaps at once. Two more can each pause the Zcash connector. Only two 3/5 multisigs can resume them.',
+      text: 'Any of seven single keys can halt all swaps at once. One of them and one more account can each pause the Zcash connector. Only the two 3/5 multisigs can resume them.',
       // Miners of Zcash could still skip a transaction, as on the Monero page.
-      improvement: { ...ATOMIC_SETTLEMENT, to: 'warning' },
+      improvement: {
+        to: 'warning',
+        text: `${ATOMIC_SETTLEMENT.text} Zcash's miners then remain, a role open to anyone.`,
+      },
       sources: [
         {
           title: 'The role holders and how to read them',
@@ -159,7 +162,7 @@ export const zcashNearIntentsParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'Either multisig or the MPC signers can take funds in transit without notice. The risk is limited to one swap at a time and ends once you hold shielded ZEC.',
+      text: 'Either multisig or the MPC signers can take funds in transit without notice. The risk is limited to one swap at a time. None of them can reach the shielded ZEC in your wallet.',
       improvement: ATOMIC_SETTLEMENT,
       sources: [{ section: 'upgrades-and-governance' }],
     },
@@ -210,7 +213,7 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Swap in',
-    text: 'Turn on Enhance swap privacy before requesting a quote. Check for the One-time address label beside the ZEC payout. Hardware accounts use regular addresses.',
+    text: 'Turn on Enhance swap privacy before requesting a quote. Check for the One-time address label beside the ZEC payout. Use a software account, since hardware accounts get regular addresses.',
   },
   {
     name: 'Hold',

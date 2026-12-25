@@ -126,7 +126,7 @@ export const tacitPay: BaseProject = {
   statuses: {
     yellowWarning: undefined,
     redWarning: {
-      text: `${BN254_ADVISORY} The pool checks every Groth16 spend proof on BN254. No one can change or pause the pool or its verifier. Whoever breaks the curve can forge spends and empty the pool. A new verifier needs a new pool, which users reach by withdrawing.`,
+      text: `${BN254_ADVISORY} The pool pays out on one Groth16 proof over that curve. Whoever breaks it can forge withdrawals and empty the pool. No one can pause the pool or replace its verifier. You leave this risk only by withdrawing.`,
     },
     emergencyWarning: undefined,
     reviewStatus: undefined,
