@@ -1,6 +1,15 @@
-import { useCallback } from 'react'
+import { useCallback, useMemo } from 'react'
 import type { FilterableEntry, FilterableValueId } from './filterableValue'
 import { useTableFilterContext } from './TableFilterContext'
+
+/**
+ * Keeps the same array until the entries or filters change, because `BasicTable`
+ * renders every row again when it gets a new one.
+ */
+export function useFilteredEntries<T extends FilterableEntry>(entries: T[]) {
+  const filterEntries = useFilterEntries()
+  return useMemo(() => entries.filter(filterEntries), [entries, filterEntries])
+}
 
 export function useFilterEntries() {
   const { state } = useTableFilterContext()

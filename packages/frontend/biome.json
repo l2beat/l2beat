@@ -5,7 +5,8 @@
   "plugins": [
     "../../lint/repositoryMockType.grit",
     "../../lint/utcDates.grit",
-    "../../lint/dotSeparator.grit"
+    "../../lint/dotSeparator.grit",
+    "../../lint/tableCellInputs.grit"
   ],
   "files": {
     "includes": ["**", "!**/static/**", "!**/dist/**", "!**/index.html"]

@@ -316,9 +316,9 @@ export function getBasicTableRowProps<T extends BasicTableRow>(
  * Skips rows whose props are the same as in the last render, so expanding one
  * row or sorting does not render hundreds.
  *
- * A cell may read its row's entry, index and expanded state, the columns and
- * the table's data, and React contexts. Anything else on `ctx.table`, such as
- * the sort order, does not render the row again: pass it as a prop here first.
+ * A cell may read its row's entry, index and expanded state, the columns, and
+ * React contexts. The rest of the table's state, such as the sort order, does
+ * not render the row again, so `lint/tableCellInputs.grit` keeps cells off it.
  *
  * This needs a table whose data, columns and controlled state, such as its
  * column pinning, stay the same objects between renders.

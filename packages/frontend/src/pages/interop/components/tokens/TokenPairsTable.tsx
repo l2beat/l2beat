@@ -46,7 +46,7 @@ export function TokensPairsTable({
   const trpc = useTRPC()
   const selectedChains = useMemo<InteropSelection>(
     () => ({ from: queryInput.from, to: queryInput.to }),
-    [queryInput],
+    [queryInput.from, queryInput.to],
   )
   const [sorting, setSorting] =
     useState<InteropTopItemsSorting>(DEFAULT_SORTING)

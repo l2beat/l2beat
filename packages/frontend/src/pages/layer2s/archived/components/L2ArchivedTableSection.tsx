@@ -1,6 +1,7 @@
+import { useMemo } from 'react'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { TableFilters } from '~/components/table/filters/TableFilters'
-import { useFilterEntries } from '~/components/table/filters/UseFilterEntries'
+import { useFilteredEntries } from '~/components/table/filters/UseFilterEntries'
 import { TableSortingProvider } from '~/components/table/sorting/TableSortingContext'
 import { WalkAwayNotPassedIcon } from '~/icons/WalkAwayNotPassed'
 import { WalkAwayPassedIcon } from '~/icons/WalkAwayPassed'
@@ -30,9 +31,15 @@ interface Props {
 }
 
 export function L2ArchivedTableSection(props: Props) {
-  const filterEntries = useFilterEntries()
-
-  const entries = props.entries.filter(filterEntries)
+  const entries = useFilteredEntries(props.entries)
+  const sections = useMemo(
+    () =>
+      WALK_AWAY_SECTIONS.map((section) => ({
+        ...section,
+        entries: entries.filter((entry) => entry.walkAway === section.verdict),
+      })),
+    [entries],
+  )
 
   const initialSort = {
     id: 'total',
@@ -45,13 +52,10 @@ export function L2ArchivedTableSection(props: Props) {
         className="max-md:mt-4 max-md:px-4"
         entries={props.entries}
       />
-      {WALK_AWAY_SECTIONS.map(({ verdict, ...section }) => (
+      {sections.map(({ verdict, ...section }) => (
         <PrimaryCard key={verdict} className="mt-4">
           <TableSortingProvider initialSort={initialSort}>
-            <L2ArchivedTable
-              {...section}
-              entries={entries.filter((entry) => entry.walkAway === verdict)}
-            />
+            <L2ArchivedTable {...section} />
           </TableSortingProvider>
         </PrimaryCard>
       ))}

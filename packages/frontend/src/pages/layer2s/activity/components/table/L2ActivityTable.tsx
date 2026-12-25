@@ -20,7 +20,7 @@ export function L2ActivityTable({ entries }: Props) {
   const { sorting, setSorting } = useTableSorting()
 
   const tableEntries = useMemo(() => {
-    const tableEntries = entries
+    const tableEntries = [...entries]
       .sort((a, b) => compareActivityEntry(a, b, { metric }))
       .map((e) => mapToTableEntry(e, metric))
     return tableEntries ?? []
