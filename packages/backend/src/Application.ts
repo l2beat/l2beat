@@ -1,5 +1,8 @@
 import type { Logger } from '@l2beat/backend-tools'
-import { createDatabase } from '@l2beat/database'
+import {
+  createDatabase,
+  createIdleConnectionErrorLogger,
+} from '@l2beat/database'
 import { ApiServer } from './api/ApiServer'
 import type { Config } from './config'
 import { initActivityModule } from './modules/activity/ActivityModule'
@@ -39,6 +42,9 @@ export class Application {
     const db = createDatabase({
       ...config.database.connection,
       ...config.database.connectionPoolSize,
+      onIdleConnectionError: createIdleConnectionErrorLogger(
+        logger.for('Database'),
+      ),
     })
     const clock = new Clock(
       config.clock.minBlockTimestamp,

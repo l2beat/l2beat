@@ -1,7 +1,9 @@
+import type { Logger } from '@l2beat/backend-tools'
 import FakeTimers from '@sinonjs/fake-timers'
-import { expect } from 'earl'
+import { expect, mockFn, mockObject } from 'earl'
 import { Pool } from 'pg'
 import {
+  createIdleConnectionErrorLogger,
   type IdleConnectionError,
   reportIdleConnectionErrors,
 } from './reportIdleConnectionErrors'
@@ -79,5 +81,30 @@ describe(reportIdleConnectionErrors.name, () => {
 
     expect(reported[0]?.ageMs).toEqual(undefined)
     expect(reported[0]?.idleMs).toEqual(undefined)
+  })
+})
+
+describe(createIdleConnectionErrorLogger.name, () => {
+  // Why: surviving the error must not hide it, and the code and ages are what
+  // tell an idle timeout from a real failure. How: one event, a mocked logger.
+  it('warns with the Postgres code and the connection ages', () => {
+    const warn = mockFn<Logger['warn']>(() => {})
+    const error = Object.assign(new Error('idle-session timeout'), {
+      code: '57P05',
+    })
+    const event = {
+      error,
+      ageMs: 3_605_000,
+      idleMs: 3_600_000,
+      poolTotalCount: 19,
+      poolIdleCount: 18,
+    }
+
+    createIdleConnectionErrorLogger(mockObject<Logger>({ warn }))(event)
+
+    expect(warn).toHaveBeenOnlyCalledWith('Idle database connection closed', {
+      ...event,
+      code: '57P05',
+    })
   })
 })
