@@ -237,6 +237,78 @@ describeDatabase(SyncMetadataRepository.name, (db) => {
     })
   })
 
+  describe(
+    SyncMetadataRepository.prototype.getProjectIdsWithTokenRecords.name,
+    () => {
+      function tvs(id: string) {
+        return record({ feature: 'tvs', id })
+      }
+
+      // Why: TVS pages hide a project without sync records, so a wrong match
+      // shows or hides its numbers. The query compares byte ranges, where
+      // neighbouring characters and LIKE wildcards are the likely mistakes.
+      // How: each project without records has a near miss next to its prefix.
+      it('returns only projects whose id and a dash start a record id', async () => {
+        await seed(
+          tvs('arbitrum-USDC'),
+          tvs('arbitrum-ETH'),
+          tvs('base2-ETH'),
+          tvs('base.ETH'),
+          tvs('base,ETH'),
+          tvs('base'),
+          tvs('Blast-ETH'),
+          tvs('axb-ETH'),
+          tvs('a_c-ETH'),
+          tvs('p%-ETH'),
+          tvs('empty-token-'),
+          tvs('żółw-ETH'),
+          record({ id: 'scroll-ETH' }),
+        )
+
+        expect(
+          await repository.getProjectIdsWithTokenRecords('tvs', [
+            'arbitrum',
+            'base',
+            'blast',
+            'a_b',
+            'a_c',
+            'p%',
+            'p',
+            '%',
+            'empty-token',
+            'żółw',
+            'scroll',
+            'missing',
+          ]),
+        ).toEqualUnsorted(['arbitrum', 'a_c', 'p%', 'empty-token', 'żółw'])
+      })
+
+      // Why: "arbitrum-" also starts the records of arbitrum-orbit. The website
+      // has always counted them for arbitrum, and this has to stay the same.
+      // How: records only for the longer project, then only for the shorter.
+      it('matches a project by the records of a longer id, not the reverse', async () => {
+        await seed(tvs('arbitrum-orbit-ETH'), tvs('zksync-ETH'))
+
+        expect(
+          await repository.getProjectIdsWithTokenRecords('tvs', [
+            'arbitrum',
+            'arbitrum-orbit',
+            'zksync',
+            'zksync-lite',
+          ]),
+        ).toEqualUnsorted(['arbitrum', 'arbitrum-orbit', 'zksync'])
+      })
+
+      it('returns empty array for no projects', async () => {
+        await seed(tvs('arbitrum-ETH'))
+
+        expect(
+          await repository.getProjectIdsWithTokenRecords('tvs', []),
+        ).toEqual([])
+      })
+    },
+  )
+
   describe(SyncMetadataRepository.prototype.getMaxTargetForFeature.name, () => {
     it('returns the max target of the feature', async () => {
       await seed(
