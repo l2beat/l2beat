@@ -42,7 +42,7 @@ export const PRIVACY_TOOLS = {
     anchor: 'tool-nymvpn',
     names: ['NymVPN'],
     head: '[NymVPN](https://nym.com/download) with the Random profile',
-    text: "a paid install. Routes all traffic on desktop and mobile, including UDP. It blocks some ports. The other profiles pick gateways near you, which fails our second check in some regions. Under Settings, Data, privacy & logs, turn off 'Your connection quality', which reports statistics under a persistent id.",
+    text: "a paid install. Routes all traffic on desktop and mobile, including UDP. It blocks some ports. The other profiles pick gateways near you and fail our second check in some regions. Under Settings, Data, privacy & logs, turn off 'Your connection quality', which reports statistics under a persistent id.",
   },
   orbot: {
     kind: 'route',
