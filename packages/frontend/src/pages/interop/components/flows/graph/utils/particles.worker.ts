@@ -7,6 +7,8 @@ export interface ParticleMessage {
   pixels?: number
   scene?: ParticleScene
   clock?: ParticleClock
+  /** Asks for a reply with the next frame, to see that the worker still draws */
+  isAsking?: boolean
 }
 
 export interface ParticleClock {
@@ -22,9 +24,14 @@ let pixels: number | undefined
 let scene: ParticleScene | undefined
 let clock: ParticleClock | undefined
 let nextFrame = 0
-let hasDrawn = false
+// The first frame is news too
+let owesReply = true
 
 self.onmessage = ({ data }: MessageEvent<ParticleMessage>) => {
+  if (data.isAsking) {
+    owesReply = true
+    return
+  }
   if (data.canvas) context = data.canvas.getContext('2d')
   pixels = data.pixels ?? pixels
   scene = data.scene ?? scene
@@ -42,8 +49,8 @@ function draw() {
   }
   const elapsed = clock.paused ? 0 : getEpochTime() - clock.readAt
   drawParticles(context, scene, clock.time + elapsed / 1000)
-  if (!hasDrawn) {
-    hasDrawn = true
+  if (owesReply && !context.isContextLost()) {
+    owesReply = false
     self.postMessage('drawn')
   }
   if (!clock.paused) nextFrame = requestAnimationFrame(draw)

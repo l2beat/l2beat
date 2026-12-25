@@ -3,6 +3,10 @@ import type { ParticleScene } from './drawParticles'
 import type { ParticleMessage } from './particles.worker'
 import { pauseWhileOffscreen } from './pauseWhileOffscreen'
 
+/** The worker has this long, twice over, to show it is still drawing. */
+const CHECK_INTERVAL_MS = 2000
+const MAX_UNANSWERED = 2
+
 /**
  * Has a worker draw the particles on a canvas inside `host`, once the graph
  * comes on screen. `svg` keeps the time.
@@ -21,13 +25,18 @@ export function createParticlePainter(
   let hasDrawn = false
   let hasFailed = false
   let isPrinting = false
+  let isSharp = !isPinched()
   let isOnCanvas = false
+  let unanswered = 0
+  let checkTimer: ReturnType<typeof setTimeout> | undefined
+  let checkFrame = 0
 
   const listeners = new AbortController()
   const { signal } = listeners
   const pixelObserver = new ResizeObserver(([entry]) => {
     if (entry) post({ pixels: getDevicePixels(entry) })
   })
+  host.style.visibility = isSharp ? '' : 'hidden'
   const stopPausing = pauseWhileOffscreen(svg, syncClock)
   document.addEventListener('visibilitychange', syncClock, { signal })
   visualViewport?.addEventListener('resize', update, { signal })
@@ -46,6 +55,8 @@ export function createParticlePainter(
         type: 'module',
       })
       worker.onmessage = () => {
+        unanswered = 0
+        if (hasDrawn) return
         hasDrawn = true
         // The frame is on screen by the next one, so the particles never blink
         requestAnimationFrame(update)
@@ -70,6 +81,7 @@ export function createParticlePainter(
   }
 
   function release() {
+    stopChecking()
     pixelObserver.disconnect()
     worker?.terminate()
     worker = undefined
@@ -80,16 +92,49 @@ export function createParticlePainter(
     worker?.postMessage(message)
   }
 
+  function isIdle() {
+    return svg.animationsPaused() || document.hidden || !isSharp
+  }
+
   function syncClock() {
-    const isIdle = svg.animationsPaused() || document.hidden
-    if (!worker && !hasFailed && !isIdle) start()
+    const paused = isIdle()
+    if (!worker && !hasFailed && !paused) start()
     post({
       clock: {
         time: svg.getCurrentTime(),
         readAt: performance.timeOrigin + performance.now(),
-        paused: isIdle || (hasDrawn && !isOnCanvas),
+        paused,
       },
     })
+    stopChecking()
+    unanswered = 0
+    if (isOnCanvas && !paused) checkLater()
+  }
+
+  /**
+   * A worker can stop without an error, say when the system is out of memory.
+   * Timers alone would blame it after the computer slept, so each check also
+   * waits for the page itself to draw a frame.
+   */
+  function checkLater() {
+    checkTimer = setTimeout(() => {
+      checkFrame = requestAnimationFrame(check)
+    }, CHECK_INTERVAL_MS)
+  }
+
+  function check() {
+    if (unanswered === MAX_UNANSWERED) {
+      fail()
+      return
+    }
+    unanswered++
+    post({ isAsking: true })
+    checkLater()
+  }
+
+  function stopChecking() {
+    clearTimeout(checkTimer)
+    cancelAnimationFrame(checkFrame)
   }
 
   function setIsPrinting(value: boolean) {
@@ -99,13 +144,16 @@ export function createParticlePainter(
 
   function update() {
     if (signal.aborted) return
-    const isPinched = (visualViewport?.scale ?? 1) > 1
-    const next = hasDrawn && !hasFailed && !isPrinting && !isPinched
-    if (next === isOnCanvas) return
-    isOnCanvas = next
-    // Both change in one frame, and before the page prints
-    flushSync(() => setIsOnCanvas(next))
-    host.style.visibility = next ? '' : 'hidden'
+    const wasSharp = isSharp
+    isSharp = !isPrinting && !isPinched()
+    const next = hasDrawn && !hasFailed && isSharp
+    if (isSharp === wasSharp && next === isOnCanvas) return
+    // All change in one frame, and before the page prints
+    host.style.visibility = isSharp ? '' : 'hidden'
+    if (next !== isOnCanvas) {
+      isOnCanvas = next
+      flushSync(() => setIsOnCanvas(next))
+    }
     syncClock()
   }
 
@@ -120,6 +168,10 @@ export function createParticlePainter(
       release()
     },
   }
+}
+
+function isPinched() {
+  return (visualViewport?.scale ?? 1) > 1
 }
 
 /** Width in physical pixels, which rounding makes one more or less at times. */

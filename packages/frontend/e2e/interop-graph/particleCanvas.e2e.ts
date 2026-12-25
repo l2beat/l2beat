@@ -80,6 +80,27 @@ test('the SVG particles come back if the worker breaks', async ({ page }) => {
   expect(page.workers()).toHaveLength(0)
 })
 
+// A worker the browser ends sends no error, so the page has to notice
+test('the SVG particles come back if the worker just stops', async ({
+  page,
+}) => {
+  await page.route('**/particles.worker*', async (route) => {
+    const response = await route.fetch()
+    const body = await response.text()
+    await route.fulfill({
+      response,
+      body: `${body};setTimeout(() => self.close(), 1500)`,
+    })
+  })
+  await openGraph(page)
+  await expectOnCanvas(page)
+
+  await expect(graphBox(page).locator('canvas')).toHaveCount(0, {
+    timeout: 15_000,
+  })
+  await expectOnSvg(page)
+})
+
 // A canvas scaled up by a pinch is blurry and SVG is not
 test('the SVG particles show while the page is pinch-zoomed', async ({
   page,
@@ -89,6 +110,32 @@ test('the SVG particles show while the page is pinch-zoomed', async ({
   const cdp = await page.context().newCDPSession(page)
   await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 })
   await expectOnSvg(page)
+  await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 })
+  await expectOnCanvas(page)
+})
+
+// Holds the worker back until after the pinch, so its first frame comes late
+test('a canvas that starts while the page is pinch-zoomed stays hidden', async ({
+  page,
+}) => {
+  let release = () => {}
+  const released = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route('**/particles.worker*', async (route) => {
+    await released
+    await route.continue()
+  })
+  await openGraph(page)
+  await expect(graphBox(page).locator('canvas')).toBeAttached()
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 2 })
+  release()
+  await expect.poll(() => page.workers().length).toBe(1)
+  // Long enough for a first frame, which no one can wait for from outside
+  await page.waitForTimeout(500)
+  await expectOnSvg(page)
+
   await cdp.send('Emulation.setPageScaleFactor', { pageScaleFactor: 1 })
   await expectOnCanvas(page)
 })
