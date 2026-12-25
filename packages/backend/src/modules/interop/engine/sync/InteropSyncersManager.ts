@@ -21,6 +21,10 @@ import { FollowingState } from './FollowingState'
 import { InteropDataCleaner } from './InteropDataCleaner'
 import { InteropEventSyncer } from './InteropEventSyncer'
 
+// Keeps stored ranges fresh for their readers while a slow batch runs. Fewer
+// than one batch in a thousand takes this long, so it adds next to no writes.
+const MAX_UNSAVED_MS = 2_000
+
 export type BlockProcessingStat = {
   cluster: string
   chain: string
@@ -378,11 +382,22 @@ export class InteropSyncersManager {
   }
 
   getBlockProcessor(chain: LongChainName): BlockProcessor {
+    let unsavedSince: number | undefined
+    const saveRanges = async () => {
+      unsavedSince = undefined
+      await this.saveUnsavedRanges(chain)
+    }
+
     return {
       chain,
-      processBlock: (block, logs) =>
-        this.processNewestBlock(chain, block, logs),
-      onBatchProcessed: () => this.saveUnsavedRanges(chain),
+      processBlock: async (block, logs) => {
+        unsavedSince ??= Date.now()
+        await this.processNewestBlock(chain, block, logs)
+        if (Date.now() - unsavedSince >= MAX_UNSAVED_MS) {
+          await saveRanges()
+        }
+      },
+      onBatchProcessed: saveRanges,
     }
   }
 

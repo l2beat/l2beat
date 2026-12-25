@@ -1,40 +1,17 @@
-import { Logger } from '@l2beat/backend-tools'
 import type { Database } from '@l2beat/database'
-import {
-  type BlockProvider,
-  type LogsProvider,
-  type RpcBlock,
-  type RpcLog,
-  RpcMetricsAggregator,
-} from '@l2beat/shared'
-import {
-  type Block,
-  type Log,
-  type LongChainName,
-  UnixTime,
-} from '@l2beat/shared-pure'
-import { expect, mockFn, mockObject } from 'earl'
+import { install } from '@sinonjs/fake-timers'
+import { expect, mockFn } from 'earl'
 import { describeDatabase } from '../../../../test/database'
-import type { IndexerService } from '../../../../tools/uif/IndexerService'
-import { _TEST_ONLY_resetUniqueIds } from '../../../../tools/uif/ids'
-import { BlockIndexer } from '../../../block-sync/BlockIndexer'
-import { EMPTY_LOGS_BLOOM } from '../../../block-sync/logsBloom'
 import {
-  createInteropEventType,
-  type InteropPluginResyncable,
-} from '../../plugins/types'
-import { InteropEventStore } from '../capture/InteropEventStore'
-import { InteropDataCleaner } from './InteropDataCleaner'
-import type { InteropEventSyncer } from './InteropEventSyncer'
-import { InteropSyncersManager } from './InteropSyncersManager'
+  CHAIN,
+  createTestApp,
+  type EventBlocks,
+  GENESIS,
+  timestampOf,
+} from './test/createTestApp'
 
-const CHAIN: LongChainName = 'ethereum'
-const GENESIS = 1_700_000_000
-const ADDRESS = `0x${'1'.repeat(40)}`
 const BUSY = 'busy'
 const QUIET = 'quiet'
-const CLUSTERS = [BUSY, QUIET]
-const TestEvent = createInteropEventType<object>('test.Event')
 
 /**
  * Why: a stored range that claims a block whose events are missing hides the
@@ -69,6 +46,30 @@ describeDatabase('synced ranges saved once per batch', (db) => {
     expect(extendMany.calls()).toEqual(1)
     expect(upsert).not.toHaveBeenCalled()
     expect(await storedToBlocks(db)).toEqual({ busy: 52, quiet: 52 })
+  })
+
+  it('does not wait for the end of a slow batch', async () => {
+    const clock = install({ now: 1_000_000, toFake: ['Date'] })
+    const stored: Record<number, Record<string, number>> = {}
+    try {
+      const app = createApp(db, {}, () => clock.tick(400))
+      await app.processBatch(1, 2)
+      const extendMany = spyOnExtendMany(db, async (run) => {
+        const extended = await run()
+        stored[extendMany.calls()] = await storedToBlocks(db)
+        return extended
+      })
+      await app.processBatch(3, 14)
+      extendMany.restore()
+    } finally {
+      clock.uninstall()
+    }
+
+    // 2 s after the first unsaved block, twice
+    expect(stored).toEqual({
+      1: { busy: 8, quiet: 8 },
+      2: { busy: 14, quiet: 14 },
+    })
   })
 
   it('stores an event together with the empty blocks before it', async () => {
@@ -236,154 +237,13 @@ describeDatabase('synced ranges saved once per batch', (db) => {
   })
 })
 
-type EventBlocks = Record<string, number[]>
-
-function createApp(db: Database, eventBlocks: EventBlocks) {
-  _TEST_ONLY_resetUniqueIds()
-  const plugins = CLUSTERS.map(makePlugin)
-  const store = new InteropEventStore(db, 1_000, plugins)
-  const manager = new InteropSyncersManager(
-    plugins.map((plugin) => ({ name: plugin.name, plugins: [plugin] })),
-    [CHAIN],
-    [CHAIN],
-    [
-      {
-        name: CHAIN,
-        indexerApis: [],
-        blockApis: [
-          {
-            type: 'rpc',
-            url: 'http://localhost',
-            callsPerMinute: 1,
-            retryStrategy: 'TEST',
-          },
-        ],
-      },
-    ],
-    store,
-    db,
-    Logger.SILENT,
-    new RpcMetricsAggregator({ logger: Logger.SILENT }),
-    false,
-  )
-  const syncer = (name: string) =>
-    manager.getSyncer(name, CHAIN) as InteropEventSyncer
-  for (const name of CLUSTERS) {
-    syncer(name).getBlockByNumber = async (number) =>
-      ({ number, timestamp: BigInt(timestampOf(number)) }) as RpcBlock
-    syncer(name).getLogs = async ({ fromBlock, toBlock }) =>
-      makeLogs(eventBlocks, Number(fromBlock), Number(toBlock)).map(toRpcLog)
-  }
-
-  const createIndexer = (finishesBatch: boolean) => {
-    _TEST_ONLY_resetUniqueIds()
-    const { chain, processBlock, onBatchProcessed } =
-      manager.getBlockProcessor(CHAIN)
-    return new BlockIndexer(
-      {
-        source: CHAIN,
-        minHeight: 0,
-        parents: [],
-        batchSize: 50,
-        indexerService: mockObject<IndexerService>(),
-        blockProvider: mockObject<BlockProvider>({
-          getBlockWithTransactions: async (n) => makeBlock(Number(n)),
-        }),
-        logsProvider: mockObject<LogsProvider>({
-          getLogs: async (from, to) => makeLogs(eventBlocks, from, to),
-        }),
-        blockProcessors: [
-          {
-            chain,
-            processBlock,
-            onBatchProcessed: finishesBatch ? onBatchProcessed : undefined,
-          },
-        ],
-      },
-      Logger.SILENT,
-    )
-  }
-  const indexer = createIndexer(true)
-  const crashingIndexer = createIndexer(false)
-
-  return {
-    syncer,
-    processBatch: (from: number, to: number) => indexer.update(from, to),
-    processBlocksWithoutFinishingBatch: (from: number, to: number) =>
-      crashingIndexer.update(from, to),
-    runSyncers: async () => {
-      for (const name of CLUSTERS) await syncer(name).run()
-    },
-    cleaner: (name: string) =>
-      new InteropDataCleaner(
-        syncer(name).cluster,
-        [syncer(name)],
-        store,
-        db,
-        Logger.SILENT,
-      ),
-  }
-}
-
-/** Captures the logs whose topic is the plugin's name. */
-function makePlugin(name: string): InteropPluginResyncable {
-  return {
-    name: name as InteropPluginResyncable['name'],
-    getDataRequests: () => [
-      { type: 'event', signature: 'event Test()', addresses: '*' },
-    ],
-    capture: (input) =>
-      input.log.topics[0] === (name as string)
-        ? [TestEvent.create(input, {})]
-        : undefined,
-  }
-}
-
-function makeBlock(number: number): Block {
-  const tx = {
-    type: '2',
-    hash: `0xt${number}`,
-    from: ADDRESS,
-    to: ADDRESS,
-    data: '0x',
-    value: 0n,
-  }
-  return {
-    number,
-    hash: `0xb${number}`,
-    logsBloom: EMPTY_LOGS_BLOOM,
-    timestamp: timestampOf(number),
-    transactions: [tx],
-  }
-}
-
-function makeLogs(eventBlocks: EventBlocks, from: number, to: number): Log[] {
-  return Object.entries(eventBlocks).flatMap(([cluster, blocks]) =>
-    blocks
-      .filter((block) => block >= from && block <= to)
-      .map((block) => ({
-        address: ADDRESS,
-        topics: [cluster],
-        data: '0x',
-        blockNumber: block,
-        blockHash: `0xb${block}`,
-        transactionHash: `0xt${block}`,
-        logIndex: CLUSTERS.indexOf(cluster),
-      })),
-  )
-}
-
-function toRpcLog(log: Log): RpcLog {
-  return {
-    ...log,
-    blockNumber: BigInt(log.blockNumber),
-    logIndex: BigInt(log.logIndex),
-    blockTimestamp: BigInt(timestampOf(log.blockNumber)),
-  } as unknown as RpcLog
-}
-
-function timestampOf(block: number | bigint) {
-  return UnixTime(GENESIS + Number(block))
+function createApp(
+  db: Database,
+  eventBlocks: EventBlocks,
+  beforeBlock?: () => void,
+) {
+  const all = { [BUSY]: [], [QUIET]: [], ...eventBlocks }
+  return createTestApp(db, all, beforeBlock)
 }
 
 /** Lets a test act right before, after or instead of the flush statement. */
