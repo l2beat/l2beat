@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 import { defineConfig } from 'vite'
+import { contentHashedChunks } from './contentHashedChunks.mts'
 import { smallSharedChunks } from './smallSharedChunks.mts'
 import {
   CLIENT_ASSETS_DIR,
@@ -14,7 +15,7 @@ export default defineConfig(({ command }) => {
 
   return {
     base: isBuild ? CLIENT_BASE_PATH : '/',
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), contentHashedChunks()],
     resolve: {
       alias: {
         '~': path.resolve(import.meta.dirname, './src'),
@@ -26,6 +27,14 @@ export default defineConfig(({ command }) => {
       emptyOutDir: true,
       // Read by PagePreloads to emit modulepreload tags per page.
       manifest: true,
+      // Lets visitors keep the chunks a deploy didn't change
+      chunkImportMap: true,
+      modulePreload: {
+        // The server already preloads what a page needs, see PagePreloads.
+        // Chrome 89 to 104 would download each file twice, under two names.
+        resolveDependencies: (chunk, dependencies) =>
+          /\/\w+Page-[^/]+\.js$/.test(chunk) ? [] : dependencies,
+      },
       rolldownOptions: {
         output: {
           // A threshold of 8 kB of source cut a project page from 166 chunks

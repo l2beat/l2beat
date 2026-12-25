@@ -6,3 +6,5 @@ export const CLIENT_ASSETS_PATH =
 export const CLIENT_ASSETS_OUTPUT_DIR =
   `${CLIENT_OUTPUT_DIR}/${CLIENT_ASSETS_DIR}` as const
 export const CLIENT_TEMPLATE_PATH = `${CLIENT_OUTPUT_DIR}/index.html` as const
+export const CLIENT_IMPORT_MAP_PATH =
+  `${CLIENT_OUTPUT_DIR}/importmap.json` as const
