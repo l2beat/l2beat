@@ -94,30 +94,28 @@ export async function get7dTvsBreakdown(
   // A project whose newest values are older is late
   const expected = params.customTarget ?? getTvsTargetTimestamp()
 
-  const [values, syncMetadataRecords] = await Promise.all([
+  const projectIds = tvsProjects.map((p) => p.projectId)
+  const [values, projectIdsWithSyncMetadata] = await Promise.all([
     db.tvsTokenValue.getSummedByProjectAtLatestAndSevenDaysBefore(
-      tvsProjects.map((p) => p.projectId),
+      projectIds,
       [from, to],
       {
         excludeAssociatedTokens: params.excludeAssociatedTokens ?? false,
         excludeRwaRestrictedTokens: params.excludeRwaRestrictedTokens ?? true,
       },
     ),
-    db.syncMetadata.getByFeature('tvs'),
+    db.syncMetadata.getProjectIdsWithTokenRecords('tvs', projectIds),
   ])
 
   // The query returns at most two rows per project, sorted by timestamp:
   // the one seven days before (optional) followed by the latest.
   const rowsByProject = groupBy(values, (v) => v.project)
+  const withSyncMetadata = new Set(projectIdsWithSyncMetadata)
 
   let total = 0
   const projects: Record<string, ProjectSevenDayTvsBreakdown> = {}
   for (const [projectId, rows] of Object.entries(rowsByProject)) {
-    const hasSyncMetadata = syncMetadataRecords.some((r) =>
-      // Sync metadata records are stored per token in the database in format of <projectId>-<tokenId> (i.e. "arbitrum-USDC")
-      r.id.startsWith(`${projectId}-`),
-    )
-    if (!hasSyncMetadata) {
+    if (!withSyncMetadata.has(projectId)) {
       continue
     }
 
