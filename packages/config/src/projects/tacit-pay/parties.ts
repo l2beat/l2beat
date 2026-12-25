@@ -54,7 +54,7 @@ export const tacitPayParties = defineParties({
       text: 'Only 12 addresses could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of tacit.finance. With one format for all wallets there would be about 55.',
       improvement: {
         to: 'warning',
-        text: 'Let tacit.finance fill every unused output with an empty note, as anon.wei does.',
+        text: 'Let tacit.finance fill every unused output with a note of zero value, as anon.wei does.',
       },
       sources: [
         {
@@ -63,7 +63,7 @@ export const tacitPayParties = defineParties({
           url: VERIFICATION + 'verificationSteps-anonymity.md',
         },
         {
-          title: 'anon.wei fills an unused output with an empty note',
+          title: 'anon.wei fills an unused output with a note of zero value',
           url: PAGE + '#L2685-L2691',
         },
         {
@@ -104,7 +104,7 @@ export const tacitPayParties = defineParties({
       text: 'Each request shows that it comes from a saved copy, which few people run. The RPC endpoints can guess that your withdrawal belongs to one of the few deposits made from such a copy. The second account in the steps hides the direct link but not this clue.',
       improvement: {
         to: 'good',
-        text: 'Offer an account from 24 words, as tacit.wei does. Let anon.wei and tacit.finance send all requests over the same route from a sandboxed frame. Every app and copy then sends the same Origin header.',
+        text: 'Offer an account from 24 words, as tacit.wei, the app of Tacit Starfish, does. Let anon.wei and tacit.finance send all requests over the same route from a sandboxed frame. Every app and copy then sends the same Origin header.',
       },
       sources: [
         {
@@ -118,7 +118,7 @@ export const tacitPayParties = defineParties({
     },
     liveness: {
       sentiment: 'good',
-      text: 'If the relay refuses, the page can send the withdrawal from another wallet of yours without a link to the deposit. Open the page in Tor Browser from your own IPFS node, which takes one changed setting. Firefox connects no wallet to a file opened from disk.',
+      text: `If the relay refuses, the page can send the withdrawal from another wallet of yours without a link to the deposit. For that, open the page in Tor Browser from your own IPFS node, which takes [one changed setting](${VERIFICATION}verificationSteps-app.md#limits-of-a-wallet-account).`,
       sources: [
         { title: 'Switch to your own wallet', url: PAGE + '#L5564-L5575' },
         {
@@ -228,6 +228,5 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Withdraw',
     text: `Open the saved file in ${toolLink('torBrowser')} again with the second key. Withdraw a common amount such as 0.1 ETH through the relay. ${A.freshAddress}`,
-    outside: true,
   },
 ]

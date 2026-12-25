@@ -1,10 +1,10 @@
-Cake Wallet lets you swap an Ethereum asset for XMR and later swap back to another Ethereum address. Monero hides the path between the two swaps. Both Ethereum transfers are public.
+Cake Wallet lets you swap an Ethereum asset for XMR, Monero's coin, and later swap back to another Ethereum address. Monero hides the path between the two swaps. Both Ethereum transfers are public.
 
 Cake Labs builds the wallet and chooses which swap services it offers. Each service holds your deposit until it pays out or refunds you.
 
 ### Architecture
 
-Monero uses ring signatures. Each input names 16 outputs, the real one and 15 decoys that the wallet picks, and proves that one of them is spent. The rings stay public forever. They protect you against observers who see only the chain.
+Monero uses ring signatures. Each spend names 16 coins (outputs), the real one and 15 decoys that the wallet picks. It proves that one of them is spent. The rings stay public forever. They protect you against observers who see only the chain.
 
 ### Flow
 
@@ -18,13 +18,13 @@ Monero uses ring signatures. Each input names 16 outputs, the real one and 15 de
 
 Cake sends Ethereum deposits to Blink Labs’ private mempool by default. If Blink fails, Cake submits through the RPC.
 
-An Ethereum wallet in Cake has one address. Cake sends it as the refund address on entry. If you swap back into that wallet, the payout lands on the address that deposited and links both swaps in public. Every swap into the same Monero account pays the same address. A service that sees two of them knows that both are yours.
+An Ethereum wallet in Cake has one address. Cake sends it as the refund address on entry. If you swap back into that wallet, the payout lands on the address that deposited and links both swaps in public. Every swap into the same Monero account pays the same address. A service that handles two such swaps knows that both are yours.
 
 ### Network
 
-[Built-in Tor](https://docs.cakewallet.com/features/privacy-and-security/built-in-tor) is off by default. Without it, the swap services, Blink, Etherscan, the nodes, Cake's price API and [Moralis](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/lib/reactions/on_current_wallet_change.dart#L94-L113) see your IP address. By default Cake reads Ethereum through PublicNode and Monero through its own node. You can set your own node for both.
+[Built-in Tor](https://docs.cakewallet.com/features/privacy-and-security/built-in-tor) is off by default. Without it, the swap services, Blink, Etherscan, the nodes, Cake's price API and the data provider [Moralis](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/lib/reactions/on_current_wallet_change.dart#L94-L113) see your IP address. By default Cake reads Ethereum through PublicNode and Monero through its own node. You can set your own node for both.
 
-With Tor on, requests can [share a circuit](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/cw_core/lib/utils/tor/torch.dart#L65-L70) for up to ten minutes. The WalletConnect relay and Cake Pay's [card images](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/lib/cake_pay/src/widgets/card_item.dart#L40) skip Tor. An IP-hiding route that carries all of the app's traffic covers them.
+With Tor on, requests can [share a circuit](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/cw_core/lib/utils/tor/torch.dart#L65-L70) for up to ten minutes. The WalletConnect relay and the [card images](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/lib/cake_pay/src/widgets/card_item.dart#L40) of Cake's gift card shop skip Tor. An IP-hiding route that carries all of the app's traffic covers them.
 
 ### Swap services
 

@@ -11,7 +11,7 @@ Each note is encrypted to its recipient and to a fixed key of Hinkal's enclave. 
 ### Flow
 
 1. **Shield**: A public account of your wallet deposits into the pool. Its address, token and amount are public.
-2. **Send**: A private send creates a note for another private address. Hinkal's relayer submits it. Token and fee are public. The fee reveals roughly the amount.
+2. **Send**: A private send creates a note for another private address. Hinkal's relayer submits it. Token and fee are public.
 3. **Receive**: You share a private address or a payment link. A payer without a private balance deposits to it in public.
 4. **Unshield**: The pool pays any address. Recipient, token and amount are public.
 
@@ -27,7 +27,7 @@ The wallet reads the chain through fixed public RPC nodes.
 
 ### Swaps and public accounts
 
-A swap hands shielded funds to a contract registered on the pool, which returns the result as new notes. Tokens and amounts are public. A faulty contract can lose only what that transaction sent it. Swaps use LI.FI. Bridges use NEAR Intents. Its quote names a deposit address that the wallet does not check.
+A swap hands shielded funds to a contract registered on the pool, which returns the result as new notes. Tokens and amounts are public. A faulty contract can lose only what that transaction sent it. Swaps use the exchange aggregator LI.FI. Bridges use the swap network NEAR Intents, whose quote names a deposit address that the wallet does not check.
 
 Your public accounts connect to dapps. They delegate control to the HinkalWallet contract, which takes orders from an upgradeable contract, the Emporium. An Emporium upgrade can move everything these accounts hold.
 

@@ -111,19 +111,19 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "0xbow publishes the approval list that every private withdrawal needs and runs the only relayer in the app. Ethereum stores only the list's root and IPFS address. On IPFS we found it only at the hosting company Pinata.",
+        text: "0xbow publishes the approved list that every private withdrawal needs and runs the only relayer in the app. Ethereum stores only the list's root and IPFS address. On IPFS we found it only at the hosting company Pinata.",
 
         improvement: {
           to: 'warning',
-          text: 'Publish every change to the approval list on Ethereum and let the app read it there.',
+          text: 'Publish every change to the approved list on Ethereum and let the app read it there.',
         },
         sources: [
           {
-            title: 'Hosts of the approval list',
+            title: 'Hosts of the approved list',
             checked: '2026-12-24',
             url:
               VERIFICATION +
-              'verificationSteps-recovery.md#hosts-of-the-approval-list',
+              'verificationSteps-recovery.md#hosts-of-the-approved-list',
           },
           {
             title: 'The app knows one relayer',
@@ -150,11 +150,11 @@ export function privacyPoolsV2Parties(multisig: string) {
       who: `One key of 0xbow, the ${multisig} multisig, Aave governance and its guardian`,
       privacy: {
         sentiment: 'bad',
-        text: `0xbow can publish an approval list with only your deposit and decoys that look real to the app. Your next withdrawal then reveals your deposit. The ${multisig} multisig can change the vault at once to the same effect.`,
+        text: `0xbow can publish an approved list with only your deposit and decoys that look real to the app. Your next withdrawal then reveals your deposit. The ${multisig} multisig can change the vault at once to the same effect.`,
 
         improvement: {
           to: 'warning',
-          text: `Let the app refuse an approval list that drops more than 10 entries of the list shipped with its release. Delay every change by the ${multisig} multisig by 7 days.`,
+          text: `Let the app refuse an approved list that drops more than 10 entries of the list shipped with its release. Delay every change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {
@@ -167,10 +167,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: `0xbow can keep your deposit off the approval list. The ${multisig} multisig can pause withdrawals at once and block the public exit (ragequit) by upgrading the vault. Aave's guardian can stop you from redeeming your Aave shares for ETH.`,
+        text: `0xbow can keep your deposit off the approved list. The ${multisig} multisig can pause withdrawals at once and block the public exit (ragequit) by upgrading the vault. Aave's guardian can stop you from redeeming your Aave shares for ETH.`,
         improvement: {
           to: 'warning',
-          text: `Accept each approval list for 7 days after a newer one and let a pause stop only deposits. Delay every other change by the ${multisig} multisig by 7 days. Let the app deposit plain ETH instead of Aave shares.`,
+          text: `Accept each approved list for 7 days after a newer one and let a pause stop only deposits. Delay every other change by the ${multisig} multisig by 7 days. Let the app deposit plain ETH instead of Aave shares.`,
         },
         sources: [
           {

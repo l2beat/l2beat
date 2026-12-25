@@ -12,15 +12,15 @@ The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fu
 
 1. **Wrap**: You deposit a token into its confidential wrapper, such as USDC into cUSDC. Your address and the amount are public.
 2. **Transfer**: Your wallet encrypts the amount. Coprocessors update the balances. If your balance is too low, the transfer can succeed on Ethereum with zero tokens sent. Check in your wallet how much was sent.
-3. **Unwrap**: The wrapper marks the amount for public decryption. Anyone can submit the signed result to release USDC to the chosen recipient. An open payout does not expire. After a pause or a Circle freeze ends, the app's Activity page offers Finalize.
+3. **Unwrap**: The wrapper marks the amount for public decryption. Anyone can submit the signed result to release USDC to the chosen recipient. An open payout does not expire. After a pause or a freeze by USDC's issuer Circle ends, the app's Activity page offers Finalize.
 
 ### App
 
-Before every transaction, the app sends your address to Zama, which has [Elliptic](https://www.zama.org/legal/zama-app-privacy-notice) screen it. The app sends encrypted amounts and decryption requests through Zama's relay to the Gateway, a separate blockchain. Other clients need an [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) for the relay. It also tells the app where to load the two public files that encrypt your amounts. Ethereum stores their hashes, which lets any client check a copy from another source. In vaults with a Merkl reward campaign, the deposit form shares your vault balance with Merkl [unless you opt out](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim).
+Before every transaction, the app sends your address to Zama, which has the analytics company [Elliptic](https://www.zama.org/legal/zama-app-privacy-notice) screen it. The app sends encrypted amounts and decryption requests through Zama's relay to the Gateway, a separate blockchain. Other clients need an [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) for the relay. The relay also tells the app where to load the two public files that encrypt your amounts. Ethereum stores their hashes, which lets any client check a copy from another source. In vaults with a campaign of the reward service Merkl, the deposit form shares your vault balance with it [unless you opt out](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim).
 
 ### Yield vaults
 
-Vault deposits are batched. You join the open batch with an encrypted amount. After about {{minBatchAgeHours}} hours the batch total is unwrapped publicly and deposited into the Morpho vault. The vault shares are then wrapped. Each depositor claims an encrypted share. The app also joins other vaults' batches with encrypted zero amounts as decoys to hide which vault you joined.
+Vault deposits are batched. You join the open batch with an encrypted amount. After about {{minBatchAgeHours}} hours the batch total is unwrapped publicly and deposited into the vault on the lending protocol Morpho. The vault shares are then wrapped. Each depositor claims an encrypted share. The app also joins other vaults' batches with encrypted zero amounts as decoys to hide which vault you joined.
 
 ### Swaps
 
@@ -34,7 +34,7 @@ The operators also generated the setup for the proofs that come with encrypted a
 
 ### Coprocessors
 
-[Artifact, Blockscape, Luganodes, P2P and Zama](https://github.com/zama-ai/protocol-registry/blob/944485d168957ae5857e675281eec0329c7fb9ff/mainnet.md#operator-staking) run the coprocessors, which compute on ciphertexts and check every encrypted input. Ethereum accepts any input that {{coprocessorThreshold}} of {{coprocessorSignerCount}} of them sign. Zama stores all ciphertexts in a [public bucket](https://coprocessor-1.mainnet.zama.org/). The Zama Gateway, an L3 on Arbitrum, relays decryption requests and publishes who reads which balance and when. If all copies of a ciphertext disappear, even the decryption operators cannot recover that balance.
+[Artifact, Blockscape, Luganodes, P2P and Zama](https://github.com/zama-ai/protocol-registry/blob/944485d168957ae5857e675281eec0329c7fb9ff/mainnet.md#operator-staking) run the coprocessors, which compute on ciphertexts and check every encrypted input. Ethereum accepts any input that {{coprocessorThreshold}} of {{coprocessorSignerCount}} of them sign. Zama stores all ciphertexts in a [public bucket](https://coprocessor-1.mainnet.zama.org/). The Gateway, an L3 on Arbitrum, relays decryption requests and publishes who reads which balance and when. If all copies of a ciphertext disappear, even the decryption operators cannot recover that balance.
 
 ### Paying the Gateway directly
 
@@ -42,4 +42,4 @@ You can skip Zama's relay and pay the Gateway yourself with your own client. [On
 
 ### Fees
 
-Users pay Ethereum gas. Zama's relay pays [Gateway gas in ETH](https://github.com/zama-ai/protocol-apps/blob/85eef95c797da20875fe7eeae7f8d212d760486f/docs/zama-token.md?plain=1#L97-L117) and approves the Gateway’s payment contract to spend ZAMA. Each input verification request costs {{inputPrice}} ZAMA. Each decryption request costs {{decryptionPrice}} ZAMA. Transferring and then unwrapping with separate encrypted amounts takes two input verifications and one decryption.
+Users pay Ethereum gas. Zama's relay pays [Gateway gas in ETH](https://github.com/zama-ai/protocol-apps/blob/85eef95c797da20875fe7eeae7f8d212d760486f/docs/zama-token.md?plain=1#L97-L117) and approves the Gateway’s payment contract to spend the token ZAMA. Each input verification request costs {{inputPrice}} ZAMA. Each decryption request costs {{decryptionPrice}} ZAMA. Transferring and then unwrapping with separate encrypted amounts takes two input verifications and one decryption.

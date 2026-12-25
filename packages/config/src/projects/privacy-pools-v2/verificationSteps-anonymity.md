@@ -19,7 +19,7 @@ All of these deposits fall in the last 90 days.
 3. Convert shares to the underlying asset. Count distinct depositors with one deposit of at least the row's amount.
 4. For each address sum its deposits and what came back through `Relayed`, `RelayedBatch`, `WithdrawnToUnderlying` and `Ragequit`. Leave out an address that got back at least 90%.
 
-The count is an upper bound. Only approved deposits give cover. The approval list holds hashes of private labels and decoys, which hides how many deposits it approves. One person can use several addresses.
+The count is an upper bound. Only approved deposits give cover. The approved list holds hashes of private labels and decoys, which hides how many deposits it approves. One person can use several addresses.
 
 ## Choice of asset
 

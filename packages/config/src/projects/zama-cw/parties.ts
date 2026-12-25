@@ -231,7 +231,7 @@ export const zamaCwAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Skip swaps because quotes disclose the amount to Zama. Before a vault deposit, opt out of sharing your balance with Merkl.',
+    text: 'Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Skip swaps, since the app sends Zama the amount in clear text to get a quote. Before a vault deposit, opt out of sharing your balance with Merkl.',
   },
   {
     name: 'Unwrap',

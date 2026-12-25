@@ -19,7 +19,7 @@ A deposit address is an ordinary address derived from your keys. Anyone can pay 
 
 ### Keys
 
-By default all keys come from one wallet signature over a fixed message. Anyone with that signature controls the funds. Contract wallets cannot sign in.
+Anyone with your sign-in signature controls the funds. Contract wallets cannot sign in.
 
 You can paste a random 64-character key instead, which no wallet signature reveals. If you lose the key, the funds are lost.
 

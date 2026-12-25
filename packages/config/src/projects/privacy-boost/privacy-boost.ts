@@ -227,7 +227,7 @@ export const privacyBoost: BaseProject = {
         maxForcedInputs: String(maxForcedInputs),
         giftRoutes: publicGiftExitLive
           ? 'Both work through the relay or a public gift exit.'
-          : 'Both need the relay. The contracts have a public gift exit, whose verifier lacks the key for it.',
+          : 'Both need the relay. The public gift exit in the contracts does not work, because its verifier lacks the verification key.',
       },
     ),
     links: {

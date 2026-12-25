@@ -16,7 +16,7 @@ Whoever locks TAC gets a seat. Seat holders take turns as leader. After 20 minut
 
 ### Flow
 
-1. **Open an account**: The app makes 24 random words, which are your account. It can also derive the account from a wallet signature. Nothing goes onchain.
+1. **Open an account**: The app makes 24 random words, which are your account. Nothing goes onchain.
 2. **Deposit**: Your wallet sends the asset to the chain contract. Your address, the token and the amount are public. The note appears when the next block lands.
 3. **Receive**: You give the payer your Tacit V2 address, a long text from the Receive tab. Once you publish it, payers can enter its short form. They can also enter a .wei, .gwei or .eth name whose `tacit2` text record holds the short form.
 4. **Send**: The app proves the payment on your device and hands it to the leader. The block publishes note hashes, nullifiers, encrypted memos and the new pool totals.
@@ -38,7 +38,7 @@ Firefox connects no wallet to a file opened from disk. Wallets connect to a copy
 
 The app reads the chain from Tacit's Ethereum endpoint, two public ones and those in an onchain registry. It rebuilds every block from Ethereum's logs and compares the result with the chain contract. The endpoints also report what a pool share is worth.
 
-Payments, fee quotes and address lookups go to the leaders you switch on, by default only Tacit's. You can add a leader by its URL. Tacit's node passes waiting payments on to a second leader, which announces no address for users.
+Payments, fee quotes and address lookups go to the leaders you switch on, by default only Tacit's. You can add a leader by its URL. Tacit's node also passes waiting payments to a second leader. That leader publishes no address you could add.
 
 ### Your own node
 
@@ -54,7 +54,7 @@ The app can swap other tokens into a deposit and a withdrawal into other tokens.
 
 If the leader skips a payment for an hour or does not answer, the app lets you post it to Ethereum. That costs 0.001 to 0.01 ETH plus gas. It shows the sending wallet and a withdrawal's recipient and amount. After an hour the next block has to include it in queue order. Only a block after a 7-day standstill can leave it out.
 
-If it waits 30 days, or up to a year behind a full queue, anyone can close the chain for good. Everyone then withdraws each note from the contract, which takes an Ethereum node that serves old logs. Such a withdrawal publishes two keys that link all your payments.
+If the posted payment waits 30 days, or up to a year behind a full queue, anyone can close the chain for good. Everyone then withdraws each note from the contract, which takes an Ethereum node that serves old logs. Such a withdrawal publishes two keys that link all your payments.
 
 ### Fees
 

@@ -18,7 +18,7 @@ MetaMask Embedded Wallets [returns the root public key](https://app.unpkg.com/@t
 
 ### App
 
-The vault is the part of the app that holds your keys and signs. It loads from Cloaked at each visit, also inside the browser extension. Alchemy answers some reads under Cloaked's key and learns your linked ENS name, tokens and contracts. WalletConnect's maker Reown sees your IP whenever a sign-in or approval opens. A payment link loads its font from Google, which learns your Cloaked name and the payer's IP. The email login page loads hCaptcha, Google Analytics and Segment.
+The vault is the part of the app that holds your keys and signs. It loads from Cloaked at each visit, also inside the browser extension. The RPC provider Alchemy answers some reads under Cloaked's key and learns your linked ENS name, tokens and contracts. WalletConnect's maker Reown sees your IP whenever a sign-in or approval opens. A payment link loads its font from Google, which learns your Cloaked name and the payer's IP. The email login page loads hCaptcha, Google Analytics and Segment.
 
 ### Recovery
 

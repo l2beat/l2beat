@@ -168,7 +168,7 @@ export function getPrivacyMethodologySections() {
       heading(3, 'Relayers'),
       "A relayer submits the exit and takes its fee from the withdrawn funds. The receiving address needs no gas from a wallet you own. Gas you pay yourself shows your wallet's fingerprint, such as its fee habits, even from a fresh address. If every relayer refuses, a relayed withdrawal from another privacy app can fund a fresh wallet with gas.",
       heading(3, 'Timing and amounts'),
-      `Wait a random time before you withdraw. Project pages draw one of up to ${ANONYMITY_SET_WINDOW_DAYS} days, the period over which we count users. Check that others have deposited and withdrawn similar amounts since your deposit. A wait cannot hide a distinctive amount or create cover in a quiet pool.`,
+      `Wait a random time before you withdraw. Project pages draw a time within ${ANONYMITY_SET_WINDOW_DAYS} days, the period over which we count users. Check that others have deposited and withdrawn similar amounts since your deposit. A wait cannot hide a distinctive amount or create cover in a quiet pool.`,
       heading(3, 'Sessions'),
       'Start a new session for each step. In Tor Browser, use New Identity. With a system-wide route, reconnect for a different exit and open a new private browsing session. Signing in to the same account again links both sessions. Remove the deposit wallet before exiting if the app loads all your wallets together.',
       heading(3, 'Wallet in Tor Browser'),

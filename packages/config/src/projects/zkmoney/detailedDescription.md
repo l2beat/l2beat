@@ -1,16 +1,16 @@
-zk.money on Aztec v5 let you pay privately in DAI and hold savings in sUSDS. Payments hid who paid whom and how much. Both Ethereum portals froze when Aztec switched to v6. You recover a balance through a refund.
+zk.money on version 5 of the privacy rollup Aztec let you pay privately in DAI and hold savings in sUSDS, Sky's savings token. Payments hid who paid whom and how much. The portals, the two Ethereum contracts that hold the funds, froze when Aztec switched to v6. You recover a balance through a refund.
 
 A refund needs a proof of your notes, your passkey's signature and the signature of a registered enclave, an isolated program on AWS Nitro. Recipient and amount become public on Ethereum.
 
 ### Upgrade or refund
 
-Desktop can also move your balance to [zk.money on Aztec v6](/privacy/projects/zkmoneyv6). The upgrade is the more private way out. It is free and names no receiving address. Ethereum shows [the amount](https://docs.zk.money/docs/privacy) minutes after your name moves to v6, which ties it to the name. A later withdrawal in a common amount hides among the users of v6.
+The desktop app (Desktop) can also move your balance to [zk.money on Aztec v6](/privacy/projects/zkmoneyv6). The upgrade is the more private way out. It is free and names no receiving address. Ethereum shows [the amount](https://docs.zk.money/docs/privacy) minutes after your name moves to v6, which ties it to the name. A later withdrawal in a common amount hides among the users of v6.
 
 ### Recovering funds
 
 Desktop's recovery client pays your balance to an Ethereum address. The portal pays the notes that were unspent at the freeze, without a deadline. One refund pays at most {{transactionAmountCap}}. Desktop sends a larger balance in several.
 
-The portal charges nothing. The relay deducts [0.1 DAI](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/core/src/constants/index.ts#L542) from each refund. If you [send the refund from your own wallet](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#direct-refund-route), you pay the gas and that wallet becomes public. We tested this route with a simulated wallet and did not refund a holder's note.
+The portal charges nothing. The relayer deducts [0.1 DAI](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/core/src/constants/index.ts#L542) from each refund. If you [send the refund from your own wallet](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#direct-refund-route), you pay the gas and that wallet becomes public. We tested this route with a simulated wallet and did not refund a holder's note.
 
 ### The v5 archive
 
@@ -22,7 +22,7 @@ Each portal accepts one enclave image. The DAI image is published and [rebuilds 
 
 ### Public records
 
-Names publish Aztec addresses and keys on Ethereum. Reusing a deposit address linked those deposits. Each move into or out of savings published the DAI and share amounts through the same escrow. The resolver operator could tie payments made through a name to its owner.
+Names publish Aztec addresses and keys on Ethereum. Reusing a deposit address linked those deposits. Each move into or out of savings published the DAI and share amounts under one escrow address. The operator that resolved names for other wallets could tie payments made through a name to its owner.
 
 ### Source verification
 

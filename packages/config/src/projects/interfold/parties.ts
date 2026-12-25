@@ -42,7 +42,7 @@ export function interfoldParties(v: {
       },
     },
     app: {
-      who: 'Interfold, built by Gnosis Guild, which hosts the governance app',
+      who: 'Interfold, which hosts the governance app and was built by Gnosis Guild',
       privacy: {
         sentiment: 'bad',
         text: 'Interfold can change the page at any visit and read your choice before encryption.',
@@ -253,6 +253,6 @@ export const interfoldAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Vote',
-    text: 'Compare the proposal text with a second source. The first option counts as Yes, the second as No and the third as Abstain, whatever the page calls them. Keep the random weight on, which blurs your exact voting power in the totals.',
+    text: 'On Etherscan, open the ProposalCreated event of the [proposal contract](https://etherscan.io/address/0x39c19c224a7B3F444a3C117605096ca9F1FC82ed#events). Compare the text at its IPFS address with the page. The first option counts as Yes, the second as No and the third as Abstain, whatever the page calls them. Keep the random weight on, which blurs your exact voting power in the totals.',
   },
 ]

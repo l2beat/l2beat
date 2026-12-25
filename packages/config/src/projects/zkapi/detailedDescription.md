@@ -6,15 +6,15 @@ Open Anonymity runs the service. It issues API keys for OpenRouter, which forwar
 
 Your app stores the balance locally. Open Anonymity subtracts each charge from a hidden [balance commitment](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/docs/note-bound-commitments.md) and signs the result without reading the balance. The app checks the signature and that the charge stays within the request's budget.
 
-Open Anonymity also runs the indexer and a challenger that disputes exits from outdated balances.
+Open Anonymity also runs the indexer, which lists all deposits, and a challenger that disputes exits from outdated balances.
 
 ### Flow
 
 1. **Deposit**: You send ETH to the vault contract. It records the amount and an expiry about {{noteTtl}} later.
-2. **Request access**: The app proves that an active deposit covers this budget. Open Anonymity returns a short-lived OpenRouter key.
+2. **Request access**: The app proves that an active deposit covers the request's budget. Open Anonymity returns a short-lived OpenRouter key.
 3. **Chat**: Send prompts to OpenRouter with that key.
 4. **Settle**: Open Anonymity bills the key's usage.
-5. **Withdraw**: A cooperative close needs Open Anonymity's clearance. The vault publishes the deposit id and remaining balance. It pays the remainder to your chosen address and the usage to the treasury.
+5. **Withdraw**: A normal withdrawal (cooperative close) needs Open Anonymity's clearance. The vault publishes the deposit id and remaining balance. It pays the remainder to your chosen address and the usage to the treasury.
 
 ### Keys
 
@@ -26,7 +26,7 @@ OA Chat is a hosted browser app with local build instructions. It downloads the 
 
 ### Providers and verifier
 
-OpenRouter and the model provider can [read prompts and responses](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/zkapi-clientd/docs/PRIVACY.md) and link requests under one key. Open Anonymity's stations, which issue the keys, hold the OpenRouter accounts. A verifier in an attestable Azure confidential container checks that each station's account disables provider logging. Its attested image rebuilds from [public source](https://github.com/OpenAnonymity/oa-verifier/tree/a2916c6af618ee46a851af28dee201606de895d8). A station whose settings it cannot read stays approved for up to seven days. OA Chat pins only the verifier's address and leaves the attestation check to you. If the verifier does not answer, OA Chat still uses the key and shows "Key not verified". OA Chat [blocks a key](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/verifier.js#L998-L1012) that the verifier refuses.
+OpenRouter and the model provider can [read prompts and responses](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/zkapi-clientd/docs/PRIVACY.md) and link requests under one key. Open Anonymity's stations, which issue the keys, hold the OpenRouter accounts. A verifier in an enclave on Microsoft Azure checks that each station's account disables provider logging. Its attested image rebuilds from [public source](https://github.com/OpenAnonymity/oa-verifier/tree/a2916c6af618ee46a851af28dee201606de895d8). A station whose settings it cannot read stays approved for up to seven days. OA Chat pins only the verifier's address and leaves the attestation check to you. If the verifier does not answer, OA Chat still uses the key and shows "Key not verified". OA Chat [blocks a key](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/verifier.js#L998-L1012) that the verifier refuses.
 
 ### Exits
 

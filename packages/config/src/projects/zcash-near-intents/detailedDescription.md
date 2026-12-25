@@ -1,14 +1,14 @@
-Vizor lets you swap Ethereum assets for shielded ZEC and later swap back to a different Ethereum address. Zcash hides the path between the two swaps. Both Ethereum transfers and both swaps on NEAR are public.
+Vizor, a Zcash wallet, lets you swap Ethereum assets for shielded ZEC and later swap back to a different Ethereum address. Zcash hides the path between the two swaps. Both Ethereum transfers and both swaps on the NEAR blockchain are public.
 
-Intents Technology runs the 1Click swap service. It holds the Ethereum funds, screens each swap and can freeze balances. NEAR’s multiparty computation (MPC) network signs the Zcash payouts. You can spend shielded ZEC without either. Returning to Ethereum from Vizor needs Intents Technology and the contracts on NEAR.
+Intents Technology runs 1Click, the swap service of NEAR Intents. It holds the Ethereum funds, screens each swap and can freeze balances. NEAR’s multiparty computation (MPC) network signs the Zcash payouts. You can spend shielded ZEC without either. Returning to Ethereum from Vizor needs Intents Technology and the contracts on NEAR.
 
 ### Flow
 
 1. **Deposit**: Send ETH or an ERC-20 to the address in your 1Click quote. Intents Technology moves it to its [treasury](https://etherscan.io/address/0x2CfF890f0378a11913B6129B2E97417a2c302680) and mints a wrapped token on NEAR. The [mint memo](https://nearblocks.io/address/eth.omft.near) identifies your Ethereum transaction.
 2. **Swap to ZEC**: Market makers quote through Intents Technology’s relay. The winning quote settles in the [Verifier](https://nearblocks.io/address/intents.near), where balances and swaps are public.
-3. **Receive ZEC**: The [connector](https://nearblocks.io/address/zcash-connector.bridge.near) burns the wrapped ZEC. The burn message names your shielded address. Anyone can read the address and amount of this payout, because the connector [encrypts them to an all-zero key](https://github.com/Near-One/btc-bridge/blob/de9e030b33864fc4fafd0d645ba553e366a4bb1f/contracts/satoshi-bridge/src/zcash_utils/orchard_policy.rs#L11-L65).
+3. **Receive ZEC**: The [connector](https://nearblocks.io/address/zcash-connector.bridge.near), a bridge contract on NEAR, burns the wrapped ZEC. The burn message names your shielded address. Anyone can read the address and amount of this payout, because the connector [encrypts them to an all-zero key](https://github.com/Near-One/btc-bridge/blob/de9e030b33864fc4fafd0d645ba553e366a4bb1f/contracts/satoshi-bridge/src/zcash_utils/orchard_policy.rs#L11-L65).
 4. **Hold or spend**: Shielded transfers hide the sender, recipient and amount. The amounts entering and leaving the pool are public.
-5. **Return to Ethereum**: Pay ZEC to the connector’s transparent deposit address. A relayer proves the deposit to `zcash-client.bridge.near`. The wrapped ZEC is minted and swapped. Intents Technology pays your Ethereum address from its treasury.
+5. **Return to Ethereum**: Pay ZEC to the connector’s transparent (public) deposit address. A relayer proves the deposit to `zcash-client.bridge.near`. The wrapped ZEC is minted and swapped. Intents Technology pays your Ethereum address from its treasury.
 
 ### App
 

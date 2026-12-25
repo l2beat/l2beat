@@ -59,7 +59,7 @@ export function tornadoCashParties(governanceDelay: number) {
         text: "The app takes newer deposits from The Graph, which can leave one out. The app's next request then shows whether it is yours. If it is, you see an error instead of the withdrawal.",
         improvement: {
           to: 'good',
-          text: "Read the deposits from the user's own Ethereum node when one is set. End the scan at the newest block, since nodes reject requests past it.",
+          text: "Read the deposits from the user's own Ethereum node when one is set. End that search at the newest block, since nodes reject requests beyond it.",
         },
         sources: [
           {
@@ -74,7 +74,7 @@ export function tornadoCashParties(governanceDelay: number) {
         text: 'If The Graph hides newer deposits, the app does not find yours. You then need the command line tool Tornado CLI and an Ethereum node that serves old logs. If a relayer refuses, you can pick another or withdraw from a wallet with no link to the deposit.',
         improvement: {
           to: 'good',
-          text: "Read the deposits from the user's own Ethereum node when one is set. End the scan at the newest block, since nodes reject requests past it.",
+          text: "Read the deposits from the user's own Ethereum node when one is set. End that search at the newest block, since nodes reject requests beyond it.",
         },
         sources: [
           {
@@ -183,7 +183,7 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
   return [
     {
       name: 'Load',
-      text: `Set up ${toolLink('ipfsDesktop')} as its entry says. Under Files, import \`${appCid}\` from IPFS and set its pinning to the local node. A [rebuild](${RECIPE}) from the reviewed source gives the same hash.`,
+      text: `Set up ${toolLink('ipfsDesktop')} as its entry says. Under Files, import \`${appCid}\` from IPFS and set its pinning to the local node.`,
       outside: true,
     },
     {

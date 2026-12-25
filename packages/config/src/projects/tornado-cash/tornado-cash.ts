@@ -426,9 +426,8 @@ export const tornadoCash: BaseProject = {
                 description: `Permissionless execution within ${formatSeconds(executionExpiration)}`,
               },
             ],
-            note: 'TORN voters cannot change the pools.',
           },
-          'Exit window': `**${formatSeconds(governanceDelay)}** from the submission of a proposal to its earliest execution. The pools themselves cannot change.`,
+          'Exit window': `**${formatSeconds(governanceDelay)}** from the submission of a proposal to its earliest execution.`,
         },
         tokenGovernance: {
           'Governance token': `\`TORN\`, 1 token = 1 vote, delegated. Total supply: **${formatNumber(Number(tornTotalSupply / 10n ** 18n))} TORN**, DAO-owned TORN (unavailable for voting): **${formatNumber(Number(tornTreasury / 10n ** 18n))} TORN**, staked for voting: **${formatNumber(Number(tornStaked / 10n ** 18n))} TORN**, the rest is circulating supply.`,
