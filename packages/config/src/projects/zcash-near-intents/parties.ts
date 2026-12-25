@@ -24,7 +24,7 @@ export const zcashNearIntentsParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'In the past year 111,000 transfers of at least 0.26 ZEC, now 200 dollars, entered the shielded pool. Your Ethereum payout could come from any of them. If you swap back a similar amount soon after, the amounts can still link both swaps.',
+      text: 'In the past year 111,000 transfers of at least 0.26 ZEC, now about 200 dollars, entered the shielded pool. Your Ethereum payout could come from any of them. If you swap back a similar amount soon after, the amounts can still link both swaps.',
       sources: [
         {
           title: '110,765 transfers in a year, block rewards left out',
@@ -56,6 +56,10 @@ export const zcashNearIntentsParties = defineParties({
       text: 'You run a fixed release that matches its public source. An update reaches you only when you install it.',
       sources: [
         { section: 'reference-app', title: 'Reference app and build details' },
+        {
+          title: 'Vizor for Linux has no updater of its own',
+          url: VIZOR + 'lib/src/providers/linux_update_provider.dart#L28-L45',
+        },
       ],
     },
   },
@@ -78,6 +82,11 @@ export const zcashNearIntentsParties = defineParties({
         {
           title: 'Each block request names its start height',
           url: VIZOR + 'rust/src/wallet/sync_engine/lwd.rs#L1296-L1317',
+        },
+        {
+          title: 'Each check for swap payments names the blocks it still needs',
+          url:
+            VIZOR + 'rust/src/wallet/sync_engine/swap_private.rs#L1239-L1304',
         },
       ],
     },
@@ -119,7 +128,7 @@ export const zcashNearIntentsParties = defineParties({
           title: 'The amount sent uses decimals from the server',
           url:
             VIZOR +
-            'lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L84',
+            'lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L72-L84',
         },
         {
           title:
@@ -145,6 +154,11 @@ export const zcashNearIntentsParties = defineParties({
         {
           title: "Orchard viewing keys derive from the wallet's spending key",
           url: 'https://zips.z.cash/protocol/protocol.pdf#orchardkeycomponents',
+        },
+        {
+          title:
+            'The bridge publishes each payout with an all-zero viewing key',
+          url: BRIDGE + 'zcash_utils/orchard_policy.rs#L11-L65',
         },
       ],
     },
@@ -199,6 +213,11 @@ export const zcashNearIntentsParties = defineParties({
         {
           title: 'Halo 2 in the current shielded pool (Ironwood)',
           url: 'https://zips.z.cash/zip-0229',
+          checked: '2026-12-25',
+        },
+        {
+          title: 'Halo 2 replaced a proof system with a trusted setup',
+          url: 'https://zips.z.cash/zip-0224',
           checked: '2026-12-25',
         },
       ],

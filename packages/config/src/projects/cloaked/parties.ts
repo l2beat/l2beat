@@ -53,6 +53,7 @@ export const cloakedParties = defineParties({
       text: 'A changed page can copy your spending key when you unlock the vault.',
       improvement: RELEASE,
       sources: [
+        { section: 'reference-app', title: 'Hosted web app' },
         {
           title: 'The passkey output becomes the spending key',
           url: STEALTH + 'client/genKeys.ts#L7-L67',
@@ -74,6 +75,13 @@ export const cloakedParties = defineParties({
         {
           title: 'Viewing key and public spending key shared with the server',
           url: STEALTH + 'client/deriveServerBoundKeys.ts#L10-L53',
+        },
+        {
+          title: 'The vault posts the viewing key of a passkey account',
+          url:
+            VERIFICATION +
+            'verificationSteps-recovery.md#fields-the-vault-signs',
+          checked: '2026-12-25',
         },
       ],
     },
@@ -129,6 +137,7 @@ export const cloakedParties = defineParties({
           title: 'The spending key and a shared secret give the address key',
           url: STEALTH + 'client/genStealthPrivateKey.ts#L17-L34',
         },
+        { section: 'upgrades-and-governance' },
       ],
     },
     safety: {

@@ -102,6 +102,14 @@ export function privacyPoolsParties(multisig: string) {
               'verificationSteps-recovery.md#hosts-of-the-approval-list',
             checked: '2026-12-24',
           },
+          {
+            title: "Ambire knows two routes, relayers and Kohaku's paymaster",
+            url: AMBIRE_COMMON + 'src/interfaces/privacyPools.ts#L342-L346',
+          },
+          {
+            title: 'Kohaku withdrawals always go to Pimlico',
+            url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L188-L198',
+          },
         ],
       },
       safety: {
@@ -138,6 +146,7 @@ export function privacyPoolsParties(multisig: string) {
             title: 'A low count of covering deposits only shows a warning',
             url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L268-L272',
           },
+          { section: 'upgrades-and-governance' },
         ],
       },
       liveness: {

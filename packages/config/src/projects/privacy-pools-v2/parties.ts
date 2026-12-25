@@ -161,10 +161,6 @@ export function privacyPoolsV2Parties(multisig: string) {
             contract: 'ASPRegistry',
             title: 'updateASPRoot: a new list applies at once',
           },
-          {
-            contract: 'PoolVault',
-            title: 'transact accepts only the latest list',
-          },
           { section: 'privacy-approved-list' },
           { section: 'upgrades-and-governance' },
         ],
@@ -219,7 +215,7 @@ export function privacyPoolsV2Parties(multisig: string) {
           {
             title: 'Account keys come from a wallet signature',
             url:
-              SDK + 'packages/evm-sdk/src/services/CryptoService.ts#L119-L154',
+              SDK + 'packages/evm-sdk/src/services/CryptoService.ts#L119-L166',
           },
         ],
       },

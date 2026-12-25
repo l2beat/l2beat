@@ -71,12 +71,16 @@ export function payyParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "Only Payy's servers deliver notes and accept payments. Its node is offline. The backend can also block a single wallet.",
+        text: "Payy's servers deliver the notes and accept the payments. Its node is offline. The backend can also block a single wallet.",
         sources: [
           {
             title: "Payy's node answers every request with an error",
             url: 'https://validators.mainnet.payy.network/v0/stats',
             checked: '2026-12-24',
+          },
+          {
+            title: "Notes pass through a registry on Payy's backend",
+            url: PAYY + 'pkg/guild-client-http/src/registry.rs#L16-L56',
           },
           {
             title: 'Wallet table: fraud block',
@@ -94,13 +98,13 @@ export function payyParties(multisig: string) {
             url: PAYY + 'pkg/guild-interface/src/migrate.rs#L6-L27',
           },
           {
-            title: "The backend receives a note's private key",
-            url: PAYY + 'pkg/guild-interface/src/notes/create.rs#L36-L45',
+            title:
+              'Stored notes: kind (deposit link, withdraw link, ramp) and private key',
+            url: PAYY + 'pkg/notes-interface/src/data.rs#L122-L206',
           },
           {
-            title:
-              'Kinds of notes the backend holds: ramp, deposit link, withdraw link',
-            url: PAYY + 'pkg/notes-interface/src/data.rs#L123-L142',
+            title: 'Ramp table, cards included: private key',
+            url: PAYY + 'pkg/ramps-interface/src/transaction/db.rs#L35-L125',
           },
         ],
       },
@@ -114,6 +118,10 @@ export function payyParties(multisig: string) {
           {
             title: 'A note enters the chain as a hash',
             url: PAYY + 'noir/common/src/note.nr#L8-L18',
+          },
+          {
+            title: 'The proof publishes the hashes and keeps the notes private',
+            url: PAYY + 'noir/utxo/src/main.nr#L9-L15',
           },
         ],
       },
@@ -152,6 +160,11 @@ export function payyParties(multisig: string) {
           {
             title: 'A withdrawal of 1,828,589 USDC that spent no note',
             url: 'https://etherscan.io/tx/0xf43abdac5422087f645d77923eb1c825178bff3eb86d17d40fa18d89701e1814',
+          },
+          {
+            title: "Payy's report: its verifier accepted an invalid proof",
+            url: 'https://x.com/payy_link/status/2105047468639658317',
+            checked: '2026-12-25',
           },
           { contract: 'RollupV1', title: 'The verifier in use' },
         ],

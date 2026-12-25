@@ -21,7 +21,7 @@ export const strk20Parties = defineParties({
   public: {
     privacy: {
       sentiment: 'bad',
-      text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, about 260 dollars. The relay marks each payment with the app that sent it. About 75 depositors would fit without the mark.',
+      text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, worth over 200 dollars. The relay marks each payment with the app that sent it. About 75 depositors would fit without the mark.',
       improvement: {
         to: 'warning',
         text: 'Give the payments of every wallet the same relay mark.',
@@ -67,18 +67,17 @@ export const strk20Parties = defineParties({
       },
       sources: [
         {
-          title: 'Default routes go through the gateway',
-          url: BRAMBLE + 'packages/features/privacy/src/config.ts#L106-L123',
+          title:
+            'Default routes go through the gateway, other endpoints can be set',
+          url: BRAMBLE + 'docs/STRK20_PRIVACY.md?plain=1#L27-L77',
         },
         {
           title: 'Each proving request carries the viewing key',
           url: SNP + 'sdk/src/internal/proof-invocation-factory.ts#L132-L136',
         },
         {
-          title: 'Settings for your own discovery service and prover',
-          url:
-            BRAMBLE +
-            'packages/presentation/wallet-ui/src/sidepanel/journeys/privacy/privacy-settings-view.ts#L19-L37',
+          title: 'For deposits a prover needs a key from the screener',
+          url: SNP + 'proof-interceptor/README.md?plain=1#L64-L75',
         },
       ],
     },
@@ -95,6 +94,10 @@ export const strk20Parties = defineParties({
           url: SNP + 'elliptic-proxy/src/auth.ts#L32-L57',
         },
         {
+          title: 'For deposits a prover needs a key from the screener',
+          url: SNP + 'proof-interceptor/README.md?plain=1#L64-L75',
+        },
+        {
           title: 'Prover and discovery service run on a PC',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md',
           checked: '2026-12-25',
@@ -103,7 +106,7 @@ export const strk20Parties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: 'Your signature fixes recipient, amount and fee, but never expires. If Starknet Holdings answers that its prover is busy, Bramble signs the payment again, up to three times. With false answers about your notes it can execute all three.',
+      text: 'Your signature fixes recipient, amount and fee, but never expires. If Starknet Holdings answers that its prover is busy, Bramble signs the payment again, up to three tries in total. With false answers about your notes it can execute all three.',
       improvement: {
         to: 'good',
         text: "Let every retry, including the app's own, spend the same notes as the first try.",
@@ -111,13 +114,12 @@ export const strk20Parties = defineParties({
       sources: [
         {
           title: 'The signed message holds the calls and no expiry',
-          url: SNP + 'packages/privacy/src/snip12.cairo#L131-L140',
+          url: SNP + 'packages/privacy/src/snip12.cairo#L100-L140',
         },
         {
           title: 'Bramble signs again when the prover is busy',
-          url:
-            BRAMBLE +
-            'packages/features/privacy/src/sdk/official-sdk-preparation.ts#L240-L262',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md#a-busy-prover',
+          checked: '2026-12-25',
         },
         {
           title: 'Each try spends the largest notes the service reports',
@@ -130,7 +132,7 @@ export const strk20Parties = defineParties({
     who: "7/12, 3/4 and 2/4 multisigs, the auditor, the screener, StarkWare's sequencers",
     privacy: {
       sentiment: 'bad',
-      text: "The auditor key opens every user's viewing key and history. StarkWare says that Financial Privacy Inc holds it and two multisigs keep backups. The 7/12 multisig can also replace the key at once.",
+      text: "The auditor key opens every user's viewing key and history. Starknet's blog says that Financial Privacy Inc holds it and two multisigs keep backups. The 7/12 multisig can also replace the key at once.",
       improvement: {
         to: 'warning',
         text: 'Stop encrypting viewing keys and user addresses to the auditor and let users replace their viewing key. Delay every multisig change by 7 days.',
@@ -141,7 +143,7 @@ export const strk20Parties = defineParties({
           url: SNP + 'packages/privacy/src/objects.cairo#L43-L53',
         },
         {
-          title: "StarkWare's description of the auditor",
+          title: "Starknet's blog post on the auditor key",
           url: 'https://www.starknet.io/blog/compliance-layer-onchain-privacy-strk20/',
           checked: '2026-12-24',
         },
@@ -213,6 +215,14 @@ export const strk20Parties = defineParties({
         {
           title: 'The prover makes a STARK proof for each transaction',
           url: 'https://github.com/starkware-libs/sequencer/blob/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover/README.md?plain=1#L3-L4',
+        },
+        {
+          title: 'Sequencers verify the proof of each transaction',
+          url: 'https://github.com/starkware-libs/sequencer/blob/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/apollo_transaction_converter/src/transaction_converter.rs#L414-L443',
+        },
+        {
+          title: "Starknet's state tree uses a hash on the STARK curve",
+          url: 'https://github.com/starkware-libs/sequencer/blob/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/starknet_committer/src/hash_function/hash.rs#L27-L56',
         },
       ],
     },

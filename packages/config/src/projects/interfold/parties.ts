@@ -1,3 +1,4 @@
+import { BN254_ADVISORY_SOURCE } from '../../common/bn254Advisory'
 import { curvePower, defineParties } from '../../common/parties'
 import type { PrivacyAdviceStep } from '../../types'
 
@@ -79,11 +80,17 @@ export function interfoldParties(v: {
         sources: [
           {
             title: 'The key is checked against a value from the same endpoint',
-            url: `${GOV}app/plugins/crispVoting/hooks/useCommitteeKeyCheck.ts#L68-L90`,
+            url: `${GOV}app/plugins/crispVoting/hooks/useCommitteeKeyCheck.ts#L84-L118`,
           },
           {
             title: 'Chain reads go to the CRISP server first',
             url: `${GOV}app/constants.ts#L73-L85`,
+          },
+          {
+            title: 'The contract accepts a ballot only for the real key',
+            url:
+              CRISP +
+              'packages/crisp-contracts/contracts/CRISPProgram.sol#L879-L884',
           },
         ],
       },
@@ -100,12 +107,24 @@ export function interfoldParties(v: {
               'The app reads from the CRISP server, then from its own relay',
             url: GOV + 'app/constants.ts#L73-L102',
           },
+          {
+            title: 'The key is checked against a value from the same endpoints',
+            url:
+              GOV +
+              'app/plugins/crispVoting/hooks/useCommitteeKeyCheck.ts#L84-L118',
+          },
+          {
+            title: 'The contract rejects a ballot for a false key',
+            url:
+              CRISP +
+              'packages/crisp-contracts/contracts/CRISPProgram.sol#L879-L884',
+          },
         ],
       },
       safety: {
         sentiment: 'bad',
         verdict: 'Can change vote',
-        text: "Interfold's server picks the file with the proposal text and the option names, unchecked against Ethereum. With swapped names your Yes counts as No. Your wallet shows only a hash.",
+        text: "Interfold's server picks the file with the proposal text and the option names, unchecked against Ethereum. With swapped names your Yes counts as No.",
         improvement: {
           to: 'good',
           text: "Show the contract's fixed options Yes, No and Abstain. Check the proposal text against its onchain hash, read from the user's own node.",
@@ -216,6 +235,11 @@ export function interfoldParties(v: {
         ...curvePower(
           'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge ballots in your name and the result of a vote. A forged proof cannot touch your locked FOLD.',
         ),
+        sources: [
+          BN254_ADVISORY_SOURCE,
+          { section: 'trusted-setups' },
+          { contract: 'VotingEscrow', title: 'The escrow checks no proofs' },
+        ],
         verdict: 'Can change vote',
       },
     },

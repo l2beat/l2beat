@@ -17,6 +17,15 @@ The [published image](https://github.com/starkware-libs/starknet-privacy/blob/ma
 
 We did not prove a private payment or connect Bramble to this prover.
 
+## A busy prover
+
+We read this in the source of Bramble 0.10.13 on 25 December 2026. We did not trigger a second try.
+
+1. A busy prover answers with [a rate limit error such as HTTP 429](https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/packages/features/privacy/src/sdk/official-sdk-errors.ts#L187-L213).
+2. Bramble then [prepares the payment from the start](https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/packages/features/privacy/src/sdk/official-sdk-preparation.ts#L240-L262). It [reads the notes again and builds a new request](https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/packages/features/privacy/src/sdk/official-sdk-preparation.ts#L191-L201).
+3. The account [signs the calls of each new request](https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/packages/features/privacy/src/policy/call-set-signer.ts#L83-L91).
+4. Bramble [stops after three tries](https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/packages/features/privacy/src/sdk/official-sdk-retry.ts#L7-L12).
+
 ## Discovery service
 
 The discovery service finds your notes. We built it from StarkWare's [source](https://github.com/starkware-libs/starknet-privacy/tree/fcc7c90f544ceb08621c32616bde29f1fdcbeb54/deploy/discovery-service) with its Dockerfile on 25 December 2026 and ran it against Starknet mainnet.

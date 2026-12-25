@@ -41,12 +41,22 @@ export const zkmoneyParties = defineParties({
           url: `${VERIFICATION}verificationSteps-recovery.md#rebuild-the-recovery-client`,
           checked: '2026-12-24',
         },
+        {
+          title: 'Desktop guide: the app does not update itself',
+          url: `${ZKMONEY_REPO}packages/docs/content/desktop.md?plain=1#L55`,
+        },
       ],
     },
     safety: {
       sentiment: 'good',
       text: 'You run a fixed release that matches its public source. A new release runs only after you install it.',
-      sources: [{ section: 'reference-app', title: 'Release and rebuild' }],
+      sources: [
+        { section: 'reference-app', title: 'Release and rebuild' },
+        {
+          title: 'Desktop guide: you install each update yourself',
+          url: `${ZKMONEY_REPO}packages/docs/content/desktop.md?plain=1#L55`,
+        },
+      ],
     },
   },
   servers: {
@@ -63,6 +73,11 @@ export const zkmoneyParties = defineParties({
           title: 'The listed portal decides which enclave key counts',
           url: `${ZKMONEY_REPO}packages/generation-v5/adapter/index.ts#L886-L894`,
         },
+        {
+          title:
+            'Lists carry no signature and the settings cover only the v6 list',
+          url: `${ZKMONEY_REPO}packages/web-wallet-desktop/src/config.js#L36-L54`,
+        },
       ],
     },
     liveness: {
@@ -75,11 +90,15 @@ export const zkmoneyParties = defineParties({
           url: `${VERIFICATION}verificationSteps-recovery.md`,
           checked: '2026-12-24',
         },
+        {
+          title: 'A refused or failed screening stops the withdrawal',
+          url: `${ZKMONEY_REPO}packages/docs/content/address-screening.md?plain=1#L10-L16`,
+        },
       ],
     },
     safety: {
       sentiment: 'warning',
-      text: "Aztec Labs' unsigned lists name the contract that pays your refund. A false entry can redirect it. One refund covers your whole v5 balance.",
+      text: "Aztec Labs' unsigned lists name the contract that pays your refund. A false entry can redirect it. Desktop refunds your whole v5 balance in one run.",
       sources: [
         {
           title: 'On mainnet the list is checked only for its format',
@@ -88,6 +107,10 @@ export const zkmoneyParties = defineParties({
         {
           title: 'A refund pays the contract the list names',
           url: `${ZKMONEY_REPO}packages/generation-v5/adapter/index.ts#L915-L932`,
+        },
+        {
+          title: 'Desktop refunds in batches until none is left',
+          url: `${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/frozenExitRun.ts#L69-L121`,
         },
       ],
     },
@@ -137,6 +160,10 @@ export const zkmoneyParties = defineParties({
           title: 'The proof checks the signature over the payout',
           url: 'https://github.com/aztec-labs-eng/oxide/blob/a534df2ff35b22d11bf38ed06c0c22ed6b3a2cd9/noir-projects/frozen_notes_refund/src/main.nr#L44-L154',
         },
+        {
+          title: 'That signature comes from the passkey of the account',
+          url: 'https://github.com/aztec-labs-eng/oxide/blob/a534df2ff35b22d11bf38ed06c0c22ed6b3a2cd9/noir-projects/refund_lib/src/authorization.nr#L44-L72',
+        },
       ],
     },
   },
@@ -157,12 +184,14 @@ export const zkmoneyParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "The proofs rest on the BN254 curve, which counts as insecure. A forged refund still needs a registered enclave, which checks the refunded notes itself. Anyone can rebuild the enclave's code.",
+      text: 'The proofs rest on the BN254 curve, which counts as insecure. A forged refund still needs a registered enclave, which checks the refunded notes itself.',
       sources: [
         BN254_ADVISORY_SOURCE,
+        { section: 'trusted-setups' },
         {
-          contract: 'ZkMoneyPortal',
-          title: 'A refund needs the proof and an enclave signature',
+          title:
+            'Proof and enclave each check the notes, the portal needs both',
+          url: 'https://github.com/aztec-labs-eng/oxide/blob/a534df2ff35b22d11bf38ed06c0c22ed6b3a2cd9/engineering-design-docs/oxide.md?plain=1#L617-L634',
         },
       ],
     },
