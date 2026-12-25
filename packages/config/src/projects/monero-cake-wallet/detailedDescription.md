@@ -28,7 +28,7 @@ With Tor on, requests can [share a circuit](https://github.com/cake-tech/cake_wa
 
 ### Swap services
 
-The app contacts each service directly. One service that handles both swaps can compare amounts, timing and identity records, even when you use a fresh wallet. You can choose a different service on the way out. [ChangeNOW](https://changenow.io/faq) can ask for identification and hold the funds if you refuse. It forbids hiding your IP address. XOSwap and Trocador pass orders to other exchanges, whose terms apply. WhyNot publishes no terms.
+The app contacts each service directly. One service that handles both swaps can compare amounts, timing and identity records, even when you use a fresh wallet. You can choose a different service on the way out. [ChangeNOW](https://changenow.io/faq) can ask for identification and hold the funds if you refuse. It also forbids hiding your IP address, which the steps on this page do. XOSwap and Trocador pass orders to other exchanges, whose terms apply. WhyNot publishes no terms.
 
 ### Fees
 

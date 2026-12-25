@@ -178,7 +178,7 @@ export function interfoldParties(v: {
     codebreaker: {
       privacy: {
         sentiment: 'bad',
-        text: 'Breaking elliptic curves opens no recorded ballot. The public totals still reveal every choice in a unanimous vote. An attacker can also pass off one ballot per vote as the total, which everyone can notice.',
+        text: 'Breaking elliptic curves opens no recorded ballot. The public totals still reveal every choice in a unanimous vote. An attacker can also make the ciphernodes decrypt one ballot per vote instead of the total, which everyone can notice.',
 
         improvement: {
           to: 'good',
