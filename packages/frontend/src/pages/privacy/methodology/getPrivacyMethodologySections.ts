@@ -49,7 +49,7 @@ const PARTY_EXAMPLES: Record<PartyId, { red: string; green: string }> = {
     green: 'Your own node and wallet can do the same.',
   },
   keyholders: {
-    red: 'A multisig can replace the contract that holds your funds at once.',
+    red: 'A multisig can replace the contract that holds your funds without delay.',
     green: 'No key can change the contracts.',
   },
   codebreaker: {
@@ -62,7 +62,7 @@ export function getPrivacyMethodologySections() {
   return {
     intro: joinBlocks([
       'The Sovereignty rosette shows who can expose you, stop you or take your funds. It rates five parties around an app.',
-      'The example pool below shows how timing narrows which deposit could have funded a withdrawal. The counter tracks how often at most two coins fit.',
+      'The example pool below shows how timing narrows which deposit could have funded a withdrawal. The counter tracks how often at most two deposits fit.',
     ]),
     ratings: joinBlocks([
       heading(2, 'Ratings'),
@@ -95,7 +95,7 @@ export function getPrivacyMethodologySections() {
           ],
           [
             '**Reach**: The party gets only a part.',
-            'One payment while the rest of your funds stays safe, clues that only narrow down what the app hides, a pause that ends by itself, or a stop of new deposits.',
+            'One payment while the rest of your funds stays safe, clues that only narrow down what the app hides, a single pause of at most 30 days, or a stop of new deposits.',
             '',
           ],
           [
@@ -110,11 +110,12 @@ export function getPrivacyMethodologySections() {
           ],
         ],
       ),
-      'A **way around** takes ordinary effort if released apps and their settings are enough, including another wallet, checking the hash of a file and a local Ethereum or IPFS node. It takes substantial effort if you need the command line, contract calls, exported keys, your own software or a system-wide IP-hiding route. Another app for the same contracts counts, a competing service does not. The way must still work after the party has turned against you. It must not reveal what the app hides or run on a website that handles your keys.',
+      'A **way around** takes ordinary effort if released apps and their settings are enough. Another wallet, a hash check and a local Ethereum or IPFS node are ordinary too. The effort is substantial if you need the command line for anything else, contract calls, exported keys, your own software or a system-wide IP-hiding route. Another app for the same contracts counts, a competing service does not. The way must not reveal what the app hides or run on a website that handles your keys.',
+      'You can switch once a party refuses you. You would not notice a leak or a false value. Against those a way around counts only if the steps on the page take it.',
       'The **time** to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days you have to wait to leave without help. A ten-day delay with a four-day withdrawal leaves six days and stays red. Leaving cannot undo what someone has already seen.',
-      'The **reach** of a loss is one payment if it stays within the amount you confirmed and you would notice it before the next. A leak or a change you cannot see repeats with every payment and has no limit. A clue leaves several candidates, a match between your deposit and your withdrawal does not. An open token approval or a signature over several payments reaches further than one payment.',
-      'Your own **check** of a signature counts only if your wallet shows the full effect. For a trusted setup, our [risk framework](#trusted-setup) also asks for an open ceremony and identified contributors. If the setup has two phases, we count the weaker one. A setup whose contributors could all be one person stays red.',
-      'The **crowd** is the number of addresses that could have made the same payment of 0.1 ETH or 200 dollars, or the registered accounts if the app hides the recipient. Decoys and users who took their own deposit back do not count. Where an app gives each user many addresses, or a chain shows only transactions, we count ten as one user. A larger amount hides in a smaller crowd. A party that picks the crowd stays red, since it can shrink it to you alone.',
+      'The **reach** of a loss is one payment if it stays within the amount you confirmed and you would notice it before the next. A leak or a change you cannot see repeats with every payment and has no limit. A clue about who paid must leave at least 50 candidates. An open token approval or a signature over several payments reaches further than one payment.',
+      'Your own **check** of what you sign earns yellow if your wallet shows the full effect. For a trusted setup, our [risk framework](#trusted-setup) also asks for an open ceremony and identified contributors. If the setup has two phases, we count the weaker one. On the BN254 curve no setup counts, because whoever breaks the curve needs no secret. A setup whose contributors could all be one person stays red.',
+      'The **crowd** is the number of addresses that could have made the same payment of 0.1 ETH or 200 dollars, or the registered accounts if the app hides the recipient. Decoys without a user behind them do not count, nor do users who took their own deposit back. Where an app gives each user many addresses, or a chain shows only transactions, we count ten as one user. A larger amount hides in a smaller crowd. A party that picks the crowd stays red, since it can shrink it to you alone.',
       heading(3, 'Assumptions'),
       bulletList([
         'Each page names one action, network and asset. We follow it from a released app to settlement. A feature is out of scope if you get the same result without it.',
@@ -125,8 +126,8 @@ export function getPrivacyMethodologySections() {
       ]),
       heading(3, 'Reading the rosette'),
       'A slice shows the worst colour of its party and what the party can do. On a tie, safety comes before privacy and privacy before liveness. We show a question mark instead of green until the evidence is complete. A dash means that the app promises no privacy.',
-      'Public has a privacy rating only. App and Codebreaker have no liveness rating, since a website that disappears counts under Servers.',
-      'Every yellow or red rating names what would improve it. The colour moves once the change is live and we have checked it.',
+      'Public has a privacy rating only. App and Codebreaker have no liveness rating. A website that disappears counts under Servers.',
+      'Every yellow or red rating of a live project names what would improve it. The colour moves once the change is live and we have checked it.',
     ]),
     parties: joinBlocks([
       heading(2, 'Five parties'),
@@ -140,7 +141,7 @@ export function getPrivacyMethodologySections() {
       ),
       'One company can be several parties. We sort each power by its source. Changing your code falls under App, refusing to serve you under Servers and withholding a signature the protocol requires under Keyholders. We combine what one operator learns in different roles.',
       'Codebreaker reads the same record as Public once elliptic curves are broken. Its privacy rating can never be better than that of Public and appears as Archive in the summary.',
-      `The record stays public for good. For privacy we therefore assume that every elliptic curve breaks. Funds can still move before that. For safety we rate the proofs that someone can forge today, with the secret of a trusted setup or on a curve that counts as insecure. The Ethereum Foundation [advises](${BN254_ADVISORY.url}) treating BN254 that way. A large setup does not help there.`,
+      `The record stays public for good. For privacy we therefore assume that every elliptic curve breaks, including the one behind Ethereum signatures. Funds can still move before that. For safety we rate the proofs that someone can forge today, with the secret of a trusted setup or on a curve that counts as insecure. The Ethereum Foundation [advises](${BN254_ADVISORY.url}) treating BN254 that way.`,
     ]),
     // A raw heading, since markdown headings render without an id to link.
     ipHidingRoutes: joinBlocks([
@@ -175,7 +176,7 @@ export function getPrivacyMethodologySections() {
       heading(3, 'Own node'),
       `A hosted endpoint can learn which addresses or notes you look up. A local [Ethereum node](#${PRIVACY_TOOLS.ethereumNode.anchor}) answers those requests on your machine. Set it as the endpoint in the app and, where advised, in your depositing wallet. The node’s peers see its IP address when it broadcasts transactions. Use an IP-hiding route for submissions or run the node behind one.`,
       heading(3, 'App delivery'),
-      `A website can send different code to one visitor. The owner of an ENS name can change where it points. Load the [reviewed release](#${PRIVACY_REFERENCE_APP_ANCHOR}) using the hash or contract address in the steps. A public IPFS gateway can substitute other code. With [IPFS Desktop](#${PRIVACY_TOOLS.ipfsDesktop.anchor}), open http://localhost:8080/ipfs/ followed by the hash. Servers can see that a request comes from a local copy, which few people run. Where that could link two sessions, the steps separate them.`,
+      `A website can send different code to one visitor. The owner of an ENS name can change where it points. Load the [reviewed release](#${PRIVACY_REFERENCE_APP_ANCHOR}) using the hash or contract address in the steps. A public IPFS gateway can substitute other code. With [IPFS Desktop](#${PRIVACY_TOOLS.ipfsDesktop.anchor}), open http://localhost:8080/ipfs/ followed by the hash. Servers can see that a request comes from a local copy, which few people run. Where that could link two sessions, the steps separate them or the Servers rating counts it.`,
       'To compare the hash of a download, run `sha256sum` on Linux, `shasum -a 256` on macOS or `certutil -hashfile <file> SHA256` on Windows. If the build is reproducible, you can also build the reviewed source yourself.',
       // A raw heading, since markdown headings render without an id to link.
       `<h3 id="${PRIVACY_ROUTES_ANCHOR}">Routes</h3>`,
@@ -202,7 +203,7 @@ export function getPrivacyMethodologySections() {
         ),
       ),
       `A pinned, reproducible app is shown as a **${VERIFIED_BUILD.label}**.`,
-      'A hosted app stays red with public source, because the website can still serve different code.',
+      'A hosted app stays red with public source, because the website can still serve different code. A release that no one can rebuild stays red too, because a hidden change in it would go unnoticed.',
     ]),
 
     categories: joinBlocks([
