@@ -126,13 +126,21 @@ describe(RelayIndexer.name, () => {
     })
 
     it('catches up after downtime without waiting for the next tick', async () => {
-      const { heights } = await runTicks({
-        behind: 2 * UnixTime.HOUR,
+      const behind = 2 * UnixTime.HOUR
+      const first = (FROM - START_LAG - behind + 1) * 1_000
+      const requests = Array.from({ length: 240 }, (_, i) => ({
+        id: `request-${i}`,
+        updatedAt: first + i * 30_000,
+      }))
+
+      const { saved, heights } = await runTicks({
+        behind,
         seconds: 9,
-        requests: [],
+        requests,
       })
 
       expect(heights.at(-1)).toEqual(FROM - START_LAG)
+      expect(saved.sort()).toEqual(requests.map((r) => r.id).sort())
     })
   })
 
