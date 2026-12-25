@@ -24,39 +24,31 @@ on:
         required: true
         default: true
         type: boolean
+  # GitHub starts scheduled runs up to ~10 minutes late, so aim for the start
+  # of the window instead of waiting for it on a runner
   schedule:
-    - cron: "30 * * * *"
+    - cron: "45 * * * *"
 
 jobs:
   check-time:
-    name: Wait for proper time to deploy changes to update monitor
+    name: Check the deploy window
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
     steps:
-      - name: Wait until we're in last quarter of hour
+      # Update monitor runs discovery at the top of every hour, and a deploy
+      # would interrupt it
+      - name: Check that the minute is 45-55
         run: |
-          check_minutes() {
-            local minutes=$(date +%M)
-            if [ $minutes -ge $1 ] && [ $minutes -le $2 ]; then
-              return 0
-            else
-              return 1
-            fi
-          }
-
           if ${{ github.event.inputs.skip-time-check || 'false' }}; then
             echo "Forced run, skipping checks"
             exit 0
           fi
 
-          if check_minutes 55 60 || check_minutes 0 30; then
-            echo "It's too late, failing!"
+          minutes=$(date +%M)
+          if [ $minutes -lt 45 ] || [ $minutes -gt 55 ]; then
+            echo "Minute $minutes is outside 45-55, failing!"
             exit 1
           fi
-          until check_minutes 45 55; do
-            echo "It's too early, sleeping for 30s"
-            sleep 30
-          done
 
   deploy-update-monitor-staging:
     needs: check-time
