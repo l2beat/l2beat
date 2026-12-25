@@ -102,7 +102,7 @@ export const moneroCakeWalletParties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: 'If every swap service refuses you, you cannot return to Ethereum. You can still spend your XMR.',
+      text: 'If every swap service refuses you, the app offers no way back to Ethereum. You can still spend your XMR.',
       improvement: {
         to: 'warning',
         text: ATOMIC_SWAPS,
