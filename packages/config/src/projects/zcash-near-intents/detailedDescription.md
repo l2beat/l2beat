@@ -22,7 +22,7 @@ The authors of the address library say that its derivation [still needs a crypto
 
 ### Network
 
-Private queries use Valar Group’s experimental private information retrieval (PIR) service. It hides which transparent address or transaction the wallet looks up. Vizor gets blocks and broadcasts transactions through a lightwalletd server chosen from a public list. Each PIR request and each call to Vizor's swap server uses a separate Tor circuit.
+Private queries use Valar Group’s experimental private information retrieval (PIR) service. It hides which transparent address or transaction the wallet looks up. Each check for new swap payments names the block where your wallet last stopped reading. Vizor gets blocks and broadcasts transactions through a lightwalletd server chosen from a public list. Each PIR request and each call to Vizor's swap server uses a separate Tor circuit.
 
 With both Tor and Private queries enabled, Vizor [skips Tor for blocks](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/rust/src/wallet/sync_engine/mod.rs#L686-L698) when at least 256 MiB are pending, roughly seven months of blocks. The server then sees your IP address.
 
@@ -34,4 +34,4 @@ A quorum of MPC signers can move the connector’s ZEC. Relayers post Zcash head
 
 ### Fees
 
-The Verifier charges 1 pip (0.0001%) per swap. Vizor's server adds a 0.67% app fee to each quote, which Vizor [shares with the 1Click API](https://docs.near-intents.org/resources/fees). Each leg also pays a bridge withdrawal fee, 0.000035 ETH on Ethereum and 0.00047 ZEC on Zcash on 2026-10-08.
+The Verifier charges 1 pip (0.0001%) per swap. Vizor's server adds a 0.67% app fee to each quote, which Vizor [shares with the 1Click API](https://docs.near-intents.org/resources/fees). Each leg also pays a bridge withdrawal fee, 0.000035 ETH on Ethereum (2026-10-08) and 0.00032 ZEC on Zcash (2026-12-25).

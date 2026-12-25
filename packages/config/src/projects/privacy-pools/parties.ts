@@ -199,7 +199,7 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: 'Create a private account with its own recovery phrase. Deposit ETH into it from your usual account.',
+    text: 'Create a private account with its own recovery phrase and back it up. Deposit ETH into it from your usual account.',
   },
   {
     name: 'Wait',

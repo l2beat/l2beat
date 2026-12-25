@@ -63,7 +63,7 @@ export const zcashNearIntentsParties = defineParties({
     who: "Intents Technology, Vizor's server, a lightwalletd server and Valar Group",
     privacy: {
       sentiment: 'bad',
-      text: "Vizor's server and Intents Technology see the addresses and amounts of both swaps. The lightwalletd server, which sends your wallet its blocks, sees when your wallet last synced. Together they can match the two.",
+      text: "Vizor's server and Intents Technology see the addresses and amounts of both swaps. The lightwalletd server, which sends your wallet its blocks, and Valar Group see when it last synced. Together they can match the two.",
       improvement: {
         to: 'warning',
         text: "Start every wallet's block download at the same weekly height. Send private queries and status checks on a fixed schedule.",
@@ -204,7 +204,7 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Hold',
-    text: 'Hold the ZEC for days. Split or merge it with other shielded funds. Open Vizor on other days too, since the lightwalletd server sees when it last synced.',
+    text: 'Hold the ZEC for days. Split or merge it with other shielded funds. Open Vizor on other days too, since the lightwalletd server and Valar Group see when it last synced.',
   },
   {
     name: 'Swap back',
