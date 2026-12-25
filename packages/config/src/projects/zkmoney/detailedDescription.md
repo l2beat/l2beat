@@ -4,7 +4,7 @@ A refund needs a proof of your notes, your passkey's signature and the signature
 
 ### Upgrade or refund
 
-Desktop can also move your balance to [zk.money on Aztec v6](/privacy/projects/zkmoneyv6). The upgrade is the more private way out. It is free and names no receiving address. Ethereum shows [the amount](https://docs.zk.money/docs/privacy) minutes after your name moves to v6, which ties it to the name. A later withdrawal in a common amount hides among the users of v6. A refund ties the amount to the receiving address.
+Desktop can also move your balance to [zk.money on Aztec v6](/privacy/projects/zkmoneyv6). The upgrade is the more private way out. It is free and names no receiving address. Ethereum shows [the amount](https://docs.zk.money/docs/privacy) minutes after your name moves to v6, which ties it to the name. A later withdrawal in a common amount hides among the users of v6. A refund ties the amount to the receiving address. With "Privately, pay with zk.money" Desktop [moves your name first](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/zkMoneyExit.ts#L1-L5), which ties that address to the name.
 
 ### Recovering funds
 

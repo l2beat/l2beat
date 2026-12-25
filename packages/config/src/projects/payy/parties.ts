@@ -85,9 +85,14 @@ export function payyParties(multisig: string) {
         ],
       },
       safety: {
-        sentiment: 'warning',
-        text: 'Payy holds the private keys of payment links and card top-ups and can take one such payment.',
+        sentiment: 'bad',
+        text: 'Payy holds the private keys of payment links and card top-ups. Its published code also sends the backend the keys of balances moved from the old network. It can take every balance it holds a key for.',
         sources: [
+          {
+            title:
+              'Each migrated note reaches the backend with its private key',
+            url: PAYY + 'pkg/guild-interface/src/migrate.rs#L6-L27',
+          },
           {
             title: "The backend receives a note's private key",
             url: PAYY + 'pkg/guild-interface/src/notes/create.rs#L36-L45',

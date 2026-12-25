@@ -1,12 +1,16 @@
 import { BN254_ADVISORY_SOURCE } from '../../common/bn254Advisory'
 import { defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
+import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import type { PrivacyAdviceStep } from '../../types'
 
 const ZKMONEY_REPO =
   'https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/'
 const OXIDE =
   'https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/'
+const HATCH_BOND = new ProjectDiscovery(
+  'aztecnetworkv6',
+).getContractValue<string>('EscapeHatch', 'getBondSizeFmt')
 const RECOVERY =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md'
 const AZTEC_NODE =
@@ -84,12 +88,17 @@ export const zkmoneyv6Parties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "Aztec Labs' unsigned lists supply the deposit and payout contracts. A changed list can redirect a deposit or withdrawal you make while it is live. The loss is limited to the amount you confirm.",
+      text: "The steps fix the portal and the account code to those of the release. Aztec Labs' unsigned list still names the deposit and payout contracts. A changed list can redirect one deposit or withdrawal before you notice.",
       improvement: {
         to: 'good',
         text: 'Ship the contract manifest with each release, as Desktop already does with its profile. Read both from the release by default.',
       },
       sources: [
+        {
+          title: 'Desktop with false lists, with and without the shipped copy',
+          url: RECOVERY + '#app-with-false-contract-lists',
+          checked: '2026-12-25',
+        },
         {
           title: 'On mainnet the list is checked only for its format',
           url: `${ZKMONEY_REPO}packages/core/src/oxide/index.ts#L114-L181`,
@@ -194,21 +203,21 @@ export const zkmoneyv6Parties = defineParties({
       ],
     },
     safety: {
-      sentiment: 'warning',
-      text: "The proofs rest on the BN254 curve, which counts as insecure. A forged withdrawal still needs a registered enclave, which checks every balance itself. Anyone can rebuild the enclave's code.",
+      sentiment: 'bad',
+      text: `The proofs rest on the BN254 curve, which counts as insecure. A forger who bonds ${HATCH_BOND} AZTEC can add false deposits to Aztec's history without a sequencer's signature. The enclave trusts that history and signs their withdrawal.`,
       improvement: {
-        to: 'good',
-        text: 'Deploy a version whose withdrawals need a second proof that does not rest on BN254.',
+        to: 'warning',
+        text: "Let the enclave verify Aztec's blocks itself before it signs.",
       },
       sources: [
-        {
-          contract: 'OxidePortal',
-          title: 'A withdrawal needs the proof and an enclave signature',
-        },
         BN254_ADVISORY_SOURCE,
         {
-          title: 'The enclave compares what goes in and out',
-          url: `${OXIDE}yarn-project/tee-enclave/src/signer.ts#L502-L507`,
+          title: 'A bond opens the escape hatch for blocks',
+          url: 'https://ethbeat.org/layer2s/projects/aztecnetworkv6#sequencing',
+        },
+        {
+          title: "The enclave takes Aztec's history as given",
+          url: `${OXIDE}yarn-project/tee-enclave/src/signer.ts#L476-L484`,
         },
       ],
     },
@@ -225,6 +234,10 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
     name: 'Hide your IP',
     text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile, which carries the app's UDP traffic, or through ${toolLink('torSystems', 'Whonix')}, which carries none.`,
     outside: true,
+  },
+  {
+    name: 'Fix the contracts',
+    text: 'Before you sign in, open Endpoint Settings from the tray icon, on macOS from the Dock menu. Turn on "Use the shipped copy, whatever the live service says", then save and relaunch. Without it Aztec Labs can name a false portal, whose enclave key then reads your payments.',
   },
   {
     name: 'Use your nodes',

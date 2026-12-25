@@ -114,7 +114,7 @@ export const tacitPayParties = defineParties({
     },
     liveness: {
       sentiment: 'good',
-      text: 'If the relay refuses, the page can send the withdrawal from another wallet of yours without a link to the deposit. Open the page in Tor Browser from your own IPFS node, since a wallet cannot connect to a file opened from disk.',
+      text: 'If the relay refuses, the page can send the withdrawal from another wallet of yours without a link to the deposit. Open the page in Tor Browser from your own IPFS node, which takes one changed setting. A wallet cannot connect to a file opened from disk.',
       sources: [
         { title: 'Switch to your own wallet', url: PAGE + '#L5564-L5575' },
         {

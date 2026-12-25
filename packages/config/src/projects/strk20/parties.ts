@@ -20,11 +20,11 @@ export const strk20Parties = defineParties({
     'Deposit STRK from a Starknet address, pay an existing contact and withdraw STRK to a fresh address with Bramble.',
   public: {
     privacy: {
-      sentiment: 'warning',
-      text: 'About 75 addresses could have made the same withdrawal of 5,000 STRK, about 260 dollars. The count for 200 USDC is the same.',
+      sentiment: 'bad',
+      text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, about 260 dollars. The relay marks each payment with the app that sent it. About 75 depositors would fit without the mark.',
       improvement: {
-        to: 'good',
-        text: 'Reach 1,000 depositors of at least 200 dollars. Deposits that return to their own address do not count.',
+        to: 'warning',
+        text: 'Give the payments of every wallet the same relay mark.',
       },
       sources: [
         {
@@ -84,7 +84,7 @@ export const strk20Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses to prove yours, you cannot deposit. For payments and withdrawals you can run your own prover on a strong PC.',
+      text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses to prove yours, you cannot deposit. Payments and withdrawals then take your own prover and discovery service on a strong PC and a client that pays its own gas.',
       improvement: {
         to: 'good',
         text: 'Find notes and prove in the app. Let wallets ask the screener for its signature directly and send payments without the paymaster.',
@@ -95,18 +95,18 @@ export const strk20Parties = defineParties({
           url: SNP + 'elliptic-proxy/src/auth.ts#L32-L57',
         },
         {
-          title: 'A proof on a PC with 24 GB of memory',
+          title: 'Prover and discovery service run on a PC',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md',
           checked: '2026-12-25',
         },
       ],
     },
     safety: {
-      sentiment: 'warning',
-      text: 'Your signature fixes recipient, amount and fee, but never expires. Starknet Holdings can report a payment as failed, hide the note it spends and still execute it. If you try again, you pay twice.',
+      sentiment: 'bad',
+      text: 'Your signature fixes recipient, amount and fee, but never expires. If Starknet Holdings answers that its prover is busy, Bramble signs the payment again, up to three times. With false answers about your notes it can execute all three.',
       improvement: {
         to: 'good',
-        text: 'Let a second try spend the same notes as the first.',
+        text: "Let every retry, including the app's own, spend the same notes as the first try.",
       },
       sources: [
         {
@@ -114,7 +114,13 @@ export const strk20Parties = defineParties({
           url: SNP + 'packages/privacy/src/snip12.cairo#L131-L140',
         },
         {
-          title: 'A second try spends the largest notes the service reports',
+          title: 'Bramble signs again when the prover is busy',
+          url:
+            BRAMBLE +
+            'packages/features/privacy/src/sdk/official-sdk-preparation.ts#L240-L262',
+        },
+        {
+          title: 'Each try spends the largest notes the service reports',
           url: SNP + 'sdk/src/internal/compiler.ts#L711-L720',
         },
       ],
@@ -202,7 +208,7 @@ export const strk20Parties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: "Starknet's sequencers check each payment with a STARK proof, which rests on hashes. It needs no trusted setup and no elliptic curve.",
+      text: "Starknet's sequencers check each payment with a STARK proof, which rests on hashes and needs no trusted setup. The state it reads also rests on the STARK curve, which counts as secure today.",
       sources: [
         {
           title: 'The prover makes a STARK proof for each transaction',

@@ -112,13 +112,12 @@ export const moneroCakeWalletParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'A swap service holds your funds until it pays or refunds you. Services such as ChangeNOW also set the amount you send, which the last screen shows. The risk is limited to one swap at a time.',
+      text: 'A swap service holds your funds until it pays or refunds you. It sets the amount you send, the Monero node sets the network fee. The last screen shows both, which limits the risk to one swap.',
       improvement: {
         to: 'good',
         text: ATOMIC_SWAPS,
       },
       sources: [
-        CHANGE_NOW,
         {
           title:
             'ChangeNOW can hold swaps for identity checks and deduct fees from refunds',
@@ -129,6 +128,10 @@ export const moneroCakeWalletParties = defineParties({
           title: "Cake sends the amount from the service's reply",
           url:
             CAKE + 'lib/new-ui/viewmodels/swap/bloc/swap_bloc.dart#L843-L866',
+        },
+        {
+          title: 'The wallet takes the base fee from the node',
+          url: 'https://github.com/monero-project/monero/blob/22578c3f7d7b4b6dd85ff7daa42a827d97cc53d0/src/wallet/node_rpc_proxy.cpp#L244-L277',
         },
       ],
     },
@@ -223,6 +226,6 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Exit',
-    text: 'Exchange the XMR through a different swap service into a new Ethereum wallet made with Create New Recovery Phrase. Check the amount on the last screen.',
+    text: 'Exchange the XMR through a different swap service into a new Ethereum wallet made with Create New Recovery Phrase. Check the amount and the network fee on the last screen.',
   },
 ]

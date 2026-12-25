@@ -16,3 +16,17 @@ Bramble [gives up after 30 seconds](https://github.com/starknet-innovation/bramb
 The [published image](https://github.com/starkware-libs/starknet-privacy/blob/main/README.md) of the same tag stopped on this PC with an illegal instruction (`extrq`), which only AMD processors know.
 
 We did not prove a private payment or connect Bramble to this prover.
+
+## Discovery service
+
+The discovery service finds your notes. We built it from StarkWare's [source](https://github.com/starkware-libs/starknet-privacy/tree/fcc7c90f544ceb08621c32616bde29f1fdcbeb54/deploy/discovery-service) with its Dockerfile on 25 December 2026 and ran it against Starknet mainnet.
+
+1. Set `RPC_URL` and `WS_URL` to a node with RPC version 0.10. The service stopped with an encrypted `wss://` address and worked with `ws://`, as a node on the same computer offers.
+2. `/health` returned the newest block after 15 seconds.
+3. A made-up address returned an empty list. A registered address with a wrong viewing key was refused, since the service compares the key with the one onchain.
+
+We did not hold a registered account and found no real note.
+
+## Payments without the paymaster
+
+In blocks 19,441,977 to 20,041,977, 80 accounts sent 277 transactions with a withdrawal from the pool themselves. [One example](https://voyager.online/tx/0x1737fc296d44a0d33ca1a4b384fa5e7bc3d387aaae15a3adfd521aa488cea3e). Bramble refuses to send without a paymaster, which leaves this route to a client of your own. We did not run a whole payment this way.

@@ -137,7 +137,7 @@ export const tacitStarfishParties = defineParties({
       text: 'By default Ethereum endpoints tell the page what a share of the pool is worth. If all understate it, one payment can spend most of your balance. The steps replace them with your own node, which takes a command line option and changed settings in Tor Browser.',
       improvement: {
         to: 'good',
-        text: 'Let the page refuse a share value below 1, where every share starts. Show the most a payment can take before the user confirms it.',
+        text: 'Let the page refuse a share value below 1 and show the most a payment can take. Warn before a second try while a refused payment can still land.',
       },
       sources: [
         {

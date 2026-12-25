@@ -103,17 +103,25 @@ export function interfoldParties(v: {
         ],
       },
       safety: {
-        sentiment: 'good',
-        text: 'Your wallet signs a commitment to the encrypted ballot. The server cannot submit a different one.',
+        sentiment: 'bad',
+        verdict: 'Can change vote',
+        text: "Interfold's server picks the file with the proposal text and the option names, unchecked against Ethereum. With swapped names your Yes counts as No. Your wallet shows only a hash.",
+        improvement: {
+          to: 'good',
+          text: "Show the contract's fixed options Yes, No and Abstain. Check the proposal text against its onchain hash, read from the user's own node.",
+        },
         sources: [
           {
-            title: 'Ballot fields signed by the voter',
-            url:
-              GOV + 'app/plugins/crispVoting/utils/ballotDigest.ts#L138-L162',
+            title: "The server's index names the proposal file",
+            url: GOV + 'app/plugins/spp/hooks/useSppProposal.ts#L135-L138',
           },
           {
-            title: "The circuit accepts a vote only with the voter's signature",
-            url: CRISP + 'circuits/bin/crisp_onchain/src/main.nr#L160-L176',
+            title: 'The option names come from that file',
+            url: GOV + 'app/plugins/crispVoting/hooks/useProposal.ts#L283-L286',
+          },
+          {
+            title: 'The contract counts option 0 as yes and option 1 as no',
+            url: GOV + 'contracts/src/crisp/CrispVoting.sol#L57',
           },
         ],
       },
@@ -217,6 +225,6 @@ export function interfoldParties(v: {
 export const interfoldAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Vote',
-    text: 'Keep the random weight on, which blurs your exact voting power in the totals.',
+    text: 'Compare the proposal text with a second source. The first option counts as Yes, the second as No and the third as Abstain, whatever the page calls them. Keep the random weight on, which blurs your exact voting power in the totals.',
   },
 ]

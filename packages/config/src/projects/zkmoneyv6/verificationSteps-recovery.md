@@ -96,6 +96,18 @@ On 25 December 2026 we unpacked the other installers of Desktop 0.1.33 without r
 3. Compare the runtime with [Electron 43.8.7](https://github.com/electron/electron/releases/tag/v43.8.7). The code matched. Names, icons and signature data differ. For macOS we used the zip files of the release.
 4. Look for a developer signature. Windows has none, and neither macOS app names a developer. Both systems [warn at the first start](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/README.md?plain=1#L283-L289). Compare the hash before you confirm.
 
+## App with false contract lists
+
+On 25 December 2026 we started Desktop 0.1.33 for Linux three times without an account. Inside the app's browser we replaced the address of the DAI portal in Aztec Labs' answers with a made-up one.
+
+1. Default settings, profile and contract list changed. The app asked Ethereum about the made-up portal and showed no warning.
+2. Shipped copy on, profile changed. The app did not fetch the profile and asked only about the real portal.
+3. Shipped copy on, contract list changed. The app refused the list with "no deployment for pinned portal".
+
+The portal names the registry that [vouches for the enclave's key](https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/yarn-project/oxide-client/src/fleet_signer.ts#L169-L190). `OBSIDION_BOOT_FROM_BAKED_PROFILE=1` sets the same switch at the start. On that day the shipped and the live profile named the same contracts.
+
+The app always fetches [the list for v5](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/config-client/src/walletProfile.ts#L183-L207) live.
+
 ## App without the account service
 
 On 24 December 2026 we ran Desktop 0.1.33 for Linux with an unfunded test account. A local Ethereum endpoint answered as if its name were registered. One reply of the Aztec node was changed the same way.
