@@ -44,6 +44,27 @@ describe(TransferRouteReader.name, () => {
     expect((await reader.read()).isFullRead).toEqual(true)
   })
 
+  // Why: the ingestion loop and the queue page can read at the same time, and a
+  // mark older than the routes it is kept with makes transfers count twice.
+  // How: a read whose mark arrives late finishes after a newer read.
+  it('counts each transfer once when reads overlap', async () => {
+    const table = new FakeTransfers()
+    table.insert('plugin', () => 0)
+    const reader = new TransferRouteReader(table.db, () => 0)
+    await reader.read()
+
+    table.insert('plugin', () => 0)
+    const release = table.delayNextReadMark()
+    const slow = reader.read()
+    table.insert('plugin', () => 0)
+    await reader.read()
+    release()
+    await slow
+
+    const { index } = await reader.read()
+    expect(index.findInvolving(TOKEN).map((r) => r.transferCount)).toEqual([3])
+  })
+
   // Why: a replica cannot report writers or deletions, so nothing is reusable.
   it('always reads fully when the database cannot tell what changed', async () => {
     const table = new FakeTransfers()
@@ -71,16 +92,23 @@ class FakeTransfers {
   private uncommitted: Row[] = []
   private lastSerialId = 0
   private deletedCount = 0
+  private readMarkDelay: Promise<void> | undefined
 
   readonly db = mockObject<Database>({
     interopTransfer: mockObject<Database['interopTransfer']>({
-      getReadMark: async () => ({
-        settledSerialId:
-          this.isReplica || this.uncommitted.length > 0 || !this.rows.length
-            ? undefined
-            : String(Math.max(...this.rows.map((r) => r.serialId))),
-        deletedCount: this.isReplica ? undefined : String(this.deletedCount),
-      }),
+      getReadMark: async () => {
+        const mark = {
+          settledSerialId:
+            this.isReplica || this.uncommitted.length > 0 || !this.rows.length
+              ? undefined
+              : String(Math.max(...this.rows.map((r) => r.serialId))),
+          deletedCount: this.isReplica ? undefined : String(this.deletedCount),
+        }
+        const delay = this.readMarkDelay
+        this.readMarkDelay = undefined
+        await delay
+        return mark
+      },
       getTokenRoutes: async (range) =>
         aggregate(
           this.rows.filter(
@@ -92,6 +120,14 @@ class FakeTransfers {
         ),
     }),
   })
+
+  delayNextReadMark() {
+    let release = () => {}
+    this.readMarkDelay = new Promise((resolve) => {
+      release = resolve
+    })
+    return () => release()
+  }
 
   insert(plugin: string, random: () => number) {
     this.rows.push(this.create(plugin, random))

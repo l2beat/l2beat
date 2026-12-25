@@ -33,10 +33,12 @@ export class TransferRouteReader {
   ) {}
 
   async read(): Promise<{ index: InteropTransferIndex; isFullRead: boolean }> {
+    // Must come before the mark: an overlapping read can replace the baseline
+    // with one ahead of this mark, whose transfers would then be added twice.
+    const baseline = this.baseline
     // Must come before the routes: only then does the read below see every
     // transfer up to the mark, and a later deletion show up as a new count.
     const mark = await this.db.interopTransfer.getReadMark()
-    const baseline = this.baseline
     if (!baseline || !this.canExtend(baseline, mark)) {
       return { index: await this.readAll(mark), isFullRead: true }
     }
