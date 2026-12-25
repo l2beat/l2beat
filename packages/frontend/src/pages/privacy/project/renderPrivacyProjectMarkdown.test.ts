@@ -349,7 +349,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       expect(
         getSection(renderPrivacyProjectMarkdown(ENTRY), 'How to stay private'),
       ).toInclude(
-        '1. **Wait** Wait before withdrawing. Draw the wait once, at random between 0 and 30 days, the window the anonymity set counts.',
+        '1. **Wait** Wait before withdrawing. Pick one random moment within the next 30 days.',
       )
     })
 
