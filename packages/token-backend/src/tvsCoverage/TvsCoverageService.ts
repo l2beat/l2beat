@@ -7,6 +7,10 @@ export type BuildSnapshot = () => Promise<{
   stats: SnapshotStats
 }>
 
+// The next scheduled build is a day away. A build reads supplies over RPC, so
+// one that keeps failing must not run back to back.
+export const RETRY_FAILED_BUILD_AFTER_MS = 10 * 60_000
+
 export interface TvsCoverageState {
   // Undefined until the first build succeeds: reads never build.
   snapshot: TvsCoverageSnapshot | undefined
@@ -22,6 +26,7 @@ export class TvsCoverageService {
   private building: Promise<TvsCoverageSnapshot> | undefined
   private failedAt: number | undefined
   private intervalHandle: ReturnType<typeof setInterval> | undefined
+  private retryHandle: ReturnType<typeof setTimeout> | undefined
 
   constructor(
     private readonly build: BuildSnapshot,
@@ -44,6 +49,7 @@ export class TvsCoverageService {
   stop() {
     clearInterval(this.intervalHandle)
     this.intervalHandle = undefined
+    clearTimeout(this.retryHandle)
   }
 
   state(): TvsCoverageState {
@@ -79,6 +85,16 @@ export class TvsCoverageService {
   refreshInBackground() {
     this.refresh().catch((error: unknown) => {
       this.logger.error('Snapshot build failed', error)
+      this.scheduleRetry()
     })
+  }
+
+  private scheduleRetry() {
+    if (!this.intervalHandle) return
+    clearTimeout(this.retryHandle)
+    this.retryHandle = setTimeout(
+      () => this.refreshInBackground(),
+      RETRY_FAILED_BUILD_AFTER_MS,
+    )
   }
 }
