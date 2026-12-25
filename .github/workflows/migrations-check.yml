@@ -12,7 +12,8 @@ jobs:
       contents: read
       pull-requests: read
     steps:
-      - uses: actions/checkout@v6
+      # On a pull request the filter reads the changed files from the API, so it
+      # needs no checkout
       - name: Detect changes
         uses: dorny/paths-filter@v4
         id: changes
