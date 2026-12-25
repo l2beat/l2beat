@@ -1,5 +1,6 @@
 import { useCommandState } from 'cmdk'
 import React from 'react'
+import { LazyImage } from '~/components/LazyImage'
 import { externalLinks } from '~/consts/externalLinks'
 import { CheckIcon } from '~/icons/Check'
 import { ChevronIcon } from '~/icons/Chevron'
@@ -131,7 +132,7 @@ interface TokenItemProps {
 function TokenItem({ token }: TokenItemProps) {
   return (
     <div className="flex items-center gap-1.5">
-      <img
+      <LazyImage
         src={token.iconUrl}
         alt={token.name}
         width={18}

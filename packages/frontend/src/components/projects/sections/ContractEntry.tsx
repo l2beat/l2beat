@@ -7,6 +7,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
+import { LazyImage } from '~/components/LazyImage'
 import { linkVariants } from '~/components/link/CustomLink'
 import { HighlightableLink } from '~/components/link/highlightable/HighlightableLink'
 import { Markdown } from '~/components/markdown/Markdown'
@@ -264,7 +265,7 @@ function EscrowDetailsEntry({ escrow }: { escrow: TechnologyContractEscrow }) {
           <Tooltip key={token.symbol}>
             <TooltipTrigger asChild>
               <span className="shrink-0">
-                <img
+                <LazyImage
                   src={token.iconUrl}
                   alt={`${token.symbol} token logo`}
                   title={token.symbol}

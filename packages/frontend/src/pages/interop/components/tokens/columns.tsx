@@ -7,6 +7,7 @@ import {
   TooltipPortal,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
+import { LazyImage } from '~/components/LazyImage'
 import type { BasicTableRow } from '~/components/table/BasicTable'
 import { TwoRowCell } from '~/components/table/cells/TwoRowCell'
 import { EM_DASH } from '~/consts/characters'
@@ -59,7 +60,7 @@ function getCommonColumns<T extends CommonRow>(
               href={`/interop/protocols/${topProtocol.slug}`}
               className="flex items-center gap-1.5 hover:underline"
             >
-              <img
+              <LazyImage
                 className="size-4 rounded-full bg-white shadow"
                 src={topProtocol.iconUrl}
                 width={16}
@@ -214,7 +215,7 @@ export const getTopTokensColumns = ({
     tokenColumnHelper.display({
       id: 'icon',
       cell: (ctx) => (
-        <img
+        <LazyImage
           className="min-h-[20px] min-w-[20px] rounded-full bg-white"
           src={ctx.row.original.iconUrl}
           width={20}
@@ -319,7 +320,7 @@ export const getTopTokensPairsColumns = ({
         }
         return (
           <div className="flex w-max items-center gap-1 whitespace-nowrap font-bold">
-            <img
+            <LazyImage
               className="size-[20px] rounded-full bg-white shadow"
               src={tokenA.iconUrl}
               width={20}
@@ -328,7 +329,7 @@ export const getTopTokensPairsColumns = ({
             />
             <TokenPairSymbol token={tokenA} selectedChains={selectedChains} />
             <BidirectionalArrowIcon className="size-4 shrink-0 fill-brand" />
-            <img
+            <LazyImage
               className="size-[20px] rounded-full bg-white shadow"
               src={tokenB.iconUrl}
               width={20}

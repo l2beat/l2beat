@@ -1,13 +1,16 @@
 import { formatCurrency } from '@l2beat/shared-pure'
+import { LazyImage } from '~/components/LazyImage'
 import type { TokenGraphTile } from '~/server/features/tokens/buildTokenGraphTiles'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { TokenGraphTileDiagram } from './TokenGraphTileDiagram'
 
 export function TokenGraphTileCard({
   tile,
+  isFirstScreen,
   onOpen,
 }: {
   tile: TokenGraphTile
+  isFirstScreen: boolean
   onOpen: () => void
 }) {
   return (
@@ -17,7 +20,8 @@ export function TokenGraphTileCard({
       className="flex flex-col rounded-lg border border-divider bg-surface-primary p-4 text-left transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-brand/50"
     >
       <span className="flex w-full items-center gap-2">
-        <img
+        <LazyImage
+          loading={isFirstScreen ? 'eager' : 'lazy'}
           src={tile.iconUrl}
           alt=""
           width={24}

@@ -1,5 +1,6 @@
 import { formatCount, formatCurrency } from '@l2beat/shared-pure'
 import type { ReactNode } from 'react'
+import { LazyImage } from '~/components/LazyImage'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
 import type {
   FrameworkChainPathItem,
@@ -25,7 +26,7 @@ export function TokenRow({
 }) {
   const identity = (
     <>
-      <img
+      <LazyImage
         src={token.iconUrl}
         alt={token.symbol}
         className="size-4 shrink-0 rounded-sm"

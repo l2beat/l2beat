@@ -17,7 +17,8 @@ function retryWhenBackOnline({
   window.addEventListener(
     'online',
     () => {
-      image.src = src
+      // A sorted table may have given this element to another row meanwhile.
+      if (image.src === src) image.src = src
     },
     { once: true },
   )

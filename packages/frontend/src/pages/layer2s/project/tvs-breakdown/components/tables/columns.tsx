@@ -6,6 +6,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
+import { LazyImage } from '~/components/LazyImage'
 import { PercentChange } from '~/components/PercentChange'
 import { SyncStatusWrapper } from '~/components/SyncStatusWrapper'
 import { IndexCell } from '~/components/table/cells/IndexCell'
@@ -38,7 +39,7 @@ export const columns = [
     id: 'logo',
     cell: (ctx) => {
       return (
-        <img
+        <LazyImage
           width={24}
           height={24}
           src={ctx.row.original.iconUrl}
