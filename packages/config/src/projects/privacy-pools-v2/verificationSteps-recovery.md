@@ -143,7 +143,7 @@ The fork funded the gas accounts independently. It did not test live screening, 
 On 25 December 2026 we measured how long 48 deposits waited for the approved list. Only a public exit (ragequit) shows the label of a deposit. The sample therefore leans towards slow approvals.
 
 1. Up to block 26,705,800 read `Deposited` and `Ragequit` of the PoolVault and `ASPRootUpdated` of the ASPRegistry. Match each `Ragequit` to its deposit by commitment. One of 49 has no matching deposit and is left out.
-2. Hash each label with Poseidon. Fetch the lists by their IPFS identifiers and find the first one after the deposit that contains the hash. Search by halves, since a listed hash stays listed and public gateways refuse after a few hundred files.
+2. Hash each label with Poseidon. Fetch the lists by their IPFS identifiers and find the first one after the deposit that contains the hash. Search by halves, since public gateways refuse after a few hundred files. In the lists we read, no hash disappeared again.
 
 The latest list contains 40 of the 48. Half of these waited at most 27 hours. The longest wait was 9.4 days, from this [deposit](https://etherscan.io/tx/0x32a294d6e550ee320fce2f1f29e21fd7ec67ca6255dd22eed4391a3819b49360) to this [list](https://etherscan.io/tx/0x2edaf0c7d2456d578474aeeab7d9cbd8197be5b611c3a7a73821cacdd7ecc26f).
 

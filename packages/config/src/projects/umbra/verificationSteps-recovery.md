@@ -31,7 +31,7 @@ The script found all three payments to our wallet and rejected a fourth. It with
 
 ## Swap the keys
 
-1. Put a proxy between the payer's wallet and its RPC. Let it answer `stealthKeys` of the [StealthKeyRegistry](https://etherscan.io/address/0x31fe56609C65Cd0C510E7125f051D440424D38f3) with the spending and viewing keys of an attacker.
+1. Put a proxy between the payer's wallet and its RPC. Let it answer `stealthKeys` of the [StealthKeyRegistry](https://etherscan.io/address/0x31fe56609C65Cd0C510E7125f051D440424D38f3) with an attacker's public spending and viewing keys.
 2. Enter the recipient's registered address and send 0.2 ETH in the hosted app.
 
 The app paid an address that only the attacker's key controls. It showed no warning.

@@ -29,7 +29,7 @@ export const zkmoneyv6Parties = defineParties({
       },
       sources: [
         {
-          title: '91 depositors of at least 200 DAI to block 26,696,515',
+          title: '90 depositors of at least 200 DAI to block 26,696,515',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-anonymity.md',
           checked: '2026-12-24',
         },
