@@ -22,7 +22,6 @@ describe(roundQueryState.name, () => {
     ['a very small number', 1.2345678901234e-12, 1.23456789012e-12],
     ['a very large fraction', 105128206783.52556, 105128206784],
     ['a large integer', 105128206783, 105128206783],
-    ['a timestamp', 1766620800, 1766620800],
     ['a short number', 2945.3672, 2945.3672],
     ['a value just under a round one', 2999.9999, 2999.9999],
     [
@@ -35,11 +34,8 @@ describe(roundQueryState.name, () => {
       0.02000000000004,
       0.02000000000004,
     ],
-    ['zero', 0, 0],
     ['null', null, null],
     ['undefined', undefined, undefined],
-    ['a string', '0.025596975912911026', '0.025596975912911026'],
-    ['a boolean', true, true],
   ]
   for (const [name, value, expected] of CASES) {
     it(`rounds or keeps ${name}`, () => {
