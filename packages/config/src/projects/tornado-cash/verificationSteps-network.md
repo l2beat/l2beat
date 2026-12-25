@@ -1,6 +1,6 @@
 # Requests of the local copy
 
-Tested on 24 December 2026 with the [reviewed copy](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-app.md) served from `localhost:8080`. Mock servers answered in place of the real ones. No deposit or withdrawal was sent.
+Tested on 24 December 2026 with the [reviewed copy](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-app.md) served from `localhost:8080`. A proxy answered in place of The Graph and the relayers and passed RPC reads to a node. No deposit or withdrawal was sent.
 
 ## Origin header
 
@@ -9,9 +9,11 @@ A browser adds the address of the page to each request. For the local copy that 
 | Session | Servers contacted | What they get besides the CID |
 | --- | --- | --- |
 | Deposit, usual browser | The Graph, Pocket | the pool, the time, and for Pocket the depositing address |
-| Withdrawal, Tor Browser 16.0.4 | The Graph, Pocket, MEV Blocker, a relayer | the pool, the time and the withdrawal |
+| Withdrawal, Tor Browser 16.0.4 | The Graph, Pocket or MEV Blocker, every registered relayer | the pool, the time and for the chosen relayer the withdrawal |
 
-Tor Browser's settings for these headers remove `Referer` only. A walk of the IPFS network found ten nodes that announce the copy. Nodes set up as we advise do not announce it, which leaves the number of users unknown.
+The app [asks each registered relayer for its status](https://github.com/tornado-dao/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/store/relayer.js#L281-L293) when you open the Withdraw tab. It switches from Pocket to MEV Blocker when Pocket does not answer.
+
+Setting `network.http.sendRefererHeader` and `network.http.sendOriginHeader` to 0 in Tor Browser removes `Referer` only. `ipfs routing findprovs -n 100 <CID>` found ten nodes that announce the copy. Nodes set up as we advise do not announce it, which leaves the number of users unknown.
 
 ## Quiet deposit session
 
@@ -32,11 +34,11 @@ The Graph can thus test one suspect per attempt. Only that user sees an error. W
 
 ## Newer deposits without The Graph
 
-On 25 December 2026 we ran the app's own event update for the 0.1 ETH pool in Chromium. The copy ships 45,317 deposits up to block 24,039,277. A provider stood in for a node on this computer.
+On 25 December 2026 we ran the app's own event update for the 0.1 ETH pool in Chromium. Start it in the console with `$nuxt.$store.dispatch('application/updateEvents', {netId: 1, currency: 'eth', amount: '0.1', type: 'deposit'})`. The copy ships 45,317 deposits up to block 24,039,277. A provider stood in for a node on this computer.
 
 | The Graph | Ethereum endpoint | Deposits after the update |
 | --- | --- | --- |
-| false: no deposits, current block | PublicNode | 45,328 |
+| false: no deposits, a block about 110 behind the newest | PublicNode | 45,328 |
 | blocked | PublicNode | stopped, since it refuses logs of old blocks |
 | blocked | node that rejects ranges past the newest block | 45,317 |
 | blocked | node that accepts them | 80,197, in 14 seconds |
@@ -49,7 +51,7 @@ Tornado CLI can [read deposits from an Ethereum node alone](https://github.com/t
 
 On 25 December 2026 we made a deposit of 0.1 ETH on a fork of Ethereum at block 26,704,805 and withdrew it with Tornado CLI at commit `dcfa120`. Its container reached only the forked node.
 
-1. `node cli.js syncEvents deposit eth 0.1 1 --rpc <node> --only-rpc` read 80,202 deposits in 8 minutes. Without this command the withdrawal ends with "Deposit not found in cache".
-2. `node cli.js withdraw <note> <recipient> --rpc <node> --only-rpc --private-key <key>` read 73,662 withdrawals in 13 minutes, made the proof in 2 seconds and paid the recipient. The key belongs to a wallet that pays the gas.
+1. `node cli.js syncEvents deposit eth 0.1 1 --rpc <node> --only-rpc` read 80,202 deposits in 8 minutes. If the node takes longer than 10 seconds for an answer, the command stops. Run it again to resume. Without this command the withdrawal ends with "Deposit not found in cache".
+2. `node cli.js withdraw <note> <recipient> --rpc <node> --only-rpc --private-key <key>` read 73,662 withdrawals in 13 minutes, made the proof in 2 seconds and paid the recipient. The key [must belong to the recipient](https://github.com/tornado-dao/tornado-cli/blob/dcfa120d172d2dce4b543f9febe49b6b1c807c03/cli.js#L611-L615), who also pays the gas. Use a fresh key, since the default accounts of Anvil forward incoming ETH.
 
 We did not test a relayer.
