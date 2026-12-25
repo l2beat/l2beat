@@ -1,3 +1,4 @@
+import type { PartyProperty } from '@l2beat/config'
 import { formatCurrency } from '@l2beat/shared-pure'
 import {
   createColumnHelper,
@@ -7,6 +8,19 @@ import {
 import { useMemo } from 'react'
 import { NoDataBadge } from '~/components/badge/NoDataBadge'
 import { NotApplicableBadge } from '~/components/badge/NotApplicableBadge'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '~/components/core/tooltip/Tooltip'
+import { PartiesCell } from '~/components/parties/PartiesCell'
+import { PARTIES } from '~/components/parties/partiesUi'
+import {
+  PARTY_PROPERTIES,
+  PARTY_RATING,
+  PARTY_RISK,
+  type PartyRosetteValue,
+} from '~/components/parties/partyDetails'
 import { BasicTable } from '~/components/table/BasicTable'
 import {
   ProjectNameCell,
@@ -16,28 +30,18 @@ import { TwoRowCell } from '~/components/table/cells/TwoRowCell'
 import { ValueWithPercentageChange } from '~/components/table/cells/ValueWithPercentageChange'
 import { getCommonProjectColumns } from '~/components/table/common-project-columns/CommonProjectColumns'
 import { withChangeSort } from '~/components/table/sorting/changeSortColumn'
-import {
-  adjustTableValue,
-  sortTableValues,
-} from '~/components/table/sorting/sortTableValues'
 import { TableLink } from '~/components/table/TableLink'
 import { useTable } from '~/hooks/useTable'
 import type { PrivacySummaryEntry } from '~/server/features/privacy/getPrivacySummaryEntries'
-import { getPrivacyAdversariesTableValue } from '../../adversaries/privacyAdversaryUi'
-import { PRIVACY_ASSESSMENT } from '../../privacyAssessment'
-import {
-  PRIVACY_COLUMN_DESCRIPTIONS,
-  PRIVACY_COLUMN_SECTION_IDS,
-} from '../../privacySummaryColumns'
-import { PrivacyRosetteCell } from '../../rosette/PrivacyRosetteCell'
+import { cn } from '~/utils/cn'
+import { sentimentToOpaqueBgColor } from '~/utils/sentiment'
 import { toPrivacyProjectCellProject } from '../../toPrivacyProjectCellProject'
+import { compareSovereignty, getPowerRank } from '../compareSovereignty'
 import {
   PRIVACY_SUMMARY_OPTIONAL_COLUMNS as OPTIONAL_COLUMNS,
   type PrivacySummaryOptionalColumn,
 } from '../privacySummaryGroups'
 import { AnonymitySetCell } from './AnonymitySetCell'
-import { PrivacyAssessmentCell } from './PrivacyAssessmentCell'
-import { PrivacyTrustedSetupCell } from './PrivacyTrustedSetupCell'
 
 const columnHelper = createColumnHelper<PrivacySummaryEntry>()
 
@@ -50,17 +54,19 @@ function MetricCell({ children }: { children: React.ReactNode }) {
 }
 
 export function PrivacySummaryTable({
+  property,
   entries,
   hiddenColumns,
   anonymitySetTooltip,
 }: {
+  property: PartyProperty | 'all'
   entries: PrivacySummaryEntry[]
   hiddenColumns: PrivacySummaryOptionalColumn[]
   anonymitySetTooltip: string | undefined
 }) {
   const columns = useMemo(
-    () => getColumns(anonymitySetTooltip),
-    [anonymitySetTooltip],
+    () => getColumns(anonymitySetTooltip, property, entries[0]?.parties ?? []),
+    [anonymitySetTooltip, property, entries],
   )
   const table = useTable('PrivacySummaryTable', {
     data: entries,
@@ -75,17 +81,21 @@ export function PrivacySummaryTable({
         left: ['#', 'logo'],
       },
     },
-    // The server already hands the entries over in privacy order; starting the
-    // table on the same column marks its arrow so the ordering is visible.
     initialState: {
-      sorting: [{ id: 'adversaries', desc: true }],
+      // The single property tables have no such column and keep the server's order.
+      sorting:
+        property === 'all' ? [{ id: PARTIES.sectionId, desc: false }] : [],
     },
   })
 
   return <BasicTable table={table} />
 }
 
-function getColumns(anonymitySetTooltip: string | undefined) {
+function getColumns(
+  anonymitySetTooltip: string | undefined,
+  property: PartyProperty | 'all',
+  parties: PartyRosetteValue[],
+) {
   return [
     ...getCommonProjectColumns(columnHelper, (row) => row.href),
     columnHelper.accessor('name', {
@@ -109,36 +119,34 @@ function getColumns(anonymitySetTooltip: string | undefined) {
           </ProjectNameInfoTooltip>
         )
       },
-      enableSorting: false,
+      sortDescFirst: false,
       meta: {
         cellClassName: 'pl-4',
         headClassName: 'pl-4',
       },
     }),
-    columnHelper.accessor(
-      (entry) => getPrivacyAdversariesTableValue(entry.adversaries),
-      {
-        id: 'adversaries',
-        header: PRIVACY_ASSESSMENT.title,
-        cell: (ctx) => (
-          <PrivacyRosetteCell
-            adversaries={ctx.row.original.adversaries}
-            href={ctx.row.original.href}
-            isUnderReview={ctx.row.original.isUnderReview}
-          />
-        ),
-        sortDescFirst: true,
-        sortingFn: (a, b) =>
-          sortTableValues(
-            getPrivacyAdversariesTableValue(a.original.adversaries),
-            getPrivacyAdversariesTableValue(b.original.adversaries),
-          ),
-        meta: {
-          align: 'center',
-          tooltip: PRIVACY_ASSESSMENT.tooltip,
-        },
-      },
-    ),
+    ...(property === 'all'
+      ? [
+          columnHelper.accessor('parties', {
+            id: PARTIES.sectionId,
+            header: PARTIES.title,
+            cell: (ctx) => (
+              <PartiesCell
+                values={ctx.getValue()}
+                scope={ctx.row.original.scope}
+                href={ctx.row.original.href}
+                isUnderReview={ctx.row.original.isUnderReview}
+              />
+            ),
+            sortDescFirst: false,
+            sortingFn: (a, b) => compareSovereignty(a.original, b.original),
+            meta: {
+              align: 'center',
+              tooltip: PARTY_RATING,
+            },
+          }),
+        ]
+      : getPowerColumns(parties, property)),
     ...withChangeSort(
       columnHelper,
       columnHelper.accessor('totalValueLockedUsd', {
@@ -211,65 +219,79 @@ function getColumns(anonymitySetTooltip: string | undefined) {
         },
       },
     ),
-    columnHelper.group({
-      id: 'protocolRisks',
-      columns: [
-        columnHelper.display({
-          id: OPTIONAL_COLUMNS.trustedSetup,
-          header: 'Setup',
-          cell: (ctx) => (
-            <PrivacyTrustedSetupCell
-              trustedSetup={ctx.row.original.trustedSetup}
-              href={ctx.row.original.href}
-            />
-          ),
-          enableSorting: false,
-          meta: {
-            align: 'center',
-            tooltip: PRIVACY_COLUMN_DESCRIPTIONS.trustedSetup,
-          },
-        }),
-        columnHelper.accessor((entry) => adjustTableValue(entry.exitWindow), {
-          id: 'exitWindow',
-          header: 'Exit',
-          cell: (ctx) => (
-            <PrivacyAssessmentCell
-              value={ctx.row.original.exitWindow}
-              walkawayTest={ctx.row.original.exitWindow.walkawayTest}
-              href={`${ctx.row.original.href}#${PRIVACY_COLUMN_SECTION_IDS.exitWindow}`}
-            />
-          ),
-          sortDescFirst: true,
-          sortUndefined: 'last',
-          sortingFn: (a, b) =>
-            sortTableValues(a.original.exitWindow, b.original.exitWindow),
-          meta: {
-            align: 'center',
-            tooltip: `${PRIVACY_COLUMN_DESCRIPTIONS.exitWindow} ${PRIVACY_COLUMN_DESCRIPTIONS.walkawayTest}`,
-          },
-        }),
-        columnHelper.accessor(
-          (entry) => adjustTableValue(entry.reproducibility),
-          {
-            id: 'reproducibility',
-            header: 'Repro',
-            cell: (ctx) => (
-              <PrivacyAssessmentCell value={ctx.row.original.reproducibility} />
-            ),
-            sortDescFirst: true,
-            sortUndefined: 'last',
-            sortingFn: (a, b) =>
-              sortTableValues(
-                a.original.reproducibility,
-                b.original.reproducibility,
-              ),
-            meta: {
-              align: 'center',
-              tooltip: PRIVACY_COLUMN_DESCRIPTIONS.reproducibility,
-            },
-          },
-        ),
-      ],
-    }),
   ]
+}
+
+// Privacy projects share the same roles and applicable powers.
+function getPowerColumns(
+  parties: PartyRosetteValue[],
+  property: PartyProperty,
+) {
+  return parties.flatMap(({ id, name, href, powers }, index) => {
+    if (!powers[property]) return []
+    const title =
+      id === 'codebreaker'
+        ? property === 'safety'
+          ? 'Trusted setup'
+          : 'Archive'
+        : name
+    return [
+      columnHelper.accessor(
+        (entry) =>
+          getPowerRank(
+            entry.isUnderReview
+              ? 'UnderReview'
+              : entry.parties[index]?.powers[property]?.sentiment,
+          ),
+        {
+          id: `${property}-${id}`,
+          header: title,
+          sortDescFirst: false,
+          sortUndefined: 'last',
+          meta: { align: 'center' },
+          cell: ({ row }) => {
+            const entry = row.original
+            const cell = entry.isUnderReview
+              ? undefined
+              : entry.parties[index]?.powers[property]
+            const risk = cell?.sentiment ?? 'UnderReview'
+            const label = `${title}, ${PARTY_PROPERTIES[property]}, ${PARTY_RISK[risk]}`
+            return (
+              <Tooltip>
+                <TooltipTrigger asChild disabledOnTouch>
+                  <TableLink
+                    aria-label={label}
+                    href={`${entry.href}${href}-${property}`}
+                    className="justify-center"
+                  >
+                    {risk === 'neutral' || risk === 'UnderReview' ? (
+                      <span className="text-secondary">
+                        {risk === 'neutral' ? '–' : '?'}
+                      </span>
+                    ) : (
+                      <span
+                        className={cn(
+                          'block size-3 rounded-xs',
+                          sentimentToOpaqueBgColor(risk),
+                        )}
+                      />
+                    )}
+                  </TableLink>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <div className="font-semibold">{label}</div>
+                  <p>{cell?.text}</p>
+                  {cell && (
+                    <p className="mt-2 text-paragraph-13 text-secondary">
+                      {entry.scope}
+                    </p>
+                  )}
+                </TooltipContent>
+              </Tooltip>
+            )
+          },
+        },
+      ),
+    ]
+  })
 }

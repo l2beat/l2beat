@@ -10,11 +10,7 @@ import { CROP_NOTES } from '../../common/crops'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -24,15 +20,15 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { tacitPayCompliance } from './compliance'
 import {
   REFERENCE_APP,
   REFERENCE_PAGE,
   TACIT_COMMIT,
   TACIT_REPOSITORY,
-  tacitPayAdversaries,
-} from './adversaries'
-import { tacitPayCompliance } from './compliance'
-import { tacitPayRiskSummary } from './riskSummary'
+  tacitPayAdvice,
+  tacitPayParties,
+} from './parties'
 
 const discovery = new ProjectDiscovery('tacit-pay')
 
@@ -105,7 +101,7 @@ assert(
   'Anyone must be able to mint shares one for one with ZAMM',
 )
 // Votes of the previous app owner in basis points of the share supply. The
-// text says about a fifth, which passes a proposal alone.
+// text says 18%, which passes a proposal alone.
 const PREVIOUS_OWNER_VOTES_BPS =
   (BigInt(
     discovery.getContractValue<string>('Shares', 'previousAppOwnerVotes'),
@@ -130,7 +126,7 @@ export const tacitPay: BaseProject = {
   statuses: {
     yellowWarning: undefined,
     redWarning: {
-      text: `${BN254_ADVISORY} The pool checks every Groth16 spend proof on BN254, and the pool and its verifier are immutable and cannot be paused, so anyone who can break the curve can forge spends. A new verifier needs a new pool, which users reach by withdrawing.`,
+      text: `${BN254_ADVISORY} The pool pays out on one Groth16 proof over that curve. Whoever breaks it can forge withdrawals and empty the pool. No one can pause the pool or replace its verifier. You leave this risk only by withdrawing.`,
     },
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -138,7 +134,7 @@ export const tacitPay: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger for ETH with private transfers, proven in the browser, with immutable contracts and an app stored on Ethereum.',
+      'A shielded ledger for ETH with private transfers, immutable contracts and an app stored on Ethereum.',
     detailedDescription: readProjectMarkdown(
       'tacit-pay',
       'detailedDescription',
@@ -231,6 +227,7 @@ export const tacitPay: BaseProject = {
       },
     ],
   },
+  parties: tacitPayParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: REFERENCE_APP,
@@ -249,38 +246,19 @@ export const tacitPay: BaseProject = {
         },
       ],
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The pool, its router and verifier are immutable and cannot be paused, and anyone can submit a proof.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The page in the pinned contract cannot change, while the anon.wei name can point elsewhere after a 1-day vote.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            "The relay cannot change recipient, amount or fee, which the user's spend signature binds.",
-        },
-      },
-      walkawayTest: { passed: true },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
-      description:
-        'The contracts, circuit, app and relay are public under MIT, and every contract is verified. The verifier rebuilds from the circuit and the ceremony key, and the deployed app rebuilds byte for byte from its readable source.',
-    },
+
+    software:
+      'Contracts, circuit, app and relay are public under MIT. The verifier rebuilds from the circuit and the ceremony key. The deployed app rebuilds byte for byte from its readable source.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: tacitPayAdversaries,
-    riskSummary: tacitPayRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which deposit funds which withdrawal and who pays whom how much inside the pool. Deposits and withdrawals show address and amount.',
+    },
+    advice: tacitPayAdvice,
     compliance: tacitPayCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('tacit-pay', 'upgradesAndGovernance'),
@@ -297,7 +275,7 @@ export const tacitPay: BaseProject = {
         ),
       ],
       missing: [
-        "A private exit without Tacit's relay needs another relay, and none runs today.",
+        "A private exit without Tacit's relay takes another relay or a wallet with no link to your deposit.",
       ],
       additionalConsiderations: [
         'This evaluation covers Ethereum. The same contracts run on Base, Robinhood Chain and MegaETH, where the chain decides whether a withdrawal can be forced in.',
@@ -317,7 +295,7 @@ export const tacitPay: BaseProject = {
         'Privacy is unconditional: nothing screens users, only the user holds viewing keys, and proofs are made on the device.',
       ],
       missing: [
-        "anon.wei's transactions differ in shape from other apps', so its withdrawals hide among its own deposits and sweeps, from fewer than 1,000 wallets, and timing and amounts can pair the two ends.",
+        "anon.wei's transactions differ in shape from other apps'. A withdrawal of 0.1 ETH hides among 12 addresses, and timing and amounts can pair the two ends.",
         "Tacit's relay, the default, sees the recipient of every exit with the user's IP.",
       ],
     },

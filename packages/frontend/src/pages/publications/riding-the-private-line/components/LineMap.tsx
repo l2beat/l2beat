@@ -1,4 +1,3 @@
-import type { PrivacyAdversaryId } from '@l2beat/config'
 import { useLayoutEffect } from 'react'
 import { cn } from '~/utils/cn'
 import type { TripMap } from '../trips/compareTrips'
@@ -17,7 +16,7 @@ import {
 } from '../trips/lineMapRows'
 import type { MapFrame } from '../trips/mixFrames'
 import { WATCHERS } from '../trips/trips'
-import type { Segment } from '../trips/types'
+import type { Segment, WatcherId } from '../trips/types'
 import type { Selection } from './mapState'
 import {
   LaneLine,
@@ -44,7 +43,7 @@ interface Props {
   width: number
   selected: Selection | undefined
   onSelect: (target: Selection) => void
-  watcher: PrivacyAdversaryId | undefined
+  watcher: WatcherId | undefined
   /** Runs before each paint, as the parts may have moved. */
   onDraw?: () => void
 }

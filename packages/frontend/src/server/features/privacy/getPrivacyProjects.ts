@@ -1,13 +1,10 @@
-import type { Project } from '@l2beat/config'
+import type { Project, ProjectZkCatalogInfo } from '@l2beat/config'
 import { ps } from '~/server/projects'
 import type { PrivacyProject } from './types'
 
-type RawPrivacyProject = Omit<
-  PrivacyProject,
-  'trustedSetups' | 'allProofsRequired'
->
+type RawPrivacyProject = Omit<PrivacyProject, 'trustedSetups'>
 
-const SELECT = ['display', 'privacyInfo', 'statuses'] as const
+const SELECT = ['display', 'privacyInfo', 'statuses', 'parties'] as const
 const OPTIONAL = [
   'tvsConfig',
   'contracts',
@@ -56,7 +53,7 @@ export async function getPrivacyProject(
 function getZkCatalogProjects(
   projects: RawPrivacyProject[],
 ): Promise<Project<'zkCatalogInfo'>[]> {
-  const ids = projects.flatMap((p) => p.privacyInfo.zkCatalogId ?? [])
+  const ids = projects.flatMap((p) => p.privacyInfo.zkCatalogIds ?? [])
   if (ids.length === 0) return Promise.resolve([])
   return ps.getProjects({ ids, select: ['zkCatalogInfo'] })
 }
@@ -66,14 +63,20 @@ export function attachTrustedSetups(
   zkCatalogProjects: Project<'zkCatalogInfo'>[],
 ): PrivacyProject[] {
   return projects.map((project) => {
-    const zkCatalogInfo =
-      project.zkCatalogInfo ??
-      zkCatalogProjects.find((p) => p.id === project.privacyInfo.zkCatalogId)
-        ?.zkCatalogInfo
-    return {
-      ...project,
-      trustedSetups: zkCatalogInfo?.trustedSetups ?? [],
-      allProofsRequired: zkCatalogInfo?.allProofsRequired,
-    }
+    const trustedSetups = getZkCatalogInfos(project, zkCatalogProjects).flatMap(
+      (info) => info.trustedSetups,
+    )
+    return { ...project, trustedSetups }
   })
+}
+
+/** Its own zkCatalogInfo, or that of each ZK catalog project it points to. */
+export function getZkCatalogInfos(
+  project: Pick<RawPrivacyProject, 'privacyInfo' | 'zkCatalogInfo'>,
+  zkCatalogProjects: Project<'zkCatalogInfo'>[],
+): ProjectZkCatalogInfo[] {
+  if (project.zkCatalogInfo) return [project.zkCatalogInfo]
+  return (project.privacyInfo.zkCatalogIds ?? []).flatMap(
+    (id) => zkCatalogProjects.find((p) => p.id === id)?.zkCatalogInfo ?? [],
+  )
 }

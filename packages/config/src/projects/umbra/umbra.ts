@@ -3,20 +3,15 @@ import { formatEther } from 'ethers/lib/utils'
 import { CROP_NOTES } from '../../common/crops'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { umbraAdversaries } from './adversaries'
 import { umbraCompliance } from './compliance'
-import { umbraRiskSummary } from './riskSummary'
+import { umbraAdvice, umbraParties } from './parties'
 
 const discovery = new ProjectDiscovery('umbra')
 
@@ -101,7 +96,7 @@ export const umbra: BaseProject = {
   },
   display: {
     description:
-      'A stealth-address payment protocol for an existing wallet: the user registers once, and anyone can pay them at a fresh address.',
+      'A payment app that gives an existing wallet a fresh receiving address for every payment.',
     detailedDescription: readProjectMarkdown('umbra', 'detailedDescription', {
       toll: `${Number(formatEther(discovery.getContractValue<number>('Umbra', 'toll')))} ETH`,
     }),
@@ -119,6 +114,7 @@ export const umbra: BaseProject = {
     },
     badges: [],
   },
+  parties: umbraParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.stealthAddress,
     referenceApp: {
@@ -147,42 +143,18 @@ export const umbra: BaseProject = {
       event: STEALTH_KEY_CHANGED_EVENT,
       extractor: 'umbraStealthKeyChanged',
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The contracts are immutable, and the owner sets only the toll on new payments.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'ScopeLift serves the app anew at each visit, and the app signs withdrawals with keys it derives, without a wallet prompt.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The relayer cannot change recipient, token or fee, which the stealth key signs.',
-        },
-      },
-      walkawayTest: { passed: true },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        'The contracts, the umbra-js library and the frontend are open source and build locally. The hosted app is not a pinned build, so a user cannot check the code it serves.',
-    },
+
+    software:
+      'The contracts, the umbra-js library and the frontend are open source and build locally. You cannot check that the hosted app serves this code.',
     attributes: [
       PRIVACY_ATTRIBUTES.anyAmount,
       PRIVACY_ATTRIBUTES.stealthAddresses,
     ],
-    adversaries: umbraAdversaries(
-      discovery.getContractValue<number>(
-        'StealthKeyRegistry',
-        'registeredAddresses',
-      ),
-    ),
-    riskSummary: umbraRiskSummary,
+    promise: {
+      protects: 'recipient',
+      text: "Hides which registered account receives a payment. The payer, ScopeLift, Alchemy and your wallet's RPC provider can tell. Sender, asset, amount and next destination stay public.",
+    },
+    advice: umbraAdvice,
     compliance: umbraCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('umbra', 'upgradesAndGovernance'),

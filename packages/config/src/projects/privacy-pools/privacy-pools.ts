@@ -10,11 +10,7 @@ import { formatBasisPoints } from '../../common/formatBasisPoints'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -24,9 +20,8 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { privacyPoolsAdversaries } from './adversaries'
 import { privacyPoolsCompliance } from './compliance'
-import { privacyPoolsRiskSummary } from './riskSummary'
+import { privacyPoolsAdvice, privacyPoolsParties } from './parties'
 
 const discovery = new ProjectDiscovery('privacy-pools')
 
@@ -82,7 +77,7 @@ export const privacyPools: BaseProject = {
   statuses: {
     yellowWarning: undefined,
     redWarning: {
-      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254, and the pools and their verifiers are immutable, so anyone who can break the curve can forge withdrawals. The multisig can upgrade the Entrypoint, not the pools.`,
+      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254. No one can change the pools or their verifiers. Whoever breaks the curve can forge withdrawals and empty the pools.`,
     },
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -90,7 +85,7 @@ export const privacyPools: BaseProject = {
   },
   display: {
     description:
-      'A privacy pool system for any amount, where only centrally approved deposits can be withdrawn privately.',
+      'A privacy pool for any amount, where only deposits that 0xbow approves can be withdrawn privately.',
     detailedDescription: readProjectMarkdown(
       'privacy-pools',
       'detailedDescription',
@@ -195,35 +190,36 @@ export const privacyPools: BaseProject = {
       },
     ],
   },
+  parties: privacyPoolsParties(multisigStats),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.pool,
     referenceApp: {
       name: 'Ambire extension',
       icon: 'ambire',
-      url: 'https://github.com/AmbireTech/extension/releases/tag/v7.2.3',
+      url: 'https://github.com/AmbireTech/extension/releases/tag/v7.3.2',
       since: '2026-12-16',
       delivery: {
         type: 'pinned',
         pin: {
           type: 'sha256',
-          file: 'ambire-extension-v7.2.3-webkit.zip',
-          hash: 'a1feef249d4ca45696e85eb2cac96dab7a4f46586ba937872c173543bc0eda27',
+          file: 'ambire-extension-v7.3.2-webkit.zip',
+          hash: '365e8626febaadec737e8fef2f9a33597e3a957128ee98048f7d58bd12bde35b',
         },
         rebuild:
-          'https://github.com/AmbireTech/extension/blob/4eb37040e8a275d508bf5b5413539fa5d6f508a7/.github/workflows/build-extensions.yml',
+          'https://github.com/AmbireTech/extension/blob/0dad3307d6e839bb04964b501e773e55bf723f4e/.github/workflows/build-extensions.yml',
       },
-      version: '7.2.3',
+      version: '7.3.2',
       source: {
         repository: 'https://github.com/AmbireTech/extension',
-        commit: '4eb37040e8a275d508bf5b5413539fa5d6f508a7',
+        commit: '0dad3307d6e839bb04964b501e773e55bf723f4e',
       },
       checkedApps: [
         {
           name: 'v1.privacypools.com',
           icon: 'privacy-pools',
           finding:
-            "0xbow serves the website anew at each visit, so a changed build could read the user's recovery phrase.",
-          fix: 'Serve each build under an onchain pin, such as an ENS contenthash, so every code change shows onchain.',
+            '0xbow can change the page at any visit and read your recovery phrase.',
+          fix: 'Put each release on IPFS with a build recipe that gives the same hash.',
           source: 'https://v1.privacypools.com',
           checked: '2026-12-21',
         },
@@ -231,7 +227,7 @@ export const privacyPools: BaseProject = {
           name: 'Cloaked web app',
           icon: 'cloaked',
           finding:
-            'Its relay submits both the deposit and the withdrawal, and Cloaked keeps which belong together.',
+            'Its relay submits both your deposit and your withdrawal. Cloaked records which belong together.',
           fix: 'Track notes on the device and send withdrawals to a relayer with no tie to the Cloaked account.',
           source: 'https://clkd.xyz/docs/privacy',
           checked: '2026-12-21',
@@ -239,7 +235,7 @@ export const privacyPools: BaseProject = {
         {
           name: 'moneysurfer',
           finding:
-            'Resumes each sync where its last run stopped, so the RPC can tie the deposit run to the withdrawal run across IPs.',
+            'Resumes each sync where the last one stopped. The RPC can match your deposit session to your withdrawal session, even from another IP address.',
           fix: "Start every sync at the pool's deployment block.",
           source:
             'https://github.com/microprivacy/moneysurfer/blob/82ee3fab36e02c4c0018d3f7a095bfb9fd737b25/src/v1/chain.ts#L456-L493',
@@ -248,7 +244,7 @@ export const privacyPools: BaseProject = {
           name: 'kohaku-cli',
           icon: 'kohaku-cli',
           finding:
-            'Its release rebuilds from public source, but it cannot withdraw deposits made on v1.privacypools.com. It withdraws only through its own paymaster contract, which marks each withdrawal onchain as made with this app.',
+            'Withdraws only through its own paymaster contract. Each withdrawal shows onchain that it was made with this app.',
           fix: 'Offer the relayers Ambire uses as a withdrawal path.',
           source:
             'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/plugins.ts#L252-L256',
@@ -275,38 +271,14 @@ export const privacyPools: BaseProject = {
       sinceTimestamp: UnixTime(ENTRYPOINT.sinceTimestamp),
       extractor: 'privacyPoolsRootUpdated',
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            'The Privacy Pools multisig can instantly upgrade the Entrypoint, which handles every deposit and relayed withdrawal, while ragequit from the immutable pools bypasses it.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The release zip, loaded unpacked, rebuilds from public source and changes only when the user installs another.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'Relayers cannot change recipient or fee, which the proof binds.',
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          'Private withdrawals need the ASP to approve each deposit and keep posting roots.',
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
-      description:
-        "The verifiers' keys and Ambire's release zip rebuild from public source and match what runs.",
-    },
+    software:
+      'The verification keys and Ambire’s extension files match a rebuild from public source.',
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],
-    adversaries: privacyPoolsAdversaries,
-    riskSummary: privacyPoolsRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which deposit funds which withdrawal, for deposits that 0xbow approves. Addresses, amounts and timing are public.',
+    },
+    advice: privacyPoolsAdvice,
     compliance: privacyPoolsCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('privacy-pools', 'upgradesAndGovernance', {

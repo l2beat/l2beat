@@ -5,20 +5,15 @@ import {
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { interfoldAdversaries } from './adversaries'
-import { interfoldRiskSummary } from './riskSummary'
+import { interfoldAdvice, interfoldParties } from './parties'
 
 const discovery = new ProjectDiscovery('interfold')
 
@@ -44,7 +39,6 @@ const { minCommitteeSize } = discovery.getContractValue<{
 }>('Interfold', 'getPricingConfig')
 const voteCommittee = COMMITTEES.find((c) => c.members >= minCommitteeSize)
 assert(voteCommittee, 'Unknown Interfold minimum committee size.')
-const minimumCommittee = COMMITTEES[0]
 
 // getE3Settings: [committee size, BFV parameter set, compute provider params].
 const [daoVoteCommitteeSize] = discovery.getContractValue<
@@ -77,8 +71,15 @@ const safeSigners = ['InterfoldSafeA', 'InterfoldSafeB'].map((name) =>
   discovery.getContractValue<string[]>(name, '$members').slice().sort().join(),
 )
 assert(
-  safeSigners[0] === safeSigners[1],
-  'The Interfold multisigs no longer share their signers: update the governance text.',
+  safeSigners[0] === safeSigners[1] &&
+    discovery.getMultisigStats('InterfoldSafeA') ===
+      discovery.getMultisigStats('InterfoldSafeB'),
+  'The Interfold multisigs no longer share their signers and threshold: update the governance text.',
+)
+
+const escrowCooldown = discovery.getContractValue<number>(
+  'VotingEscrowExitQueue',
+  'cooldown',
 )
 
 export const interfold: BaseProject = {
@@ -89,8 +90,7 @@ export const interfold: BaseProject = {
   addedAt: UnixTime.fromDate(new Date('2026-10-19')),
   discoveryInfo: getDiscoveryInfo([discovery]),
   statuses: {
-    yellowWarning:
-      'Early mainnet: Interfold runs with an initial set of ciphernode operators, and only a few votes have taken place. ETHBEAT does not measure the anonymity set of past votes. The rating reflects the protocol design only.',
+    yellowWarning: `${BN254_ADVISORY} Interfold checks ballots and results with proofs on BN254. Whoever breaks the curve can forge ballots in your name and the result of a vote. The votes so far had ballots for 37 to 53 addresses, which limits how well a ballot hides.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -98,11 +98,12 @@ export const interfold: BaseProject = {
   },
   display: {
     description:
-      "A secret ballot on Interfold's encrypted-computation network: voters cast FHE-encrypted ballots, and a committee of ciphernodes decrypts only the totals.",
+      'Interfold votes on its governance proposals with encrypted ballots. A committee of ciphernodes publishes only the total of each option.',
     detailedDescription: readProjectMarkdown(
       'interfold',
       'detailedDescription',
       {
+        exitWait: formatSeconds(escrowCooldown, { fullUnit: true }),
         committeeMembers: voteCommittee.members,
         decryptionThreshold: voteCommittee.decryptionThreshold,
         bond: (
@@ -173,6 +174,12 @@ export const interfold: BaseProject = {
       type: 'general',
     },
   ],
+  parties: interfoldParties({
+    safeA: discovery.getMultisigStats('InterfoldSafeA'),
+    decryptionThreshold: voteCommittee.decryptionThreshold,
+    members: voteCommittee.members,
+    exitDays: escrowCooldown / UnixTime.DAY,
+  }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.secretBallot,
     referenceApp: {
@@ -192,48 +199,18 @@ export const interfold: BaseProject = {
       description:
         'Every ballot names the address it counts for. Only the choice is hidden, among the voters of the same vote.',
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'The Interfold multisigs can instantly upgrade VotingEscrow, which holds the locked FOLD, and raise the exit fee to 100%.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            'Interfold serves the app at each visit, and it can ask the wallet to approve or lock FOLD for another spender.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            "A ballot carries no value, so the CRISP server's attestation moves no funds.",
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          "Every ballot needs a signature from Interfold's CRISP server, whose address is fixed in CRISPProgram.",
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        "The contracts, ciphernode software, circuits, CRISP server and app are open source, and every deployed contract is verified. A rebuild of the OpenVM program that sums the ballots misses its onchain commitment, since the binary embeds unpublished file paths from the builder's machine.",
-    },
+    software:
+      "The contracts, ciphernode software, circuits, CRISP server and app are open source, and every deployed contract is verified. A rebuild of the OpenVM program that sums the ballots does not match its onchain commitment. The binary embeds unpublished file paths from the builder's machine.",
     attributes: [PRIVACY_ATTRIBUTES.fhe, PRIVACY_ATTRIBUTES.zk],
-    // Ballot proofs are Noir/UltraHonk, verified with Barretenberg's Aztec Ignition setup.
-    zkCatalogId: ProjectId('barretenberg'),
-    adversaries: interfoldAdversaries(
-      voteCommittee.decryptionThreshold,
-      voteCommittee.members,
-      minimumCommittee.decryptionThreshold,
-      minimumCommittee.members,
-    ),
-    riskSummary: interfoldRiskSummary({
-      committeeMembers: voteCommittee.members,
-      decryptionThreshold: voteCommittee.decryptionThreshold,
-    }),
+    // Ballot, key and decryption proofs are Noir/UltraHonk, checked with
+    // Barretenberg. The sum proof is an OpenVM proof.
+    zkCatalogIds: [ProjectId('barretenberg'), ProjectId('openvmprover')],
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which option you chose. Your address, voting power, the time of your ballot and the total of each option are public.',
+    },
+    advice: interfoldAdvice,
+
     upgradesAndGovernance: {
       content: readProjectMarkdown('interfold', 'upgradesAndGovernance', {
         safeAStats: discovery.getMultisigStats('InterfoldSafeA'),

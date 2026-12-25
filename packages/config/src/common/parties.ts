@@ -1,0 +1,187 @@
+import { assert, UnixTime } from '@l2beat/shared-pure'
+import type {
+  PartiesConfig,
+  PartyCell,
+  PartyId,
+  PartyProperty,
+  PartySentiment,
+  PartySlice,
+  PartySource,
+  ProjectParties,
+} from '../types'
+import { BN254_ADVISORY_SOURCE } from './bn254Advisory'
+
+/** One company can hold several positions. Classify each power by its source. */
+export const PARTIES: Record<PartyId, { label: string; description: string }> =
+  {
+    public: {
+      label: 'Public',
+      description: 'anyone who reads the blockchain.',
+    },
+    app: {
+      label: 'App',
+      description: 'whoever controls the code you run and its updates.',
+    },
+    servers: {
+      label: 'Servers',
+      description:
+        'whoever answers your requests, relays your transactions or holds your funds offchain.',
+    },
+    keyholders: {
+      label: 'Keyholders',
+      description:
+        'whoever the protocol lets act, such as multisigs, voters, signers and sequencers.',
+    },
+    codebreaker: {
+      label: 'Codebreaker',
+      description:
+        'whoever breaks elliptic curves or kept the secret of a trusted setup.',
+    },
+  }
+
+/** For apps where no one can forge anything. Name the contract behind it. */
+export function noProofs(source: PartySource): PartyCell {
+  return {
+    sentiment: 'good',
+    text: 'Your funds do not depend on zero-knowledge proofs or a trusted setup.',
+    sources: [source],
+  }
+}
+
+/**
+ * Funds behind proofs on BN254 alone. Whoever breaks the curve needs no secret
+ * of the setup, so the size of the ceremony no longer limits the power.
+ */
+export function curvePower(
+  text: string,
+  { immutable = false } = {},
+): PartyCell {
+  const setup =
+    'A new trusted setup needs at least 150 contributions by publicly identified people.'
+  return {
+    sentiment: 'bad',
+    text,
+    improvement: {
+      to: 'good',
+      text: immutable
+        ? `Deploy a new version without BN254 and offer it in the app next to the old one. ${setup}`
+        : `Replace BN254 with a stronger curve or with proofs that rest on hashes alone. ${setup}`,
+    },
+    sources: [BN254_ADVISORY_SOURCE, { section: 'trusted-setups' }],
+  }
+}
+
+export const PARTY_ORDER: PartyId[] = [
+  'public',
+  'app',
+  'servers',
+  'keyholders',
+  'codebreaker',
+]
+
+/** A slice names the property of its worst cell, in this order on a tie. */
+const PROPERTY_PRIORITY: Record<PartyProperty, number> = {
+  safety: 3,
+  privacy: 2,
+  liveness: 1,
+}
+/** The order the cells are listed in. */
+const PROPERTY_ORDER: PartyProperty[] = ['privacy', 'liveness', 'safety']
+
+const SEVERITY: Record<PartySentiment, number> = {
+  neutral: -1,
+  good: 0,
+  // Above good, so one unread cell keeps a slice from showing green.
+  UnderReview: 0.5,
+  warning: 1,
+  bad: 2,
+}
+
+const PROPERTY_VALUE: Record<
+  PartyProperty,
+  Record<'warning' | 'bad', string>
+> = {
+  privacy: { warning: 'Limited privacy', bad: 'Can expose you' },
+  liveness: { warning: 'Limited liveness', bad: 'Can stop you' },
+  safety: { warning: 'Limited safety', bad: 'Can take funds' },
+}
+
+export function getPartyValue(
+  sentiment: PartySentiment,
+  property: PartyProperty,
+) {
+  switch (sentiment) {
+    case 'neutral':
+      return 'Public by design'
+    case 'UnderReview':
+      return 'Not reviewed'
+    case 'good':
+      return 'Low risk'
+    case 'bad':
+    case 'warning':
+      return PROPERTY_VALUE[property][sentiment]
+  }
+}
+
+type PartyConfig = Partial<Record<PartyProperty, PartyCell>> & { who?: string }
+
+/** Derives each slice from its cells: the worst colour and the property it names. */
+export function defineParties(config: PartiesConfig): ProjectParties {
+  // Breaking cryptography can only add to the public record.
+  const archived = config.codebreaker.privacy?.sentiment
+  const present = config.public.privacy.sentiment
+  if (archived && archived !== 'UnderReview' && present !== 'UnderReview') {
+    assert(
+      SEVERITY[archived] >= SEVERITY[present],
+      'Codebreaker must account for what Public can already see',
+    )
+  }
+  return {
+    scope: config.scope,
+    slices: PARTY_ORDER.map((id): PartySlice => {
+      const { who, ...byProperty }: PartyConfig = config[id]
+      const cells = PROPERTY_ORDER.flatMap((property) => {
+        const cell = byProperty[property]
+        if (!cell) return []
+        assert(
+          !cell.improvement ||
+            (cell.sentiment !== 'UnderReview' &&
+              SEVERITY[cell.improvement.to] < SEVERITY[cell.sentiment]),
+          `${id} ${property}: the improvement must name a better colour`,
+        )
+        return [{ ...cell, property }]
+      })
+      const { sentiment, property, verdict } = cells.reduce((a, b) => {
+        if (a.sentiment === b.sentiment) {
+          return PROPERTY_PRIORITY[a.property] > PROPERTY_PRIORITY[b.property]
+            ? a
+            : b
+        }
+        return SEVERITY[a.sentiment] > SEVERITY[b.sentiment] ? a : b
+      })
+      return {
+        id,
+        ...PARTIES[id],
+        who,
+        sentiment,
+        property:
+          sentiment === 'good' || sentiment === 'neutral'
+            ? undefined
+            : property,
+        value: verdict ?? getPartyValue(sentiment, property),
+        cells,
+      }
+    }),
+  }
+}
+
+export const NOTICE_DAYS = { green: 30, yellow: 7 } as const
+
+/** Plausible users a private action hides among. */
+export const CROWD = { green: 1000, yellow: 50 } as const
+
+/** Time left to leave without help, after any forced wait. */
+export function noticeSentiment(seconds: number) {
+  if (seconds >= NOTICE_DAYS.green * UnixTime.DAY) return 'good'
+  return seconds >= NOTICE_DAYS.yellow * UnixTime.DAY ? 'warning' : 'bad'
+}

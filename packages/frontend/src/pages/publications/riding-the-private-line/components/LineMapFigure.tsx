@@ -1,10 +1,10 @@
 import { useEffect, useId, useMemo, useReducer, useRef, useState } from 'react'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
 import { CustomLink } from '~/components/link/CustomLink'
+import { PARTIES } from '~/components/parties/partiesUi'
 import { useElementSize } from '~/hooks/useElementSize'
 import { usePrefersReducedMotion } from '~/hooks/usePrefersReducedMotion'
 import { CloseIcon } from '~/icons/Close'
-import { getPrivacyAdversariesSectionHref } from '~/pages/privacy/adversaries/privacyAdversaryUi'
 import { cn } from '~/utils/cn'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
 import { compareTrips } from '../trips/compareTrips'
@@ -162,7 +162,7 @@ export function LineMapFigure({ protocol, views, guides }: Props) {
   }, [selected, reducedMotion, tripIndex])
 
   const measured = width > 0
-  const reviewHref = getPrivacyAdversariesSectionHref(PROJECT_HREFS[protocol])
+  const reviewHref = `${PROJECT_HREFS[protocol]}#${PARTIES.sectionId}`
 
   return (
     <div id={first.id} className="my-10 scroll-mt-6">

@@ -75,7 +75,7 @@ export function envelopeWidth(tray: Tray) {
 interface EnvelopeLook {
   /** 0 open, 1 sealed. */
   seal: number
-  /** The owner's colour, for an adversary who can read the envelope. */
+  /** The owner's colour, for a party who can read the envelope. */
   tint?: string
   /** The stamp's colour. Every envelope carries one: its metadata. */
   stamp: string

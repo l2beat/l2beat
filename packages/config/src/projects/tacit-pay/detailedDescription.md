@@ -1,44 +1,50 @@
-Tacit Pay lets you shield ETH into a private balance, pay any Tacit address privately and withdraw any part to any address. Inside the pool, who pays whom and how much stays hidden, and a withdrawal does not show which deposit paid it. Deposits and withdrawals show address and amount.
+You shield ETH into a private balance, pay any Tacit address and withdraw any part to any address. Who pays whom and how much stays hidden inside the pool. A withdrawal does not show which deposit paid for it.
 
-The contracts have no owner, pause or upgrade. Users trust Tacit's relay, which sends spends by default. They also trust the Z DAO, a token vote that controls the app's name and the endpoints the app reads. Users can send their own spends and withdraw without Tacit.
+The contracts have no owner, pause or upgrade. Tacit's relay submits your transactions by default. You can also send them from a wallet. The Z DAO, a token vote, controls the app's name and its default relay. It can add RPC endpoints.
 
 ### Architecture
 
-A note is a private record of ETH, published only as a hash of its value, its owner's key and a random value. The TacitEvmPool holds all deposits, a tree of note hashes and the spent nullifiers. Spending a note publishes its nullifier, a hash only the owner can compute, which marks the note spent without naming it. Each transaction carries one proof that spends up to two notes and creates up to two. Each new note carries a memo with its value, encrypted to the recipient's view key. Wallets find their notes by decrypting memos on the device.
+A note is a private record of ETH. Onchain it is a hash of its value, its owner's key and a random value. The TacitEvmPool holds all deposits, a tree of note hashes and the spent nullifiers. A nullifier marks a note as spent without naming it. One proof spends up to two notes and creates up to two. Each new note carries a memo with its value, encrypted to the recipient's view key. Your app finds your notes by trying to decrypt every memo on your device.
 
 ### Deposit addresses
 
-A deposit address is an ordinary address derived from the user's keys. Anyone can pay it, and anyone can sweep its balance into the pool as a note for that user. The app issues a new one for each payer who asks. A payment link names one deposit address and carries a signature over it by the payee's view key.
+A deposit address is an ordinary address derived from your keys. Anyone can pay it. Anyone can sweep its balance into the pool as a note for you. You can create a new one for each payer. A payment link holds your Tacit address and by default a deposit address, signed with your view key. These addresses release only ETH. Other tokens sent there are stuck.
 
 ### Flow
 
-1. **Sign in.** Your wallet signs a fixed message, and the page derives your Tacit keys from the signature. Nothing goes onchain.
-2. **Shield.** You deposit from your wallet, or pay one of your deposit addresses from any wallet, which the relay then sweeps in. Your address and the amount are public.
-3. **Send.** The page proves on your device and the relay submits the proof. Only nullifiers, note hashes and encrypted memos become public.
-4. **Withdraw.** The relay pays the address and amount you choose and takes its fee from your balance. The recipient and amount are public, the change stays a note.
+1. **Sign in**: Your wallet signs a fixed message. The page derives your Tacit keys from the signature. Nothing goes onchain.
+2. **Shield**: You deposit from your wallet, or pay one of your deposit addresses from any wallet and let the relay sweep it. Your address and the amount are public.
+3. **Send**: The page makes the proof on your device and the relay submits it. Nullifiers, note hashes and encrypted memos become public.
+4. **Withdraw**: The relay submits your proof. The pool pays the address you chose and takes the relay's fee from your balance. Recipient and amount are public. The change stays a note.
 
 ### Keys
 
-All keys derive from one signature of the user's wallet over a fixed message, so whoever obtains that signature controls the funds. Contract wallets cannot sign in. A Tacit address holds the public key of the signature-derived key. It also holds three pool keys: one that checks spends, one behind each note's nullifier and one that payers encrypt memos to. A .wei, .gwei or .eth name can publish the address onchain in its `finance.tacit` text record, so payers can pay the name. Deposit addresses can be found again from the keys alone. Sign-in also takes a pasted 64-character key in place of the signature.
+Anyone with your sign-in signature controls the funds. Contract wallets cannot sign in.
+
+You can paste a random 64-character key instead, which no wallet signature reveals. If you lose the key, the funds are lost.
+
+A .wei, .gwei or .eth name can publish your Tacit address in its `finance.tacit` text record. Payers can then pay the name.
 
 ### App
 
-anon.wei is one HTML page stored as contract code on Ethereum, each version immutable. The reviewed version is the TacitPay8244 contract below. Save it from your own node with `cast call 0x0000000d42137547140b0812E1178F025e08bc49 "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > anon.html`, check that the file's sha256 is `3b94ab980316470756345dd754cd212dde57067e0ef95dce1531fcaecfde9c08` and serve it from localhost. Its sign-in note sends users to anon.wei.limo, which serves whichever version the Z DAO names. The page checks the proving files against pinned hashes.
-
-The page fills every unused output of a transaction with a dummy note of zero value, while other apps, such as tacit.finance, leave it empty. Onchain, each transaction therefore shows whether anon.wei made it. Sweeps of deposit addresses fill one output in every app, so anon.wei's withdrawals hide among anon.wei's deposits and all sweeps.
+anon.wei is one HTML page stored as contract code on Ethereum. No one can change a published version. The reviewed one is the TacitPay8244 contract below. anon.wei.limo is a gateway that serves whichever version the Z DAO names. [Check the page by its hash](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-app.md) and open your saved copy. The page checks the proving files it downloads against hashes it contains.
 
 ### Network
 
-The page reads the chain through public RPC nodes and syncs from the relay's history feed. It keeps a feed page only where the tree it builds matches a root the pool has held. The feed can hide a note, which Rebuild recovers from chain logs. Under Endpoints the user can set their own node and another relay or none. A wallet pointed at an own Ethereum node also sends its transactions through it, which shows the node's IP to its peers with each shield.
+The app reads the chain through public RPC endpoints and gets the pool's history from the relay. It checks every note hash against the pool. The relay can still hold back a note's memo. The note then looks missing. The Rebuild button finds it in Ethereum's logs.
+
+Under Endpoints you can set your own node and another relay or none. A wallet that uses your node also sends the shield through it. The node's peers then see its IP address.
 
 ### Exits
 
-Any account can submit a proof, and the proof fixes recipient, amount, relayer and fee, so a relayer can change none of them. A withdrawal that creates no notes cannot be made stale by other transactions. Any account can sweep a deposit address, and its owner can do so without a fee.
+Any account can submit your proof. If another transaction lands first, the proof expires and the page makes a new one. You can sweep your own deposit addresses without a fee.
 
 ### Fees
 
-The contracts take no fee. The relay charges the transaction's gas plus a margin, which the page checks against a ceiling. Sweeping a deposit address costs at most 0.25% of its balance, and the relay sweeps only balances that cover its gas.
+The contracts take no fee. The relay charges gas plus a margin, which the page checks against a ceiling. A sweep costs at most 0.25% of the balance. The relay sweeps only balances that cover its gas.
 
 ### Anonymity set
 
-The set counts each account that sent a deposit into the ETH pool on Ethereum. A deposit through a deposit address counts the account that sent the sweep, usually the relay. Accounts that withdraw their deposits back to themselves still count, though they hide no one.
+A transaction has two slots for new notes (outputs). anon.wei fills an unused slot with a note of zero value. Wallets such as tacit.finance leave it empty, which anyone can see onchain. A withdrawal from anon.wei hides only among deposits of the same kind and sweeps, which look the same in every wallet.
+
+The chart shows more accounts than the rating counts. It includes depositors from every wallet and those who later withdrew to themselves. When a deposit address is swept, it counts the account that sent the sweep, usually the relay.

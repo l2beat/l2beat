@@ -1,0 +1,6 @@
+{
+  "term": "Relayer",
+  "match": ["Relayers"],
+  "definition": "A service that sends a transaction for you and pays its gas. The gas payment then does not reveal your other accounts.",
+  "isSpicy": false
+}

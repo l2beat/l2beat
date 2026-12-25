@@ -47,7 +47,7 @@ export function renderBn254FlowsMarkdown(tracker: Bn254Tracker): string {
     '',
     '## Protocols',
     '',
-    '| Protocol | Value secured | Net flow since advisory | Withdrawn since advisory | Deposited since advisory | Onchain exit window |',
+    '| Protocol | Value secured | Net flow since advisory | Withdrawn since advisory | Deposited since advisory | Keyholders (take) |',
     '| --- | --- | --- | --- | --- | --- |',
   )
   for (const protocol of tracker.protocols) {
@@ -56,7 +56,7 @@ export function renderBn254FlowsMarkdown(tracker: Bn254Tracker): string {
         protocol.valueSecured !== undefined
           ? formatCurrency(protocol.valueSecured, 'usd')
           : 'no data'
-      } | ${formatFlow(protocol.flows, formatNetFlowMarkdown)} | ${formatFlow(protocol.flows, (flows) => `${formatCurrency(flows.withdrawalsUsd, 'usd')} (${formatInteger(flows.withdrawalsCount)})`)} | ${formatFlow(protocol.flows, (flows) => `${formatCurrency(flows.depositsUsd, 'usd')} (${formatInteger(flows.depositsCount)})`)} | ${protocol.exitWindow.value}: ${escapeCell(protocol.exitWindow.description)} |`,
+      } | ${formatFlow(protocol.flows, formatNetFlowMarkdown)} | ${formatFlow(protocol.flows, (flows) => `${formatCurrency(flows.withdrawalsUsd, 'usd')} (${formatInteger(flows.withdrawalsCount)})`)} | ${formatFlow(protocol.flows, (flows) => `${formatCurrency(flows.depositsUsd, 'usd')} (${formatInteger(flows.depositsCount)})`)} | ${protocol.keyholders.value}: ${escapeCell(protocol.keyholders.description)} |`,
     )
   }
 

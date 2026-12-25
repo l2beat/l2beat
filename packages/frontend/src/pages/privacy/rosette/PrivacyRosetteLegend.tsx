@@ -1,41 +1,40 @@
-import type { PrivacyAdversarySentiment } from '@l2beat/config'
 import { CustomLink } from '~/components/link/CustomLink'
+import { PARTY_RATING } from '~/components/parties/partyDetails'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { PizzaRosetteIcon } from '~/components/rosette/pizza/PizzaRosetteIcon'
 import type { RosetteValue } from '~/components/rosette/types'
 import { cn } from '~/utils/cn'
 import { sentimentToOpaqueBgColor } from '~/utils/sentiment'
-import { PRIVACY_ADVERSARY_VERDICT } from '../adversaries/privacyAdversaryUi'
 import { PRIVACY_METHODOLOGY_PATH } from '../methodology/paths'
 
-const LEGEND: {
-  sentiment: PrivacyAdversarySentiment
-  description: string
-}[] = [
+const LEGEND = [
   {
     sentiment: 'good',
-    description:
-      "The promise holds for a careful user with the app's own settings.",
+    label: 'Low risk',
+    description: 'You do not depend on this party.',
   },
   {
     sentiment: 'warning',
-    description:
-      'The promise holds only with significant extra work, like a custom build or your own servers.',
+    label: 'Limited risk',
+    description: 'You depend on it within a limit.',
   },
   {
     sentiment: 'bad',
-    description: 'The promise breaks, and no reasonable effort prevents that.',
+    label: 'High risk',
+    description: 'You depend on it without a limit.',
   },
-]
-
-const EXAMPLE_ROSETTE: RosetteValue[] = (
-  ['good', 'warning', 'good', 'bad', 'good'] as const
-).map((sentiment, i) => ({
-  name: `Adversary ${i + 1}`,
-  value: PRIVACY_ADVERSARY_VERDICT[sentiment],
-  sentiment,
+] as const
+const EXAMPLE_ROSETTE: RosetteValue[] = [
+  'Public',
+  'App',
+  'Servers',
+  'Keyholders',
+  'Codebreaker',
+].map((name, i) => ({
+  name,
+  value: '',
+  sentiment: LEGEND[i % 3]?.sentiment ?? 'good',
 }))
-
 export function PrivacyRosetteLegend({ className }: { className?: string }) {
   return (
     <PrimaryCard
@@ -49,18 +48,16 @@ export function PrivacyRosetteLegend({ className }: { className?: string }) {
       />
       <div className="flex min-w-0 flex-1 flex-col gap-3 lg:flex-row lg:items-center lg:gap-8">
         <div className="lg:w-64 lg:shrink-0">
-          <h2 className="font-semibold text-heading-16">
-            How to read the privacy rosette
-          </h2>
+          <h2 className="font-semibold text-heading-16">Sovereignty</h2>
           <p className="mt-1 text-pretty text-label-value-13 text-secondary leading-4">
-            Each slice is one adversary testing the protocol's privacy promise.{' '}
+            {PARTY_RATING} Select a property to compare projects.{' '}
             <CustomLink href={PRIVACY_METHODOLOGY_PATH}>
               Read the methodology
             </CustomLink>
           </p>
         </div>
         <ul className="grid min-w-0 flex-1 gap-x-6 gap-y-2 md:grid-cols-3">
-          {LEGEND.map(({ sentiment, description }) => (
+          {LEGEND.map(({ sentiment, description, label }) => (
             <li
               key={sentiment}
               className="flex items-start gap-2 text-label-value-13 text-secondary leading-4"
@@ -72,9 +69,7 @@ export function PrivacyRosetteLegend({ className }: { className?: string }) {
                 )}
               />
               <span>
-                <span className="font-medium text-primary">
-                  {PRIVACY_ADVERSARY_VERDICT[sentiment]}:
-                </span>{' '}
+                <span className="font-medium text-primary">{label}</span>{' '}
                 {description}
               </span>
             </li>

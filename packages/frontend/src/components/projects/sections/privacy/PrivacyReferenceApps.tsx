@@ -1,14 +1,13 @@
 import { Fragment, type ReactNode } from 'react'
 import { CustomLink } from '~/components/link/CustomLink'
+import { ChevronIcon } from '~/icons/Chevron'
 import { CustomLinkIcon } from '~/icons/Outlink'
-import {
-  PRIVACY_CHIP_BASE_CLASS_NAME,
-  PRIVACY_EXPOSURE_CHIP_CLASS_NAME,
-} from '~/pages/privacy/adversaries/privacyAdversaryUi'
+import { PRIVACY_CHIP_BASE_CLASS_NAME } from '~/pages/privacy/privacyChips'
 import {
   type DeliveryPart,
   getCheckedAppSourceLabel,
   getReferenceAppDelivery,
+  getReferenceAppLabel,
   getReferenceAppSince,
   getReferenceAppSource,
   REFERENCE_APP,
@@ -17,6 +16,7 @@ import type { PrivacyReferenceApp } from '~/server/features/privacy/utils/getPri
 import { cn } from '~/utils/cn'
 import { formatDate } from '~/utils/dates'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
+import { openLinkedDetails } from '../openLinkedDetails'
 import { DeliveryIcon } from './PrivacyDelivery'
 
 const CHIPS = {
@@ -28,18 +28,43 @@ const CHIPS = {
   },
   checked: {
     label: REFERENCE_APP.checkedChip,
-    className: PRIVACY_EXPOSURE_CHIP_CLASS_NAME.exposed,
+    className: 'text-[#5D1111] bg-[#FFC9C9] border-[#E06565]',
   },
 } as const
 
 /** The reference app first, then the other apps checked against it. */
-export function PrivacyReferenceApps({ app }: { app: PrivacyReferenceApp }) {
+export function PrivacyReferenceApps({
+  app,
+  software,
+}: {
+  app: PrivacyReferenceApp
+  software?: string
+}) {
+  const otherApps = app.checkedApps.length
   const source = getReferenceAppSource(app, formatDate)
   const delivery = getReferenceAppDelivery(app)
 
   return (
-    <div className="mt-4 flex flex-col gap-2">
-      <div className="flex items-baseline justify-between gap-2">
+    <details
+      ref={openLinkedDetails}
+      id={REFERENCE_APP.detailsId}
+      className="group/apps mt-4 scroll-mt-section-nav rounded-lg border border-divider"
+    >
+      <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg px-3 py-2.5 marker:hidden hover:bg-surface-secondary md:px-4 [&::-webkit-details-marker]:hidden">
+        <img src={app.iconUrl} alt="" className="size-6 shrink-0 rounded-sm" />
+        <span className="flex min-w-0 grow flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+          <span className="text-paragraph-14">
+            Reference app <strong>{getReferenceAppLabel(app)}</strong>
+          </span>
+          <span className="text-paragraph-13 text-secondary">
+            {otherApps
+              ? `Build details and ${otherApps} other ${otherApps === 1 ? 'app' : 'apps'}`
+              : 'Build details'}
+          </span>
+        </span>
+        <ChevronIcon className="size-3.5 shrink-0 transition-transform group-open/apps:rotate-180" />
+      </summary>
+      <div className="flex items-baseline justify-between gap-2 border-divider border-t px-4 pt-3">
         <span className="font-medium text-paragraph-12 uppercase tracking-wide">
           {REFERENCE_APP.listTitle}
         </span>
@@ -50,7 +75,7 @@ export function PrivacyReferenceApps({ app }: { app: PrivacyReferenceApp }) {
           {REFERENCE_APP.methodologyLink}
         </CustomLink>
       </div>
-      <ul className="divide-y divide-divider rounded-lg border border-divider">
+      <ul className="divide-y divide-divider">
         <AppRow
           iconUrl={app.iconUrl}
           name={app.name}
@@ -101,6 +126,7 @@ export function PrivacyReferenceApps({ app }: { app: PrivacyReferenceApp }) {
               )}
             </p>
           )}
+          {software && <p className="mt-2 text-paragraph-14">{software}</p>}
         </AppRow>
         {app.checkedApps.map((checkedApp) => (
           <AppRow
@@ -134,7 +160,7 @@ export function PrivacyReferenceApps({ app }: { app: PrivacyReferenceApp }) {
           </AppRow>
         ))}
       </ul>
-    </div>
+    </details>
   )
 }
 

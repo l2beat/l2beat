@@ -26,9 +26,9 @@ export function PrivacyMethodologyPage({
     <PublicationLayout publication={publication} wide {...props}>
       <Section>{sections.intro}</Section>
       <PoolLensFigure data={figures} />
+      <Section>{sections.parties}</Section>
       <Section>{sections.ratings}</Section>
       <CrowdFigure />
-      <Section>{sections.adversaries}</Section>
       <Section>{sections.ipHidingRoutes}</Section>
       <Section>{sections.referenceApp}</Section>
       <Section>{sections.categories}</Section>

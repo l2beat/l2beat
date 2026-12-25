@@ -1,16 +1,11 @@
 import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { moneroCakeWalletAdversaries } from './adversaries'
 import { moneroCakeWalletCompliance } from './compliance'
-import { moneroCakeWalletRiskSummary } from './riskSummary'
+import { moneroCakeWalletAdvice, moneroCakeWalletParties } from './parties'
 
 export const moneroCakeWallet: BaseProject = {
   id: ProjectId('monero-cake-wallet'),
@@ -28,7 +23,7 @@ export const moneroCakeWallet: BaseProject = {
   },
   display: {
     description:
-      "A shielded ledger round trip: Cake Wallet's swap screen moves Ethereum funds into Monero and back, handing each leg to a centralized instant exchange.",
+      'Cake Wallet swaps Ethereum assets into Monero and back through custodial exchange services.',
     detailedDescription: readProjectMarkdown(
       'monero-cake-wallet',
       'detailedDescription',
@@ -55,6 +50,7 @@ export const moneroCakeWallet: BaseProject = {
     },
     badges: [],
   },
+  parties: moneroCakeWalletParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
@@ -79,7 +75,7 @@ export const moneroCakeWallet: BaseProject = {
           name: 'Unstoppable Wallet',
           icon: 'unstoppable',
           finding:
-            "Routes every swap through Unstoppable's own server, which records each leg's payout and refund addresses and deposit transaction hash.",
+            "Routes every swap through Unstoppable's server. It records your payout address, refund address and deposit transaction.",
           fix: 'Request quotes and create orders with each swap service directly.',
           source:
             'https://github.com/horizontalsystems/unstoppable-wallet-android/blob/70f0e2e2f0f45a7ce84d9413af8c85b07a029f8b/walletkit/src/main/java/io/horizontalsystems/walletkit/modules/multiswap/providers/USwapProvider.kt#L1375-L1399',
@@ -88,7 +84,7 @@ export const moneroCakeWallet: BaseProject = {
           name: 'Coin Wallet',
           icon: 'coin-wallet',
           finding:
-            "Creates every swap on Coin Wallet's server, signed by the wallet's device key, so Coin Wallet can link the deposit and exit addresses.",
+            "Creates every swap on Coin Wallet's server, signed with one key of your device. Coin Wallet can link your deposit and exit addresses.",
           fix: 'Create swap orders with each service directly, without the device key.',
           source:
             'https://github.com/CoinSpace/CoinSpace/blob/360dd36d5712e48af97a8dd7d758b567bf76bc18/web/src/lib/exchanges/BaseExchange.js#L168-L182',
@@ -97,7 +93,7 @@ export const moneroCakeWallet: BaseProject = {
           name: 'Stack Wallet',
           icon: 'stack-wallet',
           finding:
-            "Its built-in Tor skips Ethereum, so Stack's Ethereum node gets every balance lookup with the user's IP.",
+            "Its built-in Tor skips Ethereum. Stack's Ethereum node gets every balance lookup with your IP address.",
           fix: 'Route the Ethereum client through the built-in Tor, like its other coins.',
           source:
             'https://github.com/cypherstack/stack_wallet/blob/7ce7b34f260f7bb481ee50e2ebebebfb42c2ed1c/lib/wallets/wallet/impl/ethereum_wallet.dart#L144-L151',
@@ -106,7 +102,7 @@ export const moneroCakeWallet: BaseProject = {
           name: 'Edge',
           icon: 'edge-wallet',
           finding:
-            "Its Nym mixnet setting covers wallet sync only, so swap services get the payout and refund addresses with the user's IP.",
+            'Its Nym setting covers only the wallet sync. Swap services get your payout and refund addresses with your IP address.',
           fix: 'Send swap quotes and orders through the mixnet when it is on.',
           source:
             'https://github.com/EdgeApp/edge-exchange-plugins/blob/95cc660b865e36528083959816856f790471a86b/src/swap/central/changenow.ts#L196-L215',
@@ -115,10 +111,10 @@ export const moneroCakeWallet: BaseProject = {
           name: 'Atomic Wallet',
           icon: 'atomic-wallet',
           finding:
-            "Has no Tor or proxy option, so Atomic's servers get the user's IP with every wallet address they sync.",
+            "Has no Tor or proxy setting. Atomic's servers get your IP address with every wallet address they sync.",
           fix: 'Add built-in Tor that carries every request.',
           source: 'https://atomicwallet.io/downloads',
-          checked: '2026-10-27',
+          checked: '2026-12-16',
         },
       ],
     },
@@ -127,44 +123,20 @@ export const moneroCakeWallet: BaseProject = {
     anonymitySet: {
       type: 'not-applicable',
       description:
-        'Each Monero spend hides among the 16 members of its ring, and each self-transfer multiplies the candidates by about 30.',
+        'Each Monero spend names 16 possible outputs. Each transfer to yourself multiplies the candidates by at least 16.',
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            "Monero has no admin key, and XMR between swaps sits under the user's own seed.",
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            "Cake builds the APK that holds the user's seed, and it does not rebuild from the source.",
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            'Each swap pays the deposit address the swap service returns, and the confirm screen shows only the payout address.',
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          'Deposit and payout both depend on the swap service. If it stops, funds in transit are lost or refunded at its discretion.',
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        'Cake Wallet and Monero are open source, but Cake states that its release builds do not reproduce from that source.',
-    },
+    software:
+      'Cake Wallet and Monero are open source. Cake states that its release builds are not reproducible.',
     attributes: [
       PRIVACY_ATTRIBUTES.bridged,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: moneroCakeWalletAdversaries,
-    riskSummary: moneroCakeWalletRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which Ethereum deposit belongs to which later payout. Both Ethereum transfers are public.',
+    },
+    advice: moneroCakeWalletAdvice,
     compliance: moneroCakeWalletCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown(

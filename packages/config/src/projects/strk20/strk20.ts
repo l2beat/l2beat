@@ -2,16 +2,11 @@ import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { strk20Adversaries } from './adversaries'
 import { strk20Compliance } from './compliance'
-import { strk20RiskSummary } from './riskSummary'
+import { strk20Advice, strk20Parties } from './parties'
 
 const STRK20_POOL = {
   chain: 'starknet',
@@ -112,7 +107,7 @@ export const strk20: BaseProject = {
   },
   display: {
     description:
-      "A shielded ledger on Starknet for any ERC-20 token, with private transfers and DeFi, where one auditor key can decrypt every user's history.",
+      "Hold ERC-20 tokens on Starknet in a shielded balance, pay other users privately and use DeFi. One auditor key opens every user's history.",
     detailedDescription: readProjectMarkdown('strk20', 'detailedDescription'),
     links: {
       documentation: [
@@ -148,6 +143,7 @@ export const strk20: BaseProject = {
       type: 'general',
     },
   ],
+  parties: strk20Parties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
@@ -175,7 +171,7 @@ export const strk20: BaseProject = {
           name: 'Ready extension',
           icon: 'ready',
           finding:
-            "Sends the account and viewing key to Ready's servers, with no setting for a self-run discovery service.",
+            "Sends your account and viewing key to Ready's servers. No setting lets you run your own discovery service.",
           fix: 'Let users set their own discovery service and prover, as Bramble does.',
           source:
             'https://chromewebstore.google.com/detail/dlcobpjiigpikoobohmabehhmhfoodbb',
@@ -185,7 +181,7 @@ export const strk20: BaseProject = {
           name: 'Xverse extension',
           icon: 'xverse',
           finding:
-            'Its privacy servers refuse many Tor exits, so the user retries circuits or sends their IP with the account and viewing key.',
+            'Its servers receive your account and viewing key and refuse many Tor exits. Without a working exit they also get your IP address.',
           fix: 'Accept Tor connections on its privacy servers.',
           source:
             'https://chromewebstore.google.com/detail/idnnbdplmphpflfnlkomgpfbpcgelopg',
@@ -195,7 +191,7 @@ export const strk20: BaseProject = {
           name: 'Haven web app',
           icon: 'haven',
           finding:
-            "Reads the account's balances and transfers through PublicNode's public RPC, with no setting for the user's own node.",
+            'Reads your balances and transfers through PublicNode. No setting lets you use your own node.',
           fix: 'Let users set their own RPC, as Bramble does.',
           source: 'https://go.haven.hn',
           checked: '2026-12-21',
@@ -204,7 +200,7 @@ export const strk20: BaseProject = {
           name: 'OffMarket web app',
           icon: 'offmarket',
           finding:
-            'Reports each deposit, trade and settled position to FullStory, a session recorder that is always on, so FullStory can link them.',
+            'Reports each deposit, trade and settled position to FullStory, a session recorder that is always on. FullStory can link them.',
           fix: 'Remove FullStory from the pages that handle private actions.',
           source: 'https://offmarket.cx',
           checked: '2026-12-21',
@@ -213,44 +209,20 @@ export const strk20: BaseProject = {
     },
     trackedOn: ['starknet'],
     tokens: getPrivacyTokens(),
-    zkCatalogId: ProjectId('stwo'),
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'The governance multisig can instantly upgrade the pool and the anonymizer that owns every shadow account.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The release zip, loaded unpacked, rebuilds from public source and changes only when the user installs another.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            "The account signs only calls the app built, and the app rebuilds the paymaster's data before signing.",
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          "The prover and discovery service are open and self-hostable. StarkWare's permissioned sequencer alone checks client proofs and includes pool transactions, so users cannot exit without it.",
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        "The pool contract, SDK, discovery service and prover are open source. The deployed pool, anonymizer and bridge helpers rebuild from their published source. Source for the Endur and escrow helpers is not published, and AVNU's helper is not rebuilt. Bramble's store build matches a rebuild of its tag.",
-    },
+    zkCatalogIds: [ProjectId('stwo')],
+    software:
+      "The pool contract, the SDK, the discovery service and the prover are open source. The deployed pool, the anonymizer and the helper contracts for bridges rebuild from source. Bramble's release rebuilds from its tag. The helpers for the staking app Endur and for escrow are unpublished. AVNU's helper is not rebuilt.",
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.defi,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: strk20Adversaries,
-    riskSummary: strk20RiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides amounts, senders and the link between deposit and withdrawal inside the pool. The first payment to each new contact names the recipient.',
+    },
+    advice: strk20Advice,
     compliance: strk20Compliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('strk20', 'upgradesAndGovernance'),

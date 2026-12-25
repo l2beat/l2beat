@@ -1,34 +1,42 @@
-STRK-20 lets the user shield any ERC-20 token on Starknet, send it privately, use it in DeFi and withdraw it to any address. Senders, amounts and which deposit funds which withdrawal stay hidden inside the pool. Deposits, withdrawals, the first payment to each new contact and DeFi calls are public.
+You shield ERC-20 tokens on Starknet, send them privately to other users, use them in DeFi and withdraw to any address. Senders, amounts and which deposit funds which withdrawal stay hidden. Deposits, withdrawals and DeFi calls are public.
 
-Users trust the holder of the auditor key, which can decrypt every user's history, and the holder of the screener key, which approves deposits. A multisig can upgrade the [pool](https://voyager.online/contract/0x040337b1af3c663e86e333bab5a4b28da8d4652a15a69beee2b677776ffe812a) and the contract that owns every shadow account without delay. Leaving needs StarkWare's sequencer, which alone checks proofs and includes pool transactions.
+Every deposit from a Starknet address needs a signature from the screener, a service that checks the address. A multisig can upgrade the [pool](https://voyager.online/contract/0x040337b1af3c663e86e333bab5a4b28da8d4652a15a69beee2b677776ffe812a) at once.
 
 ### Architecture
 
-Each user registers a viewing key, which the pool stores encrypted to the auditor key. Payments travel over channels: the first payment to a contact opens one and names the recipient, later ones only add encrypted notes. A private transfer needs a registered recipient, and registering takes a transaction and fee from the recipient's own account. A note holds an amount of one token, and spending it publishes a nullifier. DeFi actions use open notes, whose amount a helper contract fills after the swap or loan.
+Your balance is a set of encrypted notes in one pool for all tokens. Spending a note publishes its nullifier, a mark that blocks a second spend. A zero-knowledge proof shows that you own the note without revealing which one it is.
+
+Payments travel over channels. The first payment to a contact opens one and names the recipient. Later payments only add encrypted notes. A recipient must register first, from their own Starknet account.
 
 ### Flow
 
-1. **Register.** The wallet publishes your viewing key, encrypted to the auditor key.
-2. **Deposit.** The holder of the screener key signs off on your address, and the pool takes the tokens and creates a note. Address, token and amount are public.
-3. **Transfer.** The wallet proves offchain that you may spend your notes and creates notes for the recipient. A paymaster submits the transaction and takes its fee from your notes.
-4. **Withdraw.** The pool pays out to any address. Recipient, token and amount are public, and the withdrawing user is encrypted to the auditor key.
+1. **Register**: Your wallet publishes your viewing key, encrypted to the auditor key.
+2. **Deposit**: The screener checks your address for links to crime, sanctions and services that hide the origin of funds. If it refuses, the tokens stay with you. Otherwise the pool creates a note. Address, token and amount are public.
+3. **Transfer**: The prover proves that you can spend your notes. By default it sits behind the gateway of Starknet Holdings, which publishes the wallet Bramble. A paymaster submits the transaction and takes its fee from your notes.
+4. **Withdraw**: The pool pays any address. Recipient, token and amount are public. Your own address is published encrypted to the auditor key.
 
 ### Shadow accounts
 
-A shadow account is a contract the pool deploys for one user, app and index. The pool withdraws tokens to it, runs the app's calls through it and moves the results back into the user's notes. Shadow account addresses derive from the user's viewing key, so whoever holds that key can find them. The [anonymizer](https://voyager.online/contract/0x04f33230dc57855c6e7eabe66dfa0fde82c5458fd0e54827cdb7cb4c474888a7) owns every shadow account and can move what it holds.
+DeFi apps can act for you through a shadow account, a contract that the pool deploys for one user and one app. The pool sends tokens to it, runs the app's calls and returns the results as notes. Anyone with your viewing key can find your shadow accounts.
+
+The [anonymizer](https://voyager.online/contract/0x04f33230dc57855c6e7eabe66dfa0fde82c5458fd0e54827cdb7cb4c474888a7) contract owns every shadow account. Whoever upgrades it can take what the accounts hold.
 
 ### Keys
 
-The user's Starknet account signs every action, and their viewing key decrypts their notes. The app derives the viewing key on the device from a signature of the account key. Registration cannot be changed, so a leaked viewing key exposes the user's history for good.
+Your Starknet account signs every action. Your viewing key decrypts your notes. The app derives it on the device from a signature of the account key. A spend needs both keys.
+
+You cannot replace a registered viewing key. A leaked one exposes your past and future payments for good.
 
 ### App
 
-The app is an open-source Chromium extension that Starknet Holdings publishes. Each GitHub release carries the store build as a zip, which Chrome loads unpacked in developer mode. That install holds its own wallet and does not update itself. By default the app talks to Starknet Holdings' gateway, which forwards note discovery to StarkWare's discovery service and relayed transactions to AVNU's paymaster. Starknet Holdings' Starkscan serves activity, NFTs and staking. The settings point the RPC, discovery service, prover and paymaster elsewhere. The gateway stays the fallback RPC, and every shield to the user's own balance asks it for sponsorship. A self-run discovery service and [prover](https://github.com/starkware-libs/sequencer/tree/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover) (heavy hardware) keep the viewing key from the gateway for transfers and withdrawals. Deposits need a prover with screening credentials, which receives it.
+Bramble is an open-source browser extension from Starknet Holdings. Each GitHub release includes the Chrome Web Store build as a zip. Chrome updates the store version automatically.
+
+### Network
+
+By default Bramble sends your viewing key to Starknet Holdings' gateway, which passes it to StarkWare's discovery service to find your notes. The gateway submits private transactions through the paymaster of the exchange AVNU. Starknet Holdings' explorer Starkscan supplies activity, NFTs and staking.
+
+The settings accept your own RPC, discovery service, [prover](https://github.com/starkware-libs/sequencer/tree/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover) and paymaster. For the prover StarkWare [recommends](https://github.com/starkware-libs/sequencer/blob/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover/README.md?plain=1#L452-L462) 48 virtual processors and 96 GB of memory. [On a PC with 24 GB](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md) a proof took about 20 seconds. Bramble gives up after 30. The published image runs only on AMD processors. Bramble still falls back to the gateway's RPC and asks it to sponsor each deposit to your own balance.
 
 ### Fees
 
-Every pool transaction pays a fixed STRK fee, which governance can change at any time, plus gas. Paymasters take their cost from the user's notes.
-
-### Anonymity set
-
-One pool holds every token, but each token forms its own set. Registered users are the upper bound.
+Every pool transaction pays a fixed STRK fee plus gas. Two multisigs [can change this fee](#upgrades-and-governance) at any time.

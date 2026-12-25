@@ -1,0 +1,202 @@
+import { defineParties, noProofs } from '../../common/parties'
+import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
+import type { PrivacyAdviceStep } from '../../types'
+
+const STEALTH =
+  'https://github.com/cloakedxyz/clkd-stealth/blob/9eb359efdd4ea31f5504bf81e57dcfe6f966dc14/src/'
+const VERIFICATION =
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/cloaked/'
+
+const RELEASE = {
+  to: 'good',
+  text: 'Publish the source and a build recipe that gives the same hash. Put each release, vault included, on IPFS and let the backup file unlock the account there.',
+} as const
+
+const CROWD = {
+  to: 'good',
+  text: 'Reach 10,000 addresses that have paid the fee account on any chain. Or let each account claim one public token at a separate address and reach 1,000 claims.',
+} as const
+
+const FEE_PAYERS = {
+  title: '7,075 addresses paid the fee Safe on five chains by 24 December 2026',
+  url: VERIFICATION + 'verificationSteps-anonymity.md',
+  checked: '2026-12-25',
+}
+
+const RECOVERY = {
+  title: 'Deriving and spending from an address that Cloaked never issued',
+  url: VERIFICATION + 'verificationSteps-recovery.md',
+  checked: '2026-12-24',
+}
+
+export const cloakedParties = defineParties({
+  scope:
+    'Sign up with a passkey, receive ETH at a fresh Ethereum address and spend it in the web app. The ratings exclude names, payment links, swaps and Incognito.',
+  public: {
+    privacy: {
+      sentiment: 'warning',
+      text: "About 7,000 addresses have paid Cloaked's fee account on five chains. At ten addresses per user that makes about 700 users. Any of them could own your address.",
+      improvement: CROWD,
+      sources: [FEE_PAYERS],
+    },
+  },
+  app: {
+    who: 'Cloaked, which hosts the web app and its signing vault',
+    privacy: {
+      sentiment: 'bad',
+      text: 'Cloaked can change the page at any visit and read every payment you receive.',
+      improvement: RELEASE,
+      sources: [{ section: 'reference-app', title: 'Hosted web app' }],
+    },
+    safety: {
+      sentiment: 'bad',
+      text: 'A changed page can copy your spending key when you unlock the vault.',
+      improvement: RELEASE,
+      sources: [
+        { section: 'reference-app', title: 'Hosted web app' },
+        {
+          title: 'The passkey output becomes the spending key',
+          url: STEALTH + 'client/genKeys.ts#L7-L67',
+        },
+      ],
+    },
+  },
+  servers: {
+    who: "Cloaked's API, indexer and relayer",
+    privacy: {
+      sentiment: 'bad',
+      text: "Cloaked's server holds your viewing key and sees every payment you receive.",
+
+      improvement: {
+        to: 'good',
+        text: "Create each address and find payments on the device with a new viewing key that never leaves it. Read the chain and send payments through the user's own RPC or a built-in IP-hiding route.",
+      },
+      sources: [
+        {
+          title: 'Viewing key and public spending key shared with the server',
+          url: STEALTH + 'client/deriveServerBoundKeys.ts#L10-L53',
+        },
+        {
+          title: 'The vault posts the viewing key of a passkey account',
+          url:
+            VERIFICATION +
+            'verificationSteps-recovery.md#fields-the-vault-signs',
+          checked: '2026-12-25',
+        },
+      ],
+    },
+    liveness: {
+      sentiment: 'bad',
+      text: "Cloaked's server gives each address a number that you need to compute its key. It can lock your funds behind a number too high to search for. The open recovery tool tries numbers in order and finds only low ones.",
+
+      improvement: {
+        to: 'warning',
+        text: 'Let the vault refuse address numbers above 100,000.',
+      },
+      sources: [
+        {
+          title: 'Addresses at numbers that no search reaches',
+          url:
+            VERIFICATION +
+            'verificationSteps-recovery.md#highest-address-number',
+          checked: '2026-12-24',
+        },
+        RECOVERY,
+      ],
+    },
+    safety: {
+      sentiment: 'warning',
+      text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed, execute it anyway and let your second try go through as well. You then pay twice.',
+      improvement: {
+        to: 'good',
+        text: 'Let the vault sign a second try only from the same address with the sequence number of the first.',
+      },
+      sources: [
+        {
+          title: 'Checks of the vault before a send',
+          url:
+            VERIFICATION +
+            'verificationSteps-recovery.md#fields-the-vault-signs',
+          checked: '2026-12-25',
+        },
+      ],
+    },
+  },
+  keyholders: {
+    who: 'Two keys that each control all Cloaked names',
+    privacy: {
+      sentiment: 'good',
+      text: 'The two keys only decide how names resolve. A payer who has your address looks up no name.',
+      sources: [{ section: 'upgrades-and-governance' }],
+    },
+    liveness: {
+      sentiment: 'good',
+      text: 'Your address is a plain account. The two name keys have no power over it.',
+      sources: [
+        {
+          title: 'The spending key and a shared secret give the address key',
+          url: STEALTH + 'client/genStealthPrivateKey.ts#L17-L34',
+        },
+        { section: 'upgrades-and-governance' },
+      ],
+    },
+    safety: {
+      sentiment: 'good',
+      text: 'Only a key derived from your spending key controls the address. The two keys can redirect payments to your name, which the scope excludes.',
+      sources: [
+        {
+          title: "The address is built from the recipient's public key",
+          url: STEALTH + 'shared/genStealthAddress.ts#L12-L46',
+        },
+        { section: 'upgrades-and-governance' },
+      ],
+    },
+  },
+  codebreaker: {
+    privacy: {
+      sentiment: 'warning',
+      text: 'Breaking elliptic curves does not link the addresses of a passkey account. The app publishes nothing onchain that ties an address to an account. You hide among about 700 users.',
+      improvement: CROWD,
+      sources: [
+        {
+          title: 'Two passkey outputs give the spending and viewing keys',
+          url: STEALTH + 'client/genKeys.ts#L7-L67',
+        },
+        {
+          title: 'A hashed secret separates each address key',
+          url: STEALTH + 'client/genStealthPrivateKey.ts#L17-L34',
+        },
+        FEE_PAYERS,
+      ],
+    },
+    safety: noProofs({
+      title: "The address is built from the recipient's public key",
+      url: STEALTH + 'shared/genStealthAddress.ts#L12-L46',
+    }),
+  },
+})
+
+export const cloakedAdvice: PrivacyAdviceStep[] = [
+  {
+    name: 'Set up',
+    text: `${A.ipHidingRoute('a regular browser')} ${toolLink('torBrowser')} blocks passkeys. Cloaked still sees every payment, without your IP address.`,
+    outside: true,
+  },
+  {
+    name: 'Sign up',
+    text: "Create your account with a passkey and a username that says nothing about you. Open Backup under the gear icon, download the file and keep its password, since the passkey works only on Cloaked's domain. Link no ENS name of yours.",
+  },
+  {
+    name: 'Receive',
+    text: 'Create a fresh address for each payment. Click its shield icon and use the address only if "Address matched your keys on this device" appears. Share the address itself, since Cloaked chooses the address behind a name or a payment link.',
+  },
+  {
+    name: 'Spend',
+    text: 'On the send screen open "Select addresses" and tick a single address. Paste an address with no public link to you instead of a name, which Cloaked resolves. Space out related payments and avoid distinctive amounts.',
+  },
+  {
+    name: 'Check',
+    text: 'If a send shows as failed, look up its sending address on a block explorer. If the funds are still there, send again from that address only. Once it is empty, the first send can no longer go through.',
+    outside: true,
+  },
+]

@@ -2,8 +2,7 @@ import type { PrivacyCategory } from '../types'
 
 /**
  * The mechanism a project deploys, read from its code.
- * A project that fails to deliver its category's promise
- * keeps the category and gets red adversary cells.
+ * A project keeps its category even when a party can see the promised secret.
  */
 export const PRIVACY_CATEGORIES = {
   anonymousAccess: {

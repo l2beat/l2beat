@@ -1,5 +1,5 @@
 import { definePrivacyCompliance } from '../../common/privacyCompliance'
-import { REFERENCE_APP } from './adversaries'
+import { REFERENCE_APP } from './parties'
 
 // @hinkal/common 0.4.1, the SDK the extension bundles.
 const SDK = 'https://unpkg.com/@hinkal/common@0.4.1/common/src/'

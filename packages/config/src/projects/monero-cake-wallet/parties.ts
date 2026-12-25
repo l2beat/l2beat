@@ -1,0 +1,239 @@
+import { defineParties } from '../../common/parties'
+
+import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
+import type { PrivacyAdviceStep } from '../../types'
+
+const CAKE =
+  'https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/'
+const CHANGE_NOW = {
+  title:
+    'Cake sends the payout and refund addresses to ChangeNOW and receives a deposit address',
+  url:
+    CAKE +
+    'lib/exchange/provider/changenow/changenow_exchange_provider.dart#L122-L165',
+}
+const MONERO =
+  'https://github.com/monero-project/monero/blob/4f92268d7c16741cfb41e5bbe2aa46cc260a9ea5/'
+
+const RELEASE = {
+  to: 'good',
+  text: 'Publish a build recipe that gives the same hash as the release.',
+} as const
+const ATOMIC_SWAPS =
+  'Offer atomic swaps that anyone can serve. Each must settle or refund both sides.'
+
+export const moneroCakeWalletParties = defineParties({
+  scope:
+    'Swap an Ethereum asset for XMR in Cake Wallet on Android, hold it and swap back to a fresh Ethereum address.',
+  public: {
+    privacy: {
+      sentiment: 'good',
+      text: 'Each Monero spend names 16 possible outputs. After three transfers to yourself your payout could come from tens of thousands of transactions. A similar amount returning soon after your deposit can still link both swaps.',
+      sources: [
+        {
+          title: 'Nodes require 15 decoys beside each real output',
+          url: MONERO + 'src/cryptonote_core/blockchain.cpp#L3268',
+        },
+        {
+          title: 'Transactions a day, sampled over 30 days',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/monero-cake-wallet/verificationSteps-anonymity.md',
+          checked: '2026-12-24',
+        },
+        {
+          title:
+            'The deposit is a plain transfer from the wallet to the address the service returned',
+          url:
+            CAKE + 'lib/new-ui/viewmodels/swap/bloc/swap_bloc.dart#L843-L866',
+        },
+      ],
+    },
+  },
+  app: {
+    who: 'Cake Labs, which builds the Android release',
+    privacy: {
+      sentiment: 'bad',
+      text: "No one can rebuild Cake Labs' Android release from its public source. A hidden change can send Cake Labs your keys.",
+      improvement: RELEASE,
+      sources: [
+        {
+          title: 'Cake: release builds are not yet reproducible',
+          url: CAKE + 'docs/VERIFY.md?plain=1#L232',
+        },
+        {
+          title: 'Wallet access to the Monero seed and keys',
+          url: CAKE + 'cw_monero/lib/monero_wallet.dart#L206-L224',
+        },
+      ],
+    },
+    safety: {
+      sentiment: 'bad',
+      text: 'A hidden change in the release can copy your seed and spend your funds.',
+      improvement: RELEASE,
+      sources: [
+        {
+          title: 'Wallet access to the Monero seed and keys',
+          url: CAKE + 'cw_monero/lib/monero_wallet.dart#L206-L224',
+        },
+      ],
+    },
+  },
+  servers: {
+    who: "Swap services such as ChangeNOW, and Cake's default nodes",
+    privacy: {
+      sentiment: 'bad',
+      text: 'Each swap service receives your addresses and the amount. Together, the services can match both swaps. A service such as ChangeNOW can demand identification before it pays you.',
+
+      improvement: {
+        to: 'warning',
+        text: 'Offer atomic swaps that at least 50 users make within 30 days with similar amounts.',
+      },
+      sources: [
+        CHANGE_NOW,
+        {
+          title: 'Every service gets both addresses and the amount',
+          url: CAKE + 'lib/exchange/trade_request.dart#L5-L26',
+        },
+        {
+          title: 'ChangeNOW can put a swap on hold for identity verification',
+          url: 'https://changenow.io/faq',
+          checked: '2026-12-19',
+        },
+      ],
+    },
+    liveness: {
+      sentiment: 'bad',
+      text: 'If every swap service refuses you, the app offers no way back to Ethereum. You can still spend your XMR.',
+      improvement: {
+        to: 'warning',
+        text: ATOMIC_SWAPS,
+      },
+      sources: [
+        {
+          title: 'Exchange providers in Cake Wallet',
+          url: CAKE.replace('/blob/', '/tree/') + 'lib/exchange/provider/',
+        },
+      ],
+    },
+    safety: {
+      sentiment: 'warning',
+      text: 'A swap service holds the funds of one swap until it pays or refunds you. It sets the amount you send and the Monero node sets the network fee. The last screen shows both.',
+      improvement: {
+        to: 'good',
+        text: ATOMIC_SWAPS,
+      },
+      sources: [
+        {
+          title: 'The last screen shows the amount and the network fee',
+          url:
+            CAKE +
+            'lib/new-ui/widgets/swap_page/swap_confirm_sheet.dart#L121-L144',
+        },
+        {
+          title: "Amount and address come from the service's reply",
+          url:
+            CAKE + 'lib/new-ui/viewmodels/swap/bloc/swap_bloc.dart#L843-L866',
+        },
+        {
+          title: 'The wallet takes the base fee from the node',
+          url: 'https://github.com/monero-project/monero/blob/22578c3f7d7b4b6dd85ff7daa42a827d97cc53d0/src/wallet/node_rpc_proxy.cpp#L244-L277',
+        },
+      ],
+    },
+  },
+  keyholders: {
+    who: "Monero's miners. No one holds an administrator key.",
+    privacy: {
+      sentiment: 'good',
+      text: 'No key in Monero opens your wallet or its history.',
+      sources: [
+        {
+          title:
+            'Zero to Monero 4.1 and 4.2: only your view key finds your outputs',
+          url: 'https://www.getmonero.org/library/Zero-to-Monero-2-0-0.pdf#page=45',
+        },
+      ],
+    },
+    liveness: {
+      sentiment: 'warning',
+      text: 'Miners can leave out your transactions. Anyone can mine and include them. No key can pause Monero.',
+
+      improvement: {
+        to: 'good',
+        text: "Monero's developers can make nodes reject blocks that leave out long-waiting transactions.",
+      },
+      sources: [
+        {
+          title: 'Nodes accept any block with enough proof of work',
+          url: MONERO + 'src/cryptonote_core/blockchain.cpp#L4154-L4164',
+        },
+      ],
+    },
+    safety: {
+      sentiment: 'good',
+      text: 'Only your spend key can move your XMR between swaps.',
+      sources: [
+        {
+          title: 'Zero to Monero 4.1 and 4.2: only the spend key spends',
+          url: 'https://www.getmonero.org/library/Zero-to-Monero-2-0-0.pdf#page=45',
+        },
+      ],
+    },
+  },
+  codebreaker: {
+    privacy: {
+      sentiment: 'bad',
+      text: 'Breaking elliptic curves reveals which output each Monero transaction spent and links both swaps.',
+      improvement: {
+        to: 'warning',
+        text: "Support Monero's FCMP++ and Carrot upgrade as soon as it activates. It keeps spent outputs hidden even if elliptic curves break.",
+      },
+      sources: [
+        {
+          title:
+            'How the mark of a spend (key image) follows from the private key',
+          url: MONERO + 'src/crypto/crypto.cpp#L621-L628',
+        },
+      ],
+    },
+    safety: {
+      sentiment: 'good',
+      text: "Monero's proofs (Bulletproofs+) need no trusted setup and do not use the BN254 curve.",
+      sources: [
+        {
+          title: 'The public parameters come from a hash',
+          url: MONERO + 'src/ringct/bulletproofs_plus.cc#L109-L119',
+        },
+      ],
+    },
+  },
+})
+
+export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
+  {
+    name: 'Set up',
+    text: `Check the arm64-v8a APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) against the hash under [Reference app](#reference-app) and install it. The ratings do not cover the Google Play build, which updates itself, or the App Store build, which has no hash to check. ${A.ipHidingRoute('Cake')}`,
+
+    outside: true,
+  },
+  {
+    name: 'Create wallets',
+    text: 'Create an Ethereum wallet and a Monero wallet in Cake and write down the recovery phrase of each. Under Settings, Monero Settings, Accounts, add one Monero account for each swap.',
+  },
+  {
+    name: 'Deposit',
+    text: `${A.commonAmounts} Swap each from the Ethereum wallet into XMR and pick a new Monero account under Select Receiver. Note which swap service handles it and check the amount on the last screen before you swipe.`,
+  },
+  {
+    name: 'Wait',
+    text: 'Hold the XMR for days and send it to yourself three times. Exit at a different time of day than you deposited.',
+  },
+  {
+    name: 'Separate',
+    text: 'Open the Monero wallet, tap the pencil beside the Ethereum wallet you deposited from and choose Delete. Swipe Cake out of the recent apps and reconnect the IP-hiding route until your IP address changes.',
+    outside: true,
+  },
+  {
+    name: 'Exit',
+    text: 'Swap the XMR into a new Ethereum wallet made with Create New Recovery Phrase. Tap the service above the Swap button and choose one that handled none of your deposits. Check the amount and the network fee on the last screen.',
+  },
+]

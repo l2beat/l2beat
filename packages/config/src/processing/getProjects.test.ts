@@ -23,10 +23,8 @@ import sumBy from 'lodash/sumBy'
 import uniq from 'lodash/uniq'
 import {
   ADVICE_SNIPPETS,
-  PRIVACY_ADVERSARIES,
-  PRIVACY_ADVERSARY_ORDER,
   PRIVACY_METHODOLOGY_URL,
-} from '../common/privacyAdversaries'
+} from '../common/privacyAdvice'
 import { PRIVACY_TOOLS, type PrivacyTool } from '../common/privacyTools'
 import { asArray } from '../templates/utils'
 import { NON_DISCOVERY_DRIVEN_PROJECTS } from '../test/constants'
@@ -540,22 +538,16 @@ describe('getProjects', () => {
       expect(problems).toEqual([])
     })
 
-    it('every reproducible project and fixed app has a verified build', () => {
-      // Reproducible needs every artifact on the user's path, the reference
-      // app included, which reproduces only as a pinned, rebuilt release. A
-      // release that does not rebuild can hide any power, so its app channel
-      // is never green.
-      const problems = privacyProjects
-        .filter(({ privacyInfo }) => {
-          const delivery = privacyInfo.referenceApp?.delivery
-          return (
-            (privacyInfo.reproducibility.value === 'Reproducible' ||
-              privacyInfo.exitWindow.channels.app.sentiment === 'good') &&
-            !(delivery?.type === 'pinned' && delivery.rebuild)
-          )
-        })
-        .map(({ project }) => `${project.id}: no verified build`)
-      expect(problems).toEqual([])
+    it('a green app requires a verified build', () => {
+      const problems = privacyProjects.filter(({ project, privacyInfo }) => {
+        const app = project.parties?.slices.find((s) => s.id === 'app')
+        const release = privacyInfo.referenceApp?.delivery
+        return (
+          app?.sentiment === 'good' &&
+          !(release?.type === 'pinned' && release.rebuild)
+        )
+      })
+      expect(problems.map((p) => p.project.id)).toEqual([])
     })
 
     it('every project has valid anonymity-set configuration', () => {
@@ -655,32 +647,50 @@ describe('getProjects', () => {
       expect(problems).toEqual([])
     })
 
-    it('every adversary cell is consistent with the baseline and contracts', () => {
+    it('every privacy project has a complete Sovereignty rosette', () => {
+      for (const { project } of privacyProjects) {
+        const slices = project.parties?.slices ?? []
+        expect(slices.map((s) => s.id)).toEqual([
+          'public',
+          'app',
+          'servers',
+          'keyholders',
+          'codebreaker',
+        ])
+        const cells = slices.flatMap((s) => s.cells)
+        expect(cells.length).toEqual(11)
+      }
+    })
+
+    it('links each applicable power to evidence on privacy and DeFi pages', () => {
       const problems: string[] = []
-      for (const { project, privacyInfo } of privacyProjects) {
-        const adversaries = privacyInfo.adversaries
-        if (!adversaries) continue
-        const baseline = adversaries.cells.publicObserver
+      for (const project of projects) {
+        if (!project.parties) continue
+        expect(project.parties.scope.trim().length).toBeGreaterThan(0)
+        const cells = project.parties.slices.flatMap((s) =>
+          s.cells.map((cell) => ({ ...cell, role: s.id })),
+        )
         const contractNames = new Set(
           Object.values(project.contracts?.addresses ?? {})
             .flat()
             .map((c) => c.name),
         )
-        for (const [adversaryId, cell] of Object.entries(adversaries.cells)) {
-          if (
-            (cell.interior !== undefined) !==
-            (baseline.interior !== undefined)
-          ) {
-            problems.push(
-              `${project.id} ${adversaryId}: interior map differs from baseline`,
-            )
+        for (const cell of cells) {
+          const location = `${project.id} ${cell.role} ${cell.property}`
+          if (cell.sentiment !== 'neutral' && !cell.sources?.length) {
+            problems.push(`${location}: missing evidence`)
           }
           for (const source of cell.sources ?? []) {
+            if (
+              'section' in source &&
+              source.section === 'reference-app' &&
+              !project.privacyInfo?.referenceApp
+            ) {
+              problems.push(`${location}: no reference app`)
+            }
             if (!('contract' in source)) continue
             if (!contractNames.has(source.contract)) {
-              problems.push(
-                `${project.id} ${adversaryId}: unknown contract ${source.contract}`,
-              )
+              problems.push(`${location}: unknown contract ${source.contract}`)
             }
           }
         }
@@ -688,20 +698,44 @@ describe('getProjects', () => {
       expect(problems).toEqual([])
     })
 
-    // Steps are the single home of the advice, and a red cell has nothing a user can do.
-    it('every advice step defends a cell that is not red', () => {
+    it('names who holds the app, the servers and the keys', () => {
+      const missing = projects.flatMap(({ id, parties }) =>
+        (parties?.slices ?? [])
+          .filter((slice) =>
+            ['app', 'servers', 'keyholders'].includes(slice.id),
+          )
+          .filter((slice) => !slice.who)
+          .map((slice) => `${id} ${slice.id}`),
+      )
+      expect(missing).toEqual([])
+    })
+
+    it('names an improvement for every yellow and red power of a live project', () => {
+      const missing = projects
+        .filter((project) => project.archivedAt === undefined)
+        .flatMap(({ id, parties }) =>
+          (parties?.slices ?? []).flatMap((slice) =>
+            slice.cells
+              .filter(({ sentiment, improvement }) => {
+                const improvable =
+                  sentiment === 'warning' || sentiment === 'bad'
+                return improvable && !improvement
+              })
+              .map(({ property }) => `${id} ${slice.id} ${property}`),
+          ),
+        )
+      expect(missing).toEqual([])
+    })
+
+    it('keeps actionable steps in order with a single wait instruction', () => {
       const problems: string[] = []
       for (const { project, privacyInfo } of privacyProjects) {
-        const adversaries = privacyInfo.adversaries
-        if (!adversaries?.advice) continue
-        const names = adversaries.advice.map((step) => step.name)
+        const advice = privacyInfo.advice ?? []
+        const names = advice.map((step) => step.name)
         if (new Set(names).size !== names.length) {
           problems.push(`${project.id}: step names repeat`)
         }
-        for (const step of adversaries.advice) {
-          if (step.against.length === 0) {
-            problems.push(`${project.id} ${step.name}: defends no cell`)
-          }
+        for (const step of advice) {
           // The wait snippet tells the user to wait a random time, which the page draws.
           if (
             (step.text === ADVICE_SNIPPETS.wait) !==
@@ -710,11 +744,6 @@ describe('getProjects', () => {
             problems.push(
               `${project.id} ${step.name}: wait snippet and randomWait differ`,
             )
-          }
-          for (const id of step.against) {
-            if (adversaries.cells[id].sentiment === 'bad') {
-              problems.push(`${project.id} ${step.name}: defends red ${id}`)
-            }
           }
         }
       }
@@ -732,7 +761,7 @@ describe('getProjects', () => {
       )
       const problems: string[] = []
       for (const { project, privacyInfo } of privacyProjects) {
-        for (const step of privacyInfo.adversaries?.advice ?? []) {
+        for (const step of privacyInfo.advice ?? []) {
           const links = [...step.text.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)]
           const unlinked = step.text.replace(/\[[^\]]+\]\([^)]+\)/g, '')
           for (const tool of tools) {
@@ -755,74 +784,6 @@ describe('getProjects', () => {
                 `${project.id} ${step.name}: ${text} links a download`,
               )
             }
-          }
-        }
-      }
-      expect(problems).toEqual([])
-    })
-
-    // Readers compare projects item by item, and a cell that is not green needs its reason here.
-    it('every risk summary item is one short sentence and covers the cells', () => {
-      const sections = [
-        'upgrades-and-governance',
-        'trusted-setups',
-        'contracts',
-        'permissions',
-        'verifiers',
-      ]
-      const problems: string[] = []
-      for (const { project, privacyInfo } of privacyProjects) {
-        if (!privacyInfo.riskSummary) continue
-        const risks = privacyInfo.riskSummary.flatMap((group) => group.risks)
-
-        for (const { text, see } of risks) {
-          if (!text.endsWith('.')) {
-            problems.push(`${project.id}: no final dot: ${text}`)
-          }
-          // The page adds the cell names, which count like the words before them.
-          const pointer = (see ?? []).map((id) => PRIVACY_ADVERSARIES[id].label)
-          const words = [text.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')]
-            .concat(pointer.length > 0 ? ['see', pointer.join(' and ')] : [])
-            .join(' ')
-            .split(/\s+/).length
-          if (words > 25) {
-            problems.push(`${project.id}: ${words} words: ${text}`)
-          }
-          if (see && (see.length === 0 || new Set(see).size < see.length)) {
-            problems.push(`${project.id}: empty or repeated cells: ${text}`)
-          }
-          for (const [, id] of text.matchAll(/\]\(#([^)]*)\)/g)) {
-            if (!sections.includes(id)) {
-              problems.push(`${project.id}: link to missing section ${id}`)
-            }
-          }
-        }
-
-        const pointed = new Set(risks.flatMap((risk) => risk.see ?? []))
-        for (const id of PRIVACY_ADVERSARY_ORDER) {
-          const cell = privacyInfo.adversaries?.cells[id]
-          if (cell && cell.sentiment !== 'good' && !pointed.has(id)) {
-            problems.push(`${project.id}: no item points at ${id}`)
-          }
-        }
-        if (
-          (project.zkCatalogInfo?.trustedSetups?.length ?? 0) > 0 &&
-          !risks.some((risk) => risk.text.includes('](#trusted-setups)'))
-        ) {
-          problems.push(`${project.id}: trusted setup not linked`)
-        }
-      }
-      expect(problems).toEqual([])
-    })
-
-    // The tooltip shows the short description alone, so a second sentence would read as cut off.
-    it('every adversary short description is one sentence', () => {
-      const problems: string[] = []
-      for (const { project, privacyInfo } of privacyProjects) {
-        const cells = Object.entries(privacyInfo.adversaries?.cells ?? {})
-        for (const [adversaryId, cell] of cells) {
-          if (/[.!?]\s/.test(cell.exposureShort)) {
-            problems.push(`${project.id} ${adversaryId}`)
           }
         }
       }
@@ -878,16 +839,16 @@ describe('getProjects', () => {
     // The page prints the date after the title, so a title carries none.
     it('every source keeps its check date in the checked field', () => {
       const problems: string[] = []
-      for (const { project, privacyInfo } of privacyProjects) {
-        const cells = Object.entries(privacyInfo.adversaries?.cells ?? {})
-        for (const [adversaryId, cell] of cells) {
+      for (const { project } of privacyProjects) {
+        for (const cell of project.parties?.slices.flatMap((s) => s.cells) ??
+          []) {
           for (const source of cell.sources ?? []) {
             if (!('url' in source)) continue
             if (source.checked !== undefined && !isDay(source.checked)) {
-              problems.push(`${project.id} ${adversaryId}: ${source.checked}`)
+              problems.push(`${project.id} ${cell.property}: ${source.checked}`)
             }
             if (/\(.*\d{4}-\d{2}-\d{2}\)$/.test(source.title)) {
-              problems.push(`${project.id} ${adversaryId}: ${source.title}`)
+              problems.push(`${project.id} ${cell.property}: ${source.title}`)
             }
           }
         }

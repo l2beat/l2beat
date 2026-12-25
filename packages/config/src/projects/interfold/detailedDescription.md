@@ -1,28 +1,38 @@
-CRISP (Coercion-Resistant Impartial Selection Protocol) is a secret ballot on Interfold, a network for encrypted computation. Anyone can open a CRISP vote, and Interfold's governance votes on its proposals with it. A voter picks an option, and only the totals per option are decrypted. Every address that receives a ballot, and its voting power, stays public.
+CRISP (Coercion-Resistant Impartial Selection Protocol) is a secret ballot on Interfold, a network for encrypted computation. You lock the network's token FOLD to get voting power, pick an option and send an encrypted ballot. A committee of {{committeeMembers}} members decrypts the totals. Any {{decryptionThreshold}} of them can together decrypt every ballot.
 
-Voters trust the committee of {{committeeMembers}} ciphernodes drawn for each vote, any {{decryptionThreshold}} of whom can decrypt every ballot. They also trust Interfold, which hosts the app and runs the CRISP server that must sign every ballot. Two Interfold multisigs change the protocol instantly, see [upgrades and governance](#upgrades-and-governance).
+Interfold uses CRISP for its own governance. A multisig has to approve each passed proposal and can also act without a vote. Anyone else can open a CRISP vote too.
 
 ### Architecture
 
-Each vote is one E3 (encrypted execution environment), a computation over encrypted inputs that the Interfold contract coordinates. CiphernodeRegistry draws a committee of ciphernodes by a lottery weighted by their collateral. The committee generates a shared public key for BFV, a lattice-based fully homomorphic encryption scheme, and each member keeps a share of the secret key. An OpenVM program adds up the encrypted ballots, and the committee decrypts only the sum.
+The Interfold contract coordinates each vote. The contract CiphernodeRegistry draws {{committeeMembers}} ciphernodes, the servers that decrypt the result, in a lottery weighted by the tickets they bought. They generate a shared public key for BFV, a lattice-based fully homomorphic encryption scheme. Each keeps a share of the secret key.
+
+A program in the zkVM OpenVM adds up the encrypted ballots and proves the sum. The committee decrypts the sum that the contract accepted.
+
+### Proofs
+
+Ethereum checks four kinds of proof for a vote. They cover the committee key, each signed ballot, the sum and its decryption. All rely on the BN254 curve. The escrow that holds your FOLD checks no proofs. All but the sum proof use the trusted setup Aztec Ignition with 176 participants. The sum proof uses the [Perpetual Powers of Tau with 65 contributions](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#trusted-setup-of-the-tally).
 
 ### Flow
 
-1. **Request.** A requester, such as a governance proposal, opens a CRISP vote, picks a committee size at or above Interfold's minimum and pays for its E3. Voting power is fixed at that moment.
-2. **Vote.** Your browser encrypts the ballot to the committee key and proves that it is well formed and signed by your wallet. The CRISP server stores the ciphertext on Avail, signs that it is available and submits it.
-3. **Mask.** Anyone can add an encrypted zero to any eligible address, and it looks like a vote. The app sends masks only when the voter adds them.
-4. **Re-vote.** A later ballot from your wallet replaces the earlier one.
-5. **Tally.** The committee decrypts the sum and publishes the totals per option.
+1. **Lock**: You lock FOLD in the escrow and [activate its voting power](https://github.com/theinterfold/interfold/blob/a2d7e854570e45655111a879179e3813c0202ba5/docs/pages/governance.mdx?plain=1#L85) in the app. Leaving takes {{exitWait}}.
+2. **Request**: The requester opens a CRISP vote and pays for it. Voting power is fixed at that moment.
+3. **Vote**: Your browser encrypts the ballot to the committee key and proves that it is well formed and signed by your wallet. The CRISP server stores it on Avail, a data availability network, signs a confirmation and submits the ballot.
+4. **Mask**: Anyone can add an encrypted ballot of weight zero for any eligible address. Onchain it looks like a vote. The app sends one with your vote unless you switch it off.
+5. **Re-vote**: A later ballot from your wallet replaces the earlier one.
+6. **Tally**: The committee decrypts the sum and publishes the total of each option.
 
 ### Voting
 
-A CRISP vote sets who may vote in one of four ways. It reads voting power from a token at a snapshot, as Interfold governance votes do. Otherwise it uses an address list, built from token holders or supplied by the requester. Interfold's governance must post each list's Merkle root, so it controls these lists. In votes cast on Aztec, voters register an address with a ZKPassport proof of their ID document, which can also be checked for age or nationality. Anyone who has read the document's chip, such as the issuing state, can link it to that address. Each voter counts with their token weight or with the same weight as everyone else. With equal weights, the totals leave nothing to match against.
+Interfold governance votes count locked FOLD, FOLD bonded by ciphernode operators and [vesting FOLD](https://github.com/theinterfold/interfold/blob/a2d7e854570e45655111a879179e3813c0202ba5/docs/pages/governance.mdx?plain=1#L68-L74). Other CRISP votes can use an address list, built from token holders or supplied by the requester. A list counts only once a passed vote or one of Interfold's multisigs has posted its Merkle root.
 
+A second CRISP program takes ballots on the layer 2 Aztec and has run no vote yet. Its voters register an address with a [ZKPassport proof](https://github.com/theinterfold/CRISP/blob/5f3ddfd895fa968a46df8928039c913a9f62a754/extensions/aztec/contracts/crisp_aztec/src/identity.nr#L4-L15) of their ID document. Anyone who has read its chip, such as the issuing state, can link it to that address.
+
+Each voter counts by token weight or equally. With equal weights only a unanimous result reveals a choice.
 
 ### App
 
-The ratings cover Interfold governance votes. Interfold hosts the app, built from public source. By default it counts a random 99 to 100% of the voter's power, so totals do not match balances exactly. A local build removes the trust in Interfold's hosted copy. The repository ships settings only for Sepolia, so a mainnet build needs to copy its settings from the hosted app's code. A voter can also send the ballot from their own wallet.
+By default the app counts a random 99 to 100% of your voting power. Totals then match no balance exactly. A local build removes the trust in Interfold's hosted copy. The repository ships the app's settings only for the testnet Sepolia. A mainnet build needs the settings from the hosted app's code. You can also send the signed ballot from your own wallet. Interfold's server still has to sign it.
 
 ### Ciphernodes
 
-Operators register by bonding {{bond}} FOLD and buying tickets with sUSDS. The lottery gives each bond-owner address at most one seat per committee. Interfold calls the current set an [initial one](https://blog.theinterfold.com/network-alpha-mainnet/).
+Operators register by bonding {{bond}} FOLD and buying tickets with the stablecoin sUSDS. The lottery gives each bond-owner address at most one seat per committee. One group can hold several addresses. On 25 December 2026, 27 addresses owned the 35 active operators. In about half of [our simulated draws](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#seats-per-draw), the ten addresses with the most tickets all get a seat, enough to decrypt. Interfold [launched](https://blog.theinterfold.com/network-alpha-mainnet/) with an initial operator set in August 2026 and does not name the operators.

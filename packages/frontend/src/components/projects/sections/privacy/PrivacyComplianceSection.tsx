@@ -1,6 +1,6 @@
 import type {
+  PartySource,
   PrivacyComplianceRung,
-  PrivacySource,
   ProjectPrivacyCompliance,
 } from '@l2beat/config'
 import type { ReactNode } from 'react'
@@ -141,7 +141,7 @@ function Power({ text, source }: PrivacyComplianceRung['powers'][number]) {
 }
 
 /** A section source stays unresolved, and unlinked, when the page lacks that section. */
-function SourceLink({ source }: { source: PrivacySource }) {
+function SourceLink({ source }: { source: PartySource }) {
   if (!('url' in source)) return null
   return <CustomLink href={source.url}>{source.title}</CustomLink>
 }

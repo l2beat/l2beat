@@ -11,11 +11,7 @@ import { formatBasisPoints } from '../../common/formatBasisPoints'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -28,9 +24,8 @@ import {
 } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { railgunAdversaries } from './adversaries'
 import { railgunCompliance } from './compliance'
-import { railgunRiskSummary } from './riskSummary'
+import { railgunAdvice, railgunParties } from './parties'
 
 const discovery = new ProjectDiscovery('railgun')
 
@@ -65,10 +60,6 @@ const shieldFee = discovery.getContractValue<number>(
 const unshieldFee = discovery.getContractValue<number>(
   'RailgunSmartWallet',
   'unshieldFee',
-)
-const nftFee = discovery.getContractValue<number>(
-  'RailgunSmartWallet',
-  'nftFee',
 )
 const stakeLocktime = discovery.getContractValue<number>(
   'Staking',
@@ -180,7 +171,7 @@ export const railgun: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   ossificationHistory: discovery.getOssificationHistory(),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} The pool checks every Groth16 transaction proof on BN254. RAIL stakers can upgrade the pool and its verifiers by a vote, which waits ${formatSeconds(executionStartOffset, { fullUnit: true })} before it can execute.`,
+    yellowWarning: `${BN254_ADVISORY} The pool checks every Groth16 transaction proof on BN254. Whoever breaks the curve can forge withdrawals and empty the pool. RAIL voters can replace the pool and its verifiers ${formatSeconds(executionStartOffset, { fullUnit: true })} after they call a vote.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -188,11 +179,10 @@ export const railgun: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger on Ethereum for ERC-20 tokens, with private transfers and DeFi calls, run by no operator and governed by RAIL stakers.',
+      'Hold ETH and ERC-20 tokens on Ethereum in a shielded balance, pay other users privately and use DeFi. RAIL voters govern the contracts.',
     detailedDescription: readProjectMarkdown('railgun', 'detailedDescription', {
       shieldFee: formatBasisPoints(shieldFee),
       unshieldFee: formatBasisPoints(unshieldFee),
-      nftFee,
       executionDelay: formatSeconds(executionStartOffset, { fullUnit: true }),
     }),
     links: {
@@ -264,6 +254,10 @@ export const railgun: BaseProject = {
       },
     ],
   },
+  parties: railgunParties({
+    upgradeDelay: executionStartOffset,
+    keySetterAuthorized,
+  }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
@@ -291,7 +285,7 @@ export const railgun: BaseProject = {
           name: 'Railway',
           icon: 'railway',
           finding:
-            "Asks a PPoI node about the user's notes in batches without Tor, so the node can tie them together and to the user's IP.",
+            'Asks a PPoI node about your notes in batches and without Tor. The node can link them to each other and to your IP address.',
           fix: 'Build PPoI from a local copy of the lists, as RailOxide does.',
           source:
             'https://github.com/Railgun-Community/wallet/blob/5c9d04c844879b8377d91775052e88c836b48730/src/services/poi/wallet-poi-node-interface.ts#L140-L176',
@@ -300,7 +294,7 @@ export const railgun: BaseProject = {
           name: 'Anon Wallet',
           icon: 'anon-wallet',
           finding:
-            "Asks Anon's server for every stealth account's balance in one burst per chain, so Anon can link them to each other and to the user's IP.",
+            "Asks Anon's server for the balances of all your stealth accounts at once. Anon can link them to each other and to your IP address.",
           fix: "Read stealth account balances from the user's RPC only.",
           source:
             'https://chromewebstore.google.com/detail/anon-wallet-private-evm-w/gnkbgepgknkbhnnbaihklcfkjhbclajk',
@@ -310,7 +304,7 @@ export const railgun: BaseProject = {
           name: 'Terminal Wallet',
           icon: 'terminal-wallet',
           finding:
-            "Asks a PPoI node about the user's notes in batches without Tor, so the node can tie them together and to the user's IP.",
+            'Asks a PPoI node about your notes in batches and without Tor. The node can link them to each other and to your IP address.',
           fix: 'Build PPoI from a local copy of the lists, as RailOxide does.',
           source:
             'https://github.com/Terminal-Wallet/terminal-wallet-cli/blob/503d322dda11da81b47178bbd514dc258825a2bc/src/railgun/engine/engine.ts#L144-L155',
@@ -319,7 +313,7 @@ export const railgun: BaseProject = {
           name: 'Faceless',
           icon: 'faceless',
           finding:
-            "Asks a PPoI node about the user's notes in batches, so the node can tie them together.",
+            'Asks a PPoI node about your notes in batches. The node can link them to each other.',
           fix: 'Build PPoI from a local copy of the lists, as RailOxide does.',
           source: 'https://facelessprivacy.eth.limo',
           checked: '2026-10-30',
@@ -328,7 +322,7 @@ export const railgun: BaseProject = {
           name: 'kohaku-cli',
           icon: 'kohaku-cli',
           finding:
-            'Unshields only through its own paymaster contract, which marks each unshield onchain as made with this app, among few others.',
+            'Unshields only through its own paymaster contract. Each unshield shows onchain that it was made with this app, which few people use.',
           fix: 'Offer the public broadcasters as an unshield path, as RailOxide does.',
           source:
             'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/plugins.ts#L342-L358',
@@ -350,51 +344,27 @@ export const railgun: BaseProject = {
       // to backfill before the first deployment of the sampler.
       sinceTimestamp: UnixTime(1788134400), // 2026-08-31T00:00:00Z
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: keySetterAuthorized
-          ? {
-              ...PRIVACY_EXIT_WINDOW.none,
-              description:
-                'A vote has authorized a key setter, whose owner can install its staged verification keys at once.',
-            }
-          : {
-              ...PRIVACY_EXIT_WINDOW.delay(executionStartOffset),
-              description: `RAIL stakers can upgrade the pool or authorize a key setter by a vote, which waits ${formatSeconds(executionStartOffset, { fullUnit: true })} from its call before it can execute.`,
-            },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'RailOxide rebuilds from public source, and masking its updates in Flatpak keeps the reviewed release.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            "A swap through NEAR Intents pays a deposit address that only 1Click's signed quote vouches for, and 1Click holds the funds until it delivers.",
-        },
-      },
-      walkawayTest: { passed: true },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
-      description:
-        "The contracts, circuits, and supporting software needed to participate in the protocol are publicly available and can be run locally. RailOxide's release rebuilds from its tag.",
-    },
+
+    software:
+      "The contracts, the circuits, RailOxide and the screening list's node are open source. RailOxide's release rebuilds from its tag.",
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.defi,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: railgunAdversaries(
-      formatSeconds(executionStartOffset, { fullUnit: true }),
-    ),
-    riskSummary: railgunRiskSummary({
-      executionDelay: formatSeconds(executionStartOffset, { fullUnit: true }),
-    }),
+    promise: {
+      protects: 'linkage',
+      text: 'Hides sender, recipient, token and amount of payments inside the pool and which shield funds which unshield. Shields and unshields are public.',
+    },
+    advice: railgunAdvice,
     compliance: railgunCompliance,
     upgradesAndGovernance: {
-      content: readProjectMarkdown('railgun', 'upgradesAndGovernance'),
+      content: readProjectMarkdown('railgun', 'upgradesAndGovernance', {
+        executionDelay: formatSeconds(executionStartOffset, {
+          fullUnit: true,
+        }),
+      }),
       governanceInfo: {
         upgrades: {
           'Normal upgrade path': {
@@ -425,16 +395,16 @@ export const railgun: BaseProject = {
               },
             ],
           },
-          'Exit window': `**${formatSeconds(executionStartOffset)}** — counted from the vote call to the earliest execution, giving users time to unshield funds.`,
+          'Exit window': `**${formatSeconds(executionStartOffset)}** from the call of a vote to its earliest execution. You can unshield your funds during this time.`,
         },
         tokenGovernance: {
           'Governance token': `\`RAIL\` 1 token = 1 vote, delegated. Total supply: **${formatNumber(Number(railTotalSupply / 10n ** 18n))} RAIL**, DAO-owned treasury (unavailable for voting): **${formatNumber(railTreasuryBalance)} RAIL**, staked for voting: **${formatNumber(railStaked)} RAIL**, the rest is circulating supply.`,
-          'Stake lock': `Unstaking has **${formatSeconds(stakeLocktime)}** delay.`,
+          'Stake lock': `Unstaking takes **${formatSeconds(stakeLocktime)}**.`,
           'Voting venue':
-            '[Voting contract](https://etherscan.io/address/0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC) on Ethereum, used through the community-run [stakerail.fi](https://stakerail.fi/) or [railstaker.io](https://railstaker.io/) portals. Proposal text is distributed over IPFS, its CID is available as a parameter of `createPropsal()` call on the voting contract.',
-          'Proposal threshold': `**No threshold to create a proposal.** A proposal must receive sponsorship from **${formatNumber(Number(proposalSponsorThreshold / 10n ** 18n))} RAIL** stake within ${formatSeconds(sponsorWindow)}.`,
-          Quorum: `**${formatNumber(Number(quorum / 10n ** 18n))} RAIL**, with a simple majority required for acceptance.`,
-          'Execution model': `**Onchain calldata · Permissionless execution through the Delegator.** Anyone can execute a passed proposal through the [Delegator contract](https://etherscan.io/address/0xB6d513f6222Ee92Fff975E901bd792E2513fB53B) between ${formatSeconds(executionStartOffset)} and ${formatSeconds(executionEndOffset)} after the vote is called.`,
+            '[Voting contract](https://etherscan.io/address/0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC) on Ethereum. The community runs two voting sites, [stakerail.fi](https://stakerail.fi/) and [railstaker.io](https://railstaker.io/). Each proposal names the IPFS hash of its text.',
+          'Proposal threshold': `Anyone can create a proposal. Holders of **${formatNumber(Number(proposalSponsorThreshold / 10n ** 18n))} RAIL** at stake must sponsor it within ${formatSeconds(sponsorWindow)}.`,
+          Quorum: `**${formatNumber(Number(quorum / 10n ** 18n))} RAIL** and a simple majority.`,
+          'Execution model': `Anyone can execute a passed proposal through the [Delegator contract](https://etherscan.io/address/0xB6d513f6222Ee92Fff975E901bd792E2513fB53B) between ${formatSeconds(executionStartOffset)} and ${formatSeconds(executionEndOffset)} after the vote is called.`,
         },
       },
     },

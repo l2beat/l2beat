@@ -12,11 +12,6 @@ import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
 import { PROGRAM_HASHES } from '../../common/programHashes'
 import { getRollupStage } from '../../common/stages/getRollupStage'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
@@ -26,14 +21,14 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { tacitStarfishCompliance } from './compliance'
 import {
   REFERENCE_APP,
   REFERENCE_PAGE,
   TACIT_REPOSITORY,
-  tacitStarfishAdversaries,
-} from './adversaries'
-import { tacitStarfishCompliance } from './compliance'
-import { tacitStarfishRiskSummary } from './riskSummary'
+  tacitStarfishAdvice,
+  tacitStarfishParties,
+} from './parties'
 
 const discovery = new ProjectDiscovery('tacit-starfish')
 
@@ -200,7 +195,7 @@ const opsApproval = `${duration(OPS_DELAY)} after ${OPS_THRESHOLD} of its ${OPS_
 const UPGRADES_AND_GOVERNANCE = readProjectMarkdown(
   'tacit-starfish',
   'upgradesAndGovernance',
-  { opsApproval, HOUSE_STANDING_SEATS },
+  { opsApproval },
 )
 
 // The commit whose block programs rebuild to the keys in the onchain verifiers.
@@ -232,9 +227,9 @@ export const tacitStarfish: ScalingProject = {
   display: {
     name: 'Tacit Starfish',
     slug: 'tacit-starfish',
-    headerWarning: `The privacy ratings rest on the design and ignore the small number of users, since the chain launched on 2026-12-16. Amount and timing can reveal a withdrawal's deposit among fewer than 1,000 ETH depositors, and fewer than 50 in DAI or wstETH. The risk assessment and Stage 2 rating exclude the TAC pool. The ${OPS_NAME} can replace TAC inside the chain with a new token ${opsApproval}. TAC already deposited then stays locked. It cannot move ETH, DAI or wstETH.`,
+    headerWarning: `The chain launched on 2026-12-16 and has few users. Our ratings leave out the pool of TAC, Tacit's own token. The ${OPS_NAME} can replace TAC inside the chain with a new token. The call runs ${opsApproval}. TAC already deposited then stays locked. The multisig cannot move ETH, DAI or wstETH.`,
     description:
-      'A shielded ledger for ETH, TAC, DAI and wstETH that batches private spends into blocks, each verified on Ethereum with two proofs.',
+      'Hold ETH, DAI or wstETH in a shielded balance on Ethereum and pay other users privately. Every block needs two proofs.',
     purposes: ['Payments', 'Privacy'],
     links: {
       websites: ['https://tacit.finance/starfish/', 'https://tacit.wei.limo'],
@@ -459,7 +454,7 @@ export const tacitStarfish: ScalingProject = {
         risks: [
           {
             category: 'Funds can be frozen if',
-            text: 'blocks stop or operators skip or flood forced spends. Users wait at least 30 days, and up to about 81 days with skips or 365 days under queue flooding, before they can exit without a prover, and only after one of them has forced a spend.',
+            text: 'blocks stop or operators skip or flood forced spends. Users wait at least 30 days, and up to about 80 days with skips or 365 days under queue flooding, before they can exit without a prover, and only after one of them has forced a spend.',
           },
         ],
       },
@@ -523,47 +518,30 @@ export const tacitStarfish: ScalingProject = {
       'tacit-starfish',
       'detailedDescription',
     ),
-    zkCatalogId: ProjectId('starfishprover'),
+    zkCatalogIds: [ProjectId('starfishprover')],
     tokens: [
       getPrivacyToken(ETH, 1),
       getPrivacyToken('0x6B175474E89094C44Da98b954EedeAC495271d0F', 3),
       getPrivacyToken('0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0', 4),
     ],
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description: `No one can upgrade the contracts, and the ${OPS_NAME} can neither move ETH, DAI or wstETH nor stop their exits.`,
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description: `The page in the pinned contract cannot change, while the ${OPS_NAME} can point the name tacit.wei at another page.`,
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            "A leader can change neither recipient nor amount, which the user's proof binds, and a pasted address needs no lookup.",
-        },
-      },
-      walkawayTest: { passed: true },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
-      description:
-        'Both block programs, both verifiers and the app rebuild from public source to the deployed versions.',
-    },
+    software:
+      'Both block programs, both verifiers and the app rebuild from public source to the deployed versions.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: tacitStarfishAdversaries,
-    riskSummary: tacitStarfishRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which deposit funds which withdrawal and, inside the chain, who pays whom how much. Deposits and withdrawals show address, token and amount.',
+    },
+    advice: tacitStarfishAdvice,
     compliance: tacitStarfishCompliance,
     upgradesAndGovernance: {
       content: UPGRADES_AND_GOVERNANCE,
     },
   },
+  parties: tacitStarfishParties,
   contracts: {
     addresses: generateDiscoveryDrivenContracts([discovery]),
     risks: [

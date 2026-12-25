@@ -1,5 +1,5 @@
 {
   "term": "Liveness",
-  "definition": "Liveness refers to the ability of a system to respond to requests and to process them in a timely manner. In the context of L2s, it refers to the ability of settling transactions, proofs and state roots to the base layer.",
+  "definition": "Liveness refers to the ability of a system to respond to requests and to process them in a timely manner. In the context of L2s, it refers to the ability of settling transactions, proofs and state roots to the base layer. In a Sovereignty rating, it refers to your ability to finish an action in time if a party refuses to help.",
   "isSpicy": false
 }

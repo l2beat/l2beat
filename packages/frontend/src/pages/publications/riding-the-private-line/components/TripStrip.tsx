@@ -1,9 +1,8 @@
-import type { PrivacyAdversaryId } from '@l2beat/config'
 import { useRef, useState } from 'react'
 import { useElementSize } from '~/hooks/useElementSize'
 import { cn } from '~/utils/cn'
 import { getLane, getPoolIndex, getReceived, receives } from '../trips/trips'
-import type { Stop, Trip } from '../trips/types'
+import type { Stop, Trip, WatcherId } from '../trips/types'
 import {
   LaneLine,
   PoolShape,
@@ -19,7 +18,7 @@ export interface StripRow {
   value: string
   valueClassName?: string
   /** What the row marks: the stops that get a lane, or that a watcher sees. */
-  shows: { lane: string } | { watcher: PrivacyAdversaryId }
+  shows: { lane: string } | { watcher: WatcherId }
 }
 
 const ROW_HEIGHT = 56

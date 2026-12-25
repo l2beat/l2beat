@@ -3,10 +3,10 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
+import { PARTIES } from '~/components/parties/partiesUi'
 import { PizzaRosetteIcon } from '~/components/rosette/pizza/PizzaRosetteIcon'
 import { PizzaRosetteTooltip } from '~/components/rosette/pizza/PizzaRosetteTooltip'
 import type { RosetteValue } from '~/components/rosette/types'
-import { getPrivacyAdversariesSectionHref } from '~/pages/privacy/adversaries/privacyAdversaryUi'
 import { WATCHERS } from '../trips/trips'
 import type { Trip } from '../trips/types'
 
@@ -36,7 +36,7 @@ export function TripRosette({
     <Tooltip>
       <TooltipTrigger asChild disabledOnTouch>
         <a
-          href={getPrivacyAdversariesSectionHref(projectHref)}
+          href={`${projectHref}#${PARTIES.sectionId}`}
           aria-label={label}
           className="flex shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-brand"
         >

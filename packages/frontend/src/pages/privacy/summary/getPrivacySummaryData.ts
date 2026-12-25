@@ -1,5 +1,6 @@
 import type { InMemoryCache } from '@l2beat/shared-pure'
 import { getAppLayoutProps } from '~/common/getAppLayoutProps'
+import { PRIVACY_SUMMARY_DESCRIPTION } from '~/consts/summaryPageDescriptions'
 import { getPrivacyProjects } from '~/server/features/privacy/getPrivacyProjects'
 import { getPrivacySummaryEntries } from '~/server/features/privacy/getPrivacySummaryEntries'
 import { getMetadata } from '~/ssr/head/getMetadata'
@@ -36,8 +37,7 @@ export async function getPrivacySummaryData(
       metadata: getMetadata(manifest, {
         name: 'Privacy',
         title: 'Ethereum Privacy Protocols: Reviews & Comparison - ETHBEAT',
-        description:
-          'Reviews of Ethereum privacy protocols: privacy pools, shielded ledgers, stealth addresses, confidential tokens and anonymous access, compared by what they hide from each adversary, alongside value locked, anonymity sets and trusted setups.',
+        description: PRIVACY_SUMMARY_DESCRIPTION,
         url,
         openGraph: {
           image: '/meta-images/privacy/summary/opengraph-image.png',

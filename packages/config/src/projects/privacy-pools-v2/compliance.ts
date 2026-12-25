@@ -1,5 +1,5 @@
 import { definePrivacyCompliance } from '../../common/privacyCompliance'
-import { REFERENCE_APP } from './adversaries'
+import { REFERENCE_APP } from './parties'
 
 export const privacyPoolsV2Compliance = definePrivacyCompliance({
   description:

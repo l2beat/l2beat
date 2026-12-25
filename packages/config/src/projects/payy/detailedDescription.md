@@ -1,20 +1,22 @@
-Payy is a mobile app for USDC payments. The user deposits USDC, sends it to other users or as a payment link, and withdraws it to Ethereum or tops up the Payy card. Note amounts and owners stay hidden. Which notes fund which, and every deposit and withdrawal with its address and amount, are public.
+Payy let you send USDC to other users, share a payment link or top up a Payy card. Settlement has been halted since 24 September 2026. You cannot withdraw a balance today. [Refund claims](https://x.com/payy_link/status/2124267989553803611) closed on 21 November 2026. The escrow holds 711 USDC.
 
-Users trust Payy, which runs the only validator, prover and node, delivers notes between users and holds the keys of link and ramp notes. The {{multisigStats}} multisig can upgrade the RollupV1 contract and overwrite its state root without delay. Leaving needs Payy: withdrawals settle only in its proven state updates, and transaction data lives only on its servers.
+Payy ran the only validator, prover and node. It holds the keys to the notes behind payment links and card top-ups. The {{multisigStats}} multisig can upgrade the escrow at once.
 
 ### Architecture
 
-Each balance is a set of notes. A note holds an amount of USDC and an owner key, and only its commitment enters the state tree. A transaction spends up to two notes, creates up to two and names the commitments it spends, since the circuits use no nullifiers. Payy's node serves every block with its proofs. Ethereum receives only state roots, deposits and withdrawals.
+Each balance is a set of notes. A note holds an amount of USDC and an owner key. Only its hash enters the state tree. A payment spends up to two notes, creates up to two and publishes the hashes of all of them. Payy's node served every block with its proofs. Ethereum receives only state roots, deposits and withdrawals.
 
 ### Flow
 
-1. **Deposit.** The app gives each wallet one fixed deposit address. You send USDC there, and Payy's relayer moves it into the RollupV1 contract with your signed authorization. Deposit address and amount are public.
-2. **Send.** Your phone proves the transfer and submits it to Payy's node. The note reaches the recipient through Payy's registry, encrypted to the recipient's key, or as a payment link whose URL holds the note's secret.
-3. **Withdraw.** You burn notes to an Ethereum address, which the next state update pays out. A whitelisted account may pay at once and get refunded at settlement. Recipient and amount are public. Card top-ups are withdrawals to the card issuer's contract.
+1. **Deposit**: The app gave each wallet one fixed deposit address. You sent USDC there. Payy's relayer moved it into the RollupV1 contract with your signed authorization. Address and amount were public.
+2. **Send**: Your phone proved the payment and submitted it to Payy's node. The note reached the recipient through Payy's registry, encrypted to the recipient's key, or as a payment link whose URL held the note's secret.
+3. **Withdraw**: You burned notes for a public Ethereum payout. The next state update paid the recipient or reimbursed a whitelisted account that had advanced the funds. Card top-ups paid the issuer's contract. The amount was public.
 
 ### Keys
 
-The app is closed source, so how it creates and backs up keys is unverified. Payy's backend keeps wallet backups, and its diagnostics reports have a required field for the recovery phrase.
+We could not check how the closed app creates and backs up keys. Payy's backend keeps wallet backups. A diagnostics report, which you send yourself, has a [required field for the recovery phrase](https://github.com/polybase/payy/blob/2f95947f12981a838f6f0c9dddace825bf835502/pkg/data/src/diagnostics.rs#L17-L27). Whoever reads that phrase can spend your balance. Refund claims [required this report](https://x.com/payy_link/status/2124267989553803611). If you filed one, do not use the phrase again.
+
+Spending takes both the note data and the key. Ethereum stores no note data. If your phone and Payy both lose it, the balance is lost.
 
 ### App
 
@@ -22,4 +24,4 @@ The Payy mobile app is closed source. The [repository](https://github.com/polyba
 
 ### Fees
 
-The RollupV1 contract charges no fee. Payy pays the gas of deposits and settlement.
+The RollupV1 contract charges no fee. Payy paid the gas of deposits and settlement.

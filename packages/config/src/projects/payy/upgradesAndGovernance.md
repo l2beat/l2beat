@@ -1,1 +1,3 @@
-All privileged functions are ultimately controlled by the PayyMultisig ({{multisigStats}}). It owns the ProxyAdmin, which can instantly upgrade the RollupV1 proxy, and it is the owner of the RollupV1 contract, allowing it to manage provers, validators, ZK verifiers, supported tokens and burn substitutors, and to directly overwrite the state root via setRoot(). There is no timelock or exit window on any of these actions.
+The PayyMultisig ({{multisigStats}}) holds every privileged role. It owns the ProxyAdmin, which can upgrade the RollupV1 escrow at once.
+
+It also owns RollupV1 itself. It manages provers, validators, proof verifiers, supported tokens and the accounts that may advance withdrawals. With setRoot() it can overwrite the state root. No action has a timelock or an exit window.

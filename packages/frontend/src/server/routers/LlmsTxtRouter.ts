@@ -63,7 +63,7 @@ export function createLlmsTxtRouter() {
 const LLMS_TXT = {
   title: SITE_NAME_WITH_FORMER,
   summary:
-    'ETHBEAT is an independent analytics and research website about Ethereum scaling and privacy. It tracks layer 2s and layer 3s, data availability layers, interoperability protocols and zero-knowledge proving systems, assessing their risks, maturity stages, value secured, activity, liveness and costs. It also reviews privacy protocols on Ethereum and its layer 2s: what each one hides and from whom, anonymity sets, trusted setups and exit windows. Risk assessments are backed by on-chain contract discovery and all project data is open source.',
+    'ETHBEAT is an independent analytics and research website about Ethereum scaling and privacy. It tracks layer 2s and layer 3s, data availability layers, interoperability protocols and zero-knowledge proving systems, assessing their risks, maturity stages, value secured, activity, liveness and costs. It also reviews privacy protocols on Ethereum and its layer 2s: what each one hides, who can intervene, anonymity sets and recovery options. Risk assessments are backed by on-chain contract discovery and all project data is open source.',
   notes: [
     'Important notes:',
     '',
@@ -80,7 +80,7 @@ const LLMS_TXT = {
     '- To get current or historical total value secured, activity, liveness or cost figures for a layer 2, via the pages or the JSON API (see Public API).',
     '- To check where a layer 2 posts its data and how secure that data availability layer and its bridge are.',
     '- To look up which proving system, stack or ecosystem a project uses, or the definitions behind ETHBEAT terms.',
-    '- To review or compare privacy protocols on Ethereum (privacy pools, shielded pools and ledgers, stealth addresses, confidential tokens): what each one hides and from which adversary, anonymity set sizes, trusted setups and exit windows. Start from /privacy/summary.md, then /privacy/projects/{slug}.md for one protocol.',
+    '- To review or compare privacy protocols on Ethereum (privacy pools, shielded pools and ledgers, stealth addresses, confidential tokens): what each one hides, its Sovereignty assessment, anonymity sets and recovery options. Start from /privacy/summary.md, then /privacy/projects/{slug}.md for one protocol.',
     '- Not for token prices, exchange data, wallet balances or anything outside Ethereum scaling, privacy and their infrastructure.',
   ].join('\n'),
 }
@@ -239,7 +239,7 @@ const PAGE_SECTIONS: LinkListSection[] = [
         name: 'All privacy protocols',
         path: markdownAlternate('/privacy/summary.md'),
         description:
-          'Markdown list of every tracked privacy protocol with category, exit window and page URL, to compare them or pick one to review.',
+          'Markdown list of every tracked privacy protocol with its category, five Sovereignty ratings and project link.',
       },
       {
         name: 'Summary',
@@ -287,7 +287,7 @@ const PAGE_SECTIONS: LinkListSection[] = [
               name: 'Ossification',
               path: '/ossification' as const,
               description:
-                'How battle-tested the critical contracts of each layer 2, layer 3, privacy and DeFi project are: the share of recorded exploits whose code was younger, value secured since the last critical change, critical changes per year and exit window.',
+                'How battle-tested the critical contracts of each layer 2, layer 3, privacy and DeFi project are: the share of recorded exploits whose code was younger, value secured since the last critical change, critical changes per year and scaling exit windows.',
             },
           ]
         : []),
@@ -313,7 +313,7 @@ const PAGE_SECTIONS: LinkListSection[] = [
         name: 'All ossification projects',
         path: markdownAlternate('/ossification.md'),
         description:
-          'Markdown list of every project on the ossification page with its score, clock start, battle-tested exposure, critical changes per year, exit window and page URL.',
+          'Markdown list of every project on the ossification page with its score, clock start, battle-tested exposure, critical changes per year, scaling exit window where applicable and page URL.',
       },
       {
         name: 'Governance',
@@ -389,7 +389,7 @@ const MARKDOWN_PAGES_SECTION: LinkListSection = {
       name: 'Privacy protocol',
       path: '/privacy/projects/{slug}.md',
       description:
-        'Full review of one privacy protocol as markdown: what it promises to hide and how that holds against each adversary, trusted setup, exit window, deposits and value locked per asset, governance, permissions and contracts.',
+        'Review the privacy promise, Sovereignty ratings and their sources, recovery options, deposits, assets, governance, permissions and contracts.',
     },
     {
       name: 'Interop protocol',

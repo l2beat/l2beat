@@ -18,18 +18,13 @@ import {
 import { BADGES } from '../../common/badges'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import type { ScalingProject } from '../../internalTypes'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { payyAdversaries } from './adversaries'
 import { payyCompliance } from './compliance'
-import { payyRiskSummary } from './riskSummary'
+import { payyParties } from './parties'
 
 const discovery = new ProjectDiscovery('payy')
 const archivedAt = UnixTime(1790244000) // 2026-09-24T10:00:00Z, first full hour after the last settlement, network halted since
@@ -44,16 +39,16 @@ export const payy: ScalingProject = {
   reasonsForBeingOther: [REASON_FOR_BEING_OTHER.NO_DA_ORACLE],
   display: {
     redWarning: {
-      text: 'The escrow was [drained](https://x.com/payy_link/status/2105047468639658317) on September 24, 2026, and the network has been halted since. Do not deposit funds.',
+      text: 'The escrow was [drained](https://x.com/payy_link/status/2105047468639658317) on 24 September 2026. The network has been halted since. Do not deposit. Two deposits made after the halt are stuck.',
     },
     name: 'Payy',
     slug: 'payy',
     description:
-      'A shielded ledger L2 for USDC payments in a mobile app, with payment links and a card, that hides amounts but not which notes fund which.',
+      'A shielded L2 for USDC payments from a mobile app, by link or card.',
     purposes: ['Payments', 'Privacy'],
     links: {
       websites: ['https://payy.network'],
-      explorers: ['https://payy.network/explorer'],
+      explorers: [],
       documentation: ['https://docs.payy.network'],
       repositories: ['https://github.com/polybase/payy'],
       socialMedia: ['https://x.com/payy_link'],
@@ -190,7 +185,7 @@ export const payy: ScalingProject = {
       {
         name: 'Confidential notes over a public spend graph',
         description:
-          'Funds on Payy are represented as UTXO-like notes, and the chain state is a tree of note commitments. Each transaction proof hides the note contents (owner address, value, asset and entropy) but publishes the commitments of the two notes it consumes and the two it creates, and spending removes the input commitment from the tree. The deployed circuits do not use nullifiers, so anyone with Payy block data (served by the public node RPC and the explorer) can follow which commitments were spent into which, i.e. the transaction graph is public while its contents are not. Deposits to and withdrawals from the Ethereum escrow are public, and a withdrawal reveals asset, amount and Ethereum recipient onchain together with a burn hash that equals the first consumed note commitment, which anchors the withdrawal to a specific node in that graph.',
+          'Funds on Payy are represented as UTXO-like notes, and the chain state is a tree of note commitments. Each transaction proof hides the note contents (owner address, value, asset and entropy) but publishes the commitments of the two notes it consumes and the two it creates, and spending removes the input commitment from the tree. The deployed circuits do not use nullifiers, so anyone with Payy block data (served by the public node RPC until the halt) can follow which commitments were spent into which, i.e. the transaction graph is public while its contents are not. Deposits to and withdrawals from the Ethereum escrow are public, and a withdrawal reveals asset, amount and Ethereum recipient onchain together with a burn hash that equals the first consumed note commitment, which anchors the withdrawal to a specific node in that graph.',
         risks: [],
         references: [
           {
@@ -257,6 +252,7 @@ export const payy: ScalingProject = {
       multisigStats: discovery.getMultisigStats('PayyMultisig'),
     }),
   },
+  parties: payyParties(discovery.getMultisigStats('PayyMultisig')),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
@@ -278,43 +274,18 @@ export const payy: ScalingProject = {
     // backend (extractPrivacyFlow) plus the extractor union in types.ts, and a
     // solution for withdrawal amounts. Until then Payy is shown as untracked.
     tokens: [],
-    zkCatalogId: ProjectId('barretenberg'),
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            "The PayyMultisig can instantly upgrade the rollup, and no withdrawal settles without Payy's sole prover.",
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'Payy ships store updates of a closed app that holds the spending key.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            'Payy holds the key to every payment link and ramp note it creates.',
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          'Withdrawals must be included in a proven state update by the permissioned Payy operators. There is no mechanism for users to exit on Ethereum if the operators halt.',
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        'The Payy app is closed source. The contracts, circuits and node are published without a license and can be built locally. Transaction data is not posted anywhere public, so the state cannot be rebuilt independently.',
-    },
+    zkCatalogIds: [ProjectId('barretenberg')],
+    software:
+      'The Payy app is closed source. The contracts, circuits and node are published without a license and can be built locally. Ethereum holds no transaction data. The node that served it is offline.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: payyAdversaries,
-    riskSummary: payyRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides the owner and amount of each note. Every deposit, every withdrawal and the path between them are public.',
+    },
     compliance: payyCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('payy', 'upgradesAndGovernance', {
@@ -363,6 +334,13 @@ export const payy: ScalingProject = {
       description:
         'Two state updates pay out almost all escrowed USDC for an invalid burn. Payy halts the network.',
       type: 'incident',
+    },
+    {
+      title: 'Refund claims closed',
+      url: 'https://x.com/payy_link/status/2124267989553803611',
+      date: '2026-11-21T00:00:00Z',
+      description: 'Payy says it has paid every valid claim above 10 dollars.',
+      type: 'general',
     },
   ],
   discoveryInfo: getDiscoveryInfo([discovery]),

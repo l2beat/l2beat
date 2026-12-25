@@ -1,4 +1,3 @@
-import type { PrivacyAdversaryId } from '@l2beat/config'
 import { cn } from '~/utils/cn'
 import {
   getStopChange,
@@ -8,6 +7,7 @@ import {
 import type { LineMapLayout } from '../trips/layoutLineMap'
 import { FIRST_LANE_Y, type Rows } from '../trips/lineMapRows'
 import { getReceived, WATCHERS } from '../trips/trips'
+import type { WatcherId } from '../trips/types'
 import { GhostDot, SealedDot, svgButtonProps, WatchMarkShape } from './marks'
 
 export function StopColumn({
@@ -26,7 +26,7 @@ export function StopColumn({
   selected: boolean
   /** Left out for a stop on its way out, which nobody should land on. */
   onSelect?: () => void
-  watcher: PrivacyAdversaryId | undefined
+  watcher: WatcherId | undefined
 }) {
   const { x, left, right } = layout.columns.get(key) ?? {
     x: 0,

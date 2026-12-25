@@ -11,7 +11,7 @@ export const strk20Compliance = definePrivacyCompliance({
     {
       rung: 3,
       holders: [{ role: 'auditor key' }],
-      text: "The unknown holder of the auditor key can decrypt every user's viewing key, and governance can replace it at once.",
+      text: "The holder of the auditor key can decrypt every user's viewing key, and governance can replace it at once.",
       source: {
         title: 'Viewing key escrowed to the auditor key onchain',
         url: SNP + 'packages/privacy/src/objects.cairo#L43-L53',

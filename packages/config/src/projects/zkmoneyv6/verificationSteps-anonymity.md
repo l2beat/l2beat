@@ -1,0 +1,21 @@
+# Crowd at 200 DAI
+
+## Trace the depositors
+
+Use an Ethereum archive node and stop at [block 26,696,515](https://etherscan.io/block/26696515), the last one before 24 December 2026, 00:00 UTC.
+
+1. Read every DAI `Transfer` into the [portal](https://etherscan.io/address/0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042#code).
+2. Check the code of each sender. A minimal proxy of a `DepositSIPA`, `RegistrationSIPA` or `AddPasskeySIPA` implementation is a deposit address. Take the senders of DAI, USDC and USDT to it as the depositors. Any other sender is itself the depositor.
+3. Skip the swap pools [`0xbEbc…F1C7`](https://etherscan.io/address/0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7) and [`0xf6e7…3042`](https://etherscan.io/address/0xf6e72Db5454dd049d0788e411b06CfAF16853042) as well as zk.money's own executors, the clones of its escrows and its [adapter](https://etherscan.io/address/0xaa863753bcf0ebbff099c4e668612b11d3fbcaf2#code), which moves savings back into DAI. [`discovered.json`](./discovered.json) names the executors and the escrow implementations. Skip the zero address too. It marks USDC bridged from another chain, which has no depositor on Ethereum.
+4. List deposits from the [migration contract](https://etherscan.io/address/0x70E9c762B02Ec645DF4BC2456271805cba80126c) apart. They bring balances from Aztec v5 and name no funder.
+5. Count the distinct depositors with one deposit of at least 200 DAI. Leave out each address that received at least 90% of its deposits back. Withdrawals reach users through the executors. Read the DAI, USDC and USDT transfers out of them.
+
+| Depositors of DAI | Count |
+| --- | --- |
+| At least 200 | 90 |
+| At least 2,000 | 35 |
+| Any amount | 293 |
+
+No depositor of at least 200 DAI got 90% back at the same address. Another 349 deposits came from v5, 30 of them of at least 200 DAI. The portal took its first deposit on 26 October 2026, which makes the count of the last 90 days the same.
+
+The figures count addresses, not people. One user may deposit from several addresses. Amounts and timing can narrow the set for an individual withdrawal.

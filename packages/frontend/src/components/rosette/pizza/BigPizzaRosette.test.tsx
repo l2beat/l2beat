@@ -4,18 +4,14 @@ import type { RosetteValue } from '../types'
 import { BigPizzaRosette } from './BigPizzaRosette'
 
 function createValues(withHref: boolean): RosetteValue[] {
-  return [
-    'Public observer',
-    'Chain analyst',
-    'Network observer',
-    'Privileged insider',
-    'Future adversary',
-  ].map((name, i) => ({
-    name,
-    value: 'Private',
-    sentiment: 'good',
-    ...(withHref ? { href: `#slice-${i}` } : {}),
-  }))
+  return ['Public', 'App', 'Servers', 'Keyholders', 'Codebreaker'].map(
+    (name, i) => ({
+      name,
+      value: 'Low risk',
+      sentiment: 'good',
+      ...(withHref ? { href: `#slice-${i}` } : {}),
+    }),
+  )
 }
 
 describe(BigPizzaRosette.name, () => {

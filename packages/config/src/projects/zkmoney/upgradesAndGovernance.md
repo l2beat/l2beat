@@ -1,12 +1,12 @@
-Aztec Network's rollup and zk.money's portals and payout contracts are immutable.
+No key can change Aztec v5's rollup or zk.money's portals and payout contracts. Both portals are frozen for good.
 
-### Enclave signers and freeze
+### Enclave signers
 
-Anyone can register a signer with an AWS Nitro attestation up to {{attestationMaxAge}} old. DAI has {{teeSignerCount}} registered signers, and sUSDS has {{susdsTeeSignerCount}}. Both portals are frozen permanently, and no party can undo the freeze.
+Anyone can register a DAI signer with an AWS Nitro attestation of the approved image up to {{attestationMaxAge}} old. DAI has {{teeSignerCount}} registered signers, and sUSDS has {{susdsTeeSignerCount}}. The portals have no owner any more. No one can approve another image.
 
-### Names and services
+### Services
 
-Two Aztec Labs EOAs control *.zk.money names. The deployer owns the NameRegistry and can replace its registration, metadata and resolver contracts, which lets it reassign names and redirect future payments. It also owns zk.money in ENS, which the DNS holder can reclaim. The domain owner can refuse claims and sign custom fees. Aztec Labs also controls the hosted wallet, the desktop releases and the two unsigned contract lists both wallets use.
+Aztec Labs controls the hosted wallet, the Desktop releases and the two unsigned lists that name the payout contracts. zk.money on Aztec v6 uses the same names, and its page says [who can reassign them](/privacy/projects/zkmoneyv6#upgrades-and-governance).
 
 ### Savings asset
 

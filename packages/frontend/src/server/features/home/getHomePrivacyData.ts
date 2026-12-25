@@ -21,7 +21,7 @@ const TOP_PROTOCOLS_COUNT = 5
 
 /** Carries what the privacy rosette needs, so the card can show it per row. */
 interface HomePrivacyTopProtocol
-  extends Pick<PrivacySummaryEntry, 'adversaries' | 'isUnderReview'> {
+  extends Pick<PrivacySummaryEntry, 'parties' | 'isUnderReview'> {
   id: string
   name: string
   href: string
@@ -124,7 +124,7 @@ export async function getHomePrivacyData(
       tvl: entry.hasTvl ? entry.totalValueLockedUsd : undefined,
       tvlChange: entry.hasTvl ? entry.totalValueLockedChange7d : undefined,
       deposited30d: entry.totalValueDeposited30dUsd,
-      adversaries: entry.adversaries,
+      parties: entry.parties,
       isUnderReview: entry.isUnderReview,
     })),
   }

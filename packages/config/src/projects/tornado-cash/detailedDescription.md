@@ -1,24 +1,36 @@
-Tornado Cash lets the user withdraw a deposit of ETH or a token to an address with no visible link to it. Each pool takes one amount, like 0.1 ETH, so amounts reveal nothing within a pool. Depositors, recipients and timing stay public.
+You deposit a fixed amount of ETH or a token and later withdraw it to an address with no visible link to the deposit. Each pool takes one amount, like 0.1 ETH. Within a pool amounts reveal nothing.
 
-No one can pause, upgrade or block the pools. TORN token holders govern the app pinned on tornadocash.eth, the router's list of pools and the relayer registry. Leaving needs no one: anyone can prove a withdrawal directly to a pool.
+Anyone can send a withdrawal proof straight to a pool. Holders of the TORN token vote on the app at tornadocash.eth, on the relayers it lists and on the pools its router contract serves.
 
 ### Flow
 
-1. **Deposit.** The app creates a secret note and sends its commitment to the pool through the router. Your address is public.
-2. **Withdraw.** You paste the note into the app, which proves that it belongs to an unspent deposit without revealing which. A relayer submits the proof and pays the gas for a fee from the withdrawal.
+1. **Deposit**: The app creates a secret note. The router passes your ETH and a hash of the note to the pool. Your address and the amount are public.
+2. **Withdraw**: You paste the note. The app proves on your device that it belongs to an unspent deposit without showing which. A relayer submits the proof and pays the gas for a fee.
 
 ### Keys
 
-Each deposit has its own note, which the app shows once for the user to save. Whoever holds the note can withdraw, and losing it loses the funds. An optional note account backs notes up onchain, encrypted to a key from the user's wallet.
+Each deposit has its own note, which the app shows once. Whoever holds the note can withdraw. If you lose it, the funds are lost. The app can also store encrypted notes onchain. A separate Note Account key opens them.
 
 ### App
 
-The app is pinned on tornadocash.eth. Each proposal that changes it names the [source commit](https://github.com/tornado-dao/classic-ui/tree/4b1fbc421fbee5b9450e61f455c47686d70bb18a) and a [build recipe](https://github.com/tornado-dao/tornado-ipfs-ui/tree/d2aa401746e1b1195ff692a051636b8c5c43d2e5) that recomputes its IPFS hash, currently `{{appCid}}`. Gateways like eth.limo serve it, including the deposit caches it downloads. The user's own IPFS node takes the gateway out of the trust path. Tor Browser cannot reach it, and over Tor the node stalls before the app is complete. Over NymVPN it downloads the app in minutes. The app lists relayers from the registry and withdraws through one without a wallet. It accepts the user's own RPC endpoint, but deposit stats and the relayer list always go to The Graph. In 2024 a pinned version [sent users' notes to an attacker](https://www.coindesk.com/business/2024/02/26/tornado-cash-reportedly-suffers-backend-exploit-user-deposits-at-risk) ([code analysis here](https://github.com/sekuba/tornadocash-pwned)).
+The current release, `{{appCid}}`, builds from this [source commit](https://github.com/tornado-dao/classic-ui/tree/4b1fbc421fbee5b9450e61f455c47686d70bb18a).
+
+Gateways like eth.limo also serve the app. A gateway can change the page and sees which of the app's lists of past deposits you download. A pinned copy in IPFS Desktop holds the app and all lists, about 150 MB.
+
+### Network
+
+You can withdraw through a listed relayer without connecting a wallet. The relayer list, statistics and deposits newer than the app's lists come from The Graph, an indexing service, even with your own RPC endpoint.
+
+### Another app
+
+The Pay page of [tacit.finance](https://tacit.finance/pay/eth/) deposits into the four ETH pools and withdraws from them without the router. You can paste a note from the Tornado Cash app there. A paymaster contract pays the gas and takes its cost out of the note. The page works only while Tacit's servers answer. Tacit could also change it to copy your note and take the deposit.
 
 ### Fees
 
-The pools charge no fee. Relayers take their fee from the withdrawal. Registered relayers also burn part of their TORN stake on each withdrawal, at a rate governance sets.
+The pools charge no fee. Relayers take their fee from the withdrawal. Each withdrawal through a registered relayer also moves part of the relayer's TORN stake to TORN stakers. Voters set the rate.
 
 ### Anonymity set
 
-Each pool has its own set: the deposits of that token and amount not yet withdrawn. Pools differ widely in size, and the ETH pools on Ethereum are by far the largest. Five ETH pools from 0.01 to 30 ETH run the same code outside the router's list. They were deployed in 2026 without a governance vote, the pinned app does not offer them, and few deposits use them.
+Each pool has its own set: every address that deposited that token and amount. The pool does not show which of these deposits are already withdrawn.
+
+Five more ETH pools from 0.01 to 30 ETH, deployed in 2026, run the same code. No vote has added them to the router's list. The app does not offer them and few deposits use them.

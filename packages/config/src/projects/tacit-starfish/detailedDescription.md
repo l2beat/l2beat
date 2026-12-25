@@ -1,63 +1,61 @@
-Tacit Starfish lets you deposit ETH, TAC, DAI or wstETH into a private balance, pay other users privately and withdraw to any address. Inside the chain, payer, payee and amount stay hidden, and no withdrawal shows which deposit paid it. Deposits and withdrawals show address, token and amount.
+Tacit Starfish lets you deposit ETH, TAC, DAI or wstETH into a private balance, pay other users and withdraw to any Ethereum address. Payer, payee and amount stay hidden inside the chain. No withdrawal shows which deposit paid it.
 
-No one can upgrade or pause the contracts or change the reference app, a page stored on Ethereum. Users trust Tacit's leader to include their spends. The Tacit Operations Multisig can replace TAC inside the chain and drop one of the two proof checks. Users can leave without Tacit through Ethereum, which is public and slow.
+Ethereum accepts a block only with two validity proofs and all data needed to rebuild the chain. No key can change the contracts or the code of the reference app, a page stored on Ethereum. Leaders decide which payments enter a block. Tacit, the publisher of the app, runs the main one.
 
 ### Architecture
 
-A note is a private record of shares in one asset's pool. Only a hash of its owner key, asset, value and a random value is published. Spending a note publishes its nullifier, a hash only the owner can compute, which marks the note spent without naming it. Each spend consumes up to two notes and creates two, and the user's device proves it. Each new note carries an encrypted memo that only its recipient can open. The chain contract, TacitBlocksV2, holds every deposit and the roots of the note tree and the nullifier tree.
+A note is a private record of shares in one asset's pool. Only a hash of it is published. Spending a note publishes its nullifier, a hash only the owner can compute. It marks the note as spent without naming it.
+
+Each payment spends up to two notes and creates two. Each new note carries a memo for its recipient, encrypted with both ML-KEM-768 and elliptic curves. The chain contract, TacitBlocksV2, holds every deposit and the roots of the trees of notes and nullifiers.
 
 ### Blocks
 
-A leader collects spends into a block and proves it twice, with the Ziren and the SP1 proof system. The chain contract accepts the block only when both verifiers accept it. Each block posts its note hashes, memos, nullifiers, deposits and exits to Ethereum, so the state rebuilds from Ethereum alone. Seat holders take turns as leader. After 20 minutes without a block, anyone may land one. Tacit's leader has landed most blocks and one other address the rest. Anyone can run a leader on a large server, since the code of both provers and the proving key are public.
+A leader collects payments into a block and proves it twice, with the Ziren and the SP1 proof system. Each block posts its note hashes, memos, nullifiers, deposits and withdrawals to Ethereum.
+
+Whoever locks TAC gets a seat. Seat holders take turns as leader. After 20 minutes without a block, anyone can submit one. A payment you post to Ethereum opens the next block to anyone after 80 minutes. Tacit's leader has landed most blocks and one other address the rest. Anyone can run a leader on a large server, since both provers and the proving key are public.
 
 ### Flow
 
-1. **Open an account.** The app makes 24 random words, which are your account. Or your wallet signs a fixed message, and the app derives the account from the signature. Nothing goes onchain.
-2. **Deposit.** Your wallet sends the asset to the chain contract. Your address, the token and the amount are public. The note appears when the next block lands.
-3. **Receive.** You give the payer your Tacit V2 address, a long text from the Receive tab. Or you publish it, and payers enter its short form or a .wei, .gwei or .eth name that points to it.
-4. **Send.** The app proves the spend on your device and hands it to the leader's node. The block publishes its note hashes, nullifiers, encrypted memos and the new pool totals of each asset.
-5. **Withdraw.** A spend names an Ethereum address and an amount, and the chain contract pays that address when the block lands. Recipient, token and amount are public.
+1. **Open an account**: The app makes 24 random words, which are your account. Nothing goes onchain.
+2. **Deposit**: Your wallet sends the asset to the chain contract. Your address, the token and the amount are public. The note appears when the next block lands.
+3. **Receive**: You give the payer your Tacit V2 address, a long text from the Receive tab. Once you publish it, payers can enter its short form or a .wei, .gwei or .eth name whose `tacit2` text record holds it.
+4. **Send**: The app proves the payment on your device and hands it to the leader. The block publishes note hashes, nullifiers, encrypted memos and the new pool totals.
+5. **Withdraw**: A payment names an Ethereum address and an amount. The chain contract pays that address when the block lands. Recipient, token and amount are public. The withdrawal hides only among depositors of that token.
 
 ### Keys
 
 All keys derive from one secret, which the app keeps only while the page is open. For a new account it is 32 random bytes, written as 24 words. Whoever has the words controls the funds.
 
-The other way in is a wallet signature over a fixed message. The message names no website, so any site can request the same signature. Contract wallets cannot sign in this way.
-
-A Tacit V2 address holds an owner key, a scan key and an ML-KEM-768 key. Its short form is a hash that the app checks the full address against.
-
-### Post-quantum design
-
-Notes, nullifiers and spend proofs use only hashes. A memo opens only with both an ML-KEM-768 key and a secp256k1 key. The Ziren block proof is hash-based, while the SP1 proof ends in Groth16 on BN254. Both are required, so breaking BN254 alone forges no block. An account from a wallet signature is the exception: an attacker who breaks elliptic curves can repeat the signature of any wallet that has sent a transaction.
+An account can also come from a wallet signature over a fixed message. The message names no website. Any site can request the same signature. An attacker who breaks elliptic curves can repeat it for any wallet that has sent a transaction. Contract wallets cannot sign in this way.
 
 ### App
 
-The reference app, tacit.wei, is one HTML file stored as contract code on Ethereum, each version immutable. The reviewed version is the TacitV2Page8244 contract below. With IPFS Desktop running, `http://localhost:8080/ipfs/bafybeif3b6f6hew5yk7xrlkg66dw2hjrgxtbp25uxulfjcxwoantnsmwvm` loads the same file by its hash. Save it as HTML only. Your own node gives it too, with `cast call 0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > tacit.html`. The file's sha256 is `4e966f5265fb3f13d3f03abce64d6bde37f52fa5e24969b9bda3178216f4c756`. It runs from disk, Tor Browser included.
+The reference app, tacit.wei, is one HTML file stored as code of the TacitV2Page8244 contract. A new version needs a new contract. The gateway w4eth.io [serves the file](https://0x00000009daff44d0496aa5e2c3c0ef133b2e4abb.w4eth.io/) straight from that contract. Your own Ethereum node can [return the same bytes](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#two-copies-of-one-file).
 
-Tacit also serves an app at tacit.finance, which has gift links and moves in ETH from a Tornado Cash note or TAC from Tacit V1, the earlier Tacit chain.
+Firefox connects no wallet to a file opened from disk. Wallets connect to a copy in IPFS Desktop.
 
 ### Network
 
-The app reads the chain from Ethereum endpoints: Tacit's, two public ones and those in an onchain registry that the Tacit Operations Multisig fills. It rebuilds every block from Ethereum's logs and compares the result with the chain contract. With "Trust only my own node" in the settings, one node of yours replaces all of them. A page opened from disk forgets its settings when it closes, and a saved settings file brings them back.
+The app reads the chain from Tacit's Ethereum endpoint, two public ones and those in an onchain registry. It rebuilds every block from Ethereum's logs and compares the result with the chain contract. The endpoints also report what a pool share is worth.
 
-Spends, fee quotes and address lookups go to the leaders the user has switched on, by default only Tacit's. The user can add any leader by its URL. These calls go out directly, so a leader sees the user's IP. Tacit's node passes waiting spends on to a second leader.
+Payments, fee quotes and address lookups go to the leaders you switch on, by default only Tacit's. You can add a leader by its URL. Tacit's node also passes waiting payments to a second leader. That leader publishes no address you could add.
+
+### Your own node
+
+With "Trust only my own node" in the settings, your node replaces all Ethereum endpoints. No one else can then understate what your share is worth.
+
+A page opened from disk forgets its settings when it closes. A saved settings file restores them.
 
 ### Swaps
 
-A deposit of TAC, DAI or wstETH can be paid in ETH, and one of DAI in USDC, USDT, USDS, USDe or BOLD, swapped in the same transaction.
-
-A withdrawal of DAI can arrive as ETH or one of these stablecoins, and one of wstETH as ETH. Once its block lands, a wallet finishes the swap in a public transaction, which links that wallet to the withdrawal. The app can also save the swap details on Ethereum from the connected wallet, with the same effect. A swap not finished within 6 hours can be refunded to the recipient in the withdrawn token.
+The app can swap other tokens into a deposit and a withdrawal into other tokens. After a withdrawal, a wallet finishes the swap in a public transaction. That links the wallet to the withdrawal. If no one finishes the swap within 6 hours, the recipient can be refunded in the withdrawn token.
 
 ### Exits
 
-If the leader skips a withdrawal for an hour, or does not answer for about five minutes, the app offers a forced spend through Ethereum, public with the poster's address. Blocks must take it in queue order about an hour later. A block after a 7-day stall may skip it, and the user posts it again.
+If the leader skips a payment for an hour or does not answer, the app lets you post it to Ethereum. That costs 0.001 to 0.01 ETH plus gas. It shows the sending wallet and a withdrawal's recipient and amount. After an hour the next block has to include it in queue order. Only a block after a 7-day standstill can leave it out.
 
-If it stays queued for 30 days, or up to a year behind a full queue, anyone can freeze the chain. The exodus then pays each note through hash checks alone, after its owner publishes two keys that link all their spends. The app covers every step with only an Ethereum node that serves old logs.
+If the posted payment waits 30 days, or up to a year behind a full queue, anyone can close the chain for good. Everyone then withdraws each note from the contract, which takes an Ethereum node that serves old logs. Such a withdrawal publishes two keys that link all your payments.
 
 ### Fees
 
-Each spend pays a base fee that stays in the asset's pool and a tip to the leader that follows the gas price. A withdrawal also leaves 0.1% in the pool. Pool fees raise the value of every share.
-
-### Anonymity set
-
-Each asset has its own pool, and a withdrawal names its asset, so it hides only among that asset's depositors.
+Each payment leaves a base fee in the asset's pool and pays the leader a tip that follows the gas price. A withdrawal also leaves 0.1% in the pool. Pool fees raise the value of every share.

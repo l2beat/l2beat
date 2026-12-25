@@ -11,11 +11,7 @@ import { utils } from 'ethers'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
@@ -29,11 +25,22 @@ import type {
   ZkMoneyWithdrawalRelayerParams,
 } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { zkMoneyV6Adversaries } from './adversaries'
 import { zkMoneyV6Compliance } from './compliance'
-import { zkMoneyV6RiskSummary } from './riskSummary'
+import { zkMoneyV6Advice, zkmoneyv6Parties } from './parties'
 
 const discovery = new ProjectDiscovery('zkmoneyv6')
+const aztecVote = new ProjectDiscovery('shared-aztec').getContractValue<{
+  votingDelay: number
+  votingDuration: number
+  executionDelay: number
+}>('Governance', 'getConfiguration')
+assert(
+  aztecVote.votingDelay +
+    aztecVote.votingDuration +
+    aztecVote.executionDelay ===
+    12 * UnixTime.DAY,
+  'Aztec votes no longer take 12 days: update the liveness and governance texts.',
+)
 
 // Portal events measure credited deposits and payouts, excluding prover tips.
 // ERC-20 transfers would also count direct donations.
@@ -323,12 +330,6 @@ const descriptionValues = {
     susdsDeposit.beneficiaryFee + susdsDeposit.sweepTip,
     susdsUnderlying,
   ),
-  registrationFee: formatToken(
-    discovery.getContractValueBigInt(
-      'RegistrationController',
-      'REGISTRATION_FEE',
-    ),
-  ),
   withdrawalFee: formatToken(
     discovery.getContractValueBigInt('PlainWithdrawalExecutor', 'FEE'),
   ),
@@ -342,10 +343,6 @@ const governanceValues = {
     ),
     { fullUnit: true },
   ),
-  teeSignerCount: discovery.getContractValue<ChainSpecificAddress[]>(
-    'TeeRegistry',
-    'teeSigners',
-  ).length,
 }
 
 const factory = discovery.getContract('LegacySIPAFactory')
@@ -560,6 +557,7 @@ export const zkmoneyv6: BaseProject = {
     associatedTokens: [],
     warnings: [],
   },
+  parties: zkmoneyv6Parties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
@@ -586,8 +584,8 @@ export const zkmoneyv6: BaseProject = {
           name: 'zk.money web wallet',
           icon: 'zkmoney',
           finding:
-            "Runs whatever code Aztec Labs' server sends on each visit, so a changed build could read the user's viewing keys.",
-          fix: 'Serve each build under an onchain pin, such as an ENS contenthash, so every code change shows onchain.',
+            'Aztec Labs can change the page at any visit and read your viewing keys.',
+          fix: 'Put each release on IPFS with a build recipe that gives the same hash.',
           source: 'https://wallet.zk.money',
           checked: '2026-12-21',
         },
@@ -598,44 +596,20 @@ export const zkmoneyv6: BaseProject = {
     trackedOn: ['ethereum'],
     runsOn: [ProjectId('aztecnetworkv6')],
     tokens: privacyTokens,
-    zkCatalogId: ProjectId('barretenberg'),
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            "Aztec Labs' deployer EOA can at once swap the resolver or registration code and bless code for the previous factory, which reaches only later payments.",
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The Desktop release has no updater, so its code changes only when the user installs another.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            'The app takes the portal and deposit factory from a manifest Aztec Labs serves unsigned.',
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          'Withdrawals and refunds need a live AWS Nitro enclave running the approved image. With Aztec Labs gone, a user has to host and register one themselves.',
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
-      description:
-        'The Ethereum contracts, the wallet, the enclave and the circuit sources are public. The refund and resolver verifiers, the L2 contracts, the approved enclave image and the Desktop app reproduce from them.',
-    },
+    zkCatalogIds: [ProjectId('barretenberg')],
+    software:
+      'The Ethereum contracts, the wallet, the enclave and the circuit sources are public. The refund and resolver verifiers, the DAI and sUSDS contracts on Aztec, the approved enclave image and the Desktop app reproduce from them.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.tee,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: zkMoneyV6Adversaries,
-    riskSummary: zkMoneyV6RiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides senders, amounts and the link between deposits and withdrawals inside the ledger. Names, deposits and withdrawals are public.',
+    },
+    advice: zkMoneyV6Advice,
     compliance: zkMoneyV6Compliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown(

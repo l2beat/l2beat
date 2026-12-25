@@ -1,21 +1,39 @@
-import { ProjectId, UnixTime } from '@l2beat/shared-pure'
+import { assert, ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { fluidkeyAdversaries } from './adversaries'
 import { fluidkeyCompliance } from './compliance'
-import { fluidkeyRiskSummary } from './riskSummary'
+import { fluidkeyAdvice, fluidkeyParties } from './parties'
 
 const discovery = new ProjectDiscovery('fluidkey')
+
+const resolver = 'Fluidkey Resolver Multisig'
+const earnOwner = discovery
+  .getContracts()
+  .find(
+    (entry) =>
+      entry.name === 'Fluidkey Earn Owner' && entry.address.startsWith('eth:'),
+  )
+assert(earnOwner, 'Missing Fluidkey Earn owner on Ethereum')
+const resolverSigners = discovery.getContractValue<string[]>(
+  resolver,
+  '$members',
+)
+const earnSigners = discovery.getContractValue<string[]>(
+  earnOwner.address,
+  '$members',
+)
+assert(
+  earnSigners.filter((signer) => resolverSigners.includes(signer)).length === 2,
+  'Fluidkey signer overlap changed. Review governance.',
+)
+const resolverStats = discovery.getMultisigStats(resolver)
+const earnStats = discovery.getMultisigStats(earnOwner.address)
 
 export const fluidkey: BaseProject = {
   id: ProjectId('fluidkey'),
@@ -33,7 +51,7 @@ export const fluidkey: BaseProject = {
   },
   display: {
     description:
-      'A stealth-address wallet that receives every payment on a fresh Safe, with optional yield and bank transfers.',
+      'A wallet that receives every payment at a fresh Safe address, with optional yield and bank transfers.',
     detailedDescription: readProjectMarkdown('fluidkey', 'detailedDescription'),
     links: {
       websites: ['https://app.fluidkey.com'],
@@ -66,7 +84,7 @@ export const fluidkey: BaseProject = {
       url: 'https://docs.fluidkey.com/security/incident-2026-11-19',
       date: '2026-11-19T00:00:00Z',
       description:
-        "Fluidkey's logs leak session tokens, used to queue the transfers, and 54 accounts' viewing keys.",
+        "Fluidkey's logs leak session tokens and 54 viewing keys. About $1.5M of the stolen funds are frozen.",
       type: 'incident',
     },
     {
@@ -83,6 +101,7 @@ export const fluidkey: BaseProject = {
       type: 'general',
     },
   ],
+  parties: fluidkeyParties({ resolverStats, earnStats }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.stealthAddress,
     referenceApp: {
@@ -92,7 +111,7 @@ export const fluidkey: BaseProject = {
       delivery: { type: 'hosted' },
       // Expo web entry bundle of the served app.
       build: 'entrypoint-72526033d77a9d3a764bc9b0404dfd99',
-      checked: '2026-12-21',
+      checked: '2026-12-24',
     },
     trackedOn: [
       'ethereum',
@@ -110,38 +129,13 @@ export const fluidkey: BaseProject = {
       description:
         'Fluidkey sends funds to individual stealth Safes instead of mixing deposits in a shared pool.',
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            "The user's Safes follow only their keys, and the open recovery app and Eternal Safe withdraw without Fluidkey.",
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            "Fluidkey serves the app anew at each visit, and the app holds the user's keys.",
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            "Fluidkey's server builds every send and can add any of the user's Safes, and the app signs it on the server's own summary.",
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          "Name lookups, new addresses in the app, finding the user's Safes and submitting sends all run on Fluidkey's servers.",
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        'The web and mobile apps are closed source. The open stealth account kit and recovery app derive keys, verify addresses and recover funds without Fluidkey.',
+    software:
+      'The web and mobile apps are closed source. The stealth account kit and the recovery app are open source.',
+    promise: {
+      protects: 'recipient',
+      text: 'Hides which account a receiving Safe belongs to. The payer and Fluidkey can tell. Sender, asset, amount and next destination stay public.',
     },
-    adversaries: fluidkeyAdversaries(
-      discovery.getContractValue<number>('FluidkeyScore', 'holders'),
-    ),
+    advice: fluidkeyAdvice,
     attributes: [
       PRIVACY_ATTRIBUTES.stealthAddresses,
       PRIVACY_ATTRIBUTES.anyAmount,
@@ -150,10 +144,12 @@ export const fluidkey: BaseProject = {
         description: 'Interop with DeFi vaults through stealth Safes.',
       },
     ],
-    riskSummary: fluidkeyRiskSummary,
     compliance: fluidkeyCompliance,
     upgradesAndGovernance: {
-      content: readProjectMarkdown('fluidkey', 'upgradesAndGovernance'),
+      content: readProjectMarkdown('fluidkey', 'upgradesAndGovernance', {
+        resolverStats,
+        earnStats,
+      }),
     },
   },
   permissions: discovery.getDiscoveredPermissions(),

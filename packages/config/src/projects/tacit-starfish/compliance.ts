@@ -1,5 +1,5 @@
 import { definePrivacyCompliance } from '../../common/privacyCompliance'
-import { TACIT_COMMIT, TACIT_REPOSITORY } from './adversaries'
+import { TACIT_COMMIT, TACIT_REPOSITORY } from './parties'
 
 export const tacitStarfishCompliance = definePrivacyCompliance({
   description:

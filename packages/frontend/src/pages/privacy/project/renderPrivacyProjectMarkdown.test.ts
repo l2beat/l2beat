@@ -1,15 +1,9 @@
 // biome-ignore-all lint/plugin/dotSeparator: Markdown for agents, which is not wrapped by us
-import type {
-  PrivacyAdversaryCell,
-  PrivacyAdversaryId,
-  PrivacyExitWindow,
-  PrivacyExposureMap,
-  PrivacyField,
-  ProjectPrivacyAdversaries,
-} from '@l2beat/config'
+import { defineParties } from '@l2beat/config/build/common/parties'
 import { definePrivacyCompliance } from '@l2beat/config/build/common/privacyCompliance'
 import { assert, ProjectId } from '@l2beat/shared-pure'
 import { expect } from 'earl'
+import { getPartyRosetteValues } from '~/components/parties/partyDetails'
 import { APPROVED_LIST_COPY } from '~/components/projects/sections/sectionCopy'
 import type { ProjectDetailsSection } from '~/components/projects/sections/types'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
@@ -162,52 +156,13 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
   })
 
-  it('explains each risk profile value after its sentiment', () => {
+  it('summarizes the promise and the highest risk from each party', () => {
     const summary = getSection(renderPrivacyProjectMarkdown(ENTRY), 'Summary')
-
     expect(summary).toInclude(
-      '- Privacy: Link privacy. Public observer: Link private (sentiment: good); Chain analyst: Link at risk (sentiment: warning); Network observer: Link private (sentiment: good); Privileged insider: Link private (sentiment: good); Future adversary: Link exposed (sentiment: bad).',
-      '- Trusted setup: 1,114 participants (sentiment: good). Groth16 ceremony: A multi-party ceremony.',
-      '- Exit window: Infinite (sentiment: good). The pools are immutable. This protocol passes the walkaway test: users can still fully use it if every centralized participant disappears.',
-      '- Reproducibility: Reproducible (sentiment: good). The client can be built locally.',
-    )
-  })
-
-  it('keeps a multi-paragraph risk explanation inside its list item', () => {
-    const summary = getSection(
-      renderPrivacyProjectMarkdown({
-        ...ENTRY,
-        reproducibility: {
-          ...ENTRY.reproducibility,
-          description:
-            'The client can be built locally.\n\nThe prover keys are not published.',
-        },
-      }),
-      'Summary',
-    )
-
-    expect(summary).toInclude(
-      '- Reproducibility: Reproducible (sentiment: good). The client can be built locally.\n\n  The prover keys are not published.',
-    )
-  })
-
-  it('gives the reason a protocol fails the walkaway test', () => {
-    const summary = getSection(
-      renderPrivacyProjectMarkdown({
-        ...ENTRY,
-        exitWindow: {
-          ...ENTRY.exitWindow,
-          walkawayTest: {
-            passed: false,
-            reason: 'Withdrawals need a relayer.',
-          },
-        },
-      }),
-      'Summary',
-    )
-
-    expect(summary).toInclude(
-      'This protocol fails the walkaway test: users cannot fully use it if every centralized participant disappears. Withdrawals need a relayer.',
+      'Privacy promise: Hides which deposit funds which withdrawal.',
+      'Public: Low risk',
+      'App: Can take funds',
+      'Codebreaker: Can expose you',
     )
   })
 
@@ -241,15 +196,13 @@ describe(renderPrivacyProjectMarkdown.name, () => {
 
     expect(headings).toEqual([
       '## Summary',
-      '## Privacy',
+      '## Sovereignty',
       '## How to stay private',
       '## Compliance',
       '## Value Locked',
       '## Anonymity sets',
       '## Flows',
       '## Assets Breakdown',
-      '## Risk summary',
-      '## Exit window',
     ])
   })
 
@@ -339,13 +292,21 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     })
   }
 
-  describe('privacy section', () => {
+  describe('Sovereignty', () => {
     const privacy = () =>
-      getSection(renderPrivacyProjectMarkdown(ENTRY), 'Privacy')
+      getSection(renderPrivacyProjectMarkdown(ENTRY), 'Sovereignty')
 
-    it('states the promise before the adversaries', () => {
-      expect(privacy()).toMatchRegex(
-        /^\n\*\*What the protocol promises:\*\* Hides which deposit funds which withdrawal\.\n/,
+    it('keeps verification details and describes recovery under Liveness', () => {
+      expect(privacy()).toInclude(
+        'We assume you follow the privacy steps with the reference app.',
+        'The client can be built locally.',
+        '**Liveness** Withdraw with a local node. (sentiment: good)',
+      )
+    })
+
+    it('lists what the project can improve before the reference app', () => {
+      expect(privacy()).toInclude(
+        '**Improvements**\n\nA rating moves to the colour shown once the change is live and we have checked it. Report a change on [the forum](https://forum.ethbeat.org/t/privacy-adversaries-framework/455).\n\n- **App** Safety (bad to good): Publish a pinned release.\n\n**Apps**',
       )
     })
 
@@ -360,7 +321,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       const markdown = renderPrivacyProjectMarkdown({
         ...ENTRY,
         sections: SECTIONS.map((section) =>
-          section.type === 'PrivacyAdversariesSection'
+          section.type === 'PartiesSection'
             ? {
                 ...section,
                 props: {
@@ -376,51 +337,16 @@ describe(renderPrivacyProjectMarkdown.name, () => {
             : section,
         ),
       })
-      expect(getSection(markdown, 'Privacy')).toInclude(
-        "(Reference): The ratings assume this app, since 2026-10-13 · Closed source, build 99da543, checked 2026-10-22 · Hosted: The website serves the code at each visit and can change it at any time, even for one user alone. · Closed: The source is not public, so our review rests on the app's observed behaviour.\n",
+      expect(getSection(markdown, 'Sovereignty')).toInclude(
+        "(Reference): The ratings assume this app, since 2026-10-13 · Closed source, build 99da543, checked 2026-10-22 · Hosted: The website serves the code at each visit and can change it at any time, even for one user alone. · Closed: No public source matches this build. Our review rests on the app's observed behaviour.\n",
       )
     })
 
-    it('grades the promise against each adversary and says why', () => {
-      expect(privacy()).toInclude(
-        '### Chain analyst\n\nLink at risk (sentiment: warning)\n\n**Who:** Correlates all public data. Examples: Chain analytics firms.\n\nTiming narrows the anonymity set.',
-      )
-    })
-
-    it('links the advice once, which lists each step with the adversaries it defends', () => {
-      expect(privacy()).toInclude(
-        '**Advice:** How to stay private, the next section.',
-      )
-      expect(privacy()).not.toInclude('**Advice:** Wait')
+    it('keeps advice and the wait instruction together', () => {
       expect(
         getSection(renderPrivacyProjectMarkdown(ENTRY), 'How to stay private'),
       ).toInclude(
-        '1. **Wait.** Wait before withdrawing. Draw the wait once, at random between 0 and 30 days, the window the anonymity set counts. Against: Chain analyst.',
-      )
-    })
-
-    it('links each adversary to the steps that defend it', () => {
-      expect(privacy()).toInclude('**Advice:** step 1 (Wait).')
-    })
-
-    it('names the adversaries no step helps against', () => {
-      expect(
-        getSection(renderPrivacyProjectMarkdown(ENTRY), 'How to stay private'),
-      ).toInclude('**No step helps against:** Future adversary.')
-    })
-
-    it('lists every inside field for the public observer, with notes', () => {
-      expect(privacy()).toInclude(
-        '**Inside**\n\n- Sender: private\n- Recipient: private\n- Amount: at risk. Private only for fixed denominations.\n- Asset: private\n- Link: private',
-      )
-    })
-
-    it('lists only the inside fields that differ from the public observer', () => {
-      expect(privacy()).toInclude(
-        '**Inside, compared with a public observer**\n\n- Link: exposed',
-      )
-      expect(privacy()).toInclude(
-        '### Network observer\n\nLink private (sentiment: good)\n\n**Who:** Sees web2 traffic. Examples: RPC providers.\n\nThe app matches notes locally.\n\nInside, the same as for a public observer.',
+        '1. **Wait** Wait before withdrawing. The draw covers the next 30 days.',
       )
     })
 
@@ -454,18 +380,6 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
   })
 
-  it('lists the window of each exit channel with its sentence', () => {
-    expect(
-      getSection(renderPrivacyProjectMarkdown(ENTRY), 'Exit window'),
-    ).toInclude(
-      [
-        '- **Onchain:** Infinite (sentiment: good). The pools are immutable.',
-        '- **App:** Infinite (sentiment: good). The release loads by its hash.',
-        '- **Servers:** Infinite (sentiment: good). Relayers cannot change the recipient.',
-      ].join('\n'),
-    )
-  })
-
   it('tabulates assets with every bucket expanded and a total row', () => {
     const breakdown = getSection(
       renderPrivacyProjectMarkdown(ENTRY),
@@ -494,161 +408,40 @@ function getSection(markdown: string, heading: string) {
 // A privacy project entry shaped like the one the HTML page renders, with one
 // section of every kind the page uses; chart sections carry only chart inputs.
 
-const FIELDS: ProjectPrivacyAdversaries['fields'] = (
-  [
-    ['sender', 'Sender'],
-    ['recipient', 'Recipient'],
-    ['amount', 'Amount'],
-    ['asset', 'Asset'],
-    ['linkage', 'Link'],
-  ] as const
-).map(([id, label]) => ({
-  id,
-  label,
-  subject: label,
-  promiseLabel: `${label} privacy`,
-  description: `${label} description.`,
-}))
-
-function interior(
-  overrides: Partial<PrivacyExposureMap> = {},
-): PrivacyExposureMap {
-  return {
-    sender: 'private',
-    recipient: 'private',
-    amount: 'private',
-    asset: 'private',
-    linkage: 'private',
-    ...overrides,
-  }
-}
-
-const PUBLIC_OBSERVER_INTERIOR = interior({
-  amount: {
-    verdict: 'atRisk',
-    note: 'Private only for fixed denominations.',
+const low = { sentiment: 'good', text: 'No access.' } as const
+const PARTIES = defineParties({
+  scope: 'Deposit and withdraw ETH on Ethereum.',
+  public: {
+    privacy: {
+      ...low,
+      sources: [
+        { title: '1 ETH pool', url: '#Pool_1_ETH' },
+        {
+          title: 'Withdrawal circuit',
+          url: 'https://github.com/tornadocash/tornado-core/blob/master/circuits/withdraw.circom',
+        },
+      ],
+    },
+  },
+  app: {
+    privacy: low,
+    safety: {
+      sentiment: 'bad',
+      text: 'An update can steal notes.',
+      improvement: { to: 'good', text: 'Publish a pinned release.' },
+    },
+  },
+  servers: {
+    privacy: low,
+    safety: low,
+    liveness: { sentiment: 'good', text: 'Withdraw with a local node.' },
+  },
+  keyholders: { privacy: low, safety: low, liveness: low },
+  codebreaker: {
+    privacy: { sentiment: 'bad', text: 'The archive exposes deposits.' },
+    safety: { sentiment: 'good', text: 'No proof to forge.' },
   },
 })
-
-function adversary(
-  id: PrivacyAdversaryId,
-  label: string,
-  description: string,
-  examples: string,
-) {
-  return { id, label, description, examples }
-}
-
-function cell(
-  id: PrivacyAdversaryId,
-  value: string,
-  sentiment: PrivacyAdversaryCell['sentiment'],
-  exposureShort: string,
-  rest: Partial<PrivacyAdversaryCell> = {},
-): PrivacyAdversaryCell {
-  return {
-    id,
-    value,
-    sentiment,
-    exposureShort,
-    alsoExposed: [],
-    interior: PUBLIC_OBSERVER_INTERIOR,
-    ...rest,
-  }
-}
-
-const ADVERSARIES: ProjectPrivacyAdversaries = {
-  promise: {
-    protects: 'linkage' satisfies PrivacyField,
-    text: 'Hides which deposit funds which withdrawal.',
-  },
-  adversaries: [
-    adversary(
-      'publicObserver',
-      'Public observer',
-      'Uses a block explorer.',
-      'A journalist.',
-    ),
-    adversary(
-      'chainAnalyst',
-      'Chain analyst',
-      'Correlates all public data.',
-      'Chain analytics firms.',
-    ),
-    adversary(
-      'networkObserver',
-      'Network observer',
-      'Sees web2 traffic.',
-      'RPC providers.',
-    ),
-    adversary(
-      'privilegedInsider',
-      'Privileged insider',
-      'Holds an operator role.',
-      'An upgrade admin.',
-    ),
-    adversary(
-      'futureAdversary',
-      'Future adversary',
-      'Harvest now, decrypt later.',
-      'A quantum computer.',
-    ),
-  ],
-  fields: FIELDS,
-  cells: {
-    publicObserver: cell(
-      'publicObserver',
-      'Link private',
-      'good',
-      'Every withdrawal spends exactly one deposit.',
-      {
-        // Contract sources arrive resolved to page anchors, see resolvePrivacySources.
-        sources: [
-          { title: '1 ETH pool', url: '#Pool_1_ETH' },
-          {
-            title: 'Withdrawal circuit',
-            url: 'https://github.com/tornadocash/tornado-core/blob/master/circuits/withdraw.circom',
-          },
-        ],
-      },
-    ),
-    chainAnalyst: cell(
-      'chainAnalyst',
-      'Link at risk',
-      'warning',
-      'Timing narrows the anonymity set.',
-      {
-        interior: { ...PUBLIC_OBSERVER_INTERIOR, linkage: 'exposed' },
-      },
-    ),
-    networkObserver: cell(
-      'networkObserver',
-      'Link private',
-      'good',
-      'The app matches notes locally.',
-    ),
-    privilegedInsider: cell(
-      'privilegedInsider',
-      'Link private',
-      'good',
-      'The pools cannot be upgraded.',
-    ),
-    futureAdversary: cell(
-      'futureAdversary',
-      'Link exposed',
-      'bad',
-      'A quantum computer could break the commitments.',
-    ),
-  },
-  advice: [
-    {
-      name: 'Wait',
-      text: 'Wait before withdrawing.',
-      against: ['chainAnalyst'],
-      randomWait: true,
-    },
-  ],
-}
 
 function chartSection(
   type:
@@ -738,37 +531,15 @@ const REFERENCE_APP: PrivacyReferenceApp = {
   ],
 }
 
-const EXIT_WINDOW: PrivacyExitWindow = {
-  value: 'Infinite',
-  sentiment: 'good',
-  description: 'The pools are immutable.',
-  channels: {
-    onchain: {
-      value: 'Infinite',
-      sentiment: 'good',
-      description: 'The pools are immutable.',
-    },
-    app: {
-      value: 'Infinite',
-      sentiment: 'good',
-      description: 'The release loads by its hash.',
-    },
-    servers: {
-      value: 'Infinite',
-      sentiment: 'good',
-      description: 'Relayers cannot change the recipient.',
-    },
-  },
-  walkawayTest: { passed: true },
-}
-
 const SECTIONS: ProjectDetailsSection[] = [
   {
-    type: 'PrivacyAdversariesSection',
+    type: 'PartiesSection',
     props: {
-      id: 'privacy-adversaries',
-      title: 'Privacy',
-      adversaries: ADVERSARIES,
+      id: 'sovereignty',
+      title: 'Sovereignty',
+      parties: PARTIES,
+      software: 'The client can be built locally.',
+      hasAdvice: true,
       referenceApp: REFERENCE_APP,
     },
   },
@@ -777,16 +548,10 @@ const SECTIONS: ProjectDetailsSection[] = [
     props: {
       id: 'stay-private',
       title: 'How to stay private',
-      steps: ADVERSARIES.advice ?? [],
-      adversaries: ADVERSARIES.adversaries,
+      steps: [
+        { name: 'Wait', text: 'Wait before withdrawing.', randomWait: true },
+      ],
       waitWindowDays: 30,
-      sentiments: {
-        publicObserver: 'good',
-        chainAnalyst: 'warning',
-        networkObserver: 'good',
-        privilegedInsider: 'good',
-        futureAdversary: 'bad',
-      },
     },
   },
   {
@@ -839,18 +604,6 @@ const SECTIONS: ProjectDetailsSection[] = [
       showTvl: true,
     },
   },
-  {
-    type: 'MarkdownSection',
-    props: {
-      id: 'risk-summary',
-      title: 'Risk summary',
-      content: 'Users can lose privacy if they reuse addresses.',
-    },
-  },
-  {
-    type: 'PrivacyExitWindowSection',
-    props: { id: 'exit-window', title: 'Exit window', exitWindow: EXIT_WINDOW },
-  },
 ]
 
 const ENTRY: ProjectPrivacyEntry = {
@@ -882,19 +635,8 @@ const ENTRY: ProjectPrivacyEntry = {
     { id: 'bsc', name: 'BNB Smart Chain', iconUrl: '/icons/bsc.png' },
   ],
   scalingProjects: [],
-  exitWindow: EXIT_WINDOW,
-  trustedSetup: {
-    value: '1,114 participants',
-    sentiment: 'good',
-    description: 'Groth16 ceremony: A multi-party ceremony.',
-    risk: 'green',
-    label: '1,114 participants',
-  },
-  reproducibility: {
-    value: 'Reproducible',
-    sentiment: 'good',
-    description: 'The client can be built locally.',
-  },
+  promise: 'Hides which deposit funds which withdrawal.',
+  sovereignty: getPartyRosetteValues(PARTIES),
   referenceApp: REFERENCE_APP,
   summary: {
     totalValueLockedUsd: 412_000_000,

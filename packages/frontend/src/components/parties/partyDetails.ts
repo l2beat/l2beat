@@ -1,0 +1,147 @@
+import type {
+  PartyId,
+  PartyImprovement,
+  PartyProperty,
+  PartySentiment,
+  PartySlice,
+  ProjectParties,
+} from '@l2beat/config'
+import upperFirst from 'lodash/upperFirst'
+import type { RosetteValue } from '~/components/rosette/types'
+import { externalLinks } from '~/consts/externalLinks'
+import { PARTIES } from './partiesUi'
+
+export const PARTY_RATING =
+  'Each slice is one party in the colour of its worst rating for privacy, liveness and safety.'
+
+/** Introduces the one action a project's ratings cover. */
+export const PARTY_SCOPE_LABEL = 'Rated action'
+
+export const PARTY_RATING_LINK = 'Rating rules'
+
+export const PARTY_RISK = {
+  good: 'Low risk',
+  warning: 'Limited risk',
+  bad: 'High risk',
+  neutral: 'Not applicable',
+  UnderReview: 'Not reviewed',
+} satisfies Record<PartySentiment, string>
+
+export const PARTY_PROPERTIES = {
+  privacy: 'Privacy',
+  liveness: 'Liveness',
+  safety: 'Safety',
+} satisfies Record<PartyProperty, string>
+
+/** Copy of the improvements row, shared with the markdown alternate. */
+export const IMPROVEMENTS = {
+  detailsId: `${PARTIES.sectionId}-improvements`,
+  title: 'Improvements',
+  today: 'Rosette today',
+  after: 'Rosette after these changes',
+  intro:
+    'A rating moves to the colour shown once the change is live and we have checked it. Report a change on',
+  report: {
+    title: 'the forum',
+    url: externalLinks.articles.privacyAdversariesFramework,
+  },
+} as const
+
+/** Anchor of one party's block, which its rosette slice links. */
+export function getPartyBlockId(id: PartyId): string {
+  return `${PARTIES.sectionId}-${id}`
+}
+
+/** Who holds the position here, or who could in general. */
+export function getPartyHolder({ who, description }: PartySlice): string {
+  return who ?? upperFirst(description)
+}
+
+export interface PartyRosetteValue extends RosetteValue {
+  id: PartyId
+  href: string
+  powers: Partial<
+    Record<PartyProperty, { sentiment: PartySentiment; text: string }>
+  >
+}
+
+interface PartyChange {
+  text: string
+  powers: {
+    property: PartyProperty
+    from: PartySentiment
+    to: PartyImprovement['to']
+  }[]
+}
+
+/** Changes by party. Powers that the same change improves share one entry. */
+export function getPartyImprovements(
+  parties: ProjectParties,
+): { id: PartyId; label: string; changes: PartyChange[] }[] {
+  return parties.slices.flatMap(({ id, label, cells }) => {
+    const powers = cells.flatMap(
+      ({ property, sentiment: from, improvement }) =>
+        improvement ? [{ property, from, ...improvement }] : [],
+    )
+    if (powers.length === 0) return []
+    const texts = [...new Set(powers.map((power) => power.text))]
+    const changes = texts.map((text) => ({
+      text,
+      powers: powers
+        .filter((power) => power.text === text)
+        .map(({ property, from, to }) => ({ property, from, to })),
+    }))
+    return [{ id, label, changes }]
+  })
+}
+
+const WORST_FIRST: PartySentiment[] = [
+  'bad',
+  'warning',
+  'UnderReview',
+  'good',
+  'neutral',
+]
+
+/** The rosette once every listed change is live. */
+export function getImprovedRosetteValues(
+  parties: ProjectParties,
+): RosetteValue[] {
+  return parties.slices.map(({ label, cells }) => {
+    const sentiments = cells.map(
+      ({ sentiment, improvement }) => improvement?.to ?? sentiment,
+    )
+    return {
+      name: label,
+      value: '',
+      sentiment:
+        WORST_FIRST.find((sentiment) => sentiments.includes(sentiment)) ??
+        'neutral',
+    }
+  })
+}
+
+/** One rosette slice per party, explained by the sentence of its worst cell. */
+export function getPartyRosetteValues(
+  parties: ProjectParties,
+): PartyRosetteValue[] {
+  return parties.slices.map((slice) => {
+    const deciding =
+      slice.cells.find((cell) => cell.property === slice.property) ??
+      slice.cells[0]
+    return {
+      id: slice.id,
+      name: slice.label,
+      powers: Object.fromEntries(
+        slice.cells.map(({ property, sentiment, text }) => [
+          property,
+          { sentiment, text },
+        ]),
+      ),
+      value: slice.value,
+      sentiment: slice.sentiment,
+      description: deciding?.text ?? '',
+      href: `#${getPartyBlockId(slice.id)}`,
+    }
+  })
+}

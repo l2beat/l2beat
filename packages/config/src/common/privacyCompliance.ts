@@ -17,7 +17,7 @@ import type {
  * A power sets a rung only if a user of the reference app cannot avoid it:
  * one the app lets them route around is described, not graded. It must also
  * be able to target a chosen user or chosen funds: pausing or rewriting
- * everything at once is a governance risk, which the risk summary covers.
+ * everything at once is a governance risk, which Sovereignty covers.
  * A power is the app's, not the protocol's, when the protocol's contracts
  * accept the action without it, so an app that anyone could build avoids it.
  * Its ladder then shows the protocol and the reference app apart. Where the

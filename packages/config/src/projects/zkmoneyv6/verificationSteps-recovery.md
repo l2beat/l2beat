@@ -1,0 +1,123 @@
+# Withdrawal recovery on v6
+
+## Check a registered passkey
+
+Desktop serves `wallet.zk.money` locally. Existing passkeys belong to `auth.zk.money`. For a signature, [WebAuthn](https://www.w3.org/TR/webauthn-3/#sctn-related-origins) checks that the second host authorizes the first. [Desktop 0.1.28](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/docs/account/web-passkey-rps.md#desktop) fetched that authorization over the public network. [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/README.md?plain=1#L15-L32) serves it locally for the same domains.
+
+1. Extract the [Linux x86-64 AppImage](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33). Its SHA-256 is `c1eb1e841124eca45e35e9ef60a7737b89542058e36eeb0db4f428dbcafba1a5`. All ten JavaScript files under `src` in `resources/app.asar` matched the release source. Check [which hosts the launcher serves](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/main.js#L190-L204) and the [local response](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/server.js#L403-L418). This comparison covers the launcher only.
+2. Run [the launcher test](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/scripts/smoke-test.js#L616-L629). In `packages/web-wallet-desktop` use `npm ci --workspaces=false`, then `node scripts/smoke-test.js`. A request for `/.well-known/webauthn` on the passkey host returned HTTP 200 with only the wallet origin listed.
+3. Repeat with a blank test page and two local test domains. Use the release’s `createLocalHttpsServer` and `buildChromeArguments`. In Chromium 156.0.8078.4 from Chrome for Testing, register a disposable virtual passkey from the wallet page. Reload twice and request a signature with a fresh challenge each time. The server received three policy requests. Both signatures used the registered credential.
+4. As a control, use a second virtual credential registered directly on its own test domain. With no policy file available, that origin could still sign. The sibling wallet origin got `SecurityError`.
+
+The test establishes that an existing passkey works across reloads with the local policy. It does not restore a funded Desktop account or test passkey synchronization between devices.
+
+## Check independent fee options
+
+[Desktop 0.1.33 still checks the recipient and loads a sponsor](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L757-L785). Call `burnContext` with the release’s [screening client](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/front-core/src/core/services/screening/PredicateScreeningService.ts#L60-L98) and a local test response. HTTP 503 stopped the flow with `screening.unavailable`. A negative verdict produced `withdraw.addressBlocked`. A positive verdict reached sponsor selection. The [0.1.28 flow](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L700-L742) gave the same results.
+
+The [0.6.2 CLI](https://github.com/aztec-labs-eng/zkmoney-cli/releases/tag/zkmoney-cli-v0.6.2) uses [sponsorship for withdrawals](https://github.com/aztec-labs-eng/zkmoney-cli/blob/6a8db9f3c049a9e67fdb0ad1e7381c621dffa64b/cli/src/runtime/withdraw.ts#L518-L557). Its [account commands](https://github.com/aztec-labs-eng/zkmoney-cli/blob/6a8db9f3c049a9e67fdb0ad1e7381c621dffa64b/cli/src/commands/account.ts#L27-L145) create a passkey or read a CLI account. They offer no import for an existing browser passkey. The [Oxide withdrawal script](https://github.com/aztec-labs-eng/oxide/blob/65a5c8135a2941e90a3ae2666084b211bbf9c05e/yarn-project/scripts/src/ops/withdraw_initiate.ts#L32-L48) uses [test accounts](https://github.com/aztec-labs-eng/oxide/blob/65a5c8135a2941e90a3ae2666084b211bbf9c05e/yarn-project/deploy-lib/src/setup.ts#L139-L155).
+
+To check the SDK separately from these clients, use [sendToken](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/token/TokenService.ts#L406-L505) and [exitToL1Private](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/token/TokenService.ts#L626-L729) in the 0.1.33 source.
+
+1. Use a test account and a raw amount. Replace token and metadata reads, withdrawal planning, enclave batch construction and network dispatch with test doubles. Keep [fee selection and merging](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/ServiceBase.ts#L210-L232) and the [wallet default](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/obsidion/ObsidionWallet.ts#L556-L562).
+2. Both calls without explicit send options reached `FeeUnavailableError`. Repeat with the [Fee Juice claim](#select-the-fee-payer-offline) as `sendOptions.fee.paymentMethod` and explicit gas settings. Check the payment method entering [batch construction](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/tee/teeOperation.ts#L448-L457). Return that method in the batch’s fee options, as the [builder does](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/tee/teeOperation.ts#L550-L555).
+3. Inspect the options at the simulated send. Both retained the original fee method and gas settings. Its execution payload named the account as fee payer and called `claim_and_end_setup` on address 3.
+
+This tests fee selection through dispatch. It did not spend Fee Juice, prove a new transaction or obtain a new enclave signature. The settlement below used an existing proof.
+
+## Identify the payout contracts
+
+Start from the Ethereum contracts below. At [block 26,663,007](https://etherscan.io/block/26663007), call `PORTAL()` and `ASSET()` on each plain payout contract. Compare with the portal address and its `UNDERLYING()`. Read the Aztec token from `L2_TOKEN()`.
+
+| Asset | Ethereum portal | Plain payout contract | Aztec token |
+| --- | --- | --- | --- |
+| DAI | [Portal](https://etherscan.io/address/0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042#readContract) | [Executor](https://etherscan.io/address/0x91446a27F07441677503CcE9e09FD052Eb404241#readContract) | `0x11d2bed21a36289fd6f6a6af93a546b5be7115caf957f0f700f42d56e25fe0a3` |
+| sUSDS | [Portal](https://etherscan.io/address/0x2EbFEE284bABf94869FAC44BC85eDb3C34e536D8#readContract) | [Executor](https://etherscan.io/address/0xF4e5723fadccb2c809109F434e3398c68a8662D0#readContract) | `0x2905e147613fbf166db8a599524724b1fedce4d97caaf55a9d9b174ba2dc18ac` |
+
+Both portals name the same [rollup](https://etherscan.io/address/0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f#code) and [signer registry](https://etherscan.io/address/0x8b705C3519169F29850D156574ec377B686bd9CD#code). Each executor’s `FEE()` returned 10¹⁷ base units. These checks require a known starting address. They cannot authenticate a new list supplied to the wallet.
+
+## Finish a proven DAI withdrawal
+
+1. Read the [settlement transaction](https://etherscan.io/tx/0x22ec7541e3d3d037b2fd1f688d21b87db3018c5db8c9b00510e4935d2189c253#eventlog). Decode the nested `withdraw` call beginning at selector `0x5bfb35f4` with the DAI portal ABI. Check the signed checkpoint number (61,984) and the executor above.
+2. Re-encode the tuple unchanged. Use historical `eth_call` to the portal from `0x0000000000000000000000000000000000001234`. The call succeeded at block 26,662,883 and reverted at 26,662,884 with `OxidePortal__WithdrawalAlreadyClaimed` (`0x0472644e`).
+3. Decode the recipient and tip amount from the two words of `userPayload`. The executor reads the tip recipient separately from `relayerPayload`. In the receipt, follow 9 DAI into the executor. It sent 8.8 DAI to the recipient, 0.1 to the fee beneficiary and 0.1 as a tip.
+
+## Start a new withdrawal
+
+The [wallet checks the recipient and loads a sponsor](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L754-L788) before burning the notes. The [account](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/contracts/contracts/alpha/alpha_account/src/main.nr#L82-L94) accepts [Fee Juice already held or claimed in the transaction](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/contracts/contracts/alpha/lib/src/utils.nr#L23-L33).
+
+The [wallet’s default send method](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/obsidion/ObsidionWallet.ts#L556-L562) throws `FeeUnavailableError` without explicit fee options. Two checks show how far a replacement client can get.
+
+### Fund the account
+
+This [Fee Juice deposit](https://etherscan.io/tx/0x6d00c31d32b92748ed6277250d34a27f58cf12555952253a94278e723b69cc75#eventlog) is a separate example. It does not establish how the DAI withdrawal was funded.
+
+1. Match the transfer of 25 × 10¹⁸ base units into the [fee portal](https://etherscan.io/address/0x534361be805CA30Bdb6404eC5E6cDAFFB3E9f3b3#code) to `DepositToAztecPublic`. Read the destination Aztec account from `to`.
+2. Find `MessageSent` at index 2,786 in the [inbox](https://etherscan.io/address/0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD#code). Define `H` as a zero byte followed by the first 31 bytes of SHA-256. Check that `H(abi.encodeWithSignature("claim(bytes32,uint256)", to, amount))` equals the message content.
+3. The inbox aliases the fee portal to address 3. The Aztec fee token also has address 3. Compute `H(abi.encode(address(3), uint256(1), bytes32(uint256(3)), uint256(2070860440), content, secretHash, index))`. Both events give the same key, `0x00fc5d2e9e466d21cf7f1fa431af08dab3c7e6ef2d26d9255da396fcc84f93ae`.
+
+### Select the fee payer offline
+
+In the wallet’s pinned SDK, call [BaseWallet.completeFeeOptions](https://github.com/aztec-labs-eng/aztec-node/blob/d2e67c1d938f06a6476dd7d4bd01e73771923dd1/yarn-project/wallet-sdk/src/base-wallet/base_wallet.ts#L280-L301) with a test sender. Supply gas limits and price caps locally. Let a stub node return `txsLimits.gas` from `getNodeInfo`. Omitting `feePayer` selects an existing Fee Juice balance. The sender’s address selects a claim and a different address selects an external payer.
+
+Build a [claim](https://github.com/aztec-labs-eng/aztec-node/blob/d2e67c1d938f06a6476dd7d4bd01e73771923dd1/yarn-project/aztec.js/src/fee/fee_juice_payment_method_with_claim.ts) with a test secret, amount 1 and leaf index 1. Its execution payload calls `claim_and_end_setup` on address 3 with the sender and secret. This checks call construction only.
+
+## Burn and signed checkpoint
+
+Use the DAI settlement above. Retrieve both proposals’ blobs from an archive such as `https://api.blobscan.com/blobs/<versioned hash>/data` and check their versioned hashes against Ethereum and the rollup’s `CheckpointProposed` events. Decode each with `decodeCheckpointBlobDataFromBuffer` from `@aztec-labs/blob-lib@6.0.0`.
+
+- [Checkpoint 61,973](https://etherscan.io/tx/0x7f085660f2655a5089e68d16cd105d8feda7926600362fb8b45d3711ef198a6b#eventlog) contains Aztec block 97,000. Its only transaction has one message to Ethereum.
+- [Checkpoint 61,984](https://etherscan.io/tx/0xc3b40cdfe1ce4249d40aaf32ea2722643b8a31daa2b2930ed8a5b6febe7890cd#eventlog) contains empty block 97,011. The enclave signed against this later archive root. Both checkpoints belong to epoch 2,626.
+
+### Check the payout instructions
+
+1. Check that `H(userPayload)` equals `content.userPayloadHash` in the portal call. Encode the five content fields in order with the selector for `withdraw(address,bytes32,uint256,uint256,uint256)`. Apply `H` to get `contentHash`.
+2. Compute `H(abi.encodePacked(L2_TOKEN, uint256(2070860440), address(portal), uint256(1), contentHash))`. The result matches both the blob message and the [outbox](https://etherscan.io/address/0xFD2a12658A82d7156DA56c7A8d49A69fC966c8D1#code) event `MessageConsumed`, giving `0x00d6a0bcb5e087d8f9e0fcc195ec1731ab59a2b6ec9a8fdbe680b52f09ea7b33`.
+3. Start at leaf 20. For each of the five siblings in `path`, apply `H` to the concatenated pair, sibling first for odd indices. Halve the index, rounding down. At Ethereum block 26,662,883 the result matches the root in `getRootData(2626, 32)`.
+
+### Check the enclave signature
+
+At that block the rollup’s latest proven checkpoint was 61,984. Read `archiveAt(61984)` and compare it with the second proposal. Compute the full SHA-256 digest of `abi.encodePacked(uint8(2), address(TEE_REGISTRY), archiveRoot, withdrawalId, messageHash)`. Recover the signer from `teeSignature` with that digest. The registry’s `isTeeRegistered` returned true for `0x04Ffc6aD66934937737DD5Fea303bd0903B7625e`.
+
+The replay reuses this signature. A new withdrawal needs its own authorization.
+
+## Windows and macOS builds
+
+On 25 December 2026 we unpacked the other installers of Desktop 0.1.33 without running them.
+
+| File | SHA-256 |
+| --- | --- |
+| `zkmoney-desktop-mac-arm64.dmg` | `b97d8c552ebbbe7b6677f6bfbbc4ece1110ddea15e806a3bd4c5251904b49d69` |
+| `zkmoney-desktop-mac-x64.dmg` | `91f0f7719d53b2a72d0dfb8e67286a067838130d4ff76f4b74880ff17879e591` |
+| `zkmoney-desktop-windows-setup.exe` | `65e8007aeb8c6e4227fd9edee5c166eca2d98166b7c8239f153cd4619140b0f4` |
+
+1. Compare the 482 files of `resources/web` with the Linux AppImage of the same release. All matched.
+2. Compare the launcher `app.asar`. It is identical on macOS. On Windows 14 of its 84 files differ only in line endings.
+3. Compare the runtime with [Electron 43.8.7](https://github.com/electron/electron/releases/tag/v43.8.7). The code matched. Names, icons and signature data differ. For macOS compare the apps in the DMG files with Electron's zip files.
+4. Look for a developer signature. Windows has none, and neither macOS app names a developer. Both systems [warn at the first start](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/README.md?plain=1#L283-L289). Compare the hash before you confirm.
+
+## App with false contract lists
+
+On 25 December 2026 we started Desktop 0.1.33 for Linux several times without an account. The app loads two files from Aztec Labs, the profile `https://cdn.zk.money/profiles/v6/current.json` and the contract list `https://cdn.zk.money/manifest/v6/v6-prod/releases.json`. The shipped copy is the profile inside the installer. We replaced the address of the DAI portal in both answers with a made-up one. For that, `CHROME_PATH` names a script that starts Chrome with a debugging port.
+
+1. Default settings, profile and contract list changed. The app asked Ethereum about the made-up portal and showed no warning.
+2. Shipped copy on, profile changed. The wallet page did not fetch the profile and asked only about the real portal. The [launcher still requests the profile](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/main.js#L241-L243) at each start and does not use its addresses.
+3. Shipped copy on, contract list changed. The app stopped with "Something went wrong". The browser console names the cause, "no deployment for pinned portal".
+4. We opened Endpoint Settings from the tray icon, turned on "Use the shipped copy, whatever the live service says" and chose "Save and relaunch". The app showed the notice. It fetched the contract list and the list for v5.
+
+The portal names the registry that [vouches for the enclave's key](https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/yarn-project/oxide-client/src/fleet_signer.ts#L169-L190). `OBSIDION_BOOT_FROM_BAKED_PROFILE=1` sets the same switch at the start. On that day the shipped and the live profile named the same contracts.
+
+The profile names the portal and [the code of your account](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/config-client/src/toContractServiceConfig.ts#L25-L71). The contract list [arrives without a signature](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/core/src/oxide/index.ts#L687-L720).
+
+The app always fetches [the list for v5](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/config-client/src/walletProfile.ts#L183-L207) live.
+
+## App without the account service
+
+On 24 December 2026 we ran Desktop 0.1.33 for Linux with an unfunded test account. A local Ethereum endpoint answered as if its name were registered. One reply of the Aztec node was changed the same way.
+
+1. Open the Wallet screen with no server blocked. `account.zk.money` received the key ID every 60 seconds. Entering a recipient sent it to `wallet.zk.money/svc/predicate` within a second. Returning to Wallet sent the key ID again.
+2. Point `account.zk.money` and `api.production.xmtp.network` to `0.0.0.0` in the hosts file and start Desktop. It opened the saved account and showed the balance. The withdrawal accepted a recipient and reached the amount. No DNS query and no connection went to either host.
+3. Repeat with an empty profile and only the account service blocked. The passkey of the account signed in.
+4. Repeat over NymVPN with a random exit and only the account service blocked. The withdrawal reached the amount again. Two of nine exits got HTTP 403 from `wallet.zk.money`, which stops the recipient check. Another exit worked.
+
+We did not submit a withdrawal. In the source, the [withdrawal](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L754-L788) and the v5 refund never call the account service. The invite row on the [Accounts](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet/src/ui/portfolio/PortfolioScreen/PortfolioScreen.tsx#L115) and [Wallet](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet/src/ui/wallet/WalletScreen/WalletScreen.tsx#L145) screens sends it the key ID [every minute](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/invite/loadInvite.ts#L31-L41). After you sign, the app [returns to Wallet](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/withdrawScreenFlow.ts#L564-L575) by itself.

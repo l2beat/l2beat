@@ -2,17 +2,15 @@ import type {
   Milestone,
   PrivacyAttribute,
   PrivacyCategory,
-  PrivacyExitWindow,
-  PrivacyRiskGroup,
-  PrivacySummaryValue,
   ProjectContracts,
   ProjectDiscoveryUpdate,
   ProjectDisplay,
   ProjectGarden,
+  ProjectParties,
   ProjectPermissions,
-  ProjectPrivacyAdversaries,
   ProjectPrivacyApprovedList,
   ProjectPrivacyCompliance,
+  ProjectPrivacyInfo,
   ProjectPrivacyReferenceApp,
   ProjectStatuses,
   ProjectUpgradesAndGovernance,
@@ -83,19 +81,18 @@ export interface PrivacyProjectDetails {
   /** Picks which `garden` verdict applies, see `ProjectGarden`. */
   ossificationHistory?: OssificationHistory
   trustedSetups: ProjectZkCatalogInfo['trustedSetups']
-  allProofsRequired: ProjectZkCatalogInfo['allProofsRequired']
   category: PrivacyCategory
-  exitWindow: PrivacyExitWindow
-  adversaries: ProjectPrivacyAdversaries
+  promise: ProjectPrivacyInfo['promise']
+  advice?: ProjectPrivacyInfo['advice']
+  software: string
+  parties: ProjectParties
   referenceApp?: ProjectPrivacyReferenceApp
-  reproducibility: PrivacySummaryValue
   anonymitySetType: PrivacyAnonymitySetType | undefined
   ellipticCurveBreakNote: string | undefined
   /** Set when the project's approved list is followed, see `ProjectPrivacyApprovedList`. */
   approvedListExtractor: ProjectPrivacyApprovedList['extractor'] | undefined
   hasTvl: boolean
   detailedDescription?: string
-  riskSummary?: PrivacyRiskGroup[]
   compliance?: ProjectPrivacyCompliance
   upgradesAndGovernance?: ProjectUpgradesAndGovernance
   attributes: PrivacyAttribute[]
@@ -319,12 +316,12 @@ export async function getPrivacyProjectDetails(
     garden: project.garden,
     ossificationHistory: project.ossificationHistory,
     trustedSetups: project.trustedSetups,
-    allProofsRequired: project.allProofsRequired,
     category: project.privacyInfo.category,
-    exitWindow: project.privacyInfo.exitWindow,
-    adversaries: project.privacyInfo.adversaries,
+    promise: project.privacyInfo.promise,
+    advice: project.privacyInfo.advice,
+    software: project.privacyInfo.software,
+    parties: project.parties,
     referenceApp: project.privacyInfo.referenceApp,
-    reproducibility: project.privacyInfo.reproducibility,
     anonymitySetType: getPrivacyAnonymitySetType(project),
     ellipticCurveBreakNote:
       project.privacyInfo.anonymitySetEllipticCurveBreak?.note,
@@ -333,7 +330,6 @@ export async function getPrivacyProjectDetails(
     detailedDescription:
       project.privacyInfo.detailedDescription ??
       project.display.detailedDescription,
-    riskSummary: project.privacyInfo.riskSummary,
     compliance: project.privacyInfo.compliance,
     upgradesAndGovernance: project.privacyInfo.upgradesAndGovernance,
     attributes: project.privacyInfo.attributes ?? [],

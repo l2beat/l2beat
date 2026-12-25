@@ -1,4 +1,4 @@
-These steps rebuild the Tornado Cash app that tornadocash.eth pins and recompute its IPFS hash, `bafybeiasvhaditglit6u7y4okrpm6vz5gkf7uueecquojlnh547wibrace`. They follow the DAO's [recipe](https://github.com/tornado-dao/tornado-ipfs-ui/tree/d2aa401746e1b1195ff692a051636b8c5c43d2e5) with two download fixes: Debian packages come from archive.debian.org, and kubo comes from its GitHub release, checked against the published sha512. The app's build steps run without network.
+These steps rebuild the Tornado Cash app that tornadocash.eth pins and recompute its IPFS hash, `bafybeiasvhaditglit6u7y4okrpm6vz5gkf7uueecquojlnh547wibrace`. They follow the DAO's [recipe](https://github.com/tornado-dao/tornado-ipfs-ui/tree/d2aa401746e1b1195ff692a051636b8c5c43d2e5) with the commit that proposal 75 names. Two downloads differ. Debian packages come from archive.debian.org, and kubo comes from its GitHub release, checked against the published sha512. The app's build steps run without network.
 
 1. Install Docker with BuildKit, the default since Docker 23. Save this `Dockerfile` in an empty directory:
 
@@ -32,7 +32,7 @@ RUN --network=none yarn generate:lts
 RUN --network=none ipfs add --cid-version 1 --quieter --only-hash --recursive ./dist > ipfs_hash.txt && cat ipfs_hash.txt
 ```
 
-2. Build it. This takes about 4 minutes:
+2. Build it. This takes about 4 minutes and more than 3 GB of memory:
 
 ```bash
 docker build -t tornado-app-rebuild .

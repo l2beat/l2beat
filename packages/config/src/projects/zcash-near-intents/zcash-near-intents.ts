@@ -1,16 +1,11 @@
 import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { zcashNearIntentsAdversaries } from './adversaries'
 import { zcashNearIntentsCompliance } from './compliance'
-import { zcashNearIntentsRiskSummary } from './riskSummary'
+import { zcashNearIntentsAdvice, zcashNearIntentsParties } from './parties'
 
 // The route has no Ethereum contracts: the custodial bridge holds funds in plain
 // accounts, so there is nothing for discovery to track. Governance and
@@ -32,7 +27,7 @@ export const zcashNearIntents: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger round trip: Vizor swaps Ethereum funds into shielded ZEC and back through NEAR Intents, which custodies the Ethereum side.',
+      'Vizor swaps Ethereum assets into shielded ZEC and back through NEAR Intents.',
     detailedDescription: readProjectMarkdown(
       'zcash-near-intents',
       'detailedDescription',
@@ -63,38 +58,39 @@ export const zcashNearIntents: BaseProject = {
       other: [
         'https://docs.near-intents.org/security-compliance/terms-of-service',
         'https://docs.near-intents.org/security-compliance/risk-and-compliance',
-        'https://mpc-operators.nearone.org/',
+        'https://mpc.nearone.org/',
       ],
     },
     badges: [],
   },
+  parties: zcashNearIntentsParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
       name: 'Vizor for Linux',
-      url: 'https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.72',
+      url: 'https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.73',
       since: '2026-11-18',
       delivery: {
         type: 'pinned',
         pin: {
           type: 'sha256',
           file: 'Vizor-linux-x86_64.AppImage',
-          hash: '3c9e49b7702ca1175b75358417a06fcf21d789ec374d97b873d74175cf46f342',
+          hash: 'a8a7ad5f7e4e9f9be84f89e9c388b3f0a0eba70cfe42996cadcd14f50ca48d72',
         },
         rebuild:
-          'https://github.com/chainapsis/vizor-wallet/blob/c4724921633f784a6086babc045b03a83a8d8d75/fastlane/linux/Fastfile',
+          'https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/fastlane/linux/Fastfile',
       },
-      version: '0.0.72',
+      version: '0.0.73',
       source: {
         repository: 'https://github.com/chainapsis/vizor-wallet',
-        commit: 'c4724921633f784a6086babc045b03a83a8d8d75',
+        commit: '47c382a86b2cddc2c477e7f412b41a81984ff298',
       },
       checkedApps: [
         {
           name: 'Zodl',
           icon: 'zodl',
           finding:
-            "Each sync sends the account's transparent addresses to its lightwalletd, Zodl's own by default, which can tie the payout and exit to the account.",
+            "Each sync sends your transparent addresses to a lightwalletd server, by default Zodl's own. It can link your payout and your exit.",
           fix: 'Fetch account records through private information retrieval, as Vizor does.',
           source:
             'https://github.com/zodl-inc/slipstream/blob/923bc7c84e4f013d2922fda603cfdad36022f677/core/src/engine.rs#L360-L392',
@@ -108,7 +104,7 @@ export const zcashNearIntents: BaseProject = {
           name: 'NEAR Intents web app',
           icon: 'near-intents',
           finding:
-            'Every swap runs through an account named after the connected wallet, whose one ZEC deposit address links all its round trips publicly.',
+            'Every swap runs through an account named after your connected wallet. Its one ZEC deposit address publicly links all your swaps.',
           fix: 'Swap through a fresh 1Click deposit address per quote, as Vizor does.',
           source:
             'https://github.com/defuse-protocol/defuse-frontend/blob/594085d3c7e60ce912fb62b768b12f46c4917510/src/components/DefuseSDK/features/deposit/components/DepositUIMachineProvider.tsx#L112-L121',
@@ -117,7 +113,7 @@ export const zcashNearIntents: BaseProject = {
           name: 'Cake Wallet',
           icon: 'monero-cake-wallet',
           finding:
-            "Its built-in Tor skips the Zcash wallet, so the lightwalletd server gets each transaction it sends with the user's IP.",
+            'Its built-in Tor skips the Zcash wallet. The lightwalletd server gets each transaction with your IP address.',
           fix: "Route the Zcash wallet's lightwalletd connections through the built-in Tor.",
           source:
             'https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/cw_zcash/lib/src/zcash_wallet.dart#L172-L196',
@@ -126,7 +122,7 @@ export const zcashNearIntents: BaseProject = {
           name: 'Brave Wallet',
           icon: 'brave',
           finding:
-            "The wallet is disabled in Tor windows and has no Tor setting, so Brave's Zcash and swap servers get the user's IP.",
+            "It does not run in Tor windows and has no Tor setting. Brave's Zcash and swap servers get your IP address.",
           fix: "Offer a Tor setting that covers the wallet's Zcash sync and swap requests.",
           source:
             'https://github.com/brave/brave-core/blob/7bfa200812971b7811541ae6e5b72620abebe3a7/browser/brave_wallet/brave_wallet_context_utils.cc#L17-L20',
@@ -135,7 +131,7 @@ export const zcashNearIntents: BaseProject = {
           name: 'Unstoppable Wallet',
           icon: 'unstoppable',
           finding:
-            "Pays NEAR swaps into ZEC only to a transparent address, by default the account's own, which links its swaps publicly.",
+            "Pays NEAR swaps into ZEC only to a transparent address, by default your account's own. That publicly links your swaps.",
           fix: 'Pay each swap to a fresh shielded address, as Vizor does.',
           source:
             'https://github.com/horizontalsystems/unstoppable-wallet-android/blob/70f0e2e2f0f45a7ce84d9413af8c85b07a029f8b/walletkit/src/main/java/io/horizontalsystems/walletkit/modules/multiswap/providers/USwapProvider.kt#L754-L767',
@@ -144,7 +140,7 @@ export const zcashNearIntents: BaseProject = {
           name: 'Zkool',
           icon: 'zkool',
           finding:
-            "Pays swaps only to the account's transparent address, which adds a public shielding step.",
+            "Pays swaps only to your account's transparent address. Moving the ZEC into the shielded pool is then public.",
           fix: 'Pay each swap to a fresh shielded address.',
           source:
             'https://github.com/hhanh00/zkool2/blob/59a558fb7383c03b3633f015b33ef120cfbc3bdc/lib/services/swap_quote.dart#L37-L41',
@@ -153,49 +149,25 @@ export const zcashNearIntents: BaseProject = {
     },
     trackedOn: ['ethereum'],
     tokens: [],
-    zkCatalogId: ProjectId('zcash'),
+    zkCatalogIds: [ProjectId('zcash')],
     anonymitySet: {
       type: 'not-applicable',
       description:
-        "The set is Zcash's shielded pool, outside the chains ETHBEAT indexes. Amounts are public at the pool edge, so an exit hides among the pool entries that could match it in amount and time.",
+        "The set is Zcash's shielded pool, outside the chains ETHBEAT indexes. Amounts entering and leaving the pool are public.",
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            "ZEC in the shielded pool sits under the user's seed, while NEAR multisigs can instantly upgrade the bridge contracts each swap crosses.",
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The Linux app only links to new releases, so its code changes when the user installs one.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            "During a swap Intents Technology holds the funds in its own accounts, and the app pays the deposit address Vizor's server returns.",
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          'The custodial bridge operator executes every Ethereum deposit and withdrawal offchain. For the Zcash light client on NEAR, anyone staking 1,000 NEAR can relay after seven days, unless the Rainbow Bridge multisig rejects them.',
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
-      description:
-        "The Verifier, the Zcash bridge, its light client, the ZEC token, the ETH, USDC and USDT bridge tokens and Vizor's Linux release rebuild from public source and match what runs.",
-    },
+    software:
+      'Public source reproduces the Verifier, Zcash bridge, light client and Vizor for Linux. It also matches the ZEC, ETH, USDC and USDT bridge tokens.',
     attributes: [
       PRIVACY_ATTRIBUTES.bridged,
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: zcashNearIntentsAdversaries,
-    riskSummary: zcashNearIntentsRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which Ethereum deposit belongs to which later payout. Both Ethereum transfers and both swaps on NEAR are public.',
+    },
+    advice: zcashNearIntentsAdvice,
     compliance: zcashNearIntentsCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown(

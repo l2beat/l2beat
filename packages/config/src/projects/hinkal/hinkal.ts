@@ -8,10 +8,7 @@ import {
 import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -20,14 +17,14 @@ import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscov
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { hinkalCompliance } from './compliance'
 import {
   CIRCUITS_COMMIT,
   CIRCUITS_REPOSITORY,
-  hinkalAdversaries,
+  hinkalAdvice,
+  hinkalParties,
   REFERENCE_APP,
-} from './adversaries'
-import { hinkalCompliance } from './compliance'
-import { hinkalRiskSummary } from './riskSummary'
+} from './parties'
 
 const discovery = new ProjectDiscovery('hinkal')
 
@@ -114,7 +111,7 @@ export const hinkal: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   ossificationHistory: discovery.getOssificationHistory(SINCE_TIMESTAMP),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 transaction proofs on BN254. A Safe can replace the verifiers after a timelock of ${formatSeconds(timelockDelay, { fullUnit: true })}.`,
+    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 transaction proofs on BN254. Whoever breaks the curve can forge withdrawals and empty the pool. Hinkal's multisig can replace the verifiers after a timelock of ${formatSeconds(timelockDelay, { fullUnit: true })}.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -122,7 +119,7 @@ export const hinkal: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger for ERC-20 tokens and ETH with private transfers and swaps, run by Hinkal, which can read every note.',
+      'Hold ETH and ERC-20 tokens on Ethereum in a shielded balance, pay other users privately and swap. Hinkal can read every note.',
     detailedDescription: readProjectMarkdown('hinkal', 'detailedDescription', {
       multisigStats,
       timelockDelay: formatSeconds(timelockDelay, { fullUnit: true }),
@@ -141,6 +138,14 @@ export const hinkal: BaseProject = {
   },
   milestones: [
     {
+      title: 'Only the owner can empty the 2023 pool',
+      url: 'https://etherscan.io/tx/0xa70db6d07a18011dd2fcd676875b9281b0357f9bf36eb7c714cd0903c2823c25',
+      date: '2026-12-11T00:00:00Z',
+      description:
+        "A new helper lets only Hinkal's owner withdraw the deposits left in the pool.",
+      type: 'incident',
+    },
+    {
       // The Safe's timelock accepted ownership at 07:17 UTC. Its delay was
       // 180 s until 2026-09-10 (0x406f2509…), 6 h since. The EOA kept the
       // helper manager role until 2026-09-10 (0xa735da2a…).
@@ -155,11 +160,14 @@ export const hinkal: BaseProject = {
       // Tx 0x53c7a449… sets the helper of the v1 pool 0x2ea81946… to the
       // zero address. Its transact calls the helper first, so every spend reverts.
       // The pool held about 6,213 USDT, 3.34 ETH and 228 USDC on 2026-11-20.
+      // Tx 0xa70db6d0… (2026-12-11) sets a helper that reverts unless the owner
+      // 0xBdc7…1942 sends the transaction. On 2026-12-25 the pool held 6,213
+      // USDT, 2.84 ETH and 228 USDC.
       title: '2023 Hinkal pool frozen',
       url: 'https://etherscan.io/tx/0x53c7a4490fe7beab196b44365edd991ed9497d308bbc0843adda15aa50919195',
       date: '2026-07-24T00:00:00Z',
       description:
-        "Hinkal's owner removes the 2023 pool's helper, so the deposits still in it cannot leave.",
+        "Hinkal's owner removes the 2023 pool's helper and blocks every withdrawal.",
       type: 'incident',
     },
     {
@@ -168,8 +176,7 @@ export const hinkal: BaseProject = {
       title: 'Current pool goes live',
       url: 'https://etherscan.io/tx/0x85f1ad3bc33e75b4ad2f487f3976012c288343bbba7ff19c504546cc2c433284',
       date: '2026-07-16T00:00:00Z',
-      description:
-        'Hinkal deploys a new pool without access tokens, and its app moves users to it.',
+      description: 'Hinkal deploys a new pool, and its app moves users to it.',
       type: 'general',
     },
     {
@@ -181,7 +188,7 @@ export const hinkal: BaseProject = {
       url: 'https://blocksec.com/blog/web3-security-hinkal-double-spend',
       date: '2026-07-02T00:00:00Z',
       description:
-        'An attacker withdraws about 800K USDC they never deposited from the previous pool.',
+        "An attacker takes about 772K USDC of other users' deposits from the previous pool.",
       type: 'incident',
     },
   ],
@@ -233,6 +240,10 @@ export const hinkal: BaseProject = {
       },
     ],
   },
+  parties: hinkalParties({
+    multisig: multisigStats,
+    upgradeDelay: formatSeconds(timelockDelay, { fullUnit: true }),
+  }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: REFERENCE_APP,
@@ -253,35 +264,8 @@ export const hinkal: BaseProject = {
     // so tracking would need a trace-based extractor.
     tokens: [],
     anonymitySet: { type: 'too-small' },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description: `One EOA can upgrade the deposit-address factory and spend leftover approvals with no delay, while verifier changes wait ${formatSeconds(timelockDelay, { fullUnit: true })}.`,
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            "Chrome installs Hinkal's extension updates by itself, and new code gets the recovery phrase at the next unlock.",
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            "A bridge through NEAR Intents pays the deposit address Hinkal's quote route returns, which the app does not verify.",
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          "No released app withdraws without Hinkal's relayers and servers. Only the SDK can submit a withdrawal from the user's own wallet.",
-      },
-    }),
-    reproducibility: {
-      value: 'Partially reproducible',
-      sentiment: 'warning',
-      description:
-        'The Hinkal contract and circuits are public, and every reachable verifier rebuilds from the circuits and the published proving keys. The apps and the enclave are closed.',
-    },
+    software:
+      "The pool contract and the circuits are public. Every verifier in use rebuilds from the circuits and the proving keys on Hinkal's server. The apps and the enclave are closed.",
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.tee,
@@ -289,13 +273,11 @@ export const hinkal: BaseProject = {
       PRIVACY_ATTRIBUTES.defi,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: hinkalAdversaries(
-      formatSeconds(timelockDelay, { fullUnit: true }),
-    ),
-    riskSummary: hinkalRiskSummary({
-      multisigStats,
-      timelockDelay: formatSeconds(timelockDelay, { fullUnit: true }),
-    }),
+    promise: {
+      protects: 'linkage',
+      text: 'Hides who pays whom and which deposit funds which withdrawal. Deposits and withdrawals are public. Private payments show their token and a fee that reveals roughly the amount.',
+    },
+    advice: hinkalAdvice,
     compliance: hinkalCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('hinkal', 'upgradesAndGovernance', {

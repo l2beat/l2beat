@@ -2,12 +2,14 @@ Circuit-specific Phase 2 trusted setup for the single Groth16 circuit, `transact
 Phase 1, using `powersOfTau28_hez_final_16.ptau`, which contains 54 Perpetual Powers of Tau participant
 contributions and one public randomness beacon.
 
-Tacit's own server coordinated Phase 2 from its website, claimed to be open to everyone. It took contributions from
+Tacit's own server ran Phase 2 through its website, which called it open to everyone. It took contributions from
 26 September 2026 18:05 UTC until 27 September 12:00 UTC.
-We found no public announcement by the organizer. One contributor's post, 12 hours in, links the ceremony page. The hash of Bitcoin block 968840 sealed it as a beacon.
+We found no public announcement by the organizer. One contributor's post, 12 hours in, links the ceremony page. The hash of Bitcoin block 968840 sealed the result as a beacon.
 
 The transcript lists 176 contributions. 171 are named "anonymous" and 5 are Tacit test entries. The coordinator's records, which the sealed bundle does not contain, assign
-the contributions to 120 public keys. One key contributed 20 times. Since there was no public ceremony announcement and no identities associated with keys, it is impossible to verify whether ceremony participants were distinct entities.
+the contributions to 120 public keys. One key contributed 20 times. Only contribution #114 is tied to a public account, which posted its hash and key. Nothing shows who made the other 175. One party could have made all of them.
+
+Yellow needs a public announcement from the time of the ceremony and 30 identified contributions. Contributors can still identify themselves. They sign a statement with the recorded key and publish it from an account or website that names them.
 
 - Phase 1 file description (54 contributions and a beacon): <https://github.com/iden3/snarkjs#7-prepare-phase-2>.
 - Ceremony bundle with transcript, keys and verifier: [IPFS bafybeia4yvn…ypfy](https://ipfs.filebase.io/ipfs/bafybeia4yvn2zoggvgpjwg5vpwpt6aivjbcm6tgzxoxsukao2nm5yyypfy)

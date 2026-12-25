@@ -1,4 +1,3 @@
-import type { PrivacyAdversarySentiment } from '@l2beat/config'
 import type { Verdict, WatchMark } from '../trips/types'
 
 /** Each mark has its own shape, so it does not rely on colour. */
@@ -82,13 +81,13 @@ export const WATCH_MARK_LEGEND: Record<
   break: { label: 'Break', text: 'this makes the verdict red.' },
 }
 
-export const VERDICT_FILL: Record<PrivacyAdversarySentiment, string> = {
+export const VERDICT_FILL: Record<Verdict['sentiment'], string> = {
   good: 'fill-positive',
   warning: 'fill-surface-warning',
   bad: 'fill-negative',
 }
 
-export const VERDICT_TEXT: Record<PrivacyAdversarySentiment, string> = {
+export const VERDICT_TEXT: Record<Verdict['sentiment'], string> = {
   good: 'text-positive',
   warning: 'text-warning',
   bad: 'text-negative',

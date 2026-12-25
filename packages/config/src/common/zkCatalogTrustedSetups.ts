@@ -150,11 +150,11 @@ export const TRUSTED_SETUPS = {
   Halo2KZG: {
     id: 'Halo2KZG',
     name: 'Halo2 KZG over BN254',
-    contributionCount: 71,
-    phases: { phase1: { count: 71, unit: 'contributions' } },
+    contributionCount: 65,
+    phases: { phase1: { count: 65, unit: 'contributions' } },
     risk: 'yellow',
     shortDescription:
-      'Trusted setup for KZG commitments managed by Halo2 team on the base of the first 71 contributions to the Perpetual Powers of Tau contributions.',
+      'Trusted setup for KZG commitments of Halo2 proofs. It rests on 65 contributions to the Perpetual Powers of Tau.',
     longDescription: readMarkdown('common/trustedSetups/Halo2KZG.md'),
   },
   Zircuit: {
@@ -305,18 +305,18 @@ export const TRUSTED_SETUPS = {
   Railgun: {
     id: 'Railgun',
     name: 'Railgun',
-    risk: 'yellow',
-    contributionCount: 54,
+    risk: 'red',
+    contributionCount: 20,
     phases: {
       phase1: { count: 54, unit: 'contributions' },
       phase2: {
-        count: 304,
+        count: 20,
         unit: 'contributions',
-        description: 'Counted in the published 1×1 circuit transcript.',
+        description: 'The same 20 contributions and a beacon in each circuit.',
       },
     },
     shortDescription:
-      'Circuit-specific trusted setup for 54 Groth16 Railgun circuits over BN254. Phase 1 used 54 participant contributions and a public randomness beacon. The published 1×1 circuit transcript counts 304 phase 2 contributions. Proving system could be broken if either phase 1 or 2 is compromised.',
+      'Circuit-specific trusted setup for the 91 Groth16 Railgun circuits over BN254, in use since 28 July 2025. Phase 1 used 54 participant contributions and a public randomness beacon. Each proving key holds 20 phase 2 contributions. The proving system could be broken if either phase 1 or 2 is compromised.',
     longDescription: readMarkdown('common/trustedSetups/Railgun.md'),
   },
   TacitPay: {
@@ -334,7 +334,7 @@ export const TRUSTED_SETUPS = {
       },
     },
     shortDescription:
-      'Circuit-specific trusted setup for the Groth16 transact circuit over BN254. Phase 1 used 54 participant contributions and a public randomness beacon. Phase 2 counts 176 contributions from 120 keys, however there are no public identifiers and no public ceremony announcement, so it impossible to verify whether Phase 2 participants were distinct entities.',
+      'Circuit-specific trusted setup for the Groth16 transact circuit over BN254. Phase 1 used 54 participant contributions and a public randomness beacon. Phase 2 counts 176 contributions from 120 keys. It had no public announcement and names no contributor, which leaves open whether they were different people.',
     longDescription: readMarkdown('common/trustedSetups/TacitPay.md'),
   },
   TacitPraxis: {

@@ -9,11 +9,7 @@ import {
 import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -23,9 +19,8 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { privacyBoostAdversaries } from './adversaries'
 import { privacyBoostCompliance } from './compliance'
-import { privacyBoostRiskSummary } from './riskSummary'
+import { privacyBoostAdvice, privacyBoostParties } from './parties'
 
 const discovery = new ProjectDiscovery('privacy-boost')
 
@@ -36,6 +31,27 @@ const BASE_CHAIN_ID = 8453
 
 const pool = discovery.getContract('PrivacyBoost')
 const adminMultisigStats = discovery.getMultisigStats('AdminMultisig')
+const operatorMultisigStats = discovery.getMultisigStats('OperatorMultisig')
+const adminSigners = discovery.getContractValue<string[]>(
+  'AdminMultisig',
+  '$members',
+)
+const operatorSigners = discovery.getContractValue<string[]>(
+  'OperatorMultisig',
+  '$members',
+)
+const treasurySigners = discovery.getContractValue<string[]>(
+  'TreasuryMultisig',
+  '$members',
+)
+assert(
+  operatorSigners.length === treasurySigners.length &&
+    operatorSigners.every((signer) => treasurySigners.includes(signer)) &&
+    operatorMultisigStats === discovery.getMultisigStats('TreasuryMultisig') &&
+    operatorSigners.filter((signer) => adminSigners.includes(signer)).length ===
+      2,
+  'Privacy Boost signer overlap changed. Review governance.',
+)
 const PRIVACY_BOOST_SINCE_TIMESTAMP = UnixTime(pool.sinceTimestamp ?? 0)
 
 const forcedWithdrawalDelay =
@@ -187,7 +203,7 @@ export const privacyBoost: BaseProject = {
   addedAt: UnixTime.fromDate(new Date('2026-08-18')),
   discoveryInfo: getDiscoveryInfo([discovery]),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} The pool checks its Groth16 proofs on BN254. The admin multisig can replace all five verifiers at once.`,
+    yellowWarning: `${BN254_ADVISORY} The pool checks its Groth16 proofs on BN254. Whoever breaks the curve can forge withdrawals and empty the pool. The admin multisig can replace all five verifiers at once.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -195,7 +211,7 @@ export const privacyBoost: BaseProject = {
   },
   display: {
     description:
-      "A shielded ledger for ERC-20 tokens on Base, aimed at institutional users, whose privacy rests on the operator's TEE.",
+      'Hold ERC-20 tokens on Base in a shielded balance and pay other users privately. The enclave of its operator, Sunnyside Labs, reads every payment.',
     detailedDescription: readProjectMarkdown(
       'privacy-boost',
       'detailedDescription',
@@ -210,8 +226,8 @@ export const privacyBoost: BaseProject = {
         portalSweepFee: formatBasisPoints(portalSweepFeeBps),
         maxForcedInputs: String(maxForcedInputs),
         giftRoutes: publicGiftExitLive
-          ? 'Either way runs privately through the relay or through a public gift exit.'
-          : 'Either way runs privately through the relay. A public gift exit reverts, since the gift verifier holds no key for its proof.',
+          ? 'Both work through the relay or a public gift exit.'
+          : 'Both need the relay. The public gift exit in the contracts does not work, because its verifier lacks the verification key.',
       },
     ),
     links: {
@@ -388,50 +404,28 @@ export const privacyBoost: BaseProject = {
       },
     ],
   },
+  parties: privacyBoostParties({
+    adminMultisig: adminMultisigStats,
+    operatorMultisig: operatorMultisigStats,
+    delay: formatSeconds(forcedWithdrawalDelay, { fullUnit: true }),
+  }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
       name: 'Privacy Boost wallet',
-      url: 'https://app.privacyboost.io',
+      url: 'https://app.privacyboost.io/personal',
       since: '2026-10-13',
       delivery: { type: 'hosted' },
       build: 'dpl_7SekJBGcp154uHXBgBZvDyT6ris1',
-      checked: '2026-12-21',
+      checked: '2026-12-24',
     },
     tokens: privacyTokens,
     trackedOn: ['base'],
     // Pools the hosted wallet serves (docs.privacyboost.io contract addresses).
     runsOn: [ProjectId('ink'), ProjectId('optimism'), ProjectId('soneium')],
     anonymitySet: { type: 'too-small' },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'The admin multisig can instantly upgrade the pool, also while a forced withdrawal waits.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            "Sunnyside Labs serves the vault anew at each visit, and the vault holds the user's recovery phrase.",
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            "The operator's enclave can delay a spend but not redirect it, since each needs the user's own signature.",
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          'Without the TEE operator, deposits and private transfers stop and only forced withdrawals remain.',
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        "The circuits and the trusted setup transcripts are published, and every deployed verification key reproduces from them. The source code of the TEE and of the SDK's compiled core is unpublished.",
-    },
+    software:
+      'The circuits and the setup transcripts are published. Every deployed verification key rebuilds from them. The code of the enclave and of the wallet is unpublished.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.tee,
@@ -439,12 +433,18 @@ export const privacyBoost: BaseProject = {
       PRIVACY_ATTRIBUTES.defi,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: privacyBoostAdversaries,
-    riskSummary: privacyBoostRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides everything inside the pool, including which deposit funds which withdrawal. Deposits and withdrawals are public.',
+    },
+    advice: privacyBoostAdvice({
+      pool: ChainSpecificAddress.address(pool.address),
+    }),
     compliance: privacyBoostCompliance(auditorCount),
     upgradesAndGovernance: {
       content: readProjectMarkdown('privacy-boost', 'upgradesAndGovernance', {
         adminMultisigStats,
+        operatorMultisigStats,
       }),
     },
   },

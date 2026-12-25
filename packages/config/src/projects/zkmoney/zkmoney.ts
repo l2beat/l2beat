@@ -11,11 +11,7 @@ import { utils } from 'ethers'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
@@ -27,9 +23,8 @@ import type {
   ZkMoneyFundingParams,
 } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { zkMoneyAdversaries } from './adversaries'
 import { zkMoneyCompliance } from './compliance'
-import { zkMoneyRiskSummary } from './riskSummary'
+import { zkmoneyAdvice, zkmoneyParties } from './parties'
 
 const discovery = new ProjectDiscovery('zkmoney')
 
@@ -106,34 +101,6 @@ const fpcFundingCut = discovery.getContractValueBigInt(
   'ZkMoneyPortal',
   'FPC_FUNDING_CUT',
 )
-const depositLimit = discovery.getContractValueBigInt(
-  'ZkMoneyPortal',
-  'GLOBAL_LIMIT',
-)
-const depositRate = discovery.getContractValueBigInt('ZkMoneyPortal', 'RATE')
-const susdsDepositLimit = discovery.getContractValueBigInt(
-  susdsPortal.address,
-  'GLOBAL_LIMIT',
-)
-const susdsDepositRate = discovery.getContractValueBigInt(
-  susdsPortal.address,
-  'RATE',
-)
-const depositRefillTime = formatSeconds(Number(depositLimit / depositRate), {
-  fullUnit: true,
-})
-const depositFee = discovery.getContractValueBigInt(
-  'DepositSIPA',
-  'DEPOSIT_FEE',
-)
-const registrationSweepFee = discovery.getContractValueBigInt(
-  'RegistrationSIPA',
-  'DEPOSIT_FEE',
-)
-const registrationFee = discovery.getContractValueBigInt(
-  'RegistrationController',
-  'REGISTRATION_FEE',
-)
 const attestationMaxAge = formatSeconds(
   discovery.getContractValue<number>(
     'ZkMoneyPortal',
@@ -158,35 +125,16 @@ assert(
 )
 const transactionAmountCap = 2_583n * 10n ** BigInt(underlying.decimals)
 
-function formatToken(
-  amount: bigint,
-  token: ReturnType<typeof getTokenByAddress> = underlying,
-): string {
-  const value = Number(utils.formatUnits(amount, token.decimals))
+function formatToken(amount: bigint): string {
+  const value = Number(utils.formatUnits(amount, underlying.decimals))
   const digits = value.toLocaleString('en-US', {
-    maximumFractionDigits: token.decimals,
+    maximumFractionDigits: underlying.decimals,
   })
-  return `${digits} ${token.symbol}`
+  return `${digits} ${underlying.symbol}`
 }
 
 const descriptionValues = {
   transactionAmountCap: formatToken(transactionAmountCap),
-  fpcFundingCut: formatToken(fpcFundingCut),
-  depositLimit: formatToken(depositLimit),
-  depositRefillTime,
-  depositFee: formatToken(depositFee),
-  registrationSweepFee: formatToken(registrationSweepFee),
-  registrationFee: formatToken(registrationFee),
-  susdsTransactionAmountCap: formatToken(transactionAmountCap, susdsUnderlying),
-  susdsFpcFundingCut: formatToken(
-    discovery.getContractValueBigInt(susdsPortal.address, 'FPC_FUNDING_CUT'),
-    susdsUnderlying,
-  ),
-  susdsDepositLimit: formatToken(susdsDepositLimit, susdsUnderlying),
-  susdsDepositRefillTime: formatSeconds(
-    Number(susdsDepositLimit / susdsDepositRate),
-    { fullUnit: true },
-  ),
 }
 
 const governanceValues = {
@@ -300,7 +248,7 @@ export const zkmoney: BaseProject = {
   ossificationHistory: discovery.getOssificationHistory(PORTAL_SINCE),
   statuses: {
     yellowWarning:
-      'Both portals are frozen since Aztec made its v6 rollup canonical, and deposits revert. Balances leave only through refunds. The current zk.money wallet refunds them into zk.money on Aztec v6 or to Ethereum.',
+      'Both portals have been frozen since Aztec made its v6 rollup canonical. Deposits revert. Balances leave only through refunds. The current zk.money wallet refunds them into zk.money on Aztec v6 or to Ethereum.',
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -360,26 +308,28 @@ export const zkmoney: BaseProject = {
     associatedTokens: [],
     warnings: [],
   },
+  parties: zkmoneyParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
-    // Kept at the release the cells were rated on while the portals were live.
-    // Later releases run v5 only to refund it, see the Exits section.
+    // The portals only refund since the freeze. This release refunds v5 balances.
     referenceApp: {
       name: 'zk.money Desktop',
-      url: 'https://github.com/aztec-labs-eng/zkmoney-public/releases/tag/desktop-v0.5.0',
-      since: '2026-10-05',
+      url: 'https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33',
+      since: '2026-12-24',
       delivery: {
         type: 'pinned',
         pin: {
           type: 'sha256',
           file: 'zkmoney-desktop-linux-x86_64.AppImage',
-          hash: '97ba15a1b00d3949dc9faa6a4d8934206ebe71072a3f41fbcada20d64766493f',
+          hash: 'c1eb1e841124eca45e35e9ef60a7737b89542058e36eeb0db4f428dbcafba1a5',
         },
+        rebuild:
+          'https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/.github/workflows/release-web-wallet-desktop.yml',
       },
-      version: '0.5.0',
+      version: '0.1.33',
       source: {
-        repository: 'https://github.com/aztec-labs-eng/zkmoney-public',
-        commit: '00e54087526d6d89f1755958eb027e077184cd9a',
+        repository: 'https://github.com/aztec-labs-eng/zkmoney',
+        commit: '9213be557b5ebe906f739a0dac3032f38d554070',
       },
     },
     anonymitySet: { type: 'partially-attributed' },
@@ -403,48 +353,21 @@ export const zkmoney: BaseProject = {
     trackedOn: ['ethereum'],
     runsOn: [ProjectId('aztecnetwork')],
     tokens: privacyTokens,
-    zkCatalogId: ProjectId('barretenberg'),
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            "Refunds need a registered signer, and for sUSDS only Aztec Labs' three can sign, since the approved image is unpublished.",
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            "The Desktop bundle that holds the user's keys is not rebuilt from the source.",
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The reviewed release builds no refund and takes no transaction from a server.',
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          'Withdrawals and refunds need a live AWS Nitro enclave running the approved image. The approved sUSDS image is absent from the documented public downloads. The assessed wallet requires modification to replace zk.money services.',
-      },
-    }),
-    // Hosted wallet build on 2026-12-16: 1157d19e, public tag v0.1.32 of
-    // aztec-labs-eng/zkmoney. The DAI privacy reference is Desktop v0.5.0.
-    // Oxide's enclave image recipe and snapshot service are public since
-    // 2026-12 (a534df2f, not rebuilt). The sUSDS image 52b123e5 is in no public ref.
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        'The Ethereum contracts, wallets, DAI enclave image recipe, frozen-chain snapshot service and circuit sources are public. The refund and resolver verifiers match the published circuits. The DAI enclave image is not rebuilt from its recipe, and the sUSDS enclave image and its source are unpublished. Verification instructions cover the refund and resolver circuits and the DAI and sUSDS tokens pinned by their Ethereum portals.',
-    },
+    zkCatalogIds: [ProjectId('barretenberg')],
+    // The sUSDS image 52b123e5 is in no public ref.
+    software:
+      'The Ethereum contracts, the wallet, the DAI enclave image, the v5 archive service and the circuit sources are public. The refund and resolver verifiers, the DAI enclave image and the Desktop app reproduce from them. The sUSDS enclave image and its source are unpublished.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.tee,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: zkMoneyAdversaries,
-    riskSummary: zkMoneyRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides senders, amounts and the link between deposits and withdrawals inside the ledger. Names, deposits and withdrawals are public.',
+    },
+    advice: zkmoneyAdvice,
     compliance: zkMoneyCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown(

@@ -116,7 +116,7 @@ export function CrowdFigure() {
   const linked = shown <= 1
 
   return (
-    <MethodologyFigure caption="A live pool. Every withdrawal could have come from any deposit before it, so it fans out to all of them. Turn the traffic down and see how quickly a withdrawal stands alone; make a deposit and withdraw it to see your own crowd.">
+    <MethodologyFigure caption="A live pool. Lines connect each withdrawal to every deposit that could have funded it. Turn the traffic down and see how quickly a withdrawal stands alone. Make a deposit and withdraw it to see your own crowd.">
       <div {...containerProps}>
         <div ref={boxRef} className="relative h-[240px] w-full">
           <canvas

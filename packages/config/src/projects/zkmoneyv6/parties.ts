@@ -1,0 +1,285 @@
+import { BN254_ADVISORY_SOURCE } from '../../common/bn254Advisory'
+import { defineParties } from '../../common/parties'
+import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
+import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
+import type { PrivacyAdviceStep } from '../../types'
+
+const ZKMONEY_REPO =
+  'https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/'
+const OXIDE =
+  'https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/'
+const HATCH_BOND = new ProjectDiscovery(
+  'aztecnetworkv6',
+).getContractValue<string>('EscapeHatch', 'getBondSizeFmt')
+const RECOVERY =
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md'
+const AZTEC_NODE =
+  'https://github.com/aztec-labs-eng/aztec-node/blob/d2e67c1d938f06a6476dd7d4bd01e73771923dd1/'
+
+export const zkmoneyv6Parties = defineParties({
+  scope:
+    'Use Desktop to deposit DAI, pay a contact on Aztec v6 and withdraw DAI to Ethereum. The ratings exclude savings and ETH.',
+  public: {
+    privacy: {
+      sentiment: 'warning',
+      text: 'About 90 addresses could have made the same 200 DAI withdrawal.',
+      improvement: {
+        to: 'good',
+        text: 'Reach 1,000 depositors of at least 200 DAI. Deposits that return to their own address do not count.',
+      },
+      sources: [
+        {
+          title: '90 depositors of at least 200 DAI to block 26,696,515',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-anonymity.md',
+          checked: '2026-12-24',
+        },
+      ],
+    },
+  },
+  app: {
+    who: 'Aztec Labs, which builds Desktop',
+    privacy: {
+      sentiment: 'good',
+      text: 'You run a fixed release that matches its public source. Desktop does not update itself.',
+      sources: [
+        { section: 'reference-app', title: 'Release and rebuild' },
+        {
+          title: 'The app does not update itself',
+          url: `${ZKMONEY_REPO}packages/docs/content/desktop.md?plain=1#L55`,
+        },
+      ],
+    },
+    safety: {
+      sentiment: 'good',
+      text: 'You run a fixed release that matches its public source. A new release runs only after you install it.',
+      sources: [
+        { section: 'reference-app', title: 'Release and rebuild' },
+        {
+          title: 'The app does not update itself',
+          url: `${ZKMONEY_REPO}packages/docs/content/desktop.md?plain=1#L55`,
+        },
+      ],
+    },
+  },
+  servers: {
+    who: "Aztec Labs' services, Alchemy, XMTP and PublicNode",
+    privacy: {
+      sentiment: 'warning',
+      text: "Desktop sends Aztec Labs your account's key ID while the Accounts or Wallet screen is open and later each withdrawal address. Aztec Labs can match the two by time. The steps keep them apart with two blocked servers, your own nodes and an IP-hiding route.",
+
+      improvement: {
+        to: 'good',
+        text: 'Stop sending the key ID and withdrawal recipients to Aztec Labs and XMTP. Route all requests, including lookups of spent notes, through a built-in IP-hiding network.',
+      },
+      sources: [
+        {
+          title: 'Requests of Desktop with and without both servers',
+          url: RECOVERY + '#app-without-the-account-service',
+          checked: '2026-12-24',
+        },
+      ],
+    },
+    liveness: {
+      sentiment: 'warning',
+      text: 'Desktop asks Aztec Labs to screen each recipient and stops if the server refuses or fails. Without Aztec Labs you need your own nodes, saved contract addresses and a client that pays fees directly.',
+      improvement: {
+        to: 'good',
+        text: 'Let Desktop pay fees from the account, ship its contract lists and run without an outside Aztec node. Let users withdraw to a recipient that the check refuses.',
+      },
+      sources: [
+        {
+          title: 'Recipient check and fee sponsor come before the withdrawal',
+          url: `${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L754-L788`,
+        },
+        {
+          title: 'Direct fee payment simulated, a past settlement replayed',
+          url: RECOVERY,
+          checked: '2026-12-24',
+        },
+      ],
+    },
+    safety: {
+      sentiment: 'warning',
+      text: "The steps fix the portal and the account code to those of the release. Aztec Labs' unsigned list still names the deposit and payout contracts. A changed list can redirect one deposit or withdrawal before you notice.",
+      improvement: {
+        to: 'good',
+        text: 'Ship the list of deposit and payout contracts with each release, as Desktop already does for the portal. Read both from the release by default.',
+      },
+      sources: [
+        {
+          title: 'Desktop with false lists, with and without the shipped copy',
+          url: RECOVERY + '#app-with-false-contract-lists',
+          checked: '2026-12-25',
+        },
+        {
+          title: 'A deposit goes through the contracts the list names',
+          url: `${ZKMONEY_REPO}packages/front-core/src/oxide/sipaRoute.ts#L29-L56`,
+        },
+        {
+          title: 'A withdrawal pays the contract the list names',
+          url: `${ZKMONEY_REPO}packages/sdk/src/services/withdrawal/plainWithdrawal.ts#L206-L216`,
+        },
+      ],
+    },
+  },
+  keyholders: {
+    who: "Registered enclave signers, one Aztec Labs key, Aztec's sequencers and governance",
+    privacy: {
+      sentiment: 'warning',
+      text: 'The enclave reads every payment and withdrawal it signs. Anyone can rebuild the only image it may run. AWS Nitro keeps the contents from the host.',
+
+      improvement: {
+        to: 'good',
+        text: 'Deploy a version whose payments, withdrawals and refunds need no enclave.',
+      },
+      sources: [
+        {
+          contract: 'TeeRegistry',
+          title: 'Registration needs an attestation of the approved image',
+        },
+        {
+          title: 'Rebuild the image',
+          url: 'https://github.com/aztec-labs-eng/zkmoney-public/blob/f90b3f24ad4dbe936070c6abc38bffea047006ba/README.md#reproduce-the-enclave-image',
+        },
+        {
+          title: 'The enclave checks amounts, its host sees only ciphertext',
+          url: 'https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/guide/introduction.md?plain=1#L31-L32',
+        },
+      ],
+    },
+    liveness: {
+      sentiment: 'warning',
+      text: "Every payment, withdrawal and refund needs an enclave that any AWS customer can register. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof. Once Aztec governance moves to a new rollup, after at least 12 days, only refunds release your funds.",
+
+      improvement: {
+        to: 'good',
+        text: 'Deploy a version that needs no enclave and freezes at the earliest 30 days after a new rollup. Let the next Aztec rollup force transactions without a bond or a block proof from the user.',
+      },
+      sources: [
+        {
+          title: 'Every transaction needs the signature of an enclave',
+          url: 'https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/guide/introduction.md?plain=1#L5',
+        },
+        {
+          title: "Aztec's bonded escape hatch",
+          url: 'https://ethbeat.org/layer2s/projects/aztecnetworkv6#sequencing',
+        },
+        { section: 'upgrades-and-governance' },
+      ],
+    },
+    safety: {
+      sentiment: 'warning',
+      text: 'One Aztec Labs key can point a zk.money name at another account at once and redirect one payment before your contact notices. No key can change the portal or take its DAI.',
+      improvement: {
+        to: 'good',
+        text: "Let Desktop open payment request links, which already hold the payee's address. Or delay changes to the name registry by 30 days.",
+      },
+      sources: [
+        {
+          contract: 'NameRegistry',
+          title: 'The owner can replace the registration contract at once',
+        },
+        {
+          title: "Each payment looks up the payee's address in the registry",
+          url: `${ZKMONEY_REPO}packages/wallet-features/src/flows/contacts/contactPay.ts#L148-L172`,
+        },
+        { contract: 'OxidePortal', title: 'Immutable, without an owner' },
+      ],
+    },
+  },
+  codebreaker: {
+    privacy: {
+      sentiment: 'bad',
+      text: 'Breaking elliptic curves opens every note sent to a published Aztec address and links past payments. Each zk.money name publishes one.',
+      improvement: {
+        to: 'warning',
+        text: 'Encrypt notes, sweeps and withdrawal records to post-quantum keys and derive message tags from them. Reach 50 depositors who use them.',
+      },
+      sources: [
+        {
+          title: "Messages are encrypted to the recipient's address",
+          url: `${AZTEC_NODE}noir-projects/aztec-nr/aztec/src/messages/encryption/aes128.nr#L235-L266`,
+        },
+        {
+          title: 'Each withdrawal emits a recovery record to its account',
+          url: `${OXIDE}noir-projects/oxide_token_contract/src/main.nr#L317-L330`,
+        },
+        {
+          contract: 'AccountMetadataRegistry',
+          title: 'Each name record holds an Aztec address',
+        },
+      ],
+    },
+    safety: {
+      sentiment: 'bad',
+      text: `The proofs rest on the BN254 curve, which counts as insecure. With a bond of ${HATCH_BOND} AZTEC a forger can write false deposits into Aztec's history. The enclave trusts that history and signs their withdrawal.`,
+      improvement: {
+        to: 'warning',
+        text: "Let the enclave verify Aztec's blocks itself before it signs.",
+      },
+      sources: [
+        BN254_ADVISORY_SOURCE,
+        {
+          title: 'A bond opens the escape hatch for blocks',
+          url: 'https://ethbeat.org/layer2s/projects/aztecnetworkv6#sequencing',
+        },
+        {
+          title: "The enclave takes Aztec's history as given",
+          url: `${OXIDE}yarn-project/tee-enclave/src/signer.ts#L476-L484`,
+        },
+      ],
+    },
+  },
+})
+
+export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
+  {
+    name: 'Install',
+    text: 'On a computer with Chrome or Chromium, download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) for Linux and check it against the hash under [Reference app](#reference-app). The [Windows and macOS versions](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#windows-and-macos-builds) hold the same code without a developer signature. Turn off any system proxy, or Desktop [opens the hosted wallet](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/chrome.js#L171-L177).',
+    outside: true,
+  },
+  {
+    name: 'Hide your IP',
+    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile or through ${toolLink('torSystems', 'Whonix')}.`,
+    outside: true,
+  },
+  {
+    name: 'Fix the contracts',
+    text: 'Start Desktop. Before you create an account, open Endpoint Settings from the tray icon, on macOS from the Dock menu. Turn on "Use the shipped copy, whatever the live service says", or Aztec Labs can name a false portal whose enclave key reads your payments.',
+  },
+  {
+    name: 'Use your nodes',
+    text: `In the same window enter your own ${toolLink('aztecNode')} and ${toolLink('ethereumNode')}, which replace those of Aztec Labs and Alchemy. Choose "Save and relaunch". A lasting notice then confirms that the app takes the portal from its release.`,
+    outside: true,
+  },
+  {
+    name: 'Create an account',
+    text: 'Choose "Create account", then "Add passkey" and keep the random name (tag) the app offers. Add a backup passkey before you choose "Activate account", since it costs a fee later.',
+  },
+  {
+    name: 'Register',
+    text: 'The first deposit registers the name. The app can then pay your gas on Aztec. Send it from a wallet without a public link to you.',
+  },
+  {
+    name: 'Block two servers',
+    text: 'Once the name is registered, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file (`/etc/hosts`, on Windows `C:\\Windows\\System32\\drivers\\etc\\hosts`) as administrator. Restart Desktop before the next deposit. Invites, payment requests and contacts by QR code or link stop working.',
+    outside: true,
+  },
+  {
+    name: 'Deposit',
+    text: 'Fund each deposit address once and choose "Show deposit address" for the next one. Give outside payers an address your wallet created instead of your name.',
+  },
+  {
+    name: 'Pay',
+    text: 'Desktop looks the name up again for every payment and does not show the address behind it. Start small. Ask your contact on another channel whether each payment arrived before you send the next.',
+  },
+  {
+    name: 'Wait',
+    text: A.wait,
+    randomWait: true,
+  },
+  {
+    name: 'Withdraw',
+    text: `Split your total into common amounts such as 200 DAI and keep the 5 dollars of ETH the app adds for gas. ${A.freshAddress} If the app says "Couldn't verify this address", reconnect the IP-hiding route for another exit.`,
+  },
+]

@@ -1,0 +1,255 @@
+import { defineParties } from '../../common/parties'
+
+import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
+import type { PrivacyAdviceStep } from '../../types'
+
+const SNP =
+  'https://github.com/starkware-libs/starknet-privacy/blob/fcc7c90f544ceb08621c32616bde29f1fdcbeb54/'
+const BRAMBLE =
+  'https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/'
+const ANONYMITY =
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-anonymity.md'
+const FORCED_INCLUSION = {
+  title: 'Starknet has no forced transactions',
+  url: 'https://ethbeat.org/layer2s/projects/starknet#force-transactions',
+  checked: '2026-12-24',
+} as const
+
+export const strk20Parties = defineParties({
+  scope:
+    'Deposit STRK from a Starknet address, pay an existing contact and withdraw STRK to a fresh address with Bramble.',
+  public: {
+    privacy: {
+      sentiment: 'bad',
+      text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, worth over 200 dollars. The paymaster adds a public mark that shows which app sent the payment. About 75 depositors would fit without the mark.',
+      improvement: {
+        to: 'warning',
+        text: 'Give the payments of every wallet the same paymaster mark.',
+      },
+      sources: [
+        {
+          title: 'Count of depositors at Starknet block 19,978,780',
+          url: ANONYMITY,
+          checked: '2026-12-24',
+        },
+      ],
+    },
+  },
+  app: {
+    who: 'Starknet Holdings, which publishes Bramble',
+    privacy: {
+      sentiment: 'good',
+      text: 'You run a fixed release that matches its public source. Its publisher cannot change your copy.',
+      sources: [
+        { section: 'reference-app', title: 'Release hash and build recipe' },
+      ],
+    },
+    safety: {
+      sentiment: 'good',
+      text: 'You run a fixed release that matches its public source. Chrome does not update an extension that you load unpacked.',
+      sources: [
+        { section: 'reference-app', title: 'Release hash and build recipe' },
+        {
+          title: 'The unpacked copy does not update itself',
+          url: BRAMBLE + 'README.md?plain=1#L185-L189',
+        },
+      ],
+    },
+  },
+  servers: {
+    who: "Starknet Holdings' gateway, StarkWare's discovery service and AVNU's paymaster",
+    privacy: {
+      sentiment: 'bad',
+      text: "Starknet Holdings' gateway receives your viewing key, which opens your whole history. Payments and withdrawals can avoid that with your own discovery service and prover. Deposits cannot.",
+      improvement: {
+        to: 'warning',
+        text: 'Let wallets ask the screener for its signature directly. It covers only the address and the time.',
+      },
+      sources: [
+        {
+          title:
+            'Default routes go through the gateway, other endpoints can be set',
+          url: BRAMBLE + 'docs/STRK20_PRIVACY.md?plain=1#L27-L77',
+        },
+        {
+          title: 'Each proving request carries the viewing key',
+          url: SNP + 'sdk/src/internal/proof-invocation-factory.ts#L132-L136',
+        },
+        {
+          title: 'For deposits a prover needs a key from the screener',
+          url: SNP + 'proof-interceptor/README.md?plain=1#L64-L75',
+        },
+      ],
+    },
+    liveness: {
+      sentiment: 'warning',
+      text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses to prove yours, you cannot deposit. Payments and withdrawals then take your own prover and discovery service on a strong PC and a client that pays its own gas.',
+      improvement: {
+        to: 'good',
+        text: 'Find notes and prove in the app. Let wallets ask the screener for its signature directly and send payments without the paymaster.',
+      },
+      sources: [
+        {
+          title: 'The screening service refuses provers it has not registered',
+          url: SNP + 'elliptic-proxy/src/auth.ts#L32-L57',
+        },
+        {
+          title: 'For deposits a prover needs a key from the screener',
+          url: SNP + 'proof-interceptor/README.md?plain=1#L64-L75',
+        },
+        {
+          title: 'Prover and discovery service run on a PC',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md',
+          checked: '2026-12-25',
+        },
+      ],
+    },
+    safety: {
+      sentiment: 'bad',
+      text: 'Your signature fixes recipient, amount and fee, but never expires. If Starknet Holdings answers that its prover is busy, Bramble signs the payment again, up to three tries in total. If it also hides that notes are spent, it can execute all three.',
+      improvement: {
+        to: 'good',
+        text: "Let every retry, including the app's own, spend the same notes as the first try.",
+      },
+      sources: [
+        {
+          title: 'The signed message holds the calls and no expiry',
+          url: SNP + 'packages/privacy/src/snip12.cairo#L100-L140',
+        },
+        {
+          title: 'Bramble signs again when the prover is busy',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md#a-busy-prover',
+          checked: '2026-12-25',
+        },
+        {
+          title: 'Each try spends the largest notes the service reports',
+          url: SNP + 'sdk/src/internal/compiler.ts#L711-L720',
+        },
+      ],
+    },
+  },
+  keyholders: {
+    who: "7/12, 3/4 and 2/4 multisigs, the auditor, the screener, StarkWare's sequencers",
+    privacy: {
+      sentiment: 'bad',
+      text: "The auditor key opens every user's viewing key and history. Starknet's blog says that Financial Privacy Inc holds it and two multisigs keep backups. The 7/12 multisig can also replace the key at once.",
+      improvement: {
+        to: 'warning',
+        text: 'Stop encrypting viewing keys and user addresses to the auditor and let users replace their viewing key. Delay every multisig change by 7 days.',
+      },
+      sources: [
+        {
+          title: 'Each viewing key is stored encrypted to the auditor key',
+          url: SNP + 'packages/privacy/src/objects.cairo#L43-L53',
+        },
+        {
+          title: "Starknet's blog post on the auditor key",
+          url: 'https://www.starknet.io/blog/compliance-layer-onchain-privacy-strk20/',
+          checked: '2026-12-24',
+        },
+        { section: 'upgrades-and-governance' },
+      ],
+    },
+    liveness: {
+      sentiment: 'bad',
+      text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 multisig can halt the pool with an upgrade at once, the 2/4 multisig after one day.",
+      improvement: {
+        to: 'warning',
+        text: 'Let users force transactions on Starknet. Delay every multisig change by 7 days.',
+      },
+      sources: [
+        FORCED_INCLUSION,
+        {
+          title: "Each deposit needs the screener's fresh signature",
+          url: SNP + 'packages/privacy/src/privacy.cairo#L858-L943',
+        },
+        { section: 'upgrades-and-governance' },
+      ],
+    },
+    safety: {
+      sentiment: 'bad',
+      text: "Ethereum does not check the proof behind a payment. StarkWare's sequencers can accept a false one and take the pooled funds. The 7/12 multisig can take them with an upgrade at once, the 2/4 multisig after one day.",
+      improvement: {
+        to: 'warning',
+        text: "Let Ethereum's proof of Starknet cover the proof behind each payment. Let only a security council that meets Stage 1 upgrade the pool.",
+      },
+      sources: [
+        {
+          title:
+            "Starknet's program on Ethereum checks only the header of a payment proof",
+          url: 'https://github.com/starkware-libs/sequencer/blob/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/apollo_starknet_os_program/src/cairo/starkware/starknet/core/os/execution/execution_constraints.cairo#L36-L87',
+          checked: '2026-12-25',
+        },
+        {
+          title: 'The pool trusts the proof facts that the sequencer passes on',
+          url: SNP + 'packages/privacy/src/privacy.cairo#L808-L843',
+        },
+        { section: 'upgrades-and-governance' },
+      ],
+    },
+  },
+  codebreaker: {
+    privacy: {
+      sentiment: 'bad',
+      text: 'Breaking elliptic curves opens every note and links past payments.',
+
+      improvement: {
+        to: 'warning',
+        text: 'Stop publishing viewing keys and user addresses under elliptic curves and use post-quantum keys that do not come from a wallet signature. Reach 50 depositors who use them.',
+      },
+      sources: [
+        {
+          title: 'The pool stores a public viewing key for each address',
+          url: SNP + 'packages/privacy/src/privacy.cairo#L315-L357',
+        },
+        {
+          title: 'The viewing key derives every channel key',
+          url: SNP + 'packages/privacy/src/hashes.cairo#L119-L148',
+        },
+      ],
+    },
+    safety: {
+      sentiment: 'good',
+      text: "Starknet's sequencers check each payment with a STARK proof, which rests on hashes and needs no trusted setup. The state it reads also rests on the STARK curve, which counts as secure today.",
+      sources: [
+        {
+          title: 'The prover makes a STARK proof for each transaction',
+          url: 'https://github.com/starkware-libs/sequencer/blob/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover/README.md?plain=1#L3-L4',
+        },
+        {
+          title: 'Sequencers verify the proof of each transaction',
+          url: 'https://github.com/starkware-libs/sequencer/blob/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/apollo_transaction_converter/src/transaction_converter.rs#L414-L443',
+        },
+        {
+          title: "Starknet's state tree uses a hash on the STARK curve",
+          url: 'https://github.com/starkware-libs/sequencer/blob/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/starknet_committer/src/hash_function/hash.rs#L27-L56',
+        },
+      ],
+    },
+  },
+})
+
+export const strk20Advice: PrivacyAdviceStep[] = [
+  {
+    name: 'Set up',
+    text: `${A.ipHidingRoute('Bramble')} Check the [release zip](https://github.com/starknet-innovation/bramble/releases/tag/v0.10.13) against the hash under [Reference app](#reference-app) and extract it. On Chrome's extensions page turn on Developer mode, choose Load unpacked and pick the folder.`,
+    outside: true,
+  },
+  {
+    name: 'Deposit',
+    text: 'Create an account, write down its recovery phrase and send STRK to it. Choose Shield to move it into your own private balance and leave some public for fees. Do not pay a new contact straight from the public balance, since that transaction names you both.',
+  },
+  {
+    name: 'Pay',
+    text: 'In Send, turn on Private beside both From and To, since both start off. Your first payment to a contact names them, although the review calls the recipient confidential. DeFi actions are public.',
+  },
+  {
+    name: 'Wait',
+    text: A.wait,
+    randomWait: true,
+  },
+  {
+    name: 'Withdraw',
+    text: 'Split your total into common amounts such as 5,000 STRK. In Send, enter a fresh address and turn on Private beside From only, since Unshield pays the account you deposited from. Spend from each address with a separate wallet.',
+  },
+]

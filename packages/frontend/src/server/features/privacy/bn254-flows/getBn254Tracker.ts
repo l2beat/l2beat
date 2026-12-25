@@ -1,5 +1,6 @@
-import type { PrivacySummaryValue } from '@l2beat/config'
-import { ProjectId, UnixTime } from '@l2beat/shared-pure'
+import type { PartySentiment } from '@l2beat/config'
+import { getPartyValue } from '@l2beat/config/build/common/parties'
+import { assert, ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { env } from '~/env'
 import { BN254_ADVISORY } from '~/pages/privacy/bn254-flows/bn254Advisory'
 import { getDb } from '~/server/database'
@@ -10,7 +11,7 @@ import { getLogger } from '~/server/utils/logger'
 import { manifest } from '~/utils/Manifest'
 import { TOKEN_PLACEHOLDER_ICON_URL } from '~/utils/tokenPlaceholderIconUrl'
 import { pinTvsRange } from '../../layer2s/tvs/utils/pinTvsRange'
-import { getPrivacyProjects } from '../getPrivacyProjects'
+import { getPrivacyProjects, getZkCatalogInfos } from '../getPrivacyProjects'
 import type { PrivacyProject } from '../types'
 import { getBucketValues } from '../utils/getPrivacyBucketTvls'
 import {
@@ -33,11 +34,7 @@ export interface Bn254Protocol extends Bn254ProtocolFigures {
   name: string
   icon: string
   href: string
-  /**
-   * The onchain channel of the exit window rated on the project page. Infinite
-   * means no one can change the code that holds deposits.
-   */
-  exitWindow: PrivacySummaryValue
+  keyholders: { value: string; sentiment: PartySentiment; description: string }
   /**
    * Each pool of a protocol that has more than one, from the hourly figures
    * even when the protocol's are live: the live sums are not kept per pool.
@@ -58,6 +55,20 @@ export interface Bn254Pool {
   /** At the protocol's value timestamp. */
   valueSecured: number | undefined
   flows: Bn254Flows
+}
+
+function getKeyholderControl(
+  project: PrivacyProject,
+): Bn254Protocol['keyholders'] {
+  const safety = project.parties.slices
+    .find((s) => s.id === 'keyholders')
+    ?.cells.find((c) => c.property === 'safety')
+  assert(safety, 'Missing Keyholders safety assessment')
+  return {
+    value: safety.verdict ?? getPartyValue(safety.sentiment, 'safety'),
+    sentiment: safety.sentiment,
+    description: safety.text,
+  }
 }
 
 export interface Bn254Tracker {
@@ -89,7 +100,7 @@ export async function getBn254Tracker(): Promise<Bn254Tracker> {
         name: project.name,
         icon: manifest.getUrl(`/icons/${project.slug}.png`),
         href: `/privacy/projects/${project.slug}`,
-        exitWindow: project.privacyInfo.exitWindow.channels.onchain,
+        keyholders: getKeyholderControl(project),
         valueSecured: tvs?.values.get(project.id),
         flows: hasIndexedFlows(project)
           ? (flows.byProject.get(project.id) ?? 'awaiting')
@@ -132,20 +143,18 @@ async function getBn254PrivacyProjects(): Promise<PrivacyProject[]> {
       !WITHDRAWALS_NEED_MORE_THAN_A_PROOF.includes(project.id),
   )
   const catalogIds = projects.flatMap((p) =>
-    p.zkCatalogInfo ? [] : (p.privacyInfo.zkCatalogId ?? []),
+    p.zkCatalogInfo ? [] : (p.privacyInfo.zkCatalogIds ?? []),
   )
   const catalog =
     catalogIds.length === 0
       ? []
       : await ps.getProjects({ ids: catalogIds, select: ['zkCatalogInfo'] })
 
-  return projects.filter((project) => {
-    const zkCatalogInfo =
-      project.zkCatalogInfo ??
-      catalog.find((p) => p.id === project.privacyInfo.zkCatalogId)
-        ?.zkCatalogInfo
-    return usesBn254(zkCatalogInfo?.techStack)
-  })
+  return projects.filter((project) =>
+    getZkCatalogInfos(project, catalog).some((info) =>
+      usesBn254(info.techStack),
+    ),
+  )
 }
 
 /**

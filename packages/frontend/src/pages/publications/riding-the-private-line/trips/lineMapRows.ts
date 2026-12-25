@@ -1,6 +1,7 @@
-import type { PrivacyAdversaryId } from '@l2beat/config'
 import type { MapLane } from './compareTrips'
 import { WATCHERS } from './trips'
+import type { WatcherId } from './types'
+
 export const LANE_HEIGHT = 27
 const WATCHER_HEIGHT = 24
 /** Room above the lanes for the slanted names. */
@@ -11,7 +12,7 @@ export interface Rows {
   lastLane: number
   phases: number
   rail: number
-  watchers: Map<PrivacyAdversaryId, number>
+  watchers: Map<WatcherId, number>
   lastWatcher: number
   height: number
 }

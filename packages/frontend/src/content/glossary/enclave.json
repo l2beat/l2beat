@@ -1,0 +1,6 @@
+{
+  "term": "Enclave",
+  "match": ["Enclaves", "secure enclave", "secure enclaves"],
+  "definition": "A sealed part of a processor. The operator of the machine cannot see inside and others can check which code runs there. Its protection rests on the maker of the hardware.",
+  "isSpicy": false
+}
