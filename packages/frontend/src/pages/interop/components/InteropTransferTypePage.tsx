@@ -1,4 +1,3 @@
-import type { Project } from '@l2beat/config'
 import type { KnownInteropBridgeType } from '@l2beat/shared-pure'
 import {
   type DehydratedState,
@@ -11,7 +10,6 @@ import { AppLayout } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { ProtocolDisplayable } from '~/server/features/layer2s/interop/types'
 import { useTRPC } from '~/trpc/React'
-import type { WithProjectIcon } from '~/utils/withProjectIcon'
 import { InteropEmptyState } from '../summary/components/InteropEmptyState'
 import { TRANSFER_TYPE_DISPLAY } from '../utils/display'
 import {
@@ -33,7 +31,7 @@ export interface InteropTransferTypePageProps extends AppLayoutProps {
   queryState: DehydratedState
   interopChains: InteropChainWithIcon[]
   onboardingInteropChains: InteropChainWithIcon[]
-  protocols: WithProjectIcon<Project<'interopConfig'>>[]
+  protocols: ProtocolDisplayable[]
   initialSelection: InteropSelection
 }
 
