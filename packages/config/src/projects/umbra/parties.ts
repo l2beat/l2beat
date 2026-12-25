@@ -138,7 +138,7 @@ export const umbraParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "The app adds the current toll after the payer's last click. The payer sees a sudden raise only after that click, in the total that their wallet asks to confirm. No key can touch ETH you received.",
+      text: "The app adds the toll only after the payer's last click. A sudden raise then shows only in the total the wallet asks to confirm. No key can touch ETH you received.",
       improvement: RENOUNCE,
       sources: [
         { contract: 'Umbra', title: 'setToll and collectTolls' },
@@ -180,7 +180,7 @@ export const umbraAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Register',
-    text: 'Register weeks before your first payment. A payment soon after a registration points to the new account.',
+    text: 'Register weeks before you receive your first payment. A payment soon after a registration points to the new account.',
   },
   {
     name: 'Withdraw',

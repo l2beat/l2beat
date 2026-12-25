@@ -153,7 +153,7 @@ export const zkmoneyParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: "No key can change the portal or take its DAI. A refund needs a proof of your notes, your passkey's signature and a registered enclave's signature.",
+      text: "No key can change the portal or take its DAI. A registered enclave cannot pay out without a proof that carries your passkey's signature.",
       sources: [
         { contract: 'ZkMoneyPortal', title: 'Immutable, ownership renounced' },
         {
@@ -206,11 +206,11 @@ export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Hide',
-    text: `Before the first start, add as administrator \`0.0.0.0 account.zk.money\` and \`0.0.0.0 api.production.xmtp.network\` to the hosts file (\`/etc/hosts\`, on Windows \`C:\\Windows\\System32\\drivers\\etc\\hosts\`). Send all traffic through ${toolLink('nymVpn')} with the Random profile or ${toolLink('torSystems', 'Whonix')}. Under Settings, Advanced, Endpoints set your own ${toolLink('aztecNode')}, ${toolLink('ethereumNode')} and [v5 archive](${VERIFICATION}verificationSteps-recovery.md#restore-the-v5-snapshot).`,
+    text: `Before the first start, add as administrator \`0.0.0.0 account.zk.money\` and \`0.0.0.0 api.production.xmtp.network\` to the hosts file (\`/etc/hosts\`, on Windows \`C:\\Windows\\System32\\drivers\\etc\\hosts\`). Send all traffic through ${toolLink('nymVpn')} with the Random profile or ${toolLink('torSystems', 'Whonix')}. Then start Desktop and set your own ${toolLink('aztecNode')}, ${toolLink('ethereumNode')} and [v5 archive](${VERIFICATION}verificationSteps-recovery.md#restore-the-v5-snapshot) under Settings, Advanced, Endpoints.`,
     outside: true,
   },
   {
     name: 'Refund',
-    text: `Sign in with your passkey and choose "Withdraw instead", then "Publicly, pay with your wallet". Connect a new wallet whose ETH for gas has no link to you. The choice "Privately, pay with zk.money" first [moves your name to v6](${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/zkMoneyExit.ts#L1-L5), which ties the payout address to the name.`,
+    text: `Sign in with your passkey and choose "Withdraw instead", then "Publicly, pay with your wallet". Connect a new wallet whose ETH for gas has no link to you. It receives the refund. The choice "Privately, pay with zk.money" first [moves your name to v6](${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/zkMoneyExit.ts#L1-L5), which ties the payout address to the name.`,
   },
 ]

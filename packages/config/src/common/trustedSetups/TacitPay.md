@@ -2,9 +2,9 @@ Circuit-specific Phase 2 trusted setup for the single Groth16 circuit, `transact
 Phase 1, using `powersOfTau28_hez_final_16.ptau`, which contains 54 Perpetual Powers of Tau participant
 contributions and one public randomness beacon.
 
-Tacit's own server coordinated Phase 2 from its website, claimed to be open to everyone. It took contributions from
+Tacit's own server ran Phase 2 through its website, which called it open to everyone. It took contributions from
 26 September 2026 18:05 UTC until 27 September 12:00 UTC.
-We found no public announcement by the organizer. One contributor's post, 12 hours in, links the ceremony page. The hash of Bitcoin block 968840 sealed it as a beacon.
+We found no public announcement by the organizer. One contributor's post, 12 hours in, links the ceremony page. The hash of Bitcoin block 968840 sealed the result as a beacon.
 
 The transcript lists 176 contributions. 171 are named "anonymous" and 5 are Tacit test entries. The coordinator's records, which the sealed bundle does not contain, assign
 the contributions to 120 public keys. One key contributed 20 times. Only contribution #114 is tied to a public account, which posted its hash and key. Nothing shows who made the other 175. One party could have made all of them.

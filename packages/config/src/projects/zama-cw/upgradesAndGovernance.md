@@ -1,4 +1,4 @@
-Either ZamaGovMultisigA ({{multisigAStats}}) or ZamaGovMultisigB ({{multisigBStats}}) can act through ZamaGovCore without delay. This Aragon contract owns the core contracts and vault batchers. Either multisig can upgrade contracts, change compliance rules, replace the KMS signers, start key generation and pause or reconfigure the batchers.
+Either ZamaGovMultisigA ({{multisigAStats}}) or ZamaGovMultisigB ({{multisigBStats}}) can act through the contract ZamaGovCore without delay. It owns the core contracts and the contracts that batch vault deposits. Either multisig can upgrade contracts, change compliance rules, replace the KMS signers, start key generation and pause or reconfigure the batchers.
 
 [Zama states](https://docs.zama.org/protocol/protocol-contracts/governance) that the protocol's operators govern with equal votes, which describes ZamaGovMultisigA. ZamaGovMultisigB is the [setup multisig](https://github.com/zama-ai/protocol-registry/blob/da90807b2f2e28809de00f3175f44b47f750430c/mainnet.md#governance). Zama does not name its signers.
 

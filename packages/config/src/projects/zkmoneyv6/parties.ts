@@ -103,7 +103,7 @@ export const zkmoneyv6Parties = defineParties({
       text: "The steps fix the portal and the account code to those of the release. Aztec Labs' unsigned list still names the deposit and payout contracts. A changed list can redirect one deposit or withdrawal before you notice.",
       improvement: {
         to: 'good',
-        text: 'Ship the contract manifest with each release, as Desktop already does with its profile. Read both from the release by default.',
+        text: 'Ship the list of deposit and payout contracts with each release, as Desktop already does for the portal. Read both from the release by default.',
       },
       sources: [
         {
@@ -149,7 +149,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: "Every payment, withdrawal and refund needs a registered enclave, which anyone whom AWS accepts as a customer can supply. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof. Once Aztec governance moves to a new rollup, after at least 12 days, only refunds release your funds.",
+      text: "Every payment, withdrawal and refund needs a registered enclave. Anyone whom AWS accepts as a customer can register one. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof. Once Aztec governance moves to a new rollup, after at least 12 days, only refunds release your funds.",
 
       improvement: {
         to: 'good',
@@ -254,11 +254,11 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Register',
-    text: 'Keep the random name (tag) the app offers. A registered name lets the app pay your gas on Aztec. Send the first deposit from a wallet without a public link to you.',
+    text: 'Keep the random name (tag) the app offers. A registered name lets the app pay your gas on Aztec. The first deposit registers it. Send that from a wallet without a public link to you.',
   },
   {
     name: 'Block two servers',
-    text: 'As administrator, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file (`/etc/hosts`, on Windows `C:\\Windows\\System32\\drivers\\etc\\hosts`). Restart Desktop before you deposit. Invites, payment requests and contacts by QR code or link stop working.',
+    text: 'Once the name is registered, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file (`/etc/hosts`, on Windows `C:\\Windows\\System32\\drivers\\etc\\hosts`) as administrator. Restart Desktop before the next deposit. Invites, payment requests and contacts by QR code or link stop working.',
     outside: true,
   },
   {
@@ -276,6 +276,6 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Split your total into common amounts such as 200 DAI. ${A.freshAddress} If the recipient check fails, pick another exit country.`,
+    text: `Split your total into common amounts such as 200 DAI. ${A.freshAddress} If the recipient check fails, pick another exit country in your VPN.`,
   },
 ]

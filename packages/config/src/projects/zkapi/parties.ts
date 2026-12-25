@@ -19,7 +19,7 @@ const RELEASE = {
 export function zkapiParties(v: { noteTtl: string }) {
   return defineParties({
     scope:
-      'Deposit ETH, query the default model through Open Anonymity chat and withdraw the unused balance.',
+      'Deposit ETH, query the default model through OA Chat and withdraw the unused balance.',
     public: {
       privacy: {
         sentiment: 'good',
@@ -199,13 +199,13 @@ export function zkapiParties(v: { noteTtl: string }) {
 export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   {
     name: 'Set up',
-    text: `${A.ipHidingRoute('a regular browser')} ${toolLink('torBrowser')} and private windows delete your deposit secret when they close.`,
+    text: `${A.ipHidingRoute('a regular browser')} Avoid ${toolLink('torBrowser')} and private windows, which delete your deposit secret when they close.`,
 
     outside: true,
   },
   {
     name: 'Deposit',
-    text: 'Send ETH to the address the app shows, only what you will use before the deposit expires. Send it from a wallet without a public link to you, since few deposits are active.',
+    text: 'Send ETH to the address the app shows. Send only what you will use before the deposit expires. Use a wallet without a public link to you, since few deposits are active.',
   },
   {
     name: 'Chat',

@@ -24,7 +24,7 @@ export function railgunParties(v: {
   const sentiment = noticeSentiment(v.upgradeDelay)
   const LONGER_NOTICE = {
     to: 'good',
-    text: "Let every vote take effect 30 days after its call. Lock new verification keys with the key setter's stateToWaiting before the vote on them starts.",
+    text: 'Let every vote take effect 30 days after its call. Lock new verification keys in their staging contract (stateToWaiting) before the vote on them starts.',
   } as const
   return defineParties({
     scope:
@@ -212,13 +212,17 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
     text: 'Shield ETH, the asset with the most depositors.',
   },
   {
+    name: 'Watch',
+    text: 'Until you unshield, check [governance votes](https://stakerail.fi/) twice a week. Unshield before a vote takes effect if you disagree with it or if it changes the verification keys.',
+  },
+  {
     name: 'Wait',
     text: A.wait,
     randomWait: true,
   },
   {
     name: 'Note tree',
-    text: 'Check in the Pool tab how full the tree with your notes is. A fuller tree hides you better. Earlier trees held 1,500 to 3,000 depositors of at least 0.1 ETH once half full.',
+    text: 'Check in the Pool tab how full the tree with your notes is. If it is less than half full, wait longer. Earlier trees held 1,500 to 3,000 depositors of at least 0.1 ETH once half full.',
   },
   {
     name: 'Pay',
@@ -227,9 +231,5 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Unshield',
     text: `${A.relayer('broadcaster')} ${A.commonAmounts} ${A.freshAddress}`,
-  },
-  {
-    name: 'Watch',
-    text: 'Check [governance votes](https://stakerail.fi/) twice a week. Unshield before a vote takes effect if you disagree with it or if it changes the verification keys.',
   },
 ]

@@ -90,7 +90,7 @@ export function payyParties(multisig: string) {
       },
       safety: {
         sentiment: 'bad',
-        text: 'Payy holds the private keys of payment links and card top-ups. Its published code also sends the backend the keys of balances moved from the old network. It can take every balance it holds a key for.',
+        text: 'Payy holds the private keys of payment links and card top-ups. Its published code also sends the backend the keys of balances moved from its old network on Polygon. It can take every balance it holds a key for.',
         sources: [
           {
             title:

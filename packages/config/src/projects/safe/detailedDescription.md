@@ -1,6 +1,6 @@
-With Safe several owners share one account. You set the owners and the number of signatures a transaction needs. Anyone can create an account through a version's factory.
+With Safe several owners share one account. You set the owners and the number of signatures a transaction needs. Anyone can create an account through the factory contract of a version.
 
-Each account is a proxy of one of these implementations, with its own owners, threshold and settings.
+Each account is a small proxy contract that runs the code of its version, v{{v130}}, v{{v141}} or v{{v150}}. It has its own owners, threshold and settings.
 
 ### Transactions
 
@@ -20,6 +20,6 @@ No upgrade applies to all accounts. Only an account's owners, or a module they e
 
 ### Apps and services
 
-Safe Labs runs the Safe{Wallet} app, its Client Gateway and the transaction service that stores proposals and signatures. The contracts need none of them.
+Safe Labs runs the Safe{Wallet} app, the Client Gateway that feeds it data and the transaction service that stores proposals and signatures. The contracts need none of them.
 
 To sign without Safe Labs' page and gateway, create the payment in [Eternal Safe](https://github.com/eternalsafe/wallet) or [localsafe.eth](https://github.com/Cyfrin/localsafe.eth). Both read the chain through an Ethereum RPC. localsafe.eth also contacts WalletConnect. Its developers call it a project in early development.

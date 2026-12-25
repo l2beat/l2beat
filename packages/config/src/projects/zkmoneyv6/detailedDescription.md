@@ -1,4 +1,4 @@
-zk.money lets you deposit DAI, pay contacts by name and withdraw to Ethereum. Payments on Aztec hide who pays whom and how much. You can also move DAI into sUSDS savings and hold ETH.
+zk.money lets you deposit DAI, pay contacts by name and withdraw to Ethereum. Payments on Aztec, a privacy rollup on Ethereum, hide who pays whom and how much. You can also move DAI into sUSDS savings and hold ETH.
 
 Portals on Ethereum hold the funds. Every withdrawal and refund needs a zk proof and the signature of a registered enclave, an isolated program on AWS Nitro. Aztec Labs controls names and the contract lists that the released wallet uses.
 
@@ -16,11 +16,11 @@ A withdrawal is a message from Aztec. Once it is proven and signed, anyone can s
 
 Accounts sign with a passkey. The wallet creates it in Windows Hello, on a security key or in a syncing manager on its list, such as Apple's, Google's or 1Password's. Losing the last passkey can lock you out of your account.
 
-Passkeys are tied to auth.zk.money. Desktop serves that host's permission file itself, which keeps a passkey signing without a public server. We checked this in a [browser test](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey).
+Passkeys are tied to auth.zk.money. The desktop app (Desktop) serves that site's permission file itself, which lets a passkey sign without a public server. We checked this in a [browser test](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey).
 
 ### App
 
-Desktop lets you replace the Ethereum endpoint, the Aztec nodes and the enclave. The account service and the recipient check stay with Aztec Labs. The XMTP messaging network, which carries payment requests and contacts by QR code or link, receives your account's key ID.
+Desktop lets you replace the Ethereum endpoint (Alchemy by default), the Aztec nodes and the enclave. The account service, which signs each name claim, and the screening of each recipient stay with Aztec Labs. The XMTP messaging network, which carries payment requests and contacts by QR code or link, receives your account's key ID.
 
 PublicNode's Optimism endpoint receives each DAI withdrawal recipient and each address typed into a recipient search or new contact. The wallet checks there for ether.fi Cash accounts.
 
@@ -30,9 +30,9 @@ A separate unsigned list switches on withdrawals through Across, a bridge. Acros
 
 ### Savings
 
-A second portal holds sUSDS and uses the same enclaves. SkyEscrow converts DAI through USDS into sUSDS shares and deposits them in that portal. Moving out reverses the process. Both amounts appear publicly under one escrow address. Withdrawing the entire position reveals the same share amount again.
+A second portal holds sUSDS, Sky's savings token, and uses the same enclaves. The SkyEscrow contract converts DAI through USDS into sUSDS shares and deposits them in that portal. Moving out reverses the process. Both amounts appear publicly under one escrow address. Withdrawing the entire position reveals the same share amount again.
 
-A third portal holds steakUSDC, shares of Steakhouse's Prime USDC vault on Morpho, moved in from DAI through Maker's PSM in one transaction. The wallet moves savings only [between the two vaults](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/docs/content/savings.md?plain=1#L28-L31) and your own DAI balance.
+A third portal holds steakUSDC, shares of Steakhouse's Prime USDC vault on the lending protocol Morpho. DAI moves in through Maker's swap contract (PSM) in one transaction. The wallet moves savings only [between the two vaults](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/docs/content/savings.md?plain=1#L28-L31) and your own DAI balance.
 
 ### ETH
 
@@ -70,9 +70,9 @@ The contracts cap DAI deposits, payments and withdrawals at {{transactionAmountC
 
 ### Anonymity set
 
-The chart and the rating count differently. The rating [traces each deposit to its funder](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-anonymity.md) and leaves out migrations from v5, which name none.
+The chart and the rating count differently. The rating [traces each deposit to its funder](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-anonymity.md) and leaves out migrations from v5, which name no funder.
 
-Deposit addresses come from three generations of factories. The chart traces depositors through the first generation's addresses and counts each address of the later ones as one depositor. It also counts each migration as one depositor. Moves out of savings count none, because the mover already holds funds in zk.money.
+Deposit addresses come from three generations of factories. The chart traces depositors through the first generation's addresses and counts each address of the later ones as one depositor. It also counts each migration as one depositor. Moves out of savings do not count, because the mover already holds funds in zk.money.
 
 ### Source verification
 

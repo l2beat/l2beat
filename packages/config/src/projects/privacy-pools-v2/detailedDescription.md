@@ -1,19 +1,19 @@
 You deposit ETH, USDC or USDT and earn yield on Aave. When you send, swap or withdraw, the proof hides which deposit you spent. Deposit and withdrawal addresses, amounts and timing stay public.
 
-0xbow runs the website and the only relayer in the app. As the association set provider (ASP) it also keeps a list of deposits that can move privately, the approval list. It can leave a deposit out or remove it later. A multisig can upgrade every core contract without delay. Your deposit goes into Aave and the pool holds yield shares for it.
+0xbow runs the website and the only relayer in the app. As the association set provider (ASP) it also keeps a list of deposits that can move privately, the approved list. It can leave a deposit out or remove it later. A multisig can upgrade every core contract without delay. Your deposit goes into Aave and the pool holds yield shares for it.
 
 ### Architecture
 
-A note is a private record of value in one asset, owned by an Ethereum address. The PoolVault holds all assets, the tree of note hashes and the marks of spent notes (nullifiers). For each account the Keystore records a public viewing key, a hash of the key behind its nullifiers and the policy that authorizes its spends. The ASPRegistry holds the root of the approval list. Assets enter as yield shares, ppETH, ppUSDC and ppUSDT, which wrap Aave v3 deposits.
+A note is a private record of value in one asset, owned by an Ethereum address. The PoolVault holds all assets, the tree of note hashes (state tree) and the marks of spent notes (nullifiers). For each account the Keystore records a public viewing key, a hash of the key behind its nullifiers and the policy that authorizes its spends. The ASPRegistry holds the root of the approved list. Assets enter as yield shares, ppETH, ppUSDC and ppUSDT, which wrap Aave v3 deposits.
 
 ### Labels
 
-Each deposit gets a label, a private ID that every note made from those funds inherits. The [approval list](#privacy-approved-list) contains hashes of approved labels and decoys. Only 0xbow can read which deposit a label belongs to. A payee sees the label without that link. The first approval list that contains it shows the payee roughly when you deposited.
+Each deposit gets a label, a private ID that every note made from those funds inherits. The [approved list](#privacy-approved-list) contains hashes of approved labels and decoys. Only 0xbow can read which deposit a label belongs to. A payee sees the label and can often infer the deposit from past lists.
 
 ### Flow
 
 1. **Register**: Two transactions add your account and your public viewing key to the Keystore.
-2. **Deposit**: The router supplies your assets to Aave and deposits the shares. Your address and the amount are public.
+2. **Deposit**: A router contract supplies your assets to Aave and deposits the shares. Your address and the amount are public.
 3. **Approval**: 0xbow adds the hash of your label to its list on IPFS and posts the root onchain. 0xbow [says](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/config/landing-content.tsx#L45) this often takes an hour. The longest wait we measured was [nine days](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#approval-times).
 4. **Send**: Your proof spends notes and returns change. The payee gets one encrypted note per label. The relayer's fee is public and shows the asset.
 5. **Withdraw**: The relayer submits your proof. The router redeems the shares and pays your chosen address, minus the fee.
@@ -38,13 +38,13 @@ The app still shows a notice that deposits into Aave pools are paused. They have
 
 ### Network
 
-The app reads the chain from public endpoints, PublicNode on Ethereum. You can set your own. It downloads the pool's full event history and the approval list from 0xbow.
+The app reads the chain from public endpoints, on Ethereum from PublicNode. You can set your own. It downloads the pool's full event history and the approved list from 0xbow.
 
-With [Nym](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/config/tor.ts#L130-L140) turned on, these requests leave through a mixnet. Only a version check at PublicNode and the download of Nym's client from jsDelivr go out directly. Each release accepts one version of that client. When Nym updates it, the option stops until the next release. Each new browser profile starts without the option and contacts 0xbow directly. NymVPN hides all traffic of the computer from the first request.
+With [Nym](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/config/tor.ts#L130-L140) turned on, these requests leave through a mixnet. Only a version check at PublicNode and the download of Nym's client from the file host jsDelivr go out directly. Each release accepts one version of that client. When Nym updates it, the option stops until the next release. Each new browser profile starts without the option and contacts 0xbow directly. NymVPN hides all traffic of the computer from the first request.
 
 ### Swaps and yield
 
-A swap into another pool asset withdraws, trades and deposits again in one transaction. LI.FI supplies the trade and can redirect the output. The app [checks only](https://github.com/0xbow-io/privacy-pools-v2-monorepo/blob/61fac03acd1fc306164ddc234f7fac4147d04493/packages/core-sdk/src/utils/CalldataContainment.ts#L4-L37) that your deposit data appears somewhere in the trade. RelaySwaps enforces no minimum output for these swaps. The new deposit needs its own approval.
+A swap into another pool asset withdraws, trades and deposits again in one transaction. The exchange aggregator LI.FI supplies the trade and can redirect the output. The app [checks only](https://github.com/0xbow-io/privacy-pools-v2-monorepo/blob/61fac03acd1fc306164ddc234f7fac4147d04493/packages/core-sdk/src/utils/CalldataContainment.ts#L4-L37) that your deposit data appears somewhere in the trade. The contract RelaySwaps enforces no minimum output for these swaps. The new deposit needs its own approval.
 
 Each share gains value as yield accrues. Losses in the Aave reserve also affect the shares. The vault also accepts plain ETH, which the app no longer offers for deposits.
 

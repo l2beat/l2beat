@@ -227,7 +227,7 @@ export const tacitStarfish: ScalingProject = {
   display: {
     name: 'Tacit Starfish',
     slug: 'tacit-starfish',
-    headerWarning: `The chain launched on 2026-12-16 and has few users. Our ratings leave out the TAC pool. The ${OPS_NAME} can replace TAC inside the chain with a new token. The call runs ${opsApproval}. TAC already deposited then stays locked. The multisig cannot move ETH, DAI or wstETH.`,
+    headerWarning: `The chain launched on 2026-12-16 and has few users. Our ratings leave out the pool of TAC, Tacit's own token. The ${OPS_NAME} can replace TAC inside the chain with a new token. The call runs ${opsApproval}. TAC already deposited then stays locked. The multisig cannot move ETH, DAI or wstETH.`,
     description:
       'Hold ETH, DAI or wstETH in a shielded balance on Ethereum and pay other users privately. Every block needs two proofs.',
     purposes: ['Payments', 'Privacy'],

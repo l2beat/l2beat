@@ -200,7 +200,7 @@ export const interfold: BaseProject = {
         'Every ballot names the address it counts for. Only the choice is hidden, among the voters of the same vote.',
     },
     software:
-      "The contracts, ciphernode software, circuits, CRISP server and app are open source, and every deployed contract is verified. A rebuild of the OpenVM program that sums the ballots misses its onchain commitment, because the binary embeds unpublished file paths from the builder's machine.",
+      "The contracts, ciphernode software, circuits, CRISP server and app are open source, and every deployed contract is verified. A rebuild of the OpenVM program that sums the ballots does not match its onchain commitment. The binary embeds unpublished file paths from the builder's machine.",
     attributes: [PRIVACY_ATTRIBUTES.fhe, PRIVACY_ATTRIBUTES.zk],
     // Ballot proofs are Noir/UltraHonk, verified with Barretenberg's Aztec Ignition setup.
     zkCatalogId: ProjectId('barretenberg'),

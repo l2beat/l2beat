@@ -4,7 +4,7 @@ These checks cover an approved ETH deposit in Privacy Pools v1. Ambire 7.3.2 [se
 
 ## Both trees on Ethereum
 
-On 20 December 2026 we rebuilt the pool tree from Ethereum logs alone. We obtained the approval list separately from IPFS. Ethereum authenticates the list but does not supply its contents.
+On 20 December 2026 we rebuilt the pool tree from Ethereum logs alone. We obtained the approved list separately from IPFS. Ethereum authenticates the list but does not supply its contents.
 
 Pin every read to [block 26,670,654](https://etherscan.io/block/26670654). Use a LeanIMT for each tree. Hash ordered pairs with Poseidon and carry an unpaired node unchanged to the next level.
 
@@ -31,7 +31,7 @@ For this separate test use the [18 December list, root and contracts at block 26
 
 The local pool accepted all three proofs, including the spend of change. This exercises the released key derivation and proving files against synthetic deposits. It does not establish that a future list will remain available or that a sender can fund gas privately.
 
-## Hosts of the approval list
+## Hosts of the approved list
 
 On 24 December 2026 we asked the public IPFS router who serves the two latest lists of the Entrypoint, `bafybeif7a2ewnwgysbtzgwf5526p4o53duxtkykoh7rvc624l4xmxb7g3i` and `bafybeiebrzq5or57wwdamqoelu6ako6ib5ghjuvmlojil2qxtqt5pv5g7m`.
 

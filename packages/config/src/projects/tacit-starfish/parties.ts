@@ -232,12 +232,12 @@ export const tacitStarfishParties = defineParties({
 export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Open the [reviewed page](${PAGE_LINK}) in ${toolLink('torBrowser')} and save it as "Web Page, HTML only", since the gateway can serve another page. Import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
+    text: `Open the [reviewed page](${PAGE_LINK}) in ${toolLink('torBrowser')} and save it as "Web Page, HTML only", since the gateway could serve another page next time. Import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
     outside: true,
   },
   {
     name: 'Own node',
-    text: `Run an ${toolLink('ethereumNode')} that accepts requests from web pages. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. Tick LAN under Default in NoScript's options.`,
+    text: `Run an ${toolLink('ethereumNode')} that accepts requests from web pages. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. In the options of its NoScript extension, tick LAN under Default.`,
     outside: true,
   },
   {
@@ -255,7 +255,6 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Pay',
     text: `Open the saved file in ${toolLink('torBrowser')}, load your settings file and enter your 24 words with no wallet connected. Paste the payee's full Tacit V2 address. A name or short address would tell Tacit whom you pay.`,
-    outside: true,
   },
   {
     name: 'Wait',
@@ -265,6 +264,5 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Withdraw',
     text: `Open the saved file and your settings in ${toolLink('torBrowser')} again. Withdraw ETH with no wallet connected and no swap. ${A.freshAddress} ${A.commonAmounts}`,
-    outside: true,
   },
 ]

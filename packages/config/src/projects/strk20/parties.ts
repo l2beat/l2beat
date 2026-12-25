@@ -21,10 +21,10 @@ export const strk20Parties = defineParties({
   public: {
     privacy: {
       sentiment: 'bad',
-      text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, worth over 200 dollars. The relay marks each payment with the app that sent it. About 75 depositors would fit without the mark.',
+      text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, worth over 200 dollars. The paymaster marks each payment with the app that sent it. About 75 depositors would fit without the mark.',
       improvement: {
         to: 'warning',
-        text: 'Give the payments of every wallet the same relay mark.',
+        text: 'Give the payments of every wallet the same paymaster mark.',
       },
       sources: [
         {
@@ -168,7 +168,7 @@ export const strk20Parties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: "Ethereum does not check the proof behind a payment. StarkWare's sequencers can accept a false one and take the pooled funds. The 7/12 multisig can take them with an upgrade at once, a 2/4 multisig after one day.",
+      text: "Ethereum does not check the proof behind a payment. StarkWare's sequencers can accept a false one and take the pooled funds. The 7/12 multisig can take them with an upgrade at once, the 2/4 multisig after one day.",
       improvement: {
         to: 'warning',
         text: "Let Ethereum's proof of Starknet cover the proof behind each payment. Let only a security council that meets Stage 1 upgrade the pool.",

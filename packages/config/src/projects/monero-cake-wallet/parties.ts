@@ -67,7 +67,7 @@ export const moneroCakeWalletParties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: 'The same release can copy your seed and spend your funds.',
+      text: 'A hidden change in the release can copy your seed and spend your funds.',
       improvement: RELEASE,
       sources: [
         {
@@ -116,7 +116,7 @@ export const moneroCakeWalletParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'A swap service holds your funds until it pays or refunds you. The service sets the amount you send, the Monero node sets the network fee. The last screen shows both, which limits the risk to one swap.',
+      text: 'A swap service holds your funds until it pays or refunds you. The service sets the amount you send and the Monero node sets the network fee. The last screen shows both, which limits the risk to one swap.',
       improvement: {
         to: 'good',
         text: ATOMIC_SWAPS,
@@ -217,7 +217,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: `Exchange from your Ethereum wallet into XMR, with a new Monero account for each swap. Check the amount on the last screen before you swipe. ${A.commonAmounts}`,
+    text: `${A.commonAmounts} Exchange each from your Ethereum wallet in Cake into XMR, with a new Monero account for each swap. Check the amount on the last screen before you swipe.`,
   },
   {
     name: 'Wait',

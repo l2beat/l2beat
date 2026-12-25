@@ -3,8 +3,8 @@ Trusted setup for two Groth16 Privacy Pools circuits: the Ragequit circuit and t
 This trusted setup ceremony uses the `ppot_0080` files from the
 [Perpetual Powers of Tau ceremony](https://github.com/privacy-ethereum/perpetualpowersoftau) as Phase 1.
 They contain 61 participant contributions and one public randomness beacon, for 62
-transcript records. The contribution IDs are 0001–0058 and 0078–0080: contribution
-0078 resumes from 0058 after a fork, so 0080 is an identifier rather than a count.
+transcript records. The contribution IDs are 0001–0058 and 0078–0080, because contribution
+0078 resumes from 0058 after a fork.
 
 Phase 2 of the ceremony was publicly announced, open to anonymous and identified participants, and concluded in March 2025. It contains 514 contributions to the Withdraw circuit and 513 to the Ragequit circuit.
 The finalized zKeys were published for independent verification, and the ceremony code and UI were open-sourced.

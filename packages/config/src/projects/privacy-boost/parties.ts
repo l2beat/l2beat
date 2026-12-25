@@ -9,7 +9,7 @@ const ANONYMITY =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source. Put each release, key vault included, on IPFS with a build recipe that gives the same hash.',
+  text: 'Publish the source. Put each release on IPFS, with the vault that holds your keys, and publish a build recipe that gives the same hash.',
 } as const
 
 /**

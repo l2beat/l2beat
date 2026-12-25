@@ -275,7 +275,7 @@ export const hinkal: BaseProject = {
     ],
     promise: {
       protects: 'linkage',
-      text: 'Hides who pays whom and which deposit funds which withdrawal. Deposits and withdrawals are public, private payments show their token and a fee that reveals roughly the amount.',
+      text: 'Hides who pays whom and which deposit funds which withdrawal. Deposits and withdrawals are public. Private payments show their token and a fee that reveals roughly the amount.',
     },
     advice: hinkalAdvice,
     compliance: hinkalCompliance,

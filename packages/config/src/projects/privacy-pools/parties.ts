@@ -67,7 +67,7 @@ export function privacyPoolsParties(multisig: string) {
         text: "By default Ambire's RPC sees your depositing account and your recipient. Each relayer you ask sees recipient and amount. The steps keep deposit and recipient apart with a second browser profile and an IP-hiding route for the whole computer.",
         improvement: {
           to: 'good',
-          text: 'Send the requests of each private account through its own Tor or Nym route inside Ambire. Give the check that looks for Ambire accounts among depositors a route of its own.',
+          text: 'Send the requests of each private account through its own Tor or Nym route inside Ambire. Ambire also checks which depositors are Ambire accounts. Give that check a route of its own.',
         },
         sources: [
           {
@@ -88,18 +88,18 @@ export function privacyPoolsParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: '0xbow publishes the approval list that every private withdrawal needs. Ethereum stores only its root and its address on IPFS, where we found it only at the hosting company Pinata. Ambire submits a withdrawal only through a relayer or the company Pimlico.',
+        text: '0xbow publishes the approved list that every private withdrawal needs. Ethereum stores only its root and its address on IPFS, where we found it only at the hosting company Pinata. Ambire submits a withdrawal only through a relayer or the company Pimlico.',
 
         improvement: {
           to: 'good',
-          text: "Publish every change to the approval list on Ethereum. Let Ambire read it there and submit a withdrawal from the user's own wallet.",
+          text: "Publish every change to the approved list on Ethereum. Let Ambire read it there and submit a withdrawal from the user's own wallet.",
         },
         sources: [
           {
-            title: 'Hosts of the approval list',
+            title: 'Hosts of the approved list',
             url:
               VERIFICATION +
-              'verificationSteps-recovery.md#hosts-of-the-approval-list',
+              'verificationSteps-recovery.md#hosts-of-the-approved-list',
             checked: '2026-12-24',
           },
           {
@@ -131,11 +131,11 @@ export function privacyPoolsParties(multisig: string) {
       who: `One key of 0xbow and the ${multisig} Privacy Pools multisig`,
       privacy: {
         sentiment: 'bad',
-        text: `0xbow and the ${multisig} multisig can each publish an approval list that holds only your deposit. Your next withdrawal then reveals your deposit. Ambire shows how many recent deposits cover you. It sends even if none does.`,
+        text: `0xbow and the ${multisig} multisig can each publish an approved list that holds only your deposit. Your next withdrawal then reveals your deposit. Ambire shows how many recent deposits cover you. It sends even if none does.`,
 
         improvement: {
           to: 'good',
-          text: 'Let Ambire refuse an approval list unless at least 1,000 earlier approved depositors remain on it. Count only deposits of at least 0.1 ETH.',
+          text: 'Let Ambire refuse an approved list unless at least 1,000 earlier approved depositors remain on it. Count only deposits of at least 0.1 ETH.',
         },
         sources: [
           {
@@ -151,10 +151,10 @@ export function privacyPoolsParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: `0xbow can drop your deposit from the approval list or never add it. The ${multisig} multisig can stop all private withdrawals at once. You can then only take the deposit back publicly to the depositing address (ragequit).`,
+        text: `0xbow can drop your deposit from the approved list or never add it. The ${multisig} multisig can stop all private withdrawals at once. You can then only take the deposit back publicly to the depositing address (ragequit).`,
         improvement: {
           to: 'warning',
-          text: `Upgrade the Entrypoint to accept each approval list for 7 days after a newer one. Delay every change by the ${multisig} multisig by 7 days.`,
+          text: `Upgrade the Entrypoint to accept each approved list for 7 days after a newer one. Delay every change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {
