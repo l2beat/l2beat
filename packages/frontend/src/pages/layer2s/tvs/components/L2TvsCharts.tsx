@@ -113,7 +113,7 @@ export function L2TvsCharts({ entries, milestones }: Props) {
           <TvsChartUnitControls unit={unit} setUnit={setUnit} />
           <CompareProjectsLink href={getCompareEntryUrl({ metric: 'tvs' })} />
         </div>
-        <TvsChartRangeControls range={range} setRange={setRange} />
+        <TvsChartRangeControls range={range} setRange={setRange} cached />
       </ChartControlsWrapper>
     </div>
   )
@@ -124,7 +124,7 @@ export function L2TvsCharts({ entries, milestones }: Props) {
  * so it has no label and the change is left out.
  */
 function getRangeLabel(range: ChartRange) {
-  const option = rangeToOption(range, TVS_RANGE_OPTIONS)
+  const option = rangeToOption(range, TVS_RANGE_OPTIONS, { cached: true })
   if (option === 'max') return undefined
   if (option !== 'custom') return option
   const days = rangeToDays(range)

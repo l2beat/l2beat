@@ -11,6 +11,7 @@ import type { AppLayoutProps } from '~/layouts/AppLayout'
 import { AppLayout } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { L2ActivityEntry } from '~/server/features/layer2s/activity/getL2ActivityEntries'
+import type { ChartRange } from '~/utils/range/range'
 import { ActivityChartRangeContextProvider } from './components/ActivityChartRangeContext'
 import { ActivityMetricContextProvider } from './components/ActivityMetricContext'
 import { L2ActivityCard } from './components/L2ActivityCard'
@@ -19,12 +20,14 @@ interface Props extends AppLayoutProps {
   badgeLookup: BadgeLookup
   entries: L2ActivityEntry[]
   milestones: Milestone[]
+  defaultChartRange: ChartRange
   queryState: DehydratedState
 }
 
 export function L2ActivityPage({
   entries,
   milestones,
+  defaultChartRange,
   queryState,
   badgeLookup,
   ...props
@@ -35,7 +38,9 @@ export function L2ActivityPage({
         <HydrationBoundary state={queryState}>
           <SideNavLayout>
             <TableFilterContextProvider>
-              <ActivityChartRangeContextProvider>
+              <ActivityChartRangeContextProvider
+                initialRange={defaultChartRange}
+              >
                 <ActivityMetricContextProvider>
                   <MainPageHeader>Activity</MainPageHeader>
                   <L2ActivityCard entries={entries} milestones={milestones} />

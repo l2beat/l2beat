@@ -1,6 +1,5 @@
 import { createContext, useContext, useState } from 'react'
 import type { ChartRange } from '~/utils/range/range'
-import { optionToRange } from '~/utils/range/range'
 
 type CostsTimeRangeContextValue = {
   range: ChartRange
@@ -12,11 +11,16 @@ const CostsTimeRangeContext = createContext<CostsTimeRangeContextValue | null>(
 )
 
 interface Props {
+  /** The range the page's embedded chart data was fetched for */
+  initialRange: ChartRange
   children: React.ReactNode
 }
 
-export function CostsTimeRangeContextProvider({ children }: Props) {
-  const [range, setRange] = useState<ChartRange>(optionToRange('30d'))
+export function CostsTimeRangeContextProvider({
+  initialRange,
+  children,
+}: Props) {
+  const [range, setRange] = useState<ChartRange>(initialRange)
   return (
     <CostsTimeRangeContext.Provider
       value={{

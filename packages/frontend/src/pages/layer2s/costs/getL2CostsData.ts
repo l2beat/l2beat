@@ -62,7 +62,7 @@ async function getCachedData(
   tab: 'rollups' | 'validiumsAndOptimiums' | 'others',
 ) {
   const helpers = getSsrHelpers()
-  const [entries, queryState] = await Promise.all([
+  const [entries, chartState] = await Promise.all([
     getL2CostsEntries(helpers),
     cache.get(
       {
@@ -76,7 +76,7 @@ async function getCachedData(
 
   return {
     entries,
-    queryState,
+    ...chartState,
   }
 }
 
@@ -84,12 +84,14 @@ async function getQueryState(
   tab: 'rollups' | 'validiumsAndOptimiums' | 'others',
 ) {
   const helpers = getSsrHelpers()
+  const defaultChartRange = optionToRange('30d')
 
   await helpers.queryClient.prefetchQuery(
     helpers.trpc.costs.chart.queryOptions({
-      range: optionToRange('30d'),
+      range: defaultChartRange,
       filter: { type: tab },
     }),
   )
-  return helpers.dehydrate()
+  // Cached together, so the page asks for the range the chart was fetched for.
+  return { defaultChartRange, queryState: helpers.dehydrate() }
 }

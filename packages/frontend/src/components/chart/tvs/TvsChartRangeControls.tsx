@@ -4,14 +4,17 @@ import { ChartRangeControls } from '../../core/chart/ChartRangeControls'
 interface Props {
   range: ChartRange
   setRange: (value: ChartRange) => void
+  /** `range` may come from a cached page, see `rangeToOption` */
+  cached?: boolean
 }
 
-export function TvsChartRangeControls({ range, setRange }: Props) {
+export function TvsChartRangeControls({ range, setRange, cached }: Props) {
   return (
     <ChartRangeControls
       name="tvs"
       value={range}
       setValue={setRange}
+      cached={cached}
       options={[
         { value: '7d', label: '7D' },
         { value: '30d', label: '30D' },

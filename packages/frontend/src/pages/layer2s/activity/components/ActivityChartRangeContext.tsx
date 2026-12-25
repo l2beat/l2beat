@@ -1,6 +1,5 @@
 import { createContext, useContext, useState } from 'react'
 import type { ChartRange } from '~/utils/range/range'
-import { optionToRange } from '~/utils/range/range'
 
 type ActivityChartRangeContextValue = {
   range: ChartRange
@@ -11,11 +10,16 @@ const ActivityChartRangeContext =
   createContext<ActivityChartRangeContextValue | null>(null)
 
 interface Props {
+  /** The range the page's embedded chart data was fetched for */
+  initialRange: ChartRange
   children: React.ReactNode
 }
 
-export function ActivityChartRangeContextProvider({ children }: Props) {
-  const [range, setRange] = useState<ChartRange>(optionToRange('1y'))
+export function ActivityChartRangeContextProvider({
+  initialRange,
+  children,
+}: Props) {
+  const [range, setRange] = useState<ChartRange>(initialRange)
   return (
     <ActivityChartRangeContext.Provider
       value={{
