@@ -1514,6 +1514,28 @@ describe(TokenIngestionProcessor.name, () => {
     })
   })
 
+  describe(TokenIngestionProcessor.prototype.loadDrainIndex.name, () => {
+    it('reads all transfers again after an hour', async () => {
+      let nowMs = 0
+      const getTokenRoutes = mockFn().resolvesTo([])
+      const processor = createProcessor({
+        db: mockObject<Database>({
+          interopTransfer: mockObject<Database['interopTransfer']>({
+            getTokenRoutes,
+          }),
+        }),
+        nowMs: () => nowMs,
+      })
+
+      expect((await processor.loadDrainIndex()).isFresh).toEqual(true)
+      nowMs = 60 * 60_000 - 1
+      expect((await processor.loadDrainIndex()).isFresh).toEqual(false)
+      nowMs = 60 * 60_000
+      expect((await processor.loadDrainIndex()).isFresh).toEqual(true)
+      expect(getTokenRoutes.calls.map((c) => c.args)).toEqual([[], ['0'], []])
+    })
+  })
+
   describe(
     TokenIngestionProcessor.prototype.getInteropTransferIndex.name,
     () => {
@@ -1659,6 +1681,7 @@ function route(
     sampleTransferId: 'transfer-id',
     sampleSrcTxHash: '0xsrc',
     sampleDstTxHash: '0xdst',
+    latestSerialId: '1',
     ...overrides,
   }
 }

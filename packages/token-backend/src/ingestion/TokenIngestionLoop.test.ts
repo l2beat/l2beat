@@ -55,8 +55,9 @@ describe(TokenIngestionLoop.name, () => {
           ),
         }),
         mockObject({
-          refreshInteropTransferIndex: mockFn().resolvesTo({
-            findInvolving: mockFn().returns([]),
+          loadDrainIndex: mockFn().resolvesTo({
+            index: { findInvolving: mockFn().returns([]) },
+            isFresh: true,
           }),
         }) as unknown as TokenIngestionProcessor,
         relationIngestion,
@@ -103,8 +104,9 @@ describe(TokenIngestionLoop.name, () => {
           ),
         }),
         mockObject({
-          refreshInteropTransferIndex: mockFn().resolvesTo({
-            findInvolving: mockFn().returns([]),
+          loadDrainIndex: mockFn().resolvesTo({
+            index: { findInvolving: mockFn().returns([]) },
+            isFresh: true,
           }),
         }) as unknown as TokenIngestionProcessor,
         relationIngestion,
@@ -293,7 +295,10 @@ describe(TokenIngestionLoop.name, () => {
     it('stops draining when the processing limit is reached', async () => {
       const address = token('ethereum', '0xaaa')
       const transferIndex = { findInvolving: mockFn().returns([]) }
-      const refreshInteropTransferIndex = mockFn().resolvesTo(transferIndex)
+      const loadDrainIndex = mockFn().resolvesTo({
+        index: transferIndex,
+        isFresh: true,
+      })
       const process = mockFn().resolvesTo({
         id: 'ing_test',
         address,
@@ -328,7 +333,7 @@ describe(TokenIngestionLoop.name, () => {
         }),
         mockObject({
           process,
-          refreshInteropTransferIndex,
+          loadDrainIndex,
         }) as unknown as TokenIngestionProcessor,
         stubRelationIngestion(),
         Logger.SILENT,
@@ -338,7 +343,7 @@ describe(TokenIngestionLoop.name, () => {
       await loop.runOnce()
 
       expect(process).toHaveBeenCalledTimes(3)
-      expect(refreshInteropTransferIndex).toHaveBeenCalledTimes(1)
+      expect(loadDrainIndex).toHaveBeenCalledTimes(1)
       expect(findNextPending).toHaveBeenCalledTimes(4)
       expect(countPending).toHaveBeenCalledTimes(1)
     })
@@ -707,7 +712,10 @@ describe(TokenIngestionLoop.name, () => {
       const firstAddress = token('ethereum', '0xaaa')
       const secondAddress = token('ethereum', '0xbbb')
       const transferIndex = { findInvolving: mockFn().returns([]) }
-      const refreshInteropTransferIndex = mockFn().resolvesTo(transferIndex)
+      const loadDrainIndex = mockFn().resolvesTo({
+        index: transferIndex,
+        isFresh: true,
+      })
       const process = mockFn()
         .rejectsWithOnce(new Error('boom'))
         .resolvesToOnce({
@@ -746,7 +754,7 @@ describe(TokenIngestionLoop.name, () => {
         }),
         mockObject({
           process,
-          refreshInteropTransferIndex,
+          loadDrainIndex,
         }) as unknown as TokenIngestionProcessor,
         stubRelationIngestion(),
         Logger.SILENT,
@@ -1068,6 +1076,170 @@ describe(TokenIngestionLoop.name, () => {
       expect(abstractInsert).toHaveBeenCalledTimes(0)
       expect(deployedInsert).toHaveBeenCalledTimes(0)
     })
+
+    // Why: aggregating every retained transfer takes seconds, so a drain reads
+    // it only for entries whose plan could depend on it. The decisions must be
+    // the ones a full read would give.
+    // How: a fake transfer store and queue that change between runs of the same
+    // loop. Each test checks both the decision and which reads it took.
+    describe('after a first full read of the routes', () => {
+      const usdc = token('ethereum', '0xaaa')
+      const known = token('base', '0xbbb')
+      const other = token('arbitrum', '0xccc')
+      const lockAndMint = (
+        dst: ReturnType<typeof token>,
+        latestSerialId: string,
+      ) =>
+        route({
+          srcChain: usdc.chain,
+          srcTokenAddress: usdc.address,
+          dstChain: dst.chain,
+          dstTokenAddress: dst.address,
+          bridgeType: 'lockAndMint',
+          latestSerialId,
+        })
+
+      it('settles a known token reading only new transfers', async () => {
+        const { loop, transfers, queue, getTokenRoutes } = createStatefulLoop()
+        transfers.routes = [lockAndMint(known, '50000')]
+        queue.pending = [queueEntry(usdc)]
+        await loop.runOnce()
+
+        transfers.routes.push(lockAndMint(known, '50100'))
+        queue.pending = [queueEntry(usdc)]
+        await loop.runOnce()
+
+        // Goes 10 000 ids back for rows committed after higher ids were read.
+        expect(getTokenRoutes.calls.map((c) => c.args)).toEqual([[], ['40000']])
+        expect(queue.pending).toEqual([])
+        expect(queue.conflicts).toEqual([])
+      })
+
+      it('sees conflicting evidence committed late with a lower serial id', async () => {
+        const { loop, transfers, queue, getTokenRoutes } = createStatefulLoop()
+        transfers.routes = [lockAndMint(known, '50000')]
+        queue.pending = [queueEntry(usdc)]
+        await loop.runOnce()
+
+        transfers.routes.push(lockAndMint(other, '49999'))
+        queue.pending = [queueEntry(usdc)]
+        await loop.runOnce()
+
+        expect(queue.conflicts).toEqual([usdc])
+        expect(getTokenRoutes.calls.map((c) => c.args)).toEqual([
+          [],
+          ['40000'],
+          [],
+        ])
+      })
+
+      it('does not report a conflict from transfers deleted since', async () => {
+        const { loop, transfers, queue } = createStatefulLoop()
+        transfers.routes = [
+          lockAndMint(known, '50000'),
+          lockAndMint(other, '50001'),
+        ]
+        queue.pending = [queueEntry(token('ethereum', '0xddd'))]
+        await loop.runOnce()
+
+        transfers.routes = [lockAndMint(known, '50000')]
+        queue.pending = [queueEntry(usdc)]
+        await loop.runOnce()
+
+        expect(queue.pending).toEqual([])
+        expect(queue.conflicts).toEqual([])
+      })
+
+      it('leaves the entry pending when the full read fails mid-run', async () => {
+        const { loop, transfers, queue } = createStatefulLoop()
+        transfers.routes = [lockAndMint(known, '50000')]
+        queue.pending = [queueEntry(usdc)]
+        await loop.runOnce()
+
+        transfers.routes.push(lockAndMint(other, '50100'))
+        transfers.failFullReads = true
+        queue.pending = [queueEntry(known), queueEntry(usdc)]
+        await expect(loop.runOnce()).toBeRejectedWith('connection lost')
+        expect(queue.pending).toEqual([queueEntry(usdc)])
+        expect(queue.conflicts).toEqual([])
+
+        transfers.failFullReads = false
+        await loop.runOnce()
+        expect(queue.conflicts).toEqual([usdc])
+      })
+
+      function createStatefulLoop() {
+        const transfers = {
+          routes: [] as InteropTokenRouteRecord[],
+          failFullReads: false,
+        }
+        const queue = {
+          pending: [] as TokenIngestionQueueRecord[],
+          conflicts: [] as ReturnType<typeof token>[],
+        }
+        const deployed = [
+          deployedToken({ ...usdc, abstractTokenId: 'ABC123' }),
+          deployedToken({ ...known, abstractTokenId: 'ABC123' }),
+          deployedToken({ ...other, abstractTokenId: 'DEF456' }),
+        ]
+        const find = (key: { chain: string; address: string }) =>
+          deployed.find(
+            (t) => t.chain === key.chain && t.address === key.address,
+          )
+        const getTokenRoutes = mockFn(async (afterSerialId?: string) => {
+          if (afterSerialId === undefined && transfers.failFullReads) {
+            throw new Error('connection lost')
+          }
+          return transfers.routes.filter(
+            (r) => BigInt(r.latestSerialId) > BigInt(afterSerialId ?? '0'),
+          )
+        })
+        const loop = createLoop({
+          db: mockObject<Database>({
+            interopTransfer: mockObject<Database['interopTransfer']>({
+              getTokenAddressesAfterSerialId: mockFn().resolvesTo({
+                latestSerialId: undefined,
+                transferCount: 0,
+                tokenAddresses: [],
+              }),
+              getTokenRoutes,
+            }),
+          }),
+          tokenDb: mockObject<TokenDatabase>({
+            tokenDbSettings: mockObject<TokenDatabase['tokenDbSettings']>({
+              get: mockFn().resolvesTo(undefined),
+            }),
+            tokenIngestionQueue: mockObject<
+              TokenDatabase['tokenIngestionQueue']
+            >({
+              findNextPending: async () => queue.pending[0],
+              remove: async () => (queue.pending.shift() ? 1 : 0),
+              markConflict: async ({ chain, address }) => {
+                queue.pending.shift()
+                queue.conflicts.push({ chain, address })
+                return 1
+              },
+            }),
+            deployedToken: mockObject<TokenDatabase['deployedToken']>({
+              findByChainAndAddress: async (key) => find(key),
+              getByPrimaryKeys: async (keys) =>
+                keys.flatMap((key) => find(key) ?? []),
+            }),
+            chain: mockObject<TokenDatabase['chain']>({
+              getAll: async () => [],
+            }),
+            abstractToken: mockObject<TokenDatabase['abstractToken']>({
+              findById: async () => undefined,
+              getByIds: async () => [],
+            }),
+          }),
+          coingeckoClient: mockObject<CoingeckoClient>({
+            getCoinList: mockFn().resolvesTo([]),
+          }),
+        })
+        return { loop, transfers, queue, getTokenRoutes }
+      }
+    })
   })
 })
 
@@ -1213,6 +1385,7 @@ function route(
     sampleTransferId: 'transfer-id',
     sampleSrcTxHash: '0xsrc',
     sampleDstTxHash: '0xdst',
+    latestSerialId: '1',
     ...overrides,
   }
 }

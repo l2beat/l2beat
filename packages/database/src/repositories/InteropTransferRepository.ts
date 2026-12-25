@@ -200,6 +200,9 @@ export interface InteropTokenRouteRecord {
    * full transfer row. */
   sampleSrcTxHash: string | undefined
   sampleDstTxHash: string | undefined
+  /** Highest serial id in the group, so a caller can later read only the
+   * transfers added since. */
+  latestSerialId: string
 }
 
 interface PartialAbstractTokenFilter {
@@ -445,7 +448,10 @@ export class InteropTransferRepository extends BaseRepository {
     }
   }
 
-  async getTokenRoutes(): Promise<InteropTokenRouteRecord[]> {
+  /** With `afterSerialId`, aggregates only the transfers added after it. */
+  async getTokenRoutes(
+    afterSerialId?: string,
+  ): Promise<InteropTokenRouteRecord[]> {
     const groupColumns = [
       'plugin',
       'srcChain',
@@ -489,7 +495,11 @@ export class InteropTransferRepository extends BaseRepository {
                 eb.fn.max('transferId'),
               )
               .as('sampleTransferId'),
+            eb.fn.max('serialId').as('latestSerialId'),
           ])
+          .$if(afterSerialId !== undefined, (qb) =>
+            qb.where('serialId', '>', afterSerialId as string),
+          )
           .groupBy([...groupColumns]),
       )
       .selectFrom('route')
@@ -502,6 +512,7 @@ export class InteropTransferRepository extends BaseRepository {
         ...groupColumns.map((column) => `route.${column}` as const),
         'route.transferCount',
         'route.sampleTransferId',
+        'route.latestSerialId',
         'sample.srcTxHash as sampleSrcTxHash',
         'sample.dstTxHash as sampleDstTxHash',
       ])
@@ -530,6 +541,7 @@ export class InteropTransferRepository extends BaseRepository {
         sampleTransferId: row.sampleTransferId,
         sampleSrcTxHash: row.sampleSrcTxHash ?? undefined,
         sampleDstTxHash: row.sampleDstTxHash ?? undefined,
+        latestSerialId: String(row.latestSerialId),
       }
     })
   }

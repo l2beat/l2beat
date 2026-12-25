@@ -184,6 +184,7 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           sampleTransferId: 'transfer2',
           sampleSrcTxHash: '0xtransfer2src',
           sampleDstTxHash: '0xtransfer2dst',
+          latestSerialId: expect.a(String),
         },
         {
           plugin: 'plugin2',
@@ -198,6 +199,7 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           sampleTransferId: 'transfer4',
           sampleSrcTxHash: '0xtransfer4src',
           sampleDstTxHash: '0xtransfer4dst',
+          latestSerialId: expect.a(String),
         },
         {
           plugin: 'plugin1',
@@ -212,6 +214,7 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           sampleTransferId: 'transfer3',
           sampleSrcTxHash: '0xtransfer3src',
           sampleDstTxHash: '0xtransfer3dst',
+          latestSerialId: expect.a(String),
         },
       ])
     })
@@ -254,8 +257,28 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           sampleTransferId: 'transfer1',
           sampleSrcTxHash: '0xtransfer1src',
           sampleDstTxHash: undefined,
+          latestSerialId: expect.a(String),
         },
       ])
+    })
+
+    // Why: token ingestion adds the routes of new transfers to a full read, so
+    // older rows must not be counted and the ids must allow a next read.
+    it('aggregates only transfers added after the given serial id', async () => {
+      const src = EthereumAddress.random()
+      const older = transfer('plugin1', 'transfer1', 'type', UnixTime(100))
+      const newer = transfer('plugin1', 'transfer2', 'type', UnixTime(200))
+      older.srcTokenAddress = src
+      newer.srcTokenAddress = src
+
+      await repository.insertMany([older])
+      const [first] = await repository.getTokenRoutes()
+      await repository.insertMany([newer])
+      const [added] = await repository.getTokenRoutes(first!.latestSerialId)
+
+      expect(added?.transferCount).toEqual(1)
+      expect(added?.sampleTransferId).toEqual('transfer2')
+      expect(await repository.getTokenRoutes(added!.latestSerialId)).toEqual([])
     })
   })
 

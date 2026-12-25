@@ -37,8 +37,8 @@ import type {
   IngestionStep,
   IngestionTrace,
 } from './IngestionTrace'
+import { KnownTransferRoutes } from './KnownTransferRoutes'
 import {
-  buildInteropTransferIndex,
   getTokenKey,
   type InteropTransferIndex,
   type InteropTransferMatch,
@@ -103,6 +103,7 @@ type FinalizedAbstractSymbol =
     }
 
 const INTEROP_TRANSFER_INDEX_MAX_AGE_MS = 60_000
+const KNOWN_ROUTES_MAX_AGE_MS = 60 * 60_000
 
 const ABSTRACT_TOKEN_ID_CHARS =
   'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
@@ -112,7 +113,7 @@ export class TokenIngestionProcessor {
     | Promise<Map<string, CoinListPlatformEntry>>
     | undefined
   private interopTransferIndex:
-    | { index: InteropTransferIndex; refreshedAtMs: number }
+    | { index: InteropTransferIndex; knownRoutes: KnownTransferRoutes }
     | undefined
   private interopTransferIndexRefresh: Promise<InteropTransferIndex> | undefined
 
@@ -122,13 +123,38 @@ export class TokenIngestionProcessor {
     const cached = this.interopTransferIndex
     if (
       cached &&
-      this.nowMs() - cached.refreshedAtMs < INTEROP_TRANSFER_INDEX_MAX_AGE_MS
+      this.nowMs() - cached.knownRoutes.fullReadAtMs <
+        INTEROP_TRANSFER_INDEX_MAX_AGE_MS
     ) {
       return Promise.resolve(cached.index)
     }
     return (
       this.interopTransferIndexRefresh ?? this.refreshInteropTransferIndex()
     )
+  }
+
+  /**
+   * Index for the start of a queue drain. It has every current route, but
+   * unless `isFresh` it may also have routes of deleted transfers. Reads only
+   * new transfers, because aggregating all of them takes seconds.
+   */
+  async loadDrainIndex(): Promise<{
+    index: InteropTransferIndex
+    isFresh: boolean
+  }> {
+    const knownRoutes = this.interopTransferIndex?.knownRoutes
+    if (
+      !knownRoutes ||
+      this.nowMs() - knownRoutes.fullReadAtMs >= KNOWN_ROUTES_MAX_AGE_MS
+    ) {
+      return { index: await this.refreshInteropTransferIndex(), isFresh: true }
+    }
+    knownRoutes.add(
+      await this.deps.db.interopTransfer.getTokenRoutes(
+        knownRoutes.nextReadAfterSerialId,
+      ),
+    )
+    return { index: knownRoutes.buildIndex(), isFresh: false }
   }
 
   // Always starts a new read: the ingestion loop needs routes that include
@@ -146,12 +172,13 @@ export class TokenIngestionProcessor {
   }
 
   private async loadInteropTransferIndex(): Promise<InteropTransferIndex> {
-    const refreshedAtMs = this.nowMs()
+    const fullReadAtMs = this.nowMs()
     const routes = await this.deps.db.interopTransfer.getTokenRoutes()
-    const index = buildInteropTransferIndex(routes)
+    const knownRoutes = new KnownTransferRoutes(routes, fullReadAtMs)
+    const index = knownRoutes.buildIndex()
     const cached = this.interopTransferIndex
-    if (!cached || cached.refreshedAtMs <= refreshedAtMs) {
-      this.interopTransferIndex = { index, refreshedAtMs }
+    if (!cached || cached.knownRoutes.fullReadAtMs <= fullReadAtMs) {
+      this.interopTransferIndex = { index, knownRoutes }
     }
     return index
   }
@@ -168,6 +195,26 @@ export class TokenIngestionProcessor {
     const trace = await this.fetch(planned)
     await this.apply(entry, trace)
     return trace
+  }
+
+  /**
+   * Plans against an index that may have routes of deleted transfers. Returns
+   * the plan only when removing such routes could not change it: with less
+   * transfer evidence a noop stays a noop and a skip stays a skip. Any other
+   * plan, or a failure to plan, has to be repeated on a fresh index.
+   */
+  async planIfSettled(
+    entry: TokenIngestionQueueRecord,
+    transferIndex: InteropTransferIndex,
+  ): Promise<IngestionTrace | undefined> {
+    try {
+      const trace = await this.plan(entry, transferIndex)
+      const { kind } = trace.outcome
+      return kind === 'noop' || kind === 'skip' ? trace : undefined
+    } catch {
+      // Repeating the plan reports the error if it is not caused by the index.
+      return undefined
+    }
   }
 
   async plan(

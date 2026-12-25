@@ -138,10 +138,10 @@ export class TokenIngestionLoop {
     const reprocessedAddresses = new Set<string>()
     let processed = 0
 
-    // Keep this refresh immediately before planning. The enqueue step above
+    // Keep this read immediately before planning. The enqueue step above
     // may have just discovered addresses from new transfers, and the drain must
     // plan against a transfer index fresh enough to include that evidence.
-    const transferIndex = await this.processor.refreshInteropTransferIndex()
+    let { index, isFresh } = await this.processor.loadDrainIndex()
 
     while (entry && processed < this.maxProcessedPerRun) {
       const addressKey = queueAddressKey(entry)
@@ -150,8 +150,19 @@ export class TokenIngestionLoop {
       }
       seenAddresses.add(addressKey)
 
+      const settled = isFresh
+        ? undefined
+        : await this.processor.planIfSettled(entry, index)
+      // Outside the try block: when the transfer database is unavailable the
+      // entry must stay pending instead of being marked as an error.
+      if (!settled && !isFresh) {
+        index = await this.processor.refreshInteropTransferIndex()
+        isFresh = true
+      }
+
       try {
-        const trace = await this.processor.process(entry, transferIndex)
+        if (settled) await this.processor.apply(entry, settled)
+        const trace = settled ?? (await this.processor.process(entry, index))
         outcomeCounts[trace.outcome.kind] += 1
       } catch (error) {
         this.logger.error('Token ingestion entry processing failed', error, {
