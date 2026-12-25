@@ -130,10 +130,12 @@ function planChunks(ids: string[], ctx: ChunkingContext, maxBytes: number) {
   }
 
   const names = new Map<string, string>()
-  for (const [id, chunk] of chunkOf) {
-    const key = [...chunk.roots].sort().join('|')
+  for (const chunk of chunks) {
+    // Named after a module and not after its pages, or adding a page would
+    // rename most chunks, and visitors would download them all again
+    const key = chunk.ids.reduce((first, id) => (id < first ? id : first))
     const hash = createHash('sha256').update(key).digest('hex').slice(0, 8)
-    names.set(id, `shared-${hash}`)
+    for (const id of chunk.ids) names.set(id, `shared-${hash}`)
   }
   return names
 }
