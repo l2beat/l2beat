@@ -9,8 +9,6 @@ The multisig cannot move ETH, DAI or wstETH, change a withdrawal or interfere wi
 
 A call of the multisig runs {{opsApproval}}. The owners can change the owners, the threshold and the delay the same way. They are the Z DAO (a token vote), the accounts behind z0r0z.eth and deployer.nani.eth, and two unnamed addresses. z0r0z.eth held 18% of the Z DAO's votes on 24 December 2026, enough to pass a proposal unless others outvote it. Whoever controls z0r0z.eth can then supply both signatures that the multisig needs.
 
-The Tacit EOA holds {{HOUSE_STANDING_SEATS}} seats without a stake and can hand them on or give them up. A seat only decides who may submit a block first.
-
 ### Apps
 
 The multisig can point the name tacit.wei at another page. It can also name one newer version as the page's successor and change the Ethereum endpoints that the page adds to its own. Tacit can change its second app, tacit.finance, at any time.

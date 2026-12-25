@@ -195,7 +195,7 @@ const opsApproval = `${duration(OPS_DELAY)} after ${OPS_THRESHOLD} of its ${OPS_
 const UPGRADES_AND_GOVERNANCE = readProjectMarkdown(
   'tacit-starfish',
   'upgradesAndGovernance',
-  { opsApproval, HOUSE_STANDING_SEATS },
+  { opsApproval },
 )
 
 // The commit whose block programs rebuild to the keys in the onchain verifiers.

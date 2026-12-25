@@ -240,7 +240,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
 export const hinkalAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: 'Create the wallet with a recovery phrase. A Google sign-up leaves the encrypted phrase with Hinkal.',
+    text: 'Create the wallet with a recovery phrase and write it down. A Google sign-up leaves the encrypted phrase with Hinkal.',
   },
   {
     name: 'Shield',

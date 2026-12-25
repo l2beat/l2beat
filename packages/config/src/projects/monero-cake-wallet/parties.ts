@@ -217,7 +217,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Create wallets',
-    text: 'Create an Ethereum wallet and a Monero wallet in Cake. Under Settings, Monero Settings, Accounts, add one Monero account for each swap.',
+    text: 'Create an Ethereum wallet and a Monero wallet in Cake and write down the recovery phrase of each. Under Settings, Monero Settings, Accounts, add one Monero account for each swap.',
   },
   {
     name: 'Deposit',
@@ -229,7 +229,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Separate',
-    text: 'Open the Ethereum wallet you deposited from and write down its phrase under Settings, Recovery & Keys. Open the Monero wallet, tap the pencil beside the Ethereum wallet and choose Delete. Swipe Cake out of the recent apps and reconnect the IP-hiding route until your IP address changes.',
+    text: 'Open the Monero wallet, tap the pencil beside the Ethereum wallet you deposited from and choose Delete. Swipe Cake out of the recent apps and reconnect the IP-hiding route until your IP address changes.',
     outside: true,
   },
   {

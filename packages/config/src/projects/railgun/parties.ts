@@ -204,7 +204,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Shield',
-    text: 'Shield ETH, the asset with the most depositors.',
+    text: 'Create a wallet and write down its recovery phrase. Shield ETH, the asset with the most depositors.',
   },
   {
     name: 'Watch',

@@ -224,7 +224,7 @@ export const privacyBoostAdvice = (v: {
 }): PrivacyAdviceStep[] => [
   {
     name: 'Deposit',
-    text: 'Open the [personal wallet](https://app.privacyboost.io/personal), since the start page opens an app for companies. Choose Shield and enter a common amount of WETH such as 0.1.',
+    text: 'Open the [personal wallet](https://app.privacyboost.io/personal), since the start page opens an app for companies. Write down the recovery phrase it creates. Choose Shield and enter a common amount of WETH such as 0.1.',
   },
   {
     name: 'Check the contract',

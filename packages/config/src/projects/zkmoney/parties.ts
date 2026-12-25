@@ -138,7 +138,7 @@ export const zkmoneyParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: "Every refund needs a registered enclave's signature. If all signers stop, anyone whom AWS accepts as a customer can build the approved image and register another.",
+      text: "Every refund needs a registered enclave's signature. If all signers stop, any AWS customer can build the approved image and register another.",
       sources: [
         {
           contract: 'ZkMoneyPortal',
@@ -225,6 +225,6 @@ export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Refund',
-    text: `Paste the address of a new wallet whose ETH for gas has no link to you. Desktop then opens a page in your usual browser, where the extension of that wallet sends the refund. If the app says "Couldn't verify this address", reconnect the IP-hiding route for another exit.`,
+    text: `Paste the address of a new wallet that holds 0.005 ETH for gas from a source without a link to you. Desktop then opens a page in your usual browser, where the extension of that wallet sends the refund. If the app says "Couldn't verify this address", reconnect the IP-hiding route for another exit.`,
   },
 ]
