@@ -24,6 +24,7 @@ import { createUpdateMonitorModule } from './modules/update-monitor/UpdateMonito
 import { createWatchMonitorModule } from './modules/watch-monitor/WatchMonitorModule'
 import { Providers } from './providers/Providers'
 import { Clock } from './tools/Clock'
+import { exitOnLostConnection } from './tools/exitOnLostConnection'
 
 export class Application {
   start: () => Promise<void>
@@ -39,6 +40,7 @@ export class Application {
     const db = createDatabase({
       ...config.database.connection,
       ...config.database.connectionPoolSize,
+      onIdleConnectionError: exitOnLostConnection(logger.for('Database')),
     })
     const clock = new Clock(
       config.clock.minBlockTimestamp,

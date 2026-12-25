@@ -1,6 +1,7 @@
-import type { Database, IdleConnectionError } from '@l2beat/database'
+import type { Database } from '@l2beat/database'
 import {
   createDatabase,
+  createIdleConnectionErrorLogger,
   createQueryLogger,
   wrapDatabaseWithQueryNames,
 } from '@l2beat/database'
@@ -121,30 +122,8 @@ export function statementTimeout() {
   return { statement_timeout: env.DATABASE_STATEMENT_TIMEOUT_MS }
 }
 
-/**
- * Without this, pg-pool rethrows the error as uncaught and the process exits.
- * The pool has already dropped the connection and opens a new one on demand.
- */
 export function makeIdleConnectionErrorLogger(tag: string) {
-  const logger = getLogger().for(tag)
-
-  return (event: IdleConnectionError) => {
-    logger.warn('Idle database connection closed', {
-      error: event.error,
-      code: readErrorCode(event.error),
-      ageMs: event.ageMs,
-      idleMs: event.idleMs,
-      poolTotalCount: event.poolTotalCount,
-      poolIdleCount: event.poolIdleCount,
-    })
-  }
-}
-
-// Postgres SQLSTATE, e.g. 57P05 for idle_session_timeout. Absent when the
-// socket closed without a Postgres error.
-function readErrorCode(error: Error): string | undefined {
-  const code = (error as { code?: unknown }).code
-  return typeof code === 'string' ? code : undefined
+  return createIdleConnectionErrorLogger(getLogger().for(tag))
 }
 
 export function makeDbLogger(tag: string, baseLogger = getLogger()) {
