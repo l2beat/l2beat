@@ -1,5 +1,5 @@
 import { Hash256, UnixTime } from '@l2beat/shared-pure'
-import type { Insertable, Selectable } from 'kysely'
+import type { Insertable } from 'kysely'
 import { sql } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type { FlatSources } from '../kysely/generated/types'
@@ -28,15 +28,6 @@ export function toRow(
     contentHash: record.contentHash.toString(),
   }
   return flat === undefined ? result : { ...result, flat }
-}
-
-export function toRecord(row: Selectable<FlatSources>): FlatSourcesRecord {
-  return {
-    projectId: row.projectId,
-    timestamp: UnixTime.fromDate(row.timestamp),
-    contentHash: Hash256(row.contentHash),
-    flat: row.flat as Record<string, string>,
-  }
 }
 
 export class FlatSourcesRepository extends BaseRepository {
@@ -81,14 +72,14 @@ export class FlatSourcesRepository extends BaseRepository {
     return rows.map((row) => row.projectId)
   }
 
-  async get(projectId: string): Promise<FlatSourcesRecord | undefined> {
+  async getTimestamp(projectId: string): Promise<UnixTime | undefined> {
     const row = await this.db
       .selectFrom('FlatSources')
-      .selectAll()
+      .select('timestamp')
       .where('projectId', '=', projectId)
       .executeTakeFirst()
 
-    return row ? toRecord(row) : undefined
+    return row ? UnixTime.fromDate(row.timestamp) : undefined
   }
 
   async getJson(projectId: string): Promise<FlatSourcesJsonRecord | undefined> {

@@ -29,7 +29,7 @@ describeDatabase(FlatSourcesRepository.name, (db) => {
       await repository.upsert(flatRecord)
       await repository.upsert(flatRecord)
 
-      const latest = await repository.get(projectId)
+      const latest = await getRecord(projectId)
       expect(latest).toEqual(flatRecord)
     })
 
@@ -43,7 +43,7 @@ describeDatabase(FlatSourcesRepository.name, (db) => {
       await repository.upsert(flatRecord)
 
       await repository.upsert(flatRecord)
-      let latest = await repository.get(projectId)
+      let latest = await getRecord(projectId)
       expect(latest).toEqual(flatRecord)
 
       await repository.upsert({
@@ -52,7 +52,7 @@ describeDatabase(FlatSourcesRepository.name, (db) => {
         flat: { key: 'after' },
       })
 
-      latest = await repository.get(projectId)
+      latest = await getRecord(projectId)
       expect(latest).toEqual({
         ...flatRecord,
         timestamp: 2,
@@ -71,7 +71,7 @@ describeDatabase(FlatSourcesRepository.name, (db) => {
       await repository.upsert(flatRecord)
 
       await repository.upsert(flatRecord)
-      let latest = await repository.get(projectId)
+      let latest = await getRecord(projectId)
       expect(latest).toEqual(flatRecord)
 
       const newRecord = {
@@ -82,8 +82,33 @@ describeDatabase(FlatSourcesRepository.name, (db) => {
       }
 
       await repository.upsert(newRecord)
-      latest = await repository.get(projectId)
+      latest = await getRecord(projectId)
       expect(latest).toEqual(newRecord)
+    })
+  })
+
+  describe(FlatSourcesRepository.prototype.getTimestamp.name, () => {
+    it('returns the timestamp of the given project', async () => {
+      for (const [projectId, timestamp] of [
+        ['a', 1],
+        ['b', 1_700_000_000],
+      ] as const) {
+        await repository.upsert({
+          projectId,
+          timestamp,
+          contentHash: CONTENT_HASH,
+          flat: { key: projectId },
+        })
+      }
+
+      expect(await repository.getTimestamp('a')).toEqual(1)
+      expect(await repository.getTimestamp('b')).toEqual(1_700_000_000)
+    })
+
+    it('returns undefined for unknown project', async () => {
+      const result = await repository.getTimestamp('unknown')
+
+      expect(result).toEqual(undefined)
     })
   })
 
@@ -132,4 +157,15 @@ describeDatabase(FlatSourcesRepository.name, (db) => {
       expect(result).toEqual(['a', 'b', 'c'])
     })
   })
+
+  async function getRecord(
+    projectId: string,
+  ): Promise<FlatSourcesRecord | undefined> {
+    const record = await repository.getJson(projectId)
+    if (record === undefined) {
+      return undefined
+    }
+    const { flatJson, ...rest } = record
+    return { ...rest, flat: JSON.parse(flatJson) }
+  }
 })
