@@ -280,15 +280,17 @@ jobs:
             args: --project chromium --shard 1/2
           - name: Chromium 2/2
             args: --project chromium --shard 2/2
-          # Ratchets, one at a time on a runner of their own. The two perf
-          # runners split the project by folder, at about 50 s of tests each:
-          # 2/2 takes the folders in PERF_2, 1/2 takes everything else, so a
-          # new folder lands on 1/2 and none is left out
-          - name: perf 1/2
-            args: --project perf --no-deps --grep-invert "$PERF_2"
-          - name: perf 2/2
+          # Ratchets, one at a time on a runner of their own. The three perf
+          # runners split the project by folder: 2/3 takes the folders in
+          # PERF_2, 3/3 the ones in PERF_3, and 1/3 everything else, so a new
+          # folder lands on 1/3 and none is left out
+          - name: perf 1/3
+            args: --project perf --no-deps --grep-invert "$PERF_2|$PERF_3"
+          - name: perf 2/3
             args: --project perf --no-deps --grep "$PERF_2"
             webkit: true
+          - name: perf 3/3
+            args: --project perf --no-deps --grep "$PERF_3"
           - name: blobs perf
             args: --project "blobs perf" --no-deps
     env:
@@ -296,7 +298,8 @@ jobs:
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
       TURBO_API: ${{ github.event_name == 'push' && secrets.TURBO_API_RW || secrets.TURBO_API_RO }}
       TURBO_FORCE: ${{ github.event_name != 'pull_request' }}
-      PERF_2: token-graph-perf/|webkit-perf/
+      PERF_2: resize-perf/|webkit-perf/
+      PERF_3: token-graph-perf/
     steps:
       - name: Check out code
         uses: actions/checkout@v6
