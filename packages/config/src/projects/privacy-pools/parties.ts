@@ -54,8 +54,8 @@ export function privacyPoolsParties(multisig: string) {
         sources: [
           RELEASE,
           {
-            title: 'The key behind the note secrets',
-            url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L22-L37',
+            title: 'Chrome updates only packed extensions',
+            url: 'https://github.com/chromium/chromium/blob/149.0.7827.95/extensions/common/manifest.h#L79-L91',
           },
         ],
       },
@@ -70,6 +70,10 @@ export function privacyPoolsParties(multisig: string) {
           text: 'Send the requests of each private account through its own Tor or Nym route inside Ambire. Give the check that looks for Ambire accounts among depositors a route of its own.',
         },
         sources: [
+          {
+            title: "Ambire's RPC is the default",
+            url: AMBIRE_COMMON + 'src/consts/networks.ts#L12-L14',
+          },
           {
             title: 'The RPC looks up the recipient as you type it',
             url:
@@ -167,6 +171,7 @@ export function privacyPoolsParties(multisig: string) {
             contract: 'PrivacyPoolETH',
             title: 'ragequit pays the depositor without the Entrypoint',
           },
+          { section: 'upgrades-and-governance' },
         ],
       },
     },

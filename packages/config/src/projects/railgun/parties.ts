@@ -68,7 +68,7 @@ export function railgunParties(v: {
           },
           {
             title: 'The Flatpak sets up its update server',
-            url: RAILOXIDE + 'docs/flatpak.md?plain=1#L33-L39',
+            url: RAILOXIDE + 'docs/flatpak.md?plain=1#L33-L53',
           },
         ],
       },
@@ -77,13 +77,13 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'good',
-        text: 'With your own Ethereum node no server sees which addresses and balances you look up. The submission endpoint and the broadcaster see only your transaction and its screening proof. Every request except those to your node goes through Tor.',
+        text: 'With your own Ethereum node no server sees which addresses and balances you look up. The submission endpoint sees only your transaction. The broadcaster also sees its screening proof. Every request except those to your node goes through Tor.',
         sources: [
           {
             title: 'Your own endpoints replace the public ones',
             url:
               RAILOXIDE +
-              'crates/wallet-ops/src/settings/effective.rs#L295-L306',
+              'crates/wallet-ops/src/settings/effective.rs#L295-L359',
           },
           {
             title: 'Data a broadcaster receives',
@@ -92,10 +92,8 @@ export function railgunParties(v: {
               'crates/wallet-ops/src/desktop/public_broadcaster_submit.rs#L211-L229',
           },
           {
-            title: 'Tor is the default network mode',
-            url:
-              RAILOXIDE +
-              'crates/wallet-ops/src/settings/network_chains.rs#L10-L43',
+            title: 'Tor carries the traffic by default',
+            url: RAILOXIDE + 'docs/privacy-model.md?plain=1#L23',
           },
         ],
       },

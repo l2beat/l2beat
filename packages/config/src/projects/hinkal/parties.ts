@@ -136,7 +136,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       safety: {
         sentiment: 'warning',
-        text: 'Your signature fixes recipient, amount and a fee in ETH, but never expires. Hinkal can report a payment as failed and still execute it. If you try again, you pay twice.',
+        text: 'Your signature fixes recipient, amount and a fee in ETH, but never expires. Hinkal can report a payment as failed and still execute it. If you try again with other notes, you pay twice.',
         improvement: {
           to: 'good',
           text: 'Let a second try spend the same notes as the first. Convert a fee in another token at a price the user has seen.',
@@ -146,6 +146,10 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
             title: 'The wallet recomputes the hash it signs',
             url: VERIFICATION + 'verificationSteps-wallet.md#signed-fields',
             checked: '2026-12-25',
+          },
+          {
+            contract: 'HinkalHelper',
+            title: 'The signed hash covers recipient, amounts and fee',
           },
           { contract: 'Hinkal', title: 'transact checks no deadline' },
         ],

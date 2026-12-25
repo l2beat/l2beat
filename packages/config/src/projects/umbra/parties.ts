@@ -127,7 +127,7 @@ export const umbraParties = defineParties({
     who: "One key, held by the contract's deployer",
     privacy: {
       sentiment: 'good',
-      text: 'The owner key only sets a fee on new payments (toll). It decrypts nothing.',
+      text: 'The owner key only sets the fee on new payments (toll) and who collects it. It decrypts nothing.',
       sources: [{ contract: 'Umbra' }],
     },
     liveness: {
@@ -138,13 +138,13 @@ export const umbraParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "The app adds the current toll after the payer's last click. A sudden raise shows only in the total that the payer's wallet asks to confirm. No key can touch ETH you received.",
+      text: "The app adds the current toll after the payer's last click. The payer sees a sudden raise only after that click, in the total that their wallet asks to confirm. No key can touch ETH you received.",
       improvement: RENOUNCE,
       sources: [
         { contract: 'Umbra', title: 'setToll and collectTolls' },
         {
           title: 'The app adds the current toll after the click',
-          url: UMBRA + 'umbra-js/src/classes/Umbra.ts#L230-L252',
+          url: UMBRA + 'umbra-js/src/classes/Umbra.ts#L232-L249',
         },
       ],
     },
