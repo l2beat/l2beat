@@ -4,8 +4,13 @@ import { env } from '~/env'
 import { ps } from '~/server/projects'
 import { manifest } from '~/utils/Manifest'
 import { INTEROP_PAIR_SEPARATOR } from './consts'
-import type { AverageDuration, InteropFlowsParams, TokenData } from './types'
+import type {
+  AverageDuration,
+  InteropFlowsParams,
+  TokenDataWithoutFlows,
+} from './types'
 import { buildTokensDetailsMap } from './utils/buildTokensDetailsMap'
+import { getTopTokensWithoutFlows } from './utils/busiestFlows'
 import { getPromotedInteropSnapshotTimestamp } from './utils/getAggregatedInteropTimestamp'
 import {
   getAverageDuration,
@@ -17,7 +22,7 @@ import { getInteropFlowAggregates } from './utils/getInteropFlowAggregates'
 import { getLatestAggregatedInteropTransferWithTokens } from './utils/getLatestAggregatedInteropTransferWithTokens'
 import { getRelevantBridgeTypes } from './utils/getRelevantBridgeTypes'
 import { getSummaryTokensData } from './utils/getSummaryTokensData'
-import { getTopItems, type TopItems } from './utils/getTopItems'
+import type { TopItems } from './utils/getTopItems'
 import { scopeRecordsToToken } from './utils/scopeRecordsToToken'
 
 export interface FlowToken {
@@ -76,7 +81,7 @@ interface FlowsStats {
   totalTransferCount: number
   activeFlows: number
   tokenCount: number
-  topTokens: TopItems<TokenData>
+  topTokens: TopItems<TokenDataWithoutFlows>
   topRoute: { srcChain: string; dstChain: string; volume: number } | undefined
   topChain: FlowChain | undefined
   topToken: FlowToken | undefined
@@ -295,7 +300,7 @@ export async function getInteropFlows(
       totalTransferCount,
       activeFlows: flows.length,
       tokenCount: summaryTokens.length,
-      topTokens: getTopItems(summaryTokens, 5),
+      topTokens: getTopTokensWithoutFlows(summaryTokens, 5),
       topRoute: topFlow
         ? {
             srcChain: topFlow.srcChain,
@@ -460,7 +465,6 @@ function getMockInteropFlows(topProtocolsCount: number): InteropFlowsData {
             minTransferValueUsd: undefined,
             maxTransferValueUsd: undefined,
             netMintedValue: undefined,
-            flows: [],
           },
           {
             id: 'usdc',
@@ -475,7 +479,6 @@ function getMockInteropFlows(topProtocolsCount: number): InteropFlowsData {
             minTransferValueUsd: undefined,
             maxTransferValueUsd: undefined,
             netMintedValue: undefined,
-            flows: [],
           },
         ],
         remainingCount: 0,

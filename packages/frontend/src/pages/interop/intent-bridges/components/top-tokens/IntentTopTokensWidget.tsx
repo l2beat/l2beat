@@ -1,5 +1,5 @@
 import type { IntentBridgesData } from '~/server/features/layer2s/interop/getIntentBridgesData'
-import type { TokenData } from '~/server/features/layer2s/interop/types'
+import type { TopTokenData } from '~/server/features/layer2s/interop/types'
 import type { InteropTokenRowData } from '../../../components/InteropTokenRow'
 import {
   InteropTopTokensWidget,
@@ -27,7 +27,7 @@ export function IntentTopTokensWidget({
   }))
 
   const toRow = (
-    token: TokenData,
+    token: TopTokenData,
     bridge: InteropIntentBridge | undefined,
   ): InteropTokenRowData => {
     const flow = token.flows[0]

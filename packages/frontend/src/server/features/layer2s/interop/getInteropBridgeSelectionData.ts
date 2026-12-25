@@ -9,6 +9,7 @@ import type {
   TokenData,
 } from './types'
 import { buildTokensDetailsMapForRecords } from './utils/buildTokensDetailsMap'
+import { withTableFlows } from './utils/busiestFlows'
 import { getLatestAggregatedInteropTransferWithTokens } from './utils/getLatestAggregatedInteropTransferWithTokens'
 import { getProtocolEntries } from './utils/getProtocolEntries'
 import {
@@ -95,14 +96,13 @@ async function buildBridgeSelectionData(
       interopProjects,
       type: undefined,
       tokensDetailsMap,
-    }),
+    }).map(withTableFlows),
     protocols: getProtocolEntries(
       nonSubgroupRecords,
       tokensDetailsMap,
       interopProjects,
       undefined,
       undefined,
-      { from: params.from, to: params.to },
     ).entries,
     snapshotTimestamp,
   }

@@ -12,6 +12,7 @@ import { TwoRowCell } from '~/components/table/cells/TwoRowCell'
 import { EM_DASH } from '~/consts/characters'
 import { BidirectionalArrowIcon } from '~/icons/BidirectionalArrow'
 import { formatNetFlow } from '~/pages/interop/utils/formatNetFlow'
+import { TOKENS_TABLE_FLOWS_LIMIT } from '~/server/features/layer2s/interop/consts'
 import type {
   AverageDuration,
   ProtocolDisplayable,
@@ -187,7 +188,11 @@ function getCommonColumns<T extends CommonRow>(
             const flows = ctx.row.original.flows
             if (!flows || flows.length === 0) return EM_DASH
 
-            return <TokenFlowsCell flows={flows.slice(0, 3)} />
+            return (
+              <TokenFlowsCell
+                flows={flows.slice(0, TOKENS_TABLE_FLOWS_LIMIT)}
+              />
+            )
           },
           meta: {
             tooltip:

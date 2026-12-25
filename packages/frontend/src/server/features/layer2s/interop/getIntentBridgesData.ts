@@ -9,9 +9,10 @@ import type {
   InteropSelectionInput,
   ProtocolDisplayable,
   ProtocolEntry,
-  TokenData,
+  TopTokenData,
 } from './types'
 import { buildTokensDetailsMap } from './utils/buildTokensDetailsMap'
+import { getTopTokens } from './utils/busiestFlows'
 import { getAverageDurationSeconds } from './utils/getAverageDuration'
 import { getIntentProjects } from './utils/getIntentProjects'
 import { getLatestAggregatedInteropTransferWithTokens } from './utils/getLatestAggregatedInteropTransferWithTokens'
@@ -22,7 +23,7 @@ import {
   type ProtocolData,
 } from './utils/getProtocolsDataMap'
 import { getSummaryTokensData } from './utils/getSummaryTokensData'
-import { getTopItems, type TopItems } from './utils/getTopItems'
+import type { TopItems } from './utils/getTopItems'
 import {
   getTransferSizeChartData,
   type TransferSizeDataPoint,
@@ -56,7 +57,7 @@ export type IntentBridgeTableData = {
 
 export type IntentBridgesData = {
   activity: IntentBridgesActivity
-  topTokens: TopItems<TokenData>
+  topTokens: TopItems<TopTokenData>
   table: IntentBridgeTableData
   transferSizeChartData: TransferSizeDataPoint[] | undefined
   snapshotTimestamp: number | undefined
@@ -105,7 +106,6 @@ export async function getIntentBridgesData(
     intentProjects,
     undefined,
     snapshotTimestamp,
-    params,
     TOP_ITEMS_LIMIT,
   )
   const protocolsDataMap = getProtocolsDataMap(records)
@@ -128,7 +128,7 @@ export async function getIntentBridgesData(
       ),
       entries: activityEntries.toSorted((a, b) => b.volume - a.volume),
     },
-    topTokens: getTopItems(summaryTokens, TOP_ITEMS_LIMIT),
+    topTokens: getTopTokens(summaryTokens, TOP_ITEMS_LIMIT),
     table,
     transferSizeChartData: getTransferSizeChartData(records, intentProjects),
     snapshotTimestamp,

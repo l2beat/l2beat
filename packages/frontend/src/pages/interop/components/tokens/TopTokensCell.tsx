@@ -1,6 +1,6 @@
 import type { KnownInteropBridgeType, ProjectId } from '@l2beat/shared-pure'
 import { useState } from 'react'
-import type { TokenData } from '~/server/features/layer2s/interop/types'
+import type { TokenDataWithoutFlows } from '~/server/features/layer2s/interop/types'
 import type { TopItems } from '~/server/features/layer2s/interop/utils/getTopItems'
 import { getInteropTokenUrl } from '../../utils/getInteropTokenUrl'
 import type { AnchoredInteropSelection } from '../../utils/types'
@@ -16,7 +16,7 @@ export function TopTokensCell({
   showNetMintedValueColumn,
   itemsType = 'cell',
 }: {
-  topItems: TopItems<TokenData>
+  topItems: TopItems<TokenDataWithoutFlows>
   type: KnownInteropBridgeType | undefined
   protocol: {
     id: ProjectId

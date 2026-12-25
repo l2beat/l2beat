@@ -7,7 +7,7 @@ import { InteropNoDataBadge } from '~/pages/interop/components/InteropNoDataBadg
 import { TopTokensCell } from '~/pages/interop/components/tokens/TopTokensCell'
 import { formatNetFlow } from '~/pages/interop/utils/formatNetFlow'
 import type { InteropSelection } from '~/pages/interop/utils/types'
-import type { TokenData } from '~/server/features/layer2s/interop/types'
+import type { TokenDataWithoutFlows } from '~/server/features/layer2s/interop/types'
 import type { TopItems } from '~/server/features/layer2s/interop/utils/getTopItems'
 import type {
   BurnAndMintProtocolEntry,
@@ -89,7 +89,7 @@ function getLast24hVolumeColumn<T extends { volume: number }>(
 
 function getTokensByVolumeColumn<
   T extends {
-    tokens: TopItems<TokenData>
+    tokens: TopItems<TokenDataWithoutFlows>
     id: ProjectId
     name: string
     slug: string
