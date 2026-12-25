@@ -218,7 +218,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Note tree',
-    text: 'The Pool tab shows how full each note tree is and where your notes are. Earlier trees held 1,500 to 3,000 depositors of at least 0.1 ETH once half full.',
+    text: 'Check in the Pool tab how full the tree with your notes is. A fuller tree hides you better. Earlier trees held 1,500 to 3,000 depositors of at least 0.1 ETH once half full.',
   },
   {
     name: 'Pay',

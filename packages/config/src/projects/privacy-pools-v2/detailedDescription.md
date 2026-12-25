@@ -14,7 +14,7 @@ Each deposit gets a label, a private ID that every note made from those funds in
 
 1. **Register**: Two transactions add your account and your public viewing key to the Keystore.
 2. **Deposit**: The router supplies your assets to Aave and deposits the shares. Your address and the amount are public.
-3. **Approval**: 0xbow adds the hash of your label to its list on IPFS and posts the root onchain. 0xbow [says](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/config/landing-content.tsx#L45) this often takes an hour. The longest wait we measured was nine days.
+3. **Approval**: 0xbow adds the hash of your label to its list on IPFS and posts the root onchain. 0xbow [says](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/config/landing-content.tsx#L45) this often takes an hour. The longest wait we measured was [nine days](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#approval-times).
 4. **Send**: Your proof spends notes and returns change. The payee gets one encrypted note per label. The relayer's fee is public and shows the asset.
 5. **Withdraw**: The relayer submits your proof. The router redeems the shares and pays your chosen address, minus the fee.
 
@@ -34,7 +34,7 @@ Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/co
 
 The rated app is the website's release bundle v1.9.1, loaded by its IPFS hash. On privacypools.com you blend in with more visitors, but 0xbow can change the page and take your account key and funds. The bundle contains 0xbow's SDK 1.2.0, which rebuilds byte for byte from its [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0).
 
-The app still shows a notice that deposits into Aave pools are paused. They have worked again since 30 October 2026.
+The app still shows a notice that deposits into Aave pools are paused. They have worked again [since 30 October 2026](https://etherscan.io/tx/0x716f5348bb484a80a407d202bf5dc86e2d9f6d08dc9661120265052db3cd45b5#eventlog).
 
 ### Network
 
@@ -44,9 +44,9 @@ With [Nym](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548f
 
 ### Swaps and yield
 
-A swap into another pool asset withdraws, trades and deposits again in one transaction. LI.FI supplies the trade. The app checks that the trade contains your deposit data, but [LI.FI can redirect the output](https://github.com/0xbow-io/privacy-pools-v2-monorepo/blob/61fac03acd1fc306164ddc234f7fac4147d04493/packages/core-sdk/src/services/poolSessions/PoolSessionReshield.ts#L1120-L1144). The new deposit needs its own approval.
+A swap into another pool asset withdraws, trades and deposits again in one transaction. LI.FI supplies the trade and can redirect the output. The app [checks only](https://github.com/0xbow-io/privacy-pools-v2-monorepo/blob/61fac03acd1fc306164ddc234f7fac4147d04493/packages/core-sdk/src/utils/CalldataContainment.ts#L4-L37) that your deposit data appears somewhere in the trade. RelaySwaps enforces no minimum output for these swaps. The new deposit needs its own approval.
 
-Each share gains value as yield accrues. A known deposit amount and share count reveal the exchange rate at deposit. Losses in the Aave reserve also affect the shares. The vault also accepts plain ETH, which the app no longer offers for deposits.
+Each share gains value as yield accrues. Losses in the Aave reserve also affect the shares. The vault also accepts plain ETH, which the app no longer offers for deposits.
 
 ### Exits
 
@@ -56,7 +56,7 @@ For a **direct withdrawal** without the relayer, anyone can submit a proof to th
 
 ### Fees
 
-Deposits pay no vetting fee today. The relayer quotes a fee per request and takes it from the sent or withdrawn asset. It cannot raise a fee you accepted. The yield shares keep {{yieldFee}} of the Aave yield for 0xbow.
+Deposits pay no vetting fee today. The relayer quotes a fee per request and takes it from the sent or withdrawn asset. It cannot raise a fee you accepted. The yield shares keep {{yieldFee}} of the Aave yield for the multisig.
 
 ### Anonymity set
 

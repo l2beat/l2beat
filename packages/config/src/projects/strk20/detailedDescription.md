@@ -12,7 +12,7 @@ Payments travel over channels. The first payment to a contact opens one and name
 
 1. **Register**: Your wallet publishes your viewing key, encrypted to the auditor key.
 2. **Deposit**: The screener checks your address for links to crime, sanctions and services that hide the origin of funds. If it refuses, the tokens stay in your account. Otherwise the pool takes them and creates a note. Address, token and amount are public.
-3. **Transfer**: The prover shows that you can spend your notes. A paymaster submits the transaction and takes its fee from them.
+3. **Transfer**: The prover, by default behind Starknet Holdings' gateway, proves that you can spend your notes. A paymaster submits the transaction and takes its fee from them.
 4. **Withdraw**: The pool pays any address. Recipient, token and amount are public. Your own address is published encrypted to the auditor key.
 
 ### Shadow accounts
@@ -29,7 +29,7 @@ You cannot replace a registered viewing key. A leaked one exposes your past and 
 
 ### App
 
-Bramble is an open-source Chromium extension from Starknet Holdings. Each GitHub release includes the store build as a zip. Chrome updates the store version automatically and leaves an unpacked copy alone.
+Bramble is an open-source browser extension from Starknet Holdings. Each GitHub release includes the Chrome Web Store build as a zip. Chrome updates the store version automatically.
 
 ### Network
 
@@ -39,4 +39,4 @@ The settings accept your own RPC, discovery service, [prover](https://github.com
 
 ### Fees
 
-Every pool transaction pays a fixed STRK fee plus gas. Two multisigs [can change this fee](#upgrades-and-governance) at any time. Paymasters take their cost from your notes.
+Every pool transaction pays a fixed STRK fee plus gas. Two multisigs [can change this fee](#upgrades-and-governance) at any time.

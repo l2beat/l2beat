@@ -114,7 +114,7 @@ export const moneroCakeWallet: BaseProject = {
             "Has no Tor or proxy setting. Atomic's servers get your IP address with every wallet address they sync.",
           fix: 'Add built-in Tor that carries every request.',
           source: 'https://atomicwallet.io/downloads',
-          checked: '2026-10-27',
+          checked: '2026-12-16',
         },
       ],
     },

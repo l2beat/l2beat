@@ -276,7 +276,7 @@ export const privacyPools: BaseProject = {
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],
     promise: {
       protects: 'linkage',
-      text: 'Hides which deposit funds which withdrawal, for deposits that 0xbow approves. Everything else is public.',
+      text: 'Hides which deposit funds which withdrawal, for deposits that 0xbow approves. Addresses, amounts and timing are public.',
     },
     advice: privacyPoolsAdvice,
     compliance: privacyPoolsCompliance,

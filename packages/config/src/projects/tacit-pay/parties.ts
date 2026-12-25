@@ -98,7 +98,7 @@ export const tacitPayParties = defineParties({
     },
   },
   servers: {
-    who: "Tacit's relay and public RPC endpoints, which the Z DAO can swap",
+    who: "Tacit's relay, which the Z DAO can swap, and public RPC endpoints",
     privacy: {
       sentiment: 'bad',
       text: 'Each request shows that it comes from a saved copy, which few people run. The RPC endpoints can guess that your withdrawal belongs to one of the few deposits made from such a copy. The second account in the steps hides the direct link but not this clue.',
@@ -118,7 +118,7 @@ export const tacitPayParties = defineParties({
     },
     liveness: {
       sentiment: 'good',
-      text: 'If the relay refuses, the page can send the withdrawal from another wallet of yours without a link to the deposit. Open the page in Tor Browser from your own IPFS node, which takes one changed setting. A wallet cannot connect to a file opened from disk.',
+      text: 'If the relay refuses, the page can send the withdrawal from another wallet of yours without a link to the deposit. Open the page in Tor Browser from your own IPFS node, which takes one changed setting. Firefox connects no wallet to a file opened from disk.',
       sources: [
         { title: 'Switch to your own wallet', url: PAGE + '#L5564-L5575' },
         {

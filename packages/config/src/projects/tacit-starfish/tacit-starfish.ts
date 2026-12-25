@@ -454,7 +454,7 @@ export const tacitStarfish: ScalingProject = {
         risks: [
           {
             category: 'Funds can be frozen if',
-            text: 'blocks stop or operators skip or flood forced spends. Users wait at least 30 days, and up to about 81 days with skips or 365 days under queue flooding, before they can exit without a prover, and only after one of them has forced a spend.',
+            text: 'blocks stop or operators skip or flood forced spends. Users wait at least 30 days, and up to about 80 days with skips or 365 days under queue flooding, before they can exit without a prover, and only after one of them has forced a spend.',
           },
         ],
       },

@@ -98,11 +98,12 @@ On 25 December 2026 we unpacked the other installers of Desktop 0.1.33 without r
 
 ## App with false contract lists
 
-On 25 December 2026 we started Desktop 0.1.33 for Linux three times without an account. Inside the app's browser we replaced the address of the DAI portal in Aztec Labs' answers with a made-up one.
+On 25 December 2026 we started Desktop 0.1.33 for Linux several times without an account. Inside the app's browser we replaced the address of the DAI portal in Aztec Labs' answers with a made-up one.
 
 1. Default settings, profile and contract list changed. The app asked Ethereum about the made-up portal and showed no warning.
 2. Shipped copy on, profile changed. The app did not fetch the profile and asked only about the real portal.
 3. Shipped copy on, contract list changed. The app refused the list with "no deployment for pinned portal".
+4. We turned the switch on in Endpoint Settings, saved and started the app again. It showed the notice and fetched only the contract list.
 
 The portal names the registry that [vouches for the enclave's key](https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/yarn-project/oxide-client/src/fleet_signer.ts#L169-L190). `OBSIDION_BOOT_FROM_BAKED_PROFILE=1` sets the same switch at the start. On that day the shipped and the live profile named the same contracts.
 

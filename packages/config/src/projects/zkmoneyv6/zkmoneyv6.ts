@@ -330,12 +330,6 @@ const descriptionValues = {
     susdsDeposit.beneficiaryFee + susdsDeposit.sweepTip,
     susdsUnderlying,
   ),
-  registrationFee: formatToken(
-    discovery.getContractValueBigInt(
-      'RegistrationController',
-      'REGISTRATION_FEE',
-    ),
-  ),
   withdrawalFee: formatToken(
     discovery.getContractValueBigInt('PlainWithdrawalExecutor', 'FEE'),
   ),
@@ -349,10 +343,6 @@ const governanceValues = {
     ),
     { fullUnit: true },
   ),
-  teeSignerCount: discovery.getContractValue<ChainSpecificAddress[]>(
-    'TeeRegistry',
-    'teeSigners',
-  ).length,
 }
 
 const factory = discovery.getContract('LegacySIPAFactory')
@@ -608,7 +598,7 @@ export const zkmoneyv6: BaseProject = {
     tokens: privacyTokens,
     zkCatalogId: ProjectId('barretenberg'),
     software:
-      'The Ethereum contracts, the wallet, the enclave and the circuit sources are public. The refund and resolver verifiers, the L2 contracts, the approved enclave image and the Desktop app reproduce from them.',
+      'The Ethereum contracts, the wallet, the enclave and the circuit sources are public. The refund and resolver verifiers, the DAI and sUSDS contracts on Aztec, the approved enclave image and the Desktop app reproduce from them.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.tee,

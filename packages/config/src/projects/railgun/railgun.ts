@@ -61,10 +61,6 @@ const unshieldFee = discovery.getContractValue<number>(
   'RailgunSmartWallet',
   'unshieldFee',
 )
-const nftFee = discovery.getContractValue<number>(
-  'RailgunSmartWallet',
-  'nftFee',
-)
 const stakeLocktime = discovery.getContractValue<number>(
   'Staking',
   'STAKE_LOCKTIME',
@@ -187,7 +183,6 @@ export const railgun: BaseProject = {
     detailedDescription: readProjectMarkdown('railgun', 'detailedDescription', {
       shieldFee: formatBasisPoints(shieldFee),
       unshieldFee: formatBasisPoints(unshieldFee),
-      nftFee,
       executionDelay: formatSeconds(executionStartOffset, { fullUnit: true }),
     }),
     links: {

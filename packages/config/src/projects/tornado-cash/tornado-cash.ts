@@ -180,7 +180,7 @@ export const tornadoCash: BaseProject = {
   statuses: {
     yellowWarning: undefined,
     redWarning: {
-      text: `${BN254_ADVISORY} It recommends that Tornado Cash users withdraw their funds in the coming weeks. The pools check Groth16 withdrawal proofs on BN254. No one can change or pause them. Whoever breaks the curve can forge withdrawals and empty the pools.`,
+      text: `${BN254_ADVISORY} On 6 December 2026 it recommended that Tornado Cash users withdraw their funds in the coming weeks. The pools check Groth16 withdrawal proofs on BN254. No one can change or pause them. Whoever breaks the curve can forge withdrawals and empty the pools.`,
     },
     emergencyWarning: undefined,
     reviewStatus: undefined,

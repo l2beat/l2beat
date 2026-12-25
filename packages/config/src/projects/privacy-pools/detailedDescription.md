@@ -5,7 +5,7 @@ You deposit ETH or ERC-20 tokens and withdraw to a fresh address, all at once or
 ### Flow
 
 1. **Deposit**: You send funds through the Entrypoint, which keeps the vetting fee. It adds a hash of your note, the private record of the deposit, to the asset's pool. Your address and the amount are public.
-2. **Approval**: 0xbow adds the deposit to the approval list, usually within hours. The list's root goes onchain and the list itself to IPFS.
+2. **Approval**: 0xbow adds the deposit to the approval list, within 7 days by its [estimate](https://github.com/0xbow-io/privacy-pools-website/blob/96b938a954dc555e23ead3b82b505af5db095973/src/config/constants.ts#L26-L27). The list's root goes onchain and the list itself to IPFS.
 3. **Withdraw**: The app proves that you own an approved, unspent deposit without revealing which. A relayer submits the proof and pays the gas for a fee from the withdrawal. The rest stays in a change note.
 
 ### Keys
@@ -14,23 +14,27 @@ Your recovery phrase restores all your notes. A private account can have a phras
 
 ### App
 
-Ambire is an [open-source](https://github.com/AmbireTech/extension/tree/0dad3307d6e839bb04964b501e773e55bf723f4e) wallet extension for Chromium browsers. The Chrome Web Store build updates itself. Each GitHub release holds the same build as a zip.
+Ambire is an [open-source](https://github.com/AmbireTech/extension/tree/0dad3307d6e839bb04964b501e773e55bf723f4e) wallet extension for Chromium browsers. It handles [only ETH, USDC and USDT](https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/src/consts/privacyPools.ts#L99-L178). The Chrome Web Store build updates itself. Each GitHub release holds the same build as a zip.
 
 The setting Max privacy turns off Ambire's other services and every network but Ethereum. The app syncs every pool from a signed copy on fatlabs' CDN, then from its RPC. It loads the approval list from 0xbow. Withdrawals go through Fast Relay or Cloaked Relay, whichever quotes less.
 
+### Deposits from the website
+
 Ambire cannot open deposits made on v1.privacypools.com. Withdraw them there in Tor Browser with your recovery phrase and no wallet connected. 0xbow can read the phrase at each visit. The command line tool [moneysurfer](https://github.com/microprivacy/moneysurfer/tree/v0.2.10) opens deposits made since 19 March 2026 without that page.
 
-### Exits
+### Other withdrawal routes
 
-If the relayers refuse, choose Kohaku in Ambire's Send settings. The company Pimlico then submits the withdrawal. It carries [a mark onchain](https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/src/consts/privacyPools.ts#L82-L93) that fewer withdrawals share.
+If the relayers refuse, turn ["ERC-4337 smart account features"](https://github.com/AmbireTech/extension/blob/0dad3307d6e839bb04964b501e773e55bf723f4e/src/web/modules/privacy-pools/components/PrivacyPoolsBroadcasterBottomSheet/PrivacyPoolsBroadcasterBottomSheet.tsx#L206-L214) back on under Settings > Privacy. Then choose Kohaku in the Send settings. The company Pimlico then submits the withdrawal. It carries [a mark onchain](https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/src/consts/privacyPools.ts#L82-L93) that fewer withdrawals share.
 
 A **direct withdrawal** needs no relayer. You can rebuild an approved note from your recovery phrase and Ethereum logs. The proof also needs the approval list, whose IPFS address the Entrypoint publishes. The ETH pool pays the address that submits the proof. Gas for that address must not come from your depositing wallet. Ambire does not offer this route.
 
-With a **ragequit**, the depositing address can take out a note's funds at any time, approved or not, directly from the pool. It also needs the recovery phrase and reveals which deposit the funds belong to.
+### Ragequit
+
+With a ragequit, the depositing address can take out a note's funds at any time, approved or not, directly from the pool. It also needs the recovery phrase and reveals which deposit the funds belong to.
 
 ### Fees
 
-Deposits pay a vetting fee, which the Entrypoint owner can withdraw. Relayers set their own fee per withdrawal, within a cap per asset:
+Some pools charge a vetting fee on deposits, which the multisig can withdraw. Relayers set their own fee per withdrawal, within a cap per asset:
 {{feeSummary}}
 
 ### Anonymity set

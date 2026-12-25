@@ -197,6 +197,11 @@ assert(
   'Vault batchers differ in minimum batch age: update the vaults text.',
 )
 const minBatchAgeHours = Math.round(batcherMinAges[0] / 3600)
+assert(
+  discovery.getContractValue<string[]>('ConfidentialSwap', 'marketMakerAC')
+    .length === 1,
+  'The number of approved market makers changed: update the swaps text.',
+)
 const gatewaySafeStats = discovery.getMultisigStats('SafeL2')
 const [aclPausers, gatewayPausers] = ['PauserSet', 'GatewayPauserSet'].map(
   (name) =>

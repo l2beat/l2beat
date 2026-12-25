@@ -10,4 +10,4 @@ Each service sets its own terms, limits and compliance rules and can change them
 
 ### Monero (the chain)
 
-Rules change through scheduled hard forks. The last one, version 16, took effect in August 2022. The released node software schedules no further one.
+Rules change through scheduled hard forks. The last one, [version 16](https://github.com/monero-project/monero/blob/v0.18.5.5/src/hardforks/hardforks.cpp#L75), took effect in August 2022. The released node software schedules no further one.

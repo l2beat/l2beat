@@ -18,7 +18,7 @@ Whoever locks TAC gets a seat. Seat holders take turns as leader. After 20 minut
 
 1. **Open an account**: The app makes 24 random words, which are your account. It can also derive the account from a wallet signature. Nothing goes onchain.
 2. **Deposit**: Your wallet sends the asset to the chain contract. Your address, the token and the amount are public. The note appears when the next block lands.
-3. **Receive**: You give the payer your Tacit V2 address, a long text from the Receive tab. Once you publish it, payers can enter its short form or your .wei, .gwei or .eth name.
+3. **Receive**: You give the payer your Tacit V2 address, a long text from the Receive tab. Once you publish it, payers can enter its short form. They can also enter a .wei, .gwei or .eth name whose `tacit2` text record holds the short form.
 4. **Send**: The app proves the payment on your device and hands it to the leader. The block publishes note hashes, nullifiers, encrypted memos and the new pool totals.
 5. **Withdraw**: A payment names an Ethereum address and an amount. The chain contract pays that address when the block lands. Recipient, token and amount are public. The withdrawal hides only among depositors of that token.
 
@@ -32,7 +32,7 @@ An account can also come from a wallet signature over a fixed message. The messa
 
 The reference app, tacit.wei, is one HTML file stored as code of the TacitV2Page8244 contract. A new version needs a new contract. The gateway w4eth.io [serves the file](https://0x00000009daff44d0496aa5e2c3c0ef133b2e4abb.w4eth.io/) straight from that contract. Your own Ethereum node can [return the same bytes](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#two-copies-of-one-file).
 
-Wallets do not connect to a file opened from disk. They connect to a copy in IPFS Desktop.
+Firefox connects no wallet to a file opened from disk. Wallets connect to a copy in IPFS Desktop.
 
 ### Network
 
@@ -42,7 +42,7 @@ Payments, fee quotes and address lookups go to the leaders you switch on, by def
 
 ### Your own node
 
-With "Trust only my own node" in the settings, your node replaces all Ethereum endpoints. No one else can then understate what your share is worth. Tor Browser blocks a local node [until you change two settings](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#false-pool-rate).
+With "Trust only my own node" in the settings, your node replaces all Ethereum endpoints. No one else can then understate what your share is worth.
 
 A page opened from disk forgets its settings when it closes. A saved settings file restores them.
 
@@ -52,7 +52,7 @@ The app can swap other tokens into a deposit and a withdrawal into other tokens.
 
 ### Exits
 
-If the leader skips a payment for an hour or does not answer, the app lets you post it to Ethereum for 0.001 to 0.01 ETH. This shows the sending wallet and a withdrawal's recipient and amount. After an hour the next block has to include it in queue order. Only a block after a 7-day standstill can leave it out.
+If the leader skips a payment for an hour or does not answer, the app lets you post it to Ethereum. That costs 0.001 to 0.01 ETH plus gas. It shows the sending wallet and a withdrawal's recipient and amount. After an hour the next block has to include it in queue order. Only a block after a 7-day standstill can leave it out.
 
 If it waits 30 days, or up to a year behind a full queue, anyone can close the chain for good. Everyone then withdraws each note from the contract, which takes an Ethereum node that serves old logs. Such a withdrawal publishes two keys that link all your payments.
 

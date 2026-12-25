@@ -2,4 +2,4 @@ TORN holders vote through the Governance contract. They cannot change the pools.
 
 A pool removed from the list no longer works through the router and the app. The pool itself keeps taking deposits and paying withdrawals.
 
-Voters could list a contract that takes tokens you approved to the router at your next deposit. ETH needs no approval. A malicious app could steal the notes of users who load it from tornadocash.eth. A relayer removed from the registry disappears from the app, while the pools still accept it.
+Voters can upgrade the list so that your next deposit also takes a token you once approved to the router. ETH needs no approval. A malicious app can steal the notes of users who load it from tornadocash.eth, as [one did in 2024](https://github.com/sekuba/tornadocash-pwned). A relayer removed from the registry disappears from the app, while the pools still accept it.

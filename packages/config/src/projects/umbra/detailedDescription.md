@@ -11,19 +11,23 @@ ETH lands directly at this fresh address, called a stealth address. Only a key d
 
 ### App
 
-The hosted app asks ScopeLift's indexer for your registration. ScopeLift's Alchemy endpoint and API receive the address you withdraw to. Alchemy also receives your registered address and looks up each payer's ENS name. Your wallet's RPC provider sees your address, your stealth addresses and the withdrawal. If it refuses to broadcast, the app retries through Alchemy. Your own node can replace that provider, which also ends false gas prices. The requests to ScopeLift and Alchemy remain. The node's peers see your IP address, unless it runs behind an IP-hiding route.
+ScopeLift's Alchemy endpoint receives your registered address and the address you withdraw to. It also looks up each payer's ENS name. Your wallet's RPC provider sees your address, your stealth addresses and the withdrawal. If it refuses to broadcast, the app retries through Alchemy. Connecting a wallet sends your address to Reown, which supplies the connect dialog. Tor hides your IP from these services.
 
-Connecting a wallet sends your address to Reown. The app reports errors to ScopeLift until you turn that off in the footer. Tor hides your IP from these services. The [privacy policy](https://app.umbra.cash/privacy) allows IP logs for up to 90 days.
+The app reports errors to ScopeLift until you turn that off in the footer. The [privacy policy](https://app.umbra.cash/privacy) allows server logs with IP addresses for up to 90 days. It allows IP addresses of registered users for up to 5 years.
+
+### Your own node
+
+Your own node can replace your wallet's RPC provider, which also ends false gas prices. The requests to ScopeLift and Alchemy remain. The node's peers see your IP address, unless it runs behind an IP-hiding route.
 
 ### Without ScopeLift
 
-The app reads payments from your wallet's RPC when the indexer fails. It stops when ScopeLift's Alchemy endpoint fails. Advanced mode shows the private key of each payment, which any wallet can import. The [recovery steps](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/umbra/verificationSteps-recovery.md) derive it from your wallet alone.
+The app reads payments from your wallet's RPC when the indexer fails. Advanced mode shows the private key of each payment, which any wallet can import.
 
 You can also build the reviewed source with your own RPC endpoints, a WalletConnect project ID and L2 subgraph URLs. Leave the indexer URL empty. Stop walletconnect.org and web3modal.org with a content blocker and use an [IP-hiding route](/publications/privacy-methodology#routes). The ratings cover the hosted app.
 
 ### Tokens
 
-Tokens wait in the Umbra contract until the stealth key signs a withdrawal. The app sends it only through ScopeLift's relayer, which learns the stealth address and takes a fee in the token. Without the relayer, export the key, add ETH from an address with no link to you and call `withdrawToken`. Avoid tokens that take a fee on transfer or change balances. The contract can end up holding less than it owes.
+Tokens wait in the Umbra contract until the stealth key signs a withdrawal. The app sends that withdrawal only through ScopeLift's relayer, which learns the stealth address and takes a fee in the token. Without the relayer, export the key, add ETH from an address with no link to you and call `withdrawToken`. Avoid tokens that take a fee on transfer or change balances. The contract can end up holding less than it owes.
 
 ### Fees
 

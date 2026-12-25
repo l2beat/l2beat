@@ -138,6 +138,15 @@ We checked the swap and payment calldata and logs for both registered addresses,
 
 The fork funded the gas accounts independently. It did not test live screening, ASP key rotation or the continued availability of the IPFS file. The ASP can stop either deposit as a Keyholder. The Servers rating covers the work of replacing the services while the ASP continues to approve deposits.
 
+## Approval times
+
+On 25 December 2026 we measured how long 48 deposits waited for the approval list. Only a public exit (ragequit) shows the label of a deposit. The sample therefore leans towards slow approvals.
+
+1. Up to block 26,705,800 read `Deposited` and `Ragequit` of the PoolVault and `ASPRootUpdated` of the ASPRegistry. Match each `Ragequit` to its deposit by commitment. One of 49 has no matching deposit and is left out.
+2. Hash each label with Poseidon. Fetch the lists by their IPFS identifiers and find the first one after the deposit that contains the hash.
+
+The latest list contains 40 of the 48. Half of these waited at most 27 hours. The longest wait was 9.4 days, from this [deposit](https://etherscan.io/tx/0x32a294d6e550ee320fce2f1f29e21fd7ec67ca6255dd22eed4391a3819b49360) to this [list](https://etherscan.io/tx/0x2edaf0c7d2456d578474aeeab7d9cbd8197be5b611c3a7a73821cacdd7ecc26f).
+
 ## Hosts of the approval list
 
 On 24 December 2026 we asked the public IPFS router who serves the latest list and the one of 18 December above. Open `https://delegated-ipfs.dev/routing/v1/providers/<CID>` for each identifier. Both answers named two nodes of Pinata and no one else.

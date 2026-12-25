@@ -214,7 +214,6 @@ export const interfold: BaseProject = {
       content: readProjectMarkdown('interfold', 'upgradesAndGovernance', {
         safeAStats: discovery.getMultisigStats('InterfoldSafeA'),
         safeBStats: discovery.getMultisigStats('InterfoldSafeB'),
-        exitWait: formatSeconds(escrowCooldown, { fullUnit: true }),
         voteDuration: formatSeconds(ippStages[0][3], { fullUnit: true }),
         approvalWindow: formatSeconds(ippStages[1][1], { fullUnit: true }),
       }),
