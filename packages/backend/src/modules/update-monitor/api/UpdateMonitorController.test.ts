@@ -1,7 +1,11 @@
 import { Logger } from '@l2beat/backend-tools'
 import type { ProjectService } from '@l2beat/config'
 import type { Database } from '@l2beat/database'
-import type { ConfigReader } from '@l2beat/discovery'
+import type {
+  ConfigReader,
+  ConfigRegistry,
+  DiscoveryOutput,
+} from '@l2beat/discovery'
 import { expect, mockFn, mockObject } from 'earl'
 import { UpdateMonitorController } from './UpdateMonitorController'
 
@@ -34,4 +38,77 @@ describe(UpdateMonitorController.name, () => {
       expect(html.includes('Watch status unavailable')).toEqual(true)
     })
   })
+
+  describe(UpdateMonitorController.prototype.getProjectMarkdown.name, () => {
+    it('reads the stored discovery of the requested project only', async () => {
+      const { controller, readDiscovery, findLatest } = setup({
+        projects: ['aave', 'base', 'celo'],
+      })
+
+      const markdown = await controller.getProjectMarkdown('base')
+
+      expect(markdown?.startsWith('# base\n')).toEqual(true)
+      expect(readDiscovery.calls.map((c) => c.args)).toEqual([['base']])
+      expect(findLatest.calls.map((c) => c.args)).toEqual([['base']])
+    })
+
+    it('marks high severity only for the project that has it', async () => {
+      const { controller } = setup({
+        projects: ['aave', 'base'],
+        highSeverity: ['base'],
+      })
+
+      const base = await controller.getProjectMarkdown('base')
+      const aave = await controller.getProjectMarkdown('aave')
+
+      expect(base?.includes('- **High severity**: Yes')).toEqual(true)
+      expect(aave?.includes('- **High severity**: No')).toEqual(true)
+    })
+
+    it('returns null for unknown and archived projects without database reads', async () => {
+      const { controller, findLatest, getAll } = setup({
+        projects: ['aave', 'base'],
+        archived: ['base'],
+      })
+
+      expect(await controller.getProjectMarkdown('unknown')).toEqual(null)
+      expect(await controller.getProjectMarkdown('base')).toEqual(null)
+      expect(findLatest).not.toHaveBeenCalled()
+      expect(getAll).not.toHaveBeenCalled()
+    })
+  })
 })
+
+function setup(options: {
+  projects: string[]
+  archived?: string[]
+  highSeverity?: string[]
+}) {
+  const readDiscovery = mockFn((name: string) =>
+    mockObject<DiscoveryOutput>({ name, entries: [] }),
+  )
+  const findLatest = mockFn().resolvesTo(undefined)
+  const getAll = mockFn().resolvesTo(
+    (options.highSeverity ?? []).map((projectId) => ({ projectId })),
+  )
+  const controller = new UpdateMonitorController(
+    mockObject<Database>({
+      updateMonitor: mockObject<Database['updateMonitor']>({ findLatest }),
+      updateDiff: mockObject<Database['updateDiff']>({ getAll }),
+    }),
+    mockObject<ConfigReader>({
+      readAllDiscoveredProjects: mockFn().returns(options.projects),
+      readConfig: (name: string) =>
+        mockObject<ConfigRegistry>({
+          name,
+          archived: options.archived?.includes(name) ?? false,
+        }),
+      readDiscovery,
+    }),
+    mockObject<ProjectService>(),
+    { startedAt: '2026-12-02T00:00:00.000Z' },
+    undefined,
+    Logger.SILENT,
+  )
+  return { controller, readDiscovery, findLatest, getAll }
+}

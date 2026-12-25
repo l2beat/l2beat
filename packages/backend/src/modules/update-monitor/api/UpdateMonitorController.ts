@@ -82,14 +82,20 @@ export class UpdateMonitorController {
   }
 
   async getProjectMarkdown(projectName: string): Promise<string | null> {
-    const { projects, projectsWithHighSeverityChanges } =
-      await this.getDiscoveryDashboardData()
-    const project = projects.find((p) => p.name === projectName)
-    if (!project) {
+    const config = this.onDiskConfigs.find(
+      (config) => config.name === projectName && !config.archived,
+    )
+    if (!config) {
       return null
     }
-    const hasHighSeverity = projectsWithHighSeverityChanges.has(project.name)
-    return renderProjectMarkdown(project, hasHighSeverity)
+    const [project] = await getDashboardProjects(
+      [config],
+      this.configReader,
+      this.db,
+      this.projectService,
+    )
+    const highSeverityProjects = await this.getHighSeverityProjects()
+    return renderProjectMarkdown(project, highSeverityProjects.has(projectName))
   }
 
   async getUpdates() {
@@ -131,10 +137,13 @@ export class UpdateMonitorController {
     )
 
     const projectConfigs = await this.getProjectConfigs()
-    const projectsWithHighSeverityChanges = new Set(
-      (await this.db.updateDiff.getAll()).map((diff) => diff.projectId),
-    )
+    const projectsWithHighSeverityChanges = await this.getHighSeverityProjects()
 
     return { projects, projectConfigs, projectsWithHighSeverityChanges }
+  }
+
+  private async getHighSeverityProjects(): Promise<Set<string>> {
+    const diffs = await this.db.updateDiff.getAll()
+    return new Set(diffs.map((diff) => diff.projectId))
   }
 }
