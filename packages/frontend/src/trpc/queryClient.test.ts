@@ -22,12 +22,12 @@ describe(createQueryClient.name, () => {
     clock.uninstall()
   })
 
-  it('keeps data as old as a fresh page load can send', async () => {
+  it('keeps data that came with the page for 35 minutes', async () => {
     const browser = await openPage({ dataAge: 33 * MINUTE })
     expect(fetchesOnMount(browser)).toEqual(0)
   })
 
-  it('fetches data older than any fresh page load', async () => {
+  it('fetches data that came with the page once it is older', async () => {
     const browser = await openPage({ dataAge: 36 * MINUTE })
     expect(fetchesOnMount(browser)).toEqual(1)
   })
