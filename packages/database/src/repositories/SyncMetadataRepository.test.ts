@@ -307,11 +307,16 @@ describeDatabase(SyncMetadataRepository.name, (db) => {
         slowWrote()
         await released
       })
-      await written
-      await repository.updateSyncedUntil('tvs', ['fast-ETH'], roundedHour)
-      const before = await repository.getVersion('tvs')
-      commitSlow()
-      await slow
+      let before: string | undefined
+      try {
+        await written
+        await repository.updateSyncedUntil('tvs', ['fast-ETH'], roundedHour)
+        before = await repository.getVersion('tvs')
+      } finally {
+        // Left open, it would block the cleanup and hide the real error
+        commitSlow()
+        await slow
+      }
 
       expect(await repository.getVersion('tvs')).not.toEqual(before)
     })

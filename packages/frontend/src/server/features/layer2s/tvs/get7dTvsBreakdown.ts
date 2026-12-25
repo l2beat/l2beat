@@ -103,6 +103,7 @@ export async function get7dTvsBreakdown(
         excludeAssociatedTokens: params.excludeAssociatedTokens ?? false,
         excludeRwaRestrictedTokens: params.excludeRwaRestrictedTokens ?? true,
       },
+      params.customTarget !== undefined,
     ),
     db.syncMetadata.getByFeature('tvs'),
   ])

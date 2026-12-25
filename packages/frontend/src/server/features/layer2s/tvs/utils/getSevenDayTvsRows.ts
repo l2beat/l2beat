@@ -21,13 +21,19 @@ const shared = new SharedSevenDayTvsRows({
   load: (projectIds, range) => queryRows(projectIds, range, SHARED_FILTERS),
 })
 
-/** Each project's latest TVS row in the range and the one 7 days before it. */
+/**
+ * Each project's latest TVS row in the range and the one 7 days before it.
+ * Only one range is kept, so a past one would push out the rows that nearly
+ * every page needs.
+ */
 export function getSevenDayTvsRows(
   projectIds: string[],
   range: [UnixTime, UnixTime],
   filters: TokenFilters,
+  isPast: boolean,
 ): Promise<Readonly<SummedByProjectRow>[]> {
-  const canShare = isFrontendCacheEnabled() && isEqual(filters, SHARED_FILTERS)
+  const canShare =
+    !isPast && isFrontendCacheEnabled() && isEqual(filters, SHARED_FILTERS)
 
   return canShare
     ? shared.get(projectIds, range)
