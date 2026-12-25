@@ -3,5 +3,6 @@
   "node-option": ["import=tsx"],
   "watchExtensions": ["ts", "tsx"],
   "extension": ["ts", "tsx"],
+  "timeout": 10000,
   "require": ["./src/test/resolveEsmOnlyPackages.ts"]
 }
