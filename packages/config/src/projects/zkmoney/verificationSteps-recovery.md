@@ -4,22 +4,22 @@ Desktop 0.13.0 [loads a separate Aztec 5.2.0 client](https://github.com/aztec-la
 
 ## Direct refund route
 
-[Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) includes a recovery client for the v5 portals. It [serves the passkey policy locally](../zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey). Under `resources/web/generations/v5`, compare the 113 files listed in `manifest.json` with their SHA-256 digests. All matched. This bundle uses Aztec 5.2.0, protocol 12 and input hash `7924c2d0bd29`. The older bundle below uses protocol 11.
+[Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) includes a recovery client for the v5 portals. It [serves the passkey policy locally](../zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey). Extract the AppImage with `--appimage-extract`. Under `resources/web/generations/v5`, compare the 113 files listed in `manifest.json` with their SHA-256 digests. All matched. This bundle uses Aztec 5.2.0. Its manifest names `protocol` 12 and `inputs` `7924c2d0bd29`. The older bundle below uses protocol 11.
 
 1. Check the [profile settings](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/config.js#L36-L54). The client can use the bundled profile or one the holder supplies. The profile points to a separate list of deployed contracts. A replacement needs a trusted copy of that list.
 2. Call [probeAccountResiduals](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/migration/probeAccountResiduals.ts#L199-L251) with a test account, a local archive URL and empty holdings. Return HTTP 403 or 503 for the [contract list](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/migration/historicDeployments.ts#L41-L49). Both stopped the scan before it read notes. HTTP 200 reached the parser.
 3. The [withdrawal screen](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet/src/ui/withdraw/OldVersionWithdrawScreen/OldVersionWithdrawScreen.tsx#L219-L232) requires recipient clearance even when you pay gas. The [refund function](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/frozenExitRun.ts#L67-L121) sends each batch through the holder’s Ethereum wallet. This route needs neither the v6 sponsor nor a relay.
 4. Run `runFrozenExit` with one synthetic note of 120 base units and a test Ethereum wallet. Keep [batch selection](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/migration/FrozenMetadataMigrationSource.ts#L267-L316) and [nextFrozenSelfRefund](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L803-L831). Substitute test data for note discovery, proof construction and transaction submission. The builder received the wallet address and zero relay tip. One successful receipt recorded 120 refunded units. A reverted receipt recorded none.
 
-The contract still requires the [holder’s authorization and the enclave signature](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L575-L624). We checked the archive, refund flow and historical Ethereum calls separately. We did not produce a new proof from a holder’s private note.
+The contract checks the enclave signature and the proof. The proof checks the [holder’s signature](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L575-L624). We checked the archive, refund flow and historical Ethereum calls separately. We did not produce a new proof from a holder’s private note.
 
 ## Rebuild the recovery client
 
-On 24 December 2026 we built the client of Desktop 0.1.33 from public source. Its manifest and all 113 listed files matched the release byte for byte.
+On 24 December 2026 we built the client of Desktop 0.1.33 from public source. Its manifest and all 113 listed files matched the release byte for byte. The build compiles no Noir and uses the contract and circuit artifacts stored in the two repositories.
 
-1. Start an amd64 Linux container with the toolchain of the [release workflow](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/.github/workflows/release-web-wallet-desktop.yml). Install Aztec 5.2.0 with `aztec-up install 5.2.0` and put its `bin`, `internal-bin` and `node_modules/.bin` folders first in `PATH`.
+1. Start an amd64 Linux container with Node 24.22.3, pnpm 9.14.4 and Foundry 1.8.5. The [release workflow](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/.github/workflows/release-web-wallet-desktop.yml) names the other tools. Install Aztec 5.2.0 with `aztec-up install 5.2.0` and put its `bin`, `internal-bin` and `node_modules/.bin` folders first in `PATH`.
 2. Clone [the wallet](https://github.com/aztec-labs-eng/zkmoney) to `/home/runner/work/zkmoney/zkmoney` and check out `9213be557b5ebe906f739a0dac3032f38d554070`. The build puts absolute paths into its output.
-3. Run `node packages/generation-v5/scripts/build.mjs` with `CI=true`.
+3. Without a GitHub SSH key, run `git config --global url.https://github.com/.insteadOf git@github.com:`. Then run `node packages/generation-v5/scripts/build.mjs` with `CI=true`.
 4. Extract the [AppImage](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) and compare `packages/generation-v5/dist` with `resources/web/generations/v5`. The SHA-256 of `manifest.json` is `960f7cea2f99c87fb994fa41cd0dd03ff5bb7ef5c53cee00c6e266d09b74750d`.
 
 ## Check the recovery client
@@ -38,18 +38,16 @@ In the bundle’s `assets/refund_authorization-aWGQ3JOD.js`, find `witnessRefere
 The [desktop guide](https://docs.zk.money/docs/desktop#old-network) points to [Arweave](https://arweave.ar.io/MVo3KqBjIuJgZYSmvkZU2_atf1PRKoxQ6DOb4R0DnLI/). On 19 December 2026, arweave.ar.io, ardrive.net and arweave.net served identical checksum lists.
 
 1. Fetch `SHA256SUMS` and the seven files it lists. Check the list’s SHA-256 against `c2b2e32c67e7cfc991c7c9f755ac2820eef9260a581c692d8e1e5a0de21fd6f9`, then run `sha256sum -c SHA256SUMS`. All seven matched. These checks identify the download. Ethereum supplies the trusted roots.
-2. Check the portal addresses in `manifest.json` against the contracts below. Follow the bundle’s `README.md` to serve a local copy. The default uses prebuilt trees. For a full replay, use `bash recover.sh --replay --dir <new-directory>` with your own Ethereum RPC in `L1_RPC_URL`.
+2. Check the portal addresses in `manifest.json` against the contracts below. Follow the bundle’s `README.md` to serve a local copy with `recover.sh`. Set `L1_RPC_URL` to your own Ethereum RPC. The default uses prebuilt trees. For a full replay, use `bash recover.sh --replay --dir <new-directory>`.
 3. Point an empty Aztec 5.2.0 private execution environment (PXE) at the local service. Follow the [sync test](https://github.com/aztec-labs-eng/oxide/blob/0d7a82466053467ad0266b7f8d32c9ea6a750129/yarn-project/snapshot-service/src/snapshot_wallet.test.ts#L15-L36), replacing the fixture with the downloaded snapshot. With proving disabled, the PXE reached block 160735. At block 140331, [both token classes](./verificationSteps-token.md) matched the class derived from the bundled token artifact.
 
 ### Check the block records independently
 
 On 20 December 2026 we rebuilt all five trees from genesis using the Arweave block records. The replay used the bundled Aztec 5.2.0 service without the prebuilt world state.
 
-1. Start with an empty data directory. Extract only `archiver.tar.zst` into it. Run the bundled snapshot service’s `verify` command without `--use-snapshot-trees`. The [replay](https://github.com/aztec-labs-eng/oxide/blob/0d7a82466053467ad0266b7f8d32c9ea6a750129/yarn-project/snapshot-service/src/snapshot_world_state.ts#L55-L103) applies each block and adds the checkpoint’s incoming messages at its first block.
+1. Start with an empty data directory. Extract only `archiver.tar.zst` into it. Run the bundled snapshot service’s `verify --data-dir <dir> --scratch-dir <dir> --portal <DAI> --portal <sUSDS>` without `--use-snapshot-trees`. The [replay](https://github.com/aztec-labs-eng/oxide/blob/0d7a82466053467ad0266b7f8d32c9ea6a750129/yarn-project/snapshot-service/src/snapshot_world_state.ts#L55-L103) applies each block and adds the checkpoint’s incoming messages at its first block.
 2. Check the archive, note, nullifier, public data and message trees against the block records. The service reached block 160735 and read back one private log from each of 8,271 blocks that emitted one.
 3. Compare the archive roots at the freeze and tip against Ethereum as described below. We also repeated the archive proof, sample nullifier absence proof and eight note proofs using the rebuilt trees. All matched.
-
-Our run stopped after block 84535. We pointed the verifier at the locally built trees to resume at 84536. We repeated `assertBlockMatchesTrees` for blocks 84501 through 84585 to cover the interruption.
 
 ### Archive, notes and logs
 
@@ -72,9 +70,9 @@ These totals cover all v5 applications. The tip archive root was `0x0f1b26d4cb24
 1. At [Ethereum block 26,670,654](https://etherscan.io/block/26670654), read `$freezeCheckpointNumber()` and `$freezeArchive()` from the [DAI](https://etherscan.io/address/0xdf410ad448A0f7165181FBdB32f8896f4a0d9449#readContract) and [sUSDS](https://etherscan.io/address/0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f#readContract) portals. Both give checkpoint 118925 and root `0x103a50a830507b89a1c34cafa4060a839d437f85df3c63e0e8e6b3f832c545d7`.
    Read `archiveAt(118925)` and `archiveAt(139329)` on the [v5 rollup](https://etherscan.io/address/0x91fF8bbD8Ebb07893010D50A48A1609e5EBd8E34#readContract). The first matches both portals. The second matches the rebuilt tip.
 2. Query the local snapshot with `aztec_getBlockData` and parameters `[{"archive":"<root>"}]`. Compare with `aztec_getCheckpointsData` using `[{"from":118925,"limit":1}]`. The checkpoint ends at block 140331.
-3. Hash the v5 header fields in serialization order with Poseidon2, prepending 4195546849. Expect `0x12be8c5f16605cdbb761f20ae4989952bbf67676713d7a576040628078f8d59a`.
+3. Hash the 22 header fields in the order of the response from step 2 with Poseidon2, prepending 4195546849. Expect `0x12be8c5f16605cdbb761f20ae4989952bbf67676713d7a576040628078f8d59a`.
 4. Call `aztec_getBlockHashMembershipWitness` with `[{"number":140332},"<block hash>"]`. The [service subtracts one](https://github.com/aztec-labs-eng/oxide/blob/0d7a82466053467ad0266b7f8d32c9ea6a750129/yarn-project/snapshot-service/src/snapshot_world_state_queries.ts#L115-L125) from the numeric argument. It reads the archive at block 140331 without fetching block 140332. Decode the base64 result as a 32-byte big-endian index and 30 sibling fields. Starting at index 140331, hash each pair as `Poseidon2(2982624097, left, right)`, consuming index bits from the lowest up. The result equals both portals’ root.
-5. For a sample absence check, call `aztec_getLowNullifierMembershipWitness` with `[{"hash":"<block hash>"},"<test value>"]`. Use 32 bytes of `0x11`. Check that the returned nullifier and next key strictly bracket that value. Hash the nullifier, next key and next index together with Poseidon2. Decode the sibling path, skipping the four-byte length. From index 913984, fold 42 pairs with prefix 1157584160. The result matches the header’s nullifier root, `0x2b315bf03cd37d16f7f2ac6252398a723aa010e0959174cf0769635b6a503d55`.
+5. For a sample absence check, call `aztec_getLowNullifierMembershipWitness` with `[{"hash":"<block hash>"},"<test value>"]`. Use 32 bytes of `0x11`. Check that the returned nullifier and next key strictly bracket that value. Hash the nullifier, next key and next index in this order with Poseidon2, without a prefix. Decode the sibling path, skipping the four-byte length. From index 913984, fold 42 pairs with prefix 1157584160. The result matches the header’s nullifier root, `0x2b315bf03cd37d16f7f2ac6252398a723aa010e0959174cf0769635b6a503d55`.
 
 ## Compare an independent blob archive
 
@@ -101,7 +99,7 @@ Take the first note hash in each of blocks 129,496 through 129,499. These are pu
 2. Ask the local snapshot for `aztec_getNoteHashMembershipWitness` with `[{"number":<source block>},"<note hash>"]`. Repeat with `{"hash":"<frozen block hash>"}` as the first parameter. Decode the 32-byte index and 42 siblings as for the archive path.
 3. Expect indices 5,549,824, 5,549,888, 5,549,952 and 5,550,016. The first six siblings matched the blob data in all eight paths. Fold the remaining 36 levels against each source block’s note root and the frozen root `0x2219be2d344e002e640b44866a85c5dad5163e38ee6b380cad7d011db0ebfaad`.
 
-All eight note paths, the archive path and the sample nullifier path matched the [hosted snapshot](https://v5-snapshot.oxide.zk.money) byte for byte. Establishing that a particular note was unspent also requires its owner’s nullifier and an absence proof at the freeze.
+All eight note paths, the archive path and the sample nullifier path matched the hosted snapshot `https://v5-snapshot.oxide.zk.money` byte for byte. It answers only JSON-RPC requests. Establishing that a particular note was unspent also requires its owner’s nullifier and an absence proof at the freeze.
 
 ## Open proof submission
 
@@ -112,4 +110,4 @@ Use historical `eth_call` with sender `0x000000000000000000000000000000000000123
 | DAI to Ethereum | [Direct refundFrozenNotes call](https://etherscan.io/tx/0x06aa0bd57b2a4386c9f19ff9e34ca4959e3b934f522e5df79d78db0b1b856236) | 26,276,230 | 26,276,231 |
 | sUSDS to v6 | [Nested refundFrozenNotes call](https://etherscan.io/tx/0x0525bbf639f7416871a27a104f551cdd6babc0ba1b9f38f2413f59863e47275c) | 26,278,894 | 26,278,895 |
 
-For each row, call the corresponding v5 portal directly. For the nested call, decode the tuple at selector `0x6338e7e7` and re-encode it with the portal ABI. Each call succeeded before settlement and reverted afterward with `RefundNullifierAlreadySpent` (`0x15164f6d`).
+For each row, call the corresponding v5 portal directly. For the nested call, decode the tuple at selector `0x6338e7e7` and re-encode it with the portal ABI. Each call succeeded before settlement and reverted afterward with `OxidePortal__RefundNullifierAlreadySpent` (`0x15164f6d`).

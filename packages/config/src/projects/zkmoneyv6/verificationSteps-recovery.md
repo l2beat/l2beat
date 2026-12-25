@@ -5,8 +5,8 @@
 Desktop serves `wallet.zk.money` locally. Existing passkeys belong to `auth.zk.money`. For a signature, [WebAuthn](https://www.w3.org/TR/webauthn-3/#sctn-related-origins) checks that the second host authorizes the first. [Desktop 0.1.28](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/docs/account/web-passkey-rps.md#desktop) fetched that authorization over the public network. [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/README.md?plain=1#L15-L32) serves it locally for the same domains.
 
 1. Extract the [Linux x86-64 AppImage](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33). Its SHA-256 is `c1eb1e841124eca45e35e9ef60a7737b89542058e36eeb0db4f428dbcafba1a5`. All ten JavaScript files under `src` in `resources/app.asar` matched the release source. Check [which hosts the launcher serves](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/main.js#L190-L204) and the [local response](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/server.js#L403-L418). This comparison covers the launcher only.
-2. Run [the launcher test](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/scripts/smoke-test.js#L616-L629). A request for `/.well-known/webauthn` on the passkey host returned HTTP 200 with only the wallet origin listed.
-3. Repeat with a blank test page and two local test domains. Use the release’s `createLocalHttpsServer` and `buildChromeArguments`. In Chromium 156.0.8078.4, register a disposable virtual passkey from the wallet page. Reload twice and request a signature with a fresh challenge each time. The server received three policy requests. Both signatures used the registered credential.
+2. Run [the launcher test](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/scripts/smoke-test.js#L616-L629). In `packages/web-wallet-desktop` use `npm ci --workspaces=false`, then `node scripts/smoke-test.js`. A request for `/.well-known/webauthn` on the passkey host returned HTTP 200 with only the wallet origin listed.
+3. Repeat with a blank test page and two local test domains. Use the release’s `createLocalHttpsServer` and `buildChromeArguments`. In Chromium 156.0.8078.4 from Chrome for Testing, register a disposable virtual passkey from the wallet page. Reload twice and request a signature with a fresh challenge each time. The server received three policy requests. Both signatures used the registered credential.
 4. As a control, use a second virtual credential registered directly on its own test domain. With no policy file available, that origin could still sign. The sibling wallet origin got `SecurityError`.
 
 The test establishes that an existing passkey works across reloads with the local policy. It does not restore a funded Desktop account or test passkey synchronization between devices.
@@ -39,7 +39,7 @@ Both portals name the same [rollup](https://etherscan.io/address/0xE37A2663Cc9c1
 ## Finish a proven DAI withdrawal
 
 1. Read the [settlement transaction](https://etherscan.io/tx/0x22ec7541e3d3d037b2fd1f688d21b87db3018c5db8c9b00510e4935d2189c253#eventlog). Decode the nested `withdraw` call beginning at selector `0x5bfb35f4` with the DAI portal ABI. Check the signed checkpoint number (61,984) and the executor above.
-2. Re-encode the tuple unchanged. Use historical `eth_call` to the portal from `0x0000000000000000000000000000000000001234`. The call succeeded at block 26,662,883 and reverted at 26,662,884 with `WithdrawalAlreadyClaimed` (`0x0472644e`).
+2. Re-encode the tuple unchanged. Use historical `eth_call` to the portal from `0x0000000000000000000000000000000000001234`. The call succeeded at block 26,662,883 and reverted at 26,662,884 with `OxidePortal__WithdrawalAlreadyClaimed` (`0x0472644e`).
 3. Decode the recipient and tip amount from the two words of `userPayload`. The executor reads the tip recipient separately from `relayerPayload`. In the receipt, follow 9 DAI into the executor. It sent 8.8 DAI to the recipient, 0.1 to the fee beneficiary and 0.1 as a tip.
 
 ## Start a new withdrawal
@@ -58,13 +58,13 @@ This [Fee Juice deposit](https://etherscan.io/tx/0x6d00c31d32b92748ed6277250d34a
 
 ### Select the fee payer offline
 
-In the wallet’s pinned SDK, call [BaseWallet.completeFeeOptions](https://github.com/aztec-labs-eng/aztec-node/blob/d2e67c1d938f06a6476dd7d4bd01e73771923dd1/yarn-project/wallet-sdk/src/base-wallet/base_wallet.ts#L280-L301) with a test sender. Supply gas limits and price caps locally. Omitting `feePayer` selects an existing Fee Juice balance. The sender’s address selects a claim and a different address selects an external payer.
+In the wallet’s pinned SDK, call [BaseWallet.completeFeeOptions](https://github.com/aztec-labs-eng/aztec-node/blob/d2e67c1d938f06a6476dd7d4bd01e73771923dd1/yarn-project/wallet-sdk/src/base-wallet/base_wallet.ts#L280-L301) with a test sender. Supply gas limits and price caps locally. Let a stub node return `txsLimits.gas` from `getNodeInfo`. Omitting `feePayer` selects an existing Fee Juice balance. The sender’s address selects a claim and a different address selects an external payer.
 
 Build a [claim](https://github.com/aztec-labs-eng/aztec-node/blob/d2e67c1d938f06a6476dd7d4bd01e73771923dd1/yarn-project/aztec.js/src/fee/fee_juice_payment_method_with_claim.ts) with a test secret, amount 1 and leaf index 1. Its execution payload calls `claim_and_end_setup` on address 3 with the sender and secret. This checks call construction only.
 
 ## Burn and signed checkpoint
 
-Use the DAI settlement above. Retrieve both proposals’ blobs from an archive and check their versioned hashes against Ethereum and the rollup’s `CheckpointProposed` events. Decode each with `decodeCheckpointBlobDataFromBuffer` from `@aztec-labs/blob-lib@6.0.0`.
+Use the DAI settlement above. Retrieve both proposals’ blobs from an archive such as `https://api.blobscan.com/blobs/<versioned hash>/data` and check their versioned hashes against Ethereum and the rollup’s `CheckpointProposed` events. Decode each with `decodeCheckpointBlobDataFromBuffer` from `@aztec-labs/blob-lib@6.0.0`.
 
 - [Checkpoint 61,973](https://etherscan.io/tx/0x7f085660f2655a5089e68d16cd105d8feda7926600362fb8b45d3711ef198a6b#eventlog) contains Aztec block 97,000. Its only transaction has one message to Ethereum.
 - [Checkpoint 61,984](https://etherscan.io/tx/0xc3b40cdfe1ce4249d40aaf32ea2722643b8a31daa2b2930ed8a5b6febe7890cd#eventlog) contains empty block 97,011. The enclave signed against this later archive root. Both checkpoints belong to epoch 2,626.
@@ -91,19 +91,19 @@ On 25 December 2026 we unpacked the other installers of Desktop 0.1.33 without r
 | `zkmoney-desktop-mac-x64.dmg` | `91f0f7719d53b2a72d0dfb8e67286a067838130d4ff76f4b74880ff17879e591` |
 | `zkmoney-desktop-windows-setup.exe` | `65e8007aeb8c6e4227fd9edee5c166eca2d98166b7c8239f153cd4619140b0f4` |
 
-1. Compare the 482 files of `resources/web` with the rebuilt Linux AppImage. All matched.
+1. Compare the 482 files of `resources/web` with the Linux AppImage of the same release. All matched.
 2. Compare the launcher `app.asar`. It is identical on macOS. On Windows 14 of its 84 files differ only in line endings.
-3. Compare the runtime with [Electron 43.8.7](https://github.com/electron/electron/releases/tag/v43.8.7). The code matched. Names, icons and signature data differ. For macOS we used the zip files of the release.
+3. Compare the runtime with [Electron 43.8.7](https://github.com/electron/electron/releases/tag/v43.8.7). The code matched. Names, icons and signature data differ. For macOS compare the apps in the DMG files with Electron's zip files.
 4. Look for a developer signature. Windows has none, and neither macOS app names a developer. Both systems [warn at the first start](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/README.md?plain=1#L283-L289). Compare the hash before you confirm.
 
 ## App with false contract lists
 
-On 25 December 2026 we started Desktop 0.1.33 for Linux several times without an account. Inside the app's browser we replaced the address of the DAI portal in Aztec Labs' answers with a made-up one.
+On 25 December 2026 we started Desktop 0.1.33 for Linux several times without an account. The app loads two files from Aztec Labs, the profile `https://cdn.zk.money/profiles/v6/current.json` and the contract list `https://cdn.zk.money/manifest/v6/v6-prod/releases.json`. The shipped copy is the profile inside the installer. We replaced the address of the DAI portal in both answers with a made-up one. For that, `CHROME_PATH` names a script that starts Chrome with a debugging port.
 
 1. Default settings, profile and contract list changed. The app asked Ethereum about the made-up portal and showed no warning.
-2. Shipped copy on, profile changed. The app did not fetch the profile and asked only about the real portal.
-3. Shipped copy on, contract list changed. The app refused the list with "no deployment for pinned portal".
-4. We turned the switch on in Endpoint Settings, saved and started the app again. It showed the notice and fetched only the contract list.
+2. Shipped copy on, profile changed. The wallet page did not fetch the profile and asked only about the real portal. The [launcher still requests the profile](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/main.js#L241-L243) at each start and does not use its addresses.
+3. Shipped copy on, contract list changed. The app stopped with "Something went wrong". The browser console names the cause, "no deployment for pinned portal".
+4. We opened Endpoint Settings from the tray icon, turned on "Use the shipped copy, whatever the live service says" and chose "Save and relaunch". The app showed the notice. It fetched the contract list and the list for v5.
 
 The portal names the registry that [vouches for the enclave's key](https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/yarn-project/oxide-client/src/fleet_signer.ts#L169-L190). `OBSIDION_BOOT_FROM_BAKED_PROFILE=1` sets the same switch at the start. On that day the shipped and the live profile named the same contracts.
 

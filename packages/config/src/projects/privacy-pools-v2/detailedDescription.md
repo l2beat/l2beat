@@ -40,7 +40,7 @@ The app still shows a notice that deposits into Aave pools are paused. They have
 
 The app reads the chain from public endpoints, on Ethereum from PublicNode. You can set your own. It downloads the pool's full event history and the approved list from 0xbow.
 
-With [Nym](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/config/tor.ts#L130-L140) turned on, these requests leave through a mixnet. Only a version check at PublicNode and the download of Nym's client from the file host jsDelivr go out directly. Each release accepts one version of that client. When Nym updates it, the option stops until the next release. Each new browser profile starts without the option and contacts 0xbow directly. NymVPN hides all traffic of the computer from the first request.
+With [Nym](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/config/tor.ts#L130-L140) turned on, these requests leave through a mixnet. Three requests still go out directly: a version check at PublicNode, the download of Nym's client from the file host jsDelivr and the lookup of Nym's nodes. Each release accepts one version of that client. When Nym updates it, the option stops until the next release. Each new browser profile starts without the option and contacts 0xbow directly. NymVPN hides all traffic of the computer from the first request.
 
 ### Swaps and yield
 

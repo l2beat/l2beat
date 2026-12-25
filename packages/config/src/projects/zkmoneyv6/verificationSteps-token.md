@@ -1,13 +1,13 @@
 Each token address must come from its Ethereum portal, rather than the wallet's unsigned deployment manifest. This check compares a fresh public-source build with the contract class of the DAI and sUSDS instances those portals pin. Both instances share one class.
 
-1. Install the Aztec `6.0.0` toolchain with `aztec-up install 6.0.0`.
+1. Install the Aztec `6.0.0` toolchain with `VERSION=6.0.0 bash -i <(curl -s https://install.aztec.network)`.
 2. Clone [zkmoney-public](https://github.com/aztec-labs-eng/zkmoney-public) and check out `8fd198412a956f214639b5782d3a86e3d47ca60e`. Compile the token without the monorepo:
    ```bash
    cd vendor/oxide/noir-projects/oxide_token_contract
    aztec compile --silence-warnings --inliner-aggressiveness 0
    ```
    `--inliner-aggressiveness 0` matches the deployment pipeline. The output is `target/oxide_token_contract-OxideToken.json`. Derive the class id from this fresh artifact, rather than trusting the id embedded in a wallet release.
-3. Set `ETHEREUM_RPC_URL` to an Ethereum mainnet node and `AZTEC_NODE_URL` to an Aztec v6 mainnet node. An independently operated Aztec node synced from Ethereum removes trust in an external node's answer. Read both token addresses from the immutable portals, DAI first and sUSDS second:
+3. Set `ETHEREUM_RPC_URL` to an Ethereum mainnet node and `AZTEC_NODE_URL` to an Aztec v6 mainnet node, for example `https://aztec-mainnet.drpc.org`. An independently operated Aztec node synced from Ethereum removes trust in an external node's answer. Read both token addresses from the immutable portals, DAI first and sUSDS second:
    ```bash
    unset ZKMONEY_L2_TOKENS
    zkmoney_l2_tokens() {

@@ -2,10 +2,10 @@
 
 We recorded all traffic of RailOxide 0.3.0-rc.4 on Linux on 25 December 2026, from before the first start, with a wallet without funds.
 
-1. Start [tcpdump](https://www.tcpdump.org/) on all interfaces, loopback included, then start RailOxide.
-2. Keep Built-in Tor. Under Custom RPCs, enter `http://127.0.0.1:8545` for Ethereum with Direct on and Submit off. Keep one public endpoint with only Submit on and remove the others. We used a local endpoint that logs each call and forwards it to an RPC.
+1. Install the flatpak of [RailOxide 0.3.0-rc.4](https://github.com/triamazikamno/railoxide/releases/tag/v0.3.0-rc.4). Start [tcpdump](https://www.tcpdump.org/) on all interfaces, loopback included, then start RailOxide.
+2. Keep Built-in Tor. Under Custom RPCs, enter `http://127.0.0.1:8545` for Ethereum with Direct (globe) on and Submit (paper plane) off. Keep one public endpoint with only Submit on and remove the others. We used a local endpoint that logs each call and forwards it to an RPC.
 3. Import a recovery phrase, let the wallet sync, open Public and press Refresh.
-4. Compare every outside IP address with the [list of Tor relays](https://onionoo.torproject.org/details?search=type:relay). Search the capture and the log of the local endpoint for your public address.
+4. Compare every outside IP address with the [list of Tor relays](https://onionoo.torproject.org/details?search=type:relay). The app also tries addresses from its built-in Tor list, which can include former relays. It reaches Tor through a port on this computer, where the capture shows each host name. Search the capture and the log of the local endpoint for your public address.
 
 | Destination | Result |
 | --- | --- |
@@ -15,7 +15,7 @@ We recorded all traffic of RailOxide 0.3.0-rc.4 on Linux on 25 December 2026, fr
 | Public Ethereum endpoint | 1 connection at the start through Tor, before the wallet exists |
 | Public RPCs of other chains, file gateways, PPoI list | through Tor |
 
-The wallet asked for the balance only after Refresh.
+The number of calls to the local endpoint grows with time, since the app polls it about every 15 seconds. The wallet asked for the balance only after Refresh.
 
 ## Shield and unshield
 
