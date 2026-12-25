@@ -1,5 +1,6 @@
 import { type RefObject, useLayoutEffect, useRef } from 'react'
 import { forwardStickyHeaderInput } from './forwardStickyHeaderInput'
+import { HELD_ATTRIBUTE, holdPinnedCells } from './holdPinnedCells'
 import {
   getPinnedLeftVariable,
   PINNED_CELL_ATTRIBUTE,
@@ -131,6 +132,8 @@ export function useStickyTableHeader(enabled: boolean): StickyTableRefs {
 
       return () => {
         columns = nextColumns
+        // The table may scroll sideways now; the next page scroll decides again.
+        root.removeAttribute(HELD_ATTRIBUTE)
         // The table's own pinned cells use these whether the header sticks
         // or not.
         publishPinnedColumns(root, columns)
@@ -170,11 +173,13 @@ export function useStickyTableHeader(enabled: boolean): StickyTableRefs {
     const stopForwarding = forwardStickyHeaderInput(header, scroller, () =>
       getPinnedWidth(columns),
     )
+    const stopHolding = holdPinnedCells(root, scroller)
 
     return () => {
       stopObserving()
       mutationObserver.disconnect()
       stopForwarding()
+      stopHolding()
       root.removeAttribute(READY_ATTRIBUTE)
       for (const variable of [
         ...VARIABLES,

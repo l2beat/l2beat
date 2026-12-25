@@ -23,10 +23,10 @@ slowest one. That is about 1.5 min now.
     `nav-perf`, which count the JS chunks a page loads when someone navigates
     to it, in `token-graph-perf`, which count what dragging and pinching the
     token graph costs on a phone and check that a pinch leaves it sharp, and
-    in `blobs-webkit-perf`, which runs in WebKit to catch what only Safari
-    slows down on. Tests running beside them push those counts up, so they
-    run one at a time (`workers: 1`) after the rest. CI splits them over
-    two runners by folder (see below); the second installs WebKit
+    in `blobs-webkit-perf` and `table-scroll-webkit-perf`, which run in WebKit
+    to catch what only Safari slows down on. Tests running beside them push
+    those counts up, so they run one at a time (`workers: 1`) after the rest.
+    CI splits them over two runners by folder (see below); the second installs WebKit
     (`webkit: true` in its matrix entry). Locally, run
     `pnpm exec playwright install webkit` once. `project-page-webkit-perf`
     is no ratchet: it is here for WebKit, and checks that Safari does not
