@@ -7,9 +7,10 @@ on:
 # A new push to a pull request cancels the runs of the push before it, whose
 # runners other pull requests would otherwise wait for. Merge queue and main
 # runs get a group of their own each, so none of them is ever cancelled
+# A rerun cancels nothing, as it may be of an older push than the one running
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == 1 }}
 
 permissions:
   contents: read

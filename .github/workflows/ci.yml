@@ -14,9 +14,10 @@ on:
 # runners other pull requests would otherwise wait for. Merge queue and main
 # runs get a group of their own each, so none of them is ever cancelled: main's
 # also seed turbo's cache
+# A rerun cancels nothing, as it may be of an older push than the one running
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == 1 }}
 
 # Turbo's remote cache: main runs every task fresh and saves the results, the
 # merge queue runs every task fresh too, so nothing reaches main on a cached

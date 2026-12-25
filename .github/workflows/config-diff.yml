@@ -3,10 +3,11 @@ name: Diff
 on:
   pull_request:
 
-# A new push cancels the diff of the push before it, whose report it replaces
+# A new push cancels the diff of the push before it, whose report it replaces.
+# A rerun cancels nothing, as it may be of an older push than the one running
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.run_attempt == 1 }}
 
 permissions:
   contents: read
