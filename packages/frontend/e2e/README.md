@@ -102,6 +102,15 @@ profile on a device or the iOS Simulator. Fix it, then ratchet what caused it
 as a count, and check once that the count moves with the time (the `h-full`
 bars: 31 ms a change, 3 ms fixed; boxes under a percent height, 68 and 0).
 
+## Best of a few runs
+
+A ratchet that varies from run to run measures a few times and compares the
+lowest count, as a regression shows up in every run and a busy runner in one.
+Once a run is under every ceiling, more runs can only lower the counts, so the
+result is settled and `isUnderCeiling` stops there. A page over its ceiling
+still gets every run, and so does `UPDATE_CEILINGS=1`, which needs the lowest
+count and not just a passing one.
+
 ## Adding tests
 
 - **A functional test**: put it anywhere outside a `*-perf` folder and it

@@ -107,6 +107,16 @@ export function bestOf<T extends Record<string, number>>(runs: T[]): T {
   return best
 }
 
+/** Whether the best of `runs` passes already, so another could not change it */
+export function isUnderCeiling<C extends Record<string, number>>(
+  runs: (C & Record<string, number>)[],
+  ceiling: C | undefined,
+): boolean {
+  if (runs.length === 0 || !ceiling || process.env.UPDATE_CEILINGS) return false
+  const best: Record<string, number> = bestOf(runs)
+  return Object.entries(ceiling).every(([key, max]) => best[key]! <= max)
+}
+
 export function lowerOf(existing: number | undefined, measured: number) {
   return existing === undefined ? measured : Math.min(existing, measured)
 }
