@@ -3,7 +3,7 @@ import type { TvsToken } from '@l2beat/config'
 import type { Database, TokenValueRecord } from '@l2beat/database'
 import { EthereumAddress, TokenId, UnixTime } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
-import { mockDatabase } from '../../../test/database'
+import { describeDatabase, mockDatabase } from '../../../test/database'
 import type { IndexerService } from '../../../tools/uif/IndexerService'
 import { _TEST_ONLY_resetUniqueIds } from '../../../tools/uif/ids'
 import type { Configuration } from '../../../tools/uif/multi/types'
@@ -50,6 +50,7 @@ describe(TokenValueIndexer.name, () => {
       })
 
       const syncMetadataRepository = mockObject<Database['syncMetadata']>({
+        touch: mockFn().resolvesTo(undefined),
         updateSyncedUntil: mockFn().returnsOnce(undefined),
       })
 
@@ -143,6 +144,7 @@ describe(TokenValueIndexer.name, () => {
             }),
             tvsEscrowValue: tvsEscrowValueRepository,
             syncMetadata: mockObject<Database['syncMetadata']>({
+              touch: mockFn().resolvesTo(undefined),
               updateSyncedUntil: mockFn().resolvesTo(undefined),
             }),
           }),
@@ -238,6 +240,9 @@ describe(TokenValueIndexer.name, () => {
           db: mockDatabase({
             tvsTokenValue: tvsTokenValueRepository,
             tvsEscrowValue: tvsEscrowValueRepository,
+            syncMetadata: mockObject<Database['syncMetadata']>({
+              touch: mockFn().resolvesTo(undefined),
+            }),
           }),
           syncOptimizer: mockObject<SyncOptimizer>({}),
           dbStorage: mockObject<DBStorage>({}),
@@ -292,6 +297,57 @@ describe(TokenValueIndexer.name, () => {
         UnixTime(removalConfigs[1].range[1]),
       )
     })
+  })
+
+  // Why: the website keeps TVS sums while the version is the same, so a write
+  // that leaves it alone keeps wrong numbers on the pages.
+  // How: "ended" has no sync record, as its range was over when it was added.
+  // It is saved, trimmed and wiped alone, next to a token that has one.
+  describeDatabase('version of the TVS data', (db) => {
+    const live = createMockToken('project-live')
+    const ended = createMockToken('project-ended')
+    const TIMESTAMP = UnixTime(200)
+    const createIndexer = () =>
+      new TokenValueIndexer(
+        {
+          configurations: [config(live), config(ended)],
+          db,
+          syncOptimizer: mockObject<SyncOptimizer>({
+            getTimestampsToSync: () => [TIMESTAMP],
+          }),
+          dbStorage: mockObject<DBStorage>({
+            preloadPrices: async () => {},
+            preloadAmounts: async () => {},
+          }),
+          valueService: mockObject<ValueService>({ calculate: async () => [] }),
+          project: 'project',
+          storeEscrowValues: false,
+          maxTimestampsToProcessAtOnce: 10,
+          parents: [],
+          indexerService: mockObject<IndexerService>({}),
+        },
+        Logger.SILENT,
+      )
+    const writes: Record<string, (i: TokenValueIndexer) => Promise<unknown>> = {
+      save: async (i) => (await i.multiUpdate(100, 200, [config(ended)]))(),
+      wipe: (i) => i.wipeData([{ id: 'a'.repeat(12) }]),
+      trim: (i) => i.trimData([{ id: 'a'.repeat(12), range: [100, 200] }]),
+    }
+
+    beforeEach(async () => {
+      await db.syncMetadata.setTargets('tvs', [
+        { id: live.id, target: TIMESTAMP },
+      ])
+    })
+    afterEach(() => db.syncMetadata.deleteAll())
+
+    for (const [name, write] of Object.entries(writes)) {
+      it(`changes with a ${name}`, async () => {
+        const before = await db.syncMetadata.getVersion('tvs')
+        await write(createIndexer())
+        expect(await db.syncMetadata.getVersion('tvs')).not.toEqual(before)
+      })
+    }
   })
 
   describe(TokenValueIndexer.idToConfigurationId.name, () => {

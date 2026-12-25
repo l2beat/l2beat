@@ -4,9 +4,8 @@ import groupBy from 'lodash/groupBy'
 import sortBy from 'lodash/sortBy'
 
 /**
- * Some writes do not show in the version: CoinGecko corrections and wiped or
- * trimmed tokens, all on backend start, and the cleaner. This is how long
- * they can stay unseen. Pages are cached for as long.
+ * Every backend write that changes these rows changes the version. This is how
+ * long one made by hand can stay unseen. Pages are cached for as long.
  */
 const MAX_AGE = 5 * UnixTime.MINUTE
 

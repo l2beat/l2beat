@@ -286,6 +286,17 @@ describeDatabase(SyncMetadataRepository.name, (db) => {
       expect(await repository.getVersion('tvs')).not.toEqual(before)
     })
 
+    it('changes when a record is touched, which keeps its values', async () => {
+      const touched = record({ feature: 'tvs', id: 'arbitrum-ETH' })
+      await seed(touched)
+      const before = await repository.getVersion('tvs')
+
+      await repository.touch('tvs', [touched.id])
+
+      expect(await repository.getVersion('tvs')).not.toEqual(before)
+      expect(await repository.getByFeature('tvs')).toEqual([touched])
+    })
+
     // How: the slow transaction writes first, so it has the lower id, but
     // commits second and lowers the id the fast one left. Before and after,
     // the ids add up to the same number.

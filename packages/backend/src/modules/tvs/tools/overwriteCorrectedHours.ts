@@ -244,6 +244,11 @@ async function recomputeToken(
 
   const changedHours = new Set(changed.map((r) => r.timestamp))
   await db.transaction(async () => {
+    // The website keeps TVS sums until a sync record is written
+    await db.syncMetadata.touch(
+      'tvs',
+      project.tokens.map((t) => t.id),
+    )
     await db.tvsTokenValue.upsertMany(changed)
     await db.tvsEscrowValue.upsertMany(
       escrowRecords.filter((r) => changedHours.has(r.timestamp)),

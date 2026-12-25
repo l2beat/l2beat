@@ -53,8 +53,10 @@ function queryRows(
 }
 
 /**
- * The backend saves token values and their sync records in one transaction,
- * and replaces the token metadata (category, associated) on every start.
+ * The backend changes token values and writes sync records of their project in
+ * one transaction, and replaces the token metadata (category, associated) on
+ * every start. The TVS cleaner does neither, but only drops rows older than
+ * the ones read here.
  */
 async function getTvsDataVersion(): Promise<string | undefined> {
   const db = getDb()

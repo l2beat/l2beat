@@ -82,6 +82,22 @@ export class SyncMetadataRepository extends BaseRepository {
   }
 
   /**
+   * Changes the version of the feature's data (see getVersion) and nothing
+   * else. Call it in the transaction that changes the data.
+   */
+  async touch(feature: SyncMetadataFeature, ids: string[]): Promise<void> {
+    if (ids.length === 0) {
+      return
+    }
+    await this.db
+      .updateTable('SyncMetadata')
+      .set((eb) => ({ target: eb.ref('target') }))
+      .where('feature', '=', feature)
+      .where('id', 'in', ids)
+      .execute()
+  }
+
+  /**
    * Moves `target` to where the work ended and caps `syncedUntil` there.
    * Updates only existing rows that differ, so repeated calls write nothing.
    */

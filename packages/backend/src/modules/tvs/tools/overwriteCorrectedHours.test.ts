@@ -34,6 +34,7 @@ describeDatabase(overwriteCorrectedHours.name, (db) => {
     await db.tvsAmount.deleteAll()
     await db.tvsTokenValue.deleteAll()
     await db.tvsEscrowValue.deleteAll()
+    await db.syncMetadata.deleteAll()
   })
 
   // Stores what the indexers saved before the correction existed: a wrong
@@ -62,6 +63,11 @@ describeDatabase(overwriteCorrectedHours.name, (db) => {
         { at: '2026-05-31T03:00:00Z', value: 2119 },
       ]),
     ]
+    // The website keeps TVS sums while the version is the same
+    await db.syncMetadata.setTargets('tvs', [
+      { id: token.id, target: NEXT_HOUR },
+    ])
+    const version = await db.syncMetadata.getVersion('tvs')
 
     await overwriteCorrectedHours(
       corrections,
@@ -79,6 +85,7 @@ describeDatabase(overwriteCorrectedHours.name, (db) => {
       [WRONG_HOUR, 21190, 2119],
       [NEXT_HOUR, 15450, 1545],
     ])
+    expect(await db.syncMetadata.getVersion('tvs')).not.toEqual(version)
   })
 
   // A circulating supply is the amount, not the price, and is stored in base

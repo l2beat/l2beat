@@ -88,7 +88,7 @@ describe(SharedSevenDayTvsRows.name, () => {
     expect(await shared.get(['a'], nextHour)).toEqual([...rowsOf(['a'], 3)])
   })
 
-  // Why: corrections and the cleaner write without changing the version.
+  // Why: a value changed by hand does not change the version.
   it('loads again after 5 minutes even if the version is the same', async () => {
     const { shared } = create()
     await shared.get(['a'], RANGE)
