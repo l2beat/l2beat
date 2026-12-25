@@ -21,3 +21,7 @@ The rules match syntax and know no types. `staticErrorMessage` checks `new Error
 The rules are listed in each package and not in the root `biome.json`, because Biome 2.3 resolves an inherited plugin path against the package's folder, where the file does not exist.
 
 To silence a rule in one place, say why: `// biome-ignore lint/plugin/<ruleName>: <reason>`.
+
+## Type-aware rules
+
+`noFloatingPromises` and `noMisusedPromises` ship with Biome but need types, so Biome reads the whole repository and its dependencies first, even to check one file. They are left out of `biome.json` to keep `biome check <file>` under a second. `pnpm lint:types` runs them, `pnpm lint` includes it, and CI runs both passes. Run `pnpm lint:types` before you push.
