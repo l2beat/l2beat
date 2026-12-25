@@ -64,15 +64,19 @@ function planChunks(ids: string[], ctx: ChunkingContext, maxBytes: number) {
     return info?.isEntry || (info?.dynamicImporters.length ?? 0) > 0
   })
   const rootsOf = findRootsOf(roots, ctx)
+  // Taken before adding roots: Rolldown leaves the rest in their page's chunk
+  const shared = ids.filter((id) => (rootsOf.get(id)?.size ?? 0) > 1)
+  const loadersOf = findLoadersOf(roots, rootsOf, ctx)
+  addImpliedRoots(rootsOf, loadersOf)
   const entries = roots.filter((id) => ctx.getModuleInfo(id)?.isEntry)
 
   // Pass 1: Rolldown's default split, a chunk per set of roots
   const chunkOf = new Map<string, Chunk>()
   const byRoots = new Map<string, Chunk>()
-  for (const id of ids) {
+  for (const id of shared) {
     const loadedBy = rootsOf.get(id)
     // The entry's chunk and each page's own chunk stay as Rolldown makes them
-    if (!loadedBy || loadedBy.size < 2) continue
+    if (!loadedBy) continue
     if (entries.some((entry) => loadedBy.has(entry))) continue
     const key = [...loadedBy].sort().join('|')
     let chunk = byRoots.get(key)
@@ -90,14 +94,28 @@ function planChunks(ids: string[], ctx: ChunkingContext, maxBytes: number) {
   const chunks = new Set(byRoots.values())
   const covers = (outer: Set<string>, inner: Set<string>) =>
     [...inner].every((root) => outer.has(root))
-  const findTarget = (chunk: Chunk) => {
+  const candidates = new Set(ids)
+  const findImportedChunks = (chunk: Chunk) => {
     const imported = new Set<Chunk>()
-    for (const id of chunk.ids) {
-      for (const dep of ctx.getModuleInfo(id)?.importedIds ?? []) {
-        const depChunk = chunkOf.get(dep)
-        if (depChunk && depChunk !== chunk) imported.add(depChunk)
-      }
+    const importsOf = (id: string) => ctx.getModuleInfo(id)?.importedIds ?? []
+    const deps = new Set(chunk.ids.flatMap(importsOf))
+    // A set, so it also visits what the loop adds
+    for (const dep of deps) {
+      const depChunk = chunkOf.get(dep)
+      if (depChunk && depChunk !== chunk) imported.add(depChunk)
+      // Tree-shaking drops barrels such as d3-scale's, so follow what they
+      // re-export
+      if (candidates.has(dep)) continue
+      for (const reexported of importsOf(dep)) deps.add(reexported)
     }
+    return imported
+  }
+  // Only the entry imports pages; what pages import is deferred
+  const isPage = (root: string) =>
+    entries.some((entry) => loadersOf.get(root)?.has(entry))
+  const isForPages = (chunk: Chunk) => [...chunk.roots].some(isPage)
+  const findTarget = (chunk: Chunk) => {
+    const imported = findImportedChunks(chunk)
     let best: Chunk | undefined
     for (const other of chunks) {
       if (other === chunk) continue
@@ -105,6 +123,8 @@ function planChunks(ids: string[], ctx: ChunkingContext, maxBytes: number) {
         continue
       // Every root that loads this chunk must load the target already...
       if (!covers(other.roots, chunk.roots)) continue
+      // ...and no page may wait to hydrate for code it defers
+      if (isForPages(other) && !isForPages(chunk)) continue
       // ...and what this one imports, or the target's roots would load more
       const safe = [...imported].every(
         (dep) => dep === other || covers(dep.roots, other.roots),
@@ -154,4 +174,43 @@ function findRootsOf(roots: string[], ctx: ChunkingContext) {
     }
   }
   return rootsOf
+}
+
+// For each root, the roots that may go on to load it with a dynamic import
+function findLoadersOf(
+  roots: string[],
+  rootsOf: Map<string, Set<string>>,
+  ctx: ChunkingContext,
+) {
+  return new Map(
+    roots.map((root) => {
+      const importers = ctx.getModuleInfo(root)?.dynamicImporters ?? []
+      const loaders = new Set(
+        importers.flatMap((id) => [...(rootsOf.get(id) ?? [])]),
+      )
+      loaders.delete(root)
+      return [root, loaders]
+    }),
+  )
+}
+
+/**
+ * Code a page defers until after hydration (`deferModule`) is a root too, but
+ * by then the page has loaded much of what it imports. Counting that root on
+ * all that every page deferring it loads keeps those pages from getting a
+ * chunk for each piece the two share: without it, /layer2s/summary went from
+ * 27 chunks before hydration to 45.
+ */
+function addImpliedRoots(
+  rootsOf: Map<string, Set<string>>,
+  loadersOf: Map<string, Set<string>>,
+) {
+  for (const [root, loaders] of loadersOf) {
+    if (loaders.size === 0) continue
+    for (const loadedBy of rootsOf.values()) {
+      if ([...loaders].every((loader) => loadedBy.has(loader))) {
+        loadedBy.add(root)
+      }
+    }
+  }
 }

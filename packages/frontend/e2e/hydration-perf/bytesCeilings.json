@@ -1,0 +1,17 @@
+{
+  "/": {
+    "gzippedKb": 285
+  },
+  "/layer2s/summary": {
+    "gzippedKb": 350
+  },
+  "/layer2s/projects/arbitrum": {
+    "gzippedKb": 334
+  },
+  "/tokens/usdc01": {
+    "gzippedKb": 255
+  },
+  "/interop/summary": {
+    "gzippedKb": 346
+  }
+}
