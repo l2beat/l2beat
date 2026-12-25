@@ -14,10 +14,14 @@ on:
 # merge queue runs every task fresh too, so nothing reaches main on a cached
 # result, and pull requests replay the results of the tasks whose inputs
 # match main's. Only main can write, so a pull request cannot plant a result
+#
+# A push to main is a commit the merge queue has just tested, so main runs only
+# the jobs that fill a cache: turbo's, Playwright's or WebKit's
 
 jobs:
   build-backend:
     name: Build backend container image
+    if: ${{ github.event_name != 'push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -145,6 +149,7 @@ jobs:
 
   build-token-backend:
     name: Build token-backend container image
+    if: ${{ github.event_name != 'push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -246,6 +251,7 @@ jobs:
         include:
           - name: Chromium 1/2
             args: --project chromium --shard 1/2
+            fills-cache: true # Playwright's Chromium
           - name: Chromium 2/2
             args: --project chromium --shard 2/2
           # Ratchets, one at a time on a runner of their own. The two perf
@@ -257,6 +263,7 @@ jobs:
           - name: perf 2/2
             args: --project perf --no-deps --grep "$PERF_2"
             webkit: true
+            fills-cache: true # Playwright's WebKit and its system libraries
           - name: blobs perf
             args: --project "blobs perf" --no-deps
     env:
@@ -274,6 +281,7 @@ jobs:
         uses: ./.github/actions/affected
         with:
           packages: '@l2beat/frontend'
+          on-main: ${{ matrix.fills-cache || false }}
 
       # WebKit's system libraries need nothing from pnpm, so they install
       # alongside setup and the build instead of after them. Main caches a
@@ -386,6 +394,7 @@ jobs:
   # backend suite, 20 s on its own, follows the second half
   test-e2e-discoui:
     name: DiscoUI E2E tests (${{ matrix.shard }}/2)
+    if: ${{ github.event_name != 'push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -434,6 +443,7 @@ jobs:
 
   biome:
     name: Lint & Format
+    if: ${{ github.event_name != 'push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -450,6 +460,7 @@ jobs:
 
   test-gha-timeouts:
     name: Test if all GH Action jobs have timeout defined
+    if: ${{ github.event_name != 'push' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
