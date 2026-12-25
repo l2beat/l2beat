@@ -96,7 +96,10 @@ export class InteropSnapshotCache {
     const version = await this.$.getVersion(snapshot.timestamp)
     if (version !== snapshot.version) return undefined
 
-    this.cached = { ...snapshot, records, loadedAt }
+    // A slow load can end after a newer snapshot is already in memory
+    if (!this.hasNewerThan(snapshot.timestamp)) {
+      this.cached = { ...snapshot, records, loadedAt }
+    }
     return records
   }
 

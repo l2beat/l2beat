@@ -135,6 +135,26 @@ describe(InteropSnapshotCache.name, () => {
     expect(await cache.get(LATEST)).not.toEqual(undefined)
     expect(reads).toEqual([LATEST, LATEST])
   })
+
+  // Why: otherwise the next request would read the newest snapshot again.
+  it('keeps the newest snapshot when an older load ends late', async () => {
+    let finishOld = () => {}
+    const oldRead = new Promise<void>((resolve) => {
+      finishOld = resolve
+    })
+    const { cache, reads } = setup({
+      onRead: () => (reads.length === 1 ? oldRead : undefined),
+    })
+
+    const old = cache.get(OLD)
+    await clock.tickAsync(30_000)
+    await cache.get(LATEST)
+    finishOld()
+    await old
+    await cache.get(LATEST)
+
+    expect(reads).toEqual([OLD, LATEST])
+  })
 })
 
 function setup({ onRead }: { onRead?: () => unknown } = {}) {
