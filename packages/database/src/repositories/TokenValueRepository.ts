@@ -561,6 +561,158 @@ export class TokenValueRepository extends BaseRepository {
     }))
   }
 
+  /**
+   * Each project's first and latest timestamp with a value in its range, by
+   * one index probe per end. Projects without one are left out.
+   */
+  async getTimestampBoundsPerProject(
+    projects: ProjectWithRange[],
+    fromInclusive: UnixTime | null,
+    toInclusive: UnixTime,
+    opts: { excludeRwaRestrictedTokens: boolean },
+  ): Promise<{ projectId: string; first: UnixTime; latest: UnixTime }[]> {
+    if (projects.length === 0) {
+      return []
+    }
+
+    const since = projects.map((p) => UnixTime.toDate(p.sinceTimestamp))
+    const until = projects.map((p) =>
+      p.untilTimestamp ? UnixTime.toDate(p.untilTimestamp) : null,
+    )
+    const ranges = sql<{ projectId: string }>`unnest(
+      ${projects.map((p) => p.projectId)}::text[],
+      ${since}::timestamp[],
+      ${until}::timestamp[]
+    )`.as<'p'>(sql`p("projectId", "since", "until")`)
+
+    const probe = (direction: 'asc' | 'desc') => {
+      let query = this.db
+        .selectFrom('TokenValue')
+        .innerJoin(
+          'TokenMetadata',
+          'TokenValue.tokenId',
+          'TokenMetadata.tokenId',
+        )
+        .select('TokenValue.timestamp')
+        .where(
+          sql<boolean>`"TokenValue"."projectId" = p."projectId"
+            and "TokenValue"."timestamp" >= p."since"
+            and "TokenValue"."timestamp" <= coalesce(p."until", 'infinity')`,
+        )
+        .where('TokenValue.timestamp', '<=', UnixTime.toDate(toInclusive))
+        .orderBy('TokenValue.timestamp', direction)
+        .limit(1)
+      if (fromInclusive) {
+        query = query.where(
+          'TokenValue.timestamp',
+          '>=',
+          UnixTime.toDate(fromInclusive),
+        )
+      }
+      if (opts.excludeRwaRestrictedTokens) {
+        query = query.where('TokenMetadata.category', '!=', 'rwaRestricted')
+      }
+      return query
+    }
+
+    const rows = await this.db
+      .selectFrom(ranges)
+      .innerJoinLateral(probe('asc').as('first'), (join) => join.onTrue())
+      .innerJoinLateral(probe('desc').as('latest'), (join) => join.onTrue())
+      .select([
+        'p.projectId',
+        'first.timestamp as first',
+        'latest.timestamp as latest',
+      ])
+      .execute()
+
+    return rows.map((row) => ({
+      projectId: row.projectId,
+      first: UnixTime.fromDate(row.first),
+      latest: UnixTime.fromDate(row.latest),
+    }))
+  }
+
+  /**
+   * Sums `valueForSummary` per project at the given timestamps only. The
+   * planner is left one good choice, an index-only scan per project: the
+   * lateral join, the timestamps it cannot count, and the token filter it
+   * cannot turn into a join each keep it from reading far more of the table.
+   */
+  async getSummaryValuesAtTimestampsPerProject(
+    projects: ProjectWithRange[],
+    timestamps: UnixTime[],
+    opts: { excludeRwaRestrictedTokens: boolean },
+  ): Promise<{ projectId: string; timestamp: UnixTime; value: number }[]> {
+    if (projects.length === 0 || timestamps.length === 0) {
+      return []
+    }
+
+    const dates = timestamps.map(UnixTime.toDate)
+    let tokens = this.db.selectFrom('TokenMetadata').select('tokenId')
+    if (opts.excludeRwaRestrictedTokens) {
+      tokens = tokens.where('category', '!=', 'rwaRestricted')
+    }
+    const sums = this.db
+      .selectFrom('TokenValue')
+      .select((eb) => [
+        'TokenValue.timestamp',
+        eb.fn
+          .sum<number>(
+            eb.cast(eb.ref('TokenValue.valueForSummary'), 'double precision'),
+          )
+          .as('value'),
+      ])
+      .where(sql<boolean>`"TokenValue"."projectId" = p."projectId"`)
+      .where(
+        'TokenValue.timestamp',
+        '=',
+        sql<Date>`any((select ${dates}::timestamp[])::timestamp[])`,
+      )
+      .where(sql<boolean>`("TokenValue"."tokenId" in (${tokens})) is true`)
+      .groupBy('TokenValue.timestamp')
+
+    const rows = await this.db
+      .selectFrom(
+        sql<{
+          projectId: string
+        }>`unnest(${projects.map((p) => p.projectId)}::text[])`.as<'p'>(
+          sql`p("projectId")`,
+        ),
+      )
+      .innerJoinLateral(sums.as('s'), (join) => join.onTrue())
+      .select([
+        'p.projectId',
+        sql<number[]>`array_agg(extract(epoch from s.timestamp)::integer)`.as(
+          'timestamps',
+        ),
+        sql<number[]>`array_agg(s.value)`.as('values'),
+      ])
+      .groupBy('p.projectId')
+      .execute()
+
+    // Not in SQL: with a range per project the planner expects few rows, and
+    // can pick an index that reads 28x more of the table.
+    const rangeOf = new Map(projects.map((p) => [p.projectId, p]))
+    const isInRange = (projectId: string, timestamp: number) => {
+      const range = rangeOf.get(projectId)
+      return (
+        range !== undefined &&
+        timestamp >= range.sinceTimestamp &&
+        timestamp <= (range.untilTimestamp ?? Number.POSITIVE_INFINITY)
+      )
+    }
+
+    return rows.flatMap(({ projectId, timestamps, values }) =>
+      values.flatMap((value, i) => {
+        const timestamp = UnixTime(timestamps[i] ?? 0)
+        return isInRange(projectId, timestamp)
+          ? [{ projectId, timestamp, value }]
+          : []
+      }),
+    )
+  }
+
   async getSummedAtTimestampsByProjects(
     oldestTimestamp: number,
     latestTimestamp: number,
@@ -900,6 +1052,12 @@ export class TokenValueRepository extends BaseRepository {
     const result = await query.executeTakeFirst()
     return result !== undefined
   }
+}
+
+export interface ProjectWithRange {
+  projectId: string
+  sinceTimestamp: UnixTime
+  untilTimestamp?: UnixTime
 }
 
 interface TokenFilterable {
