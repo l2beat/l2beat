@@ -161,7 +161,7 @@ export const fluidkeyParties = (v: {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: "Breaking elliptic curves does not link your Safes if your sign-in wallet has never sent a transaction. A transaction publishes that wallet's public key, which would lead to all your Safes. The app publishes nothing onchain that ties a Safe to your account.",
+        text: 'The steps use a sign-in wallet that has never sent a transaction. Breaking elliptic curves then links none of your Safes. The app publishes nothing onchain that ties a Safe to your account.',
         sources: [
           {
             title: 'A hashed secret separates each one-time owner',

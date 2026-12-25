@@ -23,7 +23,7 @@ export function zkapiParties(v: { noteTtl: string }) {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend. If Open Anonymity disputes your exit, the time and budget of one request become public.',
+        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend.',
         sources: [
           { contract: 'ZkApiVault' },
           {
@@ -128,7 +128,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       who: "One owner key and Open Anonymity's signing keys",
       privacy: {
         sentiment: 'warning',
-        text: 'Open Anonymity can withhold your new balance after a request. If you then exit without its help on the old balance (escape), it learns which request was yours. No key reveals any other request.',
+        text: 'Open Anonymity can withhold your new balance after a request. If you then exit without its help on the old balance (escape), it learns which request was yours and its dispute publishes the time and budget. No key reveals any other request.',
         improvement: {
           to: 'good',
           text: 'In the next vault, let an escape prove that its balance is unspent without a number that a past request also carries.',

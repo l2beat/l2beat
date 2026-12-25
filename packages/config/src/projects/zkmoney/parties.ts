@@ -53,7 +53,7 @@ export const zkmoneyParties = defineParties({
     who: "Aztec Labs' services, Alchemy and XMTP",
     privacy: {
       sentiment: 'warning',
-      text: "Desktop sends Aztec Labs your account's key ID while the Accounts or Wallet screen is open and later the address of your refund. Aztec Labs can match the two by time. Keeping them apart takes two blocked servers, your own nodes and an IP-hiding route.",
+      text: "Desktop sends Aztec Labs your account's key ID while the Accounts or Wallet screen is open and later the address of your refund. Aztec Labs can match the two by time. The steps keep them apart with two blocked servers, your own nodes and an IP-hiding route.",
       sources: [
         {
           title: 'Requests of Desktop with and without both servers',

@@ -64,7 +64,7 @@ export function privacyPoolsParties(multisig: string) {
       who: "Ambire's RPC, fatlabs' CDN, 0xbow's list feed, Fast Relay and Cloaked Relay",
       privacy: {
         sentiment: 'warning',
-        text: "By default Ambire's RPC sees your depositing account and your recipient. Each relayer you ask sees recipient and amount. Keeping deposit and recipient apart takes a second browser profile and an IP-hiding route for the whole computer.",
+        text: "By default Ambire's RPC sees your depositing account and your recipient. Each relayer you ask sees recipient and amount. The steps keep deposit and recipient apart with a second browser profile and an IP-hiding route for the whole computer.",
         improvement: {
           to: 'good',
           text: 'Send the requests of each private account through its own Tor or Nym route inside Ambire. Give the check that looks for Ambire accounts among depositors a route of its own.',

@@ -59,7 +59,7 @@ export function tornadoCashParties(governanceDelay: number) {
         text: 'The app ships with a list of deposits and takes newer ones from The Graph. The Graph can leave one out to test whether it is yours. If it is, the app stops with an error before you withdraw.',
         improvement: {
           to: 'good',
-          text: "Read the deposits from the user's own Ethereum node when one is set.",
+          text: "Read the deposits from the user's own Ethereum node when one is set. End the scan at the newest block, since nodes reject requests past it.",
         },
         sources: [
           {
@@ -70,9 +70,18 @@ export function tornadoCashParties(governanceDelay: number) {
         ],
       },
       liveness: {
-        sentiment: 'good',
-        text: 'You can pick another relayer in the settings. Without any relayer you can send the withdrawal from your own wallet, which must have no link to the deposit.',
+        sentiment: 'warning',
+        text: 'If The Graph hides newer deposits, the app does not find yours. You then need the command line tool Tornado CLI and your own Ethereum node. If a relayer refuses, you can pick another or withdraw from a wallet with no link to the deposit.',
+        improvement: {
+          to: 'good',
+          text: "Read the deposits from the user's own Ethereum node when one is set. End the scan at the newest block, since nodes reject requests past it.",
+        },
         sources: [
+          {
+            title: 'Test without The Graph',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-network.md#newer-deposits-without-the-graph',
+            checked: '2026-12-25',
+          },
           {
             title: 'Choosing a listed or custom relayer',
             url: APP + 'store/relayer.js#L323-L393',
