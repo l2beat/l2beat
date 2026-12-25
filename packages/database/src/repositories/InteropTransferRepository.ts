@@ -1388,26 +1388,33 @@ export class InteropTransferRepository extends BaseRepository {
     }))
   }
 
+  /** The hashes of each transfer whose source and target match one item. */
   async getExistingItems(
     items: { srcTxHash: string; dstTxHash: string }[],
-  ): Promise<InteropTransferRecord[]> {
+  ): Promise<{ srcTxHash: string; dstTxHash: string }[]> {
     if (items.length === 0) return []
 
-    const rows = await this.db
+    // No index covers the hashes, so this scans the whole table. Hashing the
+    // items checks each row once, where an OR per item checks it against all.
+    const requested = sql<{ srcTxHash: string; dstTxHash: string }>`unnest(
+      ${items.map((item) => item.srcTxHash.toLowerCase())}::text[],
+      ${items.map((item) => item.dstTxHash.toLowerCase())}::text[]
+    )`.as<'item'>(sql`item("srcTxHash", "dstTxHash")`)
+
+    return await this.db
       .selectFrom('InteropTransfer')
-      .selectAll()
+      .select(['InteropTransfer.srcTxHash', 'InteropTransfer.dstTxHash'])
       .where((eb) =>
-        eb.or(
-          items.map((item) =>
-            eb.and([
-              eb('srcTxHash', '=', item.srcTxHash.toLowerCase()),
-              eb('dstTxHash', '=', item.dstTxHash.toLowerCase()),
-            ]),
-          ),
+        eb.exists(
+          eb
+            .selectFrom(requested)
+            .select(sql`1`.as('one'))
+            .whereRef('item.srcTxHash', '=', 'InteropTransfer.srcTxHash')
+            .whereRef('item.dstTxHash', '=', 'InteropTransfer.dstTxHash'),
         ),
       )
+      .$narrowType<{ srcTxHash: string; dstTxHash: string }>()
       .execute()
-    return rows.map(toRecord)
   }
 
   async deleteBefore(timestamp: UnixTime): Promise<number> {
