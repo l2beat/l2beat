@@ -11,6 +11,7 @@ import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscov
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { lidoParties } from './parties'
 
 const discovery = new ProjectDiscovery('lido')
 
@@ -92,16 +93,43 @@ const rageQuitPercent = Number(
   ) /
     10n ** 16n,
 )
+const timelock = 'EmergencyProtectedTimelock'
 const emergencyEnd = new Date(
   discovery.getContractValue<{ emergencyProtectionEndsAfter: number }>(
-    'EmergencyProtectedTimelock',
+    timelock,
     'getEmergencyProtectionDetails',
   ).emergencyProtectionEndsAfter * 1000,
 )
   .toISOString()
   .slice(0, 10)
 
+function assertSameSigners(first: string, second: string) {
+  const members = discovery.getContractValue<string[]>(first, '$members')
+  const other = discovery.getContractValue<string[]>(second, '$members')
+  assert(
+    members.length === other.length &&
+      members.every((signer) => other.includes(signer)),
+    `Lido committees ${first} and ${second} no longer share all signers. Review governance.`,
+  )
+}
+
+const activation = discovery.getContractValue<string>(
+  timelock,
+  'getEmergencyActivationCommittee',
+)
+const execution = discovery.getContractValue<string>(
+  timelock,
+  'getEmergencyExecutionCommittee',
+)
+assertSameSigners(activation, execution)
+
 const days = (n: number) => `${n} day${n === 1 ? '' : 's'}`
+const voteDays =
+  discovery.getContractValue<number>('Voting', 'voteTime') / UnixTime.DAY
+assert(Number.isInteger(voteDays), 'lido: vote length changed')
+const upgradeDays = voteDays + dgSubmitDays + dgScheduleDays
+const emergencyUpgradeDays = voteDays + dgSubmitDays
+const upgradeTiming = `A DAO upgrade takes at least ${days(upgradeDays)} from the start of its vote, or ${days(emergencyUpgradeDays)} if the emergency committees skip the last wait.`
 const stakeLimit = discovery.getContractValue<{
   maxStakeLimit: string
   maxStakeLimitGrowthBlocks: number
@@ -153,6 +181,23 @@ const circuitBreakerCommittee = discovery.getMultisigStats(
   'CircuitBreakerCommittee',
 )
 
+const reseal = discovery.getContractValue<string>(
+  'DualGovernance',
+  'getResealCommittee',
+)
+assertSameSigners('CircuitBreakerCommittee', reseal)
+const resealCommittee = discovery.getMultisigStats(reseal)
+const pausers = discovery.getContractValue<Record<string, string>>(
+  'CircuitBreaker',
+  '$pausersByPausable',
+)
+assert(
+  pausers[discovery.getContract('WithdrawalQueueERC721').address] ===
+    discovery.getContract('CircuitBreakerCommittee').address,
+  'lido: withdrawal queue pauser changed',
+)
+const pause = `The Circuit Breaker Committee (${circuitBreakerCommittee}) can stop new requests and finalization once for ${days(circuitBreakerPauseDays)}. The same signers form the Reseal Committee (${resealCommittee}). While ${vetoPercent}% of stETH objects to a proposal, they can make that pause permanent.`
+
 export const lido: BaseProject = {
   id: ProjectId('lido'),
   slug: 'lido',
@@ -168,7 +213,8 @@ export const lido: BaseProject = {
     unverifiedContracts: [],
   },
   display: {
-    description: `Lido is Ethereum’s largest liquid staking protocol. Users deposit ETH and receive stETH, a rebasing token whose supply tracks the protocol’s total pooled ETH staked across ${stakingModules} node-operator modules. Because staked ETH lives on the beacon chain, the core trust surface is the execution-layer↔consensus-layer boundary, bridged by a ${oracleQuorum}-of-${oracleMembers} oracle committee (bounded by on-chain sanity checks) and by trustless EIP-4788 beacon-root proofs. Withdrawal credentials are set by the protocol, so node operators cannot take user principal. Every protocol-critical change is controlled by the Lido DAO through Dual Governance, which gives stETH holders a veto and a rage-quit exit against DAO proposals over a ${dgSubmitDays}-day-plus timelock.`,
+    description:
+      'Stake ETH to receive stETH. Your balance changes with validator rewards and losses. Redeeming stETH through Lido requires an oracle committee to finalize your withdrawal.',
     detailedDescription: readProjectMarkdown('lido', 'detailedDescription', {
       oracleMembers,
       oracleQuorum,
@@ -179,10 +225,13 @@ export const lido: BaseProject = {
       vaultShareCap,
       externalRatioCap,
       dgSubmitDays,
-      dgScheduleDays,
+      voteDays,
+      scheduleDelay: days(dgScheduleDays),
       vetoPercent,
       rageQuitPercent,
       emergencyEnd,
+      activationThreshold: discovery.getMultisigStats(activation),
+      executionThreshold: discovery.getMultisigStats(execution),
     }),
     links: {
       websites: ['https://lido.fi/'],
@@ -192,6 +241,17 @@ export const lido: BaseProject = {
     },
     badges: [],
   },
+  parties: lidoParties({
+    upgradeDays,
+    emergencyUpgradeDays,
+    objectionPercent: vetoPercent,
+    rageQuitPercent,
+    oracleQuorum,
+    oracleMembers,
+    pauseDays: circuitBreakerPauseDays,
+    circuitBreakerCommittee,
+    resealCommittee,
+  }),
   defiInfo: {
     category: 'Liquid Staking',
     tvl: { source: 'l2beat' },
@@ -232,13 +292,13 @@ export const lido: BaseProject = {
         value: 'Permissionless',
         secondLine: `gated by DSM ${dsmQuorum}/${dsmGuardians}`,
         sentiment: 'good',
-        description: `Anyone can stake ETH for stETH, up to ${stakeLimitEth} ETH; deposits use up that limit and it refills over ${stakeLimitRefill}. Sending deposited ETH to new validators needs ${dsmQuorum} of ${dsmGuardians} guardian signatures, and any one guardian can pause that.`,
+        description: `Anyone can stake ETH for stETH, up to ${stakeLimitEth} ETH. Deposits use up that limit and it refills over ${stakeLimitRefill}. Sending pooled ETH to new validators needs ${dsmQuorum} of ${dsmGuardians} guardian signatures. Any guardian can pause these deposits.`,
       },
       operators: {
         value: 'Hybrid',
-        secondLine: 'no bond; CSM bonded',
+        secondLine: 'small or no bond; CSM bonded',
         sentiment: 'neutral',
-        description: `Most stake is run by curated operators who post no bond, so their slashing losses are shared by all holders. ${csm.nodeOperatorsCount} permissionless operators in the Community Staking Module, capped at ${csm.state.stakeShareLimit / 100}% of stake, post a bond that covers their penalties.`,
+        description: `Selected operators run most of the stake. They post no bond or a small one. All holders share larger slashing losses. ${csm.nodeOperatorsCount} permissionless operators in the Community Staking Module, capped at ${csm.state.stakeShareLimit / 100}% of stake, post a bond against penalties.`,
       },
       backing: {
         value: 'Protocol vault',
@@ -250,19 +310,19 @@ export const lido: BaseProject = {
         value: `${oracleQuorum} of ${oracleMembers}`,
         secondLine: `${oracleCadence} · ≤${maxPositiveRebasePercent}%`,
         sentiment: 'warning',
-        description: `A ${oracleQuorum}-of-${oracleMembers} oracle committee reports balances ${oracleCadence}, and each report can raise the rate by at most ${maxPositiveRebasePercent}%. If the committee stops, the rate and withdrawals freeze.`,
+        description: `A ${oracleQuorum}-of-${oracleMembers} oracle committee reports balances ${oracleCadence}, and each report can raise the rate by at most ${maxPositiveRebasePercent}%. If the committee stops, the rate stops updating and new withdrawals cannot finalize.`,
       },
       exit: {
         value: 'Oracle-gated',
         secondLine: `${oracleCadence} batches · pausable`,
         sentiment: 'warning',
-        description: `Each oracle report finalizes a batch of eligible withdrawal requests, at the lower of the request and report rate. When the buffer cannot cover the queue, requests wait for validators to exit, which can take days, and during mass slashing the oracle's bunker mode holds finalization until losses are known. A ${circuitBreakerCommittee} committee can pause the queue for ${days(circuitBreakerPauseDays)}, and another can extend that indefinitely.`,
+        description: `Requests settle at the lower of the request and finalization rates. A shortfall in available ETH can add weeks while validators exit. After mass slashing, finalization can wait until losses are known. ${pause}`,
       },
       upgrades: {
         value: 'Lido DAO',
-        secondLine: `${dgSubmitDays + dgScheduleDays}d min · stETH veto`,
+        secondLine: `${upgradeDays}d with the vote · collective delay`,
         sentiment: 'neutral',
-        description: `Code changes go through Dual Governance and take at least ${days(dgSubmitDays + dgScheduleDays)}. Holders locking ${vetoPercent}% of stETH delay a change; at ${rageQuitPercent}% they can exit before it applies. Until ${emergencyEnd}, emergency committees can freeze execution.`,
+        description: `${upgradeTiming} Holders locking ${vetoPercent}% of stETH delay a change. At ${rageQuitPercent}% the group can exit before it applies. Holders below the threshold need others to join. Until ${emergencyEnd}, emergency committees can freeze execution.`,
       },
     },
   },
@@ -284,28 +344,28 @@ export const lido: BaseProject = {
     risks: [
       {
         category: 'Funds can be stolen if',
-        text: 'the Lido DAO passes a malicious upgrade through Dual Governance and stETH holders fail to veto (≥1%) or rage-quit (≥10%) within the timelock delay.',
+        text: `the DAO upgrades the contracts before holders lock enough stETH to delay execution (${vetoPercent}%) or trigger a group exit (${rageQuitPercent}%).`,
         isCritical: true,
       },
       {
         category: 'Funds can be stolen if',
-        text: 'the emergency committees reset governance to the no-veto fallback and an LDO majority then pushes an upgrade the stETH-holder veto would otherwise have blocked.',
+        text: 'the emergency committees reset governance and an LDO majority passes an upgrade without giving stETH holders a chance to delay it.',
       },
       {
         category: 'Funds can be stolen if',
-        text: 'a quorum of Deposit Security Module guardians colludes with a node operator to sign off a deposit batch that front-runs freshly-deposited ETH with attacker withdrawal credentials (bounded per block by the max deposits per block).',
+        text: 'a quorum of Deposit Security Module guardians approves a deposit to validators that a node operator has already registered under their own withdrawal address.',
       },
       {
         category: 'Funds can lose value if',
-        text: 'the oracle committee quorum misreports — bounded per report by the OracleReportSanityChecker (rebase and consensus-layer balance-change clamps), so mispricing is capped.',
+        text: 'the oracle committee misreports validator balances within the limits the OracleReportSanityChecker allows for each report.',
       },
       {
         category: 'Funds can be frozen if',
-        text: 'the oracle committee stops submitting reports, since withdrawals can only be finalized inside the oracle report — recovery requires a governance action.',
+        text: 'the oracle committee stops reporting and governance fails to restore the quorum needed to finalize withdrawals.',
       },
       {
         category: 'Funds can lose value if',
-        text: 'node operators go offline or are slashed; the loss is socialized to all stETH holders through a smaller rebase, pooled (NOR/SDVT) operators post no bond to absorb it, and correlated mass-slashing raises the per-validator penalty.',
+        text: 'node operators go offline or are slashed and no bond covers the penalty. All stETH holders share that loss. Slashing many validators at once raises the penalty for each.',
       },
     ],
   },

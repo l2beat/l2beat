@@ -1,0 +1,182 @@
+{
+  "AeroBasicExecutor": {
+    "hash": "0x4923d8906aa01f33e0b63a23e26142d1f483f4005b6b254a4800d18c9d9edeb7",
+    "address": "eth:0x9929EE6e01C0d599C4b791c6D6093293b05Ea91C",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "BalancerV2Executor": {
+    "hash": "0x25a0610fa81644e68f1ce767a9b8614653957dc8439d8ab12934873761b123f7",
+    "address": "eth:0x38e6Dca40C5c96Ca4F5e3F7583571E723F11836f",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "BalancerV3Executor": {
+    "hash": "0x1ae77da06a37277540e13c992f343897ed9f4b156a12df7ce0599293311bd6ae",
+    "address": "eth:0xf9AE8127E35612DA9d750058fCf61f326E00cA10",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "BebopExecutor": {
+    "hash": "0x936584afe89e84c36f514ca0614fad6ab6ff8d7d91f9720d69bd9ed7a90b14ab",
+    "address": "eth:0x69eae6eb2C924567912fBC435b915663c9D3D11e",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "BopAMMExecutor": {
+    "hash": "0x9a6f5c95dc6daee501f4c07701164c0be989ed2030e132d22870f1f8118a23e3",
+    "address": "eth:0x63A1ffF3A4b6e93D5687f7B340Ff51bA3a88901C",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "CurveExecutor": {
+    "hash": "0xe1b71f46787bc663ad6a92120a9f848909d981df720cde7520b1122e18364f81",
+    "address": "eth:0x315C10bB1456D2f437d6fAFD67bcA7B5ceA6B3B7",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "CurveExecutor_c355a20d": {
+    "hash": "0xc355a20d48afe34f7d41a32b80fdb73c12db2f51c4148bdd77d81a0c8e59f123",
+    "address": "eth:0xF7561795536Ede0f4122BeD2Cc9328511E1f7135",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "DollarStoreExecutor": {
+    "hash": "0xa1424597993aabf0e2f1f3c5c305564312fd110804fd880a96ab446995979652",
+    "address": "eth:0x18e71F60393CC77DC7C418E1C8072ecEB877BBd5",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "ERC4626Executor": {
+    "hash": "0x350072ad7d97b8ad42cd4b67800ee3893b9b15e56f9e6b6b5c4eb835d81ea97f",
+    "address": "eth:0xeE2452ce461EA71e15F06aF8055FFAAd4B7B90ae",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "EkuboExecutor": {
+    "hash": "0xb29a981d714cd1b3f643818be8545358c5113e23a116dbbbaeffb7d0fb7b8b50",
+    "address": "eth:0xfee95e97db5FdFcde672B9A06F4be87032Dd7689",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "EkuboV3Executor": {
+    "hash": "0x2022dec05aa8f1e6fc6c24b73169a0af62379ff83956dab832b22d945de1f6c1",
+    "address": "eth:0xC03CC4ec87B999f28172840fc402b3216906Cc5f",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "EtherfiExecutor": {
+    "hash": "0x37f5751b85be425cec0b8ad72135930531e5ab99ecd458dd5556023bf0e20ba0",
+    "address": "eth:0xA96354Bb15c3914d33332C6b898f801BabE7B814",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "EuclidExecutor": {
+    "hash": "0xaa6a0a336589dbf167b5122ea2b5918baf94b1f45660bbae318eb761fcd07a3d",
+    "address": "eth:0xdF9317B0b37Ac12C5B7e6cbA0189b5A26bD971b0",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "FermiSwapExecutor": {
+    "hash": "0xffe38caec93d6c337124832388eb1bc3a47f579e92e62d094ac2fad84c4fc2b4",
+    "address": "eth:0xe2c352232127AfC9803e7eD79F129E458B20925e",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "FluidV1Executor": {
+    "hash": "0x288935cfd120c825459660b4c141552c90491e571c1e4ca5f54c3c8a5d500daf",
+    "address": "eth:0xAB081CBB3c88219A030928Ece277feAd99cAB742",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "HashflowExecutor": {
+    "hash": "0x366e777cd346b1930c98798ab8b13ddd763dcd500ab079b3f228511e15eb36bd",
+    "address": "eth:0x67336209a32e14F52Ea3466A2064C49885CD5A0b",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "LidoV4Executor": {
+    "hash": "0x97519a55b06aaf1a5f7797bbdab22d41565f557b8e7f6b2083c2e99810776a79",
+    "address": "eth:0xbf33aa159aF2d96f4A10937B83Da8409264A760f",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "LiquidityPartyExecutor": {
+    "hash": "0xf52cf23c267b6daa37e3a34f5eb9a3296265c1254430df71a5ee970156c8adaf",
+    "address": "eth:0x95cA663A10736A748981139F3071cdb21BAAC954",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "LiquoriceExecutor": {
+    "hash": "0xd1bd92280b72a4b4362f48ff799ae674bcc96b2f02f2bf7e8d1e7381cb1c459a",
+    "address": "eth:0x8FD1749a1AB8d3b1Faa44902F89feB4caEb1df50",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "MaverickV2Executor": {
+    "hash": "0x5b34a7ddbac757be0b6279421840e6a1ed860f3c3edf1d45363bda95ffc8e27b",
+    "address": "eth:0xeCD7D651C0D5E477018c0949a01a46350461c8ED",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "NativeExecutor": {
+    "hash": "0x69a23ffa6466f55d917bf578311b9c2b149683da3778a61f10849f2e19321e2c",
+    "address": "eth:0x4bC907e3e487F1C7b5C5414D1ac828bc0eCdA522",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "NativeWrapExecutor": {
+    "hash": "0x0dcf67e457f2bbf915a15320c66ce6de6fe380edf30100376a1ca98ae51781c1",
+    "address": "eth:0x8FD892DD5F8E153fe15cc3A7567E18ed6f7b1E0A",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "PropAMMExecutor": {
+    "hash": "0xc21f2ace945e619ca8addf09f0393c35a8ba1db4376c2635f8c2f0d2d53a97e0",
+    "address": "eth:0xc196f22d69d41A2B1DbF6ef8d28C09bc2CA4E4fa",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "RingSwapV2Executor": {
+    "hash": "0x9072a44532e8b31722abbedda6b983a5baf8a870c26fb20d4ec54c1d6c8cece5",
+    "address": "eth:0x08BA9E85c8944098DEAacE0E164b7EC379A7e810",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "RocketpoolExecutor": {
+    "hash": "0xd0ab94bb6565a946a598d4d84f89f9ea8cf8d9b6691c42079a4dfeacb995590e",
+    "address": "eth:0xDa551e2AA856101ea172F0F6eFE25bF27DfdF9e0",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "SkyExecutor": {
+    "hash": "0x14f21cc734c4d3336b7b1f2a0ba9dbe07d338d53ce353df427ac994c50970873",
+    "address": "eth:0x03AD6010948Ac034c0BbF7E449217798B4504E1D",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "TychoSubsidizingExecutor": {
+    "hash": "0x82e4ef6916a3c4a6a5a25ab5fc4e3bbe27552d61ddf59c38f065953c91181aff",
+    "address": "eth:0x38eD3945e574Ff7C390fa03F16d0dF554a37D789",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "UniswapV2Executor": {
+    "hash": "0x04bc04e4fc3be8de917d05190ed8c0260ad957155cc49aebd1d07428ab150a45",
+    "address": "eth:0x0017c84f2B3414514B67Bfc9a63830c8E0E690d0",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "UniswapV3Executor": {
+    "hash": "0x715d2ac38749ae334a27d0be3e8dc444e189d5aab134ea3ed537f60baed3ba17",
+    "address": "eth:0x667cB014F2b3C470b53089d984c3CCA840d23052",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  },
+  "UniswapV4Executor": {
+    "hash": "0xeb7599adb4519257158eda75c184a181655b5a11a7cc273198e2f8dc8473bebd",
+    "address": "eth:0xD2798b649E965E5d33FD7D36C87b1fD6709d0B04",
+    "chain": "ethereum",
+    "blockNumber": 26629279
+  }
+}
