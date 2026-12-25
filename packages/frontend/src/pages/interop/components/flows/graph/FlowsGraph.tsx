@@ -6,6 +6,7 @@ import { ChainBubblesLayer } from './ChainBubblesLayer'
 import { FlowsLogo } from './FlowsLogo'
 import { ParticleLayer } from './ParticleLayer'
 import { computeGraphLayout } from './utils/computeGraphLayout'
+import { pauseWhileOffscreen } from './utils/pauseWhileOffscreen'
 
 interface FlowsGraphProps {
   interopChains: InteropChainWithIcon[]
@@ -44,6 +45,7 @@ export function FlowsGraph({
 
   return (
     <svg
+      ref={pauseWhileOffscreen}
       width={size}
       height={size}
       viewBox={`0 0 ${size} ${size}`}
