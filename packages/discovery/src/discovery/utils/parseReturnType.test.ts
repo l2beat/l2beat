@@ -20,7 +20,6 @@ function TupleE(type: Type, name?: string): any {
 }
 
 describe(toInternalType.name, () => {
-
   it('handles multiple solidity base types with names, where one missing', () => {
     expect(
       parseReturnType('(uint256 A, address, bytes32 C, uint256 D)'),

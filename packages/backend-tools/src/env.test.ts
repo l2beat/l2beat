@@ -11,7 +11,6 @@ describe(Env.name, () => {
   })
 
   describe(Env.prototype.string.name, () => {
-
     it('returns the fallback if the variable is not present', () => {
       const env = new Env({})
       const result = env.string('TEST_A', 'bar')

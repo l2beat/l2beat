@@ -12,7 +12,6 @@ describe('aggregation', () => {
   const timestamp = UnixTime.now()
 
   describe(getAggregatedTransfer.name, () => {
-
     it('aggregates multiple transfers correctly', () => {
       const transfers: InteropTransferRecord[] = [
         createTransfer({
@@ -530,7 +529,6 @@ describe('aggregation', () => {
   })
 
   describe(getAggregatedTokens.name, () => {
-
     it('excludes undefined durations from token duration stats', () => {
       const transfers: InteropTransferRecord[] = [
         createTransfer({

@@ -8,7 +8,6 @@ import {
 } from './graphProjection'
 
 describe(getGraphProjection.name, () => {
-
   it('keeps a node with another visible incoming field', () => {
     const nodes = [
       makeNode('first', [['large[0]', 'target']], ['large[0]']),

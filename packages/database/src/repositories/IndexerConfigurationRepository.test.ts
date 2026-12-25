@@ -20,7 +20,6 @@ describeDatabase(IndexerConfigurationRepository.name, (db) => {
   })
 
   describe(IndexerConfigurationRepository.prototype.upsertMany.name, () => {
-
     describe('updates existing record', () => {
       const columns = [
         { column: 'indexerId', value: 'new-indexer' },

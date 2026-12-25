@@ -2,7 +2,6 @@ import { expect } from 'earl'
 import { sumCostValues } from './sumCostValues'
 
 describe('sumValues', () => {
-
   it('should sum multiple records correctly', () => {
     const records = [
       {

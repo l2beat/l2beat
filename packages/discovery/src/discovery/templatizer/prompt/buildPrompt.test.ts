@@ -410,7 +410,6 @@ describe(buildPrompt.name, () => {
 })
 
 describe(draftJsonSchema.name, () => {
-
   it('is V1’s template field cut to handler, edit and reason, handler one of the documented types', () => {
     const schema = draftJsonSchema() as {
       definitions: Record<string, unknown>

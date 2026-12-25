@@ -2,7 +2,7 @@ import { parseAbiParameter } from 'abitype'
 import { expect } from 'earl'
 import { describe } from 'mocha'
 import { encodeAbiParameters } from 'viem'
-import { decodeType, type ParsedType, parseType, } from './decode'
+import { decodeType, type ParsedType, parseType } from './decode'
 
 describe(decodeType.name, () => {
   it('uint', () => {

@@ -2,7 +2,6 @@ import { expect } from 'earl'
 import { parseRelayApiKeys } from './interop'
 
 describe(parseRelayApiKeys.name, () => {
-
   it('trims, drops empty entries and deduplicates', () => {
     expect(
       parseRelayApiKeys(' first-key, second-key, first-key, , second-key '),

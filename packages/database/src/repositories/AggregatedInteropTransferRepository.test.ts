@@ -869,7 +869,6 @@ describeDatabase(AggregatedInteropTransferRepository.name, (db) => {
   describe(
     AggregatedInteropTransferRepository.prototype.getByChainsAndTimestamp.name,
     () => {
-
       it('returns records matching multiple srcChains and dstChains at same timestamp', async () => {
         const record1 = record({
           id: 'id1',

@@ -14,11 +14,7 @@ import {
   shake256Permutations,
 } from './keccak'
 import { keyGen } from './keyGen'
-import {
-  bottomOffset,
-  forsOffset,
-  topOffset,
-} from './serialization'
+import { bottomOffset, forsOffset, topOffset } from './serialization'
 import { type SignResult, sign, signWithSecretKey } from './sign'
 import { TRACE_STEPS, verifyTrace } from './trace'
 import type { Layer } from './types'

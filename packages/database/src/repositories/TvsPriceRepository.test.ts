@@ -12,7 +12,6 @@ describeDatabase(TvsPriceRepository.name, (db) => {
   })
 
   describe(TvsPriceRepository.prototype.upsertMany.name, () => {
-
     it('updates existing records on conflict', async () => {
       const initialRecords = [
         tvsPrice('a', 'eth', UnixTime(100), 1000.5),

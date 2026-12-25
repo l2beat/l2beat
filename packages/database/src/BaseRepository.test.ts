@@ -62,7 +62,6 @@ describeDatabase(BaseRepository.name, (db) => {
   })
 
   describe('transactions', () => {
-
     it('runs at the isolation level it asks for', async () => {
       const level = await db.transaction(async () => {
         const { rows } = await sql<{

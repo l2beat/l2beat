@@ -1,11 +1,7 @@
 import { expect } from 'earl'
-import {
-  describeSignal,
-  formatInteropChartReasons,
-} from './formatter'
+import { describeSignal, formatInteropChartReasons } from './formatter'
 
 describe(describeSignal.name, () => {
-
   it('labels the action by the sign of the change, not the signal kind', () => {
     // Robust-Z spike can fire on a sharp drop when prior history is tight.
     // The action word must follow the actual direction.

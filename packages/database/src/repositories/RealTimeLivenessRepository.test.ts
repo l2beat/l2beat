@@ -2,9 +2,7 @@ import { createTrackedTxId } from '@l2beat/shared'
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { describeDatabase } from '../test/database'
-import {
-  RealTimeLivenessRepository,
-} from './RealTimeLivenessRepository'
+import { RealTimeLivenessRepository } from './RealTimeLivenessRepository'
 
 describeDatabase(RealTimeLivenessRepository.name, (db) => {
   const repository = db.realTimeLiveness

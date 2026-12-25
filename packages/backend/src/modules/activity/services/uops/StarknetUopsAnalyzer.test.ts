@@ -23,7 +23,6 @@ describe(StarknetUopsAnalyzer.name, () => {
   })
 
   describe(StarknetUopsAnalyzer.prototype.getOperationsCount.name, () => {
-
     it('should handle block number lower than 3000', () => {
       const tx = mockTx('INVOKE', ['0x3', '0x12123'])
       const result = analyzer.getOperationsCount(tx, 100)

@@ -3,7 +3,6 @@ import { shapeMatches } from './shapeMatching'
 
 describe('shapeMatches', () => {
   describe('primitives', () => {
-
     it('matches null', () => {
       expect(shapeMatches(null, null)).toEqual(true)
     })

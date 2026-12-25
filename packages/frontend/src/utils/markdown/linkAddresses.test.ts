@@ -133,7 +133,6 @@ describe(linkAddresses.name, () => {
   })
 
   describe('edge cases', () => {
-
     it('should handle multiple chains', () => {
       const ethAddress = ChainSpecificAddress(
         'eth:0x1111111111111111111111111111111111111111',

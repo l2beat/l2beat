@@ -4,10 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'fs'
 import { join } from 'path'
 import { getDiscoveryPaths } from '../config/getDiscoveryPaths'
 import { DiffHistoryParser } from './DiffHistoryParser'
-import {
-  getDiffHistoryChanges,
-  stripChainPrefixes,
-} from './diffHistoryChanges'
+import { getDiffHistoryChanges, stripChainPrefixes } from './diffHistoryChanges'
 
 const parser = new DiffHistoryParser()
 const ADDRESS = '0x4Dbd4fc535Ac27206064B68FfCf827b0A60BAB3f'

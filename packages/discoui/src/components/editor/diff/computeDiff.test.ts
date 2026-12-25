@@ -3,7 +3,6 @@ import { expect } from 'earl'
 import { computeDiff } from './computeDiff'
 
 describe('computeDiff', () => {
-
   it('diffs whole lines, then the characters inside them', () => {
     const result = computeDiff('x = 1;\nkeep', 'x = 2;\nkeep', false)
     expect(result.lineChanges).toEqual([mapping([1, 2], [1, 2])])

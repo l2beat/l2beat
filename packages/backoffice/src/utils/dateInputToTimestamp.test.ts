@@ -14,7 +14,6 @@ function withTimezone(tz: string, fn: () => void) {
 }
 
 describe(dateInputToTimestamp.name, () => {
-
   for (const tz of TIMEZONES) {
     it(`is timezone-independent (TZ=${tz})`, () => {
       withTimezone(tz, () => {

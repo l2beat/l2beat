@@ -135,7 +135,6 @@ describe('dates', () => {
   })
 
   describe(getNextDateForDayOfWeek.name, () => {
-
     for (const tz of TIMEZONES) {
       it(`uses the UTC day regardless of process timezone (TZ=${tz})`, () => {
         withTimezone(tz, () => {

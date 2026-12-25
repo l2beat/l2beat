@@ -97,7 +97,6 @@ describe(toFieldHex.name, () => {
 })
 
 describe(diffApprovedList.name, () => {
-
   it('reports removed leaves and keeps them as off the list', () => {
     const state = emptyApprovedListState()
     diffApprovedList(state, ['a', 'b', 'c'])

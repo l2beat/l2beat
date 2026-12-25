@@ -14,7 +14,6 @@ function withTimezone(tz: string, fn: () => void) {
 }
 
 describe(timestampToDateInput.name, () => {
-
   for (const tz of TIMEZONES) {
     it(`returns the UTC calendar day regardless of process timezone (TZ=${tz})`, () => {
       withTimezone(tz, () => {

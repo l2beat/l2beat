@@ -340,7 +340,6 @@ describe(EventHandler.name, () => {
   })
 
   describe('setting fetch', () => {
-
     it('groups by and filters on a nested struct field via dot-notation index', async () => {
       const D1 = `0x${'11'.repeat(32)}`
       const D2 = `0x${'22'.repeat(32)}`

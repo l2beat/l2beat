@@ -48,7 +48,6 @@ describe(SyncOptimizer.name, () => {
   })
 
   describe(SyncOptimizer.prototype.getTimestampsToSync.name, () => {
-
     it('respects to', () => {
       const syncOptimizer = new SyncOptimizer(CLOCK)
 

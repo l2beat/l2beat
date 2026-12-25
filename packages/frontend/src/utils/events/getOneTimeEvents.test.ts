@@ -233,7 +233,6 @@ describe(getOneTimeEvents.name, () => {
     })
 
     describe('cancelledAt', () => {
-
       it('cancels an event for given days', () => {
         const event: RecurringEvent = recurringEventMock({
           data: {

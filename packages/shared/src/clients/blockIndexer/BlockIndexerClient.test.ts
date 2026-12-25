@@ -211,7 +211,6 @@ describe(BlockIndexerClient.name, () => {
   })
 
   describe(BlockIndexerClient.prototype.call.name, () => {
-
     it('does not add api key for blockscout', async () => {
       const httpClient = mockObject<HttpClient>({
         async fetch(url) {

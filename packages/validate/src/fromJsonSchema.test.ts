@@ -213,7 +213,6 @@ describe('fromJsonSchema', () => {
   })
 
   describe('round-trip conversion', () => {
-
     it('complex nested validator round-trips', () => {
       const original = v.object({
         users: v.array(

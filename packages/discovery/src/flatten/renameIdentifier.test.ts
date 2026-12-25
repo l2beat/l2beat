@@ -3,7 +3,6 @@ import { expect } from 'earl'
 import { renameIdentifiers } from './renameIdentifier'
 
 describe(renameIdentifiers.name, () => {
-
   it('renames multiple occurrences of the same identifier', () => {
     const src = [
       'contract Foo {',
@@ -81,7 +80,6 @@ describe(renameIdentifiers.name, () => {
   })
 
   describe('with leading comments', () => {
-
     it('renames correctly with leading whitespace and comments mixed', () => {
       const src =
         '  \n// comment\n  /* block */\ncontract Foo { function bar(Token t) public {} }'

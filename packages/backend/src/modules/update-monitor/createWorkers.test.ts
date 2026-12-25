@@ -19,7 +19,6 @@ describe('createWorkerPool', () => {
   })
 
   describe('basic execution', () => {
-
     it('handles empty task array', async () => {
       const workerPool = createWorkerPool({
         workerCount: 2,
@@ -225,7 +224,6 @@ describe('createWorkerPool', () => {
   })
 
   describe('total run timeout', () => {
-
     // Methodology: one worker, so at the run timeout task 0 is done, task 1
     // is running and tasks 2-3 never started.
     it('reports every task exactly once after a run timeout', async () => {

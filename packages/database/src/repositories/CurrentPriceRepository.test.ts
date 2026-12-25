@@ -13,7 +13,6 @@ describeDatabase(CurrentPriceRepository.name, (database) => {
   })
 
   describe(CurrentPriceRepository.prototype.upsertMany.name, async () => {
-
     it('updates if exists', async () => {
       await repository.upsertMany([mock('A', 1), mock('B', 2)])
       await repository.upsertMany([mock('A', 2), mock('B', 3)])

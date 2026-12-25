@@ -11,7 +11,6 @@ describe('BLIP env operator', () => {
   }
 
   describe('reading values', () => {
-
     it('ignores the piped input value', () => {
       expect(executeBlip({ timestamp: 1 }, ['env', 'timestamp'], env)).toEqual(
         1_700_000_000,

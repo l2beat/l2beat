@@ -10,7 +10,6 @@ describeTokenDatabase(ChainRepository.name, (db) => {
   })
 
   describe(ChainRepository.prototype.insert.name, () => {
-
     it('inserts a chain record with aliases', async () => {
       const record = mockChain({
         name: 'ethereum',

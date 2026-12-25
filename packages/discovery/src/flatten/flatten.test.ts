@@ -1695,7 +1695,6 @@ describe('flatten', () => {
   })
 
   describe('leading comments preservation', () => {
-
     it('includes leading NatSpec comments with includeAll', () => {
       const file = sol(
         'Root.sol',
@@ -1737,7 +1736,6 @@ describe('flatten', () => {
   // the flat file are kept. Two cases remain skipped as known limitations of
   // the current (Approach B / receiver-aware) implementation.
   describe('minimal interface generation', () => {
-
     it('drops unused public state variable getters from a generated interface', () => {
       const file = sol(
         'Root.sol',

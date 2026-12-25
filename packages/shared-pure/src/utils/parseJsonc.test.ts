@@ -2,7 +2,6 @@ import { expect } from 'earl'
 import { parseJsonc } from './parseJsonc.js'
 
 describe(parseJsonc.name, () => {
-
   describe('comments', () => {
     it('ignores line comments around and between object entries', () => {
       const input = String.raw`

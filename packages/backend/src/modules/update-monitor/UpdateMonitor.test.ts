@@ -464,7 +464,6 @@ describe(UpdateMonitor.name, () => {
   })
 
   describe(UpdateMonitor.prototype.getPreviousDiscovery.name, () => {
-
     it('gets repository entry', async () => {
       const committed = {
         ...mockProject,

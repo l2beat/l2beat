@@ -102,7 +102,6 @@ describe(CoingeckoClient.name, () => {
   })
 
   describe(CoingeckoClient.prototype.getCoinList.name, () => {
-
     it('accepts null symbol and name without platforms', async () => {
       const http = mockObject<HttpClient>({
         fetch: async (): Promise<json> => [
@@ -165,7 +164,6 @@ describe(CoingeckoClient.name, () => {
   })
 
   describe(CoingeckoClient.prototype.query.name, () => {
-
     it('constructs a correct url with api key', async () => {
       const http = mockObject<HttpClient>({
         async fetch(url) {

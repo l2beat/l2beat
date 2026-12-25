@@ -69,7 +69,6 @@ describe(Clock.name, () => {
   })
 
   describe(Clock.prototype.getLastHour.name, () => {
-
     it('uses the specified delay', () => {
       setTime('13:05:48')
       const clock = new Clock(0, 10 * 60)

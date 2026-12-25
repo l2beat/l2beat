@@ -27,7 +27,6 @@ describe(indexerReducer.name, () => {
     })
 
     describe('parent not initialized', () => {
-
       it('skips the height check', () => {
         const initState = getInitialState(1)
         const [state, effects] = reduceWithIndexerReducer(initState, [
@@ -699,7 +698,6 @@ describe(indexerReducer.name, () => {
     })
 
     describe('fatal errors', () => {
-
       it('does not remember requested ticks', () => {
         const initState = getInitialState(0)
         const [state, effects] = reduceWithIndexerReducer(initState, [

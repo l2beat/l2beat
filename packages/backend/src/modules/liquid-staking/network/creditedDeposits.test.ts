@@ -1,9 +1,6 @@
 import { expect, mockFn } from 'earl'
 import { utils } from 'ethers'
-import {
-  type DepositsRpc,
-  readCreditedDeposits,
-} from './creditedDeposits'
+import { type DepositsRpc, readCreditedDeposits } from './creditedDeposits'
 
 const ETH = 10n ** 18n
 

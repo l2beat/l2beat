@@ -25,7 +25,6 @@ function runAgent(script: string, handlers: Partial<AcpHandlers>) {
 }
 
 describe(AcpConnection.name, () => {
-
   it('drops an answer that settles after closing', async () => {
     let answer: (result: unknown) => void = () => {}
     let asked: () => void = () => {}

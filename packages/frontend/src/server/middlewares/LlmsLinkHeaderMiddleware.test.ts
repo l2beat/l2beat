@@ -1,9 +1,7 @@
 import { expect } from 'earl'
 import express from 'express'
 import { fetchFromRouter } from '~/test/fetchFromRouter'
-import {
-  LlmsLinkHeaderMiddleware,
-} from './LlmsLinkHeaderMiddleware'
+import { LlmsLinkHeaderMiddleware } from './LlmsLinkHeaderMiddleware'
 
 // Method: mount the middleware before a project route that answers with the
 // status named in the slug, then read the Link header over HTTP. The URL

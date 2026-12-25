@@ -33,7 +33,6 @@ describe(DaBeatStatsProvider.name, () => {
   })
 
   describe(DaBeatStatsProvider.prototype.getEthereumStats.name, () => {
-
     it('throws error when BeaconChain client is not provided', async () => {
       const provider = new DaBeatStatsProvider(undefined)
 

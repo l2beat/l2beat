@@ -11,10 +11,7 @@ import {
 } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
 import type { UpdateMessagesService } from './UpdateMessagesService'
-import {
-  generateTemplatizedStatus,
-  UpdateNotifier,
-} from './UpdateNotifier'
+import { generateTemplatizedStatus, UpdateNotifier } from './UpdateNotifier'
 
 const TIMESTAMP = UnixTime.now()
 

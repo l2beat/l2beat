@@ -216,7 +216,6 @@ describe(getCheckBlock.name, () => {
 })
 
 describe(toCurveVerifyingDay.name, () => {
-
   it('lists the transaction types not known to be secp256k1-signed', () => {
     expect(toCurveVerifyingDay(ROW).unknownTxTypes).toEqual([])
     expect(

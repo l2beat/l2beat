@@ -22,7 +22,6 @@ describe('LeveledCache', () => {
   })
 
   describe('set method', () => {
-
     it('should handle set operations when one cache succeeds and the other fails', async () => {
       const key = 'testKey'
       const value = 'testValue'

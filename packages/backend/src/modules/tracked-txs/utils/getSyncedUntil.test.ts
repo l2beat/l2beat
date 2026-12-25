@@ -12,7 +12,6 @@ type Configuration = Omit<
 >
 
 describe(getSyncedUntil.name, () => {
-
   it('returns undefined if no lastSyncedTimestamp', () => {
     const result = getSyncedUntil([
       mockObject<Configuration>({

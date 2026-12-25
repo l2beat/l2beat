@@ -2,7 +2,6 @@ import { expect } from 'earl'
 import { diff } from './diff'
 
 describe('diff', () => {
-
   it('same arrays with primitives', () => {
     expect(diff([1, 2, 3], [1, 2, 3])).toEqual([])
     expect(diff([1n, 2n, 3n], [1n, 2n, 3n])).toEqual([])
@@ -127,7 +126,6 @@ describe('diff', () => {
   })
 
   describe('edge cases', () => {
-
     it('change of Date instances inside an array', () => {
       expect(diff([new Date(1)], [new Date(2)])).toEqual([
         { kind: 'change', path: [0], lhs: new Date(1), rhs: new Date(2) },

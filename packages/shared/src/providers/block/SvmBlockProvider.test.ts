@@ -5,7 +5,6 @@ import { SvmBlockProvider } from './SvmBlockProvider'
 
 describe(SvmBlockProvider.name, () => {
   describe(SvmBlockProvider.prototype.getBlockWithTransactions.name, () => {
-
     it('calls other client when there are errors', async () => {
       const client_one = mockObject<SvmBlockClient>({
         getBlockWithTransactions: mockFn().rejectsWith(new Error()),
@@ -60,7 +59,6 @@ describe(SvmBlockProvider.name, () => {
   })
 
   describe(SvmBlockProvider.prototype.getSlotNumberAtOrBefore.name, () => {
-
     it('calls other client when there are errors', async () => {
       const client = mockObject<SvmBlockClient>({
         getLatestSlotNumber: async () => 1000,

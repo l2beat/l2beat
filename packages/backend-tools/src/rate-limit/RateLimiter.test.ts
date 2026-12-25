@@ -8,7 +8,6 @@ import {
 } from './RateLimiter'
 
 describe(RateLimiter.name, () => {
-
   it('uses one wake-up timer while concurrent workers keep the queue busy', async () => {
     const clock = FakeTimers.install({ now: 10_000 })
     const rateLimiter = new RateLimiter({ callsPerMinute: 6_000 })

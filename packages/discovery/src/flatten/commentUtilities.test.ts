@@ -3,7 +3,6 @@ import { expect } from 'earl'
 import { findLeadingCommentStart } from './commentUtilities'
 
 describe(findLeadingCommentStart.name, () => {
-
   it('returns start when only whitespace precedes (no comments)', () => {
     const source = '    contract Foo {}'
     const start = 4 // index of 'c' in 'contract'

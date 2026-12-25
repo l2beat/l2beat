@@ -284,7 +284,6 @@ describe(PrivacyPriceIndexer.name, () => {
   })
 
   describe(PrivacyPriceIndexer.idToConfigurationId.name, () => {
-
     it('is deterministic for the same priceId', () => {
       const id1 = PrivacyPriceIndexer.idToConfigurationId({
         priceId: 'ethereum',

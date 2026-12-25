@@ -100,7 +100,6 @@ describe(MulticallV3Client.name, () => {
   })
 
   describe('decode', () => {
-
     it('handles failed responses', () => {
       const mockResponseData = utils.defaultAbiCoder.encode(
         ['tuple(bool success, bytes returnData)[]'],

@@ -433,7 +433,6 @@ describe(pickClosestValues.name, () => {
 })
 
 describe(generateRangesToCallHourly.name, () => {
-
   it('180 days', () => {
     const start = UnixTime.fromDate(new Date('2021-07-01T00:00:00Z'))
 

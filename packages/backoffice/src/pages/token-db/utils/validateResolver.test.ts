@@ -21,7 +21,6 @@ describe('validateResolver', () => {
   })
 
   describe('array validation', () => {
-
     it('returns multiple errors for multiple invalid array items', () => {
       const schema = v.object({
         tags: v.array(v.string()),
@@ -72,7 +71,6 @@ describe('validateResolver', () => {
   })
 
   describe('complex validation scenarios', () => {
-
     it('returns errors for multiple nested invalid fields', () => {
       const schema = v.object({
         title: v.string(),
@@ -125,7 +123,6 @@ describe('validateResolver', () => {
   })
 
   describe('custom validation with check', () => {
-
     it('keeps top-level errors for checked arrays', () => {
       const schema = v.object({
         aliases: v

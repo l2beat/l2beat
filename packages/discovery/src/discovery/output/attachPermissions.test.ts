@@ -13,7 +13,6 @@ const COUNCIL = address('0x222')
 const HASH = Hash256.random()
 
 describe(attachPermissions.name, () => {
-
   // The consumer's crawl stopped at the entrypoint, so the actor holding the
   // permission only ever has a real entry in the shared module.
   it('reaches the entries of a referenced project', () => {

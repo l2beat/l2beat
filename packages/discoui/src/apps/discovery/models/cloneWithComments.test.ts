@@ -3,7 +3,6 @@ import { expect } from 'earl'
 import { clone } from './cloneWithComments'
 
 describe('clone', () => {
-
   describe('simple objects', () => {
     it('clones object without comments', () => {
       const obj = { a: 1, b: 'test', c: true }
@@ -57,7 +56,6 @@ describe('clone', () => {
   })
 
   describe('nested objects', () => {
-
     it('clones deeply nested objects with comments', () => {
       const jsonc = `{
         // Level 1 comment
@@ -81,7 +79,6 @@ describe('clone', () => {
   })
 
   describe('nested arrays', () => {
-
     it('clones array of objects with comments', () => {
       const jsonc = `[
         // First object
@@ -167,7 +164,6 @@ describe('clone', () => {
   })
 
   describe('edge cases', () => {
-
     it('clones object with null values', () => {
       const obj = { a: null, b: 'value' }
       const cloned = clone(obj)

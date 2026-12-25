@@ -14,7 +14,6 @@ const HOUR = UnixTime.HOUR
 const START = UnixTime.toStartOf(UnixTime(1_800_000_000), 'day')
 
 describe(getApprovedListRemovals.name, () => {
-
   it('follows each removed entry until it comes back', () => {
     const updates = [
       update(0, 10),

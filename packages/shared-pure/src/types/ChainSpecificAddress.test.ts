@@ -5,7 +5,6 @@ import { EthereumAddress } from './EthereumAddress.js'
 
 describe(ChainSpecificAddress.name, () => {
   describe('creation', () => {
-
     it('does not accept invalid strings', () => {
       expect(() => ChainSpecificAddress('foo')).toThrow(
         TypeError,
@@ -72,7 +71,6 @@ describe(ChainSpecificAddress.name, () => {
   })
 
   describe(ChainSpecificAddress.random.name, () => {
-
     it('creates a random address on different chain', () => {
       const address = ChainSpecificAddress.random('arb1')
       expect(address).toBeA(String)
@@ -127,7 +125,6 @@ describe(ChainSpecificAddress.name, () => {
   })
 
   describe(ChainSpecificAddress.chain.name, () => {
-
     it('arb1', () => {
       const address = ChainSpecificAddress.random('arb1')
       expect(ChainSpecificAddress.chain(address)).toEqual('arb1')

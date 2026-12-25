@@ -15,7 +15,6 @@ describeDatabase(AggregatedInteropTokenRepository.name, (db) => {
   })
 
   describe(AggregatedInteropTokenRepository.prototype.getAll.name, () => {
-
     it('returns all records', async () => {
       const records = [
         record({

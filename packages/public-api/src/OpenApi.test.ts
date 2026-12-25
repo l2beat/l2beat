@@ -5,9 +5,7 @@ import { type BaseOpenApiSchema, OpenApi } from './OpenApi'
 import { InteropProtocolsResultSchema } from './routes/interop/types'
 
 describe(OpenApi.name, () => {
-
   describe('query validation', () => {
-
     it('sanitizes empty string query parameters', () => {
       const app = mockApp()
       const openapi = new OpenApi(app, baseSchema)
@@ -35,7 +33,6 @@ describe(OpenApi.name, () => {
   })
 
   describe('params validation', () => {
-
     it('returns 400 for invalid path parameters', () => {
       const app = mockApp()
       const openapi = new OpenApi(app, baseSchema)
@@ -456,7 +453,6 @@ describe(OpenApi.name, () => {
   })
 
   describe('edge cases', () => {
-
     it('handles inline schemas without descriptions', () => {
       const app = mockApp()
       const openapi = new OpenApi(app, baseSchema)

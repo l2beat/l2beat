@@ -165,7 +165,6 @@ describe(BlobClient.name, () => {
   })
 
   describe(BlobClient.prototype.call.name, () => {
-
     it('should throw on beacon error', async () => {
       const http = mockObject<HttpClient>({
         fetch: async () => ({

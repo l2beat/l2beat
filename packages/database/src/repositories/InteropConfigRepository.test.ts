@@ -45,7 +45,6 @@ describeDatabase(InteropConfigRepository.name, (database) => {
   })
 
   describe(InteropConfigRepository.prototype.insert.name, () => {
-
     it('inserts config with array value', async () => {
       const arrayValue = ['item1', 'item2', { nested: 'object' }]
       const record = mockConfig('array-key', arrayValue)
@@ -67,7 +66,6 @@ describeDatabase(InteropConfigRepository.name, (database) => {
   })
 
   describe(InteropConfigRepository.prototype.getAllLatest.name, () => {
-
     it('returns latest record for each key when multiple versions exist', async () => {
       const olderRecord = mockConfig('setting', { version: 1 })
       olderRecord.timestamp = UnixTime.fromDate(new Date('2023-01-01'))

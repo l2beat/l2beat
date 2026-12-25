@@ -6,7 +6,6 @@ import { orderByCopyDependencies } from './orderByCopyDependencies'
 type TestFields = Record<string, Partial<StructureContractField>>
 
 describe('orderByCopyDependencies', () => {
-
   it('should return an empty array for fields with no copy dependencies', () => {
     const fields: TestFields = {
       a: { template: 'some template' },

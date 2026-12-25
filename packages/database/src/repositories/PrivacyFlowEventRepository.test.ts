@@ -383,7 +383,6 @@ describeDatabase(PrivacyFlowEventRepository.name, (db) => {
   describe(
     PrivacyFlowEventRepository.prototype.getFirstTimestampByProjectIds.name,
     () => {
-
       it('considers all given projects', async () => {
         await repository.upsertMany([
           flowEvent('proj-a', START, 100, 'deposit', 1, 100n),

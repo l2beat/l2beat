@@ -2,7 +2,6 @@ import { expect } from 'earl'
 import { asciiProgressBar } from './asciiProgressBar.js'
 
 describe(asciiProgressBar.name, () => {
-
   it('should return a string with the correct length', () => {
     expect(asciiProgressBar(0, 100)).toHaveLength(40)
   })

@@ -49,7 +49,6 @@ describe(InteropEventSyncer.name, () => {
   })
 
   describe(InteropEventSyncer.prototype.run.name, () => {
-
     it('checks status for blockProcessor state', async () => {
       const syncer = createSyncer()
       const {
@@ -158,7 +157,6 @@ describe(InteropEventSyncer.name, () => {
   })
 
   describe('state error handling', () => {
-
     it('clears the stored error once after recovering from a failure', async () => {
       const setLastError = mockFn().resolvesTo(undefined)
       const syncer = createSyncer({
@@ -269,7 +267,6 @@ describe(InteropEventSyncer.name, () => {
   })
 
   describe(InteropEventSyncer.prototype.captureLog.name, () => {
-
     it('captures using first plugin in cluster that produces', () => {
       const event = makeInteropEventNoPlugin()
       const firstCapture = mockFn().returns(undefined)

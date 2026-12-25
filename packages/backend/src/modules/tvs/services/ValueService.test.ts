@@ -24,7 +24,6 @@ import { ValueService } from './ValueService'
 
 describe(ValueService.name, () => {
   describe(ValueService.prototype.calculate.name, () => {
-
     it('values an ETHLockbox share below zero as zero', async () => {
       const priceId = 'price-ETH'
       const share = {

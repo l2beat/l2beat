@@ -11,7 +11,6 @@ const BLOCK_NUMBER = 123456789
 
 describe('Discord message formatting', () => {
   describe(diffToMessage.name, () => {
-
     it('adds dependence message', () => {
       const name = 'module'
       const dependents: string[] = ['system1', 'system2']

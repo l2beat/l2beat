@@ -233,7 +233,6 @@ describe(getZkCatalogMetadataDescription.name, () => {
 })
 
 describe(getInteropMetadataDescription.name, () => {
-
   // "based" contains "Base" but does not name the project, so the prefix
   // must still be added.
   it('does not take part of a longer word for the project name', () => {

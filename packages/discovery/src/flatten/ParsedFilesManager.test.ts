@@ -57,7 +57,6 @@ describe(ParsedFilesManager.name, () => {
   })
 
   describe(ParsedFilesManager.prototype.tryFindDeclaration.name, () => {
-
     it('normalizes imports', () => {
       const files = [
         {

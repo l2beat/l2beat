@@ -2,7 +2,6 @@ import { expect } from 'earl'
 import { type Token, tokenizeSolidity } from './tokenizeSolidity'
 
 describe('tokenizeSolidity', () => {
-
   it('skips whitespace entirely', () => {
     expect(tokenizeSolidity('   \t\n  \r\n')).toEqual([])
   })

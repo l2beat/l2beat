@@ -1,11 +1,7 @@
 import { expect } from 'earl'
-import {
-  getReferencedName,
-  resolveReference,
-} from './reference'
+import { getReferencedName, resolveReference } from './reference'
 
 describe(getReferencedName.name, () => {
-
   it('returns only the base field of a nested reference', () => {
     expect(getReferencedName('{{ constructorArgs._owner }}')).toEqual(
       'constructorArgs',

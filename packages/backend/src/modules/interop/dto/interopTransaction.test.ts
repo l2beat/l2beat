@@ -1,6 +1,6 @@
 import type { RpcTransaction } from '@l2beat/shared'
 import { assert, EthereumAddress, type Transaction } from '@l2beat/shared-pure'
-import { expect, } from 'earl'
+import { expect } from 'earl'
 import {
   getInteropTransactionDataCandidates,
   getInteropTransactionTargetCallValue,
@@ -62,7 +62,6 @@ describe('interopTransaction', () => {
   })
 
   describe('supported upstream types', () => {
-
     it('creates an interop transaction from shared RpcTransaction', () => {
       const upstream: RpcTransaction = makeRpcTransaction({
         type: 2n,

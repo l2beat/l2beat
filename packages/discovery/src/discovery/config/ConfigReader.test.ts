@@ -176,7 +176,6 @@ describe('config and discovery resolution', () => {
   })
 
   describe('enumerateProjectDirectories', () => {
-
     it('should ignore directories starting with underscore', () => {
       mockFs({
         '/base/project1/config.jsonc': JSON.stringify({

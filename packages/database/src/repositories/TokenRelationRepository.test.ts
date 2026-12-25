@@ -50,7 +50,6 @@ describeTokenDatabase(TokenRelationRepository.name, (db) => {
   })
 
   describe(TokenRelationRepository.prototype.insert.name, () => {
-
     it('inserts a relation whose endpoints are not catalogued as deployed tokens', async () => {
       // Load-bearing: relations are observations of on-chain transfers and
       // must be recordable before either endpoint exists in DeployedToken.

@@ -505,7 +505,6 @@ interface OldAnswer {
 const OLD_ANSWERS = oldAnswers as Record<string, OldAnswer>
 
 describe('RpcClient answers as the old client did', () => {
-
   for (const testCase of CASES) {
     it(testCase.name, async () => {
       const old = OLD_ANSWERS[testCase.name]

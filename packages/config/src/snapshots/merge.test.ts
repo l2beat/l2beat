@@ -15,7 +15,6 @@ const identity = (
 })
 
 describe(mergeSnapshots.name, () => {
-
   it('appends new identities and new projects', () => {
     const { merged, skipped } = mergeSnapshots(
       { proj: [identity('a', 100)] },

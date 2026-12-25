@@ -1,9 +1,6 @@
 import type { Log } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import {
-  computeLogsBloom,
-  mergeLogsBlooms,
-} from './logsBloom'
+import { computeLogsBloom, mergeLogsBlooms } from './logsBloom'
 
 // Avalanche C-Chain block 95921096, the last minutes before Helicon, so its
 // header bloom still describes its own three logs.

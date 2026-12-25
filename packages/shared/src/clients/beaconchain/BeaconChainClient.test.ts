@@ -217,7 +217,6 @@ describe(BeaconChainClient.name, () => {
   })
 
   describe(BeaconChainClient.prototype.call.name, () => {
-
     it('should throw on beacon error', async () => {
       const http = mockObject<HttpClient>({
         fetch: async () => ({

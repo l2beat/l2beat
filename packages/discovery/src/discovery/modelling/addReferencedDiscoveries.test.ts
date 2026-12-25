@@ -16,7 +16,6 @@ const TIMELOCK = address('0x111')
 const COUNCIL = address('0x222')
 
 describe(addReferencedDiscoveries.name, () => {
-
   it('collects the entries of the whole cluster', () => {
     const discoveries = new DiscoveryRegistry()
     discoveries.set(

@@ -2,7 +2,6 @@ import { expect, mockFn } from 'earl'
 import { retry, withRetries } from './retries'
 
 describe(retry.name, () => {
-
   it('sleeps for correct times', async () => {
     const fn = mockFn().rejectsWith(new Error('oops'))
     const _setTimeout = globalThis.setTimeout

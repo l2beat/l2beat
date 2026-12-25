@@ -42,7 +42,6 @@ function record(
 }
 
 describe(aggregateTransferSize.name, () => {
-
   it('returns undefined when no transfers fall into any bucket', () => {
     expect(aggregateTransferSize([record({ srcValueUsd: 100 })])).toEqual(
       undefined,
@@ -96,7 +95,6 @@ describe(aggregateTransferSize.name, () => {
 })
 
 describe(aggregateTransferType.name, () => {
-
   it('returns undefined when total volume is zero', () => {
     expect(
       aggregateTransferType([record({ bridgeType: 'lockAndMint' })]),

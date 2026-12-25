@@ -4,7 +4,6 @@ import { formatSI } from './timing'
 
 // Test cases for formatSI function
 describe('formatSI', () => {
-
   it('should return the value with giga (G) prefix when number is in billions', () => {
     const result = formatSI(1000000000, 'B')
     expect(result).toEqual('1 GB')

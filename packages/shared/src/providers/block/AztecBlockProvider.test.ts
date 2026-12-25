@@ -4,7 +4,6 @@ import { AztecBlockProvider } from './AztecBlockProvider'
 
 describe(AztecBlockProvider.name, () => {
   describe(AztecBlockProvider.prototype.getBlocks.name, () => {
-
     it('rejects incomplete responses', async () => {
       const client = mockObject<AztecBlockClient>({
         chain: 'aztecnetwork',

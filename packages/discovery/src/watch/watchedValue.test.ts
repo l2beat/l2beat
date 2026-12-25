@@ -1,6 +1,6 @@
 import type { json } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import { isPendingItem, sortDeep, } from './watchedValue'
+import { isPendingItem, sortDeep } from './watchedValue'
 
 describe(sortDeep.name, () => {
   it('sorts object keys at every level and keeps array order', () => {

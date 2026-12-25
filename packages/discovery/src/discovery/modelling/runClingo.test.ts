@@ -9,7 +9,6 @@ const WASM_STACK_BYTES = 1024 * 1024
 // Each failure below once left the clingo runtime unusable, so every later
 // project failed with an empty error until the backend was restarted.
 describe(runClingoForSingleModel.name, () => {
-
   it('reports a syntax error with the clingo diagnostic', async () => {
     const message = await rejectionMessage(
       runClingoForSingleModel(SYNTAX_ERROR_PROGRAM),

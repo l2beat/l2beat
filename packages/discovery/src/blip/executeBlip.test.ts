@@ -2,7 +2,6 @@ import { expect } from 'earl'
 import { executeBlip } from './executeBlip'
 
 describe(executeBlip.name, () => {
-
   it('returns true only if all arguments are truthy', () => {
     expect(executeBlip({}, ['and', true, true, true])).toEqual(true)
     expect(executeBlip({}, ['and', true, false, true])).toEqual(false)
@@ -177,7 +176,6 @@ describe(executeBlip.name, () => {
   })
 
   describe('set operations', () => {
-
     it('handles basic set operations for arrays', () => {
       const arr = [1, 2, 3]
       expect(executeBlip(arr, ['set', 0, 10])).toEqual([10, 2, 3])
@@ -578,7 +576,6 @@ describe(executeBlip.name, () => {
   })
 
   describe('delete operations', () => {
-
     it('deletes multiple keys including non-existent ones from an object', () => {
       const obj = { a: 1, b: 2 }
       expect(executeBlip(obj, ['delete', 'a', 'z', 'b'])).toEqual({}) // All deleted, including non-existent

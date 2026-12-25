@@ -334,7 +334,6 @@ describe(CodexClient.name, () => {
   })
 
   describe(readModelFromRollout.name, () => {
-
     it('returns undefined when the sessions directory cannot be read', () => {
       const notADirectory = path.join(directory, 'sessions-file')
       fs.writeFileSync(notADirectory, '')

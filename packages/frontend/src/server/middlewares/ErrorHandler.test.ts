@@ -32,7 +32,6 @@ describe(ErrorHandler.name, () => {
 })
 
 describe(clientErrorStatus.name, () => {
-
   it('reads statusCode when status is absent', () => {
     const error = Object.assign(new Error('too large'), { statusCode: 413 })
     expect(clientErrorStatus(error)).toEqual(413)

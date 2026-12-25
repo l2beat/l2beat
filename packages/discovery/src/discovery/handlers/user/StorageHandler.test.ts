@@ -124,7 +124,6 @@ describe(StorageHandler.name, () => {
   })
 
   describe('dependencies', () => {
-
     it('detects no dependencies for a complex definition', () => {
       const handler = new StorageHandler('someName', {
         type: 'storage',

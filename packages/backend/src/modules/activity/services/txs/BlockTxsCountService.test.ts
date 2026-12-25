@@ -8,7 +8,6 @@ const START = UnixTime.fromDate(new Date('2021-01-01T00:00:00Z'))
 
 describe(BlockTxsCountService.name, () => {
   describe(BlockTxsCountService.prototype.getBlocks.name, () => {
-
     it('should handle negative count', async () => {
       const client = mockRpcClient([
         { timestamp: START, count: 0, uopsCount: 0, number: 1 },

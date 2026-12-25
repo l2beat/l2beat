@@ -8,7 +8,6 @@ import { CallHandler } from './CallHandler'
 
 describe(CallHandler.name, () => {
   describe('dependencies', () => {
-
     it('detects dependencies in args', () => {
       const handler = new CallHandler(
         'someName',
@@ -57,7 +56,6 @@ describe(CallHandler.name, () => {
   })
 
   describe('getMethod', () => {
-
     it('rejects a method with incompatible arity', () => {
       expect(
         () =>

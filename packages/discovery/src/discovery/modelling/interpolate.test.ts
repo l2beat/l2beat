@@ -1,10 +1,7 @@
 import { ChainSpecificAddress, EthereumAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import type { ContractValue, EntryParameters } from '../output/types'
-import {
-  interpolateModelTemplate,
-  normalizeId,
-} from './interpolate'
+import { interpolateModelTemplate, normalizeId } from './interpolate'
 
 describe(normalizeId.name, () => {
   it('properly normalizes ids', () => {

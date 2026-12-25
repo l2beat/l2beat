@@ -27,7 +27,6 @@ function mockProjectService(): ProjectService {
 }
 
 describe(getDaBeatConfig.name, () => {
-
   it('excludes a project disabled with !da-beat.<project>', async () => {
     const config = await getDaBeatConfig(
       mockProjectService(),

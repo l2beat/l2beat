@@ -55,7 +55,6 @@ describe(HeadFollower.name, () => {
   })
 
   describe(HeadFollower.prototype.follow.name, () => {
-
     it('continues from the stored blocks in batches', async () => {
       const chain = new FakeChain(100)
       const store = new FakeStore([chain.block(90)])

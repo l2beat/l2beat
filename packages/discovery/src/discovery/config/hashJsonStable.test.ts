@@ -3,7 +3,6 @@ import { expect } from 'earl'
 import { hashJsonStable } from './hashJsonStable'
 
 describe(hashJsonStable.name, () => {
-
   it('sorts nested objects up to MAX_SEMANTIC_NEST_LEVEL', () => {
     // Objects with different key order at level 0 (should be sorted)
     const object1 = { b: 1, a: 2 }

@@ -2,10 +2,7 @@ import { createTrackedTxId } from '@l2beat/shared'
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { describeDatabase } from '../test/database'
-import {
-  type LivenessRecord,
-  LivenessRepository,
-} from './LivenessRepository'
+import { type LivenessRecord, LivenessRepository } from './LivenessRepository'
 
 describeDatabase(LivenessRepository.name, (db) => {
   const repository = db.liveness
@@ -213,7 +210,6 @@ describeDatabase(LivenessRepository.name, (db) => {
   describe(
     LivenessRepository.prototype.getRecordsInRangeWithLatestBefore.name,
     () => {
-
       it('should return one row per timestamp and configuration', async () => {
         await repository.insertMany([
           {

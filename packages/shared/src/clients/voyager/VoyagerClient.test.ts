@@ -72,7 +72,6 @@ describe(VoyagerClient.name, () => {
   })
 
   describe(VoyagerClient.prototype.query.name, () => {
-
     it('constructs url without query parameters', async () => {
       const http = mockObject<HttpClient>({
         fetch: async () => ({ success: true }),

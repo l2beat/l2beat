@@ -14,7 +14,6 @@ describe(LocalStorage.name, () => {
   })
 
   describe('amounts', () => {
-
     it('persists amounts between instances', async () => {
       const timestamp = UnixTime.now()
       let storage = new LocalStorage(TEST_FILE_PATH)
@@ -27,7 +26,6 @@ describe(LocalStorage.name, () => {
   })
 
   describe('prices', () => {
-
     it('persists prices between instances', async () => {
       const timestamp = UnixTime.now()
       let storage = new LocalStorage(TEST_FILE_PATH)
@@ -40,7 +38,6 @@ describe(LocalStorage.name, () => {
   })
 
   describe('addresses', () => {
-
     it('persists addresses between instances', async () => {
       let storage = new LocalStorage(TEST_FILE_PATH)
       await storage.writeAddress('address1', '0x1234')

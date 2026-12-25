@@ -32,7 +32,8 @@ slowest one. That is about 1.5 min now.
     is no ratchet: it is here for WebKit, and checks that Safari does not
     scroll a project page by itself.
   - `blobs perf`: the ratchet in `blobs-perf`. It watches the chain for a few
-    12 s slots, so it takes about 50 s however fast the machine is.
+    12 s slots, up to a minute's worth. Usually the first one passes, and it
+    takes about 20 s.
 - The `test-e2e-shard` job in `/.github/workflows/ci.yml` has one matrix entry
   per runner, each with the Playwright arguments that runner gets.
 - The `test-e2e` job, named "E2E tests", is the check branch protection
@@ -49,9 +50,8 @@ The current runners:
 | blobs perf        | `--project "blobs perf" --no-deps`                 |
 
 `PERF_2` lists the perf folders the second perf runner takes
-(`token-graph-perf/|webkit-perf/`, about 60 s); the first takes every
-other perf folder (`hydration-perf`, `nav-perf`, `resize-perf`, also about
-50 s). The perf tests run one at a time, so `--shard` would split them by
+(`token-graph-perf/|webkit-perf/`, about 40 s); the first takes every
+other perf folder (`hydration-perf`, `nav-perf`, `resize-perf`, about 35 s). The perf tests run one at a time, so `--shard` would split them by
 count, not time; the folders were split by their measured times instead. A
 new perf folder lands on perf 1/2, so check the two still finish together.
 
@@ -120,8 +120,8 @@ count and not just a passing one.
 - **A long test of its own**: give its file `mode: 'parallel'` if its tests
   do not depend on each other, so the shards can spread them.
 - **A resize ceiling**: it joins `perf 1/2`. That job has room for a few more.
-- **A blobs ceiling** (a key in `blobs-perf/ceilings.json`): it adds a 50 s
-  test to `blobs perf`, which holds one. Give it a runner of its own: add
+- **A blobs ceiling** (a key in `blobs-perf/ceilings.json`): it adds a test
+  of 20 s, or 50 s when it fails, to `blobs perf`, which holds one. Give it a runner of its own: add
   `blobs perf N/M` entries with `--shard N/M` and set
   `fullyParallel: true` on the project, so a shard can take one test of the
   file. Otherwise two tests share a runner and take twice as long.
@@ -155,7 +155,7 @@ Mock mode makes each slot's block from the slot's number, so which blocks a
 run sees depends on when it runs. A block of five posters restyles about four
 times what a block of one does, as each poster's row in the table washes and
 counts up. So the ratchet divides restyles by the rows the block washed, read
-from the page's own feed, and take the best of three slots.
+from the page's own feed, and takes the best of up to three slots.
 
 It also stops what moves on its own clock, not the slots': the live dot's
 ping and the logo's beat. Each lays out or restyles on every frame it runs,
@@ -165,4 +165,4 @@ and a slot would meet more or less of it by chance.
 
 `packages/discoui` works the same way in the `test-e2e-discoui` job: its
 page suite runs as `--shard N/2`, and the second runner also runs the `l2b`
-backend suite, which takes about 20 s.
+backend suite, which takes about 10 s.

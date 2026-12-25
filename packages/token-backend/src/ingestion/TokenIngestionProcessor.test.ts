@@ -543,7 +543,6 @@ describe(TokenIngestionProcessor.name, () => {
   })
 
   describe(TokenIngestionProcessor.prototype.fetch.name, () => {
-
     it('upgrades pending insert with existing abstract to write/insert when facts are complete', async () => {
       const address = token('ethereum', '0xaaa')
       const fetchDeployedTokenFacts = mockFn().resolvesTo({
@@ -1323,7 +1322,6 @@ describe(TokenIngestionProcessor.name, () => {
   describe(
     TokenIngestionProcessor.prototype.getInteropTransferIndex.name,
     () => {
-
       it('refreshes the cached interop transfer index from the database', async () => {
         const firstAddress = token('ethereum', '0xaaa')
         const secondAddress = token('base', '0xbbb')

@@ -34,7 +34,6 @@ const domain = {
 }
 
 describe(findRangeChanges.name, () => {
-
   it('reports a moved since, a moved until and a closed entry', () => {
     expect(
       findRangeChanges(

@@ -6,7 +6,6 @@ import { BlockProvider } from './BlockProvider'
 
 describe(BlockProvider.name, () => {
   describe(BlockProvider.prototype.getBlockWithTransactions.name, () => {
-
     it('calls other client when there are errors', async () => {
       const rpc_one = mockObject<IRpcClient>({
         getBlockWithTransactions: mockFn().rejectsWith(new Error()),
@@ -111,7 +110,6 @@ describe(BlockProvider.name, () => {
   })
 
   describe(BlockProvider.prototype.getBlockNumberAtOrBefore.name, () => {
-
     it('calls other client when there are errors', async () => {
       const client = mockObject<BlockClient>({
         getLatestBlockNumber: async () => 1000,

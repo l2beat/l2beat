@@ -3,7 +3,6 @@ import { expect } from 'earl'
 import { diffWatched } from './diffWatched'
 
 describe(diffWatched.name, () => {
-
   it('reports added, removed and changed leaves of a keyed object', () => {
     const previous = { leads: { a: { s: 'open' }, b: { s: 'open' } } }
     const current = { leads: { a: { s: 'handled' }, c: { s: 'open' } } }

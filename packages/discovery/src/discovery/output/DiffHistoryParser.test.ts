@@ -5,7 +5,6 @@ const parser = new DiffHistoryParser()
 
 describe('DiffHistoryParser', () => {
   describe('parse', () => {
-
     it('returns empty array when only the leading hash is present', () => {
       const md = 'Generated with discovered.json: 0xabc\n\n'
       expect(parser.parse(md)).toEqual([])

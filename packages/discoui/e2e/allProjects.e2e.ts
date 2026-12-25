@@ -4,7 +4,7 @@ import { expect, type Page, type Request, test } from 'playwright/test'
 
 const PROJECTS_ROOT = join(__dirname, '../../config/src/projects')
 // CI splits this suite over two runners with --shard, which counts tests, not
-// time. Sixteen chunks of ~17 s let each runner take an even share of them
+// time. Sixteen equal chunks let each runner take an even share of them
 // (see the test-e2e-discoui job in .github/workflows/ci.yml)
 const SHARD_COUNT = 16
 

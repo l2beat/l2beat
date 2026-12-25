@@ -146,7 +146,6 @@ describe(discoveryDiffToMarkdown.name, () => {
 })
 
 describe(contractDiffToMarkdown.name, () => {
-
   it('contract creation with template renders template in header', () => {
     const result = contractDiffToMarkdown(
       {
@@ -252,7 +251,6 @@ describe(contractDiffToMarkdown.name, () => {
 })
 
 describe(fieldDiffToMarkdown.name, () => {
-
   it('before unset', () => {
     const diff = {
       key: 'values.bar',

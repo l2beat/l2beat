@@ -3,7 +3,6 @@ import { expect } from 'earl'
 import { EthereumAddress } from './EthereumAddress.js'
 
 describe(EthereumAddress.name, () => {
-
   describe(EthereumAddress.isBefore.name, () => {
     it('checks ordering', () => {
       const a = EthereumAddress('0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')

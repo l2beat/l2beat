@@ -3,7 +3,6 @@ import { expect } from 'earl'
 import { normalizeDiffPath, removeArraySuffix } from './normalizeDiffPath'
 
 describe(normalizeDiffPath.name, () => {
-
   it('remove array suffix and prefixes', () => {
     expect(normalizeDiffPath('values.test.0')).toEqual('test')
     expect(normalizeDiffPath('values.test.1')).toEqual('test')

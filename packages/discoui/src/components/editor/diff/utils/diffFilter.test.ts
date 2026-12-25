@@ -8,7 +8,6 @@ import {
 } from './diffFilter'
 
 describe('decideChanges', () => {
-
   it('narrows a comment-only change to the comment line when ignoreComments is false', () => {
     const left = '// foo\nx'
     const right = '// bar\nx'

@@ -59,7 +59,6 @@ describe(redactUrls.name, () => {
 })
 
 describe(redactUrl.name, () => {
-
   it('preserves non-sensitive query params', () => {
     expect(redactUrl('https://api/feed?from=1&to=2&apiKey=secret')).toEqual(
       'https://api/feed?from=1&to=2&apiKey=REDACTED',

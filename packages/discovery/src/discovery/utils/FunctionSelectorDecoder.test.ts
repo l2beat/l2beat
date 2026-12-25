@@ -1,8 +1,4 @@
-import {
-  assert,
-  Bytes,
-  ChainSpecificAddress,
-} from '@l2beat/shared-pure'
+import { assert, Bytes, ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
 import { utils } from 'ethers'
 
@@ -35,7 +31,6 @@ describe(FunctionSelectorDecoder.name, () => {
   }
 
   describe(FunctionSelectorDecoder.prototype.fetchTargets.name, () => {
-
     it('can fetch a two target addresses that are not a proxy', async () => {
       const target1 = ChainSpecificAddress.random()
       const target2 = ChainSpecificAddress.random()

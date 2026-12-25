@@ -27,7 +27,6 @@ const BALANCER_V3 = {
 }
 
 describe(getMarketQuote.name, () => {
-
   it('asks PancakeSwap its own quoter', () => {
     const uniswap = getMarketQuote(TOKEN, { type: 'uniswapV3', fee: 500 })
     const pancake = getMarketQuote(TOKEN, { type: 'pancakeV3', fee: 500 })

@@ -8,7 +8,6 @@ export function toArray<T>(value: T[] | undefined): T[] {
 }
 
 describe('ConfigModel', () => {
-
   describe('data immutability', () => {
     const jsonc = `{
       "name": "test-project",

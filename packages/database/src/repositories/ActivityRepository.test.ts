@@ -10,7 +10,6 @@ describeDatabase(ActivityRepository.name, (db) => {
   const START = UnixTime.now()
 
   describe(ActivityRepository.prototype.upsertMany.name, () => {
-
     it('merges on conflict', async () => {
       await repository.upsertMany([
         record('a', START, 1, 2, 1, 2),
@@ -370,7 +369,6 @@ describeDatabase(ActivityRepository.name, (db) => {
   )
 
   describe(ActivityRepository.prototype.getDailyCounts.name, () => {
-
     it('should return correct response for multiple projects', async () => {
       await repository.upsertMany([
         record('a', START, 1),

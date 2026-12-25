@@ -3,7 +3,6 @@ import { expect } from 'earl'
 import { UnixTime } from './UnixTime.js'
 
 describe(UnixTime.name, () => {
-
   it('cannot be constructed from milliseconds', () => {
     expect(() => UnixTime(Date.now())).toThrow(
       TypeError,

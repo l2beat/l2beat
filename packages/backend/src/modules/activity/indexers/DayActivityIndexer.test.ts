@@ -16,7 +16,6 @@ describe(DayActivityIndexer.name, () => {
   })
 
   describe(DayActivityIndexer.prototype.update.name, () => {
-
     it('make update based on batchSize and uncertaintyBuffer', async () => {
       const txsCountService = mockObject<TxsCountService>({
         getTxsCount: mockFn().resolvesTo([]),

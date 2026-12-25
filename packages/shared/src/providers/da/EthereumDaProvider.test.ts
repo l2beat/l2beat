@@ -540,7 +540,6 @@ describe(`${EthereumDaProvider.name} fees`, () => {
     })
 
   describe(EthereumDaProvider.prototype.getBlobBaseFees.name, () => {
-
     it('asks for the history in chunks of a thousand blocks', async () => {
       const rpc = mockRpc()
       const provider = new EthereumDaProvider(

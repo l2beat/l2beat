@@ -109,7 +109,6 @@ describe(toProjectsData.name, () => {
 })
 
 describe(getLatestTvsByProject.name, () => {
-
   // Why: with no value seven days back the change is unknown, and a 0%
   // would claim the project's TVS did not move.
   // How: a project with only its latest row.

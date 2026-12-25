@@ -706,7 +706,6 @@ describeDatabase(InteropEventRepository.name, (db) => {
   })
 
   describe('bigint handling in insertMany and getAll', () => {
-
     it('handles bigints inside args object', async () => {
       const record = event(
         'plugin1',

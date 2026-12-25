@@ -6,7 +6,6 @@ import {
 } from './getChangelogEntries'
 
 describe('changelog whats new selection', () => {
-
   it('selects the most recent active entry when there are overlaps', () => {
     const now = new Date('2026-02-19T14:00:00.000Z')
     const oldActive = makeEntry('old-active', '2026-02-10T00:00:00.000Z', {

@@ -113,8 +113,10 @@ export function isUnderCeiling<C extends Record<string, number>>(
   ceiling: C | undefined,
 ): boolean {
   if (runs.length === 0 || !ceiling || process.env.UPDATE_CEILINGS) return false
-  const best: Record<string, number> = bestOf(runs)
-  return Object.entries(ceiling).every(([key, max]) => best[key]! <= max)
+  const best: Record<string, number | undefined> = bestOf(runs)
+  return Object.entries(ceiling).every(
+    ([key, max]) => (best[key] ?? Number.POSITIVE_INFINITY) <= max,
+  )
 }
 
 export function lowerOf(existing: number | undefined, measured: number) {

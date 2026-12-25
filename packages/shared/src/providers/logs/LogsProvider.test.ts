@@ -5,7 +5,6 @@ import { LogsProvider } from './LogsProvider'
 
 describe(LogsProvider.name, () => {
   describe(LogsProvider.prototype.getLogs.name, () => {
-
     it('calls other client when there are errors', async () => {
       const rpc_one = mockObject<IRpcClient>({
         getLogs: mockFn().rejectsWith(new Error()),

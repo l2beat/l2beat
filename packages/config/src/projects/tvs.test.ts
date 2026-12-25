@@ -1,4 +1,4 @@
-import { assert, } from '@l2beat/shared-pure'
+import { assert } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { getProjects } from '../processing/getProjects'
 import generated from '../tokens/generated.json'

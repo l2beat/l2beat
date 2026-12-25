@@ -10,7 +10,6 @@ describeDatabase(AppStateRepository.name, (db) => {
   })
 
   describe(AppStateRepository.prototype.insert.name, () => {
-
     it('updates an existing value', async () => {
       await repository.insert({
         key: 'interopAggregatesTimestampOverride',

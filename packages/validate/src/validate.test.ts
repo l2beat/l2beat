@@ -231,7 +231,6 @@ describe('validate', () => {
   })
 
   describe('optional', () => {
-
     it('object undefined key', () => {
       const Schema = v.object({ x: v.number().optional() })
       expect(Schema.validate({ x: undefined })).toEqual({ x: undefined })
@@ -331,7 +330,6 @@ describe('validate', () => {
   })
 
   describe('meta', () => {
-
     it('should merge metadata', () => {
       const Foo = v.object({ x: v.number() })
       Foo.meta({ description: 'Bar' })

@@ -27,7 +27,6 @@ describeDatabase(DaBeatStatsRepository.name, (database) => {
   })
 
   describe(DaBeatStatsRepository.prototype.upsertMany.name, async () => {
-
     it('updates conflicting records', async () => {
       await repository.upsertMany([
         saved('A', 1n, 2n, 3),

@@ -2,7 +2,6 @@ import { expect } from 'earl'
 import { normalize } from './normalize'
 
 describe(normalize.name, () => {
-
   // The parser puts a state variable's initializer under both the
   // declaration and the variable, a diff would report it twice.
   it('keeps a node shared by two parents only once', () => {

@@ -7,7 +7,6 @@ import { ArrayHandler, getArrayFragment } from './ArrayHandler'
 
 describe(ArrayHandler.name, () => {
   describe('dependencies', () => {
-
     it('detects dependency from the length field', () => {
       const handler = new ArrayHandler(
         'someName',
@@ -52,7 +51,6 @@ describe(ArrayHandler.name, () => {
   })
 
   describe('getMethod', () => {
-
     it('rejects a non-array method abi', () => {
       expect(
         () =>

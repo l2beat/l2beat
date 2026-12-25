@@ -3,7 +3,6 @@ import { expect } from 'earl'
 import { getTimeRangeIntersection } from './getTimeRangeIntersection'
 
 describe(getTimeRangeIntersection.name, () => {
-
   it('returns the correct range with multiple inputs', () => {
     const result = getTimeRangeIntersection(
       {

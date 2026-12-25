@@ -81,7 +81,6 @@ describe(Bytes.name, () => {
   })
 
   describe(Bytes.prototype.toByteArray.name, () => {
-
     it('encodes bytes', () => {
       const bytes = Bytes.fromHex('abcd1234')
       expect(bytes.toByteArray()).toEqual([0xab, 0xcd, 0x12, 0x34])
@@ -114,7 +113,6 @@ describe(Bytes.name, () => {
   })
 
   describe('length', () => {
-
     it('returns the number of bytes', () => {
       const bytes = Bytes.fromHex('112233')
       expect(bytes.length).toEqual(3)
