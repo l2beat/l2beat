@@ -137,8 +137,15 @@ export const fluidkeyParties = (v: {
         text: 'Your Safe obeys one key that only you can derive. The two multisigs have no power over it.',
         sources: [
           {
-            title: 'Each Safe has one owner and no other setup',
-            url: KIT + 'predictStealthSafeAddress.ts#L238-L252',
+            title: "The app's Safes match a 1/1 Safe without modules",
+            url:
+              VERIFICATION +
+              'verificationSteps-recovery.md#safes-fluidkey-never-issued',
+            checked: '2026-12-24',
+          },
+          {
+            title: 'The key of each Safe comes from your spending key',
+            url: KIT + 'generateStealthPrivateKey.ts#L11-L21',
           },
         ],
       },
@@ -170,11 +177,21 @@ export const fluidkeyParties = (v: {
             title: 'A wallet signature gives the viewing and spending keys',
             url: KIT + 'generateKeysFromSignature.ts#L11-L36',
           },
+          {
+            title: 'A fresh Safe carries no mark of its account',
+            url:
+              VERIFICATION +
+              'verificationSteps-anonymity.md#limits-of-the-count',
+            checked: '2026-12-24',
+          },
         ],
       },
       safety: noProofs({
-        title: 'Each Safe has one owner and no other setup',
-        url: KIT + 'predictStealthSafeAddress.ts#L238-L252',
+        title: "The app's Safes match a 1/1 Safe without modules",
+        url:
+          VERIFICATION +
+          'verificationSteps-recovery.md#safes-fluidkey-never-issued',
+        checked: '2026-12-24',
       }),
     },
   })

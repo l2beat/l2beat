@@ -84,6 +84,11 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         improvement: RELEASE,
         sources: [
           { section: 'reference-app', title: 'Extension and update channel' },
+          {
+            title: 'Your password opens the stored recovery phrase',
+            url: VERIFICATION + 'verificationSteps-wallet.md#recovery-phrase',
+            checked: '2026-12-25',
+          },
         ],
       },
     },
@@ -99,7 +104,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         sources: [
           {
             title: "Every note is encrypted to the enclave's key",
-            url: `${SDK}data-structures/crypto-keys/encryptDecryptUtxo.mjs`,
+            url: `${SDK}data-structures/crypto-keys/encryptDecryptUtxo.mjs#L8-L27`,
             checked: '2026-11-24',
           },
           {
@@ -108,8 +113,9 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
             checked: '2026-12-25',
           },
           {
-            title: 'Each relay request names the spent notes',
-            url: `${SDK}functions/web3/functionCalls/transactCallRelayer.mjs#L12-L27`,
+            title:
+              'The data sent with each payment lists the spent notes and amounts',
+            url: `${SDK}functions/pre-transaction/buildCommitmentValidationData.mjs#L50-L62`,
             checked: '2026-12-25',
           },
         ],
@@ -124,12 +130,17 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         sources: [
           {
             title: "The proving keys load from Hinkal's server",
-            url: `${SDK}functions/snarkjs/constant.mjs`,
+            url: `${SDK}functions/snarkjs/constant.mjs#L4-L34`,
             checked: '2026-12-24',
           },
           {
             title: "Payments go to Hinkal's relay API",
             url: `${SDK}functions/web3/functionCalls/transactCallRelayer.mjs#L12-L27`,
+            checked: '2026-12-25',
+          },
+          {
+            title: 'The extension has no switch to submit by itself',
+            url: VERIFICATION + 'verificationSteps-wallet.md#relayed-payments',
             checked: '2026-12-25',
           },
         ],
@@ -168,6 +179,11 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
               'setHinkalHelper and registerVerifiers set what a proof reveals',
           },
           { section: 'upgrades-and-governance' },
+          {
+            title: 'Only the recipient and the enclave hold keys to a note',
+            url: `${SDK}data-structures/crypto-keys/encryptDecryptUtxo.mjs#L8-L27`,
+            checked: '2026-12-25',
+          },
         ],
       },
       liveness: {
@@ -180,7 +196,13 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         sentiment: 'bad',
         text: `The ${v.multisig} multisig can replace the verifier after ${v.upgradeDelay} and take the pooled funds. It can also empty the public accounts of your wallet.`,
         improvement: TIMELOCK,
-        sources: [{ section: 'upgrades-and-governance' }],
+        sources: [
+          { section: 'upgrades-and-governance' },
+          {
+            contract: 'HinkalWallet',
+            title: 'Your public accounts run any call from the Emporium',
+          },
+        ],
       },
     },
     codebreaker: {
@@ -199,8 +221,11 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           },
           {
             contract: 'HinkalHelper',
-            title:
-              'Two points tied to the account key are public inputs of every proof',
+            title: 'Each payment publishes the points H0 and H1',
+          },
+          {
+            title: 'H1 is H0 multiplied by the account key',
+            url: `${CIRCUITS_REPOSITORY}/blob/${CIRCUITS_COMMIT}/circuits/StealthAddressCalculator.circom#L22-L33`,
           },
         ],
       },

@@ -27,10 +27,10 @@ export function privacyBoostParties(v: {
     public: {
       privacy: {
         sentiment: 'bad',
-        text: 'Only 11 addresses could have made the same 0.1 ETH withdrawal.',
+        text: 'Only 11 addresses could have made the same 0.1 WETH withdrawal.',
         improvement: {
           to: 'warning',
-          text: 'Reach 50 depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',
+          text: 'Reach 50 depositors of at least 0.1 WETH. Deposits that return to their own address do not count.',
         },
         sources: [
           {
@@ -94,6 +94,16 @@ export function privacyBoostParties(v: {
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-wallet.md',
             checked: '2026-12-25',
           },
+          {
+            title: 'The SDK builds no proof for a forced withdrawal',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-wallet.md#forced-withdrawal',
+            checked: '2026-12-25',
+          },
+          {
+            title: 'A forced withdrawal publishes account and notes',
+            url:
+              PROTOCOL + 'contracts/src/interfaces/IPrivacyBoost.sol#L582-L591',
+          },
         ],
       },
       safety: {
@@ -129,7 +139,7 @@ export function privacyBoostParties(v: {
         sources: [
           {
             title: 'Every transfer carries a key for the enclave',
-            url: PROTOCOL + 'contracts/src/interfaces/IStructs.sol#L51-L56',
+            url: PROTOCOL + 'contracts/src/interfaces/IStructs.sol#L47-L52',
           },
           { contract: 'PrivacyBoost', title: 'allowedRelays has one entry' },
           {
@@ -153,6 +163,11 @@ export function privacyBoostParties(v: {
               PROTOCOL + 'contracts/src/interfaces/IPrivacyBoost.sol#L582-L591',
           },
           { section: 'upgrades-and-governance' },
+          {
+            title: 'The SDK builds no proof for a forced withdrawal',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-wallet.md#forced-withdrawal',
+            checked: '2026-12-25',
+          },
         ],
       },
       safety: {
@@ -168,6 +183,11 @@ export function privacyBoostParties(v: {
           {
             contract: 'PrivacyBoost',
             title: 'forcedWithdrawalDelay is 3,024,000 blocks of 200 ms',
+          },
+          {
+            title: 'The SDK builds no proof for a forced withdrawal',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-wallet.md#forced-withdrawal',
+            checked: '2026-12-25',
           },
         ],
       },

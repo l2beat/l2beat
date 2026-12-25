@@ -77,13 +77,13 @@ export function zkapiParties(v: { noteTtl: string }) {
             checked: '2026-12-20',
           },
           {
+            title: "The app loads the list from Open Anonymity's indexer",
+            url: `${SRC}sdk/services/browserWalletRuntime.js#L829-L834`,
+          },
+          {
             title:
               'Requests use the list without checking it against the vault',
             url: `${SRC}sdk/services/browserWalletRuntime.js#L1637`,
-          },
-          {
-            title: 'The provider sees the inference content',
-            url: `${SRC}zkapi-clientd/docs/PRIVACY.md?plain=1#L7`,
           },
         ],
       },
@@ -149,6 +149,7 @@ export function zkapiParties(v: { noteTtl: string }) {
             contract: 'ZkApiVault',
             title: 'initiateEscapeWithdrawal and finalizeEscapeWithdrawal',
           },
+          { section: 'upgrades-and-governance' },
         ],
       },
       safety: {
@@ -161,6 +162,10 @@ export function zkapiParties(v: { noteTtl: string }) {
             title: 'claimExpired, setTreasury and challengeEscapeWithdrawal',
           },
           { section: 'upgrades-and-governance' },
+          {
+            title: 'The app starts no escape while a request is open',
+            url: `${OA_CHAT}patches/zkapi-browser-sdk-wallet-recovery.mjs#L192-L202`,
+          },
         ],
       },
     },

@@ -95,7 +95,7 @@ export function zamaCwParties(v: {
       },
       liveness: {
         sentiment: 'warning',
-        text: 'Zama screens your address before every transaction and can refuse it. Your own client can send requests straight to the Gateway, the blockchain Zama uses for them, and pay the fees in ETH and ZAMA.',
+        text: 'Zama screens your address and can refuse it. Your own client can send requests straight to the Gateway, the blockchain Zama uses for them, and pay the fees in ETH and ZAMA.',
         improvement: {
           to: 'good',
           text: "Release an app that skips Zama's screening and relay and submits to the Gateway itself.",
@@ -141,6 +141,7 @@ export function zamaCwParties(v: {
             contract: 'ConfidentialUSDCWrapper',
             title: 'addObserver: the owner opens every amount to an address',
           },
+          { section: 'upgrades-and-governance' },
         ],
       },
       liveness: {
@@ -152,7 +153,10 @@ export function zamaCwParties(v: {
         },
         sources: [
           { contract: 'ConfidentialUSDCWrapper' },
-          { contract: 'InputVerification' },
+          {
+            contract: 'GatewayConfig',
+            title: 'Thresholds of coprocessors and decryption operators',
+          },
           { section: 'upgrades-and-governance' },
         ],
       },
@@ -203,14 +207,14 @@ export function zamaCwParties(v: {
       // input, so a forged one can hold values that break the balance check.
       safety: {
         sentiment: 'bad',
-        text: 'At most 13 operators ran the trusted setup of the proofs behind encrypted amounts. Whoever holds all their secrets can mint cUSDC and drain the USDC.',
+        text: 'At most 13 operators ran the trusted setup of the proofs behind encrypted amounts. Whoever holds all their secrets can unwrap more cUSDC than they own and drain the USDC.',
         improvement: {
           to: 'good',
           text: 'Hold an announced, open ceremony with at least 150 contributions by publicly identified people. Publish every contribution.',
         },
         sources: [
           {
-            title: 'From a forged input to a minted balance',
+            title: 'From a forged input to an oversized payout',
             url: RECOVERY + '#effect-of-a-forged-input',
             checked: '2026-12-25',
           },

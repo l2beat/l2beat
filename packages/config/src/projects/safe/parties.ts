@@ -66,6 +66,12 @@ export const safeParties = defineParties({
             WALLET +
             'apps/web/src/components/transactions/Warning/index.tsx#L54-L86',
         },
+        {
+          title: "The review screen shows the gateway's description",
+          url:
+            WALLET +
+            'apps/web/src/components/tx/confirmation-views/index.tsx#L134-L186',
+        },
       ],
     },
   },

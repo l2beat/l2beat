@@ -179,12 +179,13 @@ export function railgunParties(v: {
         },
         sources: [
           {
-            title: 'Key exchange behind each note',
-            url: `${RAILGUN_RUST}railgun-wallet/src/keys.rs#L286-L302`,
+            title: 'A key exchange on viewing keys encrypts each note',
+            url: `${RAILGUN_RUST}railgun-wallet/src/notes.rs#L49-L58`,
           },
           {
-            title: 'The shield key is a hash of a wallet signature',
-            url: `${RAILGUN_RUST}core/src/contracts/shield.rs#L182-L203`,
+            title:
+              'A wallet signature gives the key that encrypts your viewing key',
+            url: `${RAILGUN_RUST}core/src/contracts/shield.rs#L178-L228`,
           },
         ],
       },
