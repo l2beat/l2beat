@@ -3,12 +3,7 @@ import { Socket } from 'node:net'
 import { getEnv } from '@l2beat/backend-tools'
 import { expect } from 'earl'
 import { CompiledQuery } from 'kysely'
-import { Client } from 'pg'
-import {
-  type ConnectionError,
-  DatabaseClient,
-  type DatabaseConfig,
-} from './index'
+import { type ConnectionError, DatabaseClient } from './index'
 
 describe(DatabaseClient.name, () => {
   // Why: a service that forgot onConnectionError used to exit whenever the
@@ -83,38 +78,7 @@ describe(DatabaseClient.name, () => {
       })
     }
 
-    // Why: Kysely returns the connection to the pool even when ROLLBACK fails.
-    // The next writes would join the open transaction and never be saved.
-    // How: ROLLBACK fails without reaching Postgres, so the connection lives on.
-    it('replaces a connection whose rollback failed', async () => {
-      await database.close()
-      connect({ Client: ClientFailingRollback })
-
-      const transaction = database.transaction(async () => {
-        await insertRow('unfinished')
-        throw new Error('callback failed')
-      })
-
-      await expect(transaction).toBeRejectedWith('rollback failed')
-      expect(await countRows('unfinished')).toEqual(0)
-      const { rows } = await run(
-        'SELECT pg_current_xact_id_if_assigned() AS id',
-      )
-      expect(rows).toEqual([{ id: null }])
-      expect(sockets.length).toEqual(2)
-    })
-
-    // Why: closing healthy connections would make every transaction reconnect.
-    it('keeps the connection after a commit and a rollback', async () => {
-      await database.transaction(() => run('SELECT 1'))
-      const failed = database.transaction(() => run('SELECT 1 / 0'))
-      await expect(failed).toBeRejectedWith('division by zero')
-      await run('SELECT 1')
-
-      expect(sockets.length).toEqual(1)
-    })
-
-    function connect(config: Partial<DatabaseConfig> = {}) {
+    function connect() {
       database = new DatabaseClient({
         connectionString,
         max: 1,
@@ -125,7 +89,6 @@ describe(DatabaseClient.name, () => {
         },
         surviveConnectionLoss: true,
         onConnectionError: (event) => reported.push(event),
-        ...config,
       })
     }
 
@@ -147,15 +110,6 @@ describe(DatabaseClient.name, () => {
     }
   })
 })
-
-class ClientFailingRollback extends Client {
-  override query(...args: any[]): any {
-    if (args[0] === 'rollback') {
-      return Promise.reject(new Error('rollback failed'))
-    }
-    return super.query(...(args as [string]))
-  }
-}
 
 class FakeClient extends EventEmitter {
   _queryable = true

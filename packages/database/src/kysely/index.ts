@@ -8,7 +8,6 @@ import {
   PostgresDialect,
 } from 'kysely'
 import { defaults, Pool, type PoolConfig, types } from 'pg'
-import { dropOpenTransactions } from './dropOpenTransactions'
 import type { DB as GeneratedDB } from './generated/types'
 import {
   type ConnectionError,
@@ -53,7 +52,6 @@ export class DatabaseClient {
   }: DatabaseConfig) {
     const pool = new Pool({ types, ...config })
     reportConnectionErrors(pool, onConnectionError, surviveConnectionLoss)
-    dropOpenTransactions(pool)
     this.kysely = new Kysely<DB>({
       dialect: new PostgresDialect({ pool }),
       log,
