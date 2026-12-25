@@ -1,10 +1,12 @@
 import { useDevice } from '~/hooks/useDevice'
-import { useIsClient } from '~/hooks/useIsClient'
+import { useIsHydrated } from '~/hooks/useIsHydrated'
 import { useLocalStorage } from '~/hooks/useLocalStorage'
 import { useTracking } from '~/hooks/useTracking'
 import { CloseIcon } from '~/icons/Close'
 import { cn } from '~/utils/cn'
+import { jsonForInlineScript } from '~/utils/jsonForInlineScript'
 import { SidebarGroup, SidebarGroupLabel } from '../core/Sidebar'
+import { handleWhatsNewBeforeHydration } from './handleWhatsNewBeforeHydration'
 import { useWhatsNewItem } from './WhatsNewItemContext'
 
 /**
@@ -14,6 +16,10 @@ import { useWhatsNewItem } from './WhatsNewItemContext'
  * list. There a full-width image gets cut to a faded strip on most phones,
  * which reads as a rendering bug, not as more to scroll to. From md the menu
  * is as narrow as the desktop nav and keeps the card.
+ *
+ * Its image is often the largest paint on desktop, so the server renders it
+ * rather than leave it to wait for React. Pages are cached at the edge, the
+ * same for everyone, so an inline script hides a seen item before it paints.
  */
 export function NavWhatsNew({
   onNavigate,
@@ -23,24 +29,34 @@ export function NavWhatsNew({
   className?: string
 }) {
   const item = useWhatsNewItem()
-  const isClient = useIsClient()
+  const isHydrated = useIsHydrated()
   const { track } = useTracking()
   const { isDesktop } = useDevice()
   // Opening the item or dismissing it hides it until the next one.
-  const [seen, setSeen] = useLocalStorage(
-    item ? `whats-new-${item.id}` : 'whats-new-none',
-    false,
-  )
-  // Not on the server, which cannot know whether it was seen: a seen item
-  // would show, then vanish.
-  if (!item || !isClient || seen) {
+  const storageKey = item
+    ? (`whats-new-${item.id}` as const)
+    : 'whats-new-none'
+  const [seen, setSeen] = useLocalStorage(storageKey, false)
+  // Until React has hydrated, a seen item has to match the server's markup.
+  if (!item || (isHydrated && seen)) {
     return null
   }
   const device = isDesktop ? 'desktop' : 'mobile'
   return (
     // In the mobile menu it ends the list, a section break below the last
     // one; from lg it is pinned under the list.
-    <SidebarGroup className={cn('max-lg:pt-4', className)}>
+    <SidebarGroup
+      className={cn('max-lg:pt-4', className)}
+      // The script sets `hidden`; React would log it in dev.
+      suppressHydrationWarning
+    >
+      {!isHydrated && (
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(${handleWhatsNewBeforeHydration.toString()})(document.currentScript, ${jsonForInlineScript(storageKey)})`,
+          }}
+        />
+      )}
       <div className="flex items-center justify-between">
         <SidebarGroupLabel>What&apos;s new</SidebarGroupLabel>
         <button
@@ -66,6 +82,8 @@ export function NavWhatsNew({
       >
         {/* 16:9, its height rounded down to a whole pixel so the text under
             it stays on the pixel grid (plain 16:9 without CSS round()). */}
+        {/* Lazy, so it loads only where it shows: not for a seen item, nor
+            on phones, where the nav is a closed menu. */}
         <img
           src={item.imageSrc}
           alt={item.imageAlt}
