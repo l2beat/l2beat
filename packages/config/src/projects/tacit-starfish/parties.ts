@@ -231,7 +231,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Page settings',
-    text: `Open the saved file in Tor Browser. In its settings replace all endpoints with \`http://127.0.0.1:8545\`, turn on "Trust only my own node" and save the settings to a file. Whenever you load that file, wait until the page shows "Verified by your node".`,
+    text: `Open the saved file in ${toolLink('torBrowser')}. In its settings replace all endpoints with \`http://127.0.0.1:8545\`, turn on "Trust only my own node" and save the settings to a file. Whenever you load that file, wait until the page shows "Verified by your node".`,
   },
   {
     name: 'Account',
