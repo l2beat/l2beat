@@ -4,7 +4,7 @@ You deposit ETH or ERC-20 tokens and withdraw to a fresh address, all at once or
 
 ### Flow
 
-1. **Deposit.** You send funds through the Entrypoint, which keeps the vetting fee and adds a commitment to the asset's pool. Your address and the amount are public.
+1. **Deposit.** You send funds through the Entrypoint, which keeps the vetting fee and adds a hash of your note, the private record of the deposit, to the asset's pool. Your address and the amount are public.
 2. **Approval.** 0xbow adds the deposit to the approval list, usually within hours. The list's root goes onchain and the list itself to IPFS.
 3. **Withdraw.** The app proves that you own an approved, unspent deposit without revealing which. A relayer submits the proof and pays the gas for a fee from the withdrawal. The rest stays in a change note.
 

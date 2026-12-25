@@ -1,4 +1,4 @@
-The pool, router, zap and verifier are immutable. No one can pause or upgrade them.
+The pool, its verifier and both helper contracts for deposits (router and zap) are immutable. No one can pause or upgrade them.
 
 The Z DAO can publish new versions of anon.wei and point the name at them. A saved page stays as it is. Every six hours the app reads two DAO registries for RPC endpoints, the relay host and mirrors of the proving key. Your own settings take precedence.
 

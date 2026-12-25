@@ -18,7 +18,7 @@ Open Anonymity also runs the indexer and a challenger that disputes escapes from
 
 ### Keys
 
-The deposit secret and the latest signed balance are the only way to recover unused ETH on your own. The app keeps both in your browser and offers no export. Clearing the site data deletes them.
+The deposit secret and the latest signed balance are the only way to recover unused ETH on your own. The app keeps both in your browser, next to the key of the address you fund, and offers no export. Clearing the site data deletes them.
 
 ### App
 
@@ -32,7 +32,7 @@ OpenRouter and the model provider can [read prompts and responses](https://githu
 
 If Open Anonymity refuses to close your deposit, you can request an escape with your latest signed balance. The vault must be unpaused and the deposit active. Anyone can finalize the escape after {{challengePeriod}} unless Open Anonymity challenges it.
 
-A valid challenge shows that you used that balance for a request. It cancels the escape. Both carry the same nullifier, which lets Open Anonymity link that request to your deposit. You need a newer signature to try again. After the expiry anyone can send the full deposit to the treasury, unless an escape is pending.
+A valid challenge shows that you used that balance for a request. It cancels the escape. The escape and the request carry the same one-time number (nullifier), which lets Open Anonymity link the request to your deposit. You need a newer signature to try again. After the expiry anyone can send the full deposit to the treasury, unless an escape is pending.
 
 ### Fees
 

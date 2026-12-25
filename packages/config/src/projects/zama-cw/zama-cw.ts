@@ -389,6 +389,7 @@ export const zamaCw: BaseProject = {
     pauserCount: aclPausers.length,
     multisigA: multisigAStats,
     multisigB: multisigBStats,
+    gatewayMultisig: gatewaySafeStats,
   }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.confidentialAmounts,

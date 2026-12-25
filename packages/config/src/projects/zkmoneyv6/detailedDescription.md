@@ -4,7 +4,7 @@ Portals on Ethereum hold the funds. Every withdrawal and refund needs a zk proof
 
 ### Architecture
 
-The portal releases funds only after Aztec proves the withdrawal message and one registered enclave signs it. Anyone can submit both to the portal. For a plain DAI withdrawal, the message fixes the recipient and the tip. Whoever submits it decides who receives the tip.
+The portal pays a withdrawal only after Aztec proves its message and one registered enclave signs it. Anyone can submit both to the portal. For a plain DAI withdrawal, the message fixes the recipient and the tip. Whoever submits it decides who receives the tip.
 
 ### Flow
 
@@ -44,7 +44,7 @@ Tags such as l2beat.zk.money publish Aztec addresses and keys on Ethereum.
 - **L1 deposits:** ENS-compatible wallets resolve a tag to a deposit address through the recipient's chosen resolver operator. The default operator is Aztec Labs, which can link deposits to their tag.
 - **L2 transfers:** the wallet reads the registered Aztec address when you add a contact and at each visit to the contact list. A changed record replaces the saved address.
 
-Name claims need the domain owner's signature. XMTP, an encrypted offchain messaging network, powers QR-code or link contacts and carries payment requests.
+Aztec Labs' account service signs each name claim. XMTP, an encrypted offchain messaging network, powers QR-code or link contacts and carries payment requests.
 
 ### Resolver
 
@@ -62,7 +62,7 @@ Balances of the frozen v5 deployment move here through refunds. The wallet direc
 
 ### Fees
 
-A DAI sweep pays {{depositFee}}, or {{registrationSweepFee}} when claiming a name, an sUSDS sweep {{susdsDepositFee}} and an ETH sweep {{wethDepositFee}}. A drawn name is free, and one the user picks costs {{registrationFee}}. Each ordinary DAI withdrawal pays {{withdrawalFee}} toward Aztec fees, an ETH one [0.00007 ETH](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/core/src/constants/index.ts#L708).
+A DAI sweep pays {{depositFee}}, an sUSDS sweep {{susdsDepositFee}} and an ETH sweep {{wethDepositFee}}. The first sweep that also claims a name pays {{registrationSweepFee}}. A name you pick costs {{registrationFee}} on top. Each ordinary DAI withdrawal pays {{withdrawalFee}} toward Aztec fees, an ETH one [0.00007 ETH](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/core/src/constants/index.ts#L708).
 
 Gas sponsorship requires a registered name or a voucher from a registered account. Desktop stalls if the sponsor runs out of funds or fees exceed its allowance. A different client can [pay directly](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-independent-fee-options) in Aztec's fee token, Fee Juice. Bridging Fee Juice from Ethereum publicly links the funding transaction to the Aztec account.
 

@@ -21,7 +21,7 @@ export const fluidkeyParties = (v: {
 }) =>
   defineParties({
     scope:
-      'Sign in with your own wallet, receive a payment at a fresh Safe address on Ethereum and spend it in the web app. The ratings exclude names, auto-earn, Hide Trail and bank transfers.',
+      'Sign in with your own wallet, receive a payment at a fresh Safe address on Ethereum and spend it in the web app. The ratings exclude names, auto-earn, sends through exchanges (Hide Trail) and bank transfers.',
     public: {
       privacy: {
         sentiment: 'good',
@@ -82,7 +82,7 @@ export const fluidkeyParties = (v: {
       },
       liveness: {
         sentiment: 'bad',
-        text: "Fluidkey's server gives each Safe a number that you need to compute its key. It can pick one too high to search for and lock the funds. The open recovery app SARA tries numbers in order and finds only low ones.",
+        text: "Fluidkey's server gives each Safe a number that you need to compute its key. It can pick one too high to search for and lock the funds. The open recovery app SARA cannot find a high number that you do not know.",
 
         improvement: {
           to: 'warning',
@@ -186,7 +186,7 @@ export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Back up',
-    text: "Keep the wallet's recovery phrase and your PIN, which recover your funds without Fluidkey. Never send a transaction from this wallet.",
+    text: "Keep the wallet's recovery phrase and your PIN. Without Fluidkey they recover every Safe whose number a search can reach. Never send a transaction from this wallet.",
     outside: true,
   },
   {

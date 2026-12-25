@@ -97,7 +97,7 @@ export function interfoldParties(v: {
       },
       liveness: {
         sentiment: 'warning',
-        text: "The app reads the blockchain only through Interfold's two endpoints. Your own node replaces them only in a build you make yourself.",
+        text: "The app reads the blockchain only through Interfold's two endpoints. Your own node replaces them only in a build you make yourself. With a false key they can also void your ballot and hide that from you.",
         improvement: {
           to: 'good',
           text: "Publish a release with a setting for the user's own node.",

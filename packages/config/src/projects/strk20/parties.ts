@@ -145,7 +145,7 @@ export const strk20Parties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 multisig can halt the pool with an upgrade.",
+      text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 multisig can halt the pool with an upgrade at once, the 2/4 multisig after one day.",
       improvement: {
         to: 'warning',
         text: 'Let users force transactions on Starknet and deposit without the screener. Delay every multisig change by 7 days.',
@@ -206,7 +206,7 @@ export const strk20Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Submit every private action through a paymaster. The first payment to a new contact and every DeFi action are public.',
+    text: 'Submit every private action through a paymaster. The first payment to a new contact names the recipient. DeFi actions are public.',
   },
   {
     name: 'Wait',

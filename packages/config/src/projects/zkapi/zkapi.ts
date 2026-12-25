@@ -247,7 +247,7 @@ export const zkapi: BaseProject = {
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],
     promise: {
       protects: 'linkage',
-      text: 'Hides which deposit pays for which API request. Deposits and withdrawals are public. The model provider can read your prompts.',
+      text: 'Hides which deposit pays for which API request. Deposits and withdrawals are public. OpenRouter and the model provider can read your prompts.',
     },
     advice: zkApiAdvice(values),
     compliance: zkApiCompliance,

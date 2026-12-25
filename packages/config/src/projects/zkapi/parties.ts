@@ -66,7 +66,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       who: 'Open Anonymity, OpenRouter and the model provider',
       privacy: {
         sentiment: 'bad',
-        text: 'Only ten active deposits could have paid for a request on 20 December 2026. Open Anonymity sees the time and price tier of each request. The model provider can read your prompts.',
+        text: 'Only ten active deposits could have paid for a request on 20 December 2026. Open Anonymity sees the time and price tier of each request. OpenRouter and the model provider can read your prompts.',
         improvement: {
           to: 'warning',
           text: 'Reach 50 active deposits with enough credit for the same price tier. Round charges, since the total spend at withdrawal can match known requests.',

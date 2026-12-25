@@ -67,7 +67,7 @@ export function privacyPoolsParties(multisig: string) {
         text: "By default Ambire's RPC sees your depositing account and your recipient. Each relayer you ask sees recipient and amount. Keeping deposit and recipient apart takes a second browser profile and an IP-hiding route for the whole computer.",
         improvement: {
           to: 'good',
-          text: 'Send the requests of each private account through its own Tor or Nym route inside Ambire. Look up all approved depositors at once.',
+          text: 'Send the requests of each private account through its own Tor or Nym route inside Ambire. Use another route for the check of which depositors use Ambire.',
         },
         sources: [
           {
@@ -119,7 +119,7 @@ export function privacyPoolsParties(multisig: string) {
       who: `One key of 0xbow and the ${multisig} Privacy Pools multisig`,
       privacy: {
         sentiment: 'bad',
-        text: '0xbow can publish an approval list (ASP) that holds only your deposit. Your next withdrawal then reveals your deposit. Ambire checks the list against the chain and does not count its depositors.',
+        text: '0xbow and the 2/4 multisig can each publish an approval list (ASP) that holds only your deposit. Your next withdrawal then reveals your deposit. Ambire checks the list against the chain and does not count its depositors.',
 
         improvement: {
           to: 'good',

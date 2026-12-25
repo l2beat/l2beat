@@ -53,7 +53,7 @@ export const zkmoneyParties = defineParties({
     who: "Aztec Labs' services, Alchemy and XMTP",
     privacy: {
       sentiment: 'warning',
-      text: "Desktop sends Aztec Labs your account's key ID while its home screen is open and later the address of your refund. Aztec Labs can match the two by time. Keeping them apart takes two blocked servers, your own nodes and an IP-hiding route.",
+      text: "Desktop sends Aztec Labs your account's key ID while the Accounts or Wallet screen is open and later the address of your refund. Aztec Labs can match the two by time. Keeping them apart takes two blocked servers, your own nodes and an IP-hiding route.",
       sources: [
         {
           title: 'Requests of Desktop with and without both servers',
@@ -181,7 +181,7 @@ export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Hide',
-    text: `Before the first start, add as administrator \`0.0.0.0 account.zk.money\` and \`0.0.0.0 api.production.xmtp.network\` to \`/etc/hosts\`, or on Windows to \`C:\\Windows\\System32\\drivers\\etc\\hosts\`. Send all traffic through ${toolLink('nymVpn')} with the Random profile or ${toolLink('torSystems', 'Whonix')} with UDP blocked. Under Settings → Endpoints set your own ${toolLink('aztecNode')}, ${toolLink('ethereumNode')} and [v5 archive](${VERIFICATION}verificationSteps-recovery.md#restore-the-v5-snapshot).`,
+    text: `Before the first start, add as administrator \`0.0.0.0 account.zk.money\` and \`0.0.0.0 api.production.xmtp.network\` to \`/etc/hosts\`. Send all traffic through ${toolLink('nymVpn')} with the Random profile or ${toolLink('torSystems', 'Whonix')} with UDP blocked. Under Settings → Endpoints set your own ${toolLink('aztecNode')}, ${toolLink('ethereumNode')} and [v5 archive](${VERIFICATION}verificationSteps-recovery.md#restore-the-v5-snapshot).`,
     outside: true,
   },
   {

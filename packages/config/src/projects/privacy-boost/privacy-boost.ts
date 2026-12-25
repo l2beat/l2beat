@@ -226,8 +226,8 @@ export const privacyBoost: BaseProject = {
         portalSweepFee: formatBasisPoints(portalSweepFeeBps),
         maxForcedInputs: String(maxForcedInputs),
         giftRoutes: publicGiftExitLive
-          ? 'Both run through the relay or through a public gift exit.'
-          : 'Both run through the relay. The public route does not work, because its verifier holds no key.',
+          ? 'Both work through the relay or a public gift exit.'
+          : 'Both need the relay, since the verification key of the public route was never set.',
       },
     ),
     links: {
@@ -404,10 +404,11 @@ export const privacyBoost: BaseProject = {
       },
     ],
   },
-  parties: privacyBoostParties(
-    adminMultisigStats,
-    formatSeconds(forcedWithdrawalDelay, { fullUnit: true }),
-  ),
+  parties: privacyBoostParties({
+    adminMultisig: adminMultisigStats,
+    operatorMultisig: operatorMultisigStats,
+    delay: formatSeconds(forcedWithdrawalDelay, { fullUnit: true }),
+  }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {

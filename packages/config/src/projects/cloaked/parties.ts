@@ -8,7 +8,7 @@ const VERIFICATION =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source and a build recipe that gives the same hash. Put each release on IPFS and let the backup file unlock it there.',
+  text: 'Publish the source and a build recipe that gives the same hash. Put each release on IPFS and let the backup file unlock the account there.',
 } as const
 
 const CROWD = {

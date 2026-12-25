@@ -166,7 +166,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: `0xbow can keep your deposit off the approval list. The ${multisig} multisig can pause withdrawals at once, which leaves only the public exit (ragequit). Aave's guardian can block redeeming the shares that hold your ETH.`,
+        text: `0xbow can keep your deposit off the approval list. The ${multisig} multisig can pause withdrawals at once. By upgrading the vault it can also block the public exit (ragequit). Aave's guardian can block redeeming the shares that hold your ETH.`,
         improvement: {
           to: 'warning',
           text: `Let withdrawals also accept approval lists from other publishers and let the app deposit plain ETH. Let each pause end by itself and delay every other change by the ${multisig} multisig by 7 days.`,

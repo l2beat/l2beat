@@ -77,7 +77,7 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'good',
-        text: 'With your own Ethereum node no server looks up your addresses or balances. The submission endpoint and the broadcaster see only your transaction and its screening proof. All other requests go through Tor.',
+        text: 'With your own Ethereum node no server looks up your addresses or balances. The submission endpoint and the broadcaster see only your transaction and its screening proof. Every request except those to your node goes through Tor.',
         sources: [
           {
             title: 'Your own endpoints replace the public ones',
@@ -140,7 +140,7 @@ export function railgunParties(v: {
       },
     },
     keyholders: {
-      who: 'RAIL voters. Nine addresses each hold enough votes for the quorum.',
+      who: 'RAIL voters (nine each reach the quorum), two single keys',
       privacy: {
         sentiment,
         text: `RAIL voters can change the pool to make every unshield name the shield it came from. The change takes effect ${notice} after they call the vote.`,
@@ -174,7 +174,7 @@ export function railgunParties(v: {
           }
         : {
             sentiment,
-            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. A vote on new proof keys does not show the keys. You can unshield until it takes effect.`,
+            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. After a vote on new proof keys, a single key can still swap them unseen. You can unshield until a vote takes effect.`,
             improvement: LONGER_NOTICE,
             sources: [{ section: 'upgrades-and-governance' }],
           },

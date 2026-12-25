@@ -1,6 +1,6 @@
-You shield ERC-20 tokens on Starknet, send them privately to other users, use them in DeFi and withdraw to any address. Senders, amounts and which deposit funds which withdrawal stay hidden. Deposits, withdrawals, DeFi calls and the first payment to each new contact are public.
+You shield ERC-20 tokens on Starknet, send them privately to other users, use them in DeFi and withdraw to any address. Senders, amounts and which deposit funds which withdrawal stay hidden. Deposits, withdrawals and DeFi calls are public. The first payment to each new contact names the recipient.
 
-One auditor key opens every user's history. Every deposit from a Starknet address needs a signature from the screener. A multisig can upgrade the [pool](https://voyager.online/contract/0x040337b1af3c663e86e333bab5a4b28da8d4652a15a69beee2b677776ffe812a) at once.
+One auditor key opens every user's history. Every deposit from a Starknet address needs a signature from the screener, a service that checks the address. A multisig can upgrade the [pool](https://voyager.online/contract/0x040337b1af3c663e86e333bab5a4b28da8d4652a15a69beee2b677776ffe812a) at once.
 
 ### Architecture
 

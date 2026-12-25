@@ -24,7 +24,7 @@ export const zcashNearIntentsParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'In the past year 111,000 transfers of at least 0.26 ZEC, now 200 dollars, entered the shielded pool. Your Ethereum payout could come from any of them. A similar amount returning soon after yours can still link both swaps.',
+      text: 'In the past year 111,000 transfers of at least 0.26 ZEC, now 200 dollars, entered the shielded pool. Your Ethereum payout could come from any of them. If you swap back a similar amount soon after, the amounts can still link both swaps.',
       sources: [
         {
           title: '110,765 transfers in a year, block rewards left out',
@@ -63,7 +63,7 @@ export const zcashNearIntentsParties = defineParties({
     who: "Intents Technology, Vizor's server, a lightwalletd server and Valar Group",
     privacy: {
       sentiment: 'bad',
-      text: "Vizor's server and Intents Technology see the addresses and amounts of both swaps. The lightwalletd server, which sends your wallet its blocks, and Valar Group see when it last synced. Together they can match the two.",
+      text: "Vizor's server and Intents Technology see the addresses and amounts of both swaps. The lightwalletd server, which sends your wallet its blocks, and Valar Group see when it last synced. Together these servers can match your swap into ZEC with your swap back.",
       improvement: {
         to: 'warning',
         text: "Start every wallet's block download at the same weekly height. Send private queries and status checks on a fixed schedule.",
@@ -145,7 +145,7 @@ export const zcashNearIntentsParties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: 'Any of seven single keys can halt all swaps at once. Only the 3/5 NEAR Intents multisig can resume them.',
+      text: 'Any of seven single keys can halt all swaps at once. Two more can each pause the Zcash connector. Only two 3/5 multisigs can resume them.',
       // Miners of Zcash could still skip a transaction, as on the Monero page.
       improvement: { ...ATOMIC_SETTLEMENT, to: 'warning' },
       sources: [
@@ -208,6 +208,6 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Swap back',
-    text: `Swap back only what the Ironwood balance covers, since other funds get no one-time refund address. Choose an amount that differs from your ZEC payout. ${A.freshAddress}`,
+    text: `Choose an amount that differs from your ZEC payout. ${A.freshAddress}`,
   },
 ]

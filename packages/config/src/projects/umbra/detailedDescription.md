@@ -1,6 +1,6 @@
 With Umbra you register once and receive each payment at a fresh address. The chain shows the payer, amount and next destination. The payment omits your registered address.
 
-ETH lands directly at that stealth address. Only a key derived from your wallet signature can spend it. ScopeLift hosts the app and indexes the payments.
+ETH lands directly at this fresh address, called a stealth address. Only a key derived from your wallet signature can spend it. ScopeLift hosts the app and indexes the payments.
 
 ### Flow
 

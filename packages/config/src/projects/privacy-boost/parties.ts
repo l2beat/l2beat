@@ -16,7 +16,11 @@ const RELEASE = {
  * @param multisig threshold and size of the admin multisig
  * @param delay wait of a forced withdrawal
  */
-export function privacyBoostParties(multisig: string, delay: string) {
+export function privacyBoostParties(v: {
+  adminMultisig: string
+  operatorMultisig: string
+  delay: string
+}) {
   return defineParties({
     scope:
       'Deposit WETH with the hosted Privacy Boost wallet, pay another user and withdraw WETH to a fresh address on Base.',
@@ -79,7 +83,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "The wallet works only while Sunnyside Labs' server and Alchemy answer. It has no setting to replace either. Leaving without them publishes your account.",
+        text: "The wallet works only while Sunnyside Labs' server and Alchemy answer. It has no setting to replace either. Leaving without them takes software you write yourself and publishes your account.",
         improvement: {
           to: 'warning',
           text: "Publish the server's code. Let users choose their own server and RPC provider.",
@@ -113,10 +117,10 @@ export function privacyBoostParties(multisig: string, delay: string) {
       },
     },
     keyholders: {
-      who: `Sunnyside Labs' enclave and relay, a ${multisig} admin multisig`,
+      who: `Sunnyside Labs' enclave and relay, ${v.adminMultisig} admin and ${v.operatorMultisig} operator multisigs`,
       privacy: {
         sentiment: 'bad',
-        text: `Sunnyside Labs' enclave, whose code is unpublished, reads every transfer and note. The contracts accept transfers only from the company's relay. The ${multisig} multisig can appoint auditors who can read past payments too.`,
+        text: `Sunnyside Labs' enclave, whose code is unpublished, reads every transfer and note. The contracts accept transfers only from the company's relay. The ${v.adminMultisig} multisig can appoint auditors who can read past payments too.`,
 
         improvement: {
           to: 'warning',
@@ -136,7 +140,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: `The relay can refuse your payment or withdrawal. A forced withdrawal publishes your account and needs a proof that no released tool builds. The ${multisig} multisig can block every exit with an upgrade.`,
+        text: `The relay can refuse your payment or withdrawal, as can the ${v.operatorMultisig} multisig by removing the relay. A forced withdrawal publishes your account and needs a proof that no released tool builds. The ${v.adminMultisig} multisig can block every exit with an upgrade.`,
 
         improvement: {
           to: 'warning',
@@ -153,7 +157,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${multisig} multisig can upgrade the pool at once and take the pooled funds. Without the relay you leave only with your own software, after ${delay}.`,
+        text: `The ${v.adminMultisig} multisig can upgrade the pool at once and take the pooled funds. Without the relay you leave only with your own software, after ${v.delay}.`,
 
         improvement: {
           to: 'warning',

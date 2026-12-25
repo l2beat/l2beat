@@ -1,6 +1,6 @@
 Cloaked gives you a fresh receiving address for every payment and shows them all as one account. A payer sends to an address or to your name, such as ltwobeat.clkd.eth. Outsiders see separate payments. Cloaked sees all of them.
 
-Your keys control the addresses. Cloaked finds them with a second key, the viewing key. It creates the addresses, reads their balances and prepares every send that your app signs.
+Your keys control the addresses. Cloaked creates them and finds your payments with a second key, the viewing key. It reads the balances and prepares every send that your app signs.
 
 ### Flow
 
@@ -18,7 +18,7 @@ The email provider returns the root public key of an account to anyone who knows
 
 ### App
 
-The signing vault loads from Cloaked at each visit, also inside the browser extension. Alchemy answers some reads under Cloaked's key and learns your linked ENS name, tokens and contracts. WalletConnect's maker Reown sees your IP whenever a sign-in or approval opens. A payment link loads its font from Google, which learns your Cloaked name and the payer's IP. The email login page loads hCaptcha, Google Analytics and Segment.
+The part of the app that holds your keys and signs, the vault, loads from Cloaked at each visit, also inside the browser extension. Alchemy answers some reads under Cloaked's key and learns your linked ENS name, tokens and contracts. WalletConnect's maker Reown sees your IP whenever a sign-in or approval opens. A payment link loads its font from Google, which learns your Cloaked name and the payer's IP. The email login page loads hCaptcha, Google Analytics and Segment.
 
 ### Recovery
 

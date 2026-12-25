@@ -18,7 +18,7 @@ export const zkmoneyv6Parties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 90 addresses could have made the same 200 DAI withdrawal. Your zk.money name and its Aztec address are public too.',
+      text: 'About 90 addresses could have made the same 200 DAI withdrawal.',
       improvement: {
         to: 'good',
         text: 'Reach 1,000 depositors of at least 200 DAI who keep their funds in the pool.',
@@ -53,7 +53,7 @@ export const zkmoneyv6Parties = defineParties({
     who: "Aztec Labs' services, Alchemy, XMTP and PublicNode",
     privacy: {
       sentiment: 'warning',
-      text: "Desktop sends Aztec Labs your account's key ID while its home screen is open and later each withdrawal address. Aztec Labs can match the two by time. Keeping them apart takes two blocked servers, your own nodes and an IP-hiding route.",
+      text: "Desktop sends Aztec Labs your account's key ID while the Accounts or Wallet screen is open and later each withdrawal address. Aztec Labs can match the two by time. Keeping them apart takes two blocked servers, your own nodes and an IP-hiding route.",
 
       improvement: {
         to: 'good',
@@ -240,11 +240,11 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Register',
-    text: 'Claim a drawn name, which is free and lets the app pay your Aztec fees. Use a wallet without a public link to you.',
+    text: 'Claim a drawn name, which lets the app pay the gas on Aztec for you. Use a wallet without a public link to you.',
   },
   {
     name: 'Block two servers',
-    text: 'As administrator, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to `/etc/hosts`, or on Windows to `C:\\Windows\\System32\\drivers\\etc\\hosts`. Restart Desktop before you deposit. Invites, payment requests and contacts by QR code or link stop working.',
+    text: 'As administrator, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to `/etc/hosts`. Restart Desktop before you deposit. Invites, payment requests and contacts by QR code or link stop working.',
     outside: true,
   },
   {

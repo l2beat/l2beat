@@ -220,7 +220,7 @@ export const strk20: BaseProject = {
     ],
     promise: {
       protects: 'linkage',
-      text: 'Hides amounts, senders and the link between deposit and withdrawal inside the pool. The first payment to each new contact is public.',
+      text: 'Hides amounts, senders and the link between deposit and withdrawal inside the pool. The first payment to each new contact names the recipient.',
     },
     advice: strk20Advice,
     compliance: strk20Compliance,

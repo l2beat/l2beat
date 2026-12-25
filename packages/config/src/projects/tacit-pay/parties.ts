@@ -94,7 +94,7 @@ export const tacitPayParties = defineParties({
     },
   },
   servers: {
-    who: "Tacit's relay and the public RPC endpoints in the page",
+    who: "Tacit's relay and public RPC endpoints, which the Z DAO can swap",
     privacy: {
       sentiment: 'warning',
       text: 'With one account the RPC endpoints see your deposit addresses and your recipient. Keeping them apart takes a second account from a key you make yourself, opened only in Tor Browser. Requests also show that they come from a saved copy, which few people run.',
@@ -207,7 +207,7 @@ export const tacitPayParties = defineParties({
 export const tacitPayAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Open [anon.wei](https://anon.wei.limo/) in ${toolLink('torBrowser')}, save it as "Web Page, HTML only" and import the file into ${toolLink('ipfsDesktop')}. The live page can change, a saved copy cannot. Its CID must be \`${PAGE_CID}\`.`,
+    text: `Open [anon.wei](https://anon.wei.limo/) in ${toolLink('torBrowser')}, save it as "Web Page, HTML only" and import the file into ${toolLink('ipfsDesktop')}. The name can move to another version, a saved copy stays the same. Its CID must be \`${PAGE_CID}\`.`,
     outside: true,
   },
   {

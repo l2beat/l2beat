@@ -23,7 +23,7 @@ Ethereum checks three kinds of proof for a vote: that each ballot is valid and s
 
 ### Voting
 
-Interfold governance votes read voting power from a token at a snapshot. Other CRISP votes can use an address list, built from token holders or supplied by the requester. A list counts only after a passed vote or one of Interfold's multisigs posts its Merkle root.
+Interfold governance votes read the voting power of your locked FOLD at a snapshot. Other CRISP votes can use an address list, built from token holders or supplied by the requester. A list counts only after a passed vote or one of Interfold's multisigs posts its Merkle root.
 
 In votes cast on Aztec, voters register an address with a ZKPassport proof of their ID document. Anyone who has read the document's chip, such as the issuing state, can link it to that address.
 

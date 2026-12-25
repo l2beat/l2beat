@@ -104,9 +104,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           },
           {
             title: 'The wallet checks who runs the enclave and skips its code',
-            url:
-              VERIFICATION +
-              'verificationSteps-wallet.md#accepted-enclaves',
+            url: VERIFICATION + 'verificationSteps-wallet.md#accepted-enclaves',
             checked: '2026-12-25',
           },
           {
@@ -151,9 +149,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           },
           {
             title: 'The wallet recomputes the hash it signs',
-            url:
-              VERIFICATION +
-              'verificationSteps-wallet.md#signed-fields',
+            url: VERIFICATION + 'verificationSteps-wallet.md#signed-fields',
             checked: '2026-12-25',
           },
           { contract: 'Hinkal', title: 'transact checks no deadline' },

@@ -158,7 +158,7 @@ export const moneroCakeWalletParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'Only your wallet can spend your XMR between swaps.',
+      text: 'Only your spend key can move your XMR between swaps.',
       sources: [
         {
           title: 'Zero to Monero 4.1 and 4.2: only the spend key spends',

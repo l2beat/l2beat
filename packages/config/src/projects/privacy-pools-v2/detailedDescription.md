@@ -4,11 +4,11 @@ You deposit ETH, USDC or USDT and earn yield on Aave. When you send, swap or wit
 
 ### Architecture
 
-A note is a private record of value in one asset, owned by an Ethereum address. The PoolVault holds all assets, the tree of note hashes and the spent nullifiers. The Keystore records a nullifying key hash, an authorization policy and an X25519 viewing key for each account. The ASPRegistry holds the root of the approval list. Assets enter as yield shares, ppETH, ppUSDC and ppUSDT, which wrap Aave v3 deposits.
+A note is a private record of value in one asset, owned by an Ethereum address. The PoolVault holds all assets, the tree of note hashes and the marks of spent notes (nullifiers). The Keystore records a nullifying key hash, an authorization policy and an X25519 viewing key for each account. The ASPRegistry holds the root of the approval list. Assets enter as yield shares, ppETH, ppUSDC and ppUSDT, which wrap Aave v3 deposits.
 
 ### Labels
 
-Each deposit gets a label, a private ID that every note made from those funds inherits. The [approval list](#privacy-approved-list) contains hashes of approved labels and decoys. Your app encrypts which deposit a label belongs to. Only 0xbow can read it. A payee also sees the label. The first approval list that contains it shows the payee roughly when you deposited.
+Each deposit gets a label, a private ID that every note made from those funds inherits. The [approval list](#privacy-approved-list) contains hashes of approved labels and decoys. Only 0xbow can read which deposit a label belongs to. A payee sees the label without that link. The first approval list that contains it shows the payee roughly when you deposited.
 
 ### Flow
 
@@ -26,7 +26,7 @@ To pay someone without an account, you send them a claim link. Until they use it
 
 ### Keys
 
-All keys come from one wallet signature. The app can export it as your account key and sign in with it without a wallet. [Passkey accounts](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/components/sdk-provider.tsx#L4009-L4041) cannot export it. Whoever has your private viewing key can read payments sent to your registered address. After you rotate the revocable key, the old one stays valid for {{rootLiveness}}.
+All keys come from one wallet signature or a passkey. The app can export the signature as your account key and sign in with it without a wallet. [Passkey accounts](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/components/sdk-provider.tsx#L4009-L4041) have no such key. Whoever has your private viewing key can read payments sent to your registered address. If you replace the key that authorizes your spends, the old one stays valid for {{rootLiveness}}.
 
 Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#payments-that-need-a-backup) if you request payment without a registered viewing key or leave “Include my wallet address” unchecked. The account key alone cannot restore those payments.
 

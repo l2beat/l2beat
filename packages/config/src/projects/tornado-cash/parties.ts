@@ -128,7 +128,7 @@ export function tornadoCashParties(governanceDelay: number) {
       },
       safety: {
         sentiment: 'good',
-        text: 'ETH goes straight into a pool that no one can change.',
+        text: 'The router forwards your ETH in the same transaction to a pool that no one can change.',
         sources: [
           {
             contract: 'TornadoRouter',

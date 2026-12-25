@@ -1,4 +1,4 @@
-zk.money on Aztec v5 let you pay privately in DAI and hold savings in sUSDS. Payments hid who paid whom and how much. Both Ethereum portals froze when Aztec switched to v6. Deposits revert since. You recover a balance through a refund.
+zk.money on Aztec v5 let you pay privately in DAI and hold savings in sUSDS. Payments hid who paid whom and how much. Both Ethereum portals froze when Aztec switched to v6. The portals have refused deposits since then. You recover a balance through a refund.
 
 A refund needs a proof of your notes, your passkey's signature and the signature of a registered enclave, an isolated program on AWS Nitro. Recipient and amount become public on Ethereum.
 

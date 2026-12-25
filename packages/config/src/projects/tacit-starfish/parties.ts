@@ -138,7 +138,7 @@ export const tacitStarfishParties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: 'The page asks Ethereum endpoints what a share of the pool is worth. If all of them understate it, one payment can take most of your balance while the page shows less.',
+      text: 'The page asks Ethereum endpoints what a share of the pool is worth. If all of them understate it, one payment can spend most of your balance while the page shows a small amount.',
       improvement: {
         to: 'warning',
         text: 'Let the page refuse a rate below 1.',
@@ -213,7 +213,7 @@ export const tacitStarfishParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'Every block needs two independent proofs. Only the SP1 proof rests on a trusted setup and on elliptic curves.',
+      text: 'Every block needs two independent proofs today. Only the SP1 proof rests on a trusted setup and on elliptic curves.',
       sources: [
         {
           contract: 'TacitBlocksV2',
@@ -228,7 +228,7 @@ export const tacitStarfishParties = defineParties({
 export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Open the [reviewed page](${PAGE_LINK}) in ${toolLink('torBrowser')} and save it as "Web Page, HTML only", since the live page can change. Import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
+    text: `Open the [reviewed page](${PAGE_LINK}) in ${toolLink('torBrowser')} and save it as "Web Page, HTML only", since the gateway can serve another page. Import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
     outside: true,
   },
   {

@@ -1,6 +1,6 @@
 Tacit Starfish lets you deposit ETH, TAC, DAI or wstETH into a private balance, pay other users and withdraw to any Ethereum address. Payer, payee and amount stay hidden inside the chain. No withdrawal shows which deposit paid it. Deposits and withdrawals show address, token and amount.
 
-Ethereum accepts a block only with two validity proofs and all data needed to rebuild the chain. No key can change the contracts or the reference app, a page stored on Ethereum. Leaders decide which payments enter a block. Tacit, the publisher of the app, runs the main one.
+Ethereum accepts a block only with two validity proofs and all data needed to rebuild the chain. No key can change the contracts or the code of the reference app, a page stored on Ethereum. Leaders decide which payments enter a block. Tacit, the publisher of the app, runs the main one.
 
 ### Architecture
 
@@ -54,7 +54,7 @@ The app can swap other tokens into a deposit and a withdrawal into other tokens.
 
 If the leader skips a payment for an hour or does not answer, the app lets you post it to Ethereum for 0.001 to 0.01 ETH. This shows the sending wallet and a withdrawal's recipient and amount. After an hour the next block has to include it in queue order. Only a block after a 7-day standstill can leave it out.
 
-If it waits 30 days, or up to a year behind a full queue, anyone can close the chain for good. Everyone then withdraws each note from the contract, which takes an Ethereum node that serves old logs. A withdrawal publishes two keys that link all your payments.
+If it waits 30 days, or up to a year behind a full queue, anyone can close the chain for good. Everyone then withdraws each note from the contract, which takes an Ethereum node that serves old logs. Such a withdrawal publishes two keys that link all your payments.
 
 ### Fees
 
