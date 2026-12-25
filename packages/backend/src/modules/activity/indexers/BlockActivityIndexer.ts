@@ -30,7 +30,7 @@ export class BlockActivityIndexer extends ManagedChildIndexer {
     const fromWithBatchSize = from + this.$.batchSize
     const adjustedTo = fromWithBatchSize < to ? fromWithBatchSize : to
 
-    this.logger.info('Fetching blocks', { from, to: adjustedTo })
+    this.logger.debug('Fetching blocks', { from, to: adjustedTo })
 
     const blocks = await this.$.blockSource.getBlocks(from, adjustedTo)
     const latestTimestamp = blocks.at(-1)?.timestamp
