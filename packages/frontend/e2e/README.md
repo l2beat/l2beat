@@ -26,7 +26,7 @@ slowest one. That is about 1.5 min now.
     in `blobs-webkit-perf`, which runs in WebKit to catch what only Safari
     slows down on. Tests running beside them push those counts up, so they
     run one at a time (`workers: 1`) after the rest. CI splits them over
-    two runners by folder (see below); the second installs WebKit
+    three runners by folder (see below); the second installs WebKit
     (`webkit: true` in its matrix entry). Locally, run
     `pnpm exec playwright install webkit` once. `project-page-webkit-perf`
     is no ratchet: it is here for WebKit, and checks that Safari does not
@@ -41,19 +41,20 @@ slowest one. That is about 1.5 min now.
 
 The current runners:
 
-| Runner            | Arguments                                          |
-| ----------------- | -------------------------------------------------- |
-| Chromium 1/2, 2/2 | `--project chromium --shard N/2`                   |
-| perf 1/2          | `--project perf --no-deps --grep-invert "$PERF_2"` |
-| perf 2/2          | `--project perf --no-deps --grep "$PERF_2"`        |
-| blobs perf        | `--project "blobs perf" --no-deps`                 |
+| Runner            | Arguments                                                      |
+| ----------------- | -------------------------------------------------------------- |
+| Chromium 1/2, 2/2 | `--project chromium --shard N/2`                               |
+| perf 1/3          | `--project perf --no-deps --grep-invert "$PERF_2\|$PERF_3"`    |
+| perf 2/3          | `--project perf --no-deps --grep "$PERF_2"`                    |
+| perf 3/3          | `--project perf --no-deps --grep "$PERF_3"`                    |
+| blobs perf        | `--project "blobs perf" --no-deps`                             |
 
 `PERF_2` lists the perf folders the second perf runner takes
-(`token-graph-perf/|webkit-perf/`, about 60 s); the first takes every
-other perf folder (`hydration-perf`, `nav-perf`, `resize-perf`, also about
-50 s). The perf tests run one at a time, so `--shard` would split them by
+(`resize-perf/|webkit-perf/`) and `PERF_3` the third's (`token-graph-perf/`);
+the first takes every other perf folder (`hydration-perf`, `nav-perf`). Each
+holds about 35-40 s of tests. The perf tests run one at a time, so `--shard` would split them by
 count, not time; the folders were split by their measured times instead. A
-new perf folder lands on perf 1/2, so check the two still finish together.
+new perf folder lands on perf 1/3, so check the three still finish together.
 
 The perf runners pass `--no-deps` because locally the perf projects wait for
 `chromium` to finish, and on CI those tests already run on other runners.
@@ -110,14 +111,14 @@ bars: 31 ms a change, 3 ms fixed; boxes under a percent height, 68 and 0).
   `Chromium 3/3` entry and change the others to `--shard N/3`.
 - **A long test of its own**: give its file `mode: 'parallel'` if its tests
   do not depend on each other, so the shards can spread them.
-- **A resize ceiling**: it joins `perf 1/2`. That job has room for a few more.
+- **A resize ceiling**: it joins `perf 2/3`. That job has room for a few more.
 - **A blobs ceiling** (a key in `blobs-perf/ceilings.json`): it adds a 50 s
   test to `blobs perf`, which holds one. Give it a runner of its own: add
   `blobs perf N/M` entries with `--shard N/M` and set
   `fullyParallel: true` on the project, so a shard can take one test of the
   file. Otherwise two tests share a runner and take twice as long.
 - **A test in WebKit**: end its folder's name in `webkit-perf`, which sends it
-  to `perf 2/2`, the only runner with WebKit.
+  to `perf 2/3`, the only runner with WebKit.
 - **A new perf folder** (`*-perf`): it is picked up by `perf`. If it runs as
   long as the blobs ratchets, give it a project and runners of its own, as
   `blobs perf` has.
