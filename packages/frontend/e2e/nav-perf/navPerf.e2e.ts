@@ -13,6 +13,10 @@ import { expect, test } from 'playwright/test'
  * The count is the proxy because it is the same on every machine. First
  * paint is logged, not asserted (see ../README.md).
  *
+ * Counts every chunk, also those that load after hydration (`deferModule`).
+ * What the page needs before it has a ceiling in bytes, in
+ * ../hydration-perf/hydrationBytes.e2e.ts.
+ *
  * Lower a ceiling by running with UPDATE_CEILINGS=1, which rewrites
  * ceilings.json from the current run.
  */
@@ -33,7 +37,8 @@ for (const path of Object.keys(ceilings)) {
     await page.goto(path, { waitUntil: 'load' })
     await page.goto(FROM, { waitUntil: 'load' })
 
-    const response = await page.goto(path, { waitUntil: 'load' })
+    // Until idle, so chunks deferred past hydration always count too
+    const response = await page.goto(path, { waitUntil: 'networkidle' })
     // An error page loads few chunks and would pass any ceiling
     expect(response?.ok(), `status of ${path}`).toBe(true)
     const { jsChunks, firstPaintMs } = await page.evaluate(async () => {

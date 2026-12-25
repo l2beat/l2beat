@@ -19,7 +19,8 @@ slowest one. That is about 1.5 min now.
 - `../playwright.config.ts` sorts the tests into projects:
   - `chromium`: the functional tests, everything outside a `*-perf` folder.
   - `perf`: the ratchets in `resize-perf` and `hydration-perf`, which count
-    how much work a page does while resizing and while loading, in
+    how much work a page does while resizing and while loading, and how much
+    JavaScript it needs before it answers a click, in
     `nav-perf`, which count the JS chunks a page loads when someone navigates
     to it, in `token-graph-perf`, which count what dragging and pinching the
     token graph costs on a phone and check that a pinch leaves it sharp, and
@@ -33,6 +34,8 @@ slowest one. That is about 1.5 min now.
     scroll a project page by itself.
   - `blobs perf`: the ratchet in `blobs-perf`. It watches the chain for a few
     12 s slots, so it takes about 50 s however fast the machine is.
+- `deferred-code-webkit-perf` is in `perf` only to run in WebKit. It checks
+  that Safari recovers when code a page loads late fails to download.
 - The `test-e2e-shard` job in `/.github/workflows/ci.yml` has one matrix entry
   per runner, each with the Playwright arguments that runner gets.
 - The `test-e2e` job, named "E2E tests", is the check branch protection

@@ -1,4 +1,5 @@
 import { hydrateRoot } from 'react-dom/client'
+import { startDeferredModules } from '~/utils/deferredModule'
 import { linkGlossaryTerms } from '~/utils/markdown/glossaryPlugin'
 import { watchThemeChanges } from '~/utils/theme'
 import { getPageElement } from '../pages/getPageElement'
@@ -16,6 +17,8 @@ async function main() {
     linkGlossaryTerms(ssrData.glossaryTerms),
   )
 
+  // First, so they download while hydration keeps the CPU busy
+  void startDeferredModules()
   hydrateRoot(root, pageElement)
   watchThemeChanges()
   installSpeculationRules()
