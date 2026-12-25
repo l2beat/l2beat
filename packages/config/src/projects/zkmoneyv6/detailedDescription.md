@@ -8,7 +8,7 @@ A withdrawal is a message from Aztec. Once it is proven and signed, anyone can s
 
 ### Flow
 
-1. **Deposit**: You send DAI, USDC or USDT to a deposit address (SIPA). Anyone can sweep it into the portal as DAI. Sender and amount are public. Reusing the address links deposits. Aztec credits you with private notes.
+1. **Deposit**: You send DAI, USDC or USDT to a deposit address (SIPA). Anyone can then move the funds into the portal, which holds them as DAI. Sender and amount are public. Reusing the address links deposits. Aztec credits you with private notes.
 2. **Pay**: The wallet reads your contact's Aztec address from the name registry and sends a private transfer. The public sees encrypted notes and the hashes that mark notes as spent (nullifiers). Your contact sees who paid.
 3. **Withdraw**: You burn private notes on Aztec. A relayer submits the proven withdrawal on Ethereum, which shows recipient and amount. The same transaction can [pay USDC or USDT](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L635-L663). A payout in ETH goes through a swap escrow.
 

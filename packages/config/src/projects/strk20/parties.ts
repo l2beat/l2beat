@@ -21,7 +21,7 @@ export const strk20Parties = defineParties({
   public: {
     privacy: {
       sentiment: 'bad',
-      text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, worth over 200 dollars. The paymaster marks each payment with the app that sent it. About 75 depositors would fit without the mark.',
+      text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, worth over 200 dollars. The paymaster adds a public mark that shows which app sent the payment. About 75 depositors would fit without the mark.',
       improvement: {
         to: 'warning',
         text: 'Give the payments of every wallet the same paymaster mark.',
@@ -106,7 +106,7 @@ export const strk20Parties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: 'Your signature fixes recipient, amount and fee, but never expires. If Starknet Holdings answers that its prover is busy, Bramble signs the payment again, up to three tries in total. With false answers about your notes it can execute all three.',
+      text: 'Your signature fixes recipient, amount and fee, but never expires. If Starknet Holdings answers that its prover is busy, Bramble signs the payment again, up to three tries in total. If it also hides that notes are spent, it can execute all three.',
       improvement: {
         to: 'good',
         text: "Let every retry, including the app's own, spend the same notes as the first try.",

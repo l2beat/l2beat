@@ -204,7 +204,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Connect',
-    text: `Before you unlock a wallet, add a ${toolLink('ethereumNode', 'local Ethereum node')} in RailOxide as the direct endpoint for reads. Keep one public endpoint and switch off everything on it except Submit.`,
+    text: `Before you unlock a wallet, add a ${toolLink('ethereumNode', 'local Ethereum node')} in RailOxide as the direct endpoint for reads. Keep one public endpoint for sending and switch off every option on it except Submit.`,
     outside: true,
   },
   {

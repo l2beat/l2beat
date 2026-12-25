@@ -20,7 +20,7 @@ With Enhance swap privacy, each swap uses a one-time Zcash address with its own 
 
 Vizor gives each swap [two hours](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L22) from the quote. If it is not done by then, [the refund starts](https://docs.near-intents.org/api-reference/oneclick/request-a-swap-quote). ZEC returns to the reserved address, other assets to the refund address you entered. If ZEC is missing, run Check swap history under Enhance swap privacy in the settings. If the money is still missing, write to support@vizor.cash.
 
-The authors of the address library say that its derivation [still needs a cryptographic review](https://github.com/zakura-core/wallet-libraries/blob/a0f1e6781da9660137ef4c70d59f963cb15faaa3/zakura/one-time-ivk/README.md?plain=1#L1-L8) before live use.
+The library that creates these addresses warns that its method [still needs a cryptographic review](https://github.com/zakura-core/wallet-libraries/blob/a0f1e6781da9660137ef4c70d59f963cb15faaa3/zakura/one-time-ivk/README.md?plain=1#L1-L8) before live use.
 
 ### Network
 

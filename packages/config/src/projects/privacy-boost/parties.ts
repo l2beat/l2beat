@@ -60,7 +60,7 @@ export function privacyBoostParties(v: {
       who: 'Sunnyside Labs and its RPC provider Alchemy',
       privacy: {
         sentiment: 'bad',
-        text: "Sunnyside Labs' server holds your nullifying key, which finds every note you spend. It also learns the recipient of each private payment. Alchemy sees your wallet and account each time you connect.",
+        text: "Sunnyside Labs' server holds one of your keys, the nullifying key, and recognises every note you spend. It also learns the recipient of each private payment. Alchemy sees your wallet and account each time you connect.",
         improvement: {
           to: 'warning',
           text: 'Prove payments on the device with a new nullifying key that never leaves it. Keep the account and recipients from the server. Let users set their own RPC.',

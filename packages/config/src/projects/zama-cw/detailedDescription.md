@@ -12,7 +12,7 @@ The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fu
 
 1. **Wrap**: You deposit a token into its confidential wrapper, such as USDC into cUSDC. Your address and the amount are public.
 2. **Transfer**: Your wallet encrypts the amount. Coprocessors update the balances. If your balance is too low, the transfer can succeed on Ethereum with zero tokens sent. Check in your wallet how much was sent.
-3. **Unwrap**: The wrapper marks the amount for public decryption. Anyone can submit the signed result to release USDC to the chosen recipient. An open payout does not expire. After a pause or a freeze by USDC's issuer Circle ends, the app's Activity page offers Finalize.
+3. **Unwrap**: The wrapper marks the amount for public decryption. Anyone can submit the signed result to release USDC to the chosen recipient. An open payout does not expire. If a pause or USDC's issuer Circle holds up the payout, choose Finalize under Activity afterwards.
 
 ### App
 

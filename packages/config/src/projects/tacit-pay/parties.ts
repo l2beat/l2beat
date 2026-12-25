@@ -104,7 +104,7 @@ export const tacitPayParties = defineParties({
       text: 'Each request shows that it comes from a saved copy, which few people run. The RPC endpoints can guess that your withdrawal belongs to one of the few deposits made from such a copy. The second account in the steps hides the direct link but not this clue.',
       improvement: {
         to: 'good',
-        text: 'Offer an account from 24 words, as tacit.wei, the app of Tacit Starfish, does. Let anon.wei and tacit.finance send all requests over the same route from a sandboxed frame. Every app and copy then sends the same Origin header.',
+        text: 'Offer an account from 24 words, as tacit.wei, the app of Tacit Starfish, does. Let anon.wei and tacit.finance send all requests over the same route from a sandboxed frame. Servers then no longer see which app or copy sends a request (Origin header).',
       },
       sources: [
         {

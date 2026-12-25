@@ -6,7 +6,7 @@ Hinkal runs the wallet, the relayers that submit every payment and an enclave wi
 
 Your balance is a set of encrypted notes. The pool stores their hashes in one tree for all tokens. Spending a note publishes its nullifier, a mark that blocks a second spend. A zero-knowledge proof shows that you own the note without revealing which one it is.
 
-Each note is encrypted to its recipient and to a fixed key of Hinkal's enclave. The enclave is a server in Google Cloud, and the wallet does not check its code. The pool relies on contracts outside it. Verifiers check each proof. The HinkalHelper prepares their inputs and lists the relayers.
+Each note is encrypted to its recipient and to a fixed key of Hinkal's enclave. The enclave is a server in Google Cloud, and the wallet does not check its code. The pool leaves two tasks to contracts outside it. Verifiers check each proof. The HinkalHelper decides what they check and which relayers may submit.
 
 ### Flow
 
@@ -21,9 +21,7 @@ Your recovery phrase derives your public accounts and one private account. The p
 
 ### App
 
-[Hinkal Wallet](https://chromewebstore.google.com/detail/khfjgapjfcdoffmklchibpepboholpbe) is a closed-source Chrome extension. Seconds after you create a wallet, it sends the nullifying key to the enclave, which finds your notes and builds your proofs. With Remote Proving off in Settings, the wallet downloads the pool's notes and proves on your device. This hides nothing from Hinkal. An IP-hiding route does not help either, because the wallet sends Hinkal the list of your public accounts.
-
-The wallet reads the chain through fixed public RPC nodes.
+[Hinkal Wallet](https://chromewebstore.google.com/detail/khfjgapjfcdoffmklchibpepboholpbe) is a closed-source Chrome extension. Seconds after you create a wallet, it sends the nullifying key to the enclave, which finds your notes and builds your proofs. With Remote Proving off in Settings, the wallet downloads the pool's notes and proves on your device. This hides nothing from Hinkal. An IP-hiding route does not help either, because the wallet sends Hinkal the list of your public accounts. The wallet reads the chain through fixed public RPC nodes.
 
 ### Swaps and public accounts
 

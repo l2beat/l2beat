@@ -4,7 +4,7 @@ With zkAPI you deposit ETH and pay for AI requests from it for about {{noteTtl}}
 
 Open Anonymity runs the service. It issues API keys for OpenRouter, which forwards prompts to the model provider. Your app first proves that your balance covers a budget of [$1 to $6, depending on the model](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/zkapi/services/zkapiModelBudget.mjs#L6-L14).
 
-Your app stores the balance locally. Open Anonymity subtracts each charge from a hidden [balance commitment](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/docs/note-bound-commitments.md) and signs the result without reading the balance. The app checks the signature and that the charge stays within the request's budget.
+Your app stores the balance locally. Open Anonymity subtracts each charge from a sealed form of it, a [commitment](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/docs/note-bound-commitments.md), and signs the result without seeing the balance. The app checks the signature and that the charge stays within the request's budget.
 
 Open Anonymity also runs the indexer, which lists all deposits, and a challenger that disputes exits from outdated balances.
 

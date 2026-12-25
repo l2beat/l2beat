@@ -67,7 +67,7 @@ export const fluidkeyParties = (v: {
         },
         sources: [
           {
-            title: 'The web app sends the viewing key node at signup',
+            title: 'The web app sends the server your viewing key at signup',
             url:
               VERIFICATION +
               'verificationSteps-recovery.md#data-sent-and-signed',

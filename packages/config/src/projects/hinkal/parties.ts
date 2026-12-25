@@ -224,7 +224,8 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
             title: 'Each payment publishes the points H0 and H1',
           },
           {
-            title: 'H1 is H0 multiplied by the account key',
+            title:
+              'An address holds a point and its product with the account key',
             url: `${CIRCUITS_REPOSITORY}/blob/${CIRCUITS_COMMIT}/circuits/StealthAddressCalculator.circom#L22-L33`,
           },
         ],
