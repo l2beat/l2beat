@@ -77,23 +77,18 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'good',
-        text: 'Your own Ethereum node answers every lookup of your addresses and balances. The submission endpoint sees only your transaction. The broadcaster also sees its screening proof. Every other request goes through Tor.',
+        text: 'Your own Ethereum node answers every lookup of your addresses and balances. The submission endpoint sees only your transaction, the broadcaster also its screening proof. RailOxide reaches every outside server through Tor.',
         sources: [
           {
-            title: 'Your own endpoints replace the public ones',
-            url:
-              RAILOXIDE +
-              'crates/wallet-ops/src/settings/effective.rs#L295-L359',
+            title: 'Requests in the recommended setup',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-network.md#requests-in-the-recommended-setup',
+            checked: '2026-12-25',
           },
           {
             title: 'Data a broadcaster receives',
             url:
               RAILOXIDE +
               'crates/wallet-ops/src/desktop/public_broadcaster_submit.rs#L211-L229',
-          },
-          {
-            title: 'Tor carries the traffic by default',
-            url: RAILOXIDE + 'docs/privacy-model.md?plain=1#L23',
           },
         ],
       },
@@ -204,7 +199,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Connect',
-    text: `Before you unlock a wallet, add a ${toolLink('ethereumNode', 'local Ethereum node')} in RailOxide as the direct endpoint for reads. Keep one public endpoint for sending and switch off every option on it except Submit.`,
+    text: `Before you unlock a wallet, add a ${toolLink('ethereumNode', 'local Ethereum node')} in RailOxide with Direct on and Submit off. Keep one public endpoint with only Submit on and remove the others.`,
     outside: true,
   },
   {
