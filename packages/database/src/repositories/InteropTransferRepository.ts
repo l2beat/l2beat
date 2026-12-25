@@ -194,6 +194,8 @@ export interface InteropTokenRouteRecord {
   srcWasBurned: boolean | undefined
   dstWasMinted: boolean | undefined
   transferCount: number
+  /** Highest serial id in the group. */
+  latestSerialId: string
   sampleTransferId: string
   /** Tx hashes of the sample transfer (the row behind `sampleTransferId`),
    * so route consumers can point a human at an explorer without loading the
@@ -494,13 +496,9 @@ export class InteropTransferRepository extends BaseRepository {
     }
   }
 
-  async getTokenRoutes(range?: {
-    /** Exclusive. */
-    afterSerialId?: string
-    /** Inclusive. */
-    upToSerialId?: string
-  }): Promise<InteropTokenRouteRecord[]> {
-    const { afterSerialId, upToSerialId } = range ?? {}
+  async getTokenRoutes(
+    afterSerialId?: string,
+  ): Promise<InteropTokenRouteRecord[]> {
     const groupColumns = [
       'plugin',
       'srcChain',
@@ -527,6 +525,7 @@ export class InteropTransferRepository extends BaseRepository {
           .select((eb) => [
             ...groupColumns,
             eb.fn.countAll().as('transferCount'),
+            eb.fn.max('serialId').as('latestSerialId'),
             eb.fn
               .coalesce(
                 eb.fn
@@ -548,9 +547,6 @@ export class InteropTransferRepository extends BaseRepository {
           .$if(afterSerialId !== undefined, (qb) =>
             qb.where('serialId', '>', afterSerialId as string),
           )
-          .$if(upToSerialId !== undefined, (qb) =>
-            qb.where('serialId', '<=', upToSerialId as string),
-          )
           .groupBy([...groupColumns]),
       )
       .selectFrom('route')
@@ -562,6 +558,7 @@ export class InteropTransferRepository extends BaseRepository {
       .select([
         ...groupColumns.map((column) => `route.${column}` as const),
         'route.transferCount',
+        'route.latestSerialId',
         'route.sampleTransferId',
         'sample.srcTxHash as sampleSrcTxHash',
         'sample.dstTxHash as sampleDstTxHash',
@@ -588,6 +585,7 @@ export class InteropTransferRepository extends BaseRepository {
         srcWasBurned: row.srcWasBurned ?? undefined,
         dstWasMinted: row.dstWasMinted ?? undefined,
         transferCount: Number(row.transferCount),
+        latestSerialId: row.latestSerialId,
         sampleTransferId: row.sampleTransferId,
         sampleSrcTxHash: row.sampleSrcTxHash ?? undefined,
         sampleDstTxHash: row.sampleDstTxHash ?? undefined,

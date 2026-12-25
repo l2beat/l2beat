@@ -43,12 +43,14 @@ export class TransferRouteReader {
       return { index: await this.readAll(mark), isFullRead: true }
     }
 
-    const added = await this.db.interopTransfer.getTokenRoutes({
-      afterSerialId: baseline.mark.settledSerialId,
-      upToSerialId: mark.settledSerialId,
-    })
+    const added = await this.db.interopTransfer.getTokenRoutes(
+      baseline.mark.settledSerialId,
+    )
     const routes = mergeRoutes(baseline.routes, added)
-    this.keep({ routes, mark, fullReadAtMs: baseline.fullReadAtMs })
+    this.keepIfSettled(
+      { routes, mark, fullReadAtMs: baseline.fullReadAtMs },
+      added,
+    )
     return { index: toIndex(routes), isFullRead: false }
   }
 
@@ -60,18 +62,23 @@ export class TransferRouteReader {
     mark: InteropTransferReadMark,
   ): Promise<InteropTransferIndex> {
     const fullReadAtMs = this.nowMs()
-    const all = await this.db.interopTransfer.getTokenRoutes({
-      upToSerialId: mark.settledSerialId,
-    })
+    const all = await this.db.interopTransfer.getTokenRoutes()
     const routes = mergeRoutes(new Map(), all)
-    this.keep({ routes, mark, fullReadAtMs })
+    this.keepIfSettled({ routes, mark, fullReadAtMs }, all)
     return toIndex(routes)
   }
 
-  // While a writer is active the routes are current but have no serial id to
-  // continue from, so the previous baseline stays.
-  private keep(baseline: Baseline) {
-    if (baseline.mark.settledSerialId !== undefined) this.baseline = baseline
+  // While a writer is active, or when a transfer above the mark committed before
+  // the routes were read, the routes are current but have no serial id to
+  // continue from, so the previous baseline stays. Reading only up to the mark
+  // instead could show half of a transaction and lead to a wrong assignment.
+  private keepIfSettled(baseline: Baseline, read: InteropTokenRouteRecord[]) {
+    const { settledSerialId } = baseline.mark
+    if (settledSerialId === undefined) return
+    const settled = BigInt(settledSerialId)
+    if (read.every((route) => BigInt(route.latestSerialId) <= settled)) {
+      this.baseline = baseline
+    }
   }
 
   private canExtend(baseline: Baseline, mark: InteropTransferReadMark) {
@@ -98,6 +105,7 @@ function mergeRoutes(base: Routes, added: InteropTokenRouteRecord[]): Routes {
         ? {
             ...pickSample(known, route),
             transferCount: known.transferCount + route.transferCount,
+            latestSerialId: route.latestSerialId,
           }
         : route,
     )

@@ -1206,14 +1206,14 @@ describe(TokenIngestionLoop.name, () => {
                 settledSerialId: String(transfers.rows.length),
                 deletedCount: '0',
               }),
-              getTokenRoutes: async (range) => {
-                if (range?.afterSerialId === undefined) {
+              getTokenRoutes: async (afterSerialId) => {
+                if (afterSerialId === undefined) {
                   if (transfers.failFullReads) {
                     throw new Error('connection lost')
                   }
                   transfers.fullReads++
                 }
-                return transfers.rows.slice(Number(range?.afterSerialId ?? 0))
+                return transfers.rows.slice(Number(afterSerialId ?? 0))
               },
             }),
           }),
@@ -1395,6 +1395,7 @@ function route(
     srcWasBurned: false,
     dstWasMinted: true,
     transferCount: 1,
+    latestSerialId: '1',
     sampleTransferId: 'transfer-id',
     sampleSrcTxHash: '0xsrc',
     sampleDstTxHash: '0xdst',

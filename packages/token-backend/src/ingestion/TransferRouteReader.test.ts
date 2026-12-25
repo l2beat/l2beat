@@ -46,8 +46,10 @@ describe(TransferRouteReader.name, () => {
 
   // Why: the ingestion loop and the queue page can read at the same time, and a
   // mark older than the routes it is kept with makes transfers count twice.
-  // How: a read whose mark arrives late finishes after a newer read.
-  it('counts each transfer once when reads overlap', async () => {
+  // Leaving out transfers above the mark could split a transaction instead.
+  // How: a read whose mark arrives late finishes after a newer transfer commits
+  // and a newer read ends.
+  it('counts every committed transfer once when reads overlap', async () => {
     const table = new FakeTransfers()
     table.insert('plugin', () => 0)
     const reader = new TransferRouteReader(table.db, () => 0)
@@ -59,10 +61,11 @@ describe(TransferRouteReader.name, () => {
     table.insert('plugin', () => 0)
     await reader.read()
     release()
-    await slow
 
-    const { index } = await reader.read()
-    expect(index.findInvolving(TOKEN).map((r) => r.transferCount)).toEqual([3])
+    for (const { index } of [await slow, await reader.read()]) {
+      const counts = index.findInvolving(TOKEN).map((r) => r.transferCount)
+      expect(counts).toEqual([3])
+    }
   })
 
   // Why: a replica cannot report writers or deletions, so nothing is reusable.
@@ -109,14 +112,9 @@ class FakeTransfers {
         await delay
         return mark
       },
-      getTokenRoutes: async (range) =>
+      getTokenRoutes: async (afterSerialId) =>
         aggregate(
-          this.rows.filter(
-            (r) =>
-              r.serialId > Number(range?.afterSerialId ?? 0) &&
-              r.serialId <=
-                Number(range?.upToSerialId ?? Number.POSITIVE_INFINITY),
-          ),
+          this.rows.filter((r) => r.serialId > Number(afterSerialId ?? 0)),
         ),
     }),
   })
@@ -171,6 +169,7 @@ function aggregate(rows: Row[]): InteropTokenRouteRecord[] {
       srcWasBurned: undefined,
       dstWasMinted: undefined,
       transferCount: group.length,
+      latestSerialId: String(Math.max(...group.map((r) => r.serialId))),
       sampleTransferId: sample.id,
       sampleSrcTxHash: sample.hashes > 0 ? '0xsrc' : undefined,
       sampleDstTxHash: sample.hashes > 1 ? '0xdst' : undefined,

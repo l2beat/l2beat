@@ -1823,6 +1823,7 @@ function route(
     srcWasBurned: false,
     dstWasMinted: true,
     transferCount: 1,
+    latestSerialId: '1',
     sampleTransferId: 'transfer-id',
     sampleSrcTxHash: '0xsrc',
     sampleDstTxHash: '0xdst',

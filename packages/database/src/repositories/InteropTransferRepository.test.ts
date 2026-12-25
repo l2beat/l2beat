@@ -181,6 +181,7 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           srcWasBurned: false,
           dstWasMinted: false,
           transferCount: 4,
+          latestSerialId: expect.a(String),
           sampleTransferId: 'transfer2',
           sampleSrcTxHash: '0xtransfer2src',
           sampleDstTxHash: '0xtransfer2dst',
@@ -195,6 +196,7 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           srcWasBurned: false,
           dstWasMinted: false,
           transferCount: 1,
+          latestSerialId: expect.a(String),
           sampleTransferId: 'transfer4',
           sampleSrcTxHash: '0xtransfer4src',
           sampleDstTxHash: '0xtransfer4dst',
@@ -209,6 +211,7 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           srcWasBurned: true,
           dstWasMinted: true,
           transferCount: 1,
+          latestSerialId: expect.a(String),
           sampleTransferId: 'transfer3',
           sampleSrcTxHash: '0xtransfer3src',
           sampleDstTxHash: '0xtransfer3dst',
@@ -251,6 +254,7 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           srcWasBurned: false,
           dstWasMinted: false,
           transferCount: 2,
+          latestSerialId: expect.a(String),
           sampleTransferId: 'transfer1',
           sampleSrcTxHash: '0xtransfer1src',
           sampleDstTxHash: undefined,
@@ -259,8 +263,8 @@ describeDatabase(InteropTransferRepository.name, (db) => {
     })
 
     // Why: token ingestion adds the routes of new transfers to those it already
-    // has, so each transfer must fall into exactly one range.
-    it('aggregates only transfers in the given serial id range', async () => {
+    // has, so it must not read a transfer twice, and must know how far it read.
+    it('aggregates only transfers after the given serial id', async () => {
       const ids: (string | undefined)[] = []
       for (const id of ['transfer1', 'transfer2', 'transfer3']) {
         await repository.insertMany([
@@ -269,13 +273,11 @@ describeDatabase(InteropTransferRepository.name, (db) => {
         ids.push((await repository.getReadMark()).settledSerialId)
       }
 
-      const routes = await repository.getTokenRoutes({
-        afterSerialId: ids[0],
-        upToSerialId: ids[1],
-      })
+      const routes = await repository.getTokenRoutes(ids[0])
 
-      expect(routes.map((r) => [r.sampleTransferId, r.transferCount])).toEqual([
-        ['transfer2', 1],
+      expect(routes.map((r) => r.latestSerialId)).toEqualUnsorted([
+        ids[1] as string,
+        ids[2] as string,
       ])
     })
   })
@@ -306,13 +308,7 @@ describeDatabase(InteropTransferRepository.name, (db) => {
       const after = await repository.getReadMark()
 
       expect(during.settledSerialId).toEqual(undefined)
-      const routes = await repository.getTokenRoutes({
-        upToSerialId: after.settledSerialId,
-      })
-      expect(routes.map((r) => r.sampleTransferId)).toEqualUnsorted([
-        'slow',
-        'fast',
-      ])
+      expect(after.settledSerialId).not.toEqual(undefined)
     })
 
     // Why: routes read earlier are only reused while nothing was deleted.
