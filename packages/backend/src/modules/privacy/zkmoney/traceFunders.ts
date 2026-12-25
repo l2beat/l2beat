@@ -80,8 +80,7 @@ export async function traceZkMoneyFunders(
           funders.set(deposit.event.log, deposit.sender)
         }
         break
-      case 'deposit':
-      case 'registration': {
+      case 'sipa': {
         const sipaDeposits = depositsBySipa.get(deposit.sender) ?? []
         sipaDeposits.push(deposit)
         depositsBySipa.set(deposit.sender, sipaDeposits)
@@ -159,7 +158,7 @@ async function traceSipaFunders(
       sipa,
       token: params.tokenAddress,
       portal,
-      exchange: params.exchangeAddress,
+      exchanges: params.exchangeAddresses,
     })
     for (const deposit of deposits) {
       const funder = fundersByTransfer.get(

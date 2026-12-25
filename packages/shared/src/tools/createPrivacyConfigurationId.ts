@@ -55,6 +55,17 @@ export function stringifyPrivacyConfigurationParams(
 ): string {
   return Object.keys(params)
     .sort()
-    .map((key) => `${key}=${String(params[key])}`)
+    .map((key) => `${key}=${stringifyParam(params[key])}`)
     .join(',')
+}
+
+/** Objects need their own branch: `String` turns each into `[object Object]`. */
+function stringifyParam(value: unknown): string {
+  if (Array.isArray(value)) return value.map(stringifyParam).join(',')
+  if (typeof value === 'object' && value !== null) {
+    return `{${stringifyPrivacyConfigurationParams(
+      value as Record<string, unknown>,
+    )}}`
+  }
+  return String(value)
 }
