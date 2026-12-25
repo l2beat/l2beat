@@ -95,7 +95,7 @@ export function getPrivacyMethodologySections() {
           ],
           [
             '**Reach**: The party gets only a part.',
-            'One payment while the rest of your funds stays safe, clues that only narrow down what the app hides, a single pause of at most 30 days, or a stop of new deposits.',
+            'One lost payment while the rest of your funds stays safe, clues that only narrow down what the app hides, a single pause of at most 30 days, or a stop of new deposits while you can still leave.',
             '',
           ],
           [
@@ -113,7 +113,7 @@ export function getPrivacyMethodologySections() {
       'A **way around** takes ordinary effort if released apps and their settings are enough. Another wallet, a hash check and a local Ethereum or IPFS node are ordinary too. The effort is substantial if you need the command line for anything else, contract calls, exported keys, your own software or a system-wide IP-hiding route. Another app for the same contracts counts, a competing service does not. The way must not reveal what the app hides or run on a website that handles your keys.',
       'You can switch once a party refuses you. You would not notice a leak or a false value. Against those a way around counts only if the steps on the page take it.',
       'The **time** to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days you have to wait to leave without help. A ten-day delay with a four-day withdrawal leaves six days and stays red. Leaving cannot undo what someone has already seen.',
-      'The **reach** of a loss is one payment if it stays within the amount you confirmed and you would notice it before the next. A leak or a change you cannot see repeats with every payment and has no limit. A clue about who paid must leave at least 50 candidates. An open token approval or a signature over several payments reaches further than one payment.',
+      'The **reach** of a loss is one payment if it stays within the amount you confirmed and you would notice it before the next. A leak or a change you cannot see repeats with every payment and has no limit. A clue about who paid must leave at least 50 candidates. An open token approval, a signature over several payments and a website that can ask you for any signature reach further than one payment.',
       'Your own **check** of what you sign earns yellow if your wallet shows the full effect. For a trusted setup, our [risk framework](#trusted-setup) also asks for an open ceremony and identified contributors. If the setup has two phases, we count the weaker one. On the BN254 curve no setup counts, because whoever breaks the curve needs no secret. A setup whose contributors could all be one person stays red.',
       'The **crowd** is the number of addresses that could have made the same payment of 0.1 ETH or 200 dollars, or the registered accounts if the app hides the recipient. Decoys without a user behind them do not count, nor do users who took their own deposit back. Where an app gives each user many addresses, or a chain shows only transactions, we count ten as one user. A larger amount hides in a smaller crowd. A party that picks the crowd stays red, since it can shrink it to you alone.',
       heading(3, 'Assumptions'),
@@ -132,7 +132,7 @@ export function getPrivacyMethodologySections() {
     parties: joinBlocks([
       heading(2, 'Five parties'),
       table(
-        ['Party', 'Red', 'Green'],
+        ['Party', 'Red, for example', 'Green, for example'],
         PARTY_ORDER.map((id) => [
           `**${PARTIES[id].label}**: ${PARTIES[id].description}`,
           PARTY_EXAMPLES[id].red,
