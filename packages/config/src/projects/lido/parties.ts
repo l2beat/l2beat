@@ -3,7 +3,7 @@
 // source. The page is hosted and a separate wallet holds the keys. The
 // keyholder cells restate the liquid staking risks of this project.
 
-import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
+import { defineParties, noProofs } from '../../common/parties'
 
 const WIDGET =
   'https://github.com/lidofinance/ethereum-staking-widget/blob/33ff8328c4de5da3c7f11b3864cba6a86770ecd4/'
@@ -164,7 +164,7 @@ export function lidoParties(v: {
       },
     },
     codebreaker: {
-      safety: NO_TRUSTED_SETUP,
+      safety: noProofs({ contract: 'WithdrawalQueueERC721' }),
     },
   })
 }

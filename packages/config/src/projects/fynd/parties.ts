@@ -1,4 +1,4 @@
-import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
+import { defineParties, noProofs } from '../../common/parties'
 
 const TYCHO =
   'https://github.com/propeller-heads/tycho/blob/ebd85c227a0ee7a03c387847288e7e35e980ff2d/crates/tycho-execution/contracts/src/'
@@ -136,7 +136,7 @@ export function fyndParties(v: {
       },
     },
     codebreaker: {
-      safety: NO_TRUSTED_SETUP,
+      safety: noProofs({ contract: 'TychoRouterV3' }),
     },
   })
 }
