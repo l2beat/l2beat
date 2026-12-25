@@ -7,7 +7,7 @@ import {
   getLiquidStakingYieldChart,
 } from '~/server/features/defi/liquid-staking/getLiquidStakingCharts'
 import type { Manifest } from '~/utils/Manifest'
-import { optionToRange } from '~/utils/range/range'
+import type { ChartRange } from '~/utils/range/range'
 import { getLiquidStakingData } from './getLiquidStakingData'
 
 // Method: build the page's data from mock charts and compare the charts it
@@ -30,12 +30,14 @@ describe(getLiquidStakingData.name, () => {
       '/defi/liquid-staking',
       mockObject<InMemoryCache>({ get: (_, fetch) => fetch() }),
     )
-    const { queryState } = data.ssr.props as { queryState: DehydratedState }
+    const { queryState, defaultChartRange: range } = data.ssr.props as {
+      queryState: DehydratedState
+      defaultChartRange: ChartRange
+    }
     const embedded = (name: string) =>
       queryState.queries.find((q) => JSON.stringify(q.queryKey).includes(name))
         ?.state.data
 
-    const range = optionToRange('1y')
     const tvl = await getLiquidStakingTvlChart({ range })
     const yields = await getLiquidStakingYieldChart({ range })
     const embeddedTvl = embedded('liquidStakingTvlChart') as typeof tvl
