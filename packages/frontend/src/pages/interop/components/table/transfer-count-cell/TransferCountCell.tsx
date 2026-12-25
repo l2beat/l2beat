@@ -174,9 +174,13 @@ export function TransferDetailsDialog({
     }
   }, [canLoadMore, fetchNextPage])
 
+  const columns = useMemo(
+    () => getTransferColumns(selectedChains),
+    [selectedChains],
+  )
   const table = useTable<TransferRow>('TransferDetailsDialog', {
     data: transferRows,
-    columns: getTransferColumns(selectedChains),
+    columns,
     getCoreRowModel: getCoreRowModel(),
     manualFiltering: true,
     ...tableOptions,

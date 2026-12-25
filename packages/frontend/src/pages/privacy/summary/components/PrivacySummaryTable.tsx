@@ -1,5 +1,6 @@
 import { formatCurrency } from '@l2beat/shared-pure'
 import {
+  type ColumnPinningState,
   createColumnHelper,
   getCoreRowModel,
   getSortedRowModel,
@@ -49,6 +50,8 @@ function MetricCell({ children }: { children: React.ReactNode }) {
   return <span className="font-medium text-sm">{children}</span>
 }
 
+const columnPinning: ColumnPinningState = { left: ['#', 'logo'] }
+
 export function PrivacySummaryTable({
   entries,
   hiddenColumns,
@@ -62,18 +65,18 @@ export function PrivacySummaryTable({
     () => getColumns(anonymitySetTooltip),
     [anonymitySetTooltip],
   )
+  const columnVisibility = useMemo(
+    () => Object.fromEntries(hiddenColumns.map((column) => [column, false])),
+    [hiddenColumns],
+  )
   const table = useTable('PrivacySummaryTable', {
     data: entries,
     columns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     state: {
-      columnVisibility: Object.fromEntries(
-        hiddenColumns.map((column) => [column, false]),
-      ),
-      columnPinning: {
-        left: ['#', 'logo'],
-      },
+      columnVisibility,
+      columnPinning,
     },
     // The server already hands the entries over in privacy order; starting the
     // table on the same column marks its arrow so the ordering is visible.
