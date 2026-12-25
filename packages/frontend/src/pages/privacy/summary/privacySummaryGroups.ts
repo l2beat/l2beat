@@ -36,15 +36,15 @@ const GROUPS: PrivacySummaryGroupConfig[] = [
   {
     field: 'linkage',
     label: 'Link privacy',
-    description: 'Can an observer link a public withdrawal to its deposit?',
+    description:
+      'Apps that promise to hide which deposit funds which withdrawal.',
     hiddenColumns: [COLUMNS.volume30d],
     anonymitySetType: 'deposits',
   },
   {
     field: 'recipient',
     label: 'Recipient privacy',
-    description:
-      'Can an observer identify who received a payment at a fresh address?',
+    description: 'Apps that promise to hide who receives a payment.',
     // Stealth payments have no pooled balance to track.
     hiddenColumns: [COLUMNS.tvl],
     // Stealth payments have no pool to hide in; the crowd is everyone who
@@ -54,21 +54,20 @@ const GROUPS: PrivacySummaryGroupConfig[] = [
   {
     field: 'amount',
     label: 'Amount privacy',
-    description: 'Can an observer tell how much was transferred?',
+    description: 'Apps that promise to hide how much you send.',
     // A depositor count does not measure how well an amount is hidden.
     hiddenColumns: [COLUMNS.volume30d, COLUMNS.anonymitySet],
   },
   {
     field: 'anonymousAccess',
     label: 'Anonymous access',
-    description:
-      'Can an observer link a request to the payment that funded it?',
+    description: 'Apps that promise to hide which payment funded a request.',
     hiddenColumns: [COLUMNS.volume30d, COLUMNS.anonymitySet, COLUMNS.tvl],
   },
   {
     field: 'secretBallot',
     label: 'Secret ballots',
-    description: 'Can an observer tell how someone voted?',
+    description: 'Apps that promise to hide how you voted.',
     hiddenColumns: [COLUMNS.volume30d, COLUMNS.anonymitySet, COLUMNS.tvl],
   },
 ]

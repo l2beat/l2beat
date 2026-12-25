@@ -60,4 +60,4 @@ Deposits pay no vetting fee today. The relayer quotes a fee per request and take
 
 ### Anonymity set
 
-A withdrawal reveals asset and amount. Several notes can fund one withdrawal, which means each deposit need only cover part of the amount. Only approved labels qualify. The chart counts all depositors of that asset, including those whose deposits 0xbow rejected.
+A withdrawal reveals asset and amount. Several notes can fund one withdrawal. Each deposit then covers only part of the amount. Only approved labels qualify. The chart counts all depositors of that asset, including those whose deposits 0xbow rejected.
