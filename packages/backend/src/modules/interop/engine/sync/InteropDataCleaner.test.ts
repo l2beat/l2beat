@@ -103,6 +103,58 @@ describe(InteropDataCleaner.name, () => {
     expect(updateByPluginName).not.toHaveBeenCalled()
   })
 
+  it('asks the database only when all syncers wait for a wipe', async () => {
+    const findByPluginName = mockFn().resolvesTo([])
+    const db = mockObject<Database>({
+      interopPluginSyncState: mockObject<Database['interopPluginSyncState']>({
+        findByPluginName,
+      }),
+    })
+    const run = async (...waiting: boolean[]) => {
+      const syncers = waiting.map((w, i) => makeSyncer(`chain${i}`, w))
+      const store = mockObject<InteropEventStore>()
+      await new InteropDataCleaner(
+        makeCluster(),
+        syncers,
+        store,
+        db,
+        Logger.SILENT,
+      ).run()
+    }
+
+    await run(true, false)
+    expect(findByPluginName).not.toHaveBeenCalled()
+
+    await run(true, true)
+    expect(findByPluginName).toHaveBeenCalledTimes(1)
+  })
+
+  // Why: the syncer can finish waiting while the cleaner reads the table, and a
+  // wipe would then delete events that it is saving.
+  it('does not wipe when a syncer stops waiting during the query', async () => {
+    const transaction = mockFn().resolvesTo(undefined)
+    const syncer = makeSyncer('ethereum', true)
+    const db = mockObject<Database>({
+      transaction,
+      interopPluginSyncState: mockObject<Database['interopPluginSyncState']>({
+        findByPluginName: async () => {
+          syncer.waitingForWipe = false
+          return [makeSyncState('ethereum', true)]
+        },
+      }),
+    })
+
+    await new InteropDataCleaner(
+      makeCluster(),
+      [syncer],
+      mockObject<InteropEventStore>(),
+      db,
+      Logger.SILENT,
+    ).run()
+
+    expect(transaction).not.toHaveBeenCalled()
+  })
+
   it('does not wipe when wipeRequired is missing for any chain', async () => {
     const deleteMessage = mockFn().resolvesTo(undefined)
     const deleteTransfer = mockFn().resolvesTo(undefined)

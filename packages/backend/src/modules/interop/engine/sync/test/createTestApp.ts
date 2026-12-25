@@ -120,8 +120,9 @@ export function createTestApp(
     processBatch: (from: number, to: number) => indexer.update(from, to),
     processBlocksWithoutFinishingBatch: (from: number, to: number) =>
       crashingIndexer.update(from, to),
+    // Together, as their timers fire in production.
     runSyncers: async () => {
-      for (const name of clusters) await syncer(name).run()
+      await Promise.all(clusters.map((name) => syncer(name).run()))
     },
     cleaner: (name: string) =>
       new InteropDataCleaner(

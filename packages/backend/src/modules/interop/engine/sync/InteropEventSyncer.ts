@@ -38,6 +38,7 @@ import { withInteropRpcMetricsContext } from '../rpc/interopRpcMetrics'
 import { errorToString, toEventSelector } from '../utils'
 import { BlockProcessingStats } from './BlockProcessingStats'
 import { FollowingState } from './FollowingState'
+import type { SharedResyncCheck } from './SharedResyncCheck'
 
 export class LogQuery {
   topic0s = new Set<string>()
@@ -163,6 +164,7 @@ export class InteropEventSyncer extends TimeLoop {
     readonly rpcClient: EthRpcClient,
     readonly store: InteropEventStore,
     readonly db: Database,
+    private readonly sharedResyncCheck: SharedResyncCheck,
     protected logger: Logger,
     intervalMs = 10000,
   ) {
@@ -384,6 +386,11 @@ export class InteropEventSyncer extends TimeLoop {
       this.chain,
       errorToString(error),
     )
+  }
+
+  /** A cheap first check. After a "yes", ask `getResyncState`. */
+  mayHaveResyncRequest(): Promise<boolean> {
+    return this.sharedResyncCheck.mayBeRequested(this.cluster.name, this.chain)
   }
 
   async getResyncState(): Promise<{

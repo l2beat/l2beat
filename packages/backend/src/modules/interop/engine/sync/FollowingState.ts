@@ -162,9 +162,13 @@ export class FollowingState implements BlockProcessorState {
   }
 
   private async isResyncRequested(): Promise<boolean> {
-    const { resyncFrom, wipeRequired } = await this.syncer.getResyncState()
+    let isRequested = false
+    if (await this.syncer.mayHaveResyncRequest()) {
+      const { resyncFrom, wipeRequired } = await this.syncer.getResyncState()
+      isRequested = wipeRequired || resyncFrom !== undefined
+    }
     this.resyncCheckedAt = Date.now()
-    return wipeRequired || resyncFrom !== undefined
+    return isRequested
   }
 
   private async getSyncedRange(): Promise<

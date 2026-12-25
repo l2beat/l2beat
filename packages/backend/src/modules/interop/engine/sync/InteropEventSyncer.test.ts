@@ -37,6 +37,7 @@ import {
   type SyncerState,
   type TimeloopState,
 } from './InteropEventSyncer'
+import type { SharedResyncCheck } from './SharedResyncCheck'
 
 describe(InteropEventSyncer.name, () => {
   describe('constructor', () => {
@@ -1158,6 +1159,9 @@ function createSyncer(overrides: Partial<TestSyncer> = {}) {
     rpcClient ?? mockRpcClient(),
     store ?? mockStore(),
     db ?? mockDb(),
+    mockObject<SharedResyncCheck>({
+      mayBeRequested: mockFn().resolvesTo(true),
+    }),
     Logger.SILENT,
   )
   Object.assign(syncer, rest)

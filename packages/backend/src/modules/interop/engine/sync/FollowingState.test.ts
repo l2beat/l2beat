@@ -53,6 +53,26 @@ describe(FollowingState.name, () => {
       expect(getLastSyncedRange).not.toHaveBeenCalled()
     })
 
+    // Why: the shared check may have read a request that is cleared by now, and
+    // it also answers yes when its query fails.
+    it('reads its own row before acting on the shared check', async () => {
+      const getResyncState = mockFn().resolvesTo({
+        resyncFrom: undefined,
+        wipeRequired: false,
+      })
+      const mayHaveResyncRequest = mockFn()
+        .resolvesToOnce(false)
+        .resolvesToOnce(true)
+      const syncer = createSyncer({ getResyncState, mayHaveResyncRequest })
+      const state = new FollowingState(syncer, Logger.SILENT)
+
+      expect(await state.checkStatus()).toEqual(state)
+      expect(getResyncState).not.toHaveBeenCalled()
+
+      expect(await state.checkStatus()).toEqual(state)
+      expect(getResyncState).toHaveBeenCalledTimes(1)
+    })
+
     it('returns itself when there is no resync request', async () => {
       const getLastSyncedRange = mockFn().resolvesTo(makeSyncedRange())
       const syncer = createSyncer({
@@ -532,6 +552,7 @@ function createSyncer(
       resyncFrom: undefined,
       wipeRequired: false,
     }),
+    mayHaveResyncRequest: mockFn().resolvesTo(true),
     getLastSyncedRange: mockFn().resolvesTo(undefined),
     getOldestEventForPluginAndChain: mockFn().resolvesTo(undefined),
     getItemsToCapture: mockFn().returns({
