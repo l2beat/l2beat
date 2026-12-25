@@ -123,12 +123,17 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
     keyholders: {
       who: "One owner key and Open Anonymity's signing keys",
       privacy: {
-        sentiment: 'good',
-        text: 'No key in the vault reveals which deposit paid for a request.',
+        sentiment: 'warning',
+        text: 'Open Anonymity can withhold your new balance after a request. An escape with the old balance then shows it which request was yours. No key reveals any other request.',
+        improvement: {
+          to: 'good',
+          text: 'In the next vault, let an escape prove that its balance is unspent without a number that a past request also carries.',
+        },
         sources: [
           {
-            title: "A request's public inputs name no deposit",
-            url: `${SRC}protocol/rust/crates/zkapi-proof/src/groth16.rs#L373-L399`,
+            contract: 'ZkApiVault',
+            title:
+              'initiateEscapeWithdrawal publishes the nullifier, challengeEscapeWithdrawal matches it to a request',
           },
         ],
       },

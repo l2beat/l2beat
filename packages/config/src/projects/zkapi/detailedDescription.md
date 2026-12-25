@@ -32,7 +32,7 @@ OpenRouter and the model provider can [read prompts and responses](https://githu
 
 If Open Anonymity refuses to close your deposit, you can request an escape with your latest signed balance. The vault must be unpaused and the deposit active. Anyone can finalize the escape after {{challengePeriod}} unless Open Anonymity challenges it.
 
-A valid challenge shows that you used that balance for a request. It cancels the escape and lets Open Anonymity link that request to your deposit. You need a newer signature to try again. After the expiry anyone can send the full deposit to the treasury, unless an escape is pending.
+A valid challenge shows that you used that balance for a request. It cancels the escape. Both carry the same nullifier, which lets Open Anonymity link that request to your deposit. You need a newer signature to try again. After the expiry anyone can send the full deposit to the treasury, unless an escape is pending.
 
 ### Fees
 
