@@ -211,13 +211,17 @@ export const moneroCakeWalletParties = defineParties({
 export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Check the arm64-v8a APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) against the hash under [Reference app](#reference-app) and install it. The Google Play build updates itself. The ratings do not cover the App Store build, which has no hash to check. ${A.ipHidingRoute('Cake')}`,
+    text: `Check the arm64-v8a APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) against the hash under [Reference app](#reference-app) and install it. The ratings do not cover the Google Play build, which updates itself, or the App Store build, which has no hash to check. ${A.ipHidingRoute('Cake')}`,
 
     outside: true,
   },
   {
+    name: 'Create wallets',
+    text: 'Create an Ethereum wallet and a Monero wallet in Cake. Under Settings, Monero Settings, Accounts, add one Monero account for each swap.',
+  },
+  {
     name: 'Deposit',
-    text: `${A.commonAmounts} Exchange each from your Ethereum wallet in Cake into XMR, with a new Monero account for each swap. Check the amount on the last screen before you swipe.`,
+    text: `${A.commonAmounts} Swap each from the Ethereum wallet into XMR and pick a new Monero account under Select Receiver. Note which swap service handles it and check the amount on the last screen before you swipe.`,
   },
   {
     name: 'Wait',
@@ -225,11 +229,11 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Separate',
-    text: 'Back up the seed of the Ethereum wallet you deposited from and delete that wallet from Cake. Close Cake and reconnect the IP-hiding route until your IP address changes. Then open Cake again.',
+    text: 'Open the Ethereum wallet you deposited from and write down its phrase under Settings, Recovery & Keys. Open the Monero wallet, tap the pencil beside the Ethereum wallet and choose Delete. Swipe Cake out of the recent apps and reconnect the IP-hiding route until your IP address changes.',
     outside: true,
   },
   {
     name: 'Exit',
-    text: 'Exchange the XMR through a different swap service into a new Ethereum wallet made with Create New Recovery Phrase. Check the amount and the network fee on the last screen.',
+    text: 'Swap the XMR into a new Ethereum wallet made with Create New Recovery Phrase. Tap the service above the Swap button and choose one that handled none of your deposits. Check the amount and the network fee on the last screen.',
   },
 ]
