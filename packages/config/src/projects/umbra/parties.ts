@@ -175,12 +175,12 @@ export const umbraParties = defineParties({
 export const umbraAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Install your wallet's extension in ${toolLink('torBrowser')} and open the app there.`,
+    text: `Install your wallet's Firefox extension in ${toolLink('torBrowser')} and open the app there.`,
     outside: true,
   },
   {
     name: 'Register',
-    text: 'Register weeks before you receive your first payment. A payment soon after a registration points to the new account.',
+    text: 'Open Setup in the app and choose "Setup account" weeks before you receive your first payment. A payment soon after a registration points to the new account.',
   },
   {
     name: 'Withdraw',

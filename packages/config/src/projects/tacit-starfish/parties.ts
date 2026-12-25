@@ -232,25 +232,25 @@ export const tacitStarfishParties = defineParties({
 export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Open the [reviewed page](${PAGE_LINK}) in ${toolLink('torBrowser')} and save it as "Web Page, HTML only", since the gateway could serve another page next time. Import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
+    text: `Open the [reviewed page](${PAGE_LINK}) in ${toolLink('torBrowser')} and save it as "Web Page, HTML only". Set up ${toolLink('ipfsDesktop')} as its entry says and import the file. Its CID must be \`${PAGE_CID}\`.`,
     outside: true,
   },
   {
     name: 'Own node',
-    text: `Run an ${toolLink('ethereumNode')} that accepts requests from web pages. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. In the options of its NoScript extension, tick LAN under Default.`,
+    text: `Run an ${toolLink('ethereumNode')} that accepts requests from both copies of the page, in Geth with \`--http --http.corsdomain "null,http://127.0.0.1:8080"\`. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. In the preferences of its NoScript extension tick LAN under Default, again after each start of the browser.`,
     outside: true,
   },
   {
     name: 'Page settings',
-    text: `Open the saved file in ${toolLink('torBrowser')}. In its settings replace all endpoints with \`http://127.0.0.1:8545\`, turn on "Trust only my own node" and save the settings to a file. Whenever you load that file, wait until the page shows "Verified by your node".`,
+    text: `Open the saved file in ${toolLink('torBrowser')} and replace all addresses under Ethereum endpoints in its settings with \`http://127.0.0.1:8545\`. Tick "Trust only my own node", choose Save and then "Save to file". Whenever you load that file, wait until the page shows "Verified by your node".`,
   },
   {
     name: 'Account',
-    text: `In your usual browser open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` and load your settings file. Choose "Use a recovery phrase instead", make a new account and write down its 24 words. If you lose them, the funds are lost.`,
+    text: `In your usual browser open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` and load your settings file. Choose "Use a recovery phrase instead", then "Make new words instead", and write down the 24 words. If you lose them, the funds are lost.`,
   },
   {
     name: 'Deposit',
-    text: 'Connect your wallet on the same page and deposit a common amount of ETH.',
+    text: 'On the same page enter the ETH you plan to use and a little more for fees. Choose Deposit and pick your wallet in the window that opens.',
   },
   {
     name: 'Pay',
@@ -263,6 +263,6 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Open the saved file and your settings in ${toolLink('torBrowser')} again. Withdraw ETH with no wallet connected and no swap. ${A.freshAddress} ${A.commonAmounts}`,
+    text: `Open the saved file and your settings in ${toolLink('torBrowser')} again and withdraw ETH with no wallet connected. ${A.freshAddress} ${A.commonAmounts}`,
   },
 ]
