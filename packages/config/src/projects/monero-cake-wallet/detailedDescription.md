@@ -9,14 +9,14 @@ Monero uses ring signatures. Each spend names 16 coins (outputs), the real one a
 ### Flow
 
 1. **Quote**: Choose an Ethereum asset and XMR. Cake polls every enabled service and picks the best rate unless you choose one yourself.
-2. **Deposit**: The service receives the amount, Monero payout address, Ethereum refund address and Cake’s API key. Your transfer to the service’s deposit address is public.
+2. **Deposit**: The service receives the amount, Monero payout address, Ethereum refund address and Cake's API key. Your transfer to the service's deposit address is public.
 3. **Into Monero**: The service sends XMR to the payout address. The transaction hides sender, recipient and amount.
 4. **Inside Monero**: You can transfer XMR between your own addresses. Outputs unlock after ten blocks, about 20 minutes.
 5. **Back to Ethereum**: The service receives your Ethereum payout address and a Monero refund subaddress unused in previous swaps. You send XMR to its deposit address. Its hot wallet pays your Ethereum address.
 
 ### App
 
-Cake sends Ethereum deposits to Blink Labs’ private mempool by default. If Blink fails, Cake submits through the RPC.
+Cake sends Ethereum deposits to Blink Labs' private mempool by default. If Blink fails, Cake submits through the RPC.
 
 An Ethereum wallet in Cake has one address. Cake sends it as the refund address on entry. If you swap back into that wallet, the payout lands on the address that deposited and links both swaps in public. Every swap into the same Monero account pays the same address. A service that handles two such swaps knows that both are yours.
 

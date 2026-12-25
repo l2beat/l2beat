@@ -1,22 +1,22 @@
 Vizor, a Zcash wallet, lets you swap Ethereum assets for shielded ZEC and later swap back to a different Ethereum address. Zcash hides the path between the two swaps.
 
-Intents Technology runs 1Click, the swap service of NEAR Intents, which settles on the NEAR blockchain. It holds the Ethereum funds, screens each swap and can freeze balances. NEAR’s multiparty computation (MPC) network signs the Zcash payouts. You can spend shielded ZEC without either. Returning to Ethereum from Vizor needs Intents Technology and the contracts on NEAR.
+Intents Technology runs 1Click, the swap service of NEAR Intents, which settles on the NEAR blockchain. It holds the Ethereum funds, screens each swap and can freeze balances. NEAR's multiparty computation (MPC) network signs the Zcash payouts. You can spend shielded ZEC without either. Returning to Ethereum from Vizor needs Intents Technology and the contracts on NEAR.
 
 ### Flow
 
 1. **Deposit**: Send ETH or an ERC-20 to the address in your 1Click quote. Intents Technology moves it to its [treasury](https://etherscan.io/address/0x2CfF890f0378a11913B6129B2E97417a2c302680) and mints a wrapped token on NEAR. The [mint memo](https://nearblocks.io/address/eth.omft.near) identifies your Ethereum transaction.
-2. **Swap to ZEC**: Market makers quote through Intents Technology’s relay. The winning quote settles in the [Verifier](https://nearblocks.io/address/intents.near), where balances and swaps are public.
+2. **Swap to ZEC**: Market makers quote through Intents Technology's relay. The winning quote settles in the [Verifier](https://nearblocks.io/address/intents.near), where balances and swaps are public.
 3. **Receive ZEC**: The [connector](https://nearblocks.io/address/zcash-connector.bridge.near), a bridge contract on NEAR, burns the wrapped ZEC. The burn message names your shielded address. Anyone can read the address and amount of this payout, because the connector [encrypts them to an all-zero key](https://github.com/Near-One/btc-bridge/blob/de9e030b33864fc4fafd0d645ba553e366a4bb1f/contracts/satoshi-bridge/src/zcash_utils/orchard_policy.rs#L11-L65).
 4. **Hold or spend**: Shielded transfers hide the sender, recipient and amount. The amounts entering and leaving the pool are public.
-5. **Return to Ethereum**: Pay ZEC to the connector’s transparent (public) deposit address. A relayer proves the deposit to `zcash-client.bridge.near`. The wrapped ZEC is minted and swapped. Intents Technology pays your Ethereum address from its treasury.
+5. **Return to Ethereum**: Pay ZEC to the connector's transparent (public) deposit address. A relayer proves the deposit to `zcash-client.bridge.near`. The wrapped ZEC is minted and swapped. Intents Technology pays your Ethereum address from its treasury.
 
 ### App
 
-The ratings cover Vizor 0.0.73 for Linux with Tor, Private queries and Enhance swap privacy enabled. All three settings default to off. Vizor’s server handles quotes, deposits and status checks. The mobile apps are not reviewed.
+The ratings cover Vizor 0.0.73 for Linux with Tor, Private queries and Enhance swap privacy enabled. All three settings default to off. Vizor's server handles quotes, deposits and status checks. The mobile apps are not reviewed.
 
 ### Swap addresses
 
-With Enhance swap privacy, each swap uses a one-time Zcash address with its own viewing key. Vizor reserves [a payout address when you buy ZEC and a refund address when you sell it](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/lib/src/features/swap/domain/swap_address_plan.dart#L38-L58). A swap back spends only funds in Zcash’s newest shielded pool, [Ironwood](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/rust/src/wallet/sync/send.rs#L1377-L1393).
+With Enhance swap privacy, each swap uses a one-time Zcash address with its own viewing key. Vizor reserves [a payout address when you buy ZEC and a refund address when you sell it](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/lib/src/features/swap/domain/swap_address_plan.dart#L38-L58). A swap back spends only funds in Zcash's newest shielded pool, [Ironwood](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/rust/src/wallet/sync/send.rs#L1377-L1393).
 
 Vizor gives each swap [two hours](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L22) from the quote. If it is not done by then, [the refund starts](https://docs.near-intents.org/api-reference/oneclick/request-a-swap-quote). ZEC returns to the reserved address, other assets to the refund address you entered. If ZEC is missing, run Check swap history under Enhance swap privacy in the settings. If the money is still missing, write to support@vizor.cash.
 
@@ -24,7 +24,7 @@ The library that creates these addresses warns that its method [still needs a cr
 
 ### Network
 
-Private queries use Valar Group’s experimental private information retrieval (PIR) service. It hides which transparent address or transaction the wallet looks up. Vizor gets blocks and broadcasts transactions through a lightwalletd server chosen from a public list. Each PIR request and each call to Vizor's swap server uses a separate Tor circuit.
+Private queries use Valar Group's experimental private information retrieval (PIR) service. It hides which transparent address or transaction the wallet looks up. Vizor gets blocks and broadcasts transactions through a lightwalletd server chosen from a public list. Each PIR request and each call to Vizor's swap server uses a separate Tor circuit.
 
 With both Tor and Private queries enabled, Vizor [skips Tor for blocks](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/rust/src/wallet/sync_engine/mod.rs#L686-L698) when at least 256 MiB are pending, roughly seven months of blocks. The server then sees your IP address.
 

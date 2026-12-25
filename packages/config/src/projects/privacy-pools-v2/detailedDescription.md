@@ -28,7 +28,7 @@ To pay someone without an account, you send them a claim link. Until they use it
 
 All keys come from one wallet signature or a passkey. The app can export the signature as your account key and sign in with it without a wallet. [Passkey accounts](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/components/sdk-provider.tsx#L4009-L4041) have no such key. Whoever has your private viewing key can read payments sent to your registered address. If you replace the key that authorizes your spends, the old one stays valid for {{rootLiveness}}.
 
-Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#payments-that-need-a-backup) if you request payment without a registered viewing key or leave “Include my wallet address” unchecked. The account key alone cannot restore those payments.
+Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#payments-that-need-a-backup) if you request payment without a registered viewing key or leave "Include my wallet address" unchecked. The account key alone cannot restore those payments.
 
 ### App
 
