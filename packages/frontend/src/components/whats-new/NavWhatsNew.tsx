@@ -33,9 +33,7 @@ export function NavWhatsNew({
   const { track } = useTracking()
   const { isDesktop } = useDevice()
   // Opening the item or dismissing it hides it until the next one.
-  const storageKey = item
-    ? (`whats-new-${item.id}` as const)
-    : 'whats-new-none'
+  const storageKey = item ? (`whats-new-${item.id}` as const) : 'whats-new-none'
   const [seen, setSeen] = useLocalStorage(storageKey, false)
   // Until React has hydrated, a seen item has to match the server's markup.
   if (!item || (isHydrated && seen)) {

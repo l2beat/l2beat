@@ -67,6 +67,16 @@ describe(NavWhatsNew.name, () => {
     })
   }
 
+  it('ignores a click beside the link and the button', () => {
+    const page = runScript({})
+
+    page.click(null)
+
+    expect(page.card.hidden).toEqual(false)
+    expect(page.stored).toEqual({})
+    expect(page.tracked).toEqual([])
+  })
+
   it('leaves clicks to React once it has removed the script', () => {
     const page = runScript({})
 
@@ -88,7 +98,7 @@ function render(item: WhatsNewItem | undefined) {
 
 /** `stored` is what localStorage holds; undefined blocks it. */
 function runScript(stored: Record<string, string> | undefined) {
-  const source = /<script>(.*?)<\/script>/s.exec(render(ITEM))?.[1]
+  const source = render(ITEM).split('<script>')[1]?.split('</script>')[0]
   if (!source) throw new Error('The card has no inline script')
 
   let onClick: ((event: unknown) => void) | undefined
@@ -120,7 +130,8 @@ function runScript(stored: Record<string, string> | undefined) {
     script,
     stored,
     tracked,
-    click: (tagName: string) =>
-      onClick?.({ target: { closest: () => ({ tagName }) } }),
+    /** null for a click beside the link and the button. */
+    click: (tagName: string | null) =>
+      onClick?.({ target: { closest: () => tagName && { tagName } } }),
   }
 }
