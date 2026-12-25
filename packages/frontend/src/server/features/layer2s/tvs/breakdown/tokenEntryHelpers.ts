@@ -1,4 +1,5 @@
 import type {
+  CalculationFormula,
   ChainConfig,
   Formula,
   ProjectContract,
@@ -17,108 +18,79 @@ export type AddressData = {
   name?: string
 }
 
-// Ik its ugly but it works and is type safe
-export type FormulaWithMeta =
-  | (Extract<
-      Formula,
-      { type: 'balanceOfEscrow' | 'starknetBalanceOf' | 'ethLockboxShare' }
-    > & {
+// Every formula is serialized into the page, so it carries only what the
+// expanded table row shows
+export type DisplayFormula =
+  | {
+      type: 'balanceOfEscrow' | 'starknetBalanceOf'
       addressMeta: AddressData
       escrowAddressMeta: AddressData
-    })
-  | (Omit<Extract<Formula, { type: 'calculation' }>, 'arguments'> & {
-      arguments: FormulaWithMeta[]
-    })
-  | (Omit<Extract<Formula, { type: 'balanceOfEscrows' }>, 'escrowAddresses'> & {
-      addressMeta: AddressData
-      escrowCount: number
-    })
-  | (Extract<
-      Formula,
-      {
-        type: 'circulatingSupply' | 'totalSupply' | 'starknetTotalSupply'
-      }
-    > & {
-      addressMeta: AddressData
-    })
-  | (Omit<Extract<Formula, { type: 'value' }>, 'amount'> & {
-      amount: FormulaWithMeta
-    })
-  | Extract<Formula, { type: 'const' }>
+    }
+  | { type: 'ethLockboxShare'; escrowAddressMeta: AddressData }
+  | { type: 'balanceOfEscrows'; addressMeta: AddressData; escrowCount: number }
+  | { type: 'circulatingSupply'; addressMeta: AddressData }
+  | { type: 'totalSupply' | 'starknetTotalSupply'; addressMeta: AddressData }
+  | {
+      type: 'calculation'
+      operator: CalculationFormula['operator']
+      arguments: DisplayFormula[]
+    }
+  | { type: 'value'; amount: DisplayFormula }
+  | { type: 'const'; value: string; decimals: number }
 
-export function withExplorerUrl(
+export function toDisplayFormula(
   formula: Formula,
   chains: ChainConfig[],
   projectContracts: Record<string, ProjectContract[]> | undefined,
-): FormulaWithMeta {
+): DisplayFormula {
+  const toMeta = (address: string, chain: string) =>
+    processAddress({ address, chain }, chains, projectContracts)
+
   switch (formula.type) {
     case 'balanceOfEscrow':
     case 'starknetBalanceOf':
-    case 'ethLockboxShare': {
       return {
-        ...formula,
-        escrowAddressMeta: processAddress(
-          {
-            address: formula.escrowAddress,
-            chain: formula.chain,
-          },
-          chains,
-          projectContracts,
-        ),
-        addressMeta: processAddress(
-          {
-            address: formula.address,
-            chain: formula.chain,
-          },
-          chains,
-          projectContracts,
-        ),
+        type: formula.type,
+        addressMeta: toMeta(formula.address, formula.chain),
+        escrowAddressMeta: toMeta(formula.escrowAddress, formula.chain),
       }
-    }
-    case 'calculation':
+    case 'ethLockboxShare':
       return {
-        ...formula,
-        arguments: formula.arguments.map((arg) =>
-          withExplorerUrl(arg, chains, projectContracts),
-        ),
+        type: formula.type,
+        escrowAddressMeta: toMeta(formula.escrowAddress, formula.chain),
       }
-    case 'balanceOfEscrows': {
-      const { escrowAddresses, ...rest } = formula
+    case 'balanceOfEscrows':
       return {
-        ...rest,
-        escrowCount: escrowAddresses.length,
-        addressMeta: processAddress(
-          {
-            address: formula.address,
-            chain: formula.chain,
-          },
-          chains,
-          projectContracts,
-        ),
+        type: formula.type,
+        addressMeta: toMeta(formula.address, formula.chain),
+        escrowCount: formula.escrowAddresses.length,
       }
-    }
     case 'circulatingSupply':
     case 'totalSupply':
-    case 'starknetTotalSupply': {
+    case 'starknetTotalSupply':
       return {
-        ...formula,
-        addressMeta: processAddress(
-          {
-            address: formula.address,
-            chain: formula.chain,
-          },
-          chains,
-          projectContracts,
+        type: formula.type,
+        addressMeta: toMeta(formula.address, formula.chain),
+      }
+    case 'calculation':
+      return {
+        type: formula.type,
+        operator: formula.operator,
+        arguments: formula.arguments.map((arg) =>
+          toDisplayFormula(arg, chains, projectContracts),
         ),
       }
-    }
     case 'value':
       return {
-        ...formula,
-        amount: withExplorerUrl(formula.amount, chains, projectContracts),
+        type: formula.type,
+        amount: toDisplayFormula(formula.amount, chains, projectContracts),
       }
     case 'const':
-      return formula
+      return {
+        type: formula.type,
+        value: formula.value,
+        decimals: formula.decimals,
+      }
     default:
       assertUnreachable(formula)
   }
