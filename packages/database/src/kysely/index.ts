@@ -6,10 +6,9 @@ import {
   type LogConfig,
   type LogEvent,
   PostgresDialect,
-  type PostgresDialectConfig,
-  PostgresDriver,
 } from 'kysely'
 import { defaults, Pool, type PoolConfig, types } from 'pg'
+import { dropOpenTransactions } from './dropOpenTransactions'
 import type { DB as GeneratedDB } from './generated/types'
 import {
   type ConnectionError,
@@ -32,6 +31,11 @@ export type DatabaseConfig = PoolConfig & {
   log?: LogConfig
   /** Prints to stderr by default. A service should pass its own logger. */
   onConnectionError?: (event: ConnectionError) => void
+  /**
+   * Fails only the query when a connection is lost while in use. By default the
+   * process exits: an indexer that fails to start resumes only on a restart.
+   */
+  surviveConnectionLoss?: boolean
 }
 
 export class DatabaseClient {
@@ -44,12 +48,14 @@ export class DatabaseClient {
   constructor({
     log,
     onConnectionError = printConnectionError,
+    surviveConnectionLoss = false,
     ...config
   }: DatabaseConfig) {
     const pool = new Pool({ types, ...config })
-    reportConnectionErrors(pool, onConnectionError)
+    reportConnectionErrors(pool, onConnectionError, surviveConnectionLoss)
+    dropOpenTransactions(pool)
     this.kysely = new Kysely<DB>({
-      dialect: new Dialect({ pool }),
+      dialect: new PostgresDialect({ pool }),
       log,
     })
   }
@@ -88,29 +94,5 @@ export class DatabaseClient {
 
   close() {
     return this.kysely.destroy()
-  }
-}
-
-class Dialect extends PostgresDialect {
-  constructor(private readonly config: PostgresDialectConfig) {
-    super(config)
-  }
-
-  override createDriver() {
-    return new Driver(this.config)
-  }
-}
-
-/**
- * On a lost connection the rollback fails too, and Kysely would throw that
- * error in place of the one that caused the rollback.
- */
-class Driver extends PostgresDriver {
-  override async rollbackTransaction(
-    ...args: Parameters<PostgresDriver['rollbackTransaction']>
-  ) {
-    try {
-      await super.rollbackTransaction(...args)
-    } catch {}
   }
 }

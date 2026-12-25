@@ -30,6 +30,7 @@ export function getTokenDb() {
             log: env.TOKENS_DATABASE_LOG_ENABLED
               ? makeDbLogger('TokenDatabase')
               : undefined,
+            surviveConnectionLoss: true,
             onConnectionError: makeConnectionErrorLogger('TokenDatabase'),
           }),
         )

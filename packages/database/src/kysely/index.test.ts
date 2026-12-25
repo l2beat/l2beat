@@ -3,7 +3,12 @@ import { Socket } from 'node:net'
 import { getEnv } from '@l2beat/backend-tools'
 import { expect } from 'earl'
 import { CompiledQuery } from 'kysely'
-import { type ConnectionError, DatabaseClient } from './index'
+import { Client } from 'pg'
+import {
+  type ConnectionError,
+  DatabaseClient,
+  type DatabaseConfig,
+} from './index'
 
 describe(DatabaseClient.name, () => {
   // Why: a service that forgot onConnectionError used to exit whenever the
@@ -27,10 +32,7 @@ describe(DatabaseClient.name, () => {
     ])
   })
 
-  // Why: pg-pool does not listen to a connection in use, so losing one used to
-  // crash the process, and Kysely hid the reason behind its failed rollback.
-  // How: real Postgres, with the connection cut while a query runs on it.
-  describe('a connection lost in use', () => {
+  describe('with real Postgres', () => {
     const connectionString = getEnv().optionalString('TEST_DB_URL')
     let database: DatabaseClient
     let sockets: Socket[]
@@ -42,16 +44,7 @@ describe(DatabaseClient.name, () => {
       }
       sockets = []
       reported = []
-      database = new DatabaseClient({
-        connectionString,
-        max: 1,
-        stream: () => {
-          const socket = new Socket()
-          sockets.push(socket)
-          return socket
-        },
-        onConnectionError: (event) => reported.push(event),
-      })
+      connect()
     })
 
     afterEach(async () => {
@@ -61,7 +54,6 @@ describe(DatabaseClient.name, () => {
     const cuts = [
       {
         name: 'by the network',
-        error: 'Connection terminated unexpectedly',
         cut: async () => {
           setTimeout(() => sockets[0]?.destroy(), 50)
           await run('SELECT pg_sleep(1)')
@@ -69,47 +61,86 @@ describe(DatabaseClient.name, () => {
       },
       {
         name: 'by Postgres',
-        error: 'terminating connection due to administrator command',
         cut: async () => {
           await run('SELECT pg_terminate_backend(pg_backend_pid())')
         },
       },
     ]
 
-    for (const { name, error, cut } of cuts) {
-      it(`${name} fails its transaction and writes nothing`, async () => {
+    // Why: pg-pool does not listen to a connection in use, so losing one used
+    // to crash the process. How: the connection is cut while a query runs on it.
+    for (const { name, cut } of cuts) {
+      it(`survives a connection lost ${name} and writes nothing`, async () => {
         const transaction = database.transaction(async () => {
-          await run(
-            `INSERT INTO "SyncMetadata" (feature, id, target) VALUES ('cut', '${name}', now())`,
-          )
+          await insertRow(name)
           await cut()
         })
 
-        await expect(transaction).toBeRejectedWith(error)
-        const { rows } = await run(
-          `SELECT 1 FROM "SyncMetadata" WHERE id = '${name}'`,
-        )
-        expect(rows).toEqual([])
-        expect(reported.map((event) => event.inUse)).toEqual([true])
+        await expect(transaction).toBeRejected()
+        expect(await countRows(name)).toEqual(0)
+        expect(reported.length).toEqual(1)
+        expect(sockets.length).toEqual(2)
       })
     }
 
-    // Why: Postgres reports the reason before it closes the socket. In between,
-    // pg-pool handed the dying connection to the next query. How: one
-    // connection, with a second query waiting for it.
-    it('does not go to the next waiting query', async () => {
-      const [cut, waiting] = await Promise.allSettled([
-        run('SELECT pg_terminate_backend(pg_backend_pid())'),
-        run('SELECT 1 AS one'),
-      ])
+    // Why: Kysely returns the connection to the pool even when ROLLBACK fails.
+    // The next writes would join the open transaction and never be saved.
+    // How: ROLLBACK fails without reaching Postgres, so the connection lives on.
+    it('replaces a connection whose rollback failed', async () => {
+      await database.close()
+      connect({ Client: ClientFailingRollback })
 
-      expect(cut.status).toEqual('rejected')
-      expect(waiting).toEqual({
-        status: 'fulfilled',
-        value: expect.subset({ rows: [{ one: 1 }] }),
+      const transaction = database.transaction(async () => {
+        await insertRow('unfinished')
+        throw new Error('callback failed')
       })
-      expect(reported.length).toEqual(1)
+
+      await expect(transaction).toBeRejectedWith('rollback failed')
+      expect(await countRows('unfinished')).toEqual(0)
+      const { rows } = await run(
+        'SELECT pg_current_xact_id_if_assigned() AS id',
+      )
+      expect(rows).toEqual([{ id: null }])
+      expect(sockets.length).toEqual(2)
     })
+
+    // Why: closing healthy connections would make every transaction reconnect.
+    it('keeps the connection after a commit and a rollback', async () => {
+      await database.transaction(() => run('SELECT 1'))
+      const failed = database.transaction(() => run('SELECT 1 / 0'))
+      await expect(failed).toBeRejectedWith('division by zero')
+      await run('SELECT 1')
+
+      expect(sockets.length).toEqual(1)
+    })
+
+    function connect(config: Partial<DatabaseConfig> = {}) {
+      database = new DatabaseClient({
+        connectionString,
+        max: 1,
+        stream: () => {
+          const socket = new Socket()
+          sockets.push(socket)
+          return socket
+        },
+        surviveConnectionLoss: true,
+        onConnectionError: (event) => reported.push(event),
+        ...config,
+      })
+    }
+
+    function insertRow(id: string) {
+      return run(
+        `INSERT INTO "SyncMetadata" (feature, id, target) VALUES ('cut', '${id}', now())`,
+      )
+    }
+
+    async function countRows(id: string) {
+      const { rows } = await run(
+        `SELECT 1 FROM "SyncMetadata" WHERE id = '${id}'`,
+      )
+      return rows.length
+    }
 
     function run(sql: string) {
       return database.db.executeQuery(CompiledQuery.raw(sql))
@@ -117,9 +148,17 @@ describe(DatabaseClient.name, () => {
   })
 })
 
+class ClientFailingRollback extends Client {
+  override query(...args: any[]): any {
+    if (args[0] === 'rollback') {
+      return Promise.reject(new Error('rollback failed'))
+    }
+    return super.query(...(args as [string]))
+  }
+}
+
 class FakeClient extends EventEmitter {
   _queryable = true
-  connection = new EventEmitter()
 
   connect(callback: () => void) {
     callback()

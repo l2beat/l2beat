@@ -39,6 +39,7 @@ function main() {
   const logQueries = env.boolean('DATABASE_LOG_ENABLED', false)
   const databaseConfig = {
     ...config.database,
+    surviveConnectionLoss: true,
     onConnectionError: createConnectionErrorLogger(logger.for('Database')),
   }
   const db = logQueries

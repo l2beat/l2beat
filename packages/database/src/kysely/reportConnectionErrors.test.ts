@@ -23,8 +23,8 @@ describe(reportConnectionErrors.name, () => {
   it('reports how long the connection lived and sat idle', () => {
     const pool = new Pool()
     const reported: ConnectionError[] = []
-    reportConnectionErrors(pool, (event) => reported.push(event))
-    const client = new FakeClient()
+    reportConnectionErrors(pool, (event) => reported.push(event), true)
+    const client = new EventEmitter()
     const error = new Error(
       'terminating connection due to idle-session timeout',
     )
@@ -54,15 +54,19 @@ describe(reportConnectionErrors.name, () => {
     expect(() => new Pool().emit('error', error, {})).toThrow(error.message)
 
     const pool = new Pool()
-    reportConnectionErrors(pool, () => {})
+    reportConnectionErrors(pool, () => {}, false)
     expect(() => pool.emit('error', error, {})).not.toThrow()
   })
 
   it('keeps a reporter that throws from becoming an uncaught exception', () => {
     const pool = new Pool()
-    reportConnectionErrors(pool, () => {
-      throw new Error('logger failed')
-    })
+    reportConnectionErrors(
+      pool,
+      () => {
+        throw new Error('logger failed')
+      },
+      false,
+    )
     const savedConsoleError = console.error
     const printed: unknown[][] = []
     console.error = (...args: unknown[]) => printed.push(args)
@@ -81,8 +85,8 @@ describe(reportConnectionErrors.name, () => {
     it(`reports a connection lost in use once, ${releasedFirst ? 'after' : 'before'} its release`, () => {
       const pool = new Pool()
       const reported: ConnectionError[] = []
-      reportConnectionErrors(pool, (event) => reported.push(event))
-      const client = new FakeClient()
+      reportConnectionErrors(pool, (event) => reported.push(event), true)
+      const client = new EventEmitter()
       const error = new Error('read ECONNRESET')
 
       pool.emit('connect', client)
@@ -109,10 +113,24 @@ describe(reportConnectionErrors.name, () => {
     })
   }
 
+  // Why: background jobs that stop for good on a failed query rely on the
+  // restart. How: Node throws an 'error' event that nobody listens to.
+  it('lets a connection lost in use end the process unless told to survive', () => {
+    const pool = new Pool()
+    reportConnectionErrors(pool, () => {}, false)
+    const client = new EventEmitter()
+    const error = new Error('read ECONNRESET')
+
+    pool.emit('connect', client)
+    pool.emit('acquire', client)
+
+    expect(() => client.emit('error', error)).toThrow(error.message)
+  })
+
   it('leaves the ages undefined for a connection it never saw', () => {
     const pool = new Pool()
     const reported: ConnectionError[] = []
-    reportConnectionErrors(pool, (event) => reported.push(event))
+    reportConnectionErrors(pool, (event) => reported.push(event), true)
 
     pool.emit('error', new Error('closed'), {})
 
@@ -120,14 +138,6 @@ describe(reportConnectionErrors.name, () => {
     expect(reported[0]?.idleMs).toEqual(undefined)
   })
 })
-
-class FakeClient extends EventEmitter {
-  connection = new EventEmitter()
-
-  end() {
-    return Promise.resolve()
-  }
-}
 
 describe(createConnectionErrorLogger.name, () => {
   // Why: surviving the error must not hide it, and the code and ages are what

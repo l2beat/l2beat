@@ -45,6 +45,7 @@ function connect(
           ...poolConfig,
           ...statementTimeout(),
           log: env.DATABASE_LOG_ENABLED ? makeDbLogger(logTag) : undefined,
+          surviveConnectionLoss: true,
           onConnectionError: makeConnectionErrorLogger(logTag),
         }),
       )
