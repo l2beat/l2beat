@@ -2,10 +2,10 @@ No contract of Starfish can be paused or upgraded. A new version needs a new cha
 
 The Tacit Operations Multisig, fixed at deployment as the chain's governance, has four powers:
 
-- **Deposit caps.** It sets how much of each asset the chain may hold, at most once per hour. Caps limit new deposits, not withdrawals.
-- **Dropping a proof system.** After 7 days' notice it can remove the SP1 verifier. It can remove the Ziren verifier only after retiring the chain, once a posted payment has waited at least 8 days with no block. One verifier always stays, and none can be added.
-- **Retiring the chain.** It can name one successor contract, which ends deposits. Blocks and withdrawals go on, and you can move your notes to the successor privately.
-- **Replacing TAC.** It can replace TAC inside the chain one time, with a new token of fixed supply. The deposited TAC then stays locked.
+- **Deposit caps**: It sets how much of each asset the chain may hold, at most once per hour. Caps limit new deposits, not withdrawals.
+- **Dropping a proof system**: After 7 days' notice it can remove the SP1 verifier. It can remove the Ziren verifier only after retiring the chain, once a posted payment has waited at least 8 days with no block. One verifier always stays, and none can be added.
+- **Retiring the chain**: It can name one successor contract, which ends deposits. Blocks and withdrawals go on, and you can move your notes to the successor privately.
+- **Replacing TAC**: It can replace TAC inside the chain one time, with a new token of fixed supply. The deposited TAC then stays locked.
 
 The multisig cannot move ETH, DAI or wstETH, change a withdrawal or interfere with a closed chain.
 

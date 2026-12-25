@@ -10,10 +10,10 @@ The enclave, an isolated server, collects the payments and withdrawals that user
 
 ### Flow
 
-1. **Deposit.** You deposit tokens yourself, or anyone sends them to a portal address that you create. A sweep then moves them into the pool. Depositor, token and amount are public.
-2. **Transfer.** You sign a payment. The enclave includes it in the next epoch.
-3. **Gift.** A gift can pay a wallet that has no account yet. The recipient claims it, or you take it back after a deadline. {{giftRoutes}}
-4. **Withdraw.** The pool pays any address and can call an approved DeFi contract. Recipient, token and amount are public.
+1. **Deposit**: You deposit tokens yourself, or anyone sends them to a portal address that you create. A sweep then moves them into the pool. Depositor, token and amount are public.
+2. **Transfer**: You sign a payment. The enclave includes it in the next epoch.
+3. **Gift**: A gift can pay a wallet that has no account yet. The recipient claims it, or you take it back after a deadline. {{giftRoutes}}
+4. **Withdraw**: The pool pays any address and can call an approved DeFi contract. Recipient, token and amount are public.
 
 ### Keys
 

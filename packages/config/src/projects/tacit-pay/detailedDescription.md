@@ -12,10 +12,10 @@ A deposit address is an ordinary address derived from your keys. Anyone can pay 
 
 ### Flow
 
-1. **Sign in.** Your wallet signs a fixed message. The page derives your Tacit keys from the signature. Nothing goes onchain.
-2. **Shield.** You deposit from your wallet, or pay one of your deposit addresses from any wallet and let the relay sweep it. Your address and the amount are public.
-3. **Send.** The page makes the proof on your device and the relay submits it. Nullifiers, note hashes and encrypted memos become public.
-4. **Withdraw.** The relay submits your proof. The pool pays the address you chose and takes the relay's fee from your balance. Recipient and amount are public. The change stays a note.
+1. **Sign in**: Your wallet signs a fixed message. The page derives your Tacit keys from the signature. Nothing goes onchain.
+2. **Shield**: You deposit from your wallet, or pay one of your deposit addresses from any wallet and let the relay sweep it. Your address and the amount are public.
+3. **Send**: The page makes the proof on your device and the relay submits it. Nullifiers, note hashes and encrypted memos become public.
+4. **Withdraw**: The relay submits your proof. The pool pays the address you chose and takes the relay's fee from your balance. Recipient and amount are public. The change stays a note.
 
 ### Keys
 

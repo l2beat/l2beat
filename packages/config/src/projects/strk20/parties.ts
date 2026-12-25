@@ -148,7 +148,7 @@ export const strk20Parties = defineParties({
       text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 multisig can halt the pool with an upgrade at once, the 2/4 multisig after one day.",
       improvement: {
         to: 'warning',
-        text: 'Let users force transactions on Starknet and deposit without the screener. Delay every multisig change by 7 days.',
+        text: 'Let users force transactions on Starknet. Delay every multisig change by 7 days.',
       },
       sources: [
         FORCED_INCLUSION,

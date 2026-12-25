@@ -4,9 +4,9 @@ Your keys control the addresses. Cloaked creates them and finds your payments wi
 
 ### Flow
 
-1. **Request an address.** The app asks Cloaked for a new address. A lookup of your name returns a new one each time, signed by Cloaked's server.
-2. **Receive.** Each address is a plain account. The transfer shows the payer, token and amount.
-3. **Send.** Cloaked picks funded addresses and prepares the transaction. Your app signs it and Cloaked submits it. The rest of the balance moves to a fresh address. The payee can follow it.
+1. **Request an address**: The app asks Cloaked for a new address. A lookup of your name returns a new one each time, signed by Cloaked's server.
+2. **Receive**: Each address is a plain account. The transfer shows the payer, token and amount.
+3. **Send**: Cloaked picks funded addresses and prepares the transaction. Your app signs it and Cloaked submits it. The rest of the balance moves to a fresh address. The payee can follow it.
 
 Spending from several addresses together links them onchain.
 

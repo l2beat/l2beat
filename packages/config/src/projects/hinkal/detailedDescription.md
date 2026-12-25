@@ -10,10 +10,10 @@ Each note is encrypted to its recipient and to a fixed key of Hinkal's enclave, 
 
 ### Flow
 
-1. **Shield.** A public account of your wallet deposits into the pool. Its address, token and amount are public.
-2. **Send.** A private send creates a note for another private address. Hinkal's relayer submits it. Token and fee are public. The fee reveals roughly the amount.
-3. **Receive.** You share a private address or a payment link. A payer without a private balance deposits to it in public.
-4. **Unshield.** The pool pays any address. Recipient, token and amount are public.
+1. **Shield**: A public account of your wallet deposits into the pool. Its address, token and amount are public.
+2. **Send**: A private send creates a note for another private address. Hinkal's relayer submits it. Token and fee are public. The fee reveals roughly the amount.
+3. **Receive**: You share a private address or a payment link. A payer without a private balance deposits to it in public.
+4. **Unshield**: The pool pays any address. Recipient, token and amount are public.
 
 ### Keys
 

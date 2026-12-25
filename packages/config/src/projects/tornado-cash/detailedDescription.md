@@ -4,8 +4,8 @@ No one can pause or change the pools. Anyone can send a withdrawal proof straigh
 
 ### Flow
 
-1. **Deposit.** The app creates a secret note. The router passes your ETH and a hash of the note to the pool. Your address and the amount are public.
-2. **Withdraw.** You paste the note. The app proves on your device that it belongs to an unspent deposit without showing which. A relayer submits the proof and pays the gas for a fee.
+1. **Deposit**: The app creates a secret note. The router passes your ETH and a hash of the note to the pool. Your address and the amount are public.
+2. **Withdraw**: You paste the note. The app proves on your device that it belongs to an unspent deposit without showing which. A relayer submits the proof and pays the gas for a fee.
 
 ### Keys
 

@@ -4,10 +4,10 @@ ETH lands directly at this fresh address, called a stealth address. Only a key d
 
 ### Flow
 
-1. **Register.** The app derives spending and viewing keys from your wallet signature. The StealthKeyRegistry stores their public keys next to your address.
-2. **Pay.** The payer looks up those keys, derives a fresh address and pays it through Umbra. An event announces the address and an encrypted secret.
-3. **Scan.** Your app downloads the announcements since your registration and tests them locally with your viewing key.
-4. **Withdraw.** Your app signs a transfer from the stealth address and sends it through your wallet's RPC. The gas comes out of the payment.
+1. **Register**: The app derives spending and viewing keys from your wallet signature. The StealthKeyRegistry stores their public keys next to your address.
+2. **Pay**: The payer looks up those keys, derives a fresh address and pays it through Umbra. An event announces the address and an encrypted secret.
+3. **Scan**: Your app downloads the announcements since your registration and tests them locally with your viewing key.
+4. **Withdraw**: Your app signs a transfer from the stealth address and sends it through your wallet's RPC. The gas comes out of the payment.
 
 ### App
 

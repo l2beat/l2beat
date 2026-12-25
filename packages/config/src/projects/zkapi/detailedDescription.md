@@ -11,10 +11,10 @@ Open Anonymity also runs the indexer and a challenger that disputes escapes from
 ### Flow
 
 1. **Deposit** ETH from your wallet. The vault records its amount and an expiry about {{noteTtl}} later.
-2. **Request access.** The app proves that an active deposit covers the budget tier of your chosen model. Open Anonymity returns a short-lived OpenRouter key.
-3. **Chat.** Send prompts to OpenRouter with that key.
-4. **Settle.** Open Anonymity bills the key's usage.
-5. **Withdraw.** A cooperative close needs Open Anonymity's clearance. The vault publishes the deposit id and remaining balance. It pays the remainder to your chosen address and the usage to the treasury.
+2. **Request access**: The app proves that an active deposit covers the budget tier of your chosen model. Open Anonymity returns a short-lived OpenRouter key.
+3. **Chat**: Send prompts to OpenRouter with that key.
+4. **Settle**: Open Anonymity bills the key's usage.
+5. **Withdraw**: A cooperative close needs Open Anonymity's clearance. The vault publishes the deposit id and remaining balance. It pays the remainder to your chosen address and the usage to the treasury.
 
 ### Keys
 

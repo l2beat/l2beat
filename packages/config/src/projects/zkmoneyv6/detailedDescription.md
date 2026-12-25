@@ -8,9 +8,9 @@ The portal pays a withdrawal only after Aztec proves its message and one registe
 
 ### Flow
 
-1. **Deposit.** You send DAI, USDC or USDT to a deposit address (SIPA). Anyone can sweep it into the portal as DAI. Sender and amount are public. Reusing the address links deposits. Aztec credits you with private notes.
-2. **Pay.** The wallet reads your contact's Aztec address from the name registry and sends a private transfer. The public sees encrypted notes and nullifiers. Your contact sees who paid. The enclave reads each payment before it signs.
-3. **Withdraw.** You burn private notes on Aztec. A relayer submits the proven withdrawal on Ethereum, which shows recipient and amount. A swap escrow can pay USDC, USDT or ETH instead.
+1. **Deposit**: You send DAI, USDC or USDT to a deposit address (SIPA). Anyone can sweep it into the portal as DAI. Sender and amount are public. Reusing the address links deposits. Aztec credits you with private notes.
+2. **Pay**: The wallet reads your contact's Aztec address from the name registry and sends a private transfer. The public sees encrypted notes and nullifiers. Your contact sees who paid. The enclave reads each payment before it signs.
+3. **Withdraw**: You burn private notes on Aztec. A relayer submits the proven withdrawal on Ethereum, which shows recipient and amount. A swap escrow can pay USDC, USDT or ETH instead.
 
 ### Keys
 
@@ -56,9 +56,9 @@ Balances of the frozen v5 deployment move here through refunds. The wallet direc
 
 ### Exits
 
-**Delayed withdrawal.** For a plain DAI payout, Desktop offers manual submission after [an hour waiting for Ethereum settlement](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L61-L121). You need ETH for gas and a registered enclave's signature.
+If a **withdrawal is delayed**, Desktop offers manual submission for a plain DAI payout after [an hour waiting for Ethereum settlement](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L61-L121). You need ETH for gas and a registered enclave's signature.
 
-**Refund.** If Aztec governance moves the network to a new version, anyone can freeze the portals, see [upgrades and governance](#upgrades-and-governance). Refunds then publish recipient and amount on Ethereum, and also need an enclave's signature.
+A **refund** becomes possible once Aztec governance moves the network to a new version. Anyone can then freeze the portals, see [upgrades and governance](#upgrades-and-governance). A refund publishes recipient and amount on Ethereum. It also needs an enclave's signature.
 
 ### Fees
 

@@ -14,12 +14,12 @@ Ethereum checks three kinds of proof for a vote: that each ballot is valid and s
 
 ### Flow
 
-1. **Lock.** You lock FOLD in the escrow to get voting power. Leaving takes {{exitWait}}.
-2. **Request.** The requester opens a CRISP vote and pays for it. Voting power is fixed at that moment.
-3. **Vote.** Your browser encrypts the ballot to the committee key and proves that it is well formed and signed by your wallet. The CRISP server stores the ciphertext on Avail, signs that it is available and submits it.
-4. **Mask.** Anyone can add an encrypted zero to any eligible address. It looks like a vote. The app sends masks only when you add them.
-5. **Re-vote.** A later ballot from your wallet replaces the earlier one.
-6. **Tally.** The committee decrypts the sum and publishes the total of each option.
+1. **Lock**: You lock FOLD in the escrow to get voting power. Leaving takes {{exitWait}}.
+2. **Request**: The requester opens a CRISP vote and pays for it. Voting power is fixed at that moment.
+3. **Vote**: Your browser encrypts the ballot to the committee key and proves that it is well formed and signed by your wallet. The CRISP server stores the ciphertext on Avail, signs that it is available and submits it.
+4. **Mask**: Anyone can add an encrypted zero to any eligible address. It looks like a vote. The app sends masks only when you add them.
+5. **Re-vote**: A later ballot from your wallet replaces the earlier one.
+6. **Tally**: The committee decrypts the sum and publishes the total of each option.
 
 ### Voting
 

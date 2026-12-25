@@ -4,9 +4,9 @@ Your keys control the addresses. Fluidkey creates them and finds your payments w
 
 ### Flow
 
-1. **Request an address.** The app asks Fluidkey for a new address. A lookup of your name returns a new one each time, signed by Fluidkey's server.
-2. **Receive.** Each address belongs to a new Safe with a one-time owner that only you can derive. It holds funds before the Safe is deployed. The transfer shows the payer, token and amount.
-3. **Send.** Fluidkey picks Safes with enough balance and builds the transfers. You confirm with your PIN. Your app signs them and Fluidkey submits them.
+1. **Request an address**: The app asks Fluidkey for a new address. A lookup of your name returns a new one each time, signed by Fluidkey's server.
+2. **Receive**: Each address belongs to a new Safe with a one-time owner that only you can derive. It holds funds before the Safe is deployed. The transfer shows the payer, token and amount.
+3. **Send**: Fluidkey picks Safes with enough balance and builds the transfers. You confirm with your PIN. Your app signs them and Fluidkey submits them.
 
 ### Keys
 

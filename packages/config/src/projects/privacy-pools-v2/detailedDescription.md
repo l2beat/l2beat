@@ -12,11 +12,11 @@ Each deposit gets a label, a private ID that every note made from those funds in
 
 ### Flow
 
-1. **Register.** Two transactions add your account and your public viewing key to the Keystore.
-2. **Deposit.** The router supplies your assets to Aave and deposits the shares. Your address and the amount are public.
-3. **Approval.** 0xbow adds the hash of your label to its list on IPFS and posts the root onchain.
-4. **Send.** Your proof spends notes and returns change. The payee gets one encrypted note per label. The relayer's fee is public and shows the asset.
-5. **Withdraw.** The relayer submits your proof. The router redeems the shares and pays your chosen address, minus the fee.
+1. **Register**: Two transactions add your account and your public viewing key to the Keystore.
+2. **Deposit**: The router supplies your assets to Aave and deposits the shares. Your address and the amount are public.
+3. **Approval**: 0xbow adds the hash of your label to its list on IPFS and posts the root onchain.
+4. **Send**: Your proof spends notes and returns change. The payee gets one encrypted note per label. The relayer's fee is public and shows the asset.
+5. **Withdraw**: The relayer submits your proof. The router redeems the shares and pays your chosen address, minus the fee.
 
 ### Payments
 
@@ -52,9 +52,9 @@ Each share gains value as yield accrues. A known deposit amount and share count 
 
 ### Exits
 
-**Ragequit.** You can withdraw a note's full value in shares without approval, even during a pause. This shows everyone your address, the amount, the label and the transaction that made the note. A full state tree or an upgrade of the vault can block this exit.
+The public exit (**ragequit**) pays out a note's full value in shares without approval, even during a pause. This shows everyone your address, the amount, the label and the transaction that made the note. A full state tree or an upgrade of the vault can block this exit.
 
-**Direct withdrawal.** Anyone can submit a proof to the vault's routers. The proof fixes the recipient. Submitting it yourself requires another client.
+For a **direct withdrawal** without the relayer, anyone can submit a proof to the vault's routers. The proof fixes the recipient. Submitting it yourself requires another client.
 
 ### Fees
 

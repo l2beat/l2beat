@@ -65,8 +65,7 @@ function getKeyholderControl(
     ?.cells.find((c) => c.property === 'safety')
   assert(safety, 'Missing Keyholders safety assessment')
   return {
-    value:
-      safety.verdict ?? getPartyValue('keyholders', safety.sentiment, 'safety'),
+    value: safety.verdict ?? getPartyValue(safety.sentiment, 'safety'),
     sentiment: safety.sentiment,
     description: safety.text,
   }

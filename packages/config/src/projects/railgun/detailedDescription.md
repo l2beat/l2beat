@@ -8,10 +8,10 @@ Your balance is a set of encrypted notes. Their hashes sit in public trees share
 
 ### Flow
 
-1. **Shield.** You send tokens to the pool, which creates a note for your 0zk address. Your address, token and amount are public.
-2. **Transfer.** Your wallet proves the spend on your device. A broadcaster, reached over the [Waku network](https://docs.railgun.org/wiki/learn/privacy-system/community-broadcasters), submits it. It pays the gas and takes its fee in a private note.
-3. **DeFi.** One transaction unshields tokens to an adapter contract, runs the calls and shields the results. Tokens and amounts of the calls are public.
-4. **Unshield.** The pool pays out to any address. Recipient, token and amount are public.
+1. **Shield**: You send tokens to the pool, which creates a note for your 0zk address. Your address, token and amount are public.
+2. **Transfer**: Your wallet proves the spend on your device. A broadcaster, reached over the [Waku network](https://docs.railgun.org/wiki/learn/privacy-system/community-broadcasters), submits it. It pays the gas and takes its fee in a private note.
+3. **DeFi**: One transaction unshields tokens to an adapter contract, runs the calls and shields the results. Tokens and amounts of the calls are public.
+4. **Unshield**: The pool pays out to any address. Recipient, token and amount are public.
 
 ### Keys
 

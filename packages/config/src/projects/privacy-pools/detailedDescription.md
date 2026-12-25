@@ -4,9 +4,9 @@ You deposit ETH or ERC-20 tokens and withdraw to a fresh address, all at once or
 
 ### Flow
 
-1. **Deposit.** You send funds through the Entrypoint, which keeps the vetting fee and adds a hash of your note, the private record of the deposit, to the asset's pool. Your address and the amount are public.
-2. **Approval.** 0xbow adds the deposit to the approval list, usually within hours. The list's root goes onchain and the list itself to IPFS.
-3. **Withdraw.** The app proves that you own an approved, unspent deposit without revealing which. A relayer submits the proof and pays the gas for a fee from the withdrawal. The rest stays in a change note.
+1. **Deposit**: You send funds through the Entrypoint, which keeps the vetting fee and adds a hash of your note, the private record of the deposit, to the asset's pool. Your address and the amount are public.
+2. **Approval**: 0xbow adds the deposit to the approval list, usually within hours. The list's root goes onchain and the list itself to IPFS.
+3. **Withdraw**: The app proves that you own an approved, unspent deposit without revealing which. A relayer submits the proof and pays the gas for a fee from the withdrawal. The rest stays in a change note.
 
 ### Keys
 
@@ -22,9 +22,9 @@ Accounts do not move between Ambire and v1.privacypools.com, because the two der
 
 ### Exits
 
-**Direct withdrawal.** You can rebuild an approved note from your recovery phrase and Ethereum logs. The proof also needs the approval list, whose IPFS address the Entrypoint publishes. The ETH pool pays the address that submits the proof. Gas for that address must not come from your depositing wallet. Ambire does not offer this route.
+A **direct withdrawal** needs no relayer. You can rebuild an approved note from your recovery phrase and Ethereum logs. The proof also needs the approval list, whose IPFS address the Entrypoint publishes. The ETH pool pays the address that submits the proof. Gas for that address must not come from your depositing wallet. Ambire does not offer this route.
 
-**Ragequit.** The depositing address can take out a note's funds at any time, approved or not, directly from the pool. It also needs the recovery phrase and reveals which deposit the funds belong to.
+With a **ragequit**, the depositing address can take out a note's funds at any time, approved or not, directly from the pool. It also needs the recovery phrase and reveals which deposit the funds belong to.
 
 ### Fees
 
