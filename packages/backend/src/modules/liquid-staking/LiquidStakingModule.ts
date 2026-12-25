@@ -11,6 +11,7 @@ import { EthereumSupplyIndexer } from './network/EthereumSupplyIndexer'
 import { readExecutionDay } from './network/executionDay'
 import { shareBlockLookups } from './shareBlockLookups'
 import { LiquidStakingIndexer } from './tokens/LiquidStakingIndexer'
+import { readStoredBlocks } from './tokens/readStoredBlocks'
 
 export function createLiquidStakingModule({
   config,
@@ -39,8 +40,10 @@ export function createLiquidStakingModule({
   const dune = new DuneQueryService({ logger, duneClient })
   const rpc = providers.clients.getRpcClient('ethereum')
   // Over RPC, as Etherscan's daily limit is shared with the other modules
-  const blockFinder = shareBlockLookups(
-    providers.block.getBlockProvider('ethereum'),
+  const blockProvider = providers.block.getBlockProvider('ethereum')
+  const projectIds = projects.map((project) => project.projectId)
+  const blockFinder = shareBlockLookups(blockProvider, (from, to) =>
+    readStoredBlocks(db, blockProvider, logger, projectIds, from, to),
   )
   const hourlyIndexer = new HourlyIndexer(logger, clock)
   const dailyIndexer = new DailyIndexer(logger, clock)

@@ -21,3 +21,8 @@ export interface LiquidStakingConfig {
 export interface EthereumBlockFinder {
   getBlockNumberAtOrBefore(timestamp: UnixTime): Promise<number>
 }
+
+export interface SharedBlockFinder extends EthereumBlockFinder {
+  /** Lets lookups of these hours take the block a past snapshot stored. */
+  reuseStoredBlocks(from: UnixTime, to: UnixTime): void
+}

@@ -12,7 +12,7 @@ import type {
   TrimRemovalConfiguration,
   WipeRemovalConfiguration,
 } from '../../../tools/uif/multi/types'
-import type { EthereumBlockFinder, LiquidStakingProjectConfig } from '../types'
+import type { LiquidStakingProjectConfig, SharedBlockFinder } from '../types'
 import { getLiquidStakingReads } from './liquidStakingReads'
 
 /** Hours per update, so a long backfill saves its progress as it goes. */
@@ -25,7 +25,7 @@ interface LiquidStakingIndexerDeps
   extends Omit<ManagedMultiIndexerOptions<LiquidStakingProjectConfig>, 'name'> {
   db: Database
   rpc: Pick<IRpcClient, 'call' | 'multicall'>
-  blockFinder: EthereumBlockFinder
+  blockFinder: SharedBlockFinder
 }
 
 /**
@@ -62,6 +62,10 @@ export class LiquidStakingIndexer extends ManagedMultiIndexer<LiquidStakingProje
       'liquidStaking.snapshot',
       { chain: 'ethereum' },
       async () => {
+        // No project has the newest hour yet, so an hourly run skips the query.
+        if (last > first) {
+          this.$.blockFinder.reuseStoredBlocks(first, UnixTime(last))
+        }
         const records: LiquidStakingSnapshotRecord[] = []
         for (let t = first; t <= last; t += UnixTime.HOUR) {
           for (const configuration of configurations) {
