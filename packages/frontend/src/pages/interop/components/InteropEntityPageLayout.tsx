@@ -3,6 +3,7 @@ import { DesktopProjectNavigation } from '~/components/projects/navigation/Deskt
 import type { ProjectNavigationSection } from '~/components/projects/navigation/types'
 import { StickyMobileSectionNavigation } from '~/components/section-navigation/StickyMobileSectionNavigation'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
+import { cn } from '~/utils/cn'
 
 interface InteropEntityPageLayoutProps {
   navigationSections: ProjectNavigationSection[]
@@ -36,7 +37,12 @@ export function InteropEntityPageLayout({
           className="z-40"
         />
       )}
-      <div className="relative z-0 max-md:bg-surface-primary">
+      <div
+        className={cn(
+          'relative z-0 max-md:bg-surface-primary',
+          !isNavigationEmpty && 'below-section-nav',
+        )}
+      >
         <div className="grid-cols-[minmax(0,_1fr)_180px] gap-x-6 lg:grid">
           <div className="pt-6 max-md:px-4 lg:pt-4">{header}</div>
           <div className="row-start-2">{children}</div>

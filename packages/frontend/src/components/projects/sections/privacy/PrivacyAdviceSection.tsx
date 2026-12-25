@@ -55,17 +55,24 @@ export function PrivacyAdviceSection({
           <li
             key={step.name}
             id={getAdviceStepId(i)}
-            className="group flex scroll-mt-section-nav-card gap-3"
+            className="flex scroll-mt-section-nav-card gap-3"
           >
             {/* The number, with a rail down to the next step. */}
             <div className="flex flex-col items-center">
               <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-tertiary font-bold text-label-12">
                 {i + 1}
               </span>
-              <span className="mt-1 w-0.5 grow rounded-full bg-surface-tertiary group-last:hidden" />
+              {i < steps.length - 1 && (
+                <span className="mt-1 w-0.5 grow rounded-full bg-surface-tertiary" />
+              )}
             </div>
             {/* The adversaries qualify the advice, so they follow it rather than compete with the step name. */}
-            <div className="flex min-w-0 grow flex-col pb-7 group-last:pb-0">
+            <div
+              className={cn(
+                'flex min-w-0 grow flex-col',
+                i < steps.length - 1 && 'pb-7',
+              )}
+            >
               <span className="flex min-h-6 flex-wrap items-center gap-x-2 font-bold text-label-value-16 md:text-label-value-18">
                 {step.name}
                 {step.outside && (
