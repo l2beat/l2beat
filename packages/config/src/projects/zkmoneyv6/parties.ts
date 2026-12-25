@@ -235,17 +235,17 @@ export const zkmoneyv6Parties = defineParties({
 export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) for Linux and check it against the hash under [Reference app](#reference-app). The [Windows and macOS versions](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#windows-and-macos-builds) hold the same code without a developer signature. Turn off any system proxy, or Desktop opens the hosted wallet.',
+    text: 'Download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) for Linux and check it against the hash under [Reference app](#reference-app). The [Windows and macOS versions](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#windows-and-macos-builds) hold the same code without a developer signature. Turn off any system proxy, or Desktop [opens the hosted wallet](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/chrome.js#L171-L177).',
     outside: true,
   },
   {
     name: 'Hide your IP',
-    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile, which carries the app's UDP traffic, or through ${toolLink('torSystems', 'Whonix')}, which carries none.`,
+    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile or through ${toolLink('torSystems', 'Whonix')}.`,
     outside: true,
   },
   {
     name: 'Fix the contracts',
-    text: 'Before you sign in, open Endpoint Settings from the tray icon, on macOS from the Dock menu. Turn on "Use the shipped copy, whatever the live service says", then save and relaunch. Without it Aztec Labs can name a false portal, whose enclave key then reads your payments.',
+    text: 'Before you sign in, open Endpoint Settings from the tray icon, on macOS from the Dock menu. Turn on "Use the shipped copy, whatever the live service says" and choose "Save and relaunch". A lasting notice then confirms that the app takes the portal from its release. Otherwise Aztec Labs can name a false one, whose enclave key reads your payments.',
   },
   {
     name: 'Use your nodes',

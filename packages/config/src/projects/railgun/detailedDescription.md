@@ -15,7 +15,7 @@ Your balance is a set of encrypted notes. Their hashes sit in public trees share
 
 ### Keys
 
-Your recovery phrase derives a spending key and a viewing key. You can share the viewing key, which discloses all your private transactions. Whoever loses the phrase loses the balance. A phrase from Railway opens the same balance in RailOxide. Railway's PPoI node can still link your earlier notes.
+Your recovery phrase derives a spending key and a viewing key. You can share the viewing key, which discloses all your private transactions. If you lose the phrase, the balance is lost. A phrase from Railway opens the same balance in RailOxide. Railway's screening server can still link your earlier notes.
 
 ### App
 
@@ -37,4 +37,4 @@ If RailOxide or its screening list disappears, your own software can rebuild you
 
 ### Fees
 
-The pool charges {{shieldFee}} on shields and {{unshieldFee}} on unshields, paid to the Railgun treasury. The NFT fee is {{nftFee}}. Broadcasters set their own fee.
+The pool charges {{shieldFee}} on shields and {{unshieldFee}} on unshields, paid to the Railgun treasury. Broadcasters set their own fee.

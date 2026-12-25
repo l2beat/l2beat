@@ -1,6 +1,6 @@
 With Safe several owners share one account. You set the owners and the number of signatures a transaction needs. Anyone can create an account through a version's factory.
 
-Each account is a proxy of an immutable implementation with no owner. It keeps its own owners, threshold and settings.
+Each account is a proxy of one of these implementations, with its own owners, threshold and settings.
 
 ### Transactions
 
@@ -22,4 +22,4 @@ No upgrade applies to all accounts. Only an account's owners, or a module they e
 
 Safe Labs runs the Safe{Wallet} app, its Client Gateway and the transaction service that stores proposals and signatures. The contracts need none of them.
 
-To sign without Safe Labs' page and gateway, create the payment in one of two open apps. They need only an Ethereum RPC and pass signatures by link. [Eternal Safe](https://github.com/eternalsafe/wallet) handles v{{v130}} and v{{v141}}. [localsafe.eth](https://github.com/Cyfrin/localsafe.eth) handles v{{v150}}. Its developers call it a project in early development.
+To sign without Safe Labs' page and gateway, create the payment in [Eternal Safe](https://github.com/eternalsafe/wallet) or [localsafe.eth](https://github.com/Cyfrin/localsafe.eth). Both read the chain through an Ethereum RPC. localsafe.eth also contacts WalletConnect. Its developers call it a project in early development.

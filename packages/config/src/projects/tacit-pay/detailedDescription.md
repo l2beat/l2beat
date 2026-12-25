@@ -1,6 +1,6 @@
 You shield ETH into a private balance, pay any Tacit address and withdraw any part to any address. Who pays whom and how much stays hidden inside the pool. A withdrawal does not show which deposit paid for it. Deposits and withdrawals show address and amount.
 
-The contracts have no owner, pause or upgrade. Tacit's relay submits your transactions by default. You can also send them from a wallet. The Z DAO, a token vote, controls the app's name, its default relay and its RPC endpoints.
+The contracts have no owner, pause or upgrade. Tacit's relay submits your transactions by default. You can also send them from a wallet. The Z DAO, a token vote, controls the app's name and its default relay. It can add RPC endpoints.
 
 ### Architecture
 
@@ -8,7 +8,7 @@ A note is a private record of ETH. Onchain it is a hash of its value, its owner'
 
 ### Deposit addresses
 
-A deposit address is an ordinary address derived from your keys. Anyone can pay it. Anyone can sweep its balance into the pool as a note for you. The app issues a new one for each payer who asks. A payment link names one deposit address and carries a signature by your view key. These addresses release only ETH. Other tokens sent there are stuck.
+A deposit address is an ordinary address derived from your keys. Anyone can pay it. Anyone can sweep its balance into the pool as a note for you. You can create a new one for each payer. A payment link holds your Tacit address and by default a deposit address, signed with your view key. These addresses release only ETH. Other tokens sent there are stuck.
 
 ### Flow
 
@@ -19,7 +19,7 @@ A deposit address is an ordinary address derived from your keys. Anyone can pay 
 
 ### Keys
 
-By default all keys come from one wallet signature over a fixed message. Anyone with that signature controls the funds. Breaking elliptic curves lets an attacker repeat it for any wallet that has sent a transaction. Contract wallets cannot sign in.
+By default all keys come from one wallet signature over a fixed message. Anyone with that signature controls the funds. Contract wallets cannot sign in.
 
 You can paste a random 64-character key instead, which no wallet signature reveals. If you lose the key, the funds are lost.
 
@@ -37,7 +37,7 @@ Under Endpoints you can set your own node and another relay or none. A wallet th
 
 ### Exits
 
-Any account can submit your proof. If another transaction lands first, the proof expires and the page makes a new one. Any account can sweep a deposit address. You can sweep your own without a fee.
+Any account can submit your proof. If another transaction lands first, the proof expires and the page makes a new one. You can sweep your own deposit addresses without a fee.
 
 ### Fees
 
