@@ -22,6 +22,9 @@ const STEPS_BETWEEN_COMPARISONS = 20
  * How: two apps take the same random steps. One saves the range with every
  * block, as before batching, and the other once per batch. After every step
  * each stored range is compared with the events that its blocks really have.
+ * The first app also lets every syncer ask for resync requests itself, while the
+ * second shares the question. In both, a tick must notice exactly the requests
+ * that were stored before it began.
  * Every few steps both apps settle and must hold the same ranges and events.
  * A failure names its seed and step, so it can be replayed.
  */
@@ -65,6 +68,9 @@ const STEPS = [
   'resync',
   'resyncDuringSave',
   'restartFromNow',
+  'checkFails',
+  'resyncDuringCheck',
+  'requestClearedDuringCheck',
 ] as const
 type Step = (typeof STEPS)[number]
 
@@ -216,6 +222,39 @@ async function compareApps(seed: number, steps: number, batchedDb: Database) {
         })
         await startRanges()
         break
+      case 'checkFails': {
+        const resyncFrom = integer(1, Math.max(1, height))
+        const isRequested = random() < 0.5
+        await forBoth(async (driver) => {
+          if (isRequested) await driver.requestResync(cluster, resyncFrom)
+          driver.onSharedCheck = async () => {
+            throw new Error('db down')
+          }
+          await driver.tick()
+          driver.onSharedCheck = undefined
+        })
+        break
+      }
+      case 'resyncDuringCheck': {
+        const resyncFrom = integer(1, Math.max(1, height))
+        await forBoth(async (driver) => {
+          const request = () => driver.requestResync(cluster, resyncFrom)
+          await driver.tickWithChangeDuringCheck(request)
+          await driver.tick()
+        })
+        break
+      }
+      case 'requestClearedDuringCheck':
+        await forBoth(async (driver) => {
+          for (let i = 0; i < 4; i++) await driver.tick()
+          // clearing a request whose wipe is done would lose data for real
+          if (!driver.followingClusters().includes(cluster)) return
+          await driver.requestResync(cluster, 1)
+          await driver.tickWithChangeDuringCheck(() =>
+            driver.clearRequest(cluster),
+          )
+        })
+        break
     }
   }
 
@@ -261,8 +300,11 @@ async function compareApps(seed: number, steps: number, batchedDb: Database) {
 class Driver {
   onRangesSave?: (save: () => RangesSaved) => RangesSaved
   failingEvent?: { block: number; isSaved: boolean }
+  onSharedCheck?: (read: () => StatesRead) => StatesRead
   release: () => void
 
+  /** Without the injected failures. */
+  private readStates!: () => StatesRead
   private app: ReturnType<typeof createTestApp>
   private blockMs = 0
 
@@ -270,7 +312,7 @@ class Driver {
     private readonly db: Database,
     private readonly eventBlocks: EventBlocks,
     private readonly clock: InstalledClock,
-    private readonly savesEveryBlock: boolean,
+    private readonly isReference: boolean,
   ) {
     this.release = this.injectFailures()
     this.app = this.createApp()
@@ -292,7 +334,66 @@ class Driver {
 
   /** What the timers of syncers and cleaners do every 10 s. */
   async tick() {
+    const requested = await this.clustersWithRequest()
+    const following = this.followingClusters()
     await this.app.runSyncers()
+    const noticed = following.filter(
+      (cluster) => !this.followingClusters().includes(cluster),
+    )
+    expect(noticed).toEqual(following.filter((c) => requested.includes(c)))
+    await this.runCleaners()
+  }
+
+  /**
+   * The change lands after the shared query read the table and before its reply
+   * arrives. A syncer that asks for itself sees the change only at its next
+   * check, or, for a cleared request, does not see the request at all.
+   */
+  async tickWithChangeDuringCheck(change: () => Promise<unknown>) {
+    const following = this.followingClusters()
+    const requestedAfter = async () => {
+      await change()
+      return await this.clustersWithRequest()
+    }
+    let requested: string[] | undefined
+    this.onSharedCheck = async (read) => {
+      const states = await read()
+      requested ??= await requestedAfter()
+      return states
+    }
+    if (this.isReference) requested = await requestedAfter()
+    await this.app.runSyncers()
+    this.onSharedCheck = undefined
+    requested ??= await requestedAfter() // nobody was following
+
+    // It may notice early, but must not act on a request that is gone.
+    for (const cluster of following) {
+      if (!this.followingClusters().includes(cluster)) {
+        expect(requested).toInclude(cluster)
+      }
+    }
+    await this.runCleaners()
+  }
+
+  async clearRequest(cluster: string) {
+    await this.db.interopPluginSyncState.updateByPluginName(cluster, {
+      resyncRequestedFrom: null,
+      wipeRequired: false,
+    })
+  }
+
+  followingClusters() {
+    return CLUSTERS.filter((c) => this.app.syncer(c).state.name === 'following')
+  }
+
+  private async clustersWithRequest() {
+    const states = await this.readStates()
+    return states
+      .filter((s) => s.wipeRequired || s.resyncRequestedFrom !== null)
+      .map((s) => s.pluginName)
+  }
+
+  private async runCleaners() {
     for (const cluster of CLUSTERS) await this.app.cleaner(cluster).run()
   }
 
@@ -317,7 +418,7 @@ class Driver {
   /** Every stored range must hold exactly the events of the blocks it claims. */
   async checkClaims(where: string) {
     const { ranges, events } = await this.readStored()
-    const states = await this.db.interopPluginSyncState.getAll()
+    const states = await this.readStates()
     for (const cluster of CLUSTERS) {
       const state = states.find((s) => s.pluginName === cluster)
       if (state?.wipeRequired || state?.resyncRequestedFrom != null) {
@@ -358,8 +459,9 @@ class Driver {
     const app = createTestApp(this.db, this.eventBlocks, () =>
       this.clock.setSystemTime(this.clock.now + this.blockMs),
     )
-    if (this.savesEveryBlock) {
+    if (this.isReference) {
       for (const cluster of CLUSTERS) {
+        app.syncer(cluster).mayHaveResyncRequest = async () => true
         // With an error to clear, a syncer writes at every block.
         Object.defineProperty(app.syncer(cluster), 'storedErrorMayExist', {
           get: () => true,
@@ -373,11 +475,19 @@ class Driver {
   private injectFailures() {
     const { db } = this
     const { interopPluginSyncedRange: ranges, interopEvent: events } = db
+    const { interopPluginSyncState: states } = db
+    const { getAll } = states
+    this.readStates = () => getAll.call(states)
     const { extendMany } = ranges
     const { insertMany } = events
     const { transaction } = db
     const current = new AsyncLocalStorage<{ replyIsLost: boolean }>()
 
+    states.getAll = () => {
+      return this.onSharedCheck
+        ? this.onSharedCheck(this.readStates)
+        : this.readStates()
+    }
     ranges.extendMany = (extensions) => {
       const save = () => extendMany.call(ranges, extensions)
       return this.onRangesSave ? this.onRangesSave(save) : save()
@@ -408,6 +518,7 @@ class Driver {
     }
 
     return () => {
+      states.getAll = getAll
       ranges.extendMany = extendMany
       events.insertMany = insertMany
       db.transaction = transaction
@@ -418,6 +529,8 @@ class Driver {
 type RangesSaved = ReturnType<
   Database['interopPluginSyncedRange']['extendMany']
 >
+
+type StatesRead = ReturnType<Database['interopPluginSyncState']['getAll']>
 
 /** Mulberry32, so that a seed always gives the same steps. */
 function createRandom(seed: number) {

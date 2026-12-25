@@ -20,6 +20,7 @@ import type { InteropEventStore } from '../capture/InteropEventStore'
 import { FollowingState } from './FollowingState'
 import { InteropDataCleaner } from './InteropDataCleaner'
 import { InteropEventSyncer } from './InteropEventSyncer'
+import { SharedResyncCheck } from './SharedResyncCheck'
 
 // Keeps stored ranges fresh for their readers while a slow batch runs. Fewer
 // than one batch in a thousand takes this long, so it adds next to no writes.
@@ -86,6 +87,7 @@ export class InteropSyncersManager {
     private readonly isRelayEnabled: boolean,
   ) {
     this.knownChains = new Set(knownChains)
+    const sharedResyncCheck = new SharedResyncCheck(db)
     for (const cluster of pluginClusters) {
       const resyncablePlugins = cluster.plugins.filter(isPluginResyncable)
       if (resyncablePlugins.length === 0) {
@@ -114,6 +116,7 @@ export class InteropSyncersManager {
           this.getRpcClient(chainConfig),
           eventStore,
           db,
+          sharedResyncCheck,
           logger,
         )
         clusterSyncers.push(eventSyncer)

@@ -21,7 +21,9 @@ export class InteropDataCleaner extends TimeLoop {
   }
 
   async run() {
-    if (this.syncers.length === 0) {
+    // Syncers wait only when there is a wipe to do, so usually there is nothing
+    // to ask the database for.
+    if (this.syncers.length === 0 || !this.areAllWaitingForWipe()) {
       return
     }
 
@@ -36,14 +38,12 @@ export class InteropDataCleaner extends TimeLoop {
       syncStates.map((state) => [state.chain, state]),
     )
 
-    const allWaitingForWipe = this.syncers.every(
-      (syncer) => syncer.waitingForWipe,
-    )
     const allWipeRequired = this.syncers.every(
       (syncer) => statesByChain.get(syncer.chain)?.wipeRequired === true,
     )
 
-    if (!allWaitingForWipe || !allWipeRequired) {
+    // Asked again, because a syncer may have moved on during the query above.
+    if (!this.areAllWaitingForWipe() || !allWipeRequired) {
       return
     }
 
@@ -72,6 +72,10 @@ export class InteropDataCleaner extends TimeLoop {
         : 'Cluster data wiped for resync',
       { pluginName: this.cluster.name },
     )
+  }
+
+  private areAllWaitingForWipe(): boolean {
+    return this.syncers.every((syncer) => syncer.waitingForWipe)
   }
 
   private async wipeClusterData() {
