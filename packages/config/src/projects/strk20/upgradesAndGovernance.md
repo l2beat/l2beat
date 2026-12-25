@@ -4,4 +4,4 @@ A 3/4 multisig of two StarkWare and two Financial Privacy Inc signers holds a se
 
 A 2/4 multisig can upgrade both contracts after one day.
 
-The 7/12 and the 2/4 multisig can each set the fee, its recipient, how long a proof stays valid and which DeFi helper contracts need screening.
+The 7/12 and 2/4 multisigs can each set the fee, its recipient, the lifetime of a proof and which DeFi helper contracts need screening.

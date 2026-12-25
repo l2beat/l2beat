@@ -2,11 +2,11 @@ Payy let you send USDC to other users, share a payment link or top up a Payy car
 
 Owners and most amounts stay hidden. Anyone can follow which notes funded which, from each deposit to each withdrawal. Deposits and withdrawals show address and amount.
 
-Payy runs the only validator, prover and node. It delivers notes and holds the keys of link and card top-up notes. The {{multisigStats}} multisig can upgrade the escrow at once.
+Payy ran the only validator, prover and node. It holds the keys of link and card top-up notes. The {{multisigStats}} multisig can upgrade the escrow at once.
 
 ### Architecture
 
-Each balance is a set of notes. A note holds an amount of USDC and an owner key. Only its hash enters the state tree. A payment spends up to two notes, creates up to two and names the hashes it spends, because the circuits use no nullifiers. Payy's node served every block with its proofs. Ethereum receives only state roots, deposits and withdrawals.
+Each balance is a set of notes. A note holds an amount of USDC and an owner key. Only its hash enters the state tree. A payment spends up to two notes, creates up to two and publishes the hashes of all of them. Payy's node served every block with its proofs. Ethereum receives only state roots, deposits and withdrawals.
 
 ### Flow
 
@@ -16,7 +16,7 @@ Each balance is a set of notes. A note holds an amount of USDC and an owner key.
 
 ### Keys
 
-We could not check how the closed app creates and backs up keys. Payy's backend keeps wallet backups. A diagnostics report, which you send yourself, has a [required field for the recovery phrase](https://github.com/polybase/payy/blob/2f95947f12981a838f6f0c9dddace825bf835502/pkg/data/src/diagnostics.rs#L17-L27). Whoever reads that phrase can spend your balance. Refund claims required this report. If you filed one, do not use the phrase again.
+We could not check how the closed app creates and backs up keys. Payy's backend keeps wallet backups. A diagnostics report, which you send yourself, has a [required field for the recovery phrase](https://github.com/polybase/payy/blob/2f95947f12981a838f6f0c9dddace825bf835502/pkg/data/src/diagnostics.rs#L17-L27). Whoever reads that phrase can spend your balance. Refund claims [required this report](https://x.com/payy_link/status/2124267989553803611). If you filed one, do not use the phrase again.
 
 Spending takes both the note data and the key. Ethereum stores no note data. If your phone and Payy both lose it, the balance is lost.
 

@@ -44,11 +44,11 @@ export const payy: ScalingProject = {
     name: 'Payy',
     slug: 'payy',
     description:
-      'A shielded ledger L2 for USDC payments in a mobile app, with payment links and a card, that hides amounts but not which notes fund which.',
+      'A shielded L2 for USDC payments from a mobile app, by link or card. It hides owners and amounts. The path between notes is public.',
     purposes: ['Payments', 'Privacy'],
     links: {
       websites: ['https://payy.network'],
-      explorers: ['https://payy.network/explorer'],
+      explorers: [],
       documentation: ['https://docs.payy.network'],
       repositories: ['https://github.com/polybase/payy'],
       socialMedia: ['https://x.com/payy_link'],
@@ -185,7 +185,7 @@ export const payy: ScalingProject = {
       {
         name: 'Confidential notes over a public spend graph',
         description:
-          'Funds on Payy are represented as UTXO-like notes, and the chain state is a tree of note commitments. Each transaction proof hides the note contents (owner address, value, asset and entropy) but publishes the commitments of the two notes it consumes and the two it creates, and spending removes the input commitment from the tree. The deployed circuits do not use nullifiers, so anyone with Payy block data (served by the public node RPC and the explorer) can follow which commitments were spent into which, i.e. the transaction graph is public while its contents are not. Deposits to and withdrawals from the Ethereum escrow are public, and a withdrawal reveals asset, amount and Ethereum recipient onchain together with a burn hash that equals the first consumed note commitment, which anchors the withdrawal to a specific node in that graph.',
+          'Funds on Payy are represented as UTXO-like notes, and the chain state is a tree of note commitments. Each transaction proof hides the note contents (owner address, value, asset and entropy) but publishes the commitments of the two notes it consumes and the two it creates, and spending removes the input commitment from the tree. The deployed circuits do not use nullifiers, so anyone with Payy block data (served by the public node RPC until the halt) can follow which commitments were spent into which, i.e. the transaction graph is public while its contents are not. Deposits to and withdrawals from the Ethereum escrow are public, and a withdrawal reveals asset, amount and Ethereum recipient onchain together with a burn hash that equals the first consumed note commitment, which anchors the withdrawal to a specific node in that graph.',
         risks: [],
         references: [
           {
@@ -339,8 +339,7 @@ export const payy: ScalingProject = {
       title: 'Refund claims closed',
       url: 'https://x.com/payy_link/status/2124267989553803611',
       date: '2026-11-21T00:00:00Z',
-      description:
-        'Payy says it has paid every valid claim above 10 dollars in USDC on Ethereum.',
+      description: 'Payy says it has paid every valid claim above 10 dollars.',
       type: 'general',
     },
   ],

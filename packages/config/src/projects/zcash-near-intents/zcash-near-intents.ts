@@ -131,7 +131,7 @@ export const zcashNearIntents: BaseProject = {
           name: 'Unstoppable Wallet',
           icon: 'unstoppable',
           finding:
-            "Pays swaps into ZEC only to a transparent address, by default your account's own. That publicly links your swaps.",
+            "Pays NEAR swaps into ZEC only to a transparent address, by default your account's own. That publicly links your swaps.",
           fix: 'Pay each swap to a fresh shielded address, as Vizor does.',
           source:
             'https://github.com/horizontalsystems/unstoppable-wallet-android/blob/70f0e2e2f0f45a7ce84d9413af8c85b07a029f8b/walletkit/src/main/java/io/horizontalsystems/walletkit/modules/multiswap/providers/USwapProvider.kt#L754-L767',
