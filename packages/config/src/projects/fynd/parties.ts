@@ -24,7 +24,7 @@ export function fyndParties(v: {
       who: 'PropellerHeads, which hosts swap.fynd.xyz',
       safety: {
         sentiment: 'bad',
-        text: 'PropellerHeads can change the page at any visit and ask for an unlimited approval or a swap that pays someone else. A wallet that shows raw calldata does not explain that effect.',
+        text: 'PropellerHeads can change the page at any visit and ask for an unlimited approval or a swap that pays someone else. MetaMask shows that receiver only in its advanced details. Rabby warns about it but does not explain every call.',
         improvement: {
           to: 'good',
           text: 'Publish the source. Put each release on IPFS with a build recipe that gives the same hash.',
@@ -38,6 +38,11 @@ export function fyndParties(v: {
           {
             title: 'A swap can name any receiver',
             url: TYCHO + 'TychoRouterV3.sol#L576-L585',
+          },
+          {
+            title: 'Wallet display of a swap',
+            url: VERIFICATION + '#wallet-display',
+            checked: '2026-12-25',
           },
         ],
       },
@@ -73,8 +78,8 @@ export function fyndParties(v: {
         },
         sources: [
           {
-            title: 'What the app does with false server answers',
-            url: VERIFICATION + '#give-the-app-false-server-answers',
+            title: 'Test with false server answers',
+            url: VERIFICATION + '#false-server-answers',
             checked: '2026-12-25',
           },
         ],
@@ -124,7 +129,7 @@ export function fyndParties(v: {
           },
           {
             title: 'Amount and expiry of each approval',
-            url: VERIFICATION + '#check-what-fynd-sends-to-the-wallet',
+            url: VERIFICATION + '#requests-to-the-wallet',
             checked: '2026-12-25',
           },
         ],

@@ -19,6 +19,8 @@ TychoRouterV3 has no upgrade function. It runs each swap executor in the router�
 
 Pausers can halt the router. Unpausers resume it and control who can pause. Other roles administer themselves. Nobody holds the general admin role.
 
+Fynd’s server also names a second router, [FyndJITRouter](https://etherscan.io/address/0x7e67f82476bb4bd4c5078F63e5a588dFD9CDD91E#code). Its code is unverified and one key can replace it after an hour. The app’s quotes go to TychoRouterV3 today. The server can switch them without a change to the app.
+
 ### App
 
 The hosted app at swap.fynd.xyz has no public source. The routing server uses Tycho to index and simulate trades. Server and indexer are published under versions of the Fynd License. It [requires](https://github.com/propeller-heads/fynd/blob/fc7a4abc7707beeadd21ae3efcb410a0c864ef2e/LICENSE.md#3-settlement-through-the-designated-router) swaps built with them to settle through Fynd’s router.

@@ -41,7 +41,7 @@ export function lidoParties(v: {
       who: 'Lido, which hosts stake.lido.fi',
       safety: {
         sentiment: 'bad',
-        text: 'Lido can change the page at any visit and ask for an unlimited approval or a withdrawal that pays someone else. The second goes to the real queue contract. A wallet that shows raw calldata does not explain it.',
+        text: 'Lido can change the page at any visit and ask for an unlimited approval or a withdrawal that pays someone else. The second goes to the real queue contract. MetaMask and Rabby show its recipient only in the call details.',
         improvement: {
           to: 'good',
           text: 'Publish the build settings. Put each release on IPFS with a build recipe that gives the same hash.',
@@ -56,6 +56,11 @@ export function lidoParties(v: {
             title: 'A withdrawal request can name any owner',
             url: CORE + 'contracts/0.8.9/WithdrawalQueue.sol#L119-L136',
           },
+          {
+            title: 'Wallet display of a withdrawal',
+            url: VERIFICATION + '#wallet-display',
+            checked: '2026-12-25',
+          },
         ],
       },
     },
@@ -63,7 +68,7 @@ export function lidoParties(v: {
       who: "Lido's address screening and RPC endpoint",
       liveness: {
         sentiment: 'warning',
-        text: 'Lido can refuse your address. You can still stake, request a withdrawal and claim it by calling the contracts yourself.',
+        text: 'Lido can refuse your address. The Rabby wallet can still request and claim withdrawals, but its own server screens addresses too. If both refuse, you call the contracts yourself.',
         improvement: {
           to: 'good',
           text: "Publish a release that skips the address check and accepts the user's own RPC.",
@@ -74,9 +79,9 @@ export function lidoParties(v: {
             url: WIDGET + 'modules/web3/tx-flow/run-tx-flow.ts#L213',
           },
           {
-            title: 'Direct staking, queue entry and claim on an Ethereum fork',
-            url: VERIFICATION,
-            checked: '2026-12-15',
+            title: 'Staking and withdrawing in Rabby and by contract call',
+            url: VERIFICATION + '#withdrawal-in-rabby',
+            checked: '2026-12-25',
           },
         ],
       },
@@ -89,7 +94,7 @@ export function lidoParties(v: {
         },
         sources: [
           {
-            title: 'What a false network fee does',
+            title: 'Effect of a false network fee',
             url: VERIFICATION + '#false-network-fee',
             checked: '2026-12-25',
           },
@@ -126,7 +131,7 @@ export function lidoParties(v: {
             checked: '2026-12-25',
           },
           {
-            title: 'When a pause can become permanent',
+            title: 'Rule for a permanent pause',
             url: DUAL_GOVERNANCE + 'contracts/DualGovernance.sol#L524-L531',
           },
         ],
@@ -151,8 +156,8 @@ export function lidoParties(v: {
             checked: '2026-12-25',
           },
           {
-            title: 'How long the queue takes',
-            url: VERIFICATION + '#how-long-the-queue-takes',
+            title: 'Waiting time of the queue',
+            url: VERIFICATION + '#waiting-time-of-the-queue',
             checked: '2026-12-25',
           },
         ],

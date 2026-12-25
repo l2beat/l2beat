@@ -24,7 +24,7 @@ The [staking widget](https://github.com/lidofinance/ethereum-staking-widget/blob
 
 ### stVaults
 
-Operators can also mint stETH against collateral in separate staking vaults. These vaults use PredepositGuarantee to check validator withdrawal credentials before funding the rest of the deposit. Each vault can account for up to {{vaultShareCap}}% of stETH shares. Lido caps the combined external share at {{externalRatioCap}}%. A committee can spread bad debt across stETH holders after giving LDO holders time to object.
+Operators can also mint stETH against collateral in separate staking vaults. These vaults use PredepositGuarantee to check validator withdrawal credentials before funding the rest of the deposit. Each vault can account for up to {{vaultShareCap}}% of stETH shares. Lido caps the combined external share at {{externalRatioCap}}%. A committee can move bad debt to another vault of the same operator after giving LDO holders time to object. Only an LDO vote can [spread it across stETH holders](https://github.com/lidofinance/core/blob/7f496389d66dd66cdb1c3bff7a13b092aa724729/contracts/0.8.25/vaults/VaultHub.sol#L590-L600).
 
 ### Dual Governance
 

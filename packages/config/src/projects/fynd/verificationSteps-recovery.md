@@ -18,7 +18,7 @@ Fork Ethereum at [block 26,663,007](https://etherscan.io/block/26663007) with An
 
 This reproduces a single direct route. It requires a live router, an enabled executor and pool liquidity. It does not reproduce Fynd’s route search or the app’s Permit2 flow.
 
-## Check what Fynd sends to the wallet
+## Requests to the wallet
 
 On 25 December 2026, [Fynd’s API](https://swap.fynd.xyz/api/info) reported version 0.130.2 for Ethereum. Its router was [TychoRouterV3](https://etherscan.io/address/0xe41c726421007e133a59365432fe886a73b45126#code). It also supplied the [Permit2 address](https://etherscan.io/address/0x000000000022d473030f116ddee9f6b43ac78ba3#code). The server version does not identify the web build.
 
@@ -30,10 +30,15 @@ On 25 December 2026, [Fynd’s API](https://swap.fynd.xyz/api/info) reported ver
 
 This checks the hosted code path. The direct swap above tests the router independently.
 
-## Give the app false server answers
+## False server answers
 
 On 25 December 2026 we opened the live page with a mock wallet that signs nothing and changed one server answer at a time. Each run swaps 100 USDC for WETH.
 
 1. In `/api/info`, replace `permit2_address`. The app asks for an unlimited USDC approval for the false address.
 2. In `/api/quote`, replace `transaction` with a USDT transfer. The app passes it to the wallet. The dialog still shows the swap.
 3. In `/api/tokens`, give USDC 8 decimals and pick it from the list. The app shows 100 USDC. The permit and the swap are for 10,000 USDC.
+4. In `/api/info` and `/api/quote`, replace the router with [FyndJITRouter](https://etherscan.io/address/0x7e67f82476bb4bd4c5078F63e5a588dFD9CDD91E#code). The permit names it and the swap goes to it.
+
+## Wallet display
+
+On 25 December 2026 we asked two wallets to sign a swap on the real router with a foreign receiver. MetaMask 13.61.1 shows the ETH that leaves and the receiver only under advanced details. Rabby 0.94.21 shows the receiver, marks it as a danger and blocks signing until you dismiss the alert. The [ERC-7730 entry](https://github.com/ethereum/clear-signing-erc7730-registry/blob/97e600571eaee44b0cd06ef11ca483967e34143e/registry/propeller-heads/calldata-TychoRouterV3.json) gives Ledger devices a Recipient field. We did not test a device.
