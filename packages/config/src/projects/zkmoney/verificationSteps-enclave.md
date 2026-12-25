@@ -22,4 +22,13 @@ The DAI portal accepts signers only from one enclave image. Its `$approvedTeePcr
 
 With today's Debian packages, only OpenSSL, the certificate bundle and package records differed from the published image. The enclave's own files matched.
 
-The image that the sUSDS portal accepts is unpublished, and no public source is known to build it.
+## sUSDS image
+
+The image that the sUSDS portal accepts is unpublished. The [contract list](https://d1ylrbyes5g693.cloudfront.net/prod.v4.json) gives its PCR0 and names [Oxide commit `52b123e5`](https://github.com/aztec-labs-eng/oxide/tree/52b123e5be4adf92ab05eabd3a173ce812ce5e97). On 25 December 2026 we built that commit with the BuildKit 0.32.2 and Nitro CLI 1.5.0 that its [release workflow](https://github.com/aztec-labs-eng/oxide/blob/52b123e5be4adf92ab05eabd3a173ce812ce5e97/.github/workflows/tee-release.yml#L47-L51) pins. The result is a different image.
+
+| Image | PCR0 |
+| --- | --- |
+| Accepted by the portal | `46cc297fbb9f33e5667c4f2e3db4a31d342d4bc0a6696fd2f51b3307e3b49ffb69a6ed8d93c47faeab52947a40bde66e` |
+| Our build, `umask 022` | `1ea669b1c5be165462fe3c6710b44a0d619372097728006d480d27609310d087d56e69761bdfcf0e59c64423ee170cff` |
+
+Builds with `umask 002` and `umask 077` did not match either.
