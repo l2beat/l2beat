@@ -67,6 +67,12 @@ export function attachTrustedSetups(
       project.zkCatalogInfo ??
       zkCatalogProjects.find((p) => p.id === project.privacyInfo.zkCatalogId)
         ?.zkCatalogInfo
-    return { ...project, trustedSetups: zkCatalogInfo?.trustedSetups ?? [] }
+    return {
+      ...project,
+      trustedSetups: [
+        ...(zkCatalogInfo?.trustedSetups ?? []),
+        ...(project.privacyInfo.extraTrustedSetups ?? []),
+      ],
+    }
   })
 }

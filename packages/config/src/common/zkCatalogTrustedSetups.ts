@@ -157,6 +157,18 @@ export const TRUSTED_SETUPS = {
       'Trusted setup for KZG commitments managed by Halo2 team on the base of the first 71 contributions to the Perpetual Powers of Tau contributions.',
     longDescription: readMarkdown('common/trustedSetups/Halo2KZG.md'),
   },
+  PerpetualPowersOfTau84: {
+    id: 'PerpetualPowersOfTau84',
+    name: 'Perpetual Powers of Tau, contribution 84',
+    contributionCount: 84,
+    phases: { phase1: { count: 84, unit: 'contributions' } },
+    risk: 'yellow',
+    shortDescription:
+      'Trusted setup for KZG commitments over the BN254 curve. It uses the Perpetual Powers of Tau after 84 contributions, in the file that Axiom published for Halo2 proofs.',
+    longDescription: readMarkdown(
+      'common/trustedSetups/PerpetualPowersOfTau84.md',
+    ),
+  },
   Zircuit: {
     id: 'Zircuit',
     name: 'Zircuit',

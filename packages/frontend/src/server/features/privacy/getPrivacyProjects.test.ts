@@ -40,6 +40,22 @@ describe(attachTrustedSetups.name, () => {
     expect(result?.trustedSetups).toEqual(trustedSetups)
   })
 
+  it('adds the setups no catalog project lists', () => {
+    const extra = [
+      { id: 'extra' },
+    ] as unknown as ProjectZkCatalogInfo['trustedSetups']
+    const [result] = attachTrustedSetups(
+      [
+        privacyProject({
+          zkCatalogId: ProjectId('zk'),
+          extraTrustedSetups: extra,
+        }),
+      ],
+      [zkCatalogProject],
+    )
+    expect(result?.trustedSetups).toEqual([...trustedSetups, ...extra])
+  })
+
   it('returns no trusted setups when nothing is linked', () => {
     const [result] = attachTrustedSetups([privacyProject({})], [])
     expect(result?.trustedSetups).toEqual([])

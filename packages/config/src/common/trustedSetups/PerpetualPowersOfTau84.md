@@ -1,0 +1,3 @@
+The [Perpetual Powers of Tau](https://github.com/privacy-scaling-explorations/perpetualpowersoftau#readme) are an open ceremony for the BN254 curve. Anyone can add a contribution. The repository lists the contributors by name.
+
+Axiom converted the state after contribution 84 (`challenge_0085`) into the [setup files](https://axiom-crypto.s3.amazonaws.com/challenge_0085/kzg_bn254_8.srs) that OpenVM uses for its Halo2 proofs. The [verification steps](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#trusted-setup-of-the-tally) compare the setup point in the verifier on Ethereum with that file.

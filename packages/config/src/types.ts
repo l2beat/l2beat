@@ -1336,6 +1336,8 @@ export interface ProjectPrivacyInfo {
   upgradesAndGovernance?: ProjectUpgradesAndGovernance
   /** ZK catalog project whose trusted setups are shown when this project has no own zkCatalogInfo. */
   zkCatalogId?: ProjectId
+  /** Trusted setups no ZK catalog project lists, shown after those of the catalog. */
+  extraTrustedSetups?: ProjectZkCatalogInfo['trustedSetups']
 }
 
 /**
