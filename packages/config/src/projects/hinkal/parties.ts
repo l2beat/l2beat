@@ -143,11 +143,6 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         },
         sources: [
           {
-            title: 'The fee with false prices',
-            url: VERIFICATION + 'verificationSteps-fee.md',
-            checked: '2026-12-24',
-          },
-          {
             title: 'The wallet recomputes the hash it signs',
             url: VERIFICATION + 'verificationSteps-wallet.md#signed-fields',
             checked: '2026-12-25',
@@ -175,19 +170,13 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         sentiment: 'bad',
         text: `The ${v.multisig} multisig can block every withdrawal after ${v.upgradeDelay} with a verifier that rejects all proofs.`,
         improvement: TIMELOCK,
-        sources: [
-          { contract: 'Hinkal', title: 'registerVerifiers' },
-          { section: 'upgrades-and-governance' },
-        ],
+        sources: [{ section: 'upgrades-and-governance' }],
       },
       safety: {
         sentiment: 'bad',
         text: `The ${v.multisig} multisig can replace the verifier after ${v.upgradeDelay} and take the pooled funds. It can also empty the public accounts of your wallet.`,
         improvement: TIMELOCK,
-        sources: [
-          { contract: 'Hinkal', title: 'registerVerifiers' },
-          { section: 'upgrades-and-governance' },
-        ],
+        sources: [{ section: 'upgrades-and-governance' }],
       },
     },
     codebreaker: {
@@ -229,7 +218,7 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Pay in ETH on Ethereum. Send only if the wallet shows the gas fee in ETH too, since Hinkal can inflate a fee in another token. Skip scheduled sends, deposit addresses and bridges.',
+    text: 'Pay in ETH on Ethereum. Send only if the wallet shows the gas fee in ETH too, since Hinkal can [inflate a fee](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-fee.md) in another token. Skip scheduled sends, deposit addresses and bridges.',
   },
   {
     name: 'Wait',

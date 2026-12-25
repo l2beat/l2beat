@@ -57,7 +57,6 @@ export const umbraParties = defineParties({
       text: 'A changed page can copy your spending key.',
       improvement: RELEASE,
       sources: [
-        { section: 'reference-app', title: 'Hosted web app' },
         {
           title: 'The page signs withdrawals without a wallet prompt',
           url:

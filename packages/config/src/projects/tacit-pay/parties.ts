@@ -104,15 +104,7 @@ export const tacitPayParties = defineParties({
       },
       sources: [
         {
-          title: 'RPC endpoints are asked for each deposit address',
-          url: PAGE + '#L4760-L4790',
-        },
-        {
-          title: 'RPC endpoints are asked about the recipient',
-          url: PAGE + '#L8485-L8492',
-        },
-        {
-          title: 'A second account in Tor Browser',
+          title: 'Requests of each session',
           checked: '2026-12-24',
           url:
             VERIFICATION +

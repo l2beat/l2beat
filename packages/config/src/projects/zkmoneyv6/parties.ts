@@ -29,10 +29,6 @@ export const zkmoneyv6Parties = defineParties({
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-anonymity.md',
           checked: '2026-12-24',
         },
-        {
-          contract: 'AccountMetadataRegistry',
-          title: 'Names map to Aztec addresses',
-        },
       ],
     },
   },

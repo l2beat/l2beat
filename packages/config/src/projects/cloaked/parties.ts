@@ -52,7 +52,6 @@ export const cloakedParties = defineParties({
       text: 'A changed page can copy your spending key when you unlock the vault.',
       improvement: RELEASE,
       sources: [
-        { section: 'reference-app', title: 'Hosted web app' },
         {
           title: 'The passkey output becomes the spending key',
           url: STEALTH + 'client/genKeys.ts#L7-L67',

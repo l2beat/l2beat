@@ -151,13 +151,7 @@ export function railgunParties(v: {
         sentiment,
         text: `RAIL voters can pause every withdrawal ${notice} after calling a vote.`,
         improvement: LONGER_NOTICE,
-        sources: [
-          { section: 'upgrades-and-governance' },
-          {
-            contract: 'RailgunSmartWallet',
-            title: 'The proxy rejects every call while paused',
-          },
-        ],
+        sources: [{ section: 'upgrades-and-governance' }],
       },
       safety: v.keySetterAuthorized
         ? {

@@ -64,7 +64,7 @@ export function tornadoCashParties(governanceDelay: number) {
         sources: [
           {
             title: 'Test with a missing deposit',
-            url: VERIFICATION + 'verificationSteps-network.md',
+            url: VERIFICATION + 'verificationSteps-network.md#missing-deposit',
             checked: '2026-12-24',
           },
         ],

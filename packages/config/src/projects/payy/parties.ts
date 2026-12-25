@@ -122,10 +122,7 @@ export function payyParties(multisig: string) {
       safety: {
         sentiment: 'bad',
         text: `The ${multisig} multisig can replace the escrow contract at once and take the pooled funds.`,
-        sources: [
-          { contract: 'RollupV1', title: 'Upgradeable without delay' },
-          { section: 'upgrades-and-governance' },
-        ],
+        sources: [{ section: 'upgrades-and-governance' }],
       },
     },
     codebreaker: {

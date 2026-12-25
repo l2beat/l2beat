@@ -25,7 +25,6 @@ export function zkapiParties(v: { noteTtl: string }) {
         sentiment: 'good',
         text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend.',
         sources: [
-          { contract: 'ZkApiVault' },
           {
             title: 'Deposit and close events',
             url: `${SRC}protocol/contracts/src/libraries/Events.sol#L6-L10`,

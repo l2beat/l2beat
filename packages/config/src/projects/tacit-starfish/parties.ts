@@ -76,10 +76,6 @@ export const tacitStarfishParties = defineParties({
           contract: 'TacitBlocksV2',
           title: 'Each deposit shows address, asset and amount',
         },
-        {
-          title: 'Notes and nullifiers are published as hashes',
-          url: SRC + 'contracts/starfish/spend/src/lib.rs#L154-L162',
-        },
       ],
     },
   },
@@ -144,10 +140,6 @@ export const tacitStarfishParties = defineParties({
         text: 'Let the page refuse a share value below 1, where every share starts. Show the most a payment can take before the user confirms it.',
       },
       sources: [
-        {
-          title: 'The proof is bound to recipient, amount and fee',
-          url: SRC + 'contracts/starfish/spend/src/lib.rs#L268-L278',
-        },
         {
           title: 'A false pool rate under test',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#false-pool-rate',
