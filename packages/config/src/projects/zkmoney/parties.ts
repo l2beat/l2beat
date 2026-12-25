@@ -225,6 +225,6 @@ export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Refund',
-    text: `Paste the address of a new wallet whose ETH for gas has no link to you. Desktop then opens a page in your usual browser, where the extension of that wallet sends the refund. If the app says "Couldn't verify this address", reconnect the IP-hiding route for another exit.`,
+    text: `Paste the address of a new wallet that holds 0.005 ETH for gas from a source without a link to you. Desktop then opens a page in your usual browser, where the extension of that wallet sends the refund. If the app says "Couldn't verify this address", reconnect the IP-hiding route for another exit.`,
   },
 ]
