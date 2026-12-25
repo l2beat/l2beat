@@ -227,14 +227,14 @@ export function zamaCwParties(v: {
 export const zamaCwAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: "Connect an address with past transactions on Ethereum, since Zama's screening refuses unused ones. Decline the prompt to share analytics with Google Analytics and Sentry.",
+    text: 'Choose Reject on the prompt "Help us improve the app", which shares analytics with Google Analytics and Sentry. Sign in with an address that has past transactions on Ethereum, since the screening by Zama refuses unused ones.',
   },
   {
     name: 'Pay',
-    text: 'Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Skip swaps, since the app sends Zama the amount in clear text to get a quote. Before a vault deposit, opt out of sharing your balance with Merkl.',
+    text: 'Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Skip swaps, since the app sends Zama the amount in clear text to get a quote. Before a vault deposit, turn off "Eligible for ZAMA rewards", which shares your balance with Merkl.',
   },
   {
     name: 'Unwrap',
-    text: 'Unwrap only part of what you hold, after several payments have arrived. An unwrap after a single payment can reveal its amount. Splitting does not help, since anyone can add up the unwraps of an address.',
+    text: 'Choose Unshield (unwrap) for only a part of what you hold, after several payments have arrived. An unwrap after a single payment can reveal its amount. Splitting does not help, since anyone can add up the unwraps of an address.',
   },
 ]

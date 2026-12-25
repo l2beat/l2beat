@@ -208,11 +208,15 @@ export function privacyPoolsParties(multisig: string) {
 export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: "Check the [Ambire release zip](https://github.com/AmbireTech/extension/releases/tag/v7.3.2) against the hash under [Reference app](#reference-app) and extract it. On Chrome's extensions page turn on Developer mode, choose Load unpacked and pick the folder.",
+    text: "Check `ambire-extension-v7.3.2-webkit.zip` from the [Ambire release](https://github.com/AmbireTech/extension/releases/tag/v7.3.2) against the hash under [Reference app](#reference-app) and extract it. On Chrome's extensions page turn on Developer mode, choose Load unpacked and pick the folder.",
+  },
+  {
+    name: 'Private account',
+    text: 'Under Accounts, Private, choose "Add a Privacy Pools account", then "Create new recovery phrase for it". Back up that phrase.',
   },
   {
     name: 'Deposit',
-    text: 'Create a private account with its own recovery phrase and back it up. Deposit ETH into it from your usual account.',
+    text: 'Open your usual account and choose Send. Pick ETH and, in the list of recipients, your private account.',
   },
   {
     name: 'Wait',
@@ -221,15 +225,19 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Separate',
-    text: `Once your deposit is approved, load the same extension in a new browser profile. ${A.ipHidingRoute('Ambire')} Choose Max privacy on the first screen and import only the private account's phrase.`,
+    text: `Once your deposit is approved, load the same extension in a new browser profile. ${A.ipHidingRoute('Ambire')} On the first screen choose "Set up privacy first", then "Max privacy" and "Turn on max privacy".`,
     outside: true,
   },
   {
+    name: 'Import',
+    text: 'Import only the phrase of the private account. Under Accounts, Private, choose "Add a Privacy Pools account", then Add beside that phrase.',
+  },
+  {
     name: 'Withdraw',
-    text: `Withdraw a common amount such as 0.1 ETH through a relayer. ${A.freshAddress}`,
+    text: `In the private account choose Send and keep 0xBow under "Send through", which uses a relayer. Withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
   },
   {
     name: 'Ragequit',
-    text: 'Ambire shows a declined or removed deposit as "Being verified". In the profile you deposited from, choose "Rage quit" to take it back publicly. If you already withdrew a part, wait until 0xbow lists the deposit again, since a ragequit links your last withdrawal to it.',
+    text: 'A declined or removed deposit still shows "Being verified". If that lasts longer than 7 days, open the token in the profile you deposited from and choose "Rage quit" to take it back publicly. If you already withdrew a part, wait until 0xbow lists the deposit again, since a ragequit links your last withdrawal to it.',
   },
 ]

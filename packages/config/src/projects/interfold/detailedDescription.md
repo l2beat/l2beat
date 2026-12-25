@@ -17,7 +17,7 @@ Ethereum checks four kinds of proof for a vote. They cover the committee key, ea
 1. **Lock**: You lock FOLD in the escrow and [activate its voting power](https://github.com/theinterfold/interfold/blob/a2d7e854570e45655111a879179e3813c0202ba5/docs/pages/governance.mdx?plain=1#L85) in the app. Leaving takes {{exitWait}}.
 2. **Request**: The requester opens a CRISP vote and pays for it. Voting power is fixed at that moment.
 3. **Vote**: Your browser encrypts the ballot to the committee key and proves that it is well formed and signed by your wallet. The CRISP server stores the encrypted ballot on Avail, a data availability network. It then confirms the storage with a signature and submits the ballot.
-4. **Mask**: Anyone can add an encrypted ballot of weight zero for any eligible address. Onchain it looks like a vote. The app sends masks only when you add them.
+4. **Mask**: Anyone can add an encrypted ballot of weight zero for any eligible address. Onchain it looks like a vote. The app sends one with your vote unless you switch it off.
 5. **Re-vote**: A later ballot from your wallet replaces the earlier one.
 6. **Tally**: The committee decrypts the sum and publishes the total of each option.
 

@@ -229,7 +229,7 @@ export function privacyPoolsV2Parties(multisig: string) {
 export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Set up ${toolLink('ipfsDesktop')} as its entry says and use Import CAR on \`site.car\` from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}). The app is then at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same hash.`,
+    text: `Set up ${toolLink('ipfsDesktop')} as its entry says and import \`site.car\` (1.3 GB) from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}) under Files, Import, From CAR. The app is then at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same hash.`,
     outside: true,
   },
   {
@@ -238,8 +238,12 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
     outside: true,
   },
   {
+    name: 'Connect',
+    text: 'Connect an ordinary wallet, since a smart contract wallet signs in with a passkey whose key cannot be exported. Confirm the one-time registration. Open "Privacy & keys" in the account menu and save the key that "Export Account Key" shows.',
+  },
+  {
     name: 'Deposit',
-    text: 'Sign in with a wallet, since a passkey account cannot export its key. Deposit one of the suggested amounts of ETH on Ethereum and ignore the outdated notice that Aave deposits are paused. Save the key that "Export account key" shows.',
+    text: "Under Shield pick one of the suggested amounts of ETH on Ethereum. Take more than you plan to withdraw, since the relayer's fee comes on top. Ignore the notice that deposits of yield assets are paused, which is outdated.",
   },
   {
     name: 'Wait',
@@ -248,10 +252,10 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Once 0xbow has approved your deposit, reconnect ${toolLink('nymVpn')} and open the app in a private window. Sign in with the account key and withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
+    text: `Once 0xbow has approved your deposit, reconnect ${toolLink('nymVpn')} and open the app in a private window. Choose "Connect Wallet", then "Use an account key", and withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
   },
   {
     name: 'Ragequit',
-    text: 'If the app marks your deposit "Rejected", choose "Exit" in its menu, the public exit (ragequit). Do so only if you never spent from it.',
+    text: 'If the app marks your deposit "Rejected", connect the wallet you deposited from. Choose Exit in the menu of that deposit, the public exit (ragequit). Do so only if you never spent from it.',
   },
 ]
