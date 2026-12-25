@@ -4,6 +4,13 @@ on:
   pull_request:
   merge_group: {}
 
+# A new push to a pull request cancels the runs of the push before it, whose
+# runners other pull requests would otherwise wait for. Merge queue and main
+# runs get a group of their own each, so none of them is ever cancelled
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 

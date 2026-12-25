@@ -3,6 +3,11 @@ name: Diff
 on:
   pull_request:
 
+# A new push cancels the diff of the push before it, whose report it replaces
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   pull-requests: write # For commenting on PRs
