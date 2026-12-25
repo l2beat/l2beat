@@ -131,7 +131,7 @@ export function privacyPoolsParties(multisig: string) {
       who: `One key of 0xbow and the ${multisig} Privacy Pools multisig`,
       privacy: {
         sentiment: 'bad',
-        text: `0xbow and the ${multisig} multisig can each publish an approval list that holds only your deposit. Your next withdrawal then reveals your deposit. Ambire shows how many recent deposits cover you but still sends at zero.`,
+        text: `0xbow and the ${multisig} multisig can each publish an approval list that holds only your deposit. Your next withdrawal then reveals your deposit. Ambire shows how many recent deposits cover you. It sends even if none does.`,
 
         improvement: {
           to: 'good',

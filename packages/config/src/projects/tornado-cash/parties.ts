@@ -56,7 +56,7 @@ export function tornadoCashParties(governanceDelay: number) {
       who: 'Registered relayers, The Graph and the listed RPC endpoints',
       privacy: {
         sentiment: 'warning',
-        text: "The app ships with a list of deposits and takes newer ones from The Graph. The Graph can leave out one deposit and learn from your app's next request whether it is yours. If it is, you see an error instead of the withdrawal.",
+        text: "The app takes newer deposits from The Graph, which can leave one out. The app's next request then shows whether it is yours. If it is, you see an error instead of the withdrawal.",
         improvement: {
           to: 'good',
           text: "Read the deposits from the user's own Ethereum node when one is set. End the scan at the newest block, since nodes reject requests past it.",

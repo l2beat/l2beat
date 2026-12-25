@@ -212,7 +212,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: `The proofs rest on the BN254 curve, which counts as insecure. A forger who bonds ${HATCH_BOND} AZTEC can add false deposits to Aztec's history without a sequencer's signature. The enclave trusts that history and signs their withdrawal.`,
+      text: `The proofs rest on the BN254 curve, which counts as insecure. With a bond of ${HATCH_BOND} AZTEC a forger can write false deposits into Aztec's history. The enclave trusts that history and signs their withdrawal.`,
       improvement: {
         to: 'warning',
         text: "Let the enclave verify Aztec's blocks itself before it signs.",
