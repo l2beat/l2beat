@@ -1,3 +1,4 @@
+import { getEnv } from '@l2beat/backend-tools'
 import { ProjectService } from '@l2beat/config'
 import {
   ConfigHealthService,
@@ -23,6 +24,7 @@ import { DiffoveryController } from './diffovery/DiffoveryController'
 import { FlatSourceClient } from './diffovery/FlatSourceClient'
 import { attachDiffoveryRouter } from './diffovery/router'
 import { executeTerminalCommand } from './executeTerminalCommand'
+import { fillSourceCache } from './fillSourceCache'
 import { buildAddressUsage, readUsageSources } from './getAddressUsage'
 import {
   getCodeFromDisk,
@@ -138,18 +140,42 @@ export async function runDiscoveryUi({ readonly }: { readonly: boolean }) {
     process.env.PORT === undefined
       ? await listenOnFreePort(server, PORT_DEFAULT, PORT_ATTEMPTS_MAX)
       : await listenOnFreePort(server, Number(process.env.PORT), 1)
-  server.on('request', createDiscoveryUiApp({ readonly, port }))
+  const flatSourceClient = new FlatSourceClient()
+  server.on(
+    'request',
+    createDiscoveryUiApp({ readonly, port, flatSourceClient }),
+  )
   console.log(`Discovery UI live on http://localhost:${port}/ui`)
 
-  attachGracefulShutdown(server)
+  const shutdown = new AbortController()
+  attachGracefulShutdown(server, shutdown)
+
+  // Only the production image turns this on: a local run or a PR preview
+  // starts with an empty cache and would spend the explorer quota on it.
+  if (readonly && getEnv().boolean('FILL_SOURCE_CACHE', false)) {
+    fillSourceCacheInBackground(flatSourceClient, shutdown.signal)
+  }
+}
+
+function fillSourceCacheInBackground(
+  flatSourceClient: FlatSourceClient,
+  signal: AbortSignal,
+) {
+  const configReader = new ConfigReader(getDiscoveryPaths().discovery)
+  fillSourceCache(configReader, flatSourceClient, signal).then(
+    (stats) => console.log('Source cache fill finished', stats),
+    (error) => console.error('Source cache fill failed', error),
+  )
 }
 
 export function createDiscoveryUiApp({
   readonly,
   port,
+  flatSourceClient = new FlatSourceClient(),
 }: {
   readonly: boolean
   port: number
+  flatSourceClient?: FlatSourceClient
 }): Express {
   const app = express()
 
@@ -166,7 +192,6 @@ export function createDiscoveryUiApp({
   const tvlCache = new TvlCache()
 
   const diffHistoryParser = new DiffHistoryParser()
-  const flatSourceClient = new FlatSourceClient()
   const diffoveryController = new DiffoveryController(flatSourceClient)
 
   // Before the body parser, so the agent routes refuse a request unread.
@@ -534,7 +559,10 @@ const SHUTDOWN_TIMEOUT_MS = 10_000
 
 // Shutdown waits for requests in flight, but not for event streams, like
 // each open tab's agent stream, which never finish on their own.
-function attachGracefulShutdown(server: Server) {
+function attachGracefulShutdown(
+  server: Server,
+  backgroundWork: AbortController,
+) {
   let requestsInFlight = 0
   let isShuttingDown = false
   server.on('request', (req, res) => {
@@ -552,6 +580,7 @@ function attachGracefulShutdown(server: Server) {
 
   const shutdown = () => {
     isShuttingDown = true
+    backgroundWork.abort()
     server.close(() => process.exit(0))
     if (requestsInFlight === 0) {
       server.closeAllConnections()
