@@ -6,7 +6,7 @@ import { glossarySectionThreshold } from '../consts'
 import { GlossarySideNavItem } from './GlossarySideNavItem'
 
 interface Props {
-  entries: CollectionEntry<'glossary'>[]
+  entries: readonly CollectionEntry<'glossary'>[]
 }
 
 export function GlossarySideNav(props: Props) {

@@ -8,7 +8,7 @@ import { Header } from './components/Header'
 import { GlossarySideNav } from './components/side-nav/GlossarySideNav'
 
 interface Props extends AppLayoutProps {
-  glossaryEntries: CollectionEntry<'glossary'>[]
+  glossaryEntries: readonly CollectionEntry<'glossary'>[]
 }
 
 export function GlossaryPage({ glossaryEntries, ...props }: Props) {

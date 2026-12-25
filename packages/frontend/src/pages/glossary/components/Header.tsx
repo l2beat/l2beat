@@ -4,7 +4,7 @@ import { AlphabetSelector } from './alphabet-selector/AlphabetSelector'
 export function Header<T extends { id: string }>({
   glossaryEntries,
 }: {
-  glossaryEntries: T[]
+  glossaryEntries: readonly T[]
 }) {
   return (
     <>

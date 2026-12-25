@@ -13,7 +13,7 @@ export interface ChangelogEntry {
         verticalImage?: string
         alt: string
         href?: string
-        disabledOnMatches?: string[]
+        disabledOnMatches?: readonly string[]
         expiresAt: Date
       }
     | undefined
