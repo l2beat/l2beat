@@ -37,7 +37,9 @@ async function countWhileLoading(browser: Browser) {
   await browser.startTracing(page, {
     categories: ['disabled-by-default-devtools.timeline', 'devtools.timeline'],
   })
-  await page.goto(PAGE, { waitUntil: 'networkidle' })
+  const response = await page.goto(PAGE, { waitUntil: 'networkidle' })
+  // An error page is short enough to pass the limit.
+  expect(response?.ok()).toBe(true)
   await page.waitForTimeout(1000)
   const events = traceEvents(await browser.stopTracing())
   await context.close()
