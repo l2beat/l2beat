@@ -40,10 +40,7 @@ export function roundQueryState(
 
 /** Returns a copy, as the query cache holds the original. */
 function roundNumbers(value: unknown, exactFields: string[]): unknown {
-  if (typeof value === 'number') {
-    // Integers, such as timestamps and counts, stay exact at any size.
-    return Number.isInteger(value) ? value : Number(value.toPrecision(10))
-  }
+  if (typeof value === 'number') return roundNumber(value)
   if (Array.isArray(value)) {
     return value.map((item) => roundNumbers(item, exactFields))
   }
@@ -56,4 +53,14 @@ function roundNumbers(value: unknown, exactFields: string[]): unknown {
     )
   }
   return value
+}
+
+function roundNumber(value: number): number {
+  // Integers, such as timestamps and counts, stay exact at any size.
+  if (Number.isInteger(value)) return value
+  const rounded = Number(value.toPrecision(10))
+  // We show at most 6 digits, so a shown value changes only when rounding lands
+  // on a number that short: 34,129,999.996 shows as 34.12 M, 34,130,000 as
+  // 34.13 M. Such a number stays exact.
+  return rounded === Number(value.toPrecision(7)) ? value : rounded
 }

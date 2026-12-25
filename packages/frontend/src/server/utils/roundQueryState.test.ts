@@ -25,6 +25,12 @@ describe(roundQueryState.name, () => {
     ['a timestamp', 1766620800, 1766620800],
     ['a short number', 2945.3672, 2945.3672],
     ['a value just under a round one', 2999.9999, 2999.9999],
+    ['a value that would round up to a short one', 34129999.996, 34129999.996],
+    [
+      'a value that would round down to one',
+      0.02000000000004,
+      0.02000000000004,
+    ],
     ['zero', 0, 0],
     ['null', null, null],
     ['undefined', undefined, undefined],
