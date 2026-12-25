@@ -35,4 +35,4 @@ By default the app counts a random 99 to 100% of your voting power, which keeps 
 
 ### Ciphernodes
 
-Operators register by bonding {{bond}} FOLD and buying tickets with sUSDS. The lottery gives each bond-owner address at most one seat per committee. Interfold calls the current operators an [initial set](https://blog.theinterfold.com/network-alpha-mainnet/) and does not name them.
+Operators register by bonding {{bond}} FOLD and buying tickets with sUSDS. The lottery gives each bond-owner address at most one seat per committee. One group can hold several addresses. On 25 December 2026, 27 addresses owned the 35 active operators. Together, the ten with the most tickets would win at least ten seats in about half of all draws. Interfold calls the current operators an [initial set](https://blog.theinterfold.com/network-alpha-mainnet/) and does not name them.

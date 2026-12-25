@@ -1,4 +1,5 @@
 import { defineParties, noProofs } from '../../common/parties'
+import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
 const STEALTH =
@@ -97,7 +98,7 @@ export const cloakedParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed and still execute it. If you try again, you pay twice.',
+      text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed and still execute it. It can prepare your second try so that you pay twice.',
       improvement: {
         to: 'good',
         text: 'Give each signed send a short expiry. Let a second try cancel the first.',
@@ -168,6 +169,11 @@ export const cloakedParties = defineParties({
 
 export const cloakedAdvice: PrivacyAdviceStep[] = [
   {
+    name: 'Set up',
+    text: `${A.ipHidingRoute('a regular browser')} ${toolLink('torBrowser')} blocks passkeys. Cloaked still sees every payment, without your IP address.`,
+    outside: true,
+  },
+  {
     name: 'Sign up',
     text: "Create your account with a passkey. Download the backup file and keep its password, since the passkey works only on Cloaked's domain. Link no ENS name of yours.",
   },
@@ -181,7 +187,7 @@ export const cloakedAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Check',
-    text: 'If a send shows as failed, look up the address on a block explorer before you try again. The first send can still go through later.',
+    text: 'If a send shows as failed, look up its sending address on a block explorer. If the funds are still there, send again from that address only. Once it is empty, the first send can no longer go through.',
     outside: true,
   },
 ]

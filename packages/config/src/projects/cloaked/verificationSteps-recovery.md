@@ -35,7 +35,9 @@ We read the signing vault v24, whose hash stands in the next section. We did not
 
 The code for sends decodes each transfer that the server prepares. It compares recipient and amount with what you entered. It derives the funding and change addresses again from your keys and fixes the delegate contract. The server resolves names, and the review shows the resulting address.
 
-Each send also carries an `expiry` that the server chooses. The vault compares neither this field nor `seqKey` with anything. The Porto account contract treats an expiry of 0 as none. The server can therefore keep a signed send and submit it later.
+Each send also carries an `expiry` that the server chooses. The vault compares neither this field nor `seqKey` with anything. The Porto account contract treats an expiry of 0 as none. The server can therefore keep a signed send and submit it later. Of 161 plain transfers we decoded from the [Orchestrator](https://etherscan.io/address/0x36A7Cd5b1F475122A2b52580FC8e170A2Cd312eF) in blocks 26,500,000 to 26,704,807, 159 had an expiry and a `seqKey` of 0.
+
+We replayed a second send from the same address on a fork. With the same sequence number the first send failed. With another `seqKey` it failed once the address was empty. With another `seqKey` and enough change left behind, both sends paid the recipient.
 
 When you create a passkey account, the vault posts the viewing key and both public keys to `/accounts/{id}/signers`.
 

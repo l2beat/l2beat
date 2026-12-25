@@ -9,7 +9,7 @@ const OA_CHAT =
 
 const SELF_RECOVERY = {
   to: 'warning',
-  text: 'Renounce ownership of the vault. In the next vault, let a challenged escape pay the last signed balance minus the disputed request.',
+  text: 'Renounce ownership of the vault. In the next vault, let a challenged escape pay the last signed balance minus the disputed request. Let the app start an escape at any time.',
 } as const
 const RELEASE = {
   to: 'good',
@@ -126,17 +126,16 @@ export function zkapiParties(v: { noteTtl: string }) {
     keyholders: {
       who: "One owner key and Open Anonymity's signing keys",
       privacy: {
-        sentiment: 'warning',
-        text: 'Open Anonymity can withhold your new balance after a request. If you then exit without its help on the old balance (escape), it learns which request was yours and its dispute publishes the time and budget. No key reveals any other request.',
-        improvement: {
-          to: 'good',
-          text: 'In the next vault, let an escape prove that its balance is unspent without a number that a past request also carries.',
-        },
+        sentiment: 'good',
+        text: 'The signing keys sign your balance without reading it. Withholding a signature blocks your exit and reveals nothing, since the app refuses to leave from an older balance.',
         sources: [
           {
-            contract: 'ZkApiVault',
-            title:
-              'initiateEscapeWithdrawal publishes the nullifier, challengeEscapeWithdrawal matches it to a request',
+            title: 'The server signs a hidden balance',
+            url: `${SRC}docs/note-bound-commitments.md`,
+          },
+          {
+            title: 'The app starts no exit while a request is open',
+            url: `${OA_CHAT}patches/zkapi-browser-sdk-wallet-recovery.mjs#L192-L202`,
           },
         ],
       },
@@ -153,7 +152,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result alone. It withholds your new balance after a request, then disputes your escape because the old balance is outdated.`,
+        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result by withholding your new balance after a request. The app then starts no escape, and a dispute cancels any from the old balance.`,
         improvement: {
           ...SELF_RECOVERY,
           text: `${SELF_RECOVERY.text} That request stays at risk.`,
@@ -204,6 +203,10 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   {
     name: 'Chat',
     text: `Stop when the app shows "Key not verified". The app could not confirm that the provider's logging is off. Leave your name, addresses and other identifying details out of prompts.`,
+  },
+  {
+    name: 'Check',
+    text: `Look at your balance before you withdraw. If it has not fallen since your last chat, chat once more. Until then a withdrawal [carries the number of that chat](${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L416-L418), which links it to your deposit.`,
   },
   {
     name: 'Withdraw',

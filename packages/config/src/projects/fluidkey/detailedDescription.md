@@ -22,6 +22,8 @@ Noah, Bridge, Persona and Sumsub handle banking and identity checks. [Fluidkey r
 
 The open recovery app [SARA](https://github.com/fluidkey/sara) derives your Safes and their owner keys from your sign-in wallet and PIN. It tries the address numbers in a range you enter and cannot find a high number you do not know. It deploys a Safe from whichever wallet is connected. Switch to another account first, or the deployment links your sign-in wallet to the Safe. [Eternal Safe](https://github.com/eternalsafe/wallet) then sends the funds with the owner key.
 
+Before you share a new address, compare it with the 100 Safes that SARA lists by default. Run your own copy, since Fluidkey hosts [the public one](https://recovery.fluidkey.com).
+
 ### Auto-earn
 
 With auto-earn on, Fluidkey's relayers move incoming tokens into yield vaults without asking again. Fluidkey's multisig decides which vault sets exist. Your Safe switches to another set only with your signature. Money in a vault keeps the vault's risks and withdrawal limits after you turn auto-earn off.
