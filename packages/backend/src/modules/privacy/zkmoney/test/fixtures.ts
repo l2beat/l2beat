@@ -207,6 +207,7 @@ export function mockZkMoneyRpc({
         ])
       }
       if (selector === zkMoneyInterface.getSighash('sipaIntentOf')) {
+        assert(implementation !== SINGLE_TYPE_IMPLEMENTATION)
         return encodeResult(zkMoneyInterface, 'sipaIntentOf', [intent])
       }
       if (selector === zkMoneyInterface.getSighash('isSIPA')) {
