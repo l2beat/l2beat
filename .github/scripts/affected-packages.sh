@@ -37,8 +37,12 @@ changed=$(git diff --name-only "$base" "$head")
 outside=$(grep -v '^packages/' <<< "$changed" || true)
 
 version=$(grep -oP '^  turbo@\K[0-9.]+(?=:)' pnpm-lock.yaml | head -1)
-listed=$(TURBO_SCM_BASE="$base" TURBO_SCM_HEAD="$head" \
-  npx --yes "turbo@$version" ls --affected --output=json)
+# From outside the repo and with --skip-infer, so neither npx nor turbo picks up
+# the repo's own turbo, which a pnpm install running alongside may have half
+# written
+repo=$PWD
+listed=$(cd "$(mktemp -d)" && TURBO_SCM_BASE="$base" TURBO_SCM_HEAD="$head" \
+  npx --yes "turbo@$version" --skip-infer --cwd "$repo" ls --affected --output=json)
 packages=$(jq -c '[.packages.items[].name]' <<< "$listed")
 
 echo "Affected packages: $packages"
