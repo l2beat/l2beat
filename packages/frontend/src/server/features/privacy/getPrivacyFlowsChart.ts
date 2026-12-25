@@ -76,18 +76,16 @@ export async function getPrivacyFlowsChart(
   )
   const step = UnixTime.periodToSeconds(resolution)
 
-  const [allRows, firstProjectTimestamp] = await Promise.all([
-    db.privacyFlowEvent.getBucketedByProjectIds(
+  const [rows, firstProjectTimestamp] = await Promise.all([
+    db.privacyFlowEvent.getSummedByProjectIds(
       params.projectIds,
       from,
       to,
       resolution,
+      params.bucketIds,
     ),
     db.privacyFlowEvent.getFirstTimestampByProjectIds(params.projectIds),
   ])
-  const rows = params.bucketIds
-    ? allRows.filter((row) => params.bucketIds?.includes(row.bucketId))
-    : allRows
   // A bucket can start years after its project, and is indexed from its
   // start, so the chart of selected buckets starts with them.
   const bucketsSince = params.bucketIds
@@ -117,44 +115,20 @@ export async function getPrivacyFlowsChart(
     resolution,
   })
 
-  const grouped = new Map<
-    number,
-    {
-      depositsCount: number
-      withdrawalsCount: number
-      depositsValueUsd: number
-      withdrawalsValueUsd: number
-    }
-  >()
-
-  for (const row of rows) {
-    const entry = grouped.get(row.timestamp) ?? {
-      depositsCount: 0,
-      withdrawalsCount: 0,
-      depositsValueUsd: 0,
-      withdrawalsValueUsd: 0,
-    }
-
-    entry.depositsCount += row.depositCount
-    entry.withdrawalsCount += row.withdrawalCount
-    entry.depositsValueUsd += row.depositValueUsd
-    entry.withdrawalsValueUsd += row.withdrawalValueUsd
-
-    grouped.set(row.timestamp, entry)
-  }
+  const rowByTimestamp = new Map(rows.map((row) => [row.timestamp, row]))
 
   return {
     // `to` is exclusive: the query never returns data for that bucket, so we
     // stop one bucket earlier to avoid a trailing empty data point.
     chart: generateTimestamps([start, to - step], resolution).map(
       (timestamp) => {
-        const entry = grouped.get(timestamp)
+        const row = rowByTimestamp.get(timestamp)
         return [
           timestamp,
-          entry?.depositsCount ?? 0,
-          entry?.withdrawalsCount ?? 0,
-          entry?.depositsValueUsd ?? 0,
-          entry?.withdrawalsValueUsd ?? 0,
+          row?.depositCount ?? 0,
+          row?.withdrawalCount ?? 0,
+          row?.depositValueUsd ?? 0,
+          row?.withdrawalValueUsd ?? 0,
         ]
       },
     ),
