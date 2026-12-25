@@ -85,7 +85,7 @@ export const fluidkeyParties = (v: {
 
         improvement: {
           to: 'warning',
-          text: 'Let the app derive each new address itself and refuse numbers more than 1,000 above the last one used.',
+          text: 'Let "Verify address ownership" derive the address from the user\'s keys and refuse numbers above 100,000.',
         },
         sources: [
           {
@@ -109,7 +109,7 @@ export const fluidkeyParties = (v: {
 
         improvement: {
           to: 'good',
-          text: 'Create each address on the device. Before the app signs, let it compare every transfer with the recipient and amount the user entered. Let a second try reuse the Safes and nonces of the first.',
+          text: 'Let "Verify address ownership" derive the address from the user\'s keys. Before the app signs, let it compare every transfer with the recipient and amount the user entered. Let a second try reuse the Safes and nonces of the first.',
         },
         sources: [
           {

@@ -87,7 +87,7 @@ export const zkmoneyv6Parties = defineParties({
       text: "Aztec Labs' unsigned lists supply the deposit and payout contracts. A changed list can redirect a deposit or withdrawal you make while it is live. The loss is limited to the amount you confirm.",
       improvement: {
         to: 'good',
-        text: 'Ship the portal, deposit factory, payout contract and name registry addresses with each release.',
+        text: 'Ship the contract manifest with each release, as Desktop already does with its profile. Read both from the release by default.',
       },
       sources: [
         {
@@ -155,7 +155,7 @@ export const zkmoneyv6Parties = defineParties({
       text: 'One Aztec Labs key can point a zk.money name at another account at once. A payment to that name then misses your contact. No key can change the portal or take its DAI.',
       improvement: {
         to: 'good',
-        text: 'Let Desktop pay an address that the payee shares. Or delay changes to the name registry by 30 days.',
+        text: "Let Desktop open payment request links, which already hold the payee's address. Or delay changes to the name registry by 30 days.",
       },
       sources: [
         {
@@ -176,7 +176,7 @@ export const zkmoneyv6Parties = defineParties({
       text: 'Breaking elliptic curves opens every note sent to a published Aztec address and links past payments. Each zk.money name publishes one.',
       improvement: {
         to: 'warning',
-        text: 'Encrypt notes, sweeps and withdrawal records to post-quantum keys. Reach 50 depositors who use them.',
+        text: 'Encrypt notes, sweeps and withdrawal records to post-quantum keys and derive message tags from them. Reach 50 depositors who use them.',
       },
       sources: [
         {

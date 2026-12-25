@@ -1,6 +1,6 @@
 Vizor lets you swap Ethereum assets for shielded ZEC and later swap back to a different Ethereum address. Zcash hides the path between the two swaps. Both Ethereum transfers and both swaps on NEAR are public.
 
-Intents Technology runs the 1Click swap service. It holds the Ethereum funds, screens each swap and can freeze balances. NEAR’s multiparty computation (MPC) network signs the Zcash payouts. You can spend shielded ZEC without either. Returning to Ethereum needs Intents Technology and the contracts on NEAR.
+Intents Technology runs the 1Click swap service. It holds the Ethereum funds, screens each swap and can freeze balances. NEAR’s multiparty computation (MPC) network signs the Zcash payouts. You can spend shielded ZEC without either. Returning to Ethereum from Vizor needs Intents Technology and the contracts on NEAR.
 
 ### Flow
 

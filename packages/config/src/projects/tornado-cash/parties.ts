@@ -117,7 +117,7 @@ export function tornadoCashParties(governanceDelay: number) {
         text: `No one can pause the pools. Voters can close the app's route to the pools ${notice} after a proposal. The website tacit.finance still reaches the pools, but its host can copy your note and take the deposit.`,
         improvement: {
           to: 'good',
-          text: 'Let the app pay out of the pools directly when the router refuses.',
+          text: 'Let the app deposit into the pools and withdraw from them directly when the router refuses.',
         },
         sources: [
           {

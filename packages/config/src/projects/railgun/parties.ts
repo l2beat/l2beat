@@ -24,7 +24,7 @@ export function railgunParties(v: {
   const sentiment = noticeSentiment(v.upgradeDelay)
   const LONGER_NOTICE = {
     to: 'good',
-    text: 'Let every vote take effect 30 days after its call. Lock new verification keys onchain before the vote on them starts.',
+    text: "Let every vote take effect 30 days after its call. Lock new verification keys with the key setter's stateToWaiting before the vote on them starts.",
   } as const
   return defineParties({
     scope:
@@ -35,7 +35,7 @@ export function railgunParties(v: {
         text: 'Each unshield names the note tree it spends from. New shields enter tree 5, opened on 9 December 2026, where at most 928 addresses could have made the same 0.1 ETH unshield. Earlier trees have 2,500 to 6,400.',
         improvement: {
           to: 'good',
-          text: 'Hide which tree an unshield spends from.',
+          text: 'Hide which tree an unshield spends from. Or let RailOxide hold an unshield until its note tree has 1,000 depositors of that amount.',
         },
         sources: [
           {
@@ -177,7 +177,7 @@ export function railgunParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Encrypt notes to post-quantum keys that do not come from a wallet signature. Reach 50 depositors who use them.',
+          text: 'Let RailOxide draw a random key for each shield and each note and stop writing viewing keys onchain in any form. Reach 50 depositors who use it.',
         },
         sources: [
           {
@@ -219,7 +219,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Note tree',
-    text: 'The Pool tab shows how full each note tree is and where your notes are. Wait longer while your tree is new.',
+    text: 'The Pool tab shows how full each note tree is and where your notes are. Earlier trees held 1,500 to 3,000 depositors of at least 0.1 ETH once half full.',
   },
   {
     name: 'Pay',

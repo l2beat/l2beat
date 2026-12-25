@@ -84,7 +84,7 @@ export function privacyPoolsParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "0xbow publishes the approval list that every private withdrawal needs. Ethereum stores only its root and its address on IPFS, where we found only 0xbow's copy. Ambire withdraws only through a relayer.",
+        text: '0xbow publishes the approval list that every private withdrawal needs. Ethereum stores only its root and its address on IPFS, where we found it only at the hosting company Pinata. Ambire withdraws only through a relayer.',
 
         improvement: {
           to: 'good',
@@ -141,7 +141,7 @@ export function privacyPoolsParties(multisig: string) {
         text: `0xbow can drop your deposit from the approval list or never add it. The ${multisig} multisig can stop all private withdrawals at once. You can then only take the deposit back publicly to the depositing address (ragequit).`,
         improvement: {
           to: 'warning',
-          text: `Deploy pools that also accept approval lists from other publishers. Delay every change by the ${multisig} multisig by 7 days.`,
+          text: `Upgrade the Entrypoint to accept each approval list for 7 days after a newer one. Delay every change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {

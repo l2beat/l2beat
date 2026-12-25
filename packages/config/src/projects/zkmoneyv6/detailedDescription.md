@@ -42,7 +42,7 @@ ETH sent to a deposit address is wrapped and escrowed in a WETH portal with its 
 
 Names such as l2beat.zk.money publish Aztec addresses and keys on Ethereum.
 - **Deposits on Ethereum:** ENS-compatible wallets resolve a name to a deposit address through the recipient's chosen resolver operator. The default operator is Aztec Labs, which can link deposits to their name.
-- **Payments on Aztec:** the wallet reads the registered Aztec address when you add a contact and at each visit to the contact list. A changed record replaces the saved address.
+- **Payments on Aztec:** the wallet reads the registered Aztec address again for every payment. A changed record redirects the next one.
 
 Aztec Labs' account service signs each name claim. XMTP, an encrypted offchain messaging network, powers QR-code or link contacts and carries payment requests.
 

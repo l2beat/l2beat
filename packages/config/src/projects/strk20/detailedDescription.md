@@ -11,7 +11,7 @@ Payments travel over channels. The first payment to a contact opens one and name
 ### Flow
 
 1. **Register**: Your wallet publishes your viewing key, encrypted to the auditor key.
-2. **Deposit**: The screener checks your address for links to crime, sanctions and services that hide the origin of funds. If it refuses, the tokens stay in your account. The pool takes the tokens and creates a note. Address, token and amount are public.
+2. **Deposit**: The screener checks your address for links to crime, sanctions and services that hide the origin of funds. If it refuses, the tokens stay in your account. Otherwise the pool takes them and creates a note. Address, token and amount are public.
 3. **Transfer**: The prover shows that you can spend your notes. A paymaster submits the transaction and takes its fee from them.
 4. **Withdraw**: The pool pays any address. Recipient, token and amount are public. Your own address is published encrypted to the auditor key.
 

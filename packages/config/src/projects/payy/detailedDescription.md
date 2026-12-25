@@ -16,7 +16,7 @@ Each balance is a set of notes. A note holds an amount of USDC and an owner key.
 
 ### Keys
 
-We could not check how the closed app creates and backs up keys. Payy's backend keeps wallet backups. A diagnostics report, which you send yourself, has a [required field for the recovery phrase](https://github.com/polybase/payy/blob/2f95947f12981a838f6f0c9dddace825bf835502/pkg/data/src/diagnostics.rs#L17-L27). Whoever reads that phrase can spend your balance. Refund claims required this report. Do not use the phrase again.
+We could not check how the closed app creates and backs up keys. Payy's backend keeps wallet backups. A diagnostics report, which you send yourself, has a [required field for the recovery phrase](https://github.com/polybase/payy/blob/2f95947f12981a838f6f0c9dddace825bf835502/pkg/data/src/diagnostics.rs#L17-L27). Whoever reads that phrase can spend your balance. Refund claims required this report. If you filed one, do not use the phrase again.
 
 Spending takes both the note data and the key. Ethereum stores no note data. If your phone and Payy both lose it, the balance is lost.
 

@@ -94,7 +94,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: "Hinkal's enclave holds a key that opens every note. The wallet accepts any enclave that Hinkal runs, whatever its code. The relayers learn which notes each payment spends.",
         improvement: {
           to: 'good',
-          text: "Make proving on the device the default. Stop encrypting notes to the enclave's key and stop naming spent notes and public accounts to Hinkal. Let users set their own RPC and hide their IP through a built-in network.",
+          text: "Make proving on the device the default. Stop encrypting notes to the enclave's key and stop naming spent notes and accounts to Hinkal. Let users set their own RPC and hide their IP through a built-in network.",
         },
         sources: [
           {
@@ -119,7 +119,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: "Every withdrawal needs proving keys that only Hinkal's server provides. The extension also submits only through Hinkal's relayers.",
         improvement: {
           to: 'good',
-          text: "Ship the proving keys with the app. Let it sync and submit through any RPC without Hinkal's servers.",
+          text: "Ship the proving keys for payments in one token (73 MB) with the app. Let it sync and submit through any RPC without Hinkal's servers.",
         },
         sources: [
           {
@@ -139,7 +139,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: 'Your signature fixes recipient, amount and a fee in ETH, but never expires. Hinkal can report a payment as failed and still execute it. If you try again, you pay twice.',
         improvement: {
           to: 'good',
-          text: 'Give each signed payment a short expiry. Let a second try cancel the first. Convert a fee in another token at a price the user has seen.',
+          text: 'Let a second try spend the same notes as the first. Convert a fee in another token at a price the user has seen.',
         },
         sources: [
           {
