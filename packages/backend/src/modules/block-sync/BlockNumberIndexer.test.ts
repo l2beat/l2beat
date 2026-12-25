@@ -1,8 +1,8 @@
-import { Logger } from '@l2beat/backend-tools'
+import type { Logger } from '@l2beat/backend-tools'
 import type { BlockProvider } from '@l2beat/shared'
 import { UnixTime } from '@l2beat/shared-pure'
 import { type InstalledClock, install } from '@sinonjs/fake-timers'
-import { expect, mockObject } from 'earl'
+import { expect, type MockObject, mockObject } from 'earl'
 import { BlockNumberIndexer } from './BlockNumberIndexer'
 
 /**
@@ -17,6 +17,7 @@ const DELAY = 300
 const TICK_SECONDS = 10
 const MAX_GAP = 30
 const TICKS_WITHIN_DELAY = DELAY / TICK_SECONDS
+const STALL_TICKS = 600 / TICK_SECONDS
 
 describe(BlockNumberIndexer.name, () => {
   let time: InstalledClock
@@ -34,13 +35,14 @@ describe(BlockNumberIndexer.name, () => {
       const { blockProvider, tick, exact } = setup(time, { blockTime: 2 })
 
       expect(await tick()).toEqual(exact())
-      expect(blockProvider.getBlockHeader).toHaveBeenOnlyCalledWith('latest')
+      expect(blockProvider.getLatestBlockNumber).toHaveBeenCalledTimes(1)
+      expect(blockProvider.getBlockHeader).not.toHaveBeenCalled()
       expect(blockProvider.getBlockNumberAtOrBefore).toHaveBeenOnlyCalledWith(
         UnixTime.now() - DELAY,
       )
     })
 
-    it('reads one more header per tick until the heads cover the delay', async () => {
+    it('reads one header per tick until the heads cover the delay', async () => {
       const { blockProvider, tick, lagOf } = setup(time, { blockTime: 2 })
       await tick()
       blockProvider.getBlockHeader.clear()
@@ -52,16 +54,17 @@ describe(BlockNumberIndexer.name, () => {
       // The first kept head is a delay ahead of the search, ticks stop
       // reading blocks in the gap once it is the allowed gap ahead
       expect(blockProvider.getBlockHeader).toHaveBeenCalledTimes(
-        2 * TICKS_WITHIN_DELAY - MAX_GAP / TICK_SECONDS,
+        TICKS_WITHIN_DELAY - MAX_GAP / TICK_SECONDS,
       )
       expect(blockProvider.getBlockNumberAtOrBefore).toHaveBeenCalledTimes(1)
     })
 
-    it('reads only the latest header once the heads cover the delay', async () => {
+    it('reads only the latest number once the heads cover the delay', async () => {
       const { blockProvider, tick, ticks, lagOf } = setup(time, {
         blockTime: 2,
       })
       await ticks(TICKS_WITHIN_DELAY + 1)
+      blockProvider.getLatestBlockNumber.clear()
       blockProvider.getBlockHeader.clear()
       blockProvider.getBlockNumberAtOrBefore.clear()
 
@@ -70,10 +73,8 @@ describe(BlockNumberIndexer.name, () => {
         expect(lagOf(await tick())).toBeLessThan(TICK_SECONDS)
       }
 
-      expect(blockProvider.getBlockHeader).toHaveBeenCalledTimes(50)
-      for (const call of blockProvider.getBlockHeader.calls) {
-        expect(call.args).toEqual(['latest'])
-      }
+      expect(blockProvider.getLatestBlockNumber).toHaveBeenCalledTimes(50)
+      expect(blockProvider.getBlockHeader).not.toHaveBeenCalled()
       expect(blockProvider.getBlockNumberAtOrBefore).not.toHaveBeenCalled()
     })
 
@@ -92,7 +93,7 @@ describe(BlockNumberIndexer.name, () => {
       expect(blockProvider.getBlockNumberAtOrBefore).not.toHaveBeenCalled()
     })
 
-    it('ignores a latest header older than one already kept', async () => {
+    it('never moves back when the latest number does', async () => {
       const { blockProvider, tick, ticks, latestBehindBy } = setup(time, {
         blockTime: 2,
       })
@@ -120,8 +121,8 @@ describe(BlockNumberIndexer.name, () => {
       expect(await indexer.tick()).toEqual(height)
     })
 
-    it('answers exactly on a chain with blocks rarer than ticks', async () => {
-      const { blockProvider, tick, ticks, exact } = setup(time, {
+    it('stays within a tick on a chain with blocks rarer than ticks', async () => {
+      const { blockProvider, tick, ticks, exactAt } = setup(time, {
         blockTime: 60,
       })
       await ticks(TICKS_WITHIN_DELAY + 1)
@@ -129,11 +130,13 @@ describe(BlockNumberIndexer.name, () => {
       blockProvider.getBlockNumberAtOrBefore.clear()
 
       for (let i = 0; i < 50; i++) {
-        // Every block is kept, the one after the delayed tip is past the delay
-        expect(await tick()).toEqual(exact())
+        // A block counts as old from when a tick saw it, up to a tick late
+        const height = await tick()
+        expect(height).toBeGreaterThanOrEqual(exactAt(-TICK_SECONDS))
+        expect(height).toBeLessThanOrEqual(exactAt(0))
       }
 
-      expect(blockProvider.getBlockHeader).toHaveBeenCalledTimes(50)
+      expect(blockProvider.getBlockHeader).not.toHaveBeenCalled()
       expect(blockProvider.getBlockNumberAtOrBefore).not.toHaveBeenCalled()
     })
 
@@ -142,7 +145,7 @@ describe(BlockNumberIndexer.name, () => {
         blockTime: 2,
       })
       await ticks(TICKS_WITHIN_DELAY + 1)
-      const halted = (await blockProvider.getBlockHeader('latest')).number
+      const halted = await blockProvider.getLatestBlockNumber()
       haltAt(halted)
       blockProvider.getBlockNumberAtOrBefore.clear()
 
@@ -150,6 +153,79 @@ describe(BlockNumberIndexer.name, () => {
 
       expect(await tick()).toEqual(halted)
       expect(blockProvider.getBlockNumberAtOrBefore).not.toHaveBeenCalled()
+    })
+
+    it('starts on a chain whose newest block is older than the delay', async () => {
+      const { tick, haltAt } = setup(time, { blockTime: 2 })
+      const halted = 1000
+      haltAt(halted)
+
+      for (let i = 0; i < 2 * TICKS_WITHIN_DELAY; i++) {
+        expect(await tick()).toEqual(halted)
+      }
+    })
+
+    it('stays past the delay when the latest number jumps after a stall', async () => {
+      const { blockProvider, tick, ticks, haltAt, lagOf } = setup(time, {
+        blockTime: 2,
+      })
+      await ticks(TICKS_WITHIN_DELAY + 1)
+      haltAt(await blockProvider.getLatestBlockNumber())
+      await ticks(1000)
+      blockProvider.getBlockNumberAtOrBefore.clear()
+
+      haltAt(Number.POSITIVE_INFINITY)
+      // Every tick checks that the block is past the delay
+      await ticks(TICKS_WITHIN_DELAY)
+
+      expect(lagOf(await tick())).toBeLessThanOrEqual(MAX_GAP)
+      expect(blockProvider.getBlockNumberAtOrBefore).not.toHaveBeenCalled()
+    })
+
+    it('warns once per stall and again after a recovery', async () => {
+      const { blockProvider, logger, tick, ticks, haltAt } = setup(time, {
+        blockTime: 2,
+      })
+      await tick()
+      const halted = await blockProvider.getLatestBlockNumber()
+      haltAt(halted)
+
+      await ticks(STALL_TICKS - 1)
+      expect(logger.warn).not.toHaveBeenCalled()
+      await tick()
+      await ticks(STALL_TICKS * 2)
+      expect(logger.warn).toHaveBeenOnlyCalledWith(
+        'Chain tip stopped growing',
+        { blockNumber: halted, seconds: STALL_TICKS * TICK_SECONDS },
+      )
+
+      haltAt(Number.POSITIVE_INFINITY)
+      await tick()
+      expect(logger.info).toHaveBeenCalledWith('Chain tip grows again', {
+        blockNumber: await blockProvider.getLatestBlockNumber(),
+      })
+
+      haltAt(await blockProvider.getLatestBlockNumber())
+      await ticks(STALL_TICKS)
+      expect(logger.warn).toHaveBeenCalledTimes(2)
+    })
+
+    it('counts a tip that moved back and stays there as a stall', async () => {
+      const { logger, tick, ticks, haltAt } = setup(time, { blockTime: 2 })
+      await tick()
+      haltAt(1000)
+
+      await ticks(STALL_TICKS)
+
+      expect(logger.warn).toHaveBeenCalledTimes(1)
+    })
+
+    it('does not warn on a slow chain', async () => {
+      const { logger, ticks } = setup(time, { blockTime: 300 })
+
+      await ticks(STALL_TICKS * 5)
+
+      expect(logger.warn).not.toHaveBeenCalled()
     })
   })
 })
@@ -167,24 +243,30 @@ function setup(time: InstalledClock, chain: { blockTime: number }) {
 
   const blockProvider = mockObject<BlockProvider>({
     chain: 'chain',
-    getBlockHeader: async (x) =>
-      header(
-        x === 'latest'
-          ? Math.min(numberAt(UnixTime.now()), haltedAt) - behindBy
-          : x,
-      ),
-    getBlockNumberAtOrBefore: async (timestamp) => numberAt(timestamp),
+    getLatestBlockNumber: async () =>
+      Math.min(numberAt(UnixTime.now()), haltedAt) - behindBy,
+    getBlockHeader: async (x) => header(Number(x)),
+    getBlockNumberAtOrBefore: async (timestamp) =>
+      Math.min(numberAt(timestamp), haltedAt),
+  })
+  const logger: MockObject<Logger> = mockObject<Logger>({
+    info: () => {},
+    warn: () => {},
+    tag: () => logger,
+    for: () => logger,
   })
   const indexer = new BlockNumberIndexer(
     blockProvider,
     'chain',
-    Logger.SILENT,
+    logger,
     DELAY,
     TICK_SECONDS * 1000,
   )
 
   /** The block a search would answer with now. */
-  const exact = () => numberAt(UnixTime.now() - DELAY)
+  const exact = () => exactAt(0)
+  /** The block a search would have answered with `offset` seconds from now. */
+  const exactAt = (offset: number) => numberAt(UnixTime.now() - DELAY + offset)
   /** How long before the delayed timestamp the block was produced. */
   const lagOf = (height: number) =>
     UnixTime.now() - DELAY - header(height).timestamp
@@ -204,10 +286,12 @@ function setup(time: InstalledClock, chain: { blockTime: number }) {
 
   return {
     indexer,
+    logger,
     blockProvider,
     tick,
     ticks,
     exact,
+    exactAt,
     lagOf,
     latestBehindBy: (blocks: number) => {
       behindBy = blocks
