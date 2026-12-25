@@ -24,7 +24,7 @@ export const REFERENCE_APP = {
       name: 'tacit.finance',
       icon: 'tacit-finance',
       finding:
-        "Sends ten of the user's deposit addresses per request to Tacit's relay at every sign-in, with no setting for the user's own node.",
+        "At every sign-in it sends Tacit's relay your deposit addresses, ten in one request. No setting lets you use your own node.",
       fix: 'Read each deposit address in its own request and offer an own-node setting, as anon.wei does.',
       source: 'https://tacit.finance/pay/eth/',
       checked: '2026-12-21',

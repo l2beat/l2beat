@@ -190,8 +190,8 @@ export const zkapi: BaseProject = {
           name: 'openzk.app',
           icon: 'openzk-app',
           finding:
-            "Sends request proofs and withdrawals through OpenZK's own server, so OpenZK also sees each request's time and budget.",
-          fix: "Send zkAPI calls straight to Open Anonymity's servers, so only the operator sees them, as in OA Chat.",
+            "Sends request proofs and withdrawals through OpenZK's server. OpenZK also sees the time and budget of each request.",
+          fix: "Send zkAPI calls straight to Open Anonymity's servers, as OA Chat does.",
           source: 'https://openzk.app/zkapi/browser-config.json',
           checked: '2026-12-21',
         },
@@ -243,7 +243,7 @@ export const zkapi: BaseProject = {
       },
     ],
     software:
-      "The browser app and the local daemon have public source and build instructions. The hosted app adds a private layer for its sign-in pages and analytics, so it does not rebuild from that source. The verifier enclave's attested image rebuilds from public source. The daemon releases and the stations remain unreproduced.",
+      "The browser app and the local daemon have public source and build instructions. The hosted app adds a private layer for its sign-in pages and analytics. It does not rebuild from that source. The verifier enclave's attested image rebuilds from public source. The daemon releases and the stations remain unreproduced.",
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],
     promise: {
       protects: 'linkage',

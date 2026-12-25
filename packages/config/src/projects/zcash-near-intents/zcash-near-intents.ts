@@ -90,7 +90,7 @@ export const zcashNearIntents: BaseProject = {
           name: 'Zodl',
           icon: 'zodl',
           finding:
-            "Each sync sends the account's transparent addresses to its lightwalletd, Zodl's own by default, which can tie the payout and exit to the account.",
+            "Each sync sends your transparent addresses to a lightwalletd server, by default Zodl's own. It can link your payout and your exit.",
           fix: 'Fetch account records through private information retrieval, as Vizor does.',
           source:
             'https://github.com/zodl-inc/slipstream/blob/923bc7c84e4f013d2922fda603cfdad36022f677/core/src/engine.rs#L360-L392',
@@ -104,7 +104,7 @@ export const zcashNearIntents: BaseProject = {
           name: 'NEAR Intents web app',
           icon: 'near-intents',
           finding:
-            'Every swap runs through an account named after the connected wallet, whose one ZEC deposit address links all its round trips publicly.',
+            'Every swap runs through an account named after your connected wallet. Its one ZEC deposit address publicly links all your swaps.',
           fix: 'Swap through a fresh 1Click deposit address per quote, as Vizor does.',
           source:
             'https://github.com/defuse-protocol/defuse-frontend/blob/594085d3c7e60ce912fb62b768b12f46c4917510/src/components/DefuseSDK/features/deposit/components/DepositUIMachineProvider.tsx#L112-L121',
@@ -113,7 +113,7 @@ export const zcashNearIntents: BaseProject = {
           name: 'Cake Wallet',
           icon: 'monero-cake-wallet',
           finding:
-            "Its built-in Tor skips the Zcash wallet, so the lightwalletd server gets each transaction it sends with the user's IP.",
+            'Its built-in Tor skips the Zcash wallet. The lightwalletd server gets each transaction with your IP address.',
           fix: "Route the Zcash wallet's lightwalletd connections through the built-in Tor.",
           source:
             'https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/cw_zcash/lib/src/zcash_wallet.dart#L172-L196',
@@ -122,7 +122,7 @@ export const zcashNearIntents: BaseProject = {
           name: 'Brave Wallet',
           icon: 'brave',
           finding:
-            "The wallet is disabled in Tor windows and has no Tor setting, so Brave's Zcash and swap servers get the user's IP.",
+            "It does not run in Tor windows and has no Tor setting. Brave's Zcash and swap servers get your IP address.",
           fix: "Offer a Tor setting that covers the wallet's Zcash sync and swap requests.",
           source:
             'https://github.com/brave/brave-core/blob/7bfa200812971b7811541ae6e5b72620abebe3a7/browser/brave_wallet/brave_wallet_context_utils.cc#L17-L20',
@@ -131,7 +131,7 @@ export const zcashNearIntents: BaseProject = {
           name: 'Unstoppable Wallet',
           icon: 'unstoppable',
           finding:
-            "Pays NEAR swaps into ZEC only to a transparent address, by default the account's own, which links its swaps publicly.",
+            "Pays swaps into ZEC only to a transparent address, by default your account's own. That publicly links your swaps.",
           fix: 'Pay each swap to a fresh shielded address, as Vizor does.',
           source:
             'https://github.com/horizontalsystems/unstoppable-wallet-android/blob/70f0e2e2f0f45a7ce84d9413af8c85b07a029f8b/walletkit/src/main/java/io/horizontalsystems/walletkit/modules/multiswap/providers/USwapProvider.kt#L754-L767',
@@ -140,7 +140,7 @@ export const zcashNearIntents: BaseProject = {
           name: 'Zkool',
           icon: 'zkool',
           finding:
-            "Pays swaps only to the account's transparent address, which adds a public shielding step.",
+            "Pays swaps only to your account's transparent address. Moving the ZEC into the shielded pool is then public.",
           fix: 'Pay each swap to a fresh shielded address.',
           source:
             'https://github.com/hhanh00/zkool2/blob/59a558fb7383c03b3633f015b33ef120cfbc3bdc/lib/services/swap_quote.dart#L37-L41',

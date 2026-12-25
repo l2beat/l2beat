@@ -213,7 +213,7 @@ export const tornadoCash: BaseProject = {
       url: 'https://www.coindesk.com/tech/2020/05/18/developers-of-ethereum-privacy-tool-tornado-cash-smash-their-keys',
       date: '2020-05-18T00:00:00Z',
       description:
-        'The developers set the operator of every pool to zero, so no one can change the pools.',
+        'The developers set the operator of every pool to zero. No one can change the pools since.',
       type: 'general',
     },
     {
@@ -352,7 +352,7 @@ export const tornadoCash: BaseProject = {
           // putBin() runs new Uint32Array(NodeCrypto.randomBytes(32)) and packs
           // one byte per 32-bit word (src/groth16.js#L307-L310,L546-L551).
           finding:
-            "With Tor on, its fee checks reach the RPC directly, so the RPC sees the user's IP next to each deposit and withdrawal. Its Node prover also packs Groth16 blinding bytes one per 32-bit word, leaving 64-bit blinding scalars, so if elliptic-curve cryptography breaks, its withdrawals can be linked exactly.",
+            'With Tor on, its fee checks still reach the RPC directly and show it your IP address next to each deposit and withdrawal. Its proofs use only 64 random bits, which lets a break of elliptic curves link each withdrawal to its deposit.',
           fix: 'Send the fee checks through the Tor proxy and pass full 32-byte random words to the Groth16 prover.',
           source:
             'https://github.com/tornado-dao/tornado-cli/blob/dcfa120d172d2dce4b543f9febe49b6b1c807c03/cli.js#L1943',
@@ -361,7 +361,7 @@ export const tornadoCash: BaseProject = {
           name: 'kohaku-cli',
           icon: 'kohaku-cli',
           finding:
-            "With the user's own Ethereum node, everything else goes through built-in Tor, and it can withdraw through the classic app's relayers. By default it withdraws through its own paymaster contract, which marks each withdrawal onchain as made with this app.",
+            "By default it withdraws through its own paymaster contract. Each withdrawal shows onchain that it was made with this app. It can also use the classic app's relayers.",
           fix: 'Make the registered relayers the default withdrawal path, as in the classic app.',
           source:
             'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/tornado-relayer.ts#L18',

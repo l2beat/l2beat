@@ -21,7 +21,7 @@ export const REFERENCE_APP = {
       name: 'Hinkal Pay',
       icon: 'hinkal',
       finding:
-        "Sends the wallet signature that derives every Hinkal key, the spending key included, to Hinkal's enclave at sign-in, and scans and proves in the enclave with no local option.",
+        "At sign-in it sends Hinkal's enclave the signature behind all your keys, the spending key included. The enclave also scans and proves, without a local option.",
       fix: 'Derive keys on the device and offer local proving, as the Hinkal Wallet extension does.',
       source: 'https://app.hinkal.io',
       checked: '2026-11-23',
@@ -30,8 +30,8 @@ export const REFERENCE_APP = {
       name: 'Hinkal MCP',
       icon: 'hinkal',
       finding:
-        "Hinkal's server creates and holds the wallet's recovery phrase and builds every transaction, while the user's machine keeps only an access key.",
-      fix: "Derive the keys on the user's machine and prove there, as the Hinkal Wallet extension does with Local Proving.",
+        "Hinkal's server creates and holds your recovery phrase and builds every transaction. Your computer keeps only an access key.",
+      fix: "Derive the keys on the user's computer and prove there, as the Hinkal Wallet extension does with Local Proving.",
       source: 'https://www.npmjs.com/package/@hinkal/mcp/v/0.0.8',
       checked: '2026-11-20',
     },

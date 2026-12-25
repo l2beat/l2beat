@@ -171,7 +171,7 @@ export const strk20: BaseProject = {
           name: 'Ready extension',
           icon: 'ready',
           finding:
-            "Sends the account and viewing key to Ready's servers, with no setting for a self-run discovery service.",
+            "Sends your account and viewing key to Ready's servers. No setting lets you run your own discovery service.",
           fix: 'Let users set their own discovery service and prover, as Bramble does.',
           source:
             'https://chromewebstore.google.com/detail/dlcobpjiigpikoobohmabehhmhfoodbb',
@@ -181,7 +181,7 @@ export const strk20: BaseProject = {
           name: 'Xverse extension',
           icon: 'xverse',
           finding:
-            'Its privacy servers refuse many Tor exits, so the user retries circuits or sends their IP with the account and viewing key.',
+            'Its servers receive your account and viewing key and refuse many Tor exits. Without a working exit they also get your IP address.',
           fix: 'Accept Tor connections on its privacy servers.',
           source:
             'https://chromewebstore.google.com/detail/idnnbdplmphpflfnlkomgpfbpcgelopg',
@@ -191,7 +191,7 @@ export const strk20: BaseProject = {
           name: 'Haven web app',
           icon: 'haven',
           finding:
-            "Reads the account's balances and transfers through PublicNode's public RPC, with no setting for the user's own node.",
+            'Reads your balances and transfers through PublicNode. No setting lets you use your own node.',
           fix: 'Let users set their own RPC, as Bramble does.',
           source: 'https://go.haven.hn',
           checked: '2026-12-21',
@@ -200,7 +200,7 @@ export const strk20: BaseProject = {
           name: 'OffMarket web app',
           icon: 'offmarket',
           finding:
-            'Reports each deposit, trade and settled position to FullStory, a session recorder that is always on, so FullStory can link them.',
+            'Reports each deposit, trade and settled position to FullStory, a session recorder that is always on. FullStory can link them.',
           fix: 'Remove FullStory from the pages that handle private actions.',
           source: 'https://offmarket.cx',
           checked: '2026-12-21',

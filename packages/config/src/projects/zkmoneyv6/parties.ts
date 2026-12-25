@@ -87,7 +87,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "Aztec Labs' unsigned lists supply the deposit and payout contracts. A changed list can redirect a deposit or withdrawal you make while it is live.",
+      text: "Aztec Labs' unsigned lists supply the deposit and payout contracts. A changed list can redirect a deposit or withdrawal you make while it is live. The loss is limited to the amount you confirm.",
       improvement: {
         to: 'good',
         text: 'Ship the portal, deposit factory, payout contract and name registry addresses with each release.',

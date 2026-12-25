@@ -119,7 +119,7 @@ export function getPrivacyMethodologySections() {
         'Each page names one action, network and asset. We follow it from a released app to settlement. A feature is out of scope if you get the same result without it.',
         `You follow the [steps](#${PRIVACY_ADVICE_ANCHOR}) on the page with the [reference app](#${PRIVACY_REFERENCE_APP_ANCHOR}).`,
         'A party is everyone in its role. If an app offers two relayers, we ask what happens when both refuse.',
-        'Ethereum works: it includes your transactions and its signatures hold. We do not rate software bugs.',
+        'Ethereum works: it includes your transactions and its signatures hold. A known flaw that is still live counts. Undiscovered software bugs do not.',
       ]),
       heading(3, 'Reading the rosette'),
       'A slice shows the worst colour of its party and what the party can do. On a tie, safety comes before privacy and privacy before liveness. We show a question mark instead of green until the evidence is complete. A dash means the rating does not apply, such as privacy in an app that promises none.',
