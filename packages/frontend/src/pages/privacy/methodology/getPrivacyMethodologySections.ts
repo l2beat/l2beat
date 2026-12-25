@@ -19,6 +19,7 @@ import {
   table,
 } from '~/server/markdown/markdown'
 import { TRUSTED_SETUP_FRAMEWORK_LINK } from '~/server/markdown/zkSectionBodies'
+import { BN254_ADVISORY } from '../bn254-flows/bn254Advisory'
 import { DELIVERY, VERIFIED_BUILD } from '../referenceAppUi'
 import {
   PRIVACY_ADVICE_ANCHOR,
@@ -136,7 +137,8 @@ export function getPrivacyMethodologySections() {
         ]),
       ),
       'One company can be several parties. We sort each power by its source. Changing your code falls under App, refusing to serve you under Servers and withholding a signature the protocol requires under Keyholders. We combine what one operator learns in different roles.',
-      'Codebreaker reads the same record as Public once elliptic curves are broken. Its privacy rating can never be better than that of Public and appears as Archive in the summary. Its safety rating covers proofs forged with the secret of a trusted setup. It does not yet cover proofs forged by breaking the curve itself. Projects whose funds rest on such proofs alone carry a warning.',
+      'Codebreaker reads the same record as Public once elliptic curves are broken. Its privacy rating can never be better than that of Public and appears as Archive in the summary.',
+      `The record stays public for good. For privacy we therefore assume that every elliptic curve breaks. Funds can still move before that. For safety we rate the proofs that someone can forge today, with the secret of a trusted setup or on a curve that counts as insecure. The Ethereum Foundation [advises](${BN254_ADVISORY.url}) treating BN254 that way. A large setup does not help there.`,
     ]),
     // A raw heading, since markdown headings render without an id to link.
     ipHidingRoutes: joinBlocks([

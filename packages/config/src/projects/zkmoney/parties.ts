@@ -1,6 +1,6 @@
-import { defineParties, getForgingCost, setupPower } from '../../common/parties'
+import { BN254_ADVISORY_URL } from '../../common/bn254Advisory'
+import { defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 // Desktop v0.1.33, whose recovery client refunds v5 balances.
@@ -156,10 +156,20 @@ export const zkmoneyParties = defineParties({
         },
       ],
     },
-    safety: setupPower(
-      TRUSTED_SETUPS.AztecIgnition,
-      `${getForgingCost(TRUSTED_SETUPS.AztecIgnition, 'refunds')} A forged one also needs a registered enclave's signature.`,
-    ),
+    safety: {
+      sentiment: 'warning',
+      text: "The proofs rest on the BN254 curve, which counts as insecure. A forged refund still needs a registered enclave, which checks the refunded notes itself. Anyone can rebuild the enclave's code.",
+      sources: [
+        {
+          title: 'Advisory of the Ethereum Foundation',
+          url: BN254_ADVISORY_URL,
+        },
+        {
+          contract: 'ZkMoneyPortal',
+          title: 'A refund needs the proof and an enclave signature',
+        },
+      ],
+    },
   },
 })
 

@@ -172,7 +172,7 @@ export const zkapi: BaseProject = {
       },
     ],
   },
-  parties: zkapiParties(setup, values),
+  parties: zkapiParties(values),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.anonymousAccess,
     referenceApp: {

@@ -3,13 +3,12 @@ import type {
   PartiesConfig,
   PartyCell,
   PartyId,
-  PartyImprovement,
   PartyProperty,
   PartySentiment,
   PartySlice,
   ProjectParties,
-  TrustedSetup,
 } from '../types'
+import { BN254_ADVISORY_URL } from './bn254Advisory'
 
 /** One company can hold several positions. Classify each power by its source. */
 export const PARTIES: Record<PartyId, { label: string; description: string }> =
@@ -45,66 +44,28 @@ export const NO_TRUSTED_SETUP = {
 } as const
 
 /**
- * What the next colour of the Trusted Setups Risk Framework requires.
- * Contracts that no one can change need a new version to earn it.
+ * Funds behind proofs on BN254 alone. Whoever breaks the curve needs no secret
+ * of the setup, so the size of the ceremony no longer limits the power.
  */
-function getSetupImprovement(
-  risk: TrustedSetup['risk'],
-  immutable: boolean,
-): PartyImprovement | undefined {
-  if (risk === 'yellow') {
-    return {
-      to: 'good',
-      text: immutable
-        ? 'Deploy a new version whose proofs need no trusted setup, or one on a stronger curve with at least 150 publicly identified contributors. Offer it in the app next to the old one.'
-        : 'Use proofs that need no trusted setup, or hold an open ceremony on a stronger curve with at least 150 publicly identified contributors.',
-    }
-  }
-  if (risk === 'red') {
-    return {
-      to: 'warning',
-      text: immutable
-        ? 'Deploy a new version after an announced, open ceremony on a stronger curve with at least 30 publicly identified contributors. Publish every contribution.'
-        : 'Hold an announced, open ceremony on a stronger curve with at least 30 publicly identified contributors. Publish every contribution and put the new keys into the contracts.',
-    }
-  }
-}
-
-/** The number that decides the colour, in the same words on every page. */
-export function getForgingCost(setup: TrustedSetup, forged: string): string {
-  const { phase1, phase2 } = setup.phases ?? {}
-  const counts = [phase1?.count, phase2?.count].flatMap((count) =>
-    count === undefined ? [] : [typeof count === 'number' ? count : count.min],
-  )
-  const count =
-    counts.length > 0
-      ? Math.min(...counts)
-      : (setup.participantCount ?? setup.contributionCount)
-  assert(count, `${setup.id}: the setup names no number of contributions`)
-  const setupName =
-    counts.length > 1
-      ? 'the weaker phase of the trusted setup'
-      : 'the trusted setup'
-  const text = `Whoever holds the secrets of all ${count} contributions to ${setupName} can forge ${forged}.`
-  return count < 30 ? `${text} We ask for at least 30 contributions.` : text
-}
-
-export function setupPower(
-  setup: TrustedSetup,
+export function curvePower(
   text: string,
   { immutable = false } = {},
 ): PartyCell {
-  const sentiment = {
-    green: 'good',
-    yellow: 'warning',
-    red: 'bad',
-    'N/A': 'neutral',
-  } as const
+  const setup =
+    'A new trusted setup needs at least 150 publicly identified contributors.'
   return {
-    sentiment: sentiment[setup.risk],
+    sentiment: 'bad',
     text,
-    improvement: getSetupImprovement(setup.risk, immutable),
-    sources: [{ section: 'trusted-setups' }],
+    improvement: {
+      to: 'good',
+      text: immutable
+        ? `Deploy a new version without BN254 and offer it in the app next to the old one. ${setup}`
+        : `Replace BN254 with a stronger curve or with proofs that rest on hashes alone. ${setup}`,
+    },
+    sources: [
+      { title: 'Advisory of the Ethereum Foundation', url: BN254_ADVISORY_URL },
+      { section: 'trusted-setups' },
+    ],
   }
 }
 

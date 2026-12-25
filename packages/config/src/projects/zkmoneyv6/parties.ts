@@ -1,6 +1,6 @@
-import { defineParties, getForgingCost, setupPower } from '../../common/parties'
+import { BN254_ADVISORY_URL } from '../../common/bn254Advisory'
+import { defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 const ZKMONEY_REPO =
@@ -197,10 +197,28 @@ export const zkmoneyv6Parties = defineParties({
         },
       ],
     },
-    safety: setupPower(
-      TRUSTED_SETUPS.AztecIgnition,
-      `${getForgingCost(TRUSTED_SETUPS.AztecIgnition, 'withdrawals')} A forged one also needs a registered enclave's signature.`,
-    ),
+    safety: {
+      sentiment: 'warning',
+      text: "The proofs rest on the BN254 curve, which counts as insecure. A forged withdrawal still needs a registered enclave, which checks every balance itself. Anyone can rebuild the enclave's code.",
+      improvement: {
+        to: 'good',
+        text: 'Deploy a version whose withdrawals need a second proof that does not rest on BN254.',
+      },
+      sources: [
+        {
+          contract: 'OxidePortal',
+          title: 'A withdrawal needs the proof and an enclave signature',
+        },
+        {
+          title: 'Advisory of the Ethereum Foundation',
+          url: BN254_ADVISORY_URL,
+        },
+        {
+          title: 'The enclave compares what goes in and out',
+          url: `${OXIDE}yarn-project/tee-enclave/src/signer.ts#L502-L507`,
+        },
+      ],
+    },
   },
 })
 

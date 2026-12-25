@@ -1,6 +1,5 @@
-import { defineParties, getForgingCost, setupPower } from '../../common/parties'
+import { curvePower, defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 // The ambire-common submodule of Ambire 7.3.2 (tag v7.3.2 at 0dad330), whose
@@ -183,9 +182,8 @@ export function privacyPoolsParties(multisig: string) {
           },
         ],
       },
-      safety: setupPower(
-        TRUSTED_SETUPS.PrivacyPools,
-        getForgingCost(TRUSTED_SETUPS.PrivacyPools, 'withdrawals'),
+      safety: curvePower(
+        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pools.',
         { immutable: true },
       ),
     },

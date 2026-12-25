@@ -1,7 +1,6 @@
 import { formatSeconds } from '@l2beat/shared-pure'
-import { defineParties, getForgingCost, setupPower } from '../../common/parties'
+import { curvePower, defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 const CIRCUITS =
@@ -158,9 +157,8 @@ export function tornadoCashParties(governanceDelay: number) {
           },
         ],
       },
-      safety: setupPower(
-        TRUSTED_SETUPS.TornadoCash,
-        getForgingCost(TRUSTED_SETUPS.TornadoCash, 'withdrawals'),
+      safety: curvePower(
+        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pools.',
         { immutable: true },
       ),
     },

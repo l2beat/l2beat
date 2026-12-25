@@ -3,7 +3,7 @@
  * 2026-12-06. Project warnings and the BN254 tag in the ZK catalog cite it,
  * so it lives in one place and reads the same everywhere.
  */
-const BN254_ADVISORY_URL =
+export const BN254_ADVISORY_URL =
   'https://blog.ethereum.org/2026/12/06/bn254-security-warning'
 
 /** Opens every warning about BN254. Markdown, for banners and tooltips. */

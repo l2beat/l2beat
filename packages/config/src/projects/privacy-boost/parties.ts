@@ -1,6 +1,5 @@
-import { defineParties, getForgingCost, setupPower } from '../../common/parties'
+import { curvePower, defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 const PROTOCOL =
@@ -188,9 +187,8 @@ export function privacyBoostParties(multisig: string, delay: string) {
           },
         ],
       },
-      safety: setupPower(
-        TRUSTED_SETUPS.PrivacyBoostv3,
-        getForgingCost(TRUSTED_SETUPS.PrivacyBoostv3, 'withdrawals'),
+      safety: curvePower(
+        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool.',
       ),
     },
   })

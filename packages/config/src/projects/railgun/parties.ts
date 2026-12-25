@@ -1,12 +1,10 @@
 import { formatSeconds } from '@l2beat/shared-pure'
 import {
+  curvePower,
   defineParties,
-  getForgingCost,
   noticeSentiment,
-  setupPower,
 } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep } from '../../types'
 
 const RAILOXIDE =
@@ -201,9 +199,8 @@ export function railgunParties(v: {
           },
         ],
       },
-      safety: setupPower(
-        TRUSTED_SETUPS.Railgun,
-        getForgingCost(TRUSTED_SETUPS.Railgun, 'withdrawals'),
+      safety: curvePower(
+        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool.',
       ),
     },
   })

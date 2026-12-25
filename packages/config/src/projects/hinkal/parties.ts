@@ -1,6 +1,5 @@
-import { defineParties, setupPower } from '../../common/parties'
+import { curvePower, defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
 
 export const CIRCUITS_REPOSITORY =
@@ -216,9 +215,8 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           },
         ],
       },
-      safety: setupPower(
-        TRUSTED_SETUPS.Hinkal,
-        'One unnamed contributor ran the weaker phase of the trusted setup. If they kept its secret, they can forge withdrawals and empty the pool.',
+      safety: curvePower(
+        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool. The one unnamed contributor to the weaker phase of the trusted setup can too, if they kept its secret.',
       ),
     },
   })

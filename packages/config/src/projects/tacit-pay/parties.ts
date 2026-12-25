@@ -1,7 +1,6 @@
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
-import { defineParties, setupPower } from '../../common/parties'
+import { curvePower, defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
 
 export const REFERENCE_PAGE = 'eth:0x0000000d42137547140b0812E1178F025e08bc49'
@@ -198,9 +197,8 @@ export const tacitPayParties = defineParties({
         },
       ],
     },
-    safety: setupPower(
-      TRUSTED_SETUPS.TacitPay,
-      'One party could have made 175 of the 176 contributions to the second phase of the trusted setup. With the secret of the last contributor it can forge withdrawals.',
+    safety: curvePower(
+      'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool. The trusted setup is weak too, since one party could have made 175 of its 176 contributions.',
       { immutable: true },
     ),
   },

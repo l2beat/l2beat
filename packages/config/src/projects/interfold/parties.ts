@@ -1,5 +1,4 @@
-import { defineParties, setupPower } from '../../common/parties'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
+import { curvePower, defineParties } from '../../common/parties'
 import type { PrivacyAdviceStep } from '../../types'
 
 const GOV =
@@ -214,23 +213,9 @@ export function interfoldParties(v: {
           },
         ],
       },
-      // The ballot and decryption proofs use Aztec Ignition (176 participants).
-      // The tally proof uses challenge_0085 of the Perpetual Powers of Tau, so
-      // 84 contributions. The weaker setup decides.
-      safety: {
-        ...setupPower(
-          TRUSTED_SETUPS.Halo2KZG,
-          'Whoever holds the secrets of all 84 contributions to the trusted setup of the tally proof can forge the result of a vote. A forged proof cannot touch your locked FOLD.',
-        ),
-        sources: [
-          {
-            title:
-              'The tally verifier holds the setup point after contribution 84',
-            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#trusted-setup-of-the-tally',
-            checked: '2026-12-24',
-          },
-        ],
-      },
+      safety: curvePower(
+        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge ballots in your name and the result of a vote. A forged proof cannot touch your locked FOLD.',
+      ),
     },
   })
 }

@@ -1,6 +1,6 @@
-import { defineParties, setupPower } from '../../common/parties'
+import { curvePower, defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
-import type { PrivacyAdviceStep, TrustedSetup } from '../../types'
+import type { PrivacyAdviceStep } from '../../types'
 
 const SRC =
   'https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/'
@@ -16,7 +16,7 @@ const RELEASE = {
   text: 'Publish the private layer of the hosted app or drop it. Put each release on IPFS with a build recipe that gives the same hash.',
 } as const
 
-export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
+export function zkapiParties(v: { noteTtl: string }) {
   return defineParties({
     scope:
       'Deposit ETH, query the default model through Open Anonymity chat and withdraw the unused balance.',
@@ -176,9 +176,8 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
           },
         ],
       },
-      safety: setupPower(
-        setup,
-        'One party ran the trusted setup alone. If it kept the secret, it can forge withdrawals and empty the vault.',
+      safety: curvePower(
+        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the vault. The one party that ran the trusted setup can too, if it kept the secret.',
         { immutable: true },
       ),
     },
