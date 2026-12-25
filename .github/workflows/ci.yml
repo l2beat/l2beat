@@ -15,6 +15,14 @@ on:
 # result, and pull requests replay the results of the tasks whose inputs
 # match main's. Only main can write, so a pull request cannot plant a result
 
+env:
+  # The frontend's images are 63 of the 97 MB a checkout downloads. Jobs that
+  # never read them leave them out. Not for jobs that run a frontend task:
+  # turbo hashes the files it finds, so theirs would stop matching main's
+  WITHOUT_FRONTEND_STATIC: |
+    /*
+    !/packages/frontend/static/
+
 jobs:
   build-backend:
     name: Build backend container image
@@ -24,6 +32,10 @@ jobs:
       - parallel:
           - name: Check out code
             uses: actions/checkout@v6
+            with:
+              filter: blob:none
+              sparse-checkout-cone-mode: false
+              sparse-checkout: ${{ env.WITHOUT_FRONTEND_STATIC }}
           - name: Set up Docker.io mirror
             uses: docker/setup-buildx-action@v4
             with:
@@ -101,6 +113,10 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v6
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.WITHOUT_FRONTEND_STATIC }}
 
       - name: Check whether the change reaches this job
         id: affected
@@ -128,6 +144,10 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v6
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.WITHOUT_FRONTEND_STATIC }}
 
       - name: Check whether the change reaches this job
         id: affected
@@ -151,6 +171,10 @@ jobs:
       - parallel:
           - name: Check out code
             uses: actions/checkout@v6
+            with:
+              filter: blob:none
+              sparse-checkout-cone-mode: false
+              sparse-checkout: ${{ env.WITHOUT_FRONTEND_STATIC }}
           - name: Set up Docker.io mirror
             uses: docker/setup-buildx-action@v4
             with:
@@ -400,6 +424,10 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v6
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.WITHOUT_FRONTEND_STATIC }}
 
       - name: Check whether the change reaches this job
         id: affected
