@@ -29,6 +29,12 @@ export default defineConfig(({ command }) => {
       manifest: true,
       // Lets visitors keep the chunks a deploy didn't change
       chunkImportMap: true,
+      modulePreload: {
+        // The server already preloads what a page needs, see PagePreloads.
+        // Chrome 89 to 104 would download each file twice, under two names.
+        resolveDependencies: (chunk, dependencies) =>
+          /\/\w+Page-[^/]+\.js$/.test(chunk) ? [] : dependencies,
+      },
       rolldownOptions: {
         output: {
           // A threshold of 8 kB of source cut a project page from 166 chunks

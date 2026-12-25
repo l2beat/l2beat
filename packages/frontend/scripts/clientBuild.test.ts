@@ -49,16 +49,19 @@ describe('client build', function () {
 
   // Browsers keep a name for a year, so other bytes under it would never load.
   it('names each chunk by its final bytes', () => {
-    const chunks = Object.values(importMap()).filter((url) =>
+    const chunks = Object.entries(importMap()).filter(([, url]) =>
       url.endsWith('.js'),
     )
 
     expect(chunks.length).toBeGreaterThan(100)
-    for (const url of chunks) {
+    for (const [stable, url] of chunks) {
       const code = readFileSync(
         path.join(dir, 'original', url.replace('/static/', '')),
       )
-      const hash = createHash('sha256').update(code).digest('base64url')
+      const hash = createHash('sha256')
+        .update(stable)
+        .update(code)
+        .digest('base64url')
       expect(url).toInclude(`-${hash.slice(0, 8)}.js`)
     }
   })

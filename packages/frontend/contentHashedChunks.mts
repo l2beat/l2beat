@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, renameSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import type { Plugin } from 'vite'
+import { checkClientBuild } from './checkClientBuild.mts'
 import { CLIENT_BASE_PATH } from './src/paths.mts'
 
 const IMPORT_MAP_TAG = /<script type="importmap">.*?<\/script>\n?/s
@@ -29,6 +30,7 @@ export function contentHashedChunks(): Plugin {
         rewrite(file, (text) => replaceNames(text, newNames))
       }
       rewrite(htmlPath, moveImportMapBeforePreloads)
+      checkClientBuild(dir)
     },
   }
 }
@@ -37,25 +39,21 @@ export function contentHashedChunks(): Plugin {
  * Vite writes preload lists into chunks after it has hashed them, so a chunk
  * can change and keep its name (vitejs/vite#24138). Browsers keep a name for a
  * year, so they would run the old code. The final bytes make a name that
- * can't go stale.
+ * can't go stale. The stable name keeps chunks with equal bytes apart.
  */
 function renameByContent(dir: string, importMapPath: string) {
   const { imports } = JSON.parse(readFileSync(importMapPath, 'utf-8')) as {
     imports: Record<string, string>
   }
-  const chunks = Object.values(imports)
-    .filter((url) => url.endsWith('.js'))
-    .map((url) => url.slice(CLIENT_BASE_PATH.length))
-
   const newNames = new Map<string, string>()
-  for (const chunk of chunks) {
+  for (const [stable, url] of Object.entries(imports)) {
+    if (!url.endsWith('.js')) continue
+    const chunk = url.slice(CLIENT_BASE_PATH.length)
     const code = readFileSync(path.join(dir, chunk), 'utf-8')
-    // Once renamed, a chunk is reachable through the import map alone
-    const pinned = chunks.find((name) => code.includes(path.basename(name)))
-    if (pinned) {
-      throw new Error(`${chunk} refers to ${pinned} and not to its stable name`)
-    }
-    const hash = createHash('sha256').update(code).digest('base64url')
+    const hash = createHash('sha256')
+      .update(stable)
+      .update(code)
+      .digest('base64url')
     const newName = chunk.replace(/-[\w-]{8}\.js$/, `-${hash.slice(0, 8)}.js`)
     renameSync(path.join(dir, chunk), path.join(dir, newName))
     newNames.set(path.basename(chunk), path.basename(newName))

@@ -13,6 +13,7 @@ import { createServerPageRouter } from '../pages/ServerPageRouter'
 import {
   CLIENT_ASSETS_OUTPUT_DIR,
   CLIENT_ASSETS_PATH,
+  CLIENT_IMPORT_MAP_PATH,
   CLIENT_TEMPLATE_PATH,
 } from '../paths.mjs'
 import type {
@@ -40,6 +41,7 @@ import { createMarkdownAlternatesRouter } from './routers/MarkdownAlternatesRout
 import { createMigratedProjectsRouter } from './routers/MigratedProjectsRouter'
 import { createRobotsRouter } from './routers/RobotsRouter'
 import { createSitemapRouter } from './routers/SitemapRouter'
+import { createStableNamesRouter } from './routers/StableNamesRouter'
 import { createSupersededBadgeRouter } from './routers/SupersededBadgeRouter'
 import { createTrpcRouter } from './routers/TrpcRouter'
 
@@ -83,6 +85,10 @@ export function createServer(baseLogger: Logger, options: ServerOptions) {
       CLIENT_ASSETS_PATH,
       sirv(CLIENT_ASSETS_OUTPUT_DIR, { maxAge: 31536000, immutable: true }),
     )
+    const { imports } = JSON.parse(
+      readFileSync(CLIENT_IMPORT_MAP_PATH, 'utf-8'),
+    )
+    app.use('/', createStableNamesRouter(imports))
     app.use(
       '/static',
       sirv('./dist/static', { maxAge: 31536000, immutable: true }),
