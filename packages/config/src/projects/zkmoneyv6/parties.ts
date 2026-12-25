@@ -131,9 +131,10 @@ export const zkmoneyv6Parties = defineParties({
     liveness: {
       sentiment: 'warning',
       text: "Every withdrawal and refund needs a registered enclave's signature. If all signers stop, anyone whom AWS accepts as a customer can register another. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof.",
+
       improvement: {
         to: 'good',
-        text: 'Deploy portals that release funds without an enclave after a fixed wait. Bring forced transactions without a bond to the next Aztec rollup.',
+        text: 'Deploy portals that release funds without an enclave after at most 7 days. Let the next Aztec rollup force transactions without a bond or a block proof from the user.',
       },
       sources: [
         {

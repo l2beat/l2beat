@@ -104,9 +104,10 @@ export const umbraParties = defineParties({
     safety: {
       sentiment: 'warning',
       text: "The payer's RPC provider can swap the public keys it returns and redirect that one payment. Your own provider can quote a false gas price and burn one withdrawal as fees.",
+
       improvement: {
         to: 'good',
-        text: "Let the payer's app verify the registered keys with a light client, without the fallback to the indexer. Cap the gas a withdrawal can spend.",
+        text: "Let the payer's app verify the registered keys with a light client, without the fallback to the indexer. Refuse a gas cost above the one the user has seen.",
       },
       sources: [
         {

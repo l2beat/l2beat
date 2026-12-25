@@ -33,10 +33,10 @@ Bramble is an open-source Chromium extension from Starknet Holdings. Each GitHub
 
 ### Network
 
-Bramble's gateway forwards note discovery to StarkWare and submits private transactions through AVNU's paymaster. Starknet Holdings' explorer Starkscan supplies activity, NFTs and staking.
+By default Bramble sends your viewing key to Starknet Holdings' gateway, which passes it to StarkWare to find your notes. The gateway submits private transactions through AVNU's paymaster. Starknet Holdings' explorer Starkscan supplies activity, NFTs and staking.
 
 The settings accept your own RPC, discovery service, [prover](https://github.com/starkware-libs/sequencer/tree/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover) and paymaster. The prover needs heavy hardware. Bramble still falls back to the gateway's RPC and asks it to sponsor each deposit to your own balance.
 
 ### Fees
 
-Every pool transaction pays a fixed STRK fee plus gas. The multisigs can change the fee at any time. Paymasters take their cost from your notes.
+Every pool transaction pays a fixed STRK fee plus gas. The 7/12 and 2/4 multisigs can change the fee at any time. Paymasters take their cost from your notes.

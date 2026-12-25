@@ -108,9 +108,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       liveness: {
         sentiment: 'bad',
         text: "0xbow publishes the approval list (ASP) that every private withdrawal needs and runs the only relayer in the app. Ethereum shows only the list's root and IPFS address. We found no other copy.",
+
         improvement: {
           to: 'warning',
-          text: 'Publish every change to the approval list on Ethereum.',
+          text: 'Publish every change to the approval list on Ethereum and let the app read it there.',
         },
         sources: [
           {
@@ -146,9 +147,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       privacy: {
         sentiment: 'bad',
         text: `0xbow can publish an approval list (ASP) that holds your deposit and decoys the app cannot recognise. Your next withdrawal then reveals your deposit. The ${multisig} multisig can change the vault at once to the same effect.`,
+
         improvement: {
           to: 'warning',
-          text: `Prove with each list that it covers at least 50 depositors of ETH and let the app refuse any other. Delay every change by the ${multisig} multisig by 7 days.`,
+          text: 'Prove with each list that it covers at least 50 depositors of 0.1 ETH or more and let the app refuse any other. Delay every change by the 2/4 multisig by 7 days.',
         },
         sources: [
           {

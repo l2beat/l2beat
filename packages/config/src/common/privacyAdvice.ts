@@ -40,9 +40,9 @@ export const ADVICE_SNIPPETS = {
   largestPool: 'Use the pool with the most depositors.',
   commonAmounts: 'Split your total into common amounts.',
   /** Set `randomWait` on its step, so the page draws the time. */
-  wait: 'Wait a random time before exiting. Exit only after many others have moved funds in and out.',
+  wait: 'Wait a random time. If few others have used the pool since your deposit, wait longer.',
   freshAddress:
-    'Send each exit to a fresh address and spend from it with a separate wallet.',
+    'Use a fresh address each time and spend from it with a separate wallet.',
   /** Hosted web apps that work in Tor Browser. */
   torBrowser: `Open the app in ${toolLink('torBrowser')}.`,
   /** Native apps and anything else Tor Browser cannot run. */

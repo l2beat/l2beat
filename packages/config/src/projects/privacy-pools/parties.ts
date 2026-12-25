@@ -86,9 +86,10 @@ export function privacyPoolsParties(multisig: string) {
       liveness: {
         sentiment: 'bad',
         text: '0xbow publishes the approval list (ASP) that every private withdrawal needs. Ethereum shows only its root and IPFS address. We found no other copy.',
+
         improvement: {
           to: 'warning',
-          text: 'Publish every change to the approval list on Ethereum.',
+          text: 'Publish every change to the approval list on Ethereum and let the app read it there.',
         },
         sources: [
           {

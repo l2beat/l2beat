@@ -1,4 +1,4 @@
-A {{adminMultisigStats}} admin multisig can upgrade the pool, the registries and the AuditGateway without delay. It can replace all five verifiers. It can appoint auditors, who can read the balance and past payments of any account. It can raise the withdrawal fee and the portal fee to 10% each.
+A {{adminMultisigStats}} admin multisig can upgrade the pool, the registries and the AuditGateway without delay. It can replace all five verifiers. It can appoint auditors, who can read the balance and past payments of any account. None is appointed today. It can raise the withdrawal fee and the portal fee to 10% each.
 
 A {{operatorMultisigStats}} operator multisig chooses which relays can submit payments. The treasury multisig has the same signers and threshold. Two of them also sit on the admin multisig.
 

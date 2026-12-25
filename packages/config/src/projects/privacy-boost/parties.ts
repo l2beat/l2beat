@@ -80,7 +80,7 @@ export function privacyBoostParties(multisig: string, delay: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "The wallet works only while Sunnyside Labs' server and Alchemy answer. It has no setting to replace either.",
+        text: "The wallet works only while Sunnyside Labs' server and Alchemy answer. It has no setting to replace either. Leaving without them publishes your account.",
         improvement: {
           to: 'warning',
           text: "Publish the server's code. Let users choose their own server and RPC provider.",
@@ -96,9 +96,10 @@ export function privacyBoostParties(multisig: string, delay: string) {
       safety: {
         sentiment: 'warning',
         text: "Sunnyside Labs' server names the keys behind your payee's wallet address. It can name its own keys and receive that payment. A withdrawal to a public address goes where you typed.",
+
         improvement: {
           to: 'good',
-          text: "Publish each user's receiving keys onchain, signed by their wallet. Check them before each payment.",
+          text: "Let the app check the payee's keys against a signature from the payee's wallet.",
         },
         sources: [
           {
@@ -117,9 +118,10 @@ export function privacyBoostParties(multisig: string, delay: string) {
       privacy: {
         sentiment: 'bad',
         text: `Sunnyside Labs' enclave, whose code is unpublished, reads every transfer and note. The contracts accept transfers only from the company's relay. The ${multisig} multisig can appoint auditors who can read past payments too.`,
+
         improvement: {
           to: 'warning',
-          text: 'Let the contracts accept only an attested enclave that users can rebuild. Delay every admin change by 7 days and keep earlier activity closed to new auditors.',
+          text: 'Accept only an attested enclave that users can rebuild and open only later payments to a new auditor. Delay every admin change by 7 days and let users withdraw privately without the relay.',
         },
         sources: [
           {
@@ -136,9 +138,10 @@ export function privacyBoostParties(multisig: string, delay: string) {
       liveness: {
         sentiment: 'bad',
         text: `The relay can refuse your payment or withdrawal. A forced withdrawal publishes your account and needs a proof that no released tool builds. The ${multisig} multisig can block every exit with an upgrade.`,
+
         improvement: {
           to: 'warning',
-          text: 'Let users prove and submit private withdrawals themselves. Delay every change by both multisigs by 7 days.',
+          text: 'Let users prove and submit private payments and withdrawals themselves. Delay every change by the admin and operator multisigs by 7 days.',
         },
         sources: [
           {
@@ -151,10 +154,11 @@ export function privacyBoostParties(multisig: string, delay: string) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${multisig} multisig can upgrade the pool at once and take the pooled funds. Leaving without the relay takes ${delay}.`,
+        text: `The ${multisig} multisig can upgrade the pool at once and take the pooled funds. Without the relay you leave only with your own software, after ${delay}.`,
+
         improvement: {
           to: 'warning',
-          text: 'Let users prove and submit private withdrawals themselves. Delay every change by both multisigs by 7 days.',
+          text: 'Let users prove and submit private payments and withdrawals themselves. Delay every change by the admin and operator multisigs by 7 days.',
         },
         sources: [
           { section: 'upgrades-and-governance' },
@@ -193,6 +197,15 @@ export function privacyBoostParties(multisig: string, delay: string) {
 }
 
 export const privacyBoostAdvice: PrivacyAdviceStep[] = [
+  {
+    name: 'Deposit',
+    text: 'Deposit a common amount of WETH such as 0.1.',
+  },
+  {
+    name: 'Wait',
+    text: A.wait,
+    randomWait: true,
+  },
   {
     name: 'Withdraw',
     text: `Withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,

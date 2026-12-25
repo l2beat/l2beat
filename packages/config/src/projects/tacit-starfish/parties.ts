@@ -120,9 +120,10 @@ export const tacitStarfishParties = defineParties({
     liveness: {
       sentiment: 'warning',
       text: 'The page sends a deposit only after a leader, who builds the blocks, accepts it. Tacit runs the only one it lists. If Tacit refuses, you have to run a leader yourself on a large server.',
+
       improvement: {
         to: 'good',
-        text: 'Let the page deposit when no leader answers.',
+        text: 'Let the page deposit when no leader accepts.',
       },
       sources: [
         {
@@ -137,7 +138,7 @@ export const tacitStarfishParties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: 'Your proof fixes recipient and payout. The page asks Ethereum endpoints what a share of the pool is worth. If all of them understate it, one payment can take most of your balance while the page shows less.',
+      text: 'The page asks Ethereum endpoints what a share of the pool is worth. If all of them understate it, one payment can take most of your balance while the page shows less.',
       improvement: {
         to: 'warning',
         text: 'Let the page refuse a rate below 1.',
@@ -194,9 +195,10 @@ export const tacitStarfishParties = defineParties({
     privacy: {
       sentiment: 'bad',
       text: 'Breaking elliptic curves opens no note of an account made from 24 words. Your withdrawal still hides among only about 40 addresses.',
+
       improvement: {
         to: 'warning',
-        text: 'Reach 50 depositors of at least 0.1 ETH whose accounts come from 24 words.',
+        text: 'Open new accounts only from 24 words. Reach 50 new depositors of at least 0.1 ETH.',
       },
       sources: [
         {
@@ -226,7 +228,7 @@ export const tacitStarfishParties = defineParties({
 export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Open the [reviewed page](${PAGE_LINK}) in ${toolLink('torBrowser')} and save it as "Web Page, HTML only". Import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
+    text: `Open the [reviewed page](${PAGE_LINK}) in ${toolLink('torBrowser')} and save it as "Web Page, HTML only", since the live page can change. Import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
     outside: true,
   },
   {

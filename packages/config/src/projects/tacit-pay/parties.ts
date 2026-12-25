@@ -123,7 +123,7 @@ export const tacitPayParties = defineParties({
     },
     liveness: {
       sentiment: 'good',
-      text: 'If the relay refuses, you can send the withdrawal from a wallet that has no link to your deposit. Open the page from your own IPFS node for that. Wallets do not reach a saved file.',
+      text: 'If the relay refuses, you can send the withdrawal from a wallet that has no link to your deposit. Open the page from your own IPFS node for that. A wallet cannot connect to a file opened from disk.',
       sources: [
         { title: 'Switch to your own wallet', url: PAGE + '#L5564-L5575' },
         {
@@ -182,9 +182,10 @@ export const tacitPayParties = defineParties({
     privacy: {
       sentiment: 'bad',
       text: 'Breaking elliptic curves opens the notes of every account that comes from the signature of a used wallet. Accounts from a random key still hide among only 12 addresses.',
+
       improvement: {
         to: 'warning',
-        text: 'Let tacit.finance fill every unused output with an empty note, as anon.wei does. Reach 50 depositors whose accounts come from a random key.',
+        text: 'Open new accounts only from a random key and let every wallet fill unused outputs. Reach 50 new depositors of at least 0.1 ETH.',
       },
       sources: [
         {
@@ -199,7 +200,7 @@ export const tacitPayParties = defineParties({
     },
     safety: setupPower(
       TRUSTED_SETUPS.TacitPay,
-      'The second phase of the trusted setup has 176 contributions. Almost all are anonymous and could come from one party, which could then forge withdrawals.',
+      'One party could have made 175 of the 176 contributions to the second phase of the trusted setup. With the secret of the last contributor it can forge withdrawals.',
       { immutable: true },
     ),
   },
@@ -208,12 +209,12 @@ export const tacitPayParties = defineParties({
 export const tacitPayAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Open [anon.wei](https://anon.wei.limo/) in ${toolLink('torBrowser')}, save it as "Web Page, HTML only" and import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
+    text: `Open [anon.wei](https://anon.wei.limo/) in ${toolLink('torBrowser')}, save it as "Web Page, HTML only" and import the file into ${toolLink('ipfsDesktop')}. The live page can change, a saved copy cannot. Its CID must be \`${PAGE_CID}\`.`,
     outside: true,
   },
   {
     name: 'Second account',
-    text: `Make a random key of 64 characters from 0-9 and a-f, for example with \`openssl rand -hex 32\`. Open the saved file in ${toolLink('torBrowser')}, choose "Paste a key instead" and copy the account's Tacit address. Keep the key, which alone opens this account.`,
+    text: `Make a random key of 64 characters from 0-9 and a-f, for example with \`openssl rand -hex 32\`. Open the saved file in ${toolLink('torBrowser')}, choose "Paste a key instead" and copy the account's Tacit address. Keep the key. If you lose it, the funds are lost.`,
     outside: true,
   },
   {

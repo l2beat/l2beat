@@ -38,11 +38,11 @@ Wallets do not connect to a file opened from disk. They connect to a copy in IPF
 
 The app reads the chain from Tacit's Ethereum endpoint, two public ones and those in an onchain registry. It rebuilds every block from Ethereum's logs and compares the result with the chain contract. The endpoints also report what a pool share is worth.
 
-Payments, fee quotes and address lookups go to the leaders you switch on, by default only Tacit's. You can add a leader by its URL. Tacit's node passes waiting payments on to a second leader.
+Payments, fee quotes and address lookups go to the leaders you switch on, by default only Tacit's. You can add a leader by its URL. Tacit's node passes waiting payments on to a second leader, which announces no address for users.
 
 ### Your own node
 
-With "Trust only my own node" in the settings, your node replaces all Ethereum endpoints. Tor Browser blocks a local node [until you change two settings](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#a-false-pool-rate).
+With "Trust only my own node" in the settings, your node replaces all Ethereum endpoints. No one else can then understate what your share is worth. Tor Browser blocks a local node [until you change two settings](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#a-false-pool-rate).
 
 A page opened from disk forgets its settings when it closes. A saved settings file restores them.
 
@@ -52,9 +52,9 @@ The app can swap other tokens into a deposit and a withdrawal into other tokens.
 
 ### Exits
 
-If the leader skips a payment for an hour or does not answer, the app lets you post it to Ethereum for 0.001 to 0.01 ETH. This shows the sending wallet and a withdrawal's recipient and amount. Blocks must take it in queue order after an hour. After a 7-day stall a block can skip it.
+If the leader skips a payment for an hour or does not answer, the app lets you post it to Ethereum for 0.001 to 0.01 ETH. This shows the sending wallet and a withdrawal's recipient and amount. After an hour the next block has to include it in queue order. Only a block after a 7-day standstill can leave it out.
 
-If it waits 30 days, or up to a year behind a full queue, anyone can freeze the chain. You then withdraw each note from the contract with an Ethereum node that serves old logs. It publishes two keys that link all your payments.
+If it waits 30 days, or up to a year behind a full queue, anyone can close the chain for good. Everyone then withdraws each note from the contract, which takes an Ethereum node that serves old logs. A withdrawal publishes two keys that link all your payments.
 
 ### Fees
 

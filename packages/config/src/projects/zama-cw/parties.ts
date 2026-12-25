@@ -32,9 +32,10 @@ export function zamaCwParties(v: {
       privacy: {
         sentiment: 'warning',
         text: 'The amounts you wrap and unwrap are public. They cap what you can have paid. A new address that wraps 100 USDC pays at most 100 cUSDC.',
+
         improvement: {
           to: 'good',
-          text: 'Let users wrap and unwrap through a shared pool that hides which cUSDC account an amount belongs to.',
+          text: 'Let users wrap and unwrap through a shared pool that hides which cUSDC account an amount belongs to. Reach 1,000 users in it.',
         },
         sources: [
           {
@@ -175,7 +176,7 @@ export function zamaCwParties(v: {
     codebreaker: {
       privacy: {
         sentiment: 'bad',
-        text: 'Breaking elliptic curves recovers wallet and governance keys. While the decryption operators answer, those keys open past amounts.',
+        text: 'Breaking elliptic curves reveals your wallet key and the governance keys. With either, an attacker can ask the operators to decrypt your past amounts.',
         improvement: {
           to: 'warning',
           text: 'Let each permission to decrypt a past amount expire. Keep governance from granting new ones for past amounts.',
@@ -201,7 +202,7 @@ export function zamaCwParties(v: {
       // input, so a forged one can hold values that break the balance check.
       safety: {
         sentiment: 'bad',
-        text: 'Every encrypted amount carries a proof. A forged one can mint cUSDC and drain the USDC behind it. Forging takes the setup secrets of at most 13 decryption operators, fewer than the 30 we ask for.',
+        text: 'Every encrypted amount carries a proof. With the setup secrets of 13 operators at most, an attacker can forge one, mint cUSDC and drain the USDC. We ask for at least 30 contributions.',
         improvement: {
           to: 'warning',
           text: 'Hold an announced, open ceremony with at least 30 publicly identified contributors. Publish every contribution.',

@@ -203,7 +203,7 @@ export const privacyBoost: BaseProject = {
   addedAt: UnixTime.fromDate(new Date('2026-08-18')),
   discoveryInfo: getDiscoveryInfo([discovery]),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} The pool checks its Groth16 proofs on BN254. The admin multisig can replace all five verifiers at once.`,
+    yellowWarning: `${BN254_ADVISORY} The pool checks its Groth16 proofs on BN254. Whoever breaks the curve can forge withdrawals and empty the pool. The admin multisig can replace all five verifiers at once.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -227,7 +227,7 @@ export const privacyBoost: BaseProject = {
         maxForcedInputs: String(maxForcedInputs),
         giftRoutes: publicGiftExitLive
           ? 'Both run through the relay or through a public gift exit.'
-          : 'Both run through the relay. The public gift exit reverts because its verifier holds no key.',
+          : 'Both run through the relay. The public route does not work, because its verifier holds no key.',
       },
     ),
     links: {

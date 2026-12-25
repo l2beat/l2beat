@@ -146,7 +146,8 @@ export const zcashNearIntentsParties = defineParties({
     liveness: {
       sentiment: 'bad',
       text: 'Any of seven single keys can halt all swaps at once. Only the 3/5 NEAR Intents multisig can resume them.',
-      improvement: ATOMIC_SETTLEMENT,
+      // Zcash's miners could still skip a transaction, as on the Monero page.
+      improvement: { ...ATOMIC_SETTLEMENT, to: 'warning' },
       sources: [
         {
           title: 'The role holders and how to read them',

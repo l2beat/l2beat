@@ -111,7 +111,7 @@ export const hinkal: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   ossificationHistory: discovery.getOssificationHistory(SINCE_TIMESTAMP),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 transaction proofs on BN254. A Safe can replace the verifiers after a timelock of ${formatSeconds(timelockDelay, { fullUnit: true })}.`,
+    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 transaction proofs on BN254. Whoever breaks the curve can forge withdrawals and empty the pool. A Safe can replace the verifiers after a timelock of ${formatSeconds(timelockDelay, { fullUnit: true })}.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,

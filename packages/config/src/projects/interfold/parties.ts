@@ -186,9 +186,10 @@ export function interfoldParties(v: {
       privacy: {
         sentiment: 'warning',
         text: 'Breaking elliptic curves leaves recorded ballots encrypted. It lets an attacker submit one ballot per vote as the total. The ciphernodes then decrypt that ballot and publish a false result.',
+
         improvement: {
           to: 'good',
-          text: 'Have ciphernodes recompute the total before they decrypt it. Accept only ballots with post-quantum signatures and proofs.',
+          text: 'Prove the winning option without publishing the total of each option. Have ciphernodes recompute that total before they decrypt it, and accept only post-quantum signatures and proofs.',
         },
         sources: [
           {

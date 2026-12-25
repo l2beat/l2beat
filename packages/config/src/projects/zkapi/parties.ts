@@ -135,7 +135,7 @@ export function zkapiParties(setup: TrustedSetup, v: { noteTtl: string }) {
       liveness: {
         sentiment: 'bad',
         text: 'The owner, a single key, can pause deposits and new withdrawals without notice. An escape, the exit without Open Anonymity, still completes if it started before the pause.',
-        improvement: SELF_RECOVERY,
+        improvement: { ...SELF_RECOVERY, to: 'good' },
         sources: [
           {
             contract: 'ZkApiVault',

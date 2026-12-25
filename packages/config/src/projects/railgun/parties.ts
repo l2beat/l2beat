@@ -30,11 +30,11 @@ export function railgunParties(v: {
   } as const
   return defineParties({
     scope:
-      'Shield ETH, pay another Railgun user and unshield ETH to a fresh address on Ethereum with RailOxide.',
+      'Shield ETH, pay another Railgun user and unshield ETH to a fresh address on Ethereum with RailOxide for Linux.',
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'Each unshield names the note tree it spends from. In the current tree at most 915 addresses could have made the same 0.1 ETH unshield. Earlier trees have 2,500 to 6,400.',
+        text: 'Each unshield names the note tree it spends from. New shields enter the current tree, where at most 915 addresses could have made the same 0.1 ETH unshield. Earlier trees have 2,500 to 6,400.',
         improvement: {
           to: 'good',
           text: 'Hide which tree an unshield spends from.',
@@ -142,7 +142,7 @@ export function railgunParties(v: {
       },
     },
     keyholders: {
-      who: 'RAIL voters. Nine addresses can each reach the quorum alone.',
+      who: 'RAIL voters. Nine addresses each hold enough votes for the quorum.',
       privacy: {
         sentiment,
         text: `RAIL voters can change the pool to make every unshield name the shield it came from. The change takes effect ${notice} after they call the vote.`,
@@ -185,9 +185,10 @@ export function railgunParties(v: {
       privacy: {
         sentiment: 'bad',
         text: 'Breaking elliptic curves opens every note and links past payments.',
+
         improvement: {
           to: 'warning',
-          text: 'Encrypt notes to random post-quantum keys in every wallet. Reach 50 depositors who use them.',
+          text: 'Encrypt notes to random post-quantum keys. Reach 50 depositors who use them.',
         },
         sources: [
           {
@@ -216,7 +217,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Connect',
-    text: `Before you unlock a wallet, add a ${toolLink('ethereumNode', 'local Ethereum node')} in RailOxide as the direct endpoint for reads. Remove all public endpoints except one and leave only Submit on for it.`,
+    text: `Before you unlock a wallet, add a ${toolLink('ethereumNode', 'local Ethereum node')} in RailOxide as the direct endpoint for reads. Keep one public endpoint and switch off everything on it except Submit.`,
     outside: true,
   },
   {
@@ -230,7 +231,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Pay in ETH on Ethereum. In a swap through NEAR Intents the operator 1Click holds your funds until delivery.',
+    text: 'Pay in ETH on Ethereum. Skip swaps through NEAR Intents, where the operator 1Click holds your funds until delivery.',
   },
   {
     name: 'Unshield',

@@ -175,7 +175,7 @@ export const railgun: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   ossificationHistory: discovery.getOssificationHistory(),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} The pool checks every Groth16 transaction proof on BN254. RAIL stakers can upgrade the pool and its verifiers by a vote, which waits ${formatSeconds(executionStartOffset, { fullUnit: true })} before it can execute.`,
+    yellowWarning: `${BN254_ADVISORY} The pool checks every Groth16 transaction proof on BN254. Whoever breaks the curve can forge withdrawals and empty the pool. RAIL voters can replace the pool and its verifiers ${formatSeconds(executionStartOffset, { fullUnit: true })} after they call a vote.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,

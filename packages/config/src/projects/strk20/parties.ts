@@ -57,7 +57,7 @@ export const strk20Parties = defineParties({
     },
   },
   servers: {
-    who: "Starknet Holdings' gateway, StarkWare's discovery service, AVNU's paymaster and the screener",
+    who: "Starknet Holdings' gateway, StarkWare's discovery service and AVNU's paymaster",
     privacy: {
       sentiment: 'bad',
       text: "Starknet Holdings' gateway receives your viewing key, which opens your whole history. Payments and withdrawals can avoid that with your own discovery service and prover. Deposits cannot.",
@@ -84,7 +84,7 @@ export const strk20Parties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: 'A deposit needs a signature from the screener, which serves only provers it has registered. If it refuses, you cannot deposit. You can run your own prover for payments and withdrawals.',
+      text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses to prove yours, you cannot deposit. You can run your own prover for payments and withdrawals.',
       improvement: {
         to: 'warning',
         text: 'Let the screener sign deposits that users prove themselves.',
@@ -104,7 +104,7 @@ export const strk20Parties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'Your signature fixes recipient, amount and fee, but never expires. Starknet Holdings can report a payment as failed, hide the note it spends and execute it next to your second try.',
+      text: 'Your signature fixes recipient, amount and fee, but never expires. Starknet Holdings can report a payment as failed, hide the note it spends and still execute it. If you try again, you pay twice.',
       improvement: {
         to: 'good',
         text: 'Give each signed payment a short expiry. Let a second try cancel the first.',
@@ -122,10 +122,10 @@ export const strk20Parties = defineParties({
     },
   },
   keyholders: {
-    who: "7/12 and 2/4 multisigs, the auditor, the screener, StarkWare's sequencers",
+    who: "7/12, 3/4 and 2/4 multisigs, the auditor, the screener, StarkWare's sequencers",
     privacy: {
       sentiment: 'bad',
-      text: "The auditor key opens every user's viewing key and history. StarkWare says that Financial Privacy Inc holds it and the 7/12 multisig keeps a backup. That multisig can also replace the key at once.",
+      text: "The auditor key opens every user's viewing key and history. StarkWare says that Financial Privacy Inc holds it and two multisigs keep backups. The 7/12 multisig can also replace the key at once.",
       improvement: {
         to: 'warning',
         text: 'Stop encrypting viewing keys and user addresses to the auditor and let users replace their viewing key. Delay every multisig change by 7 days.',
@@ -162,9 +162,10 @@ export const strk20Parties = defineParties({
     safety: {
       sentiment: 'bad',
       text: 'The 7/12 multisig can upgrade the pool at once and take the pooled funds. Its threshold is below the 75% that Stage 1 asks of a security council. A 2/4 multisig can do the same after one day.',
+
       improvement: {
         to: 'warning',
-        text: "Give upgrade rights only to a public council that meets Stage 1. Remove the 2/4 multisig's right to upgrade.",
+        text: "Give upgrade rights only to a public council with a threshold of at least 75%, as Stage 1 asks. Remove the 2/4 multisig's right to upgrade.",
       },
       sources: [{ section: 'upgrades-and-governance' }],
     },
@@ -173,9 +174,10 @@ export const strk20Parties = defineParties({
     privacy: {
       sentiment: 'bad',
       text: 'Breaking elliptic curves opens every note and links past payments.',
+
       improvement: {
         to: 'warning',
-        text: 'Replace the onchain viewing keys with post-quantum keys that do not come from a wallet signature. Reach 50 depositors who use them.',
+        text: 'Stop publishing viewing keys under elliptic curves and use post-quantum keys that do not come from a wallet signature. Reach 50 depositors who use them.',
       },
       sources: [
         {
