@@ -98,7 +98,11 @@ export class TokenValueIndexer extends ManagedMultiIndexer<TvsToken> {
 
     return async () => {
       const syncedUntil = timestamps[timestamps.length - 1]
-      await touchTokenValues(this.$.db, this.$.project)
+      // Nothing waits for the first state to be saved, so try again if it is not
+      assert(
+        await touchTokenValues(this.$.db, this.$.project),
+        'Indexer state not saved yet',
+      )
       await this.$.db.syncMetadata.updateSyncedUntil(
         'tvs',
         tokenIds,

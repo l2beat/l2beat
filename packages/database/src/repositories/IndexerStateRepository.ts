@@ -101,12 +101,13 @@ export class IndexerStateRepository extends BaseRepository {
   }
 
   /** Changes the version (see getVersion) and nothing else. */
-  async touch(indexerId: string): Promise<void> {
-    await this.db
+  async touch(indexerId: string): Promise<number> {
+    const result = await this.db
       .updateTable('IndexerState')
       .set((eb) => ({ safeHeight: eb.ref('safeHeight') }))
       .where('indexerId', '=', indexerId)
-      .execute()
+      .executeTakeFirst()
+    return Number(result.numUpdatedRows)
   }
 
   /**

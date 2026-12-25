@@ -14,7 +14,7 @@ import { TokenValueIndexer } from './TokenValueIndexer'
 
 describe(TokenValueIndexer.name, () => {
   const indexerState = mockObject<Database['indexerState']>({
-    touch: mockFn().resolvesTo(undefined),
+    touch: mockFn().resolvesTo(1),
   })
 
   describe(TokenValueIndexer.prototype.multiUpdate.name, () => {
