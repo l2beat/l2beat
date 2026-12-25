@@ -126,7 +126,8 @@ count and not just a passing one.
   `fullyParallel: true` on the project, so a shard can take one test of the
   file. Otherwise two tests share a runner and take twice as long.
 - **A test in WebKit**: end its folder's name in `webkit-perf`, which sends it
-  to `perf 2/2`, the only runner with WebKit.
+  to `perf 2/2`, the only runner with WebKit, and import `test` from
+  `../webkit`, as closing WebKit the usual way sometimes hangs for 30 s.
 - **A new perf folder** (`*-perf`): it is picked up by `perf`. If it runs as
   long as the blobs ratchets, give it a project and runners of its own, as
   `blobs perf` has.
