@@ -9,18 +9,18 @@ const VERIFICATION =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source and a build recipe that gives the same hash. Put each release on IPFS and let the backup file unlock the account there.',
+  text: 'Publish the source and a build recipe that gives the same hash. Put each release, vault included, on IPFS and let the backup file unlock the account there.',
 } as const
 
 const CROWD = {
   to: 'good',
-  text: 'Let each account claim one public token at a separate address, which makes accounts countable. Reach 1,000 claims.',
+  text: 'Reach 10,000 addresses that have paid the fee account on any chain. Or let each account claim one public token at a separate address and reach 1,000 claims.',
 } as const
 
 const FEE_PAYERS = {
-  title: '3,029 addresses paid the fee Safe on Ethereum by 23 December 2026',
+  title: '7,075 addresses paid the fee Safe on five chains by 24 December 2026',
   url: VERIFICATION + 'verificationSteps-anonymity.md',
-  checked: '2026-12-24',
+  checked: '2026-12-25',
 }
 
 const RECOVERY = {
@@ -35,7 +35,7 @@ export const cloakedParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: "About 3,000 addresses have paid Cloaked's fee account. We count ten addresses as one user, which leaves about 300. Any of them could own your address.",
+      text: "About 7,000 addresses have paid Cloaked's fee account on five chains. We count ten addresses as one user, which leaves about 700. Any of them could own your address.",
       improvement: CROWD,
       sources: [FEE_PAYERS],
     },
@@ -83,7 +83,7 @@ export const cloakedParties = defineParties({
 
       improvement: {
         to: 'warning',
-        text: 'Let the vault refuse address numbers more than 1,000 above the last one used.',
+        text: 'Let the vault refuse address numbers above 100,000.',
       },
       sources: [
         {
@@ -101,7 +101,7 @@ export const cloakedParties = defineParties({
       text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed and still execute it. It can prepare your second try so that you pay twice.',
       improvement: {
         to: 'good',
-        text: 'Give each signed send a short expiry. Let a second try cancel the first.',
+        text: 'Let the vault sign a second try only from the same address with the sequence number of the first.',
       },
       sources: [
         {
@@ -146,7 +146,7 @@ export const cloakedParties = defineParties({
   codebreaker: {
     privacy: {
       sentiment: 'warning',
-      text: 'Breaking elliptic curves does not link the addresses of a passkey account. The app publishes nothing onchain that ties an address to an account. You hide among about 300 users.',
+      text: 'Breaking elliptic curves does not link the addresses of a passkey account. The app publishes nothing onchain that ties an address to an account. You hide among about 700 users.',
       improvement: CROWD,
       sources: [
         {

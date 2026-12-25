@@ -437,7 +437,9 @@ export const privacyBoost: BaseProject = {
       protects: 'linkage',
       text: 'Hides everything inside the pool, including which deposit funds which withdrawal. Deposits and withdrawals are public.',
     },
-    advice: privacyBoostAdvice,
+    advice: privacyBoostAdvice({
+      pool: ChainSpecificAddress.address(pool.address),
+    }),
     compliance: privacyBoostCompliance(auditorCount),
     upgradesAndGovernance: {
       content: readProjectMarkdown('privacy-boost', 'upgradesAndGovernance', {

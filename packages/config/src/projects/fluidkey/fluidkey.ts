@@ -84,7 +84,7 @@ export const fluidkey: BaseProject = {
       url: 'https://docs.fluidkey.com/security/incident-2026-11-19',
       date: '2026-11-19T00:00:00Z',
       description:
-        "Fluidkey's logs leak 54 viewing keys and session tokens. Tether holds about $1.5M frozen.",
+        "Fluidkey's logs leak session tokens and 54 viewing keys. About $1.5M of the stolen funds are frozen.",
       type: 'incident',
     },
     {

@@ -9,7 +9,7 @@ const ANONYMITY =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source. Put each release on IPFS with a build recipe that gives the same hash.',
+  text: 'Publish the source. Put each release, key vault included, on IPFS with a build recipe that gives the same hash.',
 } as const
 
 /**
@@ -60,15 +60,15 @@ export function privacyBoostParties(v: {
       who: 'Sunnyside Labs and its RPC provider Alchemy',
       privacy: {
         sentiment: 'bad',
-        text: "Sunnyside Labs' server learns your login wallet and the recipient of each private payment. Alchemy sees your wallet and account each time you connect.",
+        text: "Sunnyside Labs' server holds your nullifying key, which finds every note you spend. It also learns the recipient of each private payment. Alchemy sees your wallet and account each time you connect.",
         improvement: {
           to: 'warning',
-          text: 'Keep the login wallet and recipients from the server. Let users set their own RPC.',
+          text: 'Prove payments on the device with a new nullifying key that never leaves it. Keep the account and recipients from the server. Let users set their own RPC.',
         },
         sources: [
           {
-            title: 'The sign-in message names the login wallet',
-            url: 'https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/api/auth-client.js#L38-L54',
+            title: 'The server holds the nullifying key of every account',
+            url: 'https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/keyvault/types.d.ts#L107-L115',
           },
           {
             title: 'A server call names each recipient',
@@ -85,8 +85,8 @@ export function privacyBoostParties(v: {
         sentiment: 'bad',
         text: "The wallet works only while Sunnyside Labs' server and Alchemy answer. It has no setting to replace either. Leaving without them takes software you write yourself and publishes your account.",
         improvement: {
-          to: 'warning',
-          text: "Publish the server's code. Let users choose their own server and RPC provider.",
+          to: 'good',
+          text: "Let the app sync, prove and submit through any RPC without Sunnyside Labs' server.",
         },
         sources: [
           {
@@ -124,7 +124,7 @@ export function privacyBoostParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Accept only an attested enclave that users can rebuild. Let a new auditor read only later payments. Delay every admin change by 7 days and let users withdraw privately without the relay.',
+          text: 'Let users prove and submit private payments and withdrawals themselves at any time, without sharing keys with the enclave. Delay every change by the admin and operator multisigs by 7 days.',
         },
         sources: [
           {
@@ -178,7 +178,7 @@ export function privacyBoostParties(v: {
         text: 'Breaking elliptic curves links past payments. It opens every note except those from portal deposits.',
         improvement: {
           to: 'warning',
-          text: 'Encrypt notes to post-quantum keys. Reach 50 depositors who use them.',
+          text: 'Encrypt notes to post-quantum keys. Let no wallet signature open the backup or the account history. Reach 50 depositors who use them.',
         },
         sources: [
           {
@@ -198,10 +198,13 @@ export function privacyBoostParties(v: {
   })
 }
 
-export const privacyBoostAdvice: PrivacyAdviceStep[] = [
+export const privacyBoostAdvice = (v: {
+  /** The pool that deposits go to. */
+  pool: string
+}): PrivacyAdviceStep[] => [
   {
     name: 'Deposit',
-    text: 'Deposit a common amount of WETH such as 0.1.',
+    text: `Deposit a common amount of WETH such as 0.1. Sunnyside Labs' server tells the app where to deposit. Sign only if your wallet shows the contract \`${v.pool}\`.`,
   },
   {
     name: 'Pay',

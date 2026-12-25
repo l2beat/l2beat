@@ -106,7 +106,7 @@ export const strk20Parties = defineParties({
       text: 'Your signature fixes recipient, amount and fee, but never expires. Starknet Holdings can report a payment as failed, hide the note it spends and still execute it. If you try again, you pay twice.',
       improvement: {
         to: 'good',
-        text: 'Put an expiry into the signed AdditionalData field, which the pool leaves empty today. Let a second try spend the same notes as the first.',
+        text: 'Let a second try spend the same notes as the first.',
       },
       sources: [
         {
@@ -202,7 +202,7 @@ export const strk20Parties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'Starknet's sequencers check each payment with a STARK proof, which rests on hashes. It needs no trusted setup and no elliptic curve.',
+      text: "Starknet's sequencers check each payment with a STARK proof, which rests on hashes. It needs no trusted setup and no elliptic curve.",
       sources: [
         {
           title: 'The prover makes a STARK proof for each transaction',
