@@ -9,8 +9,9 @@ export function getDataWithConfiguredThroughputs(
   configuredThroughputs: DaLayerThroughput[],
   resolution: ChartResolution,
 ): ProjectChartDataWithConfiguredThroughput[] | undefined {
-  const processedConfigs = configuredThroughputs
-    .toSorted((a, b) => a.sinceTimestamp - b.sinceTimestamp)
+  // Runs in browsers without toSorted, such as Firefox 114
+  const processedConfigs = [...configuredThroughputs]
+    .sort((a, b) => a.sinceTimestamp - b.sinceTimestamp)
     .map((config, i, arr) => {
       const batchesPerDay = UnixTime.DAY / config.frequency
       const nextConfig = arr[i + 1]

@@ -2,8 +2,8 @@ import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { unlinkSync } from 'fs'
 import { ProjectDatabase } from './ProjectDatabase'
-import { ProjectService } from './ProjectService'
-import type { BaseProject, ProjectScalingInfo } from './types'
+import { type Project, ProjectService } from './ProjectService'
+import type { BaseProject, Milestone, ProjectScalingInfo } from './types'
 
 describe(ProjectService.name, () => {
   const projects: BaseProject[] = [
@@ -116,5 +116,24 @@ describe(ProjectService.name, () => {
         archivedAt: undefined,
       },
     ])
+  })
+
+  // The website shares frozen config between requests, so a write fails the
+  // request. `pnpm typecheck` fails here if one of these writes ever compiles.
+  it('does not let projects be changed, at compile time', () => {
+    const change = (project: Project<'display', 'milestones'>) => {
+      // @ts-expect-error sorts the shared list
+      project.milestones?.sort()
+      // @ts-expect-error adds to the shared list
+      project.display.badges.push(...project.display.badges)
+      // @ts-expect-error replaces a shared item
+      project.display.badges[0] = project.display.badges[1]
+      // @ts-expect-error writes to a shared object
+      project.display.description = ''
+
+      const plain: Milestone[] = project.milestones ?? []
+      return [...plain].sort()
+    }
+    expect(change).toBeA(Function)
   })
 })
