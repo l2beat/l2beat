@@ -64,7 +64,7 @@ DAI deposits, payments and withdrawals are capped at {{transactionAmountCap}} ea
 
 ### Anonymity set
 
-Deposit addresses come from three generations of factories. The chart traces each of them to the address that funded it. Each migration counts as one depositor, since its v5 refund names no funder. Moves out of savings count no depositor, since the mover already holds funds in zk.money.
+Deposit addresses come from three generations of factories. The chart traces them to the address that funded them. Deposits without a single traceable funder are left out. Each migration counts as one depositor, since its v5 refund names no funder. Moves out of savings count no depositor, since the mover already holds funds in zk.money.
 
 ### Source verification
 
