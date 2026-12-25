@@ -43,7 +43,7 @@ export const zcashNearIntentsParties = defineParties({
     who: 'Chainapsis, the developer of Vizor',
     privacy: {
       sentiment: 'good',
-      text: 'You run a fixed release that matches its public source.',
+      text: 'You run a fixed release that matches its public source. Its publisher cannot change your copy.',
       sources: [
         {
           section: 'reference-app',

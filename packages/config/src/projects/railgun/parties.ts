@@ -52,7 +52,7 @@ export function railgunParties(v: {
       who: 'triamazikamno, the pseudonymous developer of RailOxide',
       privacy: {
         sentiment: 'good',
-        text: 'You run a fixed release that matches its public source.',
+        text: 'You run a fixed release that matches its public source. Its publisher cannot change your copy.',
         sources: [
           {
             section: 'reference-app',

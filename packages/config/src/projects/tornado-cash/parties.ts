@@ -44,7 +44,7 @@ export function tornadoCashParties(governanceDelay: number) {
       who: 'TORN voters, who choose the app on tornadocash.eth',
       privacy: {
         sentiment: 'good',
-        text: 'You run a fixed release that matches its public source.',
+        text: 'You run a fixed release that matches its public source. Its publisher cannot change your copy.',
         sources: [REBUILD],
       },
       safety: {

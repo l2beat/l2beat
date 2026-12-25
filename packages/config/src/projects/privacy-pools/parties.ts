@@ -194,7 +194,7 @@ export function privacyPoolsParties(multisig: string) {
 export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: 'Check the [Ambire release zip](https://github.com/AmbireTech/extension/releases/tag/v7.3.2) against the hash under [Reference app](#reference-app). Extract it and load it unpacked in your browser.',
+    text: "Check the [Ambire release zip](https://github.com/AmbireTech/extension/releases/tag/v7.3.2) against the hash under [Reference app](#reference-app) and extract it. On Chrome's extensions page turn on Developer mode, choose Load unpacked and pick the folder.",
   },
   {
     name: 'Deposit',

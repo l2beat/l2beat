@@ -39,7 +39,7 @@ export const strk20Parties = defineParties({
     who: 'Starknet Holdings, which publishes Bramble',
     privacy: {
       sentiment: 'good',
-      text: 'You run a fixed release that matches its public source.',
+      text: 'You run a fixed release that matches its public source. Its publisher cannot change your copy.',
       sources: [
         { section: 'reference-app', title: 'Release hash and build recipe' },
       ],
@@ -197,7 +197,7 @@ export const strk20Parties = defineParties({
 export const strk20Advice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Check the [release zip](https://github.com/starknet-innovation/bramble/releases/tag/v0.10.13) against the hash under [Reference app](#reference-app). Extract it and load it unpacked before creating your account. ${A.ipHidingRoute('Bramble')}`,
+    text: `Check the [release zip](https://github.com/starknet-innovation/bramble/releases/tag/v0.10.13) against the hash under [Reference app](#reference-app) and extract it. On Chrome's extensions page turn on Developer mode, choose Load unpacked and pick the folder. ${A.ipHidingRoute('Bramble')}`,
     outside: true,
   },
   {
