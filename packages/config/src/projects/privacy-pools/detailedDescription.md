@@ -22,6 +22,8 @@ Ambire cannot open deposits made on v1.privacypools.com. Withdraw them there in 
 
 ### Exits
 
+If the relayers refuse, choose Kohaku in Ambire's Send settings. The company Pimlico then submits the withdrawal, which carries [a mark of its own](https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/src/consts/privacyPools.ts#L82-L93) onchain. Fewer withdrawals share it.
+
 A **direct withdrawal** needs no relayer. You can rebuild an approved note from your recovery phrase and Ethereum logs. The proof also needs the approval list, whose IPFS address the Entrypoint publishes. The ETH pool pays the address that submits the proof. Gas for that address must not come from your depositing wallet. Ambire does not offer this route.
 
 With a **ragequit**, the depositing address can take out a note's funds at any time, approved or not, directly from the pool. It also needs the recovery phrase and reveals which deposit the funds belong to.
