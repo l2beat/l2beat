@@ -8,8 +8,6 @@ import {
 import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
-import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
@@ -204,16 +202,9 @@ export const interfold: BaseProject = {
     software:
       "The contracts, ciphernode software, circuits, CRISP server and app are open source, and every deployed contract is verified. A rebuild of the OpenVM program that sums the ballots does not match its onchain commitment. The binary embeds unpublished file paths from the builder's machine.",
     attributes: [PRIVACY_ATTRIBUTES.fhe, PRIVACY_ATTRIBUTES.zk],
-    // Ballot proofs are Noir/UltraHonk, verified with Barretenberg's Aztec Ignition setup.
-    zkCatalogId: ProjectId('barretenberg'),
-    // The sum proof is an OpenVM proof, wrapped in Halo2. OpenVM's catalog entry
-    // counts the 71 contributions of an older file.
-    extraTrustedSetups: [
-      {
-        proofSystem: ZK_CATALOG_TAGS.Plonk.Halo2,
-        ...TRUSTED_SETUPS.PerpetualPowersOfTau84,
-      },
-    ],
+    // Ballot, key and decryption proofs are Noir/UltraHonk, checked with
+    // Barretenberg. The sum proof is an OpenVM proof.
+    zkCatalogIds: [ProjectId('barretenberg'), ProjectId('openvmprover')],
     promise: {
       protects: 'linkage',
       text: 'Hides which option you chose. Your address, voting power, the time of your ballot and the total of each option are public.',

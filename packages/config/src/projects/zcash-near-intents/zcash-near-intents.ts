@@ -149,7 +149,7 @@ export const zcashNearIntents: BaseProject = {
     },
     trackedOn: ['ethereum'],
     tokens: [],
-    zkCatalogId: ProjectId('zcash'),
+    zkCatalogIds: [ProjectId('zcash')],
     anonymitySet: {
       type: 'not-applicable',
       description:

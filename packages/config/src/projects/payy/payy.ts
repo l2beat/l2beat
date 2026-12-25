@@ -274,7 +274,7 @@ export const payy: ScalingProject = {
     // backend (extractPrivacyFlow) plus the extractor union in types.ts, and a
     // solution for withdrawal amounts. Until then Payy is shown as untracked.
     tokens: [],
-    zkCatalogId: ProjectId('barretenberg'),
+    zkCatalogIds: [ProjectId('barretenberg')],
     software:
       'The Payy app is closed source. The contracts, circuits and node are published without a license and can be built locally. Ethereum holds no transaction data. The node that served it is offline.',
     attributes: [

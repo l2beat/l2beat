@@ -13,7 +13,7 @@ export type PrivacyProject = Project<
   | 'milestones'
   | 'archivedAt'
 > & {
-  /** Own zkCatalogInfo trusted setups, or those of privacyInfo.zkCatalogId, plus privacyInfo.extraTrustedSetups. */
+  /** Own zkCatalogInfo trusted setups, or those of privacyInfo.zkCatalogIds. */
   trustedSetups: ProjectZkCatalogInfo['trustedSetups']
 }
 export interface PrivacyDepositedValueUsd {

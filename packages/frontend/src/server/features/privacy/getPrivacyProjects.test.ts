@@ -23,7 +23,7 @@ describe(attachTrustedSetups.name, () => {
     const [result] = attachTrustedSetups(
       [
         privacyProject(
-          { zkCatalogId: ProjectId('zk') },
+          { zkCatalogIds: [ProjectId('zk')] },
           { trustedSetups: own },
         ),
       ],
@@ -34,26 +34,29 @@ describe(attachTrustedSetups.name, () => {
 
   it('borrows trusted setups from the linked zk catalog project', () => {
     const [result] = attachTrustedSetups(
-      [privacyProject({ zkCatalogId: ProjectId('zk') })],
+      [privacyProject({ zkCatalogIds: [ProjectId('zk')] })],
       [zkCatalogProject],
     )
     expect(result?.trustedSetups).toEqual(trustedSetups)
   })
 
-  it('adds the setups no catalog project lists', () => {
-    const extra = [
-      { id: 'extra' },
+  it('lists the setups of several zk catalog projects in the given order', () => {
+    const other = [
+      { id: 'other' },
     ] as unknown as ProjectZkCatalogInfo['trustedSetups']
+    const otherProject = {
+      id: ProjectId('other'),
+      zkCatalogInfo: { trustedSetups: other },
+    } as unknown as Project<'zkCatalogInfo'>
     const [result] = attachTrustedSetups(
       [
         privacyProject({
-          zkCatalogId: ProjectId('zk'),
-          extraTrustedSetups: extra,
+          zkCatalogIds: [ProjectId('zk'), ProjectId('other')],
         }),
       ],
-      [zkCatalogProject],
+      [otherProject, zkCatalogProject],
     )
-    expect(result?.trustedSetups).toEqual([...trustedSetups, ...extra])
+    expect(result?.trustedSetups).toEqual([...trustedSetups, ...other])
   })
 
   it('returns no trusted setups when nothing is linked', () => {
