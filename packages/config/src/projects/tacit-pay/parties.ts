@@ -104,15 +104,7 @@ export const tacitPayParties = defineParties({
       },
       sources: [
         {
-          title: 'RPC endpoints are asked for each deposit address',
-          url: PAGE + '#L4760-L4790',
-        },
-        {
-          title: 'RPC endpoints are asked about the recipient',
-          url: PAGE + '#L8485-L8492',
-        },
-        {
-          title: 'A second account in Tor Browser',
+          title: 'Requests of each session',
           checked: '2026-12-24',
           url:
             VERIFICATION +
@@ -122,7 +114,7 @@ export const tacitPayParties = defineParties({
     },
     liveness: {
       sentiment: 'good',
-      text: 'If the relay refuses, you can send the withdrawal from a wallet that has no link to your deposit. Open the page from your own IPFS node for that, since a wallet cannot connect to a file opened from disk. Tor Browser allows this after one change in its settings.',
+      text: 'If the relay refuses, you can send the withdrawal from a wallet that has no link to your deposit. A relayed withdrawal from another privacy app can pay its gas. Open the page from your own IPFS node for that, since a wallet cannot connect to a file opened from disk.',
       sources: [
         { title: 'Switch to your own wallet', url: PAGE + '#L5564-L5575' },
         {
@@ -217,7 +209,7 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Shield',
-    text: `In your usual browser open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` and sign in with your wallet. Shield ETH from that wallet and send it to the Tacit address of the second account.`,
+    text: `In your usual browser open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` and sign in with your wallet. The page says to sign only on anon.wei.limo or tacit.finance. This address is safe too, since your IPFS node serves only the file with this hash. Shield ETH from that wallet and send it to the Tacit address of the second account.`,
   },
   {
     name: 'Wait',

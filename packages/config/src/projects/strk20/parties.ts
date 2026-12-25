@@ -84,7 +84,7 @@ export const strk20Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses to prove yours, you cannot deposit. You can run your own prover for payments and withdrawals.',
+      text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses to prove yours, you cannot deposit. For payments and withdrawals you can run your own prover on a strong PC.',
       improvement: {
         to: 'good',
         text: 'Prove every transaction in the app. Let the screener sign deposits that users prove themselves.',
@@ -95,10 +95,9 @@ export const strk20Parties = defineParties({
           url: SNP + 'elliptic-proxy/src/auth.ts#L32-L57',
         },
         {
-          title: 'Settings for your own discovery service and prover',
-          url:
-            BRAMBLE +
-            'packages/presentation/wallet-ui/src/sidepanel/journeys/privacy/privacy-settings-view.ts#L19-L37',
+          title: 'A proof on a PC with 24 GB of memory',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md',
+          checked: '2026-12-25',
         },
       ],
     },

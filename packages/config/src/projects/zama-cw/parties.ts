@@ -231,6 +231,6 @@ export const zamaCwAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Unwrap',
-    text: 'Unwrap only what you need and only after a while. An unwrap right after a payment arrives can reveal its amount. Splitting does not help, since anyone can add up the unwraps of an address.',
+    text: 'Unwrap only part of what you hold, after several payments have arrived. An unwrap after a single payment can reveal its amount. Splitting does not help, since anyone can add up the unwraps of an address.',
   },
 ]

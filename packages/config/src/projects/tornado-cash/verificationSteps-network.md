@@ -43,4 +43,13 @@ On 25 December 2026 we ran the app's own event update for the 0.1 ETH pool in Ch
 
 With a false answer the app reads only the blocks after the one The Graph names. When The Graph is blocked, the app [scans in steps](https://github.com/tornado-dao/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/services/events.js#L352-L356) that end past the newest block. [Geth 1.17.12](https://github.com/ethereum/go-ethereum/blob/v1.17.12/eth/filters/api.go#L40) and [Nethermind 2.3.0](https://github.com/NethermindEth/nethermind/blob/2.3.0/src/Nethermind/Nethermind.JsonRpc/Modules/Eth/EthRpcModule.cs#L1164) reject the last step. The app then drops the whole scan.
 
-Tornado CLI can [read deposits from an Ethereum node alone](https://github.com/tornado-dao/tornado-cli/blob/dcfa120d172d2dce4b543f9febe49b6b1c807c03/cli.js#L1533-L1549) and ends at the newest block. We read that in its source and did not run it.
+Tornado CLI can [read deposits from an Ethereum node alone](https://github.com/tornado-dao/tornado-cli/blob/dcfa120d172d2dce4b543f9febe49b6b1c807c03/cli.js#L1533-L1549) and ends at the newest block.
+
+## Withdrawal with Tornado CLI
+
+On 25 December 2026 we made a deposit of 0.1 ETH on a fork of Ethereum at block 26,704,805 and withdrew it with Tornado CLI at commit `dcfa120`. Its container reached only the forked node.
+
+1. `node cli.js syncEvents deposit eth 0.1 1 --rpc <node> --only-rpc` read 80,202 deposits in 8 minutes. Without this command the withdrawal ends with "Deposit not found in cache".
+2. `node cli.js withdraw <note> <recipient> --rpc <node> --only-rpc --private-key <key>` read 73,662 withdrawals in 13 minutes, made the proof in 2 seconds and paid the recipient. The key belongs to a wallet that pays the gas.
+
+We did not test a relayer.

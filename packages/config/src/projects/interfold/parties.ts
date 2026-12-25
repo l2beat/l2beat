@@ -37,14 +37,6 @@ export function interfoldParties(v: {
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-tallySetup.md#addresses-per-vote',
             checked: '2026-12-24',
           },
-          {
-            title: 'Random weight against subset-sum matching',
-            url: GOV + 'app/plugins/crispVoting/utils/ballotWeight.ts#L38-L65',
-          },
-          {
-            title: 'Interfold: the public result can show how a voter voted',
-            url: INTERFOLD + 'docs/pages/governance.mdx?plain=1#L246-L248',
-          },
         ],
       },
     },
@@ -178,7 +170,6 @@ export function interfoldParties(v: {
           text: upgradeDelay,
         },
         sources: [
-          { contract: 'VotingEscrow' },
           { contract: 'VotingEscrowExitQueue' },
           { section: 'upgrades-and-governance' },
         ],

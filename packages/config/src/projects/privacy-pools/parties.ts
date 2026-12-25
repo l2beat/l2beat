@@ -215,6 +215,6 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Ragequit',
-    text: 'If 0xbow declines your deposit, take it back publicly (ragequit). Do so only if you never withdrew from it, since a ragequit of the rest links that withdrawal to your deposit.',
+    text: 'Ambire shows a declined or removed deposit as "Being verified". Choose "Rage quit" to take it back publicly. If you already withdrew a part, wait until 0xbow lists the deposit again, since a ragequit links your last withdrawal to it.',
   },
 ]

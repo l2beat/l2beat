@@ -81,6 +81,21 @@ At that block the rollup’s latest proven checkpoint was 61,984. Read `archiveA
 
 The replay reuses this signature. A new withdrawal needs its own authorization.
 
+## Windows and macOS builds
+
+On 25 December 2026 we unpacked the other installers of Desktop 0.1.33 without running them.
+
+| File | SHA-256 |
+| --- | --- |
+| `zkmoney-desktop-mac-arm64.dmg` | `b97d8c552ebbbe7b6677f6bfbbc4ece1110ddea15e806a3bd4c5251904b49d69` |
+| `zkmoney-desktop-mac-x64.dmg` | `91f0f7719d53b2a72d0dfb8e67286a067838130d4ff76f4b74880ff17879e591` |
+| `zkmoney-desktop-windows-setup.exe` | `65e8007aeb8c6e4227fd9edee5c166eca2d98166b7c8239f153cd4619140b0f4` |
+
+1. Compare the 482 files of `resources/web` with the rebuilt Linux AppImage. All matched.
+2. Compare the launcher `app.asar`. It is identical on macOS. On Windows 14 of its 84 files differ only in line endings.
+3. Compare the runtime with [Electron 43.8.7](https://github.com/electron/electron/releases/tag/v43.8.7). The code matched. Names, icons and signature data differ. For macOS we used the zip files of the release.
+4. Look for a developer signature. Windows has none, and neither macOS app names a developer. Both systems [warn at the first start](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/README.md?plain=1#L283-L289). Compare the hash before you confirm.
+
 ## App without the account service
 
 On 24 December 2026 we ran Desktop 0.1.33 for Linux with an unfunded test account. A local Ethereum endpoint answered as if its name were registered. One reply of the Aztec node was changed the same way.

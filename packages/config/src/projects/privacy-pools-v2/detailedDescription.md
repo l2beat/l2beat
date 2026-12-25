@@ -14,7 +14,7 @@ Each deposit gets a label, a private ID that every note made from those funds in
 
 1. **Register**: Two transactions add your account and your public viewing key to the Keystore.
 2. **Deposit**: The router supplies your assets to Aave and deposits the shares. Your address and the amount are public.
-3. **Approval**: 0xbow adds the hash of your label to its list on IPFS and posts the root onchain.
+3. **Approval**: 0xbow adds the hash of your label to its list on IPFS and posts the root onchain. 0xbow [says](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/config/landing-content.tsx#L45) this often takes an hour. The longest wait we measured was nine days.
 4. **Send**: Your proof spends notes and returns change. The payee gets one encrypted note per label. The relayer's fee is public and shows the asset.
 5. **Withdraw**: The relayer submits your proof. The router redeems the shares and pays your chosen address, minus the fee.
 
@@ -32,7 +32,7 @@ Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/co
 
 ### App
 
-The rated app is the website's release bundle v1.9.1, loaded by its IPFS hash. It contains 0xbow's SDK 1.2.0, which rebuilds byte for byte from its [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0).
+The rated app is the website's release bundle v1.9.1, loaded by its IPFS hash. On privacypools.com you blend in with more visitors, but 0xbow can change the page and take your account key and funds. It contains 0xbow's SDK 1.2.0, which rebuilds byte for byte from its [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0).
 
 The app still shows a notice that deposits into Aave pools are paused. They have worked again since 30 October 2026.
 

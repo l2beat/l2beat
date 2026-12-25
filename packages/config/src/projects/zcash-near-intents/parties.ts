@@ -83,7 +83,7 @@ export const zcashNearIntentsParties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: 'If Intents Technology refuses you, you cannot return to Ethereum. You can still spend your ZEC.',
+      text: 'If Intents Technology refuses you, the way back to Ethereum leads through a service such as ChangeNOW. It can demand identification. You can still spend your ZEC.',
       improvement: {
         to: 'warning',
         text: ATOMIC_SWAPS,
@@ -99,6 +99,11 @@ export const zcashNearIntentsParties = defineParties({
           title: '1Click terms, 7.7: the bridge can block a swap',
           url: DOCS + 'security-compliance/terms-of-service',
           checked: '2026-12-24',
+        },
+        {
+          title: 'ChangeNOW can put a swap on hold for identity verification',
+          url: 'https://changenow.io/faq',
+          checked: '2026-12-25',
         },
       ],
     },

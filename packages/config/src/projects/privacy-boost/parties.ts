@@ -102,7 +102,7 @@ export function privacyBoostParties(v: {
 
         improvement: {
           to: 'good',
-          text: "Let the app check the payee's keys against a signature from the payee's wallet.",
+          text: 'Show each user the full address that contains their keys. A payment to it skips the server.',
         },
         sources: [
           {
@@ -202,6 +202,10 @@ export const privacyBoostAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Deposit',
     text: 'Deposit a common amount of WETH such as 0.1.',
+  },
+  {
+    name: 'Pay',
+    text: "Enter your payee's wallet address under Send. Start small. Ask your payee on another channel whether each payment arrived before you send the next.",
   },
   {
     name: 'Wait',

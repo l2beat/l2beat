@@ -24,7 +24,7 @@ Notes sit in trees of 65,536 entries. Each unshield publishes the number of the 
 | 4 | 25,849,756 | 2,461 |
 | 5 | 26,595,559 | 451 |
 
-At the pinned block tree 5 was 14 days old and held 11,992 entries. Up to 464 more origins moved older notes into it. A 0.1 ETH unshield from tree 5 therefore has at most 915 possible origins. Of 1,104 such unshields since the tree started, 966 name tree 5 alone. Tree 4 took 104 days to fill.
+On 25 December 2026, at [block 26,704,800](https://etherscan.io/block/26704800), tree 5 was 15 days old and held 12,933 entries. That is 20% of its capacity. By then 464 addresses had shielded at least 0.1 WETH into it. Up to 464 more origins moved older notes into it. A 0.1 ETH unshield from tree 5 therefore has at most 928 possible origins. Of 1,119 such unshields since the tree started, 981 name tree 5 alone. Tree 4 took 104 days to fill.
 
 ## Reproduce the count
 

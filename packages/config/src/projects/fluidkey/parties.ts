@@ -48,7 +48,6 @@ export const fluidkeyParties = (v: {
         text: 'A changed page can copy your spending key.',
         improvement: RELEASE,
         sources: [
-          { section: 'reference-app', title: 'Hosted web app' },
           {
             title: 'A wallet signature gives the viewing and spending keys',
             url: KIT + 'generateKeysFromSignature.ts#L11-L36',

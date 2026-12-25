@@ -251,6 +251,6 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Ragequit',
-    text: 'If 0xbow declines your deposit, take it back through the public exit (ragequit). Do so only if you never spent from it.',
+    text: 'If the app marks your deposit "Rejected", choose "Exit" in its menu, the public exit (ragequit). Do so only if you never spent from it.',
   },
 ]

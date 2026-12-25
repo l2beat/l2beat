@@ -30,6 +30,6 @@ With "Trust only my own node" the page [asks only your node](https://github.com/
 
 On 25 December 2026 we opened the saved file in Tor Browser 16.0.4 with that setting. A mock node on this computer passed calls to our own provider and accepted requests from any page. By default the page showed "Not verified" and no request reached the node.
 
-We then added the node's address, such as `127.0.0.1:8545`, to `network.proxy.no_proxies_on` in `about:config`. In NoScript's options we ticked LAN under Default. The page showed "Verified by your node" and asked no other Ethereum endpoint. A real node must also accept requests from a browser page.
+We then added the node's address, such as `127.0.0.1:8545`, to `network.proxy.no_proxies_on` in `about:config`. In NoScript's options we ticked LAN under Default. The page showed "Verified by your node" and asked no other Ethereum endpoint. In Chromium, loading a saved settings file into the page opened from disk had the same effect. Until then the page had asked its default endpoints. A second endpoint in the file switched the setting off. A real node must also accept requests from a browser page.
 
 The rate never falls below 1. A page that refuses lower values would limit the loss to 0.75% today.
