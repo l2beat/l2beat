@@ -199,7 +199,7 @@ export const fluidkeyParties = (v: {
 export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Sign in',
-    text: `${A.torBrowser} Under Advanced choose Connect Wallet and scan the code with a phone wallet that has never sent a transaction. Give the phone its own IP-hiding route. Skip the Google, Apple, email and Farcaster logins, since Privy then holds part of your key.`,
+    text: `${A.torBrowser} Under Advanced choose Connect Wallet and scan the code with a phone wallet that has never sent a transaction. Give the phone its own IP-hiding route. Skip the Google, Apple, email and Farcaster logins, since Privy then [holds part of your key](https://docs.privy.io/security/wallet-infrastructure/architecture).`,
 
     outside: true,
   },

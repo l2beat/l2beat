@@ -2,7 +2,7 @@ With zkAPI you deposit ETH and pay for AI requests from it for about {{noteTtl}}
 
 ### Architecture
 
-Open Anonymity runs the service. It issues API keys for OpenRouter, which forwards prompts to the model provider. Your app first proves that your balance covers a budget of at least {{requestChargeCap}} ETH.
+Open Anonymity runs the service. It issues API keys for OpenRouter, which forwards prompts to the model provider. Your app first proves that your balance covers a budget of [$1 to $6, depending on the model](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/zkapi/services/zkapiModelBudget.mjs#L6-L14).
 
 Your app stores the balance locally. Open Anonymity subtracts each charge from a hidden [balance commitment](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/docs/note-bound-commitments.md) and signs the result without reading the balance. The app checks the signature and that the charge stays within the request's budget.
 
@@ -11,7 +11,7 @@ Open Anonymity also runs the indexer and a challenger that disputes exits from o
 ### Flow
 
 1. **Deposit**: You send ETH to the vault contract. It records the amount and an expiry about {{noteTtl}} later.
-2. **Request access**: The app proves that an active deposit covers the budget tier of your chosen model. Open Anonymity returns a short-lived OpenRouter key.
+2. **Request access**: The app proves that an active deposit covers this budget. Open Anonymity returns a short-lived OpenRouter key.
 3. **Chat**: Send prompts to OpenRouter with that key.
 4. **Settle**: Open Anonymity bills the key's usage.
 5. **Withdraw**: A cooperative close needs Open Anonymity's clearance. The vault publishes the deposit id and remaining balance. It pays the remainder to your chosen address and the usage to the treasury.
@@ -26,14 +26,14 @@ OA Chat is a hosted browser app with local build instructions. It downloads the 
 
 ### Providers and verifier
 
-OpenRouter and the model provider can [read prompts and responses](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/zkapi-clientd/docs/PRIVACY.md) and link requests under one key. Open Anonymity's stations, which issue the keys, hold the OpenRouter accounts. A verifier in an attestable Azure confidential container checks that each station's account disables provider logging. Its attested image rebuilds from [public source](https://github.com/OpenAnonymity/oa-verifier/tree/a2916c6af618ee46a851af28dee201606de895d8). A station whose settings it cannot read stays approved for up to seven days. OA Chat pins only the verifier's address and leaves the attestation check to you. If the verifier does not answer or approve, OA Chat still uses the key and shows "Key not verified".
+OpenRouter and the model provider can [read prompts and responses](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/zkapi-clientd/docs/PRIVACY.md) and link requests under one key. Open Anonymity's stations, which issue the keys, hold the OpenRouter accounts. A verifier in an attestable Azure confidential container checks that each station's account disables provider logging. Its attested image rebuilds from [public source](https://github.com/OpenAnonymity/oa-verifier/tree/a2916c6af618ee46a851af28dee201606de895d8). A station whose settings it cannot read stays approved for up to seven days. OA Chat pins only the verifier's address and leaves the attestation check to you. If the verifier does not answer, OA Chat still uses the key and shows "Key not verified". OA Chat [blocks a key](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/verifier.js#L998-L1012) that the verifier refuses.
 
 ### Exits
 
-If Open Anonymity refuses to close your deposit, use the escape hatch in the withdrawal form. It works while the vault is unpaused and the deposit active. OA Chat [starts it only after](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/zkapi/services/withdrawalRecovery.mjs#L58-L67) Open Anonymity has settled your last chat. Before that the app offers no exit. Keep the browser data and try again until the deposit expires. Anyone can finalize the escape after {{challengePeriod}} unless Open Anonymity challenges it.
+If Open Anonymity refuses to close your deposit, use the escape hatch in the withdrawal form. It works while the vault is unpaused and the deposit active. OA Chat [starts it only after](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/zkapi/services/withdrawalRecovery.mjs#L58-L67) Open Anonymity has settled your last chat. Keep the browser data and try again until the deposit expires. Anyone can finalize the escape after {{challengePeriod}} unless Open Anonymity challenges it.
 
 A challenge shows a request paid from the balance you claimed and cancels the escape. Both carry the same one-time number (nullifier), which links the request to your deposit. You need a newer signature to try again. A pending escape also protects the deposit after its expiry.
 
 ### Fees
 
-Usage is billed in USD and converted to ETH through a Chainlink feed, with no fee on top of the provider's price. The unused balance returns at withdrawal.
+Usage is billed in USD and converted to ETH through a Chainlink feed. The [published server code](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/crates/zkapi-serverd/src/pricing.rs#L8-L14) adds no fee to the provider's price.

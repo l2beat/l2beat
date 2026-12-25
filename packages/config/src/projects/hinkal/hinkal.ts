@@ -138,6 +138,14 @@ export const hinkal: BaseProject = {
   },
   milestones: [
     {
+      title: 'Only the owner can empty the 2023 pool',
+      url: 'https://etherscan.io/tx/0xa70db6d07a18011dd2fcd676875b9281b0357f9bf36eb7c714cd0903c2823c25',
+      date: '2026-12-11T00:00:00Z',
+      description:
+        "A new helper lets only Hinkal's owner withdraw the deposits left in the pool.",
+      type: 'incident',
+    },
+    {
       // The Safe's timelock accepted ownership at 07:17 UTC. Its delay was
       // 180 s until 2026-09-10 (0x406f2509…), 6 h since. The EOA kept the
       // helper manager role until 2026-09-10 (0xa735da2a…).
@@ -152,11 +160,14 @@ export const hinkal: BaseProject = {
       // Tx 0x53c7a449… sets the helper of the v1 pool 0x2ea81946… to the
       // zero address. Its transact calls the helper first, so every spend reverts.
       // The pool held about 6,213 USDT, 3.34 ETH and 228 USDC on 2026-11-20.
+      // Tx 0xa70db6d0… (2026-12-11) sets a helper that reverts unless the owner
+      // 0xBdc7…1942 sends the transaction. On 2026-12-25 the pool held 6,213
+      // USDT, 2.84 ETH and 228 USDC.
       title: '2023 Hinkal pool frozen',
       url: 'https://etherscan.io/tx/0x53c7a4490fe7beab196b44365edd991ed9497d308bbc0843adda15aa50919195',
       date: '2026-07-24T00:00:00Z',
       description:
-        "Hinkal's owner removes the 2023 pool's helper. The deposits still in it cannot leave.",
+        "Hinkal's owner removes the 2023 pool's helper, which blocks every withdrawal.",
       type: 'incident',
     },
     {
@@ -165,8 +176,7 @@ export const hinkal: BaseProject = {
       title: 'Current pool goes live',
       url: 'https://etherscan.io/tx/0x85f1ad3bc33e75b4ad2f487f3976012c288343bbba7ff19c504546cc2c433284',
       date: '2026-07-16T00:00:00Z',
-      description:
-        'Hinkal deploys a new pool without access tokens, and its app moves users to it.',
+      description: 'Hinkal deploys a new pool, and its app moves users to it.',
       type: 'general',
     },
     {
@@ -178,7 +188,7 @@ export const hinkal: BaseProject = {
       url: 'https://blocksec.com/blog/web3-security-hinkal-double-spend',
       date: '2026-07-02T00:00:00Z',
       description:
-        'An attacker withdraws about 800K USDC they never deposited from the previous pool.',
+        "An attacker takes about 772K USDC of other users' deposits from the previous pool.",
       type: 'incident',
     },
   ],

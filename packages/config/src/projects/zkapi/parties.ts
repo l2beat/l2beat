@@ -199,13 +199,13 @@ export function zkapiParties(v: { noteTtl: string }) {
 export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   {
     name: 'Set up',
-    text: `${A.ipHidingRoute('a regular browser')} The app keeps your deposit secret only in that browser and offers no export. ${toolLink('torBrowser')} and private windows delete it when they close.`,
+    text: `${A.ipHidingRoute('a regular browser')} ${toolLink('torBrowser')} and private windows delete your deposit secret when they close.`,
 
     outside: true,
   },
   {
     name: 'Deposit',
-    text: 'Send ETH to the address the app shows, only what you will use before the deposit expires. Send it from a wallet without a public link to you, since few deposits are active. Connect no wallet to the app, which would tie it to your requests.',
+    text: 'Send ETH to the address the app shows, only what you will use before the deposit expires. Send it from a wallet without a public link to you, since few deposits are active.',
   },
   {
     name: 'Chat',

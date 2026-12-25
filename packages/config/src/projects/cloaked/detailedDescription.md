@@ -14,7 +14,7 @@ Spending from several addresses together links them onchain.
 
 The app creates your keys in the browser from a passkey, from a wallet signature with a four-digit PIN, or from an email login through MetaMask Embedded Wallets. Passkeys work with Apple Passwords, Google Password Manager, 1Password and security keys with hmac-secret.
 
-MetaMask Embedded Wallets returns the root public key of an account to anyone who knows its email address. Breaking elliptic curves would then open that account.
+MetaMask Embedded Wallets [returns the root public key](https://app.unpkg.com/@toruslabs/torus.js@19.0.0/files/dist/lib.esm/index.js#L525-L537) of an account to anyone who knows its email address. Breaking elliptic curves would then open that account.
 
 ### App
 
@@ -22,7 +22,7 @@ The vault is the part of the app that holds your keys and signs. It loads from C
 
 ### Recovery
 
-The open [recovery tool](https://github.com/cloakedxyz/clkd-recovery) derives your addresses and their private keys from your backup file and password, or from your wallet and PIN. It tries address numbers in order and works offline. Each address needs ETH for gas to spend.
+The open [recovery tool](https://github.com/cloakedxyz/clkd-recovery) derives your addresses and their private keys from your backup file and password, or from your wallet and PIN. It works offline. Each address needs ETH for gas to spend.
 
 ### Incognito
 

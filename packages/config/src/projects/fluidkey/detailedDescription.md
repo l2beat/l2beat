@@ -14,19 +14,19 @@ Your keys come from a wallet signature and a four-digit PIN. With a Google, Appl
 
 ### App
 
-The web app reads the chain through Fluidkey's proxy to Alchemy. Alchemy can group the Safes you open in one session. Its "Verify address ownership" check asks the server that created the address. It cannot catch a false one. Plausible and Intercom receive your username. Sentry receives app errors. Over Tor the 20 MB of code can take minutes to load. The mobile app updates its code from Expo between store releases.
+The web app reads the chain through Fluidkey's proxy to Alchemy. Alchemy can group the Safes you open in one session. The app's "Verify address ownership" check asks the server that created the address. It cannot catch a false one. Plausible receives your username when someone opens your payment page, Intercom when you open Support. Sentry receives app errors. Over Tor the 20 MB of code can take minutes to load. The mobile app updates its code from Expo between store releases.
 
-Noah, Bridge, Persona and Sumsub handle banking and identity checks. [Fluidkey receives your identity details](https://www.fluidkey.com/privacy) after verification.
+Noah handles bank transfers. [Sumsub or Noah](https://docs.fluidkey.com/guides/how-to-complete-kyc-on-fluidkey) checks your identity. [Fluidkey receives your identity details](https://www.fluidkey.com/privacy) after verification.
 
 ### Recovery
 
-The open recovery app [SARA](https://github.com/fluidkey/sara) derives your Safes and their owner keys from your sign-in wallet and PIN. It tries the address numbers in a range you enter and cannot find a high number you do not know. It deploys a Safe from whichever wallet is connected. Switch to another account first, or the deployment links your sign-in wallet to the Safe. [Eternal Safe](https://github.com/eternalsafe/wallet) then sends the funds with the owner key.
+The open recovery app [SARA](https://github.com/fluidkey/sara) derives your Safes and their owner keys from your sign-in wallet and PIN. It tries the address numbers in a range you enter. It deploys a Safe from whichever wallet is connected. Switch to another account first, or the deployment links your sign-in wallet to the Safe. [Eternal Safe](https://github.com/eternalsafe/wallet) then sends the funds with the owner key.
 
-Before you share a new address, check that SARA lists it. Raise the range if you have more than 100 Safes. [Your own copy](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/fluidkey/verificationSteps-recovery.md#your-own-copy-of-sara) runs offline. Fluidkey hosts [the public one](https://recovery.fluidkey.com).
+Before you share a new address, check that SARA lists it. Raise the range if you have more than 100 Safes. [Your own copy](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/fluidkey/verificationSteps-recovery.md#your-own-copy-of-sara) runs offline and connects only a browser wallet. Fluidkey hosts [the public one](https://recovery.fluidkey.com).
 
 ### Auto-earn
 
-With auto-earn on, Fluidkey's relayers move incoming tokens into yield vaults without asking again. Fluidkey's multisig decides which vault sets exist. Your Safe switches to another set only with your signature. Money in a vault keeps the vault's risks and withdrawal limits after you turn auto-earn off.
+With auto-earn on, Fluidkey's relayers move incoming tokens into yield vaults without asking again. Money in a vault keeps the vault's risks and withdrawal limits after you turn auto-earn off.
 
 ### Score
 

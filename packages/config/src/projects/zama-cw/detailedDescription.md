@@ -6,7 +6,7 @@ Two groups of operators run the protocol. {{coprocessorSignerCount}} coprocessor
 
 ### Architecture
 
-The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fully homomorphic encryption (FHE), which lets contracts compute on encrypted amounts. One FHE key pair protects every balance and amount. Wallets encrypt with its public key, and the coprocessors compute on the ciphertexts without decrypting them. The decryption operators hold the secret key in shares and decrypt on request.
+The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fully homomorphic encryption (FHE), which lets contracts compute on encrypted amounts. One FHE key pair protects every balance and amount. Wallets encrypt with its public key, and the coprocessors compute on the ciphertexts without decrypting them.
 
 ### Flow
 
@@ -16,7 +16,7 @@ The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fu
 
 ### App
 
-Before every transaction, the app checks your address with Zama's screening service. The app sends encrypted amounts and decryption requests through Zama's relay to the Gateway, a separate blockchain. Other clients need an [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) for the relay. It also tells the app where to load the two public files that encrypt your amounts. Ethereum stores their hashes, which lets any client check a copy from another source. The vault deposit form shares your vault balance with Merkl for extra rewards, [unless you opt out](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim).
+Before every transaction, the app sends your address to Zama, which has [Elliptic](https://www.zama.org/legal/zama-app-privacy-notice) screen it. The app sends encrypted amounts and decryption requests through Zama's relay to the Gateway, a separate blockchain. Other clients need an [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) for the relay. It also tells the app where to load the two public files that encrypt your amounts. Ethereum stores their hashes, which lets any client check a copy from another source. In vaults with a Merkl reward campaign, the deposit form shares your vault balance with Merkl [unless you opt out](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim).
 
 ### Yield vaults
 
@@ -24,11 +24,11 @@ Vault deposits are batched. You join the open batch with an encrypted amount. Af
 
 ### Swaps
 
-A swap is a sealed-bid auction on ConfidentialSwap. It locks your tokens in the swap contract's escrow until it settles or you reclaim them. Approved market makers quote every order, including decoys. The winner is public, sees the real order and must settle it within a time window.
+A swap is a sealed-bid auction on ConfidentialSwap. It locks your tokens in the swap contract's escrow until it settles or you reclaim them. Approved market makers quote every order, including decoys. Only one is approved today. The winner is public, sees the real order and must settle it within a time window.
 
 ### Decryption operators
 
-The [operators](https://docs.zama.org/protocol/protocol-apps/addresses/mainnet/ethereum#operator-staking) are Zama, Dfns, Figment, Fireblocks, InfStones, Unit410, LayerZero, Ledger, Omakase, Stake Capital, OpenZeppelin, Etherscan and Conduit. Each holds a share of the FHE secret key and a key that signs results for Ethereum. An onchain access list (ACL) decides which account can request decryption of an amount. Your app needs answers from {{userDecryptionThreshold}} operators to show your own balance. [Zama states](https://docs.zama.org/protocol/protocol/overview/kms) that the operators run in AWS Nitro enclaves. Ethereum checks only their signatures. Removing an operator onchain leaves its key share intact.
+The [operators](https://docs.zama.org/protocol/addresses/mainnet/core#operator-staking) are Zama, Dfns, Figment, Fireblocks, InfStones, Unit410, LayerZero, Ledger, Omakase, Stake Capital, OpenZeppelin, Etherscan and Conduit. Each holds a share of the FHE secret key and a key that signs results for Ethereum. An onchain access list (ACL) decides which account can request decryption of an amount. Your app needs answers from {{userDecryptionThreshold}} operators to show your own balance. [Zama states](https://docs.zama.org/protocol/protocol/overview/kms) that the operators run in AWS Nitro enclaves. Ethereum checks only their signatures. Removing an operator onchain leaves its key share intact.
 
 The operators also generated the setup for the proofs that come with encrypted amounts. Only the coprocessors check these proofs.
 

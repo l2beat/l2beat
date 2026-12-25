@@ -72,16 +72,12 @@ const challengeSeconds = discovery.getContractValue<number>(
   'ZkApiVault',
   'challengePeriod',
 )
-const requestChargeCap =
-  discovery.getContractValueBigInt('ZkApiVault', 'requestChargeCap') *
-  weiPerUnit
 const values = {
   challengePeriod: formatSeconds(challengeSeconds, { fullUnit: true }),
   noteTtl: formatSeconds(
     discovery.getContractValue<number>('ZkApiVault', 'noteTtl'),
     { fullUnit: true },
   ),
-  requestChargeCap: utils.formatEther(requestChargeCap),
 }
 const eth = getTokenByAddress(
   EthereumAddress('0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE'),
