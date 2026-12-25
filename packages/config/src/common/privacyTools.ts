@@ -63,7 +63,7 @@ export const PRIVACY_TOOLS = {
     anchor: 'tool-ipfs-desktop',
     names: ['IPFS Desktop'],
     head: '[IPFS Desktop](https://docs.ipfs.tech/install/ipfs-desktop/)',
-    text: 'a free install. Loads an app by its hash without a public gateway. By default it tells the network what it holds, serves it to peers, announces itself on the local network and can open a router port. Under Settings, IPFS Config, add `"Enabled": false` to `Provide` and `"ServerEnabled": false` to `Bitswap`. Set `Discovery.MDNS.Enabled` to `false` and `Swarm.DisableNatPortMap` to `true`, then save and restart it. [Kubo](https://docs.ipfs.tech/install/command-line/#install-official-binary-distributions) does the same from the command line.',
+    text: 'a free install. Loads an app by its hash without a public gateway. By default it tells the network what it holds, serves it to peers, announces itself on the local network and can open a router port. Under Settings, Kubo Config, add `"Enabled": false` to `Provide` and `"ServerEnabled": false` to `Bitswap`. Set `Discovery.MDNS.Enabled` to `false` and `Swarm.DisableNatPortMap` to `true`, then save and restart it. [Kubo](https://docs.ipfs.tech/install/command-line/#install-official-binary-distributions) does the same from the command line.',
   },
   ublockOrigin: {
     kind: 'tool',
@@ -77,7 +77,7 @@ export const PRIVACY_TOOLS = {
     anchor: 'tool-ethereum-node',
     names: ['Ethereum node'],
     head: '[Ethereum node](https://ethereum.org/developers/docs/nodes-and-clients/run-a-node/#automatized-setup)',
-    text: "a computer with 16 GB of memory and a 2 TB SSD. A guided setup like EthPillar or the BuidlGuidl Client starts it with one command. It answers an app's reads from its own verified copy of the chain. An app that runs in the browser also needs the node to accept requests from web pages, in Geth with `--http.corsdomain`. A light client like Helios verifies answers but fetches them from a provider, which sees every address you look up.",
+    text: "a computer with 16 GB of memory and a 2 TB SSD. A guided setup like EthPillar or the BuidlGuidl Client starts it with one command. It answers an app's reads from its own verified copy of the chain. An app that runs in the browser also needs the node to accept requests from its address, in Geth with `--http.corsdomain`. For zk.money Desktop that address is `https://wallet.zk.money`. A light client like Helios verifies answers but fetches them from a provider, which sees every address you look up.",
   },
   aztecNode: {
     kind: 'tool',

@@ -208,17 +208,26 @@ export const tacitPayParties = defineParties({
 export const tacitPayAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Open the [reviewed page](https://${REFERENCE_PAGE.replace('eth:', '').toLowerCase()}.w4eth.io/) in ${toolLink('torBrowser')}, save it as "Web Page, HTML only" and import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
+    text: `Open the [reviewed page](https://${REFERENCE_PAGE.replace('eth:', '').toLowerCase()}.w4eth.io/) in ${toolLink('torBrowser')} and save it as "Web Page, HTML only". Set up ${toolLink('ipfsDesktop')} as its entry says and import the file. Its CID must be \`${PAGE_CID}\`.`,
+    outside: true,
+  },
+  {
+    name: 'Second key',
+    text: 'Make a random key of 64 characters from 0-9 and a-f, for example with `openssl rand -hex 32`. If you lose it, the funds are lost.',
     outside: true,
   },
   {
     name: 'Second account',
-    text: `Make a random key of 64 characters from 0-9 and a-f, for example with \`openssl rand -hex 32\`. If you lose it, the funds are lost. Open the saved file in ${toolLink('torBrowser')}, choose "Paste a key instead" and copy the account's Tacit address. The red warning on the page concerns wallet signatures.`,
+    text: `Open the saved file in ${toolLink('torBrowser')}. Choose "Sign in", then "Paste a key instead", and copy the address from the account button at the top right. The red warning on the page concerns wallet signatures.`,
     outside: true,
   },
   {
+    name: 'Sign in',
+    text: `In your usual browser open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` and sign in with your wallet. The page says to sign only on anon.wei.limo or tacit.finance. This address is safe too, since your IPFS node serves only the file with this hash.`,
+  },
+  {
     name: 'Shield',
-    text: `In your usual browser open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` and sign in with your wallet. The page says to sign only on anon.wei.limo or tacit.finance. This address is safe too, since your IPFS node serves only the file with this hash. Shield ETH from that wallet and send it to the Tacit address of the second account.`,
+    text: "Choose Ethereum at the top, since the page opens on Base. Shield ETH with the For field empty, a little more than you will withdraw to cover the relay's fees. Then choose Send and paste the second account's address under For.",
   },
   {
     name: 'Wait',
@@ -227,6 +236,6 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Open the saved file in ${toolLink('torBrowser')} again with the second key. Withdraw a common amount such as 0.1 ETH through the relay. ${A.freshAddress}`,
+    text: `Open the saved file in ${toolLink('torBrowser')} again with the second key and choose Ethereum. Withdraw a common amount such as 0.1 ETH through the relay. ${A.freshAddress}`,
   },
 ]

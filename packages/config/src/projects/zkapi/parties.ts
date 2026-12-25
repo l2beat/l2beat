@@ -205,15 +205,15 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   },
   {
     name: 'Deposit',
-    text: 'Send ETH to the address the app shows. Send only what you will use before the deposit expires. Use a wallet without a public link to you, since few deposits are active.',
+    text: 'Choose "Send to address" and send ETH to the address the app shows, only as much as you will use before the deposit expires. Use a wallet without a public link to you, since few deposits are active.',
   },
   {
     name: 'Chat',
-    text: `Stop when the app shows "Key not verified". The app could not confirm that the provider's logging is off. Leave your name, addresses and other identifying details out of prompts.`,
+    text: `Start each chat with a harmless message, then read the Activity Timeline in the side panel. Stop if it says "Station not verified" or "Verification not available", since the provider can then log your prompts. Leave your name, addresses and other identifying details out of prompts.`,
   },
   {
     name: 'Check',
-    text: `Look at your balance before you withdraw. If it has not fallen since your last chat, chat once more. Otherwise the withdrawal [carries the number of your last chat](${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L416-L418) and ties that chat to your deposit.`,
+    text: `Before you withdraw, choose New Chat, which bills your last chat. If the ETH amount under Balance details has not fallen, chat again and repeat this. Without that bill the withdrawal [carries the number of your last chat](${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L416-L418) and ties it to your deposit.`,
   },
   {
     name: 'Withdraw',

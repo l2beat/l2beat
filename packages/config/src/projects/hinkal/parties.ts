@@ -244,11 +244,11 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Shield',
-    text: 'Shield ETH, the token most depositors use.',
+    text: 'Shield ETH on Ethereum, the token most depositors use. Continue only if the gas fee is in ETH too, since Hinkal can [inflate a fee](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-fee.md) in another token. A click on the icon beside Gas fee changes the token.',
   },
   {
     name: 'Pay',
-    text: 'Pay in ETH on Ethereum. Send only if the wallet shows the gas fee in ETH too, since Hinkal can [inflate a fee](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-fee.md) in another token. Skip scheduled sends, deposit addresses and bridges.',
+    text: 'Ask your payee for the address under Private Receive, since a payment to a normal address is public. Pay it through Private Send in ETH on Ethereum. Keep the gas fee in ETH.',
   },
   {
     name: 'Wait',
@@ -257,6 +257,6 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `${A.commonAmounts} Send only if the gas fee is in ETH. ${A.freshAddress}`,
+    text: `${A.commonAmounts} Use Private Send to a fresh address from a separate wallet, since Unshield pays only accounts of this wallet. Keep the gas fee in ETH.`,
   },
 ]

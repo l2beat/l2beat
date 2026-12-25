@@ -228,23 +228,23 @@ export const zcashNearIntentsParties = defineParties({
 export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download the AppImage of [Vizor 0.0.73](https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.73) and check it against the hash under [Reference app](#reference-app). Write down the recovery phrase before your first swap.',
+    text: 'Download `Vizor-linux-x86_64.AppImage` from the [Vizor 0.0.73 release](https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.73) and check it against the hash under [Reference app](#reference-app).',
     outside: true,
   },
   {
     name: 'Set up',
-    text: `Turn on Tor and Private queries in Vizor before its first sync. If you restore a wallet or have not synced for about seven months, add a system-wide ${adviceLink('IP-hiding route', 'routes')}. Vizor downloads that many blocks outside Tor.`,
+    text: `On the first screen open the gear and turn on Use Tor and Private queries. Then choose Get started and write down the secret passphrase under Settings. If you restore a wallet or pause for about seven months, add a system-wide ${adviceLink('IP-hiding route', 'routes')}, since Vizor downloads that many blocks outside Tor.`,
   },
   {
     name: 'Swap in',
-    text: 'Turn on Enhance swap privacy before requesting a quote. Check for the One-time address label beside the ZEC payout. Use a software account, since hardware accounts get regular addresses.',
+    text: 'In Settings turn on Enhance swap privacy. Swap ETH into ZEC and enter the address you pay from as refund address. Check for the One-time address label beside the ZEC payout, which hardware accounts do not get.',
   },
   {
     name: 'Hold',
-    text: 'Hold the ZEC for days. Split or merge it with other shielded funds. Open Vizor on other days too, since the lightwalletd server and Valar Group see when it last synced.',
+    text: 'Hold the ZEC for days. Open Vizor on other days too, since the lightwalletd server and Valar Group see when it last synced.',
   },
   {
     name: 'Swap back',
-    text: `Choose an amount that differs from your ZEC payout. ${A.freshAddress}`,
+    text: `Swap back only a part of your ZEC or several payouts together, since a similar amount can link both swaps. ${A.freshAddress} Check that the recipient field shows it.`,
   },
 ]

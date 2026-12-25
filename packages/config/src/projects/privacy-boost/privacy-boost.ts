@@ -413,7 +413,7 @@ export const privacyBoost: BaseProject = {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
       name: 'Privacy Boost wallet',
-      url: 'https://app.privacyboost.io',
+      url: 'https://app.privacyboost.io/personal',
       since: '2026-10-13',
       delivery: { type: 'hosted' },
       build: 'dpl_7SekJBGcp154uHXBgBZvDyT6ris1',
