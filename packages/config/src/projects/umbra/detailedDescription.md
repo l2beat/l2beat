@@ -19,7 +19,7 @@ The app reports errors to ScopeLift until you turn that off in the footer. The [
 
 Your own node can replace your wallet's RPC provider, which could otherwise quote a false gas price. The requests to ScopeLift and Alchemy remain. The node's peers see your IP address, unless it runs behind an IP-hiding route.
 
-### Without ScopeLift
+### Recovery
 
 The app reads payments from your wallet's RPC when the indexer fails. Advanced mode shows the private key of each payment, which any wallet can import.
 

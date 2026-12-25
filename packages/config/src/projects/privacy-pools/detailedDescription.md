@@ -22,7 +22,7 @@ The setting Max privacy turns off Ambire's other services and every network but 
 
 Ambire cannot open deposits made on v1.privacypools.com. Withdraw them there in Tor Browser with your recovery phrase and no wallet connected. 0xbow can read the phrase at each visit. The command line tool [moneysurfer](https://github.com/microprivacy/moneysurfer/tree/v0.2.10) opens deposits made since 19 March 2026 without that page.
 
-### Other withdrawal routes
+### Exits
 
 If the relayers refuse, turn ["ERC-4337 smart account features"](https://github.com/AmbireTech/extension/blob/0dad3307d6e839bb04964b501e773e55bf723f4e/src/web/modules/privacy-pools/components/PrivacyPoolsBroadcasterBottomSheet/PrivacyPoolsBroadcasterBottomSheet.tsx#L206-L214) back on under Settings > Privacy. Then choose "Kohaku" in the Send settings. The company Pimlico then submits the withdrawal, which carries [a mark onchain](https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/src/consts/privacyPools.ts#L82-L93) that fewer withdrawals share.
 
