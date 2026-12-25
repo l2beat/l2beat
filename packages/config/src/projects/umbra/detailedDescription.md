@@ -11,9 +11,13 @@ ETH lands directly at this fresh address, called a stealth address. Only a key d
 
 ### App
 
-ScopeLift's Alchemy endpoint receives your registered address and the address you withdraw to. It also looks up each payer's ENS name. Your wallet's RPC provider sees your address, your stealth addresses and the withdrawal. If it refuses to broadcast, the app retries through Alchemy. Your own node can replace that provider, which also ends false gas prices. The requests to ScopeLift and Alchemy remain. The node's peers see your IP address, unless it runs behind an IP-hiding route.
+ScopeLift's Alchemy endpoint receives your registered address and the address you withdraw to. It also looks up each payer's ENS name. Your wallet's RPC provider sees your address, your stealth addresses and the withdrawal. If it refuses to broadcast, the app retries through Alchemy. Connecting a wallet sends your address to Reown, which supplies the connect dialog. Tor hides your IP from these services.
 
-Connecting a wallet sends your address to Reown, which supplies the connect dialog. The app reports errors to ScopeLift until you turn that off in the footer. Tor hides your IP from these services. The [privacy policy](https://app.umbra.cash/privacy) allows server logs with IP addresses for up to 90 days. It allows IP addresses of registered users for up to 5 years.
+The app reports errors to ScopeLift until you turn that off in the footer. The [privacy policy](https://app.umbra.cash/privacy) allows server logs with IP addresses for up to 90 days. It allows IP addresses of registered users for up to 5 years.
+
+### Your own node
+
+Your own node can replace your wallet's RPC provider, which also ends false gas prices. The requests to ScopeLift and Alchemy remain. The node's peers see your IP address, unless it runs behind an IP-hiding route.
 
 ### Without ScopeLift
 
