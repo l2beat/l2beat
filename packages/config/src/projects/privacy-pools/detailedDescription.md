@@ -14,7 +14,7 @@ Your recovery phrase restores all your notes. A private account can have a phras
 
 ### App
 
-Ambire is an open-source wallet extension for Chromium browsers. The Chrome Web Store build updates itself. Each GitHub release ships the same build as a zip, from [public source](https://github.com/AmbireTech/extension/tree/0dad3307d6e839bb04964b501e773e55bf723f4e).
+Ambire is an [open-source](https://github.com/AmbireTech/extension/tree/0dad3307d6e839bb04964b501e773e55bf723f4e) wallet extension for Chromium browsers. The Chrome Web Store build updates itself. Each GitHub release holds the same build as a zip.
 
 The setting Max privacy turns off Ambire's other services and every network but Ethereum. The app syncs every pool from a signed copy on fatlabs' CDN, then from its RPC. It loads the approval list from 0xbow. Withdrawals go through Fast Relay or Cloaked Relay, whichever quotes less.
 
@@ -22,7 +22,7 @@ Ambire cannot open deposits made on v1.privacypools.com. Withdraw them there in 
 
 ### Exits
 
-If the relayers refuse, choose Kohaku in Ambire's Send settings. The company Pimlico then submits the withdrawal, which carries [a mark of its own](https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/src/consts/privacyPools.ts#L82-L93) onchain. Fewer withdrawals share it.
+If the relayers refuse, choose Kohaku in Ambire's Send settings. The company Pimlico then submits the withdrawal. It carries [a mark onchain](https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/src/consts/privacyPools.ts#L82-L93) that fewer withdrawals share.
 
 A **direct withdrawal** needs no relayer. You can rebuild an approved note from your recovery phrase and Ethereum logs. The proof also needs the approval list, whose IPFS address the Entrypoint publishes. The ETH pool pays the address that submits the proof. Gas for that address must not come from your depositing wallet. Ambire does not offer this route.
 

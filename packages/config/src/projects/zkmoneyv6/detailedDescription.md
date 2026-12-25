@@ -9,7 +9,7 @@ The portal pays a withdrawal only after Aztec proves its message and one registe
 ### Flow
 
 1. **Deposit**: You send DAI, USDC or USDT to a deposit address (SIPA). Anyone can sweep it into the portal as DAI. Sender and amount are public. Reusing the address links deposits. Aztec credits you with private notes.
-2. **Pay**: The wallet reads your contact's Aztec address from the name registry and sends a private transfer. The public sees encrypted notes and nullifiers, the hashes that mark notes as spent. Your contact sees who paid. The enclave reads each payment before it signs.
+2. **Pay**: The wallet reads your contact's Aztec address from the name registry and sends a private transfer. The public sees encrypted notes and the hashes that mark notes as spent (nullifiers). Your contact sees who paid. The enclave reads each payment.
 3. **Withdraw**: You burn private notes on Aztec. A relayer submits the proven withdrawal on Ethereum, which shows recipient and amount. A swap escrow can pay USDC, USDT or ETH instead.
 
 ### Keys

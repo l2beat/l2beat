@@ -30,7 +30,7 @@ OpenRouter and the model provider can [read prompts and responses](https://githu
 
 ### Exits
 
-If Open Anonymity refuses to close your deposit, use the escape hatch in the withdrawal form. The vault must be unpaused and the deposit active. OA Chat [starts it only after](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/zkapi/services/withdrawalRecovery.mjs#L58-L67) Open Anonymity has settled your last chat. If Open Anonymity disappears before that, the app offers no exit. Keep the browser data and try again until the deposit expires. Anyone can finalize the escape after {{challengePeriod}} unless Open Anonymity challenges it.
+If Open Anonymity refuses to close your deposit, use the escape hatch in the withdrawal form. It works while the vault is unpaused and the deposit active. OA Chat [starts it only after](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/zkapi/services/withdrawalRecovery.mjs#L58-L67) Open Anonymity has settled your last chat. Before that the app offers no exit. Keep the browser data and try again until the deposit expires. Anyone can finalize the escape after {{challengePeriod}} unless Open Anonymity challenges it.
 
 A challenge shows a request paid from the balance you claimed and cancels the escape. Both carry the same one-time number (nullifier), which links the request to your deposit. You need a newer signature to try again. A pending escape also protects the deposit after its expiry.
 

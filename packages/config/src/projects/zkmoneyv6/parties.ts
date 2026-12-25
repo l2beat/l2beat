@@ -100,10 +100,6 @@ export const zkmoneyv6Parties = defineParties({
           checked: '2026-12-25',
         },
         {
-          title: 'On mainnet the list is checked only for its format',
-          url: `${ZKMONEY_REPO}packages/core/src/oxide/index.ts#L114-L181`,
-        },
-        {
           title: 'A deposit goes through the contracts the list names',
           url: `${ZKMONEY_REPO}packages/front-core/src/oxide/sipaRoute.ts#L29-L56`,
         },

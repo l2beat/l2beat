@@ -16,7 +16,7 @@ The ratings cover Vizor 0.0.73 for Linux with Tor, Private queries and Enhance s
 
 ### Swap addresses
 
-With Enhance swap privacy, each swap uses a one-time Zcash address with its own viewing key. Vizor reserves [a payout address when you buy ZEC and a refund address when you sell it](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/lib/src/features/swap/domain/swap_address_plan.dart#L38-L58). If it [cannot reserve one](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/lib/src/features/swap/providers/swap_zec_staging_address_service.dart#L186-L215), it stops the quote. A swap back spends only funds in Zcash’s newest shielded pool, [Ironwood](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/rust/src/wallet/sync/send.rs#L1377-L1393).
+With Enhance swap privacy, each swap uses a one-time Zcash address with its own viewing key. Vizor reserves [a payout address when you buy ZEC and a refund address when you sell it](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/lib/src/features/swap/domain/swap_address_plan.dart#L38-L58). A swap back spends only funds in Zcash’s newest shielded pool, [Ironwood](https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/rust/src/wallet/sync/send.rs#L1377-L1393).
 
 If a swap is not done two hours after the quote, [the refund starts](https://docs.near-intents.org/api-reference/oneclick/request-a-swap-quote). ZEC returns to the reserved address, other assets to the refund address you entered. If ZEC is missing, run Check swap history under Enhance swap privacy in the settings. Otherwise write to support@vizor.cash.
 
