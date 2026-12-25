@@ -24,7 +24,7 @@ export async function getL2TvsData(
     getAppLayoutProps(),
     cache.get(
       {
-        key: ['layer2s', 'tvs', 'data'],
+        key: ['layer2s', 'tvs', 'data', req.query.tab],
         ttl: 5 * 60,
         staleWhileRevalidate: 25 * 60,
       },
