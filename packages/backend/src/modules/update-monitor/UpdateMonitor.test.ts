@@ -5,6 +5,7 @@ import {
   ConfigRegistry,
   type DiscoveryOutput,
   type EntryParameters,
+  generateStructureHash,
   hashJsonStable,
 } from '@l2beat/discovery'
 import {
@@ -126,7 +127,7 @@ const DISCOVERY_RESULT_ARB_2: DiscoveryOutput = {
 
 const flatSourcesRepository = mockObject<Database['flatSources']>({
   upsert: async () => undefined,
-  get: async () => undefined,
+  getTimestamp: async () => undefined,
 })
 
 describe(UpdateMonitor.name, () => {
@@ -390,7 +391,7 @@ describe(UpdateMonitor.name, () => {
       })
       const flatSources = mockObject<Database['flatSources']>({
         upsert: async () => undefined,
-        get: async () => undefined,
+        getTimestamp: async () => undefined,
       })
       const cache = mockObject<DiscoveryOutputCache>({
         set: () => undefined,
@@ -556,6 +557,72 @@ describe(UpdateMonitor.name, () => {
 
       expect(result).toEqual(dbEntry.discovery)
     })
+
+    for (const { name, flatSourceTimestamp, expected } of [
+      {
+        name: 'uses the database record when flat sources are as new as the committed file',
+        flatSourceTimestamp: 100,
+        expected: 50,
+      },
+      {
+        name: 'uses the committed file when flat sources are older',
+        flatSourceTimestamp: 99,
+        expected: 100,
+      },
+      {
+        name: 'uses the committed file when flat sources are missing',
+        flatSourceTimestamp: undefined,
+        expected: 100,
+      },
+    ]) {
+      it(name, async () => {
+        const discoveryRunner = mockObject<DiscoveryRunner>({
+          run: async () => ({ discovery: mockProject, flatSources: {} }),
+        })
+        const getTimestamp = mockFn().resolvesTo(flatSourceTimestamp)
+        const updateMonitor = new UpdateMonitor(
+          discoveryRunner,
+          mockObject<UpdateNotifier>(),
+          mockObject<UpdateDiffer>(),
+          mockObject<ConfigReader>({
+            readDiscovery: () => ({ ...mockProject, timestamp: 100 }),
+          }),
+          mockObject<Database>({
+            updateMonitor: mockObject<Database['updateMonitor']>({
+              findLatest: async () => ({
+                ...mockRecord,
+                discovery: { ...mockProject, timestamp: 50 },
+                configHash: generateStructureHash(
+                  mockConfig(PROJECT_A).structure,
+                ),
+              }),
+            }),
+            flatSources: mockObject<Database['flatSources']>({
+              upsert: async () => undefined,
+              getTimestamp,
+            }),
+          }),
+          mockObject<Clock>(),
+          discoveryOutputCache,
+          Logger.SILENT,
+          false,
+          instantWorkerPool,
+        )
+
+        await updateMonitor.getPreviousDiscovery(
+          discoveryRunner,
+          mockConfig(PROJECT_A),
+          new AbortController().signal,
+        )
+
+        expect(getTimestamp).toHaveBeenOnlyCalledWith(PROJECT_A)
+        expect(discoveryRunner.run).toHaveBeenOnlyCalledWith(
+          mockConfig(PROJECT_A),
+          expected,
+          expect.anything(),
+        )
+      })
+    }
 
     it('takes config hash into consideration', async () => {
       const dbEntry = COMMITTED

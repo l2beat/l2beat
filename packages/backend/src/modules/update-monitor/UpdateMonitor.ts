@@ -321,9 +321,8 @@ export class UpdateMonitor {
     )
     const diskDiscovery = this.configReader.readDiscovery(projectConfig.name)
 
-    const flatSourceEntry = await this.db.flatSources.get(projectConfig.name)
-
-    const flatSourceTimestamp = flatSourceEntry?.timestamp ?? 0
+    const flatSourceTimestamp =
+      (await this.db.flatSources.getTimestamp(projectConfig.name)) ?? 0
     const onDiskDiscoveryChanged = diskDiscovery.timestamp > flatSourceTimestamp
     const onDiskConfigChanged =
       databaseEntry?.configHash !==
