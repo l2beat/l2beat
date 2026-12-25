@@ -9,9 +9,9 @@ You choose two tokens and an amount. Fynd's server finds a route across exchange
 
 ### Approvals after a cancelled swap
 
-If the wallet has no code or the lookup fails, the app asks for an unlimited token allowance for [Permit2](https://etherscan.io/address/0x000000000022d473030f116ddee9f6b43ac78ba3#code). Check that address, since Fynd's server supplies it. A separate permit limits the [router](https://etherscan.io/address/0xe41c726421007e133a59365432fe886a73b45126#code) to the quoted amount and expires after 30 minutes. The allowance for Permit2 stays open.
+Unless it detects a smart account, a wallet with code, the app asks for an unlimited token allowance for [Permit2](https://etherscan.io/address/0x000000000022d473030f116ddee9f6b43ac78ba3#code). Check that address, since Fynd's server supplies it. A separate permit limits the [router](https://etherscan.io/address/0xe41c726421007e133a59365432fe886a73b45126#code) to the quoted amount and expires after 30 minutes. The allowance for Permit2 stays open.
 
-Wallets with code approve the router directly for the quoted amount. The approval remains if you cancel or the swap reverts. Revoke any unused allowance.
+Smart accounts approve the router directly for the quoted amount. The approval remains if you cancel or the swap reverts. Revoke any unused allowance.
 
 ### Router roles
 
@@ -19,7 +19,7 @@ TychoRouterV3 has no upgrade function. It runs each swap executor in the router�
 
 Pausers can halt the router. Unpausers resume it and control who can pause. Other roles administer themselves. Nobody holds the general admin role.
 
-Fynd’s server also names a second router, [FyndJITRouter](https://etherscan.io/address/0x7e67f82476bb4bd4c5078F63e5a588dFD9CDD91E#code). Its code is unverified and one key can replace it after an hour. The app’s quotes go to TychoRouterV3 today. The server can switch them without a change to the app.
+Fynd’s server also names a second router, [FyndJITRouter](https://etherscan.io/address/0x7e67f82476bb4bd4c5078F63e5a588dFD9CDD91E#code). Its code is unverified and one key can [replace it after an hour](https://etherscan.io/tx/0xeecb7b42bd73aa12ef5fddf8039f029337fe209bc239e7b20cf7adf3b81804f2#eventlog). The app’s quotes go to TychoRouterV3 today. The server can switch them without a change to the app.
 
 ### App
 
@@ -27,4 +27,4 @@ The hosted app at swap.fynd.xyz has no public source. The routing server uses Ty
 
 ### Fees
 
-By default, the fee receiver collects all output above the quote. The fee setter can immediately change this share, the output fee and the router’s share of integrator fees, each up to 100%. At 100% every swap fails. It can also set them for one integrator or token pair. Replacing the FeeCalculator takes two transactions, at least {{feeCalculatorDelay}} apart. The minimum output still applies.
+By default, the fee receiver collects all output above the quote. The fee setter can immediately change this share, the output fee and the router’s share of integrator fees, each up to 100%. It can also set all three for one integrator, or the output fee for one token pair. Replacing the FeeCalculator takes two transactions, at least {{feeCalculatorDelay}} apart.

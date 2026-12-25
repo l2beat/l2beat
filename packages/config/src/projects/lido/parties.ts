@@ -118,7 +118,7 @@ export function lidoParties(v: {
       who: `${v.oracleMembers} oracle members, LDO voters, the Circuit Breaker and Reseal committees`,
       liveness: {
         sentiment: 'bad',
-        text: `Without ${v.oracleQuorum} of ${v.oracleMembers} oracle members no withdrawal finalizes. The Circuit Breaker Committee (${v.circuitBreakerCommittee}) can stop new withdrawals once for ${v.pauseDays} days. While ${v.objectionPercent}% of stETH objects to a proposal, the Reseal Committee (${v.resealCommittee}) can make that pause permanent.`,
+        text: `Without ${v.oracleQuorum} of ${v.oracleMembers} oracle members no withdrawal finalizes. The Circuit Breaker Committee (${v.circuitBreakerCommittee}) can stop new requests and finalization once for ${v.pauseDays} days. While ${v.objectionPercent}% of stETH objects to a proposal, the Reseal Committee (${v.resealCommittee}) can make that pause permanent.`,
 
         improvement: {
           to: 'warning',

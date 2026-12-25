@@ -196,7 +196,7 @@ assert(
     discovery.getContract('CircuitBreakerCommittee').address,
   'lido: withdrawal queue pauser changed',
 )
-const pause = `With a live heartbeat, the Circuit Breaker Committee (${circuitBreakerCommittee}) can stop new withdrawals once for ${days(circuitBreakerPauseDays)}. The same signers form the Reseal Committee (${resealCommittee}). While ${vetoPercent}% of stETH objects to a proposal, they can make that pause permanent.`
+const pause = `The Circuit Breaker Committee (${circuitBreakerCommittee}) can stop new requests and finalization once for ${days(circuitBreakerPauseDays)}. The same signers form the Reseal Committee (${resealCommittee}). While ${vetoPercent}% of stETH objects to a proposal, they can make that pause permanent.`
 
 export const lido: BaseProject = {
   id: ProjectId('lido'),
@@ -298,7 +298,7 @@ export const lido: BaseProject = {
         value: 'Hybrid',
         secondLine: 'small or no bond; CSM bonded',
         sentiment: 'neutral',
-        description: `Selected operators run most of the stake. They post no bond or a small one. All holders share larger slashing losses. ${csm.nodeOperatorsCount} permissionless operators in the Community Staking Module, capped at ${csm.state.stakeShareLimit / 100}% of stake, post a bond that covers their penalties.`,
+        description: `Selected operators run most of the stake. They post no bond or a small one. All holders share larger slashing losses. ${csm.nodeOperatorsCount} permissionless operators in the Community Staking Module, capped at ${csm.state.stakeShareLimit / 100}% of stake, post a bond against penalties.`,
       },
       backing: {
         value: 'Protocol vault',
@@ -316,7 +316,7 @@ export const lido: BaseProject = {
         value: 'Oracle-gated',
         secondLine: `${oracleCadence} batches · pausable`,
         sentiment: 'warning',
-        description: `Requests settle at the lower of the request and finalization rates. A shortfall in available ETH can add days while validators exit. After mass slashing, finalization can wait until losses are known. ${pause}`,
+        description: `Requests settle at the lower of the request and finalization rates. A shortfall in available ETH can add weeks while validators exit. After mass slashing, finalization can wait until losses are known. ${pause}`,
       },
       upgrades: {
         value: 'Lido DAO',
@@ -353,7 +353,7 @@ export const lido: BaseProject = {
       },
       {
         category: 'Funds can be stolen if',
-        text: 'a quorum of Deposit Security Module guardians colludes with a node operator to sign off a deposit batch that front-runs freshly-deposited ETH with attacker withdrawal credentials (bounded per block by the max deposits per block).',
+        text: 'a quorum of Deposit Security Module guardians approves a deposit to validators that a node operator has already registered under their own withdrawal address.',
       },
       {
         category: 'Funds can lose value if',
@@ -365,7 +365,7 @@ export const lido: BaseProject = {
       },
       {
         category: 'Funds can lose value if',
-        text: 'node operators go offline or are slashed; the loss is socialized to all stETH holders through a smaller rebase, pooled (NOR/SDVT) operators post no bond to absorb it, and correlated mass-slashing raises the per-validator penalty.',
+        text: 'node operators go offline or are slashed and no bond covers the penalty. All stETH holders share that loss. Slashing many validators at once raises the penalty for each.',
       },
     ],
   },
