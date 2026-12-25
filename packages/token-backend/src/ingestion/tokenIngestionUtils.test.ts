@@ -23,7 +23,6 @@ describe(buildInteropTransferIndex.name, () => {
         sampleTransferId: 'transfer-1',
         sampleSrcTxHash: '0xsrc',
         sampleDstTxHash: '0xdst',
-        latestSerialId: '1',
       },
     ])
 

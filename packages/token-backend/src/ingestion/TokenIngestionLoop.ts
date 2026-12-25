@@ -141,7 +141,7 @@ export class TokenIngestionLoop {
     // Keep this read immediately before planning. The enqueue step above
     // may have just discovered addresses from new transfers, and the drain must
     // plan against a transfer index fresh enough to include that evidence.
-    let { index, isFresh } = await this.processor.loadDrainIndex()
+    let { index, isFullRead } = await this.processor.loadDrainIndex()
 
     while (entry && processed < this.maxProcessedPerRun) {
       const addressKey = queueAddressKey(entry)
@@ -150,14 +150,14 @@ export class TokenIngestionLoop {
       }
       seenAddresses.add(addressKey)
 
-      const settled = isFresh
+      const settled = isFullRead
         ? undefined
         : await this.processor.planIfSettled(entry, index)
       // Outside the try block: when the transfer database is unavailable the
       // entry must stay pending instead of being marked as an error.
-      if (!settled && !isFresh) {
+      if (!settled && !isFullRead) {
         index = await this.processor.refreshInteropTransferIndex()
-        isFresh = true
+        isFullRead = true
       }
 
       try {
@@ -190,6 +190,7 @@ export class TokenIngestionLoop {
       limitReached,
       outcomeCounts,
       reprocessedAddressesCount: reprocessedAddresses.size,
+      isFullRead,
       durationMs: Date.now() - startedAt,
     })
   }
@@ -200,6 +201,7 @@ export class TokenIngestionLoop {
     limitReached: boolean
     outcomeCounts: OutcomeCounts
     reprocessedAddressesCount: number
+    isFullRead: boolean
     durationMs: number
   }) {
     const parameters = {
@@ -209,6 +211,7 @@ export class TokenIngestionLoop {
       limitReached: summary.limitReached,
       outcomes: summary.outcomeCounts,
       reprocessedAddressesCount: summary.reprocessedAddressesCount,
+      readAllTransfers: summary.isFullRead,
       durationMs: summary.durationMs,
     }
 

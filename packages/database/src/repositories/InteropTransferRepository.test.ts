@@ -184,7 +184,6 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           sampleTransferId: 'transfer2',
           sampleSrcTxHash: '0xtransfer2src',
           sampleDstTxHash: '0xtransfer2dst',
-          latestSerialId: expect.a(String),
         },
         {
           plugin: 'plugin2',
@@ -199,7 +198,6 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           sampleTransferId: 'transfer4',
           sampleSrcTxHash: '0xtransfer4src',
           sampleDstTxHash: '0xtransfer4dst',
-          latestSerialId: expect.a(String),
         },
         {
           plugin: 'plugin1',
@@ -214,7 +212,6 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           sampleTransferId: 'transfer3',
           sampleSrcTxHash: '0xtransfer3src',
           sampleDstTxHash: '0xtransfer3dst',
-          latestSerialId: expect.a(String),
         },
       ])
     })
@@ -257,28 +254,86 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           sampleTransferId: 'transfer1',
           sampleSrcTxHash: '0xtransfer1src',
           sampleDstTxHash: undefined,
-          latestSerialId: expect.a(String),
         },
       ])
     })
 
-    // Why: token ingestion adds the routes of new transfers to a full read, so
-    // older rows must not be counted and the ids must allow a next read.
-    it('aggregates only transfers added after the given serial id', async () => {
-      const src = EthereumAddress.random()
-      const older = transfer('plugin1', 'transfer1', 'type', UnixTime(100))
-      const newer = transfer('plugin1', 'transfer2', 'type', UnixTime(200))
-      older.srcTokenAddress = src
-      newer.srcTokenAddress = src
+    // Why: token ingestion adds the routes of new transfers to those it already
+    // has, so each transfer must fall into exactly one range.
+    it('aggregates only transfers in the given serial id range', async () => {
+      const ids: (string | undefined)[] = []
+      for (const id of ['transfer1', 'transfer2', 'transfer3']) {
+        await repository.insertMany([
+          transfer('plugin1', id, 'type', UnixTime(100)),
+        ])
+        ids.push((await repository.getReadMark()).settledSerialId)
+      }
 
-      await repository.insertMany([older])
-      const [first] = await repository.getTokenRoutes()
-      await repository.insertMany([newer])
-      const [added] = await repository.getTokenRoutes(first!.latestSerialId)
+      const routes = await repository.getTokenRoutes({
+        afterSerialId: ids[0],
+        upToSerialId: ids[1],
+      })
 
-      expect(added?.transferCount).toEqual(1)
-      expect(added?.sampleTransferId).toEqual('transfer2')
-      expect(await repository.getTokenRoutes(added!.latestSerialId)).toEqual([])
+      expect(routes.map((r) => [r.sampleTransferId, r.transferCount])).toEqual([
+        ['transfer2', 1],
+      ])
+    })
+  })
+
+  describe(InteropTransferRepository.prototype.getReadMark.name, () => {
+    // Why: a transfer that commits after higher serial ids were read would
+    // never be read, and token ingestion would miss its evidence.
+    // How: one connection holds its insert open while another commits one with a
+    // higher serial id.
+    it('has no settled id until an open insert with a lower id commits', async () => {
+      const inserted = gate()
+      const commit = gate()
+      const slow = db.transaction(async () => {
+        await repository.insertMany([
+          transfer('plugin1', 'slow', 'type', UnixTime(100)),
+        ])
+        inserted.open()
+        await commit.opened
+      })
+      await inserted.opened
+      await repository.insertMany([
+        transfer('plugin1', 'fast', 'type', UnixTime(100)),
+      ])
+
+      const during = await repository.getReadMark()
+      commit.open()
+      await slow
+      const after = await repository.getReadMark()
+
+      expect(during.settledSerialId).toEqual(undefined)
+      const routes = await repository.getTokenRoutes({
+        upToSerialId: after.settledSerialId,
+      })
+      expect(routes.map((r) => r.sampleTransferId)).toEqualUnsorted([
+        'slow',
+        'fast',
+      ])
+    })
+
+    // Why: routes read earlier are only reused while nothing was deleted.
+    it('counts deleted transfers', async function () {
+      this.timeout(30_000)
+      await repository.insertMany([
+        transfer('plugin1', 'transfer1', 'type', UnixTime(100)),
+      ])
+      const before = await repository.getReadMark()
+      await repository.deleteForPlugin('plugin1')
+
+      // Postgres publishes the count up to 10 seconds after the deletion.
+      let after = await repository.getReadMark()
+      while (after.deletedCount === before.deletedCount) {
+        await new Promise((resolve) => setTimeout(resolve, 100))
+        after = await repository.getReadMark()
+      }
+
+      expect(Number(after.deletedCount)).toBeGreaterThan(
+        Number(before.deletedCount),
+      )
     })
   })
 
@@ -2582,4 +2637,12 @@ function transfer(
     dstValueUsd: 2000.0,
     isProcessed: false,
   }
+}
+
+function gate() {
+  let open = () => {}
+  const opened = new Promise<void>((resolve) => {
+    open = resolve
+  })
+  return { opened, open }
 }

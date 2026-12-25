@@ -17,6 +17,9 @@ import { TokenIngestionLoop } from './TokenIngestionLoop'
 import { TokenIngestionProcessor } from './TokenIngestionProcessor'
 import type { TokenRelationIngestion } from './TokenRelationIngestion'
 
+// Makes every read of the routes a full one.
+const UNSETTLED = { settledSerialId: undefined, deletedCount: undefined }
+
 describe(TokenIngestionLoop.name, () => {
   describe(TokenIngestionLoop.prototype.runOnce.name, () => {
     it('runs token relation ingestion before enqueueing and draining', async () => {
@@ -43,6 +46,7 @@ describe(TokenIngestionLoop.name, () => {
         mockObject<Database>({
           interopTransfer: mockObject<Database['interopTransfer']>({
             getTokenAddressesAfterSerialId,
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([]),
           }),
         }),
@@ -57,7 +61,7 @@ describe(TokenIngestionLoop.name, () => {
         mockObject({
           loadDrainIndex: mockFn().resolvesTo({
             index: { findInvolving: mockFn().returns([]) },
-            isFresh: true,
+            isFullRead: true,
           }),
         }) as unknown as TokenIngestionProcessor,
         relationIngestion,
@@ -92,6 +96,7 @@ describe(TokenIngestionLoop.name, () => {
         mockObject<Database>({
           interopTransfer: mockObject<Database['interopTransfer']>({
             getTokenAddressesAfterSerialId,
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([]),
           }),
         }),
@@ -106,7 +111,7 @@ describe(TokenIngestionLoop.name, () => {
         mockObject({
           loadDrainIndex: mockFn().resolvesTo({
             index: { findInvolving: mockFn().returns([]) },
-            isFresh: true,
+            isFullRead: true,
           }),
         }) as unknown as TokenIngestionProcessor,
         relationIngestion,
@@ -152,6 +157,7 @@ describe(TokenIngestionLoop.name, () => {
         db: mockObject<Database>({
           interopTransfer: mockObject<Database['interopTransfer']>({
             getTokenAddressesAfterSerialId,
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([]),
           }),
         }),
@@ -195,6 +201,7 @@ describe(TokenIngestionLoop.name, () => {
               transferCount: 1,
               tokenAddresses: [{ chain: 'ethereum', address: '0xaaa' }],
             }),
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([]),
           }),
         }),
@@ -225,6 +232,7 @@ describe(TokenIngestionLoop.name, () => {
         db: mockObject<Database>({
           interopTransfer: mockObject<Database['interopTransfer']>({
             getTokenAddressesAfterSerialId,
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([]),
           }),
         }),
@@ -261,6 +269,7 @@ describe(TokenIngestionLoop.name, () => {
               transferCount: 0,
               tokenAddresses: [],
             }),
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([]),
           }),
         }),
@@ -282,6 +291,7 @@ describe(TokenIngestionLoop.name, () => {
               transferCount: 0,
               tokenAddresses: [],
             }),
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes,
           }),
         }),
@@ -297,7 +307,7 @@ describe(TokenIngestionLoop.name, () => {
       const transferIndex = { findInvolving: mockFn().returns([]) }
       const loadDrainIndex = mockFn().resolvesTo({
         index: transferIndex,
-        isFresh: true,
+        isFullRead: true,
       })
       const process = mockFn().resolvesTo({
         id: 'ing_test',
@@ -317,6 +327,7 @@ describe(TokenIngestionLoop.name, () => {
               transferCount: 0,
               tokenAddresses: [],
             }),
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([]),
           }),
         }),
@@ -365,6 +376,7 @@ describe(TokenIngestionLoop.name, () => {
               transferCount: 0,
               tokenAddresses: [],
             }),
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([
               route({
                 srcChain: address.chain,
@@ -445,6 +457,7 @@ describe(TokenIngestionLoop.name, () => {
               transferCount: 0,
               tokenAddresses: [],
             }),
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([
               route({
                 srcChain: address.chain,
@@ -532,6 +545,7 @@ describe(TokenIngestionLoop.name, () => {
               transferCount: 0,
               tokenAddresses: [],
             }),
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([]),
           }),
         }),
@@ -559,6 +573,7 @@ describe(TokenIngestionLoop.name, () => {
               transferCount: 0,
               tokenAddresses: [],
             }),
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([
               route({
                 srcChain: address.chain,
@@ -646,6 +661,7 @@ describe(TokenIngestionLoop.name, () => {
               transferCount: 0,
               tokenAddresses: [],
             }),
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([]),
           }),
         }),
@@ -714,7 +730,7 @@ describe(TokenIngestionLoop.name, () => {
       const transferIndex = { findInvolving: mockFn().returns([]) }
       const loadDrainIndex = mockFn().resolvesTo({
         index: transferIndex,
-        isFresh: true,
+        isFullRead: true,
       })
       const process = mockFn()
         .rejectsWithOnce(new Error('boom'))
@@ -735,6 +751,7 @@ describe(TokenIngestionLoop.name, () => {
               transferCount: 0,
               tokenAddresses: [],
             }),
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([]),
           }),
         }),
@@ -783,6 +800,7 @@ describe(TokenIngestionLoop.name, () => {
               transferCount: 0,
               tokenAddresses: [],
             }),
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([]),
           }),
         }),
@@ -884,6 +902,7 @@ describe(TokenIngestionLoop.name, () => {
               transferCount: 0,
               tokenAddresses: [],
             }),
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([]),
           }),
         }),
@@ -993,6 +1012,7 @@ describe(TokenIngestionLoop.name, () => {
               transferCount: 0,
               tokenAddresses: [],
             }),
+            getReadMark: mockFn().resolvesTo(UNSETTLED),
             getTokenRoutes: mockFn().resolvesTo([]),
           }),
         }),
@@ -1077,72 +1097,59 @@ describe(TokenIngestionLoop.name, () => {
       expect(deployedInsert).toHaveBeenCalledTimes(0)
     })
 
-    // Why: aggregating every retained transfer takes seconds, so a drain reads
-    // it only for entries whose plan could depend on it. The decisions must be
-    // the ones a full read would give.
+    // Why: aggregating every retained transfer takes seconds, so a drain may do
+    // it only when a decision needs it, without changing the decision.
     // How: a fake transfer store and queue that change between runs of the same
-    // loop. Each test checks both the decision and which reads it took.
+    // loop. Each test checks the decision and how many full reads it took.
     describe('after a first full read of the routes', () => {
       const usdc = token('ethereum', '0xaaa')
       const known = token('base', '0xbbb')
       const other = token('arbitrum', '0xccc')
-      const lockAndMint = (
-        dst: ReturnType<typeof token>,
-        latestSerialId: string,
-      ) =>
+      const lockAndMint = (dst: ReturnType<typeof token>) =>
         route({
           srcChain: usdc.chain,
           srcTokenAddress: usdc.address,
           dstChain: dst.chain,
           dstTokenAddress: dst.address,
           bridgeType: 'lockAndMint',
-          latestSerialId,
         })
 
-      it('settles a known token reading only new transfers', async () => {
-        const { loop, transfers, queue, getTokenRoutes } = createStatefulLoop()
-        transfers.routes = [lockAndMint(known, '50000')]
+      it('settles a known token without a full read', async () => {
+        const { loop, transfers, queue } = createStatefulLoop()
+        transfers.rows = [lockAndMint(known)]
         queue.pending = [queueEntry(usdc)]
         await loop.runOnce()
 
-        transfers.routes.push(lockAndMint(known, '50100'))
+        transfers.rows.push(lockAndMint(known))
         queue.pending = [queueEntry(usdc)]
         await loop.runOnce()
 
-        // Goes 10 000 ids back for rows committed after higher ids were read.
-        expect(getTokenRoutes.calls.map((c) => c.args)).toEqual([[], ['40000']])
         expect(queue.pending).toEqual([])
         expect(queue.conflicts).toEqual([])
+        expect(transfers.fullReads).toEqual(1)
       })
 
-      it('sees conflicting evidence committed late with a lower serial id', async () => {
-        const { loop, transfers, queue, getTokenRoutes } = createStatefulLoop()
-        transfers.routes = [lockAndMint(known, '50000')]
+      it('decides a conflict on a full read', async () => {
+        const { loop, transfers, queue } = createStatefulLoop()
+        transfers.rows = [lockAndMint(known)]
         queue.pending = [queueEntry(usdc)]
         await loop.runOnce()
 
-        transfers.routes.push(lockAndMint(other, '49999'))
+        transfers.rows.push(lockAndMint(other))
         queue.pending = [queueEntry(usdc)]
         await loop.runOnce()
 
         expect(queue.conflicts).toEqual([usdc])
-        expect(getTokenRoutes.calls.map((c) => c.args)).toEqual([
-          [],
-          ['40000'],
-          [],
-        ])
+        expect(transfers.fullReads).toEqual(2)
       })
 
-      it('does not report a conflict from transfers deleted since', async () => {
+      it('does not report a conflict from a deletion not counted yet', async () => {
         const { loop, transfers, queue } = createStatefulLoop()
-        transfers.routes = [
-          lockAndMint(known, '50000'),
-          lockAndMint(other, '50001'),
-        ]
+        transfers.rows = [lockAndMint(known), lockAndMint(other)]
         queue.pending = [queueEntry(token('ethereum', '0xddd'))]
         await loop.runOnce()
 
-        transfers.routes = [lockAndMint(known, '50000')]
+        transfers.rows = [lockAndMint(known)]
         queue.pending = [queueEntry(usdc)]
         await loop.runOnce()
 
@@ -1152,11 +1159,11 @@ describe(TokenIngestionLoop.name, () => {
 
       it('leaves the entry pending when the full read fails mid-run', async () => {
         const { loop, transfers, queue } = createStatefulLoop()
-        transfers.routes = [lockAndMint(known, '50000')]
+        transfers.rows = [lockAndMint(known)]
         queue.pending = [queueEntry(usdc)]
         await loop.runOnce()
 
-        transfers.routes.push(lockAndMint(other, '50100'))
+        transfers.rows.push(lockAndMint(other))
         transfers.failFullReads = true
         queue.pending = [queueEntry(known), queueEntry(usdc)]
         await expect(loop.runOnce()).toBeRejectedWith('connection lost')
@@ -1170,7 +1177,8 @@ describe(TokenIngestionLoop.name, () => {
 
       function createStatefulLoop() {
         const transfers = {
-          routes: [] as InteropTokenRouteRecord[],
+          rows: [] as InteropTokenRouteRecord[],
+          fullReads: 0,
           failFullReads: false,
         }
         const queue = {
@@ -1186,14 +1194,6 @@ describe(TokenIngestionLoop.name, () => {
           deployed.find(
             (t) => t.chain === key.chain && t.address === key.address,
           )
-        const getTokenRoutes = mockFn(async (afterSerialId?: string) => {
-          if (afterSerialId === undefined && transfers.failFullReads) {
-            throw new Error('connection lost')
-          }
-          return transfers.routes.filter(
-            (r) => BigInt(r.latestSerialId) > BigInt(afterSerialId ?? '0'),
-          )
-        })
         const loop = createLoop({
           db: mockObject<Database>({
             interopTransfer: mockObject<Database['interopTransfer']>({
@@ -1202,7 +1202,19 @@ describe(TokenIngestionLoop.name, () => {
                 transferCount: 0,
                 tokenAddresses: [],
               }),
-              getTokenRoutes,
+              getReadMark: async () => ({
+                settledSerialId: String(transfers.rows.length),
+                deletedCount: '0',
+              }),
+              getTokenRoutes: async (range) => {
+                if (range?.afterSerialId === undefined) {
+                  if (transfers.failFullReads) {
+                    throw new Error('connection lost')
+                  }
+                  transfers.fullReads++
+                }
+                return transfers.rows.slice(Number(range?.afterSerialId ?? 0))
+              },
             }),
           }),
           tokenDb: mockObject<TokenDatabase>({
@@ -1237,7 +1249,7 @@ describe(TokenIngestionLoop.name, () => {
             getCoinList: mockFn().resolvesTo([]),
           }),
         })
-        return { loop, transfers, queue, getTokenRoutes }
+        return { loop, transfers, queue }
       }
     })
   })
@@ -1261,6 +1273,7 @@ function createLoop(deps: {
         transferCount: 0,
         tokenAddresses: [],
       }),
+      getReadMark: mockFn().resolvesTo(UNSETTLED),
       getTokenRoutes: mockFn().resolvesTo([]),
       findByTransferId: mockFn().executes(async (transferId: string) =>
         transfer({ transferId }),
@@ -1385,7 +1398,6 @@ function route(
     sampleTransferId: 'transfer-id',
     sampleSrcTxHash: '0xsrc',
     sampleDstTxHash: '0xdst',
-    latestSerialId: '1',
     ...overrides,
   }
 }

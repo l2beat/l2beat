@@ -200,9 +200,16 @@ export interface InteropTokenRouteRecord {
    * full transfer row. */
   sampleSrcTxHash: string | undefined
   sampleDstTxHash: string | undefined
-  /** Highest serial id in the group, so a caller can later read only the
-   * transfers added since. */
-  latestSerialId: string
+}
+
+/** Lets a reader of new transfers know what it can rely on having seen. */
+export interface InteropTransferReadMark {
+  /** No transfer can still appear at or below this serial id. Undefined when a
+   * writer is active, because serial ids are assigned before commit. */
+  settledSerialId: string | undefined
+  /** Changes when transfers are deleted, within about 10 seconds of it.
+   * Undefined when the database cannot tell. */
+  deletedCount: string | undefined
 }
 
 interface PartialAbstractTokenFilter {
@@ -448,10 +455,52 @@ export class InteropTransferRepository extends BaseRepository {
     }
   }
 
-  /** With `afterSerialId`, aggregates only the transfers added after it. */
-  async getTokenRoutes(
-    afterSerialId?: string,
-  ): Promise<InteropTokenRouteRecord[]> {
+  /**
+   * One statement on purpose. The highest id comes from the snapshot taken when
+   * it starts and the locks are read after that. An insert locks the table
+   * before it takes a serial id and until it commits, so with no lock held
+   * every lower id is committed or will never be used.
+   * A replica sees neither the locks nor the deletions of the primary.
+   */
+  async getReadMark(): Promise<InteropTransferReadMark> {
+    const { rows } = await sql<{
+      latestSerialId: string | null
+      hasWriter: boolean
+      isReplica: boolean
+      deletedCount: string
+    }>`
+      SELECT
+        (SELECT max("serialId") FROM "InteropTransfer") AS "latestSerialId",
+        EXISTS (
+          SELECT FROM pg_locks
+          WHERE relation = '"InteropTransfer"'::regclass
+            AND database = (
+              SELECT oid FROM pg_database WHERE datname = current_database()
+            )
+            AND mode = 'RowExclusiveLock'
+        ) AS "hasWriter",
+        pg_is_in_recovery() AS "isReplica",
+        pg_stat_get_tuples_deleted('"InteropTransfer"'::regclass) AS "deletedCount"
+    `.execute(this.db)
+    const row = rows[0]
+    if (!row || row.isReplica) {
+      return { settledSerialId: undefined, deletedCount: undefined }
+    }
+    return {
+      settledSerialId: row.hasWriter
+        ? undefined
+        : (row.latestSerialId ?? undefined),
+      deletedCount: row.deletedCount,
+    }
+  }
+
+  async getTokenRoutes(range?: {
+    /** Exclusive. */
+    afterSerialId?: string
+    /** Inclusive. */
+    upToSerialId?: string
+  }): Promise<InteropTokenRouteRecord[]> {
+    const { afterSerialId, upToSerialId } = range ?? {}
     const groupColumns = [
       'plugin',
       'srcChain',
@@ -495,10 +544,12 @@ export class InteropTransferRepository extends BaseRepository {
                 eb.fn.max('transferId'),
               )
               .as('sampleTransferId'),
-            eb.fn.max('serialId').as('latestSerialId'),
           ])
           .$if(afterSerialId !== undefined, (qb) =>
             qb.where('serialId', '>', afterSerialId as string),
+          )
+          .$if(upToSerialId !== undefined, (qb) =>
+            qb.where('serialId', '<=', upToSerialId as string),
           )
           .groupBy([...groupColumns]),
       )
@@ -512,7 +563,6 @@ export class InteropTransferRepository extends BaseRepository {
         ...groupColumns.map((column) => `route.${column}` as const),
         'route.transferCount',
         'route.sampleTransferId',
-        'route.latestSerialId',
         'sample.srcTxHash as sampleSrcTxHash',
         'sample.dstTxHash as sampleDstTxHash',
       ])
@@ -541,7 +591,6 @@ export class InteropTransferRepository extends BaseRepository {
         sampleTransferId: row.sampleTransferId,
         sampleSrcTxHash: row.sampleSrcTxHash ?? undefined,
         sampleDstTxHash: row.sampleDstTxHash ?? undefined,
-        latestSerialId: String(row.latestSerialId),
       }
     })
   }
