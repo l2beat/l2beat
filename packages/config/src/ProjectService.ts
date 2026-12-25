@@ -1,6 +1,6 @@
 import type { AssetId, LegacyToken, ProjectId } from '@l2beat/shared-pure'
 import { join } from 'path'
-import { ProjectDatabase } from './ProjectDatabase'
+import { ProjectDatabase, type ProjectDatabaseOptions } from './ProjectDatabase'
 import type { BaseProject } from './types'
 
 type BasicKeys = 'id' | 'slug' | 'name' | 'shortName' | 'addedAt'
@@ -20,8 +20,11 @@ const DEFAULT_DB_LOCATION = join(__dirname, 'db.sqlite')
 export class ProjectService {
   db: ProjectDatabase
 
-  constructor(location = DEFAULT_DB_LOCATION) {
-    this.db = new ProjectDatabase(location)
+  constructor(
+    location = DEFAULT_DB_LOCATION,
+    options?: ProjectDatabaseOptions,
+  ) {
+    this.db = new ProjectDatabase(location, options)
   }
 
   getProject<K extends Key = never, O extends Key = never>(query: {
