@@ -85,6 +85,8 @@ async function getCachedData() {
 
   return {
     entries,
+    tvsChartRange,
+    activityChartRange,
     queryState: helpers.dehydrate(),
   }
 }

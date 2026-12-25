@@ -40,6 +40,8 @@ interface Props {
   value: ChartRange
   setValue: (range: ChartRange) => void
   options: ChartRangeOption[]
+  /** `value` may come from a cached page, see `rangeToOption` */
+  cached?: boolean
   /**
    * Shows every option in a bar that fills its container, at every width,
    * instead of collapsing to a drawer on phones. For a bar with a row of its
@@ -53,6 +55,7 @@ export function ChartRangeControls({
   value,
   setValue,
   options,
+  cached,
   fullWidth = false,
 }: Props) {
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -74,6 +77,7 @@ export function ChartRangeControls({
   const selectedOption = rangeToOption(
     value,
     options.map((option) => option.value),
+    { cached },
   )
 
   function onDayRangeChange(range: DayRange) {

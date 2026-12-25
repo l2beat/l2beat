@@ -15,18 +15,21 @@ import { SideNavLayout } from '~/layouts/SideNavLayout'
 import { L2TvsTabs } from '~/pages/layer2s/tvs/components/L2TvsTabs'
 import type { TabbedL2Entries } from '~/pages/layer2s/utils/groupByL2Tabs'
 import type { L2TvsEntry } from '~/server/features/layer2s/tvs/getL2TvsEntries'
+import type { ChartRange } from '~/utils/range/range'
 import { L2TvsTimeRangeContextProvider } from './components/L2TvsTimeRangeContext'
 
 interface Props extends AppLayoutProps {
   badgeLookup: BadgeLookup
   entries: TabbedL2Entries<L2TvsEntry>
   milestones: Milestone[]
+  defaultChartRange: ChartRange
   queryState: DehydratedState
 }
 
 export function L2TvsPage({
   entries,
   milestones,
+  defaultChartRange,
   queryState,
   badgeLookup,
   ...props
@@ -44,7 +47,7 @@ export function L2TvsPage({
                   excludeRwaRestrictedTokens: true,
                 }}
               >
-                <L2TvsTimeRangeContextProvider>
+                <L2TvsTimeRangeContextProvider initialRange={defaultChartRange}>
                   <L2TvsTabs {...entries} milestones={milestones} />
                 </L2TvsTimeRangeContextProvider>
               </TvsDisplayControlsContextProvider>

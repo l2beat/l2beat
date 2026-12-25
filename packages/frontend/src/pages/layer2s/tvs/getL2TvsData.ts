@@ -63,7 +63,7 @@ async function getCachedData(
 ) {
   const entries = await getL2TvsEntries()
 
-  const queryState = await cache.get(
+  const chartState = await cache.get(
     {
       key: ['layer2s', 'tvs', 'data', 'query-state', tab],
       ttl: 5 * 60,
@@ -74,7 +74,7 @@ async function getCachedData(
 
   return {
     entries,
-    queryState,
+    ...chartState,
   }
 }
 
@@ -83,6 +83,7 @@ async function getQueryState(
   entries: Awaited<ReturnType<typeof getL2TvsEntries>>,
 ) {
   const helpers = getSsrHelpers()
+  const defaultChartRange = optionToRange('1y')
 
   await Promise.all([
     helpers.queryClient.prefetchQuery(
@@ -91,7 +92,7 @@ async function getQueryState(
           type: 'projects',
           projectIds: entries[tab].map((entry) => entry.id),
         },
-        range: optionToRange('1y'),
+        range: defaultChartRange,
         excludeAssociatedTokens: false,
         excludeRwaRestrictedTokens: true,
       }),
@@ -118,5 +119,6 @@ async function getQueryState(
       }),
     ),
   ])
-  return helpers.dehydrate()
+  // Cached together, so the page asks for the range the chart was fetched for.
+  return { defaultChartRange, queryState: helpers.dehydrate() }
 }

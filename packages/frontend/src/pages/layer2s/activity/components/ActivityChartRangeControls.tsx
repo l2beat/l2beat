@@ -4,6 +4,8 @@ import type { ChartRange } from '~/utils/range/range'
 interface Props {
   range: ChartRange
   setRange: (range: ChartRange) => void
+  /** `range` may come from a cached page, see `rangeToOption` */
+  cached?: boolean
   /**
    * Only charts that read hourly activity can show a day or a week, and
    * projects indexed per day have no hours
@@ -14,6 +16,7 @@ interface Props {
 export function ActivityChartRangeControls({
   range,
   setRange,
+  cached,
   hourlyRanges,
 }: Props) {
   const hourlyDisabled = hourlyRanges === 'disabled'
@@ -22,6 +25,7 @@ export function ActivityChartRangeControls({
       name="activity"
       value={range}
       setValue={setRange}
+      cached={cached}
       options={[
         ...(hourlyRanges
           ? (

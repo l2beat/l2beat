@@ -15,7 +15,7 @@ import { AppLayout } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { TabbedL2Entries } from '~/pages/layer2s/utils/groupByL2Tabs'
 import type { L2SummaryEntry } from '~/server/features/layer2s/summary/getL2SummaryEntries'
-import { optionToRange } from '~/utils/range/range'
+import type { ChartRange } from '~/utils/range/range'
 import { ChartTabs } from './components/ChartTabs'
 import { L2SummaryTables } from './components/L2SummaryTables'
 import {
@@ -27,20 +27,19 @@ import {
 interface Props extends AppLayoutProps {
   badgeLookup: BadgeLookup
   entries: TabbedL2Entries<L2SummaryEntry>
+  tvsChartRange: ChartRange
+  activityChartRange: ChartRange
   queryState: DehydratedState
 }
 
 export function L2SummaryPage({
   entries,
+  tvsChartRange,
+  activityChartRange,
   queryState,
   badgeLookup,
   ...props
 }: Props) {
-  const tvsChartRange = optionToRange(...SCALING_SUMMARY_TVS_CHART_RANGE_ARGS)
-  const activityChartRange = optionToRange(
-    ...SCALING_SUMMARY_ACTIVITY_CHART_RANGE_ARGS,
-  )
-
   const tvsChart = (
     <L2SummaryTvsChart
       unit={SCALING_SUMMARY_UNIT}

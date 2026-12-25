@@ -11,6 +11,7 @@ import { AppLayout } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { TabbedL2Entries } from '~/pages/layer2s/utils/groupByL2Tabs'
 import type { L2CostsEntry } from '~/server/features/layer2s/costs/getL2CostsEntries'
+import type { ChartRange } from '~/utils/range/range'
 import { CostsHeader } from './components/CostsHeader'
 import { CostsMetricContextProvider } from './components/CostsMetricContext'
 import { CostsTimeRangeContextProvider } from './components/CostsTimeRangeContext'
@@ -21,12 +22,14 @@ interface Props extends AppLayoutProps {
   badgeLookup: BadgeLookup
   entries: TabbedL2Entries<L2CostsEntry>
   milestones: Milestone[]
+  defaultChartRange: ChartRange
   queryState: DehydratedState
 }
 
 export function L2CostsPage({
   entries,
   milestones,
+  defaultChartRange,
   queryState,
   badgeLookup,
   ...props
@@ -37,7 +40,7 @@ export function L2CostsPage({
         <HydrationBoundary state={queryState}>
           <SideNavLayout>
             <TableFilterContextProvider>
-              <CostsTimeRangeContextProvider>
+              <CostsTimeRangeContextProvider initialRange={defaultChartRange}>
                 <CostsUnitContextProvider>
                   <CostsMetricContextProvider>
                     <CostsHeader />
