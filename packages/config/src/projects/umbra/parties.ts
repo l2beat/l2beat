@@ -132,7 +132,7 @@ export const umbraParties = defineParties({
       sources: [{ contract: 'Umbra' }],
     },
     liveness: {
-      sentiment: 'bad',
+      sentiment: 'warning',
       text: 'The owner can raise the fee on new payments (toll) without notice or limit. A high toll stops them. Withdrawals pay none.',
       improvement: RENOUNCE,
       sources: [{ contract: 'Umbra', title: 'setToll and sendEth' }],

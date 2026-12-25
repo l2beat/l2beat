@@ -70,7 +70,7 @@ export function getPrivacyMethodologySections() {
       bulletList([
         '**Privacy**: It exposes what the app promises to hide.',
         '**Liveness**: It stops the rated action or locks your funds.',
-        '**Safety**: It takes your funds or acts in your name.',
+        '**Safety**: It takes your funds, hands them to others or acts in your name.',
       ]),
       'The colour shows how far you depend on the party.',
       bulletList([
@@ -79,12 +79,12 @@ export function getPrivacyMethodologySections() {
         '**Red**: You depend on it without a limit.',
       ]),
       heading(3, 'Limits'),
-      'Every power starts red. The strongest limit we can verify sets its colour.',
+      'Every power starts red. The strongest limit we can verify sets its colour. If a party holds several powers, the worst one counts.',
       table(
         ['Limit', 'Yellow', 'Green'],
         [
           [
-            '**Way around**: You get the same result without the party.',
+            '**Way around**: You finish the action without the party.',
             'Substantial effort, or a role that anyone else can take over.',
             'Ordinary effort.',
           ],
@@ -95,11 +95,11 @@ export function getPrivacyMethodologySections() {
           ],
           [
             '**Reach**: The party gets only a part.',
-            'One payment of any size, clues that only narrow down what the app hides, or a pause that ends by itself.',
+            'One payment while the rest of your funds stays safe, clues that only narrow down what the app hides, a pause that ends by itself, or a stop of new deposits.',
             '',
           ],
           [
-            '**Check**: Someone else would have to fail too.',
+            '**Check**: Someone independent would have to fail too.',
             'A security council that meets [Stage 1](/stages), an enclave whose code anyone can rebuild, or a trusted setup with at least 30 contributions.',
             'A second independent proof, or a trusted setup with at least 150 contributions.',
           ],
@@ -110,21 +110,23 @@ export function getPrivacyMethodologySections() {
           ],
         ],
       ),
-      '**Way around.** Effort is ordinary if released apps and their settings are enough, including another wallet, checking the hash of a file and a local Ethereum or IPFS node. It is substantial if you need the command line, contract calls, exported keys, your own software or a system-wide IP-hiding route. A way out does not count if it reveals what the app hides or runs on a website that handles your keys. Checking what you sign counts only if your wallet shows the full effect.',
-      '**Time.** The clock runs from the public warning until the party can act. We subtract the time you need to leave without help, unless you can leave the same day. A ten-day delay with a four-day withdrawal leaves six days and stays red. Leaving cannot undo what someone has already seen.',
+      '**Way around.** Effort is ordinary if released apps and their settings are enough, including another wallet, checking the hash of a file and a local Ethereum or IPFS node. It is substantial if you need the command line, contract calls, exported keys, your own software or a system-wide IP-hiding route. Another app for the same contracts counts, a competing service does not. The way must still work after the party has turned against you. It must not reveal what the app hides or run on a website that handles your keys.',
+      '**Time.** The clock runs from the start of a vote or timelock until the change takes effect. We subtract the days you have to wait to leave without help. A ten-day delay with a four-day withdrawal leaves six days and stays red. Leaving cannot undo what someone has already seen.',
       '**Reach.** A loss is limited to one payment if it stays within the amount you confirmed and you would notice it before the next. A leak or a change you cannot see repeats with every payment and has no limit. A clue leaves several candidates, a match between your deposit and your withdrawal does not. An open token approval or a signature over several payments reaches further than one payment.',
-      '**Check.** The [Trusted Setups Risk Framework](#trusted-setup) also asks for an open ceremony and identified contributors. If a setup has two phases, we count the weaker one. A setup whose contributors could all be one person stays red.',
+      '**Check.** Reading what you sign counts only if your wallet shows the full effect. The [Trusted Setups Risk Framework](#trusted-setup) also asks for an open ceremony and identified contributors. If a setup has two phases, we count the weaker one. A setup whose contributors could all be one person stays red.',
       '**Crowd.** We count the addresses that could have made the same payment of 0.1 ETH or 200 dollars, or the registered accounts if the app hides the recipient. Decoys and users who took their own deposit back do not count. Ten count as one user where an app gives each user many addresses or a chain shows only transactions. A larger amount hides in a smaller crowd. A party that picks the crowd stays red, since it can shrink it to you alone.',
       heading(3, 'Assumptions'),
       bulletList([
         'Each page names one action, network and asset. We follow it from a released app to settlement. A feature is out of scope if you get the same result without it.',
-        `You follow the [steps](#${PRIVACY_ADVICE_ANCHOR}) on the page with the [reference app](#${PRIVACY_REFERENCE_APP_ANCHOR}).`,
-        'A party is everyone in its role. If an app offers two relayers, we ask what happens when both refuse.',
+        `You follow the [steps](#${PRIVACY_ADVICE_ANCHOR}) on the page with the [reference app](#${PRIVACY_REFERENCE_APP_ANCHOR}). Your device, your browser and a separate wallet do what they show.`,
+        'Providers you can choose from count as one party. If an app offers two relayers, we ask what happens when both refuse.',
+        'The issuer of a token or the operator of a chain counts if the app builds in its power or leaves you no other choice.',
         'Ethereum works: it includes your transactions and its signatures hold. A known flaw that is still live counts. Undiscovered software bugs do not.',
       ]),
       heading(3, 'Reading the rosette'),
-      'A slice shows the worst colour of its party and what the party can do. On a tie, safety comes before privacy and privacy before liveness. We show a question mark instead of green until the evidence is complete. A dash means the rating does not apply, such as privacy in an app that promises none.',
-      'Every yellow or red rating names the change that would improve it. The colour moves once the change is live and we have checked it.',
+      'A slice shows the worst colour of its party and what the party can do. On a tie, safety comes before privacy and privacy before liveness. We show a question mark instead of green until the evidence is complete. A dash means that the app promises no privacy.',
+      'Public has a privacy rating only. App and Codebreaker have no liveness rating, since a website that disappears counts under Servers.',
+      'Every yellow or red rating names what would improve it. The colour moves once the change is live and we have checked it.',
     ]),
     parties: joinBlocks([
       heading(2, 'Five parties'),

@@ -25,7 +25,7 @@ export const PARTIES: Record<PartyId, { label: string; description: string }> =
     servers: {
       label: 'Servers',
       description:
-        'whoever answers your requests, relays your transactions or holds funds in transit.',
+        'whoever answers your requests, relays your transactions or holds your funds offchain.',
     },
     keyholders: {
       label: 'Keyholders',
@@ -110,7 +110,6 @@ const PROPERTY_VALUE: Record<
 }
 
 export function getPartyValue(
-  id: PartyId,
   sentiment: PartySentiment,
   property: PartyProperty,
 ) {
@@ -172,7 +171,7 @@ export function defineParties(config: PartiesConfig): ProjectParties {
           sentiment === 'good' || sentiment === 'neutral'
             ? undefined
             : property,
-        value: verdict ?? getPartyValue(id, sentiment, property),
+        value: verdict ?? getPartyValue(sentiment, property),
         cells,
       }
     }),

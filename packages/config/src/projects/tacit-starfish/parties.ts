@@ -170,16 +170,17 @@ export const tacitStarfishParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Leaders can skip your payment. You can then post it to Ethereum from the page. After 80 minutes anyone with a large server can produce the block that includes it.',
+      text: 'If leaders skip your payment, you can post it to Ethereum from the page. After 80 minutes anyone with a large server can produce the block that includes it. The 2/5 multisig can end new deposits.',
       improvement: {
         to: 'good',
-        text: 'In the next chain, let users settle an overdue payment on Ethereum with the proof from their own device.',
+        text: 'In the next chain, let users settle an overdue payment on Ethereum with the proof from their own device. Give no one the power to end deposits.',
       },
       sources: [
         {
           title: 'Anyone may land a block once a posted payment is overdue',
           url: CHAIN + '#L1036-L1039',
         },
+        { section: 'upgrades-and-governance' },
       ],
     },
     safety: {

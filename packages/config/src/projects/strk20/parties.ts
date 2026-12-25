@@ -83,11 +83,11 @@ export const strk20Parties = defineParties({
       ],
     },
     liveness: {
-      sentiment: 'bad',
+      sentiment: 'warning',
       text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses to prove yours, you cannot deposit. You can run your own prover for payments and withdrawals.',
       improvement: {
-        to: 'warning',
-        text: 'Let the screener sign deposits that users prove themselves.',
+        to: 'good',
+        text: 'Prove every transaction in the app. Let the screener sign deposits that users prove themselves.',
       },
       sources: [
         {
