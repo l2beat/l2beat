@@ -25,7 +25,7 @@ export const fluidkeyParties = (v: {
     public: {
       privacy: {
         sentiment: 'good',
-        text: "About 4,700 accounts hold Fluidkey's score, each at one public address. Any of them could own a fresh Safe. Spending from several Safes together links them.",
+        text: "Fluidkey's onchain score marks about 4,700 accounts, each with one public address. Any of them could own a fresh Safe. Spending from several Safes together links them.",
         sources: [
           {
             title: '4,683 addresses held the score by 23 December 2026',

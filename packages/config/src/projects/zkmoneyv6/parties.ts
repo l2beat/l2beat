@@ -128,7 +128,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: "Every payment, withdrawal and refund needs a registered enclave, which anyone whom AWS accepts as a customer can supply. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof. If Aztec governance switches to a new rollup, with at least 12 days' notice, only refunds release your funds.",
+      text: "Every payment, withdrawal and refund needs a registered enclave, which anyone whom AWS accepts as a customer can supply. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof. Once Aztec governance moves to a new rollup, after at least 12 days, only refunds release your funds.",
 
       improvement: {
         to: 'good',
