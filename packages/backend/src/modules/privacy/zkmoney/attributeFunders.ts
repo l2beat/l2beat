@@ -11,12 +11,12 @@ export interface FunderReplayOptions {
   sipa: EthereumAddress
   token: EthereumAddress
   portal: EthereumAddress
-  exchange: EthereumAddress
+  exchanges: EthereumAddress[]
 }
 
 /**
  * Replays each token balance of one SIPA, retaining every possible funder
- * until the balance is emptied. Swaps through the exchange carry the input
+ * until the balance is emptied. Swaps through an exchange carry the input
  * provenance into the deposit token. Fees and the portal transfer belong to
  * the same sweep. Mixed funding and balances of unknown origin (including
  * balances held before `history` starts) leave the sweep unattributed.
@@ -26,7 +26,7 @@ export interface FunderReplayOptions {
 export function attributeFunders(
   options: FunderReplayOptions,
 ): Map<string, EthereumAddress> {
-  const { sipa, token, portal, exchange } = options
+  const { sipa, token, portal, exchanges } = options
   const balances = new Map<EthereumAddress, Balance>(
     [...options.initialBalances].map(([asset, amount]) => [
       asset,
@@ -52,7 +52,7 @@ export function attributeFunders(
     if (transfer.amount === 0n || transfer.from === transfer.to) continue
 
     if (transfer.to === sipa) {
-      if (emitter === token && transfer.from === exchange) {
+      if (emitter === token && exchanges.includes(transfer.from)) {
         // Only a swap output paired with a swap input is an internal transfer.
         if (swapped.funders.size === 0) swapped.unknown = true
         mergeProvenance(balance, swapped)
@@ -67,7 +67,7 @@ export function attributeFunders(
 
     if (transfer.from === sipa) {
       assert(balance.amount >= transfer.amount, 'Incomplete SIPA token history')
-      if (emitter !== token && transfer.to === exchange) {
+      if (emitter !== token && exchanges.includes(transfer.to)) {
         mergeProvenance(swapped, balance)
       }
       if (emitter === token) {

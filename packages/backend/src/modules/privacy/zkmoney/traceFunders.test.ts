@@ -17,6 +17,7 @@ import {
   PORTAL,
   portalDeposit,
   recovered,
+  SINGLE_TYPE_IMPLEMENTATION,
   SIPA,
   sweep,
   transfer,
@@ -49,6 +50,32 @@ describe(traceZkMoneyFunders.name, () => {
     })
 
     expect(funders).toEqual(new Map([[portalEvent, ALICE]]))
+  })
+
+  it('asks the factory of the implementation to vouch for a SIPA', async () => {
+    const { portalEvent, receipt, outgoing, sweepEvent } = sweptDeposit()
+    const incoming = [
+      transfer(ALICE, SIPA, FUNDED + DEPOSIT_FEE, earlierBlock(18, 0)),
+    ]
+
+    const vouched = await trace(portalEvent, {
+      rpc: mockZkMoneyRpc({
+        receipt,
+        implementation: SINGLE_TYPE_IMPLEMENTATION,
+      }),
+      logsProvider: mockLogsProvider([incoming, outgoing, [sweepEvent]]),
+    })
+    const refused = await trace(portalEvent, {
+      rpc: mockZkMoneyRpc({
+        receipt,
+        implementation: SINGLE_TYPE_IMPLEMENTATION,
+        intent: 0,
+      }),
+      logsProvider: mockLogsProvider([]),
+    })
+
+    expect(vouched).toEqual(new Map([[portalEvent, ALICE]]))
+    expect(refused).toEqual(new Map())
   })
 
   it('attributes a direct deposit to its sender without scanning history', async () => {

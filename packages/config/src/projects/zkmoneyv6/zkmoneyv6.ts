@@ -26,6 +26,7 @@ import type {
   ProjectPrivacyToken,
   ZkMoneyDepositParams,
   ZkMoneyFundingParams,
+  ZkMoneySipaFactory,
   ZkMoneyWithdrawalRelayerParams,
 } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
@@ -173,14 +174,12 @@ assert(
   'PreviousSIPAFactory blessed a new deposit address implementation, review the deposit texts',
 )
 
-// Funding tracing takes one factory, so it follows the legacy one. Deposits
-// through later deposit addresses count each address as its own funder.
-const legacyDepositSipa = discovery.getContract('LegacyDepositSIPA')
-const legacyRegistrationSipa = discovery.getContract('LegacyRegistrationSIPA')
 const legacy = implementations('LegacySIPAFactory')
 assert(
-  legacy['1'] === legacyDepositSipa.address &&
-    legacy['2'] === legacyRegistrationSipa.address,
+  Object.keys(legacy).length === 3 &&
+    legacy['1'] === discovery.getContract('LegacyDepositSIPA').address &&
+    legacy['2'] === discovery.getContract('LegacyRegistrationSIPA').address &&
+    legacy['3'] === discovery.getContract('LegacyUserOpSIPA').address,
   'LegacySIPAFactory blessed a new deposit address implementation, review the funding attribution',
 )
 // The deposit texts and the funding and relayer attribution rest on these
@@ -190,6 +189,14 @@ const SOURCE_HASHES: Record<string, string> = {
     '0x53b4469d59472a86285da196c2e9315df903b89c1ade8e0bef2a811f291b7283',
   LegacyRegistrationSIPA:
     '0x81098092c2a870fb7e6279307b64c9f0ab5f0825fe4836220f45fd386897180f',
+  LegacyUserOpSIPA:
+    '0x7f0245d02572bcde1dea028603deb3de7c116680a2c8915d29072105c1e8dcf8',
+  PreviousDepositSIPA:
+    '0x42aa511846ad1d9686f81b9f8018cdf2256cee954942846bf028f3db910ca0a3',
+  PreviousRegistrationSIPA:
+    '0x3b83c9f605bdfe979740118d41dc1311237d61bd872034b727a34a395314ee14',
+  PreviousAddPasskeySIPA:
+    '0xcd6664b1f038002bf81cc662f4d45b9a6566b2f543c177761df78407e5695723',
   DepositSIPA:
     '0x8d3a3aa67f0c1b45cb2fe06b0f3adf9af43c221f98048e16c94e584df0baecf7',
   RegistrationSIPA:
@@ -363,25 +370,50 @@ const UNISWAP_V2_DAI_WETH = EthereumAddress(
 const LITE_PSM_USDC = EthereumAddress(
   '0xf6e72Db5454dd049d0788e411b06CfAF16853042',
 )
+// `pocket` of the PSM, immutable: USDC goes there, DAI comes from the PSM.
+const LITE_PSM_USDC_POCKET = EthereumAddress(
+  '0x37305B1cD40574E4C5Ce33f8e8306Be057fD7341',
+)
 const underlyingAddress = ChainSpecificAddress.address(
   discovery.getContractValue<ChainSpecificAddress>('OxidePortal', 'UNDERLYING'),
 )
+function sipaFactory(
+  factory: string,
+  authentication: ZkMoneySipaFactory['authentication'],
+  implementations: string[],
+): ZkMoneySipaFactory {
+  const address = (name: string) =>
+    ChainSpecificAddress.address(discovery.getContract(name).address)
+  return {
+    address: address(factory),
+    implementations: implementations.map(address),
+    authentication,
+  }
+}
 // The v6 portal credits the full transferred amount.
 const depositLocation: ZkMoneyDepositParams = {
   tokenAddress: underlyingAddress,
   fundingCut: '0',
-  factoryAddress: ChainSpecificAddress.address(factory.address),
-  depositImplementation: ChainSpecificAddress.address(
-    legacyDepositSipa.address,
-  ),
-  registrationImplementation: ChainSpecificAddress.address(
-    legacyRegistrationSipa.address,
-  ),
+  sipaFactories: [
+    sipaFactory('LegacySIPAFactory', 'sipaIntentOf', [
+      'LegacyDepositSIPA',
+      'LegacyRegistrationSIPA',
+      'LegacyUserOpSIPA',
+    ]),
+    sipaFactory('PreviousSIPAFactory', 'sipaIntentOf', [
+      'PreviousDepositSIPA',
+      'PreviousRegistrationSIPA',
+      'PreviousAddPasskeySIPA',
+    ]),
+    sipaFactory('DepositSIPAFactory', 'isSIPA', ['DepositSIPA']),
+    sipaFactory('RegistrationSIPAFactory', 'isSIPA', ['RegistrationSIPA']),
+    sipaFactory('AddPasskeySIPAFactory', 'isSIPA', ['AddPasskeySIPA']),
+  ],
 }
 const funderTracing: ZkMoneyFundingParams = {
   ...depositLocation,
   fundingTokens: [underlyingAddress, USDC, USDT],
-  exchangeAddress: CURVE_3POOL,
+  exchangeAddresses: [CURVE_3POOL, LITE_PSM_USDC, LITE_PSM_USDC_POCKET],
   historyFromBlock: factory.sinceBlock,
   migrationExecutors: [
     ChainSpecificAddress.address(

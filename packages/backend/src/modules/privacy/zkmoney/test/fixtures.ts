@@ -4,7 +4,7 @@ import type {
   ZkMoneyWithdrawalRelayerParams,
 } from '@l2beat/config'
 import type { IRpcClient } from '@l2beat/shared'
-import { Bytes, EthereumAddress, type Log } from '@l2beat/shared-pure'
+import { assert, Bytes, EthereumAddress, type Log } from '@l2beat/shared-pure'
 import { mockFn, mockObject } from 'earl'
 import { utils } from 'ethers'
 import { erc20Interface } from '../../utils/erc20'
@@ -36,6 +36,8 @@ export const ESCROW = address(17)
 export const GAS_PAIR = address(18)
 export const USDC_PSM = address(19)
 export const PSM_POCKET = address(20)
+export const SINGLE_TYPE_FACTORY = address(21)
+export const SINGLE_TYPE_IMPLEMENTATION = address(22)
 
 export const CREDITED = 100n
 export const FUNDING_CUT = 1n
@@ -45,15 +47,24 @@ export const DEPOSIT_FEE = 2n
 const depositParams = {
   tokenAddress: DAI,
   fundingCut: FUNDING_CUT.toString(),
-  factoryAddress: FACTORY,
-  depositImplementation: DEPOSIT_IMPLEMENTATION,
-  registrationImplementation: REGISTRATION_IMPLEMENTATION,
 }
 
 export const FUNDING_PARAMS: ZkMoneyFundingParams = {
   ...depositParams,
+  sipaFactories: [
+    {
+      address: FACTORY,
+      implementations: [DEPOSIT_IMPLEMENTATION, REGISTRATION_IMPLEMENTATION],
+      authentication: 'sipaIntentOf',
+    },
+    {
+      address: SINGLE_TYPE_FACTORY,
+      implementations: [SINGLE_TYPE_IMPLEMENTATION],
+      authentication: 'isSIPA',
+    },
+  ],
   fundingTokens: [DAI, USDC, USDT],
-  exchangeAddress: CURVE_3POOL,
+  exchangeAddresses: [CURVE_3POOL, USDC_PSM, PSM_POCKET],
   historyFromBlock: 10,
 }
 
@@ -159,8 +170,9 @@ export function withdrawal(
 }
 
 /**
- * Serves one receipt for every transaction and answers the factory as if
- * every sender were a clone of `implementation` with the given intent.
+ * Serves one receipt for every transaction and answers the factories as if
+ * every sender were a clone of `implementation`. An intent of 0 stands for a
+ * clone its factory does not vouch for.
  * Balance reads return the SIPA balance of the called token.
  */
 export function mockZkMoneyRpc({
@@ -196,6 +208,10 @@ export function mockZkMoneyRpc({
       }
       if (selector === zkMoneyInterface.getSighash('sipaIntentOf')) {
         return encodeResult(zkMoneyInterface, 'sipaIntentOf', [intent])
+      }
+      if (selector === zkMoneyInterface.getSighash('isSIPA')) {
+        assert(EthereumAddress(to) === SINGLE_TYPE_FACTORY)
+        return encodeResult(zkMoneyInterface, 'isSIPA', [intent !== 0])
       }
       return encodeResult(erc20Interface, 'balanceOf', [
         balances.get(EthereumAddress(to)) ?? 0n,

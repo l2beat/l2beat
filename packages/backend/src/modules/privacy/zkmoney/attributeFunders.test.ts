@@ -8,11 +8,13 @@ import {
   DAI,
   FUNDED,
   PORTAL,
+  PSM_POCKET,
   recovered,
   SIPA,
   sweep,
   transfer,
   USDC,
+  USDC_PSM,
   USDT,
 } from './test/fixtures'
 
@@ -109,6 +111,19 @@ describe(attributeFunders.name, () => {
     expect(funders).toEqual(new Map([[eventKey(portalTransfer), ALICE]]))
   })
 
+  it('carries swap provenance through an exchange that pays out from another address', () => {
+    const portalTransfer = transfer(SIPA, PORTAL, FUNDED, { logIndex: 4 })
+
+    const funders = replay([
+      transfer(ALICE, SIPA, FUNDED, { logIndex: 1 }, USDC),
+      transfer(SIPA, PSM_POCKET, FUNDED, { logIndex: 2 }, USDC),
+      transfer(USDC_PSM, SIPA, FUNDED, { logIndex: 3 }),
+      portalTransfer,
+    ])
+
+    expect(funders).toEqual(new Map([[eventKey(portalTransfer), ALICE]]))
+  })
+
   it('mixes a swap output with deposit tokens already held from another funder', () => {
     const portalTransfer = transfer(SIPA, PORTAL, FUNDED, { logIndex: 6 })
 
@@ -185,6 +200,6 @@ function replay(
     sipa: SIPA,
     token: DAI,
     portal: PORTAL,
-    exchange: CURVE_3POOL,
+    exchanges: [CURVE_3POOL, USDC_PSM, PSM_POCKET],
   })
 }
