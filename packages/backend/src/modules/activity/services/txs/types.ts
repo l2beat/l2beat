@@ -11,6 +11,9 @@ export interface ActivityBlock {
    * them, one entry per gap. Undefined when the block was not searched
    */
   unreadUops?: BlockUnreadUops[]
+  hash?: string
+  /** Only from EVM chains */
+  parentHash?: string
 }
 
 export interface ActivityBlockProvider {

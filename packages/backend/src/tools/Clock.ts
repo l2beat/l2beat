@@ -3,7 +3,7 @@ import { UnixTime } from '@l2beat/shared-pure'
 export class Clock {
   constructor(
     private readonly minTimestamp: UnixTime,
-    private readonly delayInSeconds: number,
+    readonly delayInSeconds: number,
     private readonly refreshIntervalMs = 1000,
   ) {}
 

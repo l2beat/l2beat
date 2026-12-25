@@ -3,6 +3,8 @@ import type { Transaction } from './Transaction.js'
 export interface Block {
   number: number
   hash: string
+  /** Only from EVM chains */
+  parentHash?: string
   logsBloom: string
   timestamp: number
   transactions: Transaction[]
