@@ -8,8 +8,9 @@ type GetAll = Database['interopPluginSyncState']['getAll']
 
 describe(SharedResyncCheck.name, () => {
   // Why: one query instead of hundreds is the whole point of the class.
-  // How: equal timers fire one after another, like the ticks of syncers do.
-  it('answers checks made by timers of one tick with one query', async () => {
+  // How: the checks come from separate callbacks of one turn, like the ticks of
+  // syncers. Immediates always share a turn, while equal timers sometimes do not.
+  it('answers checks made in one turn of the event loop with one query', async () => {
     const getAll = mockFn<GetAll>().resolvesTo([
       makeState({ pluginName: 'a', wipeRequired: true }),
       makeState({ pluginName: 'b', resyncRequestedFrom: UnixTime(1) }),
@@ -21,7 +22,7 @@ describe(SharedResyncCheck.name, () => {
       ['a', 'b', 'c', 'withoutRow'].map(
         (name) =>
           new Promise((resolve) =>
-            setTimeout(() => resolve(check.mayBeRequested(name, 'base')), 5),
+            setImmediate(() => resolve(check.mayBeRequested(name, 'base'))),
           ),
       ),
     )
