@@ -204,7 +204,7 @@ export const moneroCakeWalletParties = defineParties({
 export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Check the arm64-v8a APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) against the hash under [Reference app](#reference-app) and install it. The Google Play build updates itself. ${A.ipHidingRoute('Cake')}`,
+    text: `Check the arm64-v8a APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) against the hash under [Reference app](#reference-app) and install it. The Google Play build updates itself. The ratings do not cover the App Store build, which has no hash to check. ${A.ipHidingRoute('Cake')}`,
 
     outside: true,
   },

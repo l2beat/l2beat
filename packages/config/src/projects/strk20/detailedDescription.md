@@ -11,7 +11,7 @@ Payments travel over channels. The first payment to a contact opens one and name
 ### Flow
 
 1. **Register**: Your wallet publishes your viewing key, encrypted to the auditor key.
-2. **Deposit**: The screener signs for your address. The pool takes the tokens and creates a note. Address, token and amount are public.
+2. **Deposit**: The screener checks your address for links to crime, sanctions and services that hide the origin of funds. If it refuses, the tokens stay in your account. The pool takes the tokens and creates a note. Address, token and amount are public.
 3. **Transfer**: The prover shows that you can spend your notes. A paymaster submits the transaction and takes its fee from them.
 4. **Withdraw**: The pool pays any address. Recipient, token and amount are public. Your own address is published encrypted to the auditor key.
 
@@ -35,7 +35,7 @@ Bramble is an open-source Chromium extension from Starknet Holdings. Each GitHub
 
 By default Bramble sends your viewing key to Starknet Holdings' gateway, which passes it to StarkWare to find your notes. The gateway submits private transactions through AVNU's paymaster. Starknet Holdings' explorer Starkscan supplies activity, NFTs and staking.
 
-The settings accept your own RPC, discovery service, [prover](https://github.com/starkware-libs/sequencer/tree/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover) and paymaster. The prover needs heavy hardware. Bramble still falls back to the gateway's RPC and asks it to sponsor each deposit to your own balance.
+The settings accept your own RPC, discovery service, [prover](https://github.com/starkware-libs/sequencer/tree/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover) and paymaster. For the prover StarkWare [recommends](https://github.com/starkware-libs/sequencer/blob/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover/README.md?plain=1#L452-L462) 48 virtual processors and 96 GB of memory. Its published image runs only on AMD processors. Bramble gives up if a proof takes longer than 30 seconds. Bramble still falls back to the gateway's RPC and asks it to sponsor each deposit to your own balance.
 
 ### Fees
 
