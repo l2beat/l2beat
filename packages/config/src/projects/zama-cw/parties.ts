@@ -32,7 +32,7 @@ export function zamaCwParties(v: {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'The amounts you wrap and unwrap are public. They cap what you can have paid. A new address that wraps 100 USDC and receives nothing pays at most 100 cUSDC.',
+        text: 'The amounts you wrap and unwrap are public and limit what you can have paid. A new address that wraps 100 USDC and receives nothing pays at most 100 cUSDC.',
 
         improvement: {
           to: 'good',
