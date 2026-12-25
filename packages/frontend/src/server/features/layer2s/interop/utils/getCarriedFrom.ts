@@ -47,7 +47,7 @@ export async function getCarriedFrom({
     tokenId === undefined
       ? undefined
       : db.aggregatedInteropToken
-          .getByChainsAndTimestamp(timestamp, from, to, types, protocolIds)
+          .getByTokenChainsAndTimestamp(tokenId, timestamp, from, to)
           .then((rows) => ({ id: tokenId, rows })),
   ])
   return findCarriedFrom(transfers, { anchorChain, token })
