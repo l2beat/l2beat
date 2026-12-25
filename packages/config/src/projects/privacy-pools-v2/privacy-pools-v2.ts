@@ -171,7 +171,7 @@ export const privacyPoolsV2: BaseProject = {
       url: `${MONOREPO_REPOSITORY}/blob/${MONOREPO_COMMIT}/CHANGELOG.md`,
       date: '2026-10-20T00:00:00Z',
       description:
-        "Every verifier held a single developer's key since 2026-09-01. Ceremony keys replace them.",
+        'Keys from a public ceremony replace single-contributor keys in use since 1 September 2026.',
       type: 'incident',
     },
     {

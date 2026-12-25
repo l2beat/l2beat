@@ -248,6 +248,10 @@ export function interfoldParties(v: {
 
 export const interfoldAdvice: PrivacyAdviceStep[] = [
   {
+    name: 'Lock',
+    text: 'Lock FOLD in the app and activate its voting power before a proposal is created. FOLD you activate later does not count in that vote.',
+  },
+  {
     name: 'Vote',
     text: 'Compare the proposal text with a second source. The first option counts as Yes, the second as No and the third as Abstain, whatever the page calls them. Keep the random weight on, which blurs your exact voting power in the totals.',
   },

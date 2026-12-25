@@ -1,6 +1,6 @@
 You deposit ERC-20 tokens on Base, send them privately to other users, use them in DeFi and withdraw to any address. Payments inside the pool stay hidden from the chain, including which deposit funds which withdrawal. Deposits and withdrawals are public.
 
-The operator, Sunnyside Labs, reads every payment in its enclave and submits every payment and private withdrawal through its relay. An admin multisig can upgrade every contract without delay.
+The operator, Sunnyside Labs, reads every payment in its enclave and submits every payment and private withdrawal through its relay. An admin multisig can upgrade the pool and the registries without delay.
 
 ### Architecture
 
@@ -17,7 +17,7 @@ The enclave, an isolated server, collects the payments and withdrawals that user
 
 ### Keys
 
-The wallet derives a recovery phrase and account keys on your device. By default it uploads the encrypted phrase to Sunnyside Labs. One wallet signature decrypts it in any browser. No released app can use the phrase without Sunnyside Labs' server.
+The wallet creates a recovery phrase and account keys on your device. By default it uploads the encrypted phrase to Sunnyside Labs. One wallet signature decrypts it in any browser. No released app can use the phrase without Sunnyside Labs' server.
 
 A spend needs the secrets of the note and a signature from your wallet or a registered key. You can revoke a key. It stays usable for up to {{epochAuthStaleness}} after that.
 

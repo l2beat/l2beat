@@ -1,4 +1,4 @@
-A {{adminThreshold}} multisig holds every admin role without a delay. Its signers are not publicly named. It can upgrade the PoolVault, Entrypoint, Keystore and ASPRegistry and replace the verifiers. It can pause deposits and spends, which leaves ragequit open. Lowering the capacity of the state tree stops ragequit too once the tree fills.
+A {{adminThreshold}} multisig holds every admin role without a delay. Its signers are not publicly named. Two of them also sign for the multisig of [v1](/privacy/projects/privacy-pools#upgrades-and-governance). It can upgrade the PoolVault, Entrypoint, Keystore and ASPRegistry and replace the verifiers. It can pause deposits and spends, which leaves ragequit open. Lowering the capacity of the state tree stops ragequit too once the tree fills.
 
 It can also set a vetting fee of up to 99.99% on deposits and a yield fee of up to {{maxYieldFee}}. One key of 0xbow posts the approval list.
 
