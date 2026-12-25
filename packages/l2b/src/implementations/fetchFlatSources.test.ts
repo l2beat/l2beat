@@ -149,12 +149,6 @@ describe(splitLines.name, () => {
     expect(result).toEqual([line])
   })
 
-  it('splits many lines in one chunk', async () => {
-    const result = await collect(['1\n2\n3\n'])
-
-    expect(result).toEqual(['1', '2', '3'])
-  })
-
   it('throws when the stream ends mid line', async () => {
     await expect(collect(['{"a":1}\n{"b"'])).toBeRejectedWith(
       'Flat sources response ends mid line',

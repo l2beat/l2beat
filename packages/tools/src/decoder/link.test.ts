@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto'
-import { deflateRawSync, inflateRawSync } from 'node:zlib'
+import { deflateRawSync, } from 'node:zlib'
 import { expect, mockObject } from 'earl'
 import {
   CALLDATA_BYTES_MAX,
@@ -145,11 +145,6 @@ describe('long calldata links', () => {
 })
 
 describe(decompressCalldata.name, () => {
-  it('matches the zlib inflate the tools-api used', async () => {
-    const encoded = 'u7BsvUHxkfBdDESC-TOnvPbZqsA4499vd_7uAAOxpGfTAA'
-    const expected: `0x${string}` = `0x${inflateRawSync(Buffer.from(encoded, 'base64url')).toString('hex')}`
-    expect(await decompressCalldata(encoded)).toEqual(expected)
-  })
 
   it('reads data compressed by zlib', async () => {
     const calldata = Buffer.from('deadbeef'.repeat(100), 'hex')

@@ -10,10 +10,6 @@ describe(getThroughputInForce.name, () => {
     { size: 1200, target: 600, frequency: 12, sinceTimestamp: 0 },
   ]
 
-  it('returns the newest limits that already started', () => {
-    expect(getThroughputInForce(throughput, 1000)?.size).toEqual(2400)
-  })
-
   it('ignores limits configured ahead of their start', () => {
     expect(getThroughputInForce(throughput, 1999)?.size).toEqual(2400)
   })

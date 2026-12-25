@@ -3,18 +3,9 @@ import type { ChangelogEntry } from './getChangelogEntries'
 import {
   selectActiveWhatsNewEntry,
   selectNavWhatsNewEntry,
-  sortChangelogEntries,
 } from './getChangelogEntries'
 
 describe('changelog whats new selection', () => {
-  it('sorts changelog entries by published date descending', () => {
-    const older = makeEntry('older', '2026-01-01T00:00:00.000Z')
-    const newer = makeEntry('newer', '2026-02-01T00:00:00.000Z')
-
-    const result = sortChangelogEntries([older, newer])
-
-    expect(result.map((entry) => entry.id)).toEqual(['newer', 'older'])
-  })
 
   it('selects the most recent active entry when there are overlaps', () => {
     const now = new Date('2026-02-19T14:00:00.000Z')

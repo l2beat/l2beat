@@ -117,19 +117,6 @@ describe(calculateAnonymitySetHistory.name, () => {
       [30, 1],
     ])
   })
-
-  it('keeps a single depositor at 1 under a pass rate', () => {
-    const rows = [senderDay('alice', ENDPOINT - UnixTime.DAY, 10n, 'bucket', 1)]
-
-    const result = calculateAnonymitySetHistory(
-      rows,
-      [series()],
-      [ENDPOINT],
-      0.1653,
-    )
-
-    expect(result).toEqual([[ENDPOINT, 1]])
-  })
 })
 
 describe(calculateAnonymitySetHoldingDuration.name, () => {

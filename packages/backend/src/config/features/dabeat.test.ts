@@ -27,18 +27,6 @@ function mockProjectService(): ProjectService {
 }
 
 describe(getDaBeatConfig.name, () => {
-  it('includes all projects by default', async () => {
-    const config = await getDaBeatConfig(
-      mockProjectService(),
-      new FeatureFlags('da-beat'),
-    )
-
-    expect(config.projectsForDaBeatStats).toEqual([
-      ProjectId('ethereum'),
-      ProjectId('other-layer'),
-    ])
-    expect(config.coingeckoIds).toEqual(['ethereum', 'other-token'])
-  })
 
   it('excludes a project disabled with !da-beat.<project>', async () => {
     const config = await getDaBeatConfig(

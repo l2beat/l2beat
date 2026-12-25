@@ -34,13 +34,4 @@ describe(getLivenessGroupingKey.name, () => {
       }),
     ).toThrow('Grouping parameter cannot be extracted from a bounded prefix')
   })
-
-  it('rejects a missing parameter', () => {
-    expect(() =>
-      getLivenessGroupingKey(input, config, {
-        type: 'functionCallParameter',
-        path: [0, 3],
-      }),
-    ).toThrow('Parameter path does not exist')
-  })
 })

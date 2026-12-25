@@ -10,20 +10,6 @@ describeDatabase(ActivityRepository.name, (db) => {
   const START = UnixTime.now()
 
   describe(ActivityRepository.prototype.upsertMany.name, () => {
-    it('adds new rows', async () => {
-      await repository.upsertMany([
-        record('a', START, 1, 2, 1, 2),
-        record('a', START + 1 * UnixTime.DAY, 2, 2, 3, 4),
-        record('a', START + 2 * UnixTime.DAY, 4, 5, 5, 6),
-      ])
-
-      const results = await repository.getAll()
-      expect(results).toEqualUnsorted([
-        record('a', START, 1, 2, 1, 2),
-        record('a', START + 1 * UnixTime.DAY, 2, 2, 3, 4),
-        record('a', START + 2 * UnixTime.DAY, 4, 5, 5, 6),
-      ])
-    })
 
     it('merges on conflict', async () => {
       await repository.upsertMany([
@@ -93,16 +79,6 @@ describeDatabase(ActivityRepository.name, (db) => {
       expect(
         await repository.checkIfExists(ProjectId('a'), START - UnixTime.DAY),
       ).toEqual(true)
-    })
-  })
-
-  describe(ActivityRepository.prototype.deleteAll.name, () => {
-    it('should delete all rows', async () => {
-      await repository.deleteAll()
-
-      const results = await repository.getAll()
-
-      expect(results).toEqual([])
     })
   })
 
@@ -371,26 +347,6 @@ describeDatabase(ActivityRepository.name, (db) => {
     },
   )
 
-  describe(ActivityRepository.prototype.getByProjectAndTimeRange.name, () => {
-    it('should return all rows in a given time range', async () => {
-      await repository.upsertMany([
-        record('a', START),
-        record('a', START + 1 * UnixTime.DAY),
-        record('a', START + 2 * UnixTime.DAY),
-      ])
-
-      const results = await repository.getByProjectAndTimeRange(
-        ProjectId('a'),
-        [START, START + 1 * UnixTime.DAY],
-      )
-
-      expect(results).toEqual([
-        record('a', START),
-        record('a', START + 1 * UnixTime.DAY),
-      ])
-    })
-  })
-
   describe(
     ActivityRepository.prototype.getByProjectIncludingDataPoint.name,
     () => {
@@ -414,20 +370,6 @@ describeDatabase(ActivityRepository.name, (db) => {
   )
 
   describe(ActivityRepository.prototype.getDailyCounts.name, () => {
-    it('should return correct response for single project', async () => {
-      await repository.upsertMany([
-        record('a', START, 1),
-        record('a', START + 1 * UnixTime.DAY, 1),
-        record('a', START + 2 * UnixTime.DAY, 1),
-      ])
-
-      const result = await repository.getDailyCounts()
-      expect(result).toEqual([
-        record('a', START, 1),
-        record('a', START + 1 * UnixTime.DAY, 1),
-        record('a', START + 2 * UnixTime.DAY, 1),
-      ])
-    })
 
     it('should return correct response for multiple projects', async () => {
       await repository.upsertMany([

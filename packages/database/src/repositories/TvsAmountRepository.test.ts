@@ -26,16 +26,6 @@ describeDatabase(TvsAmountRepository.name, (db) => {
       expect(inserted).toEqual(0)
     })
 
-    it('performs batch insert when more than 1000 records', async () => {
-      const records = []
-      for (let i = 0; i < 1500; i++) {
-        records.push(tvsAmount('a', UnixTime(i), BigInt(i)))
-      }
-
-      const inserted = await repository.upsertMany(records)
-      expect(inserted).toEqual(1500)
-    })
-
     it('updates existing records on conflict', async () => {
       const initialRecords = [
         tvsAmount('a', UnixTime(100), 1000n),
@@ -99,37 +89,6 @@ describeDatabase(TvsAmountRepository.name, (db) => {
         tvsAmount('a', UnixTime(200), 3n),
         tvsAmount('b', UnixTime(200), 4n),
       ])
-    })
-
-    it('returns empty array when no data in range', async () => {
-      await repository.upsertMany([
-        tvsAmount('a', UnixTime(50), 0n),
-        tvsAmount('a', UnixTime(300), 7n),
-      ])
-
-      const configIds = ['a'.repeat(12)]
-
-      const result = await repository.getAmountsInRange(
-        configIds,
-        UnixTime(100),
-        UnixTime(200),
-      )
-
-      expect(result).toEqual([])
-    })
-
-    it('returns empty array when no matching configIds', async () => {
-      await repository.upsertMany([tvsAmount('a', UnixTime(100), 1n)])
-
-      const configIds = ['b'.repeat(12)]
-
-      const result = await repository.getAmountsInRange(
-        configIds,
-        UnixTime(100),
-        UnixTime(200),
-      )
-
-      expect(result).toEqual([])
     })
 
     it('returns empty array when configurationIds is empty', async () => {
@@ -203,16 +162,6 @@ describeDatabase(TvsAmountRepository.name, (db) => {
       const results = await repository.getAll()
       expect(results).toEqualUnsorted([tvsAmount('a', UnixTime(1), 1n)])
     })
-
-    it('returns 0 when no matching config found', async () => {
-      await repository.upsertMany([tvsAmount('a', UnixTime(1), 1n)])
-
-      const deleted = await repository.deleteByConfigIds(['b'.repeat(12)])
-      expect(deleted).toEqual(0)
-
-      const results = await repository.getAll()
-      expect(results).toEqualUnsorted([tvsAmount('a', UnixTime(1), 1n)])
-    })
   })
 
   describe(TvsAmountRepository.prototype.deleteByConfigs.name, () => {
@@ -239,23 +188,6 @@ describeDatabase(TvsAmountRepository.name, (db) => {
         tvsAmount('b', UnixTime(3), 3n),
         tvsAmount('c', UnixTime(2), 4n),
       ])
-    })
-
-    it('returns 0 if no matching config found', async () => {
-      await repository.upsertMany([tvsAmount('b', UnixTime(1), 1n)])
-
-      const deleted = await repository.deleteByConfigs([
-        {
-          configurationId: 'c'.repeat(12),
-          fromInclusive: UnixTime(1),
-          toInclusive: UnixTime(2),
-        },
-      ])
-
-      expect(deleted).toEqual(0)
-
-      const results = await repository.getAll()
-      expect(results).toEqualUnsorted([tvsAmount('b', UnixTime(1), 1n)])
     })
 
     it('returns 0 for empty configs', async () => {

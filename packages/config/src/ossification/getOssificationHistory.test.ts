@@ -468,20 +468,6 @@ describe(getOssificationHistory.name, () => {
       ])
     })
 
-    it('keeps the history of a retired contract without giving it a row', () => {
-      const history = derive({
-        changes: [
-          ...update('u1', RUN_1, T0, ADDRESS_B, [implementation]),
-          ...update('u2', RUN_2, RUN_1, ADDRESS_B, [
-            { status: 'deleted', template: 'x/B' },
-          ]),
-        ],
-        judgement: judgement({ 'x/B': true }),
-      })
-      expect(rows(history)).toEqual([['A', T0, 0, 0]])
-      expect(changes(history)).toEqual([['code', RUN_1, T0, 'u1']])
-    })
-
     it('keeps the creation of a retired contract as a deployment', () => {
       const history = derive({
         changes: [

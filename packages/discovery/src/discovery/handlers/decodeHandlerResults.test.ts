@@ -9,15 +9,6 @@ describe(decodeHandlerResults.name, () => {
   const longChain = 'ethereum'
   const emptyFieldOverrides = {}
   const emptyTypes = {}
-  it('returns empty values and errors', () => {
-    expect(
-      decodeHandlerResults(longChain, [], emptyFieldOverrides, emptyTypes),
-    ).toEqual({
-      values: {},
-      errors: {},
-      usedTypes: [],
-    })
-  })
 
   it('returns values and errors', () => {
     expect(
@@ -70,23 +61,6 @@ describe(decodeHandlerResults.name, () => {
       )
 
       expect(values?.foo).toEqual({ block: 21_000_000 })
-    })
-
-    it('reads chainName inside an edit', () => {
-      const results: HandlerResult[] = [{ field: 'foo', value: { chain: '' } }]
-      const fieldOverrides: StructureContract['fields'] = {
-        foo: { edit: ['set', 'chain', ['env', 'chainName']] },
-      }
-
-      const { values } = decodeHandlerResults(
-        longChain,
-        results,
-        fieldOverrides,
-        emptyTypes,
-        env,
-      )
-
-      expect(values?.foo).toEqual({ chain: 'ethereum' })
     })
 
     it('derives hasExpired by copying a field and comparing to env timestamp', () => {

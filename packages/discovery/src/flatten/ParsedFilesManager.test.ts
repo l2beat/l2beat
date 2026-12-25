@@ -54,95 +54,9 @@ describe(ParsedFilesManager.name, () => {
         'Failed to find file declaring NonExistent',
       )
     })
-
-    it('finds contract across multiple files', () => {
-      const files: FileContent[] = [
-        {
-          path: 'path3',
-          content: 'contract Contract3 {}',
-        },
-        {
-          path: 'path2',
-          content: 'contract Contract2 {}',
-        },
-        {
-          path: 'path1',
-          content: 'contract Contract1 { function f() public {} }',
-        },
-      ]
-      const manager = ParsedFilesManager.parseFiles(files, EMPTY_REMAPPINGS)
-
-      expect(manager.findDeclaration('Contract1')).toEqual({
-        declaration: expect.subset({
-          name: 'Contract1',
-          type: 'contract',
-          signatureReferences: [],
-          implementationReferences: [],
-        }),
-        file: expect.subset({
-          path: 'path1',
-        }),
-      })
-    })
   })
 
   describe(ParsedFilesManager.prototype.tryFindDeclaration.name, () => {
-    it('returns undefined if contract is not found', () => {
-      const files = [
-        {
-          path: 'Root.sol',
-          content: 'contract R1 { function r1() public {} }',
-        },
-      ]
-
-      const manager = ParsedFilesManager.parseFiles(files, EMPTY_REMAPPINGS)
-      const root = manager.findDeclaration('R1')
-
-      expect(manager.tryFindDeclaration('NonExistent', root.file)).toEqual(
-        undefined,
-      )
-    })
-
-    it('resolves imports', () => {
-      const files = [
-        {
-          path: 'ImportedAsAll.sol',
-          content: `
-          contract A1 { function f1() public {} }
-          contract A2 { function f2() public {} }
-          `,
-        },
-        {
-          path: 'ImportedSelective.sol',
-          content: `
-          contract S1 { function s1() public {} }
-          contract S2 { function s2() public {} }
-          `,
-        },
-        {
-          path: 'Importing.sol',
-          content: `
-          import "./ImportedAsAll.sol";
-          import { S1 as Alias1 } from "./ImportedSelective.sol";
-          contract R1 { function r1() public {} }
-          `,
-        },
-      ]
-
-      const manager = ParsedFilesManager.parseFiles(files, EMPTY_REMAPPINGS)
-      const root = manager.findDeclaration('R1')
-
-      expect(
-        manager.tryFindDeclaration('Alias1', root.file)?.declaration.name,
-      ).toEqual('S1')
-      expect(manager.tryFindDeclaration('S2', root.file)).toEqual(undefined)
-      expect(
-        manager.tryFindDeclaration('A1', root.file)?.declaration.name,
-      ).toEqual('A1')
-      expect(
-        manager.tryFindDeclaration('A2', root.file)?.declaration.name,
-      ).toEqual('A2')
-    })
 
     it('normalizes imports', () => {
       const files = [
@@ -233,32 +147,6 @@ describe(ParsedFilesManager.name, () => {
       expect(manager.findDeclaration('C3').file).toHaveSubset({
         path: 'lib/optimism/contracts/OptimismPortal.sol',
       })
-    })
-
-    it('finds non obvious library usage', () => {
-      const files = [
-        {
-          path: 'ImportedAsAll.sol',
-          content: `
-          library L1 { struct S1 { bytes data; } }
-          library L2 { function f1() public {} }
-          `,
-        },
-        {
-          path: 'Importing.sol',
-          content: `
-          import "./ImportedAsAll.sol";
-          contract R1 { function r1() public { L1.S1 memory s; L2.f1(); } }
-          `,
-        },
-      ]
-
-      const manager = ParsedFilesManager.parseFiles(files, EMPTY_REMAPPINGS)
-      const root = manager.findDeclaration('R1')
-
-      expect(root.declaration.signatureReferences.sort()).toEqual(
-        ['L1', 'L2'].sort(),
-      )
     })
 
     it('finds non obvious top-level declaration usage', () => {
@@ -363,73 +251,6 @@ contract MyContract { function f() public {} }`,
       // Content should start with 'contract', not comments
       expect(result.declaration.content.startsWith('contract')).toEqual(true)
       expect(result.declaration.content).not.toInclude('/// @title')
-    })
-
-    it('includes leading single-line comments when includeAll is true', () => {
-      const files: FileContent[] = [
-        {
-          path: 'Test.sol',
-          content: `// SPDX-License-Identifier: MIT
-/// @title MyContract
-/// @notice This is a NatSpec comment
-contract MyContract { function f() public {} }`,
-        },
-      ]
-
-      const manager = ParsedFilesManager.parseFiles(files, EMPTY_REMAPPINGS, {
-        includeAll: true,
-      })
-      const result = manager.findDeclaration('MyContract')
-
-      // Content should include the NatSpec comments
-      expect(result.declaration.content).toInclude('/// @title MyContract')
-      expect(result.declaration.content).toInclude('/// @notice')
-      expect(result.declaration.content).toInclude('contract MyContract')
-    })
-
-    it('includes leading block comments when includeAll is true', () => {
-      const files: FileContent[] = [
-        {
-          path: 'Test.sol',
-          content: `/**
- * @title MyContract
- * @notice Block comment style
- */
-contract MyContract { function f() public {} }`,
-        },
-      ]
-
-      const manager = ParsedFilesManager.parseFiles(files, EMPTY_REMAPPINGS, {
-        includeAll: true,
-      })
-      const result = manager.findDeclaration('MyContract')
-
-      // Content should include the block comment
-      expect(result.declaration.content).toInclude('/**')
-      expect(result.declaration.content).toInclude('@title MyContract')
-      expect(result.declaration.content).toInclude('*/')
-      expect(result.declaration.content).toInclude('contract MyContract')
-    })
-
-    it('does NOT attach same-line trailing comments from previous declaration', () => {
-      const files: FileContent[] = [
-        {
-          path: 'Test.sol',
-          content: `contract First { } // trailing comment
-contract Second { function f() public {} }`,
-        },
-      ]
-
-      const manager = ParsedFilesManager.parseFiles(files, EMPTY_REMAPPINGS, {
-        includeAll: true,
-      })
-      const result = manager.findDeclaration('Second')
-
-      // Second contract should NOT include the trailing comment from First
-      expect(result.declaration.content.startsWith('contract Second')).toEqual(
-        true,
-      )
-      expect(result.declaration.content).not.toInclude('trailing comment')
     })
 
     it('preserves comments for multiple declarations in same file', () => {

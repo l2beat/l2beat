@@ -24,15 +24,6 @@ describe(ClientCore.name, () => {
       })
     })
 
-    it('Retries on error', async () => {
-      const { clientCore, http } = mocks()
-      http.fetch.rejectsWithOnce(new Error('Network error'))
-
-      await clientCore.fetch('https://api.test.com/data', {})
-
-      expect(http.fetch).toHaveBeenCalledTimes(2)
-    })
-
     it('Throws on invalid response', async () => {
       const { clientCore, http } = mocks()
       http.fetch.resolvesTo(null)

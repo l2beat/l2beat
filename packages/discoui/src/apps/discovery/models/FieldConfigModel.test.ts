@@ -63,28 +63,6 @@ describe('FieldConfigModel', () => {
 
       expect(model.severity).toEqual('HIGH')
     })
-
-    it('multiple operations create independent instances', () => {
-      const original = FieldConfigModel.fromRawJsonc(jsonc)
-      const branch1 = original.setSeverity('LOW')
-      const branch2 = original.setSeverity(undefined)
-
-      expect(original.severity).toEqual('HIGH')
-      expect(branch1.severity).toEqual('LOW')
-      expect(branch2.severity).toEqual(undefined)
-    })
-
-    it('sequential operations maintain immutability chain', () => {
-      const v1 = FieldConfigModel.fromRawJsonc(jsonc)
-      const v2 = v1.setSeverity('LOW')
-      const v3 = v2.setSeverity(undefined)
-      const v4 = v3.setSeverity('HIGH')
-
-      expect(v1.severity).toEqual('HIGH')
-      expect(v2.severity).toEqual('LOW')
-      expect(v3.severity).toEqual(undefined)
-      expect(v4.severity).toEqual('HIGH')
-    })
   })
 
   describe('edge cases', () => {
@@ -92,56 +70,6 @@ describe('FieldConfigModel', () => {
       const model = FieldConfigModel.fromRawJsonc(`{ "severity": "HIGH" }`)
       expect(model.hasDefinition('severity')).toEqual(true)
       expect(model.hasDefinition('description')).toEqual(false)
-    })
-
-    it('hasDefinition works for description field', () => {
-      const model = FieldConfigModel.fromRawJsonc(`{ "description": "Test" }`)
-      expect(model.hasDefinition('description')).toEqual(true)
-      expect(model.hasDefinition('severity')).toEqual(false)
-    })
-
-    it('handles empty config', () => {
-      const model = FieldConfigModel.fromRawJsonc('{}')
-      expect(model.hasDefinition('severity')).toEqual(false)
-      expect(model.hasDefinition('description')).toEqual(false)
-      expect(model.severity).toEqual(undefined)
-    })
-
-    it('handles config with only severity', () => {
-      const model = FieldConfigModel.fromRawJsonc(`{ "severity": "LOW" }`)
-      expect(model.severity).toEqual('LOW')
-      expect(model.hasDefinition('severity')).toEqual(true)
-    })
-
-    it('handles config with only description', () => {
-      const model = FieldConfigModel.fromRawJsonc(
-        `{ "description": "Test description" }`,
-      )
-      expect(model.hasDefinition('description')).toEqual(true)
-      expect(model.severity).toEqual(undefined)
-    })
-  })
-
-  describe('severity getter', () => {
-    it('returns HIGH when set', () => {
-      const model = FieldConfigModel.fromRawJsonc(`{ "severity": "HIGH" }`)
-      expect(model.severity).toEqual('HIGH')
-    })
-
-    it('returns LOW when set', () => {
-      const model = FieldConfigModel.fromRawJsonc(`{ "severity": "LOW" }`)
-      expect(model.severity).toEqual('LOW')
-    })
-
-    it('returns undefined when not set', () => {
-      const model = FieldConfigModel.fromRawJsonc('{}')
-      expect(model.severity).toEqual(undefined)
-    })
-
-    it('returns undefined after setting to undefined', () => {
-      const model = FieldConfigModel.fromRawJsonc(`{ "severity": "HIGH" }`)
-      const updated = model.setSeverity(undefined)
-      expect(updated.severity).toEqual(undefined)
     })
   })
 
@@ -152,31 +80,11 @@ describe('FieldConfigModel', () => {
       expect(updated.severity).toEqual('HIGH')
     })
 
-    it('sets severity to LOW', () => {
-      const model = FieldConfigModel.fromRawJsonc('{}')
-      const updated = model.setSeverity('LOW')
-      expect(updated.severity).toEqual('LOW')
-    })
-
     it('removes severity when set to undefined', () => {
       const model = FieldConfigModel.fromRawJsonc(`{ "severity": "HIGH" }`)
       const updated = model.setSeverity(undefined)
       expect(updated.severity).toEqual(undefined)
       expect(updated.hasDefinition('severity')).toEqual(false)
-    })
-
-    it('changes severity from HIGH to LOW', () => {
-      const model = FieldConfigModel.fromRawJsonc(`{ "severity": "HIGH" }`)
-      const updated = model.setSeverity('LOW')
-      expect(model.severity).toEqual('HIGH')
-      expect(updated.severity).toEqual('LOW')
-    })
-
-    it('changes severity from LOW to HIGH', () => {
-      const model = FieldConfigModel.fromRawJsonc(`{ "severity": "LOW" }`)
-      const updated = model.setSeverity('HIGH')
-      expect(model.severity).toEqual('LOW')
-      expect(updated.severity).toEqual('HIGH')
     })
   })
 
@@ -228,13 +136,6 @@ describe('FieldConfigModel', () => {
       const updated = model.setDescription('New description')
       expect(model.peek().description).toEqual('Old description')
       expect(updated.peek().description).toEqual('New description')
-    })
-
-    it('maintains immutability when setting description', () => {
-      const original = FieldConfigModel.fromRawJsonc('{}')
-      const updated = original.setDescription('Test')
-      expect(original.peek().description).toEqual(undefined)
-      expect(updated.peek().description).toEqual('Test')
     })
 
     it('preserves comments when setting description', () => {

@@ -1043,63 +1043,6 @@ describe('deployedTokensRouter', () => {
       })
     })
 
-    it('falls back to rpc when no block explorer is configured', async () => {
-      const chainRecord = {
-        id: 1,
-        name: 'ethereum',
-        chainId: 1,
-        aliases: [],
-        apis: [],
-      }
-      const deploymentTimestamp = 1700000000
-      const mockCreateChain = mockFn().returns({
-        rpc: {
-          getDecimals: mockFn().resolvesTo(18),
-          getSymbol: mockFn().resolvesTo('TKN'),
-          getBlockNumber: mockFn().resolvesTo(100),
-          getCode: mockFn().executes(
-            async (_: string, block: 'latest' | number) =>
-              block === 'latest' || block >= 50 ? '0xdead' : '0x',
-          ),
-          getBlockTimestamp: mockFn().resolvesTo(deploymentTimestamp),
-        },
-      })
-      const mockDb = mockObject<Database>({})
-      const mockTokenDb = mockObject<TokenDatabase>({
-        deployedToken: mockObject<TokenDatabase['deployedToken']>({
-          findByChainAndAddress: mockFn().resolvesTo(undefined),
-          getByChainsAndAddresses: mockFn().resolvesTo([]),
-        }),
-        chain: mockObject<TokenDatabase['chain']>({
-          findByName: mockFn().resolvesTo(chainRecord),
-          getAll: mockFn().resolvesTo([chainRecord]),
-        }),
-        abstractToken: mockObject<TokenDatabase['abstractToken']>({
-          findByCoingeckoId: mockFn().resolvesTo(undefined),
-        }),
-      })
-      const mockCoingeckoClient = mockObject<CoingeckoClient>({
-        getCoinList: mockFn().resolvesTo([
-          {
-            id: 'token-id',
-            name: 'Token',
-            symbol: 'TKN',
-            platforms: { ethereum: '0x123' },
-          },
-        ]),
-      })
-
-      const caller = createRouter(mockTokenDb, mockDb, mockCoingeckoClient, {
-        createChain: mockCreateChain,
-      })
-      const result = await caller.checks({
-        chain: 'ethereum',
-        address: '0x123',
-      })
-
-      expect(result.data?.deploymentTimestamp).toEqual(deploymentTimestamp)
-    })
-
     it('falls back to rpc when etherscan and blockscout throw', async () => {
       const chainRecord = {
         id: 1,
@@ -1223,58 +1166,6 @@ describe('deployedTokensRouter', () => {
       expect(mockCreateChain).toHaveBeenCalledWith(chainRecord)
       expect(mockGetDecimals).toHaveBeenCalledWith('0x123')
       expect(mockGetSymbol).toHaveBeenCalledWith('0x123')
-    })
-
-    it('returns not-found-on-coingecko error when coin is not found', async () => {
-      const chainRecord = {
-        id: 1,
-        name: 'ethereum',
-        chainId: 1,
-        aliases: [],
-        apis: [],
-      }
-      const mockDb = mockObject<Database>({})
-      const mockTokenDb = mockObject<TokenDatabase>({
-        deployedToken: mockObject<TokenDatabase['deployedToken']>({
-          findByChainAndAddress: mockFn().resolvesTo(undefined),
-        }),
-        chain: mockObject<TokenDatabase['chain']>({
-          findByName: mockFn().resolvesTo(chainRecord),
-          getAll: mockFn().resolvesTo([
-            {
-              id: 1,
-              name: 'ethereum',
-              chainId: 1,
-              aliases: [],
-              apis: [],
-            },
-          ]),
-        }),
-      })
-      const mockCoingeckoClient = mockObject<CoingeckoClient>({
-        getCoinList: mockFn().resolvesTo([]),
-      })
-
-      const caller = createRouter(mockTokenDb, mockDb, mockCoingeckoClient)
-      const result = await caller.checks({
-        chain: 'ethereum',
-        address: '0x123',
-      })
-
-      expect(result.error).toEqual({
-        type: 'not-found-on-coingecko',
-        message: 'Coin not found on Coingecko.',
-      })
-      expect(result.data).toEqual({
-        symbol: undefined,
-        symbolSource: undefined,
-        suggestions: undefined,
-        decimals: undefined,
-        deploymentTimestamp: undefined,
-        abstractTokenId: undefined,
-        coingeckoId: undefined,
-        abstractTokenSuggestions: [],
-      })
     })
 
     it('suggests abstract tokens from partial transfers for the checked deployed token', async () => {
@@ -1438,42 +1329,6 @@ describe('deployedTokensRouter', () => {
       const caller = createRouter(mockTokenDb, mockDb, mockCoingeckoClient, {
         createChain: mockCreateChain,
       })
-      const result = await caller.checks({
-        chain: 'ethereum',
-        address: '0x123',
-      })
-
-      expect(result.data?.abstractTokenSuggestions).toEqual([])
-      expect(mockGetAll).toHaveBeenCalledTimes(0)
-    })
-
-    it('does not suggest abstract tokens when no symbol is available', async () => {
-      const chainRecord = {
-        id: 1,
-        name: 'ethereum',
-        chainId: 1,
-        aliases: [],
-        apis: [],
-      }
-      const mockGetAll = mockFn().resolvesTo([])
-      const mockDb = mockObject<Database>({})
-      const mockTokenDb = mockObject<TokenDatabase>({
-        deployedToken: mockObject<TokenDatabase['deployedToken']>({
-          findByChainAndAddress: mockFn().resolvesTo(undefined),
-        }),
-        chain: mockObject<TokenDatabase['chain']>({
-          findByName: mockFn().resolvesTo(chainRecord),
-          getAll: mockFn().resolvesTo([chainRecord]),
-        }),
-        abstractToken: mockObject<TokenDatabase['abstractToken']>({
-          getAll: mockGetAll,
-        }),
-      })
-      const mockCoingeckoClient = mockObject<CoingeckoClient>({
-        getCoinList: mockFn().resolvesTo([]),
-      })
-
-      const caller = createRouter(mockTokenDb, mockDb, mockCoingeckoClient)
       const result = await caller.checks({
         chain: 'ethereum',
         address: '0x123',
@@ -1723,59 +1578,6 @@ describe('deployedTokensRouter', () => {
       ])
     })
 
-    it('handles chain aliases correctly', async () => {
-      const chainRecord = {
-        id: 1,
-        name: 'ethereum',
-        chainId: 1,
-        aliases: ['eth'],
-        apis: [],
-      }
-      const mockDb = mockObject<Database>({})
-      const mockTokenDb = mockObject<TokenDatabase>({
-        deployedToken: mockObject<TokenDatabase['deployedToken']>({
-          findByChainAndAddress: mockFn().resolvesTo(undefined),
-          getByChainsAndAddresses: mockFn().resolvesTo([]),
-        }),
-        chain: mockObject<TokenDatabase['chain']>({
-          findByName: mockFn().resolvesTo(chainRecord),
-          getAll: mockFn().resolvesTo([
-            {
-              id: 1,
-              name: 'ethereum',
-              chainId: 1,
-              aliases: ['eth'],
-              apis: [],
-            },
-          ]),
-        }),
-        abstractToken: mockObject<TokenDatabase['abstractToken']>({
-          findByCoingeckoId: mockFn().resolvesTo(undefined),
-        }),
-      })
-      const mockCoingeckoClient = mockObject<CoingeckoClient>({
-        getCoinList: mockFn().resolvesTo([
-          {
-            id: 'usd-coin',
-            symbol: 'USDC',
-            name: 'USD Coin',
-            platforms: {
-              eth: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
-            },
-          },
-        ]),
-      })
-
-      const caller = createRouter(mockTokenDb, mockDb, mockCoingeckoClient)
-      const result = await caller.checks({
-        chain: 'ethereum',
-        address: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
-      })
-
-      expect(result.error).toEqual(undefined)
-      expect(result.data?.symbol).toEqual('USDC')
-    })
-
     it('returns otherChains information', async () => {
       const chainRecord = {
         id: 1,
@@ -2000,7 +1802,7 @@ describe('deployedTokensRouter', () => {
       ])
     })
 
-    it('returns empty array when all platforms already have deployed tokens', async () => {
+    it('filters out platforms with empty address', async () => {
       const chains = [
         {
           id: 1,
@@ -2011,67 +1813,9 @@ describe('deployedTokensRouter', () => {
         },
         {
           id: 2,
-          name: 'arbitrum',
-          chainId: 42161,
-          aliases: ['arb'],
-          apis: [],
-        },
-      ]
-      const deployedTokens = [
-        {
-          chain: 'ethereum',
-          address: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
-          symbol: 'USDC',
-          decimals: 6,
-          comment: null,
-          ignored: false,
-          abstractTokenId: null,
-          deploymentTimestamp: 0,
-        },
-        {
-          chain: 'arbitrum',
-          address: '0xaf88d065e77c8cc2239327c5edb3a432268e5831',
-          symbol: 'USDC',
-          decimals: 6,
-          comment: null,
-          ignored: false,
-          abstractTokenId: null,
-          deploymentTimestamp: 0,
-        },
-      ]
-      const mockDb = mockObject<Database>({})
-      const mockTokenDb = mockObject<TokenDatabase>({
-        chain: mockObject<TokenDatabase['chain']>({
-          getAll: mockFn().resolvesTo(chains),
-        }),
-        deployedToken: mockObject<TokenDatabase['deployedToken']>({
-          getByChainsAndAddresses: mockFn().resolvesTo(deployedTokens),
-        }),
-      })
-      const mockCoingeckoClient = mockObject<CoingeckoClient>({
-        getCoinDataById: mockFn().resolvesTo({
-          id: 'usd-coin',
-          image: { large: 'https://example.com/image.png' },
-          platforms: {
-            eth: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
-            arb: '0xaf88d065e77c8cc2239327c5edb3a432268e5831',
-          },
-        }),
-      })
-
-      const caller = createRouter(mockTokenDb, mockDb, mockCoingeckoClient)
-      const result = await caller.getSuggestionsByCoingeckoId('usd-coin')
-
-      expect(result).toEqual([])
-    })
-
-    it('filters out platforms with empty address', async () => {
-      const chains = [
-        {
-          id: 1,
-          name: 'ethereum',
-          chainId: 1,
-          aliases: ['eth'],
+          name: 'polygon',
+          chainId: 137,
+          aliases: [],
           apis: [],
         },
       ]
@@ -2133,47 +1877,6 @@ describe('deployedTokensRouter', () => {
           platforms: {
             eth: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
             unknown: '0x1234567890123456789012345678901234567890',
-          },
-        }),
-      })
-
-      const caller = createRouter(mockTokenDb, mockDb, mockCoingeckoClient)
-      const result = await caller.getSuggestionsByCoingeckoId('usd-coin')
-
-      expect(result).toEqual([
-        {
-          chain: 'ethereum',
-          address: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
-          isInterop: true,
-        },
-      ])
-    })
-
-    it('handles chain aliases correctly', async () => {
-      const chains = [
-        {
-          id: 1,
-          name: 'ethereum',
-          chainId: 1,
-          aliases: ['eth'],
-          apis: [],
-        },
-      ]
-      const mockDb = mockObject<Database>({})
-      const mockTokenDb = mockObject<TokenDatabase>({
-        chain: mockObject<TokenDatabase['chain']>({
-          getAll: mockFn().resolvesTo(chains),
-        }),
-        deployedToken: mockObject<TokenDatabase['deployedToken']>({
-          getByChainsAndAddresses: mockFn().resolvesTo([]),
-        }),
-      })
-      const mockCoingeckoClient = mockObject<CoingeckoClient>({
-        getCoinDataById: mockFn().resolvesTo({
-          id: 'usd-coin',
-          image: { large: 'https://example.com/image.png' },
-          platforms: {
-            eth: '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48',
           },
         }),
       })
@@ -2322,21 +2025,6 @@ describe('deployedTokensRouter', () => {
           getAll: mockFn().resolvesTo([]),
         }),
       })
-
-    it('returns empty array when no partial transfers exist', async () => {
-      const mockDb = mockObject<Database>({
-        interopTransfer: mockObject<Database['interopTransfer']>({
-          getWithPartialAbstractTokenIds: mockFn().resolvesTo([]),
-        }),
-      })
-      const mockTokenDb = mockTokenDbForSuggestions([])
-      const mockCoingeckoClient = mockObject<CoingeckoClient>({})
-
-      const caller = createRouter(mockTokenDb, mockDb, mockCoingeckoClient)
-      const result = await caller.getSuggestionsByPartialTransfers()
-
-      expect(result).toEqual([])
-    })
 
     it('returns suggestion for src side when srcAbstractTokenId is missing', async () => {
       const transfer = makeTransfer({

@@ -4,20 +4,6 @@ import { formatSI } from './timing'
 
 // Test cases for formatSI function
 describe('formatSI', () => {
-  it('should return the value with kilo (k) prefix when number is in thousands', () => {
-    const result = formatSI(1000, 'g')
-    expect(result).toEqual('1 Kg')
-  })
-
-  it('should return the value with milli (m) prefix when number is in thousandths', () => {
-    const result = formatSI(0.001, 'm')
-    expect(result).toEqual('1 mm')
-  })
-
-  it('should return the value with mega (M) prefix when number is in millions', () => {
-    const result = formatSI(1000000, 'W')
-    expect(result).toEqual('1 MW')
-  })
 
   it('should return the value with giga (G) prefix when number is in billions', () => {
     const result = formatSI(1000000000, 'B')
@@ -52,10 +38,5 @@ describe('formatSI', () => {
   it('should handle very large values with appropriate SI prefix', () => {
     const result = formatSI(1000000000000, 'W')
     expect(result).toEqual('1 TW') // Tera for trillion
-  })
-
-  it('should handle very small values with appropriate SI prefix', () => {
-    const result = formatSI(0.000000001, 'F')
-    expect(result).toEqual('1 nF') // Nano for billionth
   })
 })

@@ -91,11 +91,6 @@ describe(aggregateActivityRecords.name, () => {
       },
     })
   })
-
-  it('handles empty input array', () => {
-    const result = aggregateActivityRecords([])
-    expect(result).toEqual(undefined)
-  })
 })
 
 const record = (

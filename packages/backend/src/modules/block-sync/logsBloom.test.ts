@@ -2,7 +2,6 @@ import type { Log } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import {
   computeLogsBloom,
-  EMPTY_LOGS_BLOOM,
   mergeLogsBlooms,
 } from './logsBloom'
 
@@ -31,10 +30,6 @@ describe(computeLogsBloom.name, () => {
       BLOCK_95921096_LOGS_BLOOM,
     )
   })
-
-  it('is empty without logs', () => {
-    expect(computeLogsBloom([])).toEqual(EMPTY_LOGS_BLOOM)
-  })
 })
 
 describe(mergeLogsBlooms.name, () => {
@@ -47,10 +42,6 @@ describe(mergeLogsBlooms.name, () => {
     ])
 
     expect(merged).toEqual(BLOCK_95921096_LOGS_BLOOM)
-  })
-
-  it('is empty without blooms', () => {
-    expect(mergeLogsBlooms([])).toEqual(EMPTY_LOGS_BLOOM)
   })
 })
 

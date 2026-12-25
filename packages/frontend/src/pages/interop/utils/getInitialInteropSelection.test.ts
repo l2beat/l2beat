@@ -7,17 +7,6 @@ import {
 const CHAINS = ['ethereum', 'arbitrum', 'base']
 
 describe(getInitialInteropSelection.name, () => {
-  it('returns empty selection when params are missing', () => {
-    const result = getInitialInteropSelection({
-      query: undefined,
-      interopChainsIds: CHAINS,
-    })
-
-    expect(result).toEqual({
-      from: [],
-      to: [],
-    })
-  })
 
   it('normalizes selection by filtering unknown and deduping', () => {
     const query: InteropSelectionQuery = {

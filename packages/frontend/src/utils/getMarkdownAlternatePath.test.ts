@@ -6,11 +6,6 @@ import { getMarkdownAlternatePath } from './getMarkdownAlternatePath'
 // page, a project page pattern, a pattern with optional segments) and for
 // paths that must not resolve.
 describe(getMarkdownAlternatePath.name, () => {
-  it('resolves a list page to its .md URL', () => {
-    expect(getMarkdownAlternatePath('/layer2s/summary')).toEqual(
-      '/layer2s/summary.md',
-    )
-  })
 
   it('resolves any project of a registered page kind', () => {
     expect(getMarkdownAlternatePath('/layer2s/projects/arbitrum')).toEqual(

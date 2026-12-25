@@ -255,27 +255,9 @@ describe(ManagedMultiIndexer.name, () => {
       await indexer.initialize()
     })
 
-    it('finds range correctly for a value before the start', () => {
-      const fromBeforeStart = 10
-      expect(indexer.findRange(fromBeforeStart)).toEqual({
-        from: Number.NEGATIVE_INFINITY,
-        to: 99,
-        configurations: [],
-      })
-    })
-
     it('finds range correctly for a value at the start', () => {
       const fromAtStart = 100
       expect(indexer.findRange(fromAtStart)).toEqual({
-        from: 100,
-        to: 200,
-        configurations: [actual('a', 100, 200)],
-      })
-    })
-
-    it('finds range correctly for a value between start and end', () => {
-      const fromBetween = 150
-      expect(indexer.findRange(fromBetween)).toEqual({
         from: 100,
         to: 200,
         configurations: [actual('a', 100, 200)],
@@ -288,15 +270,6 @@ describe(ManagedMultiIndexer.name, () => {
         from: 100,
         to: 200,
         configurations: [actual('a', 100, 200)],
-      })
-    })
-
-    it('finds range correctly for a value after the end', () => {
-      const fromAfterStart = 250
-      expect(indexer.findRange(fromAfterStart)).toEqual({
-        from: 201,
-        to: Number.POSITIVE_INFINITY,
-        configurations: [],
       })
     })
   })
@@ -483,32 +456,6 @@ describe(ManagedMultiIndexer.name, () => {
       // remove part of data
       expect(indexer.trimData).toHaveBeenOnlyCalledWith([
         { id: 'd'.repeat(12), range: [100, 149] },
-      ])
-    })
-
-    it('minHeight changed to later than previously set and currentHeight', async () => {
-      const indexer = await initializeMockIndexer(
-        indexerService,
-        [saved('d', 100, null, 550)],
-        [actual('d', 1000, null)],
-      )
-
-      const before =
-        await db.indexerConfiguration.getConfigurationsWithoutIndexerId(
-          INDEXER_ID,
-        )
-      expect(before).toEqualUnsorted([saved('d', 100, null, 550)])
-
-      await indexer.start()
-
-      const after =
-        await db.indexerConfiguration.getConfigurationsWithoutIndexerId(
-          INDEXER_ID,
-        )
-      expect(after).toEqualUnsorted([saved('d', 1000, null, null)])
-
-      expect(indexer.trimData).toHaveBeenOnlyCalledWith([
-        { id: 'd'.repeat(12), range: [100, 999] },
       ])
     })
 

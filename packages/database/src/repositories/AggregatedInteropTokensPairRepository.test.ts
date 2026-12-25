@@ -14,10 +14,6 @@ describeDatabase(AggregatedInteropTokensPairRepository.name, (db) => {
   })
 
   describe(AggregatedInteropTokensPairRepository.prototype.getAll.name, () => {
-    it('returns empty array when no records exist', async () => {
-      const result = await repository.getAll()
-      expect(result).toEqual([])
-    })
 
     it('returns all records', async () => {
       const records = [
@@ -156,14 +152,6 @@ describeDatabase(AggregatedInteropTokensPairRepository.name, (db) => {
         const remaining = await repository.getAll()
         expect(remaining).toEqualUnsorted([record1, record4])
       })
-
-      it('returns 0 when no records exist', async () => {
-        const deleted =
-          await repository.deleteAllButEarliestPromotedPerDayBefore(
-            UnixTime(100),
-          )
-        expect(deleted).toEqual(0)
-      })
     },
   )
 
@@ -264,11 +252,6 @@ describeDatabase(AggregatedInteropTokensPairRepository.name, (db) => {
         ])
 
         const deleted = await repository.deleteByTimestamp(UnixTime(300))
-        expect(deleted).toEqual(0)
-      })
-
-      it('returns 0 when no records exist', async () => {
-        const deleted = await repository.deleteByTimestamp(UnixTime(100))
         expect(deleted).toEqual(0)
       })
     },

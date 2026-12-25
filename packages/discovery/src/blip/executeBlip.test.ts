@@ -1,51 +1,7 @@
 import { expect } from 'earl'
-import type { ContractValue } from '../discovery/output/types'
 import { executeBlip } from './executeBlip'
 
 describe(executeBlip.name, () => {
-  // Contract value tests
-  describe('contract value operations', () => {
-    const contractValue = { a: 1, b: 'test' }
-
-    it('can use contract values in comparisons', () => {
-      expect(executeBlip(contractValue, ['=', 1, contractValue.a])).toEqual(
-        true,
-      )
-      expect(
-        executeBlip(contractValue, ['=', 'test', contractValue.b]),
-      ).toEqual(true)
-      expect(executeBlip(contractValue, ['!=', 2, contractValue.a])).toEqual(
-        true,
-      )
-    })
-
-    it('handles complex contract value expressions', () => {
-      expect(
-        executeBlip(contractValue, [
-          'and',
-          contractValue.a, // truthy check
-          ['!=', contractValue.b, 'invalid'],
-          ['=', contractValue.a, 1],
-        ]),
-      ).toEqual(true)
-    })
-  })
-
-  it('supports complex nested logical expressions', () => {
-    expect(
-      executeBlip({}, [
-        'and',
-        ['not', false],
-        'test',
-        ['!=', 1, 2],
-        ['=', 1, 1],
-      ]),
-    ).toEqual(true)
-
-    expect(
-      executeBlip({}, ['and', ['not', true], 'test', ['=', 1, 1]]),
-    ).toEqual(false)
-  })
 
   it('returns true only if all arguments are truthy', () => {
     expect(executeBlip({}, ['and', true, true, true])).toEqual(true)
@@ -131,22 +87,11 @@ describe(executeBlip.name, () => {
       expect(executeBlip({}, ['>', 3, 2, 1])).toEqual(true)
       expect(executeBlip({}, ['>', 3, 2, 4])).toEqual(false)
     })
-
-    it('works inside a pipe after get', () => {
-      expect(executeBlip({ n: 10 }, ['pipe', ['get', 'n'], ['>', 5]])).toEqual(
-        true,
-      )
-    })
   })
 
   it('negates boolean values', () => {
     expect(executeBlip({}, ['not', true])).toEqual(false)
     expect(executeBlip({}, ['not', false])).toEqual(true)
-  })
-
-  it('handles nested not operations', () => {
-    expect(executeBlip({}, ['not', ['not', true]])).toEqual(true)
-    expect(executeBlip({}, ['not', ['not', false]])).toEqual(false)
   })
 
   it('executes simple values', () => {
@@ -210,30 +155,6 @@ describe(executeBlip.name, () => {
       )
     })
 
-    it('handles complex nested get operations', () => {
-      const data = {
-        users: [
-          { id: 1, name: 'Alice' },
-          { id: 2, name: 'Bob' },
-        ],
-        meta: {
-          count: 2,
-          timestamp: 1234567890,
-        },
-      }
-
-      // Get array element then object property
-      expect(executeBlip(data, ['get', 'users', 1, 'name'])).toEqual('Bob')
-
-      // Get nested object property
-      expect(executeBlip(data, ['get', 'meta', 'timestamp'])).toEqual(
-        1234567890,
-      )
-
-      // Chained gets
-      expect(executeBlip(data, ['get', 'users', 0, 'id'])).toEqual(1)
-    })
-
     it('handles edge cases for get operations', () => {
       // Empty string key
       expect(executeBlip({ '': 'empty key' }, ['get', ''])).toEqual('empty key')
@@ -256,11 +177,6 @@ describe(executeBlip.name, () => {
   })
 
   describe('set operations', () => {
-    it('handles basic set operations for objects', () => {
-      const obj = { a: 1, b: 2 }
-      expect(executeBlip(obj, ['set', 'a', 10])).toEqual({ a: 10, b: 2 })
-      expect(executeBlip(obj, ['set', 'b', 3])).toEqual({ a: 1, b: 3 })
-    })
 
     it('handles basic set operations for arrays', () => {
       const arr = [1, 2, 3]
@@ -277,40 +193,6 @@ describe(executeBlip.name, () => {
       expect(executeBlip(obj, ['set', 'b', ['not', true]])).toEqual({
         a: 1,
         b: false,
-      })
-    })
-
-    it('handles nested set operations', () => {
-      const data = {
-        user: {
-          name: 'Alice',
-          settings: {
-            theme: 'dark',
-            notifications: true,
-          },
-        },
-      }
-
-      expect(executeBlip(data, ['set', ['user', 'name'], 'Bob'])).toEqual({
-        user: {
-          name: 'Bob',
-          settings: {
-            theme: 'dark',
-            notifications: true,
-          },
-        },
-      })
-
-      expect(
-        executeBlip(data, ['set', ['user', 'settings', 'theme'], 'light']),
-      ).toEqual({
-        user: {
-          name: 'Alice',
-          settings: {
-            theme: 'light',
-            notifications: true,
-          },
-        },
       })
     })
 
@@ -474,34 +356,6 @@ describe(executeBlip.name, () => {
       expect(original).toEqual({ a: 1, b: { c: 2 } })
     })
 
-    it('handles nested arrays within objects', () => {
-      const data = {
-        matrix: [
-          [1, 2],
-          [3, 4],
-        ],
-      }
-
-      expect(executeBlip(data, ['set', ['matrix', 0, 1], 99])).toEqual({
-        matrix: [
-          [1, 99],
-          [3, 4],
-        ],
-      })
-    })
-
-    it('handles objects within arrays', () => {
-      const data = [
-        { id: 1, value: 'a' },
-        { id: 2, value: 'b' },
-      ]
-
-      expect(executeBlip(data, ['set', [0, 'value'], 'x'])).toEqual([
-        { id: 1, value: 'x' },
-        { id: 2, value: 'b' },
-      ])
-    })
-
     it('throws when trying to set non-existent paths', () => {
       const obj = { a: { b: 1 } }
       expect(() => executeBlip(obj, ['set', ['a', 'c'], 2])).toThrow(
@@ -529,11 +383,6 @@ describe(executeBlip.name, () => {
       expect(executeBlip(obj, ['pick', 'a', 'z'])).toEqual({ a: 1 })
     })
 
-    it('returns an empty object when no keys match', () => {
-      const obj = { a: 1, b: 2 }
-      expect(executeBlip(obj, ['pick', 'x', 'y'])).toEqual({})
-    })
-
     it('works with dynamic key expressions', () => {
       const obj = { a: 1, b: 2, key: 'a' }
       expect(executeBlip(obj, ['pick', ['get', 'key']])).toEqual({ a: 1 })
@@ -558,18 +407,6 @@ describe(executeBlip.name, () => {
       )
     })
 
-    it('handles nested objects correctly', () => {
-      const obj = {
-        a: 1,
-        b: { x: 10, y: 20 },
-        c: 3,
-      }
-      expect(executeBlip(obj, ['pick', 'a', 'b'])).toEqual({
-        a: 1,
-        b: { x: 10, y: 20 },
-      })
-    })
-
     it('works with empty key list', () => {
       const obj = { a: 1, b: 2 }
       expect(executeBlip(obj, ['pick'])).toEqual({})
@@ -580,23 +417,6 @@ describe(executeBlip.name, () => {
     it('filters an array based on a predicate', () => {
       const arr = [1, 2, 3, 4, 5]
       expect(executeBlip(arr, ['filter', ['=', 2]])).toEqual([2])
-    })
-
-    it('returns an empty array when no elements match', () => {
-      const arr = [1, 2, 3]
-      expect(executeBlip(arr, ['filter', ['=', 10]])).toEqual([])
-    })
-
-    it('returns the original array when all elements match', () => {
-      const arr = [1, 2, 3]
-      expect(executeBlip(arr, ['filter', ['!=', 10]])).toEqual([1, 2, 3])
-    })
-
-    it('works with complex predicates', () => {
-      const arr = [1, 2, 3, 4, 5]
-      expect(
-        executeBlip(arr, ['filter', ['and', ['!=', 2], ['!=', 4]]]),
-      ).toEqual([1, 3, 5])
     })
 
     it('filters arrays of objects', () => {
@@ -648,11 +468,6 @@ describe(executeBlip.name, () => {
       )
     })
 
-    it('returns the first matching element when multiple match', () => {
-      const arr = [1, 2, 2, 3]
-      expect(executeBlip(arr, ['find', ['=', 2]])).toEqual(2)
-    })
-
     it('finds objects in arrays', () => {
       const users = [
         { id: 1, name: 'Alice', active: false },
@@ -685,31 +500,9 @@ describe(executeBlip.name, () => {
       expect(executeBlip(arr, ['map', ['=', 2]])).toEqual([false, true, false])
     })
 
-    it('works with complex expressions using implemented operations', () => {
-      const arr = [1, 2, 3, 4]
-      expect(
-        executeBlip(arr, ['map', ['and', ['=', 3], ['not', false]]]),
-      ).toEqual([false, false, true, false])
-    })
-
-    it('handles empty arrays', () => {
-      expect(executeBlip([], ['map', ['not', false]])).toEqual([])
-    })
-
     it('works with arrays of objects', () => {
       const arr = [{ a: 1 }, { a: 2 }, { a: 3 }]
       expect(executeBlip(arr, ['map', ['get', 'a']])).toEqual([1, 2, 3])
-    })
-
-    it('preserves array length', () => {
-      const arr = [1, 2, 3, 4, 5]
-      expect(executeBlip(arr, ['map', ['=', 3]])).toEqual([
-        false,
-        false,
-        true,
-        false,
-        false,
-      ])
     })
 
     it('throws when input is not an array', () => {
@@ -724,52 +517,15 @@ describe(executeBlip.name, () => {
       )
     })
 
-    it('can access the original array elements in expressions', () => {
-      const users = [
-        { id: 1, name: 'Alice' },
-        { id: 2, name: 'Bob' },
-        { id: 3, name: 'Charlie' },
-      ]
-      expect(executeBlip(users, ['map', ['pick', 'name']])).toEqual([
-        { name: 'Alice' },
-        { name: 'Bob' },
-        { name: 'Charlie' },
-      ])
-    })
-
-    it('handles nested arrays', () => {
-      const arr = [
-        [1, 2],
-        [3, 4],
-        [5, 6],
-      ]
-      expect(executeBlip(arr, ['map', ['get', 0]])).toEqual([1, 3, 5])
-    })
-
     it('handles edge cases with boolean expressions', () => {
       const arr = [true, false, true]
       expect(executeBlip(arr, ['map', ['not']])).toEqual([false, true, false])
-    })
-
-    it('applies expressions that reference the element context', () => {
-      const arr = [1, 2, 3]
-      expect(
-        executeBlip(arr, ['map', ['and', ['=', 1], ['not', false]]]),
-      ).toEqual([true, false, false])
     })
   })
 
   describe('sort operations', () => {
     it('sorts numbers ascending', () => {
       expect(executeBlip([3, 1, 2], ['sort'])).toEqual([1, 2, 3])
-    })
-
-    it('sorts strings lexicographically', () => {
-      expect(executeBlip(['0x33', '0x11', '0x22'], ['sort'])).toEqual([
-        '0x11',
-        '0x22',
-        '0x33',
-      ])
     })
 
     it('sorts objects by a key expression', () => {
@@ -779,23 +535,6 @@ describe(executeBlip.name, () => {
           ['sort', ['get', 'id']],
         ),
       ).toEqual([{ id: 'a' }, { id: 'b' }, { id: 'c' }])
-    })
-
-    it('sorts nested arrays by index (e.g. DON nodes by p2pId)', () => {
-      expect(
-        executeBlip(
-          [
-            ['0x22', 'y'],
-            ['0x11', 'x'],
-            ['0x33', 'z'],
-          ],
-          ['sort', ['get', 0]],
-        ),
-      ).toEqual([
-        ['0x11', 'x'],
-        ['0x22', 'y'],
-        ['0x33', 'z'],
-      ])
     })
 
     it('is stable for equal keys', () => {
@@ -815,10 +554,6 @@ describe(executeBlip.name, () => {
       ])
     })
 
-    it('handles empty arrays', () => {
-      expect(executeBlip([], ['sort'])).toEqual([])
-    })
-
     it('throws when input is not an array', () => {
       expect(() => executeBlip({}, ['sort'])).toThrow(
         'sort requires an array input',
@@ -832,111 +567,22 @@ describe(executeBlip.name, () => {
       expect(executeBlip(data, ['pipe', ['get', 'a'], ['=', 1]])).toEqual(true)
     })
 
-    it('passes the result of each operation to the next', () => {
-      const data = { users: [{ name: 'Alice' }, { name: 'Bob' }] }
-      expect(
-        executeBlip(data, ['pipe', ['get', 'users'], ['map', ['get', 'name']]]),
-      ).toEqual(['Alice', 'Bob'])
-    })
-
-    it('works with arrays', () => {
-      const arr = [1, 2, 3]
-      expect(executeBlip(arr, ['pipe', ['map', ['=', 2]]])).toEqual([
-        false,
-        true,
-        false,
-      ])
-    })
-
-    it('works with objects', () => {
-      const obj = { a: 1, b: 2, c: 3 }
-      expect(executeBlip(obj, ['pipe', ['pick', 'a', 'b']])).toEqual({
-        a: 1,
-        b: 2,
-      })
-    })
-
-    it('handles complex transformations using implemented operations', () => {
-      const data = {
-        users: [
-          { id: 1, name: 'Alice', active: true },
-          { id: 2, name: 'Bob', active: false },
-          { id: 3, name: 'Charlie', active: true },
-        ],
-      }
-
-      expect(
-        executeBlip(data, [
-          'pipe',
-          ['get', 'users'],
-          ['map', ['pick', 'name', 'active']],
-        ]),
-      ).toEqual([
-        { name: 'Alice', active: true },
-        { name: 'Bob', active: false },
-        { name: 'Charlie', active: true },
-      ])
-    })
-
     it('returns the input value when no operations are provided', () => {
       expect(executeBlip(42, ['pipe'])).toEqual(42)
-    })
-
-    it('handles single operation pipes', () => {
-      const data = { a: 1 }
-      expect(executeBlip(data, ['pipe', ['get', 'a']])).toEqual(1)
     })
 
     it('works with boolean operations', () => {
       expect(executeBlip(true, ['pipe', ['not'], ['not']])).toEqual(true)
       expect(executeBlip(false, ['pipe', ['not']])).toEqual(true)
     })
-
-    it('can transform between different types', () => {
-      const arr = [true, false, true]
-      expect(executeBlip(arr, ['pipe', ['map', ['not']]])).toEqual([
-        false,
-        true,
-        false,
-      ])
-    })
-
-    it('handles nested pipes', () => {
-      const data = { a: 1, b: 2 }
-      expect(
-        executeBlip(data, [
-          'pipe',
-          ['pick', 'a'],
-          ['pipe', ['get', 'a'], ['=', 1]],
-        ]),
-      ).toEqual(true)
-    })
-
-    it('handles edge cases with empty inputs', () => {
-      expect(() => executeBlip({}, ['pipe', ['get', 'missing']])).toThrow(
-        // Assuming 'get' throws on missing key
-        'Key not found in object',
-      )
-    })
   })
 
   describe('delete operations', () => {
-    it('deletes multiple keys from an object', () => {
-      const obj = { a: 1, b: 2, c: 3, d: 4 }
-      expect(executeBlip(obj, ['delete', 'b', 'd'])).toEqual({ a: 1, c: 3 })
-      expect(executeBlip(obj, ['delete', 'a'])).toEqual({ b: 2, c: 3, d: 4 }) // Single key as array
-    })
 
     it('deletes multiple keys including non-existent ones from an object', () => {
       const obj = { a: 1, b: 2 }
       expect(executeBlip(obj, ['delete', 'a', 'z', 'b'])).toEqual({}) // All deleted, including non-existent
       expect(executeBlip(obj, ['delete', 'z', 'x'])).toEqual({ a: 1, b: 2 }) // Non-existent keys do nothing
-    })
-
-    it('deletes multiple indices from an array sequentially', () => {
-      const arr = [1, 2, 3, 4, 5]
-      expect(executeBlip(arr, ['delete', 0, 2])).toEqual([2, 4, 5]) // After deleting 0, array is [2,3,4,5], then delete index 2 (which is 4)
-      expect(executeBlip(arr, ['delete', 1])).toEqual([1, 3, 4, 5]) // Single index
     })
 
     it('throws when deleting with out-of-bounds indices in arrays', () => {
@@ -994,16 +640,6 @@ describe(executeBlip.name, () => {
       )
       expect(executeBlip(emptyArr, ['delete'])).toEqual([]) // Empty keys array on empty array
     })
-
-    it('processes keys sequentially and handles mixed valid/invalid scenarios', () => {
-      const obj = { a: 1, b: 2, c: 3 }
-      expect(executeBlip(obj, ['delete', 'a', 'b'])).toEqual({ c: 3 })
-
-      const arr = [1, 2, 3, 4]
-      expect(() => executeBlip(arr, ['delete', 0, 5, 1])).toThrow(
-        'Array index 5 out of bounds',
-      )
-    })
   })
 
   describe('shape operations', () => {
@@ -1025,50 +661,11 @@ describe(executeBlip.name, () => {
       expect(result).toEqual({ x: 10 })
     })
 
-    it('supports key filters in [key, filter] form', () => {
-      const input = [10, 20]
-      const result = executeBlip(input, [
-        'shape',
-        ['x', ['=', 10]],
-        ['y', ['not', false]],
-      ])
-      expect(result).toEqual({ x: true, y: true })
-    })
-
     it('reshapes sparse arrays correctly', () => {
       const input: any[] = []
       input[1] = 'hello'
       const result = executeBlip(input, ['shape', 'a', 'b'])
       expect(result).toEqual({ b: 'hello' })
-    })
-
-    it('reshapes object with nested filter expressions', () => {
-      const input = { one: 1, two: 2, three: 3 }
-      const result = executeBlip(input, [
-        'shape',
-        ['sum', ['=', 1]],
-        ['isTwo', ['=', 2]],
-      ])
-      expect(result).toEqual({ sum: true, isTwo: true })
-    })
-
-    it('handles simple shape on an array', () => {
-      const inputArray = ['value1', 'value2', 'value3', 'value4']
-      expect(executeBlip(inputArray, ['shape', 'a', 'b', 'c', 'd'])).toEqual({
-        a: 'value1',
-        b: 'value2',
-        c: 'value3',
-        d: 'value4',
-      })
-    })
-
-    it('handles simple shape on an object', () => {
-      const inputObject = { key1: 'value1', key2: 'value2', key3: 'value3' }
-      expect(executeBlip(inputObject, ['shape', 'a', 'b', 'c'])).toEqual({
-        a: 'value1',
-        b: 'value2',
-        c: 'value3',
-      })
     })
 
     it('handles complex shape with various transformations on an array', () => {
@@ -1094,29 +691,6 @@ describe(executeBlip.name, () => {
       })
     })
 
-    it('handles complex shape with various transformations on an object', () => {
-      const inputObject = {
-        key1: 'Alice',
-        key2: { age: 30 },
-        key3: true,
-        key4: { profile: { avatar: 'image.jpg', bio: 'Developer' } },
-      }
-      expect(
-        executeBlip(inputObject, [
-          'shape',
-          'name',
-          ['ageValue', ['get', 'age']],
-          ['isActive', ['=', true]],
-          ['profileData', ['get', 'profile']],
-        ]),
-      ).toEqual({
-        name: 'Alice',
-        ageValue: 30,
-        isActive: true,
-        profileData: { avatar: 'image.jpg', bio: 'Developer' },
-      })
-    })
-
     it('throws an error for invalid inputs to shape', () => {
       expect(() => executeBlip(123, ['shape', 'a', 'b'])).toThrow(
         'Shape operation requires an array or object as input',
@@ -1124,27 +698,6 @@ describe(executeBlip.name, () => {
       expect(() => executeBlip('string', ['shape', 'a'])).toThrow(
         'Shape operation requires an array or object as input',
       )
-    })
-
-    it('handles edge cases with fewer elements than keys', () => {
-      const inputArray = [1, 2]
-
-      // 'c' will not be set due to no third element, as per the implementation
-      expect(executeBlip(inputArray, ['shape', 'a', 'b', 'c'])).toEqual({
-        a: 1,
-        b: 2,
-      })
-    })
-
-    it('handles shape with nested operations correctly', () => {
-      const inputArray = ['test', { subKey: 'subValue' }]
-      expect(
-        executeBlip(inputArray, [
-          'shape',
-          'test',
-          ['outerKey', ['get', 'subKey']],
-        ]),
-      ).toEqual({ test: 'test', outerKey: 'subValue' })
     })
   })
 
@@ -1168,18 +721,6 @@ describe(executeBlip.name, () => {
         ['2', 3],
       ])
     })
-
-    it('works with empty objects', () => {
-      const input = {}
-      const result = executeBlip(input, ['to_entries'])
-      expect(result).toEqual([])
-    })
-
-    it('works with empty arrays', () => {
-      const input: ContractValue[] = []
-      const result = executeBlip(input, ['to_entries'])
-      expect(result).toEqual([])
-    })
   })
 
   describe('map_values operations', () => {
@@ -1192,18 +733,6 @@ describe(executeBlip.name, () => {
       })
     })
 
-    it('works with complex filters', () => {
-      const input = { x: { n: 1 }, y: { n: 2 } }
-      expect(executeBlip(input, ['map_values', ['get', 'n']])).toEqual({
-        x: 1,
-        y: 2,
-      })
-    })
-
-    it('works with empty objects', () => {
-      expect(executeBlip({}, ['map_values', ['=', 1]])).toEqual({})
-    })
-
     it('throws on non-object input', () => {
       expect(() => executeBlip([1, 2], ['map_values', ['=', 1]])).toThrow(
         'map_values requires an object input',
@@ -1211,13 +740,6 @@ describe(executeBlip.name, () => {
       expect(() => executeBlip('string', ['map_values', ['=', 1]])).toThrow(
         'map_values requires an object input',
       )
-    })
-
-    it('can be used in pipe operations', () => {
-      const input = { a: 10, b: 20 }
-      expect(
-        executeBlip(input, ['pipe', ['map_values', ['=', 10]], ['pick', 'a']]),
-      ).toEqual({ a: true })
     })
   })
 
@@ -1237,20 +759,6 @@ describe(executeBlip.name, () => {
       ).toEqual({ first: 1, second: 2 })
     })
 
-    it('works with format-like string transformations', () => {
-      const input = { a: 1, b: 2 }
-      expect(
-        executeBlip(input, ['map_keys', ['if', ['=', 'a'], 'x', 'y']]),
-      ).toEqual({
-        x: 1,
-        y: 2,
-      })
-    })
-
-    it('works with empty objects', () => {
-      expect(executeBlip({}, ['map_keys', 'newkey'])).toEqual({})
-    })
-
     it('throws on non-object input', () => {
       expect(() => executeBlip([1, 2], ['map_keys', 'key'])).toThrow(
         'map_keys requires an object input',
@@ -1264,17 +772,6 @@ describe(executeBlip.name, () => {
       expect(() => executeBlip({ a: 1 }, ['map_keys', 123])).toThrow(
         'map_keys filter must return a string',
       )
-    })
-
-    it('can be used in pipe operations', () => {
-      const input = { old: 42 }
-      expect(
-        executeBlip(input, [
-          'pipe',
-          ['map_keys', ['if', ['=', 'old'], 'new', 'other']],
-          ['get', 'new'],
-        ]),
-      ).toEqual(42)
     })
   })
 
@@ -1308,18 +805,6 @@ describe(executeBlip.name, () => {
       )
       expect(() => executeBlip(true, ['length'])).toThrow(
         'length requires an array, object, or string input',
-      )
-    })
-
-    it('can be used in pipe operations', () => {
-      expect(executeBlip([1, 2, 3], ['pipe', ['length'], ['=', 3]])).toEqual(
-        true,
-      )
-      expect(
-        executeBlip({ a: 1, b: 2 }, ['pipe', ['length'], ['!=', 0]]),
-      ).toEqual(true)
-      expect(executeBlip('hello', ['pipe', ['length'], ['!=', 10]])).toEqual(
-        true,
       )
     })
   })

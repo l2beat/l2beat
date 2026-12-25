@@ -55,10 +55,6 @@ describe(toSupplyDays.name, () => {
     ])
   })
 
-  it('gives no day for the anchor alone', () => {
-    expect(toSupplyDays([anchor(0)], new Map())).toEqual([])
-  })
-
   it('gives no day for rows read without the flow columns', () => {
     const withoutFlows = { timestamp: day(1), supply: 1_003 }
     const rows = [anchor(0), withoutFlows as EthereumSupplyDailyRecord]

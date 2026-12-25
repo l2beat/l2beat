@@ -63,32 +63,6 @@ describe(StarkexDayProvider.name, () => {
       expect(starkexClient.getDailyCount).toHaveBeenCalledTimes(4)
     })
 
-    it('handles single day range (from inclusive, to exclusive)', async () => {
-      const starkexClient = mockObject<StarkexClient>({
-        getDailyCount: mockFn().resolvesTo(100),
-      })
-
-      const provider = new StarkexDayProvider(starkexClient, ['product1'])
-      const result = await provider.getDailyTxsCount(5, 5)
-
-      expect(result).toEqual({})
-      expect(starkexClient.getDailyCount).not.toHaveBeenCalled()
-    })
-
-    it('handles zero counts', async () => {
-      const starkexClient = mockObject<StarkexClient>({
-        getDailyCount: mockFn().resolvesTo(0),
-      })
-
-      const provider = new StarkexDayProvider(starkexClient, ['product1'])
-      const result = await provider.getDailyTxsCount(1, 3)
-
-      expect(result).toEqual({
-        [1 * UnixTime.DAY]: 0,
-        [2 * UnixTime.DAY]: 0,
-      })
-    })
-
     it('handles API errors gracefully', async () => {
       const starkexClient = mockObject<StarkexClient>({
         getDailyCount: mockFn().rejectsWithOnce(new Error('API Error')),

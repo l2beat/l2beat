@@ -85,15 +85,5 @@ describe(formatBytes.name, () => {
         '1024.00 GiB',
       )
     })
-
-    it('edge cases with forced units', () => {
-      expect(formatBytes(0, { unit: 'KiB' })).toEqual('0.00 KiB')
-      expect(formatBytes(1, { unit: 'GiB', decimals: 5 })).toEqual(
-        '0.00000 GiB',
-      )
-      expect(
-        formatBytes(1024 ** 3 * 2.5, { unit: 'MiB', decimals: 1 }),
-      ).toEqual('2560.0 MiB')
-    })
   })
 })

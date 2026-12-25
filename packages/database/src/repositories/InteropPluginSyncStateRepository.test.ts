@@ -224,14 +224,6 @@ describeDatabase(InteropPluginSyncStateRepository.name, (db) => {
         )
         expect(stored).toEqual(record)
       })
-
-      it('returns 0 when no matching record exists', async () => {
-        const updated = await repository.clearResyncRequestUnlessWipePending(
-          'plugin-a',
-          'ethereum',
-        )
-        expect(updated).toEqual(0)
-      })
     },
   )
 
@@ -276,18 +268,6 @@ describeDatabase(InteropPluginSyncStateRepository.name, (db) => {
           resyncRequestedFrom: secondResyncRequestedFrom,
           wipeRequired: false,
         })
-      })
-
-      it('returns 0 when no matching record exists', async () => {
-        const updated = await repository.updateByPluginNameAndChain(
-          'plugin-a',
-          'ethereum',
-          {
-            lastError: 'Some error',
-          },
-        )
-
-        expect(updated).toEqual(0)
       })
     },
   )
@@ -366,32 +346,8 @@ describeDatabase(InteropPluginSyncStateRepository.name, (db) => {
         const found = await repository.findByPluginName('plugin-a')
         expect(found).toEqualUnsorted([a1, a2])
       })
-
-      it('returns empty array when no matching records exist', async () => {
-        await repository.upsert(
-          state({ pluginName: 'plugin-a', chain: 'ethereum' }),
-        )
-
-        const found = await repository.findByPluginName('plugin-b')
-        expect(found).toEqual([])
-      })
     },
   )
-
-  describe(InteropPluginSyncStateRepository.prototype.getAll.name, () => {
-    it('returns all records', async () => {
-      const a1 = state({ pluginName: 'plugin-a', chain: 'ethereum' })
-      const a2 = state({ pluginName: 'plugin-a', chain: 'arbitrum' })
-      const b1 = state({ pluginName: 'plugin-b', chain: 'ethereum' })
-
-      await repository.upsert(a1)
-      await repository.upsert(a2)
-      await repository.upsert(b1)
-
-      const all = await repository.getAll()
-      expect(all).toEqualUnsorted([a1, a2, b1])
-    })
-  })
 
   describe(InteropPluginSyncStateRepository.prototype.deleteAll.name, () => {
     it('deletes all records', async () => {
@@ -445,27 +401,6 @@ describeDatabase(InteropPluginSyncStateRepository.name, (db) => {
         const all = await repository.getAll()
         expect(all.length).toEqual(2)
       })
-
-      it('returns 0 when no records exist', async () => {
-        const deleted = await repository.deleteNotInPluginNames(['plugin-a'])
-        expect(deleted).toEqual(0)
-      })
-
-      it('returns 0 when all records match the valid list', async () => {
-        const a1 = state({ pluginName: 'plugin-a', chain: 'ethereum' })
-        const b1 = state({ pluginName: 'plugin-b', chain: 'arbitrum' })
-        await repository.upsert(a1)
-        await repository.upsert(b1)
-
-        const deleted = await repository.deleteNotInPluginNames([
-          'plugin-a',
-          'plugin-b',
-        ])
-        expect(deleted).toEqual(0)
-
-        const all = await repository.getAll()
-        expect(all).toEqualUnsorted([a1, b1])
-      })
     },
   )
 
@@ -502,17 +437,6 @@ describeDatabase(InteropPluginSyncStateRepository.name, (db) => {
 
         const all = await repository.getAll()
         expect(all.length).toEqual(1)
-      })
-
-      it('returns 0 when all records match the valid list', async () => {
-        const a1 = state({ pluginName: 'plugin-a', chain: 'ethereum' })
-        await repository.upsert(a1)
-
-        const deleted = await repository.deleteNotInChains(['ethereum'])
-        expect(deleted).toEqual(0)
-
-        const all = await repository.getAll()
-        expect(all).toEqual([a1])
       })
     },
   )

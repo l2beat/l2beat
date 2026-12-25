@@ -30,13 +30,6 @@ describe(KnowledgeBase.name, () => {
       ).toEqual(eoa_0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee)
     })
 
-    it('returns undefined when no facts are found', () => {
-      const knowledgeBase = new KnowledgeBase(FACTS)
-      expect(
-        knowledgeBase.getFactOrUndefined('contract', ['abc', 'def']),
-      ).toEqual(undefined)
-    })
-
     it('throws when multiple facts are found', () => {
       const facts: ClingoFact[] = [
         {

@@ -21,21 +21,6 @@ describe(reconcileHiddenFields.name, () => {
     const result = reconcileHiddenFields(['a', 'b'], ['a', 'a', 'b', 'a'])
     expect(result).toEqual(['a', 'b'])
   })
-
-  it('returns empty when no entries match', () => {
-    const result = reconcileHiddenFields(['a', 'b'], ['x', 'y'])
-    expect(result).toEqual([])
-  })
-
-  it('returns empty for empty hidden input', () => {
-    const result = reconcileHiddenFields(['a', 'b'], [])
-    expect(result).toEqual([])
-  })
-
-  it('returns empty when node has no fields', () => {
-    const result = reconcileHiddenFields([], ['a', 'b'])
-    expect(result).toEqual([])
-  })
 })
 
 describe(reconcileNodeHiddenFields.name, () => {

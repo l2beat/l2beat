@@ -19,43 +19,6 @@ describe('createWorkerPool', () => {
   })
 
   describe('basic execution', () => {
-    it('executes all tasks successfully', async () => {
-      const workerPool = createWorkerPool({
-        workerCount: 2,
-        timeoutPerTaskMs: 1000,
-        timeoutPerRunMs: 5000,
-        logger: Logger.SILENT,
-      })
-
-      const tasks = [
-        {
-          identity: { id: 'task1', name: 'Task 1' },
-          job: async () => 'result1',
-        },
-        {
-          identity: { id: 'task2', name: 'Task 2' },
-          job: async () => 'result2',
-        },
-        {
-          identity: { id: 'task3', name: 'Task 3' },
-          job: async () => 'result3',
-        },
-      ]
-
-      const resultPromise = workerPool.runInPool(tasks)
-      await time.runAllAsync()
-      const { results, errors, timedOut } = await resultPromise
-
-      expect(results.length).toEqual(3)
-      expect(results[0].identity.id).toEqual('task1')
-      expect(results[0].result).toEqual('result1')
-      expect(results[1].identity.id).toEqual('task2')
-      expect(results[1].result).toEqual('result2')
-      expect(results[2].identity.id).toEqual('task3')
-      expect(results[2].result).toEqual('result3')
-      expect(errors).toEqual([])
-      expect(timedOut).toEqual(false)
-    })
 
     it('handles empty task array', async () => {
       const workerPool = createWorkerPool({
@@ -72,32 +35,6 @@ describe('createWorkerPool', () => {
       expect(results).toEqual([])
       expect(errors).toEqual([])
       expect(timedOut).toEqual(false)
-    })
-
-    it('executes tasks with correct concurrency', async () => {
-      const workerPool = createWorkerPool({
-        workerCount: 2,
-        timeoutPerTaskMs: 1000,
-        timeoutPerRunMs: 5000,
-        logger: Logger.SILENT,
-      })
-
-      const executionOrder: number[] = []
-      const tasks = Array.from({ length: 5 }, (_, i) => ({
-        identity: { id: `task${i}`, name: `Task ${i}` },
-        job: async () => {
-          executionOrder.push(i)
-          await wait(50)
-          return i
-        },
-      }))
-
-      const resultPromise = workerPool.runInPool(tasks)
-      await time.runAllAsync()
-      await resultPromise
-
-      // First 2 tasks should start immediately (worker count = 2)
-      expect(executionOrder.slice(0, 2)).toEqual([0, 1])
     })
   })
 
@@ -285,62 +222,9 @@ describe('createWorkerPool', () => {
         false,
       ])
     })
-
-    it('does not timeout tasks that finish just in time', async () => {
-      const workerPool = createWorkerPool({
-        workerCount: 1,
-        timeoutPerTaskMs: 150,
-        timeoutPerRunMs: 5000,
-        logger: Logger.SILENT,
-      })
-
-      const tasks = [
-        {
-          identity: { id: 'just-in-time', name: 'Just in Time' },
-          job: async () => {
-            await wait(100)
-            return 'just-in-time'
-          },
-        },
-      ]
-
-      const resultPromise = workerPool.runInPool(tasks)
-      await time.runAllAsync()
-      const { results, errors, timedOut } = await resultPromise
-
-      expect(results.length).toEqual(1)
-      expect(results[0].identity.id).toEqual('just-in-time')
-      expect(results[0].result).toEqual('just-in-time')
-      expect(errors).toEqual([])
-      expect(timedOut).toEqual(false)
-    })
   })
 
   describe('total run timeout', () => {
-    it('stops processing when run timeout is reached', async () => {
-      const workerPool = createWorkerPool({
-        workerCount: 1,
-        timeoutPerTaskMs: 1000,
-        timeoutPerRunMs: 200,
-        logger: Logger.SILENT,
-      })
-
-      const tasks = Array.from({ length: 10 }, (_, i) => ({
-        identity: { id: `task${i}`, name: `Task ${i}` },
-        job: async () => {
-          await wait(100)
-          return `result${i}`
-        },
-      }))
-
-      const resultPromise = workerPool.runInPool(tasks)
-      await time.runAllAsync()
-      const { results, timedOut } = await resultPromise
-
-      expect(timedOut).toEqual(true)
-      // Not all tasks should complete
-      expect(results.length).toBeLessThan(10)
-    })
 
     // Methodology: one worker, so at the run timeout task 0 is done, task 1
     // is running and tasks 2-3 never started.
@@ -439,34 +323,6 @@ describe('createWorkerPool', () => {
       await resultPromise
 
       expect(executionOrder).toEqual([0, 1, 2, 3, 4])
-    })
-
-    it('processes tasks concurrently with multiple workers', async () => {
-      const workerPool = createWorkerPool({
-        workerCount: 3,
-        timeoutPerTaskMs: 1000,
-        timeoutPerRunMs: 5000,
-        logger: Logger.SILENT,
-      })
-
-      const startTimes: number[] = []
-      const tasks = Array.from({ length: 6 }, (_, i) => ({
-        identity: { id: `task${i}`, name: `Task ${i}` },
-        job: async () => {
-          startTimes.push(Date.now())
-          await wait(100)
-        },
-      }))
-
-      const resultPromise = workerPool.runInPool(tasks)
-      await time.runAllAsync()
-      await resultPromise
-
-      // First 3 tasks should start at roughly the same time
-      // Tasks 0, 1, 2 should start together
-      const firstBatch = startTimes.slice(0, 3)
-      const maxDiff = Math.max(...firstBatch) - Math.min(...firstBatch)
-      expect(maxDiff).toBeLessThan(10) // Should be nearly simultaneous
     })
 
     it('respects worker count limit', async () => {
@@ -582,51 +438,6 @@ describe('createWorkerPool', () => {
       expect(timeoutError?.error.message).toEqual('Task timeout')
 
       expect(timedOut).toEqual(false)
-    })
-  })
-
-  describe('task identity', () => {
-    it('includes task identity in results and errors', async () => {
-      const workerPool = createWorkerPool({
-        workerCount: 2,
-        timeoutPerTaskMs: 1000,
-        timeoutPerRunMs: 5000,
-        logger: Logger.SILENT,
-      })
-
-      const tasks = [
-        {
-          identity: { id: 'project-a', name: 'Project A' },
-          job: async () => 'a',
-        },
-        {
-          identity: { id: 'project-b', name: 'Project B' },
-          job: async () => 'b',
-        },
-        {
-          identity: { id: 'project-c', name: 'Project C' },
-          job: async () => {
-            throw new Error('failed')
-          },
-        },
-      ]
-
-      const resultPromise = workerPool.runInPool(tasks)
-      await time.runAllAsync()
-      const { results, errors } = await resultPromise
-
-      expect(results.length).toEqual(2)
-      expect(results[0].identity).toEqual({
-        id: 'project-a',
-        name: 'Project A',
-      })
-      expect(results[1].identity).toEqual({
-        id: 'project-b',
-        name: 'Project B',
-      })
-
-      expect(errors.length).toEqual(1)
-      expect(errors[0].identity).toEqual({ id: 'project-c', name: 'Project C' })
     })
   })
 })

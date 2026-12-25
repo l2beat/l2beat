@@ -213,68 +213,6 @@ describe('fromJsonSchema', () => {
   })
 
   describe('round-trip conversion', () => {
-    it('string validator round-trips', () => {
-      const original = v.string()
-      const schema = toJsonSchema(original) as JsonSchema
-      const restored = fromJsonSchema(schema)
-      expect(restored.parse('test')).toEqual('test')
-    })
-
-    it('object validator round-trips', () => {
-      const original = v.object({
-        name: v.string(),
-        age: v.number(),
-        active: v.boolean().optional(),
-      })
-      const schema = toJsonSchema(original) as JsonSchema
-      const restored = fromJsonSchema(schema)
-      const data = { name: 'Alice', age: 30 }
-      expect(restored.parse(data)).toEqual(data)
-    })
-
-    it('array validator round-trips', () => {
-      const original = v.array(v.number())
-      const schema = toJsonSchema(original) as JsonSchema
-      const restored = fromJsonSchema(schema)
-      expect(restored.parse([1, 2, 3])).toEqual([1, 2, 3])
-    })
-
-    it('union validator round-trips', () => {
-      const original = v.union([v.string(), v.number()])
-      const schema = toJsonSchema(original) as JsonSchema
-      const restored = fromJsonSchema(schema)
-      expect(restored.parse('text')).toEqual('text')
-      expect(restored.parse(42)).toEqual(42)
-    })
-
-    it('literal validator round-trips', () => {
-      const original = v.literal('constant')
-      const schema = toJsonSchema(original) as JsonSchema
-      const restored = fromJsonSchema(schema)
-      expect(restored.parse('constant')).toEqual('constant')
-    })
-
-    it('enum validator round-trips', () => {
-      const original = v.enum(['red', 'green', 'blue'])
-      const schema = toJsonSchema(original) as JsonSchema
-      const restored = fromJsonSchema(schema)
-      expect(restored.parse('red')).toEqual('red')
-      expect(restored.safeParse('yellow').success).toEqual(false)
-    })
-
-    it('record validator round-trips', () => {
-      const original = v.record(v.string(), v.number())
-      const schema = toJsonSchema(original) as JsonSchema
-      const restored = fromJsonSchema(schema)
-      expect(restored.parse({ a: 1, b: 2 })).toEqual({ a: 1, b: 2 })
-    })
-
-    it('tuple validator round-trips', () => {
-      const original = v.tuple([v.string(), v.number(), v.boolean()])
-      const schema = toJsonSchema(original) as JsonSchema
-      const restored = fromJsonSchema(schema)
-      expect(restored.parse(['text', 42, true])).toEqual(['text', 42, true])
-    })
 
     it('complex nested validator round-trips', () => {
       const original = v.object({

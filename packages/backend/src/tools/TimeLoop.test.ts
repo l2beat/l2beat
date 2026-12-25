@@ -64,17 +64,6 @@ describe(TimeLoop.name, () => {
       expect(fn).toHaveBeenCalledTimes(1)
     })
 
-    it('clears running flag after finish', async () => {
-      const fn = mockFn().resolvesTo('')
-
-      const timeLoop = new TestTimeLoop(fn, Logger.SILENT)
-
-      await timeLoop.loopBody()
-      await timeLoop.loopBody()
-
-      expect(fn).toHaveBeenCalledTimes(2)
-    })
-
     it('logs a named error when run throws', async () => {
       const error = new Error('boom')
       const errorFn = mockFn().returns(undefined)

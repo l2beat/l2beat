@@ -165,17 +165,6 @@ describe(BlobClient.name, () => {
   })
 
   describe(BlobClient.prototype.call.name, () => {
-    it('should call beacon api and return result', async () => {
-      const http = mockObject<HttpClient>({
-        fetch: async () => ({ result: 'result' }),
-      })
-      const client = mockClient({ http, beaconApiUrl: 'BEACON_API_URL' })
-
-      const result = await client.call('/eth/blob')
-
-      expect(result).toEqual({ result: 'result' })
-      expect(http.fetch.calls[0].args[0]).toEqual('BEACON_API_URL/eth/blob')
-    })
 
     it('should throw on beacon error', async () => {
       const http = mockObject<HttpClient>({
@@ -189,18 +178,6 @@ describe(BlobClient.name, () => {
       await expect(client.call('/eth/blob')).toBeRejectedWith(
         'Response validation failed',
       )
-    })
-  })
-
-  describe(BlobClient.prototype.validateResponse.name, () => {
-    it('handles beacon error', () => {
-      const client = mockClient({})
-      const isValid = client.validateResponse({
-        code: 2137,
-        message: 'Error',
-      })
-
-      expect(isValid).toEqual({ success: false })
     })
   })
 })

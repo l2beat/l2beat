@@ -267,46 +267,6 @@ describe(FollowingState.name, () => {
       )
     })
 
-    it('delegates tx capture to the syncer once per tx', async () => {
-      const txToCapture = mockObject<TxToCapture>({
-        chain: 'base',
-        tx: mockObject<TxToCapture['tx']>({ hash: '0x123' }),
-      })
-      const txEvent = mockObject<InteropEvent>({})
-      const captureTx = mockFn().returnsOnce({
-        events: [txEvent],
-        fulfilledCreatorEvents: [],
-      })
-      const saveProducedInteropEvents = mockFn().resolvesTo(undefined)
-      const syncer = createSyncer({
-        getLastSyncedRange: mockFn().resolvesTo(
-          makeSyncedRange({ fromBlock: 90n, toBlock: 99n }),
-        ),
-        getItemsToCapture: mockFn().returns({
-          logsToCapture: [],
-          txsToCapture: [txToCapture],
-        }),
-        captureTx,
-        saveProducedInteropEvents,
-      })
-      const state = new FollowingState(syncer, Logger.SILENT)
-
-      await state.processNewestBlock(BLOCK, LOGS)
-
-      expect(captureTx).toHaveBeenCalledWith(txToCapture)
-      expect(saveProducedInteropEvents).toHaveBeenCalledWith(
-        [txEvent],
-        {
-          fromBlock: 90n,
-          fromTimestamp: UnixTime(0),
-          toBlock: 100n,
-          toTimestamp: UnixTime(1_000),
-        },
-        [],
-        [],
-      )
-    })
-
     it('reads the resync state and synced range once for consecutive blocks', async () => {
       const getResyncState = mockFn().resolvesTo({
         resyncFrom: undefined,

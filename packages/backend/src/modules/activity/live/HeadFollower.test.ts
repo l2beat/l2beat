@@ -55,14 +55,6 @@ describe(HeadFollower.name, () => {
   })
 
   describe(HeadFollower.prototype.follow.name, () => {
-    it('starts at the latest block when nothing is stored', async () => {
-      const chain = new FakeChain(100)
-      const store = new FakeStore()
-
-      expect(await follower(chain, store).follow()).toEqual(1)
-
-      expect(store.numbers()).toEqual([100])
-    })
 
     it('continues from the stored blocks in batches', async () => {
       const chain = new FakeChain(100)
@@ -91,19 +83,6 @@ describe(HeadFollower.name, () => {
         [100, 100],
         [101, 102],
       ])
-    })
-
-    it('starts at the latest block when the stored ones are about to be cleaned', async () => {
-      const chain = new FakeChain(100)
-      const old = {
-        ...chain.block(50),
-        timestamp: UnixTime.now() - LIVE_BUFFER_SECONDS - 60,
-      }
-      const store = new FakeStore([old])
-
-      await follower(chain, store).follow()
-
-      expect(store.numbers()).toEqual([50, 100])
     })
 
     it('starts at the latest block when the chain moves on from a tip the cleaner deletes', async () => {

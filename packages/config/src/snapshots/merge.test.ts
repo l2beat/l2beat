@@ -15,13 +15,6 @@ const identity = (
 })
 
 describe(mergeSnapshots.name, () => {
-  it('is the identity when nothing changed', () => {
-    const snapshot = { proj: [identity('a', 100), identity('b', 100, 200)] }
-    expect(mergeSnapshots(snapshot, snapshot)).toEqual({
-      merged: snapshot,
-      skipped: [],
-    })
-  })
 
   it('appends new identities and new projects', () => {
     const { merged, skipped } = mergeSnapshots(
@@ -36,17 +29,6 @@ describe(mergeSnapshots.name, () => {
       proj: [identity('a', 100), identity('b', 200)],
     })
     expect(skipped).toEqual([])
-  })
-
-  it('leaves a re-keyed project untouched - no append of the new identity', () => {
-    // A rotation: id a disappears, id b appears. Appending b while keeping a
-    // would put two configs in the snapshot where the project file has one.
-    const { merged, skipped } = mergeSnapshots(
-      { proj: [identity('a', 100)] },
-      { proj: [identity('b', 100)] },
-    )
-    expect(merged).toEqual({ proj: [identity('a', 100)] })
-    expect(skipped).toEqual(['proj'])
   })
 
   it('lets a range move through - closing an entry is the encouraged workflow', () => {

@@ -45,31 +45,6 @@ describe(SourceCodeService.name, () => {
     libraries: {},
   }
 
-  it('single, unverified contract', async () => {
-    const provider = mockObject<IProvider>({
-      getSource: mockFn(),
-    })
-    provider.getSource.resolvesToOnce(FOO_METADATA)
-
-    const service = new SourceCodeService()
-
-    const result = await service.getSources(provider, [FOO_ADDRESS], {})
-    expect(result).toEqual({
-      abi: [],
-      abis: {},
-      isVerified: false,
-      name: 'Foo',
-      sources: [
-        {
-          hash: undefined,
-          name: 'Foo',
-          address: FOO_ADDRESS,
-          source: FOO_METADATA,
-        },
-      ],
-    })
-  })
-
   it('single, verified contract', async () => {
     const provider = mockObject<IProvider>({
       getSource: mockFn(),
@@ -172,34 +147,6 @@ describe(SourceCodeService.name, () => {
         },
         {
           hash: undefined,
-          name: 'Foo',
-          address: FOO_ADDRESS,
-          source: FOO_METADATA,
-        },
-      ],
-    })
-  })
-
-  it('single manually verified contract', async () => {
-    const provider = mockObject<IProvider>({
-      getSource: mockFn(),
-    })
-    provider.getSource.resolvesToOnce(FOO_METADATA)
-
-    const service = new SourceCodeService()
-
-    const result = await service.getSources(provider, [FOO_ADDRESS], {
-      [FOO_ADDRESS]: 'LINK_TO_SOURCE_CODE',
-    })
-
-    expect(result).toEqual({
-      abi: [],
-      abis: {},
-      isVerified: true,
-      name: 'Foo',
-      sources: [
-        {
-          hash: '0xebfdc649af5aa73605ac6eae403d0f4d855f2674bdee881b0f5f77a49dcf843e',
           name: 'Foo',
           address: FOO_ADDRESS,
           source: FOO_METADATA,

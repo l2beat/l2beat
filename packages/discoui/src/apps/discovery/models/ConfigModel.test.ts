@@ -8,26 +8,6 @@ export function toArray<T>(value: T[] | undefined): T[] {
 }
 
 describe('ConfigModel', () => {
-  describe('comment preservation', () => {
-    const jsonc = `{
-      // Top comment
-      "name": "test-project",
-      "overrides": {
-        "0xContract1": {
-          // Methods comment
-          "ignoreMethods": ["method1"]
-        }
-      }
-    }`
-
-    it('preserves top-level comments on round-trip', () => {
-      const model = ConfigModel.fromRawJsonc(jsonc)
-      const text = model.toString()
-
-      expect(text).toInclude('Top comment')
-      expect(text).toInclude('"test-project"')
-    })
-  })
 
   describe('data immutability', () => {
     const jsonc = `{

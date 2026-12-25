@@ -20,15 +20,6 @@ describeDatabase(IndexerConfigurationRepository.name, (db) => {
   })
 
   describe(IndexerConfigurationRepository.prototype.upsertMany.name, () => {
-    it('adds new records', async () => {
-      const newRecords = [CONFIGURATIONS[0]!, CONFIGURATIONS[1]!]
-
-      await repository.upsertMany(newRecords)
-
-      const result = await repository.getAll()
-
-      expect(result).toEqualUnsorted(newRecords)
-    })
 
     describe('updates existing record', () => {
       const columns = [
@@ -52,18 +43,6 @@ describeDatabase(IndexerConfigurationRepository.name, (db) => {
           expect(result).toEqualUnsorted(recordsPostUpsert)
         })
       }
-    })
-  })
-
-  describe(IndexerConfigurationRepository.prototype.insertMany.name, () => {
-    it('adds new records', async () => {
-      const newRecords = [CONFIGURATIONS[0]!, CONFIGURATIONS[1]!]
-
-      await repository.upsertMany(newRecords)
-
-      const result = await repository.getAll()
-
-      expect(result).toEqualUnsorted(newRecords)
     })
   })
 

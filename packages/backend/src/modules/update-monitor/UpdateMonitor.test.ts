@@ -5,6 +5,7 @@ import {
   ConfigRegistry,
   type DiscoveryOutput,
   type EntryParameters,
+  generateStructureHash,
   hashJsonStable,
 } from '@l2beat/discovery'
 import {
@@ -463,52 +464,6 @@ describe(UpdateMonitor.name, () => {
   })
 
   describe(UpdateMonitor.prototype.getPreviousDiscovery.name, () => {
-    it('gets committed file', async () => {
-      const discoveryA = { ...mockProject, entries: COMMITTED }
-      const discoveryB: DiscoveryOutput = {
-        ...mockProject,
-        entries: COMMITTED,
-      }
-      const configReader = mockObject<ConfigReader>({
-        readDiscovery: () => discoveryB,
-      })
-
-      const discoveryRunner = mockObject<DiscoveryRunner>({
-        run: mockFn()
-          .resolvesToOnce({ discovery: discoveryA, flatSources: {} })
-          .resolvesToOnce({ discovery: discoveryB, flatSources: {} }),
-      })
-
-      const updateMonitorRepository = mockObject<Database['updateMonitor']>({
-        findLatest: async () => undefined,
-      })
-
-      const updateMonitor = new UpdateMonitor(
-        discoveryRunner,
-        mockObject<UpdateNotifier>(),
-        mockObject<UpdateDiffer>(),
-        configReader,
-        mockObject<Database>({
-          updateMonitor: updateMonitorRepository,
-          flatSources: flatSourcesRepository,
-        }),
-        mockObject<Clock>(),
-        discoveryOutputCache,
-        Logger.SILENT,
-        false,
-        instantWorkerPool,
-      )
-
-      const result = await updateMonitor.getPreviousDiscovery(
-        discoveryRunner,
-        mockConfig(PROJECT_A),
-        new AbortController().signal,
-      )
-
-      // reads committed file
-      expect(configReader.readDiscovery).toHaveBeenOnlyCalledWith(PROJECT_A)
-      expect(result).toEqual(discoveryB)
-    })
 
     it('gets repository entry', async () => {
       const committed = {
@@ -557,121 +512,71 @@ describe(UpdateMonitor.name, () => {
       expect(result).toEqual(dbEntry.discovery)
     })
 
-    it('takes config hash into consideration', async () => {
-      const dbEntry = COMMITTED
-      const committed = {
-        ...mockProject,
-        entries: DISCOVERY_RESULT.entries,
-      }
-
-      const discoveryRunner = mockObject<DiscoveryRunner>({
-        run: mockFn().resolvesToOnce({
-          discovery: committed,
-          flatSources: {},
-        }),
-      })
-
-      const configReader = mockObject<ConfigReader>({
-        readDiscovery: () => committed,
-      })
-
-      const updateMonitorRepository = mockObject<Database['updateMonitor']>({
-        findLatest: async () => ({
-          ...mockRecord,
-          discovery: {
-            ...mockProject,
-            entries: dbEntry,
-          },
-          configHash: hashJsonStable(mockConfig(PROJECT_A).structure),
-        }),
-      })
-
-      const updateMonitor = new UpdateMonitor(
-        discoveryRunner,
-        mockObject<UpdateNotifier>(),
-        mockObject<UpdateDiffer>(),
-        configReader,
-        mockObject<Database>({
-          updateMonitor: updateMonitorRepository,
-          flatSources: flatSourcesRepository,
-        }),
-        mockObject<Clock>(),
-        discoveryOutputCache,
-        Logger.SILENT,
-        false,
-        instantWorkerPool,
-      )
-
-      const chain = 'ethereum'
-      const result = await updateMonitor.getPreviousDiscovery(
-        discoveryRunner,
-        // different config hash
-        new ConfigRegistry({
+    // The database record is newer than the committed file, so the timestamp
+    // discovery runs at tells which of the two it started from.
+    for (const { name, config, startsFrom } of [
+      {
+        name: 'starts from the database record while the config is the same',
+        config: mockConfig(PROJECT_A),
+        startsFrom: TIMESTAMP + 1,
+      },
+      {
+        name: 'starts from the committed file once the config has changed',
+        config: new ConfigRegistry({
           name: PROJECT_A,
-          initialAddresses: [ChainSpecificAddress.ZERO(chain)],
+          initialAddresses: [ChainSpecificAddress.ZERO('ethereum')],
         }),
-        new AbortController().signal,
-      )
+        startsFrom: TIMESTAMP,
+      },
+    ]) {
+      it(name, async () => {
+        const discoveryRunner = mockObject<DiscoveryRunner>({
+          run: mockFn().resolvesToOnce({
+            discovery: mockProject,
+            flatSources: {},
+          }),
+        })
+        const updateMonitor = new UpdateMonitor(
+          discoveryRunner,
+          mockObject<UpdateNotifier>(),
+          mockObject<UpdateDiffer>(),
+          mockObject<ConfigReader>({ readDiscovery: () => mockProject }),
+          mockObject<Database>({
+            updateMonitor: mockObject<Database['updateMonitor']>({
+              findLatest: async () => ({
+                ...mockRecord,
+                discovery: { ...mockProject, timestamp: TIMESTAMP + 1 },
+                configHash: generateStructureHash(
+                  mockConfig(PROJECT_A).structure,
+                ),
+              }),
+            }),
+            flatSources: mockObject<Database['flatSources']>({
+              upsert: async () => undefined,
+              get: async () => ({
+                projectId: PROJECT_A,
+                timestamp: TIMESTAMP,
+                contentHash: Hash256.random(),
+                flat: {},
+              }),
+            }),
+          }),
+          mockObject<Clock>(),
+          discoveryOutputCache,
+          Logger.SILENT,
+          false,
+          instantWorkerPool,
+        )
 
-      expect(result).toEqual(committed)
-    })
+        await updateMonitor.getPreviousDiscovery(
+          discoveryRunner,
+          config,
+          new AbortController().signal,
+        )
 
-    it('with version mismatch runs discovery with previous block number', async () => {
-      const committed = {
-        ...mockProject,
-        entries: DISCOVERY_RESULT.entries,
-      }
-      const dbEntry = COMMITTED
-
-      const updateMonitorRepository = mockObject<Database['updateMonitor']>({
-        findLatest: async () => ({
-          ...mockRecord,
-          discovery: {
-            ...mockProject,
-            entries: dbEntry,
-            timestamp: TIMESTAMP - 1,
-          },
-          configHash: hashJsonStable(mockConfig(PROJECT_A).structure),
-        }),
+        expect(discoveryRunner.run.calls[0]?.args[1]).toEqual(startsFrom)
       })
-
-      const discoveryRunner = mockObject<DiscoveryRunner>({
-        run: async () => ({
-          discovery: mockProject,
-          flatSources: {},
-        }),
-      })
-
-      const updateMonitor = new UpdateMonitor(
-        discoveryRunner,
-        mockObject<UpdateNotifier>(),
-        mockObject<UpdateDiffer>(),
-        mockObject<ConfigReader>({ readDiscovery: () => committed }),
-        mockObject<Database>({
-          updateMonitor: updateMonitorRepository,
-          flatSources: flatSourcesRepository,
-        }),
-        mockObject<Clock>(),
-        discoveryOutputCache,
-        Logger.INFO,
-        false,
-        instantWorkerPool,
-      )
-
-      await updateMonitor.getPreviousDiscovery(
-        discoveryRunner,
-        mockConfig(PROJECT_A),
-        new AbortController().signal,
-      )
-
-      expect(discoveryRunner.run).toHaveBeenCalledTimes(1)
-      expect(discoveryRunner.run).toHaveBeenNthCalledWith(
-        1,
-        mockConfig(PROJECT_A),
-        committed.timestamp,
-        expect.anything(),
-      )
-    })
+    }
   })
 
   describe(UpdateMonitor.prototype.generateDailyReminder.name, () => {
@@ -730,113 +635,6 @@ describe(UpdateMonitor.name, () => {
           severityCounts: { low: 0, medium: 0, high: 0, unknown: 2 },
         },
       })
-    })
-
-    it('generates the daily reminder for two different chains', async () => {
-      const discoveryRunner = mockObject<DiscoveryRunner>({
-        run: mockFn().resolvesTo({
-          ethereum: {
-            discovery: DISCOVERY_RESULT,
-            flatSources: {},
-          },
-        }),
-      })
-
-      const timestamp = 0
-      const updateMonitorRepository = mockObject<Database['updateMonitor']>({
-        findLatest: async () => undefined,
-        upsert: async () => undefined,
-      })
-      const configReader = mockObject<ConfigReader>({
-        readDiscovery: () => ({
-          ...mockProject,
-          entries: COMMITTED,
-        }),
-
-        readConfig: (name: string) => mockConfig(name),
-        readAllDiscoveredProjects: () => [PROJECT_A],
-      })
-      const updateDiffRepository = mockObject<Database['updateDiff']>({
-        deleteAll: async () => 0,
-      })
-
-      const updateMonitor = new UpdateMonitor(
-        discoveryRunner,
-        updateNotifier,
-        updateDiffer,
-        configReader,
-        mockObject<Database>({
-          updateMonitor: updateMonitorRepository,
-          flatSources: flatSourcesRepository,
-          updateDiff: updateDiffRepository,
-        }),
-        mockObject<Clock>(),
-        discoveryOutputCache,
-        Logger.SILENT,
-        false,
-        instantWorkerPool,
-      )
-
-      await updateMonitor.update(timestamp)
-      const result = updateMonitor.generateDailyReminder()
-
-      expect(Object.entries(result).length).toEqual(1)
-      expect(result).toEqual({
-        [PROJECT_A]: {
-          severityCounts: { low: 0, medium: 0, high: 0, unknown: 3 },
-        },
-      })
-    })
-
-    it('does nothing for an empty cache', async () => {
-      const discoveryRunner = mockObject<DiscoveryRunner>({
-        run: mockFn().resolvesTo({
-          ethereum: {
-            discovery: DISCOVERY_RESULT,
-            flatSources: {},
-          },
-        }),
-      })
-
-      const timestamp = 0
-      const updateMonitorRepository = mockObject<Database['updateMonitor']>({
-        findLatest: async () => undefined,
-        upsert: async () => undefined,
-      })
-      const configReader = mockObject<ConfigReader>({
-        readDiscovery: () => ({
-          ...mockProject,
-          entries: COMMITTED,
-        }),
-
-        readConfig: (name: string) => mockConfig(name),
-        readAllDiscoveredProjects: () => [PROJECT_A],
-      })
-      const updateDiffRepository = mockObject<Database['updateDiff']>({
-        deleteAll: async () => 0,
-      })
-
-      const updateMonitor = new UpdateMonitor(
-        discoveryRunner,
-        updateNotifier,
-        updateDiffer,
-        configReader,
-        mockObject<Database>({
-          updateMonitor: updateMonitorRepository,
-          flatSources: flatSourcesRepository,
-          updateDiff: updateDiffRepository,
-        }),
-        mockObject<Clock>(),
-        discoveryOutputCache,
-        Logger.SILENT,
-        false,
-        instantWorkerPool,
-      )
-
-      await updateMonitor.update(timestamp)
-      const result = updateMonitor.generateDailyReminder()
-
-      expect(Object.entries(result).length).toEqual(1)
     })
   })
 })

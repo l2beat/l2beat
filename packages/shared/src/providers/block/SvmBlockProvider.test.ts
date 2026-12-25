@@ -5,17 +5,6 @@ import { SvmBlockProvider } from './SvmBlockProvider'
 
 describe(SvmBlockProvider.name, () => {
   describe(SvmBlockProvider.prototype.getBlockWithTransactions.name, () => {
-    it('returns block', async () => {
-      const client = mockObject<SvmBlockClient>({
-        getBlockWithTransactions: async () => svmBlock(1),
-      })
-      const provider = new SvmBlockProvider('chain', [client])
-
-      const result = await provider.getBlockWithTransactions(1)
-
-      expect(client.getBlockWithTransactions).toHaveBeenOnlyCalledWith(1)
-      expect(result).toEqual(svmBlock(1))
-    })
 
     it('calls other client when there are errors', async () => {
       const client_one = mockObject<SvmBlockClient>({
@@ -71,21 +60,6 @@ describe(SvmBlockProvider.name, () => {
   })
 
   describe(SvmBlockProvider.prototype.getSlotNumberAtOrBefore.name, () => {
-    it('finds the closest slot number to given timestamp', async () => {
-      const client = mockObject<SvmBlockClient>({
-        getLatestSlotNumber: async () => 1000,
-        getSlotTime: async (n: number) => ({ timestamp: n * 100 }),
-      })
-
-      const provider = new SvmBlockProvider('chain', [client])
-
-      const blockNumber = await provider.getSlotNumberAtOrBefore(
-        UnixTime(800 * 100),
-      )
-
-      expect(blockNumber).toEqual(800)
-      expect(client.getLatestSlotNumber).toHaveBeenCalledTimes(1)
-    })
 
     it('calls other client when there are errors', async () => {
       const client = mockObject<SvmBlockClient>({

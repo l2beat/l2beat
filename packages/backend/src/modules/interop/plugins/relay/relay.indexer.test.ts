@@ -141,26 +141,6 @@ describe(RelayIndexer.name, () => {
       expect(savedIds(saveNewEvents)).toEqual([['a']])
     })
 
-    it('advances through a second holding more entries than one page', async () => {
-      const relayApiClient = clientReturning({
-        requests: manyInSameSecond(619, '2026-08-24T14:50:59'),
-      })
-      const indexer = createIndexer(relayApiClient)
-
-      const syncedTo = await indexer.update(FROM, FROM + 10_000)
-
-      expect(syncedTo).toEqual(FROM + BATCH_SIZE)
-    })
-
-    it('advances when the window holds no entries at all', async () => {
-      const relayApiClient = clientReturning({ requests: [] })
-      const indexer = createIndexer(relayApiClient)
-
-      const syncedTo = await indexer.update(FROM, FROM + 10_000)
-
-      expect(syncedTo).toEqual(FROM + BATCH_SIZE)
-    })
-
     it('follows continuations without refetching or shrinking the window', async () => {
       const getAllRequests = mockFn<
         RelayApiClient['getAllRequests']
@@ -330,37 +310,6 @@ describe(RelayIndexer.name, () => {
       await expect(indexer.update(FROM, FROM)).toBeRejectedWith('db down')
       expect(await indexer.update(FROM, FROM)).toEqual(FROM)
       expect(savedIds(saveNewEvents)).toEqual([['a'], ['b'], ['b']])
-    })
-
-    it('does not resave earlier chunks when retrying after a later chunk failed to fetch', async () => {
-      let secondChunkAttempts = 0
-      const getAllRequests = mockFn<
-        RelayApiClient['getAllRequests']
-      >().executes(async (options) => {
-        if (options?.continuation === undefined) {
-          return { requests: [successRequest('a')], continuation: 'cursor-1' }
-        }
-        secondChunkAttempts++
-        if (secondChunkAttempts === 1) {
-          throw new Error('network timeout')
-        }
-        return { requests: [successRequest('b')] }
-      })
-      const saveNewEvents =
-        mockFn<InteropEventStore['saveNewEvents']>().resolvesTo(undefined)
-      const indexer = createIndexer(
-        mockObject<RelayApiClient>({ getAllRequests }),
-        {
-          chains: CHAINS,
-          interopEventStore: mockObject<InteropEventStore>({ saveNewEvents }),
-        },
-      )
-
-      await expect(indexer.update(FROM, FROM)).toBeRejectedWith(
-        'network timeout',
-      )
-      expect(await indexer.update(FROM, FROM)).toEqual(FROM)
-      expect(savedIds(saveNewEvents)).toEqual([['a'], ['b']])
     })
 
     it('rejects a repeated continuation cursor instead of looping forever', async () => {

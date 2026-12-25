@@ -42,12 +42,24 @@ describe(selectAndFocus.name, () => {
   })
 
   it('selects every drawn contract and centers the first', () => {
-    const state = makeState([makeNode('first'), makeNode('second')])
+    const first = {
+      ...makeNode('first'),
+      box: { x: 100, y: 40, width: 200, height: 60 },
+    }
+    const viewport = { width: 1000, height: 500 }
+    const state = {
+      ...makeState([makeNode('second'), first]),
+      transform: { offsetX: 0, offsetY: 0, scale: 2 },
+      viewportContainer: {
+        getBoundingClientRect: () => viewport,
+      } as unknown as HTMLElement,
+    }
 
     const result = selectAndFocus(state, ['first', 'second'])
 
     expect(result.selected).toEqual(['first', 'second'])
-    expect(result.transform).not.toEqual(undefined)
+    // Its middle, (200, 70), lands on the viewport's middle, (500, 250)
+    expect(result.transform).toEqual({ offsetX: 100, offsetY: 110, scale: 2 })
   })
 })
 

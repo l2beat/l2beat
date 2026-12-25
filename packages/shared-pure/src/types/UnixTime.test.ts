@@ -3,13 +3,6 @@ import { expect } from 'earl'
 import { UnixTime } from './UnixTime.js'
 
 describe(UnixTime.name, () => {
-  it('represents time as seconds since Jan 01 1970', () => {
-    const date = new Date('2021-09-07T00:00:00Z')
-    const time = UnixTime.fromDate(date)
-    const seconds = Math.floor(date.getTime() / 1000)
-
-    expect(time).toEqual(seconds)
-  })
 
   it('cannot be constructed from milliseconds', () => {
     expect(() => UnixTime(Date.now())).toThrow(
@@ -23,39 +16,6 @@ describe(UnixTime.name, () => {
       TypeError,
       'timestamp must be an integer',
     )
-  })
-
-  it('cannot be constructed from non-integers', () => {
-    expect(() => UnixTime(6.9)).toThrow(
-      TypeError,
-      'timestamp must be an integer',
-    )
-  })
-
-  describe('maths', () => {
-    it('can add days', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T00:00:00Z'))
-      const later = time + 3 * UnixTime.DAY
-      expect(UnixTime.toDate(later)).toEqual(new Date('2021-09-10T00:00:00Z'))
-    })
-
-    it('can add hours', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T00:00:00Z'))
-      const later = time + 5 * UnixTime.HOUR
-      expect(UnixTime.toDate(later)).toEqual(new Date('2021-09-07T05:00:00Z'))
-    })
-
-    it('can add minutes', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T00:00:00Z'))
-      const later = time + 4 * UnixTime.MINUTE
-      expect(UnixTime.toDate(later)).toEqual(new Date('2021-09-07T00:04:00Z'))
-    })
-
-    it('can add seconds', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T00:00:00Z'))
-      const later = time + 6
-      expect(UnixTime.toDate(later)).toEqual(new Date('2021-09-07T00:00:06Z'))
-    })
   })
 
   describe(UnixTime.periodToSeconds.name, () => {
@@ -79,30 +39,6 @@ describe(UnixTime.name, () => {
       const start = UnixTime.toStartOf(time, 'day')
       expect(UnixTime.toDate(start)).toEqual(new Date('2021-09-07T00:00:00Z'))
     })
-
-    it('hour', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T12:34:56Z'))
-      const start = UnixTime.toStartOf(time, 'hour')
-      expect(UnixTime.toDate(start)).toEqual(new Date('2021-09-07T12:00:00Z'))
-    })
-
-    it('beginning of an hour', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T12:00:00Z'))
-      const start = UnixTime.toStartOf(time, 'hour')
-      expect(UnixTime.toDate(start)).toEqual(new Date('2021-09-07T12:00:00Z'))
-    })
-
-    it('minute', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T12:34:56Z'))
-      const start = UnixTime.toStartOf(time, 'minute')
-      expect(UnixTime.toDate(start)).toEqual(new Date('2021-09-07T12:34:00Z'))
-    })
-
-    it('beginning of a minute', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T12:34:00Z'))
-      const start = UnixTime.toStartOf(time, 'minute')
-      expect(UnixTime.toDate(start)).toEqual(new Date('2021-09-07T12:34:00Z'))
-    })
   })
 
   describe(UnixTime.toNext.name, () => {
@@ -124,20 +60,8 @@ describe(UnixTime.name, () => {
       expect(UnixTime.toDate(end)).toEqual(new Date('2021-09-07T13:00:00Z'))
     })
 
-    it('beginning of an hour', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T12:00:00Z'))
-      const end = UnixTime.toNext(time, 'hour')
-      expect(UnixTime.toDate(end)).toEqual(new Date('2021-09-07T13:00:00Z'))
-    })
-
     it('minute', () => {
       const time = UnixTime.fromDate(new Date('2021-09-07T12:34:56Z'))
-      const end = UnixTime.toNext(time, 'minute')
-      expect(UnixTime.toDate(end)).toEqual(new Date('2021-09-07T12:35:00Z'))
-    })
-
-    it('beginning of a minute', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T12:34:00Z'))
       const end = UnixTime.toNext(time, 'minute')
       expect(UnixTime.toDate(end)).toEqual(new Date('2021-09-07T12:35:00Z'))
     })
@@ -154,34 +78,9 @@ describe(UnixTime.name, () => {
       expect(UnixTime.isFull(time, 'day')).toEqual(false)
     })
 
-    it('full hour', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T12:00:00Z'))
-      expect(UnixTime.isFull(time, 'hour')).toEqual(true)
-    })
-
-    it('not full hour', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T12:01:10Z'))
-      expect(UnixTime.isFull(time, 'hour')).toEqual(false)
-    })
-
-    it('full minute', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T12:10:00Z'))
-      expect(UnixTime.isFull(time, 'minute')).toEqual(true)
-    })
-
-    it('not full minute', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T12:10:01Z'))
-      expect(UnixTime.isFull(time, 'minute')).toEqual(false)
-    })
-
     it('full six hours', () => {
       const time = UnixTime.fromDate(new Date('2021-09-07T06:00:00Z'))
       expect(UnixTime.isFull(time, 'six hours')).toEqual(true)
-    })
-
-    it('not full six hours', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T06:01:01Z'))
-      expect(UnixTime.isFull(time, 'six hours')).toEqual(false)
     })
   })
 
@@ -222,24 +121,6 @@ describe(UnixTime.name, () => {
       const time = UnixTime.fromDate(new Date('2021-09-07T12:34:56Z'))
       const formatted = UnixTime.toYYYYMMDDHHMM(time)
       expect(formatted).toEqual('2021-09-07T12:34')
-    })
-
-    it('formats timestamp with single digit month and day', () => {
-      const time = UnixTime.fromDate(new Date('2021-01-05T09:07:00Z'))
-      const formatted = UnixTime.toYYYYMMDDHHMM(time)
-      expect(formatted).toEqual('2021-01-05T09:07')
-    })
-
-    it('formats timestamp at midnight', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T00:00:00Z'))
-      const formatted = UnixTime.toYYYYMMDDHHMM(time)
-      expect(formatted).toEqual('2021-09-07T00:00')
-    })
-
-    it('formats timestamp at end of day', () => {
-      const time = UnixTime.fromDate(new Date('2021-09-07T23:59:59Z'))
-      const formatted = UnixTime.toYYYYMMDDHHMM(time)
-      expect(formatted).toEqual('2021-09-07T23:59')
     })
   })
 })

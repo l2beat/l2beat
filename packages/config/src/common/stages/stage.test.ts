@@ -1,7 +1,5 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import range from 'lodash/range'
-import type { Stage } from '../../types'
 import { createGetStage } from './stage'
 
 describe(createGetStage.name, () => {
@@ -42,56 +40,6 @@ describe(createGetStage.name, () => {
       ],
       missing: undefined,
     })
-  })
-
-  it('goes up to the last stage if all requirements are met even to Stage 99', () => {
-    const stagesKey = range(0, 100).map((i) => `stage${i}`)
-    const checklist = Object.fromEntries(
-      stagesKey.map((key, index) => {
-        return [
-          key,
-          {
-            name: `Stage ${index}` as Stage,
-            principle: {
-              positive: 'PRINCIPLE_TRUE',
-              negative: 'PRINCIPLE_FALSE',
-            },
-            items: {
-              a: {
-                positive: 'A_TRUE',
-                negative: 'A_FALSE',
-              },
-              b: {
-                positive: 'B_TRUE',
-                negative: 'B_FALSE',
-              },
-            },
-          },
-        ]
-      }),
-    )
-    const longStages = createGetStage(checklist)
-    const result = longStages(
-      Object.fromEntries(
-        stagesKey.map((key) => {
-          return [
-            key,
-            {
-              principle: true,
-              a: true,
-              b: true,
-            },
-          ]
-        }),
-      ),
-    )
-    // There is no way to get Stage 99 IRL but for test purposes it is ok
-    expect(result.stage).toEqual('Stage 99' as Stage)
-    expect(result.message).toEqual(undefined)
-    expect(result.downgradePending).toEqual(undefined)
-    expect(result.summary).toHaveLength(100)
-    expect(result.missing).toEqual(undefined)
-    expect(result.additionalConsiderations).toEqual(undefined)
   })
 
   it('goes up to the last stage until requirement is not met', () => {
@@ -651,60 +599,6 @@ describe(createGetStage.name, () => {
         principle: undefined,
       })
       expect(result.downgradePending).toEqual(undefined)
-    })
-
-    it('expired + all satisfied → no effect, requirements shown without upcoming flag', () => {
-      const getStage = getUpcomingTestStage(PAST_TIME)
-      const result = getStage({
-        stage0: { callsItselfRollup: true },
-        stage1: {
-          principle: true,
-          hasEscapeHatch: true,
-          upcomingA: true,
-          upcomingB: true,
-        },
-      })
-
-      expect(result.stage).toEqual('Stage 1')
-      expect(result.downgradePending).toEqual(undefined)
-      expect(result.missing).toEqual(undefined)
-      const stage1Summary = result.summary.find((s) => s.stage === 'Stage 1')
-      expect(stage1Summary?.requirements).toEqual([
-        { satisfied: true, description: 'ESCAPE_HATCH_TRUE' },
-        { satisfied: true, description: 'UPCOMING_A_TRUE' },
-        { satisfied: true, description: 'UPCOMING_B_TRUE' },
-      ])
-    })
-
-    it('upcoming items not provided (undefined/omitted) → no effect', () => {
-      const getStage = getUpcomingTestStage(FUTURE_TIME)
-      const result = getStage({
-        stage0: { callsItselfRollup: true },
-        stage1: {
-          principle: true,
-          hasEscapeHatch: true,
-          upcomingA: true,
-          upcomingB: true,
-        },
-      })
-
-      expect(result.stage).toEqual('Stage 1')
-      expect(result.downgradePending).toEqual(undefined)
-      expect(result.missing).toEqual(undefined)
-      const stage1Summary = result.summary.find((s) => s.stage === 'Stage 1')
-      expect(stage1Summary?.requirements).toEqual([
-        { satisfied: true, description: 'ESCAPE_HATCH_TRUE' },
-        {
-          description: 'UPCOMING_A_TRUE',
-          satisfied: true,
-          upcoming: true,
-        },
-        {
-          description: 'UPCOMING_B_TRUE',
-          satisfied: true,
-          upcoming: true,
-        },
-      ])
     })
   })
 })

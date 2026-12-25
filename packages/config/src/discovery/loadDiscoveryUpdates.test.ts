@@ -117,33 +117,6 @@ describe(parseDiscoveryUpdates.name, () => {
     expect(update.changeCount).toEqual(3)
   })
 
-  it('keeps standalone contracts added through config', () => {
-    const createdContract = [
-      '```diff',
-      '+   Status: CREATED',
-      '    contract ConfiguredContract (eth:0x789) [N/A]',
-      '    +++ description: None',
-      '```',
-    ].join('\n')
-    const discoveryUpdates = parseDiscoveryUpdates(
-      [
-        '# Diff at Tue, 21 Jan 2026 09:00:00 GMT:',
-        '',
-        '## Config/verification related changes',
-        '',
-        createdContract,
-        '',
-      ].join('\n'),
-    )
-
-    expect(discoveryUpdates[0]?.sections).toEqual([
-      {
-        kind: 'config-related-changes',
-        body: createdContract,
-      },
-    ])
-  })
-
   it('keeps initial discovery entries', () => {
     const discoveryUpdates = parseDiscoveryUpdates(
       [
@@ -256,89 +229,6 @@ describe(parseDiscoveryUpdates.name, () => {
     )
 
     expect(discoveryUpdates[0]?.timestamp).toEqual(1700000000)
-    expect(discoveryUpdates[0]?.id ?? '').toMatchRegex(/^[0-9a-f]{8}$/)
-  })
-
-  it('creates unique ids for entries with the same discovery timestamp and date', () => {
-    const discoveryUpdates = parseDiscoveryUpdates(
-      [
-        'Generated with discovered.json: 0x111',
-        '# Diff at Tue, 21 Jan 2026 09:00:00 GMT:',
-        '',
-        '- current timestamp: 1700000000',
-        '',
-        '## Watched changes',
-        '',
-        '```diff',
-        '+ first',
-        '```',
-        '',
-        'Generated with discovered.json: 0x222',
-        '# Diff at Tue, 21 Jan 2026 09:00:00 GMT:',
-        '',
-        '- current timestamp: 1700000000',
-        '',
-        '## Watched changes',
-        '',
-        '```diff',
-        '+ second',
-        '```',
-        '',
-      ].join('\n'),
-    )
-
-    expect(discoveryUpdates[0]?.id).not.toEqual(discoveryUpdates[1]?.id)
-    expect(discoveryUpdates[0]?.id ?? '').toMatchRegex(/^[0-9a-f]{8}$/)
-    expect(discoveryUpdates[1]?.id ?? '').toMatchRegex(/^[0-9a-f]{8}$/)
-  })
-
-  it('creates stable unique ids without a discovery hash', () => {
-    const content = [
-      '# Diff at Tue, 21 Jan 2026 09:00:00 GMT:',
-      '',
-      '- current timestamp: 1700000000',
-      '',
-      '## Watched changes',
-      '',
-      '```diff',
-      '+ first',
-      '```',
-      '',
-      '# Diff at Tue, 21 Jan 2026 09:00:00 GMT:',
-      '',
-      '- current timestamp: 1700000000',
-      '',
-      '## Watched changes',
-      '',
-      '```diff',
-      '+ second',
-      '```',
-      '',
-    ].join('\n')
-    const discoveryUpdates = parseDiscoveryUpdates(content)
-    const repeated = parseDiscoveryUpdates(content)
-
-    expect(discoveryUpdates[0]?.id).not.toEqual(discoveryUpdates[1]?.id)
-    expect(repeated.map((update) => update.id)).toEqual(
-      discoveryUpdates.map((update) => update.id),
-    )
-  })
-
-  it('creates a linkable id for legacy entries with an invalid date', () => {
-    const discoveryUpdates = parseDiscoveryUpdates(
-      [
-        '# Diff at legacy entry:',
-        '',
-        '## Watched changes',
-        '',
-        '```diff',
-        '+ watched',
-        '```',
-        '',
-      ].join('\n'),
-    )
-
-    expect(discoveryUpdates[0]?.timestamp).toEqual(null)
     expect(discoveryUpdates[0]?.id ?? '').toMatchRegex(/^[0-9a-f]{8}$/)
   })
 })

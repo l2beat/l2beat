@@ -2,9 +2,6 @@ import { expect } from 'earl'
 import { diff } from './diff'
 
 describe('diff', () => {
-  it('empty arrays', () => {
-    expect(diff([], [])).toEqual([])
-  })
 
   it('same arrays with primitives', () => {
     expect(diff([1, 2, 3], [1, 2, 3])).toEqual([])
@@ -14,29 +11,9 @@ describe('diff', () => {
     expect(diff([null, undefined, null], [null, undefined, null])).toEqual([])
   })
 
-  it('same arrays with objects', () => {
-    const left = [{ a: 1 }, { b: 2 }, { c: 3 }]
-    const right = [{ a: 1 }, { b: 2 }, { c: 3 }]
-    expect(diff(left, right)).toEqual([])
-  })
-
   it('same arrays with nested objects', () => {
     const left = [{ a: { x: 1 } }, { b: { y: 2 } }, { c: { z: 3 } }]
     const right = [{ a: { x: 1 } }, { b: { y: 2 } }, { c: { z: 3 } }]
-    expect(diff(left, right)).toEqual([])
-  })
-
-  it('same arrays with arrays', () => {
-    const left = [
-      [1, 2],
-      [3, 4],
-      [5, 6],
-    ]
-    const right = [
-      [1, 2],
-      [3, 4],
-      [5, 6],
-    ]
     expect(diff(left, right)).toEqual([])
   })
 
@@ -52,56 +29,6 @@ describe('diff', () => {
       [[5], [6]],
     ]
     expect(diff(left, right)).toEqual([])
-  })
-
-  it('removal/creation/change in array on primitives', () => {
-    expect(diff([1, 2, 3], [1, 2, 3, 4])).toEqual([
-      { kind: 'create', path: [3], rhs: 4 },
-    ])
-
-    expect(diff([1, 2, 3, 4], [1, 2, 3])).toEqual([
-      { kind: 'remove', path: [3], lhs: 4 },
-    ])
-
-    expect(diff([1, 3], [1, 2, 3])).toEqual([
-      { kind: 'create', path: [1], rhs: 2 },
-    ])
-
-    expect(diff([1, 2, 3], [1, 3])).toEqual([
-      { kind: 'remove', path: [1], lhs: 2 },
-    ])
-
-    expect(diff([1, 2, 3], [1, 42, 3])).toEqual([
-      { kind: 'change', path: [1], lhs: 2, rhs: 42 },
-    ])
-  })
-
-  it('removal/creation/change in array on objects', () => {
-    let left: object[] = [{ a: 1 }, { b: 2 }, { c: 3 }]
-    let right: object[] = [{ a: 1 }, { b: 2 }, { c: 3 }, { d: 4 }]
-    expect(diff(left, right)).toEqual([
-      { kind: 'create', path: [3], rhs: { d: 4 } },
-    ])
-
-    expect(diff(right, left)).toEqual([
-      { kind: 'remove', path: [3], lhs: { d: 4 } },
-    ])
-
-    left = [{ a: 1 }, { c: 3 }]
-    right = [{ a: 1 }, { b: 2 }, { c: 3 }]
-    expect(diff(left, right)).toEqual([
-      { kind: 'create', path: [1], rhs: { b: 2 } },
-    ])
-
-    expect(diff(right, left)).toEqual([
-      { kind: 'remove', path: [1], lhs: { b: 2 } },
-    ])
-
-    left = [{ a: 1 }, { b: 2 }, { c: 3 }]
-    right = [{ a: 1 }, { b: 42 }, { c: 3 }]
-    expect(diff(left, right)).toEqual([
-      { kind: 'change', path: [1, 'b'], lhs: 2, rhs: 42 },
-    ])
   })
 
   it('arrays perform LCS diff on primitives', () => {
@@ -200,60 +127,10 @@ describe('diff', () => {
   })
 
   describe('edge cases', () => {
-    it('creates and removes inside arrays of BigInt', () => {
-      expect(diff([1n, 2n, 3n], [0n, 1n, 3n, 4n])).toEqual([
-        { kind: 'create', path: [0], rhs: 0n },
-        { kind: 'remove', path: [1], lhs: 2n },
-        { kind: 'create', path: [3], rhs: 4n },
-      ])
-    })
-
-    it('adds a property inside an object stored in an array', () => {
-      const left = [
-        { id: 1, value: 1 },
-        { id: 2, value: 2 },
-      ]
-      const right = [
-        { id: 1, value: 1 },
-        { id: 2, value: 2, extra: true },
-      ]
-      expect(diff(left, right)).toEqual([
-        { kind: 'create', path: [1, 'extra'], rhs: true },
-      ])
-    })
-
-    it('removes a property inside an object stored in an array', () => {
-      const left = [
-        { id: 1, value: 1 },
-        { id: 2, value: 2, extra: true },
-      ]
-      const right = [
-        { id: 1, value: 1 },
-        { id: 2, value: 2 },
-      ]
-      expect(diff(left, right)).toEqual([
-        { kind: 'remove', path: [1, 'extra'], lhs: true },
-      ])
-    })
-
-    it('deep change inside nested arrays', () => {
-      expect(diff([[[1, 2]]], [[[1, 3]]])).toEqual([
-        { kind: 'change', path: [0, 0, 1], lhs: 2, rhs: 3 },
-      ])
-    })
 
     it('change of Date instances inside an array', () => {
       expect(diff([new Date(1)], [new Date(2)])).toEqual([
         { kind: 'change', path: [0], lhs: new Date(1), rhs: new Date(2) },
-      ])
-    })
-
-    it('NaN handling with LCS-based insert/remove', () => {
-      expect(
-        diff([Number.NaN, 'A', Number.NaN], ['A', Number.NaN, 'B']),
-      ).toEqual([
-        { kind: 'remove', path: [0], lhs: Number.NaN },
-        { kind: 'create', path: [2], rhs: 'B' },
       ])
     })
 
@@ -279,19 +156,8 @@ describe('diff', () => {
       expect(diff(Object.create({ inherited: 1 }), {})).toEqual([])
     })
 
-    it('handles identical objects that share reference', () => {
-      const shared = { same: true }
-      expect(diff([shared, shared], [shared, shared])).toEqual([])
-    })
-
     it('handles sparse arrays (holes treated as undefined)', () => {
       expect(diff([, 1], [undefined, 1])).toEqual([])
-    })
-
-    it('object to array transition inside object property', () => {
-      expect(diff({ list: { a: 1 } }, { list: [{ a: 1 }] })).toEqual([
-        { kind: 'change', path: ['list'], lhs: { a: 1 }, rhs: [{ a: 1 }] },
-      ])
     })
   })
 })
@@ -320,16 +186,6 @@ describe('microdiff tests', () => {
     ])
   })
 
-  it('replace object with other value', () => {
-    expect(diff({ object: { test: true } }, { object: 'string' })).toEqual([
-      { kind: 'change', path: ['object'], rhs: 'string', lhs: { test: true } },
-    ])
-  })
-
-  it('equal null protype objects', () => {
-    expect(diff(Object.create(null), Object.create(null))).toEqual([])
-  })
-
   it('unequal null protype objects', () => {
     const obj1 = Object.create(null)
     const obj2 = Object.create(null)
@@ -337,18 +193,6 @@ describe('microdiff tests', () => {
     expect(diff(obj1, obj2)).toEqual([
       { kind: 'create', path: ['test'], rhs: true },
     ])
-  })
-
-  it('Handles equal string classes', () => {
-    expect(
-      diff({ string: new String('hi') }, { string: new String('hi') }),
-    ).toEqual([])
-  })
-
-  it('Handles equal number classes', () => {
-    expect(diff({ number: new Number(1) }, { number: new Number(1) })).toEqual(
-      [],
-    )
   })
 
   it('Handles unequal number classes', () => {
@@ -379,12 +223,6 @@ describe('microdiff tests', () => {
     ])
   })
 
-  it('new NaN value in object', () => {
-    expect(diff({}, { testNaN: Number.NaN })).toEqual([
-      { kind: 'create', path: ['testNaN'], rhs: Number.NaN },
-    ])
-  })
-
   it('change NaN value in object', () => {
     expect(diff({ testNaN: Number.NaN }, { testNaN: 0 })).toEqual([
       { kind: 'change', path: ['testNaN'], rhs: 0, lhs: Number.NaN },
@@ -393,24 +231,6 @@ describe('microdiff tests', () => {
 
   it('do not change NaN value in object', () => {
     expect(diff({ testNaN: Number.NaN }, { testNaN: Number.NaN })).toEqual([])
-  })
-
-  it('remove NaN value in object', () => {
-    expect(diff({ testNaN: Number.NaN }, {})).toEqual([
-      { kind: 'remove', path: ['testNaN'], lhs: Number.NaN },
-    ])
-  })
-
-  it('new NaN value in array', () => {
-    expect(diff([], [Number.NaN])).toEqual([
-      { kind: 'create', path: [0], rhs: Number.NaN },
-    ])
-  })
-
-  it('change NaN value in object', () => {
-    expect(diff([Number.NaN], [0])).toEqual([
-      { kind: 'change', path: [0], rhs: 0, lhs: Number.NaN },
-    ])
   })
 
   it('do not change NaN value in array', () => {

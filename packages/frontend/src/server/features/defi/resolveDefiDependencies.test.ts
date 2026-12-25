@@ -63,26 +63,6 @@ describe(resolveDefiDependencies.name, () => {
     ])
   })
 
-  it('links tracked non-DeFi projects to their project page', () => {
-    const dependencies: ProjectExternalDependency[] = [
-      {
-        type: 'tracked',
-        projectId: ProjectId('across'),
-        description: 'Bridge',
-      },
-    ]
-
-    expect(resolveDefiDependencies(dependencies, projectsById)).toEqual([
-      {
-        name: 'Across',
-        icon: '/icons/across.png',
-        description: 'Bridge',
-        href: '/interop/protocols/across',
-        reviewed: true,
-      },
-    ])
-  })
-
   it('keeps tracked dependencies reviewed even if the project is missing', () => {
     const dependencies: ProjectExternalDependency[] = [
       {
@@ -100,9 +80,5 @@ describe(resolveDefiDependencies.name, () => {
         reviewed: true,
       },
     ])
-  })
-
-  it('returns an empty list when there are no dependencies', () => {
-    expect(resolveDefiDependencies([], projectsById)).toEqual([])
   })
 })

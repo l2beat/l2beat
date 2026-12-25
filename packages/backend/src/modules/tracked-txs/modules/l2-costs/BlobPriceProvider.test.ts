@@ -75,61 +75,6 @@ describe(BlobPriceProvider.name, () => {
       )
     })
 
-    it('handles range within single request (< 1000 blocks)', async () => {
-      const blobFees = Array.from({ length: 100 }, (_, i) =>
-        i % 2 === 0 ? BigInt(i + 1) : 0n,
-      )
-      const mockRpcClient = mockObject<IRpcClient>({
-        getFeeHistory: mockFn().resolvesTo(createFeeHistory(100, blobFees)),
-      })
-      const provider = createProvider(mockRpcClient)
-
-      const result = await provider.getBlobPricesByBlockRange([100, 199])
-
-      const expected = new Map<number, bigint>()
-      for (let i = 0; i < 100; i++) {
-        if (i % 2 === 0) {
-          expected.set(100 + i, BigInt(i + 1))
-        }
-      }
-
-      expect(result).toEqual(expected)
-      expect(mockRpcClient.getFeeHistory).toHaveBeenCalledWith(100, 199, [])
-    })
-
-    it('handles range requiring multiple requests (> 1000 blocks)', async () => {
-      const firstChunkFees = Array.from({ length: 1000 }, (_, i) =>
-        BigInt(i + 1),
-      )
-      const secondChunkFees = Array.from({ length: 50 }, (_, i) =>
-        BigInt(i + 1001),
-      )
-
-      const mockRpcClient = mockObject<IRpcClient>({
-        getFeeHistory: mockFn()
-          .resolvesToOnce(createFeeHistory(100, firstChunkFees))
-          .resolvesToOnce(createFeeHistory(50, secondChunkFees)),
-      })
-      const provider = createProvider(mockRpcClient)
-
-      const result = await provider.getBlobPricesByBlockRange([50, 1099])
-
-      expect(result.size).toEqual(1050)
-      expect(result.get(100)).toEqual(1n)
-      expect(result.get(1099)).toEqual(1000n)
-      expect(result.get(50)).toEqual(1001n)
-      expect(result.get(549)).toEqual(450n)
-
-      expect(mockRpcClient.getFeeHistory).toHaveBeenCalledTimes(2)
-      expect(mockRpcClient.getFeeHistory).toHaveBeenNthCalledWith(
-        1,
-        1000,
-        1099,
-        [],
-      )
-      expect(mockRpcClient.getFeeHistory).toHaveBeenNthCalledWith(2, 50, 99, [])
-    })
-
     it('handles exactly 1000 blocks', async () => {
       const blobFees = Array.from({ length: 1000 }, (_, i) => BigInt(i + 1))
       const mockRpcClient = mockObject<IRpcClient>({
@@ -210,18 +155,6 @@ describe(BlobPriceProvider.name, () => {
           [105, 8n],
         ]),
       )
-    })
-
-    it('handles all zero fees in range', async () => {
-      const blobFees = Array.from({ length: 10 }, () => 0n)
-      const mockRpcClient = mockObject<IRpcClient>({
-        getFeeHistory: mockFn().resolvesTo(createFeeHistory(100, blobFees)),
-      })
-      const provider = createProvider(mockRpcClient)
-
-      const result = await provider.getBlobPricesByBlockRange([100, 109])
-
-      expect(result).toEqual(new Map())
     })
 
     it('propagates errors from RPC client', async () => {

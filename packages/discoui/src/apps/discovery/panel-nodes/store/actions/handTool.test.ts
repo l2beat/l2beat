@@ -2,7 +2,6 @@ import { expect } from 'earl'
 import type { Node, State } from '../State'
 import { effectiveTool } from '../utils/tool'
 import { onDoubleClick } from './onDoubleClick'
-import { onKeyDown } from './onKeyDown'
 import { onMouseDown } from './onMouseDown'
 import { setSpacePressed } from './other'
 
@@ -66,17 +65,6 @@ describe('hand tool', () => {
     })
   })
 
-  describe(onKeyDown.name, () => {
-    // H, V and Space are keybindings now, run by the keybinding dispatcher.
-    it('leaves tool keys to the keybindings', () => {
-      const state = makeState({ tool: 'select' })
-
-      expect(onKeyDown(state, keyEvent('h'))).toEqual(state)
-      expect(onKeyDown(state, keyEvent('v'))).toEqual(state)
-      expect(onKeyDown(state, keyEvent(' '))).toEqual(state)
-    })
-  })
-
   describe(setSpacePressed.name, () => {
     it('borrows the hand tool while held', () => {
       const state = makeState({ tool: 'select' })
@@ -99,16 +87,6 @@ function leftClick(clientX: number, clientY: number): MouseEvent {
     metaKey: false,
     altKey: false,
   } as unknown as MouseEvent
-}
-
-function keyEvent(key: string): KeyboardEvent {
-  return {
-    key,
-    repeat: false,
-    ctrlKey: false,
-    metaKey: false,
-    altKey: false,
-  } as unknown as KeyboardEvent
 }
 
 function container(): HTMLElement {

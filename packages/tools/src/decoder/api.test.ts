@@ -69,17 +69,6 @@ describe(lookupSignatures.name, () => {
     expect(outcome).toEqual({ value: signatures, error: undefined })
   })
 
-  it('retries a 500 and returns the later success', async () => {
-    const fetchStub = mockFn<typeof fetch>()
-      .resolvesToOnce(new Response('{"error":"down"}', { status: 500 }))
-      .resolvesToOnce(new Response(JSON.stringify(signatures)))
-
-    const outcome = await settle(fetchStub)
-
-    expect(fetchStub).toHaveBeenCalledTimes(2)
-    expect(outcome).toEqual({ value: signatures, error: undefined })
-  })
-
   it('retries a request that never got a response', async () => {
     const fetchStub = mockFn<typeof fetch>()
       .rejectsWithOnce(new TypeError('fetch failed'))

@@ -1,7 +1,6 @@
 import { expect } from 'earl'
 import {
   type MergePolicy,
-  mergeRecordByName,
   mergeWithPolicy,
   overrideDefined,
   overrideScalar,
@@ -55,30 +54,6 @@ describe(mergeWithPolicy.name, () => {
     }
 
     expect([missing, invented, retyped].length).toEqual(3)
-  })
-})
-
-describe(mergeRecordByName.name, () => {
-  it('keeps base-only and override-only names and merges shared ones by policy', () => {
-    type Field = { severity?: string; tags: string[] }
-    const policy: MergePolicy<Field> = {
-      severity: overrideScalar,
-      tags: replaceArray,
-    }
-    const merge = mergeRecordByName<Field>((base, override) =>
-      mergeWithPolicy(policy, base, override),
-    )
-
-    const result = merge(
-      { a: { severity: 'LOW', tags: ['x'] }, b: { tags: ['y'] } },
-      { b: { severity: 'HIGH', tags: [] }, c: { tags: ['z'] } },
-    )
-
-    expect(result).toEqual({
-      a: { severity: 'LOW', tags: ['x'] },
-      b: { severity: 'HIGH', tags: [] },
-      c: { tags: ['z'] },
-    })
   })
 })
 

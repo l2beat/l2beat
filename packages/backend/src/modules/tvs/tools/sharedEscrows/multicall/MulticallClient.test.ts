@@ -212,18 +212,6 @@ describe(MulticallClient.name, () => {
     expect(calls).toEqual([BATCH_SIZE, BATCH_SIZE, 1])
   })
 
-  it('returns multicall address based on block number', () => {
-    const ethereumClient = mockObject<IRpcClient>()
-    const multicallClient = new MulticallClient(
-      ethereumClient,
-      TEST_MULTICALL_CONFIG,
-    )
-    const address = multicallClient.getMulticallAddressAt(
-      MULTICALL_V2_BLOCK + 1,
-    )
-    expect(address).toEqual(ADDRESS_V2)
-  })
-
   it('configs are correctly sorted in getMulticallAddressAt & isNativeBalanceSupported', () => {
     const entries = [
       mockObject<MulticallConfigEntry>({

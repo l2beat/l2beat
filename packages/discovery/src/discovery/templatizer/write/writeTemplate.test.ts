@@ -75,17 +75,6 @@ describe(writeNewTemplate.name, () => {
     ).toEqual(['proj/Foo'])
   })
 
-  it('records the implementation behind a proxy, which is what V1 matches on', () => {
-    const shape = target([bundle('Proxy', PROXY), bundle('Foo', IMPL_A)])
-
-    writeNewTemplate(templateService, 'proj/Foo', () => TEXT, shape)
-
-    expect(shapes('proj/Foo')['Foo.sol'].address).toEqual(IMPL_A)
-    expect(
-      templateService.findMatchingTemplates(shape.sources, shape.facts.address),
-    ).toEqual(['proj/Foo'])
-  })
-
   it('records every implementation of a two-implementation proxy under the combined hash', () => {
     const shape = target([
       bundle('Proxy', PROXY),

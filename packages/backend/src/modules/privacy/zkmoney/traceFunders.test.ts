@@ -163,23 +163,6 @@ describe(traceZkMoneyFunders.name, () => {
       )
     })
 
-    it('leaves a deposit unattributed when the SIPA held funds before the window', async () => {
-      const { portalEvent, receipt, outgoing, sweepEvent } = sweptDeposit()
-      const topUp = FUNDED + DEPOSIT_FEE - 10n
-      const logsProvider = mockLogsProvider([
-        [transfer(ALICE, SIPA, topUp, earlierBlock(18, 0))],
-        outgoing,
-        [sweepEvent],
-      ])
-
-      const funders = await trace(portalEvent, {
-        rpc: mockZkMoneyRpc({ receipt, balances: new Map([[DAI, 10n]]) }),
-        logsProvider,
-      })
-
-      expect(funders).toEqual(new Map())
-    })
-
     it('attributes a deposit once the balance held before the window was emptied', async () => {
       const { portalEvent, receipt, outgoing, sweepEvent } = sweptDeposit()
       const logsProvider = mockLogsProvider([

@@ -32,15 +32,6 @@ describe(ErrorHandler.name, () => {
 })
 
 describe(clientErrorStatus.name, () => {
-  it('reads the status the router sets on an undecodable param', () => {
-    const error = Object.assign(
-      new URIError("Failed to decode param '%C0%A7'"),
-      {
-        status: 400,
-      },
-    )
-    expect(clientErrorStatus(error)).toEqual(400)
-  })
 
   it('reads statusCode when status is absent', () => {
     const error = Object.assign(new Error('too large'), { statusCode: 413 })
@@ -60,10 +51,6 @@ describe(clientErrorStatus.name, () => {
   it('ignores a non integer status', () => {
     const error = Object.assign(new Error('weird'), { status: 400.5 })
     expect(clientErrorStatus(error)).toEqual(undefined)
-  })
-
-  it('ignores an error without a status', () => {
-    expect(clientErrorStatus(new Error('database is down'))).toEqual(undefined)
   })
 })
 

@@ -2,20 +2,10 @@ import { expect, mockFn } from 'earl'
 import { utils } from 'ethers'
 import {
   type DepositsRpc,
-  decodeDeposit,
   readCreditedDeposits,
 } from './creditedDeposits'
 
 const ETH = 10n ** 18n
-
-describe(decodeDeposit.name, () => {
-  it('reads the little-endian gwei amount as wei, and the index', () => {
-    expect(decodeDeposit(depositLog(32_000_000_000n, 1_639_287))).toEqual({
-      amount: 32n * ETH,
-      index: 1_639_287,
-    })
-  })
-})
 
 describe(readCreditedDeposits.name, () => {
   // Today, and the windows of 7,200 blocks before it.

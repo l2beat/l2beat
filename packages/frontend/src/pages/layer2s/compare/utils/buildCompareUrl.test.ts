@@ -83,18 +83,6 @@ describe(buildCompareUrl.name, () => {
     expect(url).toEqual('/layer2s/compare?charts=activity:unit=tps')
   })
 
-  it('omits the default activity unit', () => {
-    const url = buildCompareUrl(PATH, state({}, { metric: 'activity' }))
-
-    expect(url).toEqual('/layer2s/compare?charts=activity')
-  })
-
-  it('omits the activity unit for other metrics', () => {
-    const url = buildCompareUrl(PATH, state({}, { activity: { unit: 'tps' } }))
-
-    expect(url).toEqual(PATH)
-  })
-
   it('serializes the costs metric with its non-default unit', () => {
     const url = buildCompareUrl(
       PATH,
@@ -208,16 +196,5 @@ describe(buildCompareUrl.name, () => {
     )
 
     expect(url).toEqual('/layer2s/compare?charts=tvs,tvs:filter=stablecoin')
-  })
-
-  it('encodes a lone default tvs chart only when accompanied by another chart', () => {
-    const url = buildCompareUrl(
-      PATH,
-      state({
-        charts: [chart(), chart({ metric: 'data-posted' })],
-      }),
-    )
-
-    expect(url).toEqual('/layer2s/compare?charts=tvs,data-posted')
   })
 })

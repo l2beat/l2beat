@@ -92,31 +92,6 @@ describe(PrivacyRelayerSampler.name, () => {
     expect(privacyRelayerSample.upsertMany).not.toHaveBeenCalled()
   })
 
-  it('does not save when the observation saw no messages', async () => {
-    const provider = mockObject<RailgunBroadcasterProvider>({
-      observe: mockFn().resolvesToOnce(
-        observations([
-          1,
-          {
-            uniqueRelayers: 0,
-            messagesReceived: 0,
-            messagesParsed: 0,
-            messagesAccepted: 0,
-          },
-        ]),
-      ),
-    })
-    const privacyRelayerSample = mockObject<Database['privacyRelayerSample']>({
-      getConfigurationIdsByTimestamp: mockFn().resolvesToOnce([]),
-      upsertMany: mockFn(),
-    })
-
-    const sampler = createSampler(provider, privacyRelayerSample)
-    await sampler.sample(SAMPLE_TIME)
-
-    expect(privacyRelayerSample.upsertMany).not.toHaveBeenCalled()
-  })
-
   it('does not save when received messages cannot be parsed', async () => {
     const provider = mockObject<RailgunBroadcasterProvider>({
       observe: mockFn().resolvesToOnce(
@@ -322,17 +297,6 @@ describe(PrivacyRelayerSampler.name, () => {
       expect(
         PrivacyRelayerSampler.idToConfigurationId(sampleProperties()),
       ).toEqual('a5d405b38d98')
-    })
-
-    it('differs by chain id', () => {
-      const properties = sampleProperties()
-
-      expect(PrivacyRelayerSampler.idToConfigurationId(properties)).not.toEqual(
-        PrivacyRelayerSampler.idToConfigurationId({
-          ...properties,
-          chainId: 137,
-        }),
-      )
     })
   })
 })

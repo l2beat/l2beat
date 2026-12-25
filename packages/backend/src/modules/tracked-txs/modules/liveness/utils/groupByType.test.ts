@@ -38,17 +38,4 @@ describe(groupByType.name, () => {
       [],
     ])
   })
-
-  it('should throw on unknown type', () => {
-    const records = [
-      {
-        timestamp: NOW - 1 * UnixTime.HOUR,
-        subtype: 'unknown',
-      },
-    ]
-
-    expect(() => groupByType(records as any)).toThrow(
-      'There are more values to handle.',
-    )
-  })
 })

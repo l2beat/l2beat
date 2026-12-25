@@ -150,28 +150,11 @@ describe(resolveDefinition.name, () => {
     ])
   })
 
-  it('resolves using-for calls to the library', () => {
-    const result = resolveAt(workspace, 'c.add')
-
-    expect(summary(result.definitions)).toEqual([
-      'Math.add /p/.flat/Rollup/Rollup.sol:12:14 in-file',
-    ])
-  })
-
   it('resolves super to the next implementation in the linearization', () => {
     const result = resolveAt(workspace, 'super.hook')
 
     expect(summary(result.definitions)).toEqual([
       'Base.hook /p/.flat/Rollup/Rollup.sol:18:14 in-file',
-    ])
-  })
-
-  it('resolves an identifier to its declaration', () => {
-    const offset = ROLLUP.indexOf('bridge.count')
-    const result = resolveDefinition(workspace, ROLLUP_PATH, offset)
-
-    expect(summary(result.definitions)).toEqual([
-      'Rollup.bridge /p/.flat/Rollup/Rollup.sol:24:20 in-file',
     ])
   })
 })

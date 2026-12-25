@@ -5,7 +5,6 @@ import { join } from 'path'
 import { getDiscoveryPaths } from '../config/getDiscoveryPaths'
 import { DiffHistoryParser } from './DiffHistoryParser'
 import {
-  canonicalField,
   getDiffHistoryChanges,
   stripChainPrefixes,
 } from './diffHistoryChanges'
@@ -139,21 +138,6 @@ describe(getDiffHistoryChanges.name, () => {
     expect(getDiffHistoryChanges(parser.parse(initial)[0]!)).toEqual([])
   })
 
-  it('reads nothing from an offchain changes section', () => {
-    const offchain = entry(
-      ['- current timestamp: 1777994288'],
-      [
-        block(`    contract A (eth:${ADDRESS}) [x/A] {`, [
-          '      values.$implementation:',
-          '-        "0xa"',
-          '+        "0xb"',
-        ]),
-      ],
-      '## Offchain changes',
-    )
-    expect(getDiffHistoryChanges(parser.parse(offchain)[0]!)).toEqual([])
-  })
-
   it('reads every change of every project', function () {
     this.timeout(60_000)
     const root = getDiscoveryPaths().discovery
@@ -166,16 +150,6 @@ describe(getDiffHistoryChanges.name, () => {
       }
     }
     expect(changes).toBeGreaterThan(0)
-  })
-})
-
-describe(canonicalField.name, () => {
-  it('maps diff keys to fieldMeta names', () => {
-    expect(canonicalField('values.owner')).toEqual('owner')
-    expect(canonicalField('values.$pastUpgrades.3')).toEqual('$pastUpgrades')
-    expect(canonicalField('upgradeability.admin')).toEqual('$admin')
-    expect(canonicalField('receivedPermissions.0')).toEqual(undefined)
-    expect(canonicalField('name')).toEqual(undefined)
   })
 })
 

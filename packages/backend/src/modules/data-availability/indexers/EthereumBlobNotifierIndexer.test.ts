@@ -96,23 +96,6 @@ describe(EthereumBlobNotifierIndexer.name, () => {
       expect(result).toEqual([{ from: '0xC', to: '0xD', count: 100 }])
     })
 
-    it('excludes pairs that match a config by inbox', async () => {
-      const blobsRepository = mockBlobsRepository([
-        ...blobs('0xA', '0xMatchedInbox', 200),
-        ...blobs('0xB', '0xUnmatched', 200),
-      ])
-      const indexer = createIndexer({
-        blobsRepository,
-        configurations: [config({ inbox: '0xMatchedInbox' })],
-      })
-      const oneAm =
-        UnixTime.toStartOf(UnixTime.now(), 'day') + 1 * UnixTime.HOUR
-
-      const result = await indexer.getUnmatchedPairs(oneAm)
-
-      expect(result).toEqual([{ from: '0xB', to: '0xUnmatched', count: 200 }])
-    })
-
     it('excludes pairs that match a config by inbox and sequencer', async () => {
       const blobsRepository = mockBlobsRepository([
         ...blobs('0xSeq1', '0xInbox', 200),

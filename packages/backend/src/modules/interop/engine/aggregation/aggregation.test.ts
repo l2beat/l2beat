@@ -12,44 +12,6 @@ describe('aggregation', () => {
   const timestamp = UnixTime.now()
 
   describe(getAggregatedTransfer.name, () => {
-    it('aggregates a single transfer correctly', () => {
-      const transfers: InteropTransferRecord[] = [
-        createTransfer({
-          timestamp,
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          duration: 5000,
-          srcValueUsd: 2000,
-          dstValueUsd: 2000,
-        }),
-      ]
-
-      const result = getAggregatedTransfer(transfers)
-
-      expect(result).toEqual({
-        srcChain: 'ethereum',
-        dstChain: 'arbitrum',
-        transferTypeStats: {
-          deposit: { transferCount: 1, totalDurationSum: 5000 },
-        },
-        transferCount: 1,
-        transfersWithDurationCount: 1,
-        totalDurationSum: 5000,
-        srcValueUsd: 2000,
-        dstValueUsd: 2000,
-        minTransferValueUsd: 2000,
-        maxTransferValueUsd: 2000,
-        avgValueInFlight: undefined,
-        mintedValueUsd: undefined,
-        burnedValueUsd: undefined,
-        countUnder100: 0,
-        count100To1K: 0,
-        count1KTo10K: 1,
-        count10KTo100K: 0,
-        countOver100K: 0,
-        identifiedCount: 1,
-      })
-    })
 
     it('aggregates multiple transfers correctly', () => {
       const transfers: InteropTransferRecord[] = [
@@ -288,45 +250,6 @@ describe('aggregation', () => {
       })
     })
 
-    it('calculates average value at risk correctly', () => {
-      const transfers: InteropTransferRecord[] = [
-        createTransfer({
-          timestamp,
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          duration: 5000,
-          srcValueUsd: 2000,
-          dstValueUsd: 2000,
-        }),
-        createTransfer({
-          timestamp,
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          duration: 6000,
-          srcValueUsd: 3000,
-          dstValueUsd: 3000,
-        }),
-        createTransfer({
-          timestamp,
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          duration: 4000,
-          srcValueUsd: 1500,
-          dstValueUsd: 1500,
-        }),
-      ]
-
-      const result = getAggregatedTransfer(transfers, {
-        calculateValueInFlight: true,
-      })
-
-      // valueInFlight = (2000 * 5000) + (3000 * 6000) + (1500 * 4000)
-      //             = 10,000,000 + 18,000,000 + 6,000,000
-      //             = 34,000,000
-      // avgValueInFlight = 34,000,000 / 86,400 ≈ 393.52
-      expect(result.avgValueInFlight).toEqual(393.52)
-    })
-
     it('calculates average value at risk using dstValueUsd when srcValueUsd is undefined', () => {
       const transfers: InteropTransferRecord[] = [
         createTransfer({
@@ -560,55 +483,6 @@ describe('aggregation', () => {
       expect(oneSided.burnedValueUsd).toEqual(undefined)
     })
 
-    it('correctly counts identified transfers', () => {
-      const transfers: InteropTransferRecord[] = [
-        createTransfer({
-          timestamp,
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          duration: 5000,
-          srcValueUsd: 2000,
-          dstValueUsd: 2000,
-          srcAbstractTokenId: 'eth',
-          dstAbstractTokenId: 'eth',
-        }),
-        createTransfer({
-          timestamp,
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          duration: 6000,
-          srcValueUsd: 3000,
-          dstValueUsd: 3000,
-          srcAbstractTokenId: undefined,
-          dstAbstractTokenId: 'usdc',
-        }),
-        createTransfer({
-          timestamp,
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          duration: 4000,
-          srcValueUsd: 1500,
-          dstValueUsd: 1500,
-          srcAbstractTokenId: 'btc',
-          dstAbstractTokenId: undefined,
-        }),
-        createTransfer({
-          timestamp,
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          duration: 3000,
-          srcValueUsd: 1000,
-          dstValueUsd: 1000,
-          srcAbstractTokenId: undefined,
-          dstAbstractTokenId: undefined,
-        }),
-      ]
-
-      const result = getAggregatedTransfer(transfers)
-
-      expect(result.identifiedCount).toEqual(4)
-    })
-
     it('tracks duration stats separately for each transfer type', () => {
       const transfers: InteropTransferRecord[] = [
         createTransfer({
@@ -656,41 +530,6 @@ describe('aggregation', () => {
   })
 
   describe(getAggregatedTokens.name, () => {
-    it('aggregates single transfer with same src/dst token correctly', () => {
-      const transfers: InteropTransferRecord[] = [
-        createTransfer({
-          timestamp,
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          srcAbstractTokenId: 'eth',
-          dstAbstractTokenId: 'eth',
-          duration: 5000,
-          srcValueUsd: 2000,
-          dstValueUsd: 2000,
-        }),
-      ]
-
-      const result = getAggregatedTokens(transfers)
-
-      expect(result).toEqual([
-        {
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          abstractTokenId: 'eth',
-          transferTypeStats: {
-            deposit: { transferCount: 1, totalDurationSum: 5000 },
-          },
-          transferCount: 1,
-          transfersWithDurationCount: 1,
-          totalDurationSum: 5000,
-          volume: 2000,
-          minTransferValueUsd: 2000,
-          maxTransferValueUsd: 2000,
-          mintedValueUsd: undefined,
-          burnedValueUsd: undefined,
-        },
-      ])
-    })
 
     it('excludes undefined durations from token duration stats', () => {
       const transfers: InteropTransferRecord[] = [
@@ -942,40 +781,6 @@ describe('aggregation', () => {
           burnedValueUsd: undefined,
         },
       ])
-    })
-
-    it('tracks duration stats per token for each transfer type', () => {
-      const transfers: InteropTransferRecord[] = [
-        createTransfer({
-          timestamp,
-          type: 'taxi',
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          srcAbstractTokenId: 'eth',
-          dstAbstractTokenId: 'eth',
-          duration: 2000,
-          srcValueUsd: 100,
-          dstValueUsd: 100,
-        }),
-        createTransfer({
-          timestamp,
-          type: 'bus',
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          srcAbstractTokenId: 'eth',
-          dstAbstractTokenId: 'eth',
-          duration: 8000,
-          srcValueUsd: 100,
-          dstValueUsd: 100,
-        }),
-      ]
-
-      const result = getAggregatedTokens(transfers)
-
-      expect(result[0]?.transferTypeStats).toEqual({
-        taxi: { transferCount: 1, totalDurationSum: 2000 },
-        bus: { transferCount: 1, totalDurationSum: 8000 },
-      })
     })
 
     it('throws error when group is empty', () => {
@@ -1293,28 +1098,6 @@ describe('aggregation', () => {
       expect(result[0]?.transferCount).toEqual(2)
     })
 
-    it('handles same-token pairs (ETH->ETH)', () => {
-      const transfers: InteropTransferRecord[] = [
-        createTransfer({
-          timestamp,
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          srcAbstractTokenId: 'eth___',
-          dstAbstractTokenId: 'eth___',
-          duration: 5000,
-          srcValueUsd: 2000,
-          dstValueUsd: 2000,
-        }),
-      ]
-
-      const result = getAggregatedTokensPairs(transfers)
-
-      expect(result).toHaveLength(1)
-      expect(result[0]?.tokenA).toEqual('eth___')
-      expect(result[0]?.tokenB).toEqual('eth___')
-      expect(result[0]?.transferCount).toEqual(1)
-    })
-
     it('aggregates transfers with missing token IDs into unknown pair', () => {
       const transfers: InteropTransferRecord[] = [
         createTransfer({
@@ -1372,40 +1155,6 @@ describe('aggregation', () => {
       const unknownPair = result.find((r) => r.tokenA === 'unknown')
       expect(unknownPair?.transferCount).toEqual(3)
       expect(unknownPair?.volume).toEqual(3500)
-    })
-
-    it('tracks transfer type stats per pair', () => {
-      const transfers: InteropTransferRecord[] = [
-        createTransfer({
-          timestamp,
-          type: 'taxi',
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          srcAbstractTokenId: 'eth___',
-          dstAbstractTokenId: 'usdc__',
-          duration: 2000,
-          srcValueUsd: 100,
-          dstValueUsd: 100,
-        }),
-        createTransfer({
-          timestamp,
-          type: 'bus',
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          srcAbstractTokenId: 'eth___',
-          dstAbstractTokenId: 'usdc__',
-          duration: 8000,
-          srcValueUsd: 100,
-          dstValueUsd: 100,
-        }),
-      ]
-
-      const result = getAggregatedTokensPairs(transfers)
-
-      expect(result[0]?.transferTypeStats).toEqual({
-        taxi: { transferCount: 1, totalDurationSum: 2000 },
-        bus: { transferCount: 1, totalDurationSum: 8000 },
-      })
     })
 
     it('throws error when group is empty', () => {

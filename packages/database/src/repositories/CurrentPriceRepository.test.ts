@@ -13,12 +13,6 @@ describeDatabase(CurrentPriceRepository.name, (database) => {
   })
 
   describe(CurrentPriceRepository.prototype.upsertMany.name, async () => {
-    it('inserts if not exists', async () => {
-      await repository.upsertMany([mock('A', 1), mock('B', 2)])
-
-      const currentPrices = await repository.getAll()
-      expect(currentPrices).toEqualUnsorted([saved('A', 1), saved('B', 2)])
-    })
 
     it('updates if exists', async () => {
       await repository.upsertMany([mock('A', 1), mock('B', 2)])

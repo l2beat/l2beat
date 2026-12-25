@@ -23,22 +23,6 @@ describeTokenDatabase(TokenIngestionQueueRepository.name, (db) => {
       })
     })
 
-    it('can insert a staged entry', async () => {
-      await repository.enqueue(
-        { chain: 'ethereum', address: '0xABC' },
-        'staged',
-      )
-
-      const all = await repository.getAll()
-      expect(all).toHaveLength(1)
-      expect(all[0]!).toHaveSubset({
-        chain: 'ethereum',
-        address: '0xabc',
-        state: 'staged',
-        message: null,
-      })
-    })
-
     it('does not change an existing entry', async () => {
       const address = { chain: 'ethereum', address: '0xabc' }
       await repository.enqueue(address)

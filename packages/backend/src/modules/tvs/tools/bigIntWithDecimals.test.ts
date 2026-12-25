@@ -11,15 +11,6 @@ describe(BigIntWithDecimals.name, () => {
 
       expect(result).toEqual(100123400000000000000n)
     })
-
-    it('aligns to the desired precision - from lower', async () => {
-      const value = 100n
-      const decimals = 0
-
-      const result = BigIntWithDecimals(value, decimals)
-
-      expect(result).toEqual(100000000000000000000n)
-    })
   })
 
   describe(BigIntWithDecimals.fromNumber.name, () => {

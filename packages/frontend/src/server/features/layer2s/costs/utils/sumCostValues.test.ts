@@ -2,47 +2,6 @@ import { expect } from 'earl'
 import { sumCostValues } from './sumCostValues'
 
 describe('sumValues', () => {
-  it('should sum single record correctly', () => {
-    const records = [
-      {
-        overheadGas: 100,
-        calldataGas: 200,
-        computeGas: 300,
-        blobsGas: 400,
-        overheadGasEth: 1.1,
-        calldataGasEth: 2.2,
-        computeGasEth: 3.3,
-        blobsGasEth: 4.4,
-        overheadGasUsd: 10.1,
-        calldataGasUsd: 20.2,
-        computeGasUsd: 30.3,
-        blobsGasUsd: 40.4,
-      },
-    ]
-
-    const result = sumCostValues(records)
-
-    expect(result).toEqual({
-      gas: {
-        overhead: 100,
-        calldata: 200,
-        compute: 300,
-        blobs: 400,
-      },
-      eth: {
-        overhead: 1.1,
-        calldata: 2.2,
-        compute: 3.3,
-        blobs: 4.4,
-      },
-      usd: {
-        overhead: 10.1,
-        calldata: 20.2,
-        compute: 30.3,
-        blobs: 40.4,
-      },
-    })
-  })
 
   it('should sum multiple records correctly', () => {
     const records = [

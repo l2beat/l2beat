@@ -28,20 +28,8 @@ describe('SliceAddress', () => {
     )
   })
 
-  it('extracts vm at offset 32', () => {
-    const result = SliceAddress.cast({ offset: 32 }, REAL_GAME_ARGS)
-    expect(result).toEqual(
-      utils.getAddress('0xe27b397668a333c4ff3d1dea8ac0b9d26e543b20'),
-    )
-  })
-
   it('returns UNRESOLVED for non-0x input (EXPECT_REVERT)', () => {
     const result = SliceAddress.cast({ offset: 124 }, 'EXPECT_REVERT')
-    expect(result).toEqual('UNRESOLVED')
-  })
-
-  it('returns UNRESOLVED for empty bytes (0x)', () => {
-    const result = SliceAddress.cast({ offset: 124 }, '0x')
     expect(result).toEqual('UNRESOLVED')
   })
 

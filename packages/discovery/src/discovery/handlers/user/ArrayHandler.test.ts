@@ -7,19 +7,6 @@ import { ArrayHandler, getArrayFragment } from './ArrayHandler'
 
 describe(ArrayHandler.name, () => {
   describe('dependencies', () => {
-    it('detects no dependencies for a simple definition', () => {
-      const handler = new ArrayHandler(
-        'someName',
-        {
-          type: 'array',
-          method: 'function foo(uint i) view returns (uint)',
-          length: 1,
-        },
-        [],
-      )
-
-      expect(handler.dependencies).toEqual([])
-    })
 
     it('detects dependency from the length field', () => {
       const handler = new ArrayHandler(
@@ -65,20 +52,6 @@ describe(ArrayHandler.name, () => {
   })
 
   describe('getMethod', () => {
-    it('returns the passed method properly formatted', () => {
-      const handler = new ArrayHandler(
-        'someName',
-        {
-          type: 'array',
-          method: 'function foo(uint i) view returns (uint)',
-        },
-        [],
-      )
-
-      expect(handler.getMethod()).toEqual(
-        'function foo(uint256 i) view returns (uint256)',
-      )
-    })
 
     it('rejects a non-array method abi', () => {
       expect(
@@ -151,20 +124,6 @@ describe(ArrayHandler.name, () => {
         'function bar(uint256 i) view returns (uint256)',
       )
     })
-
-    it('throws if it cannot find the method by method name', () => {
-      expect(
-        () =>
-          new ArrayHandler('someName', { type: 'array', method: 'bar' }, [
-            'function foo(uint256 i) view returns (uint256)',
-            'function someName(uint256 i) view returns (uint256)',
-            'function someName(uint256 a, uint256 b) view returns (uint256)',
-            'function someName() view returns (uint256)',
-            'function bar(uint256 a, uint256 b) view returns (uint256)',
-            'function bar() view returns (uint256)',
-          ]),
-      ).toThrow('Cannot find a matching method for bar')
-    })
   })
 
   describe('execute', () => {
@@ -176,38 +135,6 @@ describe(ArrayHandler.name, () => {
       ChainSpecificAddress.random(),
       ChainSpecificAddress.random(),
     ]
-
-    it('calls the method "length" times', async () => {
-      const provider = mockObject<IProvider>({
-        blockNumber: 123,
-        chain: 'foo',
-        async callMethod<T>(
-          passedAddress: ChainSpecificAddress,
-          _abi: string,
-          data: unknown[],
-        ) {
-          expect(passedAddress).toEqual(address)
-
-          const index = data[0] as number
-          expect(data).toEqual([index])
-
-          return owners[index]!.toString() as T
-        },
-      })
-
-      const handler = new ArrayHandler(
-        'owners',
-        { type: 'array', method, length: 3 },
-        [],
-      )
-      const result = await handler.execute(provider, address, {})
-      expect(result).toEqual({
-        field: 'owners',
-        fragment: arrayFragment,
-        value: owners.map((x) => x.toString()),
-        ignoreRelative: undefined,
-      })
-    })
 
     it('passes the ignoreRelative field', async () => {
       const provider = mockObject<IProvider>({

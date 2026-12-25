@@ -98,16 +98,22 @@ describe(BlockNumberIndexer.name, () => {
       })
       await ticks(TICKS_WITHIN_DELAY + 1)
       let height = await tick()
-      blockProvider.getBlockNumberAtOrBefore.clear()
 
       latestBehindBy(100)
-      for (let i = 0; i < 5; i++) {
+      await tick()
+      latestBehindBy(0)
+      blockProvider.getBlockHeader.clear()
+
+      // Were the stale head kept, the delayed tip would step back to it once
+      // it got that far, and read a block to recover
+      for (let i = 0; i < 2 * TICKS_WITHIN_DELAY; i++) {
         const next = await tick()
         expect(next).toBeGreaterThanOrEqual(height)
         height = next
       }
-
-      expect(blockProvider.getBlockNumberAtOrBefore).not.toHaveBeenCalled()
+      for (const call of blockProvider.getBlockHeader.calls) {
+        expect(call.args).toEqual(['latest'])
+      }
     })
 
     it('keeps the height when the delayed timestamp moves back', async () => {

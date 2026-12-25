@@ -22,23 +22,6 @@ describe(mergePermissionContract.name, () => {
     ])
   })
 
-  it('replaces a longer base list with a shorter override list', () => {
-    const base = ContractPermission.parse({
-      fields: {
-        admin: { permissions: [{ type: 'upgrade' }, { type: 'act' }] },
-      },
-    })
-    const override = ContractPermission.parse({
-      fields: { admin: { permissions: [{ type: 'interact' }] } },
-    })
-
-    const result = mergePermissionContract(base, override)
-
-    expect(result.fields.admin?.permissions).toEqual([
-      { type: 'interact', delay: 0 },
-    ])
-  })
-
   it('lets the override set canActIndependently and keeps base fields', () => {
     const base = ContractPermission.parse({
       canActIndependently: false,

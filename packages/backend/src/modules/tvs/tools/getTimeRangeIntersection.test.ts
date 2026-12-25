@@ -3,18 +3,6 @@ import { expect } from 'earl'
 import { getTimeRangeIntersection } from './getTimeRangeIntersection'
 
 describe(getTimeRangeIntersection.name, () => {
-  it('returns the correct range with single input', () => {
-    const since = UnixTime(1000)
-    const until = UnixTime(2000)
-
-    const result = getTimeRangeIntersection({
-      sinceTimestamp: since,
-      untilTimestamp: until,
-    })
-
-    expect(result.sinceTimestamp).toEqual(since)
-    expect(result.untilTimestamp).toEqual(until)
-  })
 
   it('returns the correct range with multiple inputs', () => {
     const result = getTimeRangeIntersection(

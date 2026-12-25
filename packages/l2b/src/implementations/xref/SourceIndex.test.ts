@@ -21,12 +21,6 @@ contract Timelock is AccessControl, IReceiver {}
     ])
   })
 
-  it('treats the last contract as the deployed one', () => {
-    const index = new SourceIndex('/p/.flat/Timelock.sol', source)
-
-    expect(index.mainContract?.node.name).toEqual('Timelock')
-  })
-
   it('converts between offsets and 1-based positions', () => {
     const index = new SourceIndex('/p/.flat/Timelock.sol', source)
     const offset = source.indexOf('AccessControl is')

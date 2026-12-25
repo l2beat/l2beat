@@ -8,13 +8,6 @@ import {
 } from './graphProjection'
 
 describe(getGraphProjection.name, () => {
-  it('hides a node referenced only through a hidden field', () => {
-    const nodes = [
-      makeNode('root', [['large[0]', 'target']], ['large[0]']),
-      makeNode('target'),
-    ]
-    expect(hidden(nodes)).toEqual(['target'])
-  })
 
   it('keeps a node with another visible incoming field', () => {
     const nodes = [

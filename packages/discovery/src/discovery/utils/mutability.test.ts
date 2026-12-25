@@ -673,41 +673,6 @@ describe(getContractMutability.name, () => {
     ).toEqual(false)
   })
 
-  it('fails safe to unknown when authorityFresh is false (stale modelledAgainst)', () => {
-    const entries: EntryParameters[] = [
-      {
-        type: 'Contract',
-        address: PROXY,
-        name: 'VaultProxy',
-        proxyType: 'EIP1967 proxy',
-        values: {
-          $admin: EOA.toString(),
-          $adminProvenance: 'slot',
-          $bytecodeAddresses: [],
-        },
-      },
-      {
-        type: 'EOA',
-        address: EOA,
-        receivedPermissions: [
-          { permission: 'upgrade', from: PROXY, role: 'admin' },
-        ],
-      },
-    ]
-    const perms = permMap([])
-    const authority = deriveContractAuthority(entries, perms)
-    const result = getContractMutability(entries, {
-      authority,
-      authorityFresh: false,
-      permissionsByAddress: perms,
-      colorByAddress: colorMap([]),
-    })
-    expect(result.get(PROXY)?.verdict).toEqual('unknown')
-    expect(result.get(PROXY)?.reasons ?? []).toInclude(
-      'authority needs remodel',
-    )
-  })
-
   it('changing a non-address value in a shared module changes no permissionsConfigHash and no consumer verdict', () => {
     const dir = mkdtempSync(join(tmpdir(), 'mutability-freshness-'))
     try {

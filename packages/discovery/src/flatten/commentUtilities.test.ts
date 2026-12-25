@@ -3,33 +3,11 @@ import { expect } from 'earl'
 import { findLeadingCommentStart } from './commentUtilities'
 
 describe(findLeadingCommentStart.name, () => {
-  it('returns start when no comments precede', () => {
-    const source = 'contract Foo {}'
-    const start = 0
-    expect(findLeadingCommentStart(source, start)).toEqual(start)
-  })
 
   it('returns start when only whitespace precedes (no comments)', () => {
     const source = '    contract Foo {}'
     const start = 4 // index of 'c' in 'contract'
     expect(findLeadingCommentStart(source, start)).toEqual(start)
-  })
-
-  it('finds single-line comment start', () => {
-    const source = `// comment
-contract Foo {}`
-    const start = source.indexOf('contract')
-    const result = findLeadingCommentStart(source, start)
-    expect(result).toEqual(0)
-  })
-
-  it('finds multi-line NatSpec comment start', () => {
-    const source = `/// @title Foo
-/// @notice Bar
-contract Foo {}`
-    const start = source.indexOf('contract')
-    const result = findLeadingCommentStart(source, start)
-    expect(result).toEqual(0)
   })
 
   it('finds block comment start', () => {

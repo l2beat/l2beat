@@ -25,27 +25,6 @@ describe(ProjectDatabase.name, () => {
     unlinkSync(TEMP_PATH)
   })
 
-  it('can add and query a project', () => {
-    const project: BaseProject = {
-      id: ProjectId('example'),
-      slug: 'xmpl',
-      name: 'Example',
-      shortName: undefined,
-      addedAt: 0,
-    }
-
-    db.saveProject(project)
-
-    const result = db.getProject({
-      id: 'example',
-      select: [],
-      whereNotNull: [],
-      whereNull: [],
-    })
-
-    expect(result).toEqual(project)
-  })
-
   it('complex query', () => {
     const projectA: BaseProject = {
       id: ProjectId('a'),

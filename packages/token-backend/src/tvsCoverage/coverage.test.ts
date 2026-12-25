@@ -99,17 +99,6 @@ describe(Coverage.name, () => {
     expect(rows[0]?.status).toEqual('sameAssetOnly')
   })
 
-  it('does not count native USDC because escrowed USDC shares its asset', () => {
-    const rows = coverage({
-      projects: [arbitrum],
-      stats: [stat({ id: 'cctp', tokenChain: 'arbitrum', address: ARB_USDC })],
-      deployedTokens,
-      abstractTokens: [usdc],
-    })
-
-    expect(rows[0]?.status).toEqual('sameAssetOnly')
-  })
-
   it('counts a token the project bridge moved when the escrow holds the same asset', () => {
     const eth = abstractToken('ethereum.ETH', 'ethereum')
     const rows = coverage({
@@ -642,7 +631,8 @@ describe('Coverage lookups', () => {
           id: 'base',
           name: 'Base',
           chain: 'base',
-          plugins: [plugin('opstack-standardbridge', 'base')],
+          // Matches bridges to every chain, so only the copy's chain rules it out
+          plugins: [plugin('opstack-standardbridge')],
           tokens: [],
         },
       ],

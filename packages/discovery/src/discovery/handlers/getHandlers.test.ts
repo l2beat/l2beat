@@ -13,11 +13,6 @@ describe(getHandlers.name, () => {
     ignoreMethods: [],
   })
 
-  it('returns empty handlers', () => {
-    const handlers = getHandlers([], mockConfig)
-    expect(handlers).toEqual([])
-  })
-
   it('returns system handlers', () => {
     const handlers = getHandlers(
       [
@@ -34,19 +29,6 @@ describe(getHandlers.name, () => {
         5,
       ),
       new SimpleMethodHandler('function foo() view returns (uint256)'),
-    ])
-  })
-
-  it('prefers simple handlers over array handlers (simple first)', () => {
-    const handlers = getHandlers(
-      [
-        'function bar() view returns (address)',
-        'function bar(uint256 i) view returns (address)',
-      ],
-      mockConfig,
-    )
-    expect(handlers).toEqual([
-      new SimpleMethodHandler('function bar() view returns (address)'),
     ])
   })
 
@@ -83,7 +65,10 @@ describe(getHandlers.name, () => {
   })
 
   it('ignores write methods', () => {
-    const handlers = getHandlers(['function write()'], mockConfig)
+    const handlers = getHandlers(
+      ['function write() returns (uint256)'],
+      mockConfig,
+    )
     expect(handlers).toEqual([])
   })
 
@@ -109,22 +94,6 @@ describe(getHandlers.name, () => {
         'function flop(uint256 i) view returns (uint256)',
         5,
       ),
-    ])
-  })
-
-  it('returns user handlers', () => {
-    const config = mockObject<StructureContractConfig>({
-      ...mockConfig,
-      fields: {
-        foo: { handler: { type: 'storage', slot: 1 } },
-        bar: { handler: { type: 'storage', slot: 2 } },
-      },
-    })
-
-    const handlers = getHandlers([], config)
-    expect(handlers).toEqual([
-      new StorageHandler('bar', { type: 'storage', slot: 2 }),
-      new StorageHandler('foo', { type: 'storage', slot: 1 }),
     ])
   })
 

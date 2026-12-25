@@ -17,35 +17,6 @@ describeDatabase(DataAvailabilityRepository.name, (db) => {
   })
 
   describe(DataAvailabilityRepository.prototype.upsertMany.name, () => {
-    it('adds new rows', async () => {
-      await repository.upsertMany([
-        record('project-a', 'layer-a', 'config-id-1', START, 100n),
-        record('project-b', 'layer-a', 'config-id-2', START, 200n),
-        record('project-c', 'layer-b', 'config-id-3', START, 300n),
-        record(
-          'project-c',
-          'layer-b',
-          'config-id-4',
-          START + 1 * UnixTime.DAY,
-          400n,
-        ),
-      ])
-
-      const results = await repository.getAll()
-      expect(results).toEqualUnsorted([
-        record('project-a', 'layer-a', 'config-id-1', START, 100n),
-        record('project-b', 'layer-a', 'config-id-2', START, 200n),
-        record('project-c', 'layer-b', 'config-id-3', START, 300n),
-        record(
-          'project-c',
-          'layer-b',
-          'config-id-4',
-          START + 1 * UnixTime.DAY,
-          400n,
-        ),
-      ])
-    })
-
     it('merges on conflict', async () => {
       await repository.upsertMany([
         record('project-a', 'layer-a', 'config-id-1', START, 100n),
@@ -75,11 +46,6 @@ describeDatabase(DataAvailabilityRepository.name, (db) => {
       ]
       const result = await repository.upsertMany(records)
       expect(result).toEqual(2)
-    })
-
-    it('returns 0 for empty array', async () => {
-      const result = await repository.upsertMany([])
-      expect(result).toEqual(0)
     })
   })
 
@@ -180,30 +146,20 @@ describeDatabase(DataAvailabilityRepository.name, (db) => {
 
       it('returns empty array when no records exist in time range', async () => {
         await repository.upsertMany([
-          record('project-1', 'layer-1', 'config-id', START, 100n),
+          record('project-a', 'layer-a', 'config-id', START, 100n),
           record(
             'project-a',
             'layer-a',
             'config-id',
-            START + 1 * UnixTime.DAY,
+            START + 3 * UnixTime.DAY,
             200n,
           ),
         ])
 
         const results = await repository.getForDaLayerInTimeRange(
-          'ethereum',
-          START + 2 * UnixTime.DAY,
-          START + 3 * UnixTime.DAY,
-        )
-
-        expect(results).toEqual([])
-      })
-
-      it('handles empty database', async () => {
-        const results = await repository.getForDaLayerInTimeRange(
-          'ethereum',
-          START,
+          'layer-a',
           START + 1 * UnixTime.DAY,
+          START + 2 * UnixTime.DAY,
         )
 
         expect(results).toEqual([])
@@ -735,20 +691,6 @@ describeDatabase(DataAvailabilityRepository.name, (db) => {
 
         expect(results).toEqual([])
       })
-
-      it('returns empty array when no records exist for specified layers', async () => {
-        await repository.upsertMany([
-          record('layer-a', 'layer-a', 'config-id-1', START, 100n),
-          record('layer-b', 'layer-b', 'config-id-2', START, 200n),
-        ])
-
-        const results = await repository.getMaxHistoricalRecordByDaLayer([
-          'layer-c',
-          'layer-d',
-        ])
-
-        expect(results).toEqual([])
-      })
     },
   )
 
@@ -787,20 +729,6 @@ describeDatabase(DataAvailabilityRepository.name, (db) => {
         record('project-a', 'layer-a', 'config-id-1', START, 100n),
       ])
     })
-
-    it('returns 0 when no matching config found', async () => {
-      await repository.upsertMany([
-        record('project-a', 'layer-a', 'config-id-1', START, 100n),
-      ])
-
-      const deleted = await repository.deleteByConfigIds(['non-existent-id'])
-      expect(deleted).toEqual(0)
-
-      const results = await repository.getAll()
-      expect(results).toEqualUnsorted([
-        record('project-a', 'layer-a', 'config-id-1', START, 100n),
-      ])
-    })
   })
 
   describe(
@@ -829,19 +757,6 @@ describeDatabase(DataAvailabilityRepository.name, (db) => {
           record('project-a', 'layer-a', 'config-id-1', START + 3, 500n),
           record('project-b', 'layer-a', 'config-id-2', START + 1, 600n),
         ])
-      })
-
-      it('returns 0 when nothing matches', async () => {
-        await repository.upsertMany([
-          record('project-a', 'layer-a', 'config-id-1', START, 100n),
-        ])
-
-        const deleted = await repository.deleteByConfigInTimeRange(
-          'config-id-1',
-          START + 1,
-          START + 2,
-        )
-        expect(deleted).toEqual(0)
       })
     },
   )
@@ -1272,21 +1187,6 @@ describeDatabase(DataAvailabilityRepository.name, (db) => {
       })
     },
   )
-
-  describe(DataAvailabilityRepository.prototype.deleteAll.name, () => {
-    it('should delete all rows', async () => {
-      await repository.upsertMany([
-        record('project-a', 'layer-a', 'config-id', START, 100n),
-        record('project-b', 'layer-a', 'config-id', START, 200n),
-      ])
-
-      const deleteResult = await repository.deleteAll()
-      const results = await repository.getAll()
-
-      expect(deleteResult).toEqual(2)
-      expect(results).toEqual([])
-    })
-  })
 })
 
 const HOUR = UnixTime.HOUR

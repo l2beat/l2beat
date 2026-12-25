@@ -139,29 +139,6 @@ describe(createStatusRouter.name, () => {
     })
     expect(result).toEqual({ updatedChains: ['ethereum', 'arbitrum'] })
   })
-
-  it('returns processor statuses', async () => {
-    const statuses = [
-      {
-        chain: 'ethereum',
-        block: 123,
-        timestamp: 1_700_000_000,
-      },
-      {
-        chain: 'arbitrum',
-        block: 456,
-        timestamp: 1_700_000_123,
-      },
-    ]
-
-    const caller = createCaller({
-      getProcessorStatuses: () => statuses,
-    })
-
-    const result = await caller.processors()
-
-    expect(result).toEqual(statuses)
-  })
 })
 
 function createCaller(

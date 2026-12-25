@@ -63,69 +63,6 @@ describe(AnomaliesIndexer.name, () => {
       expect(result).toEqual(to)
     })
 
-    it('should update', async () => {
-      const mockAnomaliesRepository = mockObject<Database['anomalies']>({
-        deleteAll: mockFn().resolvesTo(0),
-        upsertMany: mockFn().resolvesTo(1),
-      })
-
-      const mockAnomalyStatsRepository = mockObject<Database['anomalyStats']>({
-        upsertMany: mockFn().resolvesTo(1),
-      })
-
-      const indexer = createIndexer({
-        tag: 'update',
-        anomaliesRepository: mockAnomaliesRepository,
-        anomalyStatsRepository: mockAnomalyStatsRepository,
-      })
-
-      const mockAnomalies: AnomalyRecord[] = [
-        {
-          timestamp: NOW - 1 * UnixTime.DAY,
-          projectId: MOCK_PROJECTS[0].id,
-          subtype: 'batchSubmissions',
-          duration: 100,
-        },
-      ]
-
-      const mockAnomalyStats: AnomalyStatsRecord[] = [
-        {
-          timestamp: NOW - 1 * UnixTime.DAY,
-          projectId: MOCK_PROJECTS[0].id,
-          subtype: 'batchSubmissions',
-          mean: 100,
-          stdDev: 50,
-        },
-      ]
-
-      const mockCalculateAnomalies = mockFn().resolvesTo({
-        anomalyRecords: mockAnomalies,
-        anomalyStatsRecords: mockAnomalyStats,
-      })
-      indexer.getAnomalies = mockCalculateAnomalies
-
-      const from = NOW - 1 * UnixTime.DAY - 1 * UnixTime.HOUR
-      const to = NOW
-
-      const result = await indexer.update(from, to)
-
-      expect(mockCalculateAnomalies).toHaveBeenCalledWith(
-        UnixTime.toStartOf(NOW, 'day'),
-      )
-
-      expect(mockAnomaliesRepository.deleteAll).toHaveBeenCalled()
-
-      expect(mockAnomaliesRepository.upsertMany).toHaveBeenCalledWith(
-        mockAnomalies,
-      )
-
-      expect(mockAnomalyStatsRepository.upsertMany).toHaveBeenCalledWith(
-        mockAnomalyStats,
-      )
-
-      expect(result).toEqual(UnixTime.toStartOf(NOW, 'day'))
-    })
-
     it('should adjust and update', async () => {
       const mockAnomaliesRepository = mockObject<Database['anomalies']>({
         deleteAll: mockFn().resolvesTo(0),

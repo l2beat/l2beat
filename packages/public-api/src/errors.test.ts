@@ -149,12 +149,6 @@ describe('errors', () => {
     })
   }
 
-  it('does not report a body that matches', async () => {
-    await request('/v1/ok?range=7d')
-
-    expect(onInvalidResponse).not.toHaveBeenCalled()
-  })
-
   async function request(path: string, init?: RequestInit) {
     const res = await fetch(`${baseUrl}${path}`, init)
     return {

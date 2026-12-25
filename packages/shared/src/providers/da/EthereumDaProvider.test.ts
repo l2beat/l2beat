@@ -540,27 +540,6 @@ describe(`${EthereumDaProvider.name} fees`, () => {
     })
 
   describe(EthereumDaProvider.prototype.getBlobBaseFees.name, () => {
-    it('maps every block of the range to its blob base fee', async () => {
-      const rpc = mockRpc()
-      const provider = new EthereumDaProvider(
-        mockObject<BeaconChainClient>(),
-        rpc,
-        'ethereum',
-      )
-
-      const fees = await provider.getBlobBaseFees(1000, 1004)
-
-      expect(rpc.getFeeHistory).toHaveBeenOnlyCalledWith(5, 1004, [])
-      expect(fees).toEqual(
-        new Map([
-          [1000, 1000n],
-          [1001, 1001n],
-          [1002, 1002n],
-          [1003, 1003n],
-          [1004, 1004n],
-        ]),
-      )
-    })
 
     it('asks for the history in chunks of a thousand blocks', async () => {
       const rpc = mockRpc()

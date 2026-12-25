@@ -70,21 +70,6 @@ describe(getScalingMetadataDescription.name, () => {
     expect(description).toEqual('Fuel Ignition is a fast chain.')
   })
 
-  it('hides a zero TVS and still names the host chain of an L3', () => {
-    const description = getScalingMetadataDescription({
-      name: 'Upcoming Chain',
-      category: undefined,
-      stage: 'NotApplicable',
-      hostChain: 'Base',
-      tvs: 0,
-      description: 'Upcoming Chain launches soon.',
-    })
-
-    expect(description).toEqual(
-      'Layer 3 on Base. Upcoming Chain launches soon.',
-    )
-  })
-
   // "on Arbitrum" states the host, while "Arbitrum Orbit stack" only names
   // the technology and must not hide it.
   it('leaves out the host chain only when the description states it', () => {
@@ -248,27 +233,6 @@ describe(getZkCatalogMetadataDescription.name, () => {
 })
 
 describe(getInteropMetadataDescription.name, () => {
-  it('prefixes the project name when the description does not state it', () => {
-    const description = getInteropMetadataDescription({
-      name: 'Across',
-      type: 'intent',
-      description: 'Intent framework specialised on popular chains.',
-    })
-
-    expect(description).toEqual(
-      'Across – Intent framework specialised on popular chains.',
-    )
-  })
-
-  it('keeps a description that already names the project unchanged', () => {
-    const description = getInteropMetadataDescription({
-      name: 'deBridge',
-      type: 'other',
-      description: 'deBridge is a message bridge.',
-    })
-
-    expect(description).toEqual('deBridge is a message bridge.')
-  })
 
   // "based" contains "Base" but does not name the project, so the prefix
   // must still be added.

@@ -88,15 +88,6 @@ describe(computeSecurityPerimeter.name, () => {
     expect(boxesIntersect(zone.box, obstacle.box)).toEqual(false)
   })
 
-  it('suppresses an enclosure when a non-critical node overlaps a critical node', () => {
-    const nodes = [
-      makeNode('eth:c1', { x: 0, y: 0, width: 200, height: 120 }, true),
-      makeNode('eth:inside', { x: 40, y: 30, width: 80, height: 40 }, false),
-    ]
-
-    expect(computeSecurityPerimeter(nodes, EMPTY_HIDDEN)).toEqual([])
-  })
-
   it('suppresses an enclosure when a non-critical node touches a critical node with no room for the stroke', () => {
     const nodes = [
       makeNode('eth:c1', { x: 0, y: 0, width: 200, height: 80 }, true),

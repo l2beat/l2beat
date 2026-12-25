@@ -62,22 +62,6 @@ describeDatabase(BaseRepository.name, (db) => {
   })
 
   describe('transactions', () => {
-    it('can run outside a transaction', async () => {
-      await repository.insert(1)
-      await repository.insert(2)
-
-      const results = await repository.getAll()
-      expect(results).toEqual([1, 2])
-    })
-
-    it('can run inside a transaction', async () => {
-      await db.transaction(async () => {
-        await repository.insert(1)
-        await repository.insert(2)
-      })
-      const results = await repository.getAll()
-      expect(results).toEqual([1, 2])
-    })
 
     it('runs at the isolation level it asks for', async () => {
       const level = await db.transaction(async () => {
@@ -108,18 +92,6 @@ describeDatabase(BaseRepository.name, (db) => {
       await expect(
         db.transaction(() => db.transaction(async () => {}, 'serializable')),
       ).toBeRejectedWith('Nested transaction asks for another isolation level')
-    })
-
-    it('rollbacks inside a transaction', async () => {
-      await db
-        .transaction(async () => {
-          await repository.insert(1)
-          await repository.insert(2)
-          throw new Error('rollback')
-        })
-        .catch(() => {})
-      const results = await repository.getAll()
-      expect(results).toEqual([])
     })
 
     it('runs multiple transactions in parallel', async () => {

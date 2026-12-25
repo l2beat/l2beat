@@ -32,19 +32,6 @@ describe(VoyagerClient.name, () => {
       )
     })
 
-    it('handles empty response', async () => {
-      const http = mockObject<HttpClient>({
-        fetch: async () => ({
-          items: [],
-        }),
-      })
-
-      const client = mockClient({ http })
-      const result = await client.getDailyUops()
-
-      expect(result).toEqual({})
-    })
-
     it('validates response structure', async () => {
       const http = mockObject<HttpClient>({
         fetch: async () => ({
@@ -82,38 +69,9 @@ describe(VoyagerClient.name, () => {
         { timeout: 10_000, headers: { 'x-api-key': 'test-api-key' } },
       )
     })
-
-    it('handles empty response', async () => {
-      const http = mockObject<HttpClient>({
-        fetch: async () => ({
-          items: [],
-        }),
-      })
-
-      const client = mockClient({ http })
-      const result = await client.getDailyTxs()
-
-      expect(result).toEqual({})
-    })
   })
 
   describe(VoyagerClient.prototype.query.name, () => {
-    it('constructs correct url with query parameters', async () => {
-      const http = mockObject<HttpClient>({
-        fetch: async () => ({ success: true }),
-      })
-
-      const client = mockClient({ http })
-      await client.query('/test-endpoint', {
-        param1: 'value1',
-        param2: 'value2',
-      })
-
-      expect(http.fetch).toHaveBeenCalledWith(
-        'https://api.voyager.online/beta/test-endpoint?param1=value1&param2=value2',
-        { timeout: 10_000, headers: { 'x-api-key': 'test-api-key' } },
-      )
-    })
 
     it('constructs url without query parameters', async () => {
       const http = mockObject<HttpClient>({

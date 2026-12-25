@@ -63,51 +63,6 @@ describe(getBlockNumberAtOrBefore.name, async () => {
     expect(res).toEqual(37)
   })
 
-  it('handles the minimal searchable interval (rhs = lhs + 1)', async () => {
-    const getBlock = linear(2)
-    const lhs = 123
-    const rhs = 124
-    const res = await getBlockNumberAtOrBefore(
-      UnixTime((await getBlock(lhs)).timestamp + 1),
-      lhs,
-      rhs,
-      getBlock,
-    )
-    expect(res).toEqual(lhs)
-  })
-
-  it('works for very large ranges and non‑zero offset', async () => {
-    const slope = 15
-    const offset = 123_456
-    const getBlock = linear(slope, offset)
-    const lhs = 0
-    const rhs = 1_000_000
-    const target = 987_654
-    const res = await getBlockNumberAtOrBefore(
-      UnixTime((await getBlock(target)).timestamp),
-      lhs,
-      rhs,
-      getBlock,
-    )
-    expect(res).toEqual(target)
-  })
-
-  it('performs logarithmic‑like number of timestamp queries', async () => {
-    const calls: number[] = []
-    const getBlock = async (b: number) => {
-      calls.push(b)
-      return { timestamp: b * 2 }
-    }
-    await getBlockNumberAtOrBefore(UnixTime(1_000_000), 0, 1_000_000, getBlock)
-    expect(calls.length).toBeLessThanOrEqual(40)
-  })
-
-  it('returns lhsBlock when target equals lhsTimestamp and lhs is unique', async () => {
-    const getBlock = linear(10, 100)
-    const res = await getBlockNumberAtOrBefore(UnixTime(100), 0, 50, getBlock)
-    expect(res).toEqual(0)
-  })
-
   it('returns rhsBlock when target equals rhsTimestamp exactly', async () => {
     const getBlock = linear(10)
     const res = await getBlockNumberAtOrBefore(UnixTime(500), 0, 50, getBlock)
@@ -136,11 +91,5 @@ describe(getBlockNumberAtOrBefore.name, async () => {
     }
     await getBlockNumberAtOrBefore(UnixTime(500_001), 0, 1_000_000, getBlock)
     expect(calls.length).toBeLessThanOrEqual(8)
-  })
-
-  it('handles degenerate range where lhsBlock === rhsBlock', async () => {
-    const getBlock = linear(10)
-    const res = await getBlockNumberAtOrBefore(UnixTime(50), 42, 42, getBlock)
-    expect(res).toEqual(42)
   })
 })

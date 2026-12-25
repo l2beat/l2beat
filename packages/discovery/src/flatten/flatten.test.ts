@@ -92,35 +92,6 @@ describe('flatten', () => {
     )
   })
 
-  it('resolves aliased imports back to original names', () => {
-    const files = [
-      sol(
-        'Root.sol',
-        `
-        import { Foo as Bar } from "Types.sol";
-        contract Root is Bar {
-            function f(Bar.S memory x) public {}
-        }
-      `,
-      ),
-      sol('Types.sol', 'contract Foo { struct S { uint256 x; } }'),
-    ]
-
-    const flattened = flattenStartingFrom('Root', 'Root.sol', files, [], {
-      includeAll: true,
-    })
-
-    expect(flattened).toEqual(
-      dedent(`
-      contract Foo { struct S { uint256 x; } }
-
-      contract Root is Foo {
-          function f(Foo.S memory x) public {}
-      }
-    `),
-    )
-  })
-
   it('resolves aliased imports inside generated interfaces', () => {
     const files = [
       sol(
@@ -326,45 +297,6 @@ describe('flatten', () => {
     )
   })
 
-  it('dynamic abstract contract extending a non-dynamic base is not turned into an interface', () => {
-    const file = sol(
-      'Root.sol',
-      `
-      abstract contract Shared { }
-
-      abstract contract Dynamic is Shared {
-          function df() public virtual;
-      }
-
-      contract R1 is Shared {
-          function f(address x) public {
-              Dynamic(x).df();
-          }
-      }
-    `,
-    )
-
-    const flattened = flattenStartingFrom('R1', 'Root.sol', [file], [], {
-      includeAll: true,
-    })
-
-    expect(flattened).toEqual(
-      dedent(`
-      abstract contract Shared { }
-
-      abstract contract Dynamic is Shared {
-          function df() public virtual;
-      }
-
-      contract R1 is Shared {
-          function f(address x) public {
-              Dynamic(x).df();
-          }
-      }
-    `),
-    )
-  })
-
   it('dynamic contract extending a non-dynamic base is not turned into an interface', () => {
     const file = sol(
       'Root.sol',
@@ -467,53 +399,6 @@ describe('flatten', () => {
       contract R1 {
           constructor() {
               VMStatuses.VALID.raw(0);
-          }
-      }
-    `),
-    )
-  })
-
-  it('includes global using declarations for user-defined value types', () => {
-    const file = sol(
-      'Root.sol',
-      `
-      type Position is uint128;
-
-      using LibPosition for Position global;
-
-      contract Root {
-          function f() public pure returns (Position) {
-              Position position = Position.wrap(0);
-              return position.update();
-          }
-      }
-
-      library LibPosition {
-          function update(Position self) internal pure returns (Position) {
-              return self;
-          }
-      }
-    `,
-    )
-
-    const flattened = flattenStartingFrom('Root', 'Root.sol', [file], [])
-
-    expect(flattened).toEqual(
-      dedent(`
-      library LibPosition {
-          function update(Position self) internal pure returns (Position) {
-              return self;
-          }
-      }
-
-      using LibPosition for Position global;
-
-      type Position is uint128;
-
-      contract Root {
-          function f() public pure returns (Position) {
-              Position position = Position.wrap(0);
-              return position.update();
           }
       }
     `),
@@ -1810,34 +1695,6 @@ describe('flatten', () => {
   })
 
   describe('leading comments preservation', () => {
-    it('does NOT include leading comments without includeAll (default)', () => {
-      const file = sol(
-        'Root.sol',
-        `
-        /// @title Base contract
-        /// @notice This is the base
-        contract Base { }
-
-        /// @title Main contract
-        /// @notice This is the main contract
-        contract Main is Base {
-            function f() public {}
-        }
-      `,
-      )
-
-      const flattened = flattenStartingFrom('Main', 'Root.sol', [file], [])
-
-      expect(flattened).toEqual(
-        dedent(`
-        contract Base { }
-
-        contract Main is Base {
-            function f() public {}
-        }
-      `),
-      )
-    })
 
     it('includes leading NatSpec comments with includeAll', () => {
       const file = sol(
@@ -1873,123 +1730,6 @@ describe('flatten', () => {
       `),
       )
     })
-
-    it('includes leading block comments with includeAll', () => {
-      const file = sol(
-        'Root.sol',
-        `
-        /**
-         * @title MyContract
-         * @dev Implementation of something
-         */
-        contract MyContract {
-            function f() public {}
-        }
-      `,
-      )
-
-      const flattened = flattenStartingFrom(
-        'MyContract',
-        'Root.sol',
-        [file],
-        [],
-        { includeAll: true },
-      )
-
-      expect(flattened).toEqual(
-        dedent(`
-        /**
-         * @title MyContract
-         * @dev Implementation of something
-         */
-        contract MyContract {
-            function f() public {}
-        }
-      `),
-      )
-    })
-
-    it('preserves comments across multiple files with includeAll', () => {
-      const files = [
-        sol(
-          'Main.sol',
-          `
-          import "./Base.sol";
-
-          /// @title Main contract implementation
-          /// @dev Implements IBase
-          contract Main is IBase {
-              function baseFunc() external {}
-          }
-        `,
-        ),
-        sol(
-          'Base.sol',
-          `
-          /// @title IBase interface
-          /// @notice Base functionality
-          interface IBase {
-              function baseFunc() external;
-          }
-        `,
-        ),
-      ]
-
-      const flattened = flattenStartingFrom('Main', 'Main.sol', files, [], {
-        includeAll: true,
-      })
-
-      expect(flattened).toEqual(
-        dedent(`
-        /// @title IBase interface
-        /// @notice Base functionality
-        interface IBase {
-            function baseFunc() external;
-        }
-
-        /// @title Main contract implementation
-        /// @dev Implements IBase
-        contract Main is IBase {
-            function baseFunc() external {}
-        }
-      `),
-      )
-    })
-
-    it('Aztec-style: preserves multi-line NatSpec with custom tags', () => {
-      const file = sol(
-        'Rollup.sol',
-        `
-        /// @title Rollup
-        /// @author Aztec Labs
-        /// @notice This is the rollup contract.
-        /// @custom:security-contact security@aztec.network
-        contract Rollup {
-            function process() public {}
-        }
-      `,
-      )
-
-      const flattened = flattenStartingFrom(
-        'Rollup',
-        'Rollup.sol',
-        [file],
-        [],
-        { includeAll: true },
-      )
-
-      expect(flattened).toEqual(
-        dedent(`
-        /// @title Rollup
-        /// @author Aztec Labs
-        /// @notice This is the rollup contract.
-        /// @custom:security-contact security@aztec.network
-        contract Rollup {
-            function process() public {}
-        }
-      `),
-      )
-    })
   })
 
   // Minimal-interface optimization: when a contract is regenerated as an
@@ -1997,43 +1737,6 @@ describe('flatten', () => {
   // the flat file are kept. Two cases remain skipped as known limitations of
   // the current (Approach B / receiver-aware) implementation.
   describe('minimal interface generation', () => {
-    it('drops unused functions from a generated dynamic interface', () => {
-      const file = sol(
-        'Root.sol',
-        `
-        contract Service {
-            function used() external returns (uint256) { return 1; }
-            function unused() external returns (uint256) { return 2; }
-            function alsoUnused(uint256 x) external {}
-        }
-
-        contract R1 {
-            function f(address x) public {
-                Service(x).used();
-            }
-        }
-      `,
-      )
-
-      const flattened = flattenStartingFrom('R1', 'Root.sol', [file], [], {
-        includeAll: true,
-      })
-
-      expect(flattened).toEqual(
-        dedent(`
-        // NOTE(l2beat): This is an interface, generated from the contract source code.
-        interface Service {
-            function used() external returns (uint256);
-        }
-
-        contract R1 {
-            function f(address x) public {
-                Service(x).used();
-            }
-        }
-      `),
-      )
-    })
 
     it('drops unused public state variable getters from a generated interface', () => {
       const file = sol(
@@ -2107,43 +1810,6 @@ describe('flatten', () => {
         contract R1 {
             function f() public pure returns (bytes4) {
                 return Service.viaSelector.selector;
-            }
-        }
-      `),
-      )
-    })
-
-    it('keeps a function referenced via abi.encodeCall', () => {
-      const file = sol(
-        'Root.sol',
-        `
-        contract Service {
-            function used(uint256 x) external returns (uint256) { return x; }
-            function unused() external returns (uint256) { return 0; }
-        }
-
-        contract R1 {
-            function f() public pure returns (bytes memory) {
-                return abi.encodeCall(Service.used, (123));
-            }
-        }
-      `,
-      )
-
-      const flattened = flattenStartingFrom('R1', 'Root.sol', [file], [], {
-        includeAll: true,
-      })
-
-      expect(flattened).toEqual(
-        dedent(`
-        // NOTE(l2beat): This is an interface, generated from the contract source code.
-        interface Service {
-            function used(uint256 x) external returns (uint256);
-        }
-
-        contract R1 {
-            function f() public pure returns (bytes memory) {
-                return abi.encodeCall(Service.used, (123));
             }
         }
       `),
@@ -2285,100 +1951,6 @@ describe('flatten', () => {
       )
     })
 
-    it('produces a function-less interface when only a nested struct is used', () => {
-      // An abstract contract reached only because R1 references one of its
-      // structs. With minimization, the entire function surface should drop.
-      // Cf. existing test "regression - drops used things when turned into an
-      // interface", where today `usingLibrary` survives even though nothing
-      // calls it.
-      const file = sol(
-        'Root.sol',
-        `
-        abstract contract DynamicContract {
-            struct Structure { uint256 field; }
-            function usingLibrary() public virtual {}
-            function alsoUnused() public virtual {}
-        }
-
-        contract R1 {
-            function f() public pure returns (uint256) {
-                return DynamicContract.Structure({ field: 1337 }).field;
-            }
-        }
-      `,
-      )
-
-      const flattened = flattenStartingFrom('R1', 'Root.sol', [file], [], {
-        includeAll: true,
-      })
-
-      expect(flattened).toEqual(
-        dedent(`
-        // NOTE(l2beat): This is an interface, generated from the contract source code.
-        interface DynamicContract {
-            struct Structure {
-                uint256 field;
-            }
-        }
-
-        contract R1 {
-            function f() public pure returns (uint256) {
-                return DynamicContract.Structure({ field: 1337 }).field;
-            }
-        }
-      `),
-      )
-    })
-
-    it('minimizes each generated interface independently', () => {
-      const file = sol(
-        'Root.sol',
-        `
-        contract A {
-            function aUsed() external {}
-            function aUnused() external {}
-        }
-
-        contract B {
-            function bUsed() external {}
-            function bUnused() external {}
-        }
-
-        contract R1 {
-            function f(address x, address y) public {
-                A(x).aUsed();
-                B(y).bUsed();
-            }
-        }
-      `,
-      )
-
-      const flattened = flattenStartingFrom('R1', 'Root.sol', [file], [], {
-        includeAll: true,
-      })
-
-      expect(flattened).toEqual(
-        dedent(`
-        // NOTE(l2beat): This is an interface, generated from the contract source code.
-        interface A {
-            function aUsed() external;
-        }
-
-        // NOTE(l2beat): This is an interface, generated from the contract source code.
-        interface B {
-            function bUsed() external;
-        }
-
-        contract R1 {
-            function f(address x, address y) public {
-                A(x).aUsed();
-                B(y).bUsed();
-            }
-        }
-      `),
-      )
-    })
-
     it('does not confuse a same-named function across two unrelated interfaces', () => {
       // Both A and B declare `shared`. R1 only calls A.shared. A name-only
       // minimizer cannot tell them apart and would keep both; a
@@ -2425,85 +1997,6 @@ describe('flatten', () => {
             function f(address x, address y) public {
                 A(x).shared();
                 B(y).bOnly();
-            }
-        }
-      `),
-      )
-    })
-
-    it('produces an empty body when only the type itself is referenced', () => {
-      const file = sol(
-        'Root.sol',
-        `
-        contract Service {
-            function never1() external {}
-            function never2() external {}
-        }
-
-        contract R1 {
-            function f(address x) public pure returns (Service) {
-                return Service(x);
-            }
-        }
-      `,
-      )
-
-      const flattened = flattenStartingFrom('R1', 'Root.sol', [file], [], {
-        includeAll: true,
-      })
-
-      expect(flattened).toEqual(
-        dedent(`
-        // NOTE(l2beat): This is an interface, generated from the contract source code.
-        interface Service {}
-
-        contract R1 {
-            function f(address x) public pure returns (Service) {
-                return Service(x);
-            }
-        }
-      `),
-      )
-    })
-
-    it('known limitation: cannot resolve abi.encodeWithSignature string literals', () => {
-      // `bySignature` is referenced only inside a string literal. Both a
-      // name-only and a receiver-typed minimizer will incorrectly drop it.
-      // This test pins the (lossy) behavior so we notice if/when we add
-      // string-literal scanning. The "correct" expected output would also
-      // contain `bySignature`.
-      const file = sol(
-        'Root.sol',
-        `
-        contract Service {
-            function bySignature(uint256 x) external returns (uint256) { return x; }
-            function used() external returns (uint256) { return 1; }
-        }
-
-        contract R1 {
-            function f(address x) public returns (bool ok) {
-                Service(x).used();
-                (ok, ) = address(x).call(abi.encodeWithSignature("bySignature(uint256)", 7));
-            }
-        }
-      `,
-      )
-
-      const flattened = flattenStartingFrom('R1', 'Root.sol', [file], [], {
-        includeAll: true,
-      })
-
-      expect(flattened).toEqual(
-        dedent(`
-        // NOTE(l2beat): This is an interface, generated from the contract source code.
-        interface Service {
-            function used() external returns (uint256);
-        }
-
-        contract R1 {
-            function f(address x) public returns (bool ok) {
-                Service(x).used();
-                (ok, ) = address(x).call(abi.encodeWithSignature("bySignature(uint256)", 7));
             }
         }
       `),

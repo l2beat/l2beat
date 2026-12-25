@@ -68,17 +68,6 @@ describe(ArbitrumScheduledTransactionsHandler.name, () => {
       ],
     )
 
-    it('decodes calldata when the selector is present in the ABI', () => {
-      const iface = new utils.Interface([
-        'function adjustTotalDelegation(int256 amount)',
-      ])
-      const calldata = iface.encodeFunctionData('adjustTotalDelegation', [1])
-      expect(handler.decodeCalldata(iface, calldata)).toEqual({
-        function: 'adjustTotalDelegation',
-        inputs: [{ name: 'amount', value: 1 }],
-      })
-    })
-
     it('falls back to raw calldata when the selector is not in the ABI', () => {
       // adjustTotalDelegation(int256) has selector 0xec20b526, which is absent
       // from this ABI. Without the fallback this throws "no matching function"

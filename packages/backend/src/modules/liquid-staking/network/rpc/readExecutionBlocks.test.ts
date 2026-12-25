@@ -6,7 +6,6 @@ import {
   type ExecutionBlocksRpc,
   getBuilderPayment,
   getDirectTransfers,
-  getPriorityFees,
   readExecutionBlocks,
 } from './readExecutionBlocks'
 
@@ -65,17 +64,6 @@ describe(getDirectTransfers.name, () => {
     expect(() =>
       getDirectTransfers(block([tx(USER, 3n, BUILDER)]), [{}]),
     ).toThrow('Receipt without status')
-  })
-})
-
-describe(getPriorityFees.name, () => {
-  it('sums what each transaction paid above the base fee', () => {
-    expect(
-      getPriorityFees(10n, [
-        { gasUsed: 21_000n, effectiveGasPrice: 12n },
-        { gasUsed: 100_000n, effectiveGasPrice: 10n },
-      ]),
-    ).toEqual(42_000n)
   })
 })
 

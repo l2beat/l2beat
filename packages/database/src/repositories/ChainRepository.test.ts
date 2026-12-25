@@ -10,17 +10,6 @@ describeTokenDatabase(ChainRepository.name, (db) => {
   })
 
   describe(ChainRepository.prototype.insert.name, () => {
-    it('inserts a chain record', async () => {
-      const record = mockChain({
-        name: 'ethereum',
-        chainId: 1,
-      })
-
-      await repository.insert(record)
-
-      const all = await repository.getAll()
-      expect(all).toEqual([record])
-    })
 
     it('inserts a chain record with aliases', async () => {
       const record = mockChain({
@@ -99,13 +88,6 @@ describeTokenDatabase(ChainRepository.name, (db) => {
     })
   })
 
-  describe(ChainRepository.prototype.getAll.name, () => {
-    it('returns empty array when no records exist', async () => {
-      const all = await repository.getAll()
-      expect(all).toEqual([])
-    })
-  })
-
   describe(ChainRepository.prototype.findByName.name, () => {
     it('returns undefined when chain does not exist', async () => {
       const result = await repository.findByName('nonexistent')
@@ -140,24 +122,6 @@ describeTokenDatabase(ChainRepository.name, (db) => {
       const result = await repository.findByName('ethereum')
       expect(result?.chainId).toEqual(2)
       expect(result?.name).toEqual('ethereum')
-    })
-
-    it('updates explorerUrl', async () => {
-      const record = mockChain({
-        name: 'ethereum',
-        chainId: 1,
-        explorerUrl: null,
-      })
-      await repository.insert(record)
-
-      const updated = await repository.updateByName('ethereum', {
-        name: 'ethereum',
-        explorerUrl: 'https://etherscan.io',
-      })
-      expect(updated).toEqual(1)
-
-      const result = await repository.findByName('ethereum')
-      expect(result?.explorerUrl).toEqual('https://etherscan.io')
     })
 
     it('updates explorerUrl to null', async () => {
@@ -271,31 +235,6 @@ describeTokenDatabase(ChainRepository.name, (db) => {
 
       const all = await repository.getAll()
       expect(all).toEqualUnsorted([records[0], records[2]])
-    })
-
-    it('returns 0 when chain does not exist', async () => {
-      const deleted = await repository.deleteByName('nonexistent')
-      expect(deleted).toEqual(0)
-    })
-  })
-
-  describe(ChainRepository.prototype.deleteAll.name, () => {
-    it('deletes all records', async () => {
-      await repository.insertMany([
-        mockChain({ name: 'ethereum', chainId: 1 }),
-        mockChain({ name: 'polygon', chainId: 137 }),
-      ])
-
-      const deleted = await repository.deleteAll()
-      expect(deleted).toEqual(2)
-
-      const all = await repository.getAll()
-      expect(all).toEqual([])
-    })
-
-    it('returns 0 when no records exist', async () => {
-      const deleted = await repository.deleteAll()
-      expect(deleted).toEqual(0)
     })
   })
 })

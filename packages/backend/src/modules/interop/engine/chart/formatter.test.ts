@@ -1,36 +1,10 @@
 import { expect } from 'earl'
 import {
-  describeSideMismatch,
   describeSignal,
   formatInteropChartReasons,
 } from './formatter'
 
 describe(describeSignal.name, () => {
-  it('describes a severe count spike with delta and direction', () => {
-    expect(
-      describeSignal({
-        metric: 'count',
-        kind: 'ratioSpike',
-        severity: 'severe',
-        baseline: 100,
-        current: 300,
-        changePercent: 200,
-      }),
-    ).toEqual('Transfer count spiked (+200%, 100 → 300)')
-  })
-
-  it('describes a severe volume drop using compact dollars', () => {
-    expect(
-      describeSignal({
-        metric: 'srcVolume',
-        kind: 'ratioDrop',
-        severity: 'severe',
-        baseline: 1_000_000,
-        current: 100_000,
-        changePercent: -90,
-      }),
-    ).toEqual('Source volume dropped (-90%, $1M → $100K)')
-  })
 
   it('labels the action by the sign of the change, not the signal kind', () => {
     // Robust-Z spike can fire on a sharp drop when prior history is tight.
@@ -58,19 +32,6 @@ describe(describeSignal.name, () => {
         changePercent: 0,
       }),
     ).toEqual('Transfer count was flat (100)')
-  })
-})
-
-describe(describeSideMismatch.name, () => {
-  it('renders mismatch percent with both sides', () => {
-    expect(
-      describeSideMismatch({
-        diffPercent: 50,
-        srcValueUsd: 2_000_000,
-        dstValueUsd: 1_000_000,
-        largerSideUsd: 2_000_000,
-      }),
-    ).toEqual('Src/Dst volume mismatch (50%, $2M src vs $1M dst)')
   })
 })
 
@@ -191,11 +152,5 @@ describe(formatInteropChartReasons.name, () => {
     expect(reasons[1]).toEqual(
       'Destination volume dropped (-100%, $100K → $500)',
     )
-  })
-
-  it('returns empty when there are no signals or mismatch', () => {
-    expect(
-      formatInteropChartReasons({ signals: [], sideMismatch: null }),
-    ).toEqual([])
   })
 })

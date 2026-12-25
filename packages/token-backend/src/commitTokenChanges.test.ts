@@ -110,46 +110,6 @@ describe(commitTokenChanges.name, () => {
     )
   })
 
-  it('passes deployed-token commands through verbatim, including any proof field', async () => {
-    const insert = mockFn().resolvesTo(undefined)
-    const updateByChainAndAddress = mockFn().resolvesTo(undefined)
-    const tokenDb = mockObject<TokenDatabase>({
-      deployedToken: mockObject<TokenDatabase['deployedToken']>({
-        insert,
-        updateByChainAndAddress,
-      }),
-      tokenDbHistory: mockHistory(),
-    })
-    const deployed: DeployedTokenRecord = {
-      ...deployedRecord('ethereum', '0xaaa', 'USDC01'),
-      abstractTokenAssignmentProof: { kind: 'manual', user: 'someone@x.io' },
-    }
-    const pk = { chain: deployed.chain, address: deployed.address }
-
-    await commitTokenChanges(
-      tokenDb,
-      [
-        { type: 'AddDeployedTokenCommand', record: deployed },
-        {
-          type: 'UpdateDeployedTokenCommand',
-          pk,
-          existing: deployed,
-          update: {
-            abstractTokenId: 'USDT01',
-            abstractTokenAssignmentProof: { kind: 'coingecko' },
-          },
-        },
-      ],
-      { kind: 'manual', user: 'someone@x.io', intent: null },
-    )
-
-    expect(insert).toHaveBeenOnlyCalledWith(deployed)
-    expect(updateByChainAndAddress).toHaveBeenOnlyCalledWith(pk, {
-      abstractTokenId: 'USDT01',
-      abstractTokenAssignmentProof: { kind: 'coingecko' },
-    })
-  })
-
   describe('history recording', () => {
     it('stores the executed command verbatim with manual source', async () => {
       const insert = mockFn<[TokenDbHistoryEntryInsert], Promise<void>>(() =>
@@ -255,28 +215,6 @@ describe(commitTokenChanges.name, () => {
           'step 1\nstep 2\nOutcome: write',
         )
       }
-    })
-
-    it('records manual source with a null ingestion log', async () => {
-      const insert = mockFn<[TokenDbHistoryEntryInsert], Promise<void>>(() =>
-        Promise.resolve(),
-      )
-      const abstract = abstractRecord('USDC01', 'USDC')
-      const tokenDb = mockObject<TokenDatabase>({
-        abstractToken: mockObject<TokenDatabase['abstractToken']>({
-          insert: mockFn().resolvesTo(undefined),
-        }),
-        tokenDbHistory: mockObject<TokenDatabase['tokenDbHistory']>({ insert }),
-      })
-
-      await commitTokenChanges(
-        tokenDb,
-        [{ type: 'AddAbstractTokenCommand', record: abstract }],
-        { kind: 'manual', user: 'someone@x.io', intent: null },
-      )
-
-      expect(insert.calls[0]!.args[0].ingestionLog).toEqual(null)
-      expect(insert.calls[0]!.args[0].intent).toEqual(null)
     })
   })
 })

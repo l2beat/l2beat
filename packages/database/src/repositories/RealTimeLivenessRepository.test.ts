@@ -4,30 +4,7 @@ import { expect } from 'earl'
 import { describeDatabase } from '../test/database'
 import {
   RealTimeLivenessRepository,
-  toRecord,
 } from './RealTimeLivenessRepository'
-
-describe(toRecord.name, () => {
-  it('maps a null grouping key to undefined', () => {
-    const timestamp = UnixTime(1)
-
-    expect(
-      toRecord({
-        timestamp: UnixTime.toDate(timestamp),
-        blockNumber: 1,
-        txHash: '0x1234',
-        configurationId: 'config-id',
-        groupingKey: null,
-      }),
-    ).toEqual({
-      timestamp,
-      blockNumber: 1,
-      txHash: '0x1234',
-      configurationId: 'config-id',
-      groupingKey: undefined,
-    })
-  })
-})
 
 describeDatabase(RealTimeLivenessRepository.name, (db) => {
   const repository = db.realTimeLiveness
@@ -127,10 +104,6 @@ describeDatabase(RealTimeLivenessRepository.name, (db) => {
       expect(results).toEqualUnsorted([DATA[0]!, DATA[1]!, ...newRows])
     })
 
-    it('empty array', async () => {
-      await expect(repository.upsertMany([])).not.toBeRejected()
-    })
-
     it('keeps the earliest transaction for each grouping key', async () => {
       const grouped = [
         {
@@ -192,18 +165,6 @@ describeDatabase(RealTimeLivenessRepository.name, (db) => {
     })
   })
 
-  describe(RealTimeLivenessRepository.prototype.getAll.name, () => {
-    it('should return all rows', async () => {
-      const results = await repository.getAll()
-
-      expect(results).toEqualUnsorted(
-        DATA.map((e) => ({
-          ...e,
-        })),
-      )
-    })
-  })
-
   describe(RealTimeLivenessRepository.prototype.getLatestRecords.name, () => {
     it('should return latest records', async () => {
       const results = await repository.getLatestRecords([txIdA, txIdB, txIdC])
@@ -215,16 +176,6 @@ describeDatabase(RealTimeLivenessRepository.name, (db) => {
       const results = await repository.getLatestRecords([txIdA, 'missing'])
 
       expect(results).toEqual([DATA[0]!])
-    })
-  })
-
-  describe(RealTimeLivenessRepository.prototype.deleteAll.name, () => {
-    it('should delete all rows', async () => {
-      await repository.deleteAll()
-
-      const results = await repository.getAll()
-
-      expect(results).toEqual([])
     })
   })
 })

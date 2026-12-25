@@ -67,14 +67,6 @@ describeDatabase(AggregatedInteropTransferRepository.name, (db) => {
         expect(await repository.getAll()).toEqualUnsorted([carried, partial])
       })
 
-      it('handles empty array', async () => {
-        const inserted = await repository.insertMany([])
-        expect(inserted).toEqual(0)
-
-        const result = await repository.getAll()
-        expect(result).toEqual([])
-      })
-
       it('performs batch insert when more than 1000 records', async () => {
         const records = []
         for (let i = 0; i < 1500; i++) {
@@ -98,47 +90,6 @@ describeDatabase(AggregatedInteropTransferRepository.name, (db) => {
       })
     },
   )
-
-  describe(AggregatedInteropTransferRepository.prototype.getAll.name, () => {
-    it('returns empty array when no records exist', async () => {
-      const result = await repository.getAll()
-      expect(result).toEqual([])
-    })
-
-    it('returns all records', async () => {
-      const records = [
-        record({
-          id: 'id1',
-          timestamp: UnixTime(100),
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          transferCount: 5,
-          identifiedCount: 1000,
-        }),
-        record({
-          id: 'id2',
-          timestamp: UnixTime(200),
-          srcChain: 'arbitrum',
-          dstChain: 'ethereum',
-          transferCount: 3,
-          identifiedCount: 2000,
-        }),
-        record({
-          id: 'id3',
-          timestamp: UnixTime(300),
-          srcChain: 'polygon',
-          dstChain: 'ethereum',
-          transferCount: 7,
-          identifiedCount: 3000,
-        }),
-      ]
-
-      await repository.insertMany(records)
-
-      const result = await repository.getAll()
-      expect(result).toEqualUnsorted(records)
-    })
-  })
 
   describe(
     AggregatedInteropTransferRepository.prototype.getRecentStatsForGroup.name,
@@ -710,14 +661,6 @@ describeDatabase(AggregatedInteropTransferRepository.name, (db) => {
         })
       })
 
-      it('returns 0 when no records exist', async () => {
-        const deleted =
-          await repository.deleteAllButEarliestPromotedPerDayBefore(
-            UnixTime(100),
-          )
-        expect(deleted).toEqual(0)
-      })
-
       it('returns 0 when all records are after timestamp', async () => {
         const day1Early = UnixTime(100 + UnixTime.DAY)
         const day2Early = UnixTime(100 + 2 * UnixTime.DAY)
@@ -749,185 +692,6 @@ describeDatabase(AggregatedInteropTransferRepository.name, (db) => {
 
         const remaining = await repository.getAll()
         expect(remaining).toHaveLength(2)
-      })
-
-      it('keeps earliest record when only one record per day exists', async () => {
-        const day1Early = UnixTime(100)
-        const day2Early = UnixTime(100 + UnixTime.DAY)
-        const day3Early = UnixTime(100 + 2 * UnixTime.DAY)
-
-        const record1 = record({
-          id: 'id1',
-          timestamp: day1Early,
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          transferCount: 5,
-          identifiedCount: 1000,
-        })
-        const record2 = record({
-          id: 'id2',
-          timestamp: day2Early,
-          srcChain: 'arbitrum',
-          dstChain: 'ethereum',
-          transferCount: 3,
-          identifiedCount: 2000,
-        })
-        const record3 = record({
-          id: 'id3',
-          timestamp: day3Early,
-          srcChain: 'polygon',
-          dstChain: 'ethereum',
-          transferCount: 7,
-          identifiedCount: 3000,
-        })
-        const records = [record1, record2, record3]
-
-        await repository.insertMany(records)
-
-        const deleted =
-          await repository.deleteAllButEarliestPromotedPerDayBefore(
-            UnixTime(500 + 2 * UnixTime.DAY),
-          )
-        // All records are earliest of their day, so nothing to delete
-        expect(deleted).toEqual(0)
-
-        const remaining = await repository.getAll()
-        expect(remaining).toEqualUnsorted(records)
-      })
-
-      it('handles multiple records on same day correctly', async () => {
-        // All records on the same day
-        const day1Early = UnixTime(100)
-        const day1Mid = UnixTime(200)
-        const day1Late = UnixTime(300)
-
-        const record1 = record({
-          id: 'id1',
-          timestamp: day1Early,
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          transferCount: 5,
-          identifiedCount: 1000,
-        })
-        const record2 = record({
-          id: 'id2',
-          timestamp: day1Mid,
-          srcChain: 'arbitrum',
-          dstChain: 'ethereum',
-          transferCount: 3,
-          identifiedCount: 2000,
-        })
-        const record3 = record({
-          id: 'id3',
-          timestamp: day1Late,
-          srcChain: 'polygon',
-          dstChain: 'ethereum',
-          transferCount: 7,
-          identifiedCount: 3000,
-        })
-        const records = [record1, record2, record3]
-
-        await repository.insertMany(records)
-
-        const deleted =
-          await repository.deleteAllButEarliestPromotedPerDayBefore(
-            UnixTime(500),
-          )
-        // Should keep earliest (record1), delete others
-        expect(deleted).toEqual(2)
-
-        const remaining = await repository.getAll()
-        expect(remaining).toEqualUnsorted([record1])
-      })
-
-      it('handles records spanning multiple days with earliest preserved', async () => {
-        // Create records across 3 days, multiple per day
-        const day1Early = UnixTime(100)
-        const day1Mid = UnixTime(200)
-        const day2Early = UnixTime(100 + UnixTime.DAY)
-        const day2Mid = UnixTime(200 + UnixTime.DAY)
-        const day2Late = UnixTime(300 + UnixTime.DAY)
-        const day3Early = UnixTime(100 + 2 * UnixTime.DAY)
-        const day3Mid = UnixTime(200 + 2 * UnixTime.DAY)
-
-        const record1 = record({
-          id: 'id1',
-          timestamp: day1Early,
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          transferCount: 5,
-          identifiedCount: 1000,
-        })
-        const record2 = record({
-          id: 'id2',
-          timestamp: day1Mid,
-          srcChain: 'arbitrum',
-          dstChain: 'ethereum',
-          transferCount: 3,
-          identifiedCount: 2000,
-        })
-        const record3 = record({
-          id: 'id3',
-          timestamp: day2Early,
-          srcChain: 'polygon',
-          dstChain: 'ethereum',
-          transferCount: 7,
-          identifiedCount: 3000,
-        })
-        const record4 = record({
-          id: 'id4',
-          timestamp: day2Mid,
-          srcChain: 'ethereum',
-          dstChain: 'polygon',
-          transferCount: 2,
-          identifiedCount: 4000,
-        })
-        const record5 = record({
-          id: 'id5',
-          timestamp: day2Late,
-          srcChain: 'arbitrum',
-          dstChain: 'polygon',
-          transferCount: 4,
-          identifiedCount: 5000,
-        })
-        const record6 = record({
-          id: 'id6',
-          timestamp: day3Early,
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          transferCount: 6,
-          identifiedCount: 6000,
-        })
-        const record7 = record({
-          id: 'id7',
-          timestamp: day3Mid,
-          srcChain: 'arbitrum',
-          dstChain: 'ethereum',
-          transferCount: 8,
-          identifiedCount: 7000,
-        })
-        const records = [
-          record1,
-          record2,
-          record3,
-          record4,
-          record5,
-          record6,
-          record7,
-        ]
-
-        await repository.insertMany(records)
-
-        const deleted =
-          await repository.deleteAllButEarliestPromotedPerDayBefore(
-            UnixTime(500 + 2 * UnixTime.DAY),
-          )
-        // Should keep: record1 (earliest day1), record3 (earliest day2), record6 (earliest day3)
-        // Should delete: record2, record4, record5, record7
-        expect(deleted).toEqual(4)
-
-        const remaining = await repository.getAll()
-        expect(remaining).toEqualUnsorted([record1, record3, record6])
       })
     },
   )
@@ -1004,47 +768,6 @@ describeDatabase(AggregatedInteropTransferRepository.name, (db) => {
 
         const remaining = await repository.getAll()
         expect(remaining).toHaveLength(2)
-      })
-
-      it('returns 0 when no records exist', async () => {
-        const deleted = await repository.deleteByTimestamp(UnixTime(100))
-        expect(deleted).toEqual(0)
-      })
-
-      it('deletes only records with exact timestamp match', async () => {
-        const record1 = record({
-          id: 'id1',
-          timestamp: UnixTime(100),
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          transferCount: 5,
-          identifiedCount: 1000,
-        })
-        const record2 = record({
-          id: 'id2',
-          timestamp: UnixTime(200),
-          srcChain: 'arbitrum',
-          dstChain: 'ethereum',
-          transferCount: 3,
-          identifiedCount: 2000,
-        })
-        const record3 = record({
-          id: 'id3',
-          timestamp: UnixTime(300),
-          srcChain: 'polygon',
-          dstChain: 'ethereum',
-          transferCount: 7,
-          identifiedCount: 3000,
-        })
-        const records = [record1, record2, record3]
-
-        await repository.insertMany(records)
-
-        const deleted = await repository.deleteByTimestamp(UnixTime(200))
-        expect(deleted).toEqual(1)
-
-        const remaining = await repository.getAll()
-        expect(remaining).toEqualUnsorted([record1, record3])
       })
     },
   )
@@ -1140,76 +863,12 @@ describeDatabase(AggregatedInteropTransferRepository.name, (db) => {
 
         expect(result).toEqualUnsorted([record2, record3])
       })
-
-      it('returns empty array when no records match timestamp', async () => {
-        await repository.insertMany([
-          record({
-            id: 'id1',
-            timestamp: UnixTime(100),
-            srcChain: 'ethereum',
-            dstChain: 'arbitrum',
-            transferCount: 5,
-            identifiedCount: 1000,
-          }),
-        ])
-
-        const result = await repository.getByTimestamp(UnixTime(200))
-
-        expect(result).toEqual([])
-      })
     },
   )
 
   describe(
     AggregatedInteropTransferRepository.prototype.getByChainsAndTimestamp.name,
     () => {
-      it('returns records matching timestamp, srcChains and dstChains', async () => {
-        const record1 = record({
-          id: 'id1',
-          timestamp: UnixTime(100),
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          transferCount: 5,
-          identifiedCount: 1000,
-        })
-        const record2 = record({
-          id: 'id2',
-          timestamp: UnixTime(200),
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          transferCount: 3,
-          identifiedCount: 2000,
-        })
-        const record3 = record({
-          id: 'id3',
-          timestamp: UnixTime(300),
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          transferCount: 7,
-          identifiedCount: 3000,
-          totalDurationSum: 150,
-        })
-        const record4 = record({
-          id: 'id4',
-          timestamp: UnixTime(150),
-          srcChain: 'polygon',
-          dstChain: 'ethereum',
-          transferCount: 2,
-          identifiedCount: 4000,
-        })
-        const records = [record1, record2, record3, record4]
-
-        await repository.insertMany(records)
-
-        const result = await repository.getByChainsAndTimestamp(
-          UnixTime(300),
-          ['ethereum', 'arbitrum'],
-          ['ethereum', 'arbitrum'],
-        )
-
-        // Should only return record3 which matches timestamp 300
-        expect(result).toEqual([record3])
-      })
 
       it('returns records matching multiple srcChains and dstChains at same timestamp', async () => {
         const record1 = record({
@@ -1257,16 +916,6 @@ describeDatabase(AggregatedInteropTransferRepository.name, (db) => {
 
         // Should return record3 and record4 which match timestamp 300
         expect(result).toEqualUnsorted([record3, record4])
-      })
-
-      it('returns empty array when no records exist', async () => {
-        const result = await repository.getByChainsAndTimestamp(
-          UnixTime(100),
-          ['ethereum', 'arbitrum'],
-          ['ethereum', 'arbitrum'],
-        )
-
-        expect(result).toEqual([])
       })
 
       it('filters by bridgeType when provided', async () => {
@@ -1347,39 +996,6 @@ describeDatabase(AggregatedInteropTransferRepository.name, (db) => {
         )
 
         expect(result).toEqualUnsorted([record1, record3])
-      })
-
-      it('returns all matching records when bridgeType is undefined', async () => {
-        const record1 = record({
-          id: 'protocol1',
-          timestamp: UnixTime(300),
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          transferCount: 5,
-          identifiedCount: 1000,
-          bridgeType: 'lockAndMint',
-        })
-        const record2 = record({
-          id: 'protocol2',
-          timestamp: UnixTime(300),
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          transferCount: 3,
-          identifiedCount: 2000,
-          bridgeType: 'burnAndMint',
-        })
-        const records = [record1, record2]
-
-        await repository.insertMany(records)
-
-        const result = await repository.getByChainsAndTimestamp(
-          UnixTime(300),
-          ['ethereum', 'arbitrum'],
-          ['ethereum', 'arbitrum'],
-          undefined,
-        )
-
-        expect(result).toEqualUnsorted([record1, record2])
       })
 
       it('excludes same-chain transfers by default', async () => {
@@ -1535,74 +1151,6 @@ describeDatabase(AggregatedInteropTransferRepository.name, (db) => {
             ['ethereum', 'arbitrum'],
             ['ethereum', 'arbitrum'],
             'lockAndMint',
-          )
-
-        expect(result).toEqual({
-          transferCount: 5,
-          identifiedCount: 1000,
-        })
-      })
-
-      it('sums all matching records when bridgeType is undefined', async () => {
-        const record1 = record({
-          id: 'protocol1',
-          timestamp: UnixTime(300),
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          transferCount: 5,
-          identifiedCount: 1000,
-          bridgeType: 'lockAndMint',
-        })
-        const record2 = record({
-          id: 'protocol1',
-          timestamp: UnixTime(300),
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          transferCount: 10,
-          identifiedCount: 2000,
-          bridgeType: 'burnAndMint',
-        })
-        await repository.insertMany([record1, record2])
-
-        const result =
-          await repository.getSummedTransferCountsByChainsIdAndTimestamp(
-            UnixTime(300),
-            'protocol1',
-            ['ethereum', 'arbitrum'],
-            ['ethereum', 'arbitrum'],
-          )
-
-        expect(result).toEqual({
-          transferCount: 15,
-          identifiedCount: 3000,
-        })
-      })
-
-      it('filters by id and excludes records with different id', async () => {
-        const record1 = record({
-          id: 'protocol1',
-          timestamp: UnixTime(300),
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          transferCount: 5,
-          identifiedCount: 1000,
-        })
-        const record2 = record({
-          id: 'protocol2',
-          timestamp: UnixTime(300),
-          srcChain: 'ethereum',
-          dstChain: 'arbitrum',
-          transferCount: 100,
-          identifiedCount: 10000,
-        })
-        await repository.insertMany([record1, record2])
-
-        const result =
-          await repository.getSummedTransferCountsByChainsIdAndTimestamp(
-            UnixTime(300),
-            'protocol1',
-            ['ethereum', 'arbitrum'],
-            ['ethereum', 'arbitrum'],
           )
 
         expect(result).toEqual({

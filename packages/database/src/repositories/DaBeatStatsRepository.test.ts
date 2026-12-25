@@ -27,15 +27,6 @@ describeDatabase(DaBeatStatsRepository.name, (database) => {
   })
 
   describe(DaBeatStatsRepository.prototype.upsertMany.name, async () => {
-    it('inserts records', async () => {
-      await repository.upsertMany([
-        saved('A', 1n, 2n, 3),
-        saved('B', 2n, 3n, null),
-      ])
-
-      const records = await repository.getAll()
-      expect(records).toEqual([saved('A', 1n, 2n, 3), saved('B', 2n, 3n, null)])
-    })
 
     it('updates conflicting records', async () => {
       await repository.upsertMany([

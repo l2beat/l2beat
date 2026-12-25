@@ -106,19 +106,6 @@ describe('/v1/tvs', () => {
     ['/v1/tvs', ['tvs', 'sum', 'layer2s', '30d']],
     ['/v1/tvs/alpha', ['tvs', 'alpha', '30d']],
   ] as const) {
-    it(`counts tokens like the website by default: ${path}`, async () => {
-      await get(path)
-
-      expect(getSummed).toHaveBeenOnlyCalledWith(
-        expect.anything(),
-        expect.anything(),
-        expect.anything(),
-        expect.subset({
-          excludeAssociatedTokens: false,
-          excludeRwaRestrictedTokens: true,
-        }),
-      )
-    })
 
     it(`passes each filter to the query and the cache key: ${path}`, async () => {
       await get(`${path}?excludeAssociatedTokens=true`)

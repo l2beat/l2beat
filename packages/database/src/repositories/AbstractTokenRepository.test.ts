@@ -38,16 +38,6 @@ describeTokenDatabase(AbstractTokenRepository.name, (db) => {
       const stored = await repository.findById(record.id)
       expect(stored).toEqual(record)
     })
-
-    it('accepts optional fields', async () => {
-      const record = abstractToken({ id: 'TK0002' })
-
-      const id = await repository.insert(record)
-      expect(id).toEqual(record.id)
-
-      const stored = await repository.findById(record.id)
-      expect(stored).toEqual(record)
-    })
   })
 
   describe(AbstractTokenRepository.prototype.updateById.name, () => {

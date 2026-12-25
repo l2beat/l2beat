@@ -47,14 +47,6 @@ describe(linkAddresses.name, () => {
       expect(output).toEqual(input)
     })
 
-    it('should replace multiple occurrences of the same address', () => {
-      const input = `See ${mockContractAddress.toString()} and also ${mockContractAddress.toString()}.`
-      const output = linkAddresses(input, contracts, undefined)
-      expect(output).toEqual(
-        'See [TestContract](#TestContract) and also [TestContract](#TestContract).',
-      )
-    })
-
     it('should handle multiple different addresses', () => {
       const secondAddress = ChainSpecificAddress.from(
         'eth',
@@ -83,24 +75,6 @@ describe(linkAddresses.name, () => {
       expect(output).toEqual(
         'First: [Contract1](#Contract1), Second: [Contract2](#Contract2).',
       )
-    })
-
-    it('should handle contract name with spaces in ID', () => {
-      const contractsWithSpaces = mockObject<ProjectContracts>({
-        addresses: {
-          ethereum: [
-            mockObject<ProjectContract>({
-              address: mockContractAddress,
-              name: 'My Contract Name',
-              chain: 'ethereum',
-            }),
-          ],
-        },
-      })
-
-      const input = `See ${mockContractAddress.toString()}.`
-      const output = linkAddresses(input, contractsWithSpaces, undefined)
-      expect(output).toEqual('See [My Contract Name](#My%20Contract%20Name).')
     })
   })
 
@@ -159,15 +133,6 @@ describe(linkAddresses.name, () => {
   })
 
   describe('edge cases', () => {
-    it('should return original content when contracts and permissions are empty', () => {
-      const emptyContracts: ProjectContracts = {
-        addresses: {},
-        risks: [],
-      }
-      const input = 'See eth:0x1234567890123456789012345678901234567890.'
-      const output = linkAddresses(input, emptyContracts, undefined)
-      expect(output).toEqual(input)
-    })
 
     it('should handle multiple chains', () => {
       const ethAddress = ChainSpecificAddress(

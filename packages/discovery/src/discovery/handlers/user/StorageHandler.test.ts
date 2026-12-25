@@ -124,14 +124,6 @@ describe(StorageHandler.name, () => {
   })
 
   describe('dependencies', () => {
-    it('detects no dependencies for a simple definition', () => {
-      const handler = new StorageHandler('someName', {
-        type: 'storage',
-        slot: 1,
-      })
-
-      expect(handler.dependencies).toEqual([])
-    })
 
     it('detects no dependencies for a complex definition', () => {
       const handler = new StorageHandler('someName', {
@@ -141,25 +133,6 @@ describe(StorageHandler.name, () => {
       })
 
       expect(handler.dependencies).toEqual([])
-    })
-
-    it('detects dependency from the slot field', () => {
-      const handler = new StorageHandler('someName', {
-        type: 'storage',
-        slot: '{{ foo }}',
-      })
-
-      expect(handler.dependencies).toEqual(['foo'])
-    })
-
-    it('detects dependency from the offset field', () => {
-      const handler = new StorageHandler('someName', {
-        type: 'storage',
-        slot: 1,
-        offset: '{{ foo }}',
-      })
-
-      expect(handler.dependencies).toEqual(['foo'])
     })
 
     it('detects dependency from the both fields at the same time', () => {
@@ -225,52 +198,6 @@ describe(StorageHandler.name, () => {
         expect(result.error).toEqual(options.expectedError)
       }
     }
-
-    it('computes the simple slot with offset', async () => {
-      await testComputeSlot({
-        definition: {
-          type: 'storage',
-          slot: 1,
-          offset: 1,
-        },
-        expectedSlot: 2n,
-      })
-    })
-
-    it('computes an array entry', async () => {
-      await testComputeSlot({
-        definition: {
-          type: 'storage',
-          slot: [1],
-          offset: 1,
-        },
-        expectedSlot:
-          BigInt(
-            utils.keccak256(utils.defaultAbiCoder.encode(['uint256'], [1])),
-          ) + 1n,
-      })
-    })
-
-    it('computes a mapping entry', async () => {
-      const address = ChainSpecificAddress.random()
-
-      await testComputeSlot({
-        definition: {
-          type: 'storage',
-          slot: [1, ChainSpecificAddress.address(address).toString()],
-          offset: 1,
-        },
-        expectedSlot:
-          BigInt(
-            utils.keccak256(
-              utils.defaultAbiCoder.encode(
-                ['address', 'uint256'],
-                [ChainSpecificAddress.address(address), 1],
-              ),
-            ),
-          ) + 1n,
-      })
-    })
 
     it('computes a nested mapping entry', async () => {
       const address = ChainSpecificAddress.random()

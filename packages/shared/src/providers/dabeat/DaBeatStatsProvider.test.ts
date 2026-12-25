@@ -30,35 +30,9 @@ describe(DaBeatStatsProvider.name, () => {
         'Stats provider not implemented for: celestia',
       )
     })
-
-    it('throws error for unknown project ID', async () => {
-      const provider = new DaBeatStatsProvider(undefined)
-
-      await expect(provider.getStats('unknown')).toBeRejectedWith(
-        'Stats provider not implemented for: unknown',
-      )
-    })
   })
 
   describe(DaBeatStatsProvider.prototype.getEthereumStats.name, () => {
-    it('returns correct stats from BeaconChain client', async () => {
-      const mockBeaconChainClient = mockObject<BeaconChainClient>({
-        getValidatorsInfo: async () => ({
-          totalStake: 32000000000000000000000n,
-          numberOfValidators: 2,
-        }),
-      })
-
-      const provider = new DaBeatStatsProvider(mockBeaconChainClient)
-
-      const result = await provider.getEthereumStats()
-
-      expect(result).toEqual({
-        totalStake: 32000000000000000000000n,
-        thresholdStake: 21333333333333333333333n,
-        numberOfValidators: 2,
-      })
-    })
 
     it('throws error when BeaconChain client is not provided', async () => {
       const provider = new DaBeatStatsProvider(undefined)

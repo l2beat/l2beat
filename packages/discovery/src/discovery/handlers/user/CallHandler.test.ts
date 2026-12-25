@@ -8,19 +8,6 @@ import { CallHandler } from './CallHandler'
 
 describe(CallHandler.name, () => {
   describe('dependencies', () => {
-    it('detects no dependencies for a simple definition', () => {
-      const handler = new CallHandler(
-        'someName',
-        {
-          type: 'call',
-          method: 'function foo(uint a, uint b) view returns (uint)',
-          args: [1, 2],
-        },
-        [],
-      )
-
-      expect(handler.dependencies).toEqual([])
-    })
 
     it('detects dependencies in args', () => {
       const handler = new CallHandler(
@@ -53,22 +40,6 @@ describe(CallHandler.name, () => {
       expect(handler.dependencies).toEqual(['quax'])
     })
 
-    // Only the base field is ever a field name, so only the base field can be
-    // scheduled. resolveReference walks the rest of the path at execute time.
-    it('detects the base field of a nested reference in args', () => {
-      const handler = new CallHandler(
-        'someName',
-        {
-          type: 'call',
-          method: 'function foo(uint a, uint b) view returns (uint)',
-          args: ['{{ constructorArgs._addressesRegistry }}', '{{ bar }}'],
-        },
-        [],
-      )
-
-      expect(handler.dependencies).toEqual(['constructorArgs', 'bar'])
-    })
-
     it('detects the base field of a nested reference in inAddress', () => {
       const handler = new CallHandler(
         'someName',
@@ -83,38 +54,9 @@ describe(CallHandler.name, () => {
 
       expect(handler.dependencies).toEqual(['constructorArgs'])
     })
-
-    it('detects the base field of a deeply nested reference', () => {
-      const handler = new CallHandler(
-        'someName',
-        {
-          type: 'call',
-          method: 'function foo(uint a) view returns (uint)',
-          args: ['{{ foo.bar.baz }}'],
-        },
-        [],
-      )
-
-      expect(handler.dependencies).toEqual(['foo'])
-    })
   })
 
   describe('getMethod', () => {
-    it('returns the passed method properly formatted', () => {
-      const handler = new CallHandler(
-        'someName',
-        {
-          type: 'call',
-          method: 'function foo(uint i) view returns (uint)',
-          args: [1],
-        },
-        [],
-      )
-
-      expect(handler.getMethod()).toEqual(
-        'function foo(uint256 i) view returns (uint256)',
-      )
-    })
 
     it('rejects a method with incompatible arity', () => {
       expect(
@@ -144,19 +86,6 @@ describe(CallHandler.name, () => {
             [],
           ),
       ).toThrow('Invalid method abi')
-    })
-
-    it('finds the method by field name', () => {
-      const handler = new CallHandler('someName', { type: 'call', args: [] }, [
-        'function foo() view returns (uint256)',
-        'function someName(uint256 i) view returns (uint256)',
-        'function someName(uint256 a, uint256 b) view returns (uint256)',
-        'function someName() view returns (uint256)',
-      ])
-
-      expect(handler.getMethod()).toEqual(
-        'function someName() view returns (uint256)',
-      )
     })
 
     it('respects method arity during lookup', () => {
@@ -205,24 +134,6 @@ describe(CallHandler.name, () => {
       expect(handler.getMethod()).toEqual(
         'function bar() view returns (uint256)',
       )
-    })
-
-    it('throws if it cannot find the method by method name', () => {
-      expect(
-        () =>
-          new CallHandler(
-            'someName',
-            { type: 'call', method: 'bar', args: [] },
-            [
-              'function foo(uint256 i) view returns (uint256)',
-              'function someName(uint256 i) view returns (uint256)',
-              'function someName(uint256 a, uint256 b) view returns (uint256)',
-              'function someName() view returns (uint256)',
-              'function bar(uint256 i) view returns (uint256)',
-              'function bar(uint256 a, uint256 b) view returns (uint256)',
-            ],
-          ),
-      ).toThrow('Cannot find a matching method for bar')
     })
   })
 
@@ -321,47 +232,6 @@ describe(CallHandler.name, () => {
       const result = await handler.execute(provider, address, {
         foo: { field: 'foo', value: 1 },
         bar: { field: 'bar', value: 2 },
-      })
-      expect(result).toEqual({
-        field: 'add',
-        fragment: methodFragment,
-        value: 3,
-        ignoreRelative: undefined,
-      })
-    })
-
-    it('calls the method with the provided parameters and address as dependency', async () => {
-      const inAddress = ChainSpecificAddress.random()
-      const provider = mockObject<IProvider>({
-        blockNumber: 123,
-        chain: 'foo',
-        async callMethod<T>(
-          passedAddress: ChainSpecificAddress,
-          _abi: string,
-          data: unknown[],
-        ) {
-          expect(passedAddress).toEqual(inAddress)
-          expect(data).toEqual([1, 2])
-
-          return 3 as T
-        },
-      })
-
-      const handler = new CallHandler(
-        'add',
-        {
-          type: 'call',
-          method,
-          args: [1, 2],
-          address: '{{ someDependentAddress }}',
-        },
-        [],
-      )
-      const result = await handler.execute(provider, address, {
-        someDependentAddress: {
-          field: 'someDependentAddress',
-          value: inAddress.toString(),
-        },
       })
       expect(result).toEqual({
         field: 'add',

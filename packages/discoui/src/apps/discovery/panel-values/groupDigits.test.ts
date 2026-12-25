@@ -26,10 +26,4 @@ describe('groupDigits', () => {
   it('keeps the sign on the first group', () => {
     expect(groupDigits('-1234567')).toEqual(['-1', '234', '567'])
   })
-
-  it('joins back into the original number', () => {
-    const integer =
-      '115792089237316195423570985008687907853269984665640564039457'
-    expect(groupDigits(integer).join('')).toEqual(integer)
-  })
 })

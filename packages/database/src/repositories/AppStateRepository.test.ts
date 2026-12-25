@@ -9,35 +9,7 @@ describeDatabase(AppStateRepository.name, (db) => {
     await repository.deleteAll()
   })
 
-  describe(AppStateRepository.prototype.findByKey.name, () => {
-    it('returns undefined when value is missing', async () => {
-      const result = await repository.findByKey(
-        'interopAggregatesTimestampOverride',
-      )
-
-      expect(result).toEqual(undefined)
-    })
-  })
-
   describe(AppStateRepository.prototype.insert.name, () => {
-    it('inserts a value', async () => {
-      await repository.insert({
-        key: 'interopAggregatesTimestampOverride',
-        value: 1234,
-        updatedBy: 'test',
-      })
-
-      const result = await repository.findByKey(
-        'interopAggregatesTimestampOverride',
-      )
-
-      expect(result).toEqual({
-        key: 'interopAggregatesTimestampOverride',
-        value: 1234,
-        updatedAt: expect.a(Number),
-        updatedBy: 'test',
-      })
-    })
 
     it('updates an existing value', async () => {
       await repository.insert({

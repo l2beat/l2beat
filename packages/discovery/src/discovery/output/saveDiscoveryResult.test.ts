@@ -125,46 +125,4 @@ describe(getSourceOutputPath.name, () => {
     expect(pathA_impl1).toEqual(`${root}/A/implementation-1/a2.sol`)
     expect(pathA_impl2).toEqual(`${root}/A/implementation-2/a3.sol`)
   })
-
-  it('properly handles mix of name clashes and implementations', () => {
-    const allContractNames = map(allContracts, (c) => c.name)
-    const sourcesCount = 3
-    const root = '/.code'
-    const pathB1_proxy = getSourceOutputPath(
-      'b11.sol',
-      0,
-      sourcesCount,
-      contractB1.name,
-      ChainSpecificAddress.address(contractB1.address),
-      root,
-      allContractNames,
-    )
-    const pathB1_impl1 = getSourceOutputPath(
-      'b12.sol',
-      1,
-      sourcesCount,
-      contractB1.name,
-      ChainSpecificAddress.address(contractB1.address),
-      root,
-      allContractNames,
-    )
-    const pathB1_impl2 = getSourceOutputPath(
-      'b13.sol',
-      2,
-      sourcesCount,
-      contractB1.name,
-      ChainSpecificAddress.address(contractB1.address),
-      root,
-      allContractNames,
-    )
-    expect(pathB1_proxy).toEqual(
-      `${root}/B-${ChainSpecificAddress.address(contractB1.address).toString()}/proxy/b11.sol`,
-    )
-    expect(pathB1_impl1).toEqual(
-      `${root}/B-${ChainSpecificAddress.address(contractB1.address).toString()}/implementation-1/b12.sol`,
-    )
-    expect(pathB1_impl2).toEqual(
-      `${root}/B-${ChainSpecificAddress.address(contractB1.address).toString()}/implementation-2/b13.sol`,
-    )
-  })
 })

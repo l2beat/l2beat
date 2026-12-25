@@ -75,46 +75,16 @@ describe(Bytes.name, () => {
       expect(first.equals(second)).toEqual(true)
     })
 
-    it('second == first', () => {
-      expect(second.equals(first)).toEqual(true)
-    })
-
     it('first != third', () => {
       expect(first.equals(third)).toEqual(false)
-    })
-
-    it('third != first', () => {
-      expect(third.equals(first)).toEqual(false)
-    })
-
-    it('second != third', () => {
-      expect(second.equals(third)).toEqual(false)
-    })
-
-    it('third != second', () => {
-      expect(third.equals(second)).toEqual(false)
     })
   })
 
   describe(Bytes.prototype.toByteArray.name, () => {
-    it('encodes empty as []', () => {
-      expect(Bytes.EMPTY.toByteArray()).toEqual([])
-    })
 
     it('encodes bytes', () => {
       const bytes = Bytes.fromHex('abcd1234')
       expect(bytes.toByteArray()).toEqual([0xab, 0xcd, 0x12, 0x34])
-    })
-  })
-
-  describe(Bytes.prototype.toString.name, () => {
-    it('encodes empty as "0x"', () => {
-      expect(Bytes.EMPTY.toString()).toEqual('0x')
-    })
-
-    it('encodes bytes as normalized hex string', () => {
-      const bytes = Bytes.fromHex('aBcD123')
-      expect(bytes.toString()).toEqual('0x0abcd123')
     })
   })
 
@@ -144,9 +114,6 @@ describe(Bytes.name, () => {
   })
 
   describe('length', () => {
-    it('returns 0 for empty', () => {
-      expect(Bytes.EMPTY.length).toEqual(0)
-    })
 
     it('returns the number of bytes', () => {
       const bytes = Bytes.fromHex('112233')

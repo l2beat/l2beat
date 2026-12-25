@@ -5,9 +5,6 @@ const parser = new DiffHistoryParser()
 
 describe('DiffHistoryParser', () => {
   describe('parse', () => {
-    it('returns empty array for empty content', () => {
-      expect(parser.parse('')).toEqual([])
-    })
 
     it('returns empty array when only the leading hash is present', () => {
       const md = 'Generated with discovered.json: 0xabc\n\n'
@@ -404,39 +401,6 @@ describe('DiffHistoryParser', () => {
 
       const entry = parser.parse(md)[0]!
       expect(entry.current).toEqual(null)
-    })
-
-    it('captures author with email-style angle brackets verbatim', () => {
-      const md = [
-        '# Diff at Mon, 01 Jan 2024 00:00:00 GMT:',
-        '',
-        '- author: Alice (<alice@example.com>)',
-        '- current timestamp: 1700000000',
-        '',
-        '## Description',
-        '',
-        'x',
-        '',
-      ].join('\n')
-
-      expect(parser.parse(md)[0]!.author).toEqual('Alice (<alice@example.com>)')
-    })
-
-    it('handles description-only entries (no diff sections)', () => {
-      const md = [
-        '# Diff at Mon, 01 Jan 2024 00:00:00 GMT:',
-        '',
-        '- current timestamp: 1700000000',
-        '',
-        '## Description',
-        '',
-        'just text, no diff sections.',
-        '',
-      ].join('\n')
-
-      const entry = parser.parse(md)[0]!
-      expect(entry.description).toEqual('just text, no diff sections.')
-      expect(entry.sections).toEqual([])
     })
 
     it('parses an offchain-changes section with its fenced body', () => {

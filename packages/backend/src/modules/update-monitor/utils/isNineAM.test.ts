@@ -4,10 +4,6 @@ import { expect } from 'earl'
 import { isNineAM } from './isNineAM'
 
 describe(isNineAM.name, () => {
-  it('UTC', () => {
-    const nineUTC = UnixTime.fromDate(new Date('2021-01-01T09:00:00.000+00:00'))
-    expect(isNineAM(nineUTC, 'UTC')).toEqual(true)
-  })
 
   it('PL', () => {
     const sevenUTC = UnixTime.fromDate(

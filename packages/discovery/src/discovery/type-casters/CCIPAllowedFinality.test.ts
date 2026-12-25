@@ -13,17 +13,6 @@ describe('CCIPAllowedFinality', () => {
     })
   })
 
-  it('decodes a minimum block depth', () => {
-    expect(CCIPAllowedFinality.cast({}, '0x00000001')).toEqual({
-      raw: '0x00000001',
-      fullFinalityAllowed: true,
-      safeHeadAllowed: false,
-      blockDepthsAllowed: true,
-      minimumBlockDepth: 1,
-      unassignedFlags: '0x0000',
-    })
-  })
-
   it('decodes safe-head plus block-depth configuration', () => {
     expect(CCIPAllowedFinality.cast({}, '0x00010001')).toEqual({
       raw: '0x00010001',

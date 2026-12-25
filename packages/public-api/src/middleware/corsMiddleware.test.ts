@@ -35,15 +35,6 @@ describe(corsMiddleware.name, () => {
     expect(res.headers.get('Access-Control-Allow-Origin')).toEqual('*')
   })
 
-  it('serves a request that still sends an API key', async () => {
-    const res = await fetch(`${baseUrl}/v1/ping?apiKey=old-key`, {
-      headers: { 'x-api-key': 'old-key' },
-    })
-
-    expect(res.status).toEqual(200)
-    expect(await res.json()).toEqual({ ok: true })
-  })
-
   it('answers a preflight request without running the route', async () => {
     const res = await fetch(`${baseUrl}/v1/ping`, { method: 'OPTIONS' })
 

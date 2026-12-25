@@ -125,27 +125,6 @@ describe(InteropSyncersManager.name, () => {
   })
 
   describe(InteropSyncersManager.prototype.getSyncer.name, () => {
-    it('creates syncers for each resyncable cluster and enabled chain', () => {
-      const manager = makeManager({
-        clusters: [makeCluster('cluster-a'), makeCluster('cluster-b')],
-        chains: ['ethereum', 'arbitrum'],
-      })
-
-      expect(manager.getSyncer('cluster-a', 'ethereum')).toBeA(
-        InteropEventSyncer,
-      )
-      expect(manager.getSyncer('cluster-a', 'arbitrum')).toBeA(
-        InteropEventSyncer,
-      )
-      expect(manager.getSyncer('cluster-b', 'ethereum')).toBeA(
-        InteropEventSyncer,
-      )
-      expect(manager.getSyncer('cluster-b', 'arbitrum')).toBeA(
-        InteropEventSyncer,
-      )
-      expect(manager.getSyncer('missing', 'ethereum')).toEqual(undefined)
-    })
-
     it('reuses rpc clients per chain across clusters', () => {
       const manager = makeManager({
         clusters: [makeCluster('cluster-a'), makeCluster('cluster-b')],

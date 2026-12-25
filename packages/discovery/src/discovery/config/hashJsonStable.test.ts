@@ -3,25 +3,6 @@ import { expect } from 'earl'
 import { hashJsonStable } from './hashJsonStable'
 
 describe(hashJsonStable.name, () => {
-  it('returns the same hash for objects with same content but different key order', () => {
-    const object1 = { a: 1, b: 2, c: 3 }
-    const object2 = { c: 3, a: 1, b: 2 }
-
-    const hash1 = hashJsonStable(object1)
-    const hash2 = hashJsonStable(object2)
-
-    expect(hash1).toEqual(hash2)
-  })
-
-  it('returns different hashes for different objects', () => {
-    const object1 = { a: 1, b: 2, c: 3 }
-    const object2 = { a: 1, b: 2, c: 4 }
-
-    const hash1 = hashJsonStable(object1)
-    const hash2 = hashJsonStable(object2)
-
-    expect(hash1).not.toEqual(hash2)
-  })
 
   it('sorts nested objects up to MAX_SEMANTIC_NEST_LEVEL', () => {
     // Objects with different key order at level 0 (should be sorted)

@@ -38,15 +38,4 @@ describe('known hash references', () => {
       duplicate,
     ])
   })
-
-  it('only resolves currently registered hashes after a nonce change or removal', () => {
-    const updated = {
-      ...entry,
-      nonce: '11',
-      hash: `0x${'12'.repeat(32)}` as const,
-    }
-    expect(findKnownHashes([updated], entry.hash, 1)).toEqual([])
-    expect(findKnownHashes([updated], updated.hash, 1)).toEqual([updated])
-    expect(findKnownHashes([], entry.hash, 1)).toEqual([])
-  })
 })

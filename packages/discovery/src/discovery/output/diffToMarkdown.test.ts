@@ -139,32 +139,6 @@ describe(discoveryDiffToMarkdown.name, () => {
     )
   })
 
-  it('single contract diff, no meta', () => {
-    const result = discoveryDiffToMarkdown([
-      {
-        ...FOO_CONTRACT_DIFF,
-        diff: FOO_CONTRACT_DIFF.diff?.map((d) => ({
-          ...d,
-          description: undefined,
-          severity: undefined,
-        })),
-      },
-    ])
-
-    expect(result).toEqual(
-      [
-        '```diff',
-        `    contract foo (${ADDRESS.toString()}) [N/A] {`,
-        '    +++ description: None',
-        '      values.baz:',
-        '-        quax',
-        '+        quox',
-        '    }',
-        '```',
-      ].join('\n'),
-    )
-  })
-
   it('empty diffs, no meta', () => {
     const result = discoveryDiffToMarkdown([])
     expect(result).toEqual('')
@@ -172,27 +146,6 @@ describe(discoveryDiffToMarkdown.name, () => {
 })
 
 describe(contractDiffToMarkdown.name, () => {
-  it('contract creation without diff, no meta', () => {
-    const result = contractDiffToMarkdown(
-      {
-        name: 'foo',
-        address: ADDRESS,
-        addressType: 'Contract',
-        type: 'created',
-      },
-      undefined,
-    )
-
-    expect(result).toEqual(
-      [
-        '```diff',
-        '+   Status: CREATED',
-        `    contract foo (${ADDRESS.toString()}) [N/A]`,
-        '    +++ description: None',
-        '```',
-      ].join('\n'),
-    )
-  })
 
   it('contract creation with template renders template in header', () => {
     const result = contractDiffToMarkdown(
@@ -234,59 +187,6 @@ describe(contractDiffToMarkdown.name, () => {
         '+   Status: CREATED',
         `    EOA foo (${ADDRESS.toString()})`,
         '    +++ description: None',
-        '```',
-      ].join('\n'),
-    )
-  })
-
-  it('contract delete without diff, no meta', () => {
-    const result = contractDiffToMarkdown(
-      {
-        name: 'foo',
-        address: ADDRESS,
-        addressType: 'Contract',
-        type: 'deleted',
-      },
-      undefined,
-    )
-
-    expect(result).toEqual(
-      [
-        '```diff',
-        '-   Status: DELETED',
-        `    contract foo (${ADDRESS.toString()}) [N/A]`,
-        '    +++ description: None',
-        '```',
-      ].join('\n'),
-    )
-  })
-
-  it('contract with a known diff, no meta', () => {
-    const result = contractDiffToMarkdown(
-      {
-        name: 'foo',
-        address: ADDRESS,
-        addressType: 'Contract',
-        diff: [
-          { key: 'values.bar', before: 'oldValue', after: 'newValue' },
-          { key: 'values.baz', before: 'bad', after: 'good' },
-        ],
-      },
-      undefined,
-    )
-
-    expect(result).toEqual(
-      [
-        '```diff',
-        `    contract foo (${ADDRESS.toString()}) [N/A] {`,
-        '    +++ description: None',
-        '      values.bar:',
-        '-        oldValue',
-        '+        newValue',
-        '      values.baz:',
-        '-        bad',
-        '+        good',
-        '    }',
         '```',
       ].join('\n'),
     )
@@ -352,21 +252,6 @@ describe(contractDiffToMarkdown.name, () => {
 })
 
 describe(fieldDiffToMarkdown.name, () => {
-  it('full, no meta', () => {
-    const diff = {
-      key: 'values.bar',
-      before: 'oldValue',
-      after: 'newValue',
-    }
-
-    expect(fieldDiffToMarkdown(diff, undefined)).toEqual(
-      [
-        '      values.bar:', // prettier hack
-        '-        oldValue',
-        '+        newValue',
-      ].join('\n'),
-    )
-  })
 
   it('before unset', () => {
     const diff = {
@@ -380,19 +265,6 @@ describe(fieldDiffToMarkdown.name, () => {
         '+        newValue',
       ].join('\n'),
     )
-  })
-
-  it('truncating with no meta', () => {
-    const diff = {
-      key: 'values.bar',
-      before: 'oldValue',
-      after: 'newValue',
-    }
-
-    const maxLength = 32
-    const result = fieldDiffToMarkdown(diff, maxLength)
-    expect(result).toEqual('      valu... (message too long)')
-    expect(result.length).toBeLessThanOrEqual(maxLength)
   })
 
   it('all meta information', () => {

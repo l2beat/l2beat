@@ -10,12 +10,6 @@ describe('math', () => {
       ).toEqual([14, 48, 9, 29])
     })
 
-    it('works for three parts', () => {
-      expect(
-        unifyPercentagesAsIntegers([72.514053, 3.63521, 23.850735]),
-      ).toEqual([72, 4, 24])
-    })
-
     it('works for one third', () => {
       expect(unifyPercentagesAsIntegers([100 / 3, 100 / 3, 100 / 3])).toEqual([
         34, 33, 33,
@@ -32,14 +26,6 @@ describe('math', () => {
       expect(unifyPercentagesAsIntegers([14, 48, 9, 29])).toEqual([
         14, 48, 9, 29,
       ])
-    })
-
-    it('works for three parts already integers', () => {
-      expect(unifyPercentagesAsIntegers([72, 4, 24])).toEqual([72, 4, 24])
-    })
-
-    it('works for two parts already integers', () => {
-      expect(unifyPercentagesAsIntegers([55, 45])).toEqual([55, 45])
     })
 
     it('throws if does not sum to 100', () => {

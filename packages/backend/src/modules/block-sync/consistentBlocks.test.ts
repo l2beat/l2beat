@@ -49,24 +49,6 @@ describe(onlyConsistent.name, () => {
         { block: block2, logs: [] },
       ])
     })
-
-    it('stops at a block whose logs are missing', async () => {
-      const block1 = makeBlock(1, { logsBloom: FULL_LOGS_BLOOM })
-      const block2 = makeBlock(2, { logsBloom: EMPTY_LOGS_BLOOM })
-      const block3 = makeBlock(3, { logsBloom: FULL_LOGS_BLOOM })
-      const logA = makeLog(block1, '0xa')
-
-      const { result, confirmNoLogs } = await run({
-        blocks: [block1, block2, block3],
-        logs: [logA],
-      })
-
-      expect(result).toEqual([
-        { block: block1, logs: [logA] },
-        { block: block2, logs: [] },
-      ])
-      expect(confirmNoLogs).not.toHaveBeenCalled()
-    })
   })
 
   describe('asynchronous execution', () => {

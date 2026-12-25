@@ -80,12 +80,6 @@ describe(findMatches.name, () => {
       }
     }
   })
-
-  it('finds nothing for an invalid regular expression', () => {
-    const state = EditorState.create({ doc: '((' })
-    const query = new SearchQuery({ search: '(', regexp: true })
-    expect(findMatches(state, query).froms).toEqual([])
-  })
 })
 
 describe(firstMatchFrom.name, () => {

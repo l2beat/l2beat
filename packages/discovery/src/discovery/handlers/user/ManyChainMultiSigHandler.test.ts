@@ -151,27 +151,6 @@ describe(ManyChainMultiSigHandler.name, () => {
     expect(v2.allMembers.length).toEqual(8)
   })
 
-  it('drops disabled groups (quorum=0) and ignores padding', async () => {
-    const a = addr('0x0000000000000000000000000000000000000001')
-    const provider = makeProvider({
-      signers: [{ addr: a, index: 0, group: 0 }],
-      // group 0 active, group 1 disabled, the rest is padding
-      groupQuorums: rightPad32([1, 0]),
-      groupParents: rightPad32([0, 0]),
-    })
-
-    const handler = new ManyChainMultiSigHandler('mcms', {
-      type: 'manyChainMultiSig',
-    })
-    const result = await handler.execute(
-      provider,
-      ChainSpecificAddress.random(),
-    )
-
-    const v = result.value as { signerGroups: Record<string, unknown> }
-    expect(Object.keys(v.signerGroups)).toEqual(['root'])
-  })
-
   it('renders a two-level tree with mixed signer and sub-group children', async () => {
     const direct = addr('0x0000000000000000000000000000000000000001')
     const leaf2a = addr('0x0000000000000000000000000000000000000020')

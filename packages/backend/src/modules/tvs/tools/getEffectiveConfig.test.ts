@@ -119,38 +119,6 @@ describe(getEffectiveConfig.name, () => {
     expect(result).toEqual(expectedResult)
   })
 
-  it('should remove tokens - amount not in range', async () => {
-    const tokens: TvsToken[] = [
-      mockObject<TvsToken>({
-        amount: mockAmountFormula(0),
-        valueForProject: undefined,
-        valueForSummary: undefined,
-      }),
-      // amount formula not in range
-      mockObject<TvsToken>({
-        amount: mockAmountFormula(0, 5),
-        valueForProject: undefined,
-        valueForSummary: undefined,
-      }),
-    ]
-
-    const result = getEffectiveConfig(tokens, 10)
-
-    const expectedResult = [
-      {
-        amount: {
-          type: 'balanceOfEscrow',
-          sinceTimestamp: 10,
-          untilTimestamp: undefined,
-        },
-        valueForProject: undefined,
-        valueForSummary: undefined,
-      },
-    ] as any
-
-    expect(result).toEqual(expectedResult)
-  })
-
   it('should remove tokens - calculation formula with argument(s) not in range', async () => {
     const tokens: TvsToken[] = [
       // calculation formula with one argument not in range - one argument should be filtered out

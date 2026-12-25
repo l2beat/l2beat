@@ -11,13 +11,6 @@ describeDatabase(DiscoveryCacheRepository.name, (db) => {
   before(() => repository.deleteAll())
   afterEach(() => repository.deleteAll())
 
-  it('adds single record and queries it', async () => {
-    const record = mockRecord()
-    await repository.upsert(record)
-    const actual = await repository.getAll()
-    expect(actual).toEqual([record])
-  })
-
   it('only allows single record per key and overwrites old record with fresh data', async () => {
     const record1 = mockRecord({ value: 'value1' })
     const record2 = mockRecord({ value: 'value2' })
@@ -42,12 +35,15 @@ describeDatabase(DiscoveryCacheRepository.name, (db) => {
     expect(actual).toEqual({ key: 'key1', value: 'value1' })
   })
 
-  it('allows keys with length > 255', async () => {
+  it('allows keys and values with length > 255', async () => {
     const record1 = mockRecord({
+      key: 'k'.repeat(300),
       value: 'a'.repeat(300),
     })
 
     await repository.upsert(record1)
+
+    expect(await repository.findByKey(record1.key)).toEqual(record1)
   })
 })
 

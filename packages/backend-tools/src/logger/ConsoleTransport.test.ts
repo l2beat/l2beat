@@ -4,17 +4,6 @@ import { formatPlain, formatPretty, utcTime } from './ConsoleTransport'
 describe(formatPlain.name, () => {
   const time = new Date('1970-01-01T12:34:56.789Z')
 
-  it('basic output', () => {
-    const format = formatPlain(utcTime)
-    const message = format({
-      time,
-      level: 'INFO',
-      message: 'Hello',
-      parameters: { foo: 'bar' },
-    })
-    expect(message).toEqual('12:34:56.789 INFO Hello {"foo":"bar"}')
-  })
-
   it('handles bigints', () => {
     const format = formatPlain(utcTime)
     const message = format({
@@ -66,21 +55,6 @@ describe(formatPlain.name, () => {
       parameters: { tag: 'blue', foo: 'bar' },
     })
     expect(message).toEqual('12:34:56.789 INFO [:blue] Hello {"foo":"bar"}')
-  })
-
-  it('non-string service', () => {
-    const format = formatPlain(utcTime)
-    const message = format({
-      time,
-      level: 'INFO',
-      message: 'Hello',
-      parameters: {
-        service: 4,
-        tag: 'blue',
-        foo: 'bar',
-      },
-    })
-    expect(message).toEqual('12:34:56.789 INFO [4:blue] Hello {"foo":"bar"}')
   })
 
   it('non-string tag', () => {

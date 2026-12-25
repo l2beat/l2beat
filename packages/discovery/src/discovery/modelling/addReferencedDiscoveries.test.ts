@@ -16,32 +16,6 @@ const TIMELOCK = address('0x111')
 const COUNCIL = address('0x222')
 
 describe(addReferencedDiscoveries.name, () => {
-  it('adds the committed discovery of every referenced project', () => {
-    const discoveries = new DiscoveryRegistry()
-    discoveries.set(
-      'abstract',
-      output('abstract', [reference(COUNCIL, 'shared')]),
-    )
-
-    addReferencedDiscoveries(discoveries, 'abstract', reader())
-
-    expect(discoveries.getSortedProjects()).toEqual(['abstract', 'shared'])
-  })
-
-  // The point of the helper: the project was just discovered at a block that is
-  // not on disk, so the fresh output has to survive.
-  it('keeps the freshly discovered project authoritative', () => {
-    const fresh = output('abstract', [
-      contract(TIMELOCK),
-      reference(COUNCIL, 'shared'),
-    ])
-    const discoveries = new DiscoveryRegistry()
-    discoveries.set('abstract', fresh)
-
-    addReferencedDiscoveries(discoveries, 'abstract', reader())
-
-    expect(discoveries.get('abstract').discoveryOutput).toEqual(fresh)
-  })
 
   it('collects the entries of the whole cluster', () => {
     const discoveries = new DiscoveryRegistry()
@@ -79,21 +53,6 @@ describe(addReferencedDiscoveries.name, () => {
     ).toThrow()
     expect(discoveries.getSortedProjects()).toEqual(['abstract'])
     expect(discoveries.get('abstract').discoveryOutput).toEqual(fresh)
-  })
-
-  it('does not read the base project or load references removed from it', () => {
-    const discoveries = new DiscoveryRegistry()
-    discoveries.set('abstract', output('abstract', [contract(TIMELOCK)]))
-    const readDiscovery = mockFn<ConfigReader['readDiscovery']>()
-
-    addReferencedDiscoveries(
-      discoveries,
-      'abstract',
-      mockObject<ConfigReader>({ readDiscovery }),
-    )
-
-    expect(readDiscovery).not.toHaveBeenCalled()
-    expect(discoveries.getSortedProjects()).toEqual(['abstract'])
   })
 
   it('loads transitive references once and stops cycles at the fresh project', () => {

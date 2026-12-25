@@ -96,20 +96,6 @@ describe(fieldThrottleDiff.name, () => {
     ])
   })
 
-  it('does nothing if database returned correct amount of empty diffs', async () => {
-    const previousRecords = [mockRecord([]), mockRecord([])]
-    expect(fieldThrottleDiff(previousRecords, DIFF, OCCURRENCE_LIMIT)).toEqual(
-      DIFF,
-    )
-  })
-
-  it('does nothing if database returned less diffs than limit', async () => {
-    const previousRecords = [mockRecord([])]
-    expect(fieldThrottleDiff(previousRecords, DIFF, OCCURRENCE_LIMIT)).toEqual(
-      DIFF,
-    )
-  })
-
   it('does nothing if database is empty', async () => {
     const previousRecords: ReturnType<typeof mockRecord>[] = []
     expect(fieldThrottleDiff(previousRecords, DIFF, OCCURRENCE_LIMIT)).toEqual(

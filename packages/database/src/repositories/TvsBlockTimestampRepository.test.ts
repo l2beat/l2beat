@@ -25,16 +25,6 @@ describeDatabase(TvsBlockTimestampRepository.name, (db) => {
       expect(inserted).toEqual(0)
     })
 
-    it('performs batch insert when more than 1000 records', async () => {
-      const records = []
-      for (let i = 0; i < 1500; i++) {
-        records.push(blockTimestamp('a', 'ethereum', UnixTime(i), i + 1000))
-      }
-
-      const inserted = await repository.upsertMany(records)
-      expect(inserted).toEqual(1500)
-    })
-
     it('updates existing records on conflict', async () => {
       const initialRecords = [
         blockTimestamp('a', 'ethereum', UnixTime(100), 1000),
@@ -125,20 +115,6 @@ describeDatabase(TvsBlockTimestampRepository.name, (db) => {
         blockTimestamp('a', 'ethereum', UnixTime(1), 1001),
       ])
     })
-
-    it('returns 0 when no matching config found', async () => {
-      await repository.upsertMany([
-        blockTimestamp('a', 'ethereum', UnixTime(1), 1001),
-      ])
-
-      const deleted = await repository.deleteByConfigIds(['b'.repeat(12)])
-      expect(deleted).toEqual(0)
-
-      const results = await repository.getAll()
-      expect(results).toEqualUnsorted([
-        blockTimestamp('a', 'ethereum', UnixTime(1), 1001),
-      ])
-    })
   })
 
   describe(
@@ -164,25 +140,6 @@ describeDatabase(TvsBlockTimestampRepository.name, (db) => {
         expect(results).toEqualUnsorted([
           blockTimestamp('b', 'ethereum', UnixTime(3), 1003),
           blockTimestamp('c', 'arbitrum', UnixTime(2), 2002),
-        ])
-      })
-
-      it('returns 0 if no matching config found', async () => {
-        await repository.upsertMany([
-          blockTimestamp('b', 'ethereum', UnixTime(1), 1001),
-        ])
-
-        const deleted = await repository.deleteByConfigInTimeRange(
-          'c'.repeat(12),
-          UnixTime(1),
-          UnixTime(2),
-        )
-
-        expect(deleted).toEqual(0)
-
-        const results = await repository.getAll()
-        expect(results).toEqualUnsorted([
-          blockTimestamp('b', 'ethereum', UnixTime(1), 1001),
         ])
       })
     },

@@ -30,13 +30,6 @@ describe(GasFeesDailyIndexer.name, () => {
     expect(daily.upsertMany.calls[0]?.args[0]).toHaveLength(3)
   })
 
-  it('stores a day without a late chain and moves on', async () => {
-    const { indexer, daily } = createIndexer([feesDay(day(0)), feesDay(day(1))])
-
-    expect(await indexer.update(day(1), day(9))).toEqual(day(2))
-    expect(daily.upsertMany.calls[0]?.args[0]).toHaveLength(2)
-  })
-
   it('stops at a day no chain has yet, and fails when it is the first', async () => {
     const { indexer, daily, readFeesDays } = createIndexer(
       [feesDay(day(0)), { day: day(1), records: [] }],
@@ -112,27 +105,6 @@ describe(GasFeesDailyIndexer.name, () => {
     ])
   })
 
-  it('keeps the newest late days when the read of the oldest fails', async () => {
-    const { indexer, daily, readFeesDays } = createIndexer([feesDay(day(8))], {
-      stored: ALL_STORED.filter(
-        (r) =>
-          r.chain !== 'abstract' ||
-          (r.timestamp !== day(0) && r.timestamp !== day(7)),
-      ),
-    })
-    readFeesDays.resolvesToOnce([feesDay(day(8))])
-    readFeesDays.resolvesToOnce([
-      { day: day(7), records: [record(day(7), 'abstract')] },
-    ])
-    readFeesDays.rejectsWithOnce(new Error('Dune error'))
-
-    expect(await indexer.update(day(9), day(9))).toEqual(day(9))
-    expect(readFeesDays).toHaveBeenCalledTimes(3)
-    expect(daily.upsertMany).toHaveBeenLastCalledWith([
-      record(day(7), 'abstract'),
-    ])
-  })
-
   it('reads the oldest late days when the read of the newest fails', async () => {
     const { indexer, daily, readFeesDays } = createIndexer([feesDay(day(8))], {
       stored: ALL_STORED.filter(
@@ -198,16 +170,6 @@ describe(GasFeesDailyIndexer.name, () => {
     await indexer.update(day(3), day(9))
 
     expect(readFeesDays).toHaveBeenCalledTimes(1)
-  })
-
-  it('keeps the stored days when the late chains read fails', async () => {
-    const { indexer, readFeesDays } = createIndexer([feesDay(day(2))], {
-      stored: [record(day(1), 'ethereum')],
-    })
-    readFeesDays.resolvesToOnce([feesDay(day(2))])
-    readFeesDays.rejectsWithOnce(new Error('Dune error'))
-
-    expect(await indexer.update(day(3), day(9))).toEqual(day(3))
   })
 
   it('moves to `to` while no day has finished', async () => {

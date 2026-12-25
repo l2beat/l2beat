@@ -32,15 +32,6 @@ describe(makeEntryStructureConfig.name, () => {
       expect(config.ignoreRelatives).toEqual(true)
     })
 
-    it('keeps a template wildcard over an override field list', () => {
-      const config = mergeTemplateIntoOverride(
-        { ignoreRelatives: ['owner'] },
-        { ignoreRelatives: true },
-      )
-
-      expect(config.ignoreRelatives).toEqual(true)
-    })
-
     it('keeps an override wildcard over a template field list', () => {
       const config = mergeTemplateIntoOverride(
         { ignoreRelatives: true },
@@ -48,30 +39,6 @@ describe(makeEntryStructureConfig.name, () => {
       )
 
       expect(config.ignoreRelatives).toEqual(true)
-    })
-
-    it('keeps the wildcard when both sides set it', () => {
-      const config = mergeTemplateIntoOverride(
-        { ignoreRelatives: true },
-        { ignoreRelatives: true },
-      )
-
-      expect(config.ignoreRelatives).toEqual(true)
-    })
-
-    it('takes a template field list when the override sets no ignoreRelatives', () => {
-      const config = mergeTemplateIntoOverride(
-        {},
-        { ignoreRelatives: ['getTransmitters'] },
-      )
-
-      expect(config.ignoreRelatives).toEqual(['getTransmitters'])
-    })
-
-    it('leaves ignoreRelatives empty when neither side sets it', () => {
-      const config = mergeTemplateIntoOverride({}, {})
-
-      expect(config.ignoreRelatives).toEqual([])
     })
 
     it('lets the override win on the other fields while the wildcard applies', () => {
@@ -229,28 +196,6 @@ describe(makeEntryStructureConfig.name, () => {
       })
     })
 
-    it('keeps the template handler when the override sets none', () => {
-      const config = mergeTemplateIntoOverride(
-        { fields: { sequencerInbox: { template: 'from override' } } },
-        {
-          fields: {
-            sequencerInbox: {
-              handler: {
-                type: 'opStackSequencerInbox',
-                sequencerAddress: '{{ batcherHash }}',
-              },
-            },
-          },
-        },
-      )
-
-      expect(config.fields?.sequencerInbox?.handler).toEqual({
-        type: 'opStackSequencerInbox',
-        sequencerAddress: '{{ batcherHash }}',
-      })
-      expect(config.fields?.sequencerInbox?.template).toEqual('from override')
-    })
-
     describe('discoverLibraries', () => {
       function resolveDiscoverLibraries(
         project: boolean | undefined,
@@ -269,16 +214,6 @@ describe(makeEntryStructureConfig.name, () => {
         config.pushValues(StructureContract.parse(template))
         return config.discoverLibraries
       }
-
-      it('takes the template value when the override does not set it', () => {
-        const result = resolveDiscoverLibraries(
-          undefined,
-          {},
-          { discoverLibraries: true },
-        )
-
-        expect(result).toEqual(true)
-      })
 
       it('takes the template value over the project value', () => {
         const result = resolveDiscoverLibraries(

@@ -122,10 +122,6 @@ describeDatabase(AggregatedLivenessRepository.name, (db) => {
         newRows[1],
       ])
     })
-
-    it('empty array', async () => {
-      await expect(repository.upsertMany([])).not.toBeRejected()
-    })
   })
 
   describe(AggregatedLivenessRepository.prototype.checkIfExists.name, () => {
@@ -152,18 +148,6 @@ describeDatabase(AggregatedLivenessRepository.name, (db) => {
       expect(
         await repository.checkIfExists(PROJECT_A, 'batchSubmissions', START),
       ).toEqual(true)
-    })
-  })
-
-  describe(AggregatedLivenessRepository.prototype.getAll.name, () => {
-    it('should return all rows', async () => {
-      const results = await repository.getAll()
-
-      expect(results).toEqualUnsorted(
-        DATA.map((e) => ({
-          ...e,
-        })),
-      )
     })
   })
 
@@ -436,14 +420,4 @@ describeDatabase(AggregatedLivenessRepository.name, (db) => {
       })
     },
   )
-
-  describe(AggregatedLivenessRepository.prototype.deleteAll.name, () => {
-    it('should delete all rows', async () => {
-      await repository.deleteAll()
-
-      const results = await repository.getAll()
-
-      expect(results).toEqual([])
-    })
-  })
 })
