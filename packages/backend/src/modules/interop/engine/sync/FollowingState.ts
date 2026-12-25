@@ -1,5 +1,8 @@
 import type { Logger } from '@l2beat/backend-tools'
-import type { BlockRangeWithTimestamps } from '@l2beat/database'
+import type {
+  BlockRangeWithTimestamps,
+  InteropPluginSyncedRangeExtension,
+} from '@l2beat/database'
 import { type Block, type Log, UnixTime } from '@l2beat/shared-pure'
 import { CatchingUpState } from './CatchingUpState'
 import type {
@@ -14,17 +17,25 @@ import type {
 // checkStatus tick alone: that tick is skipped while a block is being processed.
 const RESYNC_CHECK_INTERVAL_MS = 10_000
 
+export type UnsavedRange = Pick<
+  InteropPluginSyncedRangeExtension,
+  'afterBlock' | 'toBlock' | 'toTimestamp'
+>
+
 export class FollowingState implements BlockProcessorState {
   type = 'blockProcessor' as const
   name = 'following'
   status = 'starting'
 
   // The syncer is the only writer of its synced range while following, so the
-  // last committed range is kept here instead of being read for every block.
+  // current range is kept here instead of being read for every block. It can be
+  // ahead of the stored one, but only by blocks that had nothing to save. Those
+  // wait for the end of the batch, see `getUnsavedRange`.
   // Catch-up and wipe both go through CatchingUpState, which creates a new
   // FollowingState afterwards and thereby drops this cache.
   private syncedRangeLoaded = false
   private syncedRange?: BlockRangeWithTimestamps
+  private savedToBlock?: bigint
   private resyncCheckedAt = Number.NEGATIVE_INFINITY
 
   constructor(
@@ -96,12 +107,21 @@ export class FollowingState implements BlockProcessorState {
       }
       cpuMs = performance.now() - cpuStart
 
-      await this.syncer.saveProducedInteropEvents(
-        interopEvents,
-        updatedSyncedRange,
-        fulfilledCreatorEvents,
-        checkedInHistoryEvents,
-      )
+      const canWaitForBatchEnd =
+        decision.type === 'process' &&
+        interopEvents.length === 0 &&
+        fulfilledCreatorEvents.length === 0 &&
+        checkedInHistoryEvents.length === 0 &&
+        !this.syncer.storedErrorMayExist
+      if (!canWaitForBatchEnd) {
+        await this.syncer.saveProducedInteropEvents(
+          interopEvents,
+          updatedSyncedRange,
+          fulfilledCreatorEvents,
+          checkedInHistoryEvents,
+        )
+        this.savedToBlock = updatedSyncedRange.toBlock
+      }
       this.syncedRange = updatedSyncedRange
 
       this.status = 'idle'
@@ -109,6 +129,36 @@ export class FollowingState implements BlockProcessorState {
     } finally {
       this.syncer.blockProcessingStats.record(performance.now() - start, cpuMs)
     }
+  }
+
+  /**
+   * The part of the range that is not stored yet. Losing it is safe: the blocks
+   * are read again and produce nothing again.
+   */
+  getUnsavedRange(): UnsavedRange | undefined {
+    if (
+      this.syncedRange === undefined ||
+      this.savedToBlock === undefined ||
+      this.savedToBlock >= this.syncedRange.toBlock
+    ) {
+      return undefined
+    }
+    return {
+      afterBlock: this.savedToBlock,
+      toBlock: this.syncedRange.toBlock,
+      toTimestamp: this.syncedRange.toTimestamp,
+    }
+  }
+
+  markSaved(range: UnsavedRange) {
+    this.savedToBlock = range.toBlock
+  }
+
+  /** Makes the next block read the stored range again. */
+  forgetSyncedRange() {
+    this.syncedRangeLoaded = false
+    this.syncedRange = undefined
+    this.savedToBlock = undefined
   }
 
   private async isResyncRequested(): Promise<boolean> {
@@ -122,6 +172,7 @@ export class FollowingState implements BlockProcessorState {
   > {
     if (!this.syncedRangeLoaded) {
       this.syncedRange = await this.syncer.getLastSyncedRange()
+      this.savedToBlock = this.syncedRange?.toBlock
       this.syncedRangeLoaded = true
     }
     return this.syncedRange

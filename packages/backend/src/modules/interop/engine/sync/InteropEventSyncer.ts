@@ -151,7 +151,7 @@ export class InteropEventSyncer extends TimeLoop {
   // InteropPluginSyncState.lastError may hold a value from a previous run or a
   // failed attempt. It is cleared lazily on the next success, so steady-state
   // block processing never writes to that table.
-  private storedErrorMayExist = true
+  storedErrorMayExist = true
   public readonly blockProcessingStats = new BlockProcessingStats()
   // Number of times the log range has been halved due to size-limit errors.
   public logRangeDivider?: number
@@ -337,8 +337,8 @@ export class InteropEventSyncer extends TimeLoop {
       fulfilledCreatorEvents.length > 0 ||
       checkedInHistoryEvents.length > 0
     if (!hasEventWrites && !this.storedErrorMayExist) {
-      // Most followed blocks produce nothing. A single upsert is atomic on its
-      // own, so skip the BEGIN/COMMIT round trips.
+      // A single upsert is atomic on its own, so skip the BEGIN/COMMIT round
+      // trips.
       await upsertRange()
     } else {
       await this.runInTransaction(async () => {

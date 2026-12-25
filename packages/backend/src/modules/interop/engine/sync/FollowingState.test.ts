@@ -337,6 +337,50 @@ describe(FollowingState.name, () => {
       })
     })
 
+    // Why: saving the range of every empty block was tens of millions of writes
+    // a day. How: follow two empty blocks and look at what is left to save.
+    it('leaves the range of empty blocks to the end of the batch', async () => {
+      const saveProducedInteropEvents = mockFn().resolvesTo(undefined)
+      const syncer = createSyncer({
+        getLastSyncedRange: mockFn().resolvesTo(
+          makeSyncedRange({ toBlock: 99n }),
+        ),
+        storedErrorMayExist: false,
+        saveProducedInteropEvents,
+      })
+      const state = new FollowingState(syncer, Logger.SILENT)
+
+      await state.processNewestBlock(BLOCK, LOGS)
+      await state.processNewestBlock(makeBlock(101, UnixTime(1_010)), LOGS)
+
+      const unsaved = {
+        afterBlock: 99n,
+        toBlock: 101n,
+        toTimestamp: UnixTime(1_010),
+      }
+      expect(saveProducedInteropEvents).not.toHaveBeenCalled()
+      expect(state.getUnsavedRange()).toEqual(unsaved)
+
+      state.markSaved(unsaved)
+      expect(state.getUnsavedRange()).toEqual(undefined)
+    })
+
+    // Why: extending can only update a stored range, and the first one has yet
+    // to be inserted.
+    it('saves the first range at once even when the block is empty', async () => {
+      const saveProducedInteropEvents = mockFn().resolvesTo(undefined)
+      const syncer = createSyncer({
+        storedErrorMayExist: false,
+        saveProducedInteropEvents,
+      })
+      const state = new FollowingState(syncer, Logger.SILENT)
+
+      await state.processNewestBlock(BLOCK, LOGS)
+
+      expect(saveProducedInteropEvents).toHaveBeenCalledTimes(1)
+      expect(state.getUnsavedRange()).toEqual(undefined)
+    })
+
     it('does not advance the cached range when saving fails', async () => {
       const getLastSyncedRange = mockFn().resolvesTo(
         makeSyncedRange({ fromBlock: 90n, toBlock: 99n }),
@@ -501,6 +545,8 @@ function createSyncer(
       checkedInHistoryEvents: [],
     }),
     captureTx: mockFn().returns(undefined),
+    // Makes every block save its range at once, so tests can look at it.
+    storedErrorMayExist: true,
     saveProducedInteropEvents: mockFn().resolvesTo(undefined),
     blockProcessingStats: mockObject<
       InteropEventSyncer['blockProcessingStats']

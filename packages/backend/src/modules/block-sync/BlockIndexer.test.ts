@@ -53,6 +53,39 @@ describe(BlockIndexer.name, () => {
       expect(processBlock).toHaveBeenCalledWith(block2, [log2])
     })
 
+    // Why: processors store what they kept in memory at the end of a batch, so
+    // it has to come before the height is returned and saved. A failure must not
+    // hand the batch again to the other processors.
+    // How: record the calls while the first processor's batch end fails.
+    it('tells every processor about the end of the batch', async () => {
+      const calls: string[] = []
+      const makeProcessor = (name: string, end: () => Promise<void>) => ({
+        chain: 'ethereum',
+        processBlock: async (block: Block) => {
+          calls.push(`${name}:${block.number}`)
+        },
+        onBatchProcessed: () => {
+          calls.push(`${name}:end`)
+          return end()
+        },
+      })
+      const indexer = createIndexer({
+        blockProvider: mockObject<BlockProvider>({
+          getBlockWithTransactions: async (n) => makeBlock(Number(n), 1_000),
+        }),
+        logsProvider: mockObject<LogsProvider>({
+          getLogs: async () => [10, 11].map((n) => makeLog(makeBlock(n, 1), n)),
+        }),
+        blockProcessors: [
+          makeProcessor('a', () => Promise.reject(new Error('db down'))),
+          makeProcessor('b', () => Promise.resolve()),
+        ],
+      })
+
+      expect(await indexer.update(10, 11)).toEqual(11)
+      expect(calls).toEqual(['a:10', 'b:10', 'a:11', 'b:11', 'a:end', 'b:end'])
+    })
+
     it('confirms a block without logs through its receipts', async () => {
       const block1 = {
         ...makeBlock(10, 1_000),

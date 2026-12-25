@@ -17,6 +17,7 @@ import type { BlockProcessor } from '../../../types'
 import type { PluginCluster } from '../../plugins'
 import { isPluginResyncable } from '../../plugins/types'
 import type { InteropEventStore } from '../capture/InteropEventStore'
+import { FollowingState } from './FollowingState'
 import { InteropDataCleaner } from './InteropDataCleaner'
 import { InteropEventSyncer } from './InteropEventSyncer'
 
@@ -324,10 +325,9 @@ export class InteropSyncersManager {
 
   async processNewestBlock(chain: LongChainName, block: Block, logs: Log[]) {
     const results = await Promise.allSettled(
-      Array.from(this.syncers.values())
-        .map((syncersByChain) => syncersByChain.get(chain))
-        .filter((syncer): syncer is InteropEventSyncer => syncer !== undefined)
-        .map((syncer) => syncer.processNewestBlock(block, logs)),
+      this.getSyncersForChain(chain).map((syncer) =>
+        syncer.processNewestBlock(block, logs),
+      ),
     )
 
     const rejected = results.find((result) => result.status === 'rejected')
@@ -336,11 +336,53 @@ export class InteropSyncersManager {
     }
   }
 
+  /**
+   * Stores, in one statement, the ranges that advanced over blocks with nothing
+   * to save. It runs without the syncers' locks, so a wipe or resync may start
+   * meanwhile. `extendMany` leaves alone any range they changed.
+   */
+  async saveUnsavedRanges(chain: LongChainName) {
+    const unsaved = this.getSyncersForChain(chain).flatMap((syncer) => {
+      const { state, cluster } = syncer
+      if (!(state instanceof FollowingState)) {
+        return []
+      }
+      const range = state.getUnsavedRange()
+      return range ? [{ state, pluginName: cluster.name, range }] : []
+    })
+    if (unsaved.length === 0) {
+      return
+    }
+
+    const extended = await this.db.interopPluginSyncedRange.extendMany(
+      unsaved.map(({ pluginName, range }) => ({ pluginName, chain, ...range })),
+    )
+    const extendedNames = new Set(extended.map((r) => r.pluginName))
+    for (const { state, pluginName, range } of unsaved) {
+      if (extendedNames.has(pluginName)) {
+        state.markSaved(range)
+      } else {
+        this.logger.warn('Stored synced range changed, reading it again', {
+          pluginName,
+          chain,
+        })
+        state.forgetSyncedRange()
+      }
+    }
+  }
+
+  private getSyncersForChain(chain: LongChainName): InteropEventSyncer[] {
+    return Array.from(this.syncers.values())
+      .map((syncersByChain) => syncersByChain.get(chain))
+      .filter((syncer): syncer is InteropEventSyncer => syncer !== undefined)
+  }
+
   getBlockProcessor(chain: LongChainName): BlockProcessor {
     return {
       chain,
       processBlock: (block, logs) =>
         this.processNewestBlock(chain, block, logs),
+      onBatchProcessed: () => this.saveUnsavedRanges(chain),
     }
   }
 
