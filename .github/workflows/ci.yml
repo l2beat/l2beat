@@ -34,7 +34,7 @@ env:
 jobs:
   build-backend:
     name: Build backend container image
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     steps:
       - parallel:
@@ -72,7 +72,7 @@ jobs:
 
   build-frontend:
     name: Build frontend
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
@@ -111,7 +111,7 @@ jobs:
 
   build-discoui:
     name: Build discoui
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
@@ -142,7 +142,7 @@ jobs:
 
   build-tools:
     name: Build tools
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
@@ -173,7 +173,7 @@ jobs:
 
   build-token-backend:
     name: Build token-backend container image
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     steps:
       - parallel:
@@ -211,7 +211,7 @@ jobs:
 
   typecheck:
     name: Typecheck
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
@@ -230,7 +230,7 @@ jobs:
 
   test:
     name: Test
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
@@ -270,7 +270,7 @@ jobs:
   # (see packages/frontend/e2e/README.md)
   test-e2e-shard:
     name: E2E tests (${{ matrix.name }})
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -413,7 +413,7 @@ jobs:
     name: E2E tests
     needs: test-e2e-shard
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 5
     steps:
       - name: Check that every shard passed
@@ -423,7 +423,7 @@ jobs:
   # third gets the short interaction tests, so the backend suite follows them
   test-e2e-discoui:
     name: DiscoUI E2E tests (${{ matrix.shard }}/3)
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 20
     strategy:
       fail-fast: false
@@ -475,7 +475,7 @@ jobs:
 
   biome:
     name: Lint & Format
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     steps:
       - name: Check out code
@@ -491,7 +491,7 @@ jobs:
 
   test-gha-timeouts:
     name: Test if all GH Action jobs have timeout defined
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
