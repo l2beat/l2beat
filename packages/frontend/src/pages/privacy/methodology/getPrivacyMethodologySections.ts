@@ -120,6 +120,7 @@ export function getPrivacyMethodologySections() {
         'Each page names one action, network and asset. We follow it from a released app to settlement. A feature is out of scope if you get the same result without it.',
         `You follow the [steps](#${PRIVACY_ADVICE_ANCHOR}) on the page with the [reference app](#${PRIVACY_REFERENCE_APP_ANCHOR}). Your device, your browser and any separate wallet work as they should.`,
         'Providers you can choose from count as one party. If an app offers two relayers, we ask what happens when both refuse.',
+        'A party outside the project, like the issuer of a token, counts if the contracts build in its power or the app leaves you no alternative.',
         'Ethereum works: it includes your transactions and its signatures hold. A known flaw that is still live counts. Undiscovered software bugs do not.',
       ]),
       heading(3, 'Reading the rosette'),
