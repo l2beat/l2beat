@@ -258,4 +258,66 @@ describeDatabase(SyncMetadataRepository.name, (db) => {
       expect(await repository.getMaxTargetForFeature('tvs')).toEqual(undefined)
     })
   })
+
+  // Why: the website keeps TVS sums for as long as the version is the same,
+  // so a commit that does not change it leaves old numbers on the pages.
+  describe(SyncMetadataRepository.prototype.getVersion.name, () => {
+    it('stays the same without writes or with writes of another feature', async () => {
+      await seed(record({ feature: 'tvs', id: 'arbitrum-ETH' }))
+      const before = await repository.getVersion('tvs')
+
+      await seed(record({ feature: 'activity', id: 'arbitrum' }))
+
+      expect(await repository.getVersion('tvs')).toEqual(before)
+    })
+
+    it('changes when an older hour is synced again up to the same hour', async () => {
+      await seed(
+        record({
+          feature: 'tvs',
+          id: 'arbitrum-ETH',
+          syncedUntil: roundedHour,
+        }),
+      )
+      const before = await repository.getVersion('tvs')
+
+      await repository.updateSyncedUntil('tvs', ['arbitrum-ETH'], roundedHour)
+
+      expect(await repository.getVersion('tvs')).not.toEqual(before)
+    })
+
+    // How: the first transaction writes first, so it has the lower id, but
+    // commits second.
+    it('changes when a transaction commits after a newer one', async () => {
+      await seed(
+        record({ feature: 'tvs', id: 'slow-ETH' }),
+        record({ feature: 'tvs', id: 'fast-ETH' }),
+      )
+      let slowWrote = () => {}
+      let commitSlow = () => {}
+      const written = new Promise<void>((resolve) => {
+        slowWrote = resolve
+      })
+      const released = new Promise<void>((resolve) => {
+        commitSlow = resolve
+      })
+
+      const slow = db.transaction(async () => {
+        await repository.updateSyncedUntil('tvs', ['slow-ETH'], roundedHour)
+        slowWrote()
+        await released
+      })
+      await written
+      await repository.updateSyncedUntil('tvs', ['fast-ETH'], roundedHour)
+      const before = await repository.getVersion('tvs')
+      commitSlow()
+      await slow
+
+      expect(await repository.getVersion('tvs')).not.toEqual(before)
+    })
+
+    it('returns undefined without records', async () => {
+      expect(await repository.getVersion('tvs')).toEqual(undefined)
+    })
+  })
 })
