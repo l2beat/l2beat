@@ -592,7 +592,9 @@ describe(UpdateMonitor.name, () => {
               findLatest: async () => ({
                 ...mockRecord,
                 discovery: { ...mockProject, timestamp: 50 },
-                configHash: generateStructureHash(mockConfig(PROJECT_A).structure),
+                configHash: generateStructureHash(
+                  mockConfig(PROJECT_A).structure,
+                ),
               }),
             }),
             flatSources: mockObject<Database['flatSources']>({
