@@ -16,7 +16,7 @@ The DAO controls committee membership. Each seat has an owner who can revoke its
 
 Before Lido funds a new validator, {{dsmQuorum}} of {{dsmGuardians}} Deposit Security Module guardians sign the deposit root and module nonce. This protects against [deposit frontrunning](https://hackmd.io/@lido/HJfjMgW56). Any guardian can pause these deposits. Only the DAO can resume them.
 
-The withdrawal page opens on Instant Swap, which sells stETH through CoW Swap. Choose Standard for the queue. You authorize the queue to spend stETH. The recipient gets a transferable NFT called unstETH. After finalization, the NFT owner can claim ETH without another oracle report.
+The page opens on Instant Swap, which sells stETH through CoW Swap. Choose Standard for the queue. You authorize the queue to spend stETH. The recipient gets a transferable NFT called unstETH. Its owner can claim the ETH after finalization.
 
 The [staking widget](https://github.com/lidofinance/ethereum-staking-widget/blob/33ff8328c4de5da3c7f11b3864cba6a86770ecd4/providers/address-validation-provider.tsx#L188-L224) screens your address before signing. If the service fails, the widget checks its local list when available. A [rate limit response](https://github.com/lidofinance/ethereum-staking-widget/blob/33ff8328c4de5da3c7f11b3864cba6a86770ecd4/shared/hooks/use-api-address-validation.ts#L37-L54) blocks the action.
 

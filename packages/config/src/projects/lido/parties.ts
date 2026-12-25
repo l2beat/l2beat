@@ -112,16 +112,18 @@ export function lidoParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Let withdrawals finalize without the oracle committee. Cap how long the Reseal Committee can extend a pause. Give each holder 7 days beyond the queue to leave before any vote takes effect.',
+          text: 'Let withdrawals finalize without the oracle committee and every pause end by itself. Give each holder 7 days beyond the queue to leave before any vote takes effect.',
         },
         sources: [
           {
             title: 'Oracle members and quorum',
             url: 'https://etherscan.io/address/0xD624B08C83bAECF0807Dd2c6880C3154a5F0B288#readContract',
+            checked: '2026-12-25',
           },
           {
             title: 'Length of the pause',
             url: 'https://etherscan.io/address/0x6019CB557978296BA3C08a7B73225C0975DFB2F7#readContract',
+            checked: '2026-12-25',
           },
           {
             title: 'When a pause can become permanent',
@@ -141,10 +143,12 @@ export function lidoParties(v: {
           {
             title: 'Delays after a vote',
             url: 'https://etherscan.io/address/0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316#readContract',
+            checked: '2026-12-25',
           },
           {
             title: 'Group exit threshold',
             url: 'https://etherscan.io/address/0xa1692Af6FDfdD1030E4E9c4Bc429986FA64CB5EF#readContract',
+            checked: '2026-12-25',
           },
           {
             title: 'How long the queue takes',
