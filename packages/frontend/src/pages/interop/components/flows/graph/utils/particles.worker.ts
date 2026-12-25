@@ -43,9 +43,10 @@ self.onmessage = ({ data }: MessageEvent<ParticleMessage>) => {
 function draw() {
   if (!context) throw new Error('No 2D context')
   if (!pixels || !scene || !clock) return
-  if (context.canvas.width !== pixels) {
-    context.canvas.width = pixels
-    context.canvas.height = pixels
+  const { canvas } = context
+  if (canvas.width !== pixels || canvas.height !== pixels) {
+    canvas.width = pixels
+    canvas.height = pixels
   }
   const elapsed = clock.paused ? 0 : getEpochTime() - clock.readAt
   drawParticles(context, scene, clock.time + elapsed / 1000)
