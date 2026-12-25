@@ -1,4 +1,4 @@
-import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
+import { defineParties } from '../../common/parties'
 
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
@@ -190,7 +190,16 @@ export const strk20Parties = defineParties({
         },
       ],
     },
-    safety: NO_TRUSTED_SETUP,
+    safety: {
+      sentiment: 'good',
+      text: 'Starknet checks each payment with a STARK proof, which rests on hashes. It needs no trusted setup and no elliptic curve.',
+      sources: [
+        {
+          title: 'The prover makes a STARK proof for each transaction',
+          url: 'https://github.com/starkware-libs/sequencer/blob/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover/README.md?plain=1#L3-L4',
+        },
+      ],
+    },
   },
 })
 

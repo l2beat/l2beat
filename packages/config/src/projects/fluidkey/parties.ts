@@ -1,4 +1,4 @@
-import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
+import { defineParties, noProofs } from '../../common/parties'
 
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
@@ -173,7 +173,10 @@ export const fluidkeyParties = (v: {
           },
         ],
       },
-      safety: NO_TRUSTED_SETUP,
+      safety: noProofs({
+        title: 'Each Safe has one owner and no other setup',
+        url: KIT + 'predictStealthSafeAddress.ts#L238-L252',
+      }),
     },
   })
 

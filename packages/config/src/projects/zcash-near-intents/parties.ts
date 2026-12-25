@@ -1,4 +1,4 @@
-import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
+import { defineParties } from '../../common/parties'
 
 import { ADVICE_SNIPPETS as A, adviceLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
@@ -184,7 +184,17 @@ export const zcashNearIntentsParties = defineParties({
         },
       ],
     },
-    safety: NO_TRUSTED_SETUP,
+    safety: {
+      sentiment: 'good',
+      text: "Zcash's proofs (Halo 2) need no trusted setup and do not use the BN254 curve.",
+      sources: [
+        {
+          title: 'Halo 2 in the current shielded pool (Ironwood)',
+          url: 'https://zips.z.cash/zip-0229',
+          checked: '2026-12-25',
+        },
+      ],
+    },
   },
 })
 

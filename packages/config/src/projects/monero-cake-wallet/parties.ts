@@ -1,4 +1,4 @@
-import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
+import { defineParties } from '../../common/parties'
 
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
@@ -183,7 +183,16 @@ export const moneroCakeWalletParties = defineParties({
         },
       ],
     },
-    safety: NO_TRUSTED_SETUP,
+    safety: {
+      sentiment: 'good',
+      text: "Monero's proofs (Bulletproofs+) need no trusted setup and do not use the BN254 curve.",
+      sources: [
+        {
+          title: 'The public parameters come from a hash',
+          url: MONERO + 'src/ringct/bulletproofs_plus.cc#L109-L119',
+        },
+      ],
+    },
   },
 })
 

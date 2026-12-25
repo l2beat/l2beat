@@ -1,4 +1,4 @@
-import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
+import { defineParties, noProofs } from '../../common/parties'
 import type { PrivacyAdviceStep } from '../../types'
 
 const STEALTH =
@@ -160,7 +160,10 @@ export const cloakedParties = defineParties({
         FEE_PAYERS,
       ],
     },
-    safety: NO_TRUSTED_SETUP,
+    safety: noProofs({
+      title: "The address is built from the recipient's public key",
+      url: STEALTH + 'shared/genStealthAddress.ts#L12-L46',
+    }),
   },
 })
 

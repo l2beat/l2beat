@@ -1,8 +1,5 @@
 // biome-ignore-all lint/plugin/dotSeparator: Markdown for agents, which is not wrapped by us
-import {
-  defineParties,
-  NO_TRUSTED_SETUP,
-} from '@l2beat/config/build/common/parties'
+import { defineParties } from '@l2beat/config/build/common/parties'
 import { definePrivacyCompliance } from '@l2beat/config/build/common/privacyCompliance'
 import { assert, ProjectId } from '@l2beat/shared-pure'
 import { expect } from 'earl'
@@ -442,7 +439,7 @@ const PARTIES = defineParties({
   keyholders: { privacy: low, safety: low, liveness: low },
   codebreaker: {
     privacy: { sentiment: 'bad', text: 'The archive exposes deposits.' },
-    safety: NO_TRUSTED_SETUP,
+    safety: { sentiment: 'good', text: 'No proof to forge.' },
   },
 })
 

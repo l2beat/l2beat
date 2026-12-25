@@ -6,6 +6,7 @@ import type {
   PartyProperty,
   PartySentiment,
   PartySlice,
+  PartySource,
   ProjectParties,
 } from '../types'
 import { BN254_ADVISORY_URL } from './bn254Advisory'
@@ -38,10 +39,14 @@ export const PARTIES: Record<PartyId, { label: string; description: string }> =
     },
   }
 
-export const NO_TRUSTED_SETUP = {
-  sentiment: 'neutral',
-  text: 'No trusted setup.',
-} as const
+/** For apps where no one can forge anything. Name the contract behind it. */
+export function noProofs(source: PartySource): PartyCell {
+  return {
+    sentiment: 'good',
+    text: 'Your funds do not depend on zero-knowledge proofs or a trusted setup.',
+    sources: [source],
+  }
+}
 
 /**
  * Funds behind proofs on BN254 alone. Whoever breaks the curve needs no secret
@@ -111,7 +116,7 @@ export function getPartyValue(
 ) {
   switch (sentiment) {
     case 'neutral':
-      return id === 'public' ? 'Public by design' : 'No trusted setup'
+      return 'Public by design'
     case 'UnderReview':
       return 'Not reviewed'
     case 'good':

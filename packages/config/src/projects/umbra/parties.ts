@@ -1,4 +1,4 @@
-import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
+import { defineParties, noProofs } from '../../common/parties'
 import { toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
@@ -169,7 +169,7 @@ export const umbraParties = defineParties({
         },
       ],
     },
-    safety: NO_TRUSTED_SETUP,
+    safety: noProofs({ contract: 'Umbra' }),
   },
 })
 
