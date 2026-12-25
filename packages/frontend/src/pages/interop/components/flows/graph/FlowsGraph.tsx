@@ -6,7 +6,8 @@ import { ChainBubblesLayer } from './ChainBubblesLayer'
 import { FlowsLogo } from './FlowsLogo'
 import { ParticleLayer } from './ParticleLayer'
 import { computeGraphLayout } from './utils/computeGraphLayout'
-import { pauseWhileOffscreen } from './utils/pauseWhileOffscreen'
+import { useParticleCanvas } from './utils/useParticleCanvas'
+import { useParticleFlows } from './utils/useParticleFlows'
 
 interface FlowsGraphProps {
   interopChains: InteropChainWithIcon[]
@@ -42,44 +43,65 @@ export function FlowsGraph({
   )
 
   const center = size / 2
+  const particleRadius = isSmallScreen ? 1.5 : 2
+  const particleFlows = useParticleFlows(
+    data,
+    visibleChainIds,
+    layout,
+    interopChains,
+    center,
+    baseDollarsPerParticle,
+  )
+  const { svgRef, canvasHostRef, isOnCanvas } = useParticleCanvas(
+    particleFlows,
+    size,
+    particleRadius,
+  )
 
+  const svgProps = {
+    width: size,
+    height: size,
+    viewBox: `0 0 ${size} ${size}`,
+    overflow: 'visible',
+  }
+
+  // Bubbles cover the ends of each particle's path, so they need an <svg> of
+  // their own, above the canvas.
   return (
-    <svg
-      ref={pauseWhileOffscreen}
-      width={size}
-      height={size}
-      viewBox={`0 0 ${size} ${size}`}
-      overflow="visible"
-    >
-      <BackgroundRoads
-        chainIds={visibleChainIds}
-        layout={layout}
-        centerX={center}
-        centerY={center}
+    <div className="relative shrink-0">
+      <svg ref={svgRef} {...svgProps}>
+        <BackgroundRoads
+          chainIds={visibleChainIds}
+          layout={layout}
+          centerX={center}
+          centerY={center}
+        />
+        <FlowsLogo
+          centerX={center}
+          centerY={center}
+          isSmallScreen={isSmallScreen}
+        />
+        {!isOnCanvas && (
+          <ParticleLayer
+            flows={particleFlows}
+            particleRadius={particleRadius}
+          />
+        )}
+      </svg>
+      <div
+        ref={canvasHostRef}
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
       />
-      <FlowsLogo
-        centerX={center}
-        centerY={center}
-        isSmallScreen={isSmallScreen}
-      />
-      <ParticleLayer
-        flows={data.flows}
-        chainData={data.chainData}
-        visibleChainIds={visibleChainIds}
-        layout={layout}
-        interopChains={interopChains}
-        centerX={center}
-        centerY={center}
-        isSmallScreen={isSmallScreen}
-        baseDollarsPerParticle={baseDollarsPerParticle}
-      />
-      <ChainBubblesLayer
-        interopChains={interopChains}
-        layout={layout}
-        chainData={data.chainData}
-        isSmallScreen={isSmallScreen}
-        linkChains={linkChains}
-      />
-    </svg>
+      <svg {...svgProps} className="absolute inset-0">
+        <ChainBubblesLayer
+          interopChains={interopChains}
+          layout={layout}
+          chainData={data.chainData}
+          isSmallScreen={isSmallScreen}
+          linkChains={linkChains}
+        />
+      </svg>
+    </div>
   )
 }

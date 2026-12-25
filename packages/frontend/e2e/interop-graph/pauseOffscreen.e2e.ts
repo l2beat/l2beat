@@ -8,8 +8,18 @@ import { expect, type Page, test } from 'playwright/test'
  * On a phone, where the graph starts far below the fold. The tests ask the
  * <svg> whether its animations are paused, as that does not depend on the
  * machine, and time or CPU use would.
+ *
+ * Workers are off here, so that the particles stay SVG and the tests can read
+ * where each one is. The canvas that otherwise shows them follows the <svg>'s
+ * time, which particleCanvas.e2e.ts checks.
  */
 test.use({ viewport: { width: 390, height: 844 } })
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    Reflect.deleteProperty(window, 'Worker')
+  })
+})
 
 test('particles move only while the graph is on screen', async ({ page }) => {
   await page.goto('/')
@@ -64,7 +74,7 @@ test('a graph that mounts off screen after a refetch is paused', async ({
 })
 
 function graph(page: Page) {
-  return page.locator('#flows-graph > svg:has(animateMotion)')
+  return page.locator('#flows-graph svg:has(animateMotion)')
 }
 
 function isPaused(page: Page) {

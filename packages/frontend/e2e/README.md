@@ -22,15 +22,17 @@ slowest one. That is about 1.5 min now.
     how much work a page does while resizing and while loading, in
     `nav-perf`, which count the JS chunks a page loads when someone navigates
     to it, in `token-graph-perf`, which count what dragging and pinching the
-    token graph costs on a phone and check that a pinch leaves it sharp, and
-    in `blobs-webkit-perf`, which runs in WebKit to catch what only Safari
-    slows down on. Tests running beside them push those counts up, so they
+    token graph costs on a phone and check that a pinch leaves it sharp, in
+    `interop-graph-perf`, which counts the layouts the interop graph causes
+    while on screen, and in `blobs-webkit-perf`, which runs in WebKit to catch
+    what only Safari slows down on. Tests running beside them push those counts up, so they
     run one at a time (`workers: 1`) after the rest. CI splits them over
     two runners by folder (see below); the second installs WebKit
     (`webkit: true` in its matrix entry). Locally, run
     `pnpm exec playwright install webkit` once. `project-page-webkit-perf`
-    is no ratchet: it is here for WebKit, and checks that Safari does not
-    scroll a project page by itself.
+    and `interop-graph-webkit-perf` are no ratchets: they are here for WebKit,
+    and check that Safari does not scroll a project page by itself and that it
+    still shows the interop graph's particles.
   - `blobs perf`: the ratchet in `blobs-perf`. It watches the chain for a few
     12 s slots, so it takes about 50 s however fast the machine is.
 - The `test-e2e-shard` job in `/.github/workflows/ci.yml` has one matrix entry
@@ -50,9 +52,9 @@ The current runners:
 
 `PERF_2` lists the perf folders the second perf runner takes
 (`token-graph-perf/|webkit-perf/`, about 60 s); the first takes every
-other perf folder (`hydration-perf`, `nav-perf`, `resize-perf`, also about
-50 s). The perf tests run one at a time, so `--shard` would split them by
-count, not time; the folders were split by their measured times instead. A
+other perf folder (`hydration-perf`, `interop-graph-perf`, `nav-perf`,
+`resize-perf`, also about 50 s). The perf tests run one at a time, so
+`--shard` would split them by count, not time; the folders were split by their measured times instead. A
 new perf folder lands on perf 1/2, so check the two still finish together.
 
 The perf runners pass `--no-deps` because locally the perf projects wait for

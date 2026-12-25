@@ -1,10 +1,20 @@
-import type { ChainNodeLayout } from './computeGraphLayout'
-
 // Perpendicular offset (px) applied to separate bidirectional flows
 export const BIDIRECTIONAL_OFFSET = 6
 
+/** A quadratic bezier */
+export interface ConnectionCurve {
+  src: Point
+  ctrl: Point
+  dst: Point
+}
+
+interface Point {
+  x: number
+  y: number
+}
+
 /**
- * Builds a quadratic bezier SVG path between two nodes.
+ * Builds the quadratic bezier between two nodes.
  * The control point is pulled slightly toward the center of the graph
  * so that connections curve inward instead of overlapping as straight lines.
  *
@@ -13,13 +23,13 @@ export const BIDIRECTIONAL_OFFSET = 6
  * Positive offset shifts to the right of the src→dst direction,
  * negative to the left.
  */
-export function getConnectionPath(
-  src: ChainNodeLayout,
-  dst: ChainNodeLayout,
+export function getConnectionCurve(
+  src: Point,
+  dst: Point,
   centerX: number,
   centerY: number,
   offset: number,
-): string {
+): ConnectionCurve {
   const midX = (src.x + dst.x) / 2
   const midY = (src.y + dst.y) / 2
   // Pull the midpoint 15% toward the center
@@ -39,5 +49,9 @@ export function getConnectionPath(
     }
   }
 
-  return `M ${src.x} ${src.y} Q ${ctrlX} ${ctrlY} ${dst.x} ${dst.y}`
+  return { src, ctrl: { x: ctrlX, y: ctrlY }, dst }
+}
+
+export function toSvgPath({ src, ctrl, dst }: ConnectionCurve): string {
+  return `M ${src.x} ${src.y} Q ${ctrl.x} ${ctrl.y} ${dst.x} ${dst.y}`
 }

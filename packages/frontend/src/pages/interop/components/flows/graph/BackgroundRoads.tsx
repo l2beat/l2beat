@@ -3,7 +3,8 @@ import { useInteropFlows } from '../utils/InteropFlowsContext'
 import type { FlowsGraphLayout } from './utils/computeGraphLayout'
 import {
   BIDIRECTIONAL_OFFSET,
-  getConnectionPath,
+  getConnectionCurve,
+  toSvgPath,
 } from './utils/getConnectionPath'
 
 interface Props {
@@ -38,22 +39,18 @@ export function BackgroundRoads({ chainIds, layout, centerX, centerY }: Props) {
           (chain) => chain === a || chain === b,
         )
 
-        const elements = [
-          getConnectionPath(
-            srcLayout,
-            dstLayout,
-            centerX,
-            centerY,
-            BIDIRECTIONAL_OFFSET,
-          ),
-          getConnectionPath(
-            srcLayout,
-            dstLayout,
-            centerX,
-            centerY,
-            -BIDIRECTIONAL_OFFSET,
-          ),
-        ]
+        const elements = [BIDIRECTIONAL_OFFSET, -BIDIRECTIONAL_OFFSET].map(
+          (offset) =>
+            toSvgPath(
+              getConnectionCurve(
+                srcLayout,
+                dstLayout,
+                centerX,
+                centerY,
+                offset,
+              ),
+            ),
+        )
 
         if (highlighted) {
           active.push(...elements)
