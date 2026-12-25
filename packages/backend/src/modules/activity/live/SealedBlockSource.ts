@@ -13,6 +13,8 @@ const MIN_BLOCKS_PER_READ = 10
 /** The busiest chain needs a third of it for an hour. The rest is for the calldata of unread calls */
 const MAX_HELD_CHARS = 8 * 1024 * 1024
 const MAX_PAUSE_MINUTES = 16
+/** Spares the batches of an hour a check each. A save retried for longer checks again */
+const CONFIRMED_SECONDS = 10
 
 /** Consecutive blocks, each the child of the one before */
 interface HeldBlocks {
@@ -36,7 +38,7 @@ interface HeldBlocks {
 export class SealedBlockSource extends TimeLoop implements ActivityBlockSource {
   /** Oldest first, linked to one another too */
   private held: HeldBlocks[] = []
-  private confirmedHash: string | undefined
+  private confirmed: { hash: string; until: UnixTime } | undefined
   private blocksPerRead = MIN_BLOCKS_PER_READ
   private nextReadAt: UnixTime = 0
   private failures = 0
@@ -156,11 +158,14 @@ export class SealedBlockSource extends TimeLoop implements ActivityBlockSource {
   private async isOnChain(): Promise<boolean> {
     const newest = this.held.at(-1)
     if (!newest) return false
-    if (newest.hash === this.confirmedHash) return true
+    const now = UnixTime.now()
+    if (newest.hash === this.confirmed?.hash && now < this.confirmed.until) {
+      return true
+    }
     try {
       const [block] = await this.$.source.getBlocks(newest.to, newest.to)
       if (block?.hash === newest.hash) {
-        this.confirmedHash = newest.hash
+        this.confirmed = { hash: newest.hash, until: now + CONFIRMED_SECONDS }
         return true
       }
       this.held = []

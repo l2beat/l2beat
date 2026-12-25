@@ -203,6 +203,12 @@ describe(SealedBlockSource.name, () => {
       await source.getBlocks(101, 110)
 
       expect(chain.requests()).toEqual([])
+
+      // Why: the save can fail for long enough for a reorg to happen
+      chain.reorgFrom(105)
+      await minutes(1)
+      const blocks = await source.getBlocks(101, 110)
+      expect(blocks).toEqual(range(101, 111).map((n) => chain.block(n)))
     })
 
     it('fetches everything when a reorg replaced held blocks', async () => {
