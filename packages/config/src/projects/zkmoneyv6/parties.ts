@@ -41,12 +41,24 @@ export const zkmoneyv6Parties = defineParties({
     privacy: {
       sentiment: 'good',
       text: 'You run a fixed release that matches its public source. Desktop does not update itself.',
-      sources: [{ section: 'reference-app', title: 'Release and rebuild' }],
+      sources: [
+        { section: 'reference-app', title: 'Release and rebuild' },
+        {
+          title: 'The app does not update itself',
+          url: `${ZKMONEY_REPO}packages/docs/content/desktop.md?plain=1#L55`,
+        },
+      ],
     },
     safety: {
       sentiment: 'good',
       text: 'You run a fixed release that matches its public source. A new release runs only after you install it.',
-      sources: [{ section: 'reference-app', title: 'Release and rebuild' }],
+      sources: [
+        { section: 'reference-app', title: 'Release and rebuild' },
+        {
+          title: 'The app does not update itself',
+          url: `${ZKMONEY_REPO}packages/docs/content/desktop.md?plain=1#L55`,
+        },
+      ],
     },
   },
   servers: {
@@ -100,10 +112,6 @@ export const zkmoneyv6Parties = defineParties({
           checked: '2026-12-25',
         },
         {
-          title: 'On mainnet the list is checked only for its format',
-          url: `${ZKMONEY_REPO}packages/core/src/oxide/index.ts#L114-L181`,
-        },
-        {
           title: 'A deposit goes through the contracts the list names',
           url: `${ZKMONEY_REPO}packages/front-core/src/oxide/sipaRoute.ts#L29-L56`,
         },
@@ -133,6 +141,10 @@ export const zkmoneyv6Parties = defineParties({
           title: 'Rebuild the image',
           url: 'https://github.com/aztec-labs-eng/zkmoney-public/blob/f90b3f24ad4dbe936070c6abc38bffea047006ba/README.md#reproduce-the-enclave-image',
         },
+        {
+          title: 'The enclave checks amounts, its host sees only ciphertext',
+          url: 'https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/guide/introduction.md?plain=1#L31-L32',
+        },
       ],
     },
     liveness: {
@@ -147,10 +159,6 @@ export const zkmoneyv6Parties = defineParties({
         {
           title: 'Every transaction needs the signature of an enclave',
           url: 'https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/guide/introduction.md?plain=1#L5',
-        },
-        {
-          title: 'Registering an enclave on AWS',
-          url: 'https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/enclave/register.md?plain=1#L3-L9',
         },
         {
           title: "Aztec's bonded escape hatch",
@@ -197,8 +205,8 @@ export const zkmoneyv6Parties = defineParties({
           url: `${OXIDE}noir-projects/oxide_token_contract/src/main.nr#L317-L330`,
         },
         {
-          title: "Each sweep announces the deposit's secret to its recipient",
-          url: `${ZKMONEY_REPO}packages/sdk/src/services/sipa/sipaIntents.ts#L423-L444`,
+          contract: 'AccountMetadataRegistry',
+          title: 'Each name record holds an Aztec address',
         },
       ],
     },

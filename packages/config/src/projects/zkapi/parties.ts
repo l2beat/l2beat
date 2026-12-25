@@ -26,8 +26,8 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend.',
         sources: [
           {
-            title: 'Deposit and close events',
-            url: `${SRC}protocol/contracts/src/libraries/Events.sol#L6-L10`,
+            title: 'All events of the vault',
+            url: `${SRC}protocol/contracts/src/libraries/Events.sol#L4-L32`,
           },
         ],
       },
@@ -77,13 +77,13 @@ export function zkapiParties(v: { noteTtl: string }) {
             checked: '2026-12-20',
           },
           {
+            title: "The app loads the list from Open Anonymity's indexer",
+            url: `${SRC}sdk/services/browserWalletRuntime.js#L829-L834`,
+          },
+          {
             title:
               'Requests use the list without checking it against the vault',
             url: `${SRC}sdk/services/browserWalletRuntime.js#L1637`,
-          },
-          {
-            title: 'The provider sees the inference content',
-            url: `${SRC}zkapi-clientd/docs/PRIVACY.md?plain=1#L7`,
           },
         ],
       },
@@ -103,7 +103,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'warning',
-        text: 'Open Anonymity can charge the full budget of a request, whatever you used. Your app refuses a larger charge and shows how much you have used. It builds every vault transaction itself.',
+        text: 'Open Anonymity can charge the full budget of a request, whatever you used. Your app refuses a larger charge and shows how much you have used. It checks every vault transaction against the action you chose.',
         improvement: {
           to: 'good',
           text: 'Let the app compare each charge with the cost OpenRouter reported to it. Refuse any higher charge.',
@@ -149,6 +149,7 @@ export function zkapiParties(v: { noteTtl: string }) {
             contract: 'ZkApiVault',
             title: 'initiateEscapeWithdrawal and finalizeEscapeWithdrawal',
           },
+          { section: 'upgrades-and-governance' },
         ],
       },
       safety: {
@@ -161,6 +162,10 @@ export function zkapiParties(v: { noteTtl: string }) {
             title: 'claimExpired, setTreasury and challengeEscapeWithdrawal',
           },
           { section: 'upgrades-and-governance' },
+          {
+            title: 'The app starts no escape while a request is open',
+            url: `${OA_CHAT}patches/zkapi-browser-sdk-wallet-recovery.mjs#L192-L202`,
+          },
         ],
       },
     },
@@ -176,6 +181,10 @@ export function zkapiParties(v: { noteTtl: string }) {
           {
             title: 'Each request blinds the balance commitment afresh',
             url: `${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L287-L289`,
+          },
+          {
+            contract: 'ZkApiVault',
+            title: 'A challenge publishes one masked commitment',
           },
         ],
       },

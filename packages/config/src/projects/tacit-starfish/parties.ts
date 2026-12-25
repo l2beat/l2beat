@@ -15,7 +15,6 @@ export const TACIT_COMMIT = '623bb29f62b0f6029f15a47416fa394b94ec3301'
 const SRC = `${TACIT_REPOSITORY}/blob/${TACIT_COMMIT}/`
 const APP = SRC + 'build/tacit-v2-dapp/src/'
 const WALLET = SRC + 'dapp/starfish/wallet/'
-const CHAIN = SRC + 'contracts/starfish/src/TacitBlocksV2.sol'
 
 // Generation 3 of the tacit.wei page, which the name resolved to at review.
 export const REFERENCE_PAGE = 'eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb'
@@ -108,7 +107,7 @@ export const tacitStarfishParties = defineParties({
         },
         {
           title: 'Requests from a local copy',
-          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#two-copies-of-one-file',
           checked: '2026-12-24',
         },
       ],
@@ -129,6 +128,10 @@ export const tacitStarfishParties = defineParties({
         {
           title: "Tacit's leader is the only one listed, you can add your own",
           url: SRC + 'build/tacit-v2-dapp/README.md?plain=1#L57',
+        },
+        {
+          title: 'A leader needs provers on large machines',
+          url: SRC + 'docs/STARFISH-SELF-HOST.md?plain=1#L179-L183',
         },
       ],
     },
@@ -169,8 +172,12 @@ export const tacitStarfishParties = defineParties({
       },
       sources: [
         {
-          title: 'Anyone may land a block once a posted payment is overdue',
-          url: CHAIN + '#L1036-L1039',
+          contract: 'TacitBlocksV2',
+          title: 'backlogged: FORCE_DELAY (1 hour) plus WINDOW (20 minutes)',
+        },
+        {
+          title: 'The page posts a payment that no leader takes',
+          url: SRC + 'docs/STARFISH-SELF-HOST.md?plain=1#L118-L121',
         },
         { section: 'upgrades-and-governance' },
       ],
@@ -211,6 +218,10 @@ export const tacitStarfishParties = defineParties({
         {
           contract: 'TacitBlocksV2',
           title: 'A block lands only when both verifiers accept it',
+        },
+        {
+          contract: 'ZirenBlockVerifier',
+          title: 'The Ziren proof uses hashes and no curve',
         },
         { section: 'trusted-setups' },
       ],

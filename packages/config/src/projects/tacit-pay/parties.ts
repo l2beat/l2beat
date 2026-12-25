@@ -51,7 +51,7 @@ export const tacitPayParties = defineParties({
   public: {
     privacy: {
       sentiment: 'bad',
-      text: 'Only 12 addresses could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of other Tacit wallets. With one format for all wallets there would be about 55.',
+      text: 'Only 12 addresses could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of tacit.finance. With one format for all wallets there would be about 55.',
       improvement: {
         to: 'warning',
         text: 'Let tacit.finance fill every unused output with an empty note, as anon.wei does.',
@@ -84,6 +84,10 @@ export const tacitPayParties = defineParties({
           title: 'Check the saved page by its hash',
           checked: '2026-12-24',
           url: VERIFICATION + 'verificationSteps-app.md',
+        },
+        {
+          contract: 'TacitPay8244',
+          title: 'The page is fixed when the contract is deployed',
         },
       ],
     },
@@ -181,11 +185,16 @@ export const tacitPayParties = defineParties({
       sources: [
         {
           title: 'The key is a hash of one wallet signature',
-          url: TACIT + 'dapp/identity-message.js',
+          url: TACIT + 'dapp/identity-message.js#L1-L7',
         },
         {
           title: 'Sign-in also takes a 64-character key',
           url: PAGE + '#L4447-L4451',
+        },
+        {
+          title: 'Depositors by pattern to block 26,696,515',
+          checked: '2026-12-24',
+          url: VERIFICATION + 'verificationSteps-anonymity.md',
         },
       ],
     },

@@ -90,6 +90,10 @@ export const moneroCakeWalletParties = defineParties({
       sources: [
         CHANGE_NOW,
         {
+          title: 'Every service gets both addresses and the amount',
+          url: CAKE + 'lib/exchange/trade_request.dart#L5-L26',
+        },
+        {
           title: 'ChangeNOW can put a swap on hold for identity verification',
           url: 'https://changenow.io/faq',
           checked: '2026-12-19',
@@ -119,13 +123,13 @@ export const moneroCakeWalletParties = defineParties({
       },
       sources: [
         {
-          title:
-            'ChangeNOW can hold swaps for identity checks and deduct fees from refunds',
-          url: 'https://changenow.io/faq',
-          checked: '2026-12-19',
+          title: 'The last screen shows the amount and the network fee',
+          url:
+            CAKE +
+            'lib/new-ui/widgets/swap_page/swap_confirm_sheet.dart#L121-L144',
         },
         {
-          title: "Cake sends the amount from the service's reply",
+          title: "Amount and address come from the service's reply",
           url:
             CAKE + 'lib/new-ui/viewmodels/swap/bloc/swap_bloc.dart#L843-L866',
         },

@@ -71,20 +71,20 @@ export function tornadoCashParties(governanceDelay: number) {
       },
       liveness: {
         sentiment: 'warning',
-        text: 'If The Graph hides newer deposits, the app does not find yours. You then need the command line tool Tornado CLI and your own Ethereum node. If a relayer refuses, you can pick another or withdraw from a wallet with no link to the deposit.',
+        text: 'If The Graph hides newer deposits, the app does not find yours. You then need the command line tool Tornado CLI and an Ethereum node that serves old logs. If a relayer refuses, you can pick another or withdraw from a wallet with no link to the deposit.',
         improvement: {
           to: 'good',
           text: "Read the deposits from the user's own Ethereum node when one is set. End the scan at the newest block, since nodes reject requests past it.",
         },
         sources: [
           {
-            title: 'Test without The Graph',
-            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-network.md#newer-deposits-without-the-graph',
+            title: 'App and Tornado CLI without The Graph',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-network.md',
             checked: '2026-12-25',
           },
           {
             title: 'Choosing a listed or custom relayer',
-            url: APP + 'store/relayer.js#L323-L393',
+            url: APP + 'store/relayer.js#L343-L401',
           },
           {
             contract: 'Pool_0.1_ETH',
@@ -99,6 +99,10 @@ export function tornadoCashParties(governanceDelay: number) {
           {
             title: 'Public inputs of the proof',
             url: CIRCUITS + 'withdraw.circom',
+          },
+          {
+            contract: 'Pool_0.1_ETH',
+            title: 'withdraw pays the fixed denomination',
           },
         ],
       },
@@ -128,6 +132,10 @@ export function tornadoCashParties(governanceDelay: number) {
             title: 'Withdrawal with the router closed',
             checked: '2026-12-24',
             url: VERIFICATION + 'verificationSteps-recovery.md',
+          },
+          {
+            title: 'tacit.finance takes the full note',
+            url: 'https://github.com/src-company/tacit/blob/6f7a3da0775742a85771ea8c8340b7cabb61f5cb/dapp/fixed-pool-pay.js#L615-L634',
           },
         ],
       },

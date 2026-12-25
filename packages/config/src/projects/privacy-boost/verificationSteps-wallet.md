@@ -10,3 +10,7 @@ The [Privacy Boost wallet](https://app.privacyboost.io) fixes its servers in the
 The app has no setting for another RPC or another server.
 
 We recorded the requests of the wallet on 11 November 2026. After each connection it asks Alchemy for the balances of the login wallet on about 40 tokens. It also reads the account ID of that wallet from the registry contract. Both requests go to one Alchemy account, whose key is part of the page.
+
+## Forced withdrawal
+
+On 25 December 2026 we searched the published SDK, [version 1.3.8](https://www.npmjs.com/package/@sunnyside-io/privacy-boost/v/1.3.8). For a forced withdrawal it prepares [the approval that a Safe signs](https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/resources/Vault.js#L1960-L1968). We found no code that builds the proof and no call to `requestForcedWithdrawal`. The same holds for the beta 2.0.0-rc.2.

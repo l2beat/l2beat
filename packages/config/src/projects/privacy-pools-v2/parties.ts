@@ -53,7 +53,7 @@ export function privacyPoolsV2Parties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'About 180 addresses have deposited enough for the same 0.1 ETH withdrawal. Of all 1,418 deposits on Ethereum 0xbow reports 15 as declined or undecided, which give no cover.',
+        text: 'About 180 addresses have deposited enough for the same 0.1 ETH withdrawal. 0xbow reports 13 deposits on Ethereum as declined and 2 as undecided, which give no cover.',
         improvement: {
           to: 'good',
           text: 'Reach 1,000 approved depositors of at least 0.1 ETH.',
@@ -67,6 +67,11 @@ export function privacyPoolsV2Parties(multisig: string) {
           {
             title: "0xbow's feed of declined deposits",
             url: 'https://api-v2.0xbow.io/labels/rejected?chainId=1',
+            checked: '2026-12-25',
+          },
+          {
+            title: "0xbow's feed of undecided deposits",
+            url: 'https://api-v2.0xbow.io/labels/poi-required?chainId=1',
             checked: '2026-12-25',
           },
         ],
@@ -156,10 +161,6 @@ export function privacyPoolsV2Parties(multisig: string) {
             contract: 'ASPRegistry',
             title: 'updateASPRoot: a new list applies at once',
           },
-          {
-            contract: 'PoolVault',
-            title: 'transact accepts only the latest list',
-          },
           { section: 'privacy-approved-list' },
           { section: 'upgrades-and-governance' },
         ],
@@ -214,7 +215,7 @@ export function privacyPoolsV2Parties(multisig: string) {
           {
             title: 'Account keys come from a wallet signature',
             url:
-              SDK + 'packages/evm-sdk/src/services/CryptoService.ts#L119-L154',
+              SDK + 'packages/evm-sdk/src/services/CryptoService.ts#L119-L166',
           },
         ],
       },
