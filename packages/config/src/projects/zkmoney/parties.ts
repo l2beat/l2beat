@@ -1,6 +1,6 @@
 import { BN254_ADVISORY_SOURCE } from '../../common/bn254Advisory'
 import { defineParties } from '../../common/parties'
-import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
+import { toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
 // Desktop v0.1.33, whose recovery client refunds v5 balances.
@@ -52,17 +52,16 @@ export const zkmoneyParties = defineParties({
   servers: {
     who: "Aztec Labs' services, Alchemy and XMTP",
     privacy: {
-      sentiment: 'warning',
-      text: "Desktop sends Aztec Labs your account's key ID while the Accounts or Wallet screen is open and later the address of your refund. Aztec Labs can match the two by time. The steps keep them apart with two blocked servers, your own nodes and an IP-hiding route.",
+      sentiment: 'bad',
+      text: "Aztec Labs' unsigned v5 list names the portal that vouches for the enclave's key. With a false entry Desktop sends your notes and refund address to a key of Aztec Labs. Desktop has no switch to keep that list fixed.",
       sources: [
         {
-          title: 'Requests of Desktop with and without both servers',
-          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#app-without-the-account-service',
-          checked: '2026-12-24',
+          title: 'Desktop loads the v5 list at every start',
+          url: `${ZKMONEY_REPO}packages/config-client/src/walletProfile.ts#L183-L207`,
         },
         {
-          title: 'The refund screen checks the recipient',
-          url: `${ZKMONEY_REPO}packages/web-wallet/src/ui/withdraw/OldVersionWithdrawScreen/OldVersionWithdrawScreen.tsx#L219-L232`,
+          title: 'The listed portal decides which enclave key counts',
+          url: `${ZKMONEY_REPO}packages/generation-v5/adapter/index.ts#L886-L894`,
         },
       ],
     },
@@ -80,7 +79,7 @@ export const zkmoneyParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "Aztec Labs' unsigned lists name the contract that pays your refund. A false entry can redirect it. The loss is limited to the amount you confirm.",
+      text: "Aztec Labs' unsigned lists name the contract that pays your refund. A false entry can redirect it. One refund covers your whole v5 balance.",
       sources: [
         {
           title: 'On mainnet the list is checked only for its format',
@@ -183,6 +182,6 @@ export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Refund',
-    text: `Sign in with your passkey and choose "Withdraw instead", then "Privately, pay with zk.money", which sends the refund through a relay. If the recipient check fails, pick another exit country. ${A.freshAddress}`,
+    text: `Sign in with your passkey and choose "Withdraw instead", then "Publicly, pay with your wallet". Connect a new wallet whose ETH for gas has no link to you. The private choice would first move your name to v6, which ties the payout address to the name.`,
   },
 ]
