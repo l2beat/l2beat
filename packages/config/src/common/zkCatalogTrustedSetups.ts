@@ -334,7 +334,7 @@ export const TRUSTED_SETUPS = {
       },
     },
     shortDescription:
-      'Circuit-specific trusted setup for the Groth16 transact circuit over BN254. Phase 1 used 54 participant contributions and a public randomness beacon. Phase 2 counts 176 contributions from 120 keys, however there are no public identifiers and no public ceremony announcement, so it impossible to verify whether Phase 2 participants were distinct entities.',
+      'Circuit-specific trusted setup for the Groth16 transact circuit over BN254. Phase 1 used 54 participant contributions and a public randomness beacon. Phase 2 counts 176 contributions from 120 keys. It had no public announcement and names no contributor, which leaves open whether they were different people.',
     longDescription: readMarkdown('common/trustedSetups/TacitPay.md'),
   },
   TacitPraxis: {
