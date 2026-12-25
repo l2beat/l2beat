@@ -1,4 +1,4 @@
-import { BN254_ADVISORY_URL } from '../../common/bn254Advisory'
+import { BN254_ADVISORY_SOURCE } from '../../common/bn254Advisory'
 import { defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
@@ -160,10 +160,7 @@ export const zkmoneyParties = defineParties({
       sentiment: 'warning',
       text: "The proofs rest on the BN254 curve, which counts as insecure. A forged refund still needs a registered enclave, which checks the refunded notes itself. Anyone can rebuild the enclave's code.",
       sources: [
-        {
-          title: 'Advisory of the Ethereum Foundation',
-          url: BN254_ADVISORY_URL,
-        },
+        BN254_ADVISORY_SOURCE,
         {
           contract: 'ZkMoneyPortal',
           title: 'A refund needs the proof and an enclave signature',

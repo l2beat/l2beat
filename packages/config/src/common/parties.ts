@@ -9,7 +9,7 @@ import type {
   PartySource,
   ProjectParties,
 } from '../types'
-import { BN254_ADVISORY_URL } from './bn254Advisory'
+import { BN254_ADVISORY_SOURCE } from './bn254Advisory'
 
 /** One company can hold several positions. Classify each power by its source. */
 export const PARTIES: Record<PartyId, { label: string; description: string }> =
@@ -30,7 +30,7 @@ export const PARTIES: Record<PartyId, { label: string; description: string }> =
     keyholders: {
       label: 'Keyholders',
       description:
-        'whoever the protocol lets act: multisigs, voters, signers and sequencers.',
+        'whoever can act on the contracts, tokens and chains that hold your funds: multisigs, voters, signers, issuers and sequencers.',
     },
     codebreaker: {
       label: 'Codebreaker',
@@ -67,10 +67,7 @@ export function curvePower(
         ? `Deploy a new version without BN254 and offer it in the app next to the old one. ${setup}`
         : `Replace BN254 with a stronger curve or with proofs that rest on hashes alone. ${setup}`,
     },
-    sources: [
-      { title: 'Advisory of the Ethereum Foundation', url: BN254_ADVISORY_URL },
-      { section: 'trusted-setups' },
-    ],
+    sources: [BN254_ADVISORY_SOURCE, { section: 'trusted-setups' }],
   }
 }
 

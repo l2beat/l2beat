@@ -1,4 +1,4 @@
-import { BN254_ADVISORY_URL } from '../../common/bn254Advisory'
+import { BN254_ADVISORY_SOURCE } from '../../common/bn254Advisory'
 import { defineParties } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
@@ -209,10 +209,7 @@ export const zkmoneyv6Parties = defineParties({
           contract: 'OxidePortal',
           title: 'A withdrawal needs the proof and an enclave signature',
         },
-        {
-          title: 'Advisory of the Ethereum Foundation',
-          url: BN254_ADVISORY_URL,
-        },
+        BN254_ADVISORY_SOURCE,
         {
           title: 'The enclave compares what goes in and out',
           url: `${OXIDE}yarn-project/tee-enclave/src/signer.ts#L502-L507`,
