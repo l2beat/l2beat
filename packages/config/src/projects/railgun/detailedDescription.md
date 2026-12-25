@@ -15,7 +15,7 @@ Your balance is a set of encrypted notes. Their hashes sit in public trees share
 
 ### Keys
 
-Your recovery phrase derives a spending key and a viewing key. You can share the viewing key, which discloses all your private transactions. Whoever loses the phrase loses the balance.
+Your recovery phrase derives a spending key and a viewing key. You can share the viewing key, which discloses all your private transactions. Whoever loses the phrase loses the balance. A phrase from Railway opens the same balance in RailOxide. Railway's PPoI node can still link your earlier notes.
 
 ### App
 

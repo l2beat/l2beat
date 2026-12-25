@@ -18,7 +18,7 @@ Ambire is an open-source wallet extension for Chromium browsers. The Chrome Web 
 
 The setting Max privacy turns off Ambire's other services and every network but Ethereum. The app syncs every pool from a signed copy on fatlabs' CDN, then from its RPC. It loads the approval list from 0xbow. Withdrawals go through Fast Relay or Cloaked Relay, whichever quotes less.
 
-Accounts do not move between Ambire and v1.privacypools.com, because the two derive notes differently.
+Ambire cannot open deposits made on v1.privacypools.com. Withdraw them there in Tor Browser with your recovery phrase and no wallet connected. 0xbow can read the phrase at each visit. The command line tool [moneysurfer](https://github.com/microprivacy/moneysurfer/tree/v0.2.10) opens deposits made since 19 March 2026 without that page.
 
 ### Exits
 

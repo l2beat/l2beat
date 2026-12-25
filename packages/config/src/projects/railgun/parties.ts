@@ -32,16 +32,16 @@ export function railgunParties(v: {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'Each unshield names the note tree it spends from. New shields enter the current tree, where at most 915 addresses could have made the same 0.1 ETH unshield. Earlier trees have 2,500 to 6,400.',
+        text: 'Each unshield names the note tree it spends from. New shields enter tree 5, opened on 9 December 2026, where at most 928 addresses could have made the same 0.1 ETH unshield. Earlier trees have 2,500 to 6,400.',
         improvement: {
           to: 'good',
           text: 'Hide which tree an unshield spends from.',
         },
         sources: [
           {
-            title: 'Count of depositors at Ethereum block 26,696,515',
+            title: 'Count of depositors per note tree',
             url: ANONYMITY,
-            checked: '2026-12-24',
+            checked: '2026-12-25',
           },
         ],
       },
@@ -216,6 +216,10 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
     name: 'Wait',
     text: A.wait,
     randomWait: true,
+  },
+  {
+    name: 'Note tree',
+    text: 'The Pool tab shows how full each note tree is and where your notes are. Wait longer while your tree is new.',
   },
   {
     name: 'Pay',
