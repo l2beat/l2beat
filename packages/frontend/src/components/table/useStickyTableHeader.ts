@@ -132,7 +132,7 @@ export function useStickyTableHeader(enabled: boolean): StickyTableRefs {
 
       return () => {
         columns = nextColumns
-        // The table may scroll sideways now; the next page scroll decides again.
+        // Its animation spans the old layout; the next page scroll starts anew.
         root.removeAttribute(HELD_ATTRIBUTE)
         // The table's own pinned cells use these whether the header sticks
         // or not.
@@ -173,7 +173,9 @@ export function useStickyTableHeader(enabled: boolean): StickyTableRefs {
     const stopForwarding = forwardStickyHeaderInput(header, scroller, () =>
       getPinnedWidth(columns),
     )
-    const stopHolding = holdPinnedCells(root, scroller)
+    const stopHolding = holdPinnedCells(root, scroller, () =>
+      root.hasAttribute(READY_ATTRIBUTE),
+    )
 
     return () => {
       stopObserving()

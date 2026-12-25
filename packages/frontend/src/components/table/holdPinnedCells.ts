@@ -1,7 +1,19 @@
+import { PINNED_CELL_ATTRIBUTE } from './utils/commonPinningStyles'
+
 export const HELD_ATTRIBUTE = 'data-sticky-table-held'
 
 /** Page scrolls this soon after a sideways one may share a frame with it. */
 const SIDEWAYS_SETTLE_MS = 150
+
+/**
+ * Each switch restyles every pinned cell, which takes as long as drawing 2-3
+ * frames the slow way. The archived L2s (~230 cells) take 26 ms on a Mac, a
+ * long asset breakdown (~700) would stall a slow phone, so it stays sticky.
+ */
+const MAX_CELLS = 500
+
+/** Set once holding went wrong; cells then stay sticky until the next load. */
+let hasGivenUp = false
 
 /**
  * WebKit goes through the whole page's layers and repaints on each frame of a
@@ -15,10 +27,41 @@ const SIDEWAYS_SETTLE_MS = 150
  * update in the middle of a swipe paints an animated cell where the table was
  * a few frames ago. The animation still covers the frames before this runs,
  * so the cells never slide along with the table. Returns a cleanup.
+ *
+ * `isReady` tells whether the lengths the animation needs are published.
  */
-export function holdPinnedCells(root: HTMLElement, scroller: HTMLElement) {
-  if (!isWebKit()) return () => {}
+export function holdPinnedCells(
+  root: HTMLElement,
+  scroller: HTMLElement,
+  isReady: () => boolean,
+) {
+  if (!keepsUpWithSwipes()) return () => {}
   let movedAt = Number.NEGATIVE_INFINITY
+  let checkFrame = 0
+
+  const hold = () => {
+    const cells = getPinnedCells(scroller)
+    const cell = cells.find((cell) => cell.getClientRects().length > 0)
+    if (!cell || cells.length > MAX_CELLS) return
+    const left = getLeftWithin(scroller, cell)
+    root.setAttribute(HELD_ATTRIBUTE, '')
+    // Asking for the animation also starts it now, before this frame moves
+    // animations along. Started later, it would miss that, and paint the cells
+    // scrolled away for a frame.
+    if (!followsScroller(cell, scroller)) {
+      giveUp()
+      return
+    }
+    // Still this frame and before paint, but with the animation in place.
+    checkFrame = requestAnimationFrame(() => {
+      if (!root.hasAttribute(HELD_ATTRIBUTE)) return
+      if (Math.abs(getLeftWithin(scroller, cell) - left) > 1) giveUp()
+    })
+  }
+  const giveUp = () => {
+    hasGivenUp = true
+    root.removeAttribute(HELD_ATTRIBUTE)
+  }
 
   const onScroll = (event: Event) => {
     if (event.target === scroller) {
@@ -26,12 +69,11 @@ export function holdPinnedCells(root: HTMLElement, scroller: HTMLElement) {
       root.removeAttribute(HELD_ATTRIBUTE)
       return
     }
+    if (hasGivenUp || !isReady() || root.hasAttribute(HELD_ATTRIBUTE)) return
     const isAroundTable =
       event.target instanceof Node && event.target.contains(root)
-    if (!isAroundTable || root.hasAttribute(HELD_ATTRIBUTE)) return
-    if (event.timeStamp - movedAt < SIDEWAYS_SETTLE_MS) return
-    if (isAnimationThreaded() || !canScrollSideways(scroller)) {
-      root.setAttribute(HELD_ATTRIBUTE, '')
+    if (isAroundTable && event.timeStamp - movedAt >= SIDEWAYS_SETTLE_MS) {
+      hold()
     }
   }
   // Scroll events do not bubble, and the page may scroll in a nested box.
@@ -40,28 +82,46 @@ export function holdPinnedCells(root: HTMLElement, scroller: HTMLElement) {
     passive: true,
   })
   return () => {
+    cancelAnimationFrame(checkFrame)
     document.removeEventListener('scroll', onScroll, { capture: true })
     root.removeAttribute(HELD_ATTRIBUTE)
   }
 }
 
-/** Other engines scroll sticky cells cheaply. Only WebKit has this alias. */
-function isWebKit() {
-  return CSS.supports('-webkit-hyphenate-limit-lines', '2')
-}
-
 /**
- * Whether scroll-driven animations of table cells keep up with a swipe rather
- * than wait for the main thread. Checked on iOS 27.3, so only touch devices
- * (`-webkit-touch-callout`) from that version (`hyphenate-limit-lines`) count.
+ * Whether scroll-driven animations of table cells run apart from the main
+ * thread, as in Safari on iOS (`-webkit-touch-callout`) from 27.3
+ * (`hyphenate-limit-lines`), where this was checked. Scripts cannot see it, as
+ * they read positions from the main thread; `hold` checks what they can.
  */
-function isAnimationThreaded() {
+function keepsUpWithSwipes() {
   return (
     CSS.supports('-webkit-touch-callout', 'none') &&
     CSS.supports('hyphenate-limit-lines', '2')
   )
 }
 
-function canScrollSideways(scroller: HTMLElement) {
-  return scroller.scrollWidth > scroller.clientWidth
+function getPinnedCells(scroller: HTMLElement) {
+  return Array.from(
+    scroller.querySelectorAll(`tbody > tr > [${PINNED_CELL_ATTRIBUTE}]`),
+  )
+}
+
+function getLeftWithin(scroller: HTMLElement, cell: Element) {
+  return (
+    cell.getBoundingClientRect().left - scroller.getBoundingClientRect().left
+  )
+}
+
+/**
+ * A table at its start shows its cells in place with any timeline, or none,
+ * and the first swipe would then carry them off.
+ */
+function followsScroller(cell: Element, scroller: HTMLElement) {
+  return cell
+    .getAnimations()
+    .some(
+      ({ timeline }) =>
+        timeline && 'source' in timeline && timeline.source === scroller,
+    )
 }

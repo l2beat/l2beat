@@ -53,6 +53,55 @@ test('cells stay sticky where the animation may trail a swipe', async ({
   expect(await table.read()).toEqual(atRest)
 })
 
+/**
+ * A later Safari may change what the animation relies on. That must cost speed
+ * and not looks, so break the animation, scroll, and expect sticky cells that
+ * never left their place, also once the animation works again.
+ */
+const BROKEN_ANIMATIONS = {
+  'has no timeline': '.table-scroller { scroll-timeline: none !important }',
+  'runs on the clock':
+    'td[data-pinned] { animation-timeline: auto !important }',
+  'follows another scroller':
+    'td[data-pinned] { animation-timeline: scroll(root) !important }',
+  'moves too little':
+    '.sticky-table-scroller { --sticky-table-max-scroll: 1px !important }',
+}
+for (const [name, css] of Object.entries(BROKEN_ANIMATIONS)) {
+  for (const sidewaysPx of [0, SIDEWAYS_PX]) {
+    // At the start, an animation that moves too little is still in place
+    if (name === 'moves too little' && sidewaysPx === 0) continue
+    test(`cells go back to sticky when the animation ${name}, ${sidewaysPx}px in`, async ({
+      page,
+    }) => {
+      await actAsIphone(page)
+      const table = await openTable(page, '/layer2s/summary')
+      await table.scrollSideways(sidewaysPx)
+      await page.waitForTimeout(SETTLE_MS)
+      const atRest = await table.read()
+
+      const style = await page.addStyleTag({ content: css })
+      await table.scrollPage()
+      expect(await table.read()).toEqual(atRest)
+
+      await style.evaluate((element) =>
+        element.parentNode?.removeChild(element),
+      )
+      await table.scrollPage()
+      expect(await table.read()).toEqual(atRest)
+    })
+  }
+}
+
+test('cells are sticky in print', async ({ page }) => {
+  await actAsIphone(page)
+  const table = await openTable(page, '/layer2s/summary')
+  await table.scrollPage()
+  expect((await table.read()).sticky).toEqual(0)
+  await page.emulateMedia({ media: 'print' })
+  expect((await table.read()).sticky).toBeGreaterThan(0)
+})
+
 /** Desktop WebKit lacks the property that tells Safari on iOS apart. */
 async function actAsIphone(page: Page) {
   await page.addInitScript(() => {
@@ -74,11 +123,15 @@ async function openTable(page: Page, path: string) {
 
   return {
     scrollPage: () => scroll(page, () => window.scrollBy(0, 40)),
-    scrollSideways: () =>
-      scroll(page, (left) => {
-        const scroller = document.querySelector('.sticky-table-scroller')
-        scroller?.scrollBy(left, 0)
-      }),
+    scrollSideways: (px = SIDEWAYS_PX) =>
+      scroll(
+        page,
+        (left) => {
+          const scroller = document.querySelector('.sticky-table-scroller')
+          scroller?.scrollBy(left, 0)
+        },
+        px,
+      ),
     read: () =>
       root.evaluate((element) => {
         const cells = [...element.querySelectorAll('tbody td')]
@@ -96,8 +149,8 @@ async function openTable(page: Page, path: string) {
 }
 
 /** Scrolls and waits two frames: for the scroll event, then its styles. */
-async function scroll(page: Page, by: (px: number) => void) {
-  await page.evaluate(by, SIDEWAYS_PX)
+async function scroll(page: Page, by: (px: number) => void, px = 0) {
+  await page.evaluate(by, px)
   await page.evaluate(
     () =>
       new Promise((resolve) =>
