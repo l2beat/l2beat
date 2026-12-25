@@ -14,6 +14,9 @@ import { TokenGraphTileCard } from './TokenGraphTileCard'
 const GRID_CLASS_NAME =
   'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
 
+/** What a 1080p screen shows: four rows of the four-column grid. */
+const FIRST_SCREEN_TILES = 16
+
 export function TokenGraphGrid({
   onOpen,
 }: {
@@ -65,10 +68,11 @@ export function TokenGraphGrid({
   return (
     <div>
       <div className={GRID_CLASS_NAME}>
-        {tiles.map((tile) => (
+        {tiles.map((tile, index) => (
           <TokenGraphTileCard
             key={tile.id}
             tile={tile}
+            isFirstScreen={index < FIRST_SCREEN_TILES}
             onOpen={() => onOpen(tile)}
           />
         ))}
