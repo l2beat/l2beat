@@ -1,14 +1,21 @@
 import type { NextFunction, Request, Response } from 'express'
 import { PRODUCTION_ORIGIN } from '~/consts/productionOrigin'
-import { PAGE_CACHE_CONTROL } from '~/server/middlewares/PageCacheMiddleware'
+import { setPageCacheHeaders } from '~/server/middlewares/PageCacheMiddleware'
 
 /** Resolves to undefined when the page does not exist. */
 export type MarkdownSource<P> = (req: Request<P>) => Promise<string | undefined>
 
-/** Handles `GET {page}.md`: the page as markdown, for agents that cannot negotiate by header. */
-export function serveMarkdown<P>(getMarkdown: MarkdownSource<P>) {
+/**
+ * Handles `GET {page}.md`: the page as markdown, for agents that cannot
+ * negotiate by header. A page whose HTML overrides the page cache headers
+ * passes the same `cacheControl` here.
+ */
+export function serveMarkdown<P>(
+  getMarkdown: MarkdownSource<P>,
+  cacheControl?: string,
+) {
   return async (req: Request<P>, res: Response) => {
-    sendMarkdownDocument(res, await getMarkdown(req))
+    sendMarkdownDocument(res, await getMarkdown(req), cacheControl)
   }
 }
 
@@ -43,12 +50,15 @@ export function serveMarkdownIfPreferred<P>(getMarkdown: MarkdownSource<P>) {
 export function sendMarkdownDocument(
   res: Response,
   markdown: string | undefined,
+  cacheControl?: string,
 ) {
   if (markdown === undefined) {
     // A 404 must not be edge-cached, same as the HTML not-found page.
     res.removeHeader('Cache-Control')
+  } else if (cacheControl) {
+    res.header('Cache-Control', cacheControl)
   } else {
-    res.header('Cache-Control', PAGE_CACHE_CONTROL)
+    setPageCacheHeaders(res)
   }
   res
     .status(markdown === undefined ? 404 : 200)
