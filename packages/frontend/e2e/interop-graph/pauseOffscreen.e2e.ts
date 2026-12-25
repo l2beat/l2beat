@@ -15,13 +15,18 @@ test('particles move only while the graph is on screen', async ({ page }) => {
   await page.goto('/')
   await expect.poll(() => isPaused(page)).toBe(true)
 
-  // Paused at load, it still has to fill, or it would scroll into view empty
-  await expect
-    .poll(() => travellingShare(page), { timeout: 10_000 })
-    .toBeGreaterThan(0.5)
+  // It starts empty, so without skipping the pause it would come back empty
+  const paused = await timeline(page)
+  await page.waitForTimeout(2_000)
+  expect((await timeline(page)).graph).toBe(paused.graph)
 
   await graph(page).evaluate((svg) => svg.scrollIntoView())
   await expect.poll(() => isPaused(page)).toBe(false)
+  const resumed = await timeline(page)
+  // Half a second of slack, as the graph's clock only moves with each frame
+  expect(resumed.graph - paused.graph).toBeGreaterThan(
+    resumed.page - paused.page - 0.5,
+  )
 
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
   await expect.poll(() => isPaused(page)).toBe(true)
@@ -66,17 +71,10 @@ function isPaused(page: Page) {
   return graph(page).evaluate((svg: SVGSVGElement) => svg.animationsPaused())
 }
 
-/** Share of particles that have left their source, where each one starts. */
-function travellingShare(page: Page) {
-  return graph(page).evaluate((svg) => {
-    const particles = [...svg.querySelectorAll('circle:has(animateMotion)')]
-    const travelling = particles.filter((particle) => {
-      const { e, f } = (particle as SVGCircleElement).getCTM()!
-      const source = (
-        particle.parentElement as unknown as SVGGElement
-      ).getCTM()!
-      return Math.hypot(e - source.e, f - source.f) > 1
-    })
-    return travelling.length / particles.length
-  })
+/** Seconds on the graph's own clock and on the page's. */
+function timeline(page: Page) {
+  return graph(page).evaluate((svg: SVGSVGElement) => ({
+    graph: svg.getCurrentTime(),
+    page: performance.now() / 1000,
+  }))
 }
