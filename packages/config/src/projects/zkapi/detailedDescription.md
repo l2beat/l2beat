@@ -18,11 +18,11 @@ Open Anonymity also runs the indexer and a challenger that disputes escapes from
 
 ### Keys
 
-The deposit secret and the latest signed balance are the only way to recover unused ETH on your own. The app keeps both in your browser, next to the key of the address you fund, and offers no export. Clearing the site data deletes them.
+The deposit secret and the latest signed balance are the only way to recover unused ETH on your own. Your browser stores them with the key of the address you fund. The app offers no export. Clearing the site data deletes all three.
 
 ### App
 
-OA Chat is a hosted browser app with local build instructions. It fetches the whole note tree and proves in the browser. By default, it routes prompts and chain reads through refraction.network. It can [fall back to direct connections](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/networkProxy.js#L7-L10). The hosted build serves the [public source](https://github.com/OpenAnonymity/oa-chat/tree/d2aefeee1d2a8d89f085c9cde3b4073b82804489) with a private layer for the sign-in pages, including Google sign-in, and Fathom analytics.
+OA Chat is a hosted browser app with local build instructions. It fetches the whole note tree and proves in the browser. By default, it routes prompts and chain reads through refraction.network. It can [fall back to direct connections](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/networkProxy.js#L7-L10). To its [public source](https://github.com/OpenAnonymity/oa-chat/tree/d2aefeee1d2a8d89f085c9cde3b4073b82804489) the hosted build adds private code for sign-in and Fathom analytics.
 
 ### Providers and verifier
 

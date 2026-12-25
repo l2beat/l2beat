@@ -180,7 +180,7 @@ export const tornadoCash: BaseProject = {
   statuses: {
     yellowWarning: undefined,
     redWarning: {
-      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254. No one can change or pause them. Whoever breaks the curve can forge withdrawals and empty the pools.`,
+      text: `${BN254_ADVISORY} It recommends that Tornado Cash users withdraw their funds in the coming weeks. The pools check Groth16 withdrawal proofs on BN254. No one can change or pause them. Whoever breaks the curve can forge withdrawals and empty the pools.`,
     },
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -426,18 +426,18 @@ export const tornadoCash: BaseProject = {
                 description: `Permissionless execution within ${formatSeconds(executionExpiration)}`,
               },
             ],
-            note: 'The DAO controls protocol and periphery components, but cannot upgrade or modify existing pools.',
+            note: 'TORN voters cannot change the pools.',
           },
-          'Exit window': `**${formatSeconds(executionDelay)}** for DAO-controlled changes — an accepted proposal remains timelocked for this period before it can be executed. Existing Tornado Cash pools are immutable and cannot be upgraded by the DAO.`,
+          'Exit window': `**${formatSeconds(executionDelay)}** from the end of a successful vote to its execution. The pools themselves cannot change.`,
         },
         tokenGovernance: {
           'Governance token': `\`TORN\`, 1 token = 1 vote, delegated. Total supply: **${formatNumber(Number(tornTotalSupply / 10n ** 18n))} TORN**, DAO-owned TORN (unavailable for voting): **${formatNumber(Number(tornTreasury / 10n ** 18n))} TORN**, staked for voting: **${formatNumber(Number(tornStaked / 10n ** 18n))} TORN**, the rest is circulating supply.`,
-          'Stake lock': `After voting or proposing, staked tokens are locked for **${stakeLockPeriod}** after proposal ends, preventing governance hopping.`,
+          'Stake lock': `Tokens used to vote or propose stay locked until **${stakeLockPeriod}** after the proposal ends.`,
           'Voting venue':
-            '[Governance contract](https://etherscan.io/address/0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce) on Ethereum. Proposals are viewable on the [governance page](https://tornadocash.eth.limo/governance) of the app, see the App section above.',
+            '[Governance contract](https://etherscan.io/address/0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce) on Ethereum. The app lists proposals on its [governance page](https://tornadocash.eth.limo/governance).',
           'Proposal threshold': `**${formatNumber(Number(proposalThreshold / 10n ** 18n))} TORN** locked in governance.`,
-          Quorum: `**${formatNumber(Number(quorumVotes / 10n ** 18n))} TORN**, with a simple majority required for acceptance.`,
-          'Execution model': `**Permissionless execution after an onchain vote and timelock.** An accepted proposal waits ${formatSeconds(executionDelay)} and can then be executed by anyone within ${formatSeconds(executionExpiration)}. Proposal executable payload is committed in the \`propose()\` transaction.`,
+          Quorum: `**${formatNumber(Number(quorumVotes / 10n ** 18n))} TORN** and a simple majority.`,
+          'Execution model': `An accepted proposal waits ${formatSeconds(executionDelay)}. Anyone can then execute it within ${formatSeconds(executionExpiration)}. The proposal names the contract that runs.`,
         },
       },
     },
