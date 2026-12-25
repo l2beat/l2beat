@@ -13,6 +13,10 @@ import type { SyncOptimizer } from '../tools/SyncOptimizer'
 import { TokenValueIndexer } from './TokenValueIndexer'
 
 describe(TokenValueIndexer.name, () => {
+  const indexerState = mockObject<Database['indexerState']>({
+    touch: mockFn().resolvesTo(undefined),
+  })
+
   describe(TokenValueIndexer.prototype.multiUpdate.name, () => {
     it('calculates token values, saves them to DB and updates sync metadata', async () => {
       const from = 100
@@ -50,7 +54,6 @@ describe(TokenValueIndexer.name, () => {
       })
 
       const syncMetadataRepository = mockObject<Database['syncMetadata']>({
-        touch: mockFn().resolvesTo(undefined),
         updateSyncedUntil: mockFn().returnsOnce(undefined),
       })
 
@@ -63,6 +66,7 @@ describe(TokenValueIndexer.name, () => {
               upsertMany: mockFn().resolvesTo(0),
             }),
             syncMetadata: syncMetadataRepository,
+            indexerState,
           }),
           syncOptimizer,
           dbStorage,
@@ -144,9 +148,9 @@ describe(TokenValueIndexer.name, () => {
             }),
             tvsEscrowValue: tvsEscrowValueRepository,
             syncMetadata: mockObject<Database['syncMetadata']>({
-              touch: mockFn().resolvesTo(undefined),
               updateSyncedUntil: mockFn().resolvesTo(undefined),
             }),
+            indexerState,
           }),
           syncOptimizer: mockObject<SyncOptimizer>({
             getTimestampsToSync: mockFn().returnsOnce([timestamp]),
@@ -240,9 +244,7 @@ describe(TokenValueIndexer.name, () => {
           db: mockDatabase({
             tvsTokenValue: tvsTokenValueRepository,
             tvsEscrowValue: tvsEscrowValueRepository,
-            syncMetadata: mockObject<Database['syncMetadata']>({
-              touch: mockFn().resolvesTo(undefined),
-            }),
+            indexerState,
           }),
           syncOptimizer: mockObject<SyncOptimizer>({}),
           dbStorage: mockObject<DBStorage>({}),
@@ -301,19 +303,16 @@ describe(TokenValueIndexer.name, () => {
 
   // Why: the website keeps TVS sums while the version is the same, so a write
   // that leaves it alone keeps wrong numbers on the pages.
-  // How: "ended" has no sync record, as its range was over when it was added.
-  // It is saved, trimmed and wiped alone, next to a token that has one.
   describeDatabase('version of the TVS data', (db) => {
-    const live = createMockToken('project-live')
-    const ended = createMockToken('project-ended')
-    const TIMESTAMP = UnixTime(200)
+    const token = createMockToken('project-token')
+    const PREFIX = 'tvs_token_value::'
     const createIndexer = () =>
       new TokenValueIndexer(
         {
-          configurations: [config(live), config(ended)],
+          configurations: [config(token)],
           db,
           syncOptimizer: mockObject<SyncOptimizer>({
-            getTimestampsToSync: () => [TIMESTAMP],
+            getTimestampsToSync: () => [UnixTime(200)],
           }),
           dbStorage: mockObject<DBStorage>({
             preloadPrices: async () => {},
@@ -329,23 +328,24 @@ describe(TokenValueIndexer.name, () => {
         Logger.SILENT,
       )
     const writes: Record<string, (i: TokenValueIndexer) => Promise<unknown>> = {
-      save: async (i) => (await i.multiUpdate(100, 200, [config(ended)]))(),
+      save: async (i) => (await i.multiUpdate(100, 200, [config(token)]))(),
       wipe: (i) => i.wipeData([{ id: 'a'.repeat(12) }]),
       trim: (i) => i.trimData([{ id: 'a'.repeat(12), range: [100, 200] }]),
     }
 
     beforeEach(async () => {
-      await db.syncMetadata.setTargets('tvs', [
-        { id: live.id, target: TIMESTAMP },
-      ])
+      await db.indexerState.upsert({
+        indexerId: 'tvs_token_value::project',
+        safeHeight: 100,
+      })
     })
-    afterEach(() => db.syncMetadata.deleteAll())
+    afterEach(() => db.indexerState.deleteAll())
 
     for (const [name, write] of Object.entries(writes)) {
       it(`changes with a ${name}`, async () => {
-        const before = await db.syncMetadata.getVersion('tvs')
+        const before = await db.indexerState.getVersion(PREFIX)
         await write(createIndexer())
-        expect(await db.syncMetadata.getVersion('tvs')).not.toEqual(before)
+        expect(await db.indexerState.getVersion(PREFIX)).not.toEqual(before)
       })
     }
   })

@@ -82,22 +82,6 @@ export class SyncMetadataRepository extends BaseRepository {
   }
 
   /**
-   * Changes the version of the feature's data (see getVersion) and nothing
-   * else. Call it in the transaction that changes the data.
-   */
-  async touch(feature: SyncMetadataFeature, ids: string[]): Promise<void> {
-    if (ids.length === 0) {
-      return
-    }
-    await this.db
-      .updateTable('SyncMetadata')
-      .set((eb) => ({ target: eb.ref('target') }))
-      .where('feature', '=', feature)
-      .where('id', 'in', ids)
-      .execute()
-  }
-
-  /**
    * Moves `target` to where the work ended and caps `syncedUntil` there.
    * Updates only existing rows that differ, so repeated calls write nothing.
    */
@@ -186,28 +170,6 @@ export class SyncMetadataRepository extends BaseRepository {
       .where('feature', '=', feature)
       .executeTakeFirst()
     return row?.maxTarget ? UnixTime.fromDate(row.maxTarget) : undefined
-  }
-
-  /**
-   * Changes whenever a transaction that wrote any of the feature's records
-   * commits, also when it wrote the values they already had: Postgres stamps
-   * every row version with the id of the transaction that wrote it (xmin).
-   *
-   * Hashed with the row's id, because a transaction that commits after a newer
-   * one lowers xmin: max(xmin) or sum(xmin) could end up at a value they had
-   * before. Undefined without records.
-   */
-  async getVersion(feature: SyncMetadataFeature): Promise<string | undefined> {
-    const row = await this.db
-      .selectFrom('SyncMetadata')
-      .select(
-        sql<
-          string | null
-        >`sum(hashtextextended(id || ':' || xmin::text, 0))`.as('version'),
-      )
-      .where('feature', '=', feature)
-      .executeTakeFirstOrThrow()
-    return row.version ?? undefined
   }
 
   async deleteAll(): Promise<number> {

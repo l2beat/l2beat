@@ -141,4 +141,67 @@ describeDatabase(IndexerStateRepository.name, (db) => {
       expect(indexerState).toEqual({ ...record })
     })
   })
+
+  // Why: the website keeps TVS sums for as long as the version is the same,
+  // so a commit that does not change it leaves old numbers on the pages.
+  describe(IndexerStateRepository.prototype.getVersion.name, () => {
+    beforeEach(async () => {
+      await repository.upsertMany(
+        ['tvs::slow', 'tvs::fast', 'activity'].map((indexerId) => ({
+          indexerId,
+          safeHeight: 1,
+        })),
+      )
+    })
+
+    it('changes only when an indexer with the prefix is touched', async () => {
+      const before = await repository.getVersion('tvs::')
+
+      await repository.touch('activity')
+      expect(await repository.getVersion('tvs::')).toEqual(before)
+
+      await repository.touch('tvs::fast')
+      expect(await repository.getVersion('tvs::')).not.toEqual(before)
+      expect(
+        (await repository.findByIndexerId('tvs::fast'))?.safeHeight,
+      ).toEqual(1)
+    })
+
+    // How: the slow transaction writes first, so it has the lower id, but
+    // commits second and lowers the id the fast one left. Before and after,
+    // the ids add up to the same number.
+    it('changes when a transaction commits after a newer one', async () => {
+      let slowWrote = () => {}
+      let commitSlow = () => {}
+      const written = new Promise<void>((resolve) => {
+        slowWrote = resolve
+      })
+      const released = new Promise<void>((resolve) => {
+        commitSlow = resolve
+      })
+
+      const slow = db.transaction(async () => {
+        await repository.touch('tvs::slow')
+        slowWrote()
+        await released
+        await repository.touch('tvs::fast')
+      })
+      let before: string | undefined
+      try {
+        await written
+        await repository.touch('tvs::fast')
+        before = await repository.getVersion('tvs::')
+      } finally {
+        // Left open, it would block the cleanup and hide the real error
+        commitSlow()
+        await slow
+      }
+
+      expect(await repository.getVersion('tvs::')).not.toEqual(before)
+    })
+
+    it('returns undefined without records', async () => {
+      expect(await repository.getVersion('missing')).toEqual(undefined)
+    })
+  })
 })

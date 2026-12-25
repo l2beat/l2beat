@@ -13,6 +13,7 @@ import { correctedValues } from './coingeckoCorrections'
 import { DBStorage } from './DBStorage'
 import { extractPricesAndAmounts } from './extractPricesAndAmounts'
 import type { SyncOptimizer } from './SyncOptimizer'
+import { touchTokenValues } from './touchTokenValues'
 
 /**
  * Makes the stored data match the corrections: stores the corrected price or
@@ -244,11 +245,7 @@ async function recomputeToken(
 
   const changedHours = new Set(changed.map((r) => r.timestamp))
   await db.transaction(async () => {
-    // The website keeps TVS sums until a sync record is written
-    await db.syncMetadata.touch(
-      'tvs',
-      project.tokens.map((t) => t.id),
-    )
+    await touchTokenValues(db, project.projectId)
     await db.tvsTokenValue.upsertMany(changed)
     await db.tvsEscrowValue.upsertMany(
       escrowRecords.filter((r) => changedHours.has(r.timestamp)),

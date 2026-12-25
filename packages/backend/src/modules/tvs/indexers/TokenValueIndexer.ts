@@ -21,6 +21,7 @@ import {
 } from '../tools/extractPricesAndAmounts'
 import { getSummedEscrowBalances } from '../tools/getSummedEscrowBalances'
 import type { SyncOptimizer } from '../tools/SyncOptimizer'
+import { touchTokenValues } from '../tools/touchTokenValues'
 
 interface TokenValueIndexerDeps
   extends Omit<ManagedMultiIndexerOptions<TvsToken>, 'name'> {
@@ -97,7 +98,7 @@ export class TokenValueIndexer extends ManagedMultiIndexer<TvsToken> {
 
     return async () => {
       const syncedUntil = timestamps[timestamps.length - 1]
-      await this.touchSyncMetadata()
+      await touchTokenValues(this.$.db, this.$.project)
       await this.$.db.syncMetadata.updateSyncedUntil(
         'tvs',
         tokenIds,
@@ -116,7 +117,7 @@ export class TokenValueIndexer extends ManagedMultiIndexer<TvsToken> {
 
   override async wipeData(configurations: WipeRemovalConfiguration[]) {
     const ids = configurations.map((c) => c.id)
-    await this.touchSyncMetadata()
+    await touchTokenValues(this.$.db, this.$.project)
     const deletedRecords = await this.$.db.tvsTokenValue.deleteByConfigIds(ids)
     await this.$.db.tvsEscrowValue.deleteByConfigIds(ids)
     if (deletedRecords > 0) {
@@ -128,7 +129,7 @@ export class TokenValueIndexer extends ManagedMultiIndexer<TvsToken> {
   }
 
   override async trimData(configurations: TrimRemovalConfiguration[]) {
-    await this.touchSyncMetadata()
+    await touchTokenValues(this.$.db, this.$.project)
     for (const configuration of configurations) {
       const [from, to] = configuration.range
       const deletedRecords =
@@ -152,18 +153,6 @@ export class TokenValueIndexer extends ManagedMultiIndexer<TvsToken> {
         })
       }
     }
-  }
-
-  /**
-   * The website keeps TVS sums until a sync record is written. Touches all of
-   * the project's, because a token that ended before it was added has none.
-   * Runs before other writes, so that the rows are locked in one go.
-   */
-  private async touchSyncMetadata() {
-    await this.$.db.syncMetadata.touch(
-      'tvs',
-      this.$.configurations.map((c) => c.properties.id),
-    )
   }
 
   /**
