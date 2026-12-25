@@ -28,7 +28,7 @@ export async function getL2TvsData(
         ttl: 5 * 60,
         staleWhileRevalidate: 25 * 60,
       },
-      () => getCachedData(cache, req.query.tab),
+      () => getCachedData(req.query.tab),
     ),
   ])
 
@@ -58,32 +58,12 @@ export async function getL2TvsData(
 }
 
 async function getCachedData(
-  cache: InMemoryCache,
   tab: 'rollups' | 'validiumsAndOptimiums' | 'others',
-) {
-  const entries = await getL2TvsEntries()
-
-  const chartState = await cache.get(
-    {
-      key: ['layer2s', 'tvs', 'data', 'query-state', tab],
-      ttl: 5 * 60,
-      staleWhileRevalidate: 25 * 60,
-    },
-    () => getQueryState(tab, entries),
-  )
-
-  return {
-    entries,
-    ...chartState,
-  }
-}
-
-async function getQueryState(
-  tab: 'rollups' | 'validiumsAndOptimiums' | 'others',
-  entries: Awaited<ReturnType<typeof getL2TvsEntries>>,
 ) {
   const helpers = getSsrHelpers()
   const defaultChartRange = optionToRange('1y')
+
+  const entries = await getL2TvsEntries()
 
   await Promise.all([
     helpers.queryClient.prefetchQuery(
@@ -119,6 +99,12 @@ async function getQueryState(
       }),
     ),
   ])
-  // Cached together, so the page asks for the range the chart was fetched for.
-  return { defaultChartRange, queryState: helpers.dehydrate() }
+
+  // Cached together, so the page asks for the charts that were fetched: their
+  // queries hold the range and the project ids in the order of the entries.
+  return {
+    entries,
+    defaultChartRange,
+    queryState: helpers.dehydrate(),
+  }
 }

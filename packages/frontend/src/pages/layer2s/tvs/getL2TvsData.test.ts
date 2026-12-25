@@ -1,5 +1,4 @@
-import { InMemoryCache, UnixTime } from '@l2beat/shared-pure'
-import { type InstalledClock, install } from '@sinonjs/fake-timers'
+import { InMemoryCache } from '@l2beat/shared-pure'
 import type { DehydratedState } from '@tanstack/react-query'
 import { expect, mockObject } from 'earl'
 import { env } from '~/env'
@@ -10,17 +9,13 @@ type PageRequest = Parameters<typeof getL2TvsData>[0]
 type Tab = PageRequest['query']['tab']
 
 describe(getL2TvsData.name, () => {
-  const START = UnixTime.fromDate(new Date('2026-04-15T12:00:00Z'))
   const initialMock = env.MOCK
-  let clock: InstalledClock
 
   beforeEach(() => {
     env.MOCK = true
-    clock = install({ now: UnixTime.toDate(START), toFake: ['Date'] })
   })
 
   afterEach(() => {
-    clock.uninstall()
     env.MOCK = initialMock
   })
 
@@ -30,11 +25,6 @@ describe(getL2TvsData.name, () => {
 
     expect(await getEmbeddedTab('rollups', cache)).toEqual('rollups')
     expect(await getEmbeddedTab('others', cache)).toEqual('others')
-
-    // Past the cache's 5 minutes, so the first request refreshes its entry
-    clock.setSystemTime(UnixTime.toDate(UnixTime(START + 6 * UnixTime.MINUTE)))
-    expect(await getEmbeddedTab('others', cache)).toEqual('others')
-    expect(await getEmbeddedTab('rollups', cache)).toEqual('rollups')
   })
 })
 

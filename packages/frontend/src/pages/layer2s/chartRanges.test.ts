@@ -72,25 +72,23 @@ describe('layer2s pages built before the chart ranges move', () => {
     })
   }
 
-  for (const { name, getData, charts } of pages.filter(
-    (page) => page.name === 'tvs' || page.name === 'costs',
-  )) {
-    it(`starts ${name} on it when only the page around it is rebuilt`, async function () {
-      this.timeout(60_000)
-      const inner = new InMemoryCache({})
-      const cache = mockObject<InMemoryCache>({
-        get: ((options, fallback) =>
-          options.key.includes('query-state')
-            ? inner.get(options, fallback)
-            : fallback()) as InMemoryCache['get'],
-      })
-      await getData(REQUEST, MANIFEST, cache)
-
-      clock.setSystemTime(UnixTime.toDate(AFTER))
-
-      expectMatchingRanges(await getData(REQUEST, MANIFEST, cache), charts)
+  it('starts costs on it when only the page around it is rebuilt', async function () {
+    this.timeout(60_000)
+    const inner = new InMemoryCache({})
+    const cache = mockObject<InMemoryCache>({
+      get: ((options, fallback) =>
+        options.key.includes('query-state')
+          ? inner.get(options, fallback)
+          : fallback()) as InMemoryCache['get'],
     })
-  }
+    await getL2CostsData(REQUEST, MANIFEST, cache)
+
+    clock.setSystemTime(UnixTime.toDate(AFTER))
+
+    expectMatchingRanges(await getL2CostsData(REQUEST, MANIFEST, cache), {
+      defaultChartRange: 'costs.chart',
+    })
+  })
 
   function expectMatchingRanges(
     data: RenderData,
