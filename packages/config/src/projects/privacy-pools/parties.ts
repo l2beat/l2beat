@@ -84,11 +84,11 @@ export function privacyPoolsParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: '0xbow publishes the approval list that every private withdrawal needs. Ethereum stores only its root and its address on IPFS, where we found it only at the hosting company Pinata. Ambire withdraws only through a relayer.',
+        text: '0xbow publishes the approval list that every private withdrawal needs. Ethereum stores only its root and its address on IPFS, where we found it only at the hosting company Pinata. Ambire submits a withdrawal only through a relayer or the company Pimlico.',
 
         improvement: {
           to: 'good',
-          text: 'Publish every change to the approval list on Ethereum. Let Ambire read it there and withdraw without a relayer.',
+          text: "Publish every change to the approval list on Ethereum. Let Ambire read it there and submit a withdrawal from the user's own wallet.",
         },
         sources: [
           {
