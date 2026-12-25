@@ -44,7 +44,7 @@ export const DELIVERY = {
       label: 'Latest only',
       sentiment: 'warning',
       description:
-        'The store gives every user the same build per version but offers only the latest, so the reviewed one can disappear. Only the version can be checked.',
+        'The store gives every user the same build per version and offers only the latest. The reviewed one can disappear, and you can check only its version number.',
     },
     hosted: {
       label: 'Hosted',
