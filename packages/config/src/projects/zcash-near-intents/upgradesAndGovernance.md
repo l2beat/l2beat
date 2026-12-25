@@ -1,4 +1,4 @@
-The route uses three governed systems on NEAR. Each can change without notice. Intents Technology’s Ethereum accounts are EOAs. The multisig signers are unnamed NEAR accounts. Anyone can [read the role holders](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-roles.md) from a NEAR RPC.
+The route uses three governed systems on NEAR. Each can change without notice. Intents Technology's Ethereum accounts are EOAs. The multisig signers are unnamed NEAR accounts. Anyone can [read the role holders](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-roles.md) from a NEAR RPC.
 
 ### Swap contract
 
