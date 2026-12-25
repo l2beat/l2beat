@@ -184,7 +184,7 @@ export const zkmoneyParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'The proofs rest on the BN254 curve, which counts as insecure. A forged refund still needs a registered enclave, which checks the refunded notes itself.',
+      text: 'The proofs rest on the BN254 curve, which counts as insecure. A forged refund still needs a registered enclave, which checks the refunded notes itself. Anyone can rebuild its code.',
       sources: [
         BN254_ADVISORY_SOURCE,
         { section: 'trusted-setups' },

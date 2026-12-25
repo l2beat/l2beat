@@ -1,4 +1,4 @@
-With Umbra you register once and receive each payment at a fresh address. The chain shows the payer, amount and next destination. The payment omits your registered address.
+With Umbra you register once and receive each payment at a fresh address. The payment does not name your registered address.
 
 ETH lands directly at this fresh address, called a stealth address. Only a key derived from your wallet signature can spend it. ScopeLift hosts the app and indexes the payments.
 
@@ -19,7 +19,7 @@ The app reports errors to ScopeLift until you turn that off in the footer. The [
 
 Your own node can replace your wallet's RPC provider, which could otherwise quote a false gas price. The requests to ScopeLift and Alchemy remain. The node's peers see your IP address, unless it runs behind an IP-hiding route.
 
-### Without ScopeLift
+### Recovery
 
 The app reads payments from your wallet's RPC when the indexer fails. Advanced mode shows the private key of each payment, which any wallet can import.
 

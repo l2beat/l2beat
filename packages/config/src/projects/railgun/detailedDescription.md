@@ -1,4 +1,4 @@
-You shield tokens on Ethereum, send them privately to other Railgun users, use them in DeFi and unshield them to any address. The pool hides sender, recipient, token and amount. It also hides which shield funds which unshield. Shields and unshields are public.
+You shield tokens on Ethereum, send them privately to other Railgun users, use them in DeFi and unshield them to any address. Inside the pool the chain does not show who pays whom, which token or how much.
 
 Voters who stake the RAIL token can change the pool's code or pause it. A vote takes effect {{executionDelay}} after it is called.
 

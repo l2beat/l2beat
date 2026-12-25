@@ -27,7 +27,7 @@ export const zcashNearIntents: BaseProject = {
   },
   display: {
     description:
-      'Vizor swaps Ethereum assets into shielded ZEC and back through NEAR Intents. Zcash hides the link between the two swaps.',
+      'Vizor swaps Ethereum assets into shielded ZEC and back through NEAR Intents.',
     detailedDescription: readProjectMarkdown(
       'zcash-near-intents',
       'detailedDescription',
@@ -165,7 +165,7 @@ export const zcashNearIntents: BaseProject = {
     ],
     promise: {
       protects: 'linkage',
-      text: 'Hides which Ethereum deposit belongs to which later payout. Both swaps are public on NEAR.',
+      text: 'Hides which Ethereum deposit belongs to which later payout. Both Ethereum transfers and both swaps on NEAR are public.',
     },
     advice: zcashNearIntentsAdvice,
     compliance: zcashNearIntentsCompliance,

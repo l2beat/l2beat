@@ -44,7 +44,7 @@ export const payy: ScalingProject = {
     name: 'Payy',
     slug: 'payy',
     description:
-      'A shielded L2 for USDC payments from a mobile app, by link or card. It hides owners and amounts. The path between notes is public.',
+      'A shielded L2 for USDC payments from a mobile app, by link or card.',
     purposes: ['Payments', 'Privacy'],
     links: {
       websites: ['https://payy.network'],
