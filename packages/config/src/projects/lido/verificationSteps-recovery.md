@@ -17,3 +17,11 @@ Read `lido()` and `withdrawalQueue()` from [LidoLocator](https://etherscan.io/ad
 3. Check `ownerOf(145014)` and `getWithdrawalStatus([145014])`. The account owned the request for 0.5 stETH. It was neither finalized nor claimed. Simulating `claimWithdrawal(145014)` reverted with `RequestNotFoundOrNotFinalized` (`0x4ae50228`).
 
 The two requests separate access to the queue from finalization. The staking website can disappear while both contract paths remain available. A new request still needs the oracle quorum.
+
+## How long the queue takes
+
+Compare the time of each `WithdrawalsFinalized` event with the request times from `getWithdrawalStatus`. Requests finalized on 24 December 2026 had waited 16.7 days. In samples since June 2025 the longest waits were 15 to 16 days in August and September 2025 and in May 2026. Most other samples show one to two days.
+
+## False network fee
+
+On 25 December 2026 we opened stake.lido.fi 0.172.0 with a mock wallet that leaves reads to Lido's endpoint. After the click we returned a false `eth_feeHistory`. The page showed a cost of $0.02 for a stake of 0.1 ETH. The wallet was asked for up to 0.46 ETH in fees.

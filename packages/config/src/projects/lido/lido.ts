@@ -124,7 +124,12 @@ const execution = discovery.getContractValue<string>(
 assertSameSigners(activation, execution)
 
 const days = (n: number) => `${n} day${n === 1 ? '' : 's'}`
-const upgradeTiming = `DAO upgrades take at least ${days(dgSubmitDays + dgScheduleDays)} normally or ${days(dgSubmitDays)} if the Emergency Execution Committee acts in emergency mode.`
+const voteDays =
+  discovery.getContractValue<number>('Voting', 'voteTime') / UnixTime.DAY
+assert(Number.isInteger(voteDays), 'lido: vote length changed')
+const upgradeDays = voteDays + dgSubmitDays + dgScheduleDays
+const emergencyUpgradeDays = voteDays + dgSubmitDays
+const upgradeTiming = `A DAO upgrade takes at least ${days(upgradeDays)} from the start of its vote, or ${days(emergencyUpgradeDays)} if the emergency committees skip the last wait.`
 const stakeLimit = discovery.getContractValue<{
   maxStakeLimit: string
   maxStakeLimitGrowthBlocks: number
@@ -191,7 +196,7 @@ assert(
     discovery.getContract('CircuitBreakerCommittee').address,
   'lido: withdrawal queue pauser changed',
 )
-const pause = `With a live heartbeat, the Circuit Breaker Committee (${circuitBreakerCommittee}) can pause the queue once for ${days(circuitBreakerPauseDays)}. The same signers form the Reseal Committee (${resealCommittee}). Outside normal governance they can extend an existing pause indefinitely.`
+const pause = `With a live heartbeat, the Circuit Breaker Committee (${circuitBreakerCommittee}) can stop new withdrawals once for ${days(circuitBreakerPauseDays)}. The same signers form the Reseal Committee (${resealCommittee}). While ${vetoPercent}% of stETH objects to a proposal, they can make that pause permanent.`
 
 export const lido: BaseProject = {
   id: ProjectId('lido'),
@@ -220,6 +225,7 @@ export const lido: BaseProject = {
       vaultShareCap,
       externalRatioCap,
       dgSubmitDays,
+      voteDays,
       scheduleDelay: days(dgScheduleDays),
       vetoPercent,
       rageQuitPercent,
@@ -236,8 +242,9 @@ export const lido: BaseProject = {
     badges: [],
   },
   parties: lidoParties({
-    upgradeDays: dgSubmitDays + dgScheduleDays,
-    emergencyUpgradeDays: dgSubmitDays,
+    upgradeDays,
+    emergencyUpgradeDays,
+    objectionPercent: vetoPercent,
     rageQuitPercent,
     oracleQuorum,
     oracleMembers,
@@ -289,9 +296,9 @@ export const lido: BaseProject = {
       },
       operators: {
         value: 'Hybrid',
-        secondLine: 'no bond; CSM bonded',
+        secondLine: 'small or no bond; CSM bonded',
         sentiment: 'neutral',
-        description: `Most stake is run by curated operators who post no bond, so their slashing losses are shared by all holders. ${csm.nodeOperatorsCount} permissionless operators in the Community Staking Module, capped at ${csm.state.stakeShareLimit / 100}% of stake, post a bond that covers their penalties.`,
+        description: `Selected operators run most of the stake. They post no bond or a small one. All holders share larger slashing losses. ${csm.nodeOperatorsCount} permissionless operators in the Community Staking Module, capped at ${csm.state.stakeShareLimit / 100}% of stake, post a bond that covers their penalties.`,
       },
       backing: {
         value: 'Protocol vault',
@@ -313,7 +320,7 @@ export const lido: BaseProject = {
       },
       upgrades: {
         value: 'Lido DAO',
-        secondLine: `${dgSubmitDays + dgScheduleDays}d normally · collective delay`,
+        secondLine: `${upgradeDays}d with the vote · collective delay`,
         sentiment: 'neutral',
         description: `${upgradeTiming} Holders locking ${vetoPercent}% of stETH delay a change. At ${rageQuitPercent}% the group can exit before it applies. Holders below the threshold need others to join. Until ${emergencyEnd}, emergency committees can freeze execution.`,
       },

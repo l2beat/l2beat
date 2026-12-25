@@ -20,12 +20,20 @@ This reproduces a single direct route. It requires a live router, an enabled exe
 
 ## Check what Fynd sends to the wallet
 
-On 20 December 2026, [Fynd’s API](https://swap.fynd.xyz/api/info) reported version 0.129.9 for Ethereum. Its router was [TychoRouterV3](https://etherscan.io/address/0xe41c726421007e133a59365432fe886a73b45126#code). It also supplied the [Permit2 address](https://etherscan.io/address/0x000000000022d473030f116ddee9f6b43ac78ba3#code). The server version does not identify the web build.
+On 25 December 2026, [Fynd’s API](https://swap.fynd.xyz/api/info) reported version 0.130.2 for Ethereum. Its router was [TychoRouterV3](https://etherscan.io/address/0xe41c726421007e133a59365432fe886a73b45126#code). It also supplied the [Permit2 address](https://etherscan.io/address/0x000000000022d473030f116ddee9f6b43ac78ba3#code). The server version does not identify the web build.
 
-1. Open [the swap page](https://swap.fynd.xyz/) and look for `waiting_approval` and `sending_swap` in the loaded scripts. Save the JavaScript response body before formatting it. On that date the path was `/_next/static/chunks/3ggc8-m0fvdn5.js` and the SHA-256 was `890ce234c0451935ae8f4c75eaf559287085fd494857f7cf46b0db90ea633fff`. A redeployment can remove this file.
+1. Open [the swap page](https://swap.fynd.xyz/) and look for `waiting_approval` and `sending_swap` in the loaded scripts. Save the JavaScript response body before formatting it. On that date the path was `/_next/static/chunks/2m6w5f2fdyyd0.js` and the SHA-256 was `d5dab6327b0769ad5bd7a2ad15b7f7862d7e4acb23c45e3c4aba628695c587a3`. A redeployment can remove this file.
 2. Follow `rawAmount:au.order.amount_in` into `execute`. The app uses the input amount from the quote. It takes both spender addresses from `au.routerInfo`.
-3. For an ERC-20 input, trace the account code lookup. If the wallet has code, it approves the router directly for the quoted amount when needed. The app waits for the transaction or a sufficient allowance before continuing. If the lookup fails or returns no code, the app uses Permit2. The token approval to Permit2 and the permit for the router have separate limits.
+3. For an ERC-20 input, trace the account code lookup. If the wallet has code, it approves the router directly for the quoted amount when needed. The app waits for the transaction or a sufficient allowance before continuing. If the lookup fails or returns no code, the app uses Permit2. The token approval to Permit2 is unlimited. The permit names the router, the exact amount and an expiry 30 minutes later.
 4. Follow the next quote’s `orders[0]`. After waiting for additional signers, the app compares `fee_breakdown.min_amount_received` with the earlier minimum. A lower value stops the swap.
 5. At `sending_swap`, the wallet receives `B.transaction.to`, `B.transaction.data` and `B.transaction.value`. The app does not decode the receiver or minimum from that calldata before submitting it. A comparison of two quoted amounts cannot verify what the router will pay.
 
 This checks the hosted code path. The direct swap above tests the router independently.
+
+## Give the app false server answers
+
+On 25 December 2026 we opened the live page with a mock wallet that signs nothing and changed one server answer at a time. Each run swaps 100 USDC for WETH.
+
+1. In `/api/info`, replace `permit2_address`. The app asks for an unlimited USDC approval for the false address.
+2. In `/api/quote`, replace `transaction` with a USDT transfer. The app passes it to the wallet. The dialog still shows the swap.
+3. In `/api/tokens`, give USDC 8 decimals and pick it from the list. The app shows 100 USDC. The permit and the swap are for 10,000 USDC.

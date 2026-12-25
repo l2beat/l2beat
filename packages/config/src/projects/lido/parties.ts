@@ -1,16 +1,24 @@
 // Reviewed path:
-// stake.lido.fi at ethereum-staking-widget 0.168.0 (commit 51d9629f), read in
+// stake.lido.fi at ethereum-staking-widget 0.172.0 (commit 33ff8328), read in
 // source. The page is hosted and a separate wallet holds the keys. The
 // keyholder cells restate the liquid staking risks of this project.
 
 import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
 const WIDGET =
-  'https://github.com/lidofinance/ethereum-staking-widget/blob/51d9629fa27e4c2d44bff466611bab8d0652bab5/'
+  'https://github.com/lidofinance/ethereum-staking-widget/blob/33ff8328c4de5da3c7f11b3864cba6a86770ecd4/'
 const SDK =
   'https://github.com/lidofinance/lido-ethereum-sdk/blob/b18995fc43483234fb17cfb3212e4daea67300e4/packages/sdk/src/'
 
+const CORE =
+  'https://github.com/lidofinance/core/blob/7f496389d66dd66cdb1c3bff7a13b092aa724729/'
+const DUAL_GOVERNANCE =
+  'https://github.com/lidofinance/dual-governance/blob/ba9dfc9213ec888993937a699e2a587a0082720f/'
+const VERIFICATION =
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/lido/verificationSteps-recovery.md'
+
 export function lidoParties(v: {
+  objectionPercent: number
   upgradeDays: number
   emergencyUpgradeDays: number
   rageQuitPercent: number
@@ -32,20 +40,21 @@ export function lidoParties(v: {
     app: {
       who: 'Lido, which hosts stake.lido.fi',
       safety: {
-        sentiment: 'warning',
-        text: 'Lido can change the page at any visit and redirect a payment or an approval. Your wallet asks for each one and shows the address.',
+        sentiment: 'bad',
+        text: 'Lido can change the page at any visit and ask for an unlimited approval or a withdrawal that pays someone else. The second goes to the real queue contract. A wallet that shows raw calldata does not explain it.',
         improvement: {
           to: 'good',
           text: 'Publish the build settings. Put each release on IPFS with a build recipe that gives the same hash.',
         },
         sources: [
           {
-            title: 'The widget supplies the staking and withdrawal addresses',
-            url: WIDGET + 'modules/web3/web3-provider/lido-sdk.tsx#L45-L62',
+            title: 'The page Lido serves at each visit',
+            url: 'https://stake.lido.fi/',
+            checked: '2026-12-25',
           },
           {
-            contract: 'WithdrawalQueueERC721',
-            title: 'Withdrawal requests and claims',
+            title: 'A withdrawal request can name any owner',
+            url: CORE + 'contracts/0.8.9/WithdrawalQueue.sol#L119-L136',
           },
         ],
       },
@@ -61,26 +70,36 @@ export function lidoParties(v: {
         },
         sources: [
           {
-            title: 'Address screening and the local fallback list',
-            url: WIDGET + 'providers/address-validation-provider.tsx#L188-L224',
+            title: 'A refused address stops the transaction',
+            url: WIDGET + 'modules/web3/tx-flow/run-tx-flow.ts#L213',
           },
           {
             title: 'Direct staking, queue entry and claim on an Ethereum fork',
-            url: 'https://github.com/l2beat/l2beat/blob/7687fc0bf651ce8ec9ab8362077e9f412bf7c164/packages/config/src/projects/lido/verificationSteps-recovery.md',
+            url: VERIFICATION,
+            checked: '2026-12-15',
           },
         ],
       },
       safety: {
-        sentiment: 'good',
-        text: 'The page builds every transaction itself. No server can change the recipient or the amount.',
+        sentiment: 'warning',
+        text: "The page fixes recipient and amount. Without a browser wallet, Lido's RPC endpoint also sets the network fee and can make you overpay by more than your stake. Your wallet shows the fee.",
+        improvement: {
+          to: 'good',
+          text: 'Let the wallet choose the network fee.',
+        },
         sources: [
           {
-            title: 'Stake amount and referral',
-            url: SDK + 'stake/stake.ts#L227-L254',
+            title: 'What a false network fee does',
+            url: VERIFICATION + '#false-network-fee',
+            checked: '2026-12-25',
           },
           {
-            title: 'Withdrawal amount and recipient',
-            url: SDK + 'withdraw/request/request.ts#L192-L219',
+            title: 'The withdrawal request names your own address',
+            url: SDK + 'withdraw/request/request.ts#L223-L297',
+          },
+          {
+            title: 'A wrong contract address stops the app',
+            url: SDK + 'core/core.ts#L479-L509',
           },
         ],
       },
@@ -89,32 +108,48 @@ export function lidoParties(v: {
       who: `${v.oracleMembers} oracle members, LDO voters, the Circuit Breaker and Reseal committees`,
       liveness: {
         sentiment: 'bad',
-        text: `Without ${v.oracleQuorum} of ${v.oracleMembers} oracle members no withdrawal finalizes. The Circuit Breaker Committee (${v.circuitBreakerCommittee}) can pause withdrawals once for ${v.pauseDays} days. Outside normal governance the Reseal Committee (${v.resealCommittee}) can extend that pause without end.`,
+        text: `Without ${v.oracleQuorum} of ${v.oracleMembers} oracle members no withdrawal finalizes. The Circuit Breaker Committee (${v.circuitBreakerCommittee}) can stop new withdrawals once for ${v.pauseDays} days. While ${v.objectionPercent}% of stETH objects to a proposal, the Reseal Committee (${v.resealCommittee}) can make that pause permanent.`,
+
         improvement: {
           to: 'warning',
-          text: 'Let withdrawals finalize without the oracle committee. Cap how long the Reseal Committee can extend a pause. Give each holder 7 days beyond the queue to leave before an upgrade.',
+          text: 'Let withdrawals finalize without the oracle committee. Cap how long the Reseal Committee can extend a pause. Give each holder 7 days beyond the queue to leave before any vote takes effect.',
         },
         sources: [
-          { contract: 'AccountingOracle' },
-          { section: 'permissions', title: 'Who can pause withdrawals' },
           {
-            contract: 'ResealManager',
-            title: 'Extension of an existing pause',
+            title: 'Oracle members and quorum',
+            url: 'https://etherscan.io/address/0xD624B08C83bAECF0807Dd2c6880C3154a5F0B288#readContract',
+          },
+          {
+            title: 'Length of the pause',
+            url: 'https://etherscan.io/address/0x6019CB557978296BA3C08a7B73225C0975DFB2F7#readContract',
+          },
+          {
+            title: 'When a pause can become permanent',
+            url: DUAL_GOVERNANCE + 'contracts/DualGovernance.sol#L524-L531',
           },
         ],
       },
       safety: {
         sentiment: 'bad',
-        text: `LDO voters can upgrade the contracts that hold the ETH after ${v.upgradeDays} days, or ${v.emergencyUpgradeDays} in emergency mode. The withdrawal queue can take longer. Holders of ${v.rageQuitPercent}% of all stETH can force a group exit first.`,
+        text: `LDO voters can upgrade the contracts that hold the ETH ${v.upgradeDays} days after calling a vote, or ${v.emergencyUpgradeDays} in emergency mode. Withdrawals paid on 24 December 2026 had waited 17 days. Holders of ${v.rageQuitPercent}% of all stETH can force a group exit first.`,
+
         improvement: {
           to: 'warning',
-          text: 'Give each holder 7 days beyond the queue to leave before an upgrade.',
+          text: 'Give each holder 7 days beyond the queue to leave before any vote takes effect. Check every balance report against a proof from Ethereum.',
         },
         sources: [
-          { contract: 'EmergencyProtectedTimelock' },
           {
-            contract: 'ImmutableDualGovernanceConfigProvider',
+            title: 'Delays after a vote',
+            url: 'https://etherscan.io/address/0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316#readContract',
+          },
+          {
             title: 'Group exit threshold',
+            url: 'https://etherscan.io/address/0xa1692Af6FDfdD1030E4E9c4Bc429986FA64CB5EF#readContract',
+          },
+          {
+            title: 'How long the queue takes',
+            url: VERIFICATION + '#how-long-the-queue-takes',
+            checked: '2026-12-25',
           },
         ],
       },

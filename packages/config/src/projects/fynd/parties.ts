@@ -1,9 +1,9 @@
 import { defineParties, NO_TRUSTED_SETUP } from '../../common/parties'
 
-const swapApp = {
-  title: 'Quote, approval and swap requests in the hosted app',
-  url: 'https://github.com/l2beat/l2beat/blob/5c8ffc8b1a2cd8127d9d2bb1b07e63ab7a32fefb/packages/config/src/projects/fynd/verificationSteps-recovery.md#check-what-fynd-sends-to-the-wallet',
-}
+const TYCHO =
+  'https://github.com/propeller-heads/tycho/blob/ebd85c227a0ee7a03c387847288e7e35e980ff2d/crates/tycho-execution/contracts/src/'
+const VERIFICATION =
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/fynd/verificationSteps-recovery.md'
 
 export function fyndParties(v: {
   executorDelay: string
@@ -21,50 +21,61 @@ export function fyndParties(v: {
       },
     },
     app: {
-      who: 'Propeller Heads, which hosts swap.fynd.xyz',
+      who: 'PropellerHeads, which hosts swap.fynd.xyz',
       safety: {
-        sentiment: 'warning',
-        text: 'Propeller Heads can change the page at any visit and redirect your swap or approval. Your wallet asks for each one and shows who may spend how much.',
+        sentiment: 'bad',
+        text: 'PropellerHeads can change the page at any visit and ask for an unlimited approval or a swap that pays someone else. A wallet that shows raw calldata does not explain that effect.',
         improvement: {
           to: 'good',
           text: 'Publish the source. Put each release on IPFS with a build recipe that gives the same hash.',
         },
-        sources: [swapApp, { contract: 'Permit2' }],
+        sources: [
+          {
+            title: 'The page PropellerHeads serves at each visit',
+            url: 'https://swap.fynd.xyz/',
+            checked: '2026-12-25',
+          },
+          {
+            title: 'A swap can name any receiver',
+            url: TYCHO + 'TychoRouterV3.sol#L576-L585',
+          },
+        ],
       },
     },
     servers: {
       who: "Fynd's quote server",
       liveness: {
         sentiment: 'warning',
-        text: 'Without a quote from Fynd you can build a swap from onchain pool data and send it to the router with your own script.',
+        text: 'Fynd can refuse your wallet or region. You can still build a swap from onchain pool data and send it to the router with your own script.',
         improvement: {
           to: 'good',
           text: "Let the app find and build a route from onchain pool data, without Fynd's servers.",
         },
         sources: [
-          { contract: 'TychoRouterV3', title: 'Public swap functions' },
           {
-            title: 'Direct WETH to USDC swap without Fynd’s server',
-            url: 'https://github.com/l2beat/l2beat/blob/7687fc0bf651ce8ec9ab8362077e9f412bf7c164/packages/config/src/projects/fynd/verificationSteps-recovery.md',
+            title: 'Anyone can call the swap functions',
+            url: TYCHO + 'TychoRouterV3.sol#L576-L585',
           },
           {
-            title: 'Fynd routing server',
-            url: 'https://github.com/propeller-heads/fynd/tree/21bb963d6015304cc70ce413172c9849a820f88d',
+            title: "Direct WETH to USDC swap without Fynd's server",
+            url: VERIFICATION,
+            checked: '2026-12-15',
           },
         ],
       },
       safety: {
-        sentiment: 'warning',
-        text: 'Fynd writes the transaction you sign and can redirect the output of that swap. The app does not check its receiver or minimum.',
+        sentiment: 'bad',
+        text: "Fynd's server names the contract that your wallet lets spend a token without limit. A false address opens your whole balance of it. The app also passes on any transaction the server writes.",
+
         improvement: {
           to: 'good',
-          text: 'Let the app check the receiver and minimum encoded in the transaction before the wallet opens.',
+          text: 'Fix the router and Permit2 addresses in the app and read token decimals from Ethereum. Check target, amount, receiver and minimum of each transaction before the wallet opens.',
         },
         sources: [
-          swapApp,
           {
-            contract: 'TychoRouterV3',
-            title: 'Swap receiver and minimum output',
+            title: 'What the app does with false server answers',
+            url: VERIFICATION + '#give-the-app-false-server-answers',
+            checked: '2026-12-25',
           },
         ],
       },
@@ -73,29 +84,49 @@ export function fyndParties(v: {
       who: `${v.pausers} single-key pausers, a ${v.executorSetter} executor multisig and a ${v.feeSetter} fee multisig`,
       liveness: {
         sentiment: 'bad',
-        text: `Any of ${v.pausers} pausers can stop all swaps at once. Your tokens stay in your wallet.`,
+        text: `Any of ${v.pausers} pausers can stop all swaps at once. The ${v.executorSetter} multisig can do the same by removing executors, the ${v.feeSetter} multisig by raising the fee. Your tokens stay in your wallet.`,
+
         improvement: {
           to: 'warning',
-          text: 'Let each pause end by itself. Delay executor removals and new fee calculators by 7 days.',
-        },
-        sources: [
-          { contract: 'TychoRouterV3', title: 'Swap pause checks' },
-          { section: 'permissions' },
-        ],
-      },
-      safety: {
-        sentiment: 'bad',
-        text: `The ${v.executorSetter} multisig can add code that spends every open approval to the router after ${v.executorDelay}. Cancelling a swap leaves its approval open.`,
-        improvement: {
-          to: 'warning',
-          text: 'Approve and swap in one transaction, or delay new executors by 7 days.',
+          text: 'Let each pause end by itself and work only once. Delay executor removals, fee increases and new fee calculators by 7 days.',
         },
         sources: [
           {
-            contract: 'TychoRouterV3',
-            title: 'Executor activation and delegatecall',
+            title: 'Pause of the router',
+            url: TYCHO + 'TychoRouterV3.sol#L1170-L1172',
           },
-          { section: 'permissions', title: 'Who can add executors' },
+          {
+            title: 'Executors can be removed at once',
+            url: TYCHO + 'TychoRouterV3.sol#L1215-L1220',
+          },
+          {
+            title: 'The fee can change without delay',
+            url: TYCHO + 'FeeCalculator.sol#L390-L398',
+          },
+        ],
+      },
+      safety: {
+        sentiment: 'warning',
+        text: `The ${v.executorSetter} multisig can add code after ${v.executorDelay} that takes what the router may spend. The app limits that to the amount of one swap. A smart account's approval stays open if you cancel.`,
+
+        improvement: {
+          to: 'good',
+          text: 'Approve and swap in one transaction, or delay new executors by 30 days.',
+        },
+        sources: [
+          {
+            title: 'Delay for new executors',
+            url: TYCHO + 'Dispatcher.sol#L63',
+          },
+          {
+            title: 'Executors run inside the router',
+            url: TYCHO + 'Dispatcher.sol#L156',
+          },
+          {
+            title: 'Amount and expiry of each approval',
+            url: VERIFICATION + '#check-what-fynd-sends-to-the-wallet',
+            checked: '2026-12-25',
+          },
         ],
       },
     },

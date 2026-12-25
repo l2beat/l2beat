@@ -2,7 +2,7 @@ When you deposit ETH, Lido gives you shares in its pooled stake. Your stETH bala
 
 ### Staking and node operators
 
-The StakingRouter distributes buffered ETH across {{stakingModules}} modules. Some select operators and others let anyone join by posting a bond. The router directs validator withdrawals to the protocol’s WithdrawalVault. Operators cannot redirect those withdrawals. Penalties can still reduce your balance when a bond falls short. The protocol can request validator exits through EIP-7002.
+The StakingRouter distributes buffered ETH across {{stakingModules}} modules. Some modules select their operators, others let anyone join. Newer modules ask for a bond. The router directs validator withdrawals to the protocol’s WithdrawalVault. Operators cannot redirect those withdrawals. Penalties can still reduce your balance when a bond falls short. The protocol can request validator exits through EIP-7002.
 
 ![Lido deposit flow](/images/architecture/lido-deposits.png#center)
 
@@ -14,11 +14,11 @@ The DAO controls committee membership. Each seat has an owner who can revoke its
 
 ### Deposits and withdrawals
 
-Before Lido sends pooled ETH to validators, {{dsmQuorum}} of {{dsmGuardians}} Deposit Security Module guardians sign the deposit root and module nonce. This protects against [deposit frontrunning](https://hackmd.io/@lido/HJfjMgW56). Any guardian can pause these deposits. Only the DAO can resume them.
+Before Lido funds a new validator, {{dsmQuorum}} of {{dsmGuardians}} Deposit Security Module guardians sign the deposit root and module nonce. This protects against [deposit frontrunning](https://hackmd.io/@lido/HJfjMgW56). Any guardian can pause these deposits. Only the DAO can resume them.
 
-You authorize the queue to spend stETH. The recipient gets a transferable NFT called unstETH. After finalization, the NFT owner can claim ETH without another oracle report.
+The withdrawal page opens on Instant Swap, which sells stETH through CoW Swap. Choose Standard for the queue. You authorize the queue to spend stETH. The recipient gets a transferable NFT called unstETH. After finalization, the NFT owner can claim ETH without another oracle report.
 
-The [staking widget](https://github.com/lidofinance/ethereum-staking-widget/blob/51d9629fa27e4c2d44bff466611bab8d0652bab5/providers/address-validation-provider.tsx#L188-L224) screens your address before signing. If the service fails, the widget checks its local list when available. A [rate limit response](https://github.com/lidofinance/ethereum-staking-widget/blob/51d9629fa27e4c2d44bff466611bab8d0652bab5/shared/hooks/use-api-address-validation.ts#L37-L54) blocks the action.
+The [staking widget](https://github.com/lidofinance/ethereum-staking-widget/blob/33ff8328c4de5da3c7f11b3864cba6a86770ecd4/providers/address-validation-provider.tsx#L188-L224) screens your address before signing. If the service fails, the widget checks its local list when available. A [rate limit response](https://github.com/lidofinance/ethereum-staking-widget/blob/33ff8328c4de5da3c7f11b3864cba6a86770ecd4/shared/hooks/use-api-address-validation.ts#L37-L54) blocks the action.
 
 ![Lido withdrawal flow](/images/architecture/lido-withdrawals.png#center)
 
@@ -28,7 +28,7 @@ Operators can also mint stETH against collateral in separate staking vaults. The
 
 ### Dual Governance
 
-The DAO Agent can upgrade LidoLocator to replace contracts. Proposals from Aragon Voting wait {{dgSubmitDays}} days before scheduling and normally {{scheduleDelay}} before execution.
+The DAO Agent can upgrade LidoLocator to replace contracts. A vote lasts {{voteDays}} days. Its proposal then waits {{dgSubmitDays}} days before scheduling and normally {{scheduleDelay}} before execution.
 
 stETH and wstETH holders can delay proposals by locking {{vetoPercent}}% of supply in the signalling escrow. At {{rageQuitPercent}}%, the group can exit before the proposal executes. Smaller holders need others to join.
 
