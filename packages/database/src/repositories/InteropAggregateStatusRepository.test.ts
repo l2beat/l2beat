@@ -1,16 +1,19 @@
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { describeDatabase } from '../test/database'
+import type { AggregatedInteropTokenRecord } from './AggregatedInteropTokenRepository'
 import type { AggregatedInteropTransferRecord } from './AggregatedInteropTransferRepository'
 import { InteropAggregateStatusRepository } from './InteropAggregateStatusRepository'
 
 describeDatabase(InteropAggregateStatusRepository.name, (db) => {
   const repository = db.interopAggregateStatus
   const transfers = db.aggregatedInteropTransfer
+  const tokens = db.aggregatedInteropToken
 
   beforeEach(async () => {
     await repository.deleteAll()
     await transfers.deleteAll()
+    await tokens.deleteAll()
   })
 
   describe(InteropAggregateStatusRepository.prototype.upsertAuto.name, () => {
@@ -311,6 +314,63 @@ describeDatabase(InteropAggregateStatusRepository.name, (db) => {
       ])
     })
   })
+
+  describe(
+    InteropAggregateStatusRepository.prototype.getAggregatesVersion.name,
+    () => {
+      const AT = UnixTime(100)
+
+      // Why: the website keeps a snapshot in memory for as long as its version
+      // stays the same, so a missed re-run would show old numbers.
+      // How: re-run the way the aggregator does, with identical rows and under a
+      // manual verdict, which leaves the status row and the row counts as is.
+      it('changes on a re-run that keeps a manual verdict', async () => {
+        await writeSnapshot(AT)
+        await repository.upsert({
+          timestamp: AT,
+          status: 'promoted',
+          promotedBy: 'ops@l2beat.com',
+        })
+        const statusBefore = await repository.getByTimestamp(AT)
+        const before = await repository.getAggregatesVersion(AT)
+
+        await writeSnapshot(AT)
+
+        expect(await repository.getByTimestamp(AT)).toEqual(statusBefore)
+        expect(await repository.getAggregatesVersion(AT)).not.toEqual(before)
+      })
+
+      // Why: a version that changes without a reason makes every page load the
+      // whole snapshot. How: write other snapshots and flip the verdict.
+      it('stays the same when only other data changes', async () => {
+        await writeSnapshot(AT)
+        const before = await repository.getAggregatesVersion(AT)
+
+        await writeSnapshot(UnixTime(200))
+        await repository.upsertAuto({ timestamp: AT, status: 'blocked' })
+        await repository.promoteIfBlocked(AT, 'ops@l2beat.com')
+
+        expect(before).not.toEqual(undefined)
+        expect(await repository.getAggregatesVersion(AT)).toEqual(before)
+      })
+
+      it('is undefined for a snapshot without lanes', async () => {
+        await writeSnapshot(UnixTime(200))
+
+        expect(await repository.getAggregatesVersion(AT)).toEqual(undefined)
+      })
+    },
+  )
+
+  async function writeSnapshot(timestamp: UnixTime) {
+    await db.transaction(async () => {
+      await tokens.deleteByTimestamp(timestamp)
+      await transfers.deleteByTimestamp(timestamp)
+      await transfers.insertMany([transfer(timestamp)])
+      await tokens.insertMany([token(timestamp)])
+      await repository.upsertAuto({ timestamp, status: 'promoted' })
+    })
+  }
 })
 
 function transfer(timestamp: UnixTime): AggregatedInteropTransferRecord {
@@ -337,5 +397,25 @@ function transfer(timestamp: UnixTime): AggregatedInteropTransferRecord {
     count1KTo10K: 0,
     count10KTo100K: 0,
     countOver100K: 0,
+  }
+}
+
+function token(timestamp: UnixTime): AggregatedInteropTokenRecord {
+  return {
+    timestamp,
+    id: 'p',
+    bridgeType: 'unknown',
+    srcChain: 'ethereum',
+    dstChain: 'arbitrum',
+    abstractTokenId: 'token1',
+    transferTypeStats: undefined,
+    transferCount: 1,
+    transfersWithDurationCount: 1,
+    totalDurationSum: 0,
+    volume: 0,
+    minTransferValueUsd: undefined,
+    maxTransferValueUsd: undefined,
+    mintedValueUsd: undefined,
+    burnedValueUsd: undefined,
   }
 }
