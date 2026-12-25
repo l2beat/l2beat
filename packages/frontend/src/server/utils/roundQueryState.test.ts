@@ -16,16 +16,20 @@ describe(roundQueryState.name, () => {
   }
 
   const CASES: [name: string, value: unknown, expected: unknown][] = [
-    ['a fraction', 0.025596975912911026, 0.02559697591],
-    ['an amount', 3340698.339708547, 3340698.34],
-    ['a negative', -3340698.339708547, -3340698.34],
-    ['a very small number', 1.2345678901234e-12, 1.23456789e-12],
-    ['a very large fraction', 105128206783.52556, 105128206800],
+    ['a fraction', 0.025596975912911026, 0.0255969759129],
+    ['an amount', 3340698.339708547, 3340698.33971],
+    ['a negative', -3340698.339708547, -3340698.33971],
+    ['a very small number', 1.2345678901234e-12, 1.23456789012e-12],
+    ['a very large fraction', 105128206783.52556, 105128206784],
     ['a large integer', 105128206783, 105128206783],
     ['a timestamp', 1766620800, 1766620800],
     ['a short number', 2945.3672, 2945.3672],
     ['a value just under a round one', 2999.9999, 2999.9999],
-    ['a value that would round up to a short one', 34129999.996, 34129999.996],
+    [
+      'a value that would round up to a short one',
+      34129999.99999996,
+      34129999.99999996,
+    ],
     [
       'a value that would round down to one',
       0.02000000000004,
@@ -55,7 +59,7 @@ describe(roundQueryState.name, () => {
       { queryKey: KEY },
     ]).queries
 
-    expect(rounded?.state.data).toEqual([1.23456789])
+    expect(rounded?.state.data).toEqual([1.23456789012])
     expect(other?.state.data).toEqual([1.23456789012345])
     expect(client.getQueryData(KEY)).toEqual([1.23456789012345])
   })
@@ -71,7 +75,7 @@ describe(roundQueryState.name, () => {
     ])
 
     expect(state.queries[0]?.state.data).toEqual([
-      { supply: 121318700.5854325, notStaked: 85625967 },
+      { supply: 121318700.5854325, notStaked: 85625966.9991 },
     ])
   })
 
@@ -86,7 +90,7 @@ describe(roundQueryState.name, () => {
     const browser = createQueryClient()
     hydrate(browser, sent)
 
-    expect(browser.getQueryData(KEY)).toEqual([1.23456789])
+    expect(browser.getQueryData(KEY)).toEqual([1.23456789012])
     expect(browser.getQueryState(KEY)?.dataUpdatedAt).toEqual(updatedAt)
   })
 })

@@ -15,9 +15,16 @@ interface QueryToRound {
 }
 
 /**
- * Rounds the numbers in the given queries' data to 10 significant digits, so
- * the page that embeds them is smaller. Only for the copy sent with a page:
- * derive everything else on the server from the exact data.
+ * Enough that what the browser works out from rounded numbers, such as USD
+ * amounts and percentages, shows the same digits. Each digit less makes a
+ * change ten times as likely.
+ */
+const DIGITS = 12
+
+/**
+ * Shortens the numbers in the given queries' data, so the page that embeds
+ * them is smaller. Only for the copy sent with a page: derive everything else
+ * on the server from the exact data.
  *
  * Our formatters round down, so fewer digits would change shown values. Leave
  * out queries whose values can sit exactly on a rounding tie.
@@ -58,9 +65,9 @@ function roundNumbers(value: unknown, exactFields: string[]): unknown {
 function roundNumber(value: number): number {
   // Integers, such as timestamps and counts, stay exact at any size.
   if (Number.isInteger(value)) return value
-  const rounded = Number(value.toPrecision(10))
+  const rounded = Number(value.toPrecision(DIGITS))
   // We show at most 6 digits, so a shown value changes only when rounding lands
-  // on a number that short: 34,129,999.996 shows as 34.12 M, 34,130,000 as
-  // 34.13 M. Such a number stays exact.
+  // on a number that short: 34,129,999.99999996 shows as 34.12 M, 34,130,000
+  // as 34.13 M. Such a number stays exact.
   return rounded === Number(value.toPrecision(7)) ? value : rounded
 }
