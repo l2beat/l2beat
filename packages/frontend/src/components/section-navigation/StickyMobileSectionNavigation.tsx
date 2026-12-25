@@ -33,7 +33,8 @@ export function StickyMobileSectionNavigation({
       // With a strip, the strip holds the top edge; the tabs move under it.
       const stopFilling =
         tabs && !hasProject ? fillAboveWhileStuck(tabs) : undefined
-      const stopPublishing = stickyTopBarRef(tabs)
+      // CSS knows where the tabs settle under a strip.
+      const stopPublishing = hasProject ? undefined : stickyTopBarRef(tabs)
       return () => {
         stopRevealing?.()
         stopFilling?.()

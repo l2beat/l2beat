@@ -38,7 +38,7 @@ export function ChainProjectPage({
               sections={navigationSections}
               project={{ name: entry.name, icon: entry.icon }}
             />
-            <div className="relative z-0 max-md:bg-surface-primary">
+            <div className="below-section-nav relative z-0 max-md:bg-surface-primary">
               <div className="grid-cols-[minmax(0,_1fr)_180px] gap-x-6 lg:grid">
                 <div className="pt-6 max-md:px-4 lg:pt-4">
                   <ProjectHeader

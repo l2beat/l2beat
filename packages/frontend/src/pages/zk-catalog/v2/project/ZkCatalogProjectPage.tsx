@@ -54,7 +54,7 @@ export function ZkCatalogProjectPage({
                 }}
               />
             )}
-            <div className="z-0 max-md:bg-surface-primary">
+            <div className="below-section-nav z-0 max-md:bg-surface-primary">
               <div className="grid-cols-[minmax(0,_1fr)_180px] gap-x-6 lg:grid">
                 <div className="pt-6 max-md:px-4 lg:pt-4">
                   <ProjectHeader

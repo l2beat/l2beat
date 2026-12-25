@@ -36,6 +36,15 @@
 }
 
 /*
+  For the page content after the bar: its sticky table headers settle right
+  below the bar. A script measuring the bar would restyle the whole page, and
+  so does a sibling selector in Chrome, whenever a stylesheet is added.
+*/
+@utility below-section-nav {
+  --sticky-table-header-top: var(--section-nav-height);
+}
+
+/*
   The project strip rests behind the tabs (see `StickyMobileSectionNavigation`)
   and the tabs uncover it by moving down a strip's height while the page title
   slides under them. The tabs cover the big title as the small one in the
@@ -67,8 +76,6 @@
 
 @utility section-nav-tabs-under-strip {
   top: 0;
-  /* Where the tabs settle, for sticky table headers below them. */
-  --sticky-top-bar-top: var(--project-strip-height);
   /* Leaving is quicker than arriving. */
   transition: top 180ms var(--ease-out-quint);
 
