@@ -23,7 +23,7 @@ A spend needs the secrets of the note and a signature from your wallet or a regi
 
 ### App
 
-The hosted wallet at app.privacyboost.io is the only public app. Each visit loads the newest version of its closed core. Other apps can build on the same core through an SDK.
+The hosted wallet at app.privacyboost.io/personal is the only public app for individuals. Each visit loads the newest version of its closed core. Other apps can build on the same core through an SDK.
 
 ### Exits
 

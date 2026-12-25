@@ -232,16 +232,16 @@ export const strk20Parties = defineParties({
 export const strk20Advice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Check the [release zip](https://github.com/starknet-innovation/bramble/releases/tag/v0.10.13) against the hash under [Reference app](#reference-app) and extract it. On Chrome's extensions page turn on Developer mode, choose Load unpacked and pick the folder. ${A.ipHidingRoute('Bramble')}`,
+    text: `${A.ipHidingRoute('Bramble')} Check the [release zip](https://github.com/starknet-innovation/bramble/releases/tag/v0.10.13) against the hash under [Reference app](#reference-app) and extract it. On Chrome's extensions page turn on Developer mode, choose Load unpacked and pick the folder.`,
     outside: true,
   },
   {
     name: 'Deposit',
-    text: 'Deposit STRK in its own transaction. Pay a new contact only afterwards.',
+    text: 'Send STRK to your Bramble account. Choose Shield to move it into your own private balance and leave some for fees. Do not pay a new contact straight from the public balance, since that transaction names you both.',
   },
   {
     name: 'Pay',
-    text: 'Pay from your shielded balance. The first payment to a new contact names the recipient, later ones hide it. DeFi actions are public.',
+    text: 'In Send, turn on Private beside both From and To, since both start off. Your first payment to a contact names them, although the review calls the recipient confidential. DeFi actions are public.',
   },
   {
     name: 'Wait',
@@ -250,6 +250,6 @@ export const strk20Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Split your total into common amounts such as 5,000 STRK. ${A.freshAddress}`,
+    text: 'Split your total into common amounts such as 5,000 STRK. In Send, enter a fresh address and turn on Private beside From only, since Unshield pays the account you deposited from. Spend from each address with a separate wallet.',
   },
 ]

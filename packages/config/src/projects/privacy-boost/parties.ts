@@ -224,11 +224,15 @@ export const privacyBoostAdvice = (v: {
 }): PrivacyAdviceStep[] => [
   {
     name: 'Deposit',
-    text: `Deposit a common amount of WETH such as 0.1. Sunnyside Labs' server tells the app where to deposit. Sign only if your wallet shows the contract \`${v.pool}\`.`,
+    text: 'Open the [personal wallet](https://app.privacyboost.io/personal), since the start page opens an app for companies. Choose Shield and enter a common amount of WETH such as 0.1.',
+  },
+  {
+    name: 'Check the contract',
+    text: `Sunnyside Labs' server tells the app where to deposit. In MetaMask, click the name beside Spender in the allowance request and beside Interacting with in the deposit. Confirm only if both show \`${v.pool}\`.`,
   },
   {
     name: 'Pay',
-    text: "Enter your payee's wallet address under Send. Start small. Ask your payee on another channel whether each payment arrived before you send the next.",
+    text: "Enter your payee's wallet address under Send. Continue only if the review shows the method Private, since a payee without an account gets a payment link. Start small and ask your payee on another channel whether each payment arrived.",
   },
   {
     name: 'Wait',
@@ -237,6 +241,6 @@ export const privacyBoostAdvice = (v: {
   },
   {
     name: 'Withdraw',
-    text: `Withdraw a common amount such as 0.1 WETH. ${A.freshAddress}`,
+    text: `Choose Unshield, then Another wallet, since the app preselects the wallet you deposited from. Withdraw a common amount such as 0.1 WETH, which arrives without ETH for gas. ${A.freshAddress}`,
   },
 ]
