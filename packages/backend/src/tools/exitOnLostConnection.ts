@@ -1,7 +1,7 @@
 import type { Logger } from '@l2beat/backend-tools'
 import {
-  createIdleConnectionErrorLogger,
-  type IdleConnectionError,
+  type ConnectionError,
+  createConnectionErrorLogger,
 } from '@l2beat/database'
 
 // Logs reach Elastic Search over the network
@@ -16,10 +16,10 @@ export function exitOnLostConnection(
   logger: Logger,
   exit: (code: number) => void = process.exit,
 ) {
-  const logConnection = createIdleConnectionErrorLogger(logger)
+  const logConnection = createConnectionErrorLogger(logger)
   let exiting = false
 
-  return (event: IdleConnectionError) => {
+  return (event: ConnectionError) => {
     logConnection(event)
     if (!exiting) {
       exiting = true

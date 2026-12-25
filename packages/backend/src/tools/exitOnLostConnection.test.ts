@@ -26,6 +26,7 @@ describe(exitOnLostConnection.name, () => {
     )
     const event = {
       error: new Error('Connection terminated unexpectedly'),
+      inUse: false,
       ageMs: 2,
       idleMs: 1,
       poolTotalCount: 0,

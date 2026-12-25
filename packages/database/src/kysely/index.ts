@@ -10,12 +10,12 @@ import {
 import { defaults, Pool, type PoolConfig, types } from 'pg'
 import type { DB as GeneratedDB } from './generated/types'
 import {
-  type IdleConnectionError,
-  printIdleConnectionError,
-  reportIdleConnectionErrors,
-} from './reportIdleConnectionErrors'
+  type ConnectionError,
+  printConnectionError,
+  reportConnectionErrors,
+} from './reportConnectionErrors'
 
-export type { IdleConnectionError }
+export type { ConnectionError }
 
 export type KyselyLogEvent = LogEvent
 export type DB = GeneratedDB
@@ -29,7 +29,12 @@ export type QueryBuilder = Omit<Kysely<DB>, 'transaction'>
 export type DatabaseConfig = PoolConfig & {
   log?: LogConfig
   /** Prints to stderr by default. A service should pass its own logger. */
-  onIdleConnectionError?: (event: IdleConnectionError) => void
+  onConnectionError?: (event: ConnectionError) => void
+  /**
+   * Fails only the query when a connection is lost while in use. By default the
+   * process exits: an indexer that fails to start resumes only on a restart.
+   */
+  surviveConnectionLoss?: boolean
 }
 
 export class DatabaseClient {
@@ -41,11 +46,12 @@ export class DatabaseClient {
 
   constructor({
     log,
-    onIdleConnectionError = printIdleConnectionError,
+    onConnectionError = printConnectionError,
+    surviveConnectionLoss = false,
     ...config
   }: DatabaseConfig) {
     const pool = new Pool({ types, ...config })
-    reportIdleConnectionErrors(pool, onIdleConnectionError)
+    reportConnectionErrors(pool, onConnectionError, surviveConnectionLoss)
     this.kysely = new Kysely<DB>({
       dialect: new PostgresDialect({ pool }),
       log,

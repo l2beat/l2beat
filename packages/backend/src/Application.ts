@@ -40,7 +40,7 @@ export class Application {
     const db = createDatabase({
       ...config.database.connection,
       ...config.database.connectionPoolSize,
-      onIdleConnectionError: exitOnLostConnection(logger.for('Database')),
+      onConnectionError: exitOnLostConnection(logger.for('Database')),
     })
     const clock = new Clock(
       config.clock.minBlockTimestamp,

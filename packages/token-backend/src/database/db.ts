@@ -1,7 +1,7 @@
 import {
   compiledToSqlQuery,
+  createConnectionErrorLogger,
   createDatabase,
-  createIdleConnectionErrorLogger,
   createTokenDatabase,
   type Database,
   type KyselyLogEvent,
@@ -20,7 +20,7 @@ export function getTokenDb(config: Config) {
       log: config.tokenDatabase.logsEnabled
         ? makeDbLogger('TokenDatabase')
         : undefined,
-      onIdleConnectionError: createIdleConnectionErrorLogger(
+      onConnectionError: createConnectionErrorLogger(
         getLogger().for('TokenDatabase'),
       ),
     })
@@ -33,7 +33,7 @@ export function getDb(config: Config) {
     db = createDatabase({
       ...config.database.pool,
       log: config.database.logsEnabled ? makeDbLogger('Database') : undefined,
-      onIdleConnectionError: createIdleConnectionErrorLogger(
+      onConnectionError: createConnectionErrorLogger(
         getLogger().for('Database'),
       ),
     })

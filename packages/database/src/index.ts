@@ -1,10 +1,10 @@
 export { createDatabase, type Database } from './database'
 export type {
-  IdleConnectionError,
+  ConnectionError,
   KyselyLogEvent,
   Transaction,
 } from './kysely'
-export { createIdleConnectionErrorLogger } from './kysely/reportIdleConnectionErrors'
+export { createConnectionErrorLogger } from './kysely/reportConnectionErrors'
 export {
   createQueryLogger,
   getRequestContext,

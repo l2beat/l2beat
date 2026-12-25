@@ -1,7 +1,7 @@
 import type { Database } from '@l2beat/database'
 import {
+  createConnectionErrorLogger,
   createDatabase,
-  createIdleConnectionErrorLogger,
   createQueryLogger,
   wrapDatabaseWithQueryNames,
 } from '@l2beat/database'
@@ -45,7 +45,8 @@ function connect(
           ...poolConfig,
           ...statementTimeout(),
           log: env.DATABASE_LOG_ENABLED ? makeDbLogger(logTag) : undefined,
-          onIdleConnectionError: makeIdleConnectionErrorLogger(logTag),
+          surviveConnectionLoss: true,
+          onConnectionError: makeConnectionErrorLogger(logTag),
         }),
       )
     : createThrowingProxy()
@@ -122,8 +123,8 @@ export function statementTimeout() {
   return { statement_timeout: env.DATABASE_STATEMENT_TIMEOUT_MS }
 }
 
-export function makeIdleConnectionErrorLogger(tag: string) {
-  return createIdleConnectionErrorLogger(getLogger().for(tag))
+export function makeConnectionErrorLogger(tag: string) {
+  return createConnectionErrorLogger(getLogger().for(tag))
 }
 
 export function makeDbLogger(tag: string, baseLogger = getLogger()) {

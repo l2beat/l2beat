@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs'
 import { getEnv } from '@l2beat/backend-tools'
 import { ProjectService } from '@l2beat/config'
 import {
+  createConnectionErrorLogger,
   createDatabase,
-  createIdleConnectionErrorLogger,
   createQueryLogger,
   runInBackground,
   wrapDatabaseWithQueryNames,
@@ -39,9 +39,8 @@ function main() {
   const logQueries = env.boolean('DATABASE_LOG_ENABLED', false)
   const databaseConfig = {
     ...config.database,
-    onIdleConnectionError: createIdleConnectionErrorLogger(
-      logger.for('Database'),
-    ),
+    surviveConnectionLoss: true,
+    onConnectionError: createConnectionErrorLogger(logger.for('Database')),
   }
   const db = logQueries
     ? wrapDatabaseWithQueryNames(
