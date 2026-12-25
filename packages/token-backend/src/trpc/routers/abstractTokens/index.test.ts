@@ -149,6 +149,31 @@ describe('abstractTokensRouter', () => {
     })
   })
 
+  describe('getAllWithDeployedTokensVersion', () => {
+    it('covers both abstract and deployed tokens', async () => {
+      // Why: interop matching skips its download while this stays the same, so
+      // it has to change with either table. How: change one version at a time.
+      const read = (abstractVersion: string, deployedVersion: string) =>
+        createRouter(
+          mockObject<TokenDatabase>({
+            abstractToken: mockObject<TokenDatabase['abstractToken']>({
+              getVersion: mockFn().resolvesTo(abstractVersion),
+            }),
+            deployedToken: mockObject<TokenDatabase['deployedToken']>({
+              getVersion: mockFn().resolvesTo(deployedVersion),
+            }),
+          }),
+          mockObject<CoingeckoClient>({}),
+        ).getAllWithDeployedTokensVersion()
+
+      const version = await read('1', '1')
+
+      expect(await read('2', '1')).not.toEqual(version)
+      expect(await read('1', '2')).not.toEqual(version)
+      expect(await read('1', '1')).toEqual(version)
+    })
+  })
+
   describe('getById', () => {
     it('returns abstract token with deployed tokens', async () => {
       const token = abstractToken({

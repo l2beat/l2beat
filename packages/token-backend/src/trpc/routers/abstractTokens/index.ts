@@ -3,7 +3,10 @@ import type { CoingeckoClient } from '../../../chains/clients/coingecko/Coingeck
 import { readOnlyProcedure } from '../../procedures'
 import { router } from '../../trpc'
 import { checkAbstractToken } from './checkAbstractToken'
-import { getAllWithDeployedTokens } from './getAllWithDeployedTokens'
+import {
+  getAllWithDeployedTokens,
+  getAllWithDeployedTokensVersion,
+} from './getAllWithDeployedTokens'
 
 export interface AbstractTokensRouterDeps {
   coingeckoClient: CoingeckoClient
@@ -18,6 +21,10 @@ export const abstractTokensRouter = (deps: AbstractTokensRouterDeps) => {
     }),
     getAllWithDeployedTokens: readOnlyProcedure.query(({ ctx }) =>
       getAllWithDeployedTokens(ctx.tokenDb),
+    ),
+    /** Lets callers skip getAllWithDeployedTokens while nothing has changed. */
+    getAllWithDeployedTokensVersion: readOnlyProcedure.query(({ ctx }) =>
+      getAllWithDeployedTokensVersion(ctx.tokenDb),
     ),
     getById: readOnlyProcedure
       .input(v.string())

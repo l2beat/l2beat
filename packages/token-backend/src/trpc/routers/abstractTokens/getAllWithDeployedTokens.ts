@@ -19,10 +19,10 @@ export async function getAllWithDeployedTokens(tokenDb: TokenDatabase) {
     {} as Record<string, typeof allDeployedTokens>,
   )
 
-  const abstractTokenIds = abstractTokens.map((t) => t.id)
+  const abstractTokenIds = new Set(abstractTokens.map((t) => t.id))
 
   const deployedWithoutAbstractTokens = allDeployedTokens.filter(
-    (t) => !t.abstractTokenId || !abstractTokenIds.includes(t.abstractTokenId),
+    (t) => !t.abstractTokenId || !abstractTokenIds.has(t.abstractTokenId),
   )
 
   return {
@@ -32,4 +32,14 @@ export async function getAllWithDeployedTokens(tokenDb: TokenDatabase) {
     })),
     deployedWithoutAbstractTokens,
   }
+}
+
+export async function getAllWithDeployedTokensVersion(
+  tokenDb: TokenDatabase,
+): Promise<string> {
+  const versions = await Promise.all([
+    tokenDb.abstractToken.getVersion(),
+    tokenDb.deployedToken.getVersion(),
+  ])
+  return versions.join(':')
 }

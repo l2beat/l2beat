@@ -3,6 +3,7 @@ import type { Insertable, Selectable, Updateable } from 'kysely'
 import { sql } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type { AbstractToken } from '../kysely/generated/types'
+import { getTableVersion } from '../utils/getTableVersion'
 import { fromTimestamp, toTimestamp } from '../utils/timestamp'
 
 export type AbstractTokenRecord = {
@@ -192,6 +193,11 @@ export class AbstractTokenRepository extends BaseRepository {
       .selectAll()
       .execute()
     return result.map(toRecord)
+  }
+
+  /** Differs after any committed insert, update or delete, raw SQL included. */
+  async getVersion(): Promise<string> {
+    return await getTableVersion(this.db, 'AbstractToken', ['id'])
   }
 
   async getAllSummaries(): Promise<AbstractTokenSummary[]> {

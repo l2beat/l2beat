@@ -67,7 +67,7 @@ describe(InteropMatchingLoop.name, () => {
       const queryError = new Error('Token DB unavailable')
       const query = mockFn().rejectsWith(queryError)
       const tokenDbClient = mockObject<TokenDbClient>({
-        abstractTokens: { getAllWithDeployedTokens: { query } },
+        abstractTokens: { getAllWithDeployedTokensVersion: { query } },
       } as any)
 
       const loop = new InteropMatchingLoop(
@@ -138,6 +138,9 @@ describe(InteropMatchingLoop.name, () => {
       })
       const tokenDbClient = mockObject<TokenDbClient>({
         abstractTokens: {
+          getAllWithDeployedTokensVersion: {
+            query: mockFn().resolvesTo('1'),
+          },
           getAllWithDeployedTokens: {
             query: mockFn().resolvesTo({ abstractTokens: [] }),
           },

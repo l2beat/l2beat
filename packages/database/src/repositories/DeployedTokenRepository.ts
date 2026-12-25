@@ -3,6 +3,7 @@ import type { Insertable, Selectable, Updateable } from 'kysely'
 import isNil from 'lodash/isNil'
 import { BaseRepository } from '../BaseRepository'
 import type { DeployedToken } from '../kysely/generated/types'
+import { getTableVersion } from '../utils/getTableVersion'
 import {
   type AbstractTokenRecord,
   toAbstractTokenRecord,
@@ -267,6 +268,11 @@ export class DeployedTokenRepository extends BaseRepository {
   async getAll(): Promise<DeployedTokenRecord[]> {
     const rows = await this.db.selectFrom('DeployedToken').selectAll().execute()
     return rows.map(toRecord)
+  }
+
+  /** Differs after any committed insert, update or delete, raw SQL included. */
+  async getVersion(): Promise<string> {
+    return await getTableVersion(this.db, 'DeployedToken', ['chain', 'address'])
   }
 
   async getAllAssignments(): Promise<DeployedTokenAssignment[]> {
