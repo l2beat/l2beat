@@ -2033,7 +2033,10 @@ describeDatabase(InteropTransferRepository.name, (db) => {
         { srcTxHash: '0xb', dstTxHash: '0xy' },
       ])
 
-      expect(result.map((r) => r.transferId)).toEqualUnsorted(['msg1', 'msg2'])
+      expect(result).toEqualUnsorted([
+        { srcTxHash: '0xa', dstTxHash: '0xx' },
+        { srcTxHash: '0xb', dstTxHash: '0xy' },
+      ])
     })
 
     it('does not return rows that only cross-match individual hashes', async () => {
@@ -2056,7 +2059,10 @@ describeDatabase(InteropTransferRepository.name, (db) => {
         { srcTxHash: '0xb', dstTxHash: '0xy' },
       ])
 
-      expect(result.map((r) => r.transferId)).toEqualUnsorted(['msg1', 'msg2'])
+      expect(result).toEqualUnsorted([
+        { srcTxHash: '0xa', dstTxHash: '0xx' },
+        { srcTxHash: '0xb', dstTxHash: '0xy' },
+      ])
     })
 
     it('lowercases input tx hashes when matching', async () => {
@@ -2070,7 +2076,55 @@ describeDatabase(InteropTransferRepository.name, (db) => {
         { srcTxHash: '0xABC', dstTxHash: '0xDEF' },
       ])
 
-      expect(result.map((r) => r.transferId)).toEqual(['msg1'])
+      expect(result).toEqual([{ srcTxHash: '0xabc', dstTxHash: '0xdef' }])
+    })
+
+    it('does not match a pair with its hashes swapped', async () => {
+      await repository.insertMany([
+        transferWithHashes('msg1', '0xa', '0xb'),
+        transferWithHashes('msg2', '0xc', '0xc'),
+      ])
+
+      const result = await repository.getExistingItems([
+        { srcTxHash: '0xb', dstTxHash: '0xa' },
+        { srcTxHash: '0xc', dstTxHash: '0xc' },
+      ])
+
+      expect(result).toEqual([{ srcTxHash: '0xc', dstTxHash: '0xc' }])
+    })
+
+    it('does not match a transfer without one of its hashes', async () => {
+      await repository.insertMany([
+        transferWithHashes('msg1', undefined, '0xx'),
+        transferWithHashes('msg2', '0xa', undefined),
+        transferWithHashes('msg3', undefined, undefined),
+      ])
+
+      const result = await repository.getExistingItems([
+        { srcTxHash: '0xa', dstTxHash: '0xx' },
+      ])
+
+      expect(result).toEqual([])
+    })
+
+    it('returns each transfer once, even for a repeated item', async () => {
+      await repository.insertMany([
+        transferWithHashes('msg1', '0xa', '0xx'),
+        transferWithHashes('msg2', '0xb', '0xy'),
+        transferWithHashes('msg3', '0xb', '0xy'),
+      ])
+
+      const result = await repository.getExistingItems([
+        { srcTxHash: '0xa', dstTxHash: '0xx' },
+        { srcTxHash: '0xA', dstTxHash: '0xX' },
+        { srcTxHash: '0xb', dstTxHash: '0xy' },
+      ])
+
+      expect(result).toEqualUnsorted([
+        { srcTxHash: '0xa', dstTxHash: '0xx' },
+        { srcTxHash: '0xb', dstTxHash: '0xy' },
+        { srcTxHash: '0xb', dstTxHash: '0xy' },
+      ])
     })
 
     it('returns empty array for empty input', async () => {
@@ -2500,6 +2554,14 @@ function financialTransfer(
     dstTokenAddress: '0x2222',
     ...overrides,
   }
+}
+
+function transferWithHashes(
+  transferId: string,
+  srcTxHash: string | undefined,
+  dstTxHash: string | undefined,
+): InteropTransferRecord {
+  return financialTransfer(transferId, { srcTxHash, dstTxHash })
 }
 
 function unidentifiedTransfer(
