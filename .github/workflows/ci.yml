@@ -301,14 +301,20 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v6
 
-      - name: Check whether the change reaches this job
-        id: affected
-        uses: ./.github/actions/affected
-        with:
-          packages: '@l2beat/frontend'
+      # Side by side, because nine in ten changes reach the frontend: waiting for
+      # the answer cost each of them ~5 s, and the rest only waste an install
+      - parallel:
+          - name: Check whether the change reaches this job
+            id: affected
+            uses: ./.github/actions/affected
+            with:
+              packages: '@l2beat/frontend'
 
-      # WebKit's system libraries need nothing from pnpm, so they install
-      # alongside setup and the build instead of after them. Main caches a
+          - name: Set up pnpm and install dependencies
+            uses: ./.github/actions/setup-pnpm
+
+      # WebKit's system libraries need nothing from the build, so they install
+      # alongside it instead of after it. Main caches a
       # snapshot of the installed files, which restores in seconds; dpkg
       # takes 25-30 s even from cached .deb files, which stay as the
       # fallback for a new runner image
@@ -345,10 +351,6 @@ jobs:
         env:
           PLAYWRIGHT_VERSION: ${{ steps.image.outputs.playwright }}
         run: .github/scripts/install-webkit-libs.sh
-
-      - name: Set up pnpm and install dependencies
-        if: ${{ steps.affected.outputs.affected == 'true' }}
-        uses: ./.github/actions/setup-pnpm
 
       - parallel:
           - name: Set up Playwright
