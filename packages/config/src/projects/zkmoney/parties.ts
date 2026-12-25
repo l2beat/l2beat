@@ -201,16 +201,30 @@ export const zkmoneyParties = defineParties({
 export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) for Linux and check it against the hash under [Reference app](#reference-app). The [Windows and macOS versions](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#windows-and-macos-builds) hold the same code without a developer signature. Turn off any system proxy, or Desktop [opens the hosted wallet](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/chrome.js#L171-L177).',
+    text: 'On a computer with Chrome or Chromium, download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) for Linux and check it against the hash under [Reference app](#reference-app). The [Windows and macOS versions](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#windows-and-macos-builds) hold the same code without a developer signature. Turn off any system proxy, or Desktop [opens the hosted wallet](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/chrome.js#L171-L177).',
     outside: true,
   },
   {
-    name: 'Hide',
-    text: `Before the first start, add as administrator \`0.0.0.0 account.zk.money\` and \`0.0.0.0 api.production.xmtp.network\` to the hosts file (\`/etc/hosts\`, on Windows \`C:\\Windows\\System32\\drivers\\etc\\hosts\`). Send all traffic through ${toolLink('nymVpn')} with the Random profile or ${toolLink('torSystems', 'Whonix')}. Then start Desktop and set your own ${toolLink('aztecNode')}, ${toolLink('ethereumNode')} and [v5 archive](${VERIFICATION}verificationSteps-recovery.md#restore-the-v5-snapshot) under Settings, Advanced, Endpoints.`,
+    name: 'Hide your IP',
+    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile or through ${toolLink('torSystems', 'Whonix')}.`,
     outside: true,
+  },
+  {
+    name: 'Block two servers',
+    text: 'Before the first start, add as administrator `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file (`/etc/hosts`, on Windows `C:\\Windows\\System32\\drivers\\etc\\hosts`).',
+    outside: true,
+  },
+  {
+    name: 'Use your nodes',
+    text: `Start Desktop and choose Endpoints at the top right before you log in. Enter your own ${toolLink('aztecNode')}, ${toolLink('ethereumNode')} and, as old network node, your [v5 archive](${VERIFICATION}verificationSteps-recovery.md#restore-the-v5-snapshot). Choose "Save & reload".`,
+    outside: true,
+  },
+  {
+    name: 'Choose the exit',
+    text: `Log in with your passkey. Choose "Withdraw instead", then "Publicly, pay with your wallet". The choice "Privately, pay with zk.money" first [moves your name to v6](${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/zkMoneyExit.ts#L1-L5), which ties the payout address to the name.`,
   },
   {
     name: 'Refund',
-    text: `Sign in with your passkey and choose "Withdraw instead", then "Publicly, pay with your wallet". Connect a new wallet whose ETH for gas has no link to you. It receives the refund. The choice "Privately, pay with zk.money" first [moves your name to v6](${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/zkMoneyExit.ts#L1-L5), which ties the payout address to the name.`,
+    text: `Paste the address of a new wallet whose ETH for gas has no link to you. Desktop then opens a page in your usual browser, where the extension of that wallet sends the refund. If the app says "Couldn't verify this address", reconnect the IP-hiding route for another exit.`,
   },
 ]

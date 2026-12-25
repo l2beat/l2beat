@@ -235,7 +235,7 @@ export const zkmoneyv6Parties = defineParties({
 export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) for Linux and check it against the hash under [Reference app](#reference-app). The [Windows and macOS versions](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#windows-and-macos-builds) hold the same code without a developer signature. Turn off any system proxy, or Desktop [opens the hosted wallet](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/chrome.js#L171-L177).',
+    text: 'On a computer with Chrome or Chromium, download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) for Linux and check it against the hash under [Reference app](#reference-app). The [Windows and macOS versions](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#windows-and-macos-builds) hold the same code without a developer signature. Turn off any system proxy, or Desktop [opens the hosted wallet](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/chrome.js#L171-L177).',
     outside: true,
   },
   {
@@ -245,16 +245,20 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Fix the contracts',
-    text: 'Before you sign in, open Endpoint Settings from the tray icon, on macOS from the Dock menu. Turn on "Use the shipped copy, whatever the live service says" and choose "Save and relaunch". A lasting notice then confirms that the app takes the portal from its release. Otherwise Aztec Labs can name a false one, whose enclave key reads your payments.',
+    text: 'Start Desktop. Before you create an account, open Endpoint Settings from the tray icon, on macOS from the Dock menu. Turn on "Use the shipped copy, whatever the live service says", or Aztec Labs can name a false portal whose enclave key reads your payments.',
   },
   {
     name: 'Use your nodes',
-    text: `Set your own ${toolLink('aztecNode')} and ${toolLink('ethereumNode')} under Settings, Advanced, Endpoints. They replace Aztec Labs' v6 node and Alchemy.`,
+    text: `In the same window enter your own ${toolLink('aztecNode')} and ${toolLink('ethereumNode')}, which replace those of Aztec Labs and Alchemy. Choose "Save and relaunch". A lasting notice then confirms that the app takes the portal from its release.`,
     outside: true,
   },
   {
+    name: 'Create an account',
+    text: 'Choose "Create account", then "Add passkey" and keep the random name (tag) the app offers. Add a backup passkey before you choose "Activate account", since it costs a fee later.',
+  },
+  {
     name: 'Register',
-    text: 'Keep the random name (tag) the app offers. A registered name lets the app pay your gas on Aztec. The first deposit registers it. Send that from a wallet without a public link to you.',
+    text: 'The first deposit registers the name, which lets the app pay your gas on Aztec. Send it from a wallet without a public link to you.',
   },
   {
     name: 'Block two servers',
@@ -263,7 +267,7 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: 'Fund each deposit address once. Give outside payers an address your wallet created instead of your name.',
+    text: 'Fund each deposit address once and choose "Show deposit address" for the next one. Give outside payers an address your wallet created instead of your name.',
   },
   {
     name: 'Pay',
@@ -276,6 +280,6 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Split your total into common amounts such as 200 DAI. ${A.freshAddress} If the recipient check fails, pick another exit country in your VPN.`,
+    text: `Split your total into common amounts such as 200 DAI and keep the 5 dollars of ETH the app adds for gas. ${A.freshAddress} If the app says "Couldn't verify this address", reconnect the IP-hiding route for another exit.`,
   },
 ]
