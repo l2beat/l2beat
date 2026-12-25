@@ -23,7 +23,7 @@ export function zkapiParties(v: { noteTtl: string }) {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend. Only a disputed escape publishes the time and budget of one request.',
+        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend.',
         sources: [
           { contract: 'ZkApiVault' },
           {
@@ -48,7 +48,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: 'The same page can read your deposit secret and funding key from browser storage and take your funds.',
+        text: 'A changed page can read your deposit secret and funding key from browser storage and take your funds.',
         improvement: RELEASE,
         sources: [
           {
@@ -103,7 +103,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'warning',
-        text: 'Open Anonymity can charge the full budget of a request, whatever you used. Your app refuses a larger charge and builds every vault transaction itself.',
+        text: 'Open Anonymity can charge the full budget of a request, whatever you used. Your app refuses a larger charge and shows how much you have used. It builds every vault transaction itself.',
         improvement: {
           to: 'good',
           text: 'Let the app compute the cost from the tokens it received. Refuse any higher charge.',
@@ -112,6 +112,10 @@ export function zkapiParties(v: { noteTtl: string }) {
           {
             title: 'The app checks a charge only against the request budget',
             url: `${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L360-L366`,
+          },
+          {
+            title: 'The balance view shows how much you have used',
+            url: `${OA_CHAT}chat/zkapi/components/AccountModal.js#L1298`,
           },
           {
             title: 'The app checks each vault call against your chosen action',
@@ -124,7 +128,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       who: "One owner key and Open Anonymity's signing keys",
       privacy: {
         sentiment: 'warning',
-        text: 'Open Anonymity can withhold your new balance after a request. An escape with the old balance then shows it which request was yours. No key reveals any other request.',
+        text: 'Open Anonymity can withhold your new balance after a request. If you then exit without its help on the old balance (escape), it learns which request was yours and its dispute publishes the time and budget. No key reveals any other request.',
         improvement: {
           to: 'good',
           text: 'In the next vault, let an escape prove that its balance is unspent without a number that a past request also carries.',
@@ -139,7 +143,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       liveness: {
         sentiment: 'bad',
-        text: 'The owner, a single key, can pause deposits and new withdrawals without notice. An escape, the exit without Open Anonymity, still completes if it started before the pause.',
+        text: 'The owner, a single key, can pause deposits and new withdrawals without notice. An escape still completes if it started before the pause.',
         improvement: { ...SELF_RECOVERY, to: 'good' },
         sources: [
           {
@@ -150,8 +154,11 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result alone. It withholds your new balance after a request, then disputes your escape because the old one is outdated.`,
-        improvement: SELF_RECOVERY,
+        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result alone. It withholds your new balance after a request, then disputes your escape because the old balance is outdated.`,
+        improvement: {
+          ...SELF_RECOVERY,
+          text: `${SELF_RECOVERY.text} That request stays at risk.`,
+        },
         sources: [
           {
             contract: 'ZkApiVault',
@@ -193,7 +200,7 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   },
   {
     name: 'Deposit',
-    text: 'Send ETH from any wallet to the address the app shows. Connect no wallet to the app, which would tie it to your requests.',
+    text: 'Send ETH to the address the app shows, only what you will use before the deposit expires. Send it from a wallet without a public link to you, since few deposits are active. Connect no wallet to the app, which would tie it to your requests.',
   },
   {
     name: 'Chat',

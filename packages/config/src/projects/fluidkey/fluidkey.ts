@@ -84,7 +84,7 @@ export const fluidkey: BaseProject = {
       url: 'https://docs.fluidkey.com/security/incident-2026-11-19',
       date: '2026-11-19T00:00:00Z',
       description:
-        "Fluidkey's logs leak session tokens, used to queue the transfers, and 54 accounts' viewing keys.",
+        "Fluidkey's logs leak viewing keys of 54 accounts and the session tokens used for the transfers.",
       type: 'incident',
     },
     {
@@ -133,7 +133,7 @@ export const fluidkey: BaseProject = {
       'The web and mobile apps are closed source. The stealth account kit and the recovery app are open source.',
     promise: {
       protects: 'recipient',
-      text: 'Hides from everyone except the payer and Fluidkey which account a receiving Safe belongs to. Sender, asset, amount and next destination stay public.',
+      text: 'Hides which account a receiving Safe belongs to. The payer and Fluidkey can tell. Sender, asset, amount and next destination stay public.',
     },
     advice: fluidkeyAdvice,
     attributes: [

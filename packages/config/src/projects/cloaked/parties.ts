@@ -30,7 +30,7 @@ const RECOVERY = {
 
 export const cloakedParties = defineParties({
   scope:
-    'Sign up with a passkey, receive a payment at a fresh Ethereum address and spend it in the web app. The ratings exclude names, payment links, swaps and Incognito.',
+    'Sign up with a passkey, receive ETH at a fresh Ethereum address and spend it in the web app. The ratings exclude names, payment links, swaps and Incognito.',
   public: {
     privacy: {
       sentiment: 'warning',
@@ -43,7 +43,7 @@ export const cloakedParties = defineParties({
     who: 'Cloaked, which hosts the web app and its signing vault',
     privacy: {
       sentiment: 'bad',
-      text: 'Cloaked can change the page at any visit. The page shows every payment you receive.',
+      text: 'Cloaked can change the page at any visit and read every payment you receive.',
       improvement: RELEASE,
       sources: [{ section: 'reference-app', title: 'Hosted web app' }],
     },
@@ -115,7 +115,7 @@ export const cloakedParties = defineParties({
     },
   },
   keyholders: {
-    who: 'Two single keys that control Cloaked names',
+    who: 'Two keys that each control all Cloaked names',
     privacy: {
       sentiment: 'good',
       text: 'The two keys only decide how names resolve. A payer who has your address looks up no name.',
@@ -146,7 +146,7 @@ export const cloakedParties = defineParties({
   codebreaker: {
     privacy: {
       sentiment: 'warning',
-      text: "Breaking elliptic curves links none of a passkey account's addresses. The app publishes nothing onchain that ties an address to an account. You hide among about 300 users.",
+      text: 'Breaking elliptic curves does not link the addresses of a passkey account. The app publishes nothing onchain that ties an address to an account. You hide among about 300 users.',
       improvement: CROWD,
       sources: [
         {
@@ -170,7 +170,7 @@ export const cloakedParties = defineParties({
 export const cloakedAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Sign up',
-    text: "Create your account with a passkey. Download the backup file, since the passkey works only on Cloaked's domain. Link no ENS name of yours.",
+    text: "Create your account with a passkey. Download the backup file and keep its password, since the passkey works only on Cloaked's domain. Link no ENS name of yours.",
   },
   {
     name: 'Receive',
@@ -182,7 +182,7 @@ export const cloakedAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Check',
-    text: 'If a send shows as failed, look up the address on a block explorer before you try again.',
+    text: 'If a send shows as failed, look up the address on a block explorer before you try again. The first send can still go through later.',
     outside: true,
   },
 ]

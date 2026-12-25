@@ -29,3 +29,18 @@ The app does not use PublicNode by itself. The withdrawal session therefore reac
 4. Leave out another deposit. The app continues as in step 2.
 
 The Graph can thus test one suspect per attempt. Only that user sees an error. With an own node set in the app, the deposits still come from The Graph.
+
+## Newer deposits without The Graph
+
+On 25 December 2026 we ran the app's own event update for the 0.1 ETH pool in Chromium. The copy ships 45,317 deposits up to block 24,039,277. A provider stood in for a node on this computer.
+
+| The Graph | Ethereum endpoint | Deposits after the update |
+| --- | --- | --- |
+| false: no deposits, current block | PublicNode | 45,328 |
+| blocked | PublicNode | stopped, since it refuses logs of old blocks |
+| blocked | node that rejects ranges past the newest block | 45,317 |
+| blocked | node that accepts them | 80,197, in 14 seconds |
+
+With a false answer the app reads only the blocks after the one The Graph names. When The Graph is blocked, the app [scans in steps](https://github.com/tornado-dao/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/services/events.js#L352-L356) that end past the newest block. [Geth 1.17.12](https://github.com/ethereum/go-ethereum/blob/v1.17.12/eth/filters/api.go#L40) and [Nethermind 2.3.0](https://github.com/NethermindEth/nethermind/blob/2.3.0/src/Nethermind/Nethermind.JsonRpc/Modules/Eth/EthRpcModule.cs#L1164) reject the last step. The app then drops the whole scan.
+
+Tornado CLI can [read deposits from an Ethereum node alone](https://github.com/tornado-dao/tornado-cli/blob/dcfa120d172d2dce4b543f9febe49b6b1c807c03/cli.js#L1533-L1549) and ends at the newest block. We read that in its source and did not run it.

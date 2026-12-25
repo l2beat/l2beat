@@ -11,7 +11,7 @@ Monero uses ring signatures. Each input names 16 outputs, the real one and 15 de
 1. **Quote**: Choose an Ethereum asset and XMR. Cake polls every enabled service and picks the best rate unless you choose one yourself.
 2. **Deposit**: The service receives the amount, Monero payout address, Ethereum refund address and Cake’s API key. Your transfer to the service’s deposit address is public.
 3. **Into Monero**: The service sends XMR to the payout address. The transaction hides sender, recipient and amount.
-4. **Inside Monero**: You can transfer XMR between your own addresses. Outputs unlock after ten blocks.
+4. **Inside Monero**: You can transfer XMR between your own addresses. Outputs unlock after ten blocks, about 20 minutes.
 5. **Back to Ethereum**: The service receives your Ethereum payout address and a Monero refund subaddress unused in previous swaps. You send XMR to its deposit address. Its hot wallet pays your Ethereum address.
 
 ### App
@@ -32,4 +32,4 @@ The app contacts each service directly. One service that handles both swaps can 
 
 ### Fees
 
-You pay through the rate. ChangeNOW, for example, [builds its fee into it](https://changenow.io/faq). Cake can add a markup to quotes from Trocador and SwapTrade, whose size the public source does not show. You also pay the network fee of each transfer you send.
+You pay through the rate. ChangeNOW, for example, [builds its fee into it](https://changenow.io/faq). Cake can add a markup to quotes from Trocador and SwapTrade. The public source does not show its size. You also pay the network fee of each transfer you send.

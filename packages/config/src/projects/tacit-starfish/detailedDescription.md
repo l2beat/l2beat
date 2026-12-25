@@ -12,7 +12,7 @@ Each payment spends up to two notes and creates two. Each new note carries a mem
 
 A leader collects payments into a block and proves it twice, with the Ziren and the SP1 proof system. Each block posts its note hashes, memos, nullifiers, deposits and withdrawals to Ethereum.
 
-Seat holders take turns as leader. After 20 minutes without a block, anyone can submit one. A payment you post to Ethereum opens the next block to anyone after 80 minutes. Tacit's leader has landed most blocks and one other address the rest. Anyone can run a leader on a large server, since both provers and the proving key are public.
+Whoever locks TAC gets a seat. Seat holders take turns as leader. After 20 minutes without a block, anyone can submit one. A payment you post to Ethereum opens the next block to anyone after 80 minutes. Tacit's leader has landed most blocks and one other address the rest. Anyone can run a leader on a large server, since both provers and the proving key are public.
 
 ### Flow
 

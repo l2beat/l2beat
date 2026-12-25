@@ -45,12 +45,12 @@ export function privacyPoolsParties(multisig: string) {
       who: 'Ambire, which publishes the extension',
       privacy: {
         sentiment: 'good',
-        text: 'You run a fixed release that matches its public source. The store version updates itself and could then read your notes.',
+        text: 'You run a fixed release that matches its public source. Its publisher cannot change your copy.',
         sources: [RELEASE],
       },
       safety: {
         sentiment: 'good',
-        text: 'You run a fixed release that matches its public source. It holds the recovery phrase that spends your notes.',
+        text: 'You run a fixed release that matches its public source. Chrome does not update an extension that you load unpacked.',
         sources: [
           RELEASE,
           {
@@ -64,10 +64,10 @@ export function privacyPoolsParties(multisig: string) {
       who: "Ambire's RPC, fatlabs' CDN, 0xbow's list feed, Fast Relay and Cloaked Relay",
       privacy: {
         sentiment: 'warning',
-        text: "By default Ambire's RPC sees your depositing account and your recipient. Each relayer you ask sees recipient and amount. Keeping deposit and recipient apart takes a second browser profile and an IP-hiding route for the whole computer.",
+        text: "By default Ambire's RPC sees your depositing account and your recipient. Each relayer you ask sees recipient and amount. The steps keep deposit and recipient apart with a second browser profile and an IP-hiding route for the whole computer.",
         improvement: {
           to: 'good',
-          text: 'Send the requests of each private account through its own Tor or Nym route inside Ambire. Use another route for the check of which depositors use Ambire.',
+          text: 'Send the requests of each private account through its own Tor or Nym route inside Ambire. Give the check that looks for Ambire accounts among depositors a route of its own.',
         },
         sources: [
           {
@@ -84,7 +84,7 @@ export function privacyPoolsParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "0xbow publishes the approval list (ASP) that every private withdrawal needs. Ethereum stores only its root and IPFS address. On IPFS we found only 0xbow's copy.",
+        text: "0xbow publishes the approval list that every private withdrawal needs. Ethereum stores only its root and its address on IPFS, where we found only 0xbow's copy. Ambire withdraws only through a relayer.",
 
         improvement: {
           to: 'good',
@@ -119,7 +119,7 @@ export function privacyPoolsParties(multisig: string) {
       who: `One key of 0xbow and the ${multisig} Privacy Pools multisig`,
       privacy: {
         sentiment: 'bad',
-        text: '0xbow and the 2/4 multisig can each publish an approval list (ASP) that holds only your deposit. Your next withdrawal then reveals your deposit. Ambire checks the list against the chain and does not count its depositors.',
+        text: `0xbow and the ${multisig} multisig can each publish an approval list that holds only your deposit. Your next withdrawal then reveals your deposit. Ambire shows how many recent deposits cover you but still sends at zero.`,
 
         improvement: {
           to: 'good',
@@ -131,8 +131,8 @@ export function privacyPoolsParties(multisig: string) {
             title: 'updateRoot: a new list applies at once',
           },
           {
-            title: "Ambire's checks of the list",
-            url: KOHAKU + 'state/thunks/syncAspThunk.ts#L22-L57',
+            title: 'A low count of covering deposits only shows a warning',
+            url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L268-L272',
           },
         ],
       },
@@ -141,7 +141,7 @@ export function privacyPoolsParties(multisig: string) {
         text: `0xbow can drop your deposit from the approval list or never add it. The ${multisig} multisig can stop all private withdrawals at once. You can then only take the deposit back publicly to the depositing address (ragequit).`,
         improvement: {
           to: 'warning',
-          text: `Let withdrawals also accept approval lists from other publishers. Delay every change by the ${multisig} multisig by 7 days.`,
+          text: `Deploy pools that also accept approval lists from other publishers. Delay every change by the ${multisig} multisig by 7 days.`,
         },
         sources: [
           {
@@ -206,7 +206,7 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Separate',
-    text: `Once your deposit is approved, load the same extension in a new browser profile. ${A.ipHidingRoute('Ambire')} Turn on max privacy and import only the private account's phrase.`,
+    text: `Once your deposit is approved, load the same extension in a new browser profile. ${A.ipHidingRoute('Ambire')} Choose Max privacy on the first screen and import only the private account's phrase.`,
     outside: true,
   },
   {
@@ -215,6 +215,6 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Ragequit',
-    text: 'If 0xbow declines your deposit, take it back publicly (ragequit). Do so only before any withdrawal, since a later ragequit links the two.',
+    text: 'If 0xbow declines your deposit, take it back publicly (ragequit). Do so only if you never withdrew from it, since a ragequit of the rest links that withdrawal to your deposit.',
   },
 ]

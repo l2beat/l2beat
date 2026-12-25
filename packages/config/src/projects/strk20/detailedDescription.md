@@ -25,7 +25,7 @@ The [anonymizer](https://voyager.online/contract/0x04f33230dc57855c6e7eabe66dfa0
 
 Your Starknet account signs every action. Your viewing key decrypts your notes. The app derives it on the device from a signature of the account key. A spend needs both keys.
 
-You cannot replace a registered viewing key. A leaked one exposes your history for good, including future payments.
+You cannot replace a registered viewing key. A leaked one exposes your past and future payments for good.
 
 ### App
 
@@ -39,4 +39,4 @@ The settings accept your own RPC, discovery service, [prover](https://github.com
 
 ### Fees
 
-Every pool transaction pays a fixed STRK fee plus gas. The 7/12 and 2/4 multisigs can change the fee at any time. Paymasters take their cost from your notes.
+Every pool transaction pays a fixed STRK fee plus gas. Two multisigs [can change this fee](#upgrades-and-governance) at any time. Paymasters take their cost from your notes.

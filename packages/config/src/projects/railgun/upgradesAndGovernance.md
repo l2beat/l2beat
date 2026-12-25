@@ -2,4 +2,4 @@ RAIL voters control every contract except two that stage new verification keys. 
 
 A vote takes effect {{executionDelay}} after it is called. It can upgrade the pool, replace its verification keys and pause every shield, transfer and unshield. It can raise the fees to 50%, block new shields of a token, mint RAIL and spend the treasury.
 
-Each of the two contracts that stage verification keys belongs to one single-key account. After a vote authorizes the contract, this account installs the keys. Until the vote takes effect it can swap the staged keys without an event. A lock would prevent that. Neither past vote used it.
+Verification keys decide which proofs the pool accepts. The two contracts that stage new ones belong to two different single-key accounts. After a vote authorizes a contract, its owner installs the keys. Until the vote takes effect the owner can swap the staged keys without an event. A lock would prevent that. Neither past vote used it.

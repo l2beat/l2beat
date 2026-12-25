@@ -14,7 +14,7 @@ Your keys come from a wallet signature and a four-digit PIN. With a Google, Appl
 
 ### App
 
-The web app reads the chain through Fluidkey's proxy to Alchemy. Its "Verify address ownership" check asks the server that created the address. It cannot catch a false one. Plausible and Intercom receive your username. Sentry receives app errors. Over Tor the 20 MB of code can take minutes to load. The mobile app updates its code from Expo between store releases.
+The web app reads the chain through Fluidkey's proxy to Alchemy. Alchemy can group the Safes you open in one session. Its "Verify address ownership" check asks the server that created the address. It cannot catch a false one. Plausible and Intercom receive your username. Sentry receives app errors. Over Tor the 20 MB of code can take minutes to load. The mobile app updates its code from Expo between store releases.
 
 Noah, Bridge, Persona and Sumsub handle banking and identity checks. [Fluidkey receives your identity details](https://www.fluidkey.com/privacy) after verification.
 
@@ -28,7 +28,7 @@ With auto-earn on, Fluidkey's relayers move incoming tokens into yield vaults wi
 
 ### Score
 
-Fluidkey computes a score for each account, partly from its balance. Claiming it puts a token on Base at a separate stealth address of your account. The token cannot be transferred. The address holds nothing else and shows that someone uses Fluidkey.
+Fluidkey computes a score for each account, partly from its balance. The score is a token on Base at a separate stealth address of your account. You claim it or Fluidkey sends it. The token cannot be transferred. The address holds nothing else and shows that someone uses Fluidkey.
 
 ### Fees
 

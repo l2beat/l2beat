@@ -21,23 +21,23 @@ A deposit address is an ordinary address derived from your keys. Anyone can pay 
 
 By default all keys come from one wallet signature over a fixed message. Anyone with that signature controls the funds. Breaking elliptic curves lets an attacker repeat it for any wallet that has sent a transaction. Contract wallets cannot sign in.
 
-You can paste a random 64-character key instead, which leaves no such trace onchain. If you lose it, the funds are lost.
+You can paste a random 64-character key instead, which no wallet signature reveals. If you lose the key, the funds are lost.
 
 A .wei, .gwei or .eth name can publish your Tacit address in its `finance.tacit` text record. Payers can then pay the name.
 
 ### App
 
-anon.wei is one HTML page stored as contract code on Ethereum. No one can change a published version. The reviewed one is the TacitPay8244 contract below. anon.wei.limo is a gateway that serves whichever version the Z DAO names. [Check the page by its hash](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-app.md) and open your saved copy. It checks the proving files against hashes in the page.
+anon.wei is one HTML page stored as contract code on Ethereum. No one can change a published version. The reviewed one is the TacitPay8244 contract below. anon.wei.limo is a gateway that serves whichever version the Z DAO names. [Check the page by its hash](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-app.md) and open your saved copy. The page checks the proving files it downloads against hashes it contains.
 
 ### Network
 
-The app reads the chain through public RPC endpoints and gets its history from the relay. It checks every note hash against the pool. The relay can still hold back a note's memo, which makes the note look missing. The Rebuild button finds it in Ethereum's logs.
+The app reads the chain through public RPC endpoints and gets the pool's history from the relay. It checks every note hash against the pool. The relay can still hold back a note's memo, which makes the note look missing. The Rebuild button finds it in Ethereum's logs.
 
 Under Endpoints you can set your own node and another relay or none. A wallet that uses your node also sends the shield through it, which shows the node's IP address to its peers.
 
 ### Exits
 
-Any account can submit your proof. A withdrawal that creates no notes stays valid while others use the pool. Any account can sweep a deposit address. You can sweep your own without a fee.
+Any account can submit your proof. If another transaction lands first, the proof expires and the page makes a new one. Any account can sweep a deposit address. You can sweep your own without a fee.
 
 ### Fees
 

@@ -51,7 +51,7 @@ export const tacitPayParties = defineParties({
   public: {
     privacy: {
       sentiment: 'bad',
-      text: 'Only 12 addresses could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of other Tacit wallets. All wallets together have about 55 such depositors.',
+      text: 'Only 12 addresses could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of other Tacit wallets. If all wallets looked alike, it would be about 55.',
       improvement: {
         to: 'warning',
         text: 'Let tacit.finance fill every unused output with an empty note, as anon.wei does.',
@@ -96,11 +96,11 @@ export const tacitPayParties = defineParties({
   servers: {
     who: "Tacit's relay and public RPC endpoints, which the Z DAO can swap",
     privacy: {
-      sentiment: 'warning',
-      text: 'With one account the RPC endpoints see your deposit addresses and your recipient. Keeping them apart takes a second account from a key you make yourself, opened only in Tor Browser. Requests also show that they come from a saved copy, which few people run.',
+      sentiment: 'bad',
+      text: 'Each request shows that it comes from a saved copy, which few people run. The RPC endpoints can guess that your withdrawal belongs to one of the few deposits made from such a copy. A second account in Tor Browser hides only the direct link.',
       improvement: {
         to: 'good',
-        text: 'Let users create an account from a random key in the app. Make requests from local copies look like those of the website.',
+        text: 'Let users create an account from a random key in the app. Send all requests from a sandboxed frame. Local copies and the website then send the same Origin header.',
       },
       sources: [
         {
@@ -122,7 +122,7 @@ export const tacitPayParties = defineParties({
     },
     liveness: {
       sentiment: 'good',
-      text: 'If the relay refuses, you can send the withdrawal from a wallet that has no link to your deposit. Open the page from your own IPFS node for that. A wallet cannot connect to a file opened from disk.',
+      text: 'If the relay refuses, you can send the withdrawal from a wallet that has no link to your deposit. Open the page from your own IPFS node for that, since a wallet cannot connect to a file opened from disk. Tor Browser allows this after one change in its settings.',
       sources: [
         { title: 'Switch to your own wallet', url: PAGE + '#L5564-L5575' },
         {
@@ -161,7 +161,7 @@ export const tacitPayParties = defineParties({
     who: 'No one, since the contracts have no owner',
     privacy: {
       sentiment: 'good',
-      text: 'Only its owner can open a note. The pool has no administrator.',
+      text: 'Only the owner of a note can open it. The pool has no administrator.',
       sources: [
         { contract: 'TacitEvmPool', title: 'No owner and no view key' },
       ],
@@ -180,7 +180,7 @@ export const tacitPayParties = defineParties({
   codebreaker: {
     privacy: {
       sentiment: 'bad',
-      text: 'Breaking elliptic curves opens the notes of every account that comes from the signature of a used wallet. Accounts from a random key still hide among only 12 addresses.',
+      text: 'Breaking elliptic curves opens the notes of every account made by signing with a wallet that has sent a transaction. Accounts from a random key still hide among only 12 addresses.',
 
       improvement: {
         to: 'warning',
@@ -207,12 +207,12 @@ export const tacitPayParties = defineParties({
 export const tacitPayAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Open [anon.wei](https://anon.wei.limo/) in ${toolLink('torBrowser')}, save it as "Web Page, HTML only" and import the file into ${toolLink('ipfsDesktop')}. The name can move to another version, a saved copy stays the same. Its CID must be \`${PAGE_CID}\`.`,
+    text: `Open the [reviewed page](https://${REFERENCE_PAGE.replace('eth:', '').toLowerCase()}.w4eth.io/) in ${toolLink('torBrowser')}, save it as "Web Page, HTML only" and import the file into ${toolLink('ipfsDesktop')}. Its CID must be \`${PAGE_CID}\`.`,
     outside: true,
   },
   {
     name: 'Second account',
-    text: `Make a random key of 64 characters from 0-9 and a-f, for example with \`openssl rand -hex 32\`. Open the saved file in ${toolLink('torBrowser')}, choose "Paste a key instead" and copy the account's Tacit address. Keep the key. If you lose it, the funds are lost.`,
+    text: `Make a random key of 64 characters from 0-9 and a-f, for example with \`openssl rand -hex 32\`. If you lose it, the funds are lost. Open the saved file in ${toolLink('torBrowser')}, choose "Paste a key instead" and copy the account's Tacit address. The red warning on the page concerns wallet signatures.`,
     outside: true,
   },
   {

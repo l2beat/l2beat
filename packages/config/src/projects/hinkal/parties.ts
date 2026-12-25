@@ -30,7 +30,7 @@ export const REFERENCE_APP = {
       icon: 'hinkal',
       finding:
         "Hinkal's server creates and holds your recovery phrase and builds every transaction. Your computer keeps only an access key.",
-      fix: "Derive the keys on the user's computer and prove there, as the Hinkal Wallet extension does with Local Proving.",
+      fix: "Derive the keys on the user's computer and prove there, as the Hinkal Wallet extension does with Remote Proving off.",
       source: 'https://www.npmjs.com/package/@hinkal/mcp/v/0.0.8',
       checked: '2026-11-20',
     },
@@ -56,7 +56,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: 'About 70 addresses could have made the same 0.1 ETH withdrawal. Only deposits of the same token count.',
         improvement: {
           to: 'good',
-          text: 'Reach 1,000 depositors of at least 0.1 ETH who keep their funds in the pool.',
+          text: 'Reach 1,000 depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',
         },
         sources: [
           {
@@ -94,7 +94,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: "Hinkal's enclave holds a key that opens every note. The wallet accepts any enclave that Hinkal runs, whatever its code. The relayers learn which notes each payment spends.",
         improvement: {
           to: 'good',
-          text: "Prove on the device, without encrypting notes to the enclave's key or naming spent notes and public accounts to Hinkal. Let users set their own RPC and hide their IP through a built-in network.",
+          text: "Make proving on the device the default. Stop encrypting notes to the enclave's key and stop naming spent notes and public accounts to Hinkal. Let users set their own RPC and hide their IP through a built-in network.",
         },
         sources: [
           {
@@ -136,10 +136,10 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       safety: {
         sentiment: 'warning',
-        text: 'If you pay gas in another token than you send, Hinkal can inflate the fee. With ETH for both, the wallet signs recipient, amount and fee. Hinkal can also report a payment as failed and still execute it next to your second try.',
+        text: 'Your signature fixes recipient, amount and a fee in ETH, but never expires. Hinkal can report a payment as failed and still execute it. If you try again, you pay twice.',
         improvement: {
           to: 'good',
-          text: 'Convert the fee at a price the user has seen. Give each payment a short expiry and let a second try cancel the first.',
+          text: 'Give each signed payment a short expiry. Let a second try cancel the first. Convert a fee in another token at a price the user has seen.',
         },
         sources: [
           {
@@ -229,7 +229,7 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Pay in ETH on Ethereum. Send only if the wallet shows the gas fee in ETH too. Skip scheduled sends, deposit addresses and bridges.',
+    text: 'Pay in ETH on Ethereum. Send only if the wallet shows the gas fee in ETH too, since Hinkal can inflate a fee in another token. Skip scheduled sends, deposit addresses and bridges.',
   },
   {
     name: 'Wait',

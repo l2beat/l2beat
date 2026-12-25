@@ -1,4 +1,4 @@
-No key can change Aztec v5's rollup or zk.money's portals and payout contracts. Both portals are frozen, and no party can undo it.
+No key can change Aztec v5's rollup or zk.money's portals and payout contracts. Both portals are frozen for good.
 
 ### Enclave signers
 

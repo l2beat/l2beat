@@ -21,7 +21,7 @@ export const fluidkeyParties = (v: {
 }) =>
   defineParties({
     scope:
-      'Sign in with your own wallet, receive a payment at a fresh Safe address on Ethereum and spend it in the web app. The ratings exclude names, auto-earn, sends through exchanges (Hide Trail) and bank transfers.',
+      'Sign in with your own wallet, receive ETH at a fresh Safe address on Ethereum and spend it in the web app. The ratings exclude names, auto-earn, sends through exchanges (Hide Trail) and bank transfers.',
     public: {
       privacy: {
         sentiment: 'good',
@@ -39,7 +39,7 @@ export const fluidkeyParties = (v: {
       who: 'Fluidkey, which hosts app.fluidkey.com',
       privacy: {
         sentiment: 'bad',
-        text: 'Fluidkey can change the page at any visit. The page shows every payment you receive.',
+        text: 'Fluidkey can change the page at any visit and read every payment you receive.',
         improvement: RELEASE,
         sources: [{ section: 'reference-app', title: 'Hosted web app' }],
       },
@@ -86,7 +86,7 @@ export const fluidkeyParties = (v: {
 
         improvement: {
           to: 'warning',
-          text: 'Create each address on the device. Refuse numbers more than 1,000 above the last one used.',
+          text: 'Let the app derive each new address itself and refuse numbers more than 1,000 above the last one used.',
         },
         sources: [
           {
@@ -110,7 +110,7 @@ export const fluidkeyParties = (v: {
 
         improvement: {
           to: 'good',
-          text: 'Create each address on the device. Before the app signs, let it compare every transfer with the recipient and amount the user entered.',
+          text: 'Create each address on the device. Before the app signs, let it compare every transfer with the recipient and amount the user entered. Let a second try reuse the Safes and nonces of the first.',
         },
         sources: [
           {
@@ -161,7 +161,7 @@ export const fluidkeyParties = (v: {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'If your sign-in wallet has never sent a transaction, breaking elliptic curves links none of your Safes. The app publishes nothing onchain that ties a Safe to your account.',
+        text: 'The steps use a sign-in wallet that has never sent a transaction. Breaking elliptic curves then links none of your Safes. The app publishes nothing onchain that ties a Safe to your account.',
         sources: [
           {
             title: 'A hashed secret separates each one-time owner',
@@ -183,13 +183,13 @@ export const fluidkeyParties = (v: {
 export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Sign in',
-    text: `${A.torBrowser} Under Advanced choose Connect Wallet and scan the code with a phone wallet that has never sent a transaction. Skip the Google, Apple, email and Farcaster logins, since Privy then holds part of your key.`,
+    text: `${A.torBrowser} Under Advanced choose Connect Wallet and scan the code with a phone wallet that has never sent a transaction. Give the phone its own IP-hiding route. Skip the Google, Apple, email and Farcaster logins, since Privy then holds part of your key.`,
 
     outside: true,
   },
   {
     name: 'Back up',
-    text: "Keep the wallet's recovery phrase and your PIN. Without Fluidkey they recover every Safe whose number a search can reach. Never send a transaction from this wallet.",
+    text: "Keep the wallet's recovery phrase and your PIN. They recover your Safes without Fluidkey, unless it gave one a number too high to search for. Never send a transaction from this wallet.",
     outside: true,
   },
   {

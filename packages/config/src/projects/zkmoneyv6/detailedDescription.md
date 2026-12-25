@@ -9,12 +9,12 @@ The portal pays a withdrawal only after Aztec proves its message and one registe
 ### Flow
 
 1. **Deposit**: You send DAI, USDC or USDT to a deposit address (SIPA). Anyone can sweep it into the portal as DAI. Sender and amount are public. Reusing the address links deposits. Aztec credits you with private notes.
-2. **Pay**: The wallet reads your contact's Aztec address from the name registry and sends a private transfer. The public sees encrypted notes and nullifiers. Your contact sees who paid. The enclave reads each payment before it signs.
+2. **Pay**: The wallet reads your contact's Aztec address from the name registry and sends a private transfer. The public sees encrypted notes and nullifiers, the hashes that mark notes as spent. Your contact sees who paid. The enclave reads each payment before it signs.
 3. **Withdraw**: You burn private notes on Aztec. A relayer submits the proven withdrawal on Ethereum, which shows recipient and amount. A swap escrow can pay USDC, USDT or ETH instead.
 
 ### Keys
 
-Accounts sign with a passkey. The released wallet creates it only in an admitted synced passkey manager, such as Apple's, Google's or 1Password's, in Windows Hello or on a security key. Losing the last passkey can lock you out of your account.
+Accounts sign with a passkey. The wallet creates it in Windows Hello, on a security key or in a syncing manager on its list, such as Apple's, Google's or 1Password's. Losing the last passkey can lock you out of your account.
 
 Passkeys are tied to auth.zk.money. Desktop serves that host's permission file itself, which keeps a passkey signing without a public server. We checked this in a [browser test](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey).
 
@@ -24,9 +24,9 @@ Desktop lets you replace the Ethereum endpoint, the Aztec nodes and the enclave.
 
 PublicNode's Optimism endpoint receives each DAI withdrawal recipient and each address typed into a recipient search or new contact. The wallet checks there for ether.fi Cash accounts.
 
-### Other routes
+### Withdrawals to other chains
 
-A separate unsigned list enables withdrawals through Across. Across receives the amount and route for a quote and the [transaction hash](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/bridgeOutQuote.ts#L278-L291). The wallet reads the payout through a public endpoint of the destination chain, which the settings cannot change.
+A separate unsigned list switches on withdrawals through Across, a bridge. Across receives the amount and route for a quote and the [transaction hash](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/wallet-features/src/flows/withdraw/bridgeOutQuote.ts#L278-L291). The wallet reads the payout through a public endpoint of the destination chain, which the settings cannot change.
 
 ### Savings
 
@@ -40,15 +40,15 @@ ETH sent to a deposit address is wrapped and escrowed in a WETH portal with its 
 
 ### Names
 
-Tags such as l2beat.zk.money publish Aztec addresses and keys on Ethereum.
-- **L1 deposits:** ENS-compatible wallets resolve a tag to a deposit address through the recipient's chosen resolver operator. The default operator is Aztec Labs, which can link deposits to their tag.
-- **L2 transfers:** the wallet reads the registered Aztec address when you add a contact and at each visit to the contact list. A changed record replaces the saved address.
+Names such as l2beat.zk.money publish Aztec addresses and keys on Ethereum.
+- **Deposits on Ethereum:** ENS-compatible wallets resolve a name to a deposit address through the recipient's chosen resolver operator. The default operator is Aztec Labs, which can link deposits to their name.
+- **Payments on Aztec:** the wallet reads the registered Aztec address when you add a contact and at each visit to the contact list. A changed record replaces the saved address.
 
 Aztec Labs' account service signs each name claim. XMTP, an encrypted offchain messaging network, powers QR-code or link contacts and carries payment requests.
 
 ### Resolver
 
-For ENS lookups, the resolver operator derives each deposit address from a secret shared with the recipient. The assessed wallet derives its own deposit addresses privately. The onchain Resolver checks a zk proof on every lookup, which stops the operator from redirecting payments. The Aztec Labs key that owns the names can still replace the Resolver. You can choose another operator for payments to your name.
+For ENS lookups, the resolver operator derives each deposit address from a secret shared with the recipient. Desktop derives its own deposit addresses on your device. The onchain Resolver checks a zk proof on every lookup, which stops the operator from redirecting payments. The Aztec Labs key that owns the names can still replace the Resolver. You can choose another operator for payments to your name.
 
 ### Migration from v5
 
@@ -56,9 +56,9 @@ Balances of the frozen v5 deployment move here through refunds. The wallet direc
 
 ### Exits
 
-If a **withdrawal is delayed**, Desktop offers manual submission for a plain DAI payout after [an hour waiting for Ethereum settlement](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L61-L121). You need ETH for gas and a registered enclave's signature.
+If a withdrawal is delayed, Desktop offers manual submission for a plain DAI payout after [an hour waiting for Ethereum settlement](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L61-L121). You need ETH for gas and a registered enclave's signature.
 
-A **refund** becomes possible once Aztec governance moves the network to a new version. Anyone can then freeze the portals, see [upgrades and governance](#upgrades-and-governance). A refund publishes recipient and amount on Ethereum. It also needs an enclave's signature.
+A refund becomes possible once Aztec governance moves the network to a new version. Anyone can then [freeze the portals](#upgrades-and-governance). A refund publishes recipient and amount on Ethereum. It also needs an enclave's signature.
 
 ### Fees
 

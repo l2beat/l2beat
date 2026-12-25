@@ -14,11 +14,11 @@ Spending from several addresses together links them onchain.
 
 The app creates your keys in the browser from a passkey, from a wallet signature with a four-digit PIN, or from an email login through MetaMask Embedded Wallets. Passkeys work with Apple Passwords, Google Password Manager, 1Password and security keys with hmac-secret.
 
-The email provider returns the root public key of an account to anyone who knows the email address. Breaking elliptic curves would then open that account.
+MetaMask Embedded Wallets returns the root public key of an account to anyone who knows its email address. Breaking elliptic curves would then open that account.
 
 ### App
 
-The part of the app that holds your keys and signs, the vault, loads from Cloaked at each visit, also inside the browser extension. Alchemy answers some reads under Cloaked's key and learns your linked ENS name, tokens and contracts. WalletConnect's maker Reown sees your IP whenever a sign-in or approval opens. A payment link loads its font from Google, which learns your Cloaked name and the payer's IP. The email login page loads hCaptcha, Google Analytics and Segment.
+The vault is the part of the app that holds your keys and signs. It loads from Cloaked at each visit, also inside the browser extension. Alchemy answers some reads under Cloaked's key and learns your linked ENS name, tokens and contracts. WalletConnect's maker Reown sees your IP whenever a sign-in or approval opens. A payment link loads its font from Google, which learns your Cloaked name and the payer's IP. The email login page loads hCaptcha, Google Analytics and Segment.
 
 ### Recovery
 

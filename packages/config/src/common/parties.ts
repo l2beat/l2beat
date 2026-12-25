@@ -30,7 +30,7 @@ export const PARTIES: Record<PartyId, { label: string; description: string }> =
     keyholders: {
       label: 'Keyholders',
       description:
-        'whoever can act on the contracts, tokens and chains that hold your funds: multisigs, voters, signers, issuers and sequencers.',
+        'whoever the protocol lets act: multisigs, voters, signers and sequencers.',
     },
     codebreaker: {
       label: 'Codebreaker',
@@ -57,7 +57,7 @@ export function curvePower(
   { immutable = false } = {},
 ): PartyCell {
   const setup =
-    'A new trusted setup needs at least 150 publicly identified contributors.'
+    'A new trusted setup needs at least 150 contributions by publicly identified people.'
   return {
     sentiment: 'bad',
     text,

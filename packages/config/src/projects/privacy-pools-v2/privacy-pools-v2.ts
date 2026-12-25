@@ -74,6 +74,7 @@ assert(
 )
 const rootLiveness = formatSeconds(
   discovery.getContractValue<number>('Keystore', 'keystoreRootLiveness'),
+  { fullUnit: true },
 )
 const ADMIN_ROLES = [
   'defaultAdmins',
@@ -127,7 +128,7 @@ export const privacyPoolsV2: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   ossificationHistory: discovery.getOssificationHistory(SINCE_TIMESTAMP),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 spend proofs on BN254. Whoever breaks the curve can forge withdrawals and empty the pool. The 2/4 multisig can replace the verifiers and pause deposits and spends at once.`,
+    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 spend proofs on BN254. Whoever breaks the curve can forge withdrawals and empty the pool. The ${adminThreshold} multisig can replace the verifiers and pause deposits and spends at once.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -170,7 +171,7 @@ export const privacyPoolsV2: BaseProject = {
       url: `${MONOREPO_REPOSITORY}/blob/${MONOREPO_COMMIT}/CHANGELOG.md`,
       date: '2026-10-20T00:00:00Z',
       description:
-        'From 2026-09-01 until this rotation, every verifier held a developer key, not the ceremony key.',
+        "Every verifier held a single developer's key since 2026-09-01. Ceremony keys replace them.",
       type: 'incident',
     },
     {
@@ -254,7 +255,7 @@ export const privacyPoolsV2: BaseProject = {
       extractor: 'privacyPoolsV2AspRootUpdated',
     },
     software:
-      'Contracts, circuits, relayer and website are public, the contracts under a Business Source License. The 27 verifiers and the release bundle match a rebuild. The bundle contains SDK 1.2.0, which also rebuilds from public source.',
+      'Contracts, circuits, relayer and website are public, the contracts under a Business Source License. The 27 verifiers and the release bundle match a rebuild.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,

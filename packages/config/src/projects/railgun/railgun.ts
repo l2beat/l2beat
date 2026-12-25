@@ -183,7 +183,7 @@ export const railgun: BaseProject = {
   },
   display: {
     description:
-      'Hold ERC-20 tokens on Ethereum in a shielded balance, pay other users privately and use DeFi. RAIL voters govern the contracts.',
+      'Hold ETH and ERC-20 tokens on Ethereum in a shielded balance, pay other users privately and use DeFi. RAIL voters govern the contracts.',
     detailedDescription: readProjectMarkdown('railgun', 'detailedDescription', {
       shieldFee: formatBasisPoints(shieldFee),
       unshieldFee: formatBasisPoints(unshieldFee),
@@ -360,7 +360,7 @@ export const railgun: BaseProject = {
     ],
     promise: {
       protects: 'linkage',
-      text: 'Hides everything inside the pool, including which shield funds which unshield. Shields and unshields are public.',
+      text: 'Hides sender, recipient, token and amount of payments inside the pool and which shield funds which unshield. Shields and unshields are public.',
     },
     advice: railgunAdvice,
     compliance: railgunCompliance,

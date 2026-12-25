@@ -23,7 +23,7 @@ export const umbraParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: "If you withdraw to a fresh address, your payment could belong to any of about 12,000 registered accounts. A 2023 study traced 48.5% of withdrawals, mostly those sent to the recipient's registered address.",
+      text: 'If you withdraw to a fresh address, your payment could belong to any of about 12,000 registered accounts. A 2023 study traced 48.5% of withdrawals. Nearly all of those went to a registered address.',
       sources: [
         {
           title: '12,054 accounts registered by 23 December 2026',
@@ -92,7 +92,7 @@ export const umbraParties = defineParties({
       text: "The hosted app cannot connect or withdraw without ScopeLift's Alchemy endpoint. You can derive the payment's key from your wallet with a script and send the ETH through any RPC.",
       improvement: {
         to: 'good',
-        text: 'Let users set every RPC endpoint in the app.',
+        text: 'Publish a release on IPFS with a setting for every RPC endpoint.',
       },
       sources: [
         {
@@ -104,7 +104,7 @@ export const umbraParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "The payer's RPC provider can swap the public keys it returns and redirect that one payment. Your own provider can quote a false gas price and burn one withdrawal as fees.",
+      text: "The payer's RPC provider can return false public keys and redirect one payment, which you would miss. Your own provider can quote a false gas price and burn one withdrawal as fees.",
 
       improvement: {
         to: 'good',
@@ -139,7 +139,7 @@ export const umbraParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "The app adds the current toll after the payer's last click. If the owner raises it just before, only the total in the payer's wallet shows it. No key can touch ETH you received.",
+      text: "The app adds the current toll after the payer's last click. Only the total in the payer's wallet shows a sudden raise. No key can touch ETH you received.",
       improvement: RENOUNCE,
       sources: [
         { contract: 'Umbra', title: 'setToll and collectTolls' },

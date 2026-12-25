@@ -1,10 +1,10 @@
 You deposit ETH, USDC or USDT and earn yield on Aave. When you send, swap or withdraw, the proof hides which deposit you spent. Deposit and withdrawal addresses, amounts and timing stay public.
 
-0xbow runs the website, the only relayer in the app and the list of deposits that can move privately, the approval list (ASP). It can leave a deposit out or remove it later. A multisig can upgrade every core contract without delay. Aave holds the assets behind the yield shares.
+0xbow runs the website and the only relayer in the app. As the association set provider (ASP) it also keeps a list of deposits that can move privately, the approval list. It can leave a deposit out or remove it later. A multisig can upgrade every core contract without delay. Your deposit goes into Aave and the pool holds yield shares for it.
 
 ### Architecture
 
-A note is a private record of value in one asset, owned by an Ethereum address. The PoolVault holds all assets, the tree of note hashes and the marks of spent notes (nullifiers). The Keystore records a nullifying key hash, an authorization policy and an X25519 viewing key for each account. The ASPRegistry holds the root of the approval list. Assets enter as yield shares, ppETH, ppUSDC and ppUSDT, which wrap Aave v3 deposits.
+A note is a private record of value in one asset, owned by an Ethereum address. The PoolVault holds all assets, the tree of note hashes and the marks of spent notes (nullifiers). For each account the Keystore records a public viewing key, a hash of the key behind its nullifiers and the policy that authorizes its spends. The ASPRegistry holds the root of the approval list. Assets enter as yield shares, ppETH, ppUSDC and ppUSDT, which wrap Aave v3 deposits.
 
 ### Labels
 
@@ -32,11 +32,9 @@ Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/co
 
 ### App
 
-The rated app is the website's release bundle v1.9.1, loaded by its CID. It contains 0xbow's SDK 1.2.0, which rebuilds byte for byte from its [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0).
+The rated app is the website's release bundle v1.9.1, loaded by its IPFS hash. It contains 0xbow's SDK 1.2.0, which rebuilds byte for byte from its [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0).
 
-Ignore the app's notice that deposits into Aave pools are paused. They have worked again since 30 October 2026.
-
-ETHBEAT tracks only the deployment on Ethereum.
+The app still shows a notice that deposits into Aave pools are paused. They have worked again since 30 October 2026.
 
 ### Network
 
@@ -46,7 +44,7 @@ With [Nym](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548f
 
 ### Swaps and yield
 
-A swap into another pool asset withdraws, trades and deposits again in one transaction. LI.FI supplies the trade. The app checks that it contains your deposit data, but [LI.FI can redirect the output](https://github.com/0xbow-io/privacy-pools-v2-monorepo/blob/61fac03acd1fc306164ddc234f7fac4147d04493/packages/core-sdk/src/services/poolSessions/PoolSessionReshield.ts#L1120-L1144). The new deposit needs its own approval.
+A swap into another pool asset withdraws, trades and deposits again in one transaction. LI.FI supplies the trade. The app checks that the trade contains your deposit data, but [LI.FI can redirect the output](https://github.com/0xbow-io/privacy-pools-v2-monorepo/blob/61fac03acd1fc306164ddc234f7fac4147d04493/packages/core-sdk/src/services/poolSessions/PoolSessionReshield.ts#L1120-L1144). The new deposit needs its own approval.
 
 Each share gains value as yield accrues. A known deposit amount and share count reveal the exchange rate at deposit. Losses in the Aave reserve also affect the shares. The vault also accepts plain ETH, which the app no longer offers for deposits.
 
@@ -62,4 +60,4 @@ Deposits pay no vetting fee today. The relayer quotes a fee per request and take
 
 ### Anonymity set
 
-A withdrawal reveals asset and amount. Several notes can fund one withdrawal, which means each deposit need only cover its share. Only approved labels qualify. The chart counts all depositors of that asset, including those whose deposits 0xbow rejected.
+A withdrawal reveals asset and amount. Several notes can fund one withdrawal, which means each deposit need only cover part of the amount. Only approved labels qualify. The chart counts all depositors of that asset, including those whose deposits 0xbow rejected.
