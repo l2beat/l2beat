@@ -32,7 +32,15 @@ type L2ProjectDaThroughputChartPoint = [
 ]
 
 export const L2ProjectDaThroughputChartParams = v.object({
-  range: ChartRange,
+  range: ChartRange.check(([from, to]) => {
+    try {
+      if (from !== null) UnixTime(from)
+      UnixTime(to)
+      return true
+    } catch {
+      return 'Expected Unix timestamps in seconds'
+    }
+  }),
   projectId: v.string(),
 })
 export type L2ProjectDaThroughputChartParams = v.infer<
