@@ -134,6 +134,7 @@ export type {
 } from './repositories/InteropMessageRepository'
 export type {
   BlockRangeWithTimestamps,
+  InteropPluginSyncedRangeExtension,
   InteropPluginSyncedRangeRecord,
 } from './repositories/InteropPluginSyncedRangeRepository'
 export type { InteropPluginSyncStateRecord } from './repositories/InteropPluginSyncStateRepository'
