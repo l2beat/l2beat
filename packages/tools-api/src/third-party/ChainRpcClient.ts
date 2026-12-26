@@ -38,12 +38,19 @@ export class ChainRpcClient {
     }
   }
 
-  async hasNoCode(address: `0x${string}`, chain: Chain): Promise<boolean> {
-    const code = await this.client.call(this.url(chain), {
+  getCode(address: `0x${string}`, chain: Chain): Promise<unknown> {
+    return this.client.call(this.url(chain), {
       method: 'eth_getCode',
       params: [address, 'latest'],
     })
-    return code === '0x'
+  }
+
+  async getNonce(address: `0x${string}`, chain: Chain): Promise<number> {
+    const nonce = await this.client.call(this.url(chain), {
+      method: 'eth_getTransactionCount',
+      params: [address, 'latest'],
+    })
+    return Number(nonce)
   }
 
   async getTransaction(

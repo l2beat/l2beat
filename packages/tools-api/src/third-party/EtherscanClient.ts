@@ -14,6 +14,7 @@ export interface ContractInfo {
 const CALLS_PER_MINUTE = 150
 const RATE_LIMITED_ATTEMPT_COUNT_MAX = 4
 const RATE_LIMITED_DELAY_MS_INITIAL = 1_000
+const TIMEOUT_MS = 15_000
 
 export class EtherscanClient {
   private rateLimiter = new RateLimiter({ callsPerMinute: CALLS_PER_MINUTE })
@@ -77,6 +78,7 @@ export class EtherscanClient {
       headers: {
         Accept: 'application/json',
       },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     })
     const json = await res.json()
     const parsed = Schema.safeParse(json)

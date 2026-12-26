@@ -3,9 +3,11 @@ import { EtherscanClient } from './EtherscanClient'
 
 describe(EtherscanClient.name, () => {
   const originalFetch = globalThis.fetch
+  const originalTimeout = AbortSignal.timeout
 
   afterEach(() => {
     globalThis.fetch = originalFetch
+    AbortSignal.timeout = originalTimeout
   })
 
   // Etherscan refuses over-limit calls with HTTP 200 and status '0', so the
@@ -36,6 +38,25 @@ describe(EtherscanClient.name, () => {
     expect(callCount).toEqual(2)
     expect(info.verified).toEqual(true)
     expect(info.name).toEqual('Token')
+  })
+
+  // Lookups are shared, so a call that never settles would hang everyone who
+  // asks for that address. The fake never answers and only reacts to its abort
+  // signal; the timeout is cut to 1 ms to keep the test quick.
+  it('gives up on a call that Etherscan never answers', async () => {
+    AbortSignal.timeout = () => originalTimeout.call(AbortSignal, 1)
+    globalThis.fetch = (_, init) =>
+      new Promise((_, reject) => {
+        init?.signal?.addEventListener('abort', () =>
+          reject(new Error('timed out')),
+        )
+      })
+
+    const client = new EtherscanClient('key')
+
+    await expect(
+      client.getContractInfo(1, '0x1111111111111111111111111111111111111111'),
+    ).toBeRejectedWith('timed out')
   })
 })
 
