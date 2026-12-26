@@ -12,7 +12,9 @@ export async function getGovernanceData(
 ): Promise<RenderData> {
   const appLayoutProps = await getAppLayoutProps()
   const publications = getCollection('governance-publications')
-    .sort((a, b) => b.data.publishedOn.getTime() - a.data.publishedOn.getTime())
+    .toSorted(
+      (a, b) => b.data.publishedOn.getTime() - a.data.publishedOn.getTime(),
+    )
     .slice(0, 4)
   const publicationEntries = publications.map(getGovernancePublicationEntry)
 

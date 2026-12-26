@@ -1,6 +1,6 @@
 import { v } from '@l2beat/validate'
 
-import { defineCollection } from '../defineCollections'
+import { type DeepReadonly, defineCollection } from '../defineCollections'
 
 const news = v.object({
   title: v.string(),
@@ -9,7 +9,7 @@ const news = v.object({
     .array(v.union([v.literal('upcoming'), v.literal('governance')]))
     .optional(),
 })
-export type News = v.infer<typeof news>
+export type News = DeepReadonly<v.infer<typeof news>>
 
 const ecosystemUpdate = v.object({
   type: v.literal('ecosystem'),
@@ -17,7 +17,7 @@ const ecosystemUpdate = v.object({
   newProjectsIds: v.array(v.string()).optional(),
   news: v.array(news).check((v) => v.length > 0),
 })
-export type EcosystemUpdate = v.infer<typeof ecosystemUpdate>
+export type EcosystemUpdate = DeepReadonly<v.infer<typeof ecosystemUpdate>>
 
 const upcomingProjectUpdate = v.object({
   name: v.string(),
@@ -25,7 +25,9 @@ const upcomingProjectUpdate = v.object({
   projectId: v.string(),
   news: v.array(news).check((v) => v.length > 0),
 })
-export type UpcomingProjectUpdate = v.infer<typeof upcomingProjectUpdate>
+export type UpcomingProjectUpdate = DeepReadonly<
+  v.infer<typeof upcomingProjectUpdate>
+>
 
 const monthlyUpdate = v.object({
   title: v.string(),

@@ -3,7 +3,7 @@ import type { News } from '~/content/monthly-updates'
 import { cn } from '~/utils/cn'
 
 interface Props {
-  news: News[]
+  news: readonly News[]
 }
 
 export function News({ news }: Props) {

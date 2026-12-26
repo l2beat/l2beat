@@ -15,7 +15,7 @@ export type RecurringEvent = CollectionEntry<'events'> & {
 const WEEK_IN_MS = 7 * 24 * 60 * 60 * 1000
 
 export function getOneTimeEvents(
-  events: CollectionEntry<'events'>[],
+  events: readonly CollectionEntry<'events'>[],
 ): OneTimeEvent[] {
   return events.flatMap((event) => {
     if (event.data.type === 'one-time') {
