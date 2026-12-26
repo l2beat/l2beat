@@ -7,9 +7,11 @@ import { AnytrustDAC } from '../../templates/anytrust-template'
 import { orbitStackL3 } from '../../templates/orbitStack'
 
 const discovery = new ProjectDiscovery('educhain')
+const archivedAt = UnixTime(1797984000) // 2026-12-23T00:00:00Z
 
 export const educhain: ScalingProject = orbitStackL3({
   addedAt: UnixTime(1737072000), // 2025-01-17T00:00:00Z
+  archivedAt,
   hostChain: 'arbitrum',
   discovery,
   additionalBadges: [BADGES.L3ParentChain.Arbitrum, BADGES.RaaS.Conduit],
@@ -23,7 +25,7 @@ export const educhain: ScalingProject = orbitStackL3({
     aliases: ['Open Campus'],
     slug: 'edu-chain',
     headerWarning:
-      'EDU Chain is being sunset. Open Campus asked users to bridge their EDU, USDC and USDT to Arbitrum before December 23, 2026 and says that access to assets left on the chain will be lost. See the [announcement](https://opencampus-xyz.medium.com/open-campus-expands-multichain-to-accelerate-on-chain-education-network-effects-while-edu-chain-9fca99dd3d9b).',
+      'EDU Chain was sunset. Open Campus asked users to bridge their EDU, USDC and USDT to Arbitrum before December 23, 2026 and said that access to assets left on the chain would be lost. See the [announcement](https://opencampus-xyz.medium.com/open-campus-expands-multichain-to-accelerate-on-chain-education-network-effects-while-edu-chain-9fca99dd3d9b).',
     description:
       'EDU Chain is a Layer 3 on Arbitrum, built on the Orbit stack. It is designed to onboard real-world educational economies to the blockchain and establish an innovative "Learn Own Earn" model for education.',
     links: {
@@ -50,6 +52,7 @@ export const educhain: ScalingProject = orbitStackL3({
     chainId: 41923,
     coingeckoPlatform: 'edu-chain',
     sinceTimestamp: UnixTime(1721987935),
+    untilTimestamp: archivedAt,
     apis: [
       {
         type: 'rpc',
