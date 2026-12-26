@@ -32,17 +32,26 @@ import {
   type TvlBreakdown,
 } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import { useTRPC } from '~/trpc/React'
+import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
 import type { ChartRange } from '~/utils/range/range'
 import { SUPPLY_SOURCE } from '../../liquidStakingMetrics'
 import type { LiquidStakingChartProject } from '../LiquidStakingCharts'
 import type { LiquidStakingChartSeries } from '../LiquidStakingLineChart'
+import {
+  getCompanyColors,
+  getCompanyLayers,
+  getDrawnCompanies,
+  splitOthers,
+} from './companyLayers'
 import { LiquidStakingTvlBanner } from './LiquidStakingTvlBanner'
 import { LiquidStakingTvlRail } from './LiquidStakingTvlRail'
 import { LiquidStakingTvlTooltip } from './LiquidStakingTvlTooltip'
 import {
   getProtocolLayers,
   inUnit,
+  NOT_STAKED_LAYER,
+  OTHERS_LAYER,
   stackOnKnown,
   type TvlLayer,
   type TvlScope,
@@ -54,6 +63,7 @@ const DESCRIPTION = [
   "USD values are that ETH at the day's ETH price, so they can differ slightly from the TVL in the table, which prices the tokens themselves.",
   'A protocol also holds ETH not yet staked, or exited but not yet withdrawn, so Other stakers can read slightly low. Days on which a protocol has no data show no Other stakers.',
   `In vs. Supply view, Not staked is the rest of ETH's supply: ${SUPPLY_SOURCE} Above a protocol without data for a day, the stack shows nothing that day.`,
+  "A company's layer is its share of all staked ETH that day in Stakalytics' data, which is read at 12:00 UTC, applied to the day's ETH staked. A day after its latest read shows that read's shares. The layer leaves out the ETH behind a token of the company's that has its own layer.",
 ].join(' ')
 
 export function LiquidStakingTvlChart({
@@ -86,46 +96,92 @@ export function LiquidStakingTvlChart({
   )
 
   const changes = useMemo(
-    () => (data && latest ? getTvlChanges(data, latest) : undefined),
+    () => (data && latest ? getTvlChanges(data.days, latest) : undefined),
     [data, latest],
   )
 
-  const view = VIEWS[scope]
+  const rows = useMemo(
+    () => data?.days.map((day) => inUnit(day, unit)),
+    [data, unit],
+  )
+  const history = data?.companiesHistory
+  const { split, drawnCompanies } = useMemo(() => {
+    const companies = stakingCompanies?.companies ?? []
+    if (!rows || !history) return { drawnCompanies: [] }
+    const split = splitOthers(rows, companies, history)
+    const drawnCompanies = getDrawnCompanies(companies, split)
+    // With no company to tell apart, the other stakers stay whole.
+    return drawnCompanies.length > 0
+      ? { split, drawnCompanies }
+      : { drawnCompanies: [] }
+  }, [rows, history, stakingCompanies])
+  // The Other stakers view is only offered with companies to split them by.
+  const shownScope = scope === 'others' && !split ? 'staked' : scope
+  const view = VIEWS[shownScope]
   const protocolLayers = useMemo(
     () => getProtocolLayers(projectSeries),
     [projectSeries],
   )
-  const layers = useMemo(
-    () => [...protocolLayers, ...view.layers],
-    [protocolLayers, view],
+  // In colour only where the protocols aren't drawn beside them.
+  const companyColors = useMemo(
+    () =>
+      split
+        ? getCompanyColors(drawnCompanies, shownScope === 'others')
+        : undefined,
+    [split, drawnCompanies, shownScope],
   )
+  const companyLayers = useMemo(
+    () =>
+      split && companyColors
+        ? getCompanyLayers(drawnCompanies, split, companyColors)
+        : undefined,
+    [split, drawnCompanies, companyColors],
+  )
+  const layers = useMemo(() => {
+    if (companyLayers && shownScope === 'others') {
+      return [...companyLayers.companies, companyLayers.rest]
+    }
+    // Staked and vs. Supply split Other stakers too, in greys.
+    if (companyLayers && shownScope !== 'liquid') {
+      return [
+        ...protocolLayers,
+        ...companyLayers.companies,
+        companyLayers.rest,
+        ...(shownScope === 'supply' ? [NOT_STAKED_LAYER] : []),
+      ]
+    }
+    return [...protocolLayers, ...view.layers]
+  }, [protocolLayers, view, companyLayers, shownScope])
   const stakedLayers = useMemo(
     () => [...protocolLayers, ...VIEWS.staked.layers],
     [protocolLayers],
   )
   const chartData = useMemo(() => {
-    if (!data) return undefined
-    const rows = data.map((day) => inUnit(day, unit))
+    if (!rows) return undefined
     // No row with a value (USD with no prices) gets the no-data state, not
     // empty axes.
     const hasValue = rows.some((row) =>
       layers.some((layer) => layer.value(row) !== null),
     )
     return hasValue ? rows : []
-  }, [data, unit, layers])
+  }, [rows, layers])
 
   const protocolMeta = useMemo(() => toMeta(protocolLayers), [protocolLayers])
   const { dataKeys, toggleDataKey, toggleAllDataKeys, showAllSelected } =
     useChartDataKeys(protocolMeta)
   // Other stakers stays in the legend in every view, as in the rail, so the
-  // button that switched the view can switch it back.
-  const legendLayers = useMemo(
-    () => [
-      ...stakedLayers,
-      ...layers.filter((layer) => !stakedLayers.includes(layer)),
-    ],
-    [stakedLayers, layers],
-  )
+  // button that switched the view can switch it back. With the companies
+  // drawn, it is their rest; alone, they are the whole legend.
+  const legendLayers = useMemo(() => {
+    if (shownScope === 'others') return layers
+    const drawnOthers = layers.find((layer) => layer.role === 'others')
+    return [
+      ...protocolLayers,
+      ...layers.filter((layer) => layer.role === 'company'),
+      drawnOthers ?? OTHERS_LAYER,
+      ...layers.filter((layer) => layer.role === 'notStaked'),
+    ]
+  }, [protocolLayers, layers, shownScope])
   const chartMeta = useMemo(() => toMeta(legendLayers), [legendLayers])
   const visibleKeys = useMemo(
     () =>
@@ -142,7 +198,7 @@ export function LiquidStakingTvlChart({
     [layers, visibleKeys],
   )
   const onToggleLayer = (layer: TvlLayer) => {
-    if (layer.toggleScope) setScope(layer.toggleScope(scope))
+    if (layer.toggleScope) setScope(layer.toggleScope(shownScope))
     else toggleDataKey(layer.key)
   }
   const onLegendClick = (key: string) => {
@@ -186,6 +242,8 @@ export function LiquidStakingTvlChart({
           layers={stakedLayers}
           latest={latest}
           stakingCompanies={stakingCompanies}
+          companyColors={companyColors}
+          onlyOthers={shownScope === 'others'}
           unit={unit}
           visibleKeys={visibleKeys}
           showAllSelected={showAllSelected}
@@ -235,17 +293,22 @@ export function LiquidStakingTvlChart({
               {isClient ? (
                 <RadioGroup
                   name="liquidStakingTvlScope"
-                  value={scope}
+                  value={shownScope}
                   onValueChange={(value) => setScope(value as TvlScope)}
                 >
-                  {Object.entries(VIEWS).map(([value, { label }]) => (
-                    <RadioGroupItem key={value} value={value}>
-                      {label}
-                    </RadioGroupItem>
-                  ))}
+                  {Object.entries(VIEWS)
+                    .filter(([value]) => value !== 'others' || split)
+                    .map(([value, { label }]) => (
+                      <RadioGroupItem key={value} value={value}>
+                        {label}
+                      </RadioGroupItem>
+                    ))}
                 </RadioGroup>
               ) : (
-                <Skeleton className="h-8 w-[228px]" />
+                // As wide as the buttons, with or without Other stakers.
+                <Skeleton
+                  className={cn('h-8', split ? 'w-[359px]' : 'w-[228px]')}
+                />
               )}
               <TvsChartUnitControls unit={unit} setUnit={setUnit} />
             </div>
@@ -272,11 +335,13 @@ export function LiquidStakingTvlChart({
               legendLeading={
                 // Other stakers and Not staked switch the view, so the
                 // button shows and hides only the protocols.
-                <ChartLegendToggleAll
-                  showAllSelected={showAllSelected}
-                  onToggleAll={toggleAllDataKeys}
-                  subject="protocols"
-                />
+                shownScope !== 'others' && (
+                  <ChartLegendToggleAll
+                    showAllSelected={showAllSelected}
+                    onToggleAll={toggleAllDataKeys}
+                    subject="protocols"
+                  />
+                )
               }
               interactiveLegend={{
                 dataKeys: visibleKeys,
@@ -297,7 +362,7 @@ export function LiquidStakingTvlChart({
                     row={row}
                     layers={drawnLayers}
                     unit={unit}
-                    scope={scope}
+                    scope={shownScope}
                   />
                 )}
               />
