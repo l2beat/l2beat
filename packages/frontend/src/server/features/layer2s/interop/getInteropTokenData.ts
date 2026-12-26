@@ -8,9 +8,14 @@ import { getLogger } from '~/server/utils/logger'
 import { TOKEN_PLACEHOLDER_ICON_URL } from '~/utils/tokenPlaceholderIconUrl'
 import { TOKEN_DASHBOARD_TOP_FLOWS_LIMIT } from './consts'
 import { findInteropAbstractToken } from './token/getInteropAbstractTokens'
-import type { InteropTokenParams, ProtocolEntry, TokenData } from './types'
+import type {
+  InteropTokenParams,
+  ProtocolEntry,
+  TokenDataWithoutFlows,
+} from './types'
 import { buildTokensDataMap } from './utils/buildTokensDataMap'
 import { buildTokensDetailsMap } from './utils/buildTokensDetailsMap'
+import { withoutFlows } from './utils/busiestFlows'
 import { getPromotedInteropSnapshotTimestamp } from './utils/getAggregatedInteropTimestamp'
 import { getAverageDuration } from './utils/getAverageDuration'
 import { getFlows, type InteropFlowData } from './utils/getFlows'
@@ -28,7 +33,7 @@ import { scopeRecordsToToken } from './utils/scopeRecordsToToken'
 const logger = getLogger().for('getInteropTokenData')
 
 export type InteropTokenDashboardData = {
-  token: TokenData | undefined
+  token: TokenDataWithoutFlows | undefined
   flows: InteropFlowData[]
   topPath: InteropTopPathData | undefined
   topProtocol: InteropTokenTopProtocol | undefined
@@ -149,7 +154,7 @@ export async function getInteropTokenData(
   )
 
   const data: InteropTokenDashboardData = {
-    token,
+    token: withoutFlows(token),
     flows: flows.slice(0, TOKEN_DASHBOARD_TOP_FLOWS_LIMIT),
     topPath: await getTopPath(flows),
     topProtocol: topProtocols.toSorted(
@@ -163,7 +168,6 @@ export async function getInteropTokenData(
       interopProjects,
       undefined,
       latest.snapshotTimestamp,
-      selection,
     ),
   }
   return abstractToken?.isPriceUnreliable ? withoutUsdValues(data) : data
@@ -221,7 +225,7 @@ async function getMockInteropTokenData({
 }: InteropTokenParams): Promise<InteropTokenDashboardData> {
   const srcChain = from[0] ?? 'ethereum'
   const dstChain = to.find((chain) => chain !== srcChain) ?? 'optimism'
-  const token: TokenData = {
+  const token: TokenDataWithoutFlows = {
     id: tokenId,
     symbol: tokenId.includes('usdc') ? 'USDC' : 'ETH',
     issuer: tokenId.includes('usdc') ? 'circle' : 'ethereum',
@@ -241,7 +245,6 @@ async function getMockInteropTokenData({
     minTransferValueUsd: 100,
     maxTransferValueUsd: 100_000,
     netMintedValue: undefined,
-    flows: [],
   }
 
   const flows = [{ srcChain, dstChain, volume: 10_000_000 }]

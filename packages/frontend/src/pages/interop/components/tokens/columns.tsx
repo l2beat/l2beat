@@ -12,10 +12,12 @@ import { TwoRowCell } from '~/components/table/cells/TwoRowCell'
 import { EM_DASH } from '~/consts/characters'
 import { BidirectionalArrowIcon } from '~/icons/BidirectionalArrow'
 import { formatNetFlow } from '~/pages/interop/utils/formatNetFlow'
+import { TOKENS_TABLE_FLOWS_LIMIT } from '~/server/features/layer2s/interop/consts'
 import type {
   AverageDuration,
   ProtocolDisplayable,
   TokenData,
+  TokenDataWithoutFlows,
   TokenFlowData,
   TokensPairData,
 } from '~/server/features/layer2s/interop/types'
@@ -26,7 +28,9 @@ import { AvgDurationCell } from '../table/AvgDurationCell'
 import { TransferValueTooltipContent } from '../table/TransferValueTooltipContent'
 import { TokenFlowsCell } from './TokenFlowsCell'
 
-export type TokenRow = TokenData & BasicTableRow
+export type TokenRow = TokenDataWithoutFlows &
+  Partial<Pick<TokenData, 'flows'>> &
+  BasicTableRow
 export type TokensPairRow = TokensPairData & BasicTableRow
 
 type CommonRow = {
@@ -37,7 +41,7 @@ type CommonRow = {
   avgValue: number | null
   minTransferValueUsd?: number
   maxTransferValueUsd?: number
-  flows: TokenFlowData[]
+  flows?: TokenFlowData[]
 }
 
 function getCommonColumns<T extends CommonRow>(
@@ -187,7 +191,11 @@ function getCommonColumns<T extends CommonRow>(
             const flows = ctx.row.original.flows
             if (!flows || flows.length === 0) return EM_DASH
 
-            return <TokenFlowsCell flows={flows.slice(0, 3)} />
+            return (
+              <TokenFlowsCell
+                flows={flows.slice(0, TOKENS_TABLE_FLOWS_LIMIT)}
+              />
+            )
           },
           meta: {
             tooltip:

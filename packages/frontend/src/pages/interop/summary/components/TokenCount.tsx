@@ -2,7 +2,7 @@ import { formatInteger } from '@l2beat/shared-pure'
 import { useState } from 'react'
 import { Skeleton } from '~/components/core/Skeleton'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
-import type { TokenData } from '~/server/features/layer2s/interop/types'
+import type { TokenDataWithoutFlows } from '~/server/features/layer2s/interop/types'
 import type { TopItems } from '~/server/features/layer2s/interop/utils/getTopItems'
 import { BetweenChainsInfo } from '../../components/BetweenChainsInfo'
 import { SelectedChainsTokensDialog } from '../../components/tokens/TokensDialog'
@@ -16,7 +16,7 @@ export function TokenCount({
 }: {
   isLoading: boolean
   tokenCount: number | undefined
-  topItems: TopItems<TokenData> | undefined
+  topItems: TopItems<TokenDataWithoutFlows> | undefined
 }) {
   const [isOpen, setIsOpen] = useState(false)
   const hasTokens =
@@ -60,7 +60,6 @@ export function TokenCount({
                     minTransferValueUsd: token.minTransferValueUsd,
                     maxTransferValueUsd: token.maxTransferValueUsd,
                     netMintedValue: token.netMintedValue,
-                    flows: token.flows,
                   })),
                   remainingCount: topItems.remainingCount,
                 }}
