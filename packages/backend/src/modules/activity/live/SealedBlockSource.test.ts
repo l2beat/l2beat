@@ -112,17 +112,24 @@ describe(SealedBlockSource.name, () => {
       expect(chain.requests()).toEqual([[110, 110]])
     })
 
-    it('stops reading when it holds as much as it may', async () => {
-      // How: blocks with 1 MB of calldata each, of which ten pass the limit
-      const { source, chain } = setup({ calldata: 'f'.repeat(1024 * 1024) })
+    it('never holds more than it may', async () => {
+      // How: ten blocks take 5 MB, so a second ten would pass the 8 MB
+      const { source, chain } = setup({ calldata: 'f'.repeat(512 * 1024) })
       sealUpTo(time, 200)
+      await source.run()
+      await minutes(1)
       await source.run()
       chain.reset()
 
       await minutes(1)
       await source.run()
-
       expect(chain.requests()).toEqual([])
+
+      await source.getBlocks(101, 120)
+      expect(chain.requests()).toEqual([
+        [111, 120],
+        [110, 110],
+      ])
     })
 
     it('lets go of the blocks once they are saved', async () => {

@@ -10,7 +10,7 @@ const INTERVAL_MS = 5_000
 const SECONDS_PER_READ = 30
 /** Asking for a block too early wastes a request, so slow chains wait for a few */
 const MIN_BLOCKS_PER_READ = 10
-/** The busiest chain needs a third of it for an hour. The rest is for the calldata of unread calls. Checked before a read, so one read can pass it */
+/** The busiest chain needs a third of it for an hour. The rest is for the calldata of unread calls */
 const MAX_HELD_CHARS = 8 * 1024 * 1024
 const MAX_PAUSE_MINUTES = 16
 /** Spares the batches of an hour a check each. A save retried for longer checks again */
@@ -106,8 +106,6 @@ export class SealedBlockSource extends TimeLoop implements ActivityBlockSource {
     if (synced === undefined) return
 
     this.held = this.held.filter((blocks) => blocks.to > synced)
-    const chars = this.held.reduce((sum, { json }) => sum + json.length, 0)
-    if (chars >= MAX_HELD_CHARS) return
     return (this.held.at(-1)?.to ?? synced) + 1
   }
 
@@ -129,12 +127,14 @@ export class SealedBlockSource extends TimeLoop implements ActivityBlockSource {
       this.held = []
       throw new Error('Blocks are not from one chain')
     }
-    this.held.push({
-      from,
-      to,
-      hash: last.hash,
-      json: JSON.stringify(blocks.map(withoutHashes)),
-    })
+    const json = JSON.stringify(blocks.map(withoutHashes))
+    const heldChars = this.held.reduce((sum, { json }) => sum + json.length, 0)
+    if (heldChars + json.length > MAX_HELD_CHARS) {
+      this.blocksPerRead = MIN_BLOCKS_PER_READ
+      this.nextReadAt = UnixTime.now() + MAX_PAUSE_MINUTES * UnixTime.MINUTE
+      return
+    }
+    this.held.push({ from, to, hash: last.hash, json })
 
     const secondsPerBlock =
       (last.timestamp - blocks[0].timestamp) / (blocks.length - 1)
