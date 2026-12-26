@@ -5,6 +5,7 @@ import { assert, type UnixTime } from '@l2beat/shared-pure'
 import { Indexer } from '../../../tools/uif/Indexer'
 import { INDEXER_NAMES } from '../../../tools/uif/indexerIdentity'
 import { ManagedMultiIndexer } from '../../../tools/uif/multi/ManagedMultiIndexer'
+import type { ConfigurationsDiff } from '../../../tools/uif/multi/mergeConfigurations'
 import type {
   Configuration,
   ManagedMultiIndexerOptions,
@@ -119,9 +120,19 @@ export class TokenValueIndexer extends ManagedMultiIndexer<TvsToken> {
     }
   }
 
+  /**
+   * Wipes and trims run in here. Touches before the first write, like a save,
+   * so that an instance still running during a deploy cannot deadlock with it.
+   */
+  override async updateSavedConfigurations(diff: ConfigurationsDiff<TvsToken>) {
+    await this.$.db.transaction(async () => {
+      await touchTokenValues(this.$.db, this.$.project)
+      await super.updateSavedConfigurations(diff)
+    })
+  }
+
   override async wipeData(configurations: WipeRemovalConfiguration[]) {
     const ids = configurations.map((c) => c.id)
-    await touchTokenValues(this.$.db, this.$.project)
     const deletedRecords = await this.$.db.tvsTokenValue.deleteByConfigIds(ids)
     await this.$.db.tvsEscrowValue.deleteByConfigIds(ids)
     if (deletedRecords > 0) {
@@ -133,7 +144,6 @@ export class TokenValueIndexer extends ManagedMultiIndexer<TvsToken> {
   }
 
   override async trimData(configurations: TrimRemovalConfiguration[]) {
-    await touchTokenValues(this.$.db, this.$.project)
     for (const configuration of configurations) {
       const [from, to] = configuration.range
       const deletedRecords =

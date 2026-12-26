@@ -244,7 +244,6 @@ describe(TokenValueIndexer.name, () => {
           db: mockDatabase({
             tvsTokenValue: tvsTokenValueRepository,
             tvsEscrowValue: tvsEscrowValueRepository,
-            indexerState,
           }),
           syncOptimizer: mockObject<SyncOptimizer>({}),
           dbStorage: mockObject<DBStorage>({}),
@@ -306,6 +305,14 @@ describe(TokenValueIndexer.name, () => {
   describeDatabase('version of the TVS data', (db) => {
     const token = createMockToken('project-token')
     const PREFIX = 'tvs_token_value::'
+    const ID = 'a'.repeat(12)
+    const NO_CHANGES = {
+      toAdd: [],
+      toUpdate: [],
+      toDelete: [],
+      toTrimData: [],
+      toWipeData: [],
+    }
     const createIndexer = () =>
       new TokenValueIndexer(
         {
@@ -323,14 +330,27 @@ describe(TokenValueIndexer.name, () => {
           storeEscrowValues: false,
           maxTimestampsToProcessAtOnce: 10,
           parents: [],
-          indexerService: mockObject<IndexerService>({}),
+          indexerService: mockObject<IndexerService>({
+            upsertConfigurations: async () => {},
+            deleteConfigurations: async () => {},
+          }),
         },
         Logger.SILENT,
       )
     const writes: Record<string, (i: TokenValueIndexer) => Promise<unknown>> = {
       save: async (i) => (await i.multiUpdate(100, 200, [config(token)]))(),
-      wipe: (i) => i.wipeData([{ id: 'a'.repeat(12) }]),
-      trim: (i) => i.trimData([{ id: 'a'.repeat(12), range: [100, 200] }]),
+      wipe: (i) =>
+        i.updateSavedConfigurations({
+          ...NO_CHANGES,
+          toDelete: [ID],
+          toWipeData: [{ id: ID }],
+        }),
+      trim: (i) =>
+        i.updateSavedConfigurations({
+          ...NO_CHANGES,
+          toUpdate: [{ ...config(token), currentHeight: 200 }],
+          toTrimData: [{ id: ID, range: [100, 200] }],
+        }),
     }
 
     beforeEach(async () => {
