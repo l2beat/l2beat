@@ -21,6 +21,7 @@ import { DataAvailabilityRepository } from './repositories/DataAvailabilityRepos
 import { DefiTvlRepository } from './repositories/DefiTvlRepository'
 import { DiscoveryCacheRepository } from './repositories/DiscoveryCacheRepository'
 import { EthereumStakingCompaniesDailyRepository } from './repositories/EthereumStakingCompaniesDailyRepository'
+import { EthereumStakingCompaniesHistoryRepository } from './repositories/EthereumStakingCompaniesHistoryRepository'
 import { EthereumStakingDailyRepository } from './repositories/EthereumStakingDailyRepository'
 import { EthereumSupplyDailyRepository } from './repositories/EthereumSupplyDailyRepository'
 import { FlatSourcesRepository } from './repositories/FlatSourcesRepository'
@@ -145,6 +146,8 @@ export function createDatabase(
     ethereumStakingCompaniesDaily: new EthereumStakingCompaniesDailyRepository(
       db,
     ),
+    ethereumStakingCompaniesHistory:
+      new EthereumStakingCompaniesHistoryRepository(db),
     ethereumSupplyDaily: new EthereumSupplyDailyRepository(db),
     // #endregion
 
