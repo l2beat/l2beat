@@ -101,12 +101,12 @@ export async function getPostQuantumTvsChart({
     return getMockPostQuantumTvsChart(range, series, category)
   }
 
-  const chart = await readPostQuantumTvsChart(
-    getDb(),
-    projects,
-    series,
-    range,
-    UnixTime.now(),
+  const db = getDb()
+  // One snapshot for all its queries: a cleanup that lands between them could
+  // drop a point or a gap.
+  const chart = await db.transaction(
+    () => readPostQuantumTvsChart(db, projects, series, range, UnixTime.now()),
+    'repeatable read',
   )
   return category === undefined
     ? chart

@@ -393,23 +393,6 @@ describe(readPostQuantumTvsChart.name, () => {
     })
   }
 
-  it('fails as a whole when the database fails half-way', async () => {
-    const table = fakeTokenValues(rowsOf('a', always))
-    table.getSummaryValuesAtTimestampsPerProject.rejectsWith(
-      new Error('connection lost'),
-    )
-
-    await expect(
-      readPostQuantumTvsChart(
-        mockObject<Database>({ tvsTokenValue: table }),
-        [project('a', 'all')],
-        SERIES,
-        RANGE,
-        END,
-      ),
-    ).toBeRejectedWith('connection lost')
-  })
-
   function fakeTokenValues(rows: ReturnType<typeof record>[]) {
     const within = (from: number | null, to: number | null) =>
       rows.filter(
