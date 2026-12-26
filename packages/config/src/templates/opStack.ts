@@ -2771,15 +2771,7 @@ function isPreU16(templateVars: OpStackConfigCommon): boolean {
   const impl =
     (asr.values?.$implementation as string | undefined) ??
     asr.address.toString()
-  const discoveries =
-    templateVars.discovery.configReader.readDiscoveryWithReferences(
-      templateVars.discovery.projectName,
-    )
-  return !discoveries.some((d) =>
-    d.abis?.[impl]?.some((sig) =>
-      sig.startsWith('function blacklistDisputeGame('),
-    ),
-  )
+  return !templateVars.discovery.hasAbiFunction(impl, 'blacklistDisputeGame')
 }
 
 function hostChainDAProvider(hostChain: ScalingProject): DAProvider {
