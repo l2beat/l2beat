@@ -15,13 +15,45 @@ on:
 # result, and pull requests replay the results of the tasks whose inputs
 # match main's. Only main can write, so a pull request cannot plant a result
 #
-# A push to main is a commit the merge queue has just tested, so main runs only
-# the jobs that fill a cache: turbo's, Playwright's or WebKit's
+# When the merge queue has passed the very commit pushed to main, main runs only
+# the jobs that fill a cache: turbo's, Playwright's or WebKit's. A commit that
+# got there another way, such as an admin's direct push, gets every job
 
 jobs:
+  # Skipped outside main, so the jobs that need it start at once and all run.
+  # They run too if it fails: only a clear pass in the queue skips anything
+  queue-check:
+    name: Check whether the merge queue passed this commit
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: read
+    outputs:
+      passed: ${{ steps.check.outputs.passed }}
+    steps:
+      # The queue merges once the required checks pass, up to a minute before
+      # its run ends
+      - name: Look up the merge queue's run
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          runs="repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=merge_group&head_sha=$GITHUB_SHA"
+          for _ in {1..12}; do
+            result=$(gh api "$runs" --jq '.workflow_runs[0] | .conclusion // .status // "none"') || result=unknown
+            echo "Merge queue run: $result"
+            case $result in
+              success) echo "passed=true" >> "$GITHUB_OUTPUT"; break ;;
+              queued | in_progress) sleep 5 ;;
+              *) break ;;
+            esac
+          done
+
   build-backend:
     name: Build backend container image
-    if: ${{ github.event_name != 'push' }}
+    needs: queue-check
+    if: ${{ !cancelled() && needs.queue-check.outputs.passed != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -149,7 +181,8 @@ jobs:
 
   build-token-backend:
     name: Build token-backend container image
-    if: ${{ github.event_name != 'push' }}
+    needs: queue-check
+    if: ${{ !cancelled() && needs.queue-check.outputs.passed != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -243,6 +276,8 @@ jobs:
   # (see packages/frontend/e2e/README.md)
   test-e2e-shard:
     name: E2E tests (${{ matrix.name }})
+    needs: queue-check
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -276,12 +311,14 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v6
 
+      # Skipping this step skips every step after it. A job-level `if` cannot
+      # read the matrix
       - name: Check whether the change reaches this job
         id: affected
+        if: ${{ needs.queue-check.outputs.passed != 'true' || matrix.fills-cache }}
         uses: ./.github/actions/affected
         with:
           packages: '@l2beat/frontend'
-          on-main: ${{ matrix.fills-cache || false }}
 
       # WebKit's system libraries need nothing from pnpm, so they install
       # alongside setup and the build instead of after them. Main caches a
@@ -394,7 +431,8 @@ jobs:
   # backend suite, 20 s on its own, follows the second half
   test-e2e-discoui:
     name: DiscoUI E2E tests (${{ matrix.shard }}/2)
-    if: ${{ github.event_name != 'push' }}
+    needs: queue-check
+    if: ${{ !cancelled() && needs.queue-check.outputs.passed != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -443,7 +481,8 @@ jobs:
 
   biome:
     name: Lint & Format
-    if: ${{ github.event_name != 'push' }}
+    needs: queue-check
+    if: ${{ !cancelled() && needs.queue-check.outputs.passed != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -460,7 +499,8 @@ jobs:
 
   test-gha-timeouts:
     name: Test if all GH Action jobs have timeout defined
-    if: ${{ github.event_name != 'push' }}
+    needs: queue-check
+    if: ${{ !cancelled() && needs.queue-check.outputs.passed != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

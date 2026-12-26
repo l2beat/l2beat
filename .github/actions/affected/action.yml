@@ -12,12 +12,6 @@ inputs:
   packages:
     description: Space-separated package names, e.g. "@l2beat/discoui @l2beat/l2b"
     required: true
-  on-main:
-    description: >
-      'false' skips the job on a push to main, for a matrix entry that fills
-      no cache there (a job-level `if` cannot read the matrix)
-    required: false
-    default: 'true'
 
 outputs:
   affected:
@@ -46,13 +40,8 @@ runs:
         OUTSIDE: ${{ steps.list.outputs.outside }}
         AFFECTED: ${{ steps.list.outputs.packages }}
         PACKAGES: ${{ inputs.packages }}
-        ON_MAIN: ${{ inputs.on-main }}
       run: |
         say() { echo "affected=$1" >> "$GITHUB_OUTPUT"; echo "$2"; }
-        if [[ "$EVENT" == push && "$ON_MAIN" != true ]]; then
-          say false "The merge queue has tested this commit: skipping"
-          exit 0
-        fi
         if [[ "$EVENT" != pull_request ]]; then
           say true "Not a pull request ($EVENT): running everything"
           exit 0
