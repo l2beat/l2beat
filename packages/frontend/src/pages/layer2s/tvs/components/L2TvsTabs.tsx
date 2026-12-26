@@ -22,7 +22,7 @@ import {
 import { useTvsDisplayControlsContext } from '~/components/table/display/contexts/TvsDisplayControlsContext'
 import { DisplayControls } from '~/components/table/display/DisplayControls'
 import { TableFilters } from '~/components/table/filters/TableFilters'
-import { useFilterEntries } from '~/components/table/filters/UseFilterEntries'
+import { useFilteredEntries } from '~/components/table/filters/UseFilterEntries'
 import { TableSortingProvider } from '~/components/table/sorting/TableSortingContext'
 import type { TabbedL2Entries } from '~/pages/layer2s/utils/groupByL2Tabs'
 import type { L2TvsEntry } from '~/server/features/layer2s/tvs/getL2TvsEntries'
@@ -36,16 +36,15 @@ type Props = TabbedL2Entries<L2TvsEntry> & {
 }
 
 export function L2TvsTabs(props: Props) {
-  const filterEntries = useFilterEntries()
   const { display, setDisplay } = useTvsDisplayControlsContext()
   const [breakdownType, setBreakdownType] = useState<
     'bridgeType' | 'assetCategory'
   >('bridgeType')
 
   const entries = {
-    rollups: props.rollups.filter(filterEntries),
-    validiumsAndOptimiums: props.validiumsAndOptimiums.filter(filterEntries),
-    others: props.others.filter(filterEntries),
+    rollups: useFilteredEntries(props.rollups),
+    validiumsAndOptimiums: useFilteredEntries(props.validiumsAndOptimiums),
+    others: useFilteredEntries(props.others),
   }
 
   const initialSort = {

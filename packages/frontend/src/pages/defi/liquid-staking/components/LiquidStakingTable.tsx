@@ -1,5 +1,6 @@
 import { LIQUID_STAKING_RISKS } from '@l2beat/shared-pure'
 import {
+  type ColumnPinningState,
   createColumnHelper,
   getCoreRowModel,
   getSortedRowModel,
@@ -89,6 +90,7 @@ const HIDDEN_METRICS = Object.fromEntries(
 )
 
 const initialSorting: SortingState = [{ id: TVL_COLUMN_ID, desc: true }]
+const columnPinning: ColumnPinningState = { left: ['#', 'logo'] }
 
 export function LiquidStakingTable({
   entries,
@@ -110,9 +112,7 @@ export function LiquidStakingTable({
     getSortedRowModel: getSortedRowModel(),
     state: {
       sorting,
-      columnPinning: {
-        left: ['#', 'logo'],
-      },
+      columnPinning,
     },
     initialState: { columnVisibility: HIDDEN_METRICS },
     onSortingChange: setSorting,

@@ -1,0 +1,25 @@
+or {
+  or {
+    JsName() as $read where {
+      $read <: r"table|getContext|getIsSorted|getSortIndex|getNextSortingOrder|getIsFiltered|getFilterValue|getFilterIndex|getFaceted\w+|getIsGrouped|getGroupedIndex|getIsSelected|getIsSomeSelected|getIsAllSubRowsSelected|getPinnedIndex|getIsAllParentsExpanded|getSize|getStart|getAfter"
+    },
+    JsObjectBindingPatternShorthandProperty() as $read where {
+      $read <: r"table"
+    },
+    JsObjectBindingPatternProperty() as $read where {
+      $read <: r"(?s)table\s*:.*"
+    }
+  } where {
+    $read <: within or {
+      JsPropertyObjectMember() as $member where {
+        $member <: r"(?s)(?:cell|additionalRows|colSpan)\s*:.*"
+      },
+      JsMethodObjectMember() as $member where {
+        $member <: r"(?s)(?:cell|additionalRows|colSpan)\s*\(.*"
+      }
+    }
+  },
+  TsReferenceType() as $read where { $read <: r"(?s)CellContext(?:\s*<.*)?" }
+} where {
+  register_diagnostic(span=$read, message="A table cell must not read the table's state: BasicTable skips unchanged rows, so the cell would keep showing an old value. Read the row's entry, row.index or row.getIsExpanded(), or pass the value in through the column definitions or a React context. Pass a component the values it needs and not the whole CellContext, which this rule cannot look into.", severity="error")
+}

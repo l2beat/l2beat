@@ -6,7 +6,7 @@ import {
   DirectoryTabsTrigger,
 } from '~/components/core/DirectoryTabs'
 import { TableFilters } from '~/components/table/filters/TableFilters'
-import { useFilterEntries } from '~/components/table/filters/UseFilterEntries'
+import { useFilteredEntries } from '~/components/table/filters/UseFilterEntries'
 import { TableSortingProvider } from '~/components/table/sorting/TableSortingContext'
 import type {
   L2RiskStateValidationNoProofsEntry,
@@ -30,11 +30,9 @@ export function L2RiskStateValidationTabs({
   optimistic,
   noProofs,
 }: Props) {
-  const filterEntries = useFilterEntries()
-
-  const filteredValidity = validity.filter(filterEntries)
-  const filteredOptimistic = optimistic.filter(filterEntries)
-  const filteredNoProofs = noProofs.filter(filterEntries)
+  const filteredValidity = useFilteredEntries(validity)
+  const filteredOptimistic = useFilteredEntries(optimistic)
+  const filteredNoProofs = useFilteredEntries(noProofs)
 
   const initialSort = {
     id: '#',

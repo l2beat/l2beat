@@ -158,7 +158,10 @@ export function BasicTable<T extends BasicTableRow>(props: BasicTableProps<T>) {
       >
         <TableBody>
           {rows.map((row) => (
-            <BasicTableRow row={row} key={row.id} {...props} />
+            <BasicTableRow
+              key={row.id}
+              {...getBasicTableRowProps(row, props)}
+            />
           ))}
           {rows.length === 0 &&
             props.isLoading &&
@@ -283,22 +286,79 @@ export function BasicTableHeaderDividerRow() {
   )
 }
 
-export function BasicTableRow<T extends BasicTableRow>({
+type BasicTableRowProps<T extends BasicTableRow> = Pick<
+  BasicTableProps<T>,
+  'renderSubComponent' | 'compact' | 'dense'
+> & {
+  row: Row<T>
+  visibleCells: Cell<T, unknown>[]
+  isExpanded: boolean
+  highlightId: string | undefined
+}
+
+export function getBasicTableRowProps<T extends BasicTableRow>(
+  row: Row<T>,
+  props: Omit<BasicTableProps<T>, 'table'>,
+): BasicTableRowProps<T> {
+  const isExpanded = row.getIsExpanded()
+  return {
+    row,
+    visibleCells: row.getVisibleCells(),
+    isExpanded,
+    highlightId: props.getHighlightId?.(row.original) ?? row.original.slug,
+    renderSubComponent: isExpanded ? props.renderSubComponent : undefined,
+    compact: props.compact,
+    dense: props.dense,
+  }
+}
+
+/**
+ * Skips rows whose props are the same as in the last render, so expanding one
+ * row or sorting does not render hundreds.
+ *
+ * A cell may read its row's entry, index and expanded state, the columns, and
+ * React contexts. The rest of the table's state, such as the sort order, does
+ * not render the row again, so `lint/tableCellInputs.grit` keeps cells off it.
+ *
+ * This needs a table whose data, columns and controlled state, such as its
+ * column pinning, stay the same objects between renders.
+ */
+const BasicTableRow = React.memo(
+  BasicTableRowContent,
+  haveSameBasicTableRowProps,
+) as typeof BasicTableRowContent
+
+/**
+ * `row` is left out, as TanStack copies every row on each sort. The copies
+ * share `visibleCells`, which TanStack makes anew when the row's entry or
+ * index, the table's data, or the columns' definitions, order, visibility or
+ * pinning change.
+ */
+export function haveSameBasicTableRowProps<T extends BasicTableRow>(
+  { row: _prevRow, ...prev }: BasicTableRowProps<T>,
+  { row: _nextRow, ...next }: BasicTableRowProps<T>,
+) {
+  return Object.entries(next).every(([name, value]) =>
+    Object.is(value, prev[name as keyof typeof prev]),
+  )
+}
+
+function BasicTableRowContent<T extends BasicTableRow>({
   row,
-  className,
+  visibleCells,
+  isExpanded,
+  highlightId,
   ...props
-}: BasicTableProps<T> & { row: Row<T>; className?: string }) {
+}: BasicTableRowProps<T>) {
   const { highlightedIds } = useHighlightedTableRowContext()
-  const { cells, denominator } = prepareBasicTableVisibleCells(row)
+  const { cells, denominator } = prepareBasicTableVisibleCells(visibleCells)
 
   const cellDataMap = new Map<number, BasicTableCellData>()
 
-  const highlightId = props.getHighlightId?.(row.original) ?? row.original.slug
   const isHighlighted =
     highlightId !== undefined && highlightedIds.includes(highlightId)
 
-  const shouldRenderSubComponentRow =
-    row.getIsExpanded() && !!props.renderSubComponent
+  const shouldRenderSubComponentRow = isExpanded && !!props.renderSubComponent
   const renderedSubComponent = shouldRenderSubComponentRow
     ? props.renderSubComponent?.({ row })
     : undefined
@@ -340,7 +400,6 @@ export function BasicTableRow<T extends BasicTableRow>({
         className={cn(
           getRowClassNames(row.original.backgroundColor),
           shouldRenderSubComponentRow && renderedSubComponent && 'border-none!',
-          className,
         )}
       >
         {cells.map((cellData) => {
@@ -428,7 +487,7 @@ export function BasicTableRow<T extends BasicTableRow>({
         <tr className="border-divider border-b">
           {/* 2nd row is a custom 1 cell row */}
           <td
-            colSpan={getRenderedCells(row.getVisibleCells()).length}
+            colSpan={getRenderedCells(visibleCells).length}
             className="max-w-0"
           >
             {renderedSubComponent}
@@ -440,26 +499,24 @@ export function BasicTableRow<T extends BasicTableRow>({
 }
 
 function prepareBasicTableVisibleCells<T extends BasicTableRow>(
-  row: Row<T>,
+  visibleCells: Cell<T, unknown>[],
 ): { cells: BasicTableVisibleCellData<T>[]; denominator: number } {
-  const preparedCells = getRenderedCells(row.getVisibleCells()).map(
-    (cell, index) => {
-      const { meta } = cell.column.columnDef
-      const context = cell.getContext()
-      const additionalRows = meta?.additionalRows?.(context)
-      const rowCount = (additionalRows?.length ?? 0) + 1
+  const preparedCells = getRenderedCells(visibleCells).map((cell, index) => {
+    const { meta } = cell.column.columnDef
+    const context = cell.getContext()
+    const additionalRows = meta?.additionalRows?.(context)
+    const rowCount = (additionalRows?.length ?? 0) + 1
 
-      return {
-        index,
-        cell,
-        additionalRows,
-        isHidden: !!(meta?.hideIfNull && cell.renderValue() === null),
-        colSpan: meta?.colSpan ? meta.colSpan(context) : undefined,
-        meta,
-        rowSpan: rowCount,
-      }
-    },
-  )
+    return {
+      index,
+      cell,
+      additionalRows,
+      isHidden: !!(meta?.hideIfNull && cell.renderValue() === null),
+      colSpan: meta?.colSpan ? meta.colSpan(context) : undefined,
+      meta,
+      rowSpan: rowCount,
+    }
+  })
 
   const uniqueRowsCount = unique(preparedCells.map((cell) => cell.rowSpan))
   const denominator = getBasicTableRowSpanDenominator(uniqueRowsCount)

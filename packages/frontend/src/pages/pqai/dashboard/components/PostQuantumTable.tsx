@@ -1,6 +1,7 @@
 import type { PostQuantumPrimitive } from '@l2beat/config'
 import { formatCurrency } from '@l2beat/shared-pure'
 import {
+  type ColumnPinningState,
   createColumnHelper,
   getCoreRowModel,
   getPaginationRowModel,
@@ -156,6 +157,8 @@ const columns = [
   }),
 ]
 
+const columnPinning: ColumnPinningState = { left: ['#', 'logo'] }
+
 export function PostQuantumTable({
   entries,
   sorting,
@@ -184,9 +187,7 @@ export function PostQuantumTable({
         pageIndex: 0,
         pageSize: maxRows ?? Math.max(entries.length, 1),
       },
-      columnPinning: {
-        left: ['#', 'logo'],
-      },
+      columnPinning,
     },
   })
 

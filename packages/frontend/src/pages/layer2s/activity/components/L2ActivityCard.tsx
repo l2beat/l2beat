@@ -3,7 +3,7 @@ import { L2ActivityChart } from '~/components/chart/activity/L2ActivityChart'
 import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { TableFilters } from '~/components/table/filters/TableFilters'
-import { useFilterEntries } from '~/components/table/filters/UseFilterEntries'
+import { useFilteredEntries } from '~/components/table/filters/UseFilterEntries'
 import { TableSortingProvider } from '~/components/table/sorting/TableSortingContext'
 import type { L2ActivityEntry } from '~/server/features/layer2s/activity/getL2ActivityEntries'
 import { UopsExplorerLink } from '../../components/UopsExplorerLink'
@@ -15,9 +15,7 @@ type Props = {
 }
 
 export function L2ActivityCard(props: Props) {
-  const filterEntries = useFilterEntries()
-
-  const entries = props.entries.filter(filterEntries)
+  const entries = useFilteredEntries(props.entries)
 
   const initialSort = {
     id: 'pastDayCount',

@@ -1,3 +1,4 @@
+import type { Row } from '@tanstack/react-table'
 import {
   getCoreRowModel,
   getExpandedRowModel,
@@ -19,6 +20,7 @@ interface Props {
   entries: VerifierRow[]
   collapsible?: boolean
 }
+
 export function VerifiersTable({ entries, collapsible = true }: Props) {
   const table = useTable('VerifiersTable', {
     data: entries,
@@ -38,9 +40,11 @@ export function VerifiersTable({ entries, collapsible = true }: Props) {
       // Always-expanded rows read as a list of details, where a moving header
       // adds nothing.
       stickyHeader={collapsible}
-      renderSubComponent={({ row }) => (
-        <VerifierRowDetails verifierHash={row.original} />
-      )}
+      renderSubComponent={renderVerifierRowDetails}
     />
   )
+}
+
+function renderVerifierRowDetails({ row }: { row: Row<VerifierRow> }) {
+  return <VerifierRowDetails verifierHash={row.original} />
 }

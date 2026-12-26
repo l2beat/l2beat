@@ -10,16 +10,15 @@ import type { ProgramHashRow } from './ProgramHashesTable'
 
 const columnHelper = createColumnHelper<ProgramHashRow>()
 
-export const programHashesColumns = [
+export const getProgramHashesColumns = ({
+  reserveIcon,
+}: {
+  reserveIcon: boolean
+}) => [
   columnHelper.accessor('title', {
     header: 'Name',
     cell: (ctx) => (
-      <ProgramHashNameCell
-        {...ctx.row.original}
-        reserveIcon={ctx.table
-          .getCoreRowModel()
-          .rows.some((row) => row.original.zkCatalogProject)}
-      />
+      <ProgramHashNameCell {...ctx.row.original} reserveIcon={reserveIcon} />
     ),
   }),
   columnHelper.display({

@@ -1,5 +1,6 @@
 import { formatCurrency } from '@l2beat/shared-pure'
 import {
+  type ColumnPinningState,
   createColumnHelper,
   getCoreRowModel,
   getSortedRowModel,
@@ -92,6 +93,7 @@ const columns = [
 const COMPARE_HREF = '/defi/liquid-staking'
 
 const initialSorting: SortingState = [{ id: TVL_COLUMN_ID, desc: true }]
+const columnPinning: ColumnPinningState = { left: ['#', 'logo'] }
 
 /** The liquid staking protocols with their latest numbers, linked to their pages. */
 export function LiquidStakingSection({
@@ -109,9 +111,7 @@ export function LiquidStakingSection({
     getSortedRowModel: getSortedRowModel(),
     state: {
       sorting,
-      columnPinning: {
-        left: ['#', 'logo'],
-      },
+      columnPinning,
     },
     onSortingChange: setSorting,
   })
