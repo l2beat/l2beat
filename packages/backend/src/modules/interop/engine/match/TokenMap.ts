@@ -6,19 +6,16 @@ export type TokenMap = ReadonlyMap<ChainSpecificAddress, AbstractTokenRecord>
 
 /** Downloads the token database again only when it has changed. */
 export class TokenMapLoader {
-  private loaded: { version: string; tokenMap: TokenMap } | undefined
+  private loaded: DownloadedTokens | undefined
 
   constructor(private readonly tokenDb: TokenDbClient) {}
 
   async load(): Promise<TokenMap> {
-    // Read before the tokens: a change in between then costs one extra
-    // download, while the other order would hide it until the next change.
     const version = await this.fetchVersion()
-    if (version === undefined) {
-      return await buildTokenMap(this.tokenDb)
-    }
-    if (this.loaded?.version !== version) {
-      this.loaded = { version, tokenMap: await buildTokenMap(this.tokenDb) }
+    if (version === undefined || version !== this.loaded?.version) {
+      // Keep the version that came with the tokens, not the one read above:
+      // an edit undone around the download would pin the undone tokens to it.
+      this.loaded = await downloadTokens(this.tokenDb)
     }
     return this.loaded.tokenMap
   }
@@ -41,7 +38,19 @@ export class TokenMapLoader {
   }
 }
 
+interface DownloadedTokens {
+  /** Undefined when token-backend is older than the version procedure. */
+  version: string | undefined
+  tokenMap: TokenMap
+}
+
 export async function buildTokenMap(tokenDb: TokenDbClient): Promise<TokenMap> {
+  return (await downloadTokens(tokenDb)).tokenMap
+}
+
+async function downloadTokens(
+  tokenDb: TokenDbClient,
+): Promise<DownloadedTokens> {
   const result = new Map<ChainSpecificAddress, AbstractTokenRecord>()
 
   let resp
@@ -68,5 +77,5 @@ export async function buildTokenMap(tokenDb: TokenDbClient): Promise<TokenMap> {
     }
   }
 
-  return result
+  return { version: resp.version, tokenMap: result }
 }

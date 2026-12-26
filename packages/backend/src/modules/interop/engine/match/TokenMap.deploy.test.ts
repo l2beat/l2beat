@@ -95,11 +95,12 @@ describe(`${TokenMapLoader.name} across token-backend versions`, () => {
 
   const t = initTRPC.create()
 
-  function getAllWithDeployedTokens() {
+  function getAllWithDeployedTokens(version?: () => string) {
     return t.procedure.query(() => {
       downloads++
       const address = '0x1111111111111111111111111111111111111111'
       return {
+        ...(version && { version: version() }),
         abstractTokens: [
           { symbol, deployedTokens: [{ chain: 'ethereum', address }] },
         ],
@@ -118,7 +119,7 @@ describe(`${TokenMapLoader.name} across token-backend versions`, () => {
   function newTokenBackend(version = () => symbol) {
     return t.router({
       abstractTokens: t.router({
-        getAllWithDeployedTokens: getAllWithDeployedTokens(),
+        getAllWithDeployedTokens: getAllWithDeployedTokens(version),
         getAllWithDeployedTokensVersion: t.procedure.query(version),
       }),
     })

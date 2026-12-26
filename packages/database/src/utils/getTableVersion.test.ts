@@ -60,6 +60,36 @@ describeTokenDatabase(getTableVersion.name, (db) => {
     expect(await read()).toEqual(versions.at(-1)!)
   })
 
+  it('changes when tokens trade values in one transaction', async () => {
+    // Why: moving assignments between tokens keeps every column's set of
+    // values, which a sum of per-column hashes cannot tell apart. How: many
+    // pairs, because such a sum still differs by overflow for some of them.
+    const pairs = Array.from({ length: 10 }, (_, i) => [`0xa${i}`, `0xb${i}`])
+    await db.abstractToken.insert(abstractToken('TK0001'))
+    for (const [from, to] of pairs) {
+      await db.deployedToken.insert({
+        ...deployedToken(from!),
+        abstractTokenId: 'TK0001',
+      })
+      await db.deployedToken.insert(deployedToken(to!))
+    }
+    let version = await db.deployedToken.getVersion()
+
+    for (const [from, to] of pairs) {
+      await db.transaction(async () => {
+        await db.deployedToken.updateByChainAndAddress(deployedToken(from!), {
+          abstractTokenId: null,
+        })
+        await db.deployedToken.updateByChainAndAddress(deployedToken(to!), {
+          abstractTokenId: 'TK0001',
+        })
+      })
+      const next = await db.deployedToken.getVersion()
+      expect(next).not.toEqual(version)
+      version = next
+    }
+  })
+
   it('stays the same when the same rows are written again', async () => {
     // Why: after a dump and restore or a failover, new transaction ids must
     // neither force a download nor hide a change. How: rewriting equal rows

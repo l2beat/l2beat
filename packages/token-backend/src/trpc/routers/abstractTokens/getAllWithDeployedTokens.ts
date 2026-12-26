@@ -1,10 +1,16 @@
 import type { TokenDatabase } from '@l2beat/database'
 
 export async function getAllWithDeployedTokens(tokenDb: TokenDatabase) {
-  const [abstractTokens, allDeployedTokens] = await Promise.all([
-    tokenDb.abstractToken.getAll(),
-    tokenDb.deployedToken.getAll(),
-  ])
+  // One snapshot, so that the version describes exactly these tokens.
+  const { version, abstractTokens, allDeployedTokens } =
+    await tokenDb.transaction(
+      async () => ({
+        version: await getAllWithDeployedTokensVersion(tokenDb),
+        abstractTokens: await tokenDb.abstractToken.getAll(),
+        allDeployedTokens: await tokenDb.deployedToken.getAll(),
+      }),
+      'repeatable read',
+    )
 
   const deployedByAbstract = allDeployedTokens.reduce(
     (acc, deployed) => {
@@ -26,6 +32,7 @@ export async function getAllWithDeployedTokens(tokenDb: TokenDatabase) {
   )
 
   return {
+    version,
     abstractTokens: abstractTokens.map((abstractToken) => ({
       ...abstractToken,
       deployedTokens: deployedByAbstract[abstractToken.id] ?? [],
@@ -37,9 +44,7 @@ export async function getAllWithDeployedTokens(tokenDb: TokenDatabase) {
 export async function getAllWithDeployedTokensVersion(
   tokenDb: TokenDatabase,
 ): Promise<string> {
-  const versions = await Promise.all([
-    tokenDb.abstractToken.getVersion(),
-    tokenDb.deployedToken.getVersion(),
-  ])
-  return versions.join(':')
+  const abstractTokens = await tokenDb.abstractToken.getVersion()
+  const deployedTokens = await tokenDb.deployedToken.getVersion()
+  return `${abstractTokens}:${deployedTokens}`
 }

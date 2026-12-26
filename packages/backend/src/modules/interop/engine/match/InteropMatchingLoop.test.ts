@@ -142,7 +142,7 @@ describe(InteropMatchingLoop.name, () => {
             query: mockFn().resolvesTo('1'),
           },
           getAllWithDeployedTokens: {
-            query: mockFn().resolvesTo({ abstractTokens: [] }),
+            query: mockFn().resolvesTo({ version: '1', abstractTokens: [] }),
           },
         },
       } as any)

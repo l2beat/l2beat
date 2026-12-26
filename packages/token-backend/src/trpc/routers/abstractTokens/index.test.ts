@@ -91,10 +91,13 @@ describe('abstractTokensRouter', () => {
         },
       ] satisfies DeployedTokenRecord[]
       const mockTokenDb = mockObject<TokenDatabase>({
+        transaction: async (callback) => await callback(),
         abstractToken: mockObject<TokenDatabase['abstractToken']>({
+          getVersion: mockFn().resolvesTo('1'),
           getAll: mockFn().resolvesTo(abstractTokens),
         }),
         deployedToken: mockObject<TokenDatabase['deployedToken']>({
+          getVersion: mockFn().resolvesTo('1'),
           getAll: mockFn().resolvesTo(deployedTokens),
         }),
       })
@@ -127,10 +130,13 @@ describe('abstractTokensRouter', () => {
         }),
       ]
       const mockTokenDb = mockObject<TokenDatabase>({
+        transaction: async (callback) => await callback(),
         abstractToken: mockObject<TokenDatabase['abstractToken']>({
+          getVersion: mockFn().resolvesTo('1'),
           getAll: mockFn().resolvesTo(abstractTokens),
         }),
         deployedToken: mockObject<TokenDatabase['deployedToken']>({
+          getVersion: mockFn().resolvesTo('1'),
           getAll: mockFn().resolvesTo([]),
         }),
       })

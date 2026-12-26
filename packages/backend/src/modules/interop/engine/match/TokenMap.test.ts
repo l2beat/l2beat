@@ -40,15 +40,19 @@ describe(TokenMapLoader.name, () => {
     expect(tokenDb.download).toHaveBeenCalledTimes(4)
   })
 
-  it('downloads again when a token changes between the version and the download', async () => {
+  it('drops an edit that was undone around the download', async () => {
     const tokenDb = fakeTokenDb({ [ADDRESS_A]: 'A' })
     const loader = new TokenMapLoader(tokenDb.client)
-    tokenDb.version.returnsOnce(Promise.resolve('before the change'))
+    tokenDb.version.executesOnce(async () => {
+      const version = JSON.stringify({ [ADDRESS_A]: 'A' })
+      tokenDb.change({ [ADDRESS_A]: 'MISTAKE' })
+      return version
+    })
 
-    await loader.load()
-    await loader.load()
+    expect(symbols(await loader.load())).toEqual({ [ADDRESS_A]: 'MISTAKE' })
+    tokenDb.change({ [ADDRESS_A]: 'A' })
 
-    expect(tokenDb.download).toHaveBeenCalledTimes(2)
+    expect(symbols(await loader.load())).toEqual({ [ADDRESS_A]: 'A' })
   })
 
   it('fails the run when the version is unavailable, then recovers', async () => {
@@ -85,6 +89,7 @@ function fakeTokenDb(initial: Tokens) {
   let tokens = initial
   const version = mockFn(async () => JSON.stringify(tokens))
   const download = mockFn(async () => ({
+    version: JSON.stringify(tokens),
     abstractTokens: Object.entries(tokens).map(([address, symbol]) => ({
       symbol,
       deployedTokens: [{ chain: 'ethereum', address }],
