@@ -122,7 +122,7 @@ jobs:
           body: |
             ## Config Changes Report
             
-            No schema changes detected between main and this PR.
+            No schema changes detected in this PR.
             
             *Last updated: ${{ steps.timestamp.outputs.value }}*
           edit-mode: replace
