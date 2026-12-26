@@ -192,8 +192,7 @@ export class PrivacyFlowEventRepository extends BaseRepository {
 
   /**
    * Sums the flows of all the projects together per period, aligned like in
-   * `getBucketedByProjectIds`. The rows come in no particular order: asking
-   * for one can make Postgres sort every event before it groups them.
+   * `getBucketedByProjectIds`. The rows come in no particular order.
    */
   async getSummedByProjectIds(
     projectIds: string[],
@@ -205,13 +204,29 @@ export class PrivacyFlowEventRepository extends BaseRepository {
   ): Promise<PrivacyFlowPeriodRecord[]> {
     if (projectIds.length === 0 || bucketIds?.length === 0) return []
 
-    // A literal, for the same reason as in `getBucketedByProjectIds`.
     const interval = sql.lit(`${UnixTime.periodToSeconds(resolution)} seconds`)
     const period = sql<Date>`date_bin(${interval}::interval, "timestamp", '1970-01-01'::timestamp)`
-    let query = this.db
+    let events = this.db
       .selectFrom('PrivacyFlowEvent')
+      .select([period.as('period'), 'direction', 'count', 'valueUsd'])
+      .where('projectId', 'in', projectIds)
+      .where('timestamp', '<', UnixTime.toDate(toExclusive))
+
+    if (fromInclusive !== null) {
+      events = events.where('timestamp', '>=', UnixTime.toDate(fromInclusive))
+    }
+    if (bucketIds) {
+      events = events.where('bucketId', 'in', bucketIds)
+    }
+
+    // OFFSET 0 keeps Postgres from merging this subquery into the outer one.
+    // Merged, it can expect a group per event rather than per period, and then
+    // sees no gain in reading the events in parallel. The 0 is quoted because a
+    // number needs a cast to bigint, which rules the parallel read out.
+    const rows = await this.db
+      .selectFrom(events.offset(sql<number>`'0'`).as('events'))
       .select((eb) => [
-        period.as('timestamp'),
+        'period',
         eb.fn
           .sum('count')
           .filterWhere('direction', '=', 'deposit')
@@ -229,20 +244,11 @@ export class PrivacyFlowEventRepository extends BaseRepository {
           .filterWhere('direction', '=', 'withdrawal')
           .as('withdrawalValueUsd'),
       ])
-      .where('projectId', 'in', projectIds)
-      .where('timestamp', '<', UnixTime.toDate(toExclusive))
-
-    if (fromInclusive !== null) {
-      query = query.where('timestamp', '>=', UnixTime.toDate(fromInclusive))
-    }
-    if (bucketIds) {
-      query = query.where('bucketId', 'in', bucketIds)
-    }
-
-    const rows = await query.groupBy(period).execute()
+      .groupBy('period')
+      .execute()
 
     return rows.map((row) => ({
-      timestamp: UnixTime.fromDate(row.timestamp),
+      timestamp: UnixTime.fromDate(row.period),
       depositCount: Number(row.depositCount ?? 0),
       withdrawalCount: Number(row.withdrawalCount ?? 0),
       depositValueUsd: Number(row.depositValueUsd ?? 0),
