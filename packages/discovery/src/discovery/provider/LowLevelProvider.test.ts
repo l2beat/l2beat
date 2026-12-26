@@ -104,6 +104,32 @@ describe(LowLevelProvider.name, () => {
     ).toBeRejectedWith(errorMessage)
   })
 
+  it('does not retry forbidden HTTP responses', async () => {
+    const forbidden = makeEthersError('Forbidden', {
+      code: SERVER_ERROR,
+      status: 403,
+    })
+    const wrapped = makeEthersError('RPC call failed', {
+      code: 'CALL_EXCEPTION',
+      error: forbidden,
+    })
+
+    for (const error of [forbidden, wrapped]) {
+      const getBlockNumber = mockFn().throwsOnce(error).returnsOnce(123)
+      const ethersProvider = mockObject<providers.JsonRpcProvider>({
+        getBlockNumber,
+      })
+      const provider = new LowLevelProvider(
+        ethersProvider,
+        ethersProvider,
+        ETHERSCAN_PROVIDER,
+        COINGECKO_CLIENT,
+      )
+
+      await expect(provider.getBlockNumber()).toBeRejectedWith(error.message)
+    }
+  })
+
   describe(LowLevelProvider.prototype.getHeldTokens.name, () => {
     const HOLDER = EthereumAddress.random()
     const OTHER_HOLDER = EthereumAddress.random()
