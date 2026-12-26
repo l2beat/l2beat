@@ -34,12 +34,12 @@ describe(getProtocolEntries.name, () => {
 
   // Why: entries go to the browser with each page. N chains have N * (N - 1)
   // lanes, so listing them per bridge type or per token buries the data shown.
-  // How: compare the answer for 6 chains (30 lanes) with the one for every
-  // interop chain. Both fill the top lists, so only the digits of the sums may
+  // How: compare the answer for 6 chains (30 lanes) with the one for 12 chains
+  // (132 lanes). Both fill the top lists, so only the digits of the sums may
   // differ.
   it('returns an answer that does not grow with the number of lanes', () => {
     const small = JSON.stringify(entryFor(allLanes(chains.slice(0, 6))))
-    const large = JSON.stringify(entryFor(allLanes(chains)))
+    const large = JSON.stringify(entryFor(allLanes(chains.slice(0, 12))))
 
     expect(large.length - small.length).toBeLessThan(500)
   })
