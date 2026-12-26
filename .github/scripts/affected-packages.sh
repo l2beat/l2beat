@@ -33,7 +33,8 @@ else
   base=$(git rev-parse "$head^1")
 fi
 
-changed=$(git diff --name-only "$base" "$head")
+# --no-renames, so a file moved into packages/ also lists its old path outside
+changed=$(git diff --name-only --no-renames "$base" "$head")
 outside=$(grep -v '^packages/' <<< "$changed" || true)
 
 version=$(grep -oP '^  turbo@\K[0-9.]+(?=:)' pnpm-lock.yaml | head -1)
