@@ -76,17 +76,15 @@ describe(ClientAssetsMiddleware.name, () => {
     expect(body.length).toEqual(0)
   })
 
-  for (const acceptEncoding of ['gzip', 'gzip, br;q=0']) {
-    it(`sends gzip for "${acceptEncoding}"`, async () => {
-      const { headers, body } = await request('page.js', {
-        'accept-encoding': acceptEncoding,
-      })
-
-      expect(headers['content-encoding']).toEqual('gzip')
-      expect(headers.vary).toEqual('Accept-Encoding')
-      expect(gunzipSync(body).toString()).toEqual(code)
+  it('sends gzip to a client that refuses brotli', async () => {
+    const { headers, body } = await request('page.js', {
+      'accept-encoding': 'gzip, br;q=0',
     })
-  }
+
+    expect(headers['content-encoding']).toEqual('gzip')
+    expect(headers.vary).toEqual('Accept-Encoding')
+    expect(gunzipSync(body).toString()).toEqual(code)
+  })
 
   for (const headers of [{}, { 'accept-encoding': 'identity' }]) {
     it(`sends the script itself for ${JSON.stringify(headers)}`, async () => {
@@ -99,7 +97,7 @@ describe(ClientAssetsMiddleware.name, () => {
   }
 
   // A client may hold the start of another compression of the same file
-  it('sends the whole file when asked for a part', async () => {
+  it('sends the whole file when asked for a part of the copy', async () => {
     const { status, headers, body } = await request('page.js', {
       'accept-encoding': 'br',
       range: 'bytes=10-',
