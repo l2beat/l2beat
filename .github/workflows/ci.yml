@@ -448,10 +448,9 @@ jobs:
       - name: Run Biome
         run: biome ci
 
-      # These two rules need type information, so Biome reads the whole
-      # repository and its dependencies first, even to check one file
+      # biome.json leaves these rules out, see lint/README.md
       - name: Run Biome's type-aware rules
-        run: scripts/lint-types.sh
+        run: npm run lint:types
 
   test-gha-timeouts:
     name: Test if all GH Action jobs have timeout defined
