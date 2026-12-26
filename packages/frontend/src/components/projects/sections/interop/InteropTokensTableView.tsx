@@ -19,7 +19,7 @@ import {
   type TokenRow,
 } from '~/pages/interop/components/tokens/columns'
 import type { InteropSelection } from '~/pages/interop/utils/types'
-import type { TokenData } from '~/server/features/layer2s/interop/types'
+import type { TokenDataWithoutFlows } from '~/server/features/layer2s/interop/types'
 
 const TOKENS_PER_PAGE = 6
 
@@ -28,7 +28,7 @@ export function InteropTokensTableView({
   isLoading,
   apiSelection,
 }: {
-  tokens: TokenData[] | undefined
+  tokens: TokenDataWithoutFlows[] | undefined
   isLoading: boolean
   apiSelection: InteropSelection
 }) {

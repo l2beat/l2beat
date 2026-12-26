@@ -6,10 +6,10 @@ import { buildInteropTokenData } from './getInteropTokens'
 import type {
   InteropBridgeSelectionParams,
   ProtocolEntry,
-  TokenData,
+  TokenDataWithoutFlows,
 } from './types'
 import { buildTokensDetailsMapForRecords } from './utils/buildTokensDetailsMap'
-import { withTableFlows } from './utils/busiestFlows'
+import { withoutFlows } from './utils/busiestFlows'
 import { getLatestAggregatedInteropTransferWithTokens } from './utils/getLatestAggregatedInteropTransferWithTokens'
 import { getProtocolEntries } from './utils/getProtocolEntries'
 import {
@@ -22,7 +22,7 @@ import {
 export interface InteropBridgeSelectionData {
   transferSize: TransferSizeDistribution | undefined
   transferType: TransferTypeDataPoint | undefined
-  tokens: TokenData[]
+  tokens: TokenDataWithoutFlows[]
   protocols: ProtocolEntry[]
   snapshotTimestamp: UnixTime | undefined
 }
@@ -96,7 +96,7 @@ async function buildBridgeSelectionData(
       interopProjects,
       type: undefined,
       tokensDetailsMap,
-    }).map(withTableFlows),
+    }).map(withoutFlows),
     protocols: getProtocolEntries(
       nonSubgroupRecords,
       tokensDetailsMap,

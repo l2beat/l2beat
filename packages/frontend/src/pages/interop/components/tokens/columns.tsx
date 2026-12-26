@@ -17,6 +17,7 @@ import type {
   AverageDuration,
   ProtocolDisplayable,
   TokenData,
+  TokenDataWithoutFlows,
   TokenFlowData,
   TokensPairData,
 } from '~/server/features/layer2s/interop/types'
@@ -27,7 +28,9 @@ import { AvgDurationCell } from '../table/AvgDurationCell'
 import { TransferValueTooltipContent } from '../table/TransferValueTooltipContent'
 import { TokenFlowsCell } from './TokenFlowsCell'
 
-export type TokenRow = TokenData & BasicTableRow
+export type TokenRow = TokenDataWithoutFlows &
+  Partial<Pick<TokenData, 'flows'>> &
+  BasicTableRow
 export type TokensPairRow = TokensPairData & BasicTableRow
 
 type CommonRow = {
@@ -38,7 +41,7 @@ type CommonRow = {
   avgValue: number | null
   minTransferValueUsd?: number
   maxTransferValueUsd?: number
-  flows: TokenFlowData[]
+  flows?: TokenFlowData[]
 }
 
 function getCommonColumns<T extends CommonRow>(
