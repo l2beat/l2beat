@@ -383,7 +383,7 @@ jobs:
         run: test "${{ needs.test-e2e-shard.result }}" = success
 
   # The page suite is the long one, so it is split over two runners; the
-  # backend suite, 10 s on its own, follows the second half
+  # backend suite, 20 s on its own, follows the second half
   test-e2e-discoui:
     name: DiscoUI E2E tests (${{ matrix.shard }}/2)
     runs-on: ubuntu-latest

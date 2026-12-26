@@ -12,7 +12,11 @@ export const test = base.extend<object, { browser: Browser }>({
   browser: [
     async ({ playwright }, use) => {
       const server = await playwright.webkit.launchServer()
-      await use(await playwright.webkit.connect(server.wsEndpoint()))
+      await use(
+        await playwright.webkit.connect(server.wsEndpoint(), {
+          timeout: 30_000,
+        }),
+      )
       await server.kill()
     },
     { scope: 'worker', timeout: 0 },

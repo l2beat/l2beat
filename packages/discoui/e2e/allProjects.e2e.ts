@@ -82,9 +82,7 @@ function replayFirstAnswer(paths: string[]) {
 function skipDrawingPixels() {
   const gl = WebGL2RenderingContext.prototype
   gl.drawArrays = () => {}
-  gl.drawElements = () => {}
   gl.drawArraysInstanced = () => {}
-  gl.drawElementsInstanced = () => {}
   const getContext = HTMLCanvasElement.prototype.getContext as (
     type: string,
     options?: object,

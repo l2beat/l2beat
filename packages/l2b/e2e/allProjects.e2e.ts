@@ -8,8 +8,6 @@ const projects = new ConfigReader(
   getDiscoveryPaths().discovery,
 ).readAllDiscoveredProjects()
 
-// DiscoUI's page suite loads every project too, and fails when sync-status or
-// config-files does, so those two are not asked for again here
 describe('DiscoUI backend serves every project', function () {
   this.timeout(60_000)
 
@@ -56,6 +54,8 @@ describe('DiscoUI backend serves every project', function () {
       await getJson(baseUrl, `/api/projects/${project}/preview`)
       await getJson(baseUrl, `/api/projects/${project}/diff-history`)
       await getJson(baseUrl, `/api/projects/${project}/layouts`)
+      await getJson(baseUrl, `/api/config/sync-status/${project}`)
+      await getJson(baseUrl, `/api/config-files/${project}`)
     })
   }
 })

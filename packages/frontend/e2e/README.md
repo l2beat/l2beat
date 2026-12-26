@@ -166,4 +166,4 @@ and a slot would meet more or less of it by chance.
 
 `packages/discoui` works the same way in the `test-e2e-discoui` job: its
 page suite runs as `--shard N/2`, and the second runner also runs the `l2b`
-backend suite, which takes about 10 s.
+backend suite, which takes about 20 s.

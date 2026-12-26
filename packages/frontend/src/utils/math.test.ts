@@ -10,6 +10,12 @@ describe('math', () => {
       ).toEqual([14, 48, 9, 29])
     })
 
+    it('works for three parts', () => {
+      expect(
+        unifyPercentagesAsIntegers([72.514053, 3.63521, 23.850735]),
+      ).toEqual([72, 4, 24])
+    })
+
     it('works for one third', () => {
       expect(unifyPercentagesAsIntegers([100 / 3, 100 / 3, 100 / 3])).toEqual([
         34, 33, 33,

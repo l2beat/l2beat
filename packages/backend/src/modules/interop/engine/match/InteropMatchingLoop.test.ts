@@ -231,6 +231,51 @@ describe('match', () => {
     expect(result.unsupported.length).toEqual(0)
   })
 
+  it('passes deployed-to-abstract map to plugins', async () => {
+    const Event = createInteropEventType<{ id: string }>('test.Event')
+    const db = new InMemoryEventDb()
+
+    const event = Event.mock({ id: 'a' }, 1)
+    db.addEvent(event)
+
+    const tokenAddress = ChainSpecificAddress.fromLong(
+      'ethereum',
+      '0x1111111111111111111111111111111111111111',
+    )
+    let seen: AbstractTokenRecord | undefined
+
+    const plugin: InteropPlugin = {
+      name: 'mock-plugin' as InteropPluginName,
+      matchTypes: [Event],
+      match(event, _eventDb, deployedToAbstractMap) {
+        if (!Event.checkType(event)) {
+          return
+        }
+        seen = deployedToAbstractMap.get(tokenAddress)
+        return [{ kind: 'InteropIgnore', events: [event] }]
+      },
+    }
+
+    const deployedToAbstractMap = new Map<
+      ChainSpecificAddress,
+      AbstractTokenRecord
+    >([[tokenAddress, TOKEN_A]])
+
+    await match(
+      db,
+      (type) => db.getEvents(type),
+      db.getEventTypes(),
+      db.getEventCount(),
+      [plugin],
+      [],
+      [],
+      Logger.SILENT,
+      deployedToAbstractMap,
+    )
+
+    expect(seen).toEqual(TOKEN_A)
+  })
+
   it('keeps transfers with explicit chain on the missing side', async () => {
     const Event = createInteropEventType<{
       $dstChain: string

@@ -82,6 +82,38 @@ describe(getAverageDuration.name, () => {
     })
   })
 
+  it('uses only transfers with known duration in split mode', () => {
+    const durationSplit = getDurationSplit(
+      interopProject('stargate', {
+        nonMinting: [
+          { label: 'Bus', transferTypes: ['bus'] },
+          { label: 'Taxi', transferTypes: ['taxi'] },
+        ],
+      }),
+      ['nonMinting'],
+    )
+    const result = getAverageDuration(
+      commonInteropData({
+        transferCount: 10,
+        transfersWithDurationCount: 4,
+        totalDurationSum: 200,
+        transferTypeStats: {
+          bus: { transferCount: 1, totalDurationSum: 50 },
+          taxi: { transferCount: 3, totalDurationSum: 150 },
+        },
+      }),
+      durationSplit,
+    )
+
+    expect(result).toEqual({
+      type: 'split',
+      splits: [
+        { label: 'Bus', duration: 50 },
+        { label: 'Taxi', duration: 50 },
+      ],
+    })
+  })
+
   it('returns null in single mode when no transfer has duration', () => {
     const result = getAverageDuration(
       commonInteropData({
