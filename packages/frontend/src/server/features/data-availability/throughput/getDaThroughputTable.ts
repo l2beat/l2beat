@@ -109,7 +109,7 @@ const getDaThroughputTableData = async (daLayerIds: string[]) => {
           const previousRecord = values[daLayer.id]?.at(-2)
 
           const latestThroughput = daLayer.daLayer.throughput
-            ?.sort((a, b) => a.sinceTimestamp - b.sinceTimestamp)
+            ?.toSorted((a, b) => a.sinceTimestamp - b.sinceTimestamp)
             .at(-1)
 
           assert(

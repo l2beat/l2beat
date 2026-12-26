@@ -6,7 +6,7 @@ import {
   ProjectId,
 } from '@l2beat/shared-pure'
 import { expect } from 'earl'
-import { unlinkSync } from 'fs'
+import { rmSync, unlinkSync } from 'fs'
 import { ProjectDatabase } from './ProjectDatabase'
 import type { BaseProject, ProjectScalingInfo } from './types'
 
@@ -126,5 +126,80 @@ describe(ProjectDatabase.name, () => {
       whereNull: [],
     })
     expect(result).toEqual(undefined)
+  })
+
+  // The website keeps one database open and reads megabytes of config per page.
+  // Object identity shows whether a value was parsed again.
+  describe('shareParsedValues', () => {
+    const SHARED_PATH = '/tmp/projectdb-shared.sqlite'
+    const projects: BaseProject[] = ['z', 'a', 'm'].map((id) => ({
+      id: ProjectId(id),
+      slug: `${id}-slug`,
+      name: id,
+      shortName: undefined,
+      addedAt: 0,
+      colors: { primary: { light: `#${id}` }, secondary: { light: '#000' } },
+      milestones: [
+        { title: id, url: '', date: '2024-01-01', type: 'general' as const },
+      ],
+      hasTestnet: id === 'a' ? true : undefined,
+    }))
+    const everything = {
+      select: ['colors', 'milestones', 'archivedAt', 'hasTestnet'] as const,
+      whereNull: [],
+      whereNotNull: [],
+    }
+    let plain: ProjectDatabase
+    let shared: ProjectDatabase
+
+    beforeEach(() => {
+      rmSync(SHARED_PATH, { force: true })
+      plain = new ProjectDatabase(SHARED_PATH)
+      plain.init()
+      projects.forEach((project) => plain.saveProject(project))
+      shared = new ProjectDatabase(SHARED_PATH, { shareParsedValues: true })
+    })
+    after(() => rmSync(SHARED_PATH, { force: true }))
+
+    it('parses each value once, whichever query asks for it', () => {
+      const select = [...everything.select]
+      const all = shared.getProjects({ ...everything, select })
+      const one = shared.getProject({ ...everything, slug: 'a-slug', select })
+      const listed = all.find((project) => project.id === 'a')
+
+      expect(one?.colors ?? {}).toExactlyEqual(listed?.colors ?? {})
+      expect(one?.milestones ?? []).toExactlyEqual(listed?.milestones ?? [])
+      // The project itself is new each time, so callers can still extend it.
+      expect(one === listed).toEqual(false)
+    })
+
+    // Pages list projects in the order they come back, so filters and order
+    // must not depend on the mode. Ids are saved in non-alphabetical order.
+    it('returns the same projects in the same order as without sharing', () => {
+      const select = [...everything.select]
+      const queries = [
+        {},
+        { ids: ['z', 'm', 'a', 'missing'] },
+        { whereNotNull: ['hasTestnet' as const] },
+        { whereNull: ['hasTestnet' as const] },
+      ]
+      for (const query of queries) {
+        const full = { ...everything, select, ...query }
+        expect(shared.getProjects(full)).toEqual(plain.getProjects(full))
+      }
+    })
+
+    // One caller sorting a shared list in place would reorder it on every page
+    // until a restart. Writing at each depth has to throw instead.
+    it('refuses changes to shared values, and allows them without sharing', () => {
+      const query = { ...everything, id: 'a', select: [...everything.select] }
+      const milestones = shared.getProject(query)?.milestones ?? []
+
+      expect(() => milestones.pop()).toThrow(TypeError)
+      expect(Object.isFrozen(milestones[0])).toEqual(true)
+      expect(Object.isFrozen(plain.getProject(query)?.milestones)).toEqual(
+        false,
+      )
+    })
   })
 })

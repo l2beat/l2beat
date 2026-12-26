@@ -87,7 +87,7 @@ export async function getZkCatalogProjectEntry(
   } = getZkCatalogProjectTvs(project, allProjects, tvs)
 
   const sortedMilestones =
-    project.milestones?.sort(
+    project.milestones?.toSorted(
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
     ) ?? []
 
@@ -126,7 +126,10 @@ export async function getZkCatalogProjectEntry(
 
   const sections: ProjectDetailsSection[] = []
 
-  const zkCatalogTvsSection = getZkCatalogTvsSection(project, allProjects)
+  const zkCatalogTvsSection = getZkCatalogTvsSection(
+    { ...project, milestones: sortedMilestones },
+    allProjects,
+  )
   if (zkCatalogTvsSection) {
     sections.push({
       type: 'ZkCatalogTvsSection',
