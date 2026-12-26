@@ -106,6 +106,71 @@ describe(DaService.name, () => {
       })
     })
 
+    it('keeps topic matches in order across known and unknown inboxes', () => {
+      const [base, byTopic, byInbox] = MOCK_ETHEREUM_CONFIGS
+      const blob: EthereumBlob = {
+        type: 'ethereum',
+        daLayer: 'ethereum',
+        inbox: 'ETHEREUM-2-INBOX',
+        sequencer: 'any',
+        topics: ['0x1234'],
+        blockTimestamp: 3600,
+        blockNumber: 1,
+        size: 100n,
+      }
+
+      const { records } = service.generateRecords(
+        [blob, { ...blob, inbox: 'unknown', size: 200n }],
+        [],
+        [base, byInbox, byTopic],
+      )
+
+      expect(records.map((r) => [r.configurationId, r.totalSize])).toEqual([
+        ['eth-1', 300n],
+        ['eth-3', 100n],
+        ['eth-2', 300n],
+      ])
+    })
+
+    it('checks the block and sequencer for each blob sharing an inbox', () => {
+      const blob: EthereumBlob = {
+        type: 'ethereum',
+        daLayer: 'ethereum',
+        inbox: 'shared',
+        sequencer: 'first',
+        topics: [],
+        blockTimestamp: 3600,
+        blockNumber: 1,
+        size: 100n,
+      }
+      const config = {
+        type: 'ethereum' as const,
+        daLayer: ProjectId('ethereum'),
+        projectId: ProjectId('project'),
+        inbox: 'Shared',
+        sinceBlock: 1,
+        sequencers: ['first'],
+      }
+
+      const { records } = service.generateRecords(
+        [
+          blob,
+          { ...blob, blockNumber: 2, size: 200n },
+          { ...blob, blockNumber: 2, sequencer: 'other', size: 400n },
+        ],
+        [],
+        [
+          { ...config, configurationId: 'old', untilBlock: 1 },
+          { ...config, configurationId: 'new', sinceBlock: 2 },
+        ],
+      )
+
+      expect(records.map((r) => [r.configurationId, r.totalSize])).toEqual([
+        ['old', 100n],
+        ['new', 200n],
+      ])
+    })
+
     it('should aggregate per hour and merge with existing records', async () => {
       const TIME = UnixTime.now()
 
