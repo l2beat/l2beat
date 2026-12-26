@@ -19,7 +19,14 @@ export function getCodePaths(
   address: ChainSpecificAddress,
 ): CodePathResult {
   const discoveries = configReader.readDiscoveryWithReferences(project)
+  return getCodePathsFromDiscoveries(configReader, discoveries, address)
+}
 
+export function getCodePathsFromDiscoveries(
+  configReader: ConfigReader,
+  discoveries: DiscoveryOutput[],
+  address: ChainSpecificAddress,
+): CodePathResult {
   for (const discovery of discoveries) {
     const entry = discovery.entries.find((x) => x.address === address)
 
