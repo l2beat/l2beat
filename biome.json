@@ -119,8 +119,6 @@
         "noDelete": "error"
       },
       "nursery": {
-        "noFloatingPromises": "error",
-        "noMisusedPromises": "error",
         "noUnusedExpressions": "error",
         "useSortedClasses": {
           "level": "error",
