@@ -13,10 +13,19 @@ import { flattenContractSource } from '../flatten'
 import { splitSource } from './splitSource'
 
 export type DeployedSource =
-  | { kind: 'flat'; flat: string; aliases: DeployedAliases }
+  | {
+      kind: 'flat'
+      flat: string
+      aliases: DeployedAliases
+      /** The files that declare its units, see unitPaths.ts. */
+      declarations?: () => DeployedDeclarations
+    }
   | { kind: 'unverified' | 'non-solidity' }
 
 export type DeployedAliases = Map<string, Map<string, string>>
+
+/** Unit name to the files of the verified source that declare it. */
+export type DeployedDeclarations = Map<string, { path: string; body: string }[]>
 
 export type GetDeployedSource = (
   address: ChainSpecificAddress,
@@ -45,7 +54,12 @@ export function deployedSourceFromDiscovery(): GetDeployedSource {
     if (flat === undefined) {
       return { kind: 'non-solidity' }
     }
-    return { kind: 'flat', flat, aliases: aliasesByDeclaration(source.files) }
+    return {
+      kind: 'flat',
+      flat,
+      aliases: aliasesByDeclaration(source.files),
+      declarations: () => declarationsByName(source.files),
+    }
   }
 }
 
@@ -73,4 +87,21 @@ function aliasesByDeclaration(files: Record<string, string>): DeployedAliases {
     }
   }
   return aliases
+}
+
+export function declarationsByName(
+  files: Record<string, string>,
+): DeployedDeclarations {
+  const declarations: DeployedDeclarations = new Map()
+  for (const [path, content] of Object.entries(files)) {
+    if (!path.endsWith('.sol')) {
+      continue
+    }
+    for (const [name, { body }] of splitSource(content).declarations) {
+      const declared = declarations.get(name) ?? []
+      declared.push({ path, body })
+      declarations.set(name, declared)
+    }
+  }
+  return declarations
 }

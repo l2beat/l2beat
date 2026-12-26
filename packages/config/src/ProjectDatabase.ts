@@ -80,6 +80,8 @@ const schema = {
   discoveryUpdates: 'TEXT',
   ossificationHistory: 'TEXT',
   auditCoverage: 'TEXT',
+  auditScope: 'TEXT',
+  auditPerimeter: 'TEXT',
   postQuantum: 'TEXT',
   versions: 'TEXT',
 
@@ -215,7 +217,7 @@ export class ProjectDatabase {
     }
     if (query.slugs) {
       parameters.push(...query.slugs)
-      where.push(`id IN (${query.slugs.map((_) => '?').join(', ')})`)
+      where.push(`slug IN (${query.slugs.map((_) => '?').join(', ')})`)
     }
     for (const key of query.whereNull) {
       where.push(`${key} IS NULL`)

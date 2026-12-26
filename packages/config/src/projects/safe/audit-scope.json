@@ -1,0 +1,5567 @@
+{
+  "schema_version": "0.1.0",
+  "project": "safe",
+  "dataset": {
+    "repository": "sergeyshemyakov/audit-dataset",
+    "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
+  },
+  "reports": {
+    "akhunov-gnosis-safe-2018": {
+      "status": "graph",
+      "unlisted": "not-mentioned",
+      "snapshots": [
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "b1a80f23b99c4983229dbb678c9f77895c9d2b70",
+          "nodes": [
+            {
+              "name": "Extension",
+              "kind": "contract",
+              "path": "contracts/Extension.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafe",
+              "kind": "contract",
+              "path": "contracts/GnosisSafe.sol",
+              "state": "included"
+            },
+            {
+              "name": "Migrations",
+              "kind": "contract",
+              "path": "contracts/Migrations.sol",
+              "state": "included"
+            },
+            {
+              "name": "Proxy",
+              "kind": "contract",
+              "path": "contracts/Proxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "ProxyFactory",
+              "kind": "contract",
+              "path": "contracts/ProxyFactory.sol",
+              "state": "included"
+            },
+            {
+              "name": "DailyLimitExtension",
+              "kind": "contract",
+              "path": "contracts/extensions/DailyLimitExtension.sol",
+              "state": "included"
+            },
+            {
+              "name": "SocialRecoveryExtension",
+              "kind": "contract",
+              "path": "contracts/extensions/SocialRecoveryExtension.sol",
+              "state": "included"
+            },
+            {
+              "name": "WhitelistExtension",
+              "kind": "contract",
+              "path": "contracts/extensions/WhitelistExtension.sol",
+              "state": "included"
+            },
+            {
+              "name": "CreateAndAddExtension",
+              "kind": "contract",
+              "path": "contracts/libraries/CreateAndAddExtension.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSend",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSend.sol",
+              "state": "included"
+            }
+          ],
+          "edges": [
+            [0, 1, "uses"],
+            [1, 0, "uses"],
+            [4, 3, "uses"],
+            [5, 0, "inherits"],
+            [5, 1, "uses"],
+            [6, 0, "inherits"],
+            [6, 1, "uses"],
+            [7, 0, "inherits"],
+            [7, 1, "uses"],
+            [8, 0, "uses"]
+          ],
+          "interfaces": 0,
+          "explicitness": {
+            "own": { "named": 10, "total": 10 },
+            "external": { "named": 0, "total": 0 }
+          }
+        },
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "942968d66a4fa200fe9757d02b377dbfc3c88636",
+          "nodes": [
+            {
+              "name": "DelegateConstructorProxy",
+              "kind": "contract",
+              "path": "contracts/DelegateConstructorProxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "Enum",
+              "kind": "contract",
+              "path": "contracts/Enum.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafe",
+              "kind": "contract",
+              "path": "contracts/GnosisSafe.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafePersonalEdition",
+              "kind": "contract",
+              "path": "contracts/GnosisSafePersonalEdition.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeTeamEdition",
+              "kind": "contract",
+              "path": "contracts/GnosisSafeTeamEdition.sol",
+              "state": "included"
+            },
+            {
+              "name": "MasterCopy",
+              "kind": "contract",
+              "path": "contracts/MasterCopy.sol",
+              "state": "included"
+            },
+            {
+              "name": "Migrations",
+              "kind": "contract",
+              "path": "contracts/Migrations.sol",
+              "state": "included"
+            },
+            {
+              "name": "Module",
+              "kind": "contract",
+              "path": "contracts/Module.sol",
+              "state": "included"
+            },
+            {
+              "name": "ModuleManager",
+              "kind": "contract",
+              "path": "contracts/ModuleManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "OwnerManager",
+              "kind": "contract",
+              "path": "contracts/OwnerManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "PayingProxy",
+              "kind": "contract",
+              "path": "contracts/PayingProxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "Proxy",
+              "kind": "contract",
+              "path": "contracts/Proxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "ProxyFactory",
+              "kind": "contract",
+              "path": "contracts/ProxyFactory.sol",
+              "state": "included"
+            },
+            {
+              "name": "SelfAuthorized",
+              "kind": "contract",
+              "path": "contracts/SelfAuthorized.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignatureValidator",
+              "kind": "contract",
+              "path": "contracts/SignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "ERC20Token",
+              "kind": "contract",
+              "path": "contracts/interfaces/ERC20Token.sol",
+              "state": "included"
+            },
+            {
+              "name": "CreateAndAddModules",
+              "kind": "contract",
+              "path": "contracts/libraries/CreateAndAddModules.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSend",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSend.sol",
+              "state": "included"
+            },
+            {
+              "name": "StateChannelModule",
+              "kind": "contract",
+              "path": "contracts/modules/StateChannelModule.sol",
+              "state": "included"
+            }
+          ],
+          "edges": [
+            [0, 11, "inherits"],
+            [2, 8, "inherits"],
+            [2, 9, "inherits"],
+            [3, 5, "inherits"],
+            [3, 2, "inherits"],
+            [3, 14, "inherits"],
+            [3, 1, "uses"],
+            [3, 15, "uses"],
+            [4, 5, "inherits"],
+            [4, 2, "inherits"],
+            [4, 1, "uses"],
+            [5, 13, "inherits"],
+            [7, 5, "inherits"],
+            [7, 8, "uses"],
+            [8, 13, "inherits"],
+            [8, 7, "uses"],
+            [8, 1, "uses"],
+            [9, 13, "inherits"],
+            [10, 0, "inherits"],
+            [10, 15, "uses"],
+            [12, 11, "uses"],
+            [16, 7, "uses"],
+            [18, 7, "inherits"],
+            [18, 14, "inherits"],
+            [18, 1, "uses"],
+            [18, 9, "uses"]
+          ],
+          "interfaces": 0,
+          "explicitness": {
+            "own": { "named": 19, "total": 19 },
+            "external": { "named": 0, "total": 0 }
+          }
+        }
+      ]
+    },
+    "g0-safe-1-1-0": {
+      "status": "graph",
+      "unlisted": "not-mentioned",
+      "snapshots": [
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "1a9e5ce768e134c556770ea50e114fd83666b8a8",
+          "nodes": [
+            {
+              "name": "GnosisSafe",
+              "kind": "contract",
+              "path": "contracts/GnosisSafe.sol",
+              "state": "included"
+            },
+            {
+              "name": "Executor",
+              "kind": "contract",
+              "path": "contracts/base/Executor.sol",
+              "state": "included"
+            },
+            {
+              "name": "FallbackManager",
+              "kind": "contract",
+              "path": "contracts/base/FallbackManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "Module",
+              "kind": "contract",
+              "path": "contracts/base/Module.sol",
+              "state": "included"
+            },
+            {
+              "name": "ModuleManager",
+              "kind": "contract",
+              "path": "contracts/base/ModuleManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "OwnerManager",
+              "kind": "contract",
+              "path": "contracts/base/OwnerManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "Enum",
+              "kind": "contract",
+              "path": "contracts/common/Enum.sol",
+              "state": "included"
+            },
+            {
+              "name": "EtherPaymentFallback",
+              "kind": "contract",
+              "path": "contracts/common/EtherPaymentFallback.sol",
+              "state": "included"
+            },
+            {
+              "name": "MasterCopy",
+              "kind": "contract",
+              "path": "contracts/common/MasterCopy.sol",
+              "state": "included"
+            },
+            {
+              "name": "SecuredTokenTransfer",
+              "kind": "contract",
+              "path": "contracts/common/SecuredTokenTransfer.sol",
+              "state": "included"
+            },
+            {
+              "name": "SelfAuthorized",
+              "kind": "contract",
+              "path": "contracts/common/SelfAuthorized.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignatureDecoder",
+              "kind": "contract",
+              "path": "contracts/common/SignatureDecoder.sol",
+              "state": "included"
+            },
+            {
+              "name": "DefaultCallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/DefaultCallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidatorConstants",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidator",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "CreateAndAddModules",
+              "kind": "contract",
+              "path": "contracts/libraries/CreateAndAddModules.sol",
+              "state": "included"
+            },
+            {
+              "name": "CreateCall",
+              "kind": "contract",
+              "path": "contracts/libraries/CreateCall.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSend",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSend.sol",
+              "state": "included"
+            },
+            {
+              "name": "DailyLimitModule",
+              "kind": "contract",
+              "path": "contracts/modules/DailyLimitModule.sol",
+              "state": "included"
+            },
+            {
+              "name": "SocialRecoveryModule",
+              "kind": "contract",
+              "path": "contracts/modules/SocialRecoveryModule.sol",
+              "state": "included"
+            },
+            {
+              "name": "StateChannelModule",
+              "kind": "contract",
+              "path": "contracts/modules/StateChannelModule.sol",
+              "state": "included"
+            },
+            {
+              "name": "WhitelistModule",
+              "kind": "contract",
+              "path": "contracts/modules/WhitelistModule.sol",
+              "state": "included"
+            },
+            {
+              "name": "DelegateConstructorProxy",
+              "kind": "contract",
+              "path": "contracts/proxies/DelegateConstructorProxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "PayingProxy",
+              "kind": "contract",
+              "path": "contracts/proxies/PayingProxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "Proxy",
+              "kind": "contract",
+              "path": "contracts/proxies/Proxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "ProxyFactory",
+              "kind": "contract",
+              "path": "contracts/proxies/ProxyFactory.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeMath",
+              "kind": "library",
+              "path": "contracts/external/SafeMath.sol",
+              "state": "not-mentioned"
+            }
+          ],
+          "edges": [
+            [0, 8, "inherits"],
+            [0, 4, "inherits"],
+            [0, 5, "inherits"],
+            [0, 11, "inherits"],
+            [0, 9, "inherits"],
+            [0, 13, "inherits"],
+            [0, 2, "inherits"],
+            [0, 26, "uses"],
+            [0, 6, "uses"],
+            [0, 14, "uses"],
+            [1, 6, "uses"],
+            [2, 10, "inherits"],
+            [3, 8, "inherits"],
+            [3, 4, "uses"],
+            [4, 10, "inherits"],
+            [4, 1, "inherits"],
+            [4, 3, "uses"],
+            [4, 6, "uses"],
+            [5, 10, "inherits"],
+            [8, 10, "inherits"],
+            [14, 13, "inherits"],
+            [15, 3, "uses"],
+            [18, 3, "inherits"],
+            [18, 5, "uses"],
+            [18, 6, "uses"],
+            [19, 3, "inherits"],
+            [19, 6, "uses"],
+            [20, 3, "inherits"],
+            [20, 11, "inherits"],
+            [20, 6, "uses"],
+            [20, 5, "uses"],
+            [21, 3, "inherits"],
+            [21, 5, "uses"],
+            [21, 6, "uses"],
+            [22, 24, "inherits"],
+            [23, 22, "inherits"],
+            [23, 9, "inherits"],
+            [25, 24, "uses"]
+          ],
+          "interfaces": 3,
+          "explicitness": {
+            "own": { "named": 26, "total": 27 },
+            "external": { "named": 0, "total": 0 }
+          }
+        }
+      ]
+    },
+    "g0-safe-1-1-1": {
+      "status": "graph",
+      "unlisted": "not-mentioned",
+      "snapshots": [
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "1a9e5ce768e134c556770ea50e114fd83666b8a8",
+          "nodes": [
+            {
+              "name": "GnosisSafe",
+              "kind": "contract",
+              "path": "contracts/GnosisSafe.sol",
+              "state": "included"
+            },
+            {
+              "name": "Executor",
+              "kind": "contract",
+              "path": "contracts/base/Executor.sol",
+              "state": "included"
+            },
+            {
+              "name": "FallbackManager",
+              "kind": "contract",
+              "path": "contracts/base/FallbackManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "Module",
+              "kind": "contract",
+              "path": "contracts/base/Module.sol",
+              "state": "included"
+            },
+            {
+              "name": "ModuleManager",
+              "kind": "contract",
+              "path": "contracts/base/ModuleManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "OwnerManager",
+              "kind": "contract",
+              "path": "contracts/base/OwnerManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "Enum",
+              "kind": "contract",
+              "path": "contracts/common/Enum.sol",
+              "state": "included"
+            },
+            {
+              "name": "EtherPaymentFallback",
+              "kind": "contract",
+              "path": "contracts/common/EtherPaymentFallback.sol",
+              "state": "included"
+            },
+            {
+              "name": "MasterCopy",
+              "kind": "contract",
+              "path": "contracts/common/MasterCopy.sol",
+              "state": "included"
+            },
+            {
+              "name": "SecuredTokenTransfer",
+              "kind": "contract",
+              "path": "contracts/common/SecuredTokenTransfer.sol",
+              "state": "included"
+            },
+            {
+              "name": "SelfAuthorized",
+              "kind": "contract",
+              "path": "contracts/common/SelfAuthorized.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignatureDecoder",
+              "kind": "contract",
+              "path": "contracts/common/SignatureDecoder.sol",
+              "state": "included"
+            },
+            {
+              "name": "DefaultCallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/DefaultCallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidatorConstants",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidator",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "CreateAndAddModules",
+              "kind": "contract",
+              "path": "contracts/libraries/CreateAndAddModules.sol",
+              "state": "included"
+            },
+            {
+              "name": "CreateCall",
+              "kind": "contract",
+              "path": "contracts/libraries/CreateCall.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSend",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSend.sol",
+              "state": "included"
+            },
+            {
+              "name": "DailyLimitModule",
+              "kind": "contract",
+              "path": "contracts/modules/DailyLimitModule.sol",
+              "state": "included"
+            },
+            {
+              "name": "SocialRecoveryModule",
+              "kind": "contract",
+              "path": "contracts/modules/SocialRecoveryModule.sol",
+              "state": "included"
+            },
+            {
+              "name": "StateChannelModule",
+              "kind": "contract",
+              "path": "contracts/modules/StateChannelModule.sol",
+              "state": "included"
+            },
+            {
+              "name": "WhitelistModule",
+              "kind": "contract",
+              "path": "contracts/modules/WhitelistModule.sol",
+              "state": "included"
+            },
+            {
+              "name": "DelegateConstructorProxy",
+              "kind": "contract",
+              "path": "contracts/proxies/DelegateConstructorProxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "PayingProxy",
+              "kind": "contract",
+              "path": "contracts/proxies/PayingProxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "Proxy",
+              "kind": "contract",
+              "path": "contracts/proxies/Proxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "ProxyFactory",
+              "kind": "contract",
+              "path": "contracts/proxies/ProxyFactory.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeMath",
+              "kind": "library",
+              "path": "contracts/external/SafeMath.sol",
+              "state": "not-mentioned"
+            }
+          ],
+          "edges": [
+            [0, 8, "inherits"],
+            [0, 4, "inherits"],
+            [0, 5, "inherits"],
+            [0, 11, "inherits"],
+            [0, 9, "inherits"],
+            [0, 13, "inherits"],
+            [0, 2, "inherits"],
+            [0, 26, "uses"],
+            [0, 6, "uses"],
+            [0, 14, "uses"],
+            [1, 6, "uses"],
+            [2, 10, "inherits"],
+            [3, 8, "inherits"],
+            [3, 4, "uses"],
+            [4, 10, "inherits"],
+            [4, 1, "inherits"],
+            [4, 3, "uses"],
+            [4, 6, "uses"],
+            [5, 10, "inherits"],
+            [8, 10, "inherits"],
+            [14, 13, "inherits"],
+            [15, 3, "uses"],
+            [18, 3, "inherits"],
+            [18, 5, "uses"],
+            [18, 6, "uses"],
+            [19, 3, "inherits"],
+            [19, 6, "uses"],
+            [20, 3, "inherits"],
+            [20, 11, "inherits"],
+            [20, 6, "uses"],
+            [20, 5, "uses"],
+            [21, 3, "inherits"],
+            [21, 5, "uses"],
+            [21, 6, "uses"],
+            [22, 24, "inherits"],
+            [23, 22, "inherits"],
+            [23, 9, "inherits"],
+            [25, 24, "uses"]
+          ],
+          "interfaces": 3,
+          "explicitness": {
+            "own": { "named": 26, "total": 27 },
+            "external": { "named": 0, "total": 0 }
+          }
+        }
+      ]
+    },
+    "g0-safe-gas-validation-1-2-0": {
+      "status": "graph",
+      "unlisted": "not-mentioned",
+      "snapshots": [
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "271921f4b37613b3d49bf33452dbcd81be219247",
+          "nodes": [
+            {
+              "name": "GnosisSafe",
+              "kind": "contract",
+              "path": "contracts/GnosisSafe.sol",
+              "state": "included"
+            },
+            {
+              "name": "ModuleManager",
+              "kind": "contract",
+              "path": "contracts/base/ModuleManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "MasterCopy",
+              "kind": "contract",
+              "path": "contracts/common/MasterCopy.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "OwnerManager",
+              "kind": "contract",
+              "path": "contracts/base/OwnerManager.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "SignatureDecoder",
+              "kind": "contract",
+              "path": "contracts/common/SignatureDecoder.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "SecuredTokenTransfer",
+              "kind": "contract",
+              "path": "contracts/common/SecuredTokenTransfer.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "ISignatureValidatorConstants",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "FallbackManager",
+              "kind": "contract",
+              "path": "contracts/base/FallbackManager.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "GnosisSafeMath",
+              "kind": "library",
+              "path": "contracts/external/GnosisSafeMath.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "Enum",
+              "kind": "contract",
+              "path": "contracts/common/Enum.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "ISignatureValidator",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "SelfAuthorized",
+              "kind": "contract",
+              "path": "contracts/common/SelfAuthorized.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "Executor",
+              "kind": "contract",
+              "path": "contracts/base/Executor.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "Module",
+              "kind": "contract",
+              "path": "contracts/base/Module.sol",
+              "state": "not-mentioned"
+            }
+          ],
+          "edges": [
+            [0, 2, "inherits"],
+            [0, 1, "inherits"],
+            [0, 3, "inherits"],
+            [0, 4, "inherits"],
+            [0, 5, "inherits"],
+            [0, 6, "inherits"],
+            [0, 7, "inherits"],
+            [0, 8, "uses"],
+            [0, 9, "uses"],
+            [0, 10, "uses"],
+            [1, 11, "inherits"],
+            [1, 12, "inherits"],
+            [1, 13, "uses"],
+            [1, 9, "uses"],
+            [2, 11, "inherits"],
+            [3, 11, "inherits"],
+            [7, 11, "inherits"],
+            [10, 6, "inherits"],
+            [12, 9, "uses"],
+            [13, 2, "inherits"],
+            [13, 1, "uses"]
+          ],
+          "interfaces": 0,
+          "explicitness": {
+            "own": { "named": 2, "total": 14 },
+            "external": { "named": 0, "total": 0 }
+          }
+        }
+      ]
+    },
+    "g0-safe-1-3-0-initial": {
+      "status": "graph",
+      "unlisted": "not-mentioned",
+      "snapshots": [
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "4bfc0c8519f1893015d7edfd2c2780fca163c364",
+          "nodes": [
+            {
+              "name": "GnosisSafe",
+              "kind": "contract",
+              "path": "contracts/GnosisSafe.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeL2",
+              "kind": "contract",
+              "path": "contracts/GnosisSafeL2.sol",
+              "state": "included"
+            },
+            {
+              "name": "SimulateTxAccessor",
+              "kind": "contract",
+              "path": "contracts/accessors/SimulateTxAccessor.sol",
+              "state": "included"
+            },
+            {
+              "name": "Executor",
+              "kind": "contract",
+              "path": "contracts/base/Executor.sol",
+              "state": "included"
+            },
+            {
+              "name": "FallbackManager",
+              "kind": "contract",
+              "path": "contracts/base/FallbackManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "GuardManager",
+              "kind": "contract",
+              "path": "contracts/base/GuardManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "ModuleManager",
+              "kind": "contract",
+              "path": "contracts/base/ModuleManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "OwnerManager",
+              "kind": "contract",
+              "path": "contracts/base/OwnerManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "Enum",
+              "kind": "contract",
+              "path": "contracts/common/Enum.sol",
+              "state": "included"
+            },
+            {
+              "name": "EtherPaymentFallback",
+              "kind": "contract",
+              "path": "contracts/common/EtherPaymentFallback.sol",
+              "state": "included"
+            },
+            {
+              "name": "SecuredTokenTransfer",
+              "kind": "contract",
+              "path": "contracts/common/SecuredTokenTransfer.sol",
+              "state": "included"
+            },
+            {
+              "name": "SelfAuthorized",
+              "kind": "contract",
+              "path": "contracts/common/SelfAuthorized.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignatureDecoder",
+              "kind": "contract",
+              "path": "contracts/common/SignatureDecoder.sol",
+              "state": "included"
+            },
+            {
+              "name": "Singleton",
+              "kind": "contract",
+              "path": "contracts/common/Singleton.sol",
+              "state": "included"
+            },
+            {
+              "name": "StorageAccessible",
+              "kind": "contract",
+              "path": "contracts/common/StorageAccessible.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeMath",
+              "kind": "library",
+              "path": "contracts/external/GnosisSafeMath.sol",
+              "state": "included"
+            },
+            {
+              "name": "DelegateCallTransactionGuard",
+              "kind": "contract",
+              "path": "contracts/guards/DelegateCallTransactionGuard.sol",
+              "state": "included"
+            },
+            {
+              "name": "CompatibilityFallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "DefaultCallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/DefaultCallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "HandlerContext",
+              "kind": "contract",
+              "path": "contracts/handler/HandlerContext.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidatorConstants",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidator",
+              "kind": "abstract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "CreateCall",
+              "kind": "contract",
+              "path": "contracts/libraries/CreateCall.sol",
+              "state": "included"
+            },
+            {
+              "name": "Migration",
+              "kind": "contract",
+              "path": "contracts/libraries/Migrate_1_3_0_to_1_2_0.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSend",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSend.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSendCallOnly",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSendCallOnly.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeProxy",
+              "kind": "contract",
+              "path": "contracts/proxies/GnosisSafeProxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeProxyFactory",
+              "kind": "contract",
+              "path": "contracts/proxies/GnosisSafeProxyFactory.sol",
+              "state": "included"
+            }
+          ],
+          "edges": [
+            [0, 9, "inherits"],
+            [0, 13, "inherits"],
+            [0, 6, "inherits"],
+            [0, 7, "inherits"],
+            [0, 12, "inherits"],
+            [0, 10, "inherits"],
+            [0, 20, "inherits"],
+            [0, 4, "inherits"],
+            [0, 14, "inherits"],
+            [0, 5, "inherits"],
+            [0, 15, "uses"],
+            [0, 8, "uses"],
+            [0, 21, "uses"],
+            [1, 0, "inherits"],
+            [1, 8, "uses"],
+            [2, 3, "inherits"],
+            [2, 8, "uses"],
+            [3, 8, "uses"],
+            [4, 11, "inherits"],
+            [5, 11, "inherits"],
+            [6, 11, "inherits"],
+            [6, 3, "inherits"],
+            [6, 8, "uses"],
+            [7, 11, "inherits"],
+            [16, 8, "uses"],
+            [17, 18, "inherits"],
+            [17, 21, "inherits"],
+            [17, 0, "uses"],
+            [21, 20, "inherits"],
+            [27, 26, "uses"]
+          ],
+          "interfaces": 8,
+          "explicitness": {
+            "own": { "named": 28, "total": 28 },
+            "external": { "named": 0, "total": 0 }
+          }
+        }
+      ]
+    },
+    "g0-safe-1-3-0-final": {
+      "status": "graph",
+      "unlisted": "not-mentioned",
+      "snapshots": [
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "ad6c7355d5bdf4f7fa348fbfcb9f07431769a3c9",
+          "nodes": [
+            {
+              "name": "GnosisSafe",
+              "kind": "contract",
+              "path": "contracts/GnosisSafe.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeL2",
+              "kind": "contract",
+              "path": "contracts/GnosisSafeL2.sol",
+              "state": "included"
+            },
+            {
+              "name": "SimulateTxAccessor",
+              "kind": "contract",
+              "path": "contracts/accessors/SimulateTxAccessor.sol",
+              "state": "included"
+            },
+            {
+              "name": "Executor",
+              "kind": "contract",
+              "path": "contracts/base/Executor.sol",
+              "state": "included"
+            },
+            {
+              "name": "FallbackManager",
+              "kind": "contract",
+              "path": "contracts/base/FallbackManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "GuardManager",
+              "kind": "contract",
+              "path": "contracts/base/GuardManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "ModuleManager",
+              "kind": "contract",
+              "path": "contracts/base/ModuleManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "OwnerManager",
+              "kind": "contract",
+              "path": "contracts/base/OwnerManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "Enum",
+              "kind": "contract",
+              "path": "contracts/common/Enum.sol",
+              "state": "included"
+            },
+            {
+              "name": "EtherPaymentFallback",
+              "kind": "contract",
+              "path": "contracts/common/EtherPaymentFallback.sol",
+              "state": "included"
+            },
+            {
+              "name": "SecuredTokenTransfer",
+              "kind": "contract",
+              "path": "contracts/common/SecuredTokenTransfer.sol",
+              "state": "included"
+            },
+            {
+              "name": "SelfAuthorized",
+              "kind": "contract",
+              "path": "contracts/common/SelfAuthorized.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignatureDecoder",
+              "kind": "contract",
+              "path": "contracts/common/SignatureDecoder.sol",
+              "state": "included"
+            },
+            {
+              "name": "Singleton",
+              "kind": "contract",
+              "path": "contracts/common/Singleton.sol",
+              "state": "included"
+            },
+            {
+              "name": "StorageAccessible",
+              "kind": "contract",
+              "path": "contracts/common/StorageAccessible.sol",
+              "state": "included"
+            },
+            {
+              "name": "DebugTransactionGuard",
+              "kind": "contract",
+              "path": "contracts/examples/guards/DebugTransactionGuard.sol",
+              "state": "included"
+            },
+            {
+              "name": "DelegateCallTransactionGuard",
+              "kind": "contract",
+              "path": "contracts/examples/guards/DelegateCallTransactionGuard.sol",
+              "state": "included"
+            },
+            {
+              "name": "ReentrencyTransactionGuard",
+              "kind": "contract",
+              "path": "contracts/examples/guards/ReentrencyTransactionGuard.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeStorage",
+              "kind": "contract",
+              "path": "contracts/examples/libraries/GnosisSafeStorage.sol",
+              "state": "included"
+            },
+            {
+              "name": "Migration",
+              "kind": "contract",
+              "path": "contracts/examples/libraries/Migrate_1_3_0_to_1_2_0.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignMessageLib",
+              "kind": "contract",
+              "path": "contracts/examples/libraries/SignMessage.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeMath",
+              "kind": "library",
+              "path": "contracts/external/GnosisSafeMath.sol",
+              "state": "included"
+            },
+            {
+              "name": "CompatibilityFallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "DefaultCallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/DefaultCallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "HandlerContext",
+              "kind": "contract",
+              "path": "contracts/handler/HandlerContext.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidatorConstants",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidator",
+              "kind": "abstract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "CreateCall",
+              "kind": "contract",
+              "path": "contracts/libraries/CreateCall.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSend",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSend.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSendCallOnly",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSendCallOnly.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeProxy",
+              "kind": "contract",
+              "path": "contracts/proxies/GnosisSafeProxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeProxyFactory",
+              "kind": "contract",
+              "path": "contracts/proxies/GnosisSafeProxyFactory.sol",
+              "state": "included"
+            }
+          ],
+          "edges": [
+            [0, 9, "inherits"],
+            [0, 13, "inherits"],
+            [0, 6, "inherits"],
+            [0, 7, "inherits"],
+            [0, 12, "inherits"],
+            [0, 10, "inherits"],
+            [0, 25, "inherits"],
+            [0, 4, "inherits"],
+            [0, 14, "inherits"],
+            [0, 5, "inherits"],
+            [0, 21, "uses"],
+            [0, 8, "uses"],
+            [0, 26, "uses"],
+            [1, 0, "inherits"],
+            [1, 8, "uses"],
+            [2, 3, "inherits"],
+            [2, 8, "uses"],
+            [3, 8, "uses"],
+            [4, 11, "inherits"],
+            [5, 11, "inherits"],
+            [6, 11, "inherits"],
+            [6, 3, "inherits"],
+            [6, 8, "uses"],
+            [7, 11, "inherits"],
+            [15, 8, "uses"],
+            [15, 0, "uses"],
+            [16, 8, "uses"],
+            [17, 8, "uses"],
+            [19, 18, "inherits"],
+            [20, 18, "inherits"],
+            [20, 0, "uses"],
+            [22, 23, "inherits"],
+            [22, 26, "inherits"],
+            [22, 0, "uses"],
+            [26, 25, "inherits"],
+            [31, 30, "uses"]
+          ],
+          "interfaces": 8,
+          "explicitness": {
+            "own": { "named": 32, "total": 32 },
+            "external": { "named": 0, "total": 0 }
+          }
+        }
+      ]
+    },
+    "certora-safe-1-3-0": {
+      "status": "graph",
+      "unlisted": "not-mentioned",
+      "snapshots": [
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+          "nodes": [
+            {
+              "name": "GnosisSafe",
+              "kind": "contract",
+              "path": "contracts/GnosisSafe.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeL2",
+              "kind": "contract",
+              "path": "contracts/GnosisSafeL2.sol",
+              "state": "included"
+            },
+            {
+              "name": "SimulateTxAccessor",
+              "kind": "contract",
+              "path": "contracts/accessors/SimulateTxAccessor.sol",
+              "state": "included"
+            },
+            {
+              "name": "Executor",
+              "kind": "contract",
+              "path": "contracts/base/Executor.sol",
+              "state": "included"
+            },
+            {
+              "name": "FallbackManager",
+              "kind": "contract",
+              "path": "contracts/base/FallbackManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "GuardManager",
+              "kind": "contract",
+              "path": "contracts/base/GuardManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "ModuleManager",
+              "kind": "contract",
+              "path": "contracts/base/ModuleManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "OwnerManager",
+              "kind": "contract",
+              "path": "contracts/base/OwnerManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "Enum",
+              "kind": "contract",
+              "path": "contracts/common/Enum.sol",
+              "state": "included"
+            },
+            {
+              "name": "EtherPaymentFallback",
+              "kind": "contract",
+              "path": "contracts/common/EtherPaymentFallback.sol",
+              "state": "included"
+            },
+            {
+              "name": "SecuredTokenTransfer",
+              "kind": "contract",
+              "path": "contracts/common/SecuredTokenTransfer.sol",
+              "state": "included"
+            },
+            {
+              "name": "SelfAuthorized",
+              "kind": "contract",
+              "path": "contracts/common/SelfAuthorized.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignatureDecoder",
+              "kind": "contract",
+              "path": "contracts/common/SignatureDecoder.sol",
+              "state": "included"
+            },
+            {
+              "name": "Singleton",
+              "kind": "contract",
+              "path": "contracts/common/Singleton.sol",
+              "state": "included"
+            },
+            {
+              "name": "StorageAccessible",
+              "kind": "contract",
+              "path": "contracts/common/StorageAccessible.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeMath",
+              "kind": "library",
+              "path": "contracts/external/GnosisSafeMath.sol",
+              "state": "included"
+            },
+            {
+              "name": "CompatibilityFallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "DefaultCallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/DefaultCallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "HandlerContext",
+              "kind": "contract",
+              "path": "contracts/handler/HandlerContext.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidatorConstants",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidator",
+              "kind": "abstract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "CreateCall",
+              "kind": "contract",
+              "path": "contracts/libraries/CreateCall.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeStorage",
+              "kind": "contract",
+              "path": "contracts/libraries/GnosisSafeStorage.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSend",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSend.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSendCallOnly",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSendCallOnly.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignMessageLib",
+              "kind": "contract",
+              "path": "contracts/libraries/SignMessageLib.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeProxy",
+              "kind": "contract",
+              "path": "contracts/proxies/GnosisSafeProxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeProxyFactory",
+              "kind": "contract",
+              "path": "contracts/proxies/GnosisSafeProxyFactory.sol",
+              "state": "included"
+            }
+          ],
+          "edges": [
+            [0, 9, "inherits"],
+            [0, 13, "inherits"],
+            [0, 6, "inherits"],
+            [0, 7, "inherits"],
+            [0, 12, "inherits"],
+            [0, 10, "inherits"],
+            [0, 19, "inherits"],
+            [0, 4, "inherits"],
+            [0, 14, "inherits"],
+            [0, 5, "inherits"],
+            [0, 15, "uses"],
+            [0, 8, "uses"],
+            [0, 20, "uses"],
+            [1, 0, "inherits"],
+            [1, 8, "uses"],
+            [2, 3, "inherits"],
+            [2, 8, "uses"],
+            [3, 8, "uses"],
+            [4, 11, "inherits"],
+            [5, 11, "inherits"],
+            [6, 11, "inherits"],
+            [6, 3, "inherits"],
+            [6, 8, "uses"],
+            [7, 11, "inherits"],
+            [16, 17, "inherits"],
+            [16, 20, "inherits"],
+            [16, 0, "uses"],
+            [20, 19, "inherits"],
+            [25, 22, "inherits"],
+            [25, 0, "uses"],
+            [27, 26, "uses"]
+          ],
+          "interfaces": 8,
+          "explicitness": {
+            "own": { "named": 28, "total": 28 },
+            "external": { "named": 0, "total": 0 }
+          }
+        }
+      ]
+    },
+    "nethermind-safe-1-3-0": {
+      "status": "graph",
+      "unlisted": "not-mentioned",
+      "snapshots": [
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+          "nodes": [
+            {
+              "name": "GnosisSafe",
+              "kind": "contract",
+              "path": "contracts/GnosisSafe.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeL2",
+              "kind": "contract",
+              "path": "contracts/GnosisSafeL2.sol",
+              "state": "included"
+            },
+            {
+              "name": "SimulateTxAccessor",
+              "kind": "contract",
+              "path": "contracts/accessors/SimulateTxAccessor.sol",
+              "state": "included"
+            },
+            {
+              "name": "Executor",
+              "kind": "contract",
+              "path": "contracts/base/Executor.sol",
+              "state": "included"
+            },
+            {
+              "name": "FallbackManager",
+              "kind": "contract",
+              "path": "contracts/base/FallbackManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "GuardManager",
+              "kind": "contract",
+              "path": "contracts/base/GuardManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "ModuleManager",
+              "kind": "contract",
+              "path": "contracts/base/ModuleManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "OwnerManager",
+              "kind": "contract",
+              "path": "contracts/base/OwnerManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "Enum",
+              "kind": "contract",
+              "path": "contracts/common/Enum.sol",
+              "state": "included"
+            },
+            {
+              "name": "EtherPaymentFallback",
+              "kind": "contract",
+              "path": "contracts/common/EtherPaymentFallback.sol",
+              "state": "included"
+            },
+            {
+              "name": "SecuredTokenTransfer",
+              "kind": "contract",
+              "path": "contracts/common/SecuredTokenTransfer.sol",
+              "state": "included"
+            },
+            {
+              "name": "SelfAuthorized",
+              "kind": "contract",
+              "path": "contracts/common/SelfAuthorized.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignatureDecoder",
+              "kind": "contract",
+              "path": "contracts/common/SignatureDecoder.sol",
+              "state": "included"
+            },
+            {
+              "name": "Singleton",
+              "kind": "contract",
+              "path": "contracts/common/Singleton.sol",
+              "state": "included"
+            },
+            {
+              "name": "StorageAccessible",
+              "kind": "contract",
+              "path": "contracts/common/StorageAccessible.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeMath",
+              "kind": "library",
+              "path": "contracts/external/GnosisSafeMath.sol",
+              "state": "included"
+            },
+            {
+              "name": "CompatibilityFallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "DefaultCallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/DefaultCallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "HandlerContext",
+              "kind": "contract",
+              "path": "contracts/handler/HandlerContext.sol",
+              "state": "included"
+            },
+            {
+              "name": "CreateCall",
+              "kind": "contract",
+              "path": "contracts/libraries/CreateCall.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeStorage",
+              "kind": "contract",
+              "path": "contracts/libraries/GnosisSafeStorage.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSend",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSend.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSendCallOnly",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSendCallOnly.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignMessageLib",
+              "kind": "contract",
+              "path": "contracts/libraries/SignMessageLib.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeProxy",
+              "kind": "contract",
+              "path": "contracts/proxies/GnosisSafeProxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeProxyFactory",
+              "kind": "contract",
+              "path": "contracts/proxies/GnosisSafeProxyFactory.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidatorConstants",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "ISignatureValidator",
+              "kind": "abstract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "not-mentioned"
+            }
+          ],
+          "edges": [
+            [0, 9, "inherits"],
+            [0, 13, "inherits"],
+            [0, 6, "inherits"],
+            [0, 7, "inherits"],
+            [0, 12, "inherits"],
+            [0, 10, "inherits"],
+            [0, 26, "inherits"],
+            [0, 4, "inherits"],
+            [0, 14, "inherits"],
+            [0, 5, "inherits"],
+            [0, 15, "uses"],
+            [0, 8, "uses"],
+            [0, 27, "uses"],
+            [1, 0, "inherits"],
+            [1, 8, "uses"],
+            [2, 3, "inherits"],
+            [2, 8, "uses"],
+            [3, 8, "uses"],
+            [4, 11, "inherits"],
+            [5, 11, "inherits"],
+            [6, 11, "inherits"],
+            [6, 3, "inherits"],
+            [6, 8, "uses"],
+            [7, 11, "inherits"],
+            [16, 17, "inherits"],
+            [16, 27, "inherits"],
+            [16, 0, "uses"],
+            [23, 20, "inherits"],
+            [23, 0, "uses"],
+            [25, 24, "uses"],
+            [27, 26, "inherits"]
+          ],
+          "interfaces": 7,
+          "explicitness": {
+            "own": { "named": 26, "total": 28 },
+            "external": { "named": 0, "total": 0 }
+          }
+        }
+      ]
+    },
+    "ackee-safe-1-4-0": {
+      "status": "graph",
+      "unlisted": "not-mentioned",
+      "snapshots": [
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "eb93dbb0f62e2dc1b308ac4c110038062df0a8c9",
+          "nodes": [
+            {
+              "name": "Safe",
+              "kind": "contract",
+              "path": "contracts/Safe.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeL2",
+              "kind": "contract",
+              "path": "contracts/SafeL2.sol",
+              "state": "included"
+            },
+            {
+              "name": "Executor",
+              "kind": "abstract",
+              "path": "contracts/base/Executor.sol",
+              "state": "included"
+            },
+            {
+              "name": "FallbackManager",
+              "kind": "abstract",
+              "path": "contracts/base/FallbackManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "BaseGuard",
+              "kind": "abstract",
+              "path": "contracts/base/GuardManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "GuardManager",
+              "kind": "abstract",
+              "path": "contracts/base/GuardManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "ModuleManager",
+              "kind": "abstract",
+              "path": "contracts/base/ModuleManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "OwnerManager",
+              "kind": "abstract",
+              "path": "contracts/base/OwnerManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "Enum",
+              "kind": "abstract",
+              "path": "contracts/common/Enum.sol",
+              "state": "included"
+            },
+            {
+              "name": "NativeCurrencyPaymentFallback",
+              "kind": "abstract",
+              "path": "contracts/common/NativeCurrencyPaymentFallback.sol",
+              "state": "included"
+            },
+            {
+              "name": "SecuredTokenTransfer",
+              "kind": "abstract",
+              "path": "contracts/common/SecuredTokenTransfer.sol",
+              "state": "included"
+            },
+            {
+              "name": "SelfAuthorized",
+              "kind": "abstract",
+              "path": "contracts/common/SelfAuthorized.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignatureDecoder",
+              "kind": "abstract",
+              "path": "contracts/common/SignatureDecoder.sol",
+              "state": "included"
+            },
+            {
+              "name": "Singleton",
+              "kind": "abstract",
+              "path": "contracts/common/Singleton.sol",
+              "state": "included"
+            },
+            {
+              "name": "StorageAccessible",
+              "kind": "abstract",
+              "path": "contracts/common/StorageAccessible.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeMath",
+              "kind": "library",
+              "path": "contracts/external/SafeMath.sol",
+              "state": "included"
+            },
+            {
+              "name": "CompatibilityFallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "TokenCallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/TokenCallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidatorConstants",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidator",
+              "kind": "abstract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSendCallOnly",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSendCallOnly.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeStorage",
+              "kind": "contract",
+              "path": "contracts/libraries/SafeStorage.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignMessageLib",
+              "kind": "contract",
+              "path": "contracts/libraries/SignMessageLib.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeProxy",
+              "kind": "contract",
+              "path": "contracts/proxies/SafeProxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeProxyFactory",
+              "kind": "contract",
+              "path": "contracts/proxies/SafeProxyFactory.sol",
+              "state": "included"
+            }
+          ],
+          "edges": [
+            [0, 13, "inherits"],
+            [0, 9, "inherits"],
+            [0, 6, "inherits"],
+            [0, 7, "inherits"],
+            [0, 12, "inherits"],
+            [0, 10, "inherits"],
+            [0, 18, "inherits"],
+            [0, 3, "inherits"],
+            [0, 14, "inherits"],
+            [0, 5, "inherits"],
+            [0, 15, "uses"],
+            [0, 8, "uses"],
+            [0, 19, "uses"],
+            [1, 0, "inherits"],
+            [1, 8, "uses"],
+            [2, 8, "uses"],
+            [3, 11, "inherits"],
+            [5, 11, "inherits"],
+            [6, 11, "inherits"],
+            [6, 2, "inherits"],
+            [6, 8, "uses"],
+            [7, 11, "inherits"],
+            [16, 17, "inherits"],
+            [16, 19, "inherits"],
+            [16, 0, "uses"],
+            [19, 18, "inherits"],
+            [22, 21, "inherits"],
+            [22, 0, "uses"],
+            [24, 23, "uses"]
+          ],
+          "interfaces": 7,
+          "explicitness": {
+            "own": { "named": 25, "total": 25 },
+            "external": { "named": 0, "total": 0 }
+          }
+        }
+      ]
+    },
+    "ackee-safe-1-5-0": {
+      "status": "graph",
+      "unlisted": "not-mentioned",
+      "snapshots": [
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "b115c4c5fe23dca6aefeeccc73d312ddd23322c2",
+          "nodes": [
+            {
+              "name": "Safe",
+              "kind": "contract",
+              "path": "contracts/Safe.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeL2",
+              "kind": "contract",
+              "path": "contracts/SafeL2.sol",
+              "state": "included"
+            },
+            {
+              "name": "SimulateTxAccessor",
+              "kind": "contract",
+              "path": "contracts/accessors/SimulateTxAccessor.sol",
+              "state": "included"
+            },
+            {
+              "name": "Executor",
+              "kind": "abstract",
+              "path": "contracts/base/Executor.sol",
+              "state": "included"
+            },
+            {
+              "name": "FallbackManager",
+              "kind": "abstract",
+              "path": "contracts/base/FallbackManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "BaseTransactionGuard",
+              "kind": "abstract",
+              "path": "contracts/base/GuardManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "GuardManager",
+              "kind": "abstract",
+              "path": "contracts/base/GuardManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "BaseModuleGuard",
+              "kind": "abstract",
+              "path": "contracts/base/ModuleManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "ModuleManager",
+              "kind": "abstract",
+              "path": "contracts/base/ModuleManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "OwnerManager",
+              "kind": "abstract",
+              "path": "contracts/base/OwnerManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "NativeCurrencyPaymentFallback",
+              "kind": "abstract",
+              "path": "contracts/common/NativeCurrencyPaymentFallback.sol",
+              "state": "included"
+            },
+            {
+              "name": "SecuredTokenTransfer",
+              "kind": "abstract",
+              "path": "contracts/common/SecuredTokenTransfer.sol",
+              "state": "included"
+            },
+            {
+              "name": "SelfAuthorized",
+              "kind": "abstract",
+              "path": "contracts/common/SelfAuthorized.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignatureDecoder",
+              "kind": "abstract",
+              "path": "contracts/common/SignatureDecoder.sol",
+              "state": "included"
+            },
+            {
+              "name": "Singleton",
+              "kind": "abstract",
+              "path": "contracts/common/Singleton.sol",
+              "state": "included"
+            },
+            {
+              "name": "StorageAccessible",
+              "kind": "abstract",
+              "path": "contracts/common/StorageAccessible.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeMath",
+              "kind": "library",
+              "path": "contracts/external/SafeMath.sol",
+              "state": "included"
+            },
+            {
+              "name": "CompatibilityFallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "ExtensibleFallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/ExtensibleFallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "HandlerContext",
+              "kind": "abstract",
+              "path": "contracts/handler/HandlerContext.sol",
+              "state": "included"
+            },
+            {
+              "name": "TokenCallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/TokenCallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "ERC165Handler",
+              "kind": "abstract",
+              "path": "contracts/handler/extensible/ERC165Handler.sol",
+              "state": "included"
+            },
+            {
+              "name": "ExtensibleBase",
+              "kind": "abstract",
+              "path": "contracts/handler/extensible/ExtensibleBase.sol",
+              "state": "included"
+            },
+            {
+              "name": "FallbackHandler",
+              "kind": "abstract",
+              "path": "contracts/handler/extensible/FallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "MarshalLib",
+              "kind": "library",
+              "path": "contracts/handler/extensible/MarshalLib.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignatureVerifierMuxer",
+              "kind": "abstract",
+              "path": "contracts/handler/extensible/SignatureVerifierMuxer.sol",
+              "state": "included"
+            },
+            {
+              "name": "EIP712",
+              "kind": "library",
+              "path": "contracts/handler/extensible/SignatureVerifierMuxer.sol",
+              "state": "included"
+            },
+            {
+              "name": "TokenCallbacks",
+              "kind": "abstract",
+              "path": "contracts/handler/extensible/TokenCallbacks.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidatorConstants",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidator",
+              "kind": "abstract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "CreateCall",
+              "kind": "contract",
+              "path": "contracts/libraries/CreateCall.sol",
+              "state": "included"
+            },
+            {
+              "name": "Enum",
+              "kind": "library",
+              "path": "contracts/libraries/Enum.sol",
+              "state": "included"
+            },
+            {
+              "name": "ErrorMessage",
+              "kind": "abstract",
+              "path": "contracts/libraries/ErrorMessage.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSend",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSend.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSendCallOnly",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSendCallOnly.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeMigration",
+              "kind": "contract",
+              "path": "contracts/libraries/SafeMigration.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeStorage",
+              "kind": "contract",
+              "path": "contracts/libraries/SafeStorage.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeToL2Migration",
+              "kind": "contract",
+              "path": "contracts/libraries/SafeToL2Migration.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeToL2Setup",
+              "kind": "contract",
+              "path": "contracts/libraries/SafeToL2Setup.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignMessageLib",
+              "kind": "contract",
+              "path": "contracts/libraries/SignMessageLib.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeProxy",
+              "kind": "contract",
+              "path": "contracts/proxies/SafeProxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeProxyFactory",
+              "kind": "contract",
+              "path": "contracts/proxies/SafeProxyFactory.sol",
+              "state": "included"
+            }
+          ],
+          "edges": [
+            [0, 14, "inherits"],
+            [0, 10, "inherits"],
+            [0, 8, "inherits"],
+            [0, 6, "inherits"],
+            [0, 9, "inherits"],
+            [0, 13, "inherits"],
+            [0, 11, "inherits"],
+            [0, 28, "inherits"],
+            [0, 4, "inherits"],
+            [0, 15, "inherits"],
+            [0, 16, "uses"],
+            [0, 31, "uses"],
+            [0, 29, "uses"],
+            [1, 0, "inherits"],
+            [1, 31, "uses"],
+            [2, 3, "inherits"],
+            [2, 31, "uses"],
+            [3, 31, "uses"],
+            [4, 12, "inherits"],
+            [6, 12, "inherits"],
+            [8, 12, "inherits"],
+            [8, 3, "inherits"],
+            [8, 31, "uses"],
+            [9, 12, "inherits"],
+            [12, 32, "inherits"],
+            [17, 20, "inherits"],
+            [17, 29, "inherits"],
+            [17, 19, "inherits"],
+            [18, 23, "inherits"],
+            [18, 25, "inherits"],
+            [18, 27, "inherits"],
+            [18, 21, "inherits"],
+            [21, 22, "inherits"],
+            [21, 24, "uses"],
+            [22, 19, "inherits"],
+            [22, 24, "uses"],
+            [23, 22, "inherits"],
+            [25, 22, "inherits"],
+            [25, 26, "uses"],
+            [27, 22, "inherits"],
+            [29, 28, "inherits"],
+            [35, 36, "inherits"],
+            [37, 36, "inherits"],
+            [37, 31, "uses"],
+            [38, 36, "inherits"],
+            [39, 36, "inherits"],
+            [41, 40, "uses"]
+          ],
+          "interfaces": 21,
+          "explicitness": {
+            "own": { "named": 42, "total": 42 },
+            "external": { "named": 0, "total": 0 }
+          }
+        },
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+          "nodes": [
+            {
+              "name": "CompatibilityFallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "TokenCallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/TokenCallbackHandler.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "ISignatureValidator",
+              "kind": "abstract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "HandlerContext",
+              "kind": "abstract",
+              "path": "contracts/handler/HandlerContext.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "ISignatureValidatorConstants",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "not-mentioned"
+            }
+          ],
+          "edges": [
+            [0, 1, "inherits"],
+            [0, 2, "inherits"],
+            [0, 3, "inherits"],
+            [2, 4, "inherits"]
+          ],
+          "interfaces": 5,
+          "explicitness": {
+            "own": { "named": 1, "total": 5 },
+            "external": { "named": 0, "total": 0 }
+          }
+        }
+      ]
+    },
+    "akhunov-audit-results-note": {
+      "status": "graph",
+      "unlisted": "not-mentioned",
+      "snapshots": [
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "942968d66a4fa200fe9757d02b377dbfc3c88636",
+          "nodes": [
+            {
+              "name": "DelegateConstructorProxy",
+              "kind": "contract",
+              "path": "contracts/DelegateConstructorProxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "Enum",
+              "kind": "contract",
+              "path": "contracts/Enum.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafe",
+              "kind": "contract",
+              "path": "contracts/GnosisSafe.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafePersonalEdition",
+              "kind": "contract",
+              "path": "contracts/GnosisSafePersonalEdition.sol",
+              "state": "included"
+            },
+            {
+              "name": "GnosisSafeTeamEdition",
+              "kind": "contract",
+              "path": "contracts/GnosisSafeTeamEdition.sol",
+              "state": "included"
+            },
+            {
+              "name": "MasterCopy",
+              "kind": "contract",
+              "path": "contracts/MasterCopy.sol",
+              "state": "included"
+            },
+            {
+              "name": "Migrations",
+              "kind": "contract",
+              "path": "contracts/Migrations.sol",
+              "state": "included"
+            },
+            {
+              "name": "Module",
+              "kind": "contract",
+              "path": "contracts/Module.sol",
+              "state": "included"
+            },
+            {
+              "name": "ModuleManager",
+              "kind": "contract",
+              "path": "contracts/ModuleManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "OwnerManager",
+              "kind": "contract",
+              "path": "contracts/OwnerManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "PayingProxy",
+              "kind": "contract",
+              "path": "contracts/PayingProxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "Proxy",
+              "kind": "contract",
+              "path": "contracts/Proxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "ProxyFactory",
+              "kind": "contract",
+              "path": "contracts/ProxyFactory.sol",
+              "state": "included"
+            },
+            {
+              "name": "SelfAuthorized",
+              "kind": "contract",
+              "path": "contracts/SelfAuthorized.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignatureValidator",
+              "kind": "contract",
+              "path": "contracts/SignatureValidator.sol",
+              "state": "included"
+            },
+            {
+              "name": "ERC20Token",
+              "kind": "contract",
+              "path": "contracts/interfaces/ERC20Token.sol",
+              "state": "included"
+            },
+            {
+              "name": "CreateAndAddModules",
+              "kind": "contract",
+              "path": "contracts/libraries/CreateAndAddModules.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSend",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSend.sol",
+              "state": "included"
+            },
+            {
+              "name": "DailyLimitModule",
+              "kind": "contract",
+              "path": "contracts/modules/DailyLimitModule.sol",
+              "state": "included"
+            },
+            {
+              "name": "SocialRecoveryModule",
+              "kind": "contract",
+              "path": "contracts/modules/SocialRecoveryModule.sol",
+              "state": "included"
+            },
+            {
+              "name": "StateChannelModule",
+              "kind": "contract",
+              "path": "contracts/modules/StateChannelModule.sol",
+              "state": "included"
+            },
+            {
+              "name": "WhitelistModule",
+              "kind": "contract",
+              "path": "contracts/modules/WhitelistModule.sol",
+              "state": "included"
+            }
+          ],
+          "edges": [
+            [0, 11, "inherits"],
+            [2, 8, "inherits"],
+            [2, 9, "inherits"],
+            [3, 5, "inherits"],
+            [3, 2, "inherits"],
+            [3, 14, "inherits"],
+            [3, 1, "uses"],
+            [3, 15, "uses"],
+            [4, 5, "inherits"],
+            [4, 2, "inherits"],
+            [4, 1, "uses"],
+            [5, 13, "inherits"],
+            [7, 5, "inherits"],
+            [7, 8, "uses"],
+            [8, 13, "inherits"],
+            [8, 7, "uses"],
+            [8, 1, "uses"],
+            [9, 13, "inherits"],
+            [10, 0, "inherits"],
+            [10, 15, "uses"],
+            [12, 11, "uses"],
+            [16, 7, "uses"],
+            [18, 7, "inherits"],
+            [18, 9, "uses"],
+            [18, 1, "uses"],
+            [19, 7, "inherits"],
+            [19, 1, "uses"],
+            [20, 7, "inherits"],
+            [20, 14, "inherits"],
+            [20, 1, "uses"],
+            [20, 9, "uses"],
+            [21, 7, "inherits"],
+            [21, 9, "uses"],
+            [21, 1, "uses"]
+          ],
+          "interfaces": 0,
+          "explicitness": {
+            "own": { "named": 22, "total": 22 },
+            "external": { "named": 0, "total": 0 }
+          }
+        }
+      ]
+    },
+    "runtime-verification-safe-1-0-0": {
+      "status": "partial",
+      "unlisted": "not-mentioned",
+      "snapshots": []
+    },
+    "certora-safe-1-5-0": {
+      "status": "graph",
+      "unlisted": "not-mentioned",
+      "snapshots": [
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "834e798aa51291cccaf0594921194928716e9892",
+          "nodes": [
+            {
+              "name": "Safe",
+              "kind": "contract",
+              "path": "contracts/Safe.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeL2",
+              "kind": "contract",
+              "path": "contracts/SafeL2.sol",
+              "state": "included"
+            },
+            {
+              "name": "SimulateTxAccessor",
+              "kind": "contract",
+              "path": "contracts/accessors/SimulateTxAccessor.sol",
+              "state": "included"
+            },
+            {
+              "name": "Executor",
+              "kind": "abstract",
+              "path": "contracts/base/Executor.sol",
+              "state": "included"
+            },
+            {
+              "name": "FallbackManager",
+              "kind": "abstract",
+              "path": "contracts/base/FallbackManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "BaseTransactionGuard",
+              "kind": "abstract",
+              "path": "contracts/base/GuardManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "GuardManager",
+              "kind": "abstract",
+              "path": "contracts/base/GuardManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "BaseModuleGuard",
+              "kind": "abstract",
+              "path": "contracts/base/ModuleManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "ModuleManager",
+              "kind": "abstract",
+              "path": "contracts/base/ModuleManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "OwnerManager",
+              "kind": "abstract",
+              "path": "contracts/base/OwnerManager.sol",
+              "state": "included"
+            },
+            {
+              "name": "NativeCurrencyPaymentFallback",
+              "kind": "abstract",
+              "path": "contracts/common/NativeCurrencyPaymentFallback.sol",
+              "state": "included"
+            },
+            {
+              "name": "SecuredTokenTransfer",
+              "kind": "abstract",
+              "path": "contracts/common/SecuredTokenTransfer.sol",
+              "state": "included"
+            },
+            {
+              "name": "SelfAuthorized",
+              "kind": "abstract",
+              "path": "contracts/common/SelfAuthorized.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignatureDecoder",
+              "kind": "abstract",
+              "path": "contracts/common/SignatureDecoder.sol",
+              "state": "included"
+            },
+            {
+              "name": "Singleton",
+              "kind": "abstract",
+              "path": "contracts/common/Singleton.sol",
+              "state": "included"
+            },
+            {
+              "name": "StorageAccessible",
+              "kind": "abstract",
+              "path": "contracts/common/StorageAccessible.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeMath",
+              "kind": "library",
+              "path": "contracts/external/SafeMath.sol",
+              "state": "included"
+            },
+            {
+              "name": "CompatibilityFallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "ExtensibleFallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/ExtensibleFallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "HandlerContext",
+              "kind": "abstract",
+              "path": "contracts/handler/HandlerContext.sol",
+              "state": "included"
+            },
+            {
+              "name": "TokenCallbackHandler",
+              "kind": "contract",
+              "path": "contracts/handler/TokenCallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "ERC165Handler",
+              "kind": "abstract",
+              "path": "contracts/handler/extensible/ERC165Handler.sol",
+              "state": "included"
+            },
+            {
+              "name": "ExtensibleBase",
+              "kind": "abstract",
+              "path": "contracts/handler/extensible/ExtensibleBase.sol",
+              "state": "included"
+            },
+            {
+              "name": "FallbackHandler",
+              "kind": "abstract",
+              "path": "contracts/handler/extensible/FallbackHandler.sol",
+              "state": "included"
+            },
+            {
+              "name": "MarshalLib",
+              "kind": "library",
+              "path": "contracts/handler/extensible/MarshalLib.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignatureVerifierMuxer",
+              "kind": "abstract",
+              "path": "contracts/handler/extensible/SignatureVerifierMuxer.sol",
+              "state": "included"
+            },
+            {
+              "name": "EIP712",
+              "kind": "library",
+              "path": "contracts/handler/extensible/SignatureVerifierMuxer.sol",
+              "state": "included"
+            },
+            {
+              "name": "TokenCallbacks",
+              "kind": "abstract",
+              "path": "contracts/handler/extensible/TokenCallbacks.sol",
+              "state": "included"
+            },
+            {
+              "name": "CreateCall",
+              "kind": "contract",
+              "path": "contracts/libraries/CreateCall.sol",
+              "state": "included"
+            },
+            {
+              "name": "Enum",
+              "kind": "library",
+              "path": "contracts/libraries/Enum.sol",
+              "state": "included"
+            },
+            {
+              "name": "ErrorMessage",
+              "kind": "abstract",
+              "path": "contracts/libraries/ErrorMessage.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSend",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSend.sol",
+              "state": "included"
+            },
+            {
+              "name": "MultiSendCallOnly",
+              "kind": "contract",
+              "path": "contracts/libraries/MultiSendCallOnly.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeMigration",
+              "kind": "contract",
+              "path": "contracts/libraries/SafeMigration.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeStorage",
+              "kind": "contract",
+              "path": "contracts/libraries/SafeStorage.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeToL2Migration",
+              "kind": "contract",
+              "path": "contracts/libraries/SafeToL2Migration.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeToL2Setup",
+              "kind": "contract",
+              "path": "contracts/libraries/SafeToL2Setup.sol",
+              "state": "included"
+            },
+            {
+              "name": "SignMessageLib",
+              "kind": "contract",
+              "path": "contracts/libraries/SignMessageLib.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeProxy",
+              "kind": "contract",
+              "path": "contracts/proxies/SafeProxy.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeProxyFactory",
+              "kind": "contract",
+              "path": "contracts/proxies/SafeProxyFactory.sol",
+              "state": "included"
+            },
+            {
+              "name": "ISignatureValidatorConstants",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "ISignatureValidator",
+              "kind": "abstract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "not-mentioned"
+            }
+          ],
+          "edges": [
+            [0, 14, "inherits"],
+            [0, 10, "inherits"],
+            [0, 8, "inherits"],
+            [0, 6, "inherits"],
+            [0, 9, "inherits"],
+            [0, 13, "inherits"],
+            [0, 11, "inherits"],
+            [0, 40, "inherits"],
+            [0, 4, "inherits"],
+            [0, 15, "inherits"],
+            [0, 16, "uses"],
+            [0, 29, "uses"],
+            [0, 41, "uses"],
+            [1, 0, "inherits"],
+            [1, 29, "uses"],
+            [2, 3, "inherits"],
+            [2, 29, "uses"],
+            [3, 29, "uses"],
+            [4, 12, "inherits"],
+            [6, 12, "inherits"],
+            [8, 12, "inherits"],
+            [8, 3, "inherits"],
+            [8, 29, "uses"],
+            [9, 12, "inherits"],
+            [12, 30, "inherits"],
+            [17, 20, "inherits"],
+            [17, 41, "inherits"],
+            [17, 19, "inherits"],
+            [18, 23, "inherits"],
+            [18, 25, "inherits"],
+            [18, 27, "inherits"],
+            [18, 21, "inherits"],
+            [21, 22, "inherits"],
+            [21, 24, "uses"],
+            [22, 19, "inherits"],
+            [22, 24, "uses"],
+            [23, 22, "inherits"],
+            [25, 22, "inherits"],
+            [25, 26, "uses"],
+            [27, 22, "inherits"],
+            [33, 34, "inherits"],
+            [35, 34, "inherits"],
+            [35, 29, "uses"],
+            [36, 34, "inherits"],
+            [37, 34, "inherits"],
+            [39, 38, "uses"],
+            [41, 40, "inherits"]
+          ],
+          "interfaces": 20,
+          "explicitness": {
+            "own": { "named": 40, "total": 42 },
+            "external": { "named": 0, "total": 0 }
+          }
+        }
+      ]
+    },
+    "certora-safe-library-contracts-1-4-1": {
+      "status": "graph",
+      "unlisted": "not-mentioned",
+      "snapshots": [
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
+          "nodes": [
+            {
+              "name": "SafeMigration",
+              "kind": "contract",
+              "path": "contracts/libraries/SafeMigration.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeToL2Migration",
+              "kind": "contract",
+              "path": "contracts/libraries/SafeToL2Migration.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeToL2Setup",
+              "kind": "contract",
+              "path": "contracts/libraries/SafeToL2Setup.sol",
+              "state": "included"
+            },
+            {
+              "name": "SafeStorage",
+              "kind": "contract",
+              "path": "contracts/libraries/SafeStorage.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "Safe",
+              "kind": "contract",
+              "path": "contracts/Safe.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "Enum",
+              "kind": "abstract",
+              "path": "contracts/common/Enum.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "Singleton",
+              "kind": "abstract",
+              "path": "contracts/common/Singleton.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "NativeCurrencyPaymentFallback",
+              "kind": "abstract",
+              "path": "contracts/common/NativeCurrencyPaymentFallback.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "ModuleManager",
+              "kind": "abstract",
+              "path": "contracts/base/ModuleManager.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "OwnerManager",
+              "kind": "abstract",
+              "path": "contracts/base/OwnerManager.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "SignatureDecoder",
+              "kind": "abstract",
+              "path": "contracts/common/SignatureDecoder.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "SecuredTokenTransfer",
+              "kind": "abstract",
+              "path": "contracts/common/SecuredTokenTransfer.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "ISignatureValidatorConstants",
+              "kind": "contract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "FallbackManager",
+              "kind": "abstract",
+              "path": "contracts/base/FallbackManager.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "StorageAccessible",
+              "kind": "abstract",
+              "path": "contracts/common/StorageAccessible.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "GuardManager",
+              "kind": "abstract",
+              "path": "contracts/base/GuardManager.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "SafeMath",
+              "kind": "library",
+              "path": "contracts/external/SafeMath.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "ISignatureValidator",
+              "kind": "abstract",
+              "path": "contracts/interfaces/ISignatureValidator.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "SelfAuthorized",
+              "kind": "abstract",
+              "path": "contracts/common/SelfAuthorized.sol",
+              "state": "not-mentioned"
+            },
+            {
+              "name": "Executor",
+              "kind": "abstract",
+              "path": "contracts/base/Executor.sol",
+              "state": "not-mentioned"
+            }
+          ],
+          "edges": [
+            [0, 3, "inherits"],
+            [0, 4, "uses"],
+            [1, 3, "inherits"],
+            [1, 5, "uses"],
+            [2, 3, "inherits"],
+            [4, 6, "inherits"],
+            [4, 7, "inherits"],
+            [4, 8, "inherits"],
+            [4, 9, "inherits"],
+            [4, 10, "inherits"],
+            [4, 11, "inherits"],
+            [4, 12, "inherits"],
+            [4, 13, "inherits"],
+            [4, 14, "inherits"],
+            [4, 15, "inherits"],
+            [4, 16, "uses"],
+            [4, 5, "uses"],
+            [4, 17, "uses"],
+            [8, 18, "inherits"],
+            [8, 19, "inherits"],
+            [8, 5, "uses"],
+            [9, 18, "inherits"],
+            [13, 18, "inherits"],
+            [15, 18, "inherits"],
+            [17, 12, "inherits"],
+            [19, 5, "uses"]
+          ],
+          "interfaces": 2,
+          "explicitness": {
+            "own": { "named": 3, "total": 20 },
+            "external": { "named": 0, "total": 0 }
+          }
+        }
+      ]
+    },
+    "runtime-verification-safe-gnosissafe-security-audit-2019-02": {
+      "status": "partial",
+      "unlisted": "not-mentioned",
+      "snapshots": []
+    }
+  },
+  "reportInfo": {
+    "ackee-safe-1-4-0": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Safe Contracts 1.4.0 Security Review",
+      "auditor": "Ackee Blockchain",
+      "date": "2023-03-28",
+      "document": "_libs/safe/reports/safe-core__docs__Safe_Audit_Report_1_4_0.pdf"
+    },
+    "ackee-safe-1-5-0": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Safe Smart Account Security Review",
+      "auditor": "Ackee Blockchain Security",
+      "date": "2025-05-28",
+      "document": "_libs/safe/reports/safe-core__docs__Safe_Audit_Report_1_5_0_Ackee.pdf"
+    },
+    "ackee-safe-recovery-v0-1-0": {
+      "collections": ["_libs/safe"],
+      "title": "Safe Social Recovery Module Audit",
+      "auditor": "Ackee Blockchain",
+      "date": "2024-06-14",
+      "document": "_libs/safe/reports/safe-modules__modules__recovery__docs__v0.1.0__audit-report-ackee.pdf"
+    },
+    "akhunov-audit-results-note": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Gnosis Safe Audit Results",
+      "auditor": "Alexey Akhunov",
+      "document": "_libs/safe/reports/safe-early__docs__alexey_audit.md"
+    },
+    "akhunov-gnosis-safe-2018": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Gnosis Safe Audit Report",
+      "auditor": "Alexey Akhunov",
+      "document": "_libs/safe/reports/safe-core__docs__Gnosis_Safe_Audit_Report.pdf"
+    },
+    "certora-safe-1-3-0": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Safe Smart Account v1.3.0 Security Assessment",
+      "auditor": "Certora",
+      "date": "2026-07-29",
+      "document": "_libs/safe/reports/safe-core__docs__Safe_Audit_Report_1_3_0_Certora.pdf"
+    },
+    "certora-safe-1-5-0": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Safe Smart Account v1.5.0 Formal Verification and Audit",
+      "auditor": "Certora",
+      "date": "2025-01-14",
+      "document": "_libs/safe/reports/safe-verification__docs__Safe_Audit_Report_1_5_0_Certora.pdf"
+    },
+    "certora-safe-allowance-v1-0-0": {
+      "collections": ["_libs/safe"],
+      "title": "Safe Allowance Module Security Assessment",
+      "auditor": "Certora",
+      "date": "2026-02-16",
+      "document": "_libs/safe/reports/safe-modules__modules__allowances__docs__v1.0.0__audit-report-certora.pdf"
+    },
+    "certora-safe-library-contracts-1-4-1": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Safe Library Contracts Security Assessment and Formal Verification",
+      "auditor": "Certora",
+      "date": "2024-08-23",
+      "document": "_libs/safe/reports/safe-core__docs__Safe_Library_Contracts_Audit_Report_1_4_1.pdf"
+    },
+    "codehawks-zksync-era-2024-10": {
+      "collections": ["zksync2"],
+      "title": "ZKsync Era CodeHawks Competitive Audit Report",
+      "auditor": "CodeHawks",
+      "date": "2024-12-02",
+      "document": "zksync2/reports/2024_10-codehawks-zksync-era.html"
+    },
+    "come-du-crest-zodiac-roles-v3-2026-08": {
+      "collections": ["_libs/safe"],
+      "title": "Zodiac V3 Audit",
+      "auditor": "Côme du Crest",
+      "date": "2026-08-06",
+      "document": "_libs/safe/reports/come-du-crest-zodiac-roles-modifier-v3-2026-08.pdf"
+    },
+    "contracts__audits__2023-10-v5.0": {
+      "collections": ["_libs/openzeppelin"],
+      "title": "Contracts 5.0 Release",
+      "auditor": "OpenZeppelin",
+      "date": "2023-10-03",
+      "document": "_libs/openzeppelin/reports/contracts__audits__2023-10-v5.0.pdf"
+    },
+    "contracts__audits__2024-10-v5.1": {
+      "collections": ["_libs/openzeppelin"],
+      "title": "OpenZeppelin Contracts Release v5.1 Audit",
+      "auditor": "OpenZeppelin",
+      "date": "2024-10-03",
+      "document": "_libs/openzeppelin/reports/contracts__audits__2024-10-v5.1.pdf"
+    },
+    "g0-safe-1-1-0": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Security Review of Gnosis Safe v1.1.0",
+      "auditor": "G0 Group",
+      "date": "2019-11-11",
+      "document": "_libs/safe/reports/safe-core__docs__Gnosis_Safe_Audit_Report_1_1_0.pdf"
+    },
+    "g0-safe-1-1-1": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Security Review of Gnosis Safe v1.1.0 and v1.1.1",
+      "auditor": "G0 Group",
+      "date": "2019-11-11",
+      "document": "_libs/safe/reports/safe-core__docs__Gnosis_Safe_Audit_Report_1_1_1.pdf"
+    },
+    "g0-safe-1-3-0-final": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Security Review of Gnosis Safe 1.3.0 (Final)",
+      "auditor": "G0 Group",
+      "date": "2021-05-01",
+      "document": "_libs/safe/reports/safe-core__docs__Gnosis_Safe_Audit_Report_1_3_0_Final.pdf"
+    },
+    "g0-safe-1-3-0-initial": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Security Review of Gnosis Safe 1.3.0 (Initial)",
+      "auditor": "G0 Group",
+      "date": "2021-04-01",
+      "document": "_libs/safe/reports/safe-core__docs__Gnosis_Safe_Audit_Report_1_3_0_Initial.pdf"
+    },
+    "g0-safe-gas-validation-1-2-0": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Gnosis Safe Gas Validation Adjustment",
+      "auditor": "G0 Group",
+      "date": "2020-05-04",
+      "document": "_libs/safe/reports/safe-core__docs__Gnosis_Safe_Audit_Report_1_2_0.pdf"
+    },
+    "mixbytes-lido-lend-easy-track-factories-2026-11": {
+      "collections": ["lido"],
+      "title": "Lido Lend Easy Track Factories Security Audit Report",
+      "auditor": "MixBytes",
+      "date": "2026-11-16",
+      "document": "lido/reports/mixbytes-lido-lend-easy-track-factories-2026-11.pdf"
+    },
+    "nethermind-safe-1-3-0": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Safe Smart Account v1.3.0 Security Review",
+      "auditor": "Nethermind Security",
+      "date": "2026-08-17",
+      "document": "_libs/safe/reports/safe-core__docs__Safe_Audit_Report_1_3_0_Nethermind.pdf"
+    },
+    "nethermind-safe-allowance-v1-0-0": {
+      "collections": ["_libs/safe"],
+      "title": "Safe Allowance Module Security Review",
+      "auditor": "Nethermind Security",
+      "date": "2026-08-17",
+      "document": "_libs/safe/reports/safe-modules__modules__allowances__docs__v1.0.0__audit-report-nethermind.pdf"
+    },
+    "runtime-verification-safe-1-0-0": {
+      "collections": ["_libs/safe", "safe"],
+      "title": "Formal Verification Report: GnosisSafe Contract",
+      "auditor": "Runtime Verification",
+      "date": "2019-02-27",
+      "document": "_libs/safe/reports/safe-verification__docs__Gnosis_Safe_Formal_Verification_Report_1_0_0.pdf"
+    },
+    "runtime-verification-safe-gnosissafe-security-audit-2019-02": {
+      "collections": ["safe"],
+      "title": "Security Audit Report: GnosisSafe Contract",
+      "auditor": "Runtime Verification",
+      "date": "2019-02-27",
+      "document": "safe/reports/runtime-verification-safe-gnosissafe-security-audit-2019-02.pdf"
+    },
+    "statemind-lido-insurance-fund-2022-09": {
+      "collections": ["lido"],
+      "title": "Insurance Fund",
+      "auditor": "Statemind",
+      "document": "lido/reports/statemind-lido-insurance-fund-2022-09.pdf"
+    },
+    "trailofbits-governance-token-bridge-2023-06": {
+      "collections": ["arbitrum"],
+      "title": "Arbitrum Governance Security Assessment (governance and token bridge, 2022)",
+      "auditor": "Trail of Bits",
+      "date": "2023-01-06",
+      "document": "arbitrum/reports/2023_06_23_trail_of_bits_security_audit_governance_report_governance_token_bridge.pdf"
+    }
+  },
+  "collections": {
+    "_libs/safe": { "name": "Safe (library)", "kind": "library" },
+    "safe": { "name": "Safe", "kind": "project" },
+    "zksync2": { "name": "ZKsync Era", "kind": "project" },
+    "_libs/openzeppelin": { "name": "OpenZeppelin", "kind": "library" },
+    "lido": { "name": "Lido", "kind": "project" },
+    "arbitrum": { "name": "Arbitrum One", "kind": "project" }
+  },
+  "auditedFiles": {
+    "01c9c086491b": {
+      "repository": "lidofinance/easy-track",
+      "commit": "81476a8f0e419d0eeefd17c38be875512aa6ed74",
+      "path": "dependencies/OpenZeppelin/openzeppelin-contracts@4.3.2/contracts/utils/introspection/IERC165.sol",
+      "blob": "01c9c086491b6cbff41f52f7a56a9bcfb8d98f8b"
+    },
+    "01d039367ecb": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/libraries/MultiSendCallOnly.sol",
+      "blob": "01d039367ecb7ef4ce0d77e3a1063c10d3190cf2"
+    },
+    "02f45d590fd2": {
+      "repository": "gnosisguild/zodiac-modifier-roles",
+      "commit": "d50a1b2b5b3caf499027b4f1e49fd64e5135c513",
+      "path": "packages/evm/contracts/__test__/fixtures/MultiSend.sol",
+      "blob": "02f45d590fd231fd5b2f15d5ff096238485f44c3"
+    },
+    "036c52b02735": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
+      "path": "contracts/interfaces/ISignatureValidator.sol",
+      "blob": "d2cd2e5fed06065c7792f9de07d9e1c7d1fbfb17",
+      "upstream": true
+    },
+    "0681f1239d0c": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/interfaces/ISafe.sol",
+      "blob": "0681f1239d0c0f6a3f2c427703acd67b93819448"
+    },
+    "07e345e05502": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "eb93dbb0f62e2dc1b308ac4c110038062df0a8c9",
+      "path": "contracts/base/OwnerManager.sol",
+      "blob": "07e345e055023047ce9e9a94347c389960aae68f"
+    },
+    "0acd2cf2ad54": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/libraries/Enum.sol",
+      "blob": "0acd2cf2ad54cec14966747cd4a9261819b010ec"
+    },
+    "0b275caef2fb": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "eb93dbb0f62e2dc1b308ac4c110038062df0a8c9",
+      "path": "contracts/base/FallbackManager.sol",
+      "blob": "0b275caef2fb6dd0b2a4b86d95e929c018af1b26"
+    },
+    "0b651b3b4051": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/libraries/SignMessageLib.sol",
+      "blob": "0b651b3b40516c45036a56d249045c375f23f101"
+    },
+    "0b72714bacc7": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/common/StorageAccessible.sol",
+      "blob": "0b72714bacc7c6ebe6d72585672b2230e3024852"
+    },
+    "0e9ee7b96ddf": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/proxies/SafeProxyFactory.sol",
+      "blob": "0e9ee7b96ddfbbb022615a7e0e2be8ac1646e5cd"
+    },
+    "0f2161f80303": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/handler/DefaultCallbackHandler.sol",
+      "blob": "0f2161f8030397e14aec6ab2f12e924f8589355d"
+    },
+    "0ff76ac782ee": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/common/NativeCurrencyPaymentFallback.sol",
+      "blob": "0ff76ac782ee039b702be8ecfe385331e09bd236"
+    },
+    "127b12e7ee3b": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/base/ModuleManager.sol",
+      "blob": "127b12e7ee3b714edb81ccb5c16add917574f96f"
+    },
+    "12c1224836b6": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/common/SelfAuthorized.sol",
+      "blob": "12c1224836b6937fb210091c668cb8f64bec7de3"
+    },
+    "14619c204d8f": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/proxies/SafeProxyFactory.sol",
+      "blob": "14619c204d8f21ebdd0d1e70893754098bb6c102"
+    },
+    "16bc91daa4f9": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/interfaces/ERC1155TokenReceiver.sol",
+      "blob": "16bc91daa4f98ffe6e4c35d7bbad1979dfa7a4b1"
+    },
+    "1ba2faa6c37e": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/GnosisSafeL2.sol",
+      "blob": "1ba2faa6c37efb5dd674932a890f28eeab84dbae"
+    },
+    "2106e59e51b9": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/proxies/GnosisSafeProxy.sol",
+      "blob": "2106e59e51b9bf09c0285647e094486b4f10059a"
+    },
+    "22ee6cd4e05c": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/proxies/IProxyCreationCallback.sol",
+      "blob": "22ee6cd4e05cdba6aabaf58df1aae80634b3ca6c"
+    },
+    "2361cac32a6c": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/interfaces/IStorageAccessible.sol",
+      "blob": "2361cac32a6cbc08e4ca2e31944b1c640609071c"
+    },
+    "26358c83bb22": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/libraries/ErrorMessage.sol",
+      "blob": "26358c83bb22fe1309a1e32b181b2cdce7896373"
+    },
+    "3770b97d752e": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/handler/TokenCallbackHandler.sol",
+      "blob": "3770b97d752ebbc9e59be2d132bfc4fac6903447"
+    },
+    "382bcb0596fa": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/common/SecuredTokenTransfer.sol",
+      "blob": "382bcb0596fa278ea3182fd04928a6afac8c9e44"
+    },
+    "39b227901f8a": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+      "blob": "39b227901f8ac76624080ad0cad0ba39c12aab57"
+    },
+    "3e893c4cbf62": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/libraries/MultiSendCallOnly.sol",
+      "blob": "3e893c4cbf6230ba45cb24ca279ff78f5e75a7e2"
+    },
+    "42a30e48481d": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
+      "path": "contracts/base/FallbackManager.sol",
+      "blob": "baf307a6c3bebea6fb446eb4a62fc95f1fe27730",
+      "upstream": true
+    },
+    "45e317597828": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/libraries/CreateCall.sol",
+      "blob": "45e3175978285a768ab80b4ae57348b01377a1cf"
+    },
+    "47a6f37dd194": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/interfaces/IModuleManager.sol",
+      "blob": "47a6f37dd1946a3861ee6adad5748a6c559fcbeb"
+    },
+    "4c7a7fb6c35c": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
+      "path": "contracts/base/ModuleManager.sol",
+      "blob": "ecc3938adaee3f7f13f93712f45bb0045368d28b",
+      "upstream": true
+    },
+    "4e60bb9d6ba0": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/common/SelfAuthorized.sol",
+      "blob": "4e60bb9d6ba0e46aab3d2167e776930f12e8d6a0"
+    },
+    "54aacdf59bff": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/SafeL2.sol",
+      "blob": "54aacdf59bffb47f8d0d193830647edf10937eed"
+    },
+    "581876131478": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/common/StorageAccessible.sol",
+      "blob": "58187613147869af977503c35f9e2e7caa7b2ff2"
+    },
+    "5903ba1d7b26": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "b115c4c5fe23dca6aefeeccc73d312ddd23322c2",
+      "path": "contracts/common/NativeCurrencyPaymentFallback.sol",
+      "blob": "5903ba1d7b2604d83e023273a135acf87fa78caa"
+    },
+    "5cf7289bbb4d": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/Safe.sol",
+      "blob": "5cf7289bbb4d4223724a171be776df8de006bd84"
+    },
+    "6061c64f3dd9": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/libraries/SignMessageLib.sol",
+      "blob": "6061c64f3dd9dacd5af494c9a77415aefb361823"
+    },
+    "6274dc1099b6": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+      "blob": "6274dc1099b6cc2b93e94cab263949c976660cc2"
+    },
+    "64912b8890ef": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/interfaces/INativeCurrencyPaymentFallback.sol",
+      "blob": "64912b8890efba36034c5bc366aceafd7573cd0b"
+    },
+    "6b8aa55c7950": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
+      "path": "contracts/base/GuardManager.sol",
+      "blob": "4bd3cc0d327dd0581eb3bb50e2302ef75680b787",
+      "upstream": true
+    },
+    "6c665f0476a7": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
+      "path": "contracts/common/StorageAccessible.sol",
+      "blob": "0b72714bacc7c6ebe6d72585672b2230e3024852",
+      "upstream": true
+    },
+    "6cde97105d80": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/interfaces/IFallbackManager.sol",
+      "blob": "6cde97105d80fef046dc681e2bfb2325cfacb3f5"
+    },
+    "71ef3c1337a0": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/SafeL2.sol",
+      "blob": "71ef3c1337a02e686c4acc8e1fbbc9162417c998"
+    },
+    "72437bc34ce4": {
+      "repository": "safe-fndn/safe-modules",
+      "commit": "c95f03900bff99be090dadb9de1c74b162365485",
+      "path": "modules/allowances/contracts/SignatureDecoder.sol",
+      "blob": "72437bc34ce4e1463c4105a513d6edca451e147c"
+    },
+    "72f02c636215": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/proxies/SafeProxy.sol",
+      "blob": "72f02c6362154a2b220e27a9678915b081950caa"
+    },
+    "763455f04af3": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/external/GnosisSafeMath.sol",
+      "blob": "763455f04af3b886884a3d9ee56f325ea9ffa2b1"
+    },
+    "7737e794dd8d": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/interfaces/IOwnerManager.sol",
+      "blob": "7737e794dd8d32253d6a75b6e3c20d097ce2f38e"
+    },
+    "7cb353614c7c": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
+      "path": "contracts/interfaces/ISignatureValidator.sol",
+      "blob": "d2cd2e5fed06065c7792f9de07d9e1c7d1fbfb17",
+      "upstream": true
+    },
+    "7ef02c80d744": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/common/SignatureDecoder.sol",
+      "blob": "7ef02c80d744e602713c90e4f44891d15fc0d6c4"
+    },
+    "8397eadbcf4c": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/GnosisSafe.sol",
+      "blob": "8397eadbcf4c15a7a018586ac1f0ddbeca121899"
+    },
+    "83f881fefd0d": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/libraries/GnosisSafeStorage.sol",
+      "blob": "83f881fefd0d55b68457a159b918b4388f4c0136"
+    },
+    "8699afc9d67a": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/common/EtherPaymentFallback.sol",
+      "blob": "8699afc9d67a512502ebf5beae4a812a28957627"
+    },
+    "87f7792a7597": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/base/ModuleManager.sol",
+      "blob": "87f7792a759791fbff1f80027b6b868d653862ea"
+    },
+    "88fd33a4d57c": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/proxies/GnosisSafeProxyFactory.sol",
+      "blob": "88fd33a4d57c7c277c513973329cc46033efada2"
+    },
+    "89eef6091cea": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/base/ModuleManager.sol",
+      "blob": "89eef6091ceaa697162388e17deb7d9baf7da32f"
+    },
+    "8a630a6d1025": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/interfaces/ERC721TokenReceiver.sol",
+      "blob": "8a630a6d102543f36f4dc8a38658565e08686949"
+    },
+    "8d4859bc2c54": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/base/FallbackManager.sol",
+      "blob": "8d4859bc2c54be381b5ddbadfab58a9fee3ffb61"
+    },
+    "8e8d0ea1aff5": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/libraries/SignMessageLib.sol",
+      "blob": "8e8d0ea1aff50a02dc6c3f596bd10f7c994382a4"
+    },
+    "916a4f81303b": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/base/Executor.sol",
+      "blob": "916a4f81303b756e50e200cf8a7cb76d8b62a323"
+    },
+    "92e7cf993927": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "834e798aa51291cccaf0594921194928716e9892",
+      "path": "contracts/libraries/CreateCall.sol",
+      "blob": "92e7cf99392791e2ac764e1d1862cf3ae29a252e"
+    },
+    "9606062e1fd6": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
+      "path": "contracts/base/OwnerManager.sol",
+      "blob": "29a5a4880d2257fa08a82c6fa13a4920c354b8a9",
+      "upstream": true
+    },
+    "971498409cb7": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/accessors/SimulateTxAccessor.sol",
+      "blob": "971498409cb7532807bb4a0f4878c9a47dbcf8e3"
+    },
+    "9fafeba8c058": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/common/Singleton.sol",
+      "blob": "9fafeba8c0589b764fe558a913411217e9420a9a"
+    },
+    "a0559a47f027": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/base/GuardManager.sol",
+      "blob": "a0559a47f027078d8e41e1a709bcc13b65d15458"
+    },
+    "ac790c9f8d20": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/interfaces/ERC777TokensRecipient.sol",
+      "blob": "ac790c9f8d20d3d433c3fb9a0dab38502f1d0509"
+    },
+    "aed0104fc4ee": {
+      "repository": "gnosisguild/zodiac-modifier-roles",
+      "commit": "d50a1b2b5b3caf499027b4f1e49fd64e5135c513",
+      "path": "packages/evm/contracts/periphery/interfaces/SafeStorage.sol",
+      "blob": "aed0104fc4ee31a083861ea21a7e4d2f02725c29"
+    },
+    "b18987f27e52": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/base/OwnerManager.sol",
+      "blob": "b18987f27e52c0c4281cf18bf8cfc42296ad8f59"
+    },
+    "b23df9e81bc5": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
+      "path": "contracts/common/SelfAuthorized.sol",
+      "blob": "4e60bb9d6ba0e46aab3d2167e776930f12e8d6a0",
+      "upstream": true
+    },
+    "b247086e7699": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "b115c4c5fe23dca6aefeeccc73d312ddd23322c2",
+      "path": "contracts/proxies/IProxyCreationCallback.sol",
+      "blob": "b247086e7699f09820e0b2245386a10e163e77f3"
+    },
+    "b918471dce21": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/handler/HandlerContext.sol",
+      "blob": "b918471dce21b396d608b400a80ccdb687de06e9"
+    },
+    "bb72243a9557": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+      "blob": "bb72243a9557fd68fed48628491b911beed298e0"
+    },
+    "bfaeee29b0b3": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "767ef36bba88bdbc0c9fe3708a4290cabef4c376",
+      "path": "contracts/base/GuardManager.sol",
+      "blob": "bfaeee29b0b3e1e4fa51e0908c5afaa13e0ee1c8"
+    },
+    "c4ca0b59c0d3": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/interfaces/ISignatureValidator.sol",
+      "blob": "c4ca0b59c0d38000f1110b4ab7faebba89b34565"
+    },
+    "c66dc10ef367": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/accessors/SimulateTxAccessor.sol",
+      "blob": "c66dc10ef367345efa6b0700ebe9a4ae50599744"
+    },
+    "ca992d7ddbf9": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/base/FallbackManager.sol",
+      "blob": "ca992d7ddbf9c38e30faf8b454d5c0fa9049ec3e"
+    },
+    "cdb471303d6c": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "b115c4c5fe23dca6aefeeccc73d312ddd23322c2",
+      "path": "contracts/handler/TokenCallbackHandler.sol",
+      "blob": "cdb471303d6cfe39a86ecb0673d9ebb1df3b099d"
+    },
+    "d0d036bf8dba": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/base/GuardManager.sol",
+      "blob": "d0d036bf8dba824e74d2fdc1e97ae7d9bee8ff13"
+    },
+    "d2cd2e5fed06": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/interfaces/ISignatureValidator.sol",
+      "blob": "d2cd2e5fed06065c7792f9de07d9e1c7d1fbfb17"
+    },
+    "d4edfad284d8": {
+      "repository": "gnosisguild/zodiac-core",
+      "commit": "adeb727ced3479913056fb21f113163e0344e800",
+      "path": "contracts/interfaces/IERC165.sol",
+      "blob": "d4edfad284d839e3e30e763a7a842933145c2a04"
+    },
+    "dc1b664d41ac": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/libraries/CreateCall.sol",
+      "blob": "dc1b664d41ac2b4a2ec8a189364c4652e3957761"
+    },
+    "ea123851e8a7": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/base/OwnerManager.sol",
+      "blob": "ea123851e8a73ecc4222002714a43947a3ab951f"
+    },
+    "eb21260363a1": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/proxies/SafeProxy.sol",
+      "blob": "eb21260363a19f1a35ef34e323761e63cf5600e3"
+    },
+    "f19e6af4caca": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+      "path": "contracts/Safe.sol",
+      "blob": "f19e6af4cacacf0b5271b2c43c343f5f38c19005"
+    },
+    "f1a429735583": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "07d4fc7b298a69226bfdfd260bed7d92557cfd26",
+      "path": "contracts/Safe.sol",
+      "blob": "3bd2ed9e9693838db0fb21960d00b78427a63c87",
+      "upstream": true
+    },
+    "f3b8944f25b1": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/external/SafeMath.sol",
+      "blob": "f3b8944f25b1f8efcf9bf3451dc023602f223206"
+    },
+    "f46fb0194314": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/libraries/MultiSend.sol",
+      "blob": "f46fb0194314868443cb00150b91e04f5067a95f"
+    },
+    "f5f12542408f": {
+      "repository": "safe-fndn/safe-smart-account",
+      "commit": "5d26505388e9ee014ad9ac497aa48e3a13426eb1",
+      "path": "contracts/interfaces/IGuardManager.sol",
+      "blob": "f5f12542408fa49fefed2be47354f02d8a889d16"
+    }
+  },
+  "units": {
+    "78a1f1116e21": {
+      "strict": {
+        "name": "Enum",
+        "kind": "library",
+        "lines": 6,
+        "status": "identical",
+        "audited": { "object": "0acd2cf2ad54", "lines": [8, 13] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "a8b2362ebc57": {
+      "strict": {
+        "name": "Executor",
+        "kind": "abstract",
+        "lines": 36,
+        "status": "identical",
+        "audited": { "object": "916a4f81303b", "lines": [9, 41] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "dfaea07a9471": {
+      "strict": {
+        "name": "SimulateTxAccessor",
+        "kind": "contract",
+        "lines": 58,
+        "status": "identical",
+        "audited": { "object": "c66dc10ef367", "lines": [11, 67] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "3475eaf50906": {
+      "strict": {
+        "name": "SafeProxy",
+        "kind": "contract",
+        "lines": 55,
+        "status": "identical",
+        "audited": { "object": "72f02c636215", "lines": [18, 72] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "063760d21f9b": {
+      "strict": {
+        "name": "SafeProxyFactory",
+        "kind": "contract",
+        "lines": 138,
+        "status": "identical",
+        "audited": { "object": "14619c204d8f", "lines": [10, 156] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "fd24fd4ff57b": {
+      "strict": {
+        "name": "MultiSend",
+        "kind": "contract",
+        "lines": 66,
+        "status": "identical",
+        "audited": { "object": "f46fb0194314", "lines": [11, 76] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "150878a81f46": {
+      "strict": {
+        "name": "Singleton",
+        "kind": "abstract",
+        "lines": 5,
+        "status": "identical",
+        "audited": { "object": "9fafeba8c058", "lines": [9, 13] },
+        "reports": [
+          "ackee-safe-1-4-0",
+          "ackee-safe-1-5-0",
+          "certora-safe-1-5-0"
+        ]
+      },
+      "relaxed": {
+        "name": "Singleton",
+        "kind": "abstract",
+        "lines": 5,
+        "status": "identical",
+        "audited": { "object": "9fafeba8c058", "lines": [9, 13] },
+        "reports": [
+          "ackee-safe-1-4-0",
+          "ackee-safe-1-5-0",
+          "certora-safe-1-5-0",
+          "certora-safe-library-contracts-1-4-1"
+        ],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "447d1057dc7c": {
+      "strict": {
+        "name": "NativeCurrencyPaymentFallback",
+        "kind": "abstract",
+        "lines": 11,
+        "status": "identical",
+        "audited": { "object": "5903ba1d7b26", "lines": [8, 18] },
+        "reports": [
+          "ackee-safe-1-4-0",
+          "ackee-safe-1-5-0",
+          "certora-safe-1-5-0"
+        ]
+      },
+      "relaxed": {
+        "name": "NativeCurrencyPaymentFallback",
+        "kind": "abstract",
+        "lines": 11,
+        "status": "identical",
+        "audited": { "object": "5903ba1d7b26", "lines": [8, 18] },
+        "reports": [
+          "ackee-safe-1-4-0",
+          "ackee-safe-1-5-0",
+          "certora-safe-1-5-0",
+          "certora-safe-library-contracts-1-4-1"
+        ],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "aa97dd1bf3f1": {
+      "strict": {
+        "name": "SelfAuthorized",
+        "kind": "abstract",
+        "lines": 11,
+        "status": "identical",
+        "audited": { "object": "4e60bb9d6ba0", "lines": [8, 18] },
+        "reports": ["ackee-safe-1-4-0"]
+      },
+      "relaxed": {
+        "name": "SelfAuthorized",
+        "kind": "abstract",
+        "lines": 11,
+        "status": "identical",
+        "audited": { "object": "b23df9e81bc5", "lines": [8, 18] },
+        "reports": ["ackee-safe-1-4-0", "certora-safe-library-contracts-1-4-1"],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "40ce0b25499c": {
+      "strict": {
+        "name": "Enum",
+        "kind": "interface",
+        "lines": 6,
+        "status": "none"
+      }
+    },
+    "06a60947381e": {
+      "strict": {
+        "name": "Executor",
+        "kind": "abstract",
+        "lines": 32,
+        "status": "identical",
+        "audited": { "object": "916a4f81303b", "lines": [9, 41] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "af0af37b8cfc": {
+      "strict": {
+        "name": "ModuleManager",
+        "kind": "abstract",
+        "lines": 176,
+        "status": "differs",
+        "audited": { "object": "89eef6091cea", "lines": [16, 195] },
+        "reports": ["ackee-safe-1-4-0"],
+        "added": [[22, 22]],
+        "removed": [[22, 22, 22]],
+        "covered": 175
+      },
+      "relaxed": {
+        "name": "ModuleManager",
+        "kind": "abstract",
+        "lines": 176,
+        "status": "identical",
+        "audited": { "object": "4c7a7fb6c35c", "lines": [16, 191] },
+        "reports": ["certora-safe-library-contracts-1-4-1"],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "f1b466f7c6f6": {
+      "strict": {
+        "name": "OwnerManager",
+        "kind": "abstract",
+        "lines": 150,
+        "status": "identical",
+        "audited": { "object": "b18987f27e52", "lines": [12, 168] },
+        "reports": ["ackee-safe-1-4-0"]
+      },
+      "relaxed": {
+        "name": "OwnerManager",
+        "kind": "abstract",
+        "lines": 150,
+        "status": "identical",
+        "audited": { "object": "9606062e1fd6", "lines": [12, 161] },
+        "reports": ["certora-safe-library-contracts-1-4-1"],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "13e5d12afa8b": {
+      "strict": {
+        "name": "SignatureDecoder",
+        "kind": "abstract",
+        "lines": 29,
+        "status": "identical",
+        "audited": { "object": "72437bc34ce4", "lines": [7, 33] },
+        "reports": [
+          "certora-safe-allowance-v1-0-0",
+          "nethermind-safe-allowance-v1-0-0"
+        ]
+      }
+    },
+    "844a8fe51e4f": {
+      "strict": {
+        "name": "SecuredTokenTransfer",
+        "kind": "abstract",
+        "lines": 31,
+        "status": "identical",
+        "audited": { "object": "382bcb0596fa", "lines": [8, 40] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "de59e343d914": {
+      "strict": {
+        "name": "ISignatureValidatorConstants",
+        "kind": "contract",
+        "lines": 4,
+        "status": "identical",
+        "audited": { "object": "d2cd2e5fed06", "lines": [4, 7] },
+        "reports": [
+          "ackee-safe-1-4-0",
+          "certora-safe-1-3-0",
+          "g0-safe-1-1-0",
+          "g0-safe-1-1-1",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial"
+        ]
+      },
+      "relaxed": {
+        "name": "ISignatureValidatorConstants",
+        "kind": "contract",
+        "lines": 4,
+        "status": "identical",
+        "audited": { "object": "036c52b02735", "lines": [4, 7] },
+        "reports": [
+          "ackee-safe-1-4-0",
+          "certora-safe-1-3-0",
+          "certora-safe-library-contracts-1-4-1",
+          "g0-safe-1-1-0",
+          "g0-safe-1-1-1",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "nethermind-safe-1-3-0"
+        ],
+        "impliedBy": [
+          "certora-safe-library-contracts-1-4-1",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "f44a94390330": {
+      "strict": {
+        "name": "FallbackManager",
+        "kind": "abstract",
+        "lines": 73,
+        "status": "identical",
+        "audited": { "object": "ca992d7ddbf9", "lines": [10, 83] },
+        "reports": ["ackee-safe-1-4-0"]
+      },
+      "relaxed": {
+        "name": "FallbackManager",
+        "kind": "abstract",
+        "lines": 73,
+        "status": "identical",
+        "audited": { "object": "42a30e48481d", "lines": [10, 82] },
+        "reports": ["certora-safe-library-contracts-1-4-1"],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "e213c56fc229": {
+      "strict": {
+        "name": "StorageAccessible",
+        "kind": "abstract",
+        "lines": 42,
+        "status": "identical",
+        "audited": { "object": "0b72714bacc7", "lines": [10, 51] },
+        "reports": ["ackee-safe-1-4-0"]
+      },
+      "relaxed": {
+        "name": "StorageAccessible",
+        "kind": "abstract",
+        "lines": 42,
+        "status": "identical",
+        "audited": { "object": "6c665f0476a7", "lines": [10, 51] },
+        "reports": ["ackee-safe-1-4-0", "certora-safe-library-contracts-1-4-1"],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "b3dc850565d8": {
+      "strict": {
+        "name": "IERC165",
+        "kind": "interface",
+        "lines": 11,
+        "status": "identical",
+        "audited": { "object": "d4edfad284d8", "lines": [4, 6] },
+        "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+      },
+      "relaxed": {
+        "name": "IERC165",
+        "kind": "interface",
+        "lines": 11,
+        "status": "identical",
+        "audited": { "object": "01c9c086491b", "lines": [14, 24] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "codehawks-zksync-era-2024-10",
+          "contracts__audits__2023-10-v5.0",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "mixbytes-lido-lend-easy-track-factories-2026-11",
+          "statemind-lido-insurance-fund-2022-09",
+          "trailofbits-governance-token-bridge-2023-06"
+        ],
+        "impliedBy": [
+          "codehawks-zksync-era-2024-10",
+          "mixbytes-lido-lend-easy-track-factories-2026-11",
+          "statemind-lido-insurance-fund-2022-09"
+        ]
+      }
+    },
+    "051f4e0bd8fb": {
+      "strict": {
+        "name": "Guard",
+        "kind": "interface",
+        "lines": 17,
+        "status": "identical",
+        "audited": { "object": "d0d036bf8dba", "lines": [8, 24] },
+        "reports": ["ackee-safe-1-4-0"]
+      }
+    },
+    "d63eef9ff914": {
+      "strict": {
+        "name": "GuardManager",
+        "kind": "abstract",
+        "lines": 42,
+        "status": "identical",
+        "audited": { "object": "d0d036bf8dba", "lines": [37, 78] },
+        "reports": ["ackee-safe-1-4-0"]
+      },
+      "relaxed": {
+        "name": "GuardManager",
+        "kind": "abstract",
+        "lines": 42,
+        "status": "identical",
+        "audited": { "object": "6b8aa55c7950", "lines": [38, 79] },
+        "reports": ["ackee-safe-1-4-0", "certora-safe-library-contracts-1-4-1"],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "6cd3fcc5ec00": {
+      "strict": {
+        "name": "SafeMath",
+        "kind": "library",
+        "lines": 57,
+        "status": "identical",
+        "audited": { "object": "f3b8944f25b1", "lines": [8, 64] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "d1308f86f627": {
+      "strict": {
+        "name": "ISignatureValidator",
+        "kind": "abstract",
+        "lines": 12,
+        "status": "identical",
+        "audited": { "object": "d2cd2e5fed06", "lines": [9, 20] },
+        "reports": ["ackee-safe-1-4-0"]
+      },
+      "relaxed": {
+        "name": "ISignatureValidator",
+        "kind": "abstract",
+        "lines": 12,
+        "status": "identical",
+        "audited": { "object": "7cb353614c7c", "lines": [9, 20] },
+        "reports": ["ackee-safe-1-4-0", "certora-safe-library-contracts-1-4-1"],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "268c431cb6b0": {
+      "strict": {
+        "name": "Safe",
+        "kind": "contract",
+        "lines": 409,
+        "status": "differs",
+        "audited": { "object": "f19e6af4caca", "lines": [33, 465] },
+        "reports": ["ackee-safe-1-4-0"],
+        "added": [[14, 14]],
+        "removed": [[14, 14, 14]],
+        "covered": 408
+      },
+      "relaxed": {
+        "name": "Safe",
+        "kind": "contract",
+        "lines": 409,
+        "status": "identical",
+        "audited": { "object": "f1a429735583", "lines": [33, 441] },
+        "reports": ["certora-safe-library-contracts-1-4-1"],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "88d4a08d8eb5": {
+      "strict": {
+        "name": "SafeL2",
+        "kind": "contract",
+        "lines": 63,
+        "status": "identical",
+        "audited": { "object": "54aacdf59bff", "lines": [12, 75] },
+        "reports": ["ackee-safe-1-4-0"]
+      }
+    },
+    "5e4172c84099": {
+      "strict": {
+        "name": "CreateCall",
+        "kind": "contract",
+        "lines": 39,
+        "status": "identical",
+        "audited": { "object": "dc1b664d41ac", "lines": [10, 51] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "e41858d8cd1d": {
+      "strict": {
+        "name": "MultiSend",
+        "kind": "contract",
+        "lines": 60,
+        "status": "identical",
+        "audited": { "object": "02f45d590fd2", "lines": [7, 64] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "come-du-crest-zodiac-roles-v3-2026-08",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "7df5d88804e1": {
+      "strict": {
+        "name": "SimulateTxAccessor",
+        "kind": "contract",
+        "lines": 56,
+        "status": "identical",
+        "audited": { "object": "971498409cb7", "lines": [8, 43] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "48db7077d4ee": {
+      "strict": {
+        "name": "EtherPaymentFallback",
+        "kind": "contract",
+        "lines": 8,
+        "status": "identical",
+        "audited": { "object": "8699afc9d67a", "lines": [6, 13] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "ded673ea29c4": {
+      "strict": {
+        "name": "Singleton",
+        "kind": "contract",
+        "lines": 5,
+        "status": "identical",
+        "audited": { "object": "9fafeba8c058", "lines": [9, 13] },
+        "reports": [
+          "ackee-safe-1-4-0",
+          "ackee-safe-1-5-0",
+          "certora-safe-1-5-0"
+        ]
+      },
+      "relaxed": {
+        "name": "Singleton",
+        "kind": "contract",
+        "lines": 5,
+        "status": "identical",
+        "audited": { "object": "9fafeba8c058", "lines": [9, 13] },
+        "reports": [
+          "ackee-safe-1-4-0",
+          "ackee-safe-1-5-0",
+          "certora-safe-1-5-0",
+          "certora-safe-library-contracts-1-4-1"
+        ],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "16eb9f2e8752": {
+      "strict": {
+        "name": "SelfAuthorized",
+        "kind": "contract",
+        "lines": 11,
+        "status": "identical",
+        "audited": { "object": "4e60bb9d6ba0", "lines": [8, 18] },
+        "reports": ["ackee-safe-1-4-0"]
+      },
+      "relaxed": {
+        "name": "SelfAuthorized",
+        "kind": "contract",
+        "lines": 11,
+        "status": "identical",
+        "audited": { "object": "b23df9e81bc5", "lines": [8, 18] },
+        "reports": ["ackee-safe-1-4-0", "certora-safe-library-contracts-1-4-1"],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "68dd4bd4433d": {
+      "strict": {
+        "name": "Executor",
+        "kind": "contract",
+        "lines": 21,
+        "status": "identical",
+        "audited": { "object": "916a4f81303b", "lines": [9, 41] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "1d5fc2d9e00d": {
+      "strict": {
+        "name": "ModuleManager",
+        "kind": "contract",
+        "lines": 124,
+        "status": "identical",
+        "audited": { "object": "127b12e7ee3b", "lines": [10, 140] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "95294331afbc": {
+      "strict": {
+        "name": "OwnerManager",
+        "kind": "contract",
+        "lines": 142,
+        "status": "identical",
+        "audited": { "object": "07e345e05502", "lines": [12, 168] },
+        "reports": ["ackee-safe-1-4-0"]
+      }
+    },
+    "2ec005ea16b3": {
+      "strict": {
+        "name": "SignatureDecoder",
+        "kind": "contract",
+        "lines": 31,
+        "status": "identical",
+        "audited": { "object": "72437bc34ce4", "lines": [7, 33] },
+        "reports": [
+          "certora-safe-allowance-v1-0-0",
+          "nethermind-safe-allowance-v1-0-0"
+        ]
+      }
+    },
+    "fd10ad67f878": {
+      "strict": {
+        "name": "SecuredTokenTransfer",
+        "kind": "contract",
+        "lines": 30,
+        "status": "identical",
+        "audited": { "object": "382bcb0596fa", "lines": [8, 40] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "37dc539ed622": {
+      "strict": {
+        "name": "FallbackManager",
+        "kind": "contract",
+        "lines": 46,
+        "status": "identical",
+        "audited": { "object": "0b275caef2fb", "lines": [10, 67] },
+        "reports": ["ackee-safe-1-4-0"]
+      }
+    },
+    "bc18eb3148bc": {
+      "strict": {
+        "name": "StorageAccessible",
+        "kind": "contract",
+        "lines": 42,
+        "status": "identical",
+        "audited": { "object": "0b72714bacc7", "lines": [10, 51] },
+        "reports": ["ackee-safe-1-4-0"]
+      },
+      "relaxed": {
+        "name": "StorageAccessible",
+        "kind": "contract",
+        "lines": 42,
+        "status": "identical",
+        "audited": { "object": "6c665f0476a7", "lines": [10, 51] },
+        "reports": ["ackee-safe-1-4-0", "certora-safe-library-contracts-1-4-1"],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "bd90fb921f2d": {
+      "strict": {
+        "name": "GuardManager",
+        "kind": "contract",
+        "lines": 24,
+        "status": "identical",
+        "audited": { "object": "bfaeee29b0b3", "lines": [27, 50] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "c067b1aa9040": {
+      "strict": {
+        "name": "GnosisSafeMath",
+        "kind": "library",
+        "lines": 45,
+        "status": "identical",
+        "audited": { "object": "763455f04af3", "lines": [10, 54] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "09399b61d7eb": {
+      "strict": {
+        "name": "Guard",
+        "kind": "interface",
+        "lines": 17,
+        "status": "identical",
+        "audited": { "object": "bfaeee29b0b3", "lines": [7, 23] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "b2400038371b": {
+      "strict": {
+        "name": "ISignatureValidator",
+        "kind": "abstract",
+        "lines": 12,
+        "status": "identical",
+        "audited": { "object": "d2cd2e5fed06", "lines": [9, 20] },
+        "reports": ["ackee-safe-1-4-0"]
+      },
+      "relaxed": {
+        "name": "ISignatureValidator",
+        "kind": "abstract",
+        "lines": 12,
+        "status": "identical",
+        "audited": { "object": "7cb353614c7c", "lines": [9, 20] },
+        "reports": ["ackee-safe-1-4-0", "certora-safe-library-contracts-1-4-1"],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "3e84ad780965": {
+      "strict": {
+        "name": "GnosisSafe",
+        "kind": "contract",
+        "lines": 404,
+        "status": "identical",
+        "audited": { "object": "8397eadbcf4c", "lines": [19, 432] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "5d824c0b4563": {
+      "strict": {
+        "name": "GnosisSafeL2",
+        "kind": "contract",
+        "lines": 78,
+        "status": "identical",
+        "audited": { "object": "1ba2faa6c37e", "lines": [9, 87] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "cf31255e74b9": {
+      "strict": {
+        "name": "INativeCurrencyPaymentFallback",
+        "kind": "interface",
+        "lines": 9,
+        "status": "identical",
+        "audited": { "object": "64912b8890ef", "lines": [9, 17] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "c22a1d53330f": {
+      "strict": {
+        "name": "IModuleManager",
+        "kind": "interface",
+        "lines": 81,
+        "status": "identical",
+        "audited": { "object": "47a6f37dd194", "lines": [13, 90] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "3923d837db2f": {
+      "strict": {
+        "name": "IGuardManager",
+        "kind": "interface",
+        "lines": 14,
+        "status": "identical",
+        "audited": { "object": "f5f12542408f", "lines": [9, 22] },
+        "reports": ["ackee-safe-1-5-0"]
+      },
+      "relaxed": {
+        "name": "IGuardManager",
+        "kind": "interface",
+        "lines": 14,
+        "status": "identical",
+        "audited": { "object": "f5f12542408f", "lines": [9, 22] },
+        "reports": ["ackee-safe-1-5-0", "ackee-safe-recovery-v0-1-0"],
+        "impliedBy": []
+      }
+    },
+    "2c1d2c592263": {
+      "strict": {
+        "name": "IOwnerManager",
+        "kind": "interface",
+        "lines": 56,
+        "status": "identical",
+        "audited": { "object": "7737e794dd8d", "lines": [8, 63] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "27197a94b85e": {
+      "strict": {
+        "name": "IFallbackManager",
+        "kind": "interface",
+        "lines": 25,
+        "status": "identical",
+        "audited": { "object": "6cde97105d80", "lines": [8, 32] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "7ca6e56924e9": {
+      "strict": {
+        "name": "IStorageAccessible",
+        "kind": "interface",
+        "lines": 20,
+        "status": "identical",
+        "audited": { "object": "2361cac32a6c", "lines": [8, 27] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "f514411e3e12": {
+      "strict": {
+        "name": "ISafe",
+        "kind": "interface",
+        "lines": 163,
+        "status": "identical",
+        "audited": { "object": "0681f1239d0c", "lines": [16, 190] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "203203a58f76": {
+      "strict": {
+        "name": "HandlerContext",
+        "kind": "abstract",
+        "lines": 57,
+        "status": "identical",
+        "audited": { "object": "b918471dce21", "lines": [13, 70] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "93742ac315cf": {
+      "strict": {
+        "name": "ERC1155TokenReceiver",
+        "kind": "interface",
+        "lines": 43,
+        "status": "identical",
+        "audited": { "object": "16bc91daa4f9", "lines": [5, 43] },
+        "reports": ["ackee-safe-1-4-0", "ackee-safe-1-5-0"]
+      }
+    },
+    "f5600fb3eefd": {
+      "strict": {
+        "name": "ERC777TokensRecipient",
+        "kind": "interface",
+        "lines": 19,
+        "status": "identical",
+        "audited": { "object": "ac790c9f8d20", "lines": [9, 27] },
+        "reports": ["ackee-safe-1-4-0", "ackee-safe-1-5-0"]
+      }
+    },
+    "f694daf8ae76": {
+      "strict": {
+        "name": "ERC721TokenReceiver",
+        "kind": "interface",
+        "lines": 17,
+        "status": "identical",
+        "audited": { "object": "8a630a6d1025", "lines": [5, 23] },
+        "reports": ["ackee-safe-1-4-0", "ackee-safe-1-5-0"]
+      }
+    },
+    "c1159590bf55": {
+      "strict": {
+        "name": "TokenCallbackHandler",
+        "kind": "contract",
+        "lines": 54,
+        "status": "identical",
+        "audited": { "object": "3770b97d752e", "lines": [18, 87] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "db51d55e8c36": {
+      "strict": {
+        "name": "ISignatureValidatorConstants",
+        "kind": "abstract",
+        "lines": 4,
+        "status": "identical",
+        "audited": { "object": "c4ca0b59c0d3", "lines": [5, 8] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "18cb2d0d50a1": {
+      "strict": {
+        "name": "ISignatureValidator",
+        "kind": "abstract",
+        "lines": 12,
+        "status": "identical",
+        "audited": { "object": "c4ca0b59c0d3", "lines": [10, 21] },
+        "reports": ["ackee-safe-1-5-0"]
+      },
+      "relaxed": {
+        "name": "ISignatureValidator",
+        "kind": "abstract",
+        "lines": 12,
+        "status": "identical",
+        "audited": { "object": "c4ca0b59c0d3", "lines": [10, 21] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"],
+        "impliedBy": ["certora-safe-1-5-0"]
+      }
+    },
+    "5e68d2b3fa16": {
+      "strict": {
+        "name": "CompatibilityFallbackHandler",
+        "kind": "contract",
+        "lines": 214,
+        "status": "identical",
+        "audited": { "object": "6274dc1099b6", "lines": [16, 230] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "717fef25018b": {
+      "strict": {
+        "name": "MultiSendCallOnly",
+        "kind": "contract",
+        "lines": 54,
+        "status": "identical",
+        "audited": { "object": "01d039367ecb", "lines": [10, 65] },
+        "reports": ["ackee-safe-1-4-0"]
+      }
+    },
+    "477fadda0baa": {
+      "strict": {
+        "name": "SafeProxy",
+        "kind": "contract",
+        "lines": 34,
+        "status": "identical",
+        "audited": { "object": "eb21260363a1", "lines": [17, 50] },
+        "reports": ["ackee-safe-1-4-0"]
+      }
+    },
+    "9ca46a4af290": {
+      "strict": {
+        "name": "IProxyCreationCallback",
+        "kind": "interface",
+        "lines": 10,
+        "status": "identical",
+        "audited": { "object": "b247086e7699", "lines": [9, 18] },
+        "reports": ["ackee-safe-1-4-0", "ackee-safe-1-5-0"]
+      }
+    },
+    "ef34d9038e86": {
+      "strict": {
+        "name": "SafeProxyFactory",
+        "kind": "contract",
+        "lines": 115,
+        "status": "identical",
+        "audited": { "object": "0e9ee7b96ddf", "lines": [11, 132] },
+        "reports": ["ackee-safe-1-4-0"]
+      }
+    },
+    "44f82569da3f": {
+      "strict": {
+        "name": "SafeStorage",
+        "kind": "abstract",
+        "lines": 16,
+        "status": "identical",
+        "audited": { "object": "aed0104fc4ee", "lines": [10, 25] },
+        "reports": [
+          "ackee-safe-1-4-0",
+          "ackee-safe-1-5-0",
+          "certora-safe-1-5-0",
+          "come-du-crest-zodiac-roles-v3-2026-08"
+        ]
+      },
+      "relaxed": {
+        "name": "SafeStorage",
+        "kind": "abstract",
+        "lines": 16,
+        "status": "identical",
+        "audited": { "object": "aed0104fc4ee", "lines": [10, 25] },
+        "reports": [
+          "ackee-safe-1-4-0",
+          "ackee-safe-1-5-0",
+          "certora-safe-1-5-0",
+          "certora-safe-library-contracts-1-4-1",
+          "come-du-crest-zodiac-roles-v3-2026-08"
+        ],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "b03fe692345c": {
+      "strict": {
+        "name": "SignMessageLib",
+        "kind": "contract",
+        "lines": 27,
+        "status": "identical",
+        "audited": { "object": "6061c64f3dd9", "lines": [11, 41] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "6e753571b4dd": {
+      "strict": {
+        "name": "SimulateTxAccessor",
+        "kind": "contract",
+        "lines": 45,
+        "status": "differs",
+        "audited": { "object": "971498409cb7", "lines": [8, 43] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "nethermind-safe-1-3-0"
+        ],
+        "added": [[19, 19]],
+        "removed": [[19, 14, 14]],
+        "covered": 44
+      }
+    },
+    "8498ebb9afb2": {
+      "strict": {
+        "name": "CreateCall",
+        "kind": "contract",
+        "lines": 25,
+        "status": "identical",
+        "audited": { "object": "45e317597828", "lines": [6, 29] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "2c8cae40255c": {
+      "strict": {
+        "name": "MultiSendCallOnly",
+        "kind": "contract",
+        "lines": 56,
+        "status": "identical",
+        "audited": { "object": "01d039367ecb", "lines": [10, 65] },
+        "reports": ["ackee-safe-1-4-0"]
+      }
+    },
+    "b98481e6f710": {
+      "strict": {
+        "name": "CreateCall",
+        "kind": "contract",
+        "lines": 35,
+        "status": "identical",
+        "audited": { "object": "92e7cf993927", "lines": [10, 51] },
+        "reports": ["certora-safe-1-5-0"]
+      }
+    },
+    "8dc2b762bf9e": {
+      "strict": {
+        "name": "MultiSend",
+        "kind": "contract",
+        "lines": 58,
+        "status": "identical",
+        "audited": { "object": "02f45d590fd2", "lines": [7, 64] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "come-du-crest-zodiac-roles-v3-2026-08",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "86dc25d5bba4": {
+      "strict": {
+        "name": "GnosisSafeStorage",
+        "kind": "contract",
+        "lines": 16,
+        "status": "identical",
+        "audited": { "object": "83f881fefd0d", "lines": [6, 21] },
+        "reports": ["certora-safe-1-3-0", "nethermind-safe-1-3-0"]
+      }
+    },
+    "7a446fc5430e": {
+      "strict": {
+        "name": "SignMessageLib",
+        "kind": "contract",
+        "lines": 26,
+        "status": "identical",
+        "audited": { "object": "8e8d0ea1aff5", "lines": [9, 37] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "6b8b61778726": {
+      "strict": {
+        "name": "GnosisSafeProxy",
+        "kind": "contract",
+        "lines": 32,
+        "status": "identical",
+        "audited": { "object": "2106e59e51b9", "lines": [13, 44] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "41a267cf4259": {
+      "strict": {
+        "name": "IProxyCreationCallback",
+        "kind": "interface",
+        "lines": 8,
+        "status": "identical",
+        "audited": { "object": "22ee6cd4e05c", "lines": [5, 8] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "e067e74bed87": {
+      "strict": {
+        "name": "GnosisSafeProxyFactory",
+        "kind": "contract",
+        "lines": 99,
+        "status": "identical",
+        "audited": { "object": "88fd33a4d57c", "lines": [9, 112] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "9eebb25e91b7": {
+      "strict": {
+        "name": "MultiSendCallOnly",
+        "kind": "contract",
+        "lines": 62,
+        "status": "identical",
+        "audited": { "object": "3e893c4cbf62", "lines": [10, 71] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "5747fa20dd07": {
+      "strict": {
+        "name": "SafeStorage",
+        "kind": "contract",
+        "lines": 16,
+        "status": "identical",
+        "audited": { "object": "aed0104fc4ee", "lines": [10, 25] },
+        "reports": [
+          "ackee-safe-1-4-0",
+          "ackee-safe-1-5-0",
+          "certora-safe-1-5-0",
+          "come-du-crest-zodiac-roles-v3-2026-08"
+        ]
+      },
+      "relaxed": {
+        "name": "SafeStorage",
+        "kind": "contract",
+        "lines": 16,
+        "status": "identical",
+        "audited": { "object": "aed0104fc4ee", "lines": [10, 25] },
+        "reports": [
+          "ackee-safe-1-4-0",
+          "ackee-safe-1-5-0",
+          "certora-safe-1-5-0",
+          "certora-safe-library-contracts-1-4-1",
+          "come-du-crest-zodiac-roles-v3-2026-08"
+        ],
+        "impliedBy": ["certora-safe-library-contracts-1-4-1"]
+      }
+    },
+    "24baca27b90d": {
+      "strict": {
+        "name": "SignMessageLib",
+        "kind": "contract",
+        "lines": 27,
+        "status": "identical",
+        "audited": { "object": "0b651b3b4051", "lines": [11, 41] },
+        "reports": ["ackee-safe-1-4-0"]
+      }
+    },
+    "83b598e60402": {
+      "strict": {
+        "name": "NativeCurrencyPaymentFallback",
+        "kind": "abstract",
+        "lines": 8,
+        "status": "identical",
+        "audited": { "object": "0ff76ac782ee", "lines": [10, 17] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "b91a9739c84b": {
+      "strict": {
+        "name": "ErrorMessage",
+        "kind": "abstract",
+        "lines": 20,
+        "status": "identical",
+        "audited": { "object": "26358c83bb22", "lines": [10, 29] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "75ea6b72ae5a": {
+      "strict": {
+        "name": "SelfAuthorized",
+        "kind": "abstract",
+        "lines": 11,
+        "status": "identical",
+        "audited": { "object": "12c1224836b6", "lines": [10, 22] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "785c21da16aa": {
+      "strict": {
+        "name": "IModuleGuard",
+        "kind": "interface",
+        "lines": 27,
+        "status": "identical",
+        "audited": { "object": "87f7792a7597", "lines": [13, 39] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "0fa1eda5856b": {
+      "strict": {
+        "name": "ModuleManager",
+        "kind": "abstract",
+        "lines": 237,
+        "status": "identical",
+        "audited": { "object": "87f7792a7597", "lines": [57, 321] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "e4fbd24c875f": {
+      "strict": {
+        "name": "ITransactionGuard",
+        "kind": "interface",
+        "lines": 38,
+        "status": "identical",
+        "audited": { "object": "a0559a47f027", "lines": [13, 50] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "71304f17d427": {
+      "strict": {
+        "name": "GuardManager",
+        "kind": "abstract",
+        "lines": 35,
+        "status": "identical",
+        "audited": { "object": "a0559a47f027", "lines": [64, 99] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "19c431d1f721": {
+      "strict": {
+        "name": "OwnerManager",
+        "kind": "abstract",
+        "lines": 135,
+        "status": "identical",
+        "audited": { "object": "ea123851e8a7", "lines": [13, 182] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "5bb260935b68": {
+      "strict": {
+        "name": "SignatureDecoder",
+        "kind": "abstract",
+        "lines": 25,
+        "status": "identical",
+        "audited": { "object": "7ef02c80d744", "lines": [8, 36] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "270a1eb27268": {
+      "strict": {
+        "name": "SecuredTokenTransfer",
+        "kind": "abstract",
+        "lines": 33,
+        "status": "identical",
+        "audited": { "object": "382bcb0596fa", "lines": [8, 40] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "86d41acd18cb": {
+      "strict": {
+        "name": "FallbackManager",
+        "kind": "abstract",
+        "lines": 78,
+        "status": "identical",
+        "audited": { "object": "8d4859bc2c54", "lines": [11, 91] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "d1637da5a367": {
+      "strict": {
+        "name": "StorageAccessible",
+        "kind": "abstract",
+        "lines": 37,
+        "status": "identical",
+        "audited": { "object": "581876131478", "lines": [12, 48] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "3ecd5a045087": {
+      "strict": {
+        "name": "SafeMath",
+        "kind": "library",
+        "lines": 57,
+        "status": "identical",
+        "audited": { "object": "f3b8944f25b1", "lines": [8, 64] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "0b563921714a": {
+      "strict": {
+        "name": "Safe",
+        "kind": "contract",
+        "lines": 458,
+        "status": "identical",
+        "audited": { "object": "5cf7289bbb4d", "lines": [37, 534] },
+        "reports": ["ackee-safe-1-5-0"]
+      }
+    },
+    "a9b9f3a41785": {
+      "strict": {
+        "name": "SafeL2",
+        "kind": "contract",
+        "lines": 60,
+        "status": "identical",
+        "audited": { "object": "71ef3c1337a0", "lines": [15, 77] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "65771ae4dd32": {
+      "strict": {
+        "name": "ERC1155TokenReceiver",
+        "kind": "interface",
+        "lines": 43,
+        "status": "identical",
+        "audited": { "object": "16bc91daa4f9", "lines": [5, 43] },
+        "reports": ["ackee-safe-1-4-0", "ackee-safe-1-5-0"]
+      }
+    },
+    "96fc8854e148": {
+      "strict": {
+        "name": "ERC777TokensRecipient",
+        "kind": "interface",
+        "lines": 10,
+        "status": "identical",
+        "audited": { "object": "ac790c9f8d20", "lines": [9, 27] },
+        "reports": ["ackee-safe-1-4-0", "ackee-safe-1-5-0"]
+      }
+    },
+    "c02d41e85fca": {
+      "strict": {
+        "name": "ERC721TokenReceiver",
+        "kind": "interface",
+        "lines": 20,
+        "status": "identical",
+        "audited": { "object": "8a630a6d1025", "lines": [5, 23] },
+        "reports": ["ackee-safe-1-4-0", "ackee-safe-1-5-0"]
+      }
+    },
+    "f98775a7d0f9": {
+      "strict": {
+        "name": "IERC165",
+        "kind": "interface",
+        "lines": 11,
+        "status": "identical",
+        "audited": { "object": "d4edfad284d8", "lines": [4, 6] },
+        "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+      },
+      "relaxed": {
+        "name": "IERC165",
+        "kind": "interface",
+        "lines": 11,
+        "status": "identical",
+        "audited": { "object": "01c9c086491b", "lines": [14, 24] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "codehawks-zksync-era-2024-10",
+          "contracts__audits__2023-10-v5.0",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "mixbytes-lido-lend-easy-track-factories-2026-11",
+          "statemind-lido-insurance-fund-2022-09",
+          "trailofbits-governance-token-bridge-2023-06"
+        ],
+        "impliedBy": [
+          "codehawks-zksync-era-2024-10",
+          "mixbytes-lido-lend-easy-track-factories-2026-11",
+          "statemind-lido-insurance-fund-2022-09"
+        ]
+      }
+    },
+    "2b55700404cc": {
+      "strict": {
+        "name": "DefaultCallbackHandler",
+        "kind": "contract",
+        "lines": 51,
+        "status": "identical",
+        "audited": { "object": "0f2161f80303", "lines": [11, 45] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "g0-safe-1-3-0-initial",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "3b1c44c91f13": {
+      "strict": {
+        "name": "CompatibilityFallbackHandler",
+        "kind": "contract",
+        "lines": 135,
+        "status": "identical",
+        "audited": { "object": "39b227901f8a", "lines": [10, 144] },
+        "reports": [
+          "certora-safe-1-3-0",
+          "g0-safe-1-3-0-final",
+          "nethermind-safe-1-3-0"
+        ]
+      }
+    },
+    "1e73aba14eaf": {
+      "strict": {
+        "name": "TokenCallbackHandler",
+        "kind": "contract",
+        "lines": 51,
+        "status": "identical",
+        "audited": { "object": "cdb471303d6c", "lines": [13, 68] },
+        "reports": ["ackee-safe-1-5-0", "certora-safe-1-5-0"]
+      }
+    },
+    "1723ad13aef2": {
+      "strict": {
+        "name": "CompatibilityFallbackHandler",
+        "kind": "contract",
+        "lines": 159,
+        "status": "identical",
+        "audited": { "object": "bb72243a9557", "lines": [12, 170] },
+        "reports": ["ackee-safe-1-4-0"]
+      }
+    }
+  },
+  "history": {
+    "launch": 1621954220,
+    "protocolOnly": {
+      "points": [
+        {
+          "timestamp": 1621954220,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": [
+            "g0-safe-1-1-0",
+            "g0-safe-1-1-1",
+            "g0-safe-1-3-0-final",
+            "g0-safe-1-3-0-initial"
+          ]
+        },
+        {
+          "timestamp": 1672963200,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": ["trailofbits-governance-token-bridge-2023-06"]
+        },
+        {
+          "timestamp": 1679961600,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": ["ackee-safe-1-4-0"]
+        },
+        {
+          "timestamp": 1686289703,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 52, "differs": 0, "none": 0 },
+          "lines": { "total": 3391, "covered": 3391 },
+          "changes": [
+            {
+              "address": "eth:0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67",
+              "name": "SafeProxyFactory_v1_4_1",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1686851699,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 93, "differs": 7, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "changes": [
+            {
+              "address": "eth:0xfd0732Dc9E303f09fCEf3a7388Ad10A83459Ec99",
+              "name": "CompatibilityFallbackHandler_v1_4_1",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
+              "name": "Safe_v1_4_1",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762",
+              "name": "SafeL2_v1_4_1",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1696291200,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 93, "differs": 7, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "reports": ["contracts__audits__2023-10-v5.0"]
+        },
+        {
+          "timestamp": 1736812800,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 94, "differs": 6, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "reports": ["certora-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1748390400,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 94, "differs": 6, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "reports": ["ackee-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1750776395,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 102, "differs": 6, "none": 0 },
+          "lines": { "total": 7456, "covered": 7450 },
+          "changes": [
+            {
+              "address": "eth:0x3EfCBb83A4A7AfcB4F68D501E2c2203a38be77f4",
+              "name": "CompatibilityFallbackHandler_v1_5_0",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x14F2982D601c9458F93bd70B218933A6f8165e7b",
+              "name": "SafeProxyFactory_v1_5_0",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1751543195,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 },
+          "changes": [
+            {
+              "address": "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b",
+              "name": "Safe_v1_5_0",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xEdd160fEBBD92E350D4D398fb636302fccd67C7e",
+              "name": "SafeL2_v1_5_0",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1771200000,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 },
+          "reports": ["certora-safe-allowance-v1-0-0"]
+        },
+        {
+          "timestamp": 1785974400,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 },
+          "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+        },
+        {
+          "timestamp": 1793093365,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "relaxed": {
+      "points": [
+        {
+          "timestamp": 1621954220,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": [
+            "g0-safe-1-1-0",
+            "g0-safe-1-1-1",
+            "g0-safe-1-3-0-final",
+            "g0-safe-1-3-0-initial"
+          ]
+        },
+        {
+          "timestamp": 1661990400,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": ["statemind-lido-insurance-fund-2022-09"]
+        },
+        {
+          "timestamp": 1672963200,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": ["trailofbits-governance-token-bridge-2023-06"]
+        },
+        {
+          "timestamp": 1679961600,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": ["ackee-safe-1-4-0"]
+        },
+        {
+          "timestamp": 1686289703,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 52, "differs": 0, "none": 0 },
+          "lines": { "total": 3391, "covered": 3391 },
+          "changes": [
+            {
+              "address": "eth:0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67",
+              "name": "SafeProxyFactory_v1_4_1",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1686851699,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 93, "differs": 7, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "changes": [
+            {
+              "address": "eth:0xfd0732Dc9E303f09fCEf3a7388Ad10A83459Ec99",
+              "name": "CompatibilityFallbackHandler_v1_4_1",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
+              "name": "Safe_v1_4_1",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762",
+              "name": "SafeL2_v1_4_1",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1696291200,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 93, "differs": 7, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "reports": ["contracts__audits__2023-10-v5.0"]
+        },
+        {
+          "timestamp": 1724371200,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 99, "differs": 1, "none": 0 },
+          "lines": { "total": 6916, "covered": 6916 },
+          "reports": ["certora-safe-library-contracts-1-4-1"]
+        },
+        {
+          "timestamp": 1727913600,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 99, "differs": 1, "none": 0 },
+          "lines": { "total": 6916, "covered": 6916 },
+          "reports": ["contracts__audits__2024-10-v5.1"]
+        },
+        {
+          "timestamp": 1736812800,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 100, "differs": 0, "none": 0 },
+          "lines": { "total": 6916, "covered": 6916 },
+          "reports": ["certora-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1748390400,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 100, "differs": 0, "none": 0 },
+          "lines": { "total": 6916, "covered": 6916 },
+          "reports": ["ackee-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1750776395,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 108, "differs": 0, "none": 0 },
+          "lines": { "total": 7456, "covered": 7456 },
+          "changes": [
+            {
+              "address": "eth:0x3EfCBb83A4A7AfcB4F68D501E2c2203a38be77f4",
+              "name": "CompatibilityFallbackHandler_v1_5_0",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x14F2982D601c9458F93bd70B218933A6f8165e7b",
+              "name": "SafeProxyFactory_v1_5_0",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1751543195,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 143, "differs": 0, "none": 0 },
+          "lines": { "total": 9910, "covered": 9910 },
+          "changes": [
+            {
+              "address": "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b",
+              "name": "Safe_v1_5_0",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xEdd160fEBBD92E350D4D398fb636302fccd67C7e",
+              "name": "SafeL2_v1_5_0",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1771200000,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 143, "differs": 0, "none": 0 },
+          "lines": { "total": 9910, "covered": 9910 },
+          "reports": ["certora-safe-allowance-v1-0-0"]
+        },
+        {
+          "timestamp": 1785974400,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 143, "differs": 0, "none": 0 },
+          "lines": { "total": 9910, "covered": 9910 },
+          "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+        },
+        {
+          "timestamp": 1786924800,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 143, "differs": 0, "none": 0 },
+          "lines": { "total": 9910, "covered": 9910 },
+          "reports": [
+            "nethermind-safe-1-3-0",
+            "nethermind-safe-allowance-v1-0-0"
+          ]
+        },
+        {
+          "timestamp": 1793093365,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 143, "differs": 0, "none": 0 },
+          "lines": { "total": 9910, "covered": 9910 }
+        }
+      ],
+      "undatedReports": []
+    },
+    "withLibs": {
+      "points": [
+        {
+          "timestamp": 1621954220,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": [
+            "g0-safe-1-1-0",
+            "g0-safe-1-1-1",
+            "g0-safe-1-3-0-final",
+            "g0-safe-1-3-0-initial"
+          ]
+        },
+        {
+          "timestamp": 1672963200,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": ["trailofbits-governance-token-bridge-2023-06"]
+        },
+        {
+          "timestamp": 1679961600,
+          "contracts": 4,
+          "withoutSource": 0,
+          "units": { "identical": 50, "differs": 0, "none": 0 },
+          "lines": { "total": 3242, "covered": 3242 },
+          "reports": ["ackee-safe-1-4-0"]
+        },
+        {
+          "timestamp": 1686289703,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 52, "differs": 0, "none": 0 },
+          "lines": { "total": 3391, "covered": 3391 },
+          "changes": [
+            {
+              "address": "eth:0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67",
+              "name": "SafeProxyFactory_v1_4_1",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1686851699,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 93, "differs": 7, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "changes": [
+            {
+              "address": "eth:0xfd0732Dc9E303f09fCEf3a7388Ad10A83459Ec99",
+              "name": "CompatibilityFallbackHandler_v1_4_1",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
+              "name": "Safe_v1_4_1",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762",
+              "name": "SafeL2_v1_4_1",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1696291200,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 93, "differs": 7, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "reports": ["contracts__audits__2023-10-v5.0"]
+        },
+        {
+          "timestamp": 1736812800,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 94, "differs": 6, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "reports": ["certora-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1748390400,
+          "contracts": 8,
+          "withoutSource": 0,
+          "units": { "identical": 94, "differs": 6, "none": 0 },
+          "lines": { "total": 6916, "covered": 6910 },
+          "reports": ["ackee-safe-1-5-0"]
+        },
+        {
+          "timestamp": 1750776395,
+          "contracts": 10,
+          "withoutSource": 0,
+          "units": { "identical": 102, "differs": 6, "none": 0 },
+          "lines": { "total": 7456, "covered": 7450 },
+          "changes": [
+            {
+              "address": "eth:0x3EfCBb83A4A7AfcB4F68D501E2c2203a38be77f4",
+              "name": "CompatibilityFallbackHandler_v1_5_0",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0x14F2982D601c9458F93bd70B218933A6f8165e7b",
+              "name": "SafeProxyFactory_v1_5_0",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1751543195,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 },
+          "changes": [
+            {
+              "address": "eth:0xFf51A5898e281Db6DfC7855790607438dF2ca44b",
+              "name": "Safe_v1_5_0",
+              "kind": "added"
+            },
+            {
+              "address": "eth:0xEdd160fEBBD92E350D4D398fb636302fccd67C7e",
+              "name": "SafeL2_v1_5_0",
+              "kind": "added"
+            }
+          ]
+        },
+        {
+          "timestamp": 1771200000,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 },
+          "reports": ["certora-safe-allowance-v1-0-0"]
+        },
+        {
+          "timestamp": 1785974400,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 },
+          "reports": ["come-du-crest-zodiac-roles-v3-2026-08"]
+        },
+        {
+          "timestamp": 1793093365,
+          "contracts": 12,
+          "withoutSource": 0,
+          "units": { "identical": 137, "differs": 6, "none": 0 },
+          "lines": { "total": 9910, "covered": 9904 }
+        }
+      ],
+      "undatedReports": []
+    }
+  }
+}

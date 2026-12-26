@@ -8,6 +8,7 @@ import type { RenderFunction } from '../ssr/types'
 import type { Manifest } from '../utils/Manifest'
 import { createAboutUsRouter } from './about/AboutUsRouter'
 import { createApiMigrationRouter } from './api-migration/ApiMigrationRouter'
+import { createAuditsRouter } from './audits/AuditsRouter'
 import { createBlobsRouter } from './blobs/BlobsRouter'
 import { createBrandKitRouter } from './brand-kit/BrandKitRouter'
 import { createChainProjectRouter } from './chain/ChainProjectRouter'
@@ -84,6 +85,7 @@ export function createServerPageRouter(
     createMultisigReportRouter,
     createNewNameRouter,
     createPrivacyRouter,
+    createAuditsRouter,
     createDefiRouter,
     createOssificationRouter,
     createTermsOfServiceRouter,

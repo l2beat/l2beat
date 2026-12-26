@@ -12,6 +12,7 @@ import { PqaiIcon } from '~/icons/pages/Pqai'
 import { PrivacyIcon } from '~/icons/pages/Privacy'
 import { TokensIcon } from '~/icons/pages/Tokens'
 import { ZkCatalogIcon } from '~/icons/pages/ZkCatalog'
+import { ShieldIcon } from '~/icons/Shield'
 import { GARDEN_PATH } from '~/pages/garden/paths'
 import { PQAI_GUIDES } from '~/pages/pqai/guides'
 import { PQAI_PATH } from '~/pages/pqai/pqaiPaths'
@@ -230,6 +231,16 @@ export const navGroups: NavGroup[] = compact<NavGroup>([
         },
       ],
     ],
+  },
+  {
+    type: 'single',
+    section: 'more',
+    title: 'Audits',
+    match: 'audits',
+    href: '/audits',
+    icon: (
+      <ShieldIcon className="size-5 transition-colors duration-300 group-data-[active=true]:stroke-nav-active" />
+    ),
   },
   env.CLIENT_SIDE_TOKENS_PAGE && {
     type: 'single',

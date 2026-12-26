@@ -101,6 +101,9 @@ export type SectionId =
   | 'economics'
   | 'yield-and-exit'
   | 'crops'
+  | 'unaudited-lines'
+  | 'audit-reports'
+  | 'audit-diff'
 
 type GroupId = 'da-layer'
 

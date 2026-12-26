@@ -19,6 +19,8 @@ import {
 import { REASON_FOR_BEING_OTHER } from '../common/reasonsForBeingOther'
 import { resolveGarden } from '../crops/resolveCrops'
 import { loadAuditCoverage } from '../discovery/loadAuditCoverage'
+import { loadAuditPerimeter } from '../discovery/loadAuditPerimeter'
+import { loadAuditScope } from '../discovery/loadAuditScope'
 import { loadDiscoveryUpdates } from '../discovery/loadDiscoveryUpdates'
 import type {
   Layer2TxConfig,
@@ -90,6 +92,8 @@ function buildProjects(): BaseProject[] {
     .concat(ecosystems)
     .map(withDiscoveryUpdates)
     .map(withAuditCoverage)
+    .map(withAuditScope)
+    .map(withAuditPerimeter)
     .map(withPostQuantum)
     .map(withGarden)
     .map(withLiquidStakingTvlToken)
@@ -100,6 +104,17 @@ function buildProjects(): BaseProject[] {
 function withDiscoveryUpdates(project: BaseProject): BaseProject {
   const discoveryUpdates = loadDiscoveryUpdates(project.id)
   return discoveryUpdates ? { ...project, discoveryUpdates } : project
+}
+
+function withAuditScope(project: BaseProject): BaseProject {
+  const auditScope = loadAuditScope(project.id)
+  return auditScope ? { ...project, auditScope } : project
+}
+
+function withAuditPerimeter(project: BaseProject): BaseProject {
+  if (project.auditCoverage === undefined) return project
+  const auditPerimeter = loadAuditPerimeter(project.id, project.auditCoverage)
+  return auditPerimeter ? { ...project, auditPerimeter } : project
 }
 
 function withAuditCoverage(project: BaseProject): BaseProject {

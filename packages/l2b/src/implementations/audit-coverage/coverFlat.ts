@@ -17,6 +17,11 @@ export interface CoveredUnit {
   first: number
   unit: Unit
   auditedFile?: { object: string; file: Omit<AuditedFile, 'blob'> }
+  /**
+   * Reports that only imply the matched code, see
+   * docs/superpowers/specs/2026-11-17-audit-scope-explicitness-design.md.
+   */
+  impliedBy?: string[]
 }
 
 const UNIT_ID_LENGTH = 12
@@ -32,13 +37,17 @@ export function coverFlat(
     const used = aliasesUsedBy(body, aliases.get(name))
     const deployed = { name, kind, body, aliases: used }
     const match = matchDeclaration(deployed, code, project)
-    const id = createHash('sha256').update(body).digest('hex')
     return {
-      id: id.slice(0, UNIT_ID_LENGTH),
+      id: unitIdOf(body),
       first: declaration.lines.first,
       ...toUnit(name, declaration, match, code),
     }
   })
+}
+
+export function unitIdOf(body: string): string {
+  const id = createHash('sha256').update(body).digest('hex')
+  return id.slice(0, UNIT_ID_LENGTH)
 }
 
 function aliasesUsedBy(
@@ -55,7 +64,7 @@ function toUnit(
   declaration: Declaration,
   match: Match | undefined,
   code: AuditedCode,
-): Pick<CoveredUnit, 'unit' | 'auditedFile'> {
+): Pick<CoveredUnit, 'unit' | 'auditedFile' | 'impliedBy'> {
   const { lines } = declaration
   const unit: Unit = {
     name,
@@ -81,7 +90,11 @@ function toUnit(
     unit.audited.name = candidate.name
   }
   unit.reports = reportsOf(candidate.objects, code)
-  const findings = findingsOf(candidate.objects, code)
+  // Findings are located in named files; implied copies carry none.
+  const named = candidate.objects.filter((o) => !code.implied?.has(o))
+  const namedReports = new Set(reportsOf(named, code))
+  const impliedBy = unit.reports.filter((report) => !namedReports.has(report))
+  const findings = findingsOf(named, code)
   if (findings !== undefined) {
     unit.findings = findings
   }
@@ -97,6 +110,7 @@ function toUnit(
       object: occurrence.object,
       file: { repository, commit, path },
     },
+    ...(impliedBy.length > 0 ? { impliedBy } : {}),
   }
 }
 
