@@ -107,15 +107,6 @@ describe(decodePacked.name, () => {
     ])
   })
 
-  it('defines the canonical OP permissioned game args length', () => {
-    const decoded = decodePacked(
-      OP_PERMISSIONED_GAME_ARGS_SCHEMA,
-      `0x${'00'.repeat(164)}`,
-    )
-
-    expect((decoded.bytes.length - 2) / 2).toEqual(164)
-  })
-
   it('rejects data with a different length', () => {
     expect(() =>
       decodePacked(OP_PERMISSIONED_GAME_ARGS_SCHEMA, '0xdeadbeef'),

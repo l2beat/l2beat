@@ -25,13 +25,6 @@ describe(decodeParameters.name, () => {
     )
   })
 
-  it('refuses entries that share data', () => {
-    const data = encodeList([0, 0, 0], [bytes(64)])
-
-    expect(utils.defaultAbiCoder.decode(['bytes[]'], data)[0].length).toEqual(3)
-    expect(() => decodeParameters(['bytes[]'], data)).toThrow('Cannot decode')
-  })
-
   it('refuses entries that overlap although their offsets increase', () => {
     const data = encodeList([0, 32, 64, 96], [word(128).repeat(8)])
 

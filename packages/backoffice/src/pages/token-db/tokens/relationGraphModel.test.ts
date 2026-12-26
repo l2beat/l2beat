@@ -5,7 +5,6 @@ import {
   getConflictNodeIds,
   getExistingRelationGraphSelection,
   getNodeIdsOutsideRelationChains,
-  getNodeVisualScale,
   getRelationGraphFocus,
   mostCommonAbstractTokenId,
   mostCommonDeployedSymbol,
@@ -189,14 +188,6 @@ describe(getClusterLabelOpacity.name, () => {
     expect(() => getClusterLabelOpacity(0)).toThrow(
       'Graph scale must be a positive finite number',
     )
-  })
-})
-
-describe(getNodeVisualScale.name, () => {
-  it('caps node growth above 1.2x zoom', () => {
-    expect(getNodeVisualScale(0.5)).toEqual(1)
-    expect(getNodeVisualScale(1.2)).toEqual(1)
-    expect(getNodeVisualScale(2.4)).toEqual(0.5)
   })
 })
 

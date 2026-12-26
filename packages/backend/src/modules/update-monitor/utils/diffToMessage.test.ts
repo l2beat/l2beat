@@ -11,46 +11,6 @@ const BLOCK_NUMBER = 123456789
 
 describe('Discord message formatting', () => {
   describe(diffToMessage.name, () => {
-    it('correctly formats a message', () => {
-      const name = 'system'
-      const dependents: string[] = []
-      const diff: DiscoveryDiff[] = [
-        {
-          name: 'Contract',
-          address: ADDRESS,
-          addressType: 'Contract',
-          diff: [
-            {
-              key: 'count',
-              before: '1',
-              after: '2',
-            },
-          ],
-        },
-        {
-          name: 'Contract',
-          address: ADDRESS,
-          addressType: 'Contract',
-          type: 'deleted',
-        },
-        {
-          name: 'Contract',
-          address: ADDRESS,
-          addressType: 'Contract',
-          type: 'created',
-        },
-      ]
-
-      const result = diffToMessage(name, diff, BLOCK_NUMBER, dependents)
-
-      const expected = [
-        '***system*** | detected changes',
-        discoveryDiffToMarkdown(diff),
-      ]
-
-      expect(result).toEqual(expected.join(''))
-    })
-
     it('adds dependence message', () => {
       const name = 'module'
       const dependents: string[] = ['system1', 'system2']

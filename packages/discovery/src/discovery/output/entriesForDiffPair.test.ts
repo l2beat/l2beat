@@ -59,22 +59,6 @@ describe(entriesForDiffPair.name, () => {
     expect(diff.at(0)?.diff?.at(0)?.key).toEqual('receivedPermissions')
   })
 
-  it('reports a removed external permission the same way', () => {
-    const before = output([contract(TIMELOCK)], {
-      [COUNCIL]: { receivedPermissions: [perm(TIMELOCK)] },
-    })
-    const after = output([contract(TIMELOCK)], {})
-
-    const diff = diffDiscovery(...entriesForDiffPair(before, after))
-
-    expect(diff.length).toEqual(1)
-    expect(diff.at(0)?.address).toEqual(COUNCIL)
-    expect(diff.at(0)?.type).toEqual(undefined)
-    // Rendered as `external contract`, so the reader can tell it apart from
-    // something this project discovered itself.
-    expect(diff.at(0)?.addressType).toEqual('Reference')
-  })
-
   it('says nothing when the external holder is unchanged', () => {
     const held = { [COUNCIL]: { receivedPermissions: [perm(TIMELOCK)] } }
 

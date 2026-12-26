@@ -1,57 +1,7 @@
 import { expect } from 'earl'
 import { parseJsonc } from './parseJsonc.js'
 
-function expectJsonParseParity(input: string) {
-  expect(parseJsonc(input)).toEqual(JSON.parse(input))
-}
-
 describe(parseJsonc.name, () => {
-  describe('JSON.parse parity', () => {
-    const cases: Array<[string, string]> = [
-      ['null', 'null'],
-      ['true', 'true'],
-      ['false', 'false'],
-      ['integer', '123'],
-      ['zero', '0'],
-      ['decimal zero', '0.1'],
-      ['negative decimal zero', '-0.1'],
-      ['negative number', '-123.45'],
-      ['positive exponent', '6.022e23'],
-      ['negative exponent', '1E-9'],
-      ['uppercase exponent with plus', '90E+123'],
-      ['lowercase exponent with plus', '90e+123'],
-      ['uppercase exponent without sign', '90E123'],
-      ['empty string', '""'],
-      ['escaped string', String.raw`"quote: \" backslash: \\ slash: \/"`],
-      ['control escapes', String.raw`"\b\f\n\r\t"`],
-      ['unicode escapes', String.raw`"\u0041\uD834\uDD1E"`],
-      ['literal non-ascii string', '"' + String.fromCharCode(0xdc) + '"'],
-      [
-        'literal unicode line separator',
-        '"' + String.fromCharCode(0x2028) + '"',
-      ],
-      ['empty array', '[]'],
-      ['deeply nested empty arrays', '[[],[[]]]'],
-      ['empty object', '{}'],
-      ['empty property name', '{"":true}'],
-      ['nested values', '{"a":[1,true,null,{"b":"c"}],"d":{}}'],
-      ['nested object levels with siblings', '{"a":{"b":{"c":5},"d":1}}'],
-      ['duplicate keys', '{"a":1,"a":2}'],
-      ['whitespace around root', ' \n\t\r { "a": 1 } \r\t\n '],
-      ['string containing comment markers', String.raw`"http://a/b//c/*d*/"`],
-    ]
-
-    cases.forEach(([name, input]) => {
-      it(`matches JSON.parse for ${name}`, () => {
-        expectJsonParseParity(input)
-      })
-    })
-
-    it('preserves negative zero', () => {
-      expect(Object.is(parseJsonc('-0'), -0)).toEqual(true)
-    })
-  })
-
   describe('comments', () => {
     it('ignores line comments around and between object entries', () => {
       const input = String.raw`

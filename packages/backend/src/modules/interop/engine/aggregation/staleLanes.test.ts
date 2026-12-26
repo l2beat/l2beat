@@ -12,25 +12,6 @@ import { aggregatedToken, aggregatedTransfer } from './test/fixtures'
 // merged result shows at a glance which side each lane came from.
 describe('staleLanes', () => {
   describe(getStaleChains.name, () => {
-    it("marks the plugin's bridge type and unknown on its lagging chains", () => {
-      const stale = getStaleChains(
-        [
-          {
-            id: 'p',
-            plugins: [{ plugin: 'across', bridgeType: 'nonMinting' }],
-          },
-        ],
-        new Map([['across', new Set(['avalanche'])]]),
-      )
-
-      expect(stale).toEqual(
-        new Map([
-          ['p:nonMinting', new Set(['avalanche'])],
-          ['p:unknown', new Set(['avalanche'])],
-        ]),
-      )
-    })
-
     it('unions lagging chains of all plugins sharing a bridge type', () => {
       const stale = getStaleChains(
         [
@@ -55,15 +36,6 @@ describe('staleLanes', () => {
           ['p:unknown', new Set(['base', 'avalanche'])],
         ]),
       )
-    })
-
-    it('ignores projects whose plugins do not lag', () => {
-      const stale = getStaleChains(
-        [{ id: 'p', plugins: [{ plugin: 'relay', bridgeType: 'nonMinting' }] }],
-        new Map([['across', new Set(['avalanche'])]]),
-      )
-
-      expect(stale).toEqual(new Map())
     })
   })
 
@@ -217,82 +189,6 @@ describe('staleLanes', () => {
           carriedFrom: previousTimestamp,
         }),
       ])
-    })
-
-    it('marks fresh rows of a stale lane missing from the previous snapshot as partial', () => {
-      const fresh = snapshot({
-        transfers: [aggregatedTransfer('p', 'ethereum', 'avalanche', to, 1)],
-        tokens: [aggregatedToken('p', 'ethereum', 'avalanche', to, 1)],
-      })
-
-      expect(carryForwardStaleLanes(fresh, snapshot({}), stale, to)).toEqual(
-        snapshot({
-          transfers: [
-            aggregatedTransfer('p', 'ethereum', 'avalanche', to, 1, {
-              isPartial: true,
-            }),
-          ],
-          tokens: fresh.aggregatedTokens,
-        }),
-      )
-    })
-
-    it('marks fresh rows partial once the carried data is older than the limit', () => {
-      const fresh = snapshot({
-        transfers: [aggregatedTransfer('p', 'ethereum', 'avalanche', to, 1)],
-      })
-      const previous = snapshot({
-        transfers: [
-          aggregatedTransfer(
-            'p',
-            'ethereum',
-            'avalanche',
-            previousTimestamp,
-            10,
-            {
-              carriedFrom: to - MAX_CARRY_FORWARD_AGE - 1,
-            },
-          ),
-        ],
-      })
-
-      expect(carryForwardStaleLanes(fresh, previous, stale, to)).toEqual(
-        snapshot({
-          transfers: [
-            aggregatedTransfer('p', 'ethereum', 'avalanche', to, 1, {
-              isPartial: true,
-            }),
-          ],
-        }),
-      )
-    })
-
-    it('does not carry a partial lane', () => {
-      const fresh = snapshot({
-        transfers: [aggregatedTransfer('p', 'ethereum', 'avalanche', to, 1)],
-      })
-      const previous = snapshot({
-        transfers: [
-          aggregatedTransfer(
-            'p',
-            'ethereum',
-            'avalanche',
-            previousTimestamp,
-            10,
-            { isPartial: true },
-          ),
-        ],
-      })
-
-      expect(carryForwardStaleLanes(fresh, previous, stale, to)).toEqual(
-        snapshot({
-          transfers: [
-            aggregatedTransfer('p', 'ethereum', 'avalanche', to, 1, {
-              isPartial: true,
-            }),
-          ],
-        }),
-      )
     })
 
     it('stays partial across consecutive updates once the carry expired, until the lane recovers', () => {

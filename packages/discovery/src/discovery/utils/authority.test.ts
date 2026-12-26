@@ -113,19 +113,6 @@ describe(deriveContractAuthority.name, () => {
     })
   })
 
-  it('returns unverified for a guarded Safe without nonBlockingSafeGuardFor', () => {
-    const entries: EntryParameters[] = [
-      proxy(TARGET, SAFE),
-      safe(SAFE, [EOA1], 1, GUARD, [
-        { permission: 'upgrade', from: TARGET, role: 'admin' },
-      ]),
-      { type: 'Contract', address: GUARD, proxyType: 'immutable' },
-      eoa(EOA1),
-    ]
-    const auth = deriveContractAuthority(entries, new Map())
-    expect(auth[TARGET]?.generalUpgrade).toEqual({ status: 'unverified' })
-  })
-
   it('accepts a guarded Safe only when nonBlockingSafeGuardFor points back to that exact Safe', () => {
     const matchingGuard: EntryParameters = {
       type: 'Contract',

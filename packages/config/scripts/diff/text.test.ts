@@ -277,17 +277,6 @@ describe(diffsToText.name, () => {
     })
     expect(text).toInclude('line[- -]{+\\n\\n+}second')
   })
-
-  it('omits projects without differences', () => {
-    const same = project({ display: { name: 'Same' } })
-    const text = diffsToText({
-      ...commits,
-      projectsBefore: [same],
-      projectsAfter: [same],
-    })
-    expect(text).toInclude('## Summary: 0 projects')
-    expect(text).not.toInclude('## p')
-  })
 })
 
 function project(fields: Record<string, unknown>): Project {

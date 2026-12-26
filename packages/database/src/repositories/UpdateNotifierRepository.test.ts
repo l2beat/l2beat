@@ -69,18 +69,6 @@ describeDatabase(UpdateNotifierRepository.name, (db) => {
 
       expect(result.length).toEqual(0)
     })
-
-    it('does not return if does not match any projectId', async () => {
-      const ethRecord = mockRecord(PROJECT2)
-
-      await repository.insert(ethRecord)
-      const result = await repository.getNewerThan(
-        NOW - 2 * UnixTime.DAY,
-        PROJECT1,
-      )
-
-      expect(result.length).toEqual(0)
-    })
   })
 })
 

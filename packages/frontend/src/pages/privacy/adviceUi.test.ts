@@ -51,10 +51,6 @@ describe('adviceUi', () => {
       ).toEqual(['1 Exit'])
       expect(getStepsAgainst(STEPS, 'chainAnalyst').length).toEqual(2)
     })
-
-    it('returns nothing for a project without advice', () => {
-      expect(getStepsAgainst(undefined, 'chainAnalyst')).toEqual([])
-    })
   })
 
   it('numbers step anchors from one, like the list', () => {

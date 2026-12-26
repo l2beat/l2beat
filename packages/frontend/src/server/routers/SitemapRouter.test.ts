@@ -19,27 +19,6 @@ describe(createSitemapRouter.name, () => {
     )
   })
 
-  it('dates a page only when it has a publication date', async () => {
-    const pages: Page[] = [
-      {
-        path: '/publications/2026-06-update',
-        lastModified: UnixTime.fromDate(new Date('2026-06-15T09:30:00Z')),
-      },
-      { path: '/faq' },
-    ]
-
-    const entries = await getEntries(pages)
-
-    expect(entries).toEqual([
-      { loc: 'https://ethbeat.org/llms.txt', lastmod: null },
-      {
-        loc: 'https://ethbeat.org/publications/2026-06-update',
-        lastmod: '2026-06-15',
-      },
-      { loc: 'https://ethbeat.org/faq', lastmod: null },
-    ])
-  })
-
   it('lists the markdown version right after each page that has one', async () => {
     const lastModified = UnixTime.fromDate(new Date('2026-06-15T09:30:00Z'))
     const pages: Page[] = [

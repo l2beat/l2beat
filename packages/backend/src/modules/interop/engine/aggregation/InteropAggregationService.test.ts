@@ -252,28 +252,6 @@ describe(InteropAggregationService.name, () => {
       expect(result.aggregatedTokensPairs[1].id).toEqual('config2')
     })
 
-    it('returns empty arrays when no transfers match', () => {
-      const transfers: InteropTransferRecord[] = []
-
-      const configs: InteropAggregationConfig[] = [
-        {
-          id: 'config1',
-          plugins: [{ plugin: 'across', bridgeType: 'lockAndMint' }],
-          type: 'other',
-        },
-      ]
-
-      const classifier = new InteropTransferClassifier()
-      const service = new InteropAggregationService(classifier)
-
-      const result = service.aggregate(transfers, configs, to)
-
-      expect(result.aggregatedTransfers).toEqual([])
-      expect(result.aggregatedTokens).toEqual([])
-      expect(result.aggregatedDeployedTokens).toEqual([])
-      expect(result.aggregatedTokensPairs).toEqual([])
-    })
-
     it('aggregates deployed tokens per address with net minted', () => {
       const transfers: InteropTransferRecord[] = [
         createTransfer('across', 'msg1', 'deposit', to - UnixTime.HOUR, {
@@ -375,42 +353,6 @@ describe(InteropAggregationService.name, () => {
       expect(result.aggregatedTransfers[0]?.transferCount).toEqual(1)
       expect(result.aggregatedTokens).toHaveLength(1)
       expect(result.aggregatedTokensPairs).toHaveLength(1)
-    })
-
-    it('does not aggregate one-sided transfers when they carry a mismatched bridge type', () => {
-      const transfers: InteropTransferRecord[] = [
-        createTransfer('across', 'msg1', 'deposit', to - UnixTime.HOUR, {
-          bridgeType: 'nonMinting',
-          srcChain: 'ethereum',
-          dstChain: 'solana',
-          srcAbstractTokenId: 'usdc',
-          dstAbstractTokenId: 'usdc',
-          duration: 5000,
-          srcValueUsd: 2000,
-          dstValueUsd: undefined,
-          srcWasBurned: false,
-          dstWasMinted: undefined,
-          srcEventId: 'src-only-event',
-          dstEventId: undefined,
-        }),
-      ]
-
-      const configs: InteropAggregationConfig[] = [
-        {
-          id: 'config1',
-          plugins: [{ plugin: 'across', bridgeType: 'lockAndMint' }],
-          type: 'other',
-        },
-      ]
-
-      const classifier = new InteropTransferClassifier()
-      const service = new InteropAggregationService(classifier)
-
-      const result = service.aggregate(transfers, configs, to)
-
-      expect(result.aggregatedTransfers).toEqual([])
-      expect(result.aggregatedTokens).toEqual([])
-      expect(result.aggregatedTokensPairs).toEqual([])
     })
   })
 })

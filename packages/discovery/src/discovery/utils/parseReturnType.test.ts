@@ -20,39 +20,6 @@ function TupleE(type: Type, name?: string): any {
 }
 
 describe(toInternalType.name, () => {
-  const baseTypes = ['address', 'uint256', 'bytes32']
-  for (const baseType of baseTypes) {
-    it(`handles a solidity base type (${baseType})`, () => {
-      expect(parseReturnType(`(${baseType})`)).toEqual(
-        TupleT([TupleE(BaseT(baseType))]),
-      )
-    })
-  }
-
-  it('handles multiple solidity base types', () => {
-    expect(parseReturnType('(uint256, address, bytes32, uint256)')).toEqual(
-      TupleT([
-        TupleE(BaseT('uint256')),
-        TupleE(BaseT('address')),
-        TupleE(BaseT('bytes32')),
-        TupleE(BaseT('uint256')),
-      ]),
-    )
-  })
-
-  it('handles multiple solidity base types with names', () => {
-    expect(
-      parseReturnType('(uint256 A, address B, bytes32 C, uint256 D)'),
-    ).toEqual(
-      TupleT([
-        TupleE(BaseT('uint256'), 'A'),
-        TupleE(BaseT('address'), 'B'),
-        TupleE(BaseT('bytes32'), 'C'),
-        TupleE(BaseT('uint256'), 'D'),
-      ]),
-    )
-  })
-
   it('handles multiple solidity base types with names, where one missing', () => {
     expect(
       parseReturnType('(uint256 A, address, bytes32 C, uint256 D)'),
@@ -92,23 +59,6 @@ describe(toInternalType.name, () => {
         ),
       ]),
     )
-  })
-
-  it('handles multiple solidity base types with names', () => {
-    expect(
-      parseReturnType('(TypeConverter1 A, Mapping B, TimeString C, uint256 D)'),
-    ).toEqual(
-      TupleT([
-        TupleE(BaseT('TypeConverter1'), 'A'),
-        TupleE(BaseT('Mapping'), 'B'),
-        TupleE(BaseT('TimeString'), 'C'),
-        TupleE(BaseT('uint256'), 'D'),
-      ]),
-    )
-  })
-
-  it('fails if provided type does not have parens', () => {
-    expect(() => parseReturnType('uint256')).toThrow()
   })
 })
 

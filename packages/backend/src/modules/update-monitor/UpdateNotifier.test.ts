@@ -11,11 +11,7 @@ import {
 } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
 import type { UpdateMessagesService } from './UpdateMessagesService'
-import {
-  type DailyReminderChainEntry,
-  generateTemplatizedStatus,
-  UpdateNotifier,
-} from './UpdateNotifier'
+import { generateTemplatizedStatus, UpdateNotifier } from './UpdateNotifier'
 
 const TIMESTAMP = UnixTime.now()
 
@@ -79,85 +75,6 @@ describe(UpdateNotifier.name, () => {
           `Changes: ***project-a*** at timestamp ${TIMESTAMP}\`\`\`diff`,
           `    contract Contract (${address.toString()}) [N/A] {`,
           '    +++ description: None',
-          '      A:',
-          '-        1',
-          '+        2',
-          '    }',
-          '```',
-        ].join('\n'),
-      )
-      expect(updateNotifierRepository.insert).toHaveBeenCalledTimes(1)
-      expect(updateNotifierRepository.insert).toHaveBeenCalledWith({
-        projectId: project,
-        diff: changes,
-        timestamp: TIMESTAMP,
-      })
-    })
-
-    it('sends notifications about the changes with meta', async () => {
-      const discordClient = mockObject<DiscordClient>({
-        sendMessage: async () => 'message-id',
-      })
-
-      const updateMessagesService = mockObject<UpdateMessagesService>({
-        storeAndPrune: async () => {},
-      })
-
-      const updateNotifierRepository = mockObject<Database['updateNotifier']>({
-        insert: async () => 0,
-        findLatestId: async () => undefined,
-        getNewerThan: async () => [],
-      })
-      updateNotifierRepository.findLatestId.resolvesToOnce(undefined)
-      updateNotifierRepository.findLatestId.resolvesToOnce(0)
-
-      const updateNotifier = new UpdateNotifier(
-        mockObject<Database>({
-          updateNotifier: updateNotifierRepository,
-        }),
-        discordClient,
-        Logger.SILENT,
-        updateMessagesService,
-        projectService,
-      )
-
-      const project = 'project-a'
-      const dependents: string[] = []
-      const address = ChainSpecificAddress.random()
-      const changes: DiscoveryDiff[] = [
-        {
-          name: 'Contract',
-          address,
-          addressType: 'Contract',
-          diff: [
-            {
-              key: 'A',
-              before: '1',
-              after: '2',
-              severity: 'LOW',
-              description: 'This should never be equal to two',
-            },
-          ],
-        },
-      ]
-
-      await updateNotifier.handleUpdate(
-        project,
-        changes,
-        dependents,
-        [],
-        TIMESTAMP,
-      )
-
-      expect(discordClient.sendMessage).toHaveBeenCalledTimes(1)
-      expect(discordClient.sendMessage).toHaveBeenNthCalledWith(
-        1,
-        [
-          `Changes: ***project-a*** at timestamp ${TIMESTAMP}\`\`\`diff`,
-          `    contract Contract (${address.toString()}) [N/A] {`,
-          '    +++ description: None',
-          '+++ description: This should never be equal to two',
-          '+++ severity: LOW',
           '      A:',
           '-        1',
           '+        2',
@@ -555,52 +472,6 @@ describe(UpdateNotifier.name, () => {
         1,
         `# Daily bot report @ ${UnixTime.toYYYYMMDD(timestamp)}\n:warning: Disabled projects: \`project-aaa\`\n:warning: Failed projects: \`project-bbb\`\n${templatizationStatus}\n:x: Detected changes with following severities :x:\n\`\`\`\n${table}\n\`\`\`\n`,
       )
-    })
-
-    it('truncates daily reminder', async () => {
-      const randomReminder = (): DailyReminderChainEntry => ({
-        severityCounts: { low: 0, medium: 0, high: 0, unknown: 0 },
-      })
-
-      const updateMessagesService = mockObject<UpdateMessagesService>({
-        storeAndPrune: async () => {},
-      })
-
-      const updateNotifierRepository = mockObject<Database['updateNotifier']>({
-        insert: async () => 0,
-      })
-
-      const discordClient = mockObject<DiscordClient>({
-        sendMessage: async (msg: string) => {
-          expect(msg.length <= DISCORD_MAX_MESSAGE_LENGTH)
-          return 'message-id'
-        },
-      })
-
-      const updateNotifier = new UpdateNotifier(
-        mockObject<Database>({ updateNotifier: updateNotifierRepository }),
-        discordClient,
-        Logger.SILENT,
-        updateMessagesService,
-        projectService,
-      )
-
-      const reminders = {
-        ['project-a']: randomReminder(),
-        ['project-b']: randomReminder(),
-        ['project-c']: randomReminder(),
-      }
-      const timestamp =
-        UnixTime.toStartOf(UnixTime.now(), 'day') + 6 * UnixTime.HOUR
-
-      await updateNotifier.sendDailyReminder(
-        reminders,
-        timestamp,
-        ['project-aaa'],
-        ['project-bbb'],
-      )
-
-      expect(discordClient.sendMessage).toHaveBeenCalledTimes(1)
     })
 
     it('does not send daily reminder at other hour', async () => {

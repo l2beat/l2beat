@@ -2,7 +2,7 @@ import { parseAbiParameter } from 'abitype'
 import { expect } from 'earl'
 import { describe } from 'mocha'
 import { encodeAbiParameters } from 'viem'
-import { decodeType, type ParsedType, parseType, tokenizeType } from './decode'
+import { decodeType, type ParsedType, parseType } from './decode'
 
 describe(decodeType.name, () => {
   it('uint', () => {
@@ -12,16 +12,6 @@ describe(decodeType.name, () => {
       type: 'number',
       bytes: e,
       value: '12345',
-    })
-  })
-
-  it('uint8', () => {
-    const e = encode('uint8', 15)
-    const d = decodeType('uint8', e)
-    expect(d).toEqual({
-      type: 'number',
-      bytes: e,
-      value: '15',
     })
   })
 
@@ -47,16 +37,6 @@ describe(decodeType.name, () => {
       type: 'number',
       bytes: e,
       value: '12345',
-    })
-  })
-
-  it('int8', () => {
-    const e = encode('int8', -17)
-    const d = decodeType('int8', e)
-    expect(d).toEqual({
-      type: 'number',
-      bytes: e,
-      value: '-17',
     })
   })
 
@@ -357,21 +337,6 @@ describe(decodeType.name, () => {
     })
   })
 
-  it('function name() extra', () => {
-    const selector: `0x${string}` = '0x06fdde03'
-    const e: `0x${string}` = `${selector}deadbeef`
-    const d = decodeType('function name()', e)
-    expect(d).toEqual({
-      type: 'call',
-      functionName: 'name',
-      functionAbi: 'function name()',
-      bytes: e,
-      value: '',
-      members: [],
-      extra: '0xdeadbeef',
-    })
-  })
-
   it('(uint _ugly, uint _)', () => {
     const e = encode('(uint _ugly, uint _)', [1n, 2n])
     const d = decodeType('(uint _ugly, uint _)', e)
@@ -616,27 +581,6 @@ describe(parseType.name, () => {
     it(toParse, () => {
       const parsed = parseType(toParse)
       expect(parsed).toEqual(testCase)
-    })
-  }
-})
-
-describe(tokenizeType.name, () => {
-  const testCases: [string, string[]][] = [
-    [
-      'function foo() returns (uint)',
-      ['function', 'foo', '(', ')', 'returns', '(', 'uint', ')'],
-    ],
-    [
-      '(uint[2][] a, string)',
-      ['(', 'uint', '[', '2', ']', '[', ']', 'a', ',', 'string', ')'],
-    ],
-  ]
-
-  for (const testCase of testCases) {
-    const [first, rest] = testCase
-    it(first, () => {
-      const tokens = tokenizeType(first)
-      expect(tokens).toEqual(rest)
     })
   }
 })

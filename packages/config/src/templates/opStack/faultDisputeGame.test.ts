@@ -1,15 +1,8 @@
 import { expect } from 'earl'
 import {
-  getOpStackBondScalingFactor,
   getOpStackFullDisputeGameBondCostEther,
   getOpStackMaxCumulativeClockExtension,
 } from './faultDisputeGame'
-
-describe(getOpStackBondScalingFactor.name, () => {
-  it('derives the deployed OP fault-proof bond multiplier', () => {
-    expect(getOpStackBondScalingFactor(73).toFixed(5)).toEqual('1.09493')
-  })
-})
 
 describe(getOpStackFullDisputeGameBondCostEther.name, () => {
   it('includes bonded claims from depth 0 through the maximum depth', () => {

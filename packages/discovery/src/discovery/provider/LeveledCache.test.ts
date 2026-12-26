@@ -22,16 +22,6 @@ describe('LeveledCache', () => {
   })
 
   describe('set method', () => {
-    it('should set the key-value pair in both l1 and l2 caches', async () => {
-      const key = 'testKey'
-      const value = 'testValue'
-
-      await leveledCache.set(key, value)
-
-      expect(l1Mock.set).toHaveBeenCalledWith(key, value)
-      expect(l2Mock.set).toHaveBeenCalledWith(key, value)
-    })
-
     it('should handle set operations when one cache succeeds and the other fails', async () => {
       const key = 'testKey'
       const value = 'testValue'

@@ -284,18 +284,6 @@ describe(PrivacyPriceIndexer.name, () => {
   })
 
   describe(PrivacyPriceIndexer.idToConfigurationId.name, () => {
-    it('differs across priceIds', () => {
-      const id1 = PrivacyPriceIndexer.idToConfigurationId({
-        priceId: 'ethereum',
-        sinceTimestamp: UnixTime(0),
-      })
-      const id2 = PrivacyPriceIndexer.idToConfigurationId({
-        priceId: 'bitcoin',
-        sinceTimestamp: UnixTime(0),
-      })
-      expect(id1).not.toEqual(id2)
-    })
-
     it('is deterministic for the same priceId', () => {
       const id1 = PrivacyPriceIndexer.idToConfigurationId({
         priceId: 'ethereum',

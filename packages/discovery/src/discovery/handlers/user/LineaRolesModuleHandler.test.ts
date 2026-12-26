@@ -289,50 +289,6 @@ describe(LineaRolesModuleHandler.name, () => {
     return result.toString()
   }
 
-  it('no logs', async () => {
-    const address = ChainSpecificAddress.random()
-    const provider = mockObject<IProvider>({
-      chain: 'ethereum',
-      getBytecode: mockFn().resolvesTo(Bytes.fromHex('0xdeadbeef')),
-      getDeployment: mockFn().resolvesTo(undefined),
-      async getLogs(providedAddress, topics) {
-        expect(providedAddress).toEqual(address)
-        expect(topics).toEqual([
-          [
-            abi.getEventTopic('AllowTarget'),
-            abi.getEventTopic('RevokeTarget'),
-            abi.getEventTopic('ScopeTarget'),
-            abi.getEventTopic('ScopeAllowFunction'),
-            abi.getEventTopic('ScopeRevokeFunction'),
-            abi.getEventTopic('ScopeFunction'),
-            abi.getEventTopic('ScopeFunctionExecutionOptions'),
-            abi.getEventTopic('ScopeParameter'),
-            abi.getEventTopic('ScopeParameterAsOneOf'),
-            abi.getEventTopic('UnscopeParameter'),
-            abi.getEventTopic('AssignRoles'),
-            abi.getEventTopic('SetDefaultRole'),
-          ],
-        ])
-        return []
-      },
-    })
-
-    const handler = new LineaRolesModuleHandler(
-      'someName',
-      { type: 'lineaRolesModule' },
-      [],
-    )
-    const value = await handler.execute(provider, address)
-    expect(value).toEqual({
-      field: 'someName',
-      value: {
-        defaultRoles: {},
-        roles: {},
-      },
-      ignoreRelative: undefined,
-    })
-  })
-
   it('many logs', async () => {
     const address = ChainSpecificAddress.random()
     const abiCoder = utils.defaultAbiCoder

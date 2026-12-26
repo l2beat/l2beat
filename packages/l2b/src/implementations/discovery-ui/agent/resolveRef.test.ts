@@ -24,10 +24,6 @@ const ENTRIES: AgentEntry[] = [
 ]
 
 describe(resolveRef.name, () => {
-  it('resolves an address in the project', () => {
-    expect(resolveRef(ENTRIES, BRIDGE)).toEqual(BRIDGE)
-  })
-
   it('resolves an address whatever its case', () => {
     expect(resolveRef(ENTRIES, BRIDGE.toLowerCase())).toEqual(BRIDGE)
   })

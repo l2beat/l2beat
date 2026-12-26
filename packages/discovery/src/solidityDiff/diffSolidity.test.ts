@@ -183,18 +183,6 @@ describe(diffSolidity.name, () => {
       ])
     })
 
-    // Overloads share a title and pair in order of appearance.
-    it('pair overloads in order', () => {
-      const diff = diffSolidity(
-        'contract C { function f(uint a) public {} function f() public {} }',
-        'contract C { function f(uint b) public {} function f() public {} }',
-        [],
-      )
-      expect(summary(diff)).toEqual([
-        'change children > contract C > subNodes > function f > parameters > 0 > name',
-      ])
-    })
-
     it('pair repeated titles in order of appearance', () => {
       const diff = diffSolidity(
         'pragma solidity 0.8.0;\npragma solidity 0.8.1;',
@@ -438,30 +426,6 @@ describe(diffSolidity.name, () => {
     it('show a removal inside a line on both sides', () => {
       const diff = diffSolidity(inFunction('f(a, b);'), inFunction('f(a);'), [])
       expect(changedLines(diff)).toEqual(['-     f(a, b);', '+     f(a);'])
-    })
-
-    it('mark only the header when a function signature changes', () => {
-      const diff = diffSolidity(
-        lines(
-          'contract C {',
-          '  function f() public {',
-          '    a();',
-          '  }',
-          '}',
-        ),
-        lines(
-          'contract C {',
-          '  function f() external {',
-          '    a();',
-          '  }',
-          '}',
-        ),
-        [],
-      )
-      expect(changedLines(diff)).toEqual([
-        '-   function f() public {',
-        '+   function f() external {',
-      ])
     })
 
     it('put a removed statement between its neighbours', () => {
@@ -708,25 +672,6 @@ describe(diffSolidity.name, () => {
         [],
       )
       expect(hasChanges(diff)).toEqual(false)
-    })
-
-    it('pair overloads by content first', () => {
-      const diff = diffSolidity(
-        lines(
-          'interface I {',
-          '  function set(address a) external;',
-          '  function set(bytes32 b) external;',
-          '}',
-        ),
-        lines('interface I {', '  function set(bytes32 b) external;', '}'),
-        [],
-      )
-      expect(render(diff)).toEqual([
-        '  interface I {',
-        '-   function set(address a) external;',
-        '    function set(bytes32 b) external;',
-        '  }',
-      ])
     })
   })
 

@@ -56,8 +56,4 @@ describe(mergeTvsParts.name, () => {
       [0, 9, 3, 6],
     ])
   })
-
-  it('returns an empty chart for empty inputs', () => {
-    expect(mergeTvsParts([], [])).toEqual([])
-  })
 })

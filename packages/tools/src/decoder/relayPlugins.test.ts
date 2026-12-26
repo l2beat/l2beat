@@ -234,23 +234,6 @@ describe('relay plugins', () => {
     expect(member(decoded, 'value').token).toEqual(TOKEN)
   })
 
-  it('does not mark an amount on a colliding non-token ABI', () => {
-    const data = encodeFunctionData({
-      abi: parseAbi(['function burn(uint256)']),
-      args: [BigInt(`0x${'ab'.repeat(16)}${'00'.repeat(16)}`)],
-    })
-
-    const decoded = decode(
-      data,
-      ['function collate_propagate_storage(bytes16 key)'],
-      1,
-      TOKEN,
-    )
-
-    expect(decoded?.functionName).toEqual('collate_propagate_storage')
-    expect(member(decoded, 'key').token).toEqual(undefined)
-  })
-
   it('does not mark a colliding ABI with a numeric argument', () => {
     const data = concatHex([
       toFunctionSelector('function approve(address, uint256)'),

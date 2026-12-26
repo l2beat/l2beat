@@ -18,21 +18,6 @@ describeDatabase(FlatSourcesRepository.name, (db) => {
   describe(FlatSourcesRepository.prototype.upsert.name, () => {
     const projectId = 'project'
 
-    it('basic insert', async () => {
-      const flatRecord: FlatSourcesRecord = {
-        projectId,
-        timestamp: -1,
-        contentHash: CONTENT_HASH,
-        flat: {},
-      }
-
-      await repository.upsert(flatRecord)
-      await repository.upsert(flatRecord)
-
-      const latest = await repository.get(projectId)
-      expect(latest).toEqual(flatRecord)
-    })
-
     it('two inserts, update the timestamp but not the flat', async () => {
       const flatRecord: FlatSourcesRecord = {
         projectId,

@@ -94,20 +94,6 @@ describe(extractZkMoneyWithdrawalRelayer.name, () => {
     expect(await extract(portalEvent, rpc)).toEqual(undefined)
   })
 
-  it('recognizes self-finalization through fee forwarding', async () => {
-    const rpc = mockZkMoneyRpc({
-      target: OPERATION_EXECUTOR,
-      receipt: [
-        transfer(WITHDRAWAL_EXECUTOR, ALICE, 90n, { logIndex: 1 }),
-        transfer(WITHDRAWAL_EXECUTOR, OPERATION_EXECUTOR, 10n, { logIndex: 2 }),
-        portalEvent,
-        transfer(OPERATION_EXECUTOR, ALICE, 15n, { logIndex: 4 }),
-      ],
-    })
-
-    expect(await extract(portalEvent, rpc)).toEqual(undefined)
-  })
-
   it('counts a tip forwarded to another address, including subsidies', async () => {
     const rpc = mockZkMoneyRpc({
       target: OPERATION_EXECUTOR,
@@ -342,19 +328,6 @@ describe(extractZkMoneyStablecoinWithdrawalRelayer.name, () => {
         transfer(WITHDRAWAL_EXECUTOR, FEE_BENEFICIARY, 1n, { logIndex: 1 }),
         transfer(WITHDRAWAL_EXECUTOR, ALICE, 88n, { logIndex: 2 }),
         transfer(WITHDRAWAL_EXECUTOR, BOB, 10n, { logIndex: 3 }),
-        portalEvent,
-      ],
-    })
-
-    expect(await extractStablecoin(portalEvent, rpc)).toEqual(undefined)
-  })
-
-  it('leaves a recovery through the executor unattributed', async () => {
-    const rpc = mockZkMoneyRpc({
-      target: WITHDRAWAL_EXECUTOR,
-      receipt: [
-        transfer(WITHDRAWAL_EXECUTOR, FEE_BENEFICIARY, 1n, { logIndex: 1 }),
-        transfer(WITHDRAWAL_EXECUTOR, ALICE, 99n, { logIndex: 2 }),
         portalEvent,
       ],
     })

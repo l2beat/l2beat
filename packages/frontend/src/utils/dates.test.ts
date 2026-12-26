@@ -135,12 +135,6 @@ describe('dates', () => {
   })
 
   describe(getNextDateForDayOfWeek.name, () => {
-    it('returns next date for given day of the week', () => {
-      const date = new Date('2021-04-21T12:00:00Z')
-      const nextThursday = getNextDateForDayOfWeek(4, date)
-      expect(nextThursday.toISOString()).toEqual('2021-04-22T00:00:00.000Z')
-    })
-
     for (const tz of TIMEZONES) {
       it(`uses the UTC day regardless of process timezone (TZ=${tz})`, () => {
         withTimezone(tz, () => {

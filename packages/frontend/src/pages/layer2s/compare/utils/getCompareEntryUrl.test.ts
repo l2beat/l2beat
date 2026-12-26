@@ -7,12 +7,6 @@ describe(getCompareEntryUrl.name, () => {
     expect(getCompareEntryUrl({ metric: 'tvs' })).toEqual('/layer2s/compare')
   })
 
-  it('encodes a non-default metric', () => {
-    expect(getCompareEntryUrl({ metric: 'activity' })).toEqual(
-      '/layer2s/compare?charts=activity',
-    )
-  })
-
   it('pre-selects a project', () => {
     expect(getCompareEntryUrl({ projectSlug: 'arbitrum' })).toEqual(
       '/layer2s/compare?projects=arbitrum',

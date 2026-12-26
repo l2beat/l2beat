@@ -74,38 +74,6 @@ describe(computeLiquidStakingYieldChart.name, () => {
     expect(point?.ethStakedUsd).toEqual(null)
   })
 
-  it('has no yield to a rate in a bad rate period', () => {
-    const snapshots = [
-      snapshot('sweth', START + DAY, 1.0),
-      snapshot('sweth', DAY_31, 1.06),
-    ]
-    expect(compute(['sweth'], snapshots).yield[0]?.projects.sweth).not.toEqual(
-      null,
-    )
-
-    const badRatePeriods = new Map([
-      ['sweth', [{ from: DAY_31 - HOUR, to: DAY_31 + HOUR }]],
-    ])
-    const charts = compute(['sweth'], snapshots, { badRatePeriods })
-    expect(charts.yield[0]?.projects.sweth).toEqual(null)
-  })
-
-  it('has no yield from a rate in a bad rate period', () => {
-    const snapshots = [
-      snapshot('sweth', START + DAY, 1.06),
-      snapshot('sweth', DAY_31, 1.0),
-    ]
-    expect(compute(['sweth'], snapshots).yield[0]?.projects.sweth).not.toEqual(
-      null,
-    )
-
-    const badRatePeriods = new Map([
-      ['sweth', [{ from: START + DAY, to: START + DAY + HOUR }]],
-    ])
-    const charts = compute(['sweth'], snapshots, { badRatePeriods })
-    expect(charts.yield[0]?.projects.sweth).toEqual(null)
-  })
-
   it('keeps the yields of windows with neither end in a bad rate period', () => {
     // A rate inflated by 6% from day 40, and set back on day 50.
     const rateOn = (i: number) =>

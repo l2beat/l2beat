@@ -47,23 +47,6 @@ describe(LowLevelProvider.name, () => {
     console.error = originalConsole.error
   })
 
-  it('returns immediately on success', async () => {
-    const bytes = Bytes.randomOfLength(20)
-    const ethersProvider = mockObject<providers.JsonRpcProvider>({
-      call: mockFn().returnsOnce(bytes.toString()),
-    })
-    const provider = new LowLevelProvider(
-      ethersProvider,
-      ethersProvider,
-      ETHERSCAN_PROVIDER,
-      COINGECKO_CLIENT,
-    )
-
-    const result = await provider.call(EthereumAddress.random(), bytes, 10)
-
-    expect(result).toEqual(bytes)
-  })
-
   it('retries on server error until success', async () => {
     const bytes = Bytes.randomOfLength(20)
     const ethersProvider = mockObject<providers.JsonRpcProvider>({

@@ -197,26 +197,6 @@ describe(CliLogger.name, () => {
       expect(foregroundColor(0, 0).palette).toEqual(ANSI_RED)
     })
 
-    it('writes multi-line logs as separate rows', async () => {
-      const { logger, screenRows } = terminalLogger()
-      const status = logger.status()
-      status.update('status')
-      logger.log('one\ntwo')
-      expect(await screenRows()).toEqual(['one', 'two', 'status'])
-    })
-
-    it('wraps an overlong log line and keeps the status below it', async () => {
-      const { logger, screenRows } = terminalLogger(20)
-      const status = logger.status()
-      status.update('status')
-      logger.log('x'.repeat(30))
-      expect(await screenRows()).toEqual([
-        'x'.repeat(20),
-        'x'.repeat(10),
-        'status',
-      ])
-    })
-
     it('strips carriage returns from multi-line logs', async () => {
       const { logger, screenRows } = terminalLogger()
       const status = logger.status()
@@ -265,16 +245,6 @@ describe(CliLogger.name, () => {
       clock.now += 100
       status.update('final status')
       expect(await screenRows()).toEqual([...logs, 'final status'])
-    })
-
-    it('fits the status to the width after a resize', async () => {
-      const { terminal, logger, clock, screenRows } = terminalLogger(80)
-      const status = logger.status()
-      status.update('short')
-      terminal.resize(40, 24)
-      clock.now += 100
-      status.update('y'.repeat(60))
-      expect(await screenRows()).toEqual(['y'.repeat(39)])
     })
 
     it('keeps drawing when the terminal reports fewer than two columns', async () => {

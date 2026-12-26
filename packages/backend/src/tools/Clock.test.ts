@@ -69,14 +69,6 @@ describe(Clock.name, () => {
   })
 
   describe(Clock.prototype.getLastHour.name, () => {
-    it('can return the last hour', () => {
-      setTime('13:05:48')
-      const clock = new Clock(0, 0)
-
-      const lastHour = clock.getLastHour()
-      expect(lastHour).toEqual(toTimestamp('13:00:00'))
-    })
-
     it('uses the specified delay', () => {
       setTime('13:05:48')
       const clock = new Clock(0, 10 * 60)

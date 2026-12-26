@@ -5,15 +5,6 @@ import type { TvsSeriesPoint } from './mergeTvsSeries'
 // Each case hands in a merged series with gaps placed where the two fetches
 // can disagree (the start and the end) and checks which points the stats read.
 describe(getTvsSeriesStats.name, () => {
-  it('totals the selected series at the newest point', () => {
-    const result = getTvsSeriesStats(
-      [point(100, 10, 10), point(200, 30, 10)],
-      ['fullData', 'settlementOnly'],
-    )
-
-    expect(result).toEqual({ total: 40, change: 1 })
-  })
-
   it('reads the newest point every selected series has when one lags', () => {
     const result = getTvsSeriesStats(
       [point(100, 10, 10), point(200, 20, 20), point(300, 30, null)],

@@ -17,7 +17,7 @@ test('running a result clears the query for the next search', async ({
   await expect(input).toBeHidden()
   await expect(searchTrigger(page)).toHaveText('Search')
 
-  await page.keyboard.press('Control+k')
+  await page.keyboard.press('ControlOrMeta+k')
   await expect(input).toHaveValue('')
 })
 
@@ -31,7 +31,7 @@ test('running a scoped result resets the scope to all', async ({ page }) => {
   await page.keyboard.press('Enter')
   await expect(input).toBeHidden()
 
-  await page.keyboard.press('Control+k')
+  await page.keyboard.press('ControlOrMeta+k')
   await expect(input).toHaveValue('')
   await expect(input).toHaveAttribute('placeholder', ALL_PLACEHOLDER)
 })
@@ -44,7 +44,7 @@ test('dismissing the search keeps the query', async ({ page }) => {
   await expect(input).toBeHidden()
   await expect(searchTrigger(page)).toHaveText('InputBox')
 
-  await page.keyboard.press('Control+k')
+  await page.keyboard.press('ControlOrMeta+k')
   await expect(input).toHaveValue('InputBox')
 })
 
@@ -53,7 +53,7 @@ async function openProject(page: Page) {
   await expect(page.locator('li[data-address]').first()).toBeVisible({
     timeout: 30_000,
   })
-  await page.keyboard.press('Control+k')
+  await page.keyboard.press('ControlOrMeta+k')
   const input = page.getByRole('dialog').getByRole('textbox')
   await expect(input).toBeFocused()
   return input

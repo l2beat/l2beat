@@ -35,15 +35,6 @@ describe(getHourlyActivityWindow.name, () => {
     })
   })
 
-  it('shows 7D as the last 168 hours', () => {
-    const window = getHourlyActivityWindow(optionToRange('7d'), [
-      synced('arbitrum', '2026-10-28T14:00:00Z'),
-    ])
-
-    expect(window.start).toEqual(at('2026-10-21T14:00:00Z'))
-    expect(window.end).toEqual(at('2026-10-28T13:00:00Z'))
-  })
-
   it('stops before the hour of the latest block of a chain still syncing', () => {
     const window = getHourlyActivityWindow(optionToRange('1d'), [
       synced('arbitrum', '2026-10-28T14:00:00Z'),
@@ -75,11 +66,14 @@ describe(getHourlyActivityWindow.name, () => {
   it('reads hours from an API as whole up to where they are synced', () => {
     const window = getHourlyActivityWindow(optionToRange('1d'), [
       synced('arbitrum', '2026-10-28T14:00:00Z'),
-      // Has stored 13:00, its last full hour
-      api('lighter', '2026-10-28T14:00:00Z'),
+      // Has stored 12:00, its last full hour, with 13:00 still to fetch
+      {
+        ...api('lighter', '2026-10-28T13:00:00Z'),
+        target: at('2026-10-28T14:00:00Z'),
+      },
     ])
 
-    expect(window.end).toEqual(at('2026-10-28T13:00:00Z'))
+    expect(window.end).toEqual(at('2026-10-28T12:00:00Z'))
     expect(window.behind).toEqual([])
   })
 

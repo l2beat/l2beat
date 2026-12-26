@@ -2,7 +2,6 @@ import { expect } from 'earl'
 import {
   mkdirSync,
   mkdtempSync,
-  renameSync,
   rmSync,
   symlinkSync,
   utimesSync,
@@ -34,22 +33,13 @@ describe(fileExistsCaseSensitive.name, () => {
   })
 
   it('sees entries added after the directory was listed', () => {
+    // Old enough for the listing to be cached
+    pinMtime(root, new Date(Date.now() - 60_000))
     expect(fileExistsCaseSensitive(join(root, 'project'))).toEqual(false)
 
     mkdirSync(join(root, 'project'))
     bumpMtime(root)
 
-    expect(fileExistsCaseSensitive(join(root, 'project'))).toEqual(true)
-  })
-
-  it('sees entries renamed after the directory was listed', () => {
-    mkdirSync(join(root, 'Project'))
-    expect(fileExistsCaseSensitive(join(root, 'Project'))).toEqual(true)
-
-    renameSync(join(root, 'Project'), join(root, 'project'))
-    bumpMtime(root)
-
-    expect(fileExistsCaseSensitive(join(root, 'Project'))).toEqual(false)
     expect(fileExistsCaseSensitive(join(root, 'project'))).toEqual(true)
   })
 

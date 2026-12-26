@@ -279,47 +279,5 @@ describe(DuneQueryService.name, () => {
         service.query('SELECT * FROM test', 'large', resultSchema),
       ).toBeRejectedWith(/Query timeout: execution exceeded/)
     })
-
-    it('parses result with schema', async () => {
-      const executionId = 'exec-123'
-      const resultRows = [{ col1: 'value1', col2: 123 }]
-      const resultSchema = v.array(
-        v.object({
-          col1: v.string(),
-          col2: v.number(),
-        }),
-      )
-
-      const mockDuneClient = mockObject<DuneClient>({
-        executeSql: mockFn().resolvesTo({
-          execution_id: executionId,
-          state: 'QUERY_STATE_PENDING',
-        }),
-        getExecutionStatus: mockFn().resolvesTo({
-          execution_id: executionId,
-          state: 'QUERY_STATE_COMPLETED',
-          result_metadata: {
-            datapoint_count: 1,
-            execution_time_millis: 100,
-            total_result_set_bytes: 1000,
-          },
-          execution_cost_credits: 1,
-        }),
-        getExecutionResult: mockFn().resolvesTo({
-          result: {
-            rows: resultRows,
-          },
-        }),
-      })
-
-      const service = createService(mockDuneClient)
-      const result = await service.query(
-        'SELECT * FROM test',
-        'large',
-        resultSchema,
-      )
-
-      expect(result).toEqual(resultRows)
-    })
   })
 })

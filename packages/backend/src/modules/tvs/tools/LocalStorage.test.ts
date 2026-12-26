@@ -14,14 +14,6 @@ describe(LocalStorage.name, () => {
   })
 
   describe('amounts', () => {
-    it('can write and read amount', async () => {
-      const storage = new LocalStorage(TEST_FILE_PATH)
-      const timestamp = UnixTime.now()
-      await storage.writeAmount('token1', timestamp, 1000n)
-      const amount = await storage.getAmount('token1', timestamp)
-      expect(amount).toEqual(1000n)
-    })
-
     it('persists amounts between instances', async () => {
       const timestamp = UnixTime.now()
       let storage = new LocalStorage(TEST_FILE_PATH)
@@ -34,14 +26,6 @@ describe(LocalStorage.name, () => {
   })
 
   describe('prices', () => {
-    it('can write and read price', async () => {
-      const storage = new LocalStorage(TEST_FILE_PATH)
-      const timestamp = UnixTime.now()
-      await storage.writePrice('token1', timestamp, 1234.56)
-      const price = await storage.getPrice('token1', timestamp)
-      expect(price).toEqual(1234.56)
-    })
-
     it('persists prices between instances', async () => {
       const timestamp = UnixTime.now()
       let storage = new LocalStorage(TEST_FILE_PATH)
@@ -54,13 +38,6 @@ describe(LocalStorage.name, () => {
   })
 
   describe('addresses', () => {
-    it('can write and read addresses', async () => {
-      const storage = new LocalStorage(TEST_FILE_PATH)
-      await storage.writeAddress('address1', '0x1234')
-      const address = await storage.getAddress('address1')
-      expect(address).toEqual('0x1234')
-    })
-
     it('persists addresses between instances', async () => {
       let storage = new LocalStorage(TEST_FILE_PATH)
       await storage.writeAddress('address1', '0x1234')

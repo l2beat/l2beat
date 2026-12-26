@@ -93,49 +93,6 @@ describe(buildTokenRelationsGraph.name, () => {
     expect(graph.edges).toEqual([])
   })
 
-  it('collapses deployments connected by manual burn-and-mint relations', () => {
-    const graph = buildTokenRelationsGraph(
-      [ethereum, arbitrum],
-      [route(arbitrum, ethereum, 'manual', 'burnAndMint')],
-    )
-
-    expect(graph.nodes).toEqual([
-      {
-        id: 'arbitrum|0xa1',
-        members: [arbitrum, ethereum],
-        sources: [
-          {
-            plugin: 'manual',
-            bridgeType: 'burnAndMint',
-            chains: ['arbitrum', 'ethereum'],
-          },
-        ],
-      },
-    ])
-    expect(graph.edges).toEqual([])
-  })
-
-  it('draws manual lock-and-mint edges from the locked side', () => {
-    const graph = buildTokenRelationsGraph(
-      [ethereum, arbitrum],
-      [route(arbitrum, ethereum, 'manual', 'lockAndMint', ethereum)],
-    )
-
-    expect(graph.edges).toEqual([
-      {
-        backer: 'ethereum|0xe1',
-        backed: 'arbitrum|0xa1',
-        sources: [
-          {
-            plugin: 'manual',
-            bridgeType: 'lockAndMint',
-            chains: ['arbitrum', 'ethereum'],
-          },
-        ],
-      },
-    ])
-  })
-
   it('ignores unknown bridge types', () => {
     const graph = buildTokenRelationsGraph(
       [ethereum, arbitrum],

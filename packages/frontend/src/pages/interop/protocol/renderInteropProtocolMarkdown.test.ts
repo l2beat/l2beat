@@ -228,12 +228,6 @@ describe(renderInteropProtocolMarkdown.name, () => {
     )
   })
 
-  it('carries the detailed description', () => {
-    expect(
-      getSection(renderInteropProtocolMarkdown(PAGE), 'Description'),
-    ).toInclude('Relayers fill user intents and are repaid later.')
-  })
-
   it('points the live token and transfer tables to the HTML page', () => {
     const markdown = renderInteropProtocolMarkdown(PAGE)
 

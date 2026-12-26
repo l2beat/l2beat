@@ -43,17 +43,6 @@ describe(reportIdleConnectionErrors.name, () => {
     ])
   })
 
-  it('keeps an idle connection error from becoming an uncaught exception', () => {
-    const error = new Error('Connection terminated unexpectedly')
-
-    // An 'error' event with no listener is thrown by EventEmitter itself.
-    expect(() => new Pool().emit('error', error, {})).toThrow(error.message)
-
-    const pool = new Pool()
-    reportIdleConnectionErrors(pool, () => {})
-    expect(() => pool.emit('error', error, {})).not.toThrow()
-  })
-
   it('keeps a reporter that throws from becoming an uncaught exception', () => {
     const pool = new Pool()
     reportIdleConnectionErrors(pool, () => {

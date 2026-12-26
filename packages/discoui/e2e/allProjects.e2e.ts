@@ -4,9 +4,14 @@ import { expect, type Page, type Request, test } from 'playwright/test'
 
 const PROJECTS_ROOT = join(__dirname, '../../config/src/projects')
 // CI splits this suite over two runners with --shard, which counts tests, not
-// time. Sixteen chunks of ~17 s let each runner take an even share of them
+// time. Sixteen equal chunks let each runner take an even share of them
 // (see the test-e2e-discoui job in .github/workflows/ci.yml)
 const SHARD_COUNT = 16
+
+// Every page asks for these and gets the same answer, whatever the project.
+// They were two thirds of the server's CPU time, and it has one thread for all
+// the workers, so a chunk asks once and its later pages reuse the answer
+const SHARED_BY_EVERY_PAGE = ['/api/templates', '/api/address-usage']
 
 const projects = readdirSync(PROJECTS_ROOT)
   .filter((name) => existsSync(join(PROJECTS_ROOT, name, 'discovered.json')))
@@ -28,6 +33,8 @@ for (let shard = 0; shard < SHARD_COUNT; shard++) {
   test(`project pages load (${shard + 1}/${SHARD_COUNT})`, async ({ page }) => {
     const errors = collectPageErrors(page)
     const network = trackNetwork(page)
+    await page.addInitScript(replayFirstAnswer, SHARED_BY_EVERY_PAGE)
+    await page.addInitScript(skipDrawingPixels)
     const shardProjects = projects.filter(
       (_, index) => index % SHARD_COUNT === shard,
     )
@@ -46,6 +53,49 @@ for (let shard = 0; shard < SHARD_COUNT; shard++) {
       })
     }
   })
+}
+
+// Runs in the page. Not page.route, which turns off the browser's HTTP cache
+// and has it load the app's JS again for every project
+function replayFirstAnswer(paths: string[]) {
+  const realFetch = window.fetch
+  window.fetch = async (input, init) => {
+    const path = String(input)
+    if (!paths.includes(path)) return realFetch(input, init)
+    const kept = sessionStorage.getItem(path)
+    if (kept !== null) {
+      return new Response(kept, {
+        headers: { 'content-type': 'application/json' },
+      })
+    }
+    const response = await realFetch(input, init)
+    if (response.ok) {
+      sessionStorage.setItem(path, await response.clone().text())
+    }
+    return response
+  }
+}
+
+// Runs in the page. Without a GPU, Chromium draws the node view on the CPU,
+// which was over half of the browser's CPU time, and nothing here looks at the
+// picture. Shaders still compile and the project's data is still uploaded
+function skipDrawingPixels() {
+  const gl = WebGL2RenderingContext.prototype
+  gl.drawArrays = () => {}
+  gl.drawArraysInstanced = () => {}
+  const getContext = HTMLCanvasElement.prototype.getContext as (
+    type: string,
+    options?: object,
+  ) => RenderingContext | null
+  HTMLCanvasElement.prototype.getContext = function (
+    this: HTMLCanvasElement,
+    type: string,
+    options?: object,
+  ) {
+    const cheaper =
+      type === 'webgl2' ? { ...options, antialias: false } : options
+    return getContext.call(this, type, cheaper)
+  } as typeof HTMLCanvasElement.prototype.getContext
 }
 
 function collectPageErrors(page: Page): string[] {

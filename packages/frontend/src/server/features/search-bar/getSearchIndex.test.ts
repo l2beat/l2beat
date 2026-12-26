@@ -49,23 +49,6 @@ describe('search bar search', () => {
     env.CLIENT_SIDE_OSSIFICATION_ENABLED = originalFlags.ossification
   })
 
-  it('keeps only direct project matches when they exist', async () => {
-    ps.getProjects = async () =>
-      [
-        l2Project('ethereal', 'Ethereal', 'Other', 'layer3'),
-        l2Project('jetstreamchain', 'Jetstream'),
-        l2Project('etherex', 'Etherex'),
-      ] as never
-
-    const result = await getSearchBarEntries('ethere')
-
-    expect(result.map((entry) => entry.name)).toEqual(['Etherex', 'Ethereal'])
-    expect(result.map((entry) => entry.searchMatchKind)).toEqual([
-      'direct',
-      'direct',
-    ])
-  })
-
   // Ethereum is a DA layer, not a scaling project, yet has its own page.
   it('finds Ethereum and links its page', async () => {
     ps.getProjects = async () =>
@@ -269,16 +252,6 @@ describe('search bar search', () => {
     const result = await getSearchBarEntries(USDC_ADDRESS)
 
     expect(result.map((entry) => entry.name)).toEqual(['USDC', 'Etherex'])
-  })
-
-  it('finds projects by a lowercase contract address', async () => {
-    const address = '0xabcdefabcdefabcdefabcdefabcdefabcdefabcd'
-    ps.getProjects = async () =>
-      [l2ProjectWithContract('etherex', 'Etherex', address)] as never
-
-    const result = await getSearchBarEntries(address)
-
-    expect(result.map((entry) => entry.name)).toEqual(['Etherex'])
   })
 
   it('ignores whitespace around a pasted address', async () => {

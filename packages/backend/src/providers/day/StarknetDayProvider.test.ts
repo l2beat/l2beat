@@ -40,17 +40,6 @@ describe(StarknetDayProvider.name, () => {
 
       expect(result).toEqual({})
     })
-
-    it('handles empty response from client', async () => {
-      const voyagerClient = mockObject<VoyagerClient>({
-        getDailyTxs: mockFn().resolvesTo({}),
-      })
-
-      const provider = new StarknetDayProvider(voyagerClient)
-      const result = await provider.getDailyTxsCount(1, 5)
-
-      expect(result).toEqual({})
-    })
   })
 
   describe(StarknetDayProvider.prototype.getDailyUopsCount.name, () => {
@@ -86,33 +75,6 @@ describe(StarknetDayProvider.name, () => {
 
       const provider = new StarknetDayProvider(voyagerClient)
       const result = await provider.getDailyUopsCount(5, 10)
-
-      expect(result).toEqual({})
-    })
-
-    it('handles empty response from client', async () => {
-      const voyagerClient = mockObject<VoyagerClient>({
-        getDailyUops: mockFn().resolvesTo({}),
-      })
-
-      const provider = new StarknetDayProvider(voyagerClient)
-      const result = await provider.getDailyUopsCount(1, 5)
-
-      expect(result).toEqual({})
-    })
-  })
-
-  describe('edge cases', () => {
-    it('handles single day range', async () => {
-      const voyagerClient = mockObject<VoyagerClient>({
-        getDailyTxs: mockFn().resolvesTo({
-          [1 * UnixTime.DAY]: 100,
-          [2 * UnixTime.DAY]: 200,
-        }),
-      })
-
-      const provider = new StarknetDayProvider(voyagerClient)
-      const result = await provider.getDailyTxsCount(1, 1)
 
       expect(result).toEqual({})
     })

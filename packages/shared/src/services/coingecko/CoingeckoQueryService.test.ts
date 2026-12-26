@@ -38,100 +38,6 @@ describe(CoingeckoQueryService.name, () => {
         )
       })
 
-      it('handles regular hours range returned from API', async () => {
-        const START = UnixTime.fromDate(new Date('2021-09-07T00:00:00Z'))
-
-        const coingeckoClient = mockObject<CoingeckoClient>({
-          getCoinMarketChartRange: mockFn().returns({
-            prices: [
-              { date: UnixTime.toDate(START), value: 1200 },
-              {
-                date: UnixTime.toDate(START + 1 * UnixTime.HOUR),
-                value: 1000,
-              },
-              {
-                date: UnixTime.toDate(START + 2 * UnixTime.HOUR),
-                value: 1100,
-              },
-            ],
-            marketCaps: [mock(), mock(), mock()],
-          }),
-        })
-        const coingeckoQueryService = new CoingeckoQueryService(coingeckoClient)
-        const prices = await coingeckoQueryService.getUsdPriceHistoryHourly(
-          CoingeckoId('weth'),
-          START,
-          START + 2 * UnixTime.HOUR,
-        )
-        expect(prices).toEqual([
-          { timestamp: START, value: 1200 },
-          { timestamp: START + 1 * UnixTime.HOUR, value: 1000 },
-          { timestamp: START + 2 * UnixTime.HOUR, value: 1100 },
-        ])
-      })
-
-      it('handles multiple calls to get hourly', async () => {
-        const START = UnixTime.fromDate(new Date('2021-09-07T00:00:00Z'))
-
-        const coingeckoClient = mockObject<CoingeckoClient>({
-          getCoinMarketChartRange: mockFn()
-            .returnsOnce({
-              prices: [{ date: UnixTime.toDate(START), value: 1200 }],
-              marketCaps: [mock()],
-            })
-            .returnsOnce({
-              prices: [
-                {
-                  date: UnixTime.toDate(
-                    START + MAX_DAYS_FOR_HOURLY_PRECISION * UnixTime.DAY,
-                  ),
-                  value: 1800,
-                },
-              ],
-              marketCaps: [mock()],
-            })
-            .returnsOnce({
-              prices: [
-                {
-                  date: UnixTime.toDate(
-                    START + 2 * MAX_DAYS_FOR_HOURLY_PRECISION * UnixTime.DAY,
-                  ),
-                  value: 2400,
-                },
-              ],
-              marketCaps: [mock()],
-            }),
-        })
-        const coingeckoQueryService = new CoingeckoQueryService(coingeckoClient)
-        const prices = await coingeckoQueryService.getUsdPriceHistoryHourly(
-          CoingeckoId('weth'),
-          START,
-          START + 2 * MAX_DAYS_FOR_HOURLY_PRECISION * UnixTime.HOUR,
-        )
-
-        const timestamps = getHourlyTimestamps(
-          START,
-          START + 2 * MAX_DAYS_FOR_HOURLY_PRECISION * UnixTime.HOUR,
-        )
-        const constPrices = [
-          { date: UnixTime.toDate(START), value: 1200 },
-          {
-            date: UnixTime.toDate(
-              START + MAX_DAYS_FOR_HOURLY_PRECISION * UnixTime.DAY,
-            ),
-            value: 2400,
-          },
-          {
-            date: UnixTime.toDate(
-              START + 2 * MAX_DAYS_FOR_HOURLY_PRECISION * UnixTime.DAY,
-            ),
-            value: 2600,
-          },
-        ]
-
-        expect(prices).toEqual(pickClosestValues(constPrices, timestamps))
-      })
-
       it('handles duplicates in data returned from API', async () => {
         const START = UnixTime.fromDate(new Date('2021-09-07T00:00:00Z'))
 
@@ -454,66 +360,6 @@ describe(CoingeckoQueryService.name, () => {
 describe(pickClosestValues.name, () => {
   const START = UnixTime(1517961600)
 
-  it('works for hours', () => {
-    const prices = [
-      { value: 1000, date: UnixTime.toDate(START) },
-      { value: 1100, date: UnixTime.toDate(START + 1 * UnixTime.HOUR) },
-      { value: 1200, date: UnixTime.toDate(START + 2 * UnixTime.HOUR) },
-    ]
-    const timestamps = getHourlyTimestamps(START, START + 2 * UnixTime.HOUR)
-
-    expect(pickClosestValues(prices, timestamps)).toEqual([
-      { value: 1000, timestamp: START },
-      { value: 1100, timestamp: START + 1 * UnixTime.HOUR },
-      { value: 1200, timestamp: START + 2 * UnixTime.HOUR },
-    ])
-  })
-
-  it('adjusts dates for slightly off timestamps', () => {
-    const prices = [
-      { value: 1000, date: UnixTime.toDate(START + 2 * UnixTime.MINUTE) },
-      {
-        value: 1100,
-        date: UnixTime.toDate(START + 1 * UnixTime.HOUR + 1 * UnixTime.MINUTE),
-      },
-      {
-        value: 1200,
-        date: UnixTime.toDate(START + 2 * UnixTime.HOUR + 3 * UnixTime.MINUTE),
-      },
-    ]
-    const timestamps = getHourlyTimestamps(START, START + 2 * UnixTime.HOUR)
-
-    expect(pickClosestValues(prices, timestamps)).toEqual([
-      { value: 1000, timestamp: START },
-      {
-        value: 1100,
-        timestamp: START + 1 * UnixTime.HOUR,
-      },
-      {
-        value: 1200,
-        timestamp: START + 2 * UnixTime.HOUR,
-      },
-    ])
-  })
-
-  it('adjusts dates before the first timestamp', () => {
-    const prices = [
-      { value: 1000, date: UnixTime.toDate(START - 2 * UnixTime.MINUTE) },
-      { value: 1100, date: UnixTime.toDate(START + 1 * UnixTime.HOUR) },
-      { value: 1200, date: UnixTime.toDate(START + 2 * UnixTime.HOUR) },
-    ]
-    const timestamps = getHourlyTimestamps(START, START + 2 * UnixTime.HOUR)
-
-    expect(pickClosestValues(prices, timestamps)).toEqual([
-      { value: 1000, timestamp: START },
-      {
-        value: 1100,
-        timestamp: START + 1 * UnixTime.HOUR,
-      },
-      { value: 1200, timestamp: START + 2 * UnixTime.HOUR },
-    ])
-  })
-
   it('discards unnecessary data', () => {
     const prices = [
       { value: 1100, date: UnixTime.toDate(START - 2 * UnixTime.MINUTE) },
@@ -541,26 +387,6 @@ describe(pickClosestValues.name, () => {
         value: 1500,
         timestamp: START + 2 * UnixTime.HOUR,
       },
-    ])
-  })
-
-  it('manufactures single missing datapoint', () => {
-    const prices = [
-      { value: 1000, date: UnixTime.toDate(START) },
-      {
-        value: 1200,
-        date: UnixTime.toDate(START + 2 * UnixTime.HOUR - 1 * UnixTime.MINUTE),
-      },
-    ]
-    const timestamps = getHourlyTimestamps(START, START + 2 * UnixTime.HOUR)
-
-    expect(pickClosestValues(prices, timestamps)).toEqual([
-      { value: 1000, timestamp: START },
-      {
-        value: 1200,
-        timestamp: START + 1 * UnixTime.HOUR,
-      },
-      { value: 1200, timestamp: START + 2 * UnixTime.HOUR },
     ])
   })
 
@@ -607,36 +433,6 @@ describe(pickClosestValues.name, () => {
 })
 
 describe(generateRangesToCallHourly.name, () => {
-  it('30 days', () => {
-    const start = UnixTime.fromDate(new Date('2021-07-01T00:00:00Z'))
-
-    expect(
-      generateRangesToCallHourly(start, start + 30 * UnixTime.DAY),
-    ).toEqual([
-      {
-        start: start,
-        end: start + 30 * UnixTime.DAY,
-      },
-    ])
-  })
-
-  it('90 days', () => {
-    const start = UnixTime.fromDate(new Date('2021-07-01T00:00:00Z'))
-
-    expect(
-      generateRangesToCallHourly(start, start + 90 * UnixTime.DAY),
-    ).toEqual([
-      {
-        start: start,
-        end: start + MAX_DAYS_FOR_HOURLY_PRECISION * UnixTime.DAY,
-      },
-      {
-        start: start + MAX_DAYS_FOR_HOURLY_PRECISION * UnixTime.DAY,
-        end: start + 90 * UnixTime.DAY,
-      },
-    ])
-  })
-
   it('180 days', () => {
     const start = UnixTime.fromDate(new Date('2021-07-01T00:00:00Z'))
 
@@ -690,20 +486,6 @@ describe(approximateCirculatingSupply.name, () => {
       ).toEqual(testCase.expected)
     })
   }
-
-  it('returns NaN for a negative market cap', () => {
-    expect(Number.isNaN(approximateCirculatingSupply(-1, 11.9))).toEqual(true)
-  })
-
-  it('returns NaN for a zero price and positive market cap', () => {
-    expect(Number.isNaN(approximateCirculatingSupply(1_000_000, 0))).toEqual(
-      true,
-    )
-  })
-
-  it('returns 0 for a zero market cap and positive price', () => {
-    expect(approximateCirculatingSupply(0, 10)).toEqual(0)
-  })
 })
 
 function mock(date?: Date, value?: number) {

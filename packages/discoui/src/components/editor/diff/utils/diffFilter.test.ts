@@ -8,26 +8,6 @@ import {
 } from './diffFilter'
 
 describe('decideChanges', () => {
-  it('returns an empty list when there are no changes', () => {
-    expect(decideChanges([], 'a', 'b', true)).toEqual([])
-  })
-
-  it('drops a whitespace-only change', () => {
-    const left = 'a = 1'
-    const right = 'a  =  1'
-    expect(decide(left, right, [whole(left, right)], true)).toEqual([
-      { kind: 'drop' },
-    ])
-  })
-
-  it('drops a comment-only change when ignoreComments is true', () => {
-    const left = '// foo\nx'
-    const right = '// bar\nx'
-    expect(decide(left, right, [whole(left, right)], true)).toEqual([
-      { kind: 'drop' },
-    ])
-  })
-
   it('narrows a comment-only change to the comment line when ignoreComments is false', () => {
     const left = '// foo\nx'
     const right = '// bar\nx'

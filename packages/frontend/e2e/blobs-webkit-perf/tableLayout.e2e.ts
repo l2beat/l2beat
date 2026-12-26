@@ -1,7 +1,8 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { expect, test } from 'playwright/test'
+import { expect } from 'playwright/test'
 import { lowerOf } from '../blobs-perf/blobsPage'
+import { test } from '../webkit'
 
 /**
  * Ratchet for Safari laying out /blobs while its numbers count. As a block
@@ -35,8 +36,6 @@ import { lowerOf } from '../blobs-perf/blobsPage'
  * Lower a ceiling by running with UPDATE_CEILINGS=1, which rewrites
  * ceilings.json from the current run plus the margin below.
  */
-test.use({ browserName: 'webkit' })
-
 const CEILINGS_FILE = join(__dirname, 'ceilings.json')
 const SAMPLES = 5
 const CHANGES_PER_SAMPLE = 20

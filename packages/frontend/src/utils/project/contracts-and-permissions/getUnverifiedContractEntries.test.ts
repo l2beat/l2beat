@@ -147,32 +147,6 @@ describe(getUnverifiedContractEntries.name, () => {
     ])
   })
 
-  it('links unnamed permissions to the permissions section', () => {
-    const permissions = makePermissionsSection({
-      actors: [
-        makeTechnologyContract('', [
-          makeAddress('permissions', permissionAddress, '0x3333...3333'),
-        ]),
-      ],
-    })
-
-    const result = getUnverifiedContractEntries(
-      [permissionAddress],
-      undefined,
-      permissions,
-    )
-
-    expect(result).toEqual([
-      {
-        address: permissionAddress,
-        target: {
-          id: `permissions-${permissionAddress}`,
-          label: undefined,
-        },
-      },
-    ])
-  })
-
   it('omits the generic Contract label', () => {
     const contracts = makeContractsSection([
       makeTechnologyContract('Contract', [

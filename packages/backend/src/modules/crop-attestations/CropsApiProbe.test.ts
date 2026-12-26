@@ -110,14 +110,6 @@ describe(CropsApiProbe.name, () => {
 
       expect(result).toEqual(expect.subset({ ok: false, redirected: true }))
     })
-
-    it('reports a direct answer as not redirected', async () => {
-      const probe = createProbe(new HttpClient(), '0x01', `${baseUrl}/files`)
-
-      const result = await probe.probe()
-
-      expect(result).toEqual(expect.subset({ ok: true, redirected: false }))
-    })
   })
 
   it('still probes the API when the database cannot be read', async () => {

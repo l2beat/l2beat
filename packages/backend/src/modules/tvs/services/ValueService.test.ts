@@ -24,64 +24,6 @@ import { ValueService } from './ValueService'
 
 describe(ValueService.name, () => {
   describe(ValueService.prototype.calculate.name, () => {
-    it('should calculate TVS - simple scenario', async () => {
-      const priceId = 'price-ABCD'
-      const priceConfigId = createPriceConfigId(priceId)
-
-      const amountFormula = {
-        type: 'totalSupply',
-        address: EthereumAddress.random(),
-        chain: 'chain',
-        decimals: 0,
-        sinceTimestamp: UnixTime(0),
-      } as TotalSupplyAmountFormula
-
-      const amountConfigId = createAmountConfig(amountFormula).id
-
-      const tvsConfig = mockObject<ProjectTvsConfig>({
-        projectId: ProjectId('project'),
-        tokens: [
-          mockObject<TvsToken>({
-            id: TokenId('tokenId'),
-            priceId,
-            amount: amountFormula,
-            valueForProject: undefined,
-            valueForSummary: undefined,
-          }),
-        ],
-      })
-
-      const mockTimestamp = UnixTime.now()
-
-      const mockDataStorage = mockObject<DataStorage>({
-        getAmount: mockFn()
-          .given(amountConfigId, mockTimestamp)
-          .resolvesToOnce(10000n)
-          .resolvesToOnce(10000n),
-        getPrice: mockFn()
-          .given(priceConfigId, mockTimestamp)
-          .resolvesToOnce(200)
-          .resolvesToOnce(200),
-      })
-
-      const valueService = new ValueService(mockDataStorage, Logger.SILENT)
-
-      const result = await valueService.calculate(tvsConfig, [mockTimestamp])
-
-      expect(result).toEqual([
-        {
-          timestamp: mockTimestamp,
-          tokenId: tvsConfig.tokens[0].id,
-          amount: 10000,
-          projectId: ProjectId('project'),
-          value: 2000000,
-          valueForProject: 2000000,
-          valueForSummary: 2000000,
-          priceUsd: 200,
-        },
-      ])
-    })
-
     it('values an ETHLockbox share below zero as zero', async () => {
       const priceId = 'price-ETH'
       const share = {

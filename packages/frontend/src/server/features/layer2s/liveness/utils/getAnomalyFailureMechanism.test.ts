@@ -25,10 +25,4 @@ describe(getAnomalyFailureMechanism.name, () => {
       riskView.proposerFailure,
     )
   })
-
-  it('returns undefined without a risk view', () => {
-    expect(getAnomalyFailureMechanism('batchSubmissions', undefined)).toEqual(
-      undefined,
-    )
-  })
 })

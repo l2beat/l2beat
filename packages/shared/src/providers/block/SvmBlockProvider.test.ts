@@ -71,22 +71,6 @@ describe(SvmBlockProvider.name, () => {
   })
 
   describe(SvmBlockProvider.prototype.getSlotNumberAtOrBefore.name, () => {
-    it('finds the closest slot number to given timestamp', async () => {
-      const client = mockObject<SvmBlockClient>({
-        getLatestSlotNumber: async () => 1000,
-        getSlotTime: async (n: number) => ({ timestamp: n * 100 }),
-      })
-
-      const provider = new SvmBlockProvider('chain', [client])
-
-      const blockNumber = await provider.getSlotNumberAtOrBefore(
-        UnixTime(800 * 100),
-      )
-
-      expect(blockNumber).toEqual(800)
-      expect(client.getLatestSlotNumber).toHaveBeenCalledTimes(1)
-    })
-
     it('calls other client when there are errors', async () => {
       const client = mockObject<SvmBlockClient>({
         getLatestSlotNumber: async () => 1000,

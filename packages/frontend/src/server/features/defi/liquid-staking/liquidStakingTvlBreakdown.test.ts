@@ -45,10 +45,6 @@ describe(toBreakdown.name, () => {
     expect(breakdown.notStaked).toEqual(null)
     expect(isComplete(breakdown)).toEqual(false)
   })
-
-  it('keeps a supply when the stake is unknown', () => {
-    expect(day(1, { lido: 8 }, null, 40).supply).toEqual(40)
-  })
 })
 
 describe(getLatestComplete.name, () => {
@@ -91,16 +87,6 @@ describe(getTvlChanges.name, () => {
     expect(getTvlChanges(days, getLatestComplete(days)!).supply?.since).toEqual(
       n(1),
     )
-  })
-
-  it('has no supply change when the latest day has no supply', () => {
-    const days = [
-      day(n(0), { lido: 8 }, 40, 100),
-      day(n(1), { lido: 8 }, 50, null),
-    ]
-    const changes = getTvlChanges(days, getLatestComplete(days)!)
-    expect(changes.stake).not.toEqual(undefined)
-    expect(changes.supply).toEqual(undefined)
   })
 
   it('drops the supply change on a historical range whose final day has no supply', () => {

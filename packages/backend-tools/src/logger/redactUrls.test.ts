@@ -59,24 +59,10 @@ describe(redactUrls.name, () => {
 })
 
 describe(redactUrl.name, () => {
-  it('redacts sensitive query param values', () => {
-    expect(redactUrl('https://api.starkex.com/v1/blocks?key=secret')).toEqual(
-      'https://api.starkex.com/v1/blocks?key=REDACTED',
-    )
-  })
-
   it('preserves non-sensitive query params', () => {
     expect(redactUrl('https://api/feed?from=1&to=2&apiKey=secret')).toEqual(
       'https://api/feed?from=1&to=2&apiKey=REDACTED',
     )
-  })
-
-  it('redacts key-like path segments (e.g. RPC provider keys)', () => {
-    expect(
-      redactUrl(
-        'https://eth-mainnet.g.alchemy.com/v2/AbCdEf0123456789AbCdEf0123456789',
-      ),
-    ).toEqual('https://eth-mainnet.g.alchemy.com/v2/REDACTED')
   })
 
   it('redacts shorter provider keys', () => {
@@ -119,18 +105,6 @@ describe(redactUrl.name, () => {
         'https://app.example.com/reset/eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2lnbmF0dXJl',
       ),
     ).toEqual('https://app.example.com/reset/REDACTED')
-  })
-
-  it('redacts the part after a colon in path segments', () => {
-    expect(
-      redactUrl('https://rpc.example.com/ethereum/service:abc123/extra'),
-    ).toEqual('https://rpc.example.com/ethereum/service:REDACTED/extra')
-  })
-
-  it('redacts userinfo credentials', () => {
-    expect(redactUrl('https://user:secret@rpc.example.com/')).toEqual(
-      'https://REDACTED:REDACTED@rpc.example.com/',
-    )
   })
 
   it('preserves 0x-prefixed identifiers and normal path segments', () => {

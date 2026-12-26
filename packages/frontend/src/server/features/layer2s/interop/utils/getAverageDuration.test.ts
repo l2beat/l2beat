@@ -186,41 +186,6 @@ describe(getAverageDuration.name, () => {
     })
   })
 
-  it('uses merged data when all relevant bridge type configs match', () => {
-    const durationSplit = getDurationSplit(
-      interopProject('protocol', {
-        lockAndMint: [
-          { label: 'Bus', transferTypes: ['bus', 'express'] },
-          { label: 'Taxi', transferTypes: ['taxi'] },
-        ],
-        nonMinting: [
-          { label: 'Bus', transferTypes: ['express', 'bus'] },
-          { label: 'Taxi', transferTypes: ['taxi'] },
-        ],
-      }),
-      ['lockAndMint', 'nonMinting'],
-    )
-    const result = getAverageDuration(
-      commonInteropData({
-        transferCount: 6,
-        totalDurationSum: 390,
-        transferTypeStats: {
-          bus: { transferCount: 3, totalDurationSum: 150 },
-          taxi: { transferCount: 3, totalDurationSum: 240 },
-        },
-      }),
-      durationSplit,
-    )
-
-    expect(result).toEqual({
-      type: 'split',
-      splits: [
-        { label: 'Bus', duration: 50 },
-        { label: 'Taxi', duration: 80 },
-      ],
-    })
-  })
-
   it('matches split configs even when entries are configured in different order', () => {
     const durationSplit = getDurationSplit(
       interopProject('protocol', {

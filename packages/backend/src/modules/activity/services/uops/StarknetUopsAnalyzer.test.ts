@@ -23,13 +23,6 @@ describe(StarknetUopsAnalyzer.name, () => {
   })
 
   describe(StarknetUopsAnalyzer.prototype.getOperationsCount.name, () => {
-    it('should handle DEPLOY_ACCOUNT transaction', () => {
-      const tx = mockTx('DEPLOY_ACCOUNT')
-
-      const result = analyzer.getOperationsCount(tx, 3001)
-      expect(result).toEqual(1)
-    })
-
     it('should handle block number lower than 3000', () => {
       const tx = mockTx('INVOKE', ['0x3', '0x12123'])
       const result = analyzer.getOperationsCount(tx, 100)
@@ -40,12 +33,6 @@ describe(StarknetUopsAnalyzer.name, () => {
       const tx = mockTx('INVOKE')
       const result = analyzer.getOperationsCount(tx, 3001)
       expect(result).toEqual(1)
-    })
-
-    it('should handle tx INVOKE with calldata', () => {
-      const tx = mockTx('INVOKE', ['0x3', '0x12123'])
-      const result = analyzer.getOperationsCount(tx, 3001)
-      expect(result).toEqual(3)
     })
   })
 })

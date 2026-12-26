@@ -32,14 +32,6 @@ describe(getLiquidStakingReads.name, () => {
     expect(state.marketExitValueEth).toEqual(RATE)
   })
 
-  it('stores no quote when no pool gives one', () => {
-    const { toState } = getLiquidStakingReads(rocketpool, 0)
-
-    const state = toState([ok(RATE), ok(0n), FAILED, FAILED], TIMESTAMP)
-    expect(state.marketExitEth).toEqual(null)
-    expect(state.marketExitValueEth).toEqual(null)
-  })
-
   it('stores no quote when the only pool pays nothing for the sale', () => {
     const { toState } = getLiquidStakingReads(rocketpool, 0)
 

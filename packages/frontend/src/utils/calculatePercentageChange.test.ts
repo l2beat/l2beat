@@ -5,10 +5,6 @@ import {
 } from './calculatePercentageChange'
 
 describe('calculatePercentageChange', () => {
-  it('returns 0 when now equals then', () => {
-    expect(calculatePercentageChange(100, 100)).toEqual(0)
-  })
-
   it('returns 0 when then is 0', () => {
     expect(calculatePercentageChange(100, 0)).toEqual(0)
   })

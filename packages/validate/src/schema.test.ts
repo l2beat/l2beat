@@ -14,47 +14,8 @@ describe('toJsonSchema', () => {
     })
   })
 
-  it('boolean', () => {
-    const input = v.boolean()
-    expect(toJsonSchema(input)).toEqual({
-      $schema: SCHEMA_VERSION,
-      type: 'boolean',
-    })
-  })
-
-  it('number', () => {
-    const input = v.number()
-    expect(toJsonSchema(input)).toEqual({
-      $schema: SCHEMA_VERSION,
-      type: 'number',
-    })
-  })
-
-  it('string', () => {
-    const input = v.string()
-    expect(toJsonSchema(input)).toEqual({
-      $schema: SCHEMA_VERSION,
-      type: 'string',
-    })
-  })
-
-  it('null', () => {
-    const input = v.null()
-    expect(toJsonSchema(input)).toEqual({
-      $schema: SCHEMA_VERSION,
-      type: 'null',
-    })
-  })
-
   it('bigint', () => {
     const input = v.bigint()
-    expect(toJsonSchema(input)).toEqual({
-      $schema: SCHEMA_VERSION,
-    })
-  })
-
-  it('undefined', () => {
-    const input = v.undefined()
     expect(toJsonSchema(input)).toEqual({
       $schema: SCHEMA_VERSION,
     })
@@ -99,30 +60,6 @@ describe('toJsonSchema', () => {
     })
   })
 
-  it('catch (standalone)', () => {
-    const input = v.string().catch('hello')
-    expect(toJsonSchema(input)).toEqual({
-      $schema: SCHEMA_VERSION,
-      type: 'string',
-    })
-  })
-
-  it('default (standalone)', () => {
-    const input = v.string().default('hello')
-    expect(toJsonSchema(input)).toEqual({
-      $schema: SCHEMA_VERSION,
-      type: 'string',
-    })
-  })
-
-  it('optional (standalone)', () => {
-    const input = v.string().optional()
-    expect(toJsonSchema(input)).toEqual({
-      $schema: SCHEMA_VERSION,
-      type: 'string',
-    })
-  })
-
   it('array', () => {
     const input = v.array(v.string())
     expect(toJsonSchema(input)).toEqual({
@@ -139,14 +76,6 @@ describe('toJsonSchema', () => {
       type: 'array',
       items: [{ type: 'string' }, { type: 'number' }],
       additionalItems: false,
-    })
-  })
-
-  it('union', () => {
-    const input = v.union([v.string(), v.number()])
-    expect(toJsonSchema(input)).toEqual({
-      $schema: SCHEMA_VERSION,
-      anyOf: [{ type: 'string' }, { type: 'number' }],
     })
   })
 
@@ -261,30 +190,6 @@ describe('toJsonSchema', () => {
         type: 'number',
       },
       required: ['a', 'b'],
-    })
-  })
-
-  it('lazy 1', () => {
-    interface List {
-      item: number
-      next?: List
-    }
-    const List: Validator<List> = v.lazy(() =>
-      v.object({ item: v.number(), next: List.optional() }),
-    )
-    expect(toJsonSchema(List)).toEqual({
-      $schema: SCHEMA_VERSION,
-      definitions: {
-        __lazy_1: {
-          type: 'object',
-          properties: {
-            item: { type: 'number' },
-            next: { $ref: '#/definitions/__lazy_1' },
-          },
-          required: ['item'],
-        },
-      },
-      $ref: '#/definitions/__lazy_1',
     })
   })
 

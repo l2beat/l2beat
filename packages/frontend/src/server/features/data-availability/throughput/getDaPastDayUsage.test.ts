@@ -20,10 +20,6 @@ describe(sumUsed.name, () => {
 
     expect(used).toEqual(110)
   })
-
-  it('returns zero when there is no record', () => {
-    expect(sumUsed([], RANGE)).toEqual(0)
-  })
 })
 
 // Each case places the layer's hourly records somewhere in the two days
@@ -115,8 +111,10 @@ describe(getCapacity.name, () => {
   })
 
   it('uses the limits in force when the range started', () => {
-    const later: [number, number] = [2_000_000, 2_000_000 + UnixTime.DAY]
-    expect(getCapacity('ethereum', throughput, later)).toEqual(17_280_000)
+    // The limits rise halfway through
+    const from = 2_000_000 - UnixTime.DAY / 2
+    const range: [number, number] = [from, from + UnixTime.DAY]
+    expect(getCapacity('ethereum', throughput, range)).toEqual(8_640_000)
   })
 
   it('returns nothing for a layer without a cap', () => {

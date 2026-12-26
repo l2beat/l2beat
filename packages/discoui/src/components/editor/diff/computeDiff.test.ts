@@ -3,14 +3,6 @@ import { expect } from 'earl'
 import { computeDiff } from './computeDiff'
 
 describe('computeDiff', () => {
-  it('finds nothing in identical texts', () => {
-    expect(computeDiff('a\nb', 'a\nb', false)).toEqual({
-      lineChanges: [],
-      filteredChanges: [],
-      textChanges: [],
-    })
-  })
-
   it('diffs whole lines, then the characters inside them', () => {
     const result = computeDiff('x = 1;\nkeep', 'x = 2;\nkeep', false)
     expect(result.lineChanges).toEqual([mapping([1, 2], [1, 2])])

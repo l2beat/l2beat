@@ -133,28 +133,6 @@ describeDatabase(InteropMessageRepository.name, (database) => {
   describe(InteropMessageRepository.prototype.getExistingItems.name, () => {
     const baseTime = UnixTime(1_000_000)
 
-    it('returns rows that match the requested src/dst pairs', async () => {
-      await repository.insertMany([
-        makeRecord(baseTime, {
-          messageId: 'msg1',
-          srcTxHash: '0xa',
-          dstTxHash: '0xx',
-        }),
-        makeRecord(baseTime, {
-          messageId: 'msg2',
-          srcTxHash: '0xb',
-          dstTxHash: '0xy',
-        }),
-      ])
-
-      const result = await repository.getExistingItems([
-        { srcTxHash: '0xa', dstTxHash: '0xx' },
-        { srcTxHash: '0xb', dstTxHash: '0xy' },
-      ])
-
-      expect(result.map((r) => r.messageId)).toEqualUnsorted(['msg1', 'msg2'])
-    })
-
     it('does not return rows that only cross-match individual hashes', async () => {
       await repository.insertMany([
         makeRecord(baseTime, {

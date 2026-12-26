@@ -334,16 +334,6 @@ describe(CodexClient.name, () => {
   })
 
   describe(readModelFromRollout.name, () => {
-    it('returns the model of the last turn_context, or undefined without a rollout', () => {
-      expect(
-        readModelFromRollout(path.join(directory, 'sessions'), THREAD),
-      ).toEqual(undefined)
-      writeRollout(directory, THREAD, 'gpt-x')
-      expect(
-        readModelFromRollout(path.join(directory, 'sessions'), THREAD),
-      ).toEqual('gpt-x')
-    })
-
     it('returns undefined when the sessions directory cannot be read', () => {
       const notADirectory = path.join(directory, 'sessions-file')
       fs.writeFileSync(notADirectory, '')

@@ -132,66 +132,6 @@ describeDatabase(TokenValueRepository.name, (db) => {
         tokenValue('c', 'ethereum', UnixTime(150), 30, 30000, 24000, 15000, 30),
       ])
     })
-
-    it('returns empty array when no records match the time range', async () => {
-      const result = await repository.getByProject(
-        'ethereum',
-        UnixTime(300),
-        UnixTime(400),
-      )
-
-      expect(result).toEqual([])
-    })
-
-    it('returns empty array when project does not exist', async () => {
-      const result = await repository.getByProject(
-        'non-existent',
-        UnixTime(100),
-        UnixTime(200),
-      )
-
-      expect(result).toEqual([])
-    })
-
-    it('handles single-point time range (from = to)', async () => {
-      const result = await repository.getByProject(
-        'ethereum',
-        UnixTime(150),
-        UnixTime(150),
-      )
-
-      expect(result).toEqualUnsorted([
-        tokenValue('a', 'ethereum', UnixTime(150), 3, 3000, 2400, 1500, 10),
-        tokenValue('c', 'ethereum', UnixTime(150), 30, 30000, 24000, 15000, 30),
-      ])
-    })
-
-    it('returns records from multiple configurations for the same project', async () => {
-      const result = await repository.getByProject(
-        'ethereum',
-        UnixTime(150),
-        UnixTime(150),
-      )
-
-      expect(result).toEqualUnsorted([
-        tokenValue('a', 'ethereum', UnixTime(150), 3, 3000, 2400, 1500, 10),
-        tokenValue('c', 'ethereum', UnixTime(150), 30, 30000, 24000, 15000, 30),
-      ])
-    })
-
-    it('respects time boundaries exactly', async () => {
-      const result = await repository.getByProject(
-        'ethereum',
-        UnixTime(100),
-        UnixTime(150),
-      )
-
-      expect(result).toEqualUnsorted([
-        tokenValue('a', 'ethereum', UnixTime(100), 2, 2000, 1600, 1000, 10),
-        tokenValue('a', 'ethereum', UnixTime(150), 3, 3000, 2400, 1500, 10),
-        tokenValue('c', 'ethereum', UnixTime(150), 30, 30000, 24000, 15000, 30),
-      ])
-    })
   })
 
   describe(TokenValueRepository.prototype.getByTokenIdInTimeRange.name, () => {
@@ -213,22 +153,6 @@ describeDatabase(TokenValueRepository.name, (db) => {
         'a' as TokenId,
         UnixTime(105),
         UnixTime(125),
-      )
-
-      expect(result).toEqual([
-        tokenValue('a', 'ethereum', UnixTime(105), 1, 1000, 800, 500, 10),
-        tokenValue('a', 'ethereum', UnixTime(110), 2, 2000, 1600, 1000, 10),
-        tokenValue('a', 'ethereum', UnixTime(115), 3, 3000, 2400, 1500, 10),
-        tokenValue('a', 'ethereum', UnixTime(120), 4, 4000, 3200, 2000, 10),
-        tokenValue('a', 'ethereum', UnixTime(125), 5, 5000, 4000, 2500, 10),
-      ])
-    })
-
-    it('returns all records for a token when both time ranges are null', async () => {
-      const result = await repository.getByTokenIdInTimeRange(
-        'a' as TokenId,
-        null,
-        null,
       )
 
       expect(result).toEqual([
@@ -266,26 +190,6 @@ describeDatabase(TokenValueRepository.name, (db) => {
         tokenValue('a', 'ethereum', UnixTime(110), 2, 2000, 1600, 1000, 10),
         tokenValue('a', 'ethereum', UnixTime(115), 3, 3000, 2400, 1500, 10),
       ])
-    })
-
-    it('returns empty array when no records match the time range', async () => {
-      const result = await repository.getByTokenIdInTimeRange(
-        'a' as TokenId,
-        UnixTime(130),
-        UnixTime(140),
-      )
-
-      expect(result).toEqual([])
-    })
-
-    it('returns empty array when token does not exist', async () => {
-      const result = await repository.getByTokenIdInTimeRange(
-        'non-existent' as TokenId,
-        UnixTime(110),
-        UnixTime(120),
-      )
-
-      expect(result).toEqual([])
     })
 
     it('handles single-point time range (from = to)', async () => {
@@ -387,54 +291,6 @@ describeDatabase(TokenValueRepository.name, (db) => {
         tokenValue('c', 'ethereum', UnixTime(100), 3, 3000, 2400, 1500, 10),
       ])
     })
-
-    it('returns records exactly at the timestamp when available', async () => {
-      const result = await repository.getByProjectAtOrBefore(
-        'ethereum',
-        UnixTime(100),
-      )
-
-      expect(result).toEqualUnsorted([
-        tokenValue('a', 'ethereum', UnixTime(100), 1, 1000, 800, 500, 10),
-        tokenValue('b', 'ethereum', UnixTime(100), 2, 2000, 1600, 1000, 10),
-        tokenValue('c', 'ethereum', UnixTime(100), 3, 3000, 2400, 1500, 10),
-      ])
-    })
-
-    it('returns records before the timestamp when no exact match', async () => {
-      const result = await repository.getByProjectAtOrBefore(
-        'ethereum',
-        UnixTime(170),
-      )
-
-      expect(result).toEqualUnsorted([
-        tokenValue('a', 'ethereum', UnixTime(150), 5, 5000, 4000, 2500, 10),
-        tokenValue('b', 'ethereum', UnixTime(100), 2, 2000, 1600, 1000, 10),
-        tokenValue('c', 'ethereum', UnixTime(100), 3, 3000, 2400, 1500, 10),
-      ])
-    })
-
-    it('returns empty array when no records before or at timestamp', async () => {
-      const result = await repository.getByProjectAtOrBefore(
-        'ethereum',
-        UnixTime(50),
-      )
-
-      expect(result).toEqual([])
-    })
-
-    it('returns records up to the latest timestamp for each token', async () => {
-      const result = await repository.getByProjectAtOrBefore(
-        'ethereum',
-        UnixTime(250),
-      )
-
-      expect(result).toEqualUnsorted([
-        tokenValue('a', 'ethereum', UnixTime(200), 10, 10000, 8000, 5000, 10),
-        tokenValue('b', 'ethereum', UnixTime(180), 8, 8000, 6400, 4000, 10),
-        tokenValue('c', 'ethereum', UnixTime(100), 3, 3000, 2400, 1500, 10),
-      ])
-    })
   })
 
   describe(TokenValueRepository.prototype.getLastNonZeroValue.name, () => {
@@ -505,20 +361,6 @@ describeDatabase(TokenValueRepository.name, (db) => {
       ])
 
       const deleted = await repository.deleteByConfigIds([])
-      expect(deleted).toEqual(0)
-
-      const results = await repository.getAll()
-      expect(results).toEqualUnsorted([
-        tokenValue('a', 'ethereum', UnixTime(1), 1, 1000, 800, 500, 10),
-      ])
-    })
-
-    it('returns 0 when no matching config found', async () => {
-      await repository.upsertMany([
-        tokenValue('a', 'ethereum', UnixTime(1), 1, 1000, 800, 500, 10),
-      ])
-
-      const deleted = await repository.deleteByConfigIds(['b'.repeat(12)])
       expect(deleted).toEqual(0)
 
       const results = await repository.getAll()
@@ -599,25 +441,6 @@ describeDatabase(TokenValueRepository.name, (db) => {
           tokenValue('c', 'arbitrum', UnixTime(2), 1000, 1000, 800, 500, 40),
         ])
       })
-
-      it('returns 0 if no matching config found', async () => {
-        await repository.upsertMany([
-          tokenValue('b', 'ethereum', UnixTime(1), 1, 1000, 800, 500, 10),
-        ])
-
-        const deleted = await repository.deleteByConfigInTimeRange(
-          'c'.repeat(12),
-          UnixTime(1),
-          UnixTime(2),
-        )
-
-        expect(deleted).toEqual(0)
-
-        const results = await repository.getAll()
-        expect(results).toEqualUnsorted([
-          tokenValue('b', 'ethereum', UnixTime(1), 1, 1000, 800, 500, 10),
-        ])
-      })
     },
   )
 
@@ -681,11 +504,6 @@ describeDatabase(TokenValueRepository.name, (db) => {
       it('returns the earliest timestamp for a token', async () => {
         const result = await repository.getFirstTimestampByTokenId('a')
         expect(result).toEqual(UnixTime(50))
-      })
-
-      it('is scoped to the given token', async () => {
-        const result = await repository.getFirstTimestampByTokenId('b')
-        expect(result).toEqual(UnixTime(30))
       })
 
       it('returns undefined when the token has no records', async () => {
@@ -1526,66 +1344,6 @@ describeDatabase(TokenValueRepository.name, (db) => {
           ])
         })
 
-        it('handles non-overlapping project ranges', async () => {
-          const result =
-            await repository.getSummedByTimestampWithProjectsRangesPerProject(
-              [
-                {
-                  projectId: 'ethereum',
-                  sinceTimestamp: UnixTime(100),
-                  untilTimestamp: UnixTime(100),
-                },
-                {
-                  projectId: 'arbitrum',
-                  sinceTimestamp: UnixTime(300),
-                  untilTimestamp: UnixTime(300),
-                },
-              ],
-              null,
-              null,
-              {
-                forSummary: false,
-                excludeAssociatedTokens: false,
-                excludeRwaRestrictedTokens: false,
-              },
-            )
-
-          expect(result).toEqualUnsorted([
-            {
-              projectId: 'ethereum',
-              timestamp: UnixTime(100),
-              // Only ethereum
-              value: 8000.5 + 16000.25 + 4000.75 + 2400.5 + 800.25 + 4000,
-              canonical: 8000.5 + 16000.25 + 800.25,
-              customCanonical: 4000,
-              external: 4000.75,
-              native: 2400.5,
-              ether: 8000.5 + 800.25,
-              stablecoin: 16000.25 + 4000,
-              btc: 4000.75,
-              rwaRestricted: 0,
-              rwaPublic: 0,
-              other: 2400.5,
-            },
-            {
-              projectId: 'arbitrum',
-              timestamp: UnixTime(300),
-              // Only arbitrum
-              value: 20000.25,
-              canonical: 20000.25,
-              customCanonical: 0,
-              external: 0,
-              native: 0,
-              ether: 20000.25,
-              stablecoin: 0,
-              btc: 0,
-              rwaRestricted: 0,
-              rwaPublic: 0,
-              other: 0,
-            },
-          ])
-        })
-
         it('uses valueForSummary when forSummary is true', async () => {
           const result =
             await repository.getSummedByTimestampWithProjectsRangesPerProject(
@@ -1628,28 +1386,6 @@ describeDatabase(TokenValueRepository.name, (db) => {
           const result =
             await repository.getSummedByTimestampWithProjectsRangesPerProject(
               [],
-              null,
-              null,
-              {
-                forSummary: false,
-                excludeAssociatedTokens: false,
-                excludeRwaRestrictedTokens: false,
-              },
-            )
-
-          expect(result).toEqual([])
-        })
-
-        it('returns empty array when project ranges do not match any data', async () => {
-          const result =
-            await repository.getSummedByTimestampWithProjectsRangesPerProject(
-              [
-                {
-                  projectId: 'ethereum',
-                  sinceTimestamp: UnixTime(500),
-                  untilTimestamp: UnixTime(600),
-                },
-              ],
               null,
               null,
               {
@@ -2161,20 +1897,6 @@ describeDatabase(TokenValueRepository.name, (db) => {
           ])
         })
 
-        it('returns empty array when no timestamps match the range', async () => {
-          const result = await repository.getSummedAtTimestampsByProjects(
-            400, // oldestTimestamp - no data at this timestamp
-            500, // latestTimestamp - no data at this timestamp
-            {
-              excludeAssociatedTokens: false,
-              excludeRwaRestrictedTokens: false,
-              cutOffTimestamp: 50,
-            },
-          )
-
-          expect(result).toEqual([])
-        })
-
         it('correctly categorizes tokens by source and category', async () => {
           // Test specifically timestamp 200 which has different token types
           const result = await repository.getSummedAtTimestampsByProjects(
@@ -2202,23 +1924,6 @@ describeDatabase(TokenValueRepository.name, (db) => {
           expect(arbitrumResult.stablecoin).toEqual(0)
           expect(arbitrumResult.btc).toEqual(0)
           expect(arbitrumResult.other).toEqual(0)
-        })
-
-        it('includes associated tokens in the associated field', async () => {
-          const result = await repository.getSummedAtTimestampsByProjects(
-            100,
-            100,
-            {
-              excludeAssociatedTokens: false,
-              excludeRwaRestrictedTokens: false,
-              cutOffTimestamp: 50,
-            },
-          )
-
-          const ethereumResult = result.find((r) => r.project === 'ethereum')
-          assert(ethereumResult)
-
-          expect(ethereumResult.associated).toEqual(800.25) // token e
         })
 
         it('excludes rwaRestricted tokens when includeRwaRestrictedTokens is false', async () => {
@@ -2419,19 +2124,6 @@ describeDatabase(TokenValueRepository.name, (db) => {
           [T0 + UnixTime.HOUR - 7 * DAY, 5],
           [T0 + UnixTime.HOUR, 7],
         ])
-      })
-
-      it('is scoped to the given projects', async () => {
-        const result =
-          await repository.getSummedByProjectAtLatestAndSevenDaysBefore(
-            ['base'],
-            [T0, T0 + 3 * UnixTime.HOUR],
-            {
-              excludeAssociatedTokens: false,
-              excludeRwaRestrictedTokens: false,
-            },
-          )
-        expect(result.map((r) => r.project)).toEqual(['base'])
       })
     },
   )

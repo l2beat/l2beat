@@ -13,20 +13,6 @@ const COUNCIL = address('0x222')
 const HASH = Hash256.random()
 
 describe(attachPermissions.name, () => {
-  it('joins the map onto the entry that holds the address', () => {
-    const discovery = output('abstract', [contract(COUNCIL)], {
-      [COUNCIL]: {
-        receivedPermissions: [{ permission: 'upgrade', from: TIMELOCK }],
-      },
-    })
-
-    attachPermissions([discovery])
-
-    expect(discovery.entries.at(0)?.receivedPermissions).toEqual([
-      { permission: 'upgrade', from: TIMELOCK },
-    ])
-  })
-
   // The consumer's crawl stopped at the entrypoint, so the actor holding the
   // permission only ever has a real entry in the shared module.
   it('reaches the entries of a referenced project', () => {

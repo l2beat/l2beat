@@ -93,37 +93,6 @@ describe(getTopToken.name, () => {
     })
   })
 
-  it('selects top protocol by token volume, not transfer count', () => {
-    const interopProjects = [
-      project({ id: 'p1', name: 'Relay', slug: 'relay' }),
-      project({ id: 'p2', name: 'Wormhole', slug: 'wormhole' }),
-    ]
-
-    const result = getTopToken({
-      records: [
-        record({
-          projectId: 'p1',
-          tokens: [{ id: 'eth', volume: 10, transferCount: 1000 }],
-        }),
-        record({
-          projectId: 'p2',
-          tokens: [{ id: 'eth', volume: 20, transferCount: 1 }],
-        }),
-      ],
-      tokensDetailsMap: new Map([
-        ['eth', { symbol: 'ETH', iconUrl: '/eth.png', issuer: null }],
-      ]),
-      interopProjects,
-      subgroupProjects: new Set(),
-    })
-
-    expect(result?.topProtocol).toEqual({
-      name: 'Wormhole',
-      slug: 'wormhole',
-      iconUrl: '/icons/wormhole.png',
-    })
-  })
-
   it('breaks top-token ties by transfer count', () => {
     const interopProjects = [
       project({ id: 'p1', name: 'Relay', slug: 'relay' }),

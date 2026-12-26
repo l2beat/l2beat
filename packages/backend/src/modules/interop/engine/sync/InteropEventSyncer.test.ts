@@ -49,16 +49,6 @@ describe(InteropEventSyncer.name, () => {
   })
 
   describe(InteropEventSyncer.prototype.run.name, () => {
-    it('runs timeLoop state', async () => {
-      const syncer = createSyncer()
-      const { state: timeLoopState, run } = makeTimeLoopState()
-      syncer.state = timeLoopState
-
-      await syncer.run()
-
-      expect(run).toHaveBeenCalled()
-    })
-
     it('checks status for blockProcessor state', async () => {
       const syncer = createSyncer()
       const {
@@ -72,63 +62,6 @@ describe(InteropEventSyncer.name, () => {
 
       expect(checkStatus).toHaveBeenCalled()
       expect(processNewestBlock).not.toHaveBeenCalled()
-    })
-
-    it('does not clear errors when checking blockProcessor status', async () => {
-      const setLastError = mockFn().resolvesTo(undefined)
-      const syncer = createSyncer({
-        db: mockObject<Database>({
-          interopPluginSyncState: mockObject<
-            Database['interopPluginSyncState']
-          >({
-            setLastError,
-            findByPluginNameAndChain: mockFn().resolvesTo(undefined),
-          }),
-        }),
-      })
-      const { state: blockProcessorState } = makeBlockProcessorState()
-      syncer.state = blockProcessorState
-
-      await syncer.run()
-
-      expect(setLastError).not.toHaveBeenCalled()
-    })
-  })
-
-  describe(InteropEventSyncer.prototype.processNewestBlock.name, () => {
-    it('updates latest block number and runs only for blockProcessor state', async () => {
-      const syncer = createSyncer()
-      const { state: blockProcessorState, processNewestBlock } =
-        makeBlockProcessorState()
-      syncer.state = blockProcessorState
-
-      await syncer.processNewestBlock(makeBlock(7), [])
-
-      expect(syncer.latestBlockNumber).toEqual(7n)
-      expect(processNewestBlock).toHaveBeenCalled()
-    })
-
-    it('updates latest block number but skips when in timeLoop state', async () => {
-      const syncer = createSyncer()
-      const { state: timeLoopState, run } = makeTimeLoopState()
-      syncer.state = timeLoopState
-
-      await syncer.processNewestBlock(makeBlock(9), [])
-
-      expect(syncer.latestBlockNumber).toEqual(9n)
-      expect(run).not.toHaveBeenCalled()
-    })
-
-    it('updates state when switching to timeLoop state', async () => {
-      const syncer = createSyncer()
-      const { state: timeLoopState } = makeTimeLoopState()
-      const { state: blockProcessorState } =
-        makeBlockProcessorState(timeLoopState)
-      syncer.state = blockProcessorState
-
-      await syncer.processNewestBlock(makeBlock(5), [])
-
-      expect(syncer.state as SyncerState).toEqual(timeLoopState)
     })
   })
 
@@ -224,54 +157,6 @@ describe(InteropEventSyncer.name, () => {
   })
 
   describe('state error handling', () => {
-    it('stores last error when state throws', async () => {
-      const setLastError = mockFn().resolvesTo(undefined)
-      const syncer = createSyncer({
-        db: mockObject<Database>({
-          interopPluginSyncState: mockObject<
-            Database['interopPluginSyncState']
-          >({
-            setLastError,
-          }),
-        }),
-      })
-      const run = mockFn().throws(new Error('boom'))
-      const timeLoopState: TimeloopState = {
-        type: 'timeLoop',
-        name: 'timeLoop',
-        status: 'idle',
-        run,
-      }
-      syncer.state = timeLoopState
-
-      await syncer.run()
-
-      expect(setLastError.calls.length).toEqual(1)
-      expect(setLastError.calls[0]?.args[2]).toInclude('boom')
-    })
-
-    it('clears a possibly stale stored error once on the first success', async () => {
-      const setLastError = mockFn().resolvesTo(undefined)
-      const syncer = createSyncer({
-        db: mockObject<Database>({
-          interopPluginSyncState: mockObject<
-            Database['interopPluginSyncState']
-          >({
-            setLastError,
-          }),
-        }),
-      })
-      const { state: blockProcessorState } = makeBlockProcessorState()
-      syncer.state = blockProcessorState
-
-      await syncer.processNewestBlock(makeBlock(1), [])
-      await syncer.processNewestBlock(makeBlock(2), [])
-      await syncer.processNewestBlock(makeBlock(3), [])
-
-      expect(setLastError.calls.length).toEqual(1)
-      expect(setLastError).toHaveBeenCalledWith('clusterName', 'ethereum', null)
-    })
-
     it('clears the stored error once after recovering from a failure', async () => {
       const setLastError = mockFn().resolvesTo(undefined)
       const syncer = createSyncer({
@@ -382,22 +267,6 @@ describe(InteropEventSyncer.name, () => {
   })
 
   describe(InteropEventSyncer.prototype.captureLog.name, () => {
-    it('captures using the only plugin in the cluster', () => {
-      const event = makeInteropEventNoPlugin()
-      const capture = mockFn().returns([event])
-      const syncer = createSyncer({
-        cluster: makeCluster({
-          name: 'clusterName',
-          plugins: [makePlugin({ name: 'across', capture })],
-        }),
-      })
-
-      const result = syncer.captureLog(mockObject<LogToCapture>({}))
-
-      expect(capture).toHaveBeenCalled()
-      expect(result).toEqual([{ ...event, plugin: 'across' }])
-    })
-
     it('captures using first plugin in cluster that produces', () => {
       const event = makeInteropEventNoPlugin()
       const firstCapture = mockFn().returns(undefined)

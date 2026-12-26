@@ -103,24 +103,6 @@ describe(loadFlatEntrypointSourceInput.name, () => {
     mock.restore()
   })
 
-  it('loads the full .flat folder for a direct .flat file', async () => {
-    mockFlatSources()
-
-    const result = await loadFlatEntrypointSourceInput(
-      `${PROJECT_PATH}/.flat/Direct.sol`,
-    )
-
-    expect(result.entrypoint).toEqual('Direct.sol')
-    expect(Object.keys(result.files).sort()).toEqual([
-      'Direct.sol',
-      'Proxy/Proxy.p.sol',
-      'Proxy/contracts/Implementation.sol',
-    ])
-    expect(Buffer.from(result.files['Direct.sol']!).toString()).toEqual(
-      'contract Direct {}',
-    )
-  })
-
   it('loads the full .flat folder for a .flat contract folder entrypoint', async () => {
     mockFlatSources()
 

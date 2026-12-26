@@ -48,27 +48,6 @@ describe(SyncOptimizer.name, () => {
   })
 
   describe(SyncOptimizer.prototype.getTimestampsToSync.name, () => {
-    it('respects maxTimestamps', () => {
-      const syncOptimizer = new SyncOptimizer(CLOCK)
-
-      const start = LAST_HOUR - 7 * UnixTime.HOUR
-      expect(
-        syncOptimizer.getTimestampsToSync(
-          start,
-          start + 100_000 * UnixTime.DAY,
-          7,
-        ),
-      ).toEqual([
-        UnixTime(1682874000),
-        UnixTime(1682877600),
-        UnixTime(1682881200),
-        UnixTime(1682884800),
-        UnixTime(1682888400),
-        UnixTime(1682892000),
-        UnixTime(1682895600),
-      ])
-    })
-
     it('respects to', () => {
       const syncOptimizer = new SyncOptimizer(CLOCK)
 

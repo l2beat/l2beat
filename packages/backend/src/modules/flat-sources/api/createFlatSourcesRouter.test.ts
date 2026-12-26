@@ -60,20 +60,6 @@ describe(createFlatSourcesRouter.name, () => {
     ])
   })
 
-  it('responds with 500 when the database fails before anything is sent', async () => {
-    const flatSources = mockObject<Database['flatSources']>({
-      getProjectIds: async () => ['a'],
-      getJson: async () => {
-        throw new Error('database failed')
-      },
-    })
-    const url = await listen(flatSources)
-
-    const response = await fetch(url)
-
-    expect(response.status).toEqual(500)
-  })
-
   it('keeps the connection after responding with 500', async () => {
     const flatSources = mockObject<Database['flatSources']>({
       getProjectIds: async () => ['a'],

@@ -1,9 +1,12 @@
 import { expect } from 'earl'
-import { createPagePreloads, type ViteManifest } from './PagePreloads'
+import { createPagePreloads, type ViteManifestChunk } from './PagePreloads'
 
 // A manifest shaped like Vite's: the entry statically imports `shared`, the
 // page statically imports `shared` and `chart`, and lazily imports `dialog`.
-const manifest: ViteManifest = {
+const manifest: Record<
+  string,
+  ViteManifestChunk & { dynamicImports?: string[] }
+> = {
   'src/ssr/ClientEntry.tsx': {
     file: 'assets/index-abc.js',
     isEntry: true,
@@ -12,6 +15,7 @@ const manifest: ViteManifest = {
   'src/pages/layer2s/project/L2ProjectPage.tsx': {
     file: 'assets/L2ProjectPage-def.js',
     imports: ['_shared', '_chart'],
+    dynamicImports: ['_dialog'],
     css: ['assets/L2ProjectPage-def.css'],
   },
   _shared: { file: 'assets/shared-111.js' },

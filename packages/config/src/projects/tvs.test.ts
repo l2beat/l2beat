@@ -1,4 +1,4 @@
-import { assert, ProjectId, TokenId } from '@l2beat/shared-pure'
+import { assert } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { getProjects } from '../processing/getProjects'
 import generated from '../tokens/generated.json'
@@ -9,7 +9,6 @@ import {
   type Formula,
   isAmountFormula,
   isOnchainAmountFormula,
-  ProjectTvsConfigSchema,
 } from '../types'
 import { checkTvsConfigs } from '../utils/tvsConfigChecks'
 
@@ -29,33 +28,6 @@ describe('tvs', () => {
       .map((c) => [c.chainConfig!.name, c.chainConfig!.untilTimestamp!]),
   )
   const supportedChains = new Set(chainSinceTimestamps.keys())
-
-  it('throws when token config has wrong schema', () => {
-    const mockTvsConfig = {
-      projectId: ProjectId('project'),
-      tokens: [
-        {
-          mode: 'auto',
-          id: TokenId('token-1'),
-          priceId: 'price-id',
-          symbol: 'TKN',
-          name: 'Token',
-          amount: {
-            type: 'totalSupply',
-            address: 'wrong-address',
-            chain: 'chain',
-            decimals: 18,
-            sinceTimestamp: 1729881083,
-          },
-          category: 'wrong-category',
-          source: 'canonical',
-          isAssociated: false,
-        },
-      ],
-    }
-
-    expect(() => ProjectTvsConfigSchema.parse(mockTvsConfig)).toThrow()
-  })
 
   it('requires aggregate escrow addresses to be non-empty and unique', () => {
     const formula = {

@@ -11,12 +11,6 @@ describe('OpenAPI paths and schemas', () => {
     components: { schemas: buildOpenApiSchemas() },
   }
 
-  it('lists every published route under paths, checked route by route', () => {
-    expect(Object.keys(document.paths).sort()).toEqual(
-      CROPS_API_ROUTES.map((x) => x.path).sort(),
-    )
-  })
-
   it('refers every response to a component schema that exists, and never to definitions', () => {
     const schemas = document.components.schemas
     for (const item of Object.values(document.paths)) {

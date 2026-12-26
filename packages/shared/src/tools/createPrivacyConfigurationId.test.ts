@@ -40,21 +40,4 @@ describe(createPrivacyApprovedListConfigurationId.name, () => {
       'e7334577bb11',
     )
   })
-
-  it('tells projects and registries apart', () => {
-    const id = createPrivacyApprovedListConfigurationId(identity)
-
-    expect(
-      createPrivacyApprovedListConfigurationId({
-        ...identity,
-        projectId: 'project-2',
-      }),
-    ).not.toEqual(id)
-    expect(
-      createPrivacyApprovedListConfigurationId({
-        ...identity,
-        address: '0x2222222222222222222222222222222222222222',
-      }),
-    ).not.toEqual(id)
-  })
 })

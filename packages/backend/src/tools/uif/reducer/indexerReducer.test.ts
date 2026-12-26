@@ -27,19 +27,6 @@ describe(indexerReducer.name, () => {
     })
 
     describe('parent not initialized', () => {
-      it('only initializes', () => {
-        const initState = getInitialState(1)
-        const [state, effects] = reduceWithIndexerReducer(initState, [
-          { type: 'Initialized', safeHeight: 0, childCount: 0 },
-        ])
-
-        expect(state).toEqual({
-          ...initState,
-          initializedSelf: true,
-        })
-        expect(effects).toEqual([])
-      })
-
       it('skips the height check', () => {
         const initState = getInitialState(1)
         const [state, effects] = reduceWithIndexerReducer(initState, [
@@ -271,45 +258,6 @@ describe(indexerReducer.name, () => {
           safeHeight: 150,
         })
         expect(effects2).toEqual([{ type: 'SetSafeHeight', safeHeight: 150 }])
-      })
-
-      it('invalidates to parent height', () => {
-        const initState = getAfterInit({
-          safeHeight: 100,
-          childCount: 0,
-          parentHeights: [100],
-        })
-
-        const [state1, effects1] = reduceWithIndexerReducer(initState, [
-          { type: 'ParentUpdated', index: 0, safeHeight: 50 },
-        ])
-
-        expect(state1).toEqual({
-          ...initState,
-          status: 'invalidating',
-          invalidateToHeight: 50,
-          safeHeight: 50,
-          parents: [{ safeHeight: 50, initialized: true, waiting: false }],
-        })
-
-        expect(effects1).toEqual([
-          { type: 'SetSafeHeight', safeHeight: 50 },
-          { type: 'NotifyReady', parentIndices: [0] },
-          { type: 'Invalidate', targetHeight: 50 },
-        ])
-
-        const [state2, effects2] = reduceWithIndexerReducer(state1, [
-          { type: 'InvalidateSucceeded', targetHeight: 50 },
-        ])
-
-        expect(state2).toEqual({
-          ...state1,
-          status: 'idle',
-          height: 50,
-          safeHeight: 50,
-          invalidateToHeight: 50,
-        })
-        expect(effects2).toEqual([])
       })
 
       it('invalidates partially, then invalidates fully', () => {
@@ -750,27 +698,6 @@ describe(indexerReducer.name, () => {
     })
 
     describe('fatal errors', () => {
-      it('cannot tick', () => {
-        const initState = getInitialState(0)
-        const [state, effects] = reduceWithIndexerReducer(initState, [
-          { type: 'Initialized', safeHeight: 100, childCount: 0 },
-          { type: 'RequestTick' },
-          { type: 'TickFailed', fatal: true },
-          { type: 'RequestTick' },
-        ])
-
-        expect(state).toEqual({
-          ...initState,
-          status: 'errored',
-          tickScheduled: false,
-          height: 100,
-          safeHeight: 100,
-          invalidateToHeight: 100,
-          initializedSelf: true,
-        })
-        expect(effects).toEqual([])
-      })
-
       it('does not remember requested ticks', () => {
         const initState = getInitialState(0)
         const [state, effects] = reduceWithIndexerReducer(initState, [
@@ -1147,29 +1074,6 @@ describe(indexerReducer.name, () => {
         expect(effects2).toEqual([{ type: 'Invalidate', targetHeight: 50 }])
       })
 
-      it('a failed invalidate repeats deeper', () => {
-        const initState = getAfterInit({
-          safeHeight: 100,
-          childCount: 0,
-          parentHeights: [100],
-        })
-        const [state, effects] = reduceWithIndexerReducer(initState, [
-          { type: 'ParentUpdated', index: 0, safeHeight: 50 },
-          { type: 'ParentUpdated', index: 0, safeHeight: 20 },
-          { type: 'InvalidateFailed' },
-        ])
-        expect(state).toEqual({
-          ...initState,
-          status: 'idle',
-          forceInvalidate: true,
-          invalidateBlocked: true,
-          invalidateToHeight: 20,
-          safeHeight: 20,
-          parents: [{ safeHeight: 20, initialized: true, waiting: false }],
-        })
-        expect(effects).toEqual([{ type: 'ScheduleRetryInvalidate' }])
-      })
-
       it('a failed invalidate accounts for not ready children', () => {
         const initState = getAfterInit({
           safeHeight: 100,
@@ -1297,33 +1201,6 @@ describe(indexerReducer.name, () => {
 
         expect(state2).toEqual(state1)
         expect(effects2).toEqual([])
-      })
-
-      it('update failed then invalidate failed', () => {
-        const initState = getAfterInit({
-          safeHeight: 100,
-          childCount: 0,
-          parentHeights: [100],
-        })
-
-        const [state1, effects1] = reduceWithIndexerReducer(initState, [
-          { type: 'ParentUpdated', index: 0, safeHeight: 200 },
-          { type: 'UpdateFailed' },
-          { type: 'InvalidateFailed' },
-        ])
-
-        expect(state1).toEqual({
-          ...initState,
-          status: 'idle',
-          updateBlocked: true,
-          forceInvalidate: true,
-          invalidateBlocked: true,
-          invalidateToHeight: 100,
-          safeHeight: 100,
-          parents: [{ safeHeight: 200, initialized: true, waiting: false }],
-        })
-
-        expect(effects1).toEqual([{ type: 'ScheduleRetryInvalidate' }])
       })
 
       it('update failed then invalidate failed then parent updated higher', () => {

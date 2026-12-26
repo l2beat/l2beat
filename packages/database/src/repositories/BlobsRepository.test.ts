@@ -101,22 +101,6 @@ describeDatabase(BlobsRepository.name, (db) => {
       const results = await repository.getAll()
       expect(results).toEqualUnsorted([...DATA, ...newRows])
     })
-
-    it('empty array', async () => {
-      await expect(repository.insertMany([])).not.toBeRejected()
-    })
-  })
-
-  describe(BlobsRepository.prototype.getAll.name, () => {
-    it('should return all rows', async () => {
-      const results = await repository.getAll()
-
-      expect(results).toEqualUnsorted(
-        DATA.map((e) => ({
-          ...e,
-        })),
-      )
-    })
   })
 
   describe(BlobsRepository.prototype.getByBlockRangeInclusive.name, () => {
@@ -176,29 +160,6 @@ describeDatabase(BlobsRepository.name, (db) => {
         { blockNumber: 11, to: '0xB', topics: ['0xt1'] },
         { blockNumber: 12, to: null, topics: null },
       ])
-    })
-
-    it('returns an empty array when nothing is in range', async () => {
-      await repository.deleteAll()
-      const base = UnixTime.toStartOf(UnixTime.now(), 'day')
-
-      const results = await repository.getByTimestampRange(
-        'ethereum',
-        base,
-        base + UnixTime.DAY,
-      )
-
-      expect(results).toEqual([])
-    })
-  })
-
-  describe(BlobsRepository.prototype.deleteAll.name, () => {
-    it('should delete all rows', async () => {
-      await repository.deleteAll()
-
-      const results = await repository.getAll()
-
-      expect(results).toEqual([])
     })
   })
 

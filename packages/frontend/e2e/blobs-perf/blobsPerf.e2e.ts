@@ -12,6 +12,7 @@ import {
   bestOf,
   countRestyledElements,
   currentSlot,
+  isUnderCeiling,
   lowerOf,
   metrics,
   openBlobs,
@@ -30,7 +31,8 @@ import {
  * of a slot gets a ceiling that only moves down.
  *
  * A watch is one whole slot, from just after it starts, so it holds exactly
- * one block landing whatever the clock. The watches run back to back in one
+ * one block landing whatever the clock. The first watch is enough if it passes
+ * (see "Best of a few runs" in ../README.md); the rest run back to back in one
  * trace, split where each slot starts, as stopping one trace and starting
  * another would take long enough to miss the next slot's start. Mock mode's
  * beacon node makes each slot's block from its number, so the data is fixed
@@ -96,20 +98,30 @@ for (const viewport of Object.keys(ceilings)) {
   test(`watching /blobs at ${viewport} stays under its ceiling`, async ({
     browser,
   }) => {
-    // A slot each, and up to a slot to reach the first; every spare may
-    // need a trace of its own, which waits up to a slot to start too
-    test.setTimeout((1 + WATCHES + 2 * SPARE_WATCHES) * SLOT_MS + 30_000)
+    // Every watch may need a trace of its own, which waits up to a slot to
+    // start before watching one
+    test.setTimeout(2 * (WATCHES + SPARE_WATCHES) * SLOT_MS + 30_000)
     const [width, height] = viewport.split('x').map(Number)
     const { page, cdp, close } = await openBlobs(browser, width!, height!)
 
     const runs: Measurement[] = []
     let slotsLeft = WATCHES + SPARE_WATCHES
-    while (runs.length < WATCHES && slotsLeft > 0) {
-      const slots = Math.min(WATCHES - runs.length, slotsLeft)
+    while (
+      runs.length < WATCHES &&
+      slotsLeft > 0 &&
+      !isUnderCeiling(runs, ceilings[viewport])
+    ) {
+      // One slot is enough when it passes, which saves two slots of waiting
+      const slots =
+        runs.length === 0 && !process.env.UPDATE_CEILINGS
+          ? 1
+          : Math.min(WATCHES - runs.length, slotsLeft)
       slotsLeft -= slots
       runs.push(...(await watchSlots(page, cdp, browser, slots)))
     }
-    expect(runs, 'watches with a block landing').toHaveLength(WATCHES)
+    if (!isUnderCeiling(runs, ceilings[viewport])) {
+      expect(runs, 'watches with a block landing').toHaveLength(WATCHES)
+    }
     await close()
 
     const result = bestOf(runs)

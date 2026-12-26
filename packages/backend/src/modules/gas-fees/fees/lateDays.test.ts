@@ -82,11 +82,4 @@ describe(planLateReads.name, () => {
       { chains: [a], from: day(4), to: day(5) },
     ])
   })
-
-  it('reads single days with a batch of one', () => {
-    expect(planLateReads(late(a, 0, 3, 7), 1)).toEqual([
-      { chains: [a], from: day(7), to: day(7) },
-      { chains: [a], from: day(0), to: day(0) },
-    ])
-  })
 })

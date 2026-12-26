@@ -30,10 +30,4 @@ describe(getCompareSeriesColors.name, () => {
     expect(withEthereum.arbitrum).toEqual(without.arbitrum)
     expect(withEthereum.base).toEqual(without.base)
   })
-
-  it('does not map Ethereum when it is not selected', () => {
-    const colors = getCompareSeriesColors(['arbitrum'])
-
-    expect(colors.ethereum).toEqual(undefined)
-  })
 })

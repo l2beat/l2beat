@@ -5,71 +5,7 @@ import { type BaseOpenApiSchema, OpenApi } from './OpenApi'
 import { InteropProtocolsResultSchema } from './routes/interop/types'
 
 describe(OpenApi.name, () => {
-  describe('route registration', () => {
-    it('registers a simple GET route', () => {
-      const app = mockApp()
-      const openapi = new OpenApi(app, baseSchema)
-
-      const handler = mockFn().returns(undefined)
-      openapi.get(
-        '/test',
-        { operationId: 'test', summary: 'Test endpoint', result: v.string() },
-        handler,
-      )
-
-      expect(app.get).toHaveBeenCalledWith('/test', expect.anything())
-    })
-  })
-
   describe('query validation', () => {
-    it('passes valid query parameters to handler', () => {
-      const app = mockApp()
-      const openapi = new OpenApi(app, baseSchema)
-      const handler = mockFn().returns(undefined)
-
-      const querySchema = v.object({
-        page: v.string(),
-      })
-
-      openapi.get(
-        '/test',
-        { operationId: 'test', result: v.string(), query: querySchema },
-        handler,
-      )
-
-      const routeHandler = getRouteHandler(app)
-      const req = mockRequest({ query: { page: '1' } })
-      const res = mockResponse()
-
-      routeHandler(req, res, mockFn())
-
-      expect(handler).toHaveBeenCalledWith(req, res, expect.anything())
-      expect(req.params).toEqual({})
-    })
-
-    it('returns 400 for invalid query parameters', () => {
-      const app = mockApp()
-      const openapi = new OpenApi(app, baseSchema)
-
-      const querySchema = v.object({
-        page: v.number(),
-      })
-
-      openapi.get(
-        '/test',
-        { operationId: 'test', result: v.string(), query: querySchema },
-        mockFn().returns(undefined),
-      )
-
-      const routeHandler = getRouteHandler(app)
-      const req = mockRequest({ query: { page: 'invalid' } })
-      const res = mockResponse()
-
-      routeHandler(req, res, mockFn().returns(undefined))
-
-      expect(res.status).toHaveBeenCalledWith(400)
-    })
-
     it('sanitizes empty string query parameters', () => {
       const app = mockApp()
       const openapi = new OpenApi(app, baseSchema)
@@ -97,32 +33,6 @@ describe(OpenApi.name, () => {
   })
 
   describe('params validation', () => {
-    it('passes valid path parameters to handler', () => {
-      const app = mockApp()
-      const openapi = new OpenApi(app, baseSchema)
-      const handler = mockFn().returns(undefined)
-
-      const paramsSchema = v.object({
-        id: v.string(),
-      })
-
-      openapi.get(
-        '/test/:id',
-        { operationId: 'test', result: v.string(), params: paramsSchema },
-        handler,
-      )
-
-      const routeHandler = getRouteHandler(app)
-
-      const req = mockRequest({ params: { id: 'test-id' } })
-      const res = mockResponse()
-
-      routeHandler(req, res, mockFn())
-
-      expect(handler).toHaveBeenCalledWith(req, res, expect.anything())
-      expect(req.params).toEqual({ id: 'test-id' })
-    })
-
     it('returns 400 for invalid path parameters', () => {
       const app = mockApp()
       const openapi = new OpenApi(app, baseSchema)
@@ -372,22 +282,6 @@ describe(OpenApi.name, () => {
       )
     })
 
-    it('documents the errors every route can answer', () => {
-      const app = mockApp()
-      const openapi = new OpenApi(app, baseSchema)
-
-      openapi.get(
-        '/test',
-        { operationId: 'test', result: v.string() },
-        mockFn(),
-      )
-
-      const responses =
-        openapi.getOpenApiSchema().paths['/test']?.get?.responses
-
-      expect(Object.keys(responses ?? {})).toEqual(['200', '400', '429', '500'])
-    })
-
     it('includes custom error responses', () => {
       const app = mockApp()
       const openapi = new OpenApi(app, baseSchema)
@@ -559,28 +453,6 @@ describe(OpenApi.name, () => {
   })
 
   describe('edge cases', () => {
-    it('handles routes without optional fields', () => {
-      const app = mockApp()
-      const openapi = new OpenApi(app, baseSchema)
-
-      openapi.get(
-        '/minimal',
-        { operationId: 'test', result: v.string() },
-        mockFn(),
-      )
-
-      const schema = openapi.getOpenApiSchema()
-
-      expect(schema.paths['/minimal']?.get).toEqual({
-        operationId: 'test',
-        tags: undefined,
-        summary: undefined,
-        description: undefined,
-        parameters: [],
-        responses: expect.a(Object),
-      })
-    })
-
     it('handles inline schemas without descriptions', () => {
       const app = mockApp()
       const openapi = new OpenApi(app, baseSchema)

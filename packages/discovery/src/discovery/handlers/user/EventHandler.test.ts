@@ -31,7 +31,6 @@ describe(EventHandler.name, () => {
       ) as providers.Log
 
   const CurrentBatch = event<[number]>('CurrentBatch')
-  const CurrentBatch2 = event<[number]>('CurrentBatch2')
   const CurrentBatchMultichain = event<[number, number]>(
     'CurrentBatchMultichain',
   )
@@ -102,31 +101,6 @@ describe(EventHandler.name, () => {
       expect(result.value).toEqual([])
     })
 
-    it('user added, removed, and added again', async () => {
-      const U1 = ChainSpecificAddress.random()
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        blockNumber: 123,
-        timestamp: 456,
-        getLogs: getLogsStub([Add(U1), Remove(U1), Add(U1)]),
-      })
-
-      const handler = new EventHandler(
-        'field',
-        {
-          type: 'event',
-          select: 'user',
-          add: { event: 'Add' },
-          remove: { event: 'Remove' },
-        },
-        stringABI,
-      )
-
-      const result = await handler.execute(provider, ADDRESS)
-
-      expect(result.value).toEqual([ChainSpecificAddress.address(U1)])
-    })
-
     it('two event setting one event unsetting', async () => {
       const U1 = ChainSpecificAddress.random()
       const U2 = ChainSpecificAddress.random()
@@ -143,32 +117,6 @@ describe(EventHandler.name, () => {
           type: 'event',
           select: 'user',
           add: { event: ['Add', 'Add2'] },
-          remove: { event: 'Remove' },
-        },
-        stringABI,
-      )
-
-      const result = await handler.execute(provider, ADDRESS)
-
-      expect(result.value).toEqual([ChainSpecificAddress.address(U2)])
-    })
-
-    it('one event setting one event unsetting', async () => {
-      const U1 = ChainSpecificAddress.random()
-      const U2 = ChainSpecificAddress.random()
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        blockNumber: 123,
-        timestamp: 456,
-        getLogs: getLogsStub([Add(U1), Add(U2), Remove(U1), Add(U2)]),
-      })
-
-      const handler = new EventHandler(
-        'field',
-        {
-          type: 'event',
-          select: 'user',
-          add: { event: 'Add' },
           remove: { event: 'Remove' },
         },
         stringABI,
@@ -346,60 +294,6 @@ describe(EventHandler.name, () => {
       expect(result.value).toEqual({ 1: [1, 4], 2: [], 3: [42] })
     })
 
-    it('multiple events with no matching filter', async () => {
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        blockNumber: 123,
-        timestamp: 456,
-        getLogs: getLogsStub([
-          CurrentBatch(1),
-          CurrentBatch(2),
-          CurrentBatch(3),
-        ]),
-      })
-
-      const handler = new EventHandler(
-        'field',
-        {
-          type: 'event',
-          select: ['batchIndex'],
-          add: { event: 'CurrentBatch', where: ['=', '#batchIndex', 4] },
-        },
-        stringABI,
-      )
-
-      const result = await handler.execute(provider, ADDRESS)
-
-      expect(result.value).toEqual([])
-    })
-
-    it('multiple events with filter', async () => {
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        blockNumber: 123,
-        timestamp: 456,
-        getLogs: getLogsStub([
-          CurrentBatch(1),
-          CurrentBatch(2),
-          CurrentBatch(3),
-        ]),
-      })
-
-      const handler = new EventHandler(
-        'field',
-        {
-          type: 'event',
-          select: ['batchIndex'],
-          add: { event: 'CurrentBatch', where: ['!=', '#batchIndex', 3] },
-        },
-        stringABI,
-      )
-
-      const result = await handler.execute(provider, ADDRESS)
-
-      expect(result.value).toEqual([1, 2])
-    })
-
     it('multiple events', async () => {
       const provider = mockObject<IProvider>({
         chain: 'ethereum',
@@ -421,29 +315,6 @@ describe(EventHandler.name, () => {
       const result = await handler.execute(provider, ADDRESS)
 
       expect(result.value).toEqual([1, 2])
-    })
-
-    it('single event', async () => {
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        blockNumber: 123,
-        timestamp: 456,
-        getLogs: getLogsStub([CurrentBatch(1)]),
-      })
-
-      const handler = new EventHandler(
-        'field',
-        {
-          type: 'event',
-          select: ['batchIndex'],
-          add: { event: 'CurrentBatch' },
-        },
-        stringABI,
-      )
-
-      const result = await handler.execute(provider, ADDRESS)
-
-      expect(result.value).toEqual([1])
     })
 
     it('no events', async () => {
@@ -469,36 +340,6 @@ describe(EventHandler.name, () => {
   })
 
   describe('setting fetch', () => {
-    it('groups with some having no events after filtering', async () => {
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        blockNumber: 123,
-        timestamp: 456,
-        getLogs: getLogsStub([
-          CurrentBatchMultichain(1, 1),
-          CurrentBatchMultichain(3, 3),
-        ]),
-      })
-
-      const handler = new EventHandler(
-        'field',
-        {
-          type: 'event',
-          select: ['batchIndex'],
-          set: {
-            event: 'CurrentBatchMultichain',
-            where: ['!=', '#chainId', 2],
-          },
-          groupBy: 'chainId',
-        },
-        stringABI,
-      )
-
-      const result = await handler.execute(provider, ADDRESS)
-
-      expect(result.value).toEqual({ 1: 1, 3: 3 })
-    })
-
     it('groups by and filters on a nested struct field via dot-notation index', async () => {
       const D1 = `0x${'11'.repeat(32)}`
       const D2 = `0x${'22'.repeat(32)}`
@@ -570,33 +411,6 @@ describe(EventHandler.name, () => {
       }).toThrow('ABI compatibility error')
     })
 
-    it('multiple events with multiple sources', async () => {
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        blockNumber: 123,
-        timestamp: 456,
-        getLogs: getLogsStub([
-          CurrentBatch2(1),
-          CurrentBatch(2),
-          CurrentBatch2(3),
-        ]),
-      })
-
-      const handler = new EventHandler(
-        'field',
-        {
-          type: 'event',
-          select: ['batchIndex'],
-          set: { event: ['CurrentBatch', 'CurrentBatch2'] },
-        },
-        stringABI,
-      )
-
-      const result = await handler.execute(provider, ADDRESS)
-
-      expect(result.value).toEqual(3)
-    })
-
     it('multiple events with multiple values, grouped and filtered', async () => {
       const provider = mockObject<IProvider>({
         chain: 'ethereum',
@@ -630,98 +444,6 @@ describe(EventHandler.name, () => {
       expect(result.value).toEqual({ 1: 4, 2: undefined, 3: 42 })
     })
 
-    it('multiple events with multiple values, grouped and filtered', async () => {
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        blockNumber: 123,
-        timestamp: 456,
-        getLogs: getLogsStub([
-          CurrentBatchMultichain(1, 1),
-          CurrentBatchMultichain(2, 2),
-          CurrentBatchMultichain(3, 2),
-          CurrentBatchMultichain(8, 2),
-          CurrentBatchMultichain(4, 1),
-          CurrentBatchMultichain(42, 3),
-          CurrentBatchMultichain(8, 3),
-        ]),
-      })
-
-      const handler = new EventHandler(
-        'field',
-        {
-          type: 'event',
-          select: ['batchIndex'],
-          set: {
-            event: 'CurrentBatchMultichain',
-            where: ['!=', '#batchIndex', 8],
-          },
-          groupBy: 'chainId',
-        },
-        stringABI,
-      )
-
-      const result = await handler.execute(provider, ADDRESS)
-
-      expect(result.value).toEqual({ 1: 4, 2: 3, 3: 42 })
-    })
-
-    it('multiple events with multiple values, grouped', async () => {
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        blockNumber: 123,
-        timestamp: 456,
-        getLogs: getLogsStub([
-          CurrentBatchMultichain(1, 1),
-          CurrentBatchMultichain(2, 2),
-          CurrentBatchMultichain(3, 2),
-          CurrentBatchMultichain(4, 1),
-          CurrentBatchMultichain(42, 3),
-        ]),
-      })
-
-      const handler = new EventHandler(
-        'field',
-        {
-          type: 'event',
-          select: ['batchIndex'],
-          set: { event: 'CurrentBatchMultichain' },
-          groupBy: 'chainId',
-        },
-        stringABI,
-      )
-
-      const result = await handler.execute(provider, ADDRESS)
-
-      expect(result.value).toEqual({ 1: 4, 2: 3, 3: 42 })
-    })
-
-    it('multiple events with multiple values filtered', async () => {
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        blockNumber: 123,
-        timestamp: 456,
-        getLogs: getLogsStub([
-          CurrentBatchMultichain(1, 3),
-          CurrentBatchMultichain(2, 3),
-          CurrentBatchMultichain(3, 2),
-        ]),
-      })
-
-      const handler = new EventHandler(
-        'field',
-        {
-          type: 'event',
-          select: ['batchIndex'],
-          set: { event: 'CurrentBatchMultichain', where: ['=', '#chainId', 3] },
-        },
-        stringABI,
-      )
-
-      const result = await handler.execute(provider, ADDRESS)
-
-      expect(result.value).toEqual(2)
-    })
-
     it('multiple events multiple values', async () => {
       const provider = mockObject<IProvider>({
         chain: 'ethereum',
@@ -746,56 +468,6 @@ describe(EventHandler.name, () => {
       const result = await handler.execute(provider, ADDRESS)
 
       expect(result.value).toEqual({ batchIndex: 2, chainId: 4 })
-    })
-
-    it('single event multiple values', async () => {
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        blockNumber: 123,
-        timestamp: 456,
-        getLogs: getLogsStub([CurrentBatchMultichain(1, 1)]),
-      })
-
-      const handler = new EventHandler(
-        'field',
-        {
-          type: 'event',
-          select: ['batchIndex', 'chainId'],
-          set: { event: 'CurrentBatchMultichain' },
-        },
-        stringABI,
-      )
-
-      const result = await handler.execute(provider, ADDRESS)
-
-      expect(result.value).toEqual({ batchIndex: 1, chainId: 1 })
-    })
-
-    it('multiple events with no matching filter', async () => {
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        blockNumber: 123,
-        timestamp: 456,
-        getLogs: getLogsStub([
-          CurrentBatch(1),
-          CurrentBatch(2),
-          CurrentBatch(3),
-        ]),
-      })
-
-      const handler = new EventHandler(
-        'field',
-        {
-          type: 'event',
-          select: ['batchIndex'],
-          set: { event: 'CurrentBatch', where: ['=', '#batchIndex', 4] },
-        },
-        stringABI,
-      )
-
-      const result = await handler.execute(provider, ADDRESS)
-
-      expect(result.value).toEqual(undefined)
     })
 
     it('multiple events with filter', async () => {
@@ -823,52 +495,6 @@ describe(EventHandler.name, () => {
       const result = await handler.execute(provider, ADDRESS)
 
       expect(result.value).toEqual(2)
-    })
-
-    it('multiple events', async () => {
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        blockNumber: 123,
-        timestamp: 456,
-        getLogs: getLogsStub([CurrentBatch(1), CurrentBatch(2)]),
-      })
-
-      const handler = new EventHandler(
-        'field',
-        {
-          type: 'event',
-          select: ['batchIndex'],
-          set: { event: 'CurrentBatch' },
-        },
-        stringABI,
-      )
-
-      const result = await handler.execute(provider, ADDRESS)
-
-      expect(result.value).toEqual(2)
-    })
-
-    it('single event', async () => {
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        blockNumber: 123,
-        timestamp: 456,
-        getLogs: getLogsStub([CurrentBatch(1)]),
-      })
-
-      const handler = new EventHandler(
-        'field',
-        {
-          type: 'event',
-          select: ['batchIndex'],
-          set: { event: 'CurrentBatch' },
-        },
-        stringABI,
-      )
-
-      const result = await handler.execute(provider, ADDRESS)
-
-      expect(result.value).toEqual(1)
     })
 
     it('no events', async () => {

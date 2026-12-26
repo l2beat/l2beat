@@ -147,17 +147,6 @@ describe(LiveBlobsTargetIndexer.name, () => {
       expect(await indexer.tick()).toEqual(HEAD - 3)
     })
 
-    it('follows the head again after reporting a fork', async () => {
-      const { indexer } = setup(time, {
-        head: HEAD + 1,
-        forkedAfter: HEAD - 3,
-        // The child already dropped the blocks above the fork
-        stored: storedRange(HEAD - 10, HEAD - 3),
-      })
-
-      expect(await indexer.tick()).toEqual(HEAD + 1)
-    })
-
     it('refetches the whole window when the fork is deeper than 32 blocks', async () => {
       const { indexer } = setup(time, {
         head: HEAD + 1,

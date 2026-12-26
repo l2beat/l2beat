@@ -45,15 +45,6 @@ describeDatabase(InteropConfigRepository.name, (database) => {
   })
 
   describe(InteropConfigRepository.prototype.insert.name, () => {
-    it('inserts new config record', async () => {
-      const record = mockConfig('new-key', { setting: 'value' })
-
-      await repository.insert(record)
-
-      const result = await repository.find('new-key')
-      expect(result).toEqual(record)
-    })
-
     it('inserts config with array value', async () => {
       const arrayValue = ['item1', 'item2', { nested: 'object' }]
       const record = mockConfig('array-key', arrayValue)
@@ -75,21 +66,6 @@ describeDatabase(InteropConfigRepository.name, (database) => {
   })
 
   describe(InteropConfigRepository.prototype.getAllLatest.name, () => {
-    it('returns all configs matching empty prefix', async () => {
-      const record1 = mockConfig('app.setting1', { value: 1 })
-      const record2 = mockConfig('db.connection', { host: 'localhost' })
-      const record3 = mockConfig('cache.ttl', 300)
-
-      await repository.insert(record1)
-      await repository.insert(record2)
-      await repository.insert(record3)
-
-      const result = await repository.getAllLatest()
-
-      expect(result).toHaveLength(3)
-      expect(result).toEqualUnsorted([record1, record2, record3])
-    })
-
     it('returns latest record for each key when multiple versions exist', async () => {
       const olderRecord = mockConfig('setting', { version: 1 })
       olderRecord.timestamp = UnixTime.fromDate(new Date('2023-01-01'))

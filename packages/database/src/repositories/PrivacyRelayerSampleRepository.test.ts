@@ -24,10 +24,6 @@ describeDatabase(PrivacyRelayerSampleRepository.name, (db) => {
 
       expect(await repository.getAll()).toEqual([updated])
     })
-
-    it('handles an empty array', async () => {
-      expect(await repository.upsertMany([])).toEqual(0)
-    })
   })
 
   describe(

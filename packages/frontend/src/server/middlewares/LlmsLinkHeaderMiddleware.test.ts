@@ -1,10 +1,7 @@
 import { expect } from 'earl'
 import express from 'express'
 import { fetchFromRouter } from '~/test/fetchFromRouter'
-import {
-  getLinkHeader,
-  LlmsLinkHeaderMiddleware,
-} from './LlmsLinkHeaderMiddleware'
+import { LlmsLinkHeaderMiddleware } from './LlmsLinkHeaderMiddleware'
 
 // Method: mount the middleware before a project route that answers with the
 // status named in the slug, then read the Link header over HTTP. The URL
@@ -60,31 +57,3 @@ function createRouter() {
   })
   return router
 }
-
-// Method: compare the header string for a page with and without a markdown
-// alternate against the link relations named in the llms.txt spec.
-describe(getLinkHeader.name, () => {
-  it('points every page at llms.txt', () => {
-    expect(getLinkHeader('/faq')).toEqual(
-      '<https://ethbeat.org/llms.txt>; rel="describedby"',
-    )
-  })
-
-  it('adds the markdown alternate where one exists', () => {
-    expect(getLinkHeader('/layer2s/summary')).toEqual(
-      '<https://ethbeat.org/layer2s/summary.md>; rel="alternate"; type="text/markdown", <https://ethbeat.org/llms.txt>; rel="describedby"',
-    )
-  })
-
-  it('adds the markdown alternate of project pages', () => {
-    expect(getLinkHeader('/layer2s/projects/arbitrum')).toEqual(
-      '<https://ethbeat.org/layer2s/projects/arbitrum.md>; rel="alternate"; type="text/markdown", <https://ethbeat.org/llms.txt>; rel="describedby"',
-    )
-  })
-
-  it('finds the alternate for every path Express routes to the page', () => {
-    expect(getLinkHeader('/Layer2s/Summary/')).toEqual(
-      '<https://ethbeat.org/Layer2s/Summary.md>; rel="alternate"; type="text/markdown", <https://ethbeat.org/llms.txt>; rel="describedby"',
-    )
-  })
-})

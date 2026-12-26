@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { type CDPSession, expect, type Page, test } from 'playwright/test'
+import { isUnderCeiling } from '../blobs-perf/blobsPage'
 
 /**
  * Ratchet for drag-resizing the window: every page gets a ceiling on the
@@ -10,6 +11,7 @@ import { type CDPSession, expect, type Page, test } from 'playwright/test'
  * like a user pulling the window edge. It is repeated and the best run
  * counts: a regression shows up in every drag, while a stall from a busy CI
  * runner shows up in one, so the minimum tracks the code and not the machine.
+ * It stops at the first drag to pass (see "Best of a few runs" in ../README.md).
  * Counts are the proxy because they are stable across machines. Script time
  * and slow frames are logged, not asserted, as they vary with the runner's
  * CPU (see ../README.md).
@@ -63,7 +65,7 @@ for (const path of Object.keys(ceilings)) {
     await page.waitForTimeout(300)
 
     const runs: Measurement[] = []
-    for (let drag = 0; drag < DRAGS; drag++) {
+    while (runs.length < DRAGS && !isUnderCeiling(runs, ceilings[path])) {
       runs.push(await measureDrag(page, cdp))
       await page.setViewportSize({ width: FROM_WIDTH, height: HEIGHT })
       await page.waitForTimeout(500)

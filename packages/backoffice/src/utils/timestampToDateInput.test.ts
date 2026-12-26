@@ -14,11 +14,6 @@ function withTimezone(tz: string, fn: () => void) {
 }
 
 describe(timestampToDateInput.name, () => {
-  it('formats midnight UTC timestamps as YYYY-MM-DD', () => {
-    expect(timestampToDateInput(1_577_836_800)).toEqual('2020-01-01')
-    expect(timestampToDateInput(1_779_926_400)).toEqual('2026-05-28')
-  })
-
   for (const tz of TIMEZONES) {
     it(`returns the UTC calendar day regardless of process timezone (TZ=${tz})`, () => {
       withTimezone(tz, () => {

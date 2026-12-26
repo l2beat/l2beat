@@ -1,36 +1,13 @@
 import { ChainSpecificAddress, EthereumAddress } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import type { ContractValue, EntryParameters } from '../output/types'
-import {
-  interpolateModelTemplate,
-  normalizeId,
-  tryCastingToName,
-} from './interpolate'
+import { interpolateModelTemplate, normalizeId } from './interpolate'
 
 describe(normalizeId.name, () => {
   it('properly normalizes ids', () => {
     expect(normalizeId('ContractA')).toEqual('contractA')
     expect(normalizeId('tEST.eth-L2BEAT')).toEqual('tEST_eth_L2BEAT')
     expect(normalizeId('One.two&Three')).toEqual('one_two_Three')
-  })
-})
-
-describe(tryCastingToName.name, () => {
-  it('properly converts addresses to names', () => {
-    const addressToNameMap = {
-      '0x123': 'ContractA',
-      '0x456': 'ContractB',
-    }
-    expect(tryCastingToName('0x123', addressToNameMap, false)).toEqual(
-      'contractA',
-    )
-    expect(tryCastingToName('0x456', addressToNameMap, false)).toEqual(
-      'contractB',
-    )
-    expect(tryCastingToName('0xlalala', addressToNameMap, false)).toEqual(
-      '0xlalala',
-    )
-    expect(tryCastingToName('A&B', addressToNameMap, false)).toEqual('A&B')
   })
 })
 

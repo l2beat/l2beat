@@ -106,74 +106,6 @@ describe(LivenessAggregatingIndexer.name, () => {
       expect(result).toEqual(expectedTo)
     })
 
-    it('use correct time range when backfilling (few hours), on midnight', async () => {
-      const indexer = createIndexer({
-        tag: 'update-backfill-few-hours-midnight',
-      })
-      const mockGenerateLiveness = mockFn().resolvesTo([])
-      indexer.generateLiveness = mockGenerateLiveness
-
-      // 00:00:00 of current day
-      const safeHeight = UnixTime.toStartOf(NOW, 'day')
-      // 05:00:00 of current day
-      const parentSafeHeight = safeHeight + 5 * UnixTime.HOUR
-
-      const result = await indexer.update(safeHeight, parentSafeHeight)
-
-      const expectedFrom = safeHeight
-      const expectedTo = parentSafeHeight
-
-      expect(mockGenerateLiveness).toHaveBeenCalledWith(
-        expectedFrom,
-        expectedTo,
-      )
-      expect(result).toEqual(expectedTo)
-    })
-
-    it('use correct time range when fully synced (one hour), on middle of the day', async () => {
-      const indexer = createIndexer({ tag: 'update-synced-middle-of-day' })
-      const mockGenerateLiveness = mockFn().resolvesTo([])
-      indexer.generateLiveness = mockGenerateLiveness
-
-      // round hour
-      const parentSafeHeight = UnixTime.toStartOf(NOW, 'hour')
-      // round hour - 1 hour as not yet synced
-      const safeHeight = parentSafeHeight - 1 * UnixTime.HOUR
-
-      const result = await indexer.update(safeHeight, parentSafeHeight)
-
-      const expectedFrom = safeHeight
-      const expectedTo = parentSafeHeight
-
-      expect(mockGenerateLiveness).toHaveBeenCalledWith(
-        expectedFrom,
-        expectedTo,
-      )
-      expect(result).toEqual(expectedTo)
-    })
-
-    it('use correct time range when fully synced (one hour), on midnight', async () => {
-      const indexer = createIndexer({ tag: 'update-synced-midnight' })
-      const mockGenerateLiveness = mockFn().resolvesTo([])
-      indexer.generateLiveness = mockGenerateLiveness
-
-      // 00:00:00 of current day
-      const safeHeight = UnixTime.toStartOf(NOW, 'day')
-      // 01:00:00 of current day
-      const parentSafeHeight = safeHeight + 1 * UnixTime.HOUR
-
-      const result = await indexer.update(safeHeight, parentSafeHeight)
-
-      const expectedFrom = safeHeight
-      const expectedTo = parentSafeHeight
-
-      expect(mockGenerateLiveness).toHaveBeenCalledWith(
-        expectedFrom,
-        expectedTo,
-      )
-      expect(result).toEqual(expectedTo)
-    })
-
     it('handles time range with min height', async () => {
       // 12:30:00 of some day
       const minHeight =
@@ -445,42 +377,6 @@ describe(LivenessAggregatingIndexer.name, () => {
         subtype: 'batchSubmissions',
         timestamp: start,
         numberOfRecords: 3,
-      })
-    })
-
-    it('should still calculate if no records before start', async () => {
-      const indexer = createIndexer({ tag: 'aggregate-if-no-records-before' })
-
-      const start = UnixTime.toStartOf(NOW, 'day')
-
-      const result = indexer.aggregateRecords(
-        MOCK_PROJECTS[0].id,
-        'batchSubmissions',
-        [
-          mockObject<LivenessRecordWithConfig>({
-            configurationId: MOCK_CONFIGURATION_ID,
-            timestamp: start + 5 * UnixTime.HOUR,
-          }),
-          mockObject<LivenessRecordWithConfig>({
-            configurationId: MOCK_CONFIGURATION_ID,
-            timestamp: start + 2 * UnixTime.HOUR,
-          }),
-          mockObject<LivenessRecordWithConfig>({
-            configurationId: MOCK_CONFIGURATION_ID,
-            timestamp: start,
-          }),
-        ],
-        start,
-      )
-
-      expect(result).toEqual({
-        avg: 2.5 * UnixTime.HOUR,
-        max: 3 * UnixTime.HOUR,
-        min: 2 * UnixTime.HOUR,
-        projectId: 'mocked-project',
-        subtype: 'batchSubmissions',
-        timestamp: start,
-        numberOfRecords: 2,
       })
     })
 

@@ -249,7 +249,7 @@ jobs:
           - name: Chromium 2/2
             args: --project chromium --shard 2/2
           # Ratchets, one at a time on a runner of their own. The two perf
-          # runners split the project by folder, at about 50 s of tests each:
+          # runners split the project by folder, at about 40 s of tests each:
           # 2/2 takes the folders in PERF_2, 1/2 takes everything else, so a
           # new folder lands on 1/2 and none is left out
           - name: perf 1/2

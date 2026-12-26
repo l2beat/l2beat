@@ -1,4 +1,5 @@
-import { expect, test } from 'playwright/test'
+import { expect } from 'playwright/test'
+import { test } from '../webkit'
 
 /**
  * A project page must not scroll by itself while a section's contents are laid
@@ -9,7 +10,7 @@ import { expect, test } from 'playwright/test'
  * by 615 px in the first and by 454 px in the second. Chromium does not have
  * the bug.
  */
-test.use({ browserName: 'webkit', viewport: { width: 440, height: 760 } })
+test.use({ viewport: { width: 440, height: 760 } })
 
 const PAGE = '/projects/ethereum'
 // The page rightly follows sections above the reader that change height by a

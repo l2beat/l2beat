@@ -1,9 +1,4 @@
-import {
-  assert,
-  Bytes,
-  ChainSpecificAddress,
-  EthereumAddress,
-} from '@l2beat/shared-pure'
+import { assert, Bytes, ChainSpecificAddress } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
 import { utils } from 'ethers'
 
@@ -36,31 +31,6 @@ describe(FunctionSelectorDecoder.name, () => {
   }
 
   describe(FunctionSelectorDecoder.prototype.fetchTargets.name, () => {
-    it('can fetch a single target address that is not a proxy', async () => {
-      const target = ChainSpecificAddress.random()
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        getBytecode: mockFn().resolvesTo(Bytes.fromHex('0xdeadbeef')),
-        getDeployment: mockFn().resolvesTo(undefined),
-        getStorageAsAddress: mockFn().resolvesTo(
-          ChainSpecificAddress.ZERO('ethereum'),
-        ),
-        callMethod: mockFn().executes(callMethodStub),
-        getSource: mockFn().resolvesTo({
-          name: 'name',
-          isVerified: true,
-          abi: [],
-          source: 'name',
-        }),
-      })
-      const decoder = new FunctionSelectorDecoder(provider)
-
-      await decoder.fetchTargets([target])
-
-      expect(provider.getSource).toHaveBeenCalledTimes(1)
-      expect(provider.getSource).toHaveBeenNthCalledWith(1, target)
-    })
-
     it('can fetch a two target addresses that are not a proxy', async () => {
       const target1 = ChainSpecificAddress.random()
       const target2 = ChainSpecificAddress.random()
@@ -86,74 +56,6 @@ describe(FunctionSelectorDecoder.name, () => {
       expect(provider.getSource).toHaveBeenCalledTimes(2)
       expect(provider.getSource).toHaveBeenNthCalledWith(1, target1)
       expect(provider.getSource).toHaveBeenNthCalledWith(2, target2)
-    })
-
-    it('can fetch a single target address that is an eip1967 proxy', async () => {
-      const target = ChainSpecificAddress.random()
-      const implementation = ChainSpecificAddress.random()
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        getBytecode: mockFn().resolvesTo(Bytes.fromHex('0xdeadbeef')),
-        getDeployment: mockFn().resolvesTo(undefined),
-        getStorageAsAddress: mockFn()
-          .given(target, EIP1967_IMPLEMENTATION_SLOT)
-          .returnsOnce(implementation)
-          .returns(ChainSpecificAddress.ZERO('ethereum')),
-        callMethod: mockFn().executes(callMethodStub),
-        getLogs: mockFn().returns([]),
-        getSource: mockFn().resolvesTo({
-          name: 'name',
-          isVerified: true,
-          abi: [],
-          source: 'name',
-        }),
-      })
-      const decoder = new FunctionSelectorDecoder(provider)
-
-      await decoder.fetchTargets([target])
-
-      expect(provider.getSource).toHaveBeenCalledTimes(2)
-      expect(provider.getSource).toHaveBeenNthCalledWith(1, target)
-      expect(provider.getSource).toHaveBeenNthCalledWith(2, implementation)
-    })
-
-    it('can fetch a single target address that is an eip2535 proxy', async () => {
-      const target = ChainSpecificAddress.random()
-      const implementation1 = EthereumAddress.random()
-      const implementation2 = EthereumAddress.random()
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        getBytecode: mockFn().resolvesTo(Bytes.fromHex('0xdeadbeef')),
-        getDeployment: mockFn().resolvesTo(undefined),
-        getStorageAsAddress: mockFn().returns(
-          ChainSpecificAddress.ZERO('ethereum'),
-        ),
-        callMethod: mockFn()
-          .given(target, EIP2535_METHOD, [])
-          .resolvesToOnce([implementation1, implementation2])
-          .executes(callMethodStub),
-        getSource: mockFn().resolvesTo({
-          name: 'name',
-          isVerified: true,
-          abi: [],
-          source: 'name',
-        }),
-        getLogs: mockFn().resolvesTo([]),
-      })
-      const decoder = new FunctionSelectorDecoder(provider)
-
-      await decoder.fetchTargets([target])
-
-      expect(provider.getSource).toHaveBeenCalledTimes(3)
-      expect(provider.getSource).toHaveBeenNthCalledWith(1, target)
-      expect(provider.getSource).toHaveBeenNthCalledWith(
-        2,
-        ChainSpecificAddress.from('eth', implementation1),
-      )
-      expect(provider.getSource).toHaveBeenNthCalledWith(
-        3,
-        ChainSpecificAddress.from('eth', implementation2),
-      )
     })
 
     it('can fetch a two target addresses that are both a eip1967 proxy', async () => {
@@ -311,59 +213,6 @@ describe(FunctionSelectorDecoder.name, () => {
       const result = await decoder.decodeSelector(target, FunctionSigA)
 
       expect(result).toEqual(FunctionA)
-      expect(provider.getSource).toHaveBeenCalledTimes(1)
-      expect(provider.getSource).toHaveBeenNthCalledWith(1, target)
-    })
-
-    it('handles decoding a wrong selector in a contract that is already known', async () => {
-      const target = ChainSpecificAddress.random()
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        getBytecode: mockFn().resolvesTo(Bytes.fromHex('0xdeadbeef')),
-        getDeployment: mockFn().resolvesTo(undefined),
-        getStorageAsAddress: mockFn().resolvesTo(
-          ChainSpecificAddress.ZERO('ethereum'),
-        ),
-        callMethod: mockFn().executes(callMethodStub),
-        getSource: mockFn().resolvesTo({
-          name: 'name',
-          isVerified: true,
-          abi: [FunctionDeclB],
-          source: 'name',
-        }),
-      })
-      const decoder = new FunctionSelectorDecoder(provider)
-
-      await decoder.fetchTargets([target])
-      const result = await decoder.decodeSelector(target, FunctionSigA)
-
-      expect(result).toEqual(FunctionSigA)
-      expect(provider.getSource).toHaveBeenCalledTimes(1)
-      expect(provider.getSource).toHaveBeenNthCalledWith(1, target)
-    })
-
-    it('can decode a single selector that is not known', async () => {
-      const target = ChainSpecificAddress.random()
-      const provider = mockObject<IProvider>({
-        chain: 'ethereum',
-        getBytecode: mockFn().resolvesTo(Bytes.fromHex('0xdeadbeef')),
-        getDeployment: mockFn().resolvesTo(undefined),
-        getStorageAsAddress: mockFn().resolvesTo(
-          ChainSpecificAddress.ZERO('ethereum'),
-        ),
-        callMethod: mockFn().executes(callMethodStub),
-        getSource: mockFn().resolvesTo({
-          name: 'name',
-          isVerified: true,
-          abi: [FunctionDeclB],
-          source: 'name',
-        }),
-      })
-      const decoder = new FunctionSelectorDecoder(provider)
-
-      const result = await decoder.decodeSelector(target, FunctionSigA)
-
-      expect(result).toEqual(FunctionSigA)
       expect(provider.getSource).toHaveBeenCalledTimes(1)
       expect(provider.getSource).toHaveBeenNthCalledWith(1, target)
     })

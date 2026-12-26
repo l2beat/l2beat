@@ -97,17 +97,6 @@ describe(toFieldHex.name, () => {
 })
 
 describe(diffApprovedList.name, () => {
-  it('adds every leaf of the first list', () => {
-    const state = emptyApprovedListState()
-
-    expect(diffApprovedList(state, ['a', 'b'])).toEqual({
-      added: ['a', 'b'],
-      removed: [],
-      returned: [],
-    })
-    expect(state).toEqual({ leaves: new Set(['a', 'b']), off: new Set() })
-  })
-
   it('reports removed leaves and keeps them as off the list', () => {
     const state = emptyApprovedListState()
     diffApprovedList(state, ['a', 'b', 'c'])

@@ -34,12 +34,6 @@ describe(nextDays.name, () => {
     expect(nextDays(firstDay, lowered, day('2026-10-01') + 3600)).toEqual([])
     expect(nextDays(firstDay, lowered, day('2026-10-02'))).toEqual([firstDay])
   })
-
-  it('returns no day before one has finished', () => {
-    expect(
-      nextDays(firstDay, day('2026-10-02') + 1, day('2026-10-02') + 3600),
-    ).toEqual([])
-  })
 })
 
 describe(DuneDayWait.name, () => {

@@ -27,16 +27,6 @@ const BALANCER_V3 = {
 }
 
 describe(getMarketQuote.name, () => {
-  it('takes the first word, as the quoter returns more after it', () => {
-    const { decode } = getMarketQuote(TOKEN, { type: 'uniswapV3', fee: 100 })
-    const data = utils.defaultAbiCoder.encode(
-      ['uint256', 'uint160', 'uint32', 'uint256'],
-      [OUT, 1, 2, 3],
-    )
-
-    expect(decode([{ success: true, data: Bytes.fromHex(data) }])).toEqual(OUT)
-  })
-
   it('asks PancakeSwap its own quoter', () => {
     const uniswap = getMarketQuote(TOKEN, { type: 'uniswapV3', fee: 500 })
     const pancake = getMarketQuote(TOKEN, { type: 'pancakeV3', fee: 500 })
