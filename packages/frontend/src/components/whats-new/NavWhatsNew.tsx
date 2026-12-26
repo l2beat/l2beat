@@ -50,6 +50,7 @@ export function NavWhatsNew({
     >
       {!isHydrated && (
         <script
+          ref={takeOverClicks}
           dangerouslySetInnerHTML={{
             __html: `(${handleWhatsNewBeforeHydration.toString()})(document.currentScript, ${jsonForInlineScript(storageKey)})`,
           }}
@@ -101,4 +102,12 @@ export function NavWhatsNew({
       </a>
     </SidebarGroup>
   )
+}
+
+/**
+ * A ref runs as React's click handlers go live. React removes the script only
+ * later, and a click in between would count twice.
+ */
+function takeOverClicks(script: HTMLScriptElement | null) {
+  if (script) script.dataset.reactReady = ''
 }

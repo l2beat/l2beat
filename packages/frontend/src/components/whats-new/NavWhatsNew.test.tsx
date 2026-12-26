@@ -77,10 +77,10 @@ describe(NavWhatsNew.name, () => {
     expect(page.tracked).toEqual([])
   })
 
-  it('leaves clicks to React once it has removed the script', () => {
+  it('leaves clicks to React once it is ready', () => {
     const page = runScript({})
 
-    page.script.isConnected = false
+    page.script.dataset.reactReady = ''
     page.click('BUTTON')
 
     expect(page.stored).toEqual({})
@@ -108,7 +108,10 @@ function runScript(stored: Record<string, string> | undefined) {
       onClick = listener
     },
   }
-  const script = { parentElement: card, isConnected: true }
+  const script = {
+    parentElement: card,
+    dataset: {} as Record<string, string>,
+  }
   const tracked: unknown[] = []
   const access = () => {
     if (!stored) throw new Error('Storage is blocked')
