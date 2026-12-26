@@ -30,57 +30,16 @@ export async function getTokenData(
   let coinList: CoinListPlatformEntry[] | undefined = undefined
   const sourceToken = readTokensFile(sourceFilePath, logger)
   const output = readGeneratedFile(outputFilePath, logger)
-  const result: GeneratedToken[] = output.tokens
-
   const ps = new ProjectService(dbPath)
   const chains = (await ps.getProjects({ select: ['chainConfig'] })).map(
     (x) => x.chainConfig,
   )
 
-  const chainConverter = new ChainConverter(chains)
-
-  function saveToken(token: GeneratedToken) {
-    const index = result.findIndex(
-      (t) =>
-        AssetId.create(chainConverter.toName(t.chainId), t.address) ===
-        AssetId.create(chainConverter.toName(token.chainId), token.address),
-    )
-
-    if (index === -1) {
-      result.push(token)
-    } else {
-      result[index] = token
-    }
-
-    const sorted = sortByChainAndName(result)
-    saveResults(outputFilePath, sorted)
-  }
-
-  // TODO: We need to decide how to handle tokens that are removed or
-  // no longer available.
-  // Simply *automatically* removing them from the generated.json
-  // might not be compatible with downstream tools (should this trigger
-  // removal from DB?).
-  // Commenting this function for now.
-  //
-  // function removeDeleted() {
-  //   const sourceKeys = new Set<string>()
-  //   for (const [chainName, tokens] of Object.entries(sourceToken)) {
-  //     const chainCfg = chains.find((c) => c.name === chainName)
-  //     if (!chainCfg) continue
-  //     for (const token of tokens) {
-  //       const key = `${chainCfg.chainId}:${(token.address ?? token.symbol).toLowerCase()}`
-  //       sourceKeys.add(key)
-  //     }
-  //   }
-
-  //   const filtered = result.filter((t) => {
-  //     const key = `${t.chainId}:${(t.address ?? t.symbol).toLowerCase()}`
-  //     return sourceKeys.has(key)
-  //   })
-
-  //   saveResults(outputFilePath, sortByChainAndName(filtered))
-  // }
+  const saveToken = createTokenWriter(
+    output.tokens,
+    new ChainConverter(chains),
+    (tokens) => saveResults(outputFilePath, tokens),
+  )
 
   for (const [chain, tokens] of Object.entries(sourceToken)) {
     const chainLogger = logger.prefix(chain)
@@ -196,8 +155,35 @@ export async function getTokenData(
       tokenLogger.processed()
     }
   }
+}
 
-  // removeDeleted()
+// Keep removed tokens until downstream consumers support deletion.
+export function createTokenWriter(
+  tokens: GeneratedToken[],
+  chains: ChainConverter,
+  write: (tokens: GeneratedToken[]) => void,
+) {
+  let saved = false
+  function assetId(token: GeneratedToken) {
+    return AssetId.create(chains.toName(token.chainId), token.address)
+  }
+
+  return (token: GeneratedToken) => {
+    const id = assetId(token)
+    const index = tokens.findIndex((entry) => assetId(entry) === id)
+    if (index === -1) {
+      tokens.push(token)
+    } else {
+      // The first write normalizes the entire file. After that, checkpoint
+      // only changes visible in JSON (an undefined override is omitted).
+      if (saved && JSON.stringify(tokens[index]) === JSON.stringify(token)) {
+        return
+      }
+      tokens[index] = token
+    }
+    write(sortByChainAndName(tokens))
+    saved = true
+  }
 }
 
 function getCoingeckoClient() {
