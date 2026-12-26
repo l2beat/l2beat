@@ -43,6 +43,8 @@ describe(StandardActivityBlockProvider.name, () => {
       chain: 'ethereum',
       getBlockWithTransactions: mockFn().resolvesToOnce({
         number: 10,
+        hash: '0x10',
+        parentHash: '0x9',
         timestamp: UnixTime(1_700_000_000),
         transactions: [{}, {}],
       }),
@@ -63,6 +65,8 @@ describe(StandardActivityBlockProvider.name, () => {
         number: 10,
         timestamp: UnixTime(1_700_000_000),
         txsCount: 2,
+        hash: '0x10',
+        parentHash: '0x9',
         uopsCount: 5,
       },
     ])
