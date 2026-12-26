@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Skeleton } from '~/components/core/Skeleton'
 import { Logo } from '~/components/Logo'
 import { useResizeObserver } from '~/hooks/useResizeObserver'
@@ -7,8 +7,11 @@ import type { InteropFlowsGraphData } from '~/server/features/layer2s/interop/ge
 import { cn } from '~/utils/cn'
 import type { InteropChainWithIcon } from '../../chain-selector/types'
 import { MIN_SELECTED_CHAINS, MIN_SELECTED_PROTOCOLS } from '../consts'
+import { useInteropFlows } from '../utils/InteropFlowsContext'
+import { ChainsLegend } from './ChainsLegend'
 import { FlowsGraph } from './FlowsGraph'
 import { FlowsGraphSkeleton } from './FlowsGraphSkeleton'
+import { getDenseGeometry } from './utils/denseLayout'
 
 interface FlowsGraphPanelProps {
   activeChains: InteropChainWithIcon[]
@@ -43,6 +46,27 @@ export function FlowsGraphPanel({
     width && height ? getSteppedSize(Math.min(width, height)) : undefined
   const isSmallScreen = size ? size <= 500 : false
 
+  // The graph is square, but labels of many chains can use the full width
+  const rowRef = useRef<HTMLDivElement>(null)
+  const [rowWidth, setRowWidth] = useState(0)
+  useResizeObserver({
+    ref: rowRef,
+    onResize: ({ width = 0 }) =>
+      setRowWidth(Math.floor(width / RESIZE_STEP) * RESIZE_STEP),
+  })
+  const showGraph =
+    hasEnoughChains && hasEnoughProtocols && !isLoading && !!data
+  const { selectedChains } = useInteropFlows()
+  // The list has no links, and the home page shows few enough chains without it
+  const dense =
+    size && !linkChains
+      ? getDenseGeometry(
+          showGraph ? activeChains.length : selectedChains.length,
+          size,
+          rowWidth,
+        )
+      : undefined
+
   return (
     <div
       className={cn(
@@ -50,7 +74,10 @@ export function FlowsGraphPanel({
         className,
       )}
     >
-      <div className="flex min-h-0 w-full min-w-0 flex-1 items-center justify-center">
+      <div
+        ref={rowRef}
+        className="flex min-h-0 w-full min-w-0 flex-1 items-center justify-center"
+      >
         <div
           id="flows-graph"
           className={cn(
@@ -70,7 +97,11 @@ export function FlowsGraphPanel({
               message={`Select at least ${MIN_SELECTED_PROTOCOLS} protocol to view the graph`}
             />
           ) : isLoading || !data ? (
-            <FlowsGraphSkeleton size={size} isSmallScreen={isSmallScreen} />
+            <FlowsGraphSkeleton
+              size={size}
+              isSmallScreen={isSmallScreen}
+              denseCircleRadius={dense?.circleRadius}
+            />
           ) : (
             <FlowsGraph
               interopChains={activeChains}
@@ -78,6 +109,7 @@ export function FlowsGraphPanel({
               data={data}
               size={size}
               isSmallScreen={isSmallScreen}
+              dense={dense}
               baseDollarsPerParticle={baseDollarsPerParticle}
               topChainId={topChainId}
               linkChains={linkChains}
@@ -85,6 +117,9 @@ export function FlowsGraphPanel({
           )}
         </div>
       </div>
+      {showGraph && dense && !dense.hasLabels && (
+        <ChainsLegend chains={activeChains} chainData={data.chainData} />
+      )}
     </div>
   )
 }

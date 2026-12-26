@@ -8,6 +8,11 @@ import type {
   ChainNodeLayout,
   FlowsGraphLayout,
 } from './utils/computeGraphLayout'
+import {
+  type DenseGeometry,
+  getSideLabels,
+  type SideLabel,
+} from './utils/denseLayout'
 import { getChainColor } from './utils/getChainColor'
 
 interface ChainBubblesLayerProps {
@@ -15,6 +20,9 @@ interface ChainBubblesLayerProps {
   layout: FlowsGraphLayout
   chainData: FlowsGraphChainData[]
   isSmallScreen: boolean
+  /** Center of the graph, on both axes. */
+  center: number
+  dense: DenseGeometry | undefined
   linkChains?: boolean
 }
 
@@ -23,13 +31,28 @@ export function ChainBubblesLayer({
   layout,
   chainData,
   isSmallScreen,
+  center,
+  dense,
   linkChains,
 }: ChainBubblesLayerProps) {
-  const { highlightedChains, toggleHighlightedChain } = useInteropFlows()
+  const { highlightedChains, pinnedChainId, toggleHighlightedChain } =
+    useInteropFlows()
+  const sideLabels = dense?.hasLabels
+    ? getSideLabels(layout, center)
+    : undefined
+  // At most half the gap between neighbours, so tap areas never overlap
+  const tapRadius = dense
+    ? Math.min(MAX_TAP_RADIUS, (Math.PI * dense.circleRadius) / layout.size)
+    : MAX_TAP_RADIUS
 
   return interopChains.map((chain) => {
     const nodeLayout = layout.get(chain.id)
     if (!chain || !nodeLayout) return null
+
+    const sideLabel = sideLabels?.get(chain.id)
+    const label = !dense
+      ? getStackedLabel(nodeLayout, chain.name, isSmallScreen)
+      : sideLabel && getSideLabel(sideLabel, chain.name)
 
     const netFlow = chainData.find((f) => f.chainId === chain.id)?.netFlow ?? 0
 
@@ -41,10 +64,13 @@ export function ChainBubblesLayer({
         highlightedChains={highlightedChains}
         color={getChainColor(interopChains, chain.id)}
         netFlow={netFlow}
-        isSmallScreen={isSmallScreen}
+        label={label}
+        tapRadius={tapRadius}
         {...(linkChains
           ? { href: chain.href }
-          : { onClick: () => toggleHighlightedChain(chain.id) })}
+          : chain.id !== pinnedChainId && {
+              onClick: () => toggleHighlightedChain(chain.id),
+            })}
       />
     )
   })
@@ -56,7 +82,9 @@ interface ChainBubbleProps {
   highlightedChains: string[]
   color: string
   netFlow: number
-  isSmallScreen: boolean
+  /** Missing when names don't fit; ChainsLegend lists them instead. */
+  label: BubbleLabel | undefined
+  tapRadius: number
   href?: string
   onClick?: () => void
 }
@@ -67,16 +95,14 @@ function ChainBubble({
   highlightedChains,
   color,
   netFlow,
-  isSmallScreen,
+  label,
+  tapRadius,
   href,
   onClick,
 }: ChainBubbleProps) {
   const { x, y, radius } = layout
   const iconSize = radius * 1.1
-  const nameLines = getChainNameLines(chain.name, isSmallScreen)
-  const nameLineHeight = isSmallScreen ? 11 : 12
-  const nameY = y + radius + 16
-  const netFlowY = nameY + (nameLines.length - 1) * nameLineHeight + 17
+  const netFlowText = `${netFlow > 0 ? '+' : ''}${formatCurrency(netFlow, 'usd')}`
 
   const highlighted = highlightedChains.includes(chain.id)
 
@@ -121,48 +147,61 @@ function ChainBubble({
         width={iconSize}
         height={iconSize}
       />
-      <text
-        ref={nameRef}
-        x={x}
-        y={nameY}
-        textAnchor="middle"
-        className={cn(
-          'fill-primary font-medium',
-          isSmallScreen ? 'text-label-value-13' : 'text-label-value-14',
-        )}
-      >
-        {nameLines.map((line, index) => (
-          <tspan key={line} x={x} dy={index === 0 ? 0 : nameLineHeight}>
-            {line}
-          </tspan>
-        ))}
-      </text>
-      {href &&
-        underlineWidths?.map((width, index) => {
-          const lineY = nameY + index * nameLineHeight + UNDERLINE_GAP
-          return (
-            <line
-              key={index}
-              x1={x - width / 2}
-              x2={x + width / 2}
-              y1={lineY}
-              y2={lineY}
-              strokeWidth={1}
-              className="pointer-events-none stroke-primary opacity-0 group-hover/chain:opacity-100"
-            />
-          )
-        })}
-      <text
-        x={x}
-        y={netFlowY}
-        textAnchor="middle"
-        className={cn(
-          'font-medium text-label-value-12',
-          netFlow > 0 ? 'fill-positive' : 'fill-negative',
-        )}
-      >
-        {`${netFlow > 0 ? '+' : ''}${formatCurrency(netFlow, 'usd')}`}
-      </text>
+      {label ? (
+        <>
+          <text
+            ref={nameRef}
+            x={label.x}
+            y={label.nameY}
+            textAnchor={label.textAnchor}
+            className={cn('fill-primary font-medium', label.nameClassName)}
+          >
+            {label.nameLines.map((line, index) => (
+              <tspan
+                key={line}
+                x={label.x}
+                dy={index === 0 ? 0 : label.nameLineHeight}
+              >
+                {line}
+              </tspan>
+            ))}
+          </text>
+          {href &&
+            underlineWidths?.map((width, index) => {
+              const lineY =
+                label.nameY + index * label.nameLineHeight + UNDERLINE_GAP
+              const x1 = label.x - width / 2
+              return (
+                <line
+                  key={index}
+                  x1={x1}
+                  x2={x1 + width}
+                  y1={lineY}
+                  y2={lineY}
+                  strokeWidth={1}
+                  className="pointer-events-none stroke-primary opacity-0 group-hover/chain:opacity-100"
+                />
+              )
+            })}
+          <text
+            x={label.x}
+            y={label.netFlowY}
+            textAnchor={label.textAnchor}
+            className={cn(
+              'font-medium text-label-value-12',
+              netFlow > 0 ? 'fill-positive' : 'fill-negative',
+            )}
+          >
+            {netFlowText}
+          </text>
+        </>
+      ) : (
+        <>
+          <title>{chain.name}</title>
+          {/* Small bubbles are hard to tap */}
+          <circle cx={x} cy={y} r={tapRadius} fill="transparent" />
+        </>
+      )}
     </>
   )
 
@@ -178,15 +217,90 @@ function ChainBubble({
       </a>
     )
   }
+  // The pinned chain can't be toggled
+  if (!onClick) return <g>{content}</g>
+
   return (
-    <g className={cn(onClick && 'cursor-pointer')} onClick={onClick}>
+    <g
+      role="button"
+      tabIndex={0}
+      aria-pressed={highlighted}
+      aria-label={`${chain.name}, net flow ${netFlowText}`}
+      className="group/chain cursor-pointer outline-none"
+      onClick={onClick}
+      onKeyDown={(e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return
+        // Space would scroll the page
+        e.preventDefault()
+        if (!e.repeat) onClick()
+      }}
+    >
       {content}
+      <circle
+        cx={x}
+        cy={y}
+        r={radius + FOCUS_RING_GAP}
+        fill="none"
+        strokeWidth={2}
+        className="pointer-events-none stroke-brand opacity-0 group-focus-visible/chain:opacity-100"
+      />
     </g>
   )
 }
 
 /** Distance from a name line's baseline to its underline, below descenders. */
 const UNDERLINE_GAP = 4
+
+const MAX_TAP_RADIUS = 16
+const FOCUS_RING_GAP = 4
+
+interface BubbleLabel {
+  x: number
+  nameY: number
+  nameLines: string[]
+  nameLineHeight: number
+  nameClassName: string
+  netFlowY: number
+  textAnchor: 'start' | 'middle' | 'end'
+}
+
+/** Name and net flow stacked under the bubble. */
+function getStackedLabel(
+  { x, y, radius }: ChainNodeLayout,
+  name: string,
+  isSmallScreen: boolean,
+): BubbleLabel {
+  const nameLines = getChainNameLines(name, isSmallScreen)
+  const nameLineHeight = isSmallScreen ? 11 : 12
+  const nameY = y + radius + 16
+  return {
+    x,
+    nameY,
+    nameLines,
+    nameLineHeight,
+    nameClassName: isSmallScreen
+      ? 'text-label-value-13'
+      : 'text-label-value-14',
+    netFlowY: nameY + (nameLines.length - 1) * nameLineHeight + 17,
+    textAnchor: 'middle',
+  }
+}
+
+/** Name and net flow beside the bubble, outside the circle. */
+function getSideLabel(
+  { x, y, textAnchor }: SideLabel,
+  name: string,
+): BubbleLabel {
+  return {
+    x,
+    nameY: y - 2,
+    nameLines: [name],
+    nameLineHeight: 12,
+    nameClassName: 'text-label-value-13',
+    netFlowY: y + 11,
+    textAnchor,
+  }
+}
 
 function getBubbleStyle(highlighted: boolean, highlightedCount: number) {
   if (highlighted) {

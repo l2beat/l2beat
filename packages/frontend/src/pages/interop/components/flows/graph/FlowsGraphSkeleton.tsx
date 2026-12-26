@@ -7,11 +7,13 @@ import { computeGraphLayout } from './utils/computeGraphLayout'
 interface FlowsGraphSkeletonProps {
   size: number
   isSmallScreen: boolean
+  denseCircleRadius: number | undefined
 }
 
 export function FlowsGraphSkeleton({
   size,
   isSmallScreen,
+  denseCircleRadius,
 }: FlowsGraphSkeletonProps) {
   const { selectedChains } = useInteropFlows()
 
@@ -22,8 +24,10 @@ export function FlowsGraphSkeleton({
         selectedChains.map((chainId) => ({ chainId, totalVolume: 1 })),
         size,
         isSmallScreen,
+        undefined,
+        denseCircleRadius,
       ),
-    [selectedChains, size, isSmallScreen],
+    [selectedChains, size, isSmallScreen, denseCircleRadius],
   )
 
   const center = size / 2

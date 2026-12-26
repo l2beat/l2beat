@@ -2,7 +2,7 @@ import type { Project } from '@l2beat/config'
 import { projectIdToChain } from '@l2beat/config/build/global/chainMap'
 import type { ProjectId } from '@l2beat/shared-pure'
 import type { InteropChainWithIcon } from '~/pages/interop/components/chain-selector/types'
-import { MAX_SELECTED_CHAINS } from '~/pages/interop/components/flows/consts'
+import { MAX_DEFAULT_SELECTED_CHAINS } from '~/pages/interop/components/flows/consts'
 import { mapInteropChainsToWithIcons } from '~/pages/interop/utils/mapInteropChainsToWithIcons'
 import type { SsrHelpers } from '~/trpc/server'
 import { manifest } from '~/utils/Manifest'
@@ -68,7 +68,7 @@ export async function getProjectInteropData(
   ]
   const defaultSelectedChains = orderedInteropChains
     .map((chain) => chain.id)
-    .slice(0, MAX_SELECTED_CHAINS)
+    .slice(0, MAX_DEFAULT_SELECTED_CHAINS)
   const allSelectedChains = orderedInteropChains.map((chain) => chain.id)
   const protocols = interopProjects.map((protocol) => ({
     id: protocol.id,
