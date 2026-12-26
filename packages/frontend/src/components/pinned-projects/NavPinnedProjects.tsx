@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { useSyncExternalStore } from 'react'
+import { useIsHydrated } from '~/hooks/useIsHydrated'
 import { usePathname } from '~/hooks/usePathname'
 import { PinIcon } from '~/icons/Pin'
 import { cn } from '~/utils/cn'
@@ -240,20 +240,4 @@ function focusProjectButton(lists: Element | null, href: string) {
       ) ?? lists?.querySelector<HTMLElement>('button[data-href]')
     button?.focus()
   })
-}
-
-/**
- * False while React hydrates the server markup, true afterwards and on any
- * later mount, such as the mobile nav opening.
- */
-function useIsHydrated() {
-  return useSyncExternalStore(
-    subscribeToNothing,
-    () => true,
-    () => false,
-  )
-}
-
-function subscribeToNothing() {
-  return () => {}
 }
