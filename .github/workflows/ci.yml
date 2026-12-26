@@ -10,6 +10,14 @@ on:
       - main
   merge_group:
 
+# A new push to a pull request cancels the run of the push before it, whose
+# runners other pull requests would otherwise wait for. Every other run gets a
+# group of its own, so it neither cancels nor is cancelled: main's seed
+# turbo's cache, and a rerun may be of an older push than the one running
+concurrency:
+  group: ${{ github.workflow }}-${{ github.run_attempt == 1 && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 # Turbo's remote cache: main runs every task fresh and saves the results, the
 # merge queue runs every task fresh too, so nothing reaches main on a cached
 # result, and pull requests replay the results of the tasks whose inputs
