@@ -1,6 +1,7 @@
 import { expect } from 'earl'
 import express from 'express'
 import { LlmsLinkHeaderMiddleware } from '~/server/middlewares/LlmsLinkHeaderMiddleware'
+import { PageCacheMiddleware } from '~/server/middlewares/PageCacheMiddleware'
 import { fetchFromRouter } from '~/test/fetchFromRouter'
 import { serveMarkdown, serveMarkdownIfPreferred } from './markdownAlternate'
 
@@ -31,7 +32,10 @@ describe(`${serveMarkdown.name} and ${serveMarkdownIfPreferred.name}`, () => {
       '<https://ethbeat.org/llms.txt>; rel="describedby"',
     )
     expect(response.headers.get('cache-control')).toEqual(
-      'public, max-age=0, s-maxage=60, stale-while-revalidate=300, stale-if-error=3600',
+      'public, max-age=0, s-maxage=60',
+    )
+    expect(response.headers.get('cloudflare-cdn-cache-control')).toEqual(
+      'public, max-age=60, stale-while-revalidate=120, stale-if-error=120',
     )
   })
 
@@ -46,6 +50,7 @@ describe(`${serveMarkdown.name} and ${serveMarkdownIfPreferred.name}`, () => {
       'text/plain; charset=utf-8',
     )
     expect(response.headers.get('cache-control')).toEqual(null)
+    expect(response.headers.get('cloudflare-cdn-cache-control')).toEqual(null)
     expect(await response.text()).toEqual('# Not found\n')
   })
 
@@ -95,6 +100,7 @@ describe(`${serveMarkdown.name} and ${serveMarkdownIfPreferred.name}`, () => {
     )
 
     expect(response.headers.get('cache-control')).toEqual('private, no-store')
+    expect(response.headers.get('cloudflare-cdn-cache-control')).toEqual(null)
     expect(response.headers.get('vary')).toEqual('Accept')
   })
 
@@ -122,6 +128,7 @@ function createRouter() {
 
   const router = express.Router()
   router.use(LlmsLinkHeaderMiddleware())
+  router.use(PageCacheMiddleware())
   router.get('/layer2s/projects/:slug.md', serveMarkdown(getMarkdown))
   router.get(
     '/layer2s/projects/:slug',

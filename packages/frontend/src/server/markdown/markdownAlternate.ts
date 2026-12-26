@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express'
 import { PRODUCTION_ORIGIN } from '~/consts/productionOrigin'
-import { PAGE_CACHE_CONTROL } from '~/server/middlewares/PageCacheMiddleware'
+import { setPageCacheHeaders } from '~/server/middlewares/PageCacheMiddleware'
 
 /** Resolves to undefined when the page does not exist. */
 export type MarkdownSource<P> = (req: Request<P>) => Promise<string | undefined>
@@ -48,7 +48,7 @@ export function sendMarkdownDocument(
     // A 404 must not be edge-cached, same as the HTML not-found page.
     res.removeHeader('Cache-Control')
   } else {
-    res.header('Cache-Control', PAGE_CACHE_CONTROL)
+    setPageCacheHeaders(res)
   }
   res
     .status(markdown === undefined ? 404 : 200)
