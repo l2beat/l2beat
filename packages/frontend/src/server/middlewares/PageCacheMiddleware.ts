@@ -12,10 +12,11 @@ import type { NextFunction, Request, Response } from 'express'
  * - max-age=0: browsers revalidate on every use, so a deploy is visible
  *   immediately once the edge is purged.
  * - s-maxage=60: the TTL in shared caches. It also forbids them to serve an
- *   expired copy, which cancels the two stale-* directives.
+ *   expired copy.
+ * - no stale-while-revalidate: Firefox obeys it for pages too, and a purge
+ *   cannot reach a copy in a browser.
  */
-const PAGE_CACHE_CONTROL =
-  'public, max-age=0, s-maxage=60, stale-while-revalidate=300, stale-if-error=3600'
+const PAGE_CACHE_CONTROL = 'public, max-age=0, s-maxage=60'
 
 /**
  * Pages read for what happens right now, and their .md versions. They go
@@ -30,8 +31,6 @@ export const LIVE_PAGES = [
   '/layer2s/liveness',
   '/privacy/bn254-flows',
 ]
-const LIVE_PAGE_CACHE_CONTROL =
-  'public, max-age=0, s-maxage=60, stale-if-error=3600'
 
 /** Only Cloudflare reads this header, instead of Cache-Control, and strips it from the response. */
 const EDGE_CACHE_CONTROL_HEADER = 'Cloudflare-CDN-Cache-Control'
@@ -72,26 +71,24 @@ export function PageCacheMiddleware() {
  * when the final Cache-Control and status are known.
  */
 export function setPageCacheHeaders(res: Response) {
-  const cacheControl = isLivePage(res.req.path)
-    ? LIVE_PAGE_CACHE_CONTROL
-    : PAGE_CACHE_CONTROL
-  res.set('Cache-Control', cacheControl)
+  const isLive = isLivePage(res.req.path)
+  res.set('Cache-Control', PAGE_CACHE_CONTROL)
 
   const send = res.send.bind(res)
   res.send = (body) => {
     // SafeSendHandler ignores a second send; setting a header then would throw.
-    if (!res.headersSent) settlePageCacheHeaders(res, cacheControl)
+    if (!res.headersSent) settlePageCacheHeaders(res, isLive)
     return send(body)
   }
 }
 
-function settlePageCacheHeaders(res: Response, cacheControl: string) {
-  if (res.getHeader('Cache-Control') !== cacheControl) return
+function settlePageCacheHeaders(res: Response, isLive: boolean) {
+  if (res.getHeader('Cache-Control') !== PAGE_CACHE_CONTROL) return
 
   if (res.statusCode >= 400) {
     // Stored, an error would replace the good copy the edge could still serve.
     res.removeHeader('Cache-Control')
-  } else if (cacheControl === PAGE_CACHE_CONTROL) {
+  } else if (!isLive) {
     res.set(EDGE_CACHE_CONTROL_HEADER, EDGE_CACHE_CONTROL)
   }
 }

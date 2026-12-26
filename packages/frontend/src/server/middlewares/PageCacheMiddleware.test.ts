@@ -10,8 +10,7 @@ import {
 } from './PageCacheMiddleware'
 import { SafeSendHandler } from './SafeSendHandler'
 
-const PAGE_CACHE_CONTROL =
-  'public, max-age=0, s-maxage=60, stale-while-revalidate=300, stale-if-error=3600'
+const PAGE_CACHE_CONTROL = 'public, max-age=0, s-maxage=60'
 const EDGE_CACHE_CONTROL =
   'public, max-age=60, stale-while-revalidate=120, stale-if-error=120'
 
@@ -48,10 +47,7 @@ describe(PageCacheMiddleware.name, () => {
   })
 
   it('keeps live pages and their markdown out of stale serving', async () => {
-    const live = {
-      browser: 'public, max-age=0, s-maxage=60, stale-if-error=3600',
-      edge: null,
-    }
+    const live = { browser: PAGE_CACHE_CONTROL, edge: null }
     for (const page of LIVE_PAGES) {
       expect(await fetchCacheHeaders(page)).toEqual(live)
       expect(await fetchCacheHeaders(`${page}.md`)).toEqual(live)
