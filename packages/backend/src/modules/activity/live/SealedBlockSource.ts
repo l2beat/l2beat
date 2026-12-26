@@ -10,7 +10,7 @@ const INTERVAL_MS = 5_000
 const SECONDS_PER_READ = 30
 /** Asking for a block too early wastes a request, so slow chains wait for a few */
 const MIN_BLOCKS_PER_READ = 10
-/** The busiest chain needs a third of it for an hour. The rest is for the calldata of unread calls */
+/** The busiest chain needs a third of it for an hour. The rest is for the calldata of unread calls. Checked before a read, so one read can pass it */
 const MAX_HELD_CHARS = 8 * 1024 * 1024
 const MAX_PAUSE_MINUTES = 16
 /** Spares the batches of an hour a check each. A save retried for longer checks again */
@@ -61,15 +61,23 @@ export class SealedBlockSource extends TimeLoop implements ActivityBlockSource {
   }
 
   async getBlocks(from: number, to: number): Promise<ActivityBlock[]> {
-    const held = await this.getHeld(from, to)
+    const newest = this.held.at(-1)
+    const held = this.getHeld(from, to)
     const first = held.at(0)
     const last = held.at(-1)
-    if (!first || !last) return await this.$.source.getBlocks(from, to)
+    if (!newest || !first || !last) {
+      return await this.$.source.getBlocks(from, to)
+    }
 
     const [before, after] = await Promise.all([
       this.fetch(from, first.number - 1),
       this.fetch(last.number + 1, to),
     ])
+    // Checked after the fetch, or a reorg in between would mix two chains
+    if (before.length + after.length > 0) this.confirmed = undefined
+    if (!(await this.isOnChain(newest))) {
+      return await this.$.source.getBlocks(from, to)
+    }
     return [...before, ...held, ...after]
   }
 
@@ -144,20 +152,15 @@ export class SealedBlockSource extends TimeLoop implements ActivityBlockSource {
   }
 
   /** The held blocks of the range, without a gap between them */
-  private async getHeld(from: number, to: number): Promise<ActivityBlock[]> {
-    const held = this.held.filter(
-      (blocks) => blocks.to >= from && blocks.from <= to,
-    )
-    if (held.length === 0 || !(await this.isOnChain())) return []
-    return held
+  private getHeld(from: number, to: number): ActivityBlock[] {
+    return this.held
+      .filter((blocks) => blocks.to >= from && blocks.from <= to)
       .flatMap((blocks): ActivityBlock[] => JSON.parse(blocks.json))
       .filter((block) => block.number >= from && block.number <= to)
   }
 
   /** The held blocks are linked, so all are on the chain when the newest is */
-  private async isOnChain(): Promise<boolean> {
-    const newest = this.held.at(-1)
-    if (!newest) return false
+  private async isOnChain(newest: HeldBlocks): Promise<boolean> {
     const now = UnixTime.now()
     if (newest.hash === this.confirmed?.hash && now < this.confirmed.until) {
       return true

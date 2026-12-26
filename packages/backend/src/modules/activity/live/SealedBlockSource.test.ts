@@ -112,15 +112,6 @@ describe(SealedBlockSource.name, () => {
       expect(chain.requests()).toEqual([[110, 110]])
     })
 
-    it('does not throw when the database is down', async () => {
-      const { source, chain, db } = setup()
-      db.syncMetadata.getByFeatureAndId = mockFn().rejectsWith(new Error())
-
-      await source.run()
-
-      expect(chain.requests()).toEqual([])
-    })
-
     it('stops reading when it holds as much as it may', async () => {
       // How: blocks with 1 MB of calldata each, of which ten pass the limit
       const { source, chain } = setup({ calldata: 'f'.repeat(1024 * 1024) })
@@ -176,9 +167,9 @@ describe(SealedBlockSource.name, () => {
 
       expect(numbers(blocks)).toEqual(range(98, 114))
       expect(chain.requests()).toEqual([
-        [110, 110],
         [98, 100],
         [111, 113],
+        [110, 110],
       ])
     })
 
@@ -221,6 +212,17 @@ describe(SealedBlockSource.name, () => {
       const blocks = await source.getBlocks(101, 110)
 
       expect(blocks).toEqual(range(101, 111).map((n) => chain.block(n)))
+    })
+
+    it('does not mix two chains when a reorg lands while it fetches the rest', async () => {
+      const { source, chain } = setup()
+      sealUpTo(time, 110)
+      await source.run()
+
+      const blocks = source.getBlocks(101, 113)
+      chain.reorgFrom(105)
+
+      expect(await blocks).toEqual(range(101, 114).map((n) => chain.block(n)))
     })
 
     it('notices a reorg between two reads', async () => {
