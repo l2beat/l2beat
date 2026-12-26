@@ -5,6 +5,7 @@
     "test": {
       "inputs": [
         "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/scripts/mochaSpec.cjs",
         "../backend/**/*.json",
         "../backend/**/*.jsonc"
       ]
