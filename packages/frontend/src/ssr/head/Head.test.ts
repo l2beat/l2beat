@@ -68,6 +68,29 @@ describe(Head.name, () => {
     expect(renderHead('/faq')).not.toInclude('text/markdown')
   })
 
+  // Every page pays for each preloaded file, and Chrome ignores the infinity
+  // face unless it covers the same weights as the latin one.
+  it('serves Roboto as one preloaded file, with a matching infinity face', () => {
+    const html = renderHead('/faq')
+
+    const preloads = [
+      ...html.matchAll(/<link rel="preload" href="([^"]*roboto[^"]*)"/g),
+    ].map(([, href]) => href)
+    expect(preloads).toEqual(['/fonts/roboto/roboto-v51-latin.woff2'])
+
+    const faces = [...html.matchAll(/@font-face \{[^}]*\}/g)]
+      .map(([face]) => face)
+      .filter((face) => face.includes("font-family: 'Roboto'"))
+      .map((face) => ({
+        file: face.match(/url\('([^']*)'\)/)?.[1],
+        weight: face.match(/font-weight: ([^;]*);/)?.[1],
+      }))
+    expect(faces).toEqual([
+      { file: '/fonts/roboto/roboto-v51-latin.woff2', weight: '100 900' },
+      { file: '/fonts/roboto/roboto-v51-infinity.woff2', weight: '100 900' },
+    ])
+  })
+
   function renderHead(url: string) {
     const metadata = getMetadata(manifest, {
       url,
