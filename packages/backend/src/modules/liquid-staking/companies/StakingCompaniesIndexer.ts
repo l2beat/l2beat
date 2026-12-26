@@ -1,5 +1,9 @@
 import type { Logger } from '@l2beat/backend-tools'
-import type { Database } from '@l2beat/database'
+import type {
+  Database,
+  EthereumStakingCompaniesDailyRecord,
+  EthereumStakingCompaniesHistoryRecord,
+} from '@l2beat/database'
 import { slotStart, UnixTime } from '@l2beat/shared-pure'
 import { Indexer } from '../../../tools/uif/Indexer'
 import { INDEXER_NAMES } from '../../../tools/uif/indexerIdentity'
@@ -12,12 +16,33 @@ import {
   StakalyticsDataError,
   type StakalyticsManifest,
 } from './StakalyticsClient'
+import { type Box, isSameStake, readBoxes } from './stakeFrames'
 import { readEntities, summariseCompanies } from './summariseCompanies'
+import {
+  getFrameEpochs,
+  readIntervals,
+  summariseHistory,
+} from './summariseHistory'
+import {
+  matchesTreemap,
+  readTreemap,
+  summariseTreemap,
+} from './summariseTreemap'
 
 const DAY = UnixTime.DAY
 const SLOTS_PER_EPOCH = 32
 const VALIDATORS_FILE = 'validators.csv.gz'
 const ENTITIES_FILE = 'entities.csv'
+const BOXES_FILE = 'boxes.csv'
+const STAKE_FILE = 'stake.parquet'
+const ATTRIBUTIONS_FILE = 'attributions.parquet'
+const TREEMAP_FILE = 'treemap.parquet'
+/**
+ * The largest of the three is 13 MB, and its columns that we read unpack
+ * to 37 MB; a much larger one is not the file we expect.
+ */
+const MAX_HISTORY_FILE_BYTES = 128 * 1024 * 1024
+const MAX_HISTORY_UNPACKED_BYTES = 256 * 1024 * 1024
 const MEASURE = 'effective_balance_eth'
 /**
  * Between the dataset's staked ETH and our own beacon reads. A larger gap
@@ -40,17 +65,20 @@ interface StakingCompaniesIndexerDeps
   /** The parent's first day. */
   firstDay: UnixTime
   db: Database
-  stakalytics: Pick<StakalyticsClient, 'getManifest' | 'readLines'>
+  stakalytics: Pick<StakalyticsClient, 'getManifest' | 'readLines' | 'readFile'>
 }
 
 /**
  * The organisations that stake the most ETH, from the latest release of the
- * Stakalytics attributed validator set: one snapshot per day it runs to.
+ * Stakalytics attributed validator set: one snapshot per day it runs to, and
+ * their stake over time.
  *
  * Only the latest release can be fetched, so it never backfills and never
- * deletes: each update stores the latest release once, and keeps the last
- * good snapshot when a release fails a check. A child of the staking
- * indexer, as a release is checked against its beacon reads of the day.
+ * deletes a snapshot: each update stores the latest release once, and keeps
+ * the last good snapshot when a release fails a check. A release recomputes
+ * the whole history, so the stored one is swapped for it, once the release's
+ * snapshot is stored. A child of the staking indexer, as a release is
+ * checked against its beacon reads.
  */
 export class StakingCompaniesIndexer extends ManagedChildIndexer {
   constructor(
@@ -74,7 +102,11 @@ export class StakingCompaniesIndexer extends ManagedChildIndexer {
    */
   override async update(_from: number, to: number): Promise<number> {
     try {
-      await this.saveLatestRelease(UnixTime(to))
+      const manifest = await this.$.stakalytics.getManifest()
+      const snapshot = await this.saveSnapshot(manifest, UnixTime(to))
+      // Only with the snapshot of the same release, which has passed its
+      // checks: the page draws the two together.
+      if (snapshot) await this.saveHistory(manifest, snapshot)
     } catch (error) {
       if (!(error instanceof StakalyticsDataError)) throw error
       this.logger.error('Stakalytics release rejected, keeping the last', {
@@ -84,8 +116,11 @@ export class StakingCompaniesIndexer extends ManagedChildIndexer {
     return to
   }
 
-  private async saveLatestRelease(height: UnixTime): Promise<void> {
-    const manifest = await this.$.stakalytics.getManifest()
+  /** The stored snapshot of the release, or none while it cannot be stored. */
+  private async saveSnapshot(
+    manifest: StakalyticsManifest,
+    height: UnixTime,
+  ): Promise<EthereumStakingCompaniesDailyRecord | undefined> {
     if (manifest.measure !== MEASURE) {
       throw new StakalyticsDataError('Stakalytics measure changed', {
         measure: manifest.measure,
@@ -113,7 +148,8 @@ export class StakingCompaniesIndexer extends ManagedChildIndexer {
     }
 
     const latest = await this.$.db.ethereumStakingCompaniesDaily.findLatest()
-    if (latest && manifest.through_epoch <= latest.epoch) return
+    if (latest && manifest.through_epoch === latest.epoch) return latest
+    if (latest && manifest.through_epoch < latest.epoch) return
 
     const day = UnixTime.toStartOf(epochTimestamp, 'day')
     if (height < day + DAY) {
@@ -158,18 +194,153 @@ export class StakingCompaniesIndexer extends ManagedChildIndexer {
       }
     }
 
-    await this.$.db.ethereumStakingCompaniesDaily.upsert({
+    const snapshot = {
       timestamp: day,
       epoch: manifest.through_epoch,
       epochTimestamp,
       totalEth: summary.totalEth,
       attributedEth: summary.attributedEth,
       companies: summary.companies,
-    })
+    }
+    await this.$.db.ethereumStakingCompaniesDaily.upsert(snapshot)
     this.logger.info('Saved staking companies', {
       epoch: manifest.through_epoch,
       companies: summary.companies.length,
     })
+    return snapshot
+  }
+
+  /**
+   * Swaps the stored history for the release's, unless it is the one stored,
+   * once it has passed every check.
+   */
+  private async saveHistory(
+    manifest: StakalyticsManifest,
+    snapshot: EthereumStakingCompaniesDailyRecord,
+  ): Promise<void> {
+    const stored = await this.$.db.ethereumStakingCompaniesHistory.findLatest()
+    if (stored && stored.epoch >= manifest.through_epoch) return
+
+    const boxes = await readBoxes(
+      this.$.stakalytics.readLines(manifest, BOXES_FILE),
+    )
+    const frames = await this.readHistory(manifest, boxes)
+    checkEndsAtSnapshot(frames, snapshot)
+    await this.checkTreemap(manifest, boxes, frames)
+    await this.checkBeaconReads(frames)
+
+    await this.$.db.ethereumStakingCompaniesHistory.replaceAll(frames)
+    this.logger.info('Saved staking companies history', {
+      epoch: manifest.through_epoch,
+      frames: frames.length,
+    })
+  }
+
+  /**
+   * A frame for every day since our first, summed from each validator's
+   * balance and box on that day.
+   */
+  private async readHistory(
+    manifest: StakalyticsManifest,
+    boxes: Map<number, Box>,
+  ): Promise<EthereumStakingCompaniesHistoryRecord[]> {
+    // One after the other: each is held in memory whole while it is read.
+    const stakes = await readIntervals(
+      await this.readHistoryFile(manifest, STAKE_FILE),
+      {
+        name: STAKE_FILE,
+        valueColumn: 'effective_balance_eth',
+        maxUnpackedBytes: MAX_HISTORY_UNPACKED_BYTES,
+      },
+    )
+    const attributions = await readIntervals(
+      await this.readHistoryFile(manifest, ATTRIBUTIONS_FILE),
+      {
+        name: ATTRIBUTIONS_FILE,
+        valueColumn: 'node_id',
+        maxUnpackedBytes: MAX_HISTORY_UNPACKED_BYTES,
+      },
+    )
+    for (const [name, { rows }] of [
+      [STAKE_FILE, stakes],
+      [ATTRIBUTIONS_FILE, attributions],
+    ] as const) {
+      const expected = manifest.files.find((file) => file.name === name)?.rows
+      if (expected !== undefined && expected !== rows) {
+        throw new StakalyticsDataError(
+          'Stakalytics history differs from its manifest',
+          { name, expected, actual: rows },
+        )
+      }
+    }
+    return summariseHistory(
+      stakes,
+      attributions,
+      boxes,
+      getFrameEpochs(this.$.firstDay, manifest.through_epoch),
+    )
+  }
+
+  /**
+   * The history's frame of each week that Stakalytics sums itself, for its
+   * treemap, has to be that sum.
+   */
+  private async checkTreemap(
+    manifest: StakalyticsManifest,
+    boxes: Map<number, Box>,
+    frames: EthereumStakingCompaniesHistoryRecord[],
+  ): Promise<void> {
+    const treemap = summariseTreemap(
+      await readTreemap(await this.readHistoryFile(manifest, TREEMAP_FILE), {
+        name: TREEMAP_FILE,
+        maxUnpackedBytes: MAX_HISTORY_UNPACKED_BYTES,
+      }),
+      boxes,
+    )
+    if (!matchesTreemap(frames, treemap)) {
+      throw new StakalyticsDataError(
+        'Stakalytics history differs from its treemap',
+        { frames: frames.length, treemapFrames: treemap.length },
+      )
+    }
+  }
+
+  /**
+   * Every frame's stake has to agree with our beacon read of its day, where
+   * we have one.
+   */
+  private async checkBeaconReads(
+    frames: EthereumStakingCompaniesHistoryRecord[],
+  ): Promise<void> {
+    const dayOf = (frame: EthereumStakingCompaniesHistoryRecord) =>
+      UnixTime.toStartOf(frame.timestamp, 'day')
+    const first = frames.at(0)
+    const last = frames.at(-1)
+    if (!first || !last) return
+    const staking = await this.$.db.ethereumStakingDaily.getInRange(
+      dayOf(first),
+      dayOf(last),
+    )
+    const beaconEth = new Map(
+      staking.map((day) => [day.timestamp, Number(day.activeBalance) / 1e18]),
+    )
+    for (const frame of frames) {
+      const day = dayOf(frame)
+      const eth = beaconEth.get(day)
+      if (
+        eth !== undefined &&
+        Math.abs(frame.totalEth - eth) > eth * MAX_TOTAL_GAP
+      ) {
+        throw new StakalyticsDataError(
+          'Stakalytics history differs from the beacon chain',
+          { day, datasetEth: frame.totalEth, beaconEth: eth },
+        )
+      }
+    }
+  }
+
+  private readHistoryFile(manifest: StakalyticsManifest, name: string) {
+    return this.$.stakalytics.readFile(manifest, name, MAX_HISTORY_FILE_BYTES)
   }
 
   private async summarise(manifest: StakalyticsManifest) {
@@ -192,9 +363,42 @@ export class StakingCompaniesIndexer extends ManagedChildIndexer {
     return summary
   }
 
-  /** Snapshots cannot be fetched again, so none is deleted. */
+  /**
+   * Snapshots cannot be fetched again, so none is deleted. The history is
+   * only ever the latest release's.
+   */
   override invalidate(targetHeight: number): Promise<number> {
     return Promise.resolve(targetHeight)
+  }
+}
+
+/** The history's latest frame has to be the snapshot of the same release. */
+function checkEndsAtSnapshot(
+  frames: EthereumStakingCompaniesHistoryRecord[],
+  snapshot: EthereumStakingCompaniesDailyRecord,
+): void {
+  const latest = frames.at(-1)
+  const companies = Object.fromEntries(
+    snapshot.companies.map((company) => [
+      company.id,
+      company.eth + company.inferredEth,
+    ]),
+  )
+  if (
+    !latest ||
+    latest.epoch !== snapshot.epoch ||
+    latest.totalEth !== snapshot.totalEth ||
+    !isSameStake(latest.companies, companies)
+  ) {
+    throw new StakalyticsDataError(
+      'Stakalytics history does not end at its snapshot',
+      {
+        epoch: snapshot.epoch,
+        latestEpoch: latest?.epoch,
+        totalEth: snapshot.totalEth,
+        latestTotalEth: latest?.totalEth,
+      },
+    )
   }
 }
 

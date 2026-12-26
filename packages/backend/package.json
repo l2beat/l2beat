@@ -75,6 +75,7 @@
     "cheerio": "^1.0.0-rc.11",
     "diff": "^7.0.0",
     "ethers": "^5.7.2",
+    "hyparquet": "^1.35.0",
     "jose": "^6.1.0",
     "koa": "^2.16.4",
     "koa-bodyparser": "^4.4.1",
