@@ -1,25 +1,24 @@
-import type { Milestone, Project } from '@l2beat/config'
+import type { Milestone, ProjectTvsInfo } from '@l2beat/config'
+import type { UnixTime } from '@l2beat/shared-pure'
+import type { ChartProject } from '~/components/core/chart/ChartContext'
 import { env } from '~/env'
 import { ps } from '~/server/projects'
-import { type WithProjectIcon, withProjectIcon } from '~/utils/withProjectIcon'
+import { toChartProject } from '~/utils/project/toChartProject'
 import {
   getProjectTokensEntries,
   type ProjectTvsBreakdownTokenEntry,
 } from '../tvs/breakdown/getProjectTokensEntries'
-import type { ProjectSevenDayTvsBreakdown } from '../tvs/get7dTvsBreakdown'
 import { get7dTvsBreakdown } from '../tvs/get7dTvsBreakdown'
 import { MIN_VALUE_FOR_PROJECT_TVS_BREAKDOWN } from './const'
 
 export interface L2ProjectTvsBreakdown {
-  project: WithProjectIcon<
-    Project<
-      'tvsConfig' | 'tvsInfo',
-      'chainConfig' | 'milestones' | 'contracts' | 'archivedAt'
-    >
-  >
+  project: ChartProject & {
+    slug: string
+    tvsInfo: ProjectTvsInfo
+    archivedAt: UnixTime | undefined
+  }
   dataTimestamp: number
   entries: ProjectTvsBreakdownTokenEntry[]
-  project7dData: ProjectSevenDayTvsBreakdown
   milestones: Milestone[]
 }
 
@@ -57,13 +56,17 @@ export async function getL2ProjectTvsBreakdown(
   }
 
   return {
-    project: withProjectIcon(project),
+    project: {
+      ...toChartProject(project),
+      slug: project.slug,
+      tvsInfo: project.tvsInfo,
+      archivedAt: project.archivedAt,
+    },
     dataTimestamp: project7dData.syncState.syncedUntil,
     entries: entries.filter(
       (entry) =>
         entry.valueForProject.value >= MIN_VALUE_FOR_PROJECT_TVS_BREAKDOWN,
     ),
-    project7dData,
     milestones: project.milestones ?? [],
   }
 }

@@ -17,10 +17,10 @@ import { getTvsTargetTimestamp } from '../utils/getTvsTargetTimestamp'
 import { sourceToLabel } from '../utils/sourceToLabel'
 import {
   type AddressData,
-  type FormulaWithMeta,
+  type DisplayFormula,
   getSyncStatus,
   processAddresses,
-  withExplorerUrl,
+  toDisplayFormula,
 } from './tokenEntryHelpers'
 
 export interface ProjectTvsBreakdownTokenEntry extends FilterableEntry {
@@ -34,7 +34,6 @@ export interface ProjectTvsBreakdownTokenEntry extends FilterableEntry {
     changePeriod?: PercentageChangePeriod
   }
   value: number
-  amount: number
   priceUsd: {
     value: number
     change?: number
@@ -42,10 +41,9 @@ export interface ProjectTvsBreakdownTokenEntry extends FilterableEntry {
   }
   category: TvsToken['category']
   source: TvsToken['source']
-  isAssociated: TvsToken['isAssociated']
   isGasToken?: boolean
   address?: AddressData | 'multiple'
-  formula: FormulaWithMeta
+  formula: DisplayFormula
   syncStatus?: string
   bridgedUsing?: {
     bridges: {
@@ -146,9 +144,8 @@ function getEntries(
       symbol: token.symbol,
       category: token.category,
       source: token.source,
-      isAssociated: token.isAssociated,
       address,
-      formula: withExplorerUrl(
+      formula: toDisplayFormula(
         token.valueForProject ?? token.amount,
         chains,
         project.contracts?.addresses,
@@ -175,7 +172,6 @@ function getEntries(
           : undefined,
       },
       value: tokenValue.value,
-      amount: tokenValue.amount,
       isGasToken: gasTokens?.includes(token.symbol.toUpperCase()),
       syncStatus: getSyncStatus(tokenValue.timestamp, targetTimestamp),
       bridgedUsing: token.bridgedUsing,
