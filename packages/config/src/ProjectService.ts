@@ -33,6 +33,7 @@ type Shared<T> = T extends string | number | boolean | null | undefined
 // `this: never` makes a method impossible to call, yet plain arrays still fit
 interface SharedArray<T> extends Array<T> {
   readonly [index: number]: T
+  readonly length: number
   copyWithin(this: never, ...args: Parameters<T[]['copyWithin']>): this
   fill(this: never, ...args: Parameters<T[]['fill']>): this
   pop(this: never): T | undefined
