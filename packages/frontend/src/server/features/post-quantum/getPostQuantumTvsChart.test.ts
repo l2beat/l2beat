@@ -1,10 +1,12 @@
+import type { Database } from '@l2beat/database'
 import { ProjectId, UnixTime } from '@l2beat/shared-pure'
-import { expect } from 'earl'
+import { expect, mockFn, mockObject } from 'earl'
 import {
   buildPostQuantumTvsChart,
   groupSmallSeries,
   POST_QUANTUM_TVS_OTHERS_ID,
   type PostQuantumTvsChartData,
+  readPostQuantumTvsChart,
 } from './getPostQuantumTvsChart'
 
 const DAY = UnixTime.DAY
@@ -295,6 +297,152 @@ describe(groupSmallSeries.name, () => {
   it('never groups a single series', () => {
     expect(groupSmallSeries(data, 3)).toEqual(data)
   })
+})
+
+/**
+ * The reader skips rows to be fast, so it must draw what the builder draws
+ * from all of them. A fake table answers its queries, and each case is a hole
+ * in the data that would move a point if the reader skipped one row too many.
+ */
+describe(readPostQuantumTvsChart.name, () => {
+  const SERIES = [{ id: 'all', name: 'All' }]
+  const END = UnixTime(T0 + 5 * HOUR)
+  const RANGE: [UnixTime, UnixTime] = [UnixTime(T0 - 100 * DAY), END]
+  const everySixHours = Array.from(
+    { length: 401 },
+    (_, i) => T0 - 100 * DAY + i * 6 * HOUR,
+  )
+  const lastHours = [1, 2, 3, 4, 5].map((i) => T0 + i * HOUR)
+  const rowsOf = (id: string, keep: (timestamp: number) => boolean) =>
+    [...everySixHours, ...lastHours]
+      .filter(keep)
+      .map((timestamp, i) => record(id, timestamp, i + 1))
+  const always = () => true
+  const isOffGrid = (timestamp: number) => timestamp % DAY !== 0
+
+  const cases: {
+    name: string
+    rows: ReturnType<typeof record>[]
+    projects?: ReturnType<typeof project>[]
+    readsSkipped?: boolean
+  }[] = [
+    { name: 'complete data', rows: rowsOf('b', always) },
+    {
+      name: 'a project that stopped 80 h ago, off the grid',
+      rows: rowsOf('b', (t) => t <= T0 - 78 * HOUR),
+    },
+    {
+      name: 'a project that starts off the grid and skips the next midnight',
+      rows: rowsOf('b', (t) => t >= T0 - 30 * HOUR && t !== T0 - DAY),
+    },
+    {
+      name: 'a project that skipped the latest snapshot of the slowest one',
+      rows: [
+        ...rowsOf('b', (t) => t !== T0 - 6 * HOUR),
+        ...rowsOf('c', (t) => t <= T0 - 6 * HOUR),
+      ],
+      projects: [project('c', 'all')],
+      readsSkipped: true,
+    },
+    {
+      name: 'a project without values',
+      rows: rowsOf('b', always),
+      projects: [
+        { ...project('c', 'all'), sinceTimestamp: UnixTime(T0 - 50 * DAY) },
+      ],
+      readsSkipped: true,
+    },
+    {
+      name: 'a project that migrated between two points',
+      rows: [
+        ...rowsOf('b', always),
+        ...rowsOf('c', (t) => t <= T0 - 9 * DAY - 6 * HOUR),
+      ],
+      projects: [project('c', 'all', T0 - 9 * DAY - 6 * HOUR)],
+    },
+  ]
+
+  for (const { name, rows, projects = [], readsSkipped } of cases) {
+    it(`draws the same chart from fewer rows: ${name}`, async () => {
+      const allRows = [...rowsOf('a', always), ...rows]
+      const allProjects = [
+        project('a', 'all'),
+        project('b', 'all'),
+        ...projects,
+      ]
+      const table = fakeTokenValues(allRows)
+
+      const chart = await readPostQuantumTvsChart(
+        mockObject<Database>({ tvsTokenValue: table }),
+        allProjects,
+        SERIES,
+        RANGE,
+        END,
+      )
+
+      expect(chart).toEqual(
+        buildPostQuantumTvsChart(allRows, allProjects, SERIES, RANGE, END),
+      )
+      const [, timestamps = []] =
+        table.getSummaryValuesAtTimestampsPerProject.calls[0]?.args ?? []
+      // At most each project's start, the latest complete point and the end
+      expect(timestamps.filter(isOffGrid).length).toBeLessThanOrEqual(5)
+      expect(
+        table.getSummedByTimestampWithProjectsRangesPerProject.calls.length,
+      ).toEqual(readsSkipped ? 1 : 0)
+    })
+  }
+
+  function fakeTokenValues(rows: ReturnType<typeof record>[]) {
+    const within = (from: number | null, to: number | null) =>
+      rows.filter(
+        (r) =>
+          r.timestamp >= (from ?? 0) &&
+          r.timestamp <= (to ?? Number.POSITIVE_INFINITY),
+      )
+    return mockObject<Database['tvsTokenValue']>({
+      getTimestampBoundsPerProject: mockFn<
+        Database['tvsTokenValue']['getTimestampBoundsPerProject']
+      >().executes(async (projects, from, to) =>
+        projects.flatMap(({ projectId }) => {
+          const timestamps = within(from, to)
+            .filter((r) => r.projectId === projectId)
+            .map((r) => r.timestamp)
+          return timestamps.length === 0
+            ? []
+            : [
+                {
+                  projectId,
+                  first: UnixTime(Math.min(...timestamps)),
+                  latest: UnixTime(Math.max(...timestamps)),
+                },
+              ]
+        }),
+      ),
+      getSummaryValuesAtTimestampsPerProject: mockFn<
+        Database['tvsTokenValue']['getSummaryValuesAtTimestampsPerProject']
+      >().executes(async (_, timestamps) =>
+        rows.filter((r) => timestamps.includes(r.timestamp)),
+      ),
+      getSummedByTimestampWithProjectsRangesPerProject: mockFn<
+        Database['tvsTokenValue']['getSummedByTimestampWithProjectsRangesPerProject']
+      >().executes(async (_, from, to) =>
+        within(from, to).map((r) => ({
+          ...r,
+          canonical: 0,
+          customCanonical: 0,
+          external: 0,
+          native: 0,
+          ether: 0,
+          stablecoin: 0,
+          btc: 0,
+          rwaRestricted: 0,
+          rwaPublic: 0,
+          other: 0,
+        })),
+      ),
+    })
+  }
 })
 
 function record(projectId: string, timestamp: number, value: number) {

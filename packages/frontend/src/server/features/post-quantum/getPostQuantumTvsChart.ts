@@ -1,5 +1,7 @@
+import type { Database } from '@l2beat/database'
 import { ProjectId, UnixTime } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
+import uniq from 'lodash/uniq'
 import { env } from '~/env'
 import {
   POST_QUANTUM_CATEGORIES,
@@ -52,6 +54,12 @@ interface TvsProjectRange {
   untilTimestamp?: UnixTime
 }
 
+interface TvsRecord {
+  projectId: string
+  timestamp: number
+  value: number
+}
+
 const EMPTY: PostQuantumTvsChartData = {
   series: [],
   chart: [],
@@ -93,28 +101,97 @@ export async function getPostQuantumTvsChart({
     return getMockPostQuantumTvsChart(range, series, category)
   }
 
-  const records =
-    await getDb().tvsTokenValue.getSummedByTimestampWithProjectsRangesPerProject(
+  const db = getDb()
+  // One snapshot for all its queries: a cleanup that lands between them could
+  // drop a point or a gap.
+  const chart = await db.transaction(
+    () => readPostQuantumTvsChart(db, projects, series, range, UnixTime.now()),
+    'repeatable read',
+  )
+  return category === undefined
+    ? chart
+    : groupSmallSeries(chart, POST_QUANTUM_TVS_MAX_PROJECTS)
+}
+
+/**
+ * Reads only the values the chart shows. The hourly and six-hourly rows
+ * between a daily chart's points are most of the table's recent rows.
+ */
+export async function readPostQuantumTvsChart(
+  db: Pick<Database, 'tvsTokenValue'>,
+  projects: TvsProjectRange[],
+  series: PostQuantumTvsSeries[],
+  range: ChartRange,
+  now: UnixTime,
+): Promise<PostQuantumTvsChartData> {
+  const build = (records: TvsRecord[]) =>
+    buildPostQuantumTvsChart(records, projects, series, range, now)
+
+  const bounds = await db.tvsTokenValue.getTimestampBoundsPerProject(
+    projects,
+    range[0],
+    range[1],
+    { excludeRwaRestrictedTokens: true },
+  )
+  if (bounds.length === 0) return build([])
+
+  const first = UnixTime(Math.min(...bounds.map((b) => b.first)))
+  const last = UnixTime(Math.max(...bounds.map((b) => b.latest)))
+  const completeUntil = Math.min(last, getCompleteUntil(projects, bounds))
+  const readUntil = UnixTime(Math.max(first, completeUntil))
+  const records = await db.tvsTokenValue.getSummaryValuesAtTimestampsPerProject(
+    projects,
+    uniq([
+      ...generateTimestamps([first, readUntil], rangeToResolution(range)),
+      // Off the grid, the chart still needs where each project starts, the
+      // latest point that can be complete, and where the records end.
+      ...bounds.map((b) => b.first),
+      readUntil,
+      last,
+    ]),
+    { excludeRwaRestrictedTokens: true },
+  )
+
+  const chart = build(records)
+  const unreadFrom =
+    chart.syncedUntil === undefined ? first : UnixTime(chart.syncedUntil + 1)
+  if (unreadFrom > completeUntil) return chart
+
+  // A project skipped the snapshot at `completeUntil`, so the latest complete
+  // one may be any before it, off the grid too.
+  const skipped =
+    await db.tvsTokenValue.getSummedByTimestampWithProjectsRangesPerProject(
       projects,
-      range[0],
-      range[1],
+      unreadFrom,
+      UnixTime(completeUntil),
       {
         forSummary: true,
         excludeAssociatedTokens: false,
         excludeRwaRestrictedTokens: true,
       },
     )
+  return build([
+    ...records.filter(
+      (r) => r.timestamp < unreadFrom || r.timestamp > completeUntil,
+    ),
+    ...skipped,
+  ])
+}
 
-  const chart = buildPostQuantumTvsChart(
-    records,
-    projects,
-    series,
-    range,
-    UnixTime.now(),
+/**
+ * No later point is complete: a project that has not migrated is expected
+ * there, and its values have ended, or never started.
+ */
+function getCompleteUntil(
+  projects: TvsProjectRange[],
+  bounds: { projectId: string; latest: UnixTime }[],
+): number {
+  const latestOf = new Map(bounds.map((b) => [b.projectId, b.latest]))
+  return Math.min(
+    ...projects
+      .filter((p) => p.untilTimestamp === undefined)
+      .map((p) => latestOf.get(p.projectId) ?? p.sinceTimestamp - 1),
   )
-  return category === undefined
-    ? chart
-    : groupSmallSeries(chart, POST_QUANTUM_TVS_MAX_PROJECTS)
 }
 
 /** The categories, or one category's projects, that have value to show. */
@@ -138,7 +215,7 @@ function getSeries(
  * project that never reported must not drop out of the total unnoticed.
  */
 export function buildPostQuantumTvsChart(
-  records: { projectId: string; timestamp: number; value: number }[],
+  records: TvsRecord[],
   projects: TvsProjectRange[],
   series: PostQuantumTvsSeries[],
   range: ChartRange,
