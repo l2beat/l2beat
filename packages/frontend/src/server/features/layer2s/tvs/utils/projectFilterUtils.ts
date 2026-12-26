@@ -21,8 +21,10 @@ export function createTvsProjectsFilter(
   switch (filter.type) {
     case 'layer2':
       return (project) => !!project.scalingInfo
-    case 'projects':
-      return (project) => new Set(filter.projectIds).has(project.id)
+    case 'projects': {
+      const projectIds = new Set(filter.projectIds)
+      return (project) => projectIds.has(project.id)
+    }
     case 'rollups':
       return (project) =>
         !!project.scalingInfo &&

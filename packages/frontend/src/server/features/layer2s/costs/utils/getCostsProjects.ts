@@ -43,8 +43,10 @@ function filterToCondition(
         p.scalingInfo.type === 'Validium' || p.scalingInfo.type === 'Optimium'
     case 'others':
       return (p) => p.scalingInfo.type === 'Other'
-    case 'projects':
-      return (p) => new Set(filter.projectIds).has(p.id)
+    case 'projects': {
+      const projectIds = new Set(filter.projectIds)
+      return (p) => projectIds.has(p.id)
+    }
     default:
       assertUnreachable(filter)
   }
