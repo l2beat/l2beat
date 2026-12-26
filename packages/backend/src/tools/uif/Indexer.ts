@@ -425,7 +425,7 @@ export abstract class Indexer {
   private async executeSetSafeHeight(
     effect: SetSafeHeightEffect,
   ): Promise<void> {
-    this.logger.info('Setting safe height', { safeHeight: effect.safeHeight })
+    this.logger.debug('Setting safe height', { safeHeight: effect.safeHeight })
     this.children.forEach((child) =>
       child.notifyUpdate(this, effect.safeHeight),
     )
