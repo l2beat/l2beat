@@ -117,6 +117,27 @@ describe(LiquidStakingIndexer.name, () => {
     expect(await save()).toEqual(start + 23 * UnixTime.HOUR)
   })
 
+  // The hourly run must stay free of extra queries, so only an update of
+  // several hours may ask for stored blocks.
+  it('reuses stored blocks in a backfill but not in the hourly run', async () => {
+    const { indexer, reuseStoredBlocks } = createIndexer(wbeth, [
+      ok(1n),
+      ok(2n),
+      ok(3n),
+      ok(4n),
+    ])
+    const { configurations } = indexer.options
+
+    await indexer.multiUpdate(start + 1, start + UnixTime.HOUR, configurations)
+    expect(reuseStoredBlocks).not.toHaveBeenCalled()
+
+    await indexer.multiUpdate(start, start + 3 * UnixTime.DAY, configurations)
+    expect(reuseStoredBlocks).toHaveBeenOnlyCalledWith(
+      start,
+      UnixTime(start + 23 * UnixTime.HOUR),
+    )
+  })
+
   it('retries a paused rate read directly and keeps the multicall quote', async () => {
     const { indexer, snapshots, rpc } = createIndexer(liquidCollective, [
       { success: false, data: Bytes.fromHex('0x2514f7d4') },
@@ -172,6 +193,7 @@ function createIndexer(
     upsertMany: mockFn().resolvesTo(0),
   })
   const rpc = { call: mockFn(), multicall: mockFn().resolvesTo(responses) }
+  const reuseStoredBlocks = mockFn().returns(undefined)
   const indexer = new LiquidStakingIndexer(
     {
       parents: [],
@@ -191,9 +213,10 @@ function createIndexer(
         getBlockNumberAtOrBefore: mockFn(async (timestamp: UnixTime) =>
           Number(timestamp),
         ),
+        reuseStoredBlocks,
       },
     },
     Logger.SILENT,
   )
-  return { indexer, snapshots, rpc }
+  return { indexer, snapshots, rpc, reuseStoredBlocks }
 }

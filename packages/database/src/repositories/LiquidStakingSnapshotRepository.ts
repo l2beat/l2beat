@@ -129,6 +129,28 @@ export class LiquidStakingSnapshotRepository extends BaseRepository {
     return rows.map(toRecord)
   }
 
+  /** One entry per hour, or more where the projects' blocks differ. */
+  async getBlockNumbersInRange(
+    projectIds: string[],
+    fromInclusive: UnixTime,
+    toInclusive: UnixTime,
+  ): Promise<{ timestamp: UnixTime; blockNumber: number }[]> {
+    if (projectIds.length === 0) return []
+
+    const rows = await this.db
+      .selectFrom('LiquidStakingSnapshot')
+      .select(['timestamp', 'blockNumber'])
+      .distinct()
+      .where('projectId', 'in', projectIds)
+      .where('timestamp', '>=', UnixTime.toDate(fromInclusive))
+      .where('timestamp', '<=', UnixTime.toDate(toInclusive))
+      .execute()
+    return rows.map((row) => ({
+      timestamp: UnixTime.fromDate(row.timestamp),
+      blockNumber: row.blockNumber,
+    }))
+  }
+
   /** The ones of `projectIds` with a snapshot at or after `since`. */
   async getProjectIdsWithSnapshotsSince(
     projectIds: string[],

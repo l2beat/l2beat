@@ -65,6 +65,32 @@ describeDatabase(LiquidStakingSnapshotRepository.name, (db) => {
     ).toEqual([record('a', 0), record('a', 24)])
   })
 
+  // A backfill checks each block returned on chain, so the shared ones must
+  // come once and the conflicting ones must all come.
+  it('gets each different block of the hours in a range once', async () => {
+    const conflicting = { ...record('b', 3), blockNumber: 33 }
+    await repository.upsertMany([
+      record('a', 1),
+      record('a', 2),
+      record('b', 2),
+      record('a', 3),
+      conflicting,
+      record('a', 4),
+    ])
+
+    expect(
+      await repository.getBlockNumbersInRange(
+        ['project-a', 'project-b'],
+        UnixTime(2 * UnixTime.HOUR),
+        UnixTime(3 * UnixTime.HOUR),
+      ),
+    ).toEqualUnsorted([
+      { timestamp: UnixTime(2 * UnixTime.HOUR), blockNumber: 2 },
+      { timestamp: UnixTime(3 * UnixTime.HOUR), blockNumber: 3 },
+      { timestamp: UnixTime(3 * UnixTime.HOUR), blockNumber: 33 },
+    ])
+  })
+
   it('gets the projects with a snapshot since a time', async () => {
     await repository.upsertMany([
       record('a', 1),
