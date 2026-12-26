@@ -1,6 +1,7 @@
 import { trpcTransformer } from '@l2beat/shared-pure'
 import { createTRPCClient, httpBatchLink } from '@trpc/client'
 import type { AppRouter } from './trpc/appRouter'
+import { fetchExpectingJson } from './utils/fetchExpectingJson'
 
 export interface TokenClientConfig {
   apiUrl: string
@@ -30,6 +31,7 @@ export function getTokenDbClient(config: TokenClientConfig) {
         headers() {
           return headers
         },
+        fetch: (input, init) => fetchExpectingJson(input, init),
       }),
     ],
   })
