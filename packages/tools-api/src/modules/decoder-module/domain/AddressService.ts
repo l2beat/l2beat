@@ -147,7 +147,11 @@ function getLifetimeMs(code: unknown, contractInfo?: ContractInfo): number {
   if (typeof code !== 'string') return 0
 
   const isContract = code !== '0x' && !code.startsWith(DELEGATED_WALLET_PREFIX)
+  // An empty ABI can mean that Etherscan sent one we could not parse.
   const isSettled =
-    isContract && contractInfo?.verified && !contractInfo.implementation
+    isContract &&
+    contractInfo?.verified &&
+    contractInfo.abi.length > 0 &&
+    !contractInfo.implementation
   return isSettled ? VERIFIED_LIFETIME_MS : CHANGEABLE_LIFETIME_MS
 }

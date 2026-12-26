@@ -27,6 +27,8 @@ export class LookupCache<T> {
   }
 
   private start(key: string, load: () => Promise<Expiring<T>>): Entry<T> {
+    // Counted from the start: a lookup can queue for long after its first read.
+    const startedAt = Date.now()
     const loading = load()
     const entry: Entry<T> = {
       value: loading.then(({ value }) => value),
@@ -34,7 +36,7 @@ export class LookupCache<T> {
     }
     loading.then(
       ({ lifetimeMs }) => {
-        entry.expiresAt = Date.now() + lifetimeMs
+        entry.expiresAt = startedAt + lifetimeMs
       },
       () => {
         // The key may already hold a newer lookup, if this one was evicted.

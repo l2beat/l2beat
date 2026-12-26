@@ -36,14 +36,18 @@ describe(LookupCache.name, () => {
     expect(load).toHaveBeenCalledTimes(1)
   })
 
-  // A stale answer is worse than a slow one here. Reads just before and at the
-  // end of the lifetime, which starts when the load settles.
+  // A stale answer is worse than a slow one here. The load takes 40 of the 100
+  // ms, since what it read first is already that old when it settles. Reads
+  // just before and at the end of the lifetime.
   it('loads again once the lifetime is over', async () => {
     const cache = new LookupCache<string>(10)
-    const load = mockFn(async () => ({ value: 'A', lifetimeMs: 100 }))
+    const load = mockFn(async () => {
+      now += 40
+      return { value: 'A', lifetimeMs: 100 }
+    })
 
     await cache.get('a', load)
-    now += 99
+    now += 59
     await cache.get('a', load)
     expect(load).toHaveBeenCalledTimes(1)
 

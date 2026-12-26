@@ -117,6 +117,11 @@ describe(AddressService.name, () => {
         minutes: 5,
       },
       {
+        name: 'keeps verified source without an ABI for 5 minutes, it may be unreadable',
+        upstream: { code: '0x60', contract: { ...VERIFIED, abi: [] } },
+        minutes: 5,
+      },
+      {
         name: 'keeps a proxy for 5 minutes, it may get upgraded',
         upstream: {
           code: '0x60',
