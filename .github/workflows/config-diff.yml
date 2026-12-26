@@ -4,10 +4,11 @@ on:
   pull_request:
 
 # A new push cancels the diff of the push before it, whose report it replaces.
-# A rerun cancels nothing, as it may be of an older push than the one running
+# A rerun gets a group of its own, so it neither cancels nor is cancelled: it
+# may be of an older push than the one running
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-  cancel-in-progress: ${{ github.run_attempt == 1 }}
+  group: ${{ github.workflow }}-${{ github.run_attempt == 1 && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
