@@ -24,8 +24,10 @@ on:
         required: true
         default: true
         type: boolean
+  # GitHub starts scheduled runs up to ~10 minutes late, so aim for the start
+  # of the 45-55 window instead of waiting for it on a runner
   schedule:
-    - cron: "30 * * * *"
+    - cron: "45 * * * *"
 
 jobs:
   check-time:
