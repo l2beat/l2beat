@@ -19,8 +19,6 @@
       "!!**/biome.json"
     ]
   },
-  "formatter": { "enabled": false },
-  "assist": { "enabled": false },
   "linter": {
     "rules": {
       "recommended": false,
