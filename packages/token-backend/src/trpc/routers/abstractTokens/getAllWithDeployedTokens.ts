@@ -44,7 +44,10 @@ export async function getAllWithDeployedTokens(tokenDb: TokenDatabase) {
 export async function getAllWithDeployedTokensVersion(
   tokenDb: TokenDatabase,
 ): Promise<string> {
-  const abstractTokens = await tokenDb.abstractToken.getVersion()
-  const deployedTokens = await tokenDb.deployedToken.getVersion()
-  return `${abstractTokens}:${deployedTokens}`
+  // One snapshot, because two could add up to a state that never existed.
+  return await tokenDb.transaction(async () => {
+    const abstractTokens = await tokenDb.abstractToken.getVersion()
+    const deployedTokens = await tokenDb.deployedToken.getVersion()
+    return `${abstractTokens}:${deployedTokens}`
+  }, 'repeatable read')
 }

@@ -162,6 +162,7 @@ describe('abstractTokensRouter', () => {
       const read = (abstractVersion: string, deployedVersion: string) =>
         createRouter(
           mockObject<TokenDatabase>({
+            transaction: async (callback) => await callback(),
             abstractToken: mockObject<TokenDatabase['abstractToken']>({
               getVersion: mockFn().resolvesTo(abstractVersion),
             }),
