@@ -3,6 +3,12 @@ name: Diff
 on:
   pull_request:
 
+# A skipped run ends in seconds, so without this an older run that is still
+# building could overwrite the newer run's comment
+concurrency:
+  group: config-diff-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   pull-requests: write # For commenting on PRs
