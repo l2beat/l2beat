@@ -41,8 +41,13 @@ export function holdPinnedCells(
 
   const hold = () => {
     const cells = getPinnedCells(scroller)
+    if (cells.length > MAX_CELLS) {
+      // Counting them again on every scroll would slow the longest tables more
+      stopListening()
+      return
+    }
     const cell = cells.find((cell) => cell.getClientRects().length > 0)
-    if (!cell || cells.length > MAX_CELLS) return
+    if (!cell) return
     const left = getLeftWithin(scroller, cell)
     root.setAttribute(HELD_ATTRIBUTE, '')
     // Asking for the animation also starts it now, before this frame moves
@@ -60,7 +65,10 @@ export function holdPinnedCells(
   }
   const giveUp = () => {
     hasGivenUp = true
-    root.removeAttribute(HELD_ATTRIBUTE)
+    // Other tables on the page rely on the same animation
+    for (const held of document.querySelectorAll(`[${HELD_ATTRIBUTE}]`)) {
+      held.removeAttribute(HELD_ATTRIBUTE)
+    }
   }
 
   const onScroll = (event: Event) => {
@@ -81,9 +89,12 @@ export function holdPinnedCells(
     capture: true,
     passive: true,
   })
+  const stopListening = () =>
+    document.removeEventListener('scroll', onScroll, { capture: true })
+
   return () => {
     cancelAnimationFrame(checkFrame)
-    document.removeEventListener('scroll', onScroll, { capture: true })
+    stopListening()
     root.removeAttribute(HELD_ATTRIBUTE)
   }
 }

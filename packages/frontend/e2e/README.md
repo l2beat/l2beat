@@ -23,14 +23,15 @@ slowest one. That is about 1.5 min now.
     `nav-perf`, which count the JS chunks a page loads when someone navigates
     to it, in `token-graph-perf`, which count what dragging and pinching the
     token graph costs on a phone and check that a pinch leaves it sharp, and
-    in `blobs-webkit-perf` and `table-scroll-webkit-perf`, which run in WebKit
-    to catch what only Safari slows down on. Tests running beside them push
-    those counts up, so they run one at a time (`workers: 1`) after the rest.
-    CI splits them over two runners by folder (see below); the second installs WebKit
+    in `blobs-webkit-perf`, which runs in WebKit to catch what only Safari
+    slows down on. Tests running beside them push those counts up, so they
+    run one at a time (`workers: 1`) after the rest. CI splits them over
+    two runners by folder (see below); the second installs WebKit
     (`webkit: true` in its matrix entry). Locally, run
     `pnpm exec playwright install webkit` once. `project-page-webkit-perf`
     is no ratchet: it is here for WebKit, and checks that Safari does not
-    scroll a project page by itself.
+    scroll a project page by itself. `table-scroll-webkit-perf` counts the
+    sticky cells that slow Safari down while a page with a table scrolls.
   - `blobs perf`: the ratchet in `blobs-perf`. It watches the chain for a few
     12 s slots, so it takes about 50 s however fast the machine is.
 - The `test-e2e-shard` job in `/.github/workflows/ci.yml` has one matrix entry
