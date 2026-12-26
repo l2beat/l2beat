@@ -5,6 +5,7 @@ import { assert, type UnixTime } from '@l2beat/shared-pure'
 import { Indexer } from '../../../tools/uif/Indexer'
 import { INDEXER_NAMES } from '../../../tools/uif/indexerIdentity'
 import { ManagedMultiIndexer } from '../../../tools/uif/multi/ManagedMultiIndexer'
+import type { ConfigurationsDiff } from '../../../tools/uif/multi/mergeConfigurations'
 import type {
   Configuration,
   ManagedMultiIndexerOptions,
@@ -21,6 +22,7 @@ import {
 } from '../tools/extractPricesAndAmounts'
 import { getSummedEscrowBalances } from '../tools/getSummedEscrowBalances'
 import type { SyncOptimizer } from '../tools/SyncOptimizer'
+import { touchTokenValues } from '../tools/touchTokenValues'
 
 interface TokenValueIndexerDeps
   extends Omit<ManagedMultiIndexerOptions<TvsToken>, 'name'> {
@@ -97,6 +99,11 @@ export class TokenValueIndexer extends ManagedMultiIndexer<TvsToken> {
 
     return async () => {
       const syncedUntil = timestamps[timestamps.length - 1]
+      // Nothing waits for the first state to be saved, so try again if it is not
+      assert(
+        await touchTokenValues(this.$.db, this.$.project),
+        'Indexer state not saved yet',
+      )
       await this.$.db.syncMetadata.updateSyncedUntil(
         'tvs',
         tokenIds,
@@ -111,6 +118,17 @@ export class TokenValueIndexer extends ManagedMultiIndexer<TvsToken> {
 
       return syncedUntil
     }
+  }
+
+  /**
+   * Wipes and trims run in here. Touches before the first write, like a save,
+   * so that an instance still running during a deploy cannot deadlock with it.
+   */
+  override async updateSavedConfigurations(diff: ConfigurationsDiff<TvsToken>) {
+    await this.$.db.transaction(async () => {
+      await touchTokenValues(this.$.db, this.$.project)
+      await super.updateSavedConfigurations(diff)
+    })
   }
 
   override async wipeData(configurations: WipeRemovalConfiguration[]) {

@@ -37,6 +37,34 @@ describeDatabase(TokenMetadataRepository.name, (db) => {
     })
   })
 
+  // Why: the website keeps sums that depend on the category and isAssociated
+  // of each token for as long as the version is the same.
+  describe(TokenMetadataRepository.prototype.getVersion.name, () => {
+    it('changes only when the records are replaced', async () => {
+      const token = {
+        projectId: 'a',
+        tokenId: 'a-ETH',
+        source: 'canonical' as const,
+        category: 'ether' as const,
+        isAssociated: true,
+      }
+      await repository.insertMany([token])
+      const before = await repository.getVersion()
+      expect(await repository.getVersion()).toEqual(before)
+
+      await db.transaction(async () => {
+        await repository.deleteAll()
+        await repository.insertMany([{ ...token, isAssociated: false }])
+      })
+
+      expect(await repository.getVersion()).not.toEqual(before)
+    })
+
+    it('returns undefined without records', async () => {
+      expect(await repository.getVersion()).toEqual(undefined)
+    })
+  })
+
   afterEach(async () => {
     await repository.deleteAll()
   })
