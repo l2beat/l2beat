@@ -1,5 +1,5 @@
 import { trpcTransformer } from '@l2beat/shared-pure'
-import { createTRPCClient, httpBatchLink } from '@trpc/client'
+import { createTRPCClient, httpBatchLink, TRPCClientError } from '@trpc/client'
 import type { AppRouter } from './trpc/appRouter'
 
 export interface TokenClientConfig {
@@ -33,4 +33,17 @@ export function getTokenDbClient(config: TokenClientConfig) {
       }),
     ],
   })
+}
+
+/**
+ * True only when a token-backend answered that it has no such procedure, as
+ * one deployed before the procedure was added does. A 404 from a proxy has no
+ * tRPC error data, so it does not count.
+ */
+export function isProcedureMissing(error: unknown, path: string): boolean {
+  return (
+    error instanceof TRPCClientError &&
+    error.data?.code === 'NOT_FOUND' &&
+    error.data.path === path
+  )
 }
