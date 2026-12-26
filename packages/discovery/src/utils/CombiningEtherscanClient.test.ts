@@ -31,17 +31,40 @@ describe(CombiningEtherscanClient.name, () => {
       )
     })
 
-    it('still returns an unverified source when another explorer fails', async () => {
-      for (const answers of [
-        { [PRIMARY]: 400, [FALLBACK]: 404 },
-        { [PRIMARY]: 404, [FALLBACK]: 400 },
-      ]) {
-        const { client } = setup(answers)
+    // Why: an outage of the first explorer read as "unverified" because the
+    // fallback did not know the contract
+    it('throws when the first explorer fails and the fallback has no verified source', async () => {
+      const { client } = setup({ [PRIMARY]: 400, [FALLBACK]: 404 })
 
-        const source = await client.getContractSource(ADDRESS)
+      await expect(client.getContractSource(ADDRESS)).toBeRejectedWith(
+        `No client could fetch contract source of ${ADDRESS}: sourcify: HTTP 400`,
+      )
+    })
 
-        expect(source.isVerified).toEqual(false)
-      }
+    it('returns the verified source of the fallback when the first explorer fails', async () => {
+      const { client } = setup({ [PRIMARY]: 400, [FALLBACK]: 'Fallback' })
+
+      const source = await client.getContractSource(ADDRESS)
+
+      expect(source.isVerified).toEqual(true)
+      expect(source.name).toEqual('Fallback')
+      expect(source.explorer).toEqual(`sourcify:${FALLBACK}`)
+    })
+
+    it('returns an unverified source when the first explorer has none and the fallback fails', async () => {
+      const { client } = setup({ [PRIMARY]: 404, [FALLBACK]: 400 })
+
+      const source = await client.getContractSource(ADDRESS)
+
+      expect(source.isVerified).toEqual(false)
+    })
+
+    it('returns an unverified source when no explorer has a verified one', async () => {
+      const { client } = setup({ [PRIMARY]: 404, [FALLBACK]: 404 })
+
+      const source = await client.getContractSource(ADDRESS)
+
+      expect(source.isVerified).toEqual(false)
     })
   })
 

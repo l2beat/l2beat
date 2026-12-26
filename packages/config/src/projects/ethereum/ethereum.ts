@@ -799,6 +799,7 @@ export const ethereum: BaseProject = {
     ],
     apis: [
       { type: 'etherscan', chainId },
+      { type: 'sourcify', chainId },
       { type: 'blockscoutV2', url: 'https://eth.blockscout.com/api/v2' },
       { type: 'rpc', url: 'https://ethereum-rpc.publicnode.com' },
     ],

@@ -74,9 +74,10 @@ export class SourcifyClient implements IEtherscanClient {
       isVerified: true,
       abi,
       solidityVersion: result.compilation.compilerVersion,
-      constructorArguments:
-        result.creationBytecode.transformationValues?.constructorArguments ??
-        '',
+      // Without the 0x prefix, as Etherscan returns them
+      constructorArguments: (
+        result.creationBytecode.transformationValues?.constructorArguments ?? ''
+      ).replace(/^0x/, ''),
       remappings: result.compilation.compilerSettings.remappings ?? [],
       libraries: {},
       files,
