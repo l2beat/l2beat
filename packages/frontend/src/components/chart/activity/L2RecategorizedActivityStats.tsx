@@ -1,6 +1,5 @@
 import { formatActivityCount } from '@l2beat/shared-pure'
 import { useQuery } from '@tanstack/react-query'
-import { Skeleton } from '~/components/core/Skeleton'
 import {
   Tooltip,
   TooltipContent,
@@ -13,8 +12,6 @@ import {
 } from '~/pages/layer2s/activity/components/ActivityMetricContext'
 import type { L2ActivityEntry } from '~/server/features/layer2s/activity/getL2ActivityEntries'
 import { useTRPC } from '~/trpc/React'
-import { StatCard } from '../stats/StatCard'
-import { StatsGrid } from '../stats/StatsGrid'
 
 interface Props {
   entries: L2ActivityEntry[]
@@ -24,7 +21,7 @@ export function L2RecategorizedActivityStats({ entries }: Props) {
   const trpc = useTRPC()
   const { metric } = useActivityMetricContext()
 
-  const { data: stats, isLoading } = useQuery(
+  const { data: stats } = useQuery(
     trpc.activity.chartStats.queryOptions({
       filter: {
         type: 'projects',
@@ -32,35 +29,36 @@ export function L2RecategorizedActivityStats({ entries }: Props) {
       },
     }),
   )
-
+  const values = stats?.[metric]
+  const categories = [
+    'rollups',
+    'validiumsAndOptimiums',
+    'others',
+    'ethereum',
+  ] as const
   return (
-    <StatsGrid className="my-2">
-      <Stat
-        type="rollups"
-        metric={metric}
-        value={stats?.[metric].rollups}
-        scalingFactor={stats?.[metric].scalingFactor}
-        isLoading={isLoading}
-      />
-      <Stat
-        type="validiumsAndOptimiums"
-        metric={metric}
-        value={stats?.[metric].validiumsAndOptimiums}
-        isLoading={isLoading}
-      />
-      <Stat
-        type="others"
-        metric={metric}
-        value={stats?.[metric].others}
-        isLoading={isLoading}
-      />
-      <Stat
-        type="ethereum"
-        metric={metric}
-        value={stats?.[metric].ethereum}
-        isLoading={isLoading}
-      />
-    </StatsGrid>
+    <div className="flex flex-wrap gap-x-5 gap-y-2 border-divider border-y py-3 text-xs tabular-nums">
+      {categories.map((key) => (
+        <div key={key} className="flex items-center gap-1.5">
+          <span
+            className="size-2 rounded-sm"
+            style={{ background: statsMeta[key].color }}
+          />
+          {statsMeta[key].label}
+          <strong>{values ? formatActivityCount(values[key]) : '—'}</strong>
+        </div>
+      ))}
+      {values && values.scalingFactor > 0 && (
+        <p className="w-full text-secondary leading-5">
+          Over the last 7 days, Ethereum and rollups processed{' '}
+          <strong className="text-primary">
+            {Number(values.scalingFactor.toFixed(2))}×
+          </strong>{' '}
+          as many {metric === 'tps' ? 'transactions' : 'user operations'} as
+          Ethereum alone. <ScalingFactorTooltip metric={metric} />
+        </p>
+      )}
+    </div>
   )
 }
 
@@ -72,7 +70,7 @@ const statsMeta = {
   },
   validiumsAndOptimiums: {
     label: 'Validiums & Optimiums',
-    color: 'var(--chart-teal)',
+    color: 'var(--chart-cyan)',
   },
   others: {
     label: 'Others',
@@ -84,71 +82,22 @@ const statsMeta = {
   },
 }
 
-function Stat({
-  type,
-  metric,
-  value,
-  scalingFactor,
-  isLoading,
-}: {
-  type: 'rollups' | 'validiumsAndOptimiums' | 'others' | 'ethereum'
-  metric: ActivityMetric
-  value: number | undefined
-  scalingFactor?: number
-  isLoading: boolean
-}) {
-  const scalingFactorFooter =
-    scalingFactor !== undefined ? (
-      <div className="flex items-center gap-1 pt-1 text-secondary">
-        <div className="text-label-value-13 lg:text-label-value-14">
-          <span className="font-normal">Scaling factor: </span>
-          <span className="font-bold">{scalingFactor.toFixed(2)}x</span>
-        </div>
-        <ScalingFactorTooltip metric={metric} />
-      </div>
-    ) : undefined
-
-  return (
-    <StatCard
-      color={statsMeta[type].color}
-      title={statsMeta[type].label}
-      isLoading={isLoading}
-      footer={
-        type !== 'rollups' ? undefined : isLoading ? (
-          <Skeleton className="mt-1 h-3 w-24 md:mt-2 md:w-48" />
-        ) : (
-          scalingFactorFooter
-        )
-      }
-    >
-      <div className="flex min-h-[23px] items-center justify-center md:min-h-7">
-        <div className="whitespace-nowrap font-semibold text-heading-20 tabular-nums tracking-[-0.02em] md:text-heading-24">
-          {value !== undefined ? formatActivityCount(value) : 'No data'}
-        </div>
-      </div>
-    </StatCard>
-  )
-}
-
 function ScalingFactorTooltip({ metric }: { metric: ActivityMetric }) {
   return (
     <Tooltip>
       <TooltipTrigger aria-label="About the scaling factor">
-        <InfoIcon className="size-3 fill-current" />
+        <InfoIcon className="size-3 fill-link" />
       </TooltipTrigger>
       <TooltipContent>
         <div className="flex flex-col gap-2">
-          <div className="text-heading-16">What is the scaling factor?</div>
-
+          <div className="font-semibold">What is the scaling factor?</div>
           <div>
-            {`How many more ${metric === 'tps' ? 'transactions' : 'operations'} are settled by Ethereum if we take into
-              account projects listed below.`}
+            It compares 7 days of{' '}
+            {metric === 'tps' ? 'transactions' : 'user operations'} on Ethereum
+            and the selected rollups with Ethereum alone.
           </div>
-          <div className="flex flex-col gap-1">
-            <div className="font-bold text-paragraph-12">Exact formula:</div>
-            <div className="text-paragraph-12">
-              {`(project ${metric}/7d + ETH ${metric}/7d) / ETH ${metric}/7d`}
-            </div>
+          <div className="font-bold text-sm">
+            (Ethereum + rollups) / Ethereum
           </div>
         </div>
       </TooltipContent>
