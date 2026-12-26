@@ -30,7 +30,8 @@ slowest one. That is about 1.5 min now.
     (`webkit: true` in its matrix entry). Locally, run
     `pnpm exec playwright install webkit` once. `project-page-webkit-perf`
     is no ratchet: it is here for WebKit, and checks that Safari does not
-    scroll a project page by itself.
+    scroll a project page by itself. `table-scroll-webkit-perf` counts the
+    sticky cells that slow Safari down while a page with a table scrolls.
   - `blobs perf`: the ratchet in `blobs-perf`. It watches the chain for a few
     12 s slots, so it takes about 50 s however fast the machine is.
 - The `test-e2e-shard` job in `/.github/workflows/ci.yml` has one matrix entry

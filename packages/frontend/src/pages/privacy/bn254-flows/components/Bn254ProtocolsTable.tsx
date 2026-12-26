@@ -45,13 +45,13 @@ export const PINNED_COLUMN_PROPS = {
   style: getLeftPinnedCellStyles(0, 0, true),
   className: 'bg-surface-primary',
   ...NOT_A_FOOTER_PROPS,
+  [PINNED_CELL_ATTRIBUTE]: '',
 }
 
 export const PINNED_HEAD_PROPS = {
   ...PINNED_COLUMN_PROPS,
   // Starts where the logos below it start.
   className: 'bg-surface-primary first:pl-3',
-  [PINNED_CELL_ATTRIBUTE]: '',
 }
 
 const COLUMNS: {

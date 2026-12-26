@@ -39,10 +39,7 @@ import {
   getBasicTableGroupedHeaderCellClassName,
   getBasicTableHeaderCellClassName,
 } from './utils/classNames'
-import {
-  getPinnedCellProps,
-  getPinnedHeaderCellProps,
-} from './utils/commonPinningStyles'
+import { getPinnedCellProps } from './utils/commonPinningStyles'
 import { getBasicTableAdditionalRowIndex } from './utils/getBasicTableAdditionalRowIndex'
 import { getBasicTableGroupParams } from './utils/getBasicTableGroupParams'
 import { getBasicTableHeaderSections } from './utils/getBasicTableHeaderSections'
@@ -204,7 +201,7 @@ function BasicTableGroupedHeaderRow<T>({
                   hasHeader: !!header.column.columnDef.header,
                   isPinned: header.column.getIsPinned() !== false,
                 })}
-                {...getPinnedHeaderCellProps(header.column)}
+                {...getPinnedCellProps(header.column)}
               >
                 {!header.isPlaceholder &&
                   !!header.column.columnDef.header &&
@@ -257,7 +254,7 @@ function BasicTableActualHeaderRow<T>({
                 aria-sort={
                   header.isPlaceholder ? undefined : getHeaderAriaSort(header)
                 }
-                {...getPinnedHeaderCellProps(header.column)}
+                {...getPinnedCellProps(header.column)}
                 {...getPersistedColumnAttributes(header.column)}
               >
                 {header.isPlaceholder ? null : (
