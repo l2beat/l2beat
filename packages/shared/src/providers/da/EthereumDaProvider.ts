@@ -7,6 +7,7 @@ import type {
   EVMTransaction,
 } from '../../clients'
 import type { IRpcClient } from '../../clients2'
+import { UpsertMap } from '../../tools/UpsertMap'
 import type { DaBlobProvider } from './DaProvider'
 import type {
   EthereumBlob,
@@ -56,13 +57,15 @@ export class EthereumDaProvider implements DaBlobProvider {
       this.rpcClient.getLogs(from, to),
     ])
     assertLogsOfBlocks(blocks, logs)
-    return blocks.map((block) =>
-      toBlobBlock(block, (txHash) =>
-        logs
-          .filter((log) => log.transactionHash === txHash)
-          .flatMap((log) => log.topics),
-      ),
+    // Keep topic lists only for blob transactions, in the order the logs arrive.
+    const topicsByHash = new UpsertMap<string, string[]>()
+    const result = blocks.map((block) =>
+      toBlobBlock(block, (txHash) => topicsByHash.getOrInsert(txHash, [])),
     )
+    for (const log of logs) {
+      topicsByHash.get(log.transactionHash)?.push(...log.topics)
+    }
+    return result
   }
 
   /**
