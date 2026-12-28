@@ -1508,23 +1508,31 @@ export type PrivacyRelayerExtractorConfig =
       params: ZkMoneyStablecoinWithdrawalRelayerParams
     }
 
-/** Locates a portal deposit's funding transfer and authenticates its sender with the SIPA factory. */
+/** Locates a portal deposit's funding transfer and authenticates its sender with the SIPA factories. */
 export type ZkMoneyDepositParams = {
   tokenAddress: EthereumAddress
   /** Fee sponsorship the portal keeps: the funding transfer is the credited amount plus this. */
   fundingCut: string
-  factoryAddress: EthereumAddress
-  depositImplementation: EthereumAddress
-  registrationImplementation: EthereumAddress
+  /** Oldest first: the first one also reads the implementation of any clone. */
+  sipaFactories: ZkMoneySipaFactory[]
+}
+
+export type ZkMoneySipaFactory = {
+  address: EthereumAddress
+  /** Implementations whose clones this factory deploys. */
+  implementations: EthereumAddress[]
+  /** The view that vouches for a clone, with a nonzero intent or `true`. */
+  authentication: 'sipaIntentOf' | 'isSIPA'
 }
 
 /** Traces who funded each deposit address (SIPA) from its token history. */
 export type ZkMoneyFundingParams = ZkMoneyDepositParams & {
-  /** Tokens a SIPA accepts; those other than `tokenAddress` reach it through `exchangeAddress`. */
+  /** Tokens a SIPA accepts; those other than `tokenAddress` are swapped at one of `exchangeAddresses`. */
   fundingTokens: EthereumAddress[]
-  exchangeAddress: EthereumAddress
+  /** Every address a swap sends tokens to or receives `tokenAddress` from. */
+  exchangeAddresses: EthereumAddress[]
   /**
-   * SIPA factory deployment. Funding scans never start earlier; balances held
+   * Deployment of the first SIPA factory. Funding scans never start earlier; balances held
    * before a scan starts count as untraceable until the SIPA is emptied.
    */
   historyFromBlock: number
