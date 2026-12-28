@@ -12,9 +12,9 @@ const CIRCUITS =
 // Docker recipe (tornado-dao/tornado-ipfs-ui d2aa401) with two download fixes.
 export const RECIPE =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-app.md'
-// The commit governance pinned on tornadocash.eth (proposal 75).
+// The commit governance pinned on tornadocash.eth (proposal 77).
 const APP =
-  'https://github.com/tornado-dao/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/'
+  'https://github.com/TornadoRefresh/classic-ui/blob/1d258f8ecdbe0c5240207233086a1a81c1cd499b/'
 
 /** `appCid` is the reviewed release, which the steps load instead of the name. */
 export function tornadoCashAdversaries(
