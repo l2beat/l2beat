@@ -19,7 +19,7 @@ RUN wget -q https://github.com/ipfs/kubo/releases/download/v0.29.0/kubo_v0.29.0_
   && ipfs init
 
 # the commit that proposal 77 pinned
-ENV GIT_REPOSITORY=https://github.com/TornadoRefresh/classic-ui.git
+ENV GIT_REPOSITORY=https://github.com/tornado-dao/classic-ui.git
 ENV GIT_COMMIT_HASH=1d258f8ecdbe0c5240207233086a1a81c1cd499b
 WORKDIR /app
 RUN git init && git remote add origin $GIT_REPOSITORY \

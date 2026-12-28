@@ -104,7 +104,7 @@ const stakeLockPeriod = formatSeconds(
 )
 
 // The IPFS app pinned on tornadocash.eth by proposal 77. ETHBEAT rebuilt this
-// CID from TornadoRefresh/classic-ui 1d258f8 with verificationSteps-app.md
+// CID from tornado-dao/classic-ui 1d258f8 with verificationSteps-app.md
 // (the DAO's recipe with two download fixes) on 2026-12-28. A new pin fails
 // this assert until verificationSteps-app.md rebuilds it and the
 // reproducibility text is checked.
@@ -207,8 +207,9 @@ export const tornadoCash: BaseProject = {
       websites: ['https://app.ens.domains/tornadocash.eth?tab=records'],
       repositories: [
         'https://github.com/tornadocash/tornado-core',
-        // the repository proposal 77 names, linked at the pinned app's commit
-        'https://github.com/TornadoRefresh/classic-ui/tree/1d258f8ecdbe0c5240207233086a1a81c1cd499b',
+        // the DAO's repository, linked at the pinned app's commit, which comes
+        // from the proposal author's fork and is not on a branch here
+        'https://github.com/tornado-dao/classic-ui/tree/1d258f8ecdbe0c5240207233086a1a81c1cd499b',
       ],
       socialMedia: ['https://t.me/TornadoCashOfficialDAO'],
     },
@@ -349,7 +350,7 @@ export const tornadoCash: BaseProject = {
         rebuild: RECIPE,
       },
       source: {
-        repository: 'https://github.com/TornadoRefresh/classic-ui',
+        repository: 'https://github.com/tornado-dao/classic-ui',
         commit: '1d258f8ecdbe0c5240207233086a1a81c1cd499b',
       },
       checkedApps: [
