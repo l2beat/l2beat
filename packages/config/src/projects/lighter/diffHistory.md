@@ -1,3 +1,60 @@
+Generated with discovered.json: 0x8fa602af08acaad303c045225a289fc3c3896466
+
+# Diff at Mon, 28 Dec 2026 12:55:13 GMT:
+
+- id: 737c7495
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@e21b502cf2d1df5009f3e545076605b106dd6d08 block: 1796982478
+- current timestamp: 1798461304
+
+## Description
+
+Two new verifiers deployed one after another (2026-12-23 and 2026-12-27), only the latest is in use. No sources published yet.
+
+## Watched changes
+
+```diff
+    contract UpgradeGatekeeper (eth:0x94da8A995D0D82Ef0fE7E509C6D76c22603B6f67) [lighter/UpgradeGatekeeper] {
+    +++ description: Governance contract functioning like an upgrade timelock for downstream contracts. The current delay is 21d and can be entirely skipped by eth:0x92b12c9d85BF7bd2EF5d2F53F4cd4Ce0BE432045. In practice every upgrade so far has been fast-tracked: the security council zeroes the notice period right before each upgrade is finished.
+      values.versionId:
+-        83
++        85
+    }
+```
+
+```diff
+    contract ZkLighterVerifier (eth:0xac3Ce44B6ff4E402858C99D5699ff63131572BaA) [lighter/ZkLighterVerifier] {
+    +++ description: The main ZK verifier of Lighter, settles the proofs of correct L2 state transition in the case of normal rollup operation.
+      sourceHashes.1:
+-        "0x0e5232a8d6974689bb4e9fe23cb6f91cba762417d71d887f9badd7ac59bd85b4"
++        "0x35588c43c410fa61754cf8dbf87877e6d2e234d79c6c6d197b99784fd21deea2"
+      values.$implementation:
+-        "eth:0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C"
++        "eth:0x62FEFe16B5853E9b0fAad58788473fa9eed46B03"
+      values.$pastUpgrades.73:
++        ["2026-12-23T20:57:47.000Z","0xe940974ac77e61599775b7940a66402db271c7b60c3af7cc19b8762341f16ba9",["eth:0x4A38A874756C16CD0b1F9B5258783c964a12156f"]]
+      values.$pastUpgrades.74:
++        ["2026-12-27T15:40:11.000Z","0x19da338b71c9f22bb64bcfe5bb034ab6d9b46996bee40dc12b25a265ce7cbca8",["eth:0x62FEFe16B5853E9b0fAad58788473fa9eed46B03"]]
+      values.$upgradeCount:
+-        73
++        75
+      values.getTarget:
+-        "eth:0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C"
++        "eth:0x62FEFe16B5853E9b0fAad58788473fa9eed46B03"
+      implementationNames.eth:0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C:
+-        "ZkLighterVerifier"
+      implementationNames.eth:0x62FEFe16B5853E9b0fAad58788473fa9eed46B03:
++        "ZkLighterVerifier"
+    }
+```
+
+## Source code changes
+
+```diff
+.../ZkLighterVerifier/ZkLighterVerifier.sol              | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+```
+
 Generated with discovered.json: 0x4004c09ad006249135df2b42c061942f5822e9a6
 
 # Diff at Mon, 14 Dec 2026 17:53:03 GMT:

@@ -1,3 +1,32 @@
+Generated with discovered.json: 0xb8d264c8dd12890b8fc325cc65fc5c60f381a1cd
+
+# Diff at Mon, 28 Dec 2026 12:34:24 GMT:
+
+- id: 7e2eee24
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@e21b502cf2d1df5009f3e545076605b106dd6d08 block: 1797503539
+- current timestamp: 1798461198
+
+## Description
+
+One gov-approved transaction to grvt L2 that upgrades the GRVT exchange contract: https://tools.l2beat.com/decoder-new/?hash=0xe747423507a19e3bb93585a6f3b293d970d084b1d04f0932d214fa6d5ab77984&data=AwA.
+
+## Watched changes
+
+```diff
+    contract Governance (eth:0xbdC07D62fA117B195E579c2e299f037b158E7335) [adi/Governance] {
+    +++ description: Allows scheduling transparent and shadow proposals, 'securityCouncil' role can execute without delay.
++++ description: Number of executed proposals
+      values.executedCount:
+-        61
++        62
++++ description: Number of scheduled transparent proposals
+      values.scheduledTransparentCount:
+-        61
++        62
+    }
+```
+
 Generated with discovered.json: 0x4c8451a956296caed732f0992afdbc53adbe9501
 
 # Diff at Sun, 20 Dec 2026 09:39:27 GMT:

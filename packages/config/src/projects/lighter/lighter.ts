@@ -346,7 +346,7 @@ export const lighter: ScalingProject = {
           },
           {
             title: 'ZK Lighter verifier verification keys',
-            url: 'https://etherscan.io/address/0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C#code#F1#L68',
+            url: 'https://etherscan.io/address/0x62FEFe16B5853E9b0fAad58788473fa9eed46B03#code#F1#L68',
           },
           {
             title: 'Desert verifier verification keys',

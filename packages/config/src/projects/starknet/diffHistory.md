@@ -1,3 +1,29 @@
+Generated with discovered.json: 0xa6156458462538f7f17c8f8baef608417014b534
+
+# Diff at Mon, 28 Dec 2026 12:35:42 GMT:
+
+- id: 6bf259a3
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@e21b502cf2d1df5009f3e545076605b106dd6d08 block: 1792144225
+- current timestamp: 1798461221
+
+## Description
+
+Governance lowered the minimum fee for L1 -> L2 messages from 0.00005 ETH to 1 wei.
+
+## Watched changes
+
+```diff
+    contract Starknet (eth:0xc662c410C0ECf747543f5bA90660f6ABeBD9C8c4) [starknet/Starknet] {
+    +++ description: Central Starknet rollup contract. For every state update it derives a SHARP fact from the state-transition output and either the Starknet OS or aggregator program hash, checks that fact through the configured SHARP call proxy, and requires the output's OS-config hash to match. It also processes L1 <-> L2 messages and stores the finalized L2 state.
++++ description: Minimum fee in wei for an L1 -> L2 message. Governance can raise it up to the 1 ETH maximum fee, also after the application configuration is finalized.
++++ severity: MEDIUM
+      values.getMinL1MsgFee:
+-        50000000000000
++        1
+    }
+```
+
 Generated with discovered.json: 0x8c31b62fb663a4c5ea7452d5b9b29f78373db17c
 
 # Diff at Mon, 14 Dec 2026 17:53:20 GMT:
