@@ -15,6 +15,7 @@
     "robinhood:0x443cc0c7f773d0955e3bd8da393b708152cfa5bc": "DesertVerifierAlwaysTrueOld",
     "robinhood:0x56aeed6920dbb9e198c2c0072147a45684a06e10": "DesertVerifier",
     "robinhood:0x93c83bdA3A45241729Ce150C1e3677bA7389c0D0": "DesertVerifier",
+    "robinhood:0xfAc0278BFFbB989489a2c2E16E77dbaBF57AA396": "DesertVerifier",
     "robinhood:0x43CfF77CD060A155dCe5deb12B93b875f69F2716": "UpgradeGatekeeper",
     "robinhood:0x42cDb51c23D03c69c05Fa691c3B5517Ace876213": "Lighter Governor",
     "robinhood:0x4972E0CaCb2AC45644BA054838e96fF4f6f7eFDb": "Lighter Security Council",
@@ -51,7 +52,8 @@
     "robinhood:0xe1aFBE2D670eFF0e7C8A41F080792C011916ac31": {
       "proxyType": "UpgradeGatekeeper proxy"
     },
-    "robinhood:0x93c83bdA3A45241729Ce150C1e3677bA7389c0D0": {
+    // the live desert verifier, set on ZkLighter in the 2026-12-24 upgrade; update when desertVerifier changes
+    "robinhood:0xfAc0278BFFbB989489a2c2E16E77dbaBF57AA396": {
       "description": "Verifies the zk proofs that let users exit their funds directly on L1 while the system is in desert mode (escape hatch).",
       "critical": true,
       "retirement": {

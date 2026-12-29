@@ -1,3 +1,46 @@
+Generated with discovered.json: 0x8eaad5560a2863b13c11cc185865f3b0d222927f
+
+# Diff at Mon, 28 Dec 2026 12:35:57 GMT:
+
+- id: 7ffed349
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@e21b502cf2d1df5009f3e545076605b106dd6d08 block: 1797504839
+- current timestamp: 1798461288
+
+## Description
+
+Added one admin ms member.
+
+## Watched changes
+
+```diff
+    contract ScrollAdminMultisig (eth:0xcca54B0916Cee2186b47E9709BEdcb7041A8F761) [GnosisSafe] {
+    +++ description: Multisig of Scroll team operators that controls the rollup's upgrade and proof-system parameter paths.
+      values.$members.0:
++        "eth:0x1942b99f244aD21dB219bF339F47C56706B5904F"
+      values.$members.0:
+-        "eth:0x8460aCc9A42D2CF07015a3e838df2E3aB37d30ae"
++        "eth:0x57D7782F2D06C5892B07786f8007826a4253F63E"
+      values.multisigThreshold:
+-        "3 of 4 (75%)"
++        "3 of 5 (60%)"
+    }
+```
+
+```diff
+    contract ScrollAdminMultisig (scr:0xcca54B0916Cee2186b47E9709BEdcb7041A8F761) [GnosisSafe] {
+    +++ description: L2 counterpart of ScrollAdminMultisig.
+      values.$members.0:
++        "scr:0x1942b99f244aD21dB219bF339F47C56706B5904F"
+      values.$members.0:
+-        "scr:0x8460aCc9A42D2CF07015a3e838df2E3aB37d30ae"
++        "scr:0x57D7782F2D06C5892B07786f8007826a4253F63E"
+      values.multisigThreshold:
+-        "3 of 4 (75%)"
++        "3 of 5 (60%)"
+    }
+```
+
 Generated with discovered.json: 0x5d05bf9bfaf82ec42a459740ab462c71e25ff016
 
 # Diff at Thu, 17 Dec 2026 11:03:37 GMT:

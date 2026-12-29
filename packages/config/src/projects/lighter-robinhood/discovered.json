@@ -1,7 +1,7 @@
 {
   "name": "lighter-robinhood",
-  "timestamp": 1796919975,
-  "configHash": "0xb264d2ca45a0b8e07c7a0c06d051c1de6464150b3d52c1ed62145fc348063919",
+  "timestamp": 1798461307,
+  "configHash": "0x8db56e08604faee9d3372c8defe99a550ec1f47002a8f2395fce319063d81c4b",
   "entries": [
     {
       "address": "robinhood:0x05B7190B170A78ea9b7E9c445798Ca6A1F55C039",
@@ -70,7 +70,7 @@
         "securityCouncilAddress": "robinhood:0x4972E0CaCb2AC45644BA054838e96fF4f6f7eFDb",
         "upgradeStartTimestamp": 0,
         "upgradeStatus": 0,
-        "versionId": 9,
+        "versionId": 10,
         "zkLighterProxy": "robinhood:0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d"
       },
       "fieldMeta": {
@@ -217,7 +217,7 @@
         "getChainId": 4663,
         "GnosisSafe_modules": [],
         "multisigThreshold": "3 of 5 (60%)",
-        "nonce": 48,
+        "nonce": 51,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -232,31 +232,13 @@
       "proxyType": "EOA"
     },
     {
-      "name": "DesertVerifier",
-      "address": "robinhood:0x93c83bdA3A45241729Ce150C1e3677bA7389c0D0",
-      "type": "Contract",
-      "sourceHashes": [
-        "0x5cfcddf648d94b02ad120d4ba8f8b5e2a225de6b06564d172e1236f7413447c7"
-      ],
-      "proxyType": "immutable",
-      "description": "Verifies the zk proofs that let users exit their funds directly on L1 while the system is in desert mode (escape hatch).",
-      "critical": true,
-      "deployerAddress": "robinhood:0x42cDb51c23D03c69c05Fa691c3B5517Ace876213",
-      "sinceTimestamp": 1791465168,
-      "sinceBlock": 83340101,
-      "values": { "$immutable": true },
-      "implementationNames": {
-        "robinhood:0x93c83bdA3A45241729Ce150C1e3677bA7389c0D0": "DesertVerifier"
-      }
-    },
-    {
       "name": "Lighter",
       "address": "robinhood:0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d",
       "type": "Contract",
       "template": "lighter/ZkLighterWithSpotQuoteAsset",
       "sourceHashes": [
         "0x317a8c60bf36af0b293fad7aaf9ae5d178a0c2ea316b493b5c8b962d4daea6f6",
-        "0xbe47b96795c2ada86e139cf559bfaaca4ccd44604520144767aac97b9d07797f"
+        "0xa6b8a3c95ddf82c633662cca6e0342b1fbd86fad61a3eef2a95c29761284be7e"
       ],
       "proxyType": "zkLighter proxy",
       "description": "The main rollup contract. It processes L2 batches, manages token deposits and withdrawals, allows users to submit priority requests and controls desert mode (escape hatch). This variant uses a configurable quote asset and commits state differences through host-chain calldata instead of EIP-4844 blob hashes. Logic is split between two contracts because of code-size limits, with many operations delegated to AdditionalZkLighter.",
@@ -285,8 +267,8 @@
       "values": {
         "$admin": "robinhood:0x43CfF77CD060A155dCe5deb12B93b875f69F2716",
         "$implementation": [
-          "robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70",
-          "robinhood:0x8E1aF081a30C5d632999b8ECA8438B911a4670EB"
+          "robinhood:0x7b6283062e3C1E8D2FaA65fE2501c8A17fF9f906",
+          "robinhood:0xB9B3B8EEA9f3a01644Db285F10C5628B658c8E73"
         ],
         "$pastUpgrades": [
           [
@@ -318,10 +300,15 @@
             "2026-12-03T16:13:51.000Z",
             "0xc0d5b00207e1c6d94d3972f9dcff2eaca5c51b63e52a52378911b4aec5774c08",
             ["robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70"]
+          ],
+          [
+            "2026-12-24T21:00:44.000Z",
+            "0xd884239ecede20cd8964e465f565ddb20cc6a00398799d1436382b64c9aca244",
+            ["robinhood:0x7b6283062e3C1E8D2FaA65fE2501c8A17fF9f906"]
           ]
         ],
-        "$upgradeCount": 6,
-        "additionalZkLighter": "robinhood:0x8E1aF081a30C5d632999b8ECA8438B911a4670EB",
+        "$upgradeCount": 7,
+        "additionalZkLighter": "robinhood:0xB9B3B8EEA9f3a01644Db285F10C5628B658c8E73",
         "assetConfigNative": {
           "tokenAddress": "robinhood:0x0000000000000000000000000000000000000000",
           "withdrawalsEnabled": 1,
@@ -338,8 +325,8 @@
           "depositCapTicks": "1152921504606846975",
           "minDepositTicks": 1000000
         },
-        "committedBatchesCount": 242689,
-        "committedPriorityRequestCount": 245430,
+        "committedBatchesCount": 269165,
+        "committedPriorityRequestCount": 258970,
         "createdMarkets": [
           "ETH",
           "BTC",
@@ -461,18 +448,18 @@
           "rhDASH/USDG"
         ],
         "desertMode": false,
-        "desertVerifier": "robinhood:0x93c83bdA3A45241729Ce150C1e3677bA7389c0D0",
-        "executedBatchesCount": 242668,
-        "executedOnChainBatchesCount": 81748,
-        "executedPriorityRequestCount": 245423,
+        "desertVerifier": "robinhood:0xfAc0278BFFbB989489a2c2E16E77dbaBF57AA396",
+        "executedBatchesCount": 269160,
+        "executedOnChainBatchesCount": 88812,
+        "executedPriorityRequestCount": 258970,
         "getMaster": "robinhood:0x43CfF77CD060A155dCe5deb12B93b875f69F2716",
-        "getTarget": "robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70",
+        "getTarget": "robinhood:0x7b6283062e3C1E8D2FaA65fE2501c8A17fF9f906",
         "governance": "robinhood:0xf6F6Bd6eEA2b9A2041328732CcAe4c5e1DD278B7",
         "insuranceFundOperator": "robinhood:0x51aa1F735ee60FF7f3EBF81c9c20C373Bddd0435",
-        "lastAccountIndex": 57898,
-        "lastVerifiedEndBlockNumber": 92673465,
-        "lastVerifiedStateRoot": "0x36a0854984786faada0e8bbf83482a0d1b44acbd1d243d11693f68ddf46fb573",
-        "lastVerifiedValidiumRoot": "0xe0b6a932a1a4759091c2d9b3eca9cd165fc7611cbe5582bdd39fe6997fdd49e7",
+        "lastAccountIndex": 58989,
+        "lastVerifiedEndBlockNumber": 105542836,
+        "lastVerifiedStateRoot": "0x1547e9daa45387fa9ceeafad1df8c73fa74b9009a96de3e56c83e4badbbacbf2",
+        "lastVerifiedValidiumRoot": "0xe47a5eee0f67eaff568263b1d4423e531c7e202c56616745a56c836efadebdb5",
         "MAX_ACCOUNT_INDEX": 281474976710654,
         "MAX_API_KEY_INDEX": 254,
         "MAX_ASSET_INDEX": 62,
@@ -496,8 +483,8 @@
         "NATIVE_ASSET_INDEX": 1,
         "NIL_ACCOUNT_INDEX": 281474976710655,
         "NIL_PUBLIC_MARKET_INDEX": 255,
-        "openPriorityRequestCount": 11,
-        "pendingOnChainBatchesCount": 2,
+        "openPriorityRequestCount": 0,
+        "pendingOnChainBatchesCount": 0,
         "PRIORITY_EXPIRATION": 1209600,
         "QUOTE_ASSET_INDEX": 3,
         "registeredAssets": [
@@ -650,12 +637,12 @@
             "tokenAddress": "robinhood:0x9cEEd531991D5C04c69A2497056c4b3e984Bca4d"
           }
         ],
-        "stateRoot": "0x36a0854984786faada0e8bbf83482a0d1b44acbd1d243d11693f68ddf46fb573",
+        "stateRoot": "0x1547e9daa45387fa9ceeafad1df8c73fa74b9009a96de3e56c83e4badbbacbf2",
         "stateRootUpgradeVerifier": "robinhood:0x0000000000000000000000000000000000000000",
         "treasury": "robinhood:0x7F21cE90Bc7566ADB84130997070782c4628b15E",
-        "validiumRoot": "0xe0b6a932a1a4759091c2d9b3eca9cd165fc7611cbe5582bdd39fe6997fdd49e7",
-        "verifiedBatchesCount": 242668,
-        "verifiedPriorityRequestCount": 245423,
+        "validiumRoot": "0xe47a5eee0f67eaff568263b1d4423e531c7e202c56616745a56c836efadebdb5",
+        "verifiedBatchesCount": 269160,
+        "verifiedPriorityRequestCount": 258970,
         "verifier": "robinhood:0xe1aFBE2D670eFF0e7C8A41F080792C011916ac31"
       },
       "fieldMeta": {
@@ -665,8 +652,8 @@
       },
       "implementationNames": {
         "robinhood:0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d": "Proxy",
-        "robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70": "ZkLighter",
-        "robinhood:0x8E1aF081a30C5d632999b8ECA8438B911a4670EB": "AdditionalZkLighter"
+        "robinhood:0x7b6283062e3C1E8D2FaA65fE2501c8A17fF9f906": "ZkLighter",
+        "robinhood:0xB9B3B8EEA9f3a01644Db285F10C5628B658c8E73": "AdditionalZkLighter"
       }
     },
     {
@@ -691,7 +678,7 @@
       "template": "lighter/ZkLighterVerifier",
       "sourceHashes": [
         "0x317a8c60bf36af0b293fad7aaf9ae5d178a0c2ea316b493b5c8b962d4daea6f6",
-        "0x1d059fe557cbd3efc13150cb0fb82dde5038054e5dcef4b2aff9c30cd35d460c"
+        "0xff5339b2a0a4e679502cba5c326ac598ecfdee00574d4866fbc2cd484b13fef1"
       ],
       "proxyType": "UpgradeGatekeeper proxy",
       "description": "The main ZK verifier of Lighter, settles the proofs of correct L2 state transition in the case of normal rollup operation.",
@@ -701,7 +688,7 @@
       "sinceBlock": 229410,
       "values": {
         "$admin": "robinhood:0x43CfF77CD060A155dCe5deb12B93b875f69F2716",
-        "$implementation": "robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8",
+        "$implementation": "robinhood:0xc5e96aDb4826Bf0779e14E0931d01843B318f35f",
         "$pastUpgrades": [
           [
             "2026-06-26T12:42:27.000Z",
@@ -742,15 +729,20 @@
             "2026-12-03T16:13:51.000Z",
             "0xc0d5b00207e1c6d94d3972f9dcff2eaca5c51b63e52a52378911b4aec5774c08",
             ["robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8"]
+          ],
+          [
+            "2026-12-24T21:00:44.000Z",
+            "0xd884239ecede20cd8964e465f565ddb20cc6a00398799d1436382b64c9aca244",
+            ["robinhood:0xc5e96aDb4826Bf0779e14E0931d01843B318f35f"]
           ]
         ],
-        "$upgradeCount": 8,
+        "$upgradeCount": 9,
         "getMaster": "robinhood:0x43CfF77CD060A155dCe5deb12B93b875f69F2716",
-        "getTarget": "robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8"
+        "getTarget": "robinhood:0xc5e96aDb4826Bf0779e14E0931d01843B318f35f"
       },
       "implementationNames": {
         "robinhood:0xe1aFBE2D670eFF0e7C8A41F080792C011916ac31": "Proxy",
-        "robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8": "ZkLighterVerifier"
+        "robinhood:0xc5e96aDb4826Bf0779e14E0931d01843B318f35f": "ZkLighterVerifier"
       }
     },
     {
@@ -816,6 +808,24 @@
       "implementationNames": {
         "robinhood:0xf6F6Bd6eEA2b9A2041328732CcAe4c5e1DD278B7": "Proxy",
         "robinhood:0x3468Dcab5a2D81Af207B3e301DFA889321989a61": "Governance"
+      }
+    },
+    {
+      "name": "DesertVerifier",
+      "address": "robinhood:0xfAc0278BFFbB989489a2c2E16E77dbaBF57AA396",
+      "type": "Contract",
+      "sourceHashes": [
+        "0xa62262d43c7649573031fcce5f534495423745f0841cf4d76f6d82201ebb45a6"
+      ],
+      "proxyType": "immutable",
+      "description": "Verifies the zk proofs that let users exit their funds directly on L1 while the system is in desert mode (escape hatch).",
+      "critical": true,
+      "deployerAddress": "robinhood:0x42cDb51c23D03c69c05Fa691c3B5517Ace876213",
+      "sinceTimestamp": 1798143213,
+      "sinceBlock": 145893104,
+      "values": { "$immutable": true },
+      "implementationNames": {
+        "robinhood:0xfAc0278BFFbB989489a2c2E16E77dbaBF57AA396": "DesertVerifier"
       }
     }
   ],
@@ -941,121 +951,7 @@
     "robinhood:0x51aa1F735ee60FF7f3EBF81c9c20C373Bddd0435": [
       "constructor(address _singleton)"
     ],
-    "robinhood:0x7F21cE90Bc7566ADB84130997070782c4628b15E": [
-      "constructor(address _singleton)"
-    ],
-    "robinhood:0x8Caf9FF9392F39E87cBC65A130c026caaCD321ef": [
-      "constructor(address _singleton)"
-    ],
-    "robinhood:0x8E1aF081a30C5d632999b8ECA8438B911a4670EB": [
-      "error AdditionalZkLighter_AccountIsNotRegistered()",
-      "error AdditionalZkLighter_Error()",
-      "error AdditionalZkLighter_InvalidAccountIndex()",
-      "error AdditionalZkLighter_InvalidAssetIndex()",
-      "error AdditionalZkLighter_InvalidDepositAmount()",
-      "error AdditionalZkLighter_InvalidExtensionMultiplier()",
-      "error AdditionalZkLighter_InvalidFeeAmount()",
-      "error AdditionalZkLighter_InvalidFundingClampsOrInterestRate()",
-      "error AdditionalZkLighter_InvalidMarginParameters()",
-      "error AdditionalZkLighter_InvalidMarketLimits()",
-      "error AdditionalZkLighter_InvalidMarketStatus()",
-      "error AdditionalZkLighter_InvalidMarketType()",
-      "error AdditionalZkLighter_InvalidMinAmounts()",
-      "error ZkLighter_DesertModeActive()",
-      "event BatchCommit(uint64 batchNumber, uint32 batchSize, uint64 endBlockNumber)",
-      "event BatchVerification(uint64 batchNumber, uint32 batchSize, uint64 endBlockNumber)",
-      "event BatchesExecuted(uint64 batchNumber, uint64 endBlockNumber)",
-      "event BatchesRevert(uint64 newTotalBlocksCommitted)",
-      "event CreateMarket(tuple(uint16 marketIndex, uint8 marketType, bytes marketData) params, uint8 sizeDecimals, uint8 priceDecimals, bytes32 symbol)",
-      "event Deposit(uint48 toAccountIndex, address toAddress, uint16 assetIndex, uint8 routeType, uint128 baseAmount)",
-      "event DesertMode()",
-      "event Initialized(uint8 version)",
-      "event InsuranceFundOperatorUpdate(address newInsuranceFundOperator)",
-      "event NewPriorityRequest(address sender, uint64 serialId, uint8 pubdataType, bytes pubData, uint64 expirationTimestamp)",
-      "event RegisterAssetConfig(uint16 assetIndex, address tokenAddress, uint8 withdrawalsEnabled, uint56 extensionMultiplier, uint128 tickSize, uint64 depositCapTicks, uint64 minDepositTicks)",
-      "event StateRootUpdate(uint64 batchNumber, bytes32 oldStateRoot, bytes32 newStateRoot)",
-      "event TreasuryUpdate(address newTreasury)",
-      "event UpdateAssetConfig(uint16 assetIndex, uint8 withdrawalsEnabled, uint64 depositCapTicks, uint64 minDepositTicks)",
-      "event UpdateMarket(tuple(uint16 marketIndex, uint8 marketType, bytes marketData) params)",
-      "event WithdrawPending(address indexed owner, uint16 assetIndex, uint128 baseAmount)",
-      "function MAX_ACCOUNT_INDEX() view returns (uint48)",
-      "function MAX_API_KEY_INDEX() view returns (uint8)",
-      "function MAX_ASSET_INDEX() view returns (uint16)",
-      "function MAX_BATCH_DEPOSIT_LENGTH() view returns (uint64)",
-      "function MAX_DEPOSIT_CAP_TICKS() view returns (uint64)",
-      "function MAX_MASTER_ACCOUNT_INDEX() view returns (uint48)",
-      "function MAX_ORDER_BASE_AMOUNT() view returns (uint48)",
-      "function MAX_ORDER_PRICE() view returns (uint32)",
-      "function MAX_ORDER_QUOTE_AMOUNT() view returns (uint48)",
-      "function MAX_PERPS_MARKET_INDEX() view returns (uint16)",
-      "function MAX_POOL_SHARES_TO_MINT_OR_BURN() view returns (uint64)",
-      "function MAX_PUBLIC_MARKET_INDEX() view returns (uint64)",
-      "function MAX_SPOT_MARKET_INDEX() view returns (uint16)",
-      "function MAX_STAKING_SHARES_TO_MINT_OR_BURN() view returns (uint64)",
-      "function MAX_TICK_SIZE() view returns (uint128)",
-      "function MIN_ASSET_INDEX() view returns (uint16)",
-      "function MIN_ORDER_PRICE() view returns (uint32)",
-      "function MIN_POOL_SHARES_TO_MINT_OR_BURN() view returns (uint64)",
-      "function MIN_SPOT_MARKET_INDEX() view returns (uint16)",
-      "function MIN_STAKING_SHARES_TO_MINT_OR_BURN() view returns (uint64)",
-      "function NATIVE_ASSET_INDEX() view returns (uint16)",
-      "function NIL_ACCOUNT_INDEX() view returns (uint48)",
-      "function NIL_PUBLIC_MARKET_INDEX() view returns (uint64)",
-      "function PRIORITY_EXPIRATION() view returns (uint256)",
-      "function QUOTE_ASSET_INDEX() view returns (uint16)",
-      "function __DEPRECATED_stateRootUpdates(uint64) view returns (bytes32)",
-      "function addressToAccountIndex(address) view returns (uint48)",
-      "function assetConfigs(uint16) view returns (address tokenAddress, uint8 withdrawalsEnabled, uint56 extensionMultiplier, uint128 tickSize, uint64 depositCapTicks, uint64 minDepositTicks)",
-      "function burnShares(uint48 _accountIndex, uint48 _publicPoolIndex, uint64 _shareAmount)",
-      "function cancelAllOrders(uint48 _accountIndex)",
-      "function changePubKey(uint48 _accountIndex, uint8 _apiKeyIndex, bytes _pubKey)",
-      "function committedBatchesCount() view returns (uint64)",
-      "function committedPriorityRequestCount() view returns (uint64)",
-      "function createMarket(uint8 _size_decimals, uint8 _price_decimals, bytes32 _symbol, tuple(uint16 marketIndex, uint8 marketType, bytes marketData) _params)",
-      "function createOrder(uint48 _accountIndex, uint16 _publicMarketIndex, uint48 _baseAmount, uint32 _price, uint8 _isAsk, uint8 _orderType)",
-      "function deposit(address _to, uint16 _assetIndex, uint8 _routeType, uint256 _amount) payable",
-      "function depositBatch(uint64[] _amount, address[] _to, uint48[] _accountIndex)",
-      "function desertMode() view returns (bool)",
-      "function executedBatchesCount() view returns (uint64)",
-      "function executedOnChainBatchesCount() view returns (uint64)",
-      "function executedPriorityRequestCount() view returns (uint64)",
-      "function insuranceFundOperator() view returns (address)",
-      "function lastAccountIndex() view returns (uint48)",
-      "function lastVerifiedEndBlockNumber() view returns (uint64)",
-      "function lastVerifiedStateRoot() view returns (bytes32)",
-      "function lastVerifiedValidiumRoot() view returns (bytes32)",
-      "function openPriorityRequestCount() view returns (uint64)",
-      "function pendingOnChainBatchesCount() view returns (uint64)",
-      "function registerAsset(uint8 _l1Decimals, uint8 _l2decimals, uint8 _priceDecimals, bytes32 _symbol, tuple(uint16 assetIndex, uint56 extensionMultiplier, uint64 minL2TransferAmount, uint64 minL2WithdrawalAmount, uint8 marginMode, uint16 loanToValue, uint16 liquidationThreshold, uint16 liquidationFactor, uint32 liquidationFee, uint56 indexPriceDivider) _params)",
-      "function setSystemConfig(tuple(uint48 liquidityPoolIndex, uint48 stakingPoolIndex, uint48 liquidityPoolCooldownPeriod, uint48 stakingPoolLockupPeriod, uint32 maxIntegratorPerpsTakerFee, uint32 maxIntegratorPerpsMakerFee, uint32 maxIntegratorSpotTakerFee, uint32 maxIntegratorSpotMakerFee) _params)",
-      "function stateRoot() view returns (bytes32)",
-      "function stateRootUpdates(uint64) view returns (bytes32)",
-      "function storedBatchHashes(uint64) view returns (bytes32)",
-      "function tokenToAssetIndex(address) view returns (uint16)",
-      "function treasury() view returns (address)",
-      "function updateAsset(tuple(uint16 assetIndex, uint64 minL2TransferAmount, uint64 minL2WithdrawalAmount, uint8 marginMode, uint16 loanToValue, uint16 liquidationThreshold, uint16 liquidationFactor, uint32 liquidationFee, uint56 indexPriceDivider) _params)",
-      "function updateMarket(tuple(uint16 marketIndex, uint8 marketType, bytes marketData) _params)",
-      "function updateStateRoot(tuple(uint64 batchNumber, uint64 endBlockNumber, uint32 batchSize, uint64 startTimestamp, uint64 endTimestamp, uint32 priorityRequestCount, bytes32 prefixPriorityRequestHash, bytes32 onChainOperationsHash, bytes32 stateRoot, bytes32 validiumRoot, bytes32 commitment) _lastStoredBatch, bytes32 _stateRoot, bytes32 _validiumRoot, bytes proof)",
-      "function validiumRoot() view returns (bytes32)",
-      "function verifiedBatchesCount() view returns (uint64)",
-      "function verifiedPriorityRequestCount() view returns (uint64)",
-      "function withdraw(uint48 _accountIndex, uint16 _assetIndex, uint8 _routeType, uint64 _baseAmount)"
-    ],
-    "robinhood:0x93c83bdA3A45241729Ce150C1e3677bA7389c0D0": [
-      "function Verify(bytes proof, uint256[] public_inputs) view returns (bool success)",
-      "function initialize(bytes)",
-      "function upgrade(bytes upgradeParameters)"
-    ],
-    "robinhood:0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d": [
-      "constructor(address target, bytes targetInitializationParameters)",
-      "function getMaster() view returns (address master)",
-      "function getTarget() view returns (address target)",
-      "function initialize(bytes) pure",
-      "function transferMastership(address _newMaster)",
-      "function upgrade(bytes) pure",
-      "function upgradeTarget(address newTarget, bytes newTargetUpgradeParameters)"
-    ],
-    "robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70": [
+    "robinhood:0x7b6283062e3C1E8D2FaA65fE2501c8A17fF9f906": [
       "constructor()",
       "error ZkLighter_BatchNotInOnChainQueue()",
       "error ZkLighter_CannotBeInitialisedByImpl()",
@@ -1192,7 +1088,116 @@
       "function withdraw(uint48 _accountIndex, uint16 _assetIndex, uint8 _routeType, uint64 _baseAmount)",
       "function withdrawPendingBalance(address _owner, uint16 _assetIndex, uint128 _baseAmount)"
     ],
-    "robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8": [
+    "robinhood:0x7F21cE90Bc7566ADB84130997070782c4628b15E": [
+      "constructor(address _singleton)"
+    ],
+    "robinhood:0x8Caf9FF9392F39E87cBC65A130c026caaCD321ef": [
+      "constructor(address _singleton)"
+    ],
+    "robinhood:0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d": [
+      "constructor(address target, bytes targetInitializationParameters)",
+      "function getMaster() view returns (address master)",
+      "function getTarget() view returns (address target)",
+      "function initialize(bytes) pure",
+      "function transferMastership(address _newMaster)",
+      "function upgrade(bytes) pure",
+      "function upgradeTarget(address newTarget, bytes newTargetUpgradeParameters)"
+    ],
+    "robinhood:0xB9B3B8EEA9f3a01644Db285F10C5628B658c8E73": [
+      "error AdditionalZkLighter_AccountIsNotRegistered()",
+      "error AdditionalZkLighter_Error()",
+      "error AdditionalZkLighter_InvalidAccountIndex()",
+      "error AdditionalZkLighter_InvalidAssetIndex()",
+      "error AdditionalZkLighter_InvalidDepositAmount()",
+      "error AdditionalZkLighter_InvalidExtensionMultiplier()",
+      "error AdditionalZkLighter_InvalidFeeAmount()",
+      "error AdditionalZkLighter_InvalidFundingClampsOrInterestRate()",
+      "error AdditionalZkLighter_InvalidMarginParameters()",
+      "error AdditionalZkLighter_InvalidMarketLimits()",
+      "error AdditionalZkLighter_InvalidMarketStatus()",
+      "error AdditionalZkLighter_InvalidMarketType()",
+      "error AdditionalZkLighter_InvalidMinAmounts()",
+      "error ZkLighter_DesertModeActive()",
+      "event BatchCommit(uint64 batchNumber, uint32 batchSize, uint64 endBlockNumber)",
+      "event BatchVerification(uint64 batchNumber, uint32 batchSize, uint64 endBlockNumber)",
+      "event BatchesExecuted(uint64 batchNumber, uint64 endBlockNumber)",
+      "event BatchesRevert(uint64 newTotalBlocksCommitted)",
+      "event CreateMarket(tuple(uint16 marketIndex, uint8 marketType, bytes marketData) params, uint8 sizeDecimals, uint8 priceDecimals, bytes32 symbol)",
+      "event Deposit(uint48 toAccountIndex, address toAddress, uint16 assetIndex, uint8 routeType, uint128 baseAmount)",
+      "event DesertMode()",
+      "event Initialized(uint8 version)",
+      "event InsuranceFundOperatorUpdate(address newInsuranceFundOperator)",
+      "event NewPriorityRequest(address sender, uint64 serialId, uint8 pubdataType, bytes pubData, uint64 expirationTimestamp)",
+      "event RegisterAssetConfig(uint16 assetIndex, address tokenAddress, uint8 withdrawalsEnabled, uint56 extensionMultiplier, uint128 tickSize, uint64 depositCapTicks, uint64 minDepositTicks)",
+      "event StateRootUpdate(uint64 batchNumber, bytes32 oldStateRoot, bytes32 newStateRoot)",
+      "event TreasuryUpdate(address newTreasury)",
+      "event UpdateAssetConfig(uint16 assetIndex, uint8 withdrawalsEnabled, uint64 depositCapTicks, uint64 minDepositTicks)",
+      "event UpdateMarket(tuple(uint16 marketIndex, uint8 marketType, bytes marketData) params)",
+      "event WithdrawPending(address indexed owner, uint16 assetIndex, uint128 baseAmount)",
+      "function MAX_ACCOUNT_INDEX() view returns (uint48)",
+      "function MAX_API_KEY_INDEX() view returns (uint8)",
+      "function MAX_ASSET_INDEX() view returns (uint16)",
+      "function MAX_BATCH_DEPOSIT_LENGTH() view returns (uint64)",
+      "function MAX_DEPOSIT_CAP_TICKS() view returns (uint64)",
+      "function MAX_MASTER_ACCOUNT_INDEX() view returns (uint48)",
+      "function MAX_ORDER_BASE_AMOUNT() view returns (uint48)",
+      "function MAX_ORDER_PRICE() view returns (uint32)",
+      "function MAX_ORDER_QUOTE_AMOUNT() view returns (uint48)",
+      "function MAX_PERPS_MARKET_INDEX() view returns (uint16)",
+      "function MAX_POOL_SHARES_TO_MINT_OR_BURN() view returns (uint64)",
+      "function MAX_PUBLIC_MARKET_INDEX() view returns (uint64)",
+      "function MAX_SPOT_MARKET_INDEX() view returns (uint16)",
+      "function MAX_STAKING_SHARES_TO_MINT_OR_BURN() view returns (uint64)",
+      "function MAX_TICK_SIZE() view returns (uint128)",
+      "function MIN_ASSET_INDEX() view returns (uint16)",
+      "function MIN_ORDER_PRICE() view returns (uint32)",
+      "function MIN_POOL_SHARES_TO_MINT_OR_BURN() view returns (uint64)",
+      "function MIN_SPOT_MARKET_INDEX() view returns (uint16)",
+      "function MIN_STAKING_SHARES_TO_MINT_OR_BURN() view returns (uint64)",
+      "function NATIVE_ASSET_INDEX() view returns (uint16)",
+      "function NIL_ACCOUNT_INDEX() view returns (uint48)",
+      "function NIL_PUBLIC_MARKET_INDEX() view returns (uint64)",
+      "function PRIORITY_EXPIRATION() view returns (uint256)",
+      "function QUOTE_ASSET_INDEX() view returns (uint16)",
+      "function __DEPRECATED_stateRootUpdates(uint64) view returns (bytes32)",
+      "function addressToAccountIndex(address) view returns (uint48)",
+      "function assetConfigs(uint16) view returns (address tokenAddress, uint8 withdrawalsEnabled, uint56 extensionMultiplier, uint128 tickSize, uint64 depositCapTicks, uint64 minDepositTicks)",
+      "function burnShares(uint48 _accountIndex, uint48 _publicPoolIndex, uint64 _shareAmount)",
+      "function cancelAllOrders(uint48 _accountIndex)",
+      "function changePubKey(uint48 _accountIndex, uint8 _apiKeyIndex, bytes _pubKey)",
+      "function committedBatchesCount() view returns (uint64)",
+      "function committedPriorityRequestCount() view returns (uint64)",
+      "function createMarket(uint8 _size_decimals, uint8 _price_decimals, bytes32 _symbol, tuple(uint16 marketIndex, uint8 marketType, bytes marketData) _params)",
+      "function createOrder(uint48 _accountIndex, uint16 _publicMarketIndex, uint48 _baseAmount, uint32 _price, uint8 _isAsk, uint8 _orderType)",
+      "function deposit(address _to, uint16 _assetIndex, uint8 _routeType, uint256 _amount) payable",
+      "function depositBatch(uint64[] _amount, address[] _to, uint48[] _accountIndex)",
+      "function desertMode() view returns (bool)",
+      "function executedBatchesCount() view returns (uint64)",
+      "function executedOnChainBatchesCount() view returns (uint64)",
+      "function executedPriorityRequestCount() view returns (uint64)",
+      "function insuranceFundOperator() view returns (address)",
+      "function lastAccountIndex() view returns (uint48)",
+      "function lastVerifiedEndBlockNumber() view returns (uint64)",
+      "function lastVerifiedStateRoot() view returns (bytes32)",
+      "function lastVerifiedValidiumRoot() view returns (bytes32)",
+      "function openPriorityRequestCount() view returns (uint64)",
+      "function pendingOnChainBatchesCount() view returns (uint64)",
+      "function registerAsset(uint8 _l1Decimals, uint8 _l2decimals, uint8 _priceDecimals, bytes32 _symbol, tuple(uint16 assetIndex, uint56 extensionMultiplier, uint64 minL2TransferAmount, uint64 minL2WithdrawalAmount, uint8 marginMode, uint16 loanToValue, uint16 liquidationThreshold, uint16 liquidationFactor, uint32 liquidationFee, uint56 indexPriceDivider) _params)",
+      "function setSystemConfig(tuple(uint48 liquidityPoolIndex, uint48 stakingPoolIndex, uint48 liquidityPoolCooldownPeriod, uint48 stakingPoolLockupPeriod, uint32 maxIntegratorPerpsTakerFee, uint32 maxIntegratorPerpsMakerFee, uint32 maxIntegratorSpotTakerFee, uint32 maxIntegratorSpotMakerFee) _params)",
+      "function stateRoot() view returns (bytes32)",
+      "function stateRootUpdates(uint64) view returns (bytes32)",
+      "function storedBatchHashes(uint64) view returns (bytes32)",
+      "function tokenToAssetIndex(address) view returns (uint16)",
+      "function treasury() view returns (address)",
+      "function updateAsset(tuple(uint16 assetIndex, uint64 minL2TransferAmount, uint64 minL2WithdrawalAmount, uint8 marginMode, uint16 loanToValue, uint16 liquidationThreshold, uint16 liquidationFactor, uint32 liquidationFee, uint56 indexPriceDivider) _params)",
+      "function updateMarket(tuple(uint16 marketIndex, uint8 marketType, bytes marketData) _params)",
+      "function updateStateRoot(tuple(uint64 batchNumber, uint64 endBlockNumber, uint32 batchSize, uint64 startTimestamp, uint64 endTimestamp, uint32 priorityRequestCount, bytes32 prefixPriorityRequestHash, bytes32 onChainOperationsHash, bytes32 stateRoot, bytes32 validiumRoot, bytes32 commitment) _lastStoredBatch, bytes32 _stateRoot, bytes32 _validiumRoot, bytes proof)",
+      "function validiumRoot() view returns (bytes32)",
+      "function verifiedBatchesCount() view returns (uint64)",
+      "function verifiedPriorityRequestCount() view returns (uint64)",
+      "function withdraw(uint48 _accountIndex, uint16 _assetIndex, uint8 _routeType, uint64 _baseAmount)"
+    ],
+    "robinhood:0xc5e96aDb4826Bf0779e14E0931d01843B318f35f": [
       "function Verify(bytes proof, uint256[] public_inputs) view returns (bool success)",
       "function initialize(bytes)",
       "function upgrade(bytes upgradeParameters)"
@@ -1265,6 +1270,9 @@
       "function transferMastership(address _newMaster)",
       "function upgrade(bytes) pure",
       "function upgradeTarget(address newTarget, bytes newTargetUpgradeParameters)"
+    ],
+    "robinhood:0xfAc0278BFFbB989489a2c2E16E77dbaBF57AA396": [
+      "function Verify(bytes proof, uint256[] public_inputs) view returns (bool success)"
     ]
   },
   "usedTemplates": {
@@ -1274,8 +1282,8 @@
     "lighter/ZkLighterVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "lighter/ZkLighterWithSpotQuoteAsset": "0x42d391212d98aa324723c3786b3559f6bd6cdaac8142294ab23776e35a0438a4"
   },
-  "usedBlockNumbers": { "robinhood": 134843160 },
-  "permissionsConfigHash": "0x96265481630af53d5842131822e903fb866cbd3f2b627c664f1d215640ed4165",
+  "usedBlockNumbers": { "robinhood": 148345067 },
+  "permissionsConfigHash": "0x76434316035418a88f546d220e6cef9cdda250df0a68adea17e001e2b16f4683",
   "permissions": {
     "robinhood:0x114E0f5a71D169DdfBAef41160A0Ac789f7015cA": {
       "receivedPermissions": [

@@ -215,13 +215,13 @@ export const apexOmni: ScalingProject = {
       {
         title: 'Validity proofs',
         description:
-          'Each update to the system state must be accompanied by a ZK proof that ensures that the new state was derived by correctly applying a series of valid user transactions to the previous state. These proofs are then verified on Arbitrum One by a smart contract.\nDeposits on secondary chains are not covered by these validity proofs and rely on LayerZero bridge contracts instead. Escrowed funds can be stolen if the validator colludes with a compromised bridge.',
+          'Each update to the system state must be accompanied by a ZK proof that ensures that the new state was derived by correctly applying a series of valid user transactions to the previous state. These proofs are then verified on Arbitrum One by a smart contract. Each proof submission also needs an offchain signature from the proof approver, so no blocks can be proven if the approver is unavailable or unset.\nDeposits on secondary chains are not covered by these validity proofs and rely on LayerZero bridge contracts instead. Escrowed funds can be stolen if the validator colludes with a compromised bridge.',
         risks: [],
         references: [
           {
             title:
               'Function proveBlocks on ZkLinkPeriphery.sol calls verifier.verifyAggregatedBlockProof',
-            url: 'https://arbiscan.io/address/0x3203E813930bD710043c1d899fE38dD359307352#code#F10#L302',
+            url: 'https://arbiscan.io/address/0x6a2d2905fB23F6c3B470C6c5755e64AeBE488066#code#F11#L257',
           },
         ],
       },
@@ -236,19 +236,19 @@ export const apexOmni: ScalingProject = {
       references: [
         {
           title: 'See CommitBlockInfo in commitBlock function on ZkLink.sol',
-          url: 'https://arbiscan.io/address/0x23871561330080828507ded34d23fef5ede7053c#code#F12#L136',
+          url: 'https://arbiscan.io/address/0x3C750ffc18b9d859604e12Fc2A012Fb89D1bBB86#code#F9#L136',
         },
       ],
     },
     operator: {
       ...OPERATOR.CENTRALIZED_OPERATOR,
       description:
-        'A single permissioned validator can commit and execute blocks. Proof submission is permissionless, but only blocks committed by the validator can be proven and executed.',
+        'A single permissioned validator can commit, prove and execute blocks. Each proof also needs an offchain signature from the proof approver, a separate address set by the network governor.',
     },
     forceTransactions: {
       ...FORCE_TRANSACTIONS.SEQUENCER_NO_MECHANISM,
       description:
-        'There is no general mechanism to force the sequencer to include transactions. Deposits create priority requests, but users cannot submit forced withdrawal requests. Although the contracts contain an exodus mode, the secondary deployments use EmptyVerifier contracts that reject all exit proofs, so this does not provide a system-wide escape hatch.',
+        'There is no general mechanism to force the sequencer to include transactions. Deposits create priority requests, but users cannot submit forced withdrawal requests. The main contract has no exodus mode. The secondary deployments still contain one, but their EmptyVerifier contracts reject all exit proofs, so there is no escape hatch.',
     },
     exitMechanisms: [
       {
@@ -279,7 +279,7 @@ export const apexOmni: ScalingProject = {
   },
   upgradesAndGovernance: {
     content:
-      'The zkLink and verifier deployments can be upgraded by their respective 4-of-6 network governor multisigs without a delay. The network governors can also manage validators, tokens, and synchronization services, and they are the governors of the immutable LayerZero bridges, which lets them change the trusted remote bridges and the LayerZero messaging configuration.',
+      'The zkLink and verifier deployments can be upgraded by their respective 4-of-6 network governor multisigs without a delay. The network governors can also manage validators, tokens, and synchronization services, and they are the governors of the immutable LayerZero bridges, which lets them change the trusted remote bridges and the LayerZero messaging configuration. On Arbitrum One, the network governor can also change the proof approver or pause proving by unsetting it.',
   },
   contracts: {
     addresses: generateDiscoveryDrivenContracts([discovery]),
@@ -288,6 +288,14 @@ export const apexOmni: ScalingProject = {
   },
   permissions: generateDiscoveryDrivenPermissions([discovery]),
   milestones: [
+    {
+      title: 'Exodus mode removed, proving becomes permissioned',
+      date: '2026-12-25T00:00:00Z',
+      url: 'https://arbiscan.io/tx/0xf77a7386fbdb1b8b9e361efc83c828a64c3b6fca31cd5b52aecc981f5ed0154f',
+      description:
+        'Only validators can prove blocks, with a signature from a new proof approver.',
+      type: 'general',
+    },
     {
       title: 'ApeX Pro sunset',
       date: '2025-02-27T00:00:00Z',

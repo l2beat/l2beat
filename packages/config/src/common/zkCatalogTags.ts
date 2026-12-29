@@ -169,14 +169,7 @@ export const zkCatalogTags = [
     type: ZkCatalogTagType.Plonk,
     name: 'Lighter BLS12-381',
     description:
-      "Lighter's gnark Plonk final wrap over BLS12-381, used by Lighter on Ethereum since December 2026.",
-  },
-  {
-    id: 'Lighter_BN254',
-    type: ZkCatalogTagType.Plonk,
-    name: 'Lighter BN254',
-    description:
-      "Lighter's gnark Plonk final wrap over BN254, used by Lighter on Robinhood Chain.",
+      "Lighter's gnark Plonk final wrap over BLS12-381, used by Lighter on Ethereum and Robinhood Chain.",
   },
   {
     id: 'linea',

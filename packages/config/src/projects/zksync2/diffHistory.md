@@ -1,3 +1,33 @@
+Generated with discovered.json: 0x6cc5ff4e5b1f2bafd7e99713e08f70e3d637208d
+
+# Diff at Mon, 28 Dec 2026 12:34:27 GMT:
+
+- id: bcec5516
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@e21b502cf2d1df5009f3e545076605b106dd6d08 block: 1798017880
+- current timestamp: 1798461204
+
+## Description
+
+The v34.2 upgrade is finalized: the batch with the L2 upgrade transaction was executed, which clears the pending upgrade values.
+
+## Watched changes
+
+```diff
+    contract Diamond (eth:0x32400084C286CF3E17e7B677ea9583e60a000324) [shared-zk-stack/Diamond] {
+    +++ description: The main contract defining the Layer 2. Operator actions like commiting blocks, providing ZK proofs and executing batches ultimately target this contract which then processes transactions. During batch execution it processes L1 --> L2 and L2 --> L1 transactions. isPermanentRollup was set to true in this contract which prevents changing the DA mode to Validium in the future.
+      values.getL2SystemContractsUpgradeBatchNumber:
+-        521968
++        0
+      values.getL2SystemContractsUpgradeBlockNumber:
+-        521968
++        0
+      values.getL2SystemContractsUpgradeTxHash:
+-        "0x5ab9492c4a9be5de1cca09c879c727f88124fcab49776b5f648bd9d9f8cd6cab"
++        "0x0000000000000000000000000000000000000000000000000000000000000000"
+    }
+```
+
 Generated with discovered.json: 0xd10ebf35507f9b85752a05b26ed1688d12b3adc2
 
 # Diff at Wed, 23 Dec 2026 13:26:34 GMT:

@@ -11,7 +11,7 @@
   ],
   "overrides": {
     "arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F": {
-      "description": "PLONK verifier used to validate aggregated L2 block proofs and zero-knowledge exit proofs."
+      "description": "PLONK verifier used to validate aggregated L2 block proofs. It can also verify exit proofs, but the main contract no longer uses them."
     },
     "eth:0x35D173cdfE4d484BC5985fDa55FABad5892c7B82": {
       "proxyType": "ZkLink proxy",

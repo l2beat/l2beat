@@ -2,7 +2,7 @@ import { definePrivacyCompliance } from '../../common/privacyCompliance'
 
 export const tornadoCashCompliance = definePrivacyCompliance({
   description:
-    "Tornado Cash has no screening or approval list. The app's [compliance page](https://github.com/torndao777-eng/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/pages/compliance.vue) builds a report that links one of the user's withdrawals to its deposit, for the user to share.",
+    "Tornado Cash has no screening or approval list. The app's [compliance page](https://github.com/tornado-dao/classic-ui/blob/1d258f8ecdbe0c5240207233086a1a81c1cd499b/pages/compliance.vue) builds a report that links one of the user's withdrawals to its deposit, for the user to share.",
   disclosure: {
     tool: {
       name: 'Tornado Cash classic app',
@@ -11,7 +11,7 @@ export const tornadoCashCompliance = definePrivacyCompliance({
     level: 1,
     source: {
       title: 'Compliance page',
-      url: 'https://github.com/torndao777-eng/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/pages/compliance.vue',
+      url: 'https://github.com/tornado-dao/classic-ui/blob/1d258f8ecdbe0c5240207233086a1a81c1cd499b/pages/compliance.vue',
     },
   },
   privacy: [
