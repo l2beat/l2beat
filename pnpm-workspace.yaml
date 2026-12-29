@@ -56,6 +56,8 @@ overrides:
   'source-map-js@^1': '^1.2.2'
   # Path traversal: GHSA-ph9p-34f9-6g65.
   'tmp@^0.2': '^0.2.6'
+  # solc 0.8.34 pins tmp 0.0.33 exactly; 0.9.0 moves to 0.2.6 itself.
+  'solc>tmp': '^0.2.6'
   # TLS validation: GHSA-2m5v-pch6-74hx; DoS: GHSA-xjj6-f33q-929c,
   # GHSA-4qv8-2p9j-2685, GHSA-9fm3-97px-rjf6, GHSA-qrxm-fqhp-jwvm.
   'undici@^6': '^6.29.1'
