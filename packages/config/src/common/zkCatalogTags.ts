@@ -75,6 +75,13 @@ export const zkCatalogTags = [
     description:
       'zkVM STARK proving system developed by RISC ZERO for RISC-V programs.',
   },
+  {
+    id: 'Ziren',
+    type: ZkCatalogTagType.STARK,
+    name: 'Ziren',
+    description:
+      'zkVM STARK proving system developed by ZKM for MIPS programs, whose final proof is hash-based (WHIR over Keccak).',
+  },
   // ISA
   {
     id: 'EraVM',
@@ -162,14 +169,7 @@ export const zkCatalogTags = [
     type: ZkCatalogTagType.Plonk,
     name: 'Lighter BLS12-381',
     description:
-      "Lighter's gnark Plonk final wrap over BLS12-381, used by Lighter on Ethereum since December 2026.",
-  },
-  {
-    id: 'Lighter_BN254',
-    type: ZkCatalogTagType.Plonk,
-    name: 'Lighter BN254',
-    description:
-      "Lighter's gnark Plonk final wrap over BN254, used by Lighter on Robinhood Chain.",
+      "Lighter's gnark Plonk final wrap over BLS12-381, used by Lighter on Ethereum and Robinhood Chain.",
   },
   {
     id: 'linea',
@@ -370,6 +370,12 @@ export const zkCatalogTags = [
     type: ZkCatalogTagType.Field,
     name: 'felt252',
     description: 'Prime field of order p = 2**251 + 17 * 2**192 + 1.',
+  },
+  {
+    id: 'Proth120',
+    type: ZkCatalogTagType.Field,
+    name: 'Proth120',
+    description: 'Prime field of order p = 7 * 2**120 + 1.',
   },
   // PCS
   {

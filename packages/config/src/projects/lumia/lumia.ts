@@ -26,7 +26,6 @@ export const lumia: ScalingProject = agglayer({
       socialMedia: [
         'https://x.com/BuildOnLumia',
         'https://t.me/lumia_community',
-        'https://discord.gg/Lumia',
       ],
     },
   },

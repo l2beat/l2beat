@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "TacitV2StableZap2",
+  "category": "core",
+  "description": "Swaps the USDe or BOLD a user signs over into DAI and deposits the result into the Starfish chain in the same transaction. It holds nothing between calls.",
+  "ignoreRelatives": [
+    "BOLD",
+    "BOLD_POOL",
+    "CHAIN",
+    "DAI",
+    "PERMIT2",
+    "POOL3",
+    "USDC",
+    "USDE",
+    "USDE_POOL",
+    "$bytecodeAddresses"
+  ]
+}

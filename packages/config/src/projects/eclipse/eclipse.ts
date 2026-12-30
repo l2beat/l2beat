@@ -41,6 +41,8 @@ export const eclipse: ScalingProject = {
   display: {
     name: 'Eclipse',
     slug: 'eclipse',
+    headerWarning:
+      'Eclipse is winding down and stops processing transactions on March 31, 2027. See the [announcement](https://x.com/EclipseFND/status/2135250414010331478). ETH withdrawals through the official bridge must be started by February 15, 2027 and claimed by February 28, 2027.',
     description:
       'Eclipse is a sidechain powered by the Solana Virtual Machine (SVM).',
     purposes: ['Universal'],
@@ -52,7 +54,6 @@ export const eclipse: ScalingProject = {
       repositories: ['https://github.com/Eclipse-Laboratories-Inc'],
       socialMedia: [
         'https://twitter.com/eclipsefnd',
-        'https://discord.com/invite/eclipse-fnd',
         'https://mirror.xyz/eclipsemainnet.eth',
       ],
     },

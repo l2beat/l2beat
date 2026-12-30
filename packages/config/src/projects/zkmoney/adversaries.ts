@@ -169,7 +169,8 @@ export const zkMoneyAdversaries = definePrivacyAdversaries({
         },
         {
           title: 'The image list has no download for the sUSDS image',
-          url: 'https://docs.zk.money/docs/run-an-enclave',
+          url: 'https://cdn.oxide.zk.money/enclaves/',
+          checked: '2026-12-29',
         },
       ],
     },

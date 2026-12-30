@@ -38,7 +38,6 @@ export const popapex: ScalingProject = orbitStackL3({
       repositories: ['https://github.com/proofofplay'],
       socialMedia: [
         'https://twitter.com/ProofOfPlay',
-        'https://discord.com/invite/piratenation',
         'https://piratenation.medium.com/',
       ],
     },

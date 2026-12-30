@@ -75,7 +75,8 @@ export class BlobsRepository extends BaseRepository {
     if (records.length === 0) return 0
 
     const rows = records.map(toRow)
-    await this.batch(rows, 10_000, async (batch) => {
+    // Seven parameters per row must fit PostgreSQL's 65,535 bind limit.
+    await this.batch(rows, 9_000, async (batch) => {
       await this.db.insertInto('Blob').values(batch).execute()
     })
     return rows.length

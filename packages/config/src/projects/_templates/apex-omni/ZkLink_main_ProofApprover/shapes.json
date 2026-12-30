@@ -1,0 +1,11 @@
+{
+  "ZkLink_Arb1_v3": {
+    "hash": "0xbe7bbcfa81d7252c8e286a2e5f1855146ec36c4abd6f5f85de580607a5144060",
+    "address": [
+      "arb1:0x3C750ffc18b9d859604e12Fc2A012Fb89D1bBB86",
+      "arb1:0x6a2d2905fB23F6c3B470C6c5755e64AeBE488066"
+    ],
+    "chain": "arbitrum",
+    "blockNumber": 537440963
+  }
+}

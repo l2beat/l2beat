@@ -425,7 +425,7 @@ function CompanyLabel({ company }: { company: StakingCompanyShare }) {
   const note = getCompanyNote(company)
   return (
     <Tooltip>
-      <TooltipTrigger className="-my-0.5 truncate py-0.5 text-left">
+      <TooltipTrigger className="truncate text-left">
         {formatCompanyName(company)}
         {note && <span className="font-normal"> {note}</span>}
       </TooltipTrigger>
@@ -535,11 +535,9 @@ function ShareRow({
     <>
       <span className="flex min-w-0 items-center gap-1.5">
         {swatch}
-        {/* The padding, taken back by the margin, keeps descenders inside
-            the clip: at this line height they reach below the line. */}
         <span
           className={cn(
-            '-my-0.5 truncate py-0.5 font-medium text-label-value-13 text-primary',
+            'truncate font-medium text-label-value-13 text-primary',
             dimmed,
           )}
         >

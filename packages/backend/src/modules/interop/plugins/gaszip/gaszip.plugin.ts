@@ -16,11 +16,18 @@ import {
   Result,
   type TxToCapture,
 } from '../types'
-import { GASZIP_NETWORKS, getChainNameByGaszipId } from './gaszip.config'
+import {
+  GASZIP_NETWORKS,
+  getChainNameByGaszipId,
+  ROUTER_ADDRESS,
+} from './gaszip.config'
 import { decodeGasZipDeposit, extractFirstTwentyHex } from './gaszip.decoder'
 
 const parseDeposit = createEventParser(
   'event Deposit(address from, uint256 chains, uint256 amount, bytes32 to)',
+)
+const parseRouterFill = createEventParser(
+  'event SolverNativeTransfer(address to, uint256 amount)',
 )
 
 interface GasZipDepositArgs {
@@ -113,7 +120,11 @@ export class GasZipPlugin implements InteropPlugin {
       }
       return events
     }
-    if (input.tx.from && EthereumAddress(input.tx.from) === network.solver) {
+    if (
+      input.tx.from &&
+      EthereumAddress(input.tx.from) === network.solver &&
+      input.tx.to !== ROUTER_ADDRESS // captured from the router's event
+    ) {
       return [
         GasZipFill.createTx(input, {
           receiver: input.tx.to ? Address32.from(input.tx.to) : Address32.ZERO,
@@ -128,6 +139,17 @@ export class GasZipPlugin implements InteropPlugin {
     const network = getGasZipNetwork(input.chain)
     if (!network) {
       return
+    }
+
+    const routerFill = parseRouterFill(input.log, [ROUTER_ADDRESS])
+    if (routerFill) {
+      return [
+        GasZipFill.create(input, {
+          receiver: Address32.from(routerFill.to),
+          amount: routerFill.amount,
+          tokenAddress: Address32.NATIVE,
+        }),
+      ]
     }
 
     const deposit = parseDeposit(input.log, [network.depositContract])

@@ -2,12 +2,12 @@
   "exclude": [],
   "include": [
     {
-      "address": "robinhood:0x93c83bdA3A45241729Ce150C1e3677bA7389c0D0",
-      "primitives": ["BN254"]
+      "address": "robinhood:0xfAc0278BFFbB989489a2c2E16E77dbaBF57AA396",
+      "primitives": ["BLS12-381"]
     },
     {
       "address": "robinhood:0xe1aFBE2D670eFF0e7C8A41F080792C011916ac31",
-      "primitives": ["BN254"]
+      "primitives": ["BLS12-381"]
     }
   ]
 }

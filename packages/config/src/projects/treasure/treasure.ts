@@ -75,6 +75,7 @@ export const treasure: ScalingProject = zkStackL2({
   chainConfig: {
     name: 'treasure',
     chainId: undefined, // Archived - chainId 61166 now used by Ethscriptions
+    gasTokens: ['MAGIC'],
     explorerUrl: 'https://treasurescan.io',
     sinceTimestamp: UnixTime(1732617294),
     untilTimestamp: UnixTime(1752676593), // archivedAt

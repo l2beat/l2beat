@@ -97,7 +97,6 @@ export const metis: ScalingProject = {
       socialMedia: [
         'https://metisl2.medium.com/',
         'https://twitter.com/MetisL2',
-        'https://discord.com/invite/metis',
         'https://youtube.com/@Metis_L2',
         'https://t.me/MetisL2',
         'https://instagram.com/metisl2/',

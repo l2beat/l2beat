@@ -1,3 +1,30 @@
+Generated with discovered.json: 0xc20603dd72406bc82144b79b5e87c3d3c544937c
+
+# Diff at Wed, 23 Dec 2026 09:24:11 GMT:
+
+- id: 3a77ecae
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@3cb384ac1263d8ea5411eded31d8ad5c369e2ba0 block: 1796293672
+- current timestamp: 1798017787
+
+## Description
+
+Starknet OS program was changed and then rolled back after ~20 hours. No state surgery with the temporary zk program was detected.
+
+## Watched changes
+
+```diff
+    contract Paradex (eth:0xF338cad020D506e8e3d9B4854986E0EcE6C23640) [starknet/Starknet] {
+    +++ description: Central Starknet rollup contract. For every state update it derives a SHARP fact from the state-transition output and either the Starknet OS or aggregator program hash, checks that fact through the configured SHARP call proxy, and requires the output's OS-config hash to match. It also processes L1 <-> L2 messages and stores the finalized L2 state.
++++ description: Previous Starknet OS program hashes emitted on each governance update. The current value is exposed separately as `programHash`.
+      values.programHashHistory.10:
++        "1126902664320542508177912213368247992055704214727318109842834788788517774212"
++++ description: Previous Starknet OS program hashes emitted on each governance update. The current value is exposed separately as `programHash`.
+      values.programHashHistory.11:
++        "2254417564323976956666554201112128188252345850880516518480028987827363212787"
+    }
+```
+
 Generated with discovered.json: 0x7b3decd5b1036226a061f0ab533556a52d14a5e4
 
 # Diff at Mon, 14 Dec 2026 17:54:03 GMT:

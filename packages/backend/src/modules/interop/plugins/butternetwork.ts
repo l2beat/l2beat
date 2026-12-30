@@ -2,6 +2,7 @@ import {
   Address32,
   ChainSpecificAddress,
   EthereumAddress,
+  type KnownInteropBridgeType,
   UnixTime,
 } from '@l2beat/shared-pure'
 import { decodeAbiParameters, parseAbiParameters } from 'viem'
@@ -27,12 +28,15 @@ const messageOutLog =
   'event MessageOut(bytes32 indexed orderId, uint256 indexed chainAndGasLimit, bytes payload)'
 const messageInLog =
   'event MessageIn(bytes32 indexed orderId, uint256 indexed chainAndGasLimit, address token, uint256 amount, address to, bytes from, bytes payload, bool result, bytes reason)'
+const paidLog =
+  'event Paid(bytes32 indexed id, address indexed token, uint256 amount, address recipient, bool toFailedReceiver)'
 const transferLog =
   'event Transfer(address indexed from, address indexed to, uint256 value)'
 const nativeDepositLog = 'event Deposit(address indexed dst, uint256 wad)'
 
 const parseMessageOut = createEventParser(messageOutLog)
 const parseMessageIn = createEventParser(messageInLog)
+const parsePaid = createEventParser(paidLog)
 const parseTransfer = createEventParser(transferLog)
 const parseNativeDeposit = createEventParser(nativeDepositLog)
 
@@ -41,6 +45,8 @@ const MESSAGE_OUT_PAYLOAD = parseAbiParameters(
 )
 
 const UINT64_MASK = (1n << 64n) - 1n
+
+const BRIDGE_MESSAGE_TYPE = 3
 
 type ButterNetwork = {
   chain: string
@@ -68,7 +74,15 @@ const BUTTER_NETWORKS = defineNetworks<ButterNetwork>('butternetwork', [
   { chain: 'xlayer', chainId: 196 },
   { chain: 'unichain', chainId: 130 },
   { chain: 'avalanche', chainId: 43114 },
+  { chain: 'robinhood', chainId: 4663 },
 ])
+
+// Not captured, only resolved from routes.
+const BUTTER_ONE_SIDED_NETWORKS = defineNetworks<ButterNetwork>(
+  'butternetwork',
+  [{ chain: 'tron', chainId: 728126428 }],
+)
+const ROUTE_NETWORKS = [...BUTTER_NETWORKS, ...BUTTER_ONE_SIDED_NETWORKS]
 
 function getBridgeAddress(network: ButterNetwork) {
   return network.chain === 'zksync2' ? BUTTER_ZKSYNC_BRIDGE : BUTTER_BRIDGE
@@ -160,10 +174,10 @@ function decodeRoute(chainAndGasLimit: bigint) {
   const srcChainId = Number(chainAndGasLimit >> 192n)
   const dstChainId = Number((chainAndGasLimit >> 128n) & UINT64_MASK)
 
-  const srcNetwork = BUTTER_NETWORKS.find(
+  const srcNetwork = ROUTE_NETWORKS.find(
     (network) => network.chainId === srcChainId,
   )
-  const dstNetwork = BUTTER_NETWORKS.find(
+  const dstNetwork = ROUTE_NETWORKS.find(
     (network) => network.chainId === dstChainId,
   )
 
@@ -255,41 +269,58 @@ export const ButterMessageOut = createInteropEventType<{
 export const ButterMessageIn = createInteropEventType<{
   orderId: `0x${string}`
   $srcChain: string
-  token: Address32
-  amount: bigint
-  result: boolean
-  dstWasMinted?: boolean
 }>('butternetwork.MessageIn', {
   direction: 'incoming',
   ttl: 30 * UnixTime.DAY,
 })
 
+export const ButterPaid = createInteropEventType<{
+  orderId: `0x${string}`
+  token: Address32
+  amount: bigint
+  dstWasMinted?: boolean
+}>('butternetwork.Paid', {
+  direction: 'incoming',
+  ttl: 30 * UnixTime.DAY,
+})
+
+// Butter either burns and mints a token, or locks and releases it
+function getOneSidedBridgeType(
+  supplyChanged: boolean | undefined,
+): KnownInteropBridgeType | undefined {
+  if (supplyChanged === undefined) return
+  return supplyChanged ? 'burnAndMint' : 'nonMinting'
+}
+
 export class ButterNetworkPlugin implements InteropPluginResyncable {
   readonly name = 'butternetwork'
 
+  constructor(private oneSidedChains: string[] = []) {}
+
   getDataRequests(): DataRequest[] {
+    const addresses = BUTTER_NETWORKS.filter(
+      (network) => !this.oneSidedChains.includes(network.chain),
+    ).map((network) =>
+      ChainSpecificAddress.fromLong(network.chain, getBridgeAddress(network)),
+    )
+
     return [
       {
         type: 'event',
         signature: messageOutLog,
         includeTxEvents: [transferLog, nativeDepositLog],
-        addresses: BUTTER_NETWORKS.map((network) =>
-          ChainSpecificAddress.fromLong(
-            network.chain,
-            getBridgeAddress(network),
-          ),
-        ),
+        addresses,
       },
       {
         type: 'event',
         signature: messageInLog,
+        addresses,
+      },
+      {
+        type: 'event',
+        signature: paidLog,
         includeTxEvents: [transferLog],
-        addresses: BUTTER_NETWORKS.map((network) =>
-          ChainSpecificAddress.fromLong(
-            network.chain,
-            getBridgeAddress(network),
-          ),
-        ),
+        addresses,
       },
     ]
   }
@@ -326,45 +357,74 @@ export class ButterNetworkPlugin implements InteropPluginResyncable {
         return
       }
 
-      const token = toTokenAddress(EthereumAddress(messageIn.token))
       return [
         ButterMessageIn.create(input, {
           orderId: messageIn.orderId,
           $srcChain: route.srcNetwork.chain,
+        }),
+      ]
+    }
+
+    const paid = parsePaid(input.log, BUTTER_BRIDGES)
+    if (paid && !paid.toFailedReceiver) {
+      const token = toTokenAddress(EthereumAddress(paid.token))
+      return [
+        ButterPaid.create(input, {
+          orderId: paid.id,
           token,
-          amount: messageIn.amount,
-          result: messageIn.result,
-          dstWasMinted: resolveDestinationMint(input, token, messageIn.amount),
+          amount: paid.amount,
+          dstWasMinted: resolveDestinationMint(input, token, paid.amount),
         }),
       ]
     }
   }
 
-  matchTypes = [ButterMessageIn]
+  matchTypes = [ButterPaid, ButterMessageOut]
 
   match(event: InteropEvent, db: InteropEventDb): MatchResult | undefined {
-    if (!ButterMessageIn.checkType(event)) return
+    if (ButterMessageOut.checkType(event)) {
+      const dstChain = event.args.$dstChain
+      if (
+        event.args.messageType !== BRIDGE_MESSAGE_TYPE ||
+        !this.oneSidedChains.includes(dstChain)
+      ) {
+        return
+      }
 
+      return [
+        Result.Transfer('butternetwork.Transfer', {
+          srcEvent: event,
+          srcTokenAddress: event.args.token,
+          srcAmount: event.args.amount,
+          srcWasBurned: event.args.srcWasBurned,
+          dstChain,
+          bridgeType: getOneSidedBridgeType(event.args.srcWasBurned),
+        }),
+      ]
+    }
+
+    if (!ButterPaid.checkType(event)) return
+
+    // The relayer first delivers the message. The payout is a later transaction
+    const messageIn = db.find(ButterMessageIn, {
+      orderId: event.args.orderId,
+      ctx: { chain: event.ctx.chain },
+    })
+    if (!messageIn) return
+
+    const srcChain = messageIn.args.$srcChain
     const messageOut = db.find(ButterMessageOut, {
       orderId: event.args.orderId,
-      ctx: { chain: event.args.$srcChain },
+      ctx: { chain: srcChain },
       $dstChain: event.ctx.chain,
     })
-    if (!messageOut) return
-
-    const results: MatchResult = [
-      Result.Message('butternetwork.Message', {
-        app: 'butternetwork',
-        srcEvent: messageOut,
-        dstEvent: event,
-      }),
-    ]
-
-    if (
-      event.args.result &&
-      (messageOut.args.messageType === 3 || messageOut.args.messageType === 4)
-    ) {
-      results.push(
+    if (messageOut) {
+      return [
+        Result.Message('butternetwork.Message', {
+          app: 'butternetwork',
+          srcEvent: messageOut,
+          dstEvent: messageIn,
+        }),
         Result.Transfer('butternetwork.Transfer', {
           srcEvent: messageOut,
           srcTokenAddress: messageOut.args.token,
@@ -375,9 +435,21 @@ export class ButterNetworkPlugin implements InteropPluginResyncable {
           dstAmount: event.args.amount,
           dstWasMinted: event.args.dstWasMinted,
         }),
-      )
+      ]
     }
 
-    return results
+    if (!this.oneSidedChains.includes(srcChain)) return
+
+    return [
+      Result.Transfer('butternetwork.Transfer', {
+        srcChain,
+        dstEvent: event,
+        dstTokenAddress: event.args.token,
+        dstAmount: event.args.amount,
+        dstWasMinted: event.args.dstWasMinted,
+        bridgeType: getOneSidedBridgeType(event.args.dstWasMinted),
+        extraEvents: [messageIn],
+      }),
+    ]
   }
 }

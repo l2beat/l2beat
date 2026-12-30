@@ -66,6 +66,8 @@ export const cyber: ScalingProject = opStackL2({
   ],
   display: {
     name: 'Cyber',
+    headerWarning:
+      'Cyber is winding down and stops producing blocks on January 11, 2027. See the [announcement](https://x.com/BuildOnCyber/status/2130500271138910661). The bridge page stops accepting new withdrawals on January 5, 2027. CYBER does not need to be bridged: balances were snapshotted on December 9, 2026 and can be claimed on BNB Chain.',
     warning:
       'The fault proof system is deployed but is not functional. The dispute game commits to the placeholder absolute prestate from the OP Stack deployment template rather than to a reproducible op-program build for this chain. Security relies entirely on the permissioned proposer and challengers.',
     slug: 'cyber',

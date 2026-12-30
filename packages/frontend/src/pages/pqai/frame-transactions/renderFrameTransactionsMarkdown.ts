@@ -150,7 +150,7 @@ export function renderFrameTransactionsMarkdown(pageUrl: string) {
 
       heading(2, s.mempool.heading),
       MEMPOOL_INTRO,
-      heading(3, 'Relayed validation prefix'),
+      heading(3, 'Relayed validation prefixes'),
       table(
         ['Validation prefix', 'Frames, in order', 'Payer'],
         MEMPOOL_PREFIXES.map((p) => [
@@ -165,7 +165,7 @@ export function renderFrameTransactionsMarkdown(pageUrl: string) {
         ['Limit', 'Value'],
         MEMPOOL_LIMITS.map((l) => [l.label, l.value]),
       ),
-      heading(3, 'Allowed reads'),
+      heading(3, 'Allowed in validation'),
       bulletList(MEMPOOL_ALLOWED),
       heading(3, 'Banned in validation'),
       bulletList(MEMPOOL_BANNED),

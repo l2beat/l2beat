@@ -27,6 +27,7 @@ import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { RECIPE, tornadoCashAdversaries } from './adversaries'
+import { tornadoCashCompliance } from './compliance'
 import { tornadoCashRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('tornado-cash')
@@ -102,13 +103,13 @@ const stakeLockPeriod = formatSeconds(
   voteExtendTime + executionExpiration + executionDelay,
 )
 
-// The IPFS app pinned on tornadocash.eth by proposal 75. ETHBEAT rebuilt this
-// CID from torndao777-eng/classic-ui 4b1fbc4 with verificationSteps-app.md
-// (the DAO's recipe with two download fixes) on 2026-12-10. A new pin fails
+// The IPFS app pinned on tornadocash.eth by proposal 77. ETHBEAT rebuilt this
+// CID from tornado-dao/classic-ui 1d258f8 with verificationSteps-app.md
+// (the DAO's recipe with two download fixes) on 2026-12-28. A new pin fails
 // this assert until verificationSteps-app.md rebuilds it and the
 // reproducibility text is checked.
 const REBUILT_APP_CID =
-  'bafybeiasvhaditglit6u7y4okrpm6vz5gkf7uueecquojlnh547wibrace'
+  'bafybeifmo6ycfkp7ddcno6gfn6b2myawk3arvzu5effwjmzh2o2y7nfzx4'
 const appCid = contenthashToCid(
   discovery.getContractValue<string>(
     'GovernanceProposalStateUpgrade',
@@ -206,8 +207,9 @@ export const tornadoCash: BaseProject = {
       websites: ['https://app.ens.domains/tornadocash.eth?tab=records'],
       repositories: [
         'https://github.com/tornadocash/tornado-core',
-        // the DAO's repository, linked at the pinned app's commit
-        'https://github.com/tornado-dao/classic-ui/tree/4b1fbc421fbee5b9450e61f455c47686d70bb18a',
+        // the DAO's repository, linked at the pinned app's commit, which comes
+        // from the proposal author's fork and is not on a branch here
+        'https://github.com/tornado-dao/classic-ui/tree/1d258f8ecdbe0c5240207233086a1a81c1cd499b',
       ],
       socialMedia: ['https://t.me/TornadoCashOfficialDAO'],
     },
@@ -349,7 +351,7 @@ export const tornadoCash: BaseProject = {
       },
       source: {
         repository: 'https://github.com/tornado-dao/classic-ui',
-        commit: '4b1fbc421fbee5b9450e61f455c47686d70bb18a',
+        commit: '1d258f8ecdbe0c5240207233086a1a81c1cd499b',
       },
       checkedApps: [
         {
@@ -425,6 +427,7 @@ export const tornadoCash: BaseProject = {
     riskSummary: tornadoCashRiskSummary({
       upgradeDelay,
     }),
+    compliance: tornadoCashCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('tornado-cash', 'upgradesAndGovernance'),
       governanceInfo: {

@@ -172,6 +172,10 @@ const l1migrationTs = UnixTime(1769897051) // 2023-11-03T00:32:11Z
 const eraMultisigValidatorTs = UnixTime(1777393451)
 const eraMultisigValidatorBlock = 24979735 // block with timestamp eraMultisigValidatorTs
 
+// timestamp of the first Airbender proof sent to the GkrWhirVerifier (protocol version v34.2)
+// https://etherscan.io/tx/0x6484be1f702c714db149150028500cc061799d40add9de611194c8d9d2e7bb01
+const airbenderV3ProofsTs = UnixTime(1797958151)
+
 export const zksync2: ScalingProject = zkStackL2({
   chainId,
   addedAt: UnixTime(1679616000), // 2023-03-24T00:00:00Z
@@ -181,6 +185,7 @@ export const zksync2: ScalingProject = zkStackL2({
     name: 'ZKsync Era',
     aliases: ['ZKsync 2.0'],
     slug: 'zksync-era',
+    architectureImage: 'zksync-era',
     description:
       'ZKsync Era is a general-purpose ZK Rollup with full EVM compatibility.',
     links: {
@@ -729,6 +734,37 @@ export const zksync2: ScalingProject = zkStackL2({
       },
     },
     {
+      // Since v34.2 the Airbender proof of each batch is a separate transaction, sent directly to the GkrWhirVerifier
+      // before proveBatchesSharedBridge(). Only costs: the batch counts as proven with proveBatchesSharedBridge().
+      // It is a transfer because the calldata is the raw proof, without a selector. `from` is the Era validator:
+      // the verifier is shared by all Era chains and accepts proofs from anyone.
+      // The addresses here and in the next entry are fixed and not read from discovery: a changed address makes the
+      // backend delete the costs collected so far. When an upgrade replaces the verifier, set untilTimestamp on both
+      // and add new entries.
+      uses: [{ type: 'l2costs', subtype: 'proofSubmissions' }],
+      query: {
+        formula: 'transfer',
+        from: EthereumAddress('0x28942E6870612893B96F77De0F485fcE3497AAA8'),
+        to: EthereumAddress('0xF1C0B250f1a2618D26944193f53CF424176fc9a6'), // GkrWhirVerifier_v34_2
+        sinceTimestamp: airbenderV3ProofsTs,
+      },
+    },
+    {
+      // An aggregated Airbender proof covers several batches and needs one more transaction: after the GkrWhirVerifier
+      // verified it, recordAggregatedBatches() marks each of its batches as proven in the registry. Not used so far.
+      // Anyone can call it and the registry is shared by all Era chains, so this counts the calls for other chains
+      // too once they run v34.2.
+      uses: [{ type: 'l2costs', subtype: 'proofSubmissions' }],
+      query: {
+        formula: 'functionCall',
+        address: EthereumAddress('0x82DbEAaA3812A37120662Ec8AD9249566E62fA4b'), // EraAirbenderV3Verifier_v34_2
+        selector: '0x7df1a8c6',
+        functionSignature:
+          'function recordAggregatedBatches(bytes32[] _batchPublicInputs)',
+        sinceTimestamp: airbenderV3ProofsTs,
+      },
+    },
+    {
       uses: [
         { type: 'liveness', subtype: 'stateUpdates' },
         { type: 'l2costs', subtype: 'stateUpdates' },
@@ -893,6 +929,15 @@ export const zksync2: ScalingProject = zkStackL2({
     },
   ],
   milestones: [
+    {
+      title: 'Second, quantum-resistant prover',
+      url: 'https://etherscan.io/tx/0x39cb0ee14243a480bdb49ef276aa26b8a203a3317df0ab62eb04e186e6f901dc',
+      date: '2026-12-22T00:00:00Z',
+      description:
+        'ZKsync Era enables double-proving of L2 using Boojum and Airbender. Airbender verifier is PQ secure.',
+      type: 'general',
+      postQuantum: { updateId: '53a84efe' },
+    },
     {
       title: 'Validator multisig moves to one-time keys',
       url: 'https://etherscan.io/tx/0xd7638832035594c79c0069b0097936d1958757d4f390a72166f980b612796943',

@@ -1,3 +1,124 @@
+Generated with discovered.json: 0xb416398e53bf74c0df1869e50bcfef61e57610cd
+
+# Diff at Mon, 28 Dec 2026 13:06:09 GMT:
+
+- id: 03a67977
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@e21b502cf2d1df5009f3e545076605b106dd6d08 block: 1796982407
+- current timestamp: 1798461297
+
+## Description
+
+The main contract on Arbitrum no longer has an exodus mode, and proving blocks is now limited to validators and needs an offchain signature from the new proof approver.
+
+## Watched changes
+
+```diff
+    contract UpgradeGatekeeper (arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190) [apex-omni/UpgradeGatekeeper] {
+    +++ description: Controls upgrades to managed contracts. The master can schedule or cancel upgrades at any time, while finishUpgrade requires the main contract's notice period to elapse and mainContract.isReadyForUpgrade() to return true, which exodus mode disables permanently.
+      values.versionId:
+-        2
++        3
+    }
+```
+
+```diff
+    contract ZkLink Main (arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a) [apex-omni/ZkLink_main_ProofApprover] {
+    +++ description: The main rollup contract. It processes L3 blocks submitted by validators and settles L3 state, handles deposits and withdrawals, and synchronizes block data with other zkLink chains. Block proofs can only be submitted by validators and need a signature from the proof approver. This version has no exodus mode exits.
+      template:
+-        "apex-omni/ZkLink_main"
++        "apex-omni/ZkLink_main_ProofApprover"
+      sourceHashes.1:
+-        "0xb4e4b8f2c7045771290582abff153a5661d3c9fa94f0f30b2de3f87d0058884b"
++        "0xbe7bbcfa81d7252c8e286a2e5f1855146ec36c4abd6f5f85de580607a5144060"
+      description:
+-        "The main rollup contract. It processes L3 blocks submitted by validators and settles L3 state, handles deposits and withdrawals, and synchronizes block data with other zkLink chains."
++        "The main rollup contract. It processes L3 blocks submitted by validators and settles L3 state, handles deposits and withdrawals, and synchronizes block data with other zkLink chains. Block proofs can only be submitted by validators and need a signature from the proof approver. This version has no exodus mode exits."
+      values.$implementation.0:
+-        "arb1:0x842252046AC556cD62b2C433f89a2C05E64F9D28"
++        "arb1:0x3C750ffc18b9d859604e12Fc2A012Fb89D1bBB86"
+      values.$implementation.1:
+-        "arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb"
++        "arb1:0x6a2d2905fB23F6c3B470C6c5755e64AeBE488066"
++++ description: Current proxy implementation address.
+      values.getTarget:
+-        "arb1:0x842252046AC556cD62b2C433f89a2C05E64F9D28"
++        "arb1:0x3C750ffc18b9d859604e12Fc2A012Fb89D1bBB86"
++++ description: Delegatecall target containing functionality split from the main contract because of code-size limits.
+      values.periphery:
+-        "arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb"
++        "arb1:0x6a2d2905fB23F6c3B470C6c5755e64AeBE488066"
++++ description: Address that has to sign every block proof submission offchain (EIP-712, valid for at most 1 hour), on top of the zk proof. Cannot be a validator or the network governor. The zero address pauses proving.
++++ severity: MEDIUM
+      values.proofApprover:
++        "arb1:0x8005bB1D589ecd41585D7a2DacCc7AE089E4A76C"
+      fieldMeta.validators.description:
+-        "Addresses authorized to commit, execute, and revert L2 blocks, and send block confirmations to other zkLink chains."
++        "Addresses authorized to commit, prove, execute, and revert L2 blocks, and send block confirmations to other zkLink chains."
+      fieldMeta.exodusMode.severity:
+-        "HIGH"
+      fieldMeta.exodusMode.description:
+-        "Whether permanent exodus mode is active, allowing users to exit their funds."
++        "Legacy flag: this version has no function that activates exodus mode."
+      fieldMeta.networkGovernor.description:
+-        "Address authorized to manage validators, tokens, gateways, and cross-chain synchronization services."
++        "Address authorized to manage validators, the proof approver, tokens, gateways, and cross-chain synchronization services."
+      fieldMeta.verifier.description:
+-        "Verifier used to validate aggregated block proofs and exit proofs."
++        "Verifier used to validate aggregated block proofs."
+      fieldMeta.proofApprover:
++        {"severity":"MEDIUM","description":"Address that has to sign every block proof submission offchain (EIP-712, valid for at most 1 hour), on top of the zk proof. Cannot be a validator or the network governor. The zero address pauses proving."}
+      implementationNames.arb1:0x842252046AC556cD62b2C433f89a2C05E64F9D28:
+-        "ZkLink"
+      implementationNames.arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb:
+-        "ZkLinkPeriphery"
+      implementationNames.arb1:0x3C750ffc18b9d859604e12Fc2A012Fb89D1bBB86:
++        "ZkLink"
+      implementationNames.arb1:0x6a2d2905fB23F6c3B470C6c5755e64AeBE488066:
++        "ZkLinkPeriphery"
+    }
+```
+
+```diff
+    EOA (arb1:0x48184910dA6765111F2ea02D0182Fc95Be17E52d) {
+    +++ description: None
+      receivedPermissions.0.description:
+-        "commit, execute, and revert L2 blocks, and send block confirmations to other zkLink chains."
++        "commit, prove (with a signature from the proof approver), execute, and revert L2 blocks, and send block confirmations to other zkLink chains."
+    }
+```
+
+```diff
+    contract GnosisSafeL2 (arb1:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED) [GnosisSafe] {
+    +++ description: None
+      receivedPermissions.3:
++        {"permission":"interact","from":"arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a","description":"change the proof approver, or pause proving by setting it to the zero address.","role":".networkGovernor"}
+    }
+```
+
+## Source code changes
+
+```diff
+.../ZkLink Main/ZkLink.1.sol                       |  12 +-
+ .../ZkLink Main/ZkLinkPeriphery.2.sol              | 815 ++++++++++++++++++---
+ 2 files changed, 735 insertions(+), 92 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796982407 (main branch discovery), not current.
+
+```diff
+    contract Verifier (arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F) [N/A] {
+    +++ description: PLONK verifier used to validate aggregated L2 block proofs. It can also verify exit proofs, but the main contract no longer uses them.
+      description:
+-        "PLONK verifier used to validate aggregated L2 block proofs and zero-knowledge exit proofs."
++        "PLONK verifier used to validate aggregated L2 block proofs. It can also verify exit proofs, but the main contract no longer uses them."
+    }
+```
+
 Generated with discovered.json: 0xeeaf26887cfab97ae1d5015c7951a056dbeb2e19
 
 # Diff at Thu, 17 Dec 2026 11:01:03 GMT:

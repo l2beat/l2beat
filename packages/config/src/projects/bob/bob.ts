@@ -91,6 +91,8 @@ export const bob: ScalingProject = opStackL2({
   reasonsForBeingOther: [REASON_FOR_BEING_OTHER.NO_PROOFS],
   display: {
     name: 'BOB',
+    headerWarning:
+      'BOB is winding down and is planned to halt on March 20, 2027. See the [announcement](https://www.gobob.xyz/en/blog/doubling-down-on-bob-gateway) and the [migration guide](https://www.gobob.xyz/en/blog/asset-migration-guide). Assets that came through the native bridge can be claimed on Ethereum for 12 months after the halt. Assets bridged any other way must leave before it.',
     warning:
       'The fault proof system is deployed but is not functional. The dispute game commits to an op-program release that predates the Jovian hardfork active on the chain, so it cannot derive current blocks and no dispute can be resolved correctly by execution. Security relies entirely on the permissioned proposer and challengers.',
     aliases: ['Build on Bitcoin'],

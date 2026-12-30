@@ -98,14 +98,18 @@ export const EXAMPLE_GROUPS: { label: string; examples: FrameExample[] }[] = [
             label: 'A verifier',
             data: 'The owner’s signature',
           },
-          { mode: 'DEFAULT', target: 'factory', data: 'Initcode and salt' },
+          {
+            mode: 'DEFAULT',
+            target: 'factory',
+            data: '32-byte salt + initcode',
+          },
           SENDER_APPROVES,
           SEND_ETH,
         ],
         explanation:
-          'Frame 1 calls a factory to deploy the smart account at the sender’s counterfactual address right before frame 2 asks that newly deployed code to approve the transaction. Because anyone watching the mempool could copy frame 1 and front-run the deployment, the initcode must produce the same safe account regardless of who calls the factory.',
+          'Frame 1 calls the EIP-7997 deterministic factory to deploy the smart account at the sender’s counterfactual address right before frame 2 asks that newly deployed code to approve the transaction. Because anyone watching the mempool could front-run frame 1 and bump `tx.sender`’s nonce to 1, invalidating the nonce-0 transaction, the initcode must produce the same safe account regardless of caller, and wallets should resubmit without the deploy frame if front-run.',
         mempool:
-          'Not relayed: deployments during validation are excluded from the public mempool. Still valid onchain through a private mempool.',
+          'Relayed for minimal delegating accounts: the public mempool admits one EIP-7997 deploy frame (`flags == 0`, `nonce == 0`, empty sender code) right before the sender’s `VERIFY` frame, within the 100,000-gas execution and 500,000-gas state caps. That state limit keeps large contract deployments out, so wallets should delegate to already-deployed code. EIP-8141 estimates a keyed leanSPHINCS account needs about 64,000 execution gas and 231,030 state gas for the full prefix.',
       },
       {
         id: 'batch',

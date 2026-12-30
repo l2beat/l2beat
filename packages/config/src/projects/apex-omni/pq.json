@@ -4,6 +4,10 @@
     {
       "address": "arb1:0x235118AfB54B6d6c7b48F1B5434c25CD6Eb6B68F",
       "primitives": ["BN254"]
+    },
+    {
+      "address": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
+      "primitives": ["ECDSA"]
     }
   ]
 }

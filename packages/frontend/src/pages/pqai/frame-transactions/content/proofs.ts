@@ -56,7 +56,7 @@ export const CONTRACT_VERIFIERS =
 export const PROOF_RATIONALE: { title: string; body: string }[] = [
   {
     title: 'Forward compatibility with aggregation',
-    body: 'Carrying a multi-kilobyte post-quantum signature or a 100+ kB STARK in every transaction eats into block bandwidth and gas. Because later frames cannot read proof bytes and the signature hash commits only to claims and proof lengths, a future upgrade (EIP-8288, once updated to 40-byte keys and messages) can strip individual proofs and replace them with one block-wide aggregate proof without breaking user signatures.',
+    body: 'Carrying a multi-kilobyte post-quantum signature or a 100+ kB STARK in every transaction eats into block bandwidth and gas. Because later frames cannot read proof bytes and the signature hash commits only to claims and proof lengths, a future upgrade (EIP-8288, with open PR #13057 updating it to 40-byte keys and messages) can strip individual proofs and replace them with one block-wide aggregate proof without breaking user signatures.',
   },
   {
     title: 'Claim-only protocol verifiers',

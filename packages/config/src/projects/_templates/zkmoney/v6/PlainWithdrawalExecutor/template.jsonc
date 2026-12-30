@@ -3,7 +3,7 @@
   "displayName": "PlainWithdrawalExecutor",
   "critical": true,
   "category": "core",
-  "description": "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
+  "description": "Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
   "ignoreRelatives": ["ASSET", "BENEFICIARY", "SUBSIDY"],
   "fields": {
     "FEE": {

@@ -9,5 +9,11 @@
     "address": "eth:0x260813B0DAf35dda95c41F39c6Cc3F24dc87028A",
     "chain": "ethereum",
     "blockNumber": 25594963
+  },
+  "ServerNotifier_v34": {
+    "hash": "0x248c981b7f91a9b1063e0d79127ad3b5840919c7375f26d6bac5bf5c080a2bb6",
+    "address": "eth:0x275d40f9d15A2D52b75824514B7d485D8CD878A4",
+    "chain": "ethereum",
+    "blockNumber": 26692171
   }
 }

@@ -4,6 +4,7 @@ import { utils } from 'ethers'
 import type { EvmPrivacyAnonymitySetSource, PrivacyRpcLog } from '../types'
 import { extractPrivacyFlow } from './extractPrivacyFlow'
 import { extractPrivacyPoolsEvent } from './extractPrivacyPoolsEvent'
+import { extractStarfishDeposit } from './extractStarfishEvent'
 
 const umbraRegistryInterface = new utils.Interface([
   'event StealthKeyChanged(address indexed registrant, uint256 spendingPubKeyPrefix, uint256 spendingPubKey, uint256 viewingPubKeyPrefix, uint256 viewingPubKey)',
@@ -45,6 +46,16 @@ export function extractPrivacyAnonymitySetMember(
       return toDeposit(result.amount, {
         type: 'event',
         sender: result.depositor,
+      })
+    }
+    // A zap contract can send the deposit, so the transaction sender or the
+    // event's `from` is not always the user. The refund address is.
+    case 'starfishDeposit': {
+      const deposit = extractStarfishDeposit(log)
+      if (deposit.asset !== source.params.asset) return undefined
+      return toDeposit(deposit.amount, {
+        type: 'event',
+        sender: deposit.refund,
       })
     }
     case 'fixedAmount':

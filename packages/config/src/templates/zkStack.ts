@@ -325,6 +325,10 @@ export function zkStackL2(templateVars: ZkStackConfigCommon): ScalingProject {
     templateVars.discovery,
     diamondContract.address,
   )
+  // Era chains that need an Airbender proof (since v34): only the bootloader is reproducible. The guest programs that
+  // the Airbender verifier accepts are not: their release is not published and the aggregator is not released.
+  const eraProvesWithAirbender =
+    !isZKsyncOS && eraProofSystems.includes('airbender')
 
   const baseBadges = [
     BADGES.Stack.ZKStack,
@@ -463,11 +467,12 @@ export function zkStackL2(templateVars: ZkStackConfigCommon): ScalingProject {
                 daCommitteeDecentralized:
                   templateVars.daCommitteeDecentralized ?? null,
                 noRedTrustedSetups: true,
-                proverSourcePublished: true,
+                proverSourcePublished: !eraProvesWithAirbender,
                 verifierContractsReproducible:
                   templateVars.zkVerifierContractsReproducible ?? null,
-                programHashesReproducible:
-                  programHashesReproducible(l2BootloaderHash),
+                programHashesReproducible: eraProvesWithAirbender
+                  ? false
+                  : programHashesReproducible(l2BootloaderHash),
               },
             },
             {
@@ -495,9 +500,10 @@ export function zkStackL2(templateVars: ZkStackConfigCommon): ScalingProject {
                 usersCanExitWithoutCooperation: priorityMode.allowed,
                 securityCouncilProperlySetUp: true,
                 noRedTrustedSetups: true,
-                programHashesReproducible:
-                  programHashesReproducible(l2BootloaderHash),
-                proverSourcePublished: true,
+                programHashesReproducible: eraProvesWithAirbender
+                  ? false
+                  : programHashesReproducible(l2BootloaderHash),
+                proverSourcePublished: !eraProvesWithAirbender,
                 verifierContractsReproducible:
                   templateVars.zkVerifierContractsReproducible ?? null,
               },

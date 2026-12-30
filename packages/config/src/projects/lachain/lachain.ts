@@ -33,6 +33,7 @@ export const lachain: ScalingProject = zkStackL2({
   chainConfig: {
     name: 'lachain',
     chainId,
+    gasTokens: ['LAC'],
     explorerUrl: 'https://explorer.zk.lachain.network',
     sinceTimestamp: genesisTimestamp,
     apis: [

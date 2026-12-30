@@ -1,0 +1,7 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "SP1VerifierPraxis",
+  "category": "core",
+  "critical": true,
+  "description": "SP1 v6.1.0 Groth16 verifier on BN254 whose verifying key comes from Tacit's Praxis ceremony, an extension of Succinct's trusted setup."
+}

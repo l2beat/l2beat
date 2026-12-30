@@ -1,7 +1,10 @@
-import { Address32, assert } from '@l2beat/shared-pure'
+import { Address32, assert, EthereumAddress } from '@l2beat/shared-pure'
+import { findParsedBefore } from './logScan'
 import {
   createEventParser,
   createInteropEventType,
+  defineNetworks,
+  findChain,
   type InteropEvent,
   type InteropEventDb,
   type InteropPlugin,
@@ -24,6 +27,21 @@ const parseTokenMintExecuted = createEventParser(tokenMintExecutedLog)
 const parseTransfer = createEventParser(
   'event Transfer(address indexed from, address indexed to, uint256 value)',
 )
+
+// https://meson.dev/getting-started/supported
+const MESON_CONTRACTS = [
+  EthereumAddress('0x25aB3Efd52e6470681CE037cD546Dc60726948D3'),
+  // ZKsync Era
+  EthereumAddress('0x2DcC88Fa6b6950EE28245C3238B8993BE5feeA42'),
+]
+
+// Not captured, only resolved from the chain codes in a swap
+const MESON_ONE_SIDED_NETWORKS = defineNetworks('meson', [
+  { chain: 'tron', code: 195 },
+  { chain: 'xlayer', code: 196 },
+  { chain: 'solana', code: 501 },
+  { chain: 'plasma', code: 9745 },
+])
 
 type MesonSwapArgs = {
   encodedSwap: bigint
@@ -69,16 +87,24 @@ const MesonTunnelMintExecuted = createInteropEventType<MesonTunnelArgs>(
 export class MesonPlugin implements InteropPlugin {
   readonly name = 'meson'
 
+  constructor(private oneSidedChains: string[] = []) {}
+
   capture(input: LogToCapture) {
     if (input.tx.kind !== 'canonical') {
       return
     }
 
-    const swapExecuted = parseSwapExecuted(input.log, null)
+    const swapExecuted = parseSwapExecuted(input.log, MESON_CONTRACTS)
     if (swapExecuted) {
       const decoded = decodeSwap(swapExecuted.encodedSwap)
-      // scale from 6 to 18 decimals for consistency
-      const tokenData = resolveTokenData(input, decoded.amount * 10n ** 12n)
+      const tokenData = resolveSwapToken(
+        input,
+        decoded.amount,
+        decoded.inToken,
+        'to',
+      )
+      if (!tokenData) return
+
       return [
         MesonSwapExecuted.create(input, {
           encodedSwap: swapExecuted.encodedSwap,
@@ -88,16 +114,22 @@ export class MesonPlugin implements InteropPlugin {
           outToken: decoded.outToken,
           tokenAddress: tokenData.tokenAddress,
           amount: tokenData.amount,
-          wasBurned: tokenData.wasBurned,
+          wasBurned: false,
         }),
       ]
     }
 
-    const swapReleased = parseSwapReleased(input.log, null)
+    const swapReleased = parseSwapReleased(input.log, MESON_CONTRACTS)
     if (swapReleased) {
       const decoded = decodeSwap(swapReleased.encodedSwap)
-      // scale from 6 to 18 decimals for consistency
-      const tokenData = resolveTokenData(input, decoded.amount * 10n ** 12n)
+      const tokenData = resolveSwapToken(
+        input,
+        decoded.amount,
+        decoded.outToken,
+        'from',
+      )
+      if (!tokenData) return
+
       return [
         MesonSwapReleased.create(input, {
           encodedSwap: swapReleased.encodedSwap,
@@ -107,7 +139,7 @@ export class MesonPlugin implements InteropPlugin {
           outToken: decoded.outToken,
           tokenAddress: tokenData.tokenAddress,
           amount: tokenData.amount,
-          wasMinted: tokenData.wasMinted,
+          wasMinted: false,
         }),
       ]
     }
@@ -149,13 +181,30 @@ export class MesonPlugin implements InteropPlugin {
     }
   }
 
-  matchTypes = [MesonSwapReleased, MesonTunnelMintExecuted]
+  matchTypes = [MesonSwapReleased, MesonSwapExecuted, MesonTunnelMintExecuted]
   match(event: InteropEvent, db: InteropEventDb): MatchResult | undefined {
     if (MesonSwapReleased.checkType(event)) {
       const swapExecuted = db.find(MesonSwapExecuted, {
         encodedSwap: event.args.encodedSwap,
       })
-      if (!swapExecuted) return
+      if (!swapExecuted) {
+        const srcChain = this.findOneSidedChain(
+          event.args.inChain,
+          event.args.tokenAddress,
+        )
+        if (!srcChain) return
+
+        return [
+          Result.Transfer('mesonSwap.Transfer', {
+            srcChain,
+            dstEvent: event,
+            dstTokenAddress: event.args.tokenAddress,
+            dstAmount: event.args.amount,
+            dstWasMinted: event.args.wasMinted,
+            bridgeType: 'nonMinting',
+          }),
+        ]
+      }
 
       return [
         Result.Message('meson.Message', {
@@ -172,6 +221,25 @@ export class MesonPlugin implements InteropPlugin {
           dstAmount: event.args.amount,
           srcWasBurned: swapExecuted.args.wasBurned,
           dstWasMinted: event.args.wasMinted,
+        }),
+      ]
+    }
+
+    if (MesonSwapExecuted.checkType(event)) {
+      const dstChain = this.findOneSidedChain(
+        event.args.outChain,
+        event.args.tokenAddress,
+      )
+      if (!dstChain) return
+
+      return [
+        Result.Transfer('mesonSwap.Transfer', {
+          srcEvent: event,
+          srcTokenAddress: event.args.tokenAddress,
+          srcAmount: event.args.amount,
+          srcWasBurned: event.args.wasBurned,
+          dstChain,
+          bridgeType: 'nonMinting',
         }),
       ]
     }
@@ -201,6 +269,17 @@ export class MesonPlugin implements InteropPlugin {
       ]
     }
   }
+
+  private findOneSidedChain(
+    code: number,
+    tokenAddress: Address32 | undefined,
+  ): string | undefined {
+    // Most chains do not log how native tokens move, so these swaps need both ends
+    if (tokenAddress === Address32.NATIVE) return
+
+    const chain = findChain(MESON_ONE_SIDED_NETWORKS, (n) => n.code, code)
+    return this.oneSidedChains.includes(chain) ? chain : undefined
+  }
 }
 
 function decodeSwap(encodedSwap: bigint) {
@@ -222,6 +301,56 @@ function decodeReqId(reqId: `0x${string}`) {
     from: Number((value >> 120n) & 0xffn),
     to: Number((value >> 112n) & 0xffn),
   }
+}
+
+function resolveSwapToken(
+  input: LogToCapture,
+  amount: bigint,
+  tokenCode: number,
+  side: 'from' | 'to',
+) {
+  if (isNativeToken(tokenCode)) {
+    // scale from 6 to 18 decimals
+    return { tokenAddress: Address32.NATIVE, amount: amount * 10n ** 12n }
+  }
+
+  // A liquidity provider can move borrowed tokens in, swap with itself and move
+  // them out in one transaction, so tokens may only move in one direction
+  const otherSide = side === 'to' ? 'from' : 'to'
+  if (input.txLogs.some((log) => parseMesonTransfer(log, otherSide))) return
+
+  // The contract moves the tokens of a swap right before its event. With another
+  // of its events in between, the transfer belongs to e.g. a pool deposit
+  const last = findParsedBefore(input.txLogs, input.log.logIndex, (log) => {
+    const transfer = parseMesonTransfer(log, side)
+    const isMesonEvent = MESON_CONTRACTS.includes(EthereumAddress(log.address))
+    if (transfer || isMesonEvent) return { token: log.address, transfer }
+  })
+  if (!last?.transfer) return
+
+  return {
+    tokenAddress: Address32.from(last.token),
+    amount: last.transfer.value,
+  }
+}
+
+// `_isCoreToken` in Meson's contract, MesonTokens.sol in
+// https://repo.sourcify.dev/8453/0x03650533d2A35847c007F25bc630f468905f6241
+function isNativeToken(tokenCode: number) {
+  return (
+    (tokenCode >= 49 && tokenCode <= 64) ||
+    (tokenCode > 190 && tokenCode % 4 === 3)
+  )
+}
+
+function parseMesonTransfer(
+  log: LogToCapture['txLogs'][number],
+  side: 'from' | 'to',
+) {
+  const transfer = parseTransfer(log, null)
+  if (!transfer) return
+  if (!MESON_CONTRACTS.includes(EthereumAddress(transfer[side]))) return
+  return transfer
 }
 
 function resolveTokenData(input: LogToCapture, targetAmount: bigint) {

@@ -15,6 +15,22 @@
       "transaction": "0x59d495519cef47f10a988bb46e25925c197cb228588e4dee74fb0c929bca7e89",
       "updateId": "4f535555",
       "reason": "Paradex Multisig 2 replaced the Starknet OS program hash (0x060ad334 to 0x027dcde6) and the aggregator program hash (0x05af6c09 to 0x04c39a17) in one transaction (ProgramHashChanged, AggregatorProgramHashChanged)."
+    },
+    {
+      "timestamp": 1797790727,
+      "type": "state",
+      "contract": "eth:0xF338cad020D506e8e3d9B4854986E0EcE6C23640",
+      "transaction": "0x3c9078782e10317e5c40d9bc0fb8dde9de95ebe8283c9165c979613ec93d72be",
+      "updateId": "3a77ecae",
+      "reason": "Paradex Multisig 2 replaced the Starknet OS program hash (0x027dcde6 to 0x04fbf482) for 20 hours, until the next event (ProgramHashChanged)."
+    },
+    {
+      "timestamp": 1797862319,
+      "type": "state",
+      "contract": "eth:0xF338cad020D506e8e3d9B4854986E0EcE6C23640",
+      "transaction": "0xfdcbf74946049b03a4954f04e07b90a537205f48759ab09c449da334c14f7774",
+      "updateId": "3a77ecae",
+      "reason": "Paradex Multisig 2 set the Starknet OS program hash back to the previous one (0x04fbf482 to 0x027dcde6). 29 state updates were settled under the temporary program (ProgramHashChanged)."
     }
   ]
 }

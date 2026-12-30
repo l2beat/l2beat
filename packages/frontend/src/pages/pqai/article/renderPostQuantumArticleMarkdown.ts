@@ -35,6 +35,7 @@ import {
 } from './content/prose'
 import {
   DECISIONS_DUE,
+  ROADMAP_LEAD,
   TRACKER_ITEMS,
   TRACKER_UPDATED_AT,
   type TrackerStatus,
@@ -43,11 +44,11 @@ import { formatGuideDate } from './formatGuideDate'
 import { linkList, sources, tableOf } from './markdownSources'
 
 const STATUS_LABELS: Record<TrackerStatus, string> = {
-  scheduled: 'Scheduled for Hegotá',
-  considered: 'Considered for Hegotá',
+  scheduled: 'Scheduled',
+  considered: 'Considered',
   draft: 'Draft',
-  declined: 'Declined for Hegotá',
-  later: 'After Hegotá',
+  declined: 'Declined',
+  later: 'Later upgrade',
 }
 
 /** The guide under the dashboard, for /pqai.md. Its site paths are resolved
@@ -106,7 +107,7 @@ function renderGuidance(summary: PostQuantumSummary) {
         bulletList([
           `**Signs with:** ${account.signsWith}`,
           `**Today:** ${account.now}`,
-          `**After Hegotá:** ${account.path}`,
+          `**After Bogotá:** ${account.path}`,
         ]),
         sources(account.sources),
       ]),
@@ -165,21 +166,14 @@ function renderNewStack() {
   ])
 }
 
+const IN_ACTIVE_SCOPE: TrackerStatus[] = ['scheduled', 'considered', 'draft']
+
 function renderRoadmap() {
-  return joinBlocks([
-    heading(3, 'What core developers are building'),
-    `Protocol upgrades planned for Hegotá (the upgrade after Glamsterdam) and future forks, as of ${formatGuideDate(TRACKER_UPDATED_AT)}. Core execution scope was set on December 17, with remaining crypto-verifier PFI decisions expected the week of December 21 and spec freeze targeted for December 29.`,
-    heading(4, 'Dates ahead'),
-    bulletList(
-      DECISIONS_DUE.map(
-        (event) =>
-          `**${formatGuideDate(event.date)}: ${event.title}.** ${event.description} ${sources(event.sources)}`,
-      ),
-    ),
-    ...TRACKER_ITEMS.map((item) =>
+  const renderItems = (items: typeof TRACKER_ITEMS) =>
+    items.map((item) =>
       joinBlocks([
         heading(
-          4,
+          5,
           `${item.title} (${item.refs.map((ref) => ref.label).join(', ')})`,
         ),
         `**Status:** ${STATUS_LABELS[item.status]}${item.statusNote ? `, ${item.statusNote}` : ''}`,
@@ -187,6 +181,24 @@ function renderRoadmap() {
         `**Latest:** ${item.latest}`,
         sources([...item.refs, ...item.sources]),
       ]),
+    )
+  return joinBlocks([
+    heading(3, 'What core developers are building'),
+    ROADMAP_LEAD,
+    heading(4, 'Dates ahead'),
+    bulletList(
+      DECISIONS_DUE.map(
+        (event) =>
+          `**${formatGuideDate(event.date)}: ${event.title}.** ${event.description} ${sources(event.sources)}`,
+      ),
+    ),
+    heading(4, 'Scheduled scope and active drafts'),
+    ...renderItems(
+      TRACKER_ITEMS.filter((i) => IN_ACTIVE_SCOPE.includes(i.status)),
+    ),
+    heading(4, 'Later upgrades and declined'),
+    ...renderItems(
+      TRACKER_ITEMS.filter((i) => !IN_ACTIVE_SCOPE.includes(i.status)),
     ),
   ])
 }

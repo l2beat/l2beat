@@ -1,6 +1,6 @@
 {
   "name": "starknet",
-  "timestamp": 1792144225,
+  "timestamp": 1798461221,
   "configHash": "0x1152101c67e6780203b00d7ce41d2fe19004d5f7bb1c8eb8797d02cff4fb85cd",
   "entries": [
     {
@@ -322,7 +322,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "9 of 12 (75%)",
-        "nonce": 13,
+        "nonce": 14,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -1819,14 +1819,14 @@
         ],
         "feeCollector": "eth:0x0000000000000000000000000000000000000000",
         "getMaxL1MsgFee": "1000000000000000000",
-        "getMinL1MsgFee": 50000000000000,
+        "getMinL1MsgFee": 1,
         "getUpgradeActivationDelay": 0,
         "identify": "StarkWare_Starknet_2026_12",
         "implementation": "eth:0x73352C6228Ec1DCf737973Db9822bB8e8a465c99",
         "isFinalized": false,
         "isFrozen": false,
         "isNotFinalized": true,
-        "l1ToL2MessageNonce": 1727874,
+        "l1ToL2MessageNonce": 1729496,
         "messageCancellationDelay": 432100,
         "operators": [
           "eth:0x2C169DFe5fBbA12957Bdd0Ba47d9CEDbFE260CA7",
@@ -1855,9 +1855,9 @@
         "PROXY_GOVERNANCE_TAG": "StarkEx.Proxy.2019.GovernorsInformation",
         "PROXY_VERSION": "3.0.0",
         "StarkWareProxy_upgradeDelay": 0,
-        "stateBlockHash": "681638730235671136882772079129350372461852548287070329499937281500589262871",
-        "stateBlockNumber": 16454174,
-        "stateRoot": "3293385622008894312074528635918826702613267836211425903495976710976420551964",
+        "stateBlockHash": "3276244420769930850620900903320344961435482507557522934319349881788330608052",
+        "stateBlockNumber": 20205928,
+        "stateRoot": "2330610550373739653945138887534910228909131153332169598865825939828201376138",
         "UPGRADE_DELAY_SLOT": "0xc21dbb3089fcb2c4f4c6a67854ab4db2b0f233ea4b21b21f912d52d18fc5db1f",
         "verifier": "eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60"
       },
@@ -4747,7 +4747,7 @@
     "starknet/StarknetMultiBridge": "0x4461bc7d3b7d5f2005e77088cd802162318e8813c7df5d1732e4b9172634626b",
     "starknet/StarknetMultiBridge_haltable": "0xe8353adf6ac366e8437be00a65d081e1d14c386d2b59bbfc9f50dcc2d80299b9"
   },
-  "usedBlockNumbers": { "ethereum": 26204307 },
+  "usedBlockNumbers": { "ethereum": 26728846 },
   "permissionsConfigHash": "0x697d0b332fae1a3cbced06381dc100664e446dce38233653ca4fcd724e13f8f6",
   "modelledAgainst": {
     "shared-sharp-verifier": "0x6731afe0452e9aa064ef3b72837fad3863a2f995a1d1e78e71f38bf922567056"

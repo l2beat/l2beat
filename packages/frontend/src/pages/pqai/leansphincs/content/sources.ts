@@ -2,12 +2,11 @@ import type { Source } from '../../article/content/sources'
 
 /**
  * The normative leanSPHINCS specification is `formal/Scheme/Spec.lean` in
- * `ethereum/lean-sphincs`. This commit carries the 160-bit parameter set
- * merged into EIP-8141 (identical `Spec.lean` to commit `27c690a4` pinned by
- * EIP-8141 PR #12932) together with the standalone Geas assembly verifier
- * (PR #120) and QRPM quantum security proofs (PR #113).
+ * `ethereum/lean-sphincs`. This commit (`v0.3`) carries the 160-bit parameter
+ * set merged into EIP-8141 together with the standalone Geas assembly verifier
+ * (~80.8k warm gas on Prague) and adaptive variable-width QRPM proofs (PR #165).
  */
-export const LEAN_SPHINCS_COMMIT = 'd06a1ad1e1173ff2a8fcdcfd7233e633ab85423f'
+export const LEAN_SPHINCS_COMMIT = 'f563f22fd4c0b08921627a74915a1b9e7422285d'
 const REPO = `https://github.com/ethereum/lean-sphincs/blob/${LEAN_SPHINCS_COMMIT}`
 
 /** A file inside `ethereum/lean-sphincs` at the pinned commit. */

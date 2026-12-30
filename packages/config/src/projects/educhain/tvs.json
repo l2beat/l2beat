@@ -15,7 +15,8 @@
         "decimals": 18,
         "sinceTimestamp": 1741478400,
         "address": "0x526E8a66E357FFeaEeEc6d7Be1E5eA44a788dd1d",
-        "chain": "educhain"
+        "chain": "educhain",
+        "untilTimestamp": 1797984000
       },
       "category": "other",
       "source": "native",

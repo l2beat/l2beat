@@ -186,6 +186,39 @@ describe('staleLanes', () => {
       ])
     })
 
+    it('carries CCTP deposits to hyperliquid but not withdrawals when hyperevm lags', () => {
+      const bridgeType = 'burnAndMint'
+      const lanes = (timestamp: UnixTime, count: number) =>
+        snapshot({
+          transfers: [
+            ['arbitrum', 'hyperliquid'],
+            ['hyperliquid', 'arbitrum'],
+          ].map(([src, dst]) =>
+            aggregatedTransfer('p', src, dst, timestamp, count, { bridgeType }),
+          ),
+        })
+
+      const result = carryForwardStaleLanes(
+        lanes(to, 1),
+        lanes(previousTimestamp, 10),
+        getStaleChains(
+          [{ id: 'p', plugins: [{ plugin: 'cctp-v2', bridgeType }] }],
+          new Map([['cctp-v2', new Set(['hyperevm'])]]),
+        ),
+        to,
+      )
+
+      expect(result.aggregatedTransfers).toEqual([
+        aggregatedTransfer('p', 'hyperliquid', 'arbitrum', to, 1, {
+          bridgeType,
+        }),
+        aggregatedTransfer('p', 'arbitrum', 'hyperliquid', to, 10, {
+          bridgeType,
+          carriedFrom: previousTimestamp,
+        }),
+      ])
+    })
+
     it('marks fresh rows of a stale lane missing from the previous snapshot as partial', () => {
       const fresh = snapshot({
         transfers: [aggregatedTransfer('p', 'ethereum', 'avalanche', to, 1)],

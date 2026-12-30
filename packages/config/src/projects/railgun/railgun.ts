@@ -29,6 +29,7 @@ import {
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { railgunAdversaries } from './adversaries'
+import { railgunCompliance } from './compliance'
 import { railgunRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('railgun')
@@ -274,16 +275,16 @@ export const railgun: BaseProject = {
         type: 'pinned',
         pin: {
           type: 'sha256',
-          file: 'RailOxide-v0.3.0-rc.4-x86_64.flatpak',
-          hash: '1c13603036889fc67dea0ea1029d4b140ec4360d2c182c612fb7a1144a82d725',
+          file: 'RailOxide-v0.3.0-rc.5-x86_64.flatpak',
+          hash: '3038aaa8abae2fe5fee4e0e4cddc46d7534a238ea7b20bf8f08353c8a4ca7071',
         },
         rebuild:
-          'https://github.com/triamazikamno/railoxide/blob/07e644780d065f32dc9fb8cd891f7941955379a6/.github/workflows/flatpak-release.yml',
+          'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/.github/workflows/flatpak-release.yml',
       },
-      version: '0.3.0-rc.4',
+      version: '0.3.0-rc.5',
       source: {
         repository: 'https://github.com/triamazikamno/railoxide',
-        commit: '07e644780d065f32dc9fb8cd891f7941955379a6',
+        commit: '9e681516a5e4771fabf0069e7e8d81200373a90f',
       },
       checkedApps: [
         {
@@ -303,7 +304,7 @@ export const railgun: BaseProject = {
           fix: "Read stealth account balances from the user's RPC only.",
           source:
             'https://chromewebstore.google.com/detail/anon-wallet-private-evm-w/gnkbgepgknkbhnnbaihklcfkjhbclajk',
-          checked: '2026-12-21',
+          checked: '2026-12-29',
         },
         {
           name: 'Terminal Wallet',
@@ -321,7 +322,7 @@ export const railgun: BaseProject = {
             "Asks a PPoI node about the user's notes in batches, so the node can tie them together.",
           fix: 'Build PPoI from a local copy of the lists, as RailOxide does.',
           source: 'https://facelessprivacy.eth.limo',
-          checked: '2026-10-30',
+          checked: '2026-12-29',
         },
         {
           name: 'kohaku-cli',
@@ -335,7 +336,7 @@ export const railgun: BaseProject = {
       ],
     },
     trackedOn: ['ethereum'],
-    // Chains RailOxide v0.3.0-rc.4 serves (railgun-rust crates/core/src/deployment.rs).
+    // Chains RailOxide v0.3.0-rc.5 serves (railgun-rust crates/core/src/deployment.rs).
     runsOn: [
       ProjectId('arbitrum'),
       ProjectId('base'),
@@ -391,6 +392,7 @@ export const railgun: BaseProject = {
     riskSummary: railgunRiskSummary({
       executionDelay: formatSeconds(executionStartOffset, { fullUnit: true }),
     }),
+    compliance: railgunCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('railgun', 'upgradesAndGovernance'),
       governanceInfo: {

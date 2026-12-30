@@ -28,7 +28,7 @@ export const abstract: ScalingProject = zkStackL2({
     name: 'Abstract',
     slug: 'abstract',
     headerWarning:
-      'Abstract is winding down. See the [announcement](https://x.com/AbstractChain/status/2107554632675340420) and make sure to bridge off your funds until December 15, 2026.',
+      'Abstract is winding down and has been in limited operational mode since December 15, 2026. See the [announcement](https://x.com/AbstractChain/status/2132610390798590071) and bridge off your funds as soon as possible. The final shutdown date has not been announced yet, and USDC left on the chain after it may be lost.',
     description:
       'Abstract is a ZK Rollup built on top of Ethereum using the ZK stack, designed to securely power consumer-facing blockchain applications at scale with low fees and fast transaction speeds.',
     links: {
@@ -324,7 +324,7 @@ export const abstract: ScalingProject = zkStackL2({
       url: 'https://x.com/AbstractChain/status/2107554632675340420',
       date: '2026-10-06T00:00:00Z',
       description:
-        'Abstract announces its shutdown on December 15, 2026. Users must bridge off funds before that date.',
+        'Abstract announces its shutdown, originally planned for December 15, 2026.',
       type: 'incident',
     },
     {

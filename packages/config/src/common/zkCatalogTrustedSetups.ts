@@ -305,18 +305,18 @@ export const TRUSTED_SETUPS = {
   Railgun: {
     id: 'Railgun',
     name: 'Railgun',
-    risk: 'yellow',
-    contributionCount: 54,
+    risk: 'red',
+    contributionCount: 20,
     phases: {
       phase1: { count: 54, unit: 'contributions' },
       phase2: {
-        count: 304,
+        count: 20,
         unit: 'contributions',
-        description: 'Counted in the published 1×1 circuit transcript.',
+        description: 'The same 20 contributions and a beacon in each circuit.',
       },
     },
     shortDescription:
-      'Circuit-specific trusted setup for 54 Groth16 Railgun circuits over BN254. Phase 1 used 54 participant contributions and a public randomness beacon. The published 1×1 circuit transcript counts 304 phase 2 contributions. Proving system could be broken if either phase 1 or 2 is compromised.',
+      'Circuit-specific trusted setup for the 91 Groth16 Railgun circuits over BN254, in use since 28 July 2025. Phase 1 used 54 participant contributions and a public randomness beacon. Each proving key holds 20 phase 2 contributions. The proving system could be broken if either phase 1 or 2 is compromised.',
     longDescription: readMarkdown('common/trustedSetups/Railgun.md'),
   },
   TacitPay: {
@@ -336,6 +336,24 @@ export const TRUSTED_SETUPS = {
     shortDescription:
       'Circuit-specific trusted setup for the Groth16 transact circuit over BN254. Phase 1 used 54 participant contributions and a public randomness beacon. Phase 2 counts 176 contributions from 120 keys, however there are no public identifiers and no public ceremony announcement, so it impossible to verify whether Phase 2 participants were distinct entities.',
     longDescription: readMarkdown('common/trustedSetups/TacitPay.md'),
+  },
+  TacitPraxis: {
+    id: 'TacitPraxis',
+    name: 'Tacit Praxis ceremony for the SP1 v6.1.0 Groth16 circuit',
+    risk: 'yellow',
+    contributionCount: 283,
+    phases: {
+      phase1: { count: 54, unit: 'contributions' },
+      phase2: {
+        count: 283,
+        unit: 'contributions',
+        description:
+          "18 from Succinct's ceremony and 265 added by Tacit, of which 257 name only an Ethereum address.",
+      },
+    },
+    shortDescription:
+      "Extension of Succinct's phase 2 for the SP1 v6.1.0 Groth16 final wrap circuit over BN254, on the first 54 contributions of Perpetual Powers of Tau. Tacit's coordinator added 265 contributions to Succinct's 18 in an open, rewarded ceremony announced on its website. Almost all added contributors are identified by an Ethereum address only, so it is impossible to verify that they are distinct entities.",
+    longDescription: readMarkdown('common/trustedSetups/TacitPraxis.md'),
   },
   Hinkal: {
     id: 'Hinkal',

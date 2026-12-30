@@ -26,6 +26,12 @@ export class PriceProvider {
     return result
   }
 
+  async getLatestMarketData(
+    coingeckoIds: CoingeckoId[],
+  ): Promise<Map<string, { price: number; circulating: number }>> {
+    return await this.client.getLatestMarketData(coingeckoIds)
+  }
+
   async getAllCoingeckoIds(): Promise<CoingeckoId[]> {
     return await this.client.getAllCoingeckoIds()
   }

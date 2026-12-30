@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "Multisig",
+  "category": "gov",
+  "description": "Multisig that queues each call for its delay after the threshold of owners signed. All owners together can execute immediately through the executor when forwarding is enabled.",
+  "ignoreInWatchMode": ["nonce"],
+  "ignoreMethods": ["getOwners", "ownerCount"],
+  "fields": {
+    "$members": {
+      "handler": { "type": "call", "method": "getOwners", "args": [] }
+    },
+    "$threshold": {
+      "handler": { "type": "call", "method": "threshold", "args": [] }
+    },
+    "delay": {
+      "description": "Seconds a call waits after the threshold of owners signed it.",
+      "severity": "HIGH"
+    },
+    "executor": {
+      "description": "Contract whose calls skip the delay.",
+      "severity": "HIGH"
+    }
+  }
+}

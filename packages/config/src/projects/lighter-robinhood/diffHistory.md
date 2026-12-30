@@ -1,3 +1,127 @@
+Generated with discovered.json: 0x4dc3075658bb2b43be8d59c420d3220db31f2348
+
+# Diff at Mon, 28 Dec 2026 13:03:15 GMT:
+
+- id: 687e1f77
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@e21b502cf2d1df5009f3e545076605b106dd6d08 block: 1796919975
+- current timestamp: 1798461307
+
+## Description
+
+Proofs move from BN254 to BLS12-381, as Lighter on Ethereum did on 2026-12-10: new ZkLighterVerifier (no sources published yet), new DesertVerifier with the same verification key as on Ethereum.
+
+## Watched changes
+
+```diff
+    contract UpgradeGatekeeper (robinhood:0x43CfF77CD060A155dCe5deb12B93b875f69F2716) [lighter/UpgradeGatekeeper] {
+    +++ description: Governance contract functioning like an upgrade timelock for downstream contracts. The current delay is 21d and can be entirely skipped by robinhood:0x4972E0CaCb2AC45644BA054838e96fF4f6f7eFDb. In practice every upgrade so far has been fast-tracked: the security council zeroes the notice period right before each upgrade is finished.
+      values.versionId:
+-        9
++        10
+    }
+```
+
+```diff
+-   Status: DELETED
+    contract DesertVerifier (robinhood:0x93c83bdA3A45241729Ce150C1e3677bA7389c0D0) [N/A]
+    +++ description: None
+```
+
+```diff
+    contract Lighter (robinhood:0x94bAB9693Ba2f6358507eFfcbd372b0660AFfF9d) [lighter/ZkLighterWithSpotQuoteAsset] {
+    +++ description: The main rollup contract. It processes L2 batches, manages token deposits and withdrawals, allows users to submit priority requests and controls desert mode (escape hatch). This variant uses a configurable quote asset and commits state differences through host-chain calldata instead of EIP-4844 blob hashes. Logic is split between two contracts because of code-size limits, with many operations delegated to AdditionalZkLighter.
+      sourceHashes.1:
+-        "0xbe47b96795c2ada86e139cf559bfaaca4ccd44604520144767aac97b9d07797f"
++        "0xa6b8a3c95ddf82c633662cca6e0342b1fbd86fad61a3eef2a95c29761284be7e"
+      values.$implementation.0:
+-        "robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70"
++        "robinhood:0x7b6283062e3C1E8D2FaA65fE2501c8A17fF9f906"
+      values.$implementation.1:
+-        "robinhood:0x8E1aF081a30C5d632999b8ECA8438B911a4670EB"
++        "robinhood:0xB9B3B8EEA9f3a01644Db285F10C5628B658c8E73"
+      values.$pastUpgrades.6:
++        ["2026-12-24T21:00:44.000Z","0xd884239ecede20cd8964e465f565ddb20cc6a00398799d1436382b64c9aca244",["robinhood:0x7b6283062e3C1E8D2FaA65fE2501c8A17fF9f906"]]
+      values.$upgradeCount:
+-        6
++        7
+      values.additionalZkLighter:
+-        "robinhood:0x8E1aF081a30C5d632999b8ECA8438B911a4670EB"
++        "robinhood:0xB9B3B8EEA9f3a01644Db285F10C5628B658c8E73"
++++ severity: HIGH
+      values.desertVerifier:
+-        "robinhood:0x93c83bdA3A45241729Ce150C1e3677bA7389c0D0"
++        "robinhood:0xfAc0278BFFbB989489a2c2E16E77dbaBF57AA396"
+      values.getTarget:
+-        "robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70"
++        "robinhood:0x7b6283062e3C1E8D2FaA65fE2501c8A17fF9f906"
+      implementationNames.robinhood:0xABC46EA5F2F8528aB48785f445FF06d4EEd6ce70:
+-        "ZkLighter"
+      implementationNames.robinhood:0x8E1aF081a30C5d632999b8ECA8438B911a4670EB:
+-        "AdditionalZkLighter"
+      implementationNames.robinhood:0x7b6283062e3C1E8D2FaA65fE2501c8A17fF9f906:
++        "ZkLighter"
+      implementationNames.robinhood:0xB9B3B8EEA9f3a01644Db285F10C5628B658c8E73:
++        "AdditionalZkLighter"
+    }
+```
+
+```diff
+    contract ZkLighterVerifier (robinhood:0xe1aFBE2D670eFF0e7C8A41F080792C011916ac31) [lighter/ZkLighterVerifier] {
+    +++ description: The main ZK verifier of Lighter, settles the proofs of correct L2 state transition in the case of normal rollup operation.
+      sourceHashes.1:
+-        "0x1d059fe557cbd3efc13150cb0fb82dde5038054e5dcef4b2aff9c30cd35d460c"
++        "0xff5339b2a0a4e679502cba5c326ac598ecfdee00574d4866fbc2cd484b13fef1"
+      values.$implementation:
+-        "robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8"
++        "robinhood:0xc5e96aDb4826Bf0779e14E0931d01843B318f35f"
+      values.$pastUpgrades.8:
++        ["2026-12-24T21:00:44.000Z","0xd884239ecede20cd8964e465f565ddb20cc6a00398799d1436382b64c9aca244",["robinhood:0xc5e96aDb4826Bf0779e14E0931d01843B318f35f"]]
+      values.$upgradeCount:
+-        8
++        9
+      values.getTarget:
+-        "robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8"
++        "robinhood:0xc5e96aDb4826Bf0779e14E0931d01843B318f35f"
+      implementationNames.robinhood:0xE0B8C532B3E7186d7c1305E396925449024114D8:
+-        "ZkLighterVerifier"
+      implementationNames.robinhood:0xc5e96aDb4826Bf0779e14E0931d01843B318f35f:
++        "ZkLighterVerifier"
+    }
+```
+
+```diff
++   Status: CREATED
+    contract DesertVerifier (robinhood:0xfAc0278BFFbB989489a2c2E16E77dbaBF57AA396) [N/A]
+    +++ description: Verifies the zk proofs that let users exit their funds directly on L1 while the system is in desert mode (escape hatch).
+```
+
+## Source code changes
+
+```diff
+.../{.flat@1796919975 => .flat}/DesertVerifier.sol | 833 ++++++++++-----------
+ .../Lighter/AdditionalZkLighter.2.sol              |   5 +-
+ .../Lighter/ZkLighter.1.sol                        |  11 +-
+ .../ZkLighterVerifier/ZkLighterVerifier.sol        | 822 ++++++++++----------
+ 4 files changed, 775 insertions(+), 896 deletions(-)
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1796919975 (main branch discovery), not current.
+
+```diff
+    contract DesertVerifier (robinhood:0x93c83bdA3A45241729Ce150C1e3677bA7389c0D0) [N/A] {
+    +++ description: None
+      description:
+-        "Verifies the zk proofs that let users exit their funds directly on L1 while the system is in desert mode (escape hatch)."
+      critical:
+-        true
+    }
+```
+
 Generated with discovered.json: 0x920f50e949ba1efde860b0ae75061c21f1bd91ab
 
 # Diff at Mon, 14 Dec 2026 17:53:03 GMT:

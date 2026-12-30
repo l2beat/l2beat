@@ -72,9 +72,13 @@ export class CombiningEtherscanClient implements IEtherscanClient {
   }
 
   async getContractSource(address: EthereumAddress): Promise<ContractSource> {
-    const source = await findSource(this.clients, address)
+    const failures: string[] = []
+    const source = await findSource(this.clients, address, undefined, failures)
     if (source === undefined) {
-      throw new Error('No client could fetch contract source')
+      // Without the explorers' failures the log cannot say why
+      throw new Error(
+        `No client could fetch contract source of ${address}: ${failures.join(', ')}`,
+      )
     }
     return source
   }
@@ -124,6 +128,7 @@ async function findSource(
   rankedClients: RankedClient[],
   address: EthereumAddress,
   options?: ContractSourceOptions,
+  failures?: string[],
 ): Promise<ContractSource | undefined> {
   let lastUnverified: ContractSource | undefined
   for (const { explorer, client } of rankedClients) {
@@ -133,9 +138,70 @@ async function findSource(
         return { ...source, explorer }
       }
       lastUnverified = source
-    } catch {}
+    } catch (error) {
+      // The explorer's type, without its URL
+      const type = explorer.slice(0, explorer.indexOf(':'))
+      failures?.push(`${type}: ${describeFailure(error)}`)
+    }
   }
   return lastUnverified
+}
+
+/**
+ * The HTTP status, the network error code or the kind of error. Never the
+ * error's own words: they can hold a URL with an API key in it. A code or a
+ * name counts only when it is one of the known ones, or looks like a name.
+ */
+export function describeFailure(error: unknown): string {
+  if (!(error instanceof Error)) {
+    return 'unknown error'
+  }
+  const cause = error.cause
+  if (typeof cause === 'object' && cause !== null) {
+    const status = (cause as { status?: unknown }).status
+    if (typeof status === 'number') {
+      return `HTTP ${status}`
+    }
+  }
+  // fetchWithTimeout throws the cause of a failed fetch, so the code is on the
+  // error; a connect tried on several addresses has one error for each
+  const inner = error instanceof AggregateError ? error.errors : []
+  for (const holder of [error, cause, ...inner]) {
+    const code = networkCodeOf(holder)
+    if (code !== undefined) {
+      return code
+    }
+  }
+  const name = error.name === 'Error' ? error.constructor.name : error.name
+  return /^[A-Za-z]{1,40}$/.test(name) ? name : 'Error'
+}
+
+const NETWORK_CODES = new Set([
+  'ECONNREFUSED',
+  'ECONNRESET',
+  'ENOTFOUND',
+  'EAI_AGAIN',
+  'ETIMEDOUT',
+  'EHOSTUNREACH',
+  'ENETUNREACH',
+  'EPIPE',
+  'CERT_HAS_EXPIRED',
+  'DEPTH_ZERO_SELF_SIGNED_CERT',
+  'SELF_SIGNED_CERT_IN_CHAIN',
+  'UNABLE_TO_VERIFY_LEAF_SIGNATURE',
+  'ERR_TLS_CERT_ALTNAME_INVALID',
+  'UND_ERR_CONNECT_TIMEOUT',
+  'UND_ERR_HEADERS_TIMEOUT',
+  'UND_ERR_BODY_TIMEOUT',
+  'UND_ERR_SOCKET',
+])
+
+function networkCodeOf(holder: unknown): string | undefined {
+  if (typeof holder !== 'object' || holder === null) {
+    return undefined
+  }
+  const code = (holder as { code?: unknown }).code
+  return typeof code === 'string' && NETWORK_CODES.has(code) ? code : undefined
 }
 
 function getExplorerId(config: ExplorerConfig): string {

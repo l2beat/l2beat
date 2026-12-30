@@ -12,6 +12,7 @@ import type {
 } from '../types'
 import { WITHDRAWAL_TOPIC } from '../zkmoney/abi'
 import {
+  extractZkMoneyMultiStepWithdrawalRelayer,
   extractZkMoneyStablecoinWithdrawalRelayer,
   extractZkMoneyWithdrawalRelayer,
 } from '../zkmoney/relayers'
@@ -152,6 +153,12 @@ export function getPrivacyRelayerExtractor(
             source.params,
             context,
           ),
+      }
+    case 'zkMoneyMultiStepWithdrawalRelayer':
+      return {
+        event: WITHDRAWAL_TOPIC,
+        extract: (log, context) =>
+          extractZkMoneyMultiStepWithdrawalRelayer(log, source.params, context),
       }
     default:
       assertUnreachable(source)

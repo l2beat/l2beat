@@ -16,7 +16,7 @@ export const INTRO = [
 ].join('\n\n')
 
 export const STATUS =
-  'Draft specification scheduled for Hegotá. Names, gas costs, and reserved verifier addresses may still change.'
+  'Draft specification scheduled for Bogotá (formerly paired with Heze as Hegotá). Names, gas costs, and reserved verifier addresses may still change.'
 
 /** The guide's sections, for its contents line, their anchors and headings. */
 export const GUIDE_SECTIONS = {

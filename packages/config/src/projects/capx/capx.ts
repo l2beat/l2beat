@@ -27,11 +27,7 @@ export const capx: ScalingProject = orbitStackL2({
       documentation: ['https://docs.capx.ai'],
       explorers: ['https://capxscan.com'],
       repositories: ['https://github.com/capx-ai'],
-      socialMedia: [
-        'https://discord.com/invite/capx',
-        'https://x.com/0xCapx',
-        'https://t.me/capxai',
-      ],
+      socialMedia: ['https://x.com/0xCapx', 'https://t.me/capxai'],
     },
   },
   discovery,

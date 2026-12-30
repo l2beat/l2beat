@@ -106,11 +106,7 @@ export const celo: ScalingProject = opStackL2({
         'https://celo.blockscout.com/',
       ],
       repositories: ['https://github.com/celo-org'],
-      socialMedia: [
-        'https://x.com/Celo',
-        'https://discord.com/invite/celo',
-        'https://blog.celo.org/',
-      ],
+      socialMedia: ['https://x.com/Celo', 'https://blog.celo.org/'],
       other: ['https://growthepie.com/chains/celo'],
     },
   },

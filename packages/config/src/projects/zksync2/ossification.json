@@ -245,6 +245,22 @@
       "transaction": "0x3820ced548027179b398becb190ea299d1651d6753df626645defab63ae561db",
       "updateId": "978b2914",
       "reason": "Matter Labs Multisig set the EraMultisigValidator threshold from zero back to three approvals (ThresholdChanged event), 21 hours after the upgrade to one-time keys."
+    },
+    {
+      "timestamp": 1797946703,
+      "type": "state",
+      "contract": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+      "transaction": "0x08acd4de44b4517da2f329caca504c9a3c933bde7ff76d334c3fc5facd6a96ea",
+      "updateId": "53a84efe",
+      "reason": "Matter Labs Multisig, via the EraChainAdminProxy, disabled the Airbender proof system 25 minutes after the v34.1 upgrade introduced it (setProofSystemStatus). Until the next event a Boojum proof alone was enough to prove a batch."
+    },
+    {
+      "timestamp": 1797957263,
+      "type": "state",
+      "contract": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+      "transaction": "0x39cb0ee14243a480bdb49ef276aa26b8a203a3317df0ab62eb04e186e6f901dc",
+      "updateId": "53a84efe",
+      "reason": "Matter Labs Multisig, via the EraChainAdminProxy, enabled the Airbender proof system again 12 minutes after the v34.2 upgrade replaced its verifier (setProofSystemStatus). Since then each batch needs both a Boojum and an Airbender proof."
     }
   ],
   "ignoredUpdates": ["bff2a528"],

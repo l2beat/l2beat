@@ -4,10 +4,12 @@ import type {
 } from '@l2beat/config'
 import type { ReceiptLog } from '@l2beat/shared'
 import { EthereumAddress, type Log } from '@l2beat/shared-pure'
+import { utils } from 'ethers'
 import type {
   PrivacyRelayerActivityExtractResult,
   PrivacyRpcContext,
 } from '../types'
+import { ERC20_TRANSFER_TOPIC } from '../utils/erc20'
 import { zkMoneyInterface } from './abi'
 import {
   findOperationWindow,
@@ -17,7 +19,7 @@ import {
 
 /** Whom a withdrawal pays, and the tip that names its finalizer. */
 interface Payout {
-  recipient: EthereumAddress
+  recipients: EthereumAddress[]
   tip: TokenTransfer | undefined
 }
 
@@ -49,7 +51,7 @@ export function extractZkMoneyWithdrawalRelayer(
       principal.amount + (tip?.amount ?? 0n) !== amount
     )
       return undefined
-    return { recipient: principal.to, tip }
+    return { recipients: [principal.to], tip }
   })
 }
 
@@ -80,8 +82,53 @@ export function extractZkMoneyStablecoinWithdrawalRelayer(
       if (paid !== amount && !keepsDust) return undefined
 
       const recipient = findStablecoinRecipient(logs, routed, params)
-      return recipient && { recipient, tip }
+      return recipient && { recipients: [recipient], tip }
     },
+  )
+}
+
+/**
+ * Identifies finalizers of the multi-step withdrawal executor, which pays the
+ * tip first and splits the rest between recipients and adapters that swap,
+ * bridge or save it. A tip counts only when it goes to the operation executor,
+ * since a first transfer elsewhere can also be a payout without a tip.
+ * A recipient paid only in ETH leaves no transfer and is not recognized.
+ */
+export function extractZkMoneyMultiStepWithdrawalRelayer(
+  portalEvent: Log,
+  params: ZkMoneyWithdrawalRelayerParams,
+  context: PrivacyRpcContext,
+): Promise<PrivacyRelayerActivityExtractResult | undefined> {
+  return extractRelayer(
+    portalEvent,
+    params,
+    context,
+    (transfers, amount, logs) => {
+      const [first] = transfers
+      const paid = transfers.reduce(
+        (sum, transfer) => sum + transfer.amount,
+        0n,
+      )
+      if (first === undefined || paid !== amount) return undefined
+      const tip = first.to === params.operationExecutor ? first : undefined
+      // Earlier logs can still forward the tip of a previous withdrawal.
+      const payoutLogs = logs.filter((log) =>
+        tip ? log.logIndex > tip.logIndex : log.logIndex >= first.logIndex,
+      )
+      return { recipients: findTransferRecipients(payoutLogs), tip }
+    },
+  )
+}
+
+/**
+ * Adapters pay out in any token, so whoever receives one is a recipient. Any
+ * contract can emit such a log, so this reads the topic and decodes nothing.
+ */
+function findTransferRecipients(logs: ReceiptLog[]): EthereumAddress[] {
+  return logs.flatMap(({ topics: [topic, , to] }) =>
+    topic === ERC20_TRANSFER_TOPIC && to !== undefined
+      ? [EthereumAddress(utils.hexDataSlice(to, 12))]
+      : [],
   )
 }
 
@@ -134,9 +181,9 @@ async function extractRelayer(
     BigInt(args.executionAmount.toString()) - (fee?.amount ?? 0n),
     before,
   )
-  if (payout === undefined || payout.recipient === EthereumAddress.ZERO)
+  if (payout === undefined || payout.recipients[0] === EthereumAddress.ZERO)
     return undefined
-  const { recipient, tip } = payout
+  const { recipients, tip } = payout
 
   const finalizer = tip && resolveTipRecipient(after, tip, params)
   if (tip && finalizer === undefined) return undefined
@@ -145,7 +192,10 @@ async function extractRelayer(
     portalEvent.transactionHash,
   )
   const submitter = EthereumAddress(transaction.from)
-  if (submitter === recipient || finalizer === recipient) {
+  if (
+    recipients.includes(submitter) ||
+    (finalizer !== undefined && recipients.includes(finalizer))
+  ) {
     return undefined
   }
 

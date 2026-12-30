@@ -5,6 +5,7 @@ import {
   ENTRY_POINT_ADDRESS_0_7_0,
   ENTRY_POINT_ADDRESS_0_8_0,
   ERC20ROUTER_TRANSACTION_SELECTOR,
+  MAX_CALL_DEPTH,
   type Method,
   MULTICALL_V3,
   SAFE_EXEC_TRANSACTION_SELECTOR,
@@ -547,6 +548,104 @@ describe(RpcUopsAnalyzer.name, () => {
       expect(unread).toEqual([])
     })
   })
+
+  // Why: the work to read a call, and what it adds to the count, have to
+  // follow from its length
+  describe('the limit on decoding work', () => {
+    const CALL = [
+      word(0xaa),
+      word(0),
+      word(96),
+      word(4),
+      '12345678'.padEnd(64, '0'),
+    ]
+    const OVERLAPPING_CALL = Array.from({ length: 16 }, () => word(96))
+
+    it('counts a batch in which each call has its own data', () => {
+      const batch = executeBatch([0, 160, 320], [...CALL, ...CALL, ...CALL])
+
+      expect(count(ENTRY_POINT_ADDRESS_0_7_0, handleOps([batch]))).toEqual({
+        count: 3,
+        unread: [],
+      })
+    })
+
+    it('counts a batch whose calls share data as one, and tells it', () => {
+      const batch = executeBatch([0, 0, 0], CALL)
+
+      expect(count(ENTRY_POINT_ADDRESS_0_7_0, handleOps([batch]))).toEqual({
+        count: 1,
+        unread: [
+          {
+            kind: 'account',
+            to: ADDRESS,
+            selector: '0x34fcd5be',
+            calldata: batch,
+          },
+        ],
+      })
+      // The other user operations of the bundle count as before
+      expect(
+        count(ENTRY_POINT_ADDRESS_0_7_0, handleOps([batch, '0x', batch])).count,
+      ).toEqual(3)
+    })
+
+    it('counts a batch whose calls overlap as one, and tells it', () => {
+      const batch = executeBatch([0, 32, 64, 96, 128, 160], OVERLAPPING_CALL)
+
+      const result = count(ENTRY_POINT_ADDRESS_0_7_0, handleOps([batch]))
+
+      expect(result.count).toEqual(1)
+      expect(result.unread.map((call) => call.selector)).toEqual(['0x34fcd5be'])
+    })
+
+    it('does the same for a batch decoded inside a rule', () => {
+      const execute = (offsets: number[], tail: string[]) =>
+        encodeFunctionData({
+          abi: parseAbi(['function execute(bytes32 mode, bytes calls)']),
+          args: [
+            `0x01${'0'.repeat(62)}`,
+            `0x${executeBatch(offsets, tail).slice(10)}`,
+          ],
+        })
+      const own = execute([0, 160, 320], [...CALL, ...CALL, ...CALL])
+      const shared = execute([0, 0, 0], CALL)
+
+      expect(count(ENTRY_POINT_ADDRESS_0_7_0, handleOps([own]))).toEqual({
+        count: 3,
+        unread: [],
+      })
+      const result = count(ENTRY_POINT_ADDRESS_0_7_0, handleOps([shared]))
+      expect(result.count).toEqual(1)
+      expect(result.unread.map((call) => call.selector)).toEqual(['0xe9ae5c53'])
+    })
+
+    it('counts calls inside calls up to the limit on depth', () => {
+      const batch = executeBatch([0, 160], [...CALL, ...CALL])
+
+      expect(
+        count(ENTRY_POINT_ADDRESS_0_7_0, nest(batch, MAX_CALL_DEPTH)),
+      ).toEqual({ count: 2, unread: [] })
+      // Not told: no EntryPoint sent the call that is too deep
+      expect(
+        count(ENTRY_POINT_ADDRESS_0_7_0, nest(batch, MAX_CALL_DEPTH + 1)),
+      ).toEqual({ count: 1, unread: [] })
+    })
+
+    it('tells a user operation below the limit on depth', () => {
+      const batch = executeBatch([0, 160], [...CALL, ...CALL])
+      const bundle = nest(
+        handleOps([batch]),
+        MAX_CALL_DEPTH,
+        ENTRY_POINT_ADDRESS_0_7_0,
+      )
+
+      const result = count(ENTRY_POINT_ADDRESS_0_7_0, bundle)
+
+      expect(result.count).toEqual(1)
+      expect(result.unread.map((call) => call.calldata)).toEqual([batch])
+    })
+  })
 })
 
 const MULTICALL_V3_AGGREGATE3_OF_4_CALLS =
@@ -578,4 +677,42 @@ function handleOps(callDatas: Hex[]): Hex {
       ADDRESS,
     ],
   })
+}
+
+function count(to: string, data: Hex) {
+  const unread: UnreadCall[] = []
+  const count = new RpcUopsAnalyzer().mapTransaction(
+    { to, data, hash: '0x1' },
+    (call) => unread.push(call),
+  )
+  return { count, unread }
+}
+
+/**
+ * executeBatch((address,uint256,bytes)[]) with each call at its offset from
+ * the end of the list of offsets, as an encoder always gives each its own
+ */
+function executeBatch(offsets: number[], words: string[]): Hex {
+  const start = offsets.length * 32
+  return `0x34fcd5be${[
+    word(32),
+    word(offsets.length),
+    ...offsets.map((offset) => word(start + offset)),
+    ...words,
+  ].join('')}`
+}
+
+/** The calldata inside this many execute calls, the innermost to `to` */
+function nest(calldata: Hex, depth: number, to: Hex = ADDRESS): Hex {
+  for (let i = 0; i < depth; i++) {
+    calldata = encodeFunctionData({
+      abi: parseAbi(['function execute(address,uint256,bytes)']),
+      args: [i === 0 ? to : ADDRESS, 0n, calldata],
+    })
+  }
+  return calldata
+}
+
+function word(value: number): string {
+  return value.toString(16).padStart(64, '0')
 }

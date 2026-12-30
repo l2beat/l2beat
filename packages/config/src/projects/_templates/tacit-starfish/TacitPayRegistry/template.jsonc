@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "TacitPayRegistry",
+  "category": "non-critical",
+  "description": "Lists that the tacit.wei page reads: Ethereum endpoints it adds to its own and leaders it suggests.",
+  "fields": {
+    "owner": {
+      "permissions": [
+        {
+          "type": "interact",
+          "description": "change the Ethereum endpoints that the tacit.wei page adds and the leaders it suggests."
+        }
+      ]
+    }
+  }
+}

@@ -608,11 +608,18 @@ export class InteropTransferRepository extends BaseRepository {
       'minimumValueRatio must be at least 1',
     )
 
+    // A value that was not believed is not stored, but its price and amount are.
+    const srcValueUsd = sql<
+      number | null
+    >`COALESCE("srcValueUsd"::numeric, ("srcPrice"::double precision * "srcAmount")::numeric)`
+    const dstValueUsd = sql<
+      number | null
+    >`COALESCE("dstValueUsd"::numeric, ("dstPrice"::double precision * "dstAmount")::numeric)`
     const maxSideValueUsd = sql<number>`
-      GREATEST(ABS("srcValueUsd"::numeric), ABS("dstValueUsd"::numeric))
+      GREATEST(ABS(${srcValueUsd}), ABS(${dstValueUsd}))
     `
     const minSideValueUsd = sql<number>`
-      LEAST(ABS("srcValueUsd"::numeric), ABS("dstValueUsd"::numeric))
+      LEAST(ABS(${srcValueUsd}), ABS(${dstValueUsd}))
     `
     const valueDifferencePercent = sql<number>`
       CASE
@@ -624,9 +631,13 @@ export class InteropTransferRepository extends BaseRepository {
     let query = this.db
       .selectFrom('InteropTransfer')
       .selectAll()
-      .select(valueDifferencePercent.as('valueDifferencePercent'))
-      .where('srcValueUsd', 'is not', null)
-      .where('dstValueUsd', 'is not', null)
+      .select([
+        srcValueUsd.as('srcSideValueUsd'),
+        dstValueUsd.as('dstSideValueUsd'),
+        valueDifferencePercent.as('valueDifferencePercent'),
+      ])
+      .where(srcValueUsd, 'is not', null)
+      .where(dstValueUsd, 'is not', null)
       .where(
         sql<boolean>`${maxSideValueUsd} >= ${options.minimumLargerSideValueUsd}`,
       )
@@ -648,6 +659,8 @@ export class InteropTransferRepository extends BaseRepository {
 
     return rows.map((row) => ({
       ...toRecord(row),
+      srcValueUsd: Number(row.srcSideValueUsd),
+      dstValueUsd: Number(row.dstSideValueUsd),
       valueDifferencePercent: Number(row.valueDifferencePercent ?? 0),
     }))
   }

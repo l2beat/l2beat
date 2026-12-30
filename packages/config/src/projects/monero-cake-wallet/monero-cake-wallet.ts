@@ -9,6 +9,7 @@ import {
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { moneroCakeWalletAdversaries } from './adversaries'
+import { moneroCakeWalletCompliance } from './compliance'
 import { moneroCakeWalletRiskSummary } from './riskSummary'
 
 export const moneroCakeWallet: BaseProject = {
@@ -117,7 +118,7 @@ export const moneroCakeWallet: BaseProject = {
             "Has no Tor or proxy option, so Atomic's servers get the user's IP with every wallet address they sync.",
           fix: 'Add built-in Tor that carries every request.',
           source: 'https://atomicwallet.io/downloads',
-          checked: '2026-10-27',
+          checked: '2026-12-29',
         },
       ],
     },
@@ -126,7 +127,7 @@ export const moneroCakeWallet: BaseProject = {
     anonymitySet: {
       type: 'not-applicable',
       description:
-        'Each Monero spend hides among the 16 members of its ring, and each self-transfer multiplies the candidates by about 30.',
+        'Each Monero spend hides among the 16 members of its ring, and each self-transfer multiplies the candidates by at least 16.',
     },
     exitWindow: definePrivacyExitWindow({
       channels: {
@@ -164,6 +165,7 @@ export const moneroCakeWallet: BaseProject = {
     ],
     adversaries: moneroCakeWalletAdversaries,
     riskSummary: moneroCakeWalletRiskSummary,
+    compliance: moneroCakeWalletCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown(
         'monero-cake-wallet',

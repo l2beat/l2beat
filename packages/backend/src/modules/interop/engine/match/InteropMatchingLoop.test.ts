@@ -86,7 +86,7 @@ describe(InteropMatchingLoop.name, () => {
       expect(query).toHaveBeenCalledTimes(1)
     })
 
-    it('saves a transfer at its own timestamp when it sets one', async () => {
+    it('saves a transfer with its own timestamp and duration when it sets them', async () => {
       const Sent = createInteropEventType<{ id: string }>('test.Sent')
       const Settled = createInteropEventType<{ id: string }>('test.Settled')
       const eventDb = new InMemoryEventDb()
@@ -110,6 +110,7 @@ describe(InteropMatchingLoop.name, () => {
               dstChain: 'solana',
               extraEvents: [event],
               timestamp: event.ctx.timestamp,
+              duration: 7,
             }),
           ]
         },
@@ -159,7 +160,7 @@ describe(InteropMatchingLoop.name, () => {
           timestamp: 500,
           srcTime: 100,
           dstTime: undefined,
-          duration: undefined,
+          duration: 7,
           dstChain: 'solana',
         }),
       ])

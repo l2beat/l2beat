@@ -35,14 +35,20 @@ export class InteropRecentPricesIndexer extends ManagedChildIndexer {
     const coingeckoIds = await this.$.priceProvider.getAllCoingeckoIds()
     this.logger.debug('Fetched coingecko ids', { ids: coingeckoIds.length })
 
-    const prices = await this.$.priceProvider.getLatestPrices(
+    const marketData = await this.$.priceProvider.getLatestMarketData(
       coingeckoIds.filter((c) => c.length <= 64), // there are random tokens with long names
     )
-    this.logger.debug('Fetched prices', { prices: prices.size })
+    this.logger.debug('Fetched prices', { prices: marketData.size })
 
     const records: InteropRecentPricesRecord[] = []
-    for (const [coingeckoId, priceUsd] of prices.entries()) {
-      records.push({ coingeckoId, priceUsd, timestamp: fullHourInRange })
+    for (const [coingeckoId, { price, circulating }] of marketData.entries()) {
+      records.push({
+        coingeckoId,
+        priceUsd: price,
+        // CoinGecko reports 0 when it does not know the circulating supply.
+        circulatingSupply: circulating > 0 ? circulating : undefined,
+        timestamp: fullHourInRange,
+      })
     }
 
     await this.$.db.interopRecentPrices.insertMany(records)

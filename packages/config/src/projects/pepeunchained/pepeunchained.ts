@@ -35,6 +35,7 @@ export const pepeunchained: ScalingProject = opStackL2({
   chainConfig: {
     name: 'pepeunchained',
     chainId: 3409,
+    gasTokens: ['PEPU'],
     apis: [
       {
         type: 'rpc',

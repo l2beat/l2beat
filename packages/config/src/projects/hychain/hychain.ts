@@ -30,7 +30,6 @@ export const hychain: ScalingProject = orbitStackL2({
       repositories: ['https://github.com/kintoxyz'],
       socialMedia: [
         'https://x.com/HYCHAIN_GAMES',
-        'https://discord.gg/hytopiagg',
         'https://hychain.substack.com/',
       ],
     },

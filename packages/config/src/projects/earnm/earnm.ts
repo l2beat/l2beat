@@ -27,7 +27,7 @@ export const earnm: ScalingProject = orbitStackL3({
       socialMedia: [
         'https://x.com/earnmrewards',
         'https://t.me/EARNMrewards',
-        'https://discord.com/invite/earnm',
+        'https://discord.com/invite/EY4KVyfqJC',
         'https://blog.earnm.com/',
       ],
       other: [

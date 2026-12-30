@@ -291,9 +291,10 @@ function toTransferRecord(transfer: InteropTransfer): InteropTransferRecord {
     type: transfer.type,
     bridgeType: transfer.bridgeType,
     duration:
-      srcTime !== undefined && dstTime !== undefined
+      transfer.duration ??
+      (srcTime !== undefined && dstTime !== undefined
         ? Math.max(dstTime - srcTime, 0)
-        : undefined,
+        : undefined),
     timestamp:
       transfer.timestamp ??
       Math.max(

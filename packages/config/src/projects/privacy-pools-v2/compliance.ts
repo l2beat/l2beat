@@ -1,0 +1,27 @@
+import { definePrivacyCompliance } from '../../common/privacyCompliance'
+import { REFERENCE_APP } from './adversaries'
+
+export const privacyPoolsV2Compliance = definePrivacyCompliance({
+  description:
+    "The ASP screens each depositor before approving the deposit, under 0xbow's own due diligence, and may reject it. The ASP can also drop an approval later. Notes from a rejected or dropped deposit can leave only by ragequit, a public withdrawal to their owner.",
+  disclosure: {
+    tool: { name: REFERENCE_APP.name, url: REFERENCE_APP.url },
+    level: 1,
+    source: {
+      title: 'Audit receipt',
+      url: `${REFERENCE_APP.source.repository}/blob/${REFERENCE_APP.source.commit}/services/audit-receipt.ts`,
+    },
+  },
+  privacy: [],
+  funds: [
+    {
+      rung: 2,
+      holders: [{ role: 'ASP', entity: '0xbow' }],
+      text: "0xbow's ASP can block a private spend, but a note's owner can always ragequit it from the vault in public.",
+      source: {
+        contract: 'PoolVault',
+        title: 'A ragequit needs no ASP approval',
+      },
+    },
+  ],
+})

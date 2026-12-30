@@ -138,6 +138,7 @@ export type {
 } from './repositories/InteropPluginSyncedRangeRepository'
 export type { InteropPluginSyncStateRecord } from './repositories/InteropPluginSyncStateRepository'
 export type {
+  InteropRecentPrice,
   InteropRecentPriceRequest,
   InteropRecentPricesRecord,
 } from './repositories/InteropRecentPricesRepository'

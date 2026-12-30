@@ -69,6 +69,8 @@ export type InteropTransfer = {
   dst: TransferSide
   // When the transfer is counted, if not when its latest side happened.
   timestamp?: UnixTime
+  // How long it took, if a side without an event has a known time.
+  duration?: number
 }
 
 export interface InteropIgnore {
@@ -390,6 +392,7 @@ export type InteropTransferOptions = {
   bridgeType?: KnownInteropBridgeType
   extraEvents?: InteropEvent[]
   timestamp?: UnixTime
+  duration?: number
 } & (
   | {
       srcEvent: InteropEvent
@@ -460,6 +463,7 @@ function Transfer(
     src,
     dst,
     timestamp: options.timestamp,
+    duration: options.duration,
   }
 }
 

@@ -28,10 +28,7 @@ export const sp1turbo: BaseProject = {
         'https://docs.succinct.xyz/docs/v5/protocol/introduction',
       ],
       repositories: ['https://github.com/succinctlabs/sp1/tree/v5.0.0'],
-      socialMedia: [
-        'https://x.com/SuccinctLabs',
-        'https://discord.com/invite/succinctlabs',
-      ],
+      socialMedia: ['https://x.com/SuccinctLabs'],
     },
     badges: [],
   },

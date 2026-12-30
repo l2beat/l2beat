@@ -7,6 +7,7 @@ import type {
   PrivacyField,
   ProjectPrivacyAdversaries,
 } from '@l2beat/config'
+import { definePrivacyCompliance } from '@l2beat/config/build/common/privacyCompliance'
 import { assert, ProjectId } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { APPROVED_LIST_COPY } from '~/components/projects/sections/sectionCopy'
@@ -242,6 +243,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       '## Summary',
       '## Privacy',
       '## How to stay private',
+      '## Compliance',
       '## Value Locked',
       '## Anonymity sets',
       '## Flows',
@@ -427,6 +429,29 @@ describe(renderPrivacyProjectMarkdown.name, () => {
         '**Sources**\n\n- [1 ETH pool](https://ethbeat.org/privacy/projects/tornado-cash#Pool_1_ETH)\n- [Withdrawal circuit](https://github.com/tornadocash/tornado-core/blob/master/circuits/withdraw.circom)',
       )
     })
+  })
+
+  it('gives each compliance ladder its rung by name, with each power and its link', () => {
+    const compliance = getSection(
+      renderPrivacyProjectMarkdown(ENTRY),
+      'Compliance',
+    )
+
+    expect(compliance).toInclude(
+      "**Privacy:** Nobody can see. No one can view users' activity without their consent.",
+    )
+    expect(compliance).toInclude(
+      '**Funds, Protocol:** Nobody can stop an exit. No one can block or hold a withdrawal.\n\n- The pool screens no one. [Pool](https://example.com/pool)',
+    )
+    expect(compliance).toInclude(
+      '**Funds, Reference app:** Refused at entry, or public exit only. Acme (relayers) can refuse a deposit,',
+    )
+    expect(compliance).toInclude(
+      '- Relayers can refuse a withdrawal. [Relayer docs](https://example.com/relayers)',
+    )
+    expect(compliance).toInclude(
+      '**User self-disclosure:** One payment. The user can only reveal a single payment, or one withdrawal with its deposit. Available in [The app](https://example.com/app).\n\n',
+    )
   })
 
   it('lists the window of each exit channel with its sentence', () => {
@@ -762,6 +787,39 @@ const SECTIONS: ProjectDetailsSection[] = [
         privilegedInsider: 'good',
         futureAdversary: 'bad',
       },
+    },
+  },
+  {
+    type: 'PrivacyComplianceSection',
+    props: {
+      id: 'compliance',
+      title: 'Compliance',
+      compliance: definePrivacyCompliance({
+        description: 'Nothing screens deposits.',
+        privacy: [],
+        funds: [
+          {
+            rung: 1,
+            text: 'The pool screens no one.',
+            source: { title: 'Pool', url: 'https://example.com/pool' },
+          },
+          {
+            rung: 2,
+            layer: 'app',
+            holders: [{ role: 'relayers', entity: 'Acme' }],
+            text: 'Relayers can refuse a withdrawal.',
+            source: {
+              title: 'Relayer docs',
+              url: 'https://example.com/relayers',
+            },
+          },
+        ],
+        disclosure: {
+          level: 1,
+          tool: { name: 'The app', url: 'https://example.com/app' },
+          source: { title: 'Report', url: 'https://example.com/report' },
+        },
+      }),
     },
   },
   chartSection('TvsValueSection', 'privacy-tvl', 'Value Locked'),

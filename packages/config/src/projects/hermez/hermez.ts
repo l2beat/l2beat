@@ -46,7 +46,6 @@ export const hermez: ScalingProject = {
       socialMedia: [
         'https://blog.hermez.io/',
         'https://t.me/PolygonHermez',
-        'https://discord.com/invite/polygon',
         'https://twitter.com/0xPolygonZK',
       ],
     },

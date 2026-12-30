@@ -158,7 +158,14 @@ describe(MarketDataSource.name, () => {
 function database(prices: Map<number, number>) {
   return mockObject<Database>({
     interopRecentPrices: mockObject<Database['interopRecentPrices']>({
-      getClosestPricesAtOrBefore: mockFn().resolvesTo(prices),
+      getClosestPricesAtOrBefore: mockFn().resolvesTo(
+        new Map(
+          Array.from(prices, ([requestId, priceUsd]) => [
+            requestId,
+            { priceUsd, circulatingSupply: undefined },
+          ]),
+        ),
+      ),
     }),
   })
 }

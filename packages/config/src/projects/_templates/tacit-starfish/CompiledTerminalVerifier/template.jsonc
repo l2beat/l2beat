@@ -1,0 +1,9 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "ZirenShrinkVerifier",
+  "category": "core",
+  "critical": true,
+  "description": "Generated verifier for the Ziren shrink proof of the Starfish block program, a WHIR proof over Keccak without elliptic curves. It checks a proof over several transactions and spreads its code over kernel contracts.",
+  "ignoreRelatives": ["kernelTable", "proofCacheModule"],
+  "ignoreMethods": ["kernels"]
+}

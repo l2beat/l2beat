@@ -12,6 +12,7 @@ import {
 } from '@l2beat/shared'
 import type { Block, Log, LongChainName, UnixTime } from '@l2beat/shared-pure'
 import type { ChainApi } from '../../../../config/chain/ChainApi'
+import { INDEXER_NAMES } from '../../../../tools/uif/indexerIdentity'
 import type { BlockProcessor } from '../../../types'
 import type { PluginCluster } from '../../plugins'
 import { isPluginResyncable } from '../../plugins/types'
@@ -70,13 +71,14 @@ export class InteropSyncersManager {
 
   constructor(
     readonly pluginClusters: PluginCluster[],
-    enabledChains: LongChainName[],
+    private readonly enabledChains: LongChainName[],
     knownChains: string[],
     chainConfigs: ChainApi[],
     eventStore: InteropEventStore,
     private readonly db: Database,
     private readonly logger: Logger,
     private readonly rpcMetricsAggregator: RpcMetricsAggregator,
+    private readonly isRelayEnabled: boolean,
   ) {
     this.knownChains = new Set(knownChains)
     for (const cluster of pluginClusters) {
@@ -142,18 +144,20 @@ export class InteropSyncersManager {
 
   /**
    * Chains, per plugin, on which captured data cannot back the snapshot at
-   * `target`. Every plugin of a lagging cluster syncer lags with it.
+   * `target`. Every plugin of a lagging cluster syncer lags with it. Plugins
+   * without a syncer lag with the blocks of a chain, or with Relay's API.
    */
   async getLaggingChainsByPlugin(
     target: UnixTime,
     tolerance: number,
   ): Promise<LaggingChainsByPlugin> {
-    const lagging = this.findLaggingSyncers(
-      await this.loadSyncerIndexes(),
-      target,
-      tolerance,
-    )
-    this.logLaggingSyncers(lagging, target, target - tolerance)
+    const threshold = target - tolerance
+    const [indexes, relay] = await Promise.all([
+      this.loadSyncerIndexes(),
+      this.db.indexerState.findByIndexerId(INDEXER_NAMES.INTEROP_RELAY),
+    ])
+    const lagging = this.findLaggingSyncers(indexes, target, tolerance)
+    this.logLaggingSyncers(lagging, target, threshold)
 
     const result: LaggingChainsByPlugin = new Map()
     for (const { syncer } of lagging) {
@@ -163,7 +167,50 @@ export class InteropSyncersManager {
         result.set(plugin.name, chains)
       }
     }
+
+    const laggingBlocks = this.findChainsWithLaggingBlocks(indexes, threshold)
+    if (laggingBlocks.length > 0) {
+      const plugins = this.pluginClusters
+        .flatMap((c) => c.plugins)
+        .filter((p) => (p.capture ?? p.captureTx) && !isPluginResyncable(p))
+        .map((p) => p.name)
+      this.logger.warn('Blocks are behind the aggregation threshold', {
+        target,
+        threshold,
+        chains: laggingBlocks,
+        plugins,
+      })
+      for (const plugin of plugins) {
+        result.set(plugin, new Set(laggingBlocks))
+      }
+    }
+
+    const relayHeight = relay?.safeHeight ?? 0
+    if (this.isRelayEnabled && relayHeight < threshold) {
+      this.logger.warn('Relay is behind the aggregation threshold', {
+        target,
+        threshold,
+        toTimestamp: relayHeight,
+      })
+      result.set('relay', new Set(this.enabledChains))
+    }
     return result
+  }
+
+  /**
+   * Syncers never get ahead of the blocks they are handed, so the newest
+   * synced range of a chain tells how far its blocks got.
+   */
+  private findChainsWithLaggingBlocks(
+    { syncedRanges }: SyncerIndexes,
+    threshold: UnixTime,
+  ): LongChainName[] {
+    const freshChains = new Set(
+      syncedRanges
+        .filter((range) => range.toTimestamp >= threshold)
+        .map((range) => range.chain),
+    )
+    return this.enabledChains.filter((chain) => !freshChains.has(chain))
   }
 
   private async loadSyncerIndexes(): Promise<SyncerIndexes> {

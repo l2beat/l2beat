@@ -67,7 +67,7 @@ export const fuel: ScalingProject = {
       repositories: ['https://github.com/FuelLabs/'],
       socialMedia: [
         'https://twitter.com/fuel_network',
-        'https://discord.gg/fuel-network',
+        'https://discord.gg/xfpK4Pe',
         'https://forum.fuel.network/',
         'https://t.me/fuelcommunity',
         'https://youtube.com/channel/UCam2Sj3SvFSAIfDbP-4jWZQ',

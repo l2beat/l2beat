@@ -55,7 +55,7 @@ export interface InteropSkippedTransferValuationNotification {
   priceUsd: number
   amount: number
   valueUsd: number | undefined
-  reason: 'priceAboveThreshold' | 'valueAboveThreshold'
+  reason: 'priceAboveThreshold' | 'valueAboveThreshold' | 'valueAboveMarketCap'
   thresholdUsd: number
 }
 
@@ -182,7 +182,12 @@ export class InteropNotifier {
           return `- \`${valuation.transferId}\` \`${valuation.plugin}\` \`${valuation.type}\` \`${valuation.side}\` \`${symbol}\` on ${path}: skipped valuation because price ${formatDollars(valuation.priceUsd)} is above ${formatDollars(valuation.thresholdUsd)}`
         }
 
-        return `- \`${valuation.transferId}\` \`${valuation.plugin}\` \`${valuation.type}\` \`${valuation.side}\` \`${symbol}\` on ${path}: skipped value ${formatDollars(valuation.valueUsd ?? 0)} above ${formatDollars(valuation.thresholdUsd)} at price ${formatDollars(valuation.priceUsd)} and amount ${formatAmount(valuation.amount)}`
+        const limitSource =
+          valuation.reason === 'valueAboveMarketCap'
+            ? ' (set by its market cap)'
+            : ''
+
+        return `- \`${valuation.transferId}\` \`${valuation.plugin}\` \`${valuation.type}\` \`${valuation.side}\` \`${symbol}\` on ${path}: skipped value ${formatDollars(valuation.valueUsd ?? 0)} above ${formatDollars(valuation.thresholdUsd)}${limitSource} at price ${formatDollars(valuation.priceUsd)} and amount ${formatAmount(valuation.amount)}`
       })
 
     const remainingValuations =

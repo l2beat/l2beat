@@ -26,6 +26,7 @@ import {
   hinkalAdversaries,
   REFERENCE_APP,
 } from './adversaries'
+import { hinkalCompliance } from './compliance'
 import { hinkalRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('hinkal')
@@ -236,7 +237,7 @@ export const hinkal: BaseProject = {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: REFERENCE_APP,
     trackedOn: ['ethereum'],
-    // Scaling projects where the extension 0.0.65 serves the pool (its chain
+    // Scaling projects where the extension 0.0.66 serves the pool (its chain
     // list). BNB Chain, Arc and Solana are served too but are not projects
     // here. The SDK still lists an Optimism pool, which the extension does not
     // serve.
@@ -295,6 +296,7 @@ export const hinkal: BaseProject = {
       multisigStats,
       timelockDelay: formatSeconds(timelockDelay, { fullUnit: true }),
     }),
+    compliance: hinkalCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('hinkal', 'upgradesAndGovernance', {
         multisigStats,

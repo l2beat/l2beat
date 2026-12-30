@@ -1,0 +1,82 @@
+{
+  "$schema": "../tvs-config-schema.json",
+  "projectId": "tacit-starfish",
+  "tokens": [
+    {
+      "mode": "auto",
+      "id": "tacit-starfish-ETH",
+      "priceId": "ethereum",
+      "symbol": "ETH",
+      "name": "Ether",
+      "iconUrl": "https://assets.coingecko.com/coins/images/279/large/ethereum.png?1595348880",
+      "amount": {
+        "type": "balanceOfEscrow",
+        "address": "native",
+        "chain": "ethereum",
+        "escrowAddress": "0x000000000000001a8f86d612db457d7c0252a282",
+        "decimals": 18,
+        "sinceTimestamp": 1797459287
+      },
+      "category": "ether",
+      "source": "canonical",
+      "isAssociated": false
+    },
+    {
+      "mode": "auto",
+      "id": "tacit-starfish-TAC",
+      "priceId": "tacit-token",
+      "symbol": "TAC",
+      "name": "Tacit Token",
+      "iconUrl": "https://coin-images.coingecko.com/coins/images/102180330/large/tac-logo.png?1795054885",
+      "amount": {
+        "type": "balanceOfEscrow",
+        "address": "0xA1313eb9f3A445606D9583bcAc3ebeB56a858279",
+        "chain": "ethereum",
+        "escrowAddress": "0x000000000000001a8f86d612db457d7c0252a282",
+        "decimals": 18,
+        "sinceTimestamp": 1797459287
+      },
+      "category": "other",
+      "source": "canonical",
+      "isAssociated": true
+    },
+    {
+      "mode": "auto",
+      "id": "tacit-starfish-DAI",
+      "priceId": "dai",
+      "symbol": "DAI",
+      "name": "Dai Stablecoin",
+      "iconUrl": "https://assets.coingecko.com/coins/images/9956/large/Badge_Dai.png?1696509996",
+      "amount": {
+        "type": "balanceOfEscrow",
+        "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+        "chain": "ethereum",
+        "escrowAddress": "0x000000000000001a8f86d612db457d7c0252a282",
+        "decimals": 18,
+        "sinceTimestamp": 1797459287
+      },
+      "category": "stablecoin",
+      "source": "canonical",
+      "isAssociated": false
+    },
+    {
+      "mode": "auto",
+      "id": "tacit-starfish-wstETH",
+      "priceId": "wrapped-steth",
+      "symbol": "wstETH",
+      "name": "Wrapped liquid staked Ether 2.0",
+      "iconUrl": "https://assets.coingecko.com/coins/images/18834/large/wstETH.png?1696518295",
+      "amount": {
+        "type": "balanceOfEscrow",
+        "address": "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+        "chain": "ethereum",
+        "escrowAddress": "0x000000000000001a8f86d612db457d7c0252a282",
+        "decimals": 18,
+        "sinceTimestamp": 1797459287
+      },
+      "category": "ether",
+      "source": "canonical",
+      "isAssociated": false
+    }
+  ]
+}

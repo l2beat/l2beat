@@ -1,7 +1,10 @@
 import type { HttpClient } from '@l2beat/shared'
 import { EthereumAddress } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
-import { CombiningEtherscanClient } from './CombiningEtherscanClient'
+import {
+  CombiningEtherscanClient,
+  describeFailure,
+} from './CombiningEtherscanClient'
 
 const PRIMARY = 'https://primary.example'
 const FALLBACK = 'https://fallback.example'
@@ -16,6 +19,75 @@ describe(CombiningEtherscanClient.name, () => {
 
       expect(source.name).toEqual('Fallback')
       expect(source.explorer).toEqual(`sourcify:${FALLBACK}`)
+    })
+
+    // Why: when every explorer failed, the log said only that none could
+    // fetch, so nobody could tell an outage from a wrong key
+    it('names the contract and how each explorer failed when all fail', async () => {
+      const { client } = setup({ [PRIMARY]: 400, [FALLBACK]: 403 })
+
+      await expect(client.getContractSource(ADDRESS)).toBeRejectedWith(
+        `No client could fetch contract source of ${ADDRESS}: sourcify: HTTP 400, sourcify: HTTP 403`,
+      )
+    })
+
+    it('still returns an unverified source when another explorer fails', async () => {
+      for (const answers of [
+        { [PRIMARY]: 400, [FALLBACK]: 404 },
+        { [PRIMARY]: 404, [FALLBACK]: 400 },
+      ]) {
+        const { client } = setup(answers)
+
+        const source = await client.getContractSource(ADDRESS)
+
+        expect(source.isVerified).toEqual(false)
+      }
+    })
+  })
+
+  describe(describeFailure.name, () => {
+    class ExplorerError extends Error {}
+    const coded = (message: string, code: string) =>
+      Object.assign(new Error(message), { code })
+
+    it('gives the status, the network code or the kind of error', () => {
+      expect(
+        describeFailure(new Error('HTTP error', { cause: { status: 429 } })),
+      ).toEqual('HTTP 429')
+      // As fetchWithTimeout throws it: the cause of the failed fetch
+      expect(
+        describeFailure(coded('connect ECONNREFUSED ::1:443', 'ECONNREFUSED')),
+      ).toEqual('ECONNREFUSED')
+      expect(
+        describeFailure(
+          new TypeError('fetch failed', { cause: { code: 'ENOTFOUND' } }),
+        ),
+      ).toEqual('ENOTFOUND')
+      expect(
+        describeFailure(
+          new AggregateError(
+            [coded('a', 'ETIMEDOUT'), coded('b', 'ENETUNREACH')],
+            'a; b',
+          ),
+        ),
+      ).toEqual('ETIMEDOUT')
+      expect(describeFailure(new ExplorerError('Max rate'))).toEqual(
+        'ExplorerError',
+      )
+      expect(describeFailure(new TypeError('Invalid response'))).toEqual(
+        'TypeError',
+      )
+      expect(describeFailure('down')).toEqual('unknown error')
+    })
+
+    it('leaves out everything that can hold a key', () => {
+      const url = 'https://explorer.example/api?apikey=SECRET123'
+      const worded = new Error(`GET ${url}`, { cause: { code: url, url } })
+      const named = Object.assign(new ExplorerError('refused'), { name: url })
+
+      expect(describeFailure(worded)).toEqual('Error')
+      expect(describeFailure(coded('refused', 'SECRET123'))).toEqual('Error')
+      expect(describeFailure(named)).toEqual('Error')
     })
   })
 

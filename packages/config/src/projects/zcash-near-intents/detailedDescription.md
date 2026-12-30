@@ -12,19 +12,15 @@ Users trust the NEAR Intents operator, which holds the Ethereum funds in a custo
 
 ### App
 
-The ratings cover Vizor's Linux desktop release 0.0.72 with Tor and Private queries on, both off by default. Swap quotes, deposits and status checks pass Vizor's server, which adds Vizor's referral and fee. Vizor's mobile builds have no published source pin.
+The ratings cover Vizor's Linux desktop release 0.0.74 with Tor and Private queries on, both off by default. Swap quotes, deposits and status checks pass Vizor's server, which adds Vizor's referral and fee. Vizor's mobile builds have no published source pin.
 
 ### Network
 
-Private queries, marked experimental, send the account's transparent lookups and transaction fetches to Valar Group's private information retrieval (PIR) servers. With PIR, lattice cryptography keeps the server from learning which record a lookup asks for. Lightwalletd serves blocks and broadcasts. By default Vizor picks one from a fixed list of public servers. With Tor on, connections go over Tor, each PIR request and 1Click call on its own circuit. The exception is a sync with 256 MiB or more of blocks to fetch, about seven months of chain. It downloads them directly and shows lightwalletd the user's IP.
+Private queries, marked experimental, send the account's transparent lookups and transaction fetches to a private information retrieval (PIR) server of [Valar Group or Zcash Labs](https://github.com/valargroup/wallet-pir-config/blob/0d7f1ff2cea1a5c2760f6c59ea55b1b42ac000de/prod/dynamic-wallet-pir-config.json). With PIR, lattice cryptography keeps the server from learning which record a lookup asks for. Lightwalletd serves blocks and broadcasts. By default Vizor picks both servers by speed from public lists, and both can belong to Zcash Labs. With Tor on, connections go over Tor, each PIR request and 1Click call on its own circuit. The exception is a sync with 256 MiB or more of blocks to fetch, about seven months of chain. It downloads them directly and shows lightwalletd the user's IP.
 
 ### Custody
 
-The Ethereum leg is custodial. The operator's deposit and treasury addresses are EOAs, and the operator mints the wrapped tokens on NEAR. The Verifier lets the NEAR Intents multisig and one single-key account freeze any account, which the operator uses for compliance holds. On Zcash, the connector holds funds at MPC-derived addresses and checks deposits against the light client. Relayers post Zcash block headers, credit deposits and request withdrawals. Anyone can become one by staking 1,000 NEAR and waiting seven days, unless the Rainbow Bridge multisig rejects them. The roles are listed under [upgrades and governance](#upgrades-and-governance).
-
-### Compliance
-
-Intents Technology Ltd. (British Virgin Islands) screens every quote against the NEAR Intents AML portal, Binance AML, AMLBot, PureFi and TRM Labs. Its [terms](https://docs.near-intents.org/security-compliance/terms-of-service) let it delay, block or freeze bridged funds and collect IP and wallet addresses. Market makers pass KYB, end users swap without an account.
+The Ethereum leg is custodial. The operator's deposit and treasury addresses are EOAs, and the operator mints the wrapped tokens on NEAR. The Verifier lets the NEAR Intents multisig and two single-key accounts freeze any account, which the operator uses for compliance holds. On Zcash, the connector holds funds at MPC-derived addresses and checks deposits against the light client. Relayers post Zcash block headers, credit deposits and request withdrawals. Anyone can become one by staking 1,000 NEAR and waiting seven days, unless the Rainbow Bridge multisig rejects them. The roles are listed under [upgrades and governance](#upgrades-and-governance).
 
 ### Fees
 

@@ -1,20 +1,16 @@
-import type { ZkMoneyDepositParams } from '@l2beat/config'
+import type { ZkMoneyDepositParams, ZkMoneySipaFactory } from '@l2beat/config'
 import type { IRpcClient } from '@l2beat/shared'
-import { Bytes, EthereumAddress, type Log } from '@l2beat/shared-pure'
+import { assert, Bytes, EthereumAddress, type Log } from '@l2beat/shared-pure'
 import type { PrivacyRpcContext } from '../types'
 import { zkMoneyInterface } from './abi'
 import { type LocatedDeposit, locateDeposit } from './operation'
 
 /**
  * - direct: funded by any address other than a SIPA clone
- * - deposit / registration: funded by a factory-authenticated SIPA clone
- * - invalid: a clone of a known implementation the factory does not vouch for
+ * - sipa: funded by a factory-authenticated SIPA clone
+ * - invalid: a clone of a known implementation its factory does not vouch for
  */
-export type DepositSenderKind =
-  | 'direct'
-  | 'deposit'
-  | 'registration'
-  | 'invalid'
+export type DepositSenderKind = 'direct' | 'sipa' | 'invalid'
 
 export interface ZkMoneyDeposit extends LocatedDeposit {
   senderKind: DepositSenderKind
@@ -38,11 +34,6 @@ export async function resolveDeposit(
   return { ...located, senderKind }
 }
 
-const SIPA_INTENT_KINDS: Record<number, DepositSenderKind | undefined> = {
-  1: 'deposit',
-  2: 'registration',
-}
-
 /** The factory checks the clone's code, immutable arguments and deterministic address. */
 async function classifyDepositSender(
   rpc: IRpcClient,
@@ -50,41 +41,44 @@ async function classifyDepositSender(
   sender: EthereumAddress,
   blockNumber: number,
 ): Promise<DepositSenderKind> {
+  const [firstFactory] = params.sipaFactories
+  assert(firstFactory !== undefined, 'No SIPA factory configured')
   const implementation = EthereumAddress(
     String(
       await callFactory(
         rpc,
-        params,
+        firstFactory.address,
         'cloneImplementation',
         sender,
         blockNumber,
       ),
     ),
   )
-  const isKnownClone =
-    implementation === params.depositImplementation ||
-    implementation === params.registrationImplementation
-  if (!isKnownClone) return 'direct'
-
-  const intent = Number(
-    await callFactory(rpc, params, 'sipaIntentOf', sender, blockNumber),
+  const factory = params.sipaFactories.find(({ implementations }) =>
+    implementations.includes(implementation),
   )
-  return SIPA_INTENT_KINDS[intent] ?? 'invalid'
+  if (factory === undefined) return 'direct'
+
+  const vouched = await callFactory(
+    rpc,
+    factory.address,
+    factory.authentication,
+    sender,
+    blockNumber,
+  )
+  return Number(vouched) > 0 ? 'sipa' : 'invalid'
 }
 
 async function callFactory(
   rpc: IRpcClient,
-  params: ZkMoneyDepositParams,
-  method: 'cloneImplementation' | 'sipaIntentOf',
+  factoryAddress: EthereumAddress,
+  method: 'cloneImplementation' | ZkMoneySipaFactory['authentication'],
   sender: EthereumAddress,
   blockNumber: number,
 ): Promise<unknown> {
   const input = Bytes.fromHex(
     zkMoneyInterface.encodeFunctionData(method, [sender]),
   )
-  const result = await rpc.call(
-    { to: params.factoryAddress, input },
-    blockNumber,
-  )
+  const result = await rpc.call({ to: factoryAddress, input }, blockNumber)
   return zkMoneyInterface.decodeFunctionResult(method, result.toString())[0]
 }

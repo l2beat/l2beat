@@ -1,6 +1,6 @@
 {
   "name": "apex-omni",
-  "timestamp": 1796982407,
+  "timestamp": 1798461297,
   "configHash": "0xb5817211eeb74d67284f1fe08fd729eb8c7228733df86305ab592a577b6e6ac4",
   "entries": [
     {
@@ -17,7 +17,7 @@
         "0x46b7042ce1a52f396cdce800a59634eec8a3ce8c9fa0bbb43a28e1f02992e61a"
       ],
       "proxyType": "EIP1967 proxy",
-      "description": "PLONK verifier used to validate aggregated L2 block proofs and zero-knowledge exit proofs.",
+      "description": "PLONK verifier used to validate aggregated L2 block proofs. It can also verify exit proofs, but the main contract no longer uses them.",
       "deployerAddress": "arb1:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1717731621,
       "sinceBlock": 219222458,
@@ -66,7 +66,7 @@
         "noticePeriodFinishTimestamp": 0,
         "readyForUpgrade": true,
         "upgradeStatus": 0,
-        "versionId": 2
+        "versionId": 3
       },
       "fieldMeta": {
         "noticePeriod": {
@@ -85,21 +85,21 @@
       "name": "ZkLink Main",
       "address": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
       "type": "Contract",
-      "template": "apex-omni/ZkLink_main",
+      "template": "apex-omni/ZkLink_main_ProofApprover",
       "sourceHashes": [
         "0x43e7f084adda47e6af53f9d9f359d33eecde538e53f18ce3555d080144734772",
-        "0xb4e4b8f2c7045771290582abff153a5661d3c9fa94f0f30b2de3f87d0058884b"
+        "0xbe7bbcfa81d7252c8e286a2e5f1855146ec36c4abd6f5f85de580607a5144060"
       ],
       "proxyType": "ZkLink proxy",
-      "description": "The main rollup contract. It processes L3 blocks submitted by validators and settles L3 state, handles deposits and withdrawals, and synchronizes block data with other zkLink chains.",
+      "description": "The main rollup contract. It processes L3 blocks submitted by validators and settles L3 state, handles deposits and withdrawals, and synchronizes block data with other zkLink chains. Block proofs can only be submitted by validators and need a signature from the proof approver. This version has no exodus mode exits.",
       "deployerAddress": "arb1:0x344A908d1a7b7d06B7AD7169C1db81fc9d496dE9",
       "sinceTimestamp": 1717731687,
       "sinceBlock": 219222723,
       "values": {
         "$admin": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190",
         "$implementation": [
-          "arb1:0x842252046AC556cD62b2C433f89a2C05E64F9D28",
-          "arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb"
+          "arb1:0x3C750ffc18b9d859604e12Fc2A012Fb89D1bBB86",
+          "arb1:0x6a2d2905fB23F6c3B470C6c5755e64AeBE488066"
         ],
         "ALL_CHAINS": 3340,
         "CHAIN_ID": 9,
@@ -108,13 +108,14 @@
         "gateway": "arb1:0x0000000000000000000000000000000000000000",
         "getMaster": "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190",
         "getNoticePeriod": 0,
-        "getTarget": "arb1:0x842252046AC556cD62b2C433f89a2C05E64F9D28",
+        "getTarget": "arb1:0x3C750ffc18b9d859604e12Fc2A012Fb89D1bBB86",
         "isReadyForUpgrade": true,
         "MASTER_CHAIN_ID": 9,
         "MAX_CHAIN_ID": 12,
         "MIN_CHAIN_ID": 1,
         "networkGovernor": "arb1:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED",
-        "periphery": "arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb",
+        "periphery": "arb1:0x6a2d2905fB23F6c3B470C6c5755e64AeBE488066",
+        "proofApprover": "arb1:0x8005bB1D589ecd41585D7a2DacCc7AE089E4A76C",
         "syncServices": {
           "3": "arb1:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453",
           "4": "arb1:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453",
@@ -136,11 +137,10 @@
           "description": "Cross-chain synchronization services relaying deposit info, indexed by zkLink chain ID."
         },
         "validators": {
-          "description": "Addresses authorized to commit, execute, and revert L2 blocks, and send block confirmations to other zkLink chains."
+          "description": "Addresses authorized to commit, prove, execute, and revert L2 blocks, and send block confirmations to other zkLink chains."
         },
         "exodusMode": {
-          "severity": "HIGH",
-          "description": "Whether permanent exodus mode is active, allowing users to exit their funds."
+          "description": "Legacy flag: this version has no function that activates exodus mode."
         },
         "gateway": {
           "description": "L2 gateway used to communicate with L1; unset on the L1 chain."
@@ -163,19 +163,23 @@
         "MIN_CHAIN_ID": { "description": "Lowest valid zkLink chain ID." },
         "networkGovernor": {
           "severity": "HIGH",
-          "description": "Address authorized to manage validators, tokens, gateways, and cross-chain synchronization services."
+          "description": "Address authorized to manage validators, the proof approver, tokens, gateways, and cross-chain synchronization services."
         },
         "periphery": {
           "description": "Delegatecall target containing functionality split from the main contract because of code-size limits."
         },
+        "proofApprover": {
+          "severity": "MEDIUM",
+          "description": "Address that has to sign every block proof submission offchain (EIP-712, valid for at most 1 hour), on top of the zk proof. Cannot be a validator or the network governor. The zero address pauses proving."
+        },
         "verifier": {
-          "description": "Verifier used to validate aggregated block proofs and exit proofs."
+          "description": "Verifier used to validate aggregated block proofs."
         }
       },
       "implementationNames": {
         "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a": "Proxy",
-        "arb1:0x842252046AC556cD62b2C433f89a2C05E64F9D28": "ZkLink",
-        "arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb": "ZkLinkPeriphery"
+        "arb1:0x3C750ffc18b9d859604e12Fc2A012Fb89D1bBB86": "ZkLink",
+        "arb1:0x6a2d2905fB23F6c3B470C6c5755e64AeBE488066": "ZkLinkPeriphery"
       }
     },
     {
@@ -195,6 +199,11 @@
     },
     {
       "address": "arb1:0x5cDded5ea50aE7973943394De17aB51C365254Dd",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "arb1:0x8005bB1D589ecd41585D7a2DacCc7AE089E4A76C",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -229,7 +238,7 @@
         "getChainId": 42161,
         "GnosisSafe_modules": [],
         "multisigThreshold": "4 of 6 (67%)",
-        "nonce": 8,
+        "nonce": 9,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -1700,64 +1709,7 @@
       "function transferMastership(address _newMaster)",
       "function upgradeTarget(address newTarget)"
     ],
-    "arb1:0x3E5c63644E683549055b9Be8653de26E0B4CD36E": [
-      "event AddedOwner(address owner)",
-      "event ApproveHash(bytes32 indexed approvedHash, address indexed owner)",
-      "event ChangedFallbackHandler(address handler)",
-      "event ChangedGuard(address guard)",
-      "event ChangedThreshold(uint256 threshold)",
-      "event DisabledModule(address module)",
-      "event EnabledModule(address module)",
-      "event ExecutionFailure(bytes32 txHash, uint256 payment)",
-      "event ExecutionFromModuleFailure(address indexed module)",
-      "event ExecutionFromModuleSuccess(address indexed module)",
-      "event ExecutionSuccess(bytes32 txHash, uint256 payment)",
-      "event RemovedOwner(address owner)",
-      "event SafeModuleTransaction(address module, address to, uint256 value, bytes data, uint8 operation)",
-      "event SafeMultiSigTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures, bytes additionalInfo)",
-      "event SafeReceived(address indexed sender, uint256 value)",
-      "event SafeSetup(address indexed initiator, address[] owners, uint256 threshold, address initializer, address fallbackHandler)",
-      "event SignMsg(bytes32 indexed msgHash)",
-      "function VERSION() view returns (string)",
-      "function addOwnerWithThreshold(address owner, uint256 _threshold)",
-      "function approveHash(bytes32 hashToApprove)",
-      "function approvedHashes(address, bytes32) view returns (uint256)",
-      "function changeThreshold(uint256 _threshold)",
-      "function checkNSignatures(bytes32 dataHash, bytes data, bytes signatures, uint256 requiredSignatures) view",
-      "function checkSignatures(bytes32 dataHash, bytes data, bytes signatures) view",
-      "function disableModule(address prevModule, address module)",
-      "function domainSeparator() view returns (bytes32)",
-      "function enableModule(address module)",
-      "function encodeTransactionData(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes)",
-      "function execTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures) payable returns (bool)",
-      "function execTransactionFromModule(address to, uint256 value, bytes data, uint8 operation) returns (bool success)",
-      "function execTransactionFromModuleReturnData(address to, uint256 value, bytes data, uint8 operation) returns (bool success, bytes returnData)",
-      "function getChainId() view returns (uint256)",
-      "function getModulesPaginated(address start, uint256 pageSize) view returns (address[] array, address next)",
-      "function getOwners() view returns (address[])",
-      "function getStorageAt(uint256 offset, uint256 length) view returns (bytes)",
-      "function getThreshold() view returns (uint256)",
-      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes32)",
-      "function isModuleEnabled(address module) view returns (bool)",
-      "function isOwner(address owner) view returns (bool)",
-      "function nonce() view returns (uint256)",
-      "function removeOwner(address prevOwner, address owner, uint256 _threshold)",
-      "function requiredTxGas(address to, uint256 value, bytes data, uint8 operation) returns (uint256)",
-      "function setFallbackHandler(address handler)",
-      "function setGuard(address guard)",
-      "function setup(address[] _owners, uint256 _threshold, address to, bytes data, address fallbackHandler, address paymentToken, uint256 payment, address paymentReceiver)",
-      "function signedMessages(bytes32) view returns (uint256)",
-      "function simulateAndRevert(address targetContract, bytes calldataPayload)",
-      "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
-    ],
-    "arb1:0x6e21b35328E1522b1E6C0F5eCa566a7fe269274a": [
-      "function initialize(bytes)",
-      "function verifyAggregatedBlockProof(uint256[] _recursiveInput, uint256[] _proof, uint8[] _vkIndexes, uint256[] _individualVksInputs, uint256[16] _subProofsLimbs) view returns (bool)",
-      "function verifyExitProof(bytes32 _rootHash, uint8 _chainId, uint32 _accountId, uint8 _subAccountId, bytes32 _owner, uint16 _tokenId, uint16 _srcTokenId, uint128 _amount, uint256[] _proof) view returns (bool)",
-      "function verify_serialized_proof(uint256[] public_inputs, uint256[] serialized_proof, tuple(uint256 domain_size, uint256 num_inputs, tuple(uint256 value) omega, tuple(uint256 X, uint256 Y)[7] gate_setup_commitments, tuple(uint256 X, uint256 Y)[2] gate_selector_commitments, tuple(uint256 X, uint256 Y)[4] copy_permutation_commitments, tuple(uint256 value)[3] copy_permutation_non_residues, tuple(uint256[2] X, uint256[2] Y) g2_x) vk) view returns (bool)",
-      "function verify_serialized_proof_with_recursion(uint256[] public_inputs, uint256[] serialized_proof, uint256 recursive_vks_root, uint8 max_valid_index, uint8[] recursive_vks_indexes, uint256[] individual_vks_inputs, uint256[16] subproofs_limbs, tuple(uint256 domain_size, uint256 num_inputs, tuple(uint256 value) omega, tuple(uint256 X, uint256 Y)[7] gate_setup_commitments, tuple(uint256 X, uint256 Y)[2] gate_selector_commitments, tuple(uint256 X, uint256 Y)[4] copy_permutation_commitments, tuple(uint256 value)[3] copy_permutation_non_residues, tuple(uint256[2] X, uint256[2] Y) g2_x) vk) view returns (bool)"
-    ],
-    "arb1:0x842252046AC556cD62b2C433f89a2C05E64F9D28": [
+    "arb1:0x3C750ffc18b9d859604e12Fc2A012Fb89D1bBB86": [
       "constructor(address _periphery)",
       "event Accept(address acceptor, address receiver, address token, uint128 amount, uint16 withdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce, uint128 amountReceive)",
       "event BlockCommit(uint32 indexed blockNumber)",
@@ -1825,10 +1777,57 @@
       "function validators(address) view returns (bool)",
       "function verifier() view returns (address)"
     ],
-    "arb1:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": [
-      "constructor(address _singleton)"
+    "arb1:0x3E5c63644E683549055b9Be8653de26E0B4CD36E": [
+      "event AddedOwner(address owner)",
+      "event ApproveHash(bytes32 indexed approvedHash, address indexed owner)",
+      "event ChangedFallbackHandler(address handler)",
+      "event ChangedGuard(address guard)",
+      "event ChangedThreshold(uint256 threshold)",
+      "event DisabledModule(address module)",
+      "event EnabledModule(address module)",
+      "event ExecutionFailure(bytes32 txHash, uint256 payment)",
+      "event ExecutionFromModuleFailure(address indexed module)",
+      "event ExecutionFromModuleSuccess(address indexed module)",
+      "event ExecutionSuccess(bytes32 txHash, uint256 payment)",
+      "event RemovedOwner(address owner)",
+      "event SafeModuleTransaction(address module, address to, uint256 value, bytes data, uint8 operation)",
+      "event SafeMultiSigTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures, bytes additionalInfo)",
+      "event SafeReceived(address indexed sender, uint256 value)",
+      "event SafeSetup(address indexed initiator, address[] owners, uint256 threshold, address initializer, address fallbackHandler)",
+      "event SignMsg(bytes32 indexed msgHash)",
+      "function VERSION() view returns (string)",
+      "function addOwnerWithThreshold(address owner, uint256 _threshold)",
+      "function approveHash(bytes32 hashToApprove)",
+      "function approvedHashes(address, bytes32) view returns (uint256)",
+      "function changeThreshold(uint256 _threshold)",
+      "function checkNSignatures(bytes32 dataHash, bytes data, bytes signatures, uint256 requiredSignatures) view",
+      "function checkSignatures(bytes32 dataHash, bytes data, bytes signatures) view",
+      "function disableModule(address prevModule, address module)",
+      "function domainSeparator() view returns (bytes32)",
+      "function enableModule(address module)",
+      "function encodeTransactionData(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes)",
+      "function execTransaction(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, bytes signatures) payable returns (bool)",
+      "function execTransactionFromModule(address to, uint256 value, bytes data, uint8 operation) returns (bool success)",
+      "function execTransactionFromModuleReturnData(address to, uint256 value, bytes data, uint8 operation) returns (bool success, bytes returnData)",
+      "function getChainId() view returns (uint256)",
+      "function getModulesPaginated(address start, uint256 pageSize) view returns (address[] array, address next)",
+      "function getOwners() view returns (address[])",
+      "function getStorageAt(uint256 offset, uint256 length) view returns (bytes)",
+      "function getThreshold() view returns (uint256)",
+      "function getTransactionHash(address to, uint256 value, bytes data, uint8 operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address refundReceiver, uint256 _nonce) view returns (bytes32)",
+      "function isModuleEnabled(address module) view returns (bool)",
+      "function isOwner(address owner) view returns (bool)",
+      "function nonce() view returns (uint256)",
+      "function removeOwner(address prevOwner, address owner, uint256 _threshold)",
+      "function requiredTxGas(address to, uint256 value, bytes data, uint8 operation) returns (uint256)",
+      "function setFallbackHandler(address handler)",
+      "function setGuard(address guard)",
+      "function setup(address[] _owners, uint256 _threshold, address to, bytes data, address fallbackHandler, address paymentToken, uint256 payment, address paymentReceiver)",
+      "function signedMessages(bytes32) view returns (uint256)",
+      "function simulateAndRevert(address targetContract, bytes calldataPayload)",
+      "function swapOwner(address prevOwner, address oldOwner, address newOwner)"
     ],
-    "arb1:0xDdCAaF607B168AC00703e9Ac0E9785A6Af1A01eb": [
+    "arb1:0x6a2d2905fB23F6c3B470C6c5755e64AeBE488066": [
       "event Accept(address acceptor, address receiver, address token, uint128 amount, uint16 withdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce, uint128 amountReceive)",
       "event BlockCommit(uint32 indexed blockNumber)",
       "event BlockExecuted(uint32 indexed blockNumber)",
@@ -1841,6 +1840,9 @@
       "event NewGovernor(address newGovernor)",
       "event NewPriorityRequest(address sender, uint64 serialId, uint8 opType, bytes pubData, uint256 expirationBlock)",
       "event NewToken(uint16 indexed tokenId, address indexed token, uint8 decimals)",
+      "event ProofApprovalInvalidated(uint64 epoch)",
+      "event ProofApproved(bytes32 indexed digest, address indexed signer, address indexed submitter, uint64 epoch, uint64 nonce)",
+      "event ProofApproverChanged(address indexed signer, uint64 epoch)",
       "event ReceiveSlaverSyncHash(uint8 slaverChainId, bytes32 syncHash)",
       "event SendMasterSyncHash(uint32 blockNumber, bytes32 syncHash)",
       "event SendSlaverSyncHash(bytes32 syncHash)",
@@ -1862,11 +1864,11 @@
       "function acceptERC20(address receiver, address token, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce)",
       "function acceptETH(address receiver, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce) payable",
       "function accepts(bytes32) view returns (address)",
-      "function activateExodusMode()",
       "function addToken(uint16 _tokenId, address _tokenAddress, uint8 _decimals)",
+      "function approvalEpoch() view returns (uint64)",
+      "function approvalNonce() view returns (uint64)",
       "function authFacts(address, uint32) view returns (bytes32)",
       "function authFactsResetTimer(address, uint32) view returns (uint256)",
-      "function cancelOutstandingDepositsForExodusMode(uint64 _n, bytes[] _depositsPubdata)",
       "function chainSyncServiceMap(uint8) view returns (address)",
       "function changeGovernor(address _newGovernor)",
       "function confirmBlock(tuple(uint32 blockNumber, uint64 priorityOperations, bytes32 pendingOnchainOperationsHash, uint256 timestamp, bytes32 stateHash, bytes32 commitment, tuple(uint8 chainId, bytes32 syncHash)[] syncHashs) _block) payable",
@@ -1880,14 +1882,15 @@
       "function networkGovernor() view returns (address)",
       "function pendingL1Withdraws(bytes32) view returns (bool)",
       "function pendingWithdrawWithCalls(bytes32) view returns (bool)",
-      "function performExodus(tuple(uint32 blockNumber, uint64 priorityOperations, bytes32 pendingOnchainOperationsHash, uint256 timestamp, bytes32 stateHash, bytes32 commitment, tuple(uint8 chainId, bytes32 syncHash)[] syncHashs) _storedBlockInfo, bytes32 _owner, uint32 _accountId, uint8 _subAccountId, uint16 _withdrawTokenId, uint16 _deductTokenId, uint128 _amount, uint256[] _proof)",
       "function performedExodus(uint32, uint8, uint16, uint16) view returns (bool)",
       "function priorityRequests(uint64) view returns (bytes20 hashedPubData, uint64 expirationBlock, uint8 opType)",
-      "function proveBlocks(tuple(uint32 blockNumber, uint64 priorityOperations, bytes32 pendingOnchainOperationsHash, uint256 timestamp, bytes32 stateHash, bytes32 commitment, tuple(uint8 chainId, bytes32 syncHash)[] syncHashs)[] _committedBlocks, tuple(uint256[] recursiveInput, uint256[] proof, uint256[] commitments, uint8[] vkIndexes, uint256[16] subproofsLimbs) _proof)",
+      "function proofApprover() view returns (address)",
+      "function proveBlocks(tuple(uint32 blockNumber, uint64 priorityOperations, bytes32 pendingOnchainOperationsHash, uint256 timestamp, bytes32 stateHash, bytes32 commitment, tuple(uint8 chainId, bytes32 syncHash)[] syncHashs)[] _committedBlocks, tuple(uint256[] recursiveInput, uint256[] proof, uint256[] commitments, uint8[] vkIndexes, uint256[16] subproofsLimbs) _proof, bytes sig)",
       "function receiveSyncHash(uint8 chainId, bytes32 syncHash)",
       "function revertBlocks(tuple(uint32 blockNumber, uint64 priorityOperations, bytes32 pendingOnchainOperationsHash, uint256 timestamp, bytes32 stateHash, bytes32 commitment, tuple(uint8 chainId, bytes32 syncHash)[] syncHashs)[] _blocksToRevert)",
       "function setAuthPubkeyHash(bytes _pubkeyHash, uint32 _nonce)",
       "function setGateway(address _gateway)",
+      "function setProofApprover(address signer)",
       "function setSyncService(uint8 _chainId, address _syncService)",
       "function setTokenPaused(uint16 _tokenId, bool _tokenPaused)",
       "function setValidator(address _validator, bool _active)",
@@ -1906,6 +1909,16 @@
       "function verifier() view returns (address)",
       "function withdrawPendingBalance(address _owner, uint16 _tokenId, uint128 _amount)",
       "function withdrawToL1(address owner, address token, uint128 amount, uint16 fastWithdrawFeeRate, uint32 accountIdOfNonce, uint8 subAccountIdOfNonce, uint32 nonce) payable"
+    ],
+    "arb1:0x6e21b35328E1522b1E6C0F5eCa566a7fe269274a": [
+      "function initialize(bytes)",
+      "function verifyAggregatedBlockProof(uint256[] _recursiveInput, uint256[] _proof, uint8[] _vkIndexes, uint256[] _individualVksInputs, uint256[16] _subProofsLimbs) view returns (bool)",
+      "function verifyExitProof(bytes32 _rootHash, uint8 _chainId, uint32 _accountId, uint8 _subAccountId, bytes32 _owner, uint16 _tokenId, uint16 _srcTokenId, uint128 _amount, uint256[] _proof) view returns (bool)",
+      "function verify_serialized_proof(uint256[] public_inputs, uint256[] serialized_proof, tuple(uint256 domain_size, uint256 num_inputs, tuple(uint256 value) omega, tuple(uint256 X, uint256 Y)[7] gate_setup_commitments, tuple(uint256 X, uint256 Y)[2] gate_selector_commitments, tuple(uint256 X, uint256 Y)[4] copy_permutation_commitments, tuple(uint256 value)[3] copy_permutation_non_residues, tuple(uint256[2] X, uint256[2] Y) g2_x) vk) view returns (bool)",
+      "function verify_serialized_proof_with_recursion(uint256[] public_inputs, uint256[] serialized_proof, uint256 recursive_vks_root, uint8 max_valid_index, uint8[] recursive_vks_indexes, uint256[] individual_vks_inputs, uint256[16] subproofs_limbs, tuple(uint256 domain_size, uint256 num_inputs, tuple(uint256 value) omega, tuple(uint256 X, uint256 Y)[7] gate_setup_commitments, tuple(uint256 X, uint256 Y)[2] gate_selector_commitments, tuple(uint256 X, uint256 Y)[4] copy_permutation_commitments, tuple(uint256 value)[3] copy_permutation_non_residues, tuple(uint256[2] X, uint256[2] Y) g2_x) vk) view returns (bool)"
+    ],
+    "arb1:0xba3852Ea9b72DE82AF343f7e3F09c86fdea912ED": [
+      "constructor(address _singleton)"
     ],
     "arb1:0xf8A29C604eff6e4a3f7ad5f29ae11656bfD85453": [
       "constructor(address _zklink, address _endpoint)",
@@ -3037,17 +3050,17 @@
     "apex-omni/LZSyncHashBridgeV2": "0x511be2caa5510cf6a7961c2ec6ee693bd4f56295ac3214d0bbac82f93dd33c92",
     "apex-omni/UpgradeGatekeeper": "0xd02dcc7e866a29123860346648c85900d7145b0b39cd466beb1feee03b2c02aa",
     "apex-omni/ZkLink_LZEscrow": "0xdfb245230fb92cbc8bfd733e69601a1bbf91608ec957b0d5e970ca492f46b131",
-    "apex-omni/ZkLink_main": "0xdfb245230fb92cbc8bfd733e69601a1bbf91608ec957b0d5e970ca492f46b131",
+    "apex-omni/ZkLink_main_ProofApprover": "0xb0dcf49dba28d268e2a7a59990356abf5d61cd661df4113a8199c7e962613740",
     "GnosisSafe": "0x12db59bec64fa8de67bbeb6a6e913f6c5ff1598c0a5fba90282afaf08e2a748c"
   },
   "usedBlockNumbers": {
-    "arbitrum": 532318363,
-    "base": 68960161,
-    "bsc": 138700782,
-    "ethereum": 26606165,
-    "mantle": 104426047
+    "arbitrum": 537440963,
+    "base": 76354611,
+    "bsc": 141984857,
+    "ethereum": 26728852,
+    "mantle": 105165492
   },
-  "permissionsConfigHash": "0xf274d6803612dc1a07318b32619afcfad65aa83ad098380f9c37f2eae84151ec",
+  "permissionsConfigHash": "0x296315fb06605d55829468b54ce5bce65786258c2f17e88ad398a6ddd91e1ec0",
   "permissions": {
     "arb1:0x2e8AD1434663b209EE59eF1a6612114239F4a190": {
       "directlyReceivedPermissions": [
@@ -3068,8 +3081,18 @@
         {
           "permission": "interact",
           "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
-          "description": "commit, execute, and revert L2 blocks, and send block confirmations to other zkLink chains.",
+          "description": "commit, prove (with a signature from the proof approver), execute, and revert L2 blocks, and send block confirmations to other zkLink chains.",
           "role": ".validators"
+        }
+      ]
+    },
+    "arb1:0x8005bB1D589ecd41585D7a2DacCc7AE089E4A76C": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
+          "description": "approve block proofs with an offchain signature, without which validators cannot prove blocks.",
+          "role": ".proofApprover"
         }
       ]
     },
@@ -3091,6 +3114,12 @@
           "permission": "interact",
           "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
           "description": "change the network governor, validator set, L1 gateway and cross-chain synchronization services.",
+          "role": ".networkGovernor"
+        },
+        {
+          "permission": "interact",
+          "from": "arb1:0x3169844a120C0f517B4eB4A750c08d8518C8466a",
+          "description": "change the proof approver, or pause proving by setting it to the zero address.",
           "role": ".networkGovernor"
         },
         {

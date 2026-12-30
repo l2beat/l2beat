@@ -39,7 +39,6 @@ export const popboss: ScalingProject = orbitStackL3({
       repositories: ['https://github.com/proofofplay'],
       socialMedia: [
         'https://x.com/ProofOfPlay/',
-        'https://discord.com/invite/piratenation',
         'https://piratenation.medium.com/',
       ],
     },

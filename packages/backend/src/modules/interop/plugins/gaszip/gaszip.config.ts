@@ -41,7 +41,11 @@ export const DEFAULT_DEPOSIT_CONTRACT_ADDRESS = EthereumAddress(
   '0x2a37D63EAdFe4b4682a3c28C1c2cD4F109Cc2762',
 )
 export const DEFAULT_SOLVER_EOA_ADDRESS = EthereumAddress(
-  '0x8C826F795466E39acbfF1BB4eEeB759609377ba1',
+  '0x18af46946CD8c1fa92Eea31b9046d0bC36e190D9',
+)
+// GasZipRouter, same address on every chain where it is deployed
+export const ROUTER_ADDRESS = EthereumAddress(
+  '0xBe139Dd142823119Dff7222F3dA22EB923aeb875',
 )
 export const GasZipConfig = defineConfig<GasZipChain[]>('gaszip')
 

@@ -35,8 +35,7 @@ export const polygonzkevm: ScalingProject = agglayer({
         'https://x.com/0xPolygon',
         'https://t.me/polygonofficial',
         'https://reddit.com/r/0xPolygon/',
-        'https://discord.com/invite/0xPolygonCommunity',
-        'https://discord.com/invite/0xpolygonRnD',
+        'https://discord.com/invite/polygon-support-635865020172861441',
         'https://polygon.technology/blog',
       ],
       other: [

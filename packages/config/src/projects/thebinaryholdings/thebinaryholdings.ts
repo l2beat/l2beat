@@ -60,6 +60,7 @@ export const thebinaryholdings: ScalingProject = opStackL2({
   chainConfig: {
     name: 'thebinaryholdings',
     chainId: 624,
+    gasTokens: ['BNRY'],
     apis: [
       {
         type: 'rpc',

@@ -1,6 +1,12 @@
 import { type RefCallback, startTransition, useCallback, useState } from 'react'
 import { whenScrollSettled } from '~/utils/scrollActivity'
 
+interface Options {
+  rootMargin?: string
+  /** Runs right before the flip. Must be a stable reference. */
+  onNear?: (entry: IntersectionObserverEntry) => void
+}
+
 /**
  * False on the server and during hydration, true once the element comes
  * within `rootMargin` of the viewport while the page is not mid-scroll. The
@@ -10,9 +16,10 @@ import { whenScrollSettled } from '~/utils/scrollActivity'
  * Mounting blocks the main thread for a few hundred milliseconds, which
  * reads as the page freezing when it happens under a scrolling finger.
  */
-export function useIsNearViewport(
+export function useIsNearViewport({
   rootMargin = '300px',
-): [RefCallback<Element>, boolean] {
+  onNear,
+}: Options = {}): [RefCallback<Element>, boolean] {
   const [isNear, setIsNear] = useState(false)
 
   const ref: RefCallback<Element> = useCallback(
@@ -26,13 +33,18 @@ export function useIsNearViewport(
       let cancelSettled = () => {}
       const observer = new IntersectionObserver(
         (entries) => {
-          if (!entries.some((entry) => entry.isIntersecting)) return
+          const near = entries.find((entry) => entry.isIntersecting)
+          if (!near) return
           observer.disconnect()
           cancelSettled = whenScrollSettled((deferred) => {
             // After a scroll, re-observing re-checks the position so an
             // element the user scrolled straight past does not mount.
-            if (deferred) observer.observe(element)
-            else reveal()
+            if (deferred) {
+              observer.observe(element)
+            } else {
+              onNear?.(near)
+              reveal()
+            }
           })
         },
         { rootMargin },
@@ -43,7 +55,7 @@ export function useIsNearViewport(
         cancelSettled()
       }
     },
-    [isNear, rootMargin],
+    [isNear, rootMargin, onNear],
   )
 
   return [ref, isNear]

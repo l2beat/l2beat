@@ -22,6 +22,7 @@ export type PrivacyProject = Project<
 > & {
   /** Own zkCatalogInfo trusted setups, or those of privacyInfo.zkCatalogId. */
   trustedSetups: ProjectZkCatalogInfo['trustedSetups']
+  allProofsRequired: ProjectZkCatalogInfo['allProofsRequired']
 }
 export interface PrivacyDepositedValueUsd {
   total: number

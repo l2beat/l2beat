@@ -18,6 +18,25 @@
     "gateway:0xe279aF77D3C1685022641ffE1b9b538c5eA0Ae24": "ZKsyncValidatorTimelock" // needed bc we have multiple VTL
   },
   "overrides": {
+    "eth:0x32400084C286CF3E17e7B677ea9583e60a000324": {
+      // Diamond
+      "fields": {
+        "disabledProofSystems": {
+          // HIGH: decides whether a batch needs two proofs or one, like a threshold
+          "severity": "HIGH",
+          "description": "Proof systems that the chain admin turned off with setProofSystemStatus(). Each batch needs a proof from every proof system that is not disabled, and at least one always stays enabled."
+        },
+        "getAdmin": {
+          // replaces the permission of the template, to add setProofSystemStatus() (Era chains since v34)
+          "permissions": [
+            {
+              "type": "interact",
+              "description": "administrate operator roles for this chain in the ValidatorTimelock, manage fees, apply predefined upgrades, manage censorship through a TransactionFilterer, set DA mode, migrate the chain to whitelisted settlement layers, disable or re-enable one of the two proof systems (Boojum and Airbender) that must both prove each batch and, while Priority Mode is not allowed, pause all new L1 --> L2 transactions including deposits (Chain Admin role)."
+            }
+          ]
+        }
+      }
+    },
     "eth:0xFe94B8AEB7950a26C276EA615a6d3C7289Fd2ac3": {
       // chainAdminOwnable
       "fields": {

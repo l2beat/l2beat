@@ -19,7 +19,7 @@ The wallet derives its public accounts and one private account from a recovery p
 
 ### App
 
-The [Hinkal Wallet](https://chromewebstore.google.com/detail/khfjgapjfcdoffmklchibpepboholpbe) Chrome extension, version 0.0.65, has closed source. By default it sends the nullifying key to Hinkal's enclave seconds after the wallet is created. The enclave then finds the user's notes and builds the proofs. With Remote Proving off in Settings, the wallet downloads the pool's notes and proves on the device. The wallet checks that the enclave is a Confidential Space VM under Hinkal's account, but not which code it runs. It reads the chain through fixed public RPC nodes and Hinkal's servers, which also store the list of the user's public accounts.
+The [Hinkal Wallet](https://chromewebstore.google.com/detail/khfjgapjfcdoffmklchibpepboholpbe) Chrome extension, version 0.0.66, has closed source. By default it sends the nullifying key to Hinkal's enclave seconds after the wallet is created. The enclave then finds the user's notes and builds the proofs. With Remote Proving off in Settings, the wallet downloads the pool's notes and proves on the device. The wallet checks that the enclave is a Confidential Space VM under Hinkal's account, but not which code it runs. It reads the chain through fixed public RPC nodes and Hinkal's servers, which also store the list of the user's public accounts.
 
 ### Swaps and public accounts
 
@@ -30,10 +30,6 @@ Hinkal Wallet also creates a public address for each user, only this public addr
 ### Exits
 
 A proof fixes recipient, amount, relayer and fee, so a relayer can change none of them. The contracts accept a withdrawal that users submit from their own address, but the extension only sends through Hinkal's relayers.
-
-### Compliance
-
-Hinkal's [documentation](https://hinkal-team.gitbook.io/hinkal/security-and-compliance/compliance) says it screens every deposit with Chainalysis. The screening runs on Hinkal's servers, and the contracts check no addresses. Each relayed spend sends the relayer the commitments, amounts and nullifiers of its notes, and the relayer can refuse it. With the enclave key Hinkal can group the notes of each account, without the user's consent.
 
 ### Fees
 

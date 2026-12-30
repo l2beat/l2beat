@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "TacitV2SwapZap2",
+  "category": "core",
+  "description": "Swaps the ETH a user sends into TAC, DAI or wstETH and deposits the result into the Starfish chain in the same transaction. It holds nothing between calls.",
+  "ignoreRelatives": [
+    "CHAIN",
+    "DAI",
+    "TAC",
+    "TAC_AMM",
+    "TAC_POOL",
+    "WSTETH",
+    "ZROUTER",
+    "$bytecodeAddresses"
+  ]
+}

@@ -47,6 +47,31 @@ describeDatabase(BlobsRepository.name, (db) => {
   })
 
   describe(BlobsRepository.prototype.insertMany.name, () => {
+    it('saves backfills larger than one PostgreSQL bind message', async () => {
+      // 10,000 blobs need 70,000 parameters if sent as a single statement.
+      const rows = Array.from({ length: 10_000 }, (_, i) => ({
+        blockNumber: 10_000 + i,
+        timestamp: START,
+        daLayer: 'ethereum',
+        from: '0x123',
+        to: '0x456',
+        topics: ['0xabc'],
+        size: null,
+      }))
+      const inserted = await repository.insertMany(rows)
+
+      expect(inserted).toEqual(rows.length)
+      const saved = await repository.getByBlockRangeInclusive(
+        'ethereum',
+        10_000,
+        19_999,
+      )
+      expect(saved).toHaveLength(rows.length)
+      expect(new Set(saved.map((row) => row.blockNumber)).size).toEqual(
+        rows.length,
+      )
+    })
+
     it('add new', async () => {
       const newRows: BlobRecord[] = [
         {

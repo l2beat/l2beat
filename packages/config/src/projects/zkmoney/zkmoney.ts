@@ -28,6 +28,7 @@ import type {
 } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { zkMoneyAdversaries } from './adversaries'
+import { zkMoneyCompliance } from './compliance'
 import { zkMoneyRiskSummary } from './riskSummary'
 
 const discovery = new ProjectDiscovery('zkmoney')
@@ -214,18 +215,20 @@ const SIPA_SOURCE_HASHES: Record<string, string> = {
 const depositLocation: ZkMoneyDepositParams = {
   tokenAddress: underlyingAddress,
   fundingCut: fpcFundingCut.toString(),
-  factoryAddress: ChainSpecificAddress.address(factory.address),
-  depositImplementation: ChainSpecificAddress.address(
-    discovery.getContract('DepositSIPA').address,
-  ),
-  registrationImplementation: ChainSpecificAddress.address(
-    discovery.getContract('RegistrationSIPA').address,
-  ),
+  sipaFactories: [
+    {
+      address: ChainSpecificAddress.address(factory.address),
+      implementations: ['DepositSIPA', 'RegistrationSIPA'].map((name) =>
+        ChainSpecificAddress.address(discovery.getContract(name).address),
+      ),
+      authentication: 'sipaIntentOf',
+    },
+  ],
 }
 const funderTracing: ZkMoneyFundingParams = {
   ...depositLocation,
   fundingTokens: [underlyingAddress, USDC, USDT],
-  exchangeAddress: CURVE_3POOL,
+  exchangeAddresses: [CURVE_3POOL],
   historyFromBlock: factory.sinceBlock,
 }
 const operationExecutor = ChainSpecificAddress.address(
@@ -444,6 +447,7 @@ export const zkmoney: BaseProject = {
     ],
     adversaries: zkMoneyAdversaries,
     riskSummary: zkMoneyRiskSummary,
+    compliance: zkMoneyCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown(
         'zkmoney',

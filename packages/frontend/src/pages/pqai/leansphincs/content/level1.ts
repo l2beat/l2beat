@@ -65,7 +65,7 @@ export const LEVEL_1: Level = {
         {
           label: 'Gas to verify',
           value: '23,500',
-          note: 'native in EIP-8141 (~80.9k warm in standalone Geas EVM assembly)',
+          note: 'native in EIP-8141 (~80.8k warm in standalone Geas EVM assembly)',
         },
         {
           label: 'Keccak permutations to verify',

@@ -20,6 +20,12 @@ describe(getOpStackFullDisputeGameBondCostEther.name, () => {
 
     expect(fullPathCostEther.toFixed(2)).toEqual('691.23')
   })
+
+  it('charges the gas-scheduled move bonds when the init bond is zero', () => {
+    const fullPathCostEther = getOpStackFullDisputeGameBondCostEther(0, 73)
+
+    expect(fullPathCostEther.toFixed(2)).toEqual('691.15')
+  })
 })
 
 describe(getOpStackMaxCumulativeClockExtension.name, () => {

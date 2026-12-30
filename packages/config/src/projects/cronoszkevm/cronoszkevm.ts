@@ -50,6 +50,7 @@ export const cronoszkevm: ScalingProject = zkStackL2({
   chainConfig: {
     name: 'cronoszkevm',
     chainId,
+    gasTokens: ['zkCRO'],
     coingeckoPlatform: 'cronos-zkevm',
     explorerUrl: 'https://explorer.zkevm.cronos.org',
     sinceTimestamp: UnixTime(1722394995),

@@ -9,7 +9,7 @@ describe(attachTrustedSetups.name, () => {
   ] as unknown as ProjectZkCatalogInfo['trustedSetups']
   const zkCatalogProject = {
     id: ProjectId('zk'),
-    zkCatalogInfo: { trustedSetups },
+    zkCatalogInfo: { trustedSetups, allProofsRequired: true },
   } as unknown as Project<'zkCatalogInfo'>
 
   function privacyProject(privacyInfo: object, zkCatalogInfo?: object) {
@@ -30,6 +30,7 @@ describe(attachTrustedSetups.name, () => {
       [zkCatalogProject],
     )
     expect(result?.trustedSetups).toEqual(own)
+    expect(result?.allProofsRequired).toEqual(undefined)
   })
 
   it('borrows trusted setups from the linked zk catalog project', () => {
@@ -38,6 +39,7 @@ describe(attachTrustedSetups.name, () => {
       [zkCatalogProject],
     )
     expect(result?.trustedSetups).toEqual(trustedSetups)
+    expect(result?.allProofsRequired).toEqual(true)
   })
 
   it('returns no trusted setups when nothing is linked', () => {

@@ -11,6 +11,7 @@ import isEqual from 'lodash/isEqual'
 import type { PrivacyAdversariesSectionProps } from '~/components/projects/sections/privacy/PrivacyAdversariesSection'
 import type { PrivacyAdviceSectionProps } from '~/components/projects/sections/privacy/PrivacyAdviceSection'
 import type { PrivacyAssetsBreakdownSectionProps } from '~/components/projects/sections/privacy/PrivacyAssetsBreakdownSection'
+import type { PrivacyComplianceSectionProps } from '~/components/projects/sections/privacy/PrivacyComplianceSection'
 import type { PrivacyExitWindowSectionProps } from '~/components/projects/sections/privacy/PrivacyExitWindowSection'
 import {
   getExposure,
@@ -28,6 +29,10 @@ import {
   getUncoveredAdversaries,
   getWaitInstruction,
 } from '~/pages/privacy/adviceUi'
+import {
+  COMPLIANCE,
+  getComplianceLayerLabel,
+} from '~/pages/privacy/complianceUi'
 import { EXIT_WINDOW } from '~/pages/privacy/exitWindowUi'
 import {
   formatBucketLabel,
@@ -189,6 +194,46 @@ export function renderPrivacyAdvice({
     uncovered.length > 0
       ? `**${ADVICE.uncoveredLabel}:** ${uncovered.map((adversary) => adversary.label).join(', ')}.`
       : '',
+  ])
+}
+
+/**
+ * Where the project stands on privacy and on funds, for the protocol and the
+ * reference app apart when they differ, then what a user can prove, like the
+ * HTML.
+ */
+export function renderPrivacyCompliance({
+  compliance,
+  referenceAppLabel,
+}: Pick<PrivacyComplianceSectionProps, 'compliance' | 'referenceAppLabel'>) {
+  const { disclosure } = compliance
+  return joinBlocks([
+    compliance.description,
+    ...compliance.ladders.flatMap((ladder) =>
+      ladder.layers.flatMap((layer) => {
+        const label = layer.id
+          ? `${ladder.label}, ${getComplianceLayerLabel(layer.id, referenceAppLabel)}`
+          : ladder.label
+        return layer.rungs.map((rung) =>
+          joinBlocks([
+            `**${label}:** ${rung.label}. ${rung.description}`,
+            bulletList(
+              rung.powers.map(({ text, source }) =>
+                'url' in source
+                  ? `${text} ${link(source.title, source.url)}`
+                  : text,
+              ),
+            ),
+          ]),
+        )
+      }),
+    ),
+    disclosure
+      ? joinBlocks([
+          `**${COMPLIANCE.disclosureLabel}:** ${disclosure.label}. ${disclosure.description} ${COMPLIANCE.disclosureTool} ${link(disclosure.tool.name, disclosure.tool.url)}.`,
+          renderSources([disclosure.source]),
+        ])
+      : `**${COMPLIANCE.disclosureLabel}:** ${COMPLIANCE.noDisclosure}`,
   ])
 }
 
