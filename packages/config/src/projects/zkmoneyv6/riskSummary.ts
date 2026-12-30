@@ -17,7 +17,7 @@ export const zkMoneyV6RiskSummary = definePrivacyRisks({
       see: ['publicObserver'],
     },
     {
-      text: 'a user recovers a withdrawal that failed to convert or bridge, which publishes their account.',
+      text: 'a user recovers a stuck savings move, converted withdrawal or withdrawal to another chain, which publishes their account.',
       see: ['publicObserver'],
     },
     {

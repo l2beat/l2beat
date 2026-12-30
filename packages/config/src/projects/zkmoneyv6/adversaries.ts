@@ -48,13 +48,13 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
         ...INTERIOR,
         linkage: {
           verdict: 'atRisk',
-          note: 'Exposed if the user recovers a withdrawal that failed to convert or bridge.',
+          note: 'Exposed if the user recovers a stuck savings move, converted withdrawal or withdrawal to another chain.',
         },
       },
       sources: [
         {
           contract: 'MultiStepExecutor',
-          title: "Recovering a failed withdrawal names the user's account",
+          title: "Recovering a stuck withdrawal names the user's account",
         },
         {
           title: 'Fixed log tags on every token transaction',
