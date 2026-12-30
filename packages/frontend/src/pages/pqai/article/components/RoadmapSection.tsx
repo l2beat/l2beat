@@ -35,7 +35,7 @@ export const TRACKER_STATUS: Record<
     badge: 'error',
     className: 'border border-negative',
   },
-  later: { label: 'After Hegotá', badge: 'gray' },
+  later: { label: 'Later', badge: 'gray' },
 }
 
 // On phones the status wraps in a narrow column, so the proposal keeps most
@@ -43,7 +43,7 @@ export const TRACKER_STATUS: Record<
 const ROW_COLUMNS =
   'grid-cols-[minmax(0,1fr)_minmax(0,8.5rem)] md:grid-cols-[180px_160px_1fr]'
 
-const IN_HEGOTA: TrackerStatus[] = ['scheduled', 'considered', 'draft']
+const IN_ACTIVE_SCOPE: TrackerStatus[] = ['scheduled', 'considered', 'draft']
 
 export function RoadmapSection() {
   return (
@@ -54,12 +54,12 @@ export function RoadmapSection() {
     >
       <DatedEvents events={DECISIONS_DUE} />
       <Proposals
-        title="Hegotá scope and active drafts"
-        items={TRACKER_ITEMS.filter((i) => IN_HEGOTA.includes(i.status))}
+        title="Scheduled scope and active drafts"
+        items={TRACKER_ITEMS.filter((i) => IN_ACTIVE_SCOPE.includes(i.status))}
       />
       <Proposals
-        title="After Hegotá and declined"
-        items={TRACKER_ITEMS.filter((i) => !IN_HEGOTA.includes(i.status))}
+        title="Later upgrades and declined"
+        items={TRACKER_ITEMS.filter((i) => !IN_ACTIVE_SCOPE.includes(i.status))}
       />
     </ArticleSection>
   )

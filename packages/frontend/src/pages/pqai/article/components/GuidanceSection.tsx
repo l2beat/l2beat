@@ -30,12 +30,12 @@ export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
     <ArticleSection
       id={ARTICLE_SECTIONS.guidance.id}
       title="What accounts and apps can do"
-      lead="Migration depends on whether you hold funds in an account or maintain a smart contract. Open any row for what works today and what changes after Hegotá."
+      lead="Migration depends on whether you hold funds in an account or maintain a smart contract. Open any row for what works today and what changes after Bogotá."
     >
       <h4 className="mb-2 font-semibold text-label-value-16">Accounts</h4>
       <ExpandableList
         columns={ACCOUNT_COLUMNS}
-        labels={['Account', 'Today', 'After Hegotá']}
+        labels={['Account', 'Today', 'After Bogotá']}
       >
         {ACCOUNT_GUIDANCE.map((account) => (
           <ExpandableRow
@@ -51,7 +51,7 @@ export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
                   {plainText(account.todayShort)}
                 </span>
                 <span className="text-paragraph-15">
-                  <PhoneLabel>After Hegotá</PhoneLabel>
+                  <PhoneLabel>After Bogotá</PhoneLabel>
                   {plainText(account.nextShort)}
                 </span>
               </>
@@ -59,7 +59,7 @@ export function GuidanceSection({ summary }: { summary: PostQuantumSummary }) {
           >
             <Field label="Signs with" text={account.signsWith} />
             <Field label="Today" text={account.now} />
-            <Field label="After Hegotá" text={account.path} />
+            <Field label="After Bogotá" text={account.path} />
             <SourceLinks sources={account.sources} />
           </ExpandableRow>
         ))}

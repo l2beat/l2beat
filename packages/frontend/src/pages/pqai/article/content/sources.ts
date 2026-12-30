@@ -78,14 +78,19 @@ export const PQAI_2_POST: Source = {
   href: 'https://blog.ethereum.org/2026/12/08/pqai-2',
 }
 
+export const CL_UPGRADE_JAN7_POST: Source = {
+  label: 'EF Jan 7 CL upgrade post',
+  href: 'https://blog.ethereum.org/en/2026/12/29/cl-upgrade-jan727',
+}
+
 /** EIP-8141 at the pinned commit that the cost figures and the frame
  *  transactions guide follow. When the spec moves, reread both and move
  *  the pin. */
 const EIP_8141_URL =
-  'https://github.com/ethereum/EIPs/blob/3c628d520099909688da7543dd20ea3af0907f7a/EIPS/eip-8141.md'
+  'https://github.com/ethereum/EIPs/blob/b02c5f5f8915879a3fad6748505c53c9709d3742/EIPS/eip-8141.md'
 
 export const EIP_8141_SPEC: Source = {
-  label: 'EIP-8141 as of 22 Dec 2026',
+  label: 'EIP-8141 as of 30 Dec 2026',
   href: EIP_8141_URL,
 }
 

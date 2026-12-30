@@ -33,7 +33,7 @@ export const LEVEL_7: Level = {
     { kind: 'heading', text: 'Lean 4 specification' },
     {
       kind: 'prose',
-      text: `In [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), [\`formal/Scheme/Spec.lean\`](${SPEC_FILE.href}) is the normative specification itself, rather than a secondary model written alongside another language. The Python reference signer ([\`evm/sphincs.py\`](${PYTHON_SIGNER.href})) and the standalone Geas EVM assembly verifier ([\`evm/asm/main.eas\`](${EVM_VERIFIER.href})) follow it definition by definition and are cross-checked against it via known-answer tests in [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) and [\`scripts/check.py\`](${CHECK_SCRIPT}). All theorem names and bounds below match 160-bit release \`v0.2\` (commit [\`395169fc92\`](${PINNED_TREE})).`,
+      text: `In [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), [\`formal/Scheme/Spec.lean\`](${SPEC_FILE.href}) is the normative specification itself, rather than a secondary model written alongside another language. The Python reference signer ([\`evm/sphincs.py\`](${PYTHON_SIGNER.href})) and the standalone Geas EVM assembly verifier ([\`evm/asm/main.eas\`](${EVM_VERIFIER.href})) follow it definition by definition and are cross-checked against it via known-answer tests in [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) and [\`scripts/check.py\`](${CHECK_SCRIPT}). All theorem names and bounds below match 160-bit release \`v0.3\` (commit [\`f563f22fd4\`](${PINNED_TREE})).`,
     },
     {
       kind: 'prose',
@@ -42,7 +42,7 @@ export const LEVEL_7: Level = {
     { kind: 'heading', text: 'Proved theorems' },
     {
       kind: 'prose',
-      text: 'In the classical theorems below, $q$ counts permutation calls to $\\pi$ and $\\pi^{-1}$, plus signing requests when `signingRequests` is in the counting mode. Each theorem names a counting mode set listing which calls count toward $q$: `direct` for the adversary’s own queries, plus `signingRequests`, `signer`, or `verifier` when signing requests or honest protocol calls are included. In the QRPM theorems, quantum depth $d$ is separated from classical signing requests $q$: each quantum round makes $P$ parallel superposition queries to $\\pi$ or $\\pi^{-1}$, giving up to $P \\cdot d$ query slots across $d$ rounds, while `{signingRequests}` caps classical signing requests across all users.',
+      text: 'In the classical theorems below, $q$ counts permutation calls to $\\pi$ and $\\pi^{-1}$, plus signing requests when `signingRequests` is in the counting mode. Each theorem names a counting mode set listing which calls count toward $q$: `direct` for the adversary’s own queries, plus `signingRequests`, `signer`, or `verifier` when signing requests or honest protocol calls are included. In the QRPM theorems, all four theorems use counting mode `{direct}`: each quantum round chooses its width classically and adaptively and queries that many parallel superposition slots of $\\pi$ or $\\pi^{-1}$, so $q$ limits total query slots across up to `depth` rounds while `maxSignings` and `maxTotalSignings` cap classical signing requests separately.',
     },
     {
       kind: 'table',
@@ -57,11 +57,11 @@ export const LEVEL_7: Level = {
           '`multiUserUnforgeabilityStandardSignMode`, `multiUserUnforgeabilityAutomatedSignMode`',
         ],
         [
-          'Single-user quantum strong unforgeability in the QRPM (`{signingRequests}` mode): up to 130,687 (standard) or 33,981,680 (automated) classical signing requests, gives a general $(P, d)$ upper bound and a concrete $\\le 1/2$ guarantee at depth $d \\le 2^{40}$ with $P \\cdot d \\le 2^{108}$ (standard) or $2^{107}$ (automated).',
+          'Single-user quantum strong unforgeability in the QRPM (`{direct}` mode): up to 130,687 (standard) or 33,981,680 (automated) classical signing requests, gives a general $(q, \\text{depth})$ upper bound (with additive terms $3 / 2^{78}$ standard and $3 / 2^{68}$ automated) and a concrete $\\le 1/2$ guarantee at $\\text{depth} \\le 2^{40}$ with $q \\le 2^{108}$ (standard) or $q \\le 2^{107}$ (automated).',
           '`qrpmUnforgeabilityStandard`, `qrpmUnforgeabilityAutomated`',
         ],
         [
-          'Multi-user quantum strong unforgeability in the QRPM (`{signingRequests}` mode): up to $2^{40}$ users, at most 130,687 (standard) or 33,981,680 (automated) signing requests for the forged user, and $2^{40}$ times that limit across all users, gives a general $(P, d)$ bound and a concrete $\\le 1/2$ guarantee at depth $d \\le 2^{40}$ with $P \\cdot d \\le 2^{91}$ (standard) or $2^{94}$ (automated).',
+          'Multi-user quantum strong unforgeability in the QRPM (`{direct}` mode): up to $2^{40}$ users, at most 130,687 (standard) or 33,981,680 (automated) signing requests for the forged user, and $2^{40}$ times that limit across all users, gives a general $(q, \\text{depth})$ bound (with additive terms $1 / 2^{32}$ standard and $1 / 2^{36}$ automated) and a concrete $\\le 1/2$ guarantee at $\\text{depth} \\le 2^{40}$ with $q \\le 2^{91}$ (standard) or $q \\le 2^{94}$ (automated).',
           '`multiUserQrpmUnforgeabilityStandard`, `multiUserQrpmUnforgeabilityAutomated`',
         ],
         [
@@ -90,7 +90,7 @@ export const LEVEL_7: Level = {
     },
     {
       kind: 'prose',
-      text: `The multi-user classical theorems are proved directly for many users, which avoids the $k$-bit loss of applying the single-user bound to each of $2^k$ users. Their counting mode \`{direct, signingRequests, verifier}\` charges signing requests for all users to $q$, because an adversary could otherwise request unlimited signatures from users it does not target and weaken the bound for free. In the QRPM theorems ([\`Statements/QuantumSecurity.lean\`](${STATEMENTS_QUANTUM_SECURITY.href})), $P \\cdot d$ bounds parallel superposition query slots across $d$ quantum rounds rather than quantum gates, and signing requests remain classical.`,
+      text: `The multi-user classical theorems are proved directly for many users, which avoids the $k$-bit loss of applying the single-user bound to each of $2^k$ users. Their counting mode \`{direct, signingRequests, verifier}\` charges signing requests for all users to $q$, because an adversary could otherwise request unlimited signatures from users it does not target and weaken the bound for free. In the QRPM theorems ([\`Statements/QuantumSecurity.lean\`](${STATEMENTS_QUANTUM_SECURITY.href})), $q$ bounds total superposition query slots summed across up to \`depth\` adaptive variable-width quantum rounds rather than quantum gates, while signing requests remain classical and are capped separately by \`maxSignings\` and \`maxTotalSignings\`.`,
     },
     { kind: 'heading', text: 'Assumptions and gaps' },
     {
@@ -131,7 +131,7 @@ export const LEVEL_7: Level = {
     { kind: 'heading', text: 'Independent verification' },
     {
       kind: 'prose',
-      text: `You can check out [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) at commit [\`395169fc92\`](${PINNED_TREE}) and run \`(cd formal && lake exe cache get && lake build)\` to kernel-check every proof, axiom check, statement check, and known-answer test, \`(cd evm && make test)\` to check the Geas bytecode, test the EVM verifier and measure gas, and \`python3 scripts/check.py\` from the checkout root to confirm all generated files stay consistent. This page’s TypeScript implementation reproduces the [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) key and 6,772-byte signature byte for byte.`,
+      text: `You can check out [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) at commit [\`f563f22fd4\`](${PINNED_TREE}) and run \`(cd formal && lake exe cache get && lake build)\` to kernel-check every proof, axiom check, statement check, and known-answer test, \`(cd evm && make test)\` to check the Geas bytecode, test the EVM verifier and measure gas, and \`python3 scripts/check.py\` from the checkout root to confirm all generated files stay consistent. This page’s TypeScript implementation reproduces the [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) key and 6,772-byte signature byte for byte.`,
     },
     {
       kind: 'sources',

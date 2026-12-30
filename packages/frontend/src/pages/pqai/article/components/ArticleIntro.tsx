@@ -79,8 +79,8 @@ export function ArticleIntro({
         />
         <Figure
           value={formatGuideDayMonth(SCOPE_DECISION_DATE)}
-          label="target date for Hegotá spec freeze"
-          detail="core scope set Dec 17, no mainnet date yet"
+          label="target deadline for Bogotá spec freeze"
+          detail="Heze and Izar move ahead, Bogotá end-Q1 or Q2"
           href={`#${ARTICLE_SECTIONS.roadmap.id}`}
           className={cn(total && 'sm:max-lg:col-span-2')}
         />

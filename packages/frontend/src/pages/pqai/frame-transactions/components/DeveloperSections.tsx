@@ -39,7 +39,7 @@ export function DeveloperSections() {
           <Paragraphs>{MEMPOOL_INTRO}</Paragraphs>
           <div>
             <h4 className="font-semibold text-label-value-16">
-              Relayed validation prefix
+              Relayed validation prefixes
             </h4>
             <ul>
               {MEMPOOL_PREFIXES.map((prefix) => (

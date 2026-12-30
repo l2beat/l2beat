@@ -44,11 +44,11 @@ import { formatGuideDate } from './formatGuideDate'
 import { linkList, sources, tableOf } from './markdownSources'
 
 const STATUS_LABELS: Record<TrackerStatus, string> = {
-  scheduled: 'Scheduled for Hegotá',
-  considered: 'Considered for Hegotá',
+  scheduled: 'Scheduled',
+  considered: 'Considered',
   draft: 'Draft',
-  declined: 'Declined for Hegotá',
-  later: 'After Hegotá',
+  declined: 'Declined',
+  later: 'Later upgrade',
 }
 
 /** The guide under the dashboard, for /pqai.md. Its site paths are resolved
@@ -107,7 +107,7 @@ function renderGuidance(summary: PostQuantumSummary) {
         bulletList([
           `**Signs with:** ${account.signsWith}`,
           `**Today:** ${account.now}`,
-          `**After Hegotá:** ${account.path}`,
+          `**After Bogotá:** ${account.path}`,
         ]),
         sources(account.sources),
       ]),
