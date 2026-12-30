@@ -15262,24 +15262,17 @@
       "path": "l1-contracts/contracts/common/libraries/L2ContractHelper.sol",
       "blob": "07c30d08affee63ca6e38ddc19cdeb2855e97335"
     },
+    "07d2909a603a": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "c294532056e482e4d1566ef99333069cc83f879b",
+      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/ZKChainBase.sol",
+      "blob": "07d2909a603ad21e21c2a4c948d12cbc751302d1"
+    },
     "0854672cbb27": {
       "repository": "matter-labs/era-contracts",
       "commit": "5cc72271c6c21797d2c5f9315460ce28039e87a4",
       "path": "l1-contracts/contracts/state-transition/chain-interfaces/IZKChain.sol",
       "blob": "0854672cbb27d0d074be9ccfd80ccbc282939143"
-    },
-    "0bdaee9b91e8": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "86e18f8efa4bff90f672f99da50cdf37ad8e4dd1",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/ZKChainBase.sol",
-      "blob": "c36a7c1effb307329fa20a6af2ee2f32bc90401a",
-      "upstream": true
-    },
-    "0d4e0b40e7e2": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "70c104537fb31ed91bc3dcd31b1308c609358c04",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Mailbox.sol",
-      "blob": "0d4e0b40e7e272963f0cb5a374bac8a535c8ad5e"
     },
     "0d8c1acecb5c": {
       "repository": "matter-labs/era-contracts",
@@ -15413,13 +15406,6 @@
       "path": "zksync/l1/contracts/L1ERC20Bridge.sol",
       "blob": "1fc35fb65c3cf9bad4b1c2361e59f50b7309f492"
     },
-    "20972c6873b1": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "2d08bdaba67707a9349afabb97c4bb4b53549315",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/StoredBatchHashing.sol",
-      "blob": "e1461e5f058e1a3f19216f4bf1130778544dc86c",
-      "upstream": true
-    },
     "2247c6187ad4": {
       "repository": "matter-labs/era-contracts",
       "commit": "4271d0a37d64c43697781fa272d53e6b9c9f401c",
@@ -15504,12 +15490,6 @@
       "commit": "91df66c4a9dfd0425ff923cbeb3a20155f1355ea",
       "path": "contracts/utils/Strings.sol",
       "blob": "332d2a2984e917adbca3dd915d8f6a7dc5561504"
-    },
-    "34112e233d90": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "dbcac3ffb33de5850d2e45374894fc95ad71baab",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Admin.sol",
-      "blob": "34112e233d90646661e45aec05dd2a0be7f441b0"
     },
     "3422229e40d5": {
       "repository": "zksync-association/zk-governance",
@@ -15620,6 +15600,12 @@
       "path": "contracts/utils/Context.sol",
       "blob": "4e535fe03c243f864568b8f4430c17c25dbadb47"
     },
+    "4f412c0820e7": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "905de5a48dc2cdde1b5d88f9d0d13bb6c94e3161",
+      "path": "l1-contracts/contracts/state-transition/chain-interfaces/IEraMultiProofVerifier.sol",
+      "blob": "4f412c0820e7418ccdd8a7d94698106b9a0aa9dc"
+    },
     "5049c587af5c": {
       "repository": "Cyfrin/2024-10-zksync",
       "commit": "cfc1251de29379a9548eeff1eea3c78267288356",
@@ -15715,12 +15701,6 @@
       "blob": "f3ba44f3256d1741ad3a8ada6c65163130fc50e8",
       "upstream": true
     },
-    "6459838b7522": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "048cb052a4c64a66195283cdddec46f0151e75a0",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/ZKChainBase.sol",
-      "blob": "6459838b752209892b5b2ffacd1bb99a7d4ad17c"
-    },
     "6644162c9b5b": {
       "repository": "Cyfrin/2024-10-zksync",
       "commit": "cfc1251de29379a9548eeff1eea3c78267288356",
@@ -15739,12 +15719,6 @@
       "commit": "441c1d82a1f6ba0f9c234e8ac23c9d1a252ccf20",
       "path": "l1-contracts/contracts/state-transition/chain-interfaces/IExecutor.sol",
       "blob": "6862d40e65aaeae821890f2836db2bd04fcddffa"
-    },
-    "6a723b96de1c": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "89969bf1d903ed39b7d1d7afd7b2cd22a5c77216",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Committer.sol",
-      "blob": "6a723b96de1c697df3f28f2fa9cc8e30ece63dc3"
     },
     "6fb6538b6e80": {
       "repository": "Cyfrin/2024-10-zksync",
@@ -15776,6 +15750,12 @@
       "commit": "903cfed2cc523bfae835c16c9e25c5c901727404",
       "path": "l1-contracts/contracts/common/l2-helpers/L2ContractHelper.sol",
       "blob": "7378bd894db438b85b0528302ecde259f729b250"
+    },
+    "761719c63159": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "c294532056e482e4d1566ef99333069cc83f879b",
+      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Getters.sol",
+      "blob": "761719c6315982d580dd48aa2fe7bc2de2743ed3"
     },
     "77279eb4f188": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
@@ -15889,12 +15869,6 @@
       "path": "contracts/openzeppelin/token/ERC20/utils/SafeERC20.sol",
       "blob": "8d475bd3daf8df3bf2d086ef429b5d9f9c05aeb1"
     },
-    "8df5c99b9120": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "4271d0a37d64c43697781fa272d53e6b9c9f401c",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/StoredBatchHashing.sol",
-      "blob": "8df5c99b9120a086fe26a3fc3898db0941663f70"
-    },
     "9306ecb2b465": {
       "repository": "matter-labs/era-contracts",
       "commit": "a73bb8a9f0155f52bf6011440385eb33e76c9f27",
@@ -15969,6 +15943,12 @@
       "path": "contracts/token/ERC20/IERC20.sol",
       "blob": "a19535a30046f312e5208ab5b2ff7eb351a0f72d"
     },
+    "a33c616d73f3": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "c294532056e482e4d1566ef99333069cc83f879b",
+      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Committer.sol",
+      "blob": "a33c616d73f3eadee6c2f2304103e56c52abea5d"
+    },
     "a3776cacda65": {
       "repository": "matter-labs/era-contracts",
       "commit": "5cc72271c6c21797d2c5f9315460ce28039e87a4",
@@ -15993,12 +15973,6 @@
       "path": "l1-contracts/contracts/state-transition/validators/ValidatorTimelock.sol",
       "blob": "a45f72685740ae1caa2c0d127b39f608f2db234e"
     },
-    "a4704d0f0e70": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "4271d0a37d64c43697781fa272d53e6b9c9f401c",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Getters.sol",
-      "blob": "a4704d0f0e70fcd899d0a211fde02fbac4080e28"
-    },
     "a483f3ff0adb": {
       "repository": "matter-labs/era-contracts",
       "commit": "2d08bdaba67707a9349afabb97c4bb4b53549315",
@@ -16011,6 +15985,12 @@
       "commit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
       "path": "contracts/interfaces/IERC1967.sol",
       "blob": "a57f767f11326c1c9d3b662269d1a7259274269a"
+    },
+    "a63ff96dd2bf": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "c294532056e482e4d1566ef99333069cc83f879b",
+      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Mailbox.sol",
+      "blob": "a63ff96dd2bf49ccfbe6fd36b90e41f2a052d209"
     },
     "a941bd12b88b": {
       "repository": "matter-labs/era-contracts",
@@ -16069,11 +16049,23 @@
       "path": "l1-contracts/contracts/bridge/L1ERC20Bridge.sol",
       "blob": "b1d2b95b2235de92d4c8c7e9fa3f2390a252a4f6"
     },
+    "b2bfd49b1d9f": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "905de5a48dc2cdde1b5d88f9d0d13bb6c94e3161",
+      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Executor.sol",
+      "blob": "b2bfd49b1d9f992d96646d8b36b4c4c825454bff"
+    },
     "b2eeaac50636": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
       "commit": "b027c3541c03348767b62d45721eaa7d50f02b65",
       "path": "contracts/utils/Arrays.sol",
       "blob": "b2eeaac5063629dd1ad47376cd6f67ff08a8f753"
+    },
+    "b601bb226d05": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "905de5a48dc2cdde1b5d88f9d0d13bb6c94e3161",
+      "path": "l1-contracts/contracts/state-transition/libraries/BatchDecoder.sol",
+      "blob": "b601bb226d053ca034fcdbf10a57210856acdbd8"
     },
     "b6e5c38b67a8": {
       "repository": "matter-labs/era-contracts",
@@ -16119,6 +16111,12 @@
       "path": "code/contracts/ethereum/contracts/common/interfaces/IAllowList.sol",
       "blob": "bf58b9bb2c2ebe7282df854ec856783af9b8e7f8"
     },
+    "c1398e08c834": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "905de5a48dc2cdde1b5d88f9d0d13bb6c94e3161",
+      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Admin.sol",
+      "blob": "c1398e08c834efce9a158a336d7cfaa5d383fa71"
+    },
     "c217e3be1930": {
       "repository": "matter-labs/era-contracts",
       "commit": "e3dd33ceee8f803510cbd0debb8ed55fef4007e8",
@@ -16150,12 +16148,6 @@
       "path": "l1-contracts/contracts/bridge/asset-router/IAssetRouterShared.sol",
       "blob": "c725a656e7dc8b964802524daf79d920f040238a"
     },
-    "c731153b10a7": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "4271d0a37d64c43697781fa272d53e6b9c9f401c",
-      "path": "l1-contracts/contracts/state-transition/libraries/TransactionValidator.sol",
-      "blob": "c731153b10a7fe0d3e448b89a2a62b7a1f3fe0f8"
-    },
     "c77cd938f1f7": {
       "repository": "matter-labs/era-contracts",
       "commit": "4271d0a37d64c43697781fa272d53e6b9c9f401c",
@@ -16179,6 +16171,12 @@
       "commit": "4271d0a37d64c43697781fa272d53e6b9c9f401c",
       "path": "l1-contracts/contracts/common/libraries/MessageHashing.sol",
       "blob": "cbb4fdd7279dd951d29519f82b4390c7588aa24f"
+    },
+    "cc7b7fd409a1": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "905de5a48dc2cdde1b5d88f9d0d13bb6c94e3161",
+      "path": "l1-contracts/contracts/state-transition/chain-deps/StoredBatchHashing.sol",
+      "blob": "cc7b7fd409a1a3a27a7d925ef086e5eadc879f71"
     },
     "ccfa9caf33f7": {
       "repository": "matter-labs/era-contracts",
@@ -16284,12 +16282,6 @@
       "path": "l2-contracts/contracts/vendor/AddressAliasHelper.sol",
       "blob": "da0282ed88c86d592b56169d27c5d8f71e4fa1e8"
     },
-    "da4c279de207": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "4271d0a37d64c43697781fa272d53e6b9c9f401c",
-      "path": "l1-contracts/contracts/state-transition/libraries/BatchDecoder.sol",
-      "blob": "da4c279de20779a2314d4f6bf9bd5c85f644d256"
-    },
     "dca6237867e6": {
       "repository": "matter-labs/era-contracts",
       "commit": "babbed59718a62198902c3f26456228bcb7ed1fa",
@@ -16393,12 +16385,6 @@
       "commit": "5cc72271c6c21797d2c5f9315460ce28039e87a4",
       "path": "l1-contracts/contracts/state-transition/chain-interfaces/IMigrator.sol",
       "blob": "e5ef4a5f5af602a38e4f2a247ad8b924ea6b949e"
-    },
-    "e65766e3cc06": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "4271d0a37d64c43697781fa272d53e6b9c9f401c",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Executor.sol",
-      "blob": "e65766e3cc068be1dfe5dc759d1b41a88d9de05d"
     },
     "e7ae54c6e765": {
       "repository": "mantlenetworkio/mantle",
@@ -16539,6 +16525,19 @@
       "commit": "4271d0a37d64c43697781fa272d53e6b9c9f401c",
       "path": "l1-contracts/contracts/l2-system/zksync-os/interfaces/IL2BaseTokenZKOS.sol",
       "blob": "fea1ab08a2fc49a152bcc07154150f1a6f85b42a"
+    },
+    "febd34a74cfa": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "905de5a48dc2cdde1b5d88f9d0d13bb6c94e3161",
+      "path": "l1-contracts/contracts/state-transition/libraries/TransactionValidator.sol",
+      "blob": "9625083d45579fd2388b9094e6ca97c93f026f24",
+      "upstream": true
+    },
+    "ffb28c8a61a8": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "048cb052a4c64a66195283cdddec46f0151e75a0",
+      "path": "l1-contracts/contracts/state-transition/libraries/TransactionValidator.sol",
+      "blob": "ffb28c8a61a80ce1a0e6b592b502b41ac820401e"
     }
   },
   "units": {
@@ -17598,54 +17597,44 @@
         ]
       }
     },
-    "1908c335dd37": {
+    "54280432d15d": {
       "strict": {
-        "name": "StoredBatchHashing",
-        "kind": "library",
-        "lines": 23,
+        "name": "IExecutor",
+        "kind": "interface",
+        "lines": 114,
         "status": "identical",
-        "audited": { "object": "8df5c99b9120", "lines": [7, 31] },
-        "reports": ["openzeppelin-zksync-v31-release-2026-05"]
-      },
-      "relaxed": {
-        "name": "StoredBatchHashing",
-        "kind": "library",
-        "lines": 23,
-        "status": "identical",
-        "audited": { "object": "20972c6873b1", "lines": [7, 29] },
-        "reports": [
-          "openzeppelin-zksync-v32-atomic-interop-2026-09",
-          "openzeppelin-zksync-v35-upgrades-mechanism-redesign-2026-11"
-        ],
-        "impliedBy": [
-          "openzeppelin-zksync-v32-atomic-interop-2026-09",
-          "openzeppelin-zksync-v35-upgrades-mechanism-redesign-2026-11"
-        ]
+        "audited": { "object": "4b878fc8fba6", "lines": [75, 188] },
+        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
       }
     },
-    "721d87957db6": {
+    "d10cd957438e": {
+      "strict": {
+        "name": "StoredBatchHashing",
+        "kind": "library",
+        "lines": 41,
+        "status": "identical",
+        "audited": { "object": "cc7b7fd409a1", "lines": [7, 51] },
+        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
+      }
+    },
+    "93c7e60d4052": {
+      "strict": {
+        "name": "IAdmin",
+        "kind": "interface",
+        "lines": 198,
+        "status": "identical",
+        "audited": { "object": "be6270233f2b", "lines": [15, 208] },
+        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
+      }
+    },
+    "f3ffff376b9d": {
       "strict": {
         "name": "ZKChainBase",
         "kind": "contract",
-        "lines": 300,
-        "status": "differs",
-        "audited": { "object": "6459838b7522", "lines": [40, 336] },
-        "reports": ["openzeppelin-zksync-v32-atomic-interop-2026-09"],
-        "added": [[79, 85], [139, 144], [146, 146]],
-        "removed": [[139, 132, 134], [146, 136, 136], [185, 175, 182]],
-        "covered": 291
-      },
-      "relaxed": {
-        "name": "ZKChainBase",
-        "kind": "contract",
-        "lines": 300,
-        "status": "differs",
-        "audited": { "object": "0bdaee9b91e8", "lines": [40, 337] },
-        "reports": ["openzeppelin-zksync-v32-atomic-interop-2026-09"],
-        "added": [[79, 85], [139, 144], [146, 146]],
-        "removed": [[139, 132, 134], [146, 136, 136], [185, 175, 182]],
-        "covered": 291,
-        "impliedBy": ["openzeppelin-zksync-v32-atomic-interop-2026-09"]
+        "lines": 332,
+        "status": "identical",
+        "audited": { "object": "07d2909a603a", "lines": [45, 375] },
+        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
       }
     },
     "a95544899c70": {
@@ -17678,6 +17667,16 @@
         "status": "identical",
         "audited": { "object": "2247c6187ad4", "lines": [19, 79] },
         "reports": ["openzeppelin-zksync-v31-release-2026-05"]
+      }
+    },
+    "7cc4c1a7e2d7": {
+      "strict": {
+        "name": "IEraMultiProofVerifier",
+        "kind": "interface",
+        "lines": 23,
+        "status": "identical",
+        "audited": { "object": "4f412c0820e7", "lines": [11, 33] },
+        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
       }
     },
     "80392d90768d": {
@@ -17723,17 +17722,14 @@
         ]
       }
     },
-    "bf6a605c030c": {
+    "911154753d58": {
       "strict": {
         "name": "IServerNotifier",
         "kind": "interface",
-        "lines": 34,
-        "status": "differs",
+        "lines": 41,
+        "status": "identical",
         "audited": { "object": "1d96bb4f394d", "lines": [9, 49] },
-        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"],
-        "added": [],
-        "removed": [[16, 16, 20], [33, 38, 39]],
-        "covered": 34
+        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
       }
     },
     "ee0847d9a940": {
@@ -17751,17 +17747,24 @@
         ]
       }
     },
-    "60e3f9038fee": {
+    "73c02626c452": {
       "strict": {
         "name": "AdminFacet",
         "kind": "contract",
-        "lines": 501,
-        "status": "differs",
-        "audited": { "object": "34112e233d90", "lines": [70, 573] },
-        "reports": ["openzeppelin-zksync-v31-release-2026-05"],
-        "added": [[432, 435]],
-        "removed": [[435, 438, 438]],
-        "covered": 497
+        "lines": 548,
+        "status": "identical",
+        "audited": { "object": "c1398e08c834", "lines": [78, 631] },
+        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
+      }
+    },
+    "33e378219992": {
+      "strict": {
+        "name": "IGetters",
+        "kind": "interface",
+        "lines": 183,
+        "status": "identical",
+        "audited": { "object": "e37ef6df2644", "lines": [16, 198] },
+        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
       }
     },
     "9cbfaae354a4": {
@@ -17809,17 +17812,14 @@
         ]
       }
     },
-    "a0b3e6b0c3df": {
+    "33178fe2742b": {
       "strict": {
         "name": "GettersFacet",
         "kind": "contract",
-        "lines": 298,
-        "status": "differs",
-        "audited": { "object": "a4704d0f0e70", "lines": [25, 317] },
-        "reports": ["openzeppelin-zksync-v31-release-2026-05"],
-        "added": [[226, 230]],
-        "removed": [],
-        "covered": 295
+        "lines": 318,
+        "status": "identical",
+        "audited": { "object": "761719c63159", "lines": [30, 345] },
+        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
       }
     },
     "8785b2876e1b": {
@@ -18017,17 +18017,29 @@
         ]
       }
     },
-    "8c8c0309f6e2": {
+    "7106ade879d4": {
       "strict": {
         "name": "TransactionValidator",
         "kind": "library",
-        "lines": 205,
-        "status": "differs",
-        "audited": { "object": "c731153b10a7", "lines": [38, 242] },
-        "reports": ["openzeppelin-zksync-v31-release-2026-05"],
-        "added": [[121, 121]],
-        "removed": [[121, 121, 121]],
-        "covered": 204
+        "lines": 200,
+        "status": "identical",
+        "audited": { "object": "ffb28c8a61a8", "lines": [35, 234] },
+        "reports": ["openzeppelin-zksync-v32-atomic-interop-2026-09"]
+      },
+      "relaxed": {
+        "name": "TransactionValidator",
+        "kind": "library",
+        "lines": 200,
+        "status": "identical",
+        "audited": { "object": "febd34a74cfa", "lines": [35, 234] },
+        "reports": [
+          "openzeppelin-zksync-era-v34-upgrade-2026-10",
+          "openzeppelin-zksync-v32-atomic-interop-2026-09"
+        ],
+        "impliedBy": [
+          "openzeppelin-zksync-era-v34-upgrade-2026-10",
+          "openzeppelin-zksync-v32-atomic-interop-2026-09"
+        ]
       }
     },
     "2227d930b05f": {
@@ -18094,6 +18106,16 @@
         "reports": ["openzeppelin-zksync-v31-release-2026-05"]
       }
     },
+    "6656a4120b74": {
+      "strict": {
+        "name": "ICommitter",
+        "kind": "interface",
+        "lines": 56,
+        "status": "identical",
+        "audited": { "object": "ead93a330231", "lines": [85, 136] },
+        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
+      }
+    },
     "2d149b62776e": {
       "strict": {
         "name": "IL1AssetRouter",
@@ -18114,27 +18136,24 @@
         "reports": ["openzeppelin-zksync-v31-release-2026-05"]
       }
     },
-    "6e4347cb3866": {
+    "390f46708874": {
       "strict": {
         "name": "MailboxFacet",
         "kind": "contract",
-        "lines": 616,
-        "status": "differs",
-        "audited": { "object": "0d4e0b40e7e2", "lines": [66, 663] },
-        "reports": ["openzeppelin-zksync-v31-release-2026-05"],
-        "added": [[62, 62], [245, 245]],
-        "removed": [[62, 61, 63], [245, 229, 229]],
-        "covered": 614
+        "lines": 627,
+        "status": "identical",
+        "audited": { "object": "a63ff96dd2bf", "lines": [67, 674] },
+        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
       }
     },
-    "e0a3cbdb5454": {
+    "2cb32e88b011": {
       "strict": {
         "name": "BatchDecoder",
         "kind": "library",
-        "lines": 329,
+        "lines": 331,
         "status": "identical",
-        "audited": { "object": "da4c279de207", "lines": [22, 313] },
-        "reports": ["openzeppelin-zksync-v31-release-2026-05"]
+        "audited": { "object": "b601bb226d05", "lines": [22, 315] },
+        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
       }
     },
     "c6a8d1599e24": {
@@ -18150,14 +18169,14 @@
         "covered": 128
       }
     },
-    "e55a84c6b3f9": {
+    "260060f3a8dd": {
       "strict": {
         "name": "ExecutorFacet",
         "kind": "contract",
-        "lines": 298,
+        "lines": 321,
         "status": "identical",
-        "audited": { "object": "e65766e3cc06", "lines": [38, 329] },
-        "reports": ["openzeppelin-zksync-v31-release-2026-05"]
+        "audited": { "object": "b2bfd49b1d9f", "lines": [38, 344] },
+        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
       }
     },
     "bd41a31c5a45": {
@@ -18223,14 +18242,14 @@
         ]
       }
     },
-    "263b881ddbb1": {
+    "ad931c24c683": {
       "strict": {
         "name": "CommitterFacet",
         "kind": "contract",
-        "lines": 752,
+        "lines": 795,
         "status": "identical",
-        "audited": { "object": "6a723b96de1c", "lines": [92, 826] },
-        "reports": ["openzeppelin-zksync-v31-release-2026-05"]
+        "audited": { "object": "a33c616d73f3", "lines": [93, 863] },
+        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
       }
     },
     "0d3c0f868cae": {
@@ -19330,26 +19349,6 @@
         ]
       }
     },
-    "54280432d15d": {
-      "strict": {
-        "name": "IExecutor",
-        "kind": "interface",
-        "lines": 114,
-        "status": "identical",
-        "audited": { "object": "4b878fc8fba6", "lines": [75, 188] },
-        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
-      }
-    },
-    "6656a4120b74": {
-      "strict": {
-        "name": "ICommitter",
-        "kind": "interface",
-        "lines": 56,
-        "status": "identical",
-        "audited": { "object": "ead93a330231", "lines": [85, 136] },
-        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
-      }
-    },
     "00c97858f729": {
       "strict": {
         "name": "IEraMultisigValidator",
@@ -19376,26 +19375,6 @@
           [71, 50, 50]
         ],
         "covered": 77
-      }
-    },
-    "93c7e60d4052": {
-      "strict": {
-        "name": "IAdmin",
-        "kind": "interface",
-        "lines": 198,
-        "status": "identical",
-        "audited": { "object": "be6270233f2b", "lines": [15, 208] },
-        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
-      }
-    },
-    "33e378219992": {
-      "strict": {
-        "name": "IGetters",
-        "kind": "interface",
-        "lines": 183,
-        "status": "identical",
-        "audited": { "object": "e37ef6df2644", "lines": [16, 198] },
-        "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
       }
     },
     "102e2e2edda4": {
@@ -20912,11 +20891,25 @@
           ]
         },
         {
-          "timestamp": 1797510761,
+          "timestamp": 1797945215,
           "contracts": 5,
           "withoutSource": 0,
-          "units": { "identical": 81, "differs": 15, "none": 0 },
-          "lines": { "total": 15533, "covered": 15385 }
+          "units": { "identical": 91, "differs": 5, "none": 0 },
+          "lines": { "total": 15976, "covered": 15892 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1798461204,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 91, "differs": 5, "none": 0 },
+          "lines": { "total": 15976, "covered": 15892 }
         }
       ],
       "undatedReports": []
@@ -21572,11 +21565,25 @@
           ]
         },
         {
-          "timestamp": 1797510761,
+          "timestamp": 1797945215,
           "contracts": 5,
           "withoutSource": 0,
-          "units": { "identical": 83, "differs": 13, "none": 0 },
-          "lines": { "total": 15533, "covered": 15410 }
+          "units": { "identical": 93, "differs": 3, "none": 0 },
+          "lines": { "total": 15976, "covered": 15917 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1798461204,
+          "contracts": 5,
+          "withoutSource": 0,
+          "units": { "identical": 93, "differs": 3, "none": 0 },
+          "lines": { "total": 15976, "covered": 15917 }
         }
       ],
       "undatedReports": []
@@ -22238,11 +22245,25 @@
           ]
         },
         {
-          "timestamp": 1797510761,
+          "timestamp": 1797945215,
           "contracts": 7,
           "withoutSource": 0,
-          "units": { "identical": 124, "differs": 59, "none": 12 },
-          "lines": { "total": 37424, "covered": 35818 }
+          "units": { "identical": 134, "differs": 49, "none": 12 },
+          "lines": { "total": 37867, "covered": 36325 },
+          "changes": [
+            {
+              "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+              "name": "Diamond",
+              "kind": "upgraded"
+            }
+          ]
+        },
+        {
+          "timestamp": 1798461204,
+          "contracts": 7,
+          "withoutSource": 0,
+          "units": { "identical": 134, "differs": 49, "none": 12 },
+          "lines": { "total": 37867, "covered": 36325 }
         }
       ],
       "undatedReports": []

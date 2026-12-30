@@ -5,7 +5,7 @@
     "repository": "sergeyshemyakov/audit-dataset",
     "commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983"
   },
-  "discoveredAt": 1797510761,
+  "discoveredAt": 1798461204,
   "collections": {
     "_libs/openzeppelin": { "name": "OpenZeppelin", "kind": "library" },
     "arbitrum": { "name": "Arbitrum One", "kind": "project" },
@@ -846,6 +846,12 @@
       "path": "l1-contracts/contracts/common/libraries/L2ContractHelper.sol",
       "blob": "07c30d08affee63ca6e38ddc19cdeb2855e97335"
     },
+    "07d2909a603a": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "c294532056e482e4d1566ef99333069cc83f879b",
+      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/ZKChainBase.sol",
+      "blob": "07d2909a603ad21e21c2a4c948d12cbc751302d1"
+    },
     "0854672cbb27": {
       "repository": "matter-labs/era-contracts",
       "commit": "2d08bdaba67707a9349afabb97c4bb4b53549315",
@@ -857,12 +863,6 @@
       "commit": "4346dfc55a3c56817934a1231b64d6ef246074a7",
       "path": "ethereum/contracts/zksync/libraries/Diamond.sol",
       "blob": "0c6fa71d9ce3aa289fdc81a00b9844c6cbf6ffb6"
-    },
-    "0d4e0b40e7e2": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "70c104537fb31ed91bc3dcd31b1308c609358c04",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Mailbox.sol",
-      "blob": "0d4e0b40e7e272963f0cb5a374bac8a535c8ad5e"
     },
     "0d921e4d1e72": {
       "repository": "Cyfrin/2024-10-zksync",
@@ -1032,12 +1032,6 @@
       "path": "l1-contracts/contracts/bridge/interfaces/IL1CrossChainSender.sol",
       "blob": "30a04199694c93427f773b418a7d2ead1a705707"
     },
-    "34112e233d90": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "dbcac3ffb33de5850d2e45374894fc95ad71baab",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Admin.sol",
-      "blob": "34112e233d90646661e45aec05dd2a0be7f441b0"
-    },
     "3486b87b2b0e": {
       "repository": "matter-labs/era-contracts",
       "commit": "babbed59718a62198902c3f26456228bcb7ed1fa",
@@ -1134,6 +1128,12 @@
       "path": "contracts/utils/Context.sol",
       "blob": "4e535fe03c243f864568b8f4430c17c25dbadb47"
     },
+    "4f412c0820e7": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "905de5a48dc2cdde1b5d88f9d0d13bb6c94e3161",
+      "path": "l1-contracts/contracts/state-transition/chain-interfaces/IEraMultiProofVerifier.sol",
+      "blob": "4f412c0820e7418ccdd8a7d94698106b9a0aa9dc"
+    },
     "4f5f08accba0": {
       "repository": "matter-labs/era-contracts",
       "commit": "4346dfc55a3c56817934a1231b64d6ef246074a7",
@@ -1188,12 +1188,6 @@
       "path": "l1-contracts/contracts/common/interfaces/IMessageVerification.sol",
       "blob": "629e57124456c41e842c13885ffef1fdc903e90d"
     },
-    "6459838b7522": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "86e18f8efa4bff90f672f99da50cdf37ad8e4dd1",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/ZKChainBase.sol",
-      "blob": "6459838b752209892b5b2ffacd1bb99a7d4ad17c"
-    },
     "6644162c9b5b": {
       "repository": "Cyfrin/2024-10-zksync",
       "commit": "cfc1251de29379a9548eeff1eea3c78267288356",
@@ -1205,12 +1199,6 @@
       "commit": "cfc1251de29379a9548eeff1eea3c78267288356",
       "path": "zk-governance/l2-contracts/lib/openzeppelin-contracts-upgradeable/contracts/interfaces/IERC5267Upgradeable.sol",
       "blob": "66d0007d673f2c782a498c6f181b9c9ed9a1d75d"
-    },
-    "6a723b96de1c": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "89969bf1d903ed39b7d1d7afd7b2cd22a5c77216",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Committer.sol",
-      "blob": "6a723b96de1c697df3f28f2fa9cc8e30ece63dc3"
     },
     "6d1bab2a6be9": {
       "repository": "matter-labs/era-contracts",
@@ -1241,6 +1229,12 @@
       "commit": "903cfed2cc523bfae835c16c9e25c5c901727404",
       "path": "l1-contracts/contracts/common/l2-helpers/L2ContractHelper.sol",
       "blob": "7378bd894db438b85b0528302ecde259f729b250"
+    },
+    "761719c63159": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "c294532056e482e4d1566ef99333069cc83f879b",
+      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Getters.sol",
+      "blob": "761719c6315982d580dd48aa2fe7bc2de2743ed3"
     },
     "7922569b1b43": {
       "repository": "code-423n4/2024-03-zksync",
@@ -1344,12 +1338,6 @@
       "path": "contracts/proxy/Proxy.sol",
       "blob": "8c8925b9b45b8fa608f26ac9c7b16190fad31507"
     },
-    "8df5c99b9120": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "2d08bdaba67707a9349afabb97c4bb4b53549315",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/StoredBatchHashing.sol",
-      "blob": "8df5c99b9120a086fe26a3fc3898db0941663f70"
-    },
     "8fe1f63db154": {
       "repository": "Cyfrin/2024-10-zksync",
       "commit": "cfc1251de29379a9548eeff1eea3c78267288356",
@@ -1416,6 +1404,12 @@
       "path": "ethereum/contracts/zksync/interfaces/IDiamondCut.sol",
       "blob": "9fdac936b8a16e006b1a068252678e1a24c377a6"
     },
+    "a33c616d73f3": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "c294532056e482e4d1566ef99333069cc83f879b",
+      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Committer.sol",
+      "blob": "a33c616d73f3eadee6c2f2304103e56c52abea5d"
+    },
     "a3776cacda65": {
       "repository": "matter-labs/era-contracts",
       "commit": "5cc72271c6c21797d2c5f9315460ce28039e87a4",
@@ -1434,17 +1428,17 @@
       "path": "l1-contracts/contracts/state-transition/validators/ValidatorTimelock.sol",
       "blob": "a45f72685740ae1caa2c0d127b39f608f2db234e"
     },
-    "a4704d0f0e70": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "4271d0a37d64c43697781fa272d53e6b9c9f401c",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Getters.sol",
-      "blob": "a4704d0f0e70fcd899d0a211fde02fbac4080e28"
-    },
     "a57f767f1132": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
       "commit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
       "path": "contracts/interfaces/IERC1967.sol",
       "blob": "a57f767f11326c1c9d3b662269d1a7259274269a"
+    },
+    "a63ff96dd2bf": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "c294532056e482e4d1566ef99333069cc83f879b",
+      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Mailbox.sol",
+      "blob": "a63ff96dd2bf49ccfbe6fd36b90e41f2a052d209"
     },
     "a941bd12b88b": {
       "repository": "matter-labs/era-contracts",
@@ -1482,6 +1476,12 @@
       "path": "l1-contracts/contracts/bridge/L1ERC20Bridge.sol",
       "blob": "b1d2b95b2235de92d4c8c7e9fa3f2390a252a4f6"
     },
+    "b2bfd49b1d9f": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "905de5a48dc2cdde1b5d88f9d0d13bb6c94e3161",
+      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Executor.sol",
+      "blob": "b2bfd49b1d9f992d96646d8b36b4c4c825454bff"
+    },
     "b2eeaac50636": {
       "repository": "OpenZeppelin/openzeppelin-contracts",
       "commit": "b027c3541c03348767b62d45721eaa7d50f02b65",
@@ -1499,6 +1499,12 @@
       "commit": "56720adb8b751c3742a5f9b8c5bcb8a9446ba941",
       "path": "src/contracts/oz-common/Ownable.sol",
       "blob": "b526a546daa121f59536dfc35a333fb3ed55022b"
+    },
+    "b601bb226d05": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "905de5a48dc2cdde1b5d88f9d0d13bb6c94e3161",
+      "path": "l1-contracts/contracts/state-transition/libraries/BatchDecoder.sol",
+      "blob": "b601bb226d053ca034fcdbf10a57210856acdbd8"
     },
     "b602216fe7ec": {
       "repository": "matter-labs/era-contracts",
@@ -1548,6 +1554,12 @@
       "path": "l1-contracts/contracts/common/MessageVerification.sol",
       "blob": "c0e7d48b6a0f52801876a149b08df48b2d3276c5"
     },
+    "c1398e08c834": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "905de5a48dc2cdde1b5d88f9d0d13bb6c94e3161",
+      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Admin.sol",
+      "blob": "c1398e08c834efce9a158a336d7cfaa5d383fa71"
+    },
     "c217e3be1930": {
       "repository": "matter-labs/era-contracts",
       "commit": "e3dd33ceee8f803510cbd0debb8ed55fef4007e8",
@@ -1572,12 +1584,6 @@
       "path": "l1-contracts/contracts/bridge/asset-router/IAssetRouterShared.sol",
       "blob": "c725a656e7dc8b964802524daf79d920f040238a"
     },
-    "c731153b10a7": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "4271d0a37d64c43697781fa272d53e6b9c9f401c",
-      "path": "l1-contracts/contracts/state-transition/libraries/TransactionValidator.sol",
-      "blob": "c731153b10a7fe0d3e448b89a2a62b7a1f3fe0f8"
-    },
     "c77cd938f1f7": {
       "repository": "matter-labs/era-contracts",
       "commit": "905de5a48dc2cdde1b5d88f9d0d13bb6c94e3161",
@@ -1595,6 +1601,12 @@
       "commit": "dab8e51e0d7fc35c3abe255ee0b4504a842edcce",
       "path": "l1-contracts/contracts/common/libraries/MessageHashing.sol",
       "blob": "cbb4fdd7279dd951d29519f82b4390c7588aa24f"
+    },
+    "cc7b7fd409a1": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "905de5a48dc2cdde1b5d88f9d0d13bb6c94e3161",
+      "path": "l1-contracts/contracts/state-transition/chain-deps/StoredBatchHashing.sol",
+      "blob": "cc7b7fd409a1a3a27a7d925ef086e5eadc879f71"
     },
     "ccfa9caf33f7": {
       "repository": "matter-labs/era-contracts",
@@ -1673,12 +1685,6 @@
       "commit": "f9096e3a66ef96a59147a40f7cd045eb7e90e133",
       "path": "contracts/dependencies/openzeppelin/StorageSlot.sol",
       "blob": "d8ceee4af8a75352095b99b651601a3a5fb598ef"
-    },
-    "da4c279de207": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "4271d0a37d64c43697781fa272d53e6b9c9f401c",
-      "path": "l1-contracts/contracts/state-transition/libraries/BatchDecoder.sol",
-      "blob": "da4c279de20779a2314d4f6bf9bd5c85f644d256"
     },
     "dca6237867e6": {
       "repository": "matter-labs/era-contracts",
@@ -1769,12 +1775,6 @@
       "commit": "2d08bdaba67707a9349afabb97c4bb4b53549315",
       "path": "l1-contracts/contracts/state-transition/chain-interfaces/IMigrator.sol",
       "blob": "e5ef4a5f5af602a38e4f2a247ad8b924ea6b949e"
-    },
-    "e65766e3cc06": {
-      "repository": "matter-labs/era-contracts",
-      "commit": "4271d0a37d64c43697781fa272d53e6b9c9f401c",
-      "path": "l1-contracts/contracts/state-transition/chain-deps/facets/Executor.sol",
-      "blob": "e65766e3cc068be1dfe5dc759d1b41a88d9de05d"
     },
     "e7ae54c6e765": {
       "repository": "mantlenetworkio/mantle",
@@ -1871,6 +1871,12 @@
       "commit": "4271d0a37d64c43697781fa272d53e6b9c9f401c",
       "path": "l1-contracts/contracts/l2-system/zksync-os/interfaces/IL2BaseTokenZKOS.sol",
       "blob": "fea1ab08a2fc49a152bcc07154150f1a6f85b42a"
+    },
+    "ffb28c8a61a8": {
+      "repository": "matter-labs/era-contracts",
+      "commit": "905de5a48dc2cdde1b5d88f9d0d13bb6c94e3161",
+      "path": "l1-contracts/contracts/state-transition/libraries/TransactionValidator.sol",
+      "blob": "ffb28c8a61a80ce1a0e6b592b502b41ac820401e"
     }
   },
   "units": {
@@ -2538,28 +2544,37 @@
         "openzeppelin-zksync-v35-upgrades-mechanism-redesign-2026-11"
       ]
     },
-    "1908c335dd37": {
+    "54280432d15d": {
+      "name": "IExecutor",
+      "kind": "interface",
+      "lines": 114,
+      "status": "identical",
+      "audited": { "object": "4b878fc8fba6", "lines": [75, 188] },
+      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
+    },
+    "d10cd957438e": {
       "name": "StoredBatchHashing",
       "kind": "library",
-      "lines": 23,
+      "lines": 41,
       "status": "identical",
-      "audited": { "object": "8df5c99b9120", "lines": [7, 31] },
-      "reports": [
-        "openzeppelin-zksync-v31-release-2026-05",
-        "openzeppelin-zksync-v32-atomic-interop-2026-09",
-        "openzeppelin-zksync-v35-upgrades-mechanism-redesign-2026-11"
-      ]
+      "audited": { "object": "cc7b7fd409a1", "lines": [7, 51] },
+      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
     },
-    "721d87957db6": {
+    "93c7e60d4052": {
+      "name": "IAdmin",
+      "kind": "interface",
+      "lines": 198,
+      "status": "identical",
+      "audited": { "object": "be6270233f2b", "lines": [15, 208] },
+      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
+    },
+    "f3ffff376b9d": {
       "name": "ZKChainBase",
       "kind": "contract",
-      "lines": 300,
-      "status": "differs",
-      "audited": { "object": "6459838b7522", "lines": [40, 336] },
-      "reports": ["openzeppelin-zksync-v32-atomic-interop-2026-09"],
-      "added": [[79, 85], [139, 144], [146, 146]],
-      "removed": [[139, 132, 134], [146, 136, 136], [185, 175, 182]],
-      "covered": 291
+      "lines": 332,
+      "status": "identical",
+      "audited": { "object": "07d2909a603a", "lines": [45, 375] },
+      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
     },
     "a95544899c70": {
       "name": "Ownable2Step",
@@ -2579,6 +2594,14 @@
       "status": "identical",
       "audited": { "object": "2247c6187ad4", "lines": [19, 79] },
       "reports": ["openzeppelin-zksync-v31-release-2026-05"]
+    },
+    "7cc4c1a7e2d7": {
+      "name": "IEraMultiProofVerifier",
+      "kind": "interface",
+      "lines": 23,
+      "status": "identical",
+      "audited": { "object": "4f412c0820e7", "lines": [11, 33] },
+      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
     },
     "80392d90768d": {
       "name": "IL2ContractDeployer",
@@ -2620,16 +2643,13 @@
         "openzeppelin-zksync-v32-atomic-interop-2026-09"
       ]
     },
-    "bf6a605c030c": {
+    "911154753d58": {
       "name": "IServerNotifier",
       "kind": "interface",
-      "lines": 34,
-      "status": "differs",
+      "lines": 41,
+      "status": "identical",
       "audited": { "object": "1d96bb4f394d", "lines": [9, 49] },
-      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"],
-      "added": [],
-      "removed": [[16, 16, 20], [33, 38, 39]],
-      "covered": 34
+      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
     },
     "ee0847d9a940": {
       "name": "IL1GenesisUpgrade",
@@ -2644,16 +2664,21 @@
         "openzeppelin-zksync-zkchain-upgrades-libraries-diff-2024-10"
       ]
     },
-    "60e3f9038fee": {
+    "73c02626c452": {
       "name": "AdminFacet",
       "kind": "contract",
-      "lines": 501,
-      "status": "differs",
-      "audited": { "object": "34112e233d90", "lines": [70, 573] },
-      "reports": ["openzeppelin-zksync-v31-release-2026-05"],
-      "added": [[432, 435]],
-      "removed": [[435, 438, 438]],
-      "covered": 497
+      "lines": 548,
+      "status": "identical",
+      "audited": { "object": "c1398e08c834", "lines": [78, 631] },
+      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
+    },
+    "33e378219992": {
+      "name": "IGetters",
+      "kind": "interface",
+      "lines": 183,
+      "status": "identical",
+      "audited": { "object": "e37ef6df2644", "lines": [16, 198] },
+      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
     },
     "9cbfaae354a4": {
       "name": "ILegacyGetters",
@@ -2683,16 +2708,13 @@
         "trust-security-zksync-era-contracts-2024-10"
       ]
     },
-    "a0b3e6b0c3df": {
+    "33178fe2742b": {
       "name": "GettersFacet",
       "kind": "contract",
-      "lines": 298,
-      "status": "differs",
-      "audited": { "object": "a4704d0f0e70", "lines": [25, 317] },
-      "reports": ["openzeppelin-zksync-v31-release-2026-05"],
-      "added": [[226, 230]],
-      "removed": [],
-      "covered": 295
+      "lines": 318,
+      "status": "identical",
+      "audited": { "object": "761719c63159", "lines": [30, 345] },
+      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
     },
     "8785b2876e1b": {
       "name": "MessageHashing",
@@ -2820,16 +2842,16 @@
         "openzeppelin-zksync-v32-atomic-interop-2026-09"
       ]
     },
-    "8c8c0309f6e2": {
+    "7106ade879d4": {
       "name": "TransactionValidator",
       "kind": "library",
-      "lines": 205,
-      "status": "differs",
-      "audited": { "object": "c731153b10a7", "lines": [38, 242] },
-      "reports": ["openzeppelin-zksync-v31-release-2026-05"],
-      "added": [[121, 121]],
-      "removed": [[121, 121, 121]],
-      "covered": 204
+      "lines": 200,
+      "status": "identical",
+      "audited": { "object": "ffb28c8a61a8", "lines": [35, 234] },
+      "reports": [
+        "openzeppelin-zksync-era-v34-upgrade-2026-10",
+        "openzeppelin-zksync-v32-atomic-interop-2026-09"
+      ]
     },
     "2227d930b05f": {
       "name": "IL1ChainAssetHandler",
@@ -2902,6 +2924,14 @@
         "openzeppelin-zksync-v31-release-2026-05"
       ]
     },
+    "6656a4120b74": {
+      "name": "ICommitter",
+      "kind": "interface",
+      "lines": 56,
+      "status": "identical",
+      "audited": { "object": "ead93a330231", "lines": [85, 136] },
+      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
+    },
     "2d149b62776e": {
       "name": "IL1AssetRouter",
       "kind": "interface",
@@ -2921,24 +2951,21 @@
       "audited": { "object": "c725a656e7dc", "lines": [8, 30] },
       "reports": ["openzeppelin-zksync-v31-release-2026-05"]
     },
-    "6e4347cb3866": {
+    "390f46708874": {
       "name": "MailboxFacet",
       "kind": "contract",
-      "lines": 616,
-      "status": "differs",
-      "audited": { "object": "0d4e0b40e7e2", "lines": [66, 663] },
-      "reports": ["openzeppelin-zksync-v31-release-2026-05"],
-      "added": [[62, 62], [245, 245]],
-      "removed": [[62, 61, 63], [245, 229, 229]],
-      "covered": 614
+      "lines": 627,
+      "status": "identical",
+      "audited": { "object": "a63ff96dd2bf", "lines": [67, 674] },
+      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
     },
-    "e0a3cbdb5454": {
+    "2cb32e88b011": {
       "name": "BatchDecoder",
       "kind": "library",
-      "lines": 329,
+      "lines": 331,
       "status": "identical",
-      "audited": { "object": "da4c279de207", "lines": [22, 313] },
-      "reports": ["openzeppelin-zksync-v31-release-2026-05"]
+      "audited": { "object": "b601bb226d05", "lines": [22, 315] },
+      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
     },
     "c6a8d1599e24": {
       "name": "IGWAssetTracker",
@@ -2951,13 +2978,13 @@
         "openzeppelin-zksync-v31-release-2026-05"
       ]
     },
-    "e55a84c6b3f9": {
+    "260060f3a8dd": {
       "name": "ExecutorFacet",
       "kind": "contract",
-      "lines": 298,
+      "lines": 321,
       "status": "identical",
-      "audited": { "object": "e65766e3cc06", "lines": [38, 329] },
-      "reports": ["openzeppelin-zksync-v31-release-2026-05"]
+      "audited": { "object": "b2bfd49b1d9f", "lines": [38, 344] },
+      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
     },
     "bd41a31c5a45": {
       "name": "MigratorFacet",
@@ -2998,13 +3025,13 @@
         "openzeppelin-zksync-zkchain-upgrades-libraries-diff-2024-10"
       ]
     },
-    "263b881ddbb1": {
+    "ad931c24c683": {
       "name": "CommitterFacet",
       "kind": "contract",
-      "lines": 752,
+      "lines": 795,
       "status": "identical",
-      "audited": { "object": "6a723b96de1c", "lines": [92, 826] },
-      "reports": ["openzeppelin-zksync-v31-release-2026-05"]
+      "audited": { "object": "a33c616d73f3", "lines": [93, 863] },
+      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
     },
     "0d3c0f868cae": {
       "name": "StorageSlot",
@@ -3669,22 +3696,6 @@
         "openzeppelin-zksync-zkchain-release-candidate-e3dd33c-2025-02"
       ]
     },
-    "54280432d15d": {
-      "name": "IExecutor",
-      "kind": "interface",
-      "lines": 114,
-      "status": "identical",
-      "audited": { "object": "4b878fc8fba6", "lines": [75, 188] },
-      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
-    },
-    "6656a4120b74": {
-      "name": "ICommitter",
-      "kind": "interface",
-      "lines": 56,
-      "status": "identical",
-      "audited": { "object": "ead93a330231", "lines": [85, 136] },
-      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
-    },
     "00c97858f729": {
       "name": "IEraMultisigValidator",
       "kind": "interface",
@@ -3710,22 +3721,6 @@
         [71, 50, 50]
       ],
       "covered": 77
-    },
-    "93c7e60d4052": {
-      "name": "IAdmin",
-      "kind": "interface",
-      "lines": 198,
-      "status": "identical",
-      "audited": { "object": "be6270233f2b", "lines": [15, 208] },
-      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
-    },
-    "33e378219992": {
-      "name": "IGetters",
-      "kind": "interface",
-      "lines": 183,
-      "status": "identical",
-      "audited": { "object": "e37ef6df2644", "lines": [16, 198] },
-      "reports": ["openzeppelin-zksync-era-v34-upgrade-2026-10"]
     },
     "102e2e2edda4": {
       "name": "IERC5267Upgradeable",
@@ -4374,10 +4369,14 @@
     "565d82180638": [
       "contracts/state-transition/chain-interfaces/IVerifier.sol"
     ],
-    "1908c335dd37": [
+    "54280432d15d": [
+      "contracts/state-transition/chain-interfaces/IExecutor.sol"
+    ],
+    "d10cd957438e": [
       "contracts/state-transition/chain-deps/StoredBatchHashing.sol"
     ],
-    "721d87957db6": [
+    "93c7e60d4052": ["contracts/state-transition/chain-interfaces/IAdmin.sol"],
+    "f3ffff376b9d": [
       "contracts/state-transition/chain-deps/facets/ZKChainBase.sol"
     ],
     "a95544899c70": [
@@ -4386,20 +4385,26 @@
     "70c19186e72c": [
       "contracts/state-transition/data-availability/RollupDAManager.sol"
     ],
+    "7cc4c1a7e2d7": [
+      "contracts/state-transition/chain-interfaces/IEraMultiProofVerifier.sol"
+    ],
     "80392d90768d": ["contracts/common/interfaces/IL2ContractDeployer.sol"],
     "0d23fac7d70a": ["contracts/l2-system/interfaces/IL2BaseTokenBase.sol"],
     "23c74b1c9510": [
       "contracts/l2-system/zksync-os/interfaces/IL2BaseTokenZKOS.sol"
     ],
     "3a311adb0330": ["contracts/state-transition/IChainTypeManager.sol"],
-    "bf6a605c030c": ["contracts/governance/IServerNotifier.sol"],
+    "911154753d58": ["contracts/governance/IServerNotifier.sol"],
     "ee0847d9a940": ["contracts/upgrades/IL1GenesisUpgrade.sol"],
-    "60e3f9038fee": ["contracts/state-transition/chain-deps/facets/Admin.sol"],
+    "73c02626c452": ["contracts/state-transition/chain-deps/facets/Admin.sol"],
+    "33e378219992": [
+      "contracts/state-transition/chain-interfaces/IGetters.sol"
+    ],
     "9cbfaae354a4": [
       "contracts/state-transition/chain-interfaces/ILegacyGetters.sol"
     ],
     "0c8e4375b43f": ["contracts/common/libraries/SemVer.sol"],
-    "a0b3e6b0c3df": [
+    "33178fe2742b": [
       "contracts/state-transition/chain-deps/facets/Getters.sol"
     ],
     "8785b2876e1b": ["contracts/common/libraries/MessageHashing.sol"],
@@ -4419,7 +4424,7 @@
     "9dabc38503c5": ["contracts/vendor/AddressAliasHelper.sol"],
     "65abcf915170": ["contracts/common/l2-helpers/IL2ToL1MessengerEra.sol"],
     "3bc2d43e4aaf": ["contracts/common/l2-helpers/L2ContractHelper.sol"],
-    "8c8c0309f6e2": [
+    "7106ade879d4": [
       "contracts/state-transition/libraries/TransactionValidator.sol"
     ],
     "2227d930b05f": [
@@ -4430,14 +4435,17 @@
     "85ff7a74ab71": ["contracts/bridge/ntv/IL1NativeTokenVault.sol"],
     "bc931186dbf5": ["contracts/bridge/interfaces/IL1ERC20Bridge.sol"],
     "76b6c7b62be1": ["contracts/bridge/interfaces/IL1Nullifier.sol"],
+    "6656a4120b74": [
+      "contracts/state-transition/chain-interfaces/ICommitter.sol"
+    ],
     "2d149b62776e": ["contracts/bridge/asset-router/IL1AssetRouter.sol"],
     "e137dc5b7d71": ["contracts/bridge/asset-router/IAssetRouterShared.sol"],
-    "6e4347cb3866": [
+    "390f46708874": [
       "contracts/state-transition/chain-deps/facets/Mailbox.sol"
     ],
-    "e0a3cbdb5454": ["contracts/state-transition/libraries/BatchDecoder.sol"],
+    "2cb32e88b011": ["contracts/state-transition/libraries/BatchDecoder.sol"],
     "c6a8d1599e24": ["contracts/bridge/asset-tracker/IGWAssetTracker.sol"],
-    "e55a84c6b3f9": [
+    "260060f3a8dd": [
       "contracts/state-transition/chain-deps/facets/Executor.sol"
     ],
     "bd41a31c5a45": [
@@ -4447,7 +4455,7 @@
       "contracts/state-transition/chain-interfaces/IL1DAValidator.sol"
     ],
     "9280f77fb4f8": ["contracts/common/libraries/UnsafeBytes.sol"],
-    "263b881ddbb1": [
+    "ad931c24c683": [
       "contracts/state-transition/chain-deps/facets/Committer.sol"
     ],
     "0d3c0f868cae": ["@openzeppelin/contracts/utils/StorageSlot.sol"],
@@ -4581,18 +4589,8 @@
     "2d24850605fd": ["contracts/common/l2-helpers/IL2ToL1Messenger.sol"],
     "3ef2bbfd74df": ["contracts/common/l2-helpers/L2ContractHelper.sol"],
     "3c24366afa99": ["contracts/bridge/L1ERC20Bridge.sol"],
-    "54280432d15d": [
-      "contracts/state-transition/chain-interfaces/IExecutor.sol"
-    ],
-    "6656a4120b74": [
-      "contracts/state-transition/chain-interfaces/ICommitter.sol"
-    ],
     "00c97858f729": [
       "contracts/state-transition/validators/interfaces/IEraMultisigValidator.sol"
-    ],
-    "93c7e60d4052": ["contracts/state-transition/chain-interfaces/IAdmin.sol"],
-    "33e378219992": [
-      "contracts/state-transition/chain-interfaces/IGetters.sol"
     ],
     "102e2e2edda4": [
       "lib/openzeppelin-contracts-upgradeable-v4/contracts/interfaces/IERC5267Upgradeable.sol"
@@ -4801,7 +4799,7 @@
       ["350a4da4eadf", 1152],
       ["92301c660615", 1442]
     ],
-    "4c3867a71fa447564043952a21a1fa09bc76aa0a6a6e41fd564ad41024821ce4": [
+    "0cf1ba69cd6cc075934726a9ab851c9c3f1b293363d465404de1f26ebc8538dd": [
       ["bfe0a64bce52", 30],
       ["28210b5fc179", 122],
       ["f92b23db0971", 197],
@@ -4812,37 +4810,38 @@
       ["9a6af35dda87", 939],
       ["3e57af276d41", 1118],
       ["565d82180638", 1268],
-      ["d0d26acee37e", 1648],
-      ["1731a6614bd4", 1738],
-      ["1cfb4385324b", 1794],
-      ["3688e9eb52cf", 1825],
-      ["1d87996f0159", 1836],
-      ["60788b516b2d", 1855],
-      ["e1aaf5b17677", 2018],
-      ["5d262ab09142", 2076],
-      ["10d7c33a5fab", 2084],
-      ["1908c335dd37", 2182],
-      ["809218611de5", 2231],
-      ["a6295496033b", 3380],
-      ["819ca83a93bd", 3704],
-      ["2dc61b97c209", 3719],
-      ["721d87957db6", 3909],
-      ["bb24b365b687", 4220],
-      ["1708e271bb9b", 4246],
-      ["a95544899c70", 4322],
-      ["70c19186e72c", 4379],
-      ["3adce2283bf8", 4603],
-      ["b0851582f3ba", 4752],
-      ["125986fb2e6d", 4799],
-      ["80392d90768d", 4823],
-      ["0d23fac7d70a", 4872],
-      ["23c74b1c9510", 4910],
-      ["3a311adb0330", 4954],
-      ["bf6a605c030c", 5139],
-      ["ee0847d9a940", 5186],
-      ["60e3f9038fee", 5225]
+      ["d0d26acee37e", 1657],
+      ["1731a6614bd4", 1747],
+      ["1cfb4385324b", 1803],
+      ["3688e9eb52cf", 1834],
+      ["1d87996f0159", 1845],
+      ["60788b516b2d", 1864],
+      ["e1aaf5b17677", 2027],
+      ["5d262ab09142", 2107],
+      ["54280432d15d", 2115],
+      ["d10cd957438e", 2230],
+      ["809218611de5", 2297],
+      ["a6295496033b", 3446],
+      ["819ca83a93bd", 3770],
+      ["93c7e60d4052", 3792],
+      ["f3ffff376b9d", 4004],
+      ["bb24b365b687", 4347],
+      ["1708e271bb9b", 4373],
+      ["a95544899c70", 4449],
+      ["70c19186e72c", 4506],
+      ["7cc4c1a7e2d7", 4600],
+      ["3adce2283bf8", 4775],
+      ["b0851582f3ba", 4924],
+      ["125986fb2e6d", 4971],
+      ["80392d90768d", 4995],
+      ["0d23fac7d70a", 5044],
+      ["23c74b1c9510", 5082],
+      ["3a311adb0330", 5128],
+      ["911154753d58", 5319],
+      ["ee0847d9a940", 5373],
+      ["73c02626c452", 5412]
     ],
-    "50c7c7530ef36a91f5246fb258981bd5eae1597934eb2625b70cac812092574d": [
+    "059ba90b822ce90a2aa56c941ddc649131a603c2d04423c52a3c9b89aa6bcd16": [
       ["bfe0a64bce52", 30],
       ["28210b5fc179", 122],
       ["f92b23db0971", 197],
@@ -4853,27 +4852,27 @@
       ["9a6af35dda87", 939],
       ["3e57af276d41", 1118],
       ["565d82180638", 1268],
-      ["d0d26acee37e", 1648],
-      ["1731a6614bd4", 1738],
-      ["1cfb4385324b", 1794],
-      ["3688e9eb52cf", 1825],
-      ["1d87996f0159", 1836],
-      ["60788b516b2d", 1855],
-      ["e1aaf5b17677", 2018],
-      ["5d262ab09142", 2076],
-      ["10d7c33a5fab", 2084],
-      ["1908c335dd37", 2182],
-      ["809218611de5", 2231],
-      ["a6295496033b", 3380],
-      ["819ca83a93bd", 3704],
-      ["2dc61b97c209", 3719],
-      ["721d87957db6", 3909],
-      ["dee26ac7b4b8", 4216],
-      ["9cbfaae354a4", 4389],
-      ["0c8e4375b43f", 4431],
-      ["a0b3e6b0c3df", 4465]
+      ["d0d26acee37e", 1657],
+      ["1731a6614bd4", 1747],
+      ["1cfb4385324b", 1803],
+      ["3688e9eb52cf", 1834],
+      ["1d87996f0159", 1845],
+      ["60788b516b2d", 1864],
+      ["e1aaf5b17677", 2027],
+      ["5d262ab09142", 2107],
+      ["54280432d15d", 2115],
+      ["d10cd957438e", 2230],
+      ["809218611de5", 2297],
+      ["a6295496033b", 3446],
+      ["819ca83a93bd", 3770],
+      ["93c7e60d4052", 3792],
+      ["f3ffff376b9d", 4004],
+      ["33e378219992", 4349],
+      ["9cbfaae354a4", 4537],
+      ["0c8e4375b43f", 4579],
+      ["33178fe2742b", 4617]
     ],
-    "360445bc4c9ee63f6efd8e4f57157afc63d2c3113e3f30614ee9b8ceec962ae2": [
+    "8bed91d391017b03030c11a7d4a81bbed1e43d463dc8445ec1612bdac4325238": [
       ["bfe0a64bce52", 30],
       ["28210b5fc179", 122],
       ["f92b23db0971", 197],
@@ -4884,51 +4883,51 @@
       ["9a6af35dda87", 939],
       ["3e57af276d41", 1118],
       ["565d82180638", 1268],
-      ["d0d26acee37e", 1648],
-      ["1731a6614bd4", 1738],
-      ["1cfb4385324b", 1794],
-      ["3688e9eb52cf", 1825],
-      ["1d87996f0159", 1836],
-      ["60788b516b2d", 1855],
-      ["e1aaf5b17677", 2018],
-      ["5d262ab09142", 2076],
-      ["10d7c33a5fab", 2084],
-      ["1908c335dd37", 2182],
-      ["809218611de5", 2231],
-      ["a6295496033b", 3380],
-      ["819ca83a93bd", 3704],
-      ["2dc61b97c209", 3719],
-      ["721d87957db6", 3909],
-      ["3adce2283bf8", 4295],
-      ["8785b2876e1b", 4475],
-      ["da529e5f18ad", 4709],
-      ["b0851582f3ba", 4865],
-      ["15a7cceb4a84", 4912],
-      ["eb9c2bb3c686", 4958],
-      ["dd545a9123e3", 5013],
-      ["99abd89835c9", 5111],
-      ["650615de6675", 5205],
-      ["125986fb2e6d", 5357],
-      ["7079691a1e2a", 5362],
-      ["9dabc38503c5", 5406],
-      ["65abcf915170", 5493],
-      ["3bc2d43e4aaf", 5545],
-      ["8c8c0309f6e2", 5781],
-      ["2227d930b05f", 6010],
-      ["9c527be5cd5c", 6058],
-      ["546d95fca586", 6073],
-      ["85ff7a74ab71", 6100],
-      ["bc931186dbf5", 6126],
-      ["76b6c7b62be1", 6223],
-      ["9aa7e3bb837a", 6348],
-      ["dee26ac7b4b8", 6407],
-      ["56c6af183a58", 6608],
-      ["2b216920d4fd", 6651],
-      ["2d149b62776e", 6663],
-      ["e137dc5b7d71", 6817],
-      ["6e4347cb3866", 6848]
+      ["d0d26acee37e", 1657],
+      ["1731a6614bd4", 1747],
+      ["1cfb4385324b", 1803],
+      ["3688e9eb52cf", 1834],
+      ["1d87996f0159", 1845],
+      ["60788b516b2d", 1864],
+      ["e1aaf5b17677", 2027],
+      ["5d262ab09142", 2107],
+      ["54280432d15d", 2115],
+      ["d10cd957438e", 2230],
+      ["809218611de5", 2297],
+      ["a6295496033b", 3446],
+      ["819ca83a93bd", 3770],
+      ["93c7e60d4052", 3792],
+      ["f3ffff376b9d", 4004],
+      ["3adce2283bf8", 4422],
+      ["8785b2876e1b", 4602],
+      ["da529e5f18ad", 4836],
+      ["b0851582f3ba", 4992],
+      ["15a7cceb4a84", 5039],
+      ["eb9c2bb3c686", 5085],
+      ["dd545a9123e3", 5140],
+      ["99abd89835c9", 5238],
+      ["650615de6675", 5332],
+      ["125986fb2e6d", 5494],
+      ["7079691a1e2a", 5499],
+      ["9dabc38503c5", 5543],
+      ["65abcf915170", 5630],
+      ["3bc2d43e4aaf", 5682],
+      ["7106ade879d4", 5908],
+      ["2227d930b05f", 6132],
+      ["9c527be5cd5c", 6180],
+      ["546d95fca586", 6195],
+      ["85ff7a74ab71", 6222],
+      ["bc931186dbf5", 6248],
+      ["76b6c7b62be1", 6345],
+      ["6656a4120b74", 6470],
+      ["33e378219992", 6539],
+      ["56c6af183a58", 6755],
+      ["2b216920d4fd", 6798],
+      ["2d149b62776e", 6810],
+      ["e137dc5b7d71", 6964],
+      ["390f46708874", 6995]
     ],
-    "b16b13eee8be989389d1eb161e2689f935cff69726e869a0205326cae21c553c": [
+    "2f2d70769114cef6f8ca49922cabe5f27b3fe71f8221d629e0dc84cc4776adaa": [
       ["bfe0a64bce52", 30],
       ["28210b5fc179", 122],
       ["f92b23db0971", 197],
@@ -4939,27 +4938,27 @@
       ["9a6af35dda87", 939],
       ["3e57af276d41", 1118],
       ["565d82180638", 1268],
-      ["d0d26acee37e", 1648],
-      ["1731a6614bd4", 1738],
-      ["1cfb4385324b", 1794],
-      ["3688e9eb52cf", 1825],
-      ["1d87996f0159", 1836],
-      ["60788b516b2d", 1855],
-      ["e1aaf5b17677", 2018],
-      ["5d262ab09142", 2076],
-      ["10d7c33a5fab", 2084],
-      ["1908c335dd37", 2182],
-      ["809218611de5", 2231],
-      ["a6295496033b", 3380],
-      ["819ca83a93bd", 3704],
-      ["2dc61b97c209", 3719],
-      ["721d87957db6", 3909],
-      ["e0a3cbdb5454", 4347],
-      ["99abd89835c9", 4714],
-      ["c6a8d1599e24", 4821],
-      ["e55a84c6b3f9", 4972]
+      ["d0d26acee37e", 1657],
+      ["1731a6614bd4", 1747],
+      ["1cfb4385324b", 1803],
+      ["3688e9eb52cf", 1834],
+      ["1d87996f0159", 1845],
+      ["60788b516b2d", 1864],
+      ["e1aaf5b17677", 2027],
+      ["5d262ab09142", 2107],
+      ["54280432d15d", 2115],
+      ["d10cd957438e", 2230],
+      ["809218611de5", 2297],
+      ["a6295496033b", 3446],
+      ["819ca83a93bd", 3770],
+      ["93c7e60d4052", 3792],
+      ["f3ffff376b9d", 4004],
+      ["2cb32e88b011", 4476],
+      ["99abd89835c9", 4845],
+      ["c6a8d1599e24", 4952],
+      ["260060f3a8dd", 5103]
     ],
-    "38ef6c10e7050a33ae56aefa801b39be049354ab265aeec5bfb94491eb9301f0": [
+    "2908489b5c613a5e52797ecb0154adc154580a88014a4af7287f48921c3ace33": [
       ["bfe0a64bce52", 30],
       ["28210b5fc179", 122],
       ["f92b23db0971", 197],
@@ -4970,34 +4969,34 @@
       ["9a6af35dda87", 939],
       ["3e57af276d41", 1118],
       ["565d82180638", 1268],
-      ["d0d26acee37e", 1648],
-      ["1731a6614bd4", 1738],
-      ["1cfb4385324b", 1794],
-      ["3688e9eb52cf", 1825],
-      ["1d87996f0159", 1836],
-      ["60788b516b2d", 1855],
-      ["e1aaf5b17677", 2018],
-      ["5d262ab09142", 2076],
-      ["10d7c33a5fab", 2084],
-      ["1908c335dd37", 2182],
-      ["809218611de5", 2231],
-      ["a6295496033b", 3380],
-      ["819ca83a93bd", 3704],
-      ["2dc61b97c209", 3719],
-      ["721d87957db6", 3909],
-      ["56c6af183a58", 4242],
-      ["eb9c2bb3c686", 4312],
-      ["2227d930b05f", 4389],
-      ["9aa7e3bb837a", 4448],
-      ["dee26ac7b4b8", 4507],
-      ["3adce2283bf8", 4761],
-      ["b0851582f3ba", 4910],
-      ["125986fb2e6d", 4957],
-      ["2b216920d4fd", 4959],
-      ["3a311adb0330", 5015],
-      ["bd41a31c5a45", 5216]
+      ["d0d26acee37e", 1657],
+      ["1731a6614bd4", 1747],
+      ["1cfb4385324b", 1803],
+      ["3688e9eb52cf", 1834],
+      ["1d87996f0159", 1845],
+      ["60788b516b2d", 1864],
+      ["e1aaf5b17677", 2027],
+      ["5d262ab09142", 2107],
+      ["54280432d15d", 2115],
+      ["d10cd957438e", 2230],
+      ["809218611de5", 2297],
+      ["a6295496033b", 3446],
+      ["819ca83a93bd", 3770],
+      ["93c7e60d4052", 3792],
+      ["f3ffff376b9d", 4004],
+      ["56c6af183a58", 4369],
+      ["eb9c2bb3c686", 4439],
+      ["2227d930b05f", 4516],
+      ["6656a4120b74", 4575],
+      ["33e378219992", 4644],
+      ["3adce2283bf8", 4913],
+      ["b0851582f3ba", 5062],
+      ["125986fb2e6d", 5109],
+      ["2b216920d4fd", 5111],
+      ["3a311adb0330", 5169],
+      ["bd41a31c5a45", 5370]
     ],
-    "b87b0bc57b63849f3e1ba09bed4afb3c5c56f57189001282861e5adda8603000": [
+    "88cfecae51888aac8fcf405347510ee11f5d78abeea7c313c764e857ad6c9043": [
       ["bfe0a64bce52", 30],
       ["28210b5fc179", 122],
       ["f92b23db0971", 197],
@@ -5008,28 +5007,28 @@
       ["9a6af35dda87", 939],
       ["3e57af276d41", 1118],
       ["565d82180638", 1268],
-      ["d0d26acee37e", 1648],
-      ["1731a6614bd4", 1738],
-      ["1cfb4385324b", 1794],
-      ["3688e9eb52cf", 1825],
-      ["1d87996f0159", 1836],
-      ["60788b516b2d", 1855],
-      ["e1aaf5b17677", 2018],
-      ["5d262ab09142", 2076],
-      ["10d7c33a5fab", 2084],
-      ["1908c335dd37", 2182],
-      ["809218611de5", 2231],
-      ["a6295496033b", 3380],
-      ["819ca83a93bd", 3704],
-      ["2dc61b97c209", 3719],
-      ["721d87957db6", 3909],
-      ["9aa7e3bb837a", 4213],
-      ["e0a3cbdb5454", 4392],
-      ["3a311adb0330", 4819],
-      ["c69071891ccc", 5034],
-      ["65abcf915170", 5081],
-      ["9280f77fb4f8", 5189],
-      ["263b881ddbb1", 5301]
+      ["d0d26acee37e", 1657],
+      ["1731a6614bd4", 1747],
+      ["1cfb4385324b", 1803],
+      ["3688e9eb52cf", 1834],
+      ["1d87996f0159", 1845],
+      ["60788b516b2d", 1864],
+      ["e1aaf5b17677", 2027],
+      ["5d262ab09142", 2107],
+      ["54280432d15d", 2115],
+      ["d10cd957438e", 2230],
+      ["809218611de5", 2297],
+      ["a6295496033b", 3446],
+      ["819ca83a93bd", 3770],
+      ["93c7e60d4052", 3792],
+      ["f3ffff376b9d", 4004],
+      ["6656a4120b74", 4340],
+      ["2cb32e88b011", 4525],
+      ["3a311adb0330", 4956],
+      ["c69071891ccc", 5171],
+      ["65abcf915170", 5218],
+      ["9280f77fb4f8", 5326],
+      ["ad931c24c683", 5441]
     ],
     "2e1c94db0825f51701d35d85a256302574d6366d7252d615024c6b787f8733a9": [
       ["85cff3d52895", 11],
@@ -5280,12 +5279,12 @@
       "source": "3ce3773f3a47222e537461b5eade0df80b2cff414944947f4100ddbb64ab07ff",
       "critical": true,
       "implementations": {
-        "eth:0x9Cfa4daEDbF2CDAbDBfF3776Ddd741e48380e6f2": "4c3867a71fa447564043952a21a1fa09bc76aa0a6a6e41fd564ad41024821ce4",
-        "eth:0x218366567dBe28941889E17F7b029874731895f0": "50c7c7530ef36a91f5246fb258981bd5eae1597934eb2625b70cac812092574d",
-        "eth:0x7eD1e478dA92B3Fd33f7C566512f4a0b958cBBa8": "360445bc4c9ee63f6efd8e4f57157afc63d2c3113e3f30614ee9b8ceec962ae2",
-        "eth:0x826729003e0b35c5343eb5Bd19277B86BA2E7710": "b16b13eee8be989389d1eb161e2689f935cff69726e869a0205326cae21c553c",
-        "eth:0xC4fe5Fa76325F4C1014e0b11DdBD8aA441Db2af4": "38ef6c10e7050a33ae56aefa801b39be049354ab265aeec5bfb94491eb9301f0",
-        "eth:0xc188e345d448770750f0b40Cde84E9eCF327430A": "b87b0bc57b63849f3e1ba09bed4afb3c5c56f57189001282861e5adda8603000"
+        "eth:0x824395C2973754f3c40C0F5184FB97A576271848": "0cf1ba69cd6cc075934726a9ab851c9c3f1b293363d465404de1f26ebc8538dd",
+        "eth:0x86549acE67BDE17EE5d09f09E32Cc4fe01b8dAbB": "059ba90b822ce90a2aa56c941ddc649131a603c2d04423c52a3c9b89aa6bcd16",
+        "eth:0x00fF4192a6034e3C44a988FBc881857174f5e518": "8bed91d391017b03030c11a7d4a81bbed1e43d463dc8445ec1612bdac4325238",
+        "eth:0xB30393241484F503d1f052cCFC5F61f69bCd901c": "2f2d70769114cef6f8ca49922cabe5f27b3fe71f8221d629e0dc84cc4776adaa",
+        "eth:0x6b1bE316f7069A1434AFe1FD43f80ac1Bd0541Ef": "2908489b5c613a5e52797ecb0154adc154580a88014a4af7287f48921c3ace33",
+        "eth:0x73ccd90E0098D605C7F6fFdBc38879C152621f52": "88cfecae51888aac8fcf405347510ee11f5d78abeea7c313c764e857ad6c9043"
       }
     },
     "eth:0x41527B2d03844dB6b0945f25702cB958b6d55989": {
@@ -6025,11 +6024,25 @@
         ]
       },
       {
-        "timestamp": 1797510761,
+        "timestamp": 1797945215,
         "contracts": 7,
         "withoutSource": 0,
-        "units": { "identical": 150, "differs": 44, "none": 1 },
-        "lines": { "total": 37424, "covered": 37071 }
+        "units": { "identical": 160, "differs": 34, "none": 1 },
+        "lines": { "total": 37867, "covered": 37578 },
+        "changes": [
+          {
+            "address": "eth:0x32400084C286CF3E17e7B677ea9583e60a000324",
+            "name": "Diamond",
+            "kind": "upgraded"
+          }
+        ]
+      },
+      {
+        "timestamp": 1798461204,
+        "contracts": 7,
+        "withoutSource": 0,
+        "units": { "identical": 160, "differs": 34, "none": 1 },
+        "lines": { "total": 37867, "covered": 37578 }
       }
     ],
     "undatedReports": []
