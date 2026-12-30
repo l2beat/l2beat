@@ -137,9 +137,9 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
     networkObserver: {
       sentiment: 'good',
       exposureShort:
-        'An account opened with 24 words withdraws with no wallet connected, so no third party sees the depositing address near the withdrawal.',
+        'An account from 24 words withdraws without a wallet, so over an IP-hiding route no third party can link the withdrawal to its deposit.',
       exposureContinued:
-        "On a deposit, the app's default Ethereum endpoints all receive the depositing address. They also receive any name the user pays or withdraws to. A withdrawal without a name or a swap sends them only reads that identify no user.",
+        "On a deposit, the app's default Ethereum endpoints all receive the depositing address. They also receive any name the user pays or withdraws to. An ETH withdrawal gives at least one of them the recipient address, which a shared IP can tie to the deposit.",
       interior: {
         sender: 'private',
         recipient: {
@@ -167,8 +167,9 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
           url: WALLET + 'starfish-v2-wallet.js#L2183-L2190',
         },
         {
-          title: 'The withdrawal address is compared on the device',
-          url: WALLET + 'starfish-v2-wallet.js#L2104-L2117',
+          title:
+            'The page asks an endpoint whether the recipient address runs code',
+          url: APP + 'entry.js#L431-L432',
         },
       ],
     },
