@@ -15,7 +15,7 @@ export const ARTICLE_TITLE = 'Moving Ethereum off elliptic curves'
 
 export const INTRO = [
   'Every Ethereum transaction today relies on a secp256k1 elliptic-curve key, and many smart contracts verify elliptic-curve signatures or pairing-based proofs inside the EVM. Elliptic curves and pairings are compact because they depend on rich algebraic structure, which also makes them vulnerable to two converging threats: classical mathematical breakthroughs accelerated by frontier AI (already underscored by the December 6 BN254 advisory), and future quantum computers running Shor’s algorithm.',
-  'To shrink Ethereum’s cryptographic assumptions down to minimal, unstructured hash functions like Keccak-256, core developers are building a hash-based replacement stack. This guide maps what is at risk, what accounts and apps can do now, how the new stack works, and what is shipping for Hegotá. The dashboard above tracks which projects rely on quantum-vulnerable cryptography today.',
+  'To shrink Ethereum’s cryptographic assumptions down to minimal, unstructured hash functions like Keccak-256, core developers are building a hash-based replacement stack. This guide maps what is at risk, what accounts and apps can do now, how the new stack works, and what is shipping across Heze, Izar, and Bogotá. The dashboard above tracks which projects rely on quantum-vulnerable cryptography today.',
 ].join('\n\n')
 
 export const BN254_WARNING = `**December 6, 2026 security warning on BN254:** Ethereum Foundation researchers [warned](${BN254_ADVISORY.url}) that the BN254 elliptic curve should now be treated as insecure, including against classical, non-quantum attackers. Ethereum L1 and ordinary wallets holding ETH or tokens are not affected. [Tornado Cash](/privacy/projects/tornado-cash) users are advised to calmly withdraw over the coming weeks, [RAILGUN](/privacy/projects/railgun) and [Privacy Pools](/privacy/projects/privacy-pools) users should check those apps for guidance, and rollups, bridges, and apps relying on BN254 proofs should review their defence in depth.`
@@ -96,7 +96,7 @@ export const THREAT_MAP: ThreatRow[] = [
     whatBreaks:
       'Relies on BLS12-381 pairings and a trusted setup. Breaking the curve or pairing would let an attacker recover the setup secret and open a blob commitment to arbitrary fake data.',
     replacement:
-      'Hash-based blob commitments and STARK proofs (EIP-8479, targeted after Hegotá).',
+      'Hash-based blob commitments and STARK proofs (EIP-8479, targeted for a later upgrade).',
   },
   {
     primitive: 'BLS12-381 signatures',
@@ -106,7 +106,7 @@ export const THREAT_MAP: ThreatRow[] = [
     whatBreaks:
       'Relies on elliptic-curve pairings, carrying both quantum exposure and algebraic cryptanalysis risk.',
     replacement:
-      'Hash-based leanXMSS consensus signatures via PQ Orbit (EIP-8558), the headliner for Izar after Hegotá.',
+      'Hash-based leanXMSS consensus signatures via PQ Orbit (EIP-8558), the headliner for Izar.',
   },
   {
     primitive: 'Keccak-256 & STARKs',
@@ -155,7 +155,7 @@ export interface StackPiece {
 
 export const NEW_STACK: StackPiece[] = [
   {
-    tags: ['EIP-8141', 'Hegotá headliner'],
+    tags: ['EIP-8141', 'Bogotá headliner'],
     title: 'Frame transactions',
     role: 'Lets accounts choose their own signature check',
     summary:
@@ -181,7 +181,8 @@ export const NEW_STACK: StackPiece[] = [
 ]
 
 export const FURTHER_READING = [
-  '[No need to move out: from EOA to PQ in one transaction](https://ethresear.ch/t/no-need-to-move-out-from-eoa-to-pq-in-one-transaction/26495), a walkthrough of Hegotá’s one-transaction EOA migration via default code and frame transactions.',
+  '[Consensus Layer upgrade for January 7, 2027](https://blog.ethereum.org/en/2026/12/29/cl-upgrade-jan727), the December 29, 2026 Ethereum Foundation announcement pausing automatic attester slashings (EIP-8560).',
+  '[No need to move out: from EOA to PQ in one transaction](https://ethresear.ch/t/no-need-to-move-out-from-eoa-to-pq-in-one-transaction/26495), a walkthrough of Bogotá’s one-transaction EOA migration via default code and frame transactions.',
   '[PQAI #2: Cryptographic War Mode](https://blog.ethereum.org/2026/12/08/pqai-2), the December 8, 2026 Ethereum Foundation update targeting Q1 2027.',
   `[A security warning about the BN254 curve](${BN254_ADVISORY.url}), the December 6, 2026 Ethereum Foundation advisory.`,
   `[BN254 flows tracker](${BN254_FLOWS_PATH}), live deposit and withdrawal flows across affected privacy protocols since the December 6 advisory.`,

@@ -84,15 +84,20 @@ describe(simulate.name, () => {
     expect(simulate([expiry, expiry, SELF_VERIFY]).invalid?.frame).toEqual(1)
   })
 
-  it('relays self-paying transactions after proof and expiry frames', () => {
+  it('relays self-paying and self-deploy transactions after proof and expiry frames', () => {
     const expiry: FrameSpec = { mode: 'VERIFY', target: 'expiry' }
-    const verdict = simulate([PROOF, PROOF, expiry, SELF_VERIFY, CALL])
-    expect(verdict.mempool?.relayed).toEqual(true)
+    expect(
+      simulate([PROOF, PROOF, expiry, SELF_VERIFY, CALL]).mempool?.relayed,
+    ).toEqual(true)
+    expect(
+      simulate([PROOF, expiry, DEPLOY, SELF_VERIFY, CALL]).mempool?.relayed,
+    ).toEqual(true)
   })
 
-  it('does not relay deploy, paymaster, or split-approval prefixes', () => {
+  it('does not relay duplicate deploy, arbitrary default, paymaster, or split-approval prefixes', () => {
     const prefixes: FrameSpec[][] = [
-      [DEPLOY, SELF_VERIFY],
+      [DEPLOY, DEPLOY, SELF_VERIFY],
+      [{ mode: 'DEFAULT', target: 'contract' }, SELF_VERIFY],
       [ONLY_VERIFY, PAY],
       [DEPLOY, ONLY_VERIFY, PAY],
       [ONLY_VERIFY, { ...PAY, target: 'sender' }],
@@ -136,6 +141,9 @@ describe(simulate.name, () => {
     // An expiry frame's first access is cold (3,000 gas).
     expect(relayed(secp(31), [expiry, SELF_VERIFY])).toEqual(true)
     expect(relayed(secp(32), [expiry, SELF_VERIFY])).toEqual(false)
+    // A deploy frame pays cold factory access (3,000) plus EIP-8038 CREATE_ACCESS (12,000).
+    expect(relayed(secp(27), [DEPLOY, SELF_VERIFY])).toEqual(true)
+    expect(relayed(secp(28), [DEPLOY, SELF_VERIFY])).toEqual(false)
   })
 
   it('does not relay a VERIFY frame after the validation prefix', () => {

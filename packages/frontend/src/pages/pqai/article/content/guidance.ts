@@ -50,7 +50,7 @@ const SPHINCS_REPO: Source = {
 
 const LEAN_SPHINCS_GEAS_GAS: Source = {
   label: 'ethereum/lean-sphincs README (Geas gas)',
-  href: 'https://github.com/ethereum/lean-sphincs/blob/395169fc92c7c378aa7f39ef9c06af38a2ace67c/README.md',
+  href: 'https://github.com/ethereum/lean-sphincs/blob/f563f22fd4c0b08921627a74915a1b9e7422285d/README.md',
 }
 
 const ZK_CATALOG: Source = { label: 'ZK catalog', href: '/zk-catalog' }
@@ -123,7 +123,7 @@ export const APP_PATTERNS: AppPattern[] = [
     examples: 'Token permits, Permit2, signed swap orders, meta-transactions.',
     primitive: 'ECDSA',
     actionShort: 'Support ERC-1271 and ERC-7913 alongside ecrecover.',
-    risk: 'A contract that relies solely on ecrecover will reject signatures from migrated post-quantum accounts, and until EIP-8151, scheduled for Hegotá, activates, it will keep accepting signatures forged from those accounts’ retired secp256k1 keys.',
+    risk: 'A contract that relies solely on ecrecover will reject signatures from migrated post-quantum accounts, and until EIP-8151, scheduled for Bogotá, activates, it will keep accepting signatures forged from those accounts’ retired secp256k1 keys.',
     today:
       'Add support for ERC-1271 (contract-based signature verification) and ERC-7913 (for signers that do not have an Ethereum address).',
     sources: [erc(1271), erc(7913), eip(8151)],
@@ -134,7 +134,7 @@ export const APP_PATTERNS: AppPattern[] = [
     actionShort: 'Make the signature verification scheme swappable.',
     risk: 'Committee members are typically identified by elliptic-curve keys (most often secp256k1 addresses, or BLS keys over BN254 or BLS12-381). Anyone who can forge their signatures can spoof oracle prices or bridge messages.',
     today:
-      'Make the verifier swappable via an upgrade or pluggable contract. In plain EVM code, upstream ethereum/lean-sphincs reports ~80.8k warm execution gas on Prague, 80,783 to 80,861 measured, for its 160-bit Geas verifier, versus ~146,000 gas in our local benchmarks for SLH-DSA-SHA2-128-24 and 3,000 for ecrecover. Under Glamsterdam’s 64-gas/byte calldata floor (EIP-7976), signature bytes dominate cost: ~433,000 gas for 6,772-byte leanSPHINCS, or 469,912 gas with full calldata, versus ~247,000 for 3,856-byte SLH-DSA. Current verifiers remain under audit. Meanwhile, committee members can rotate keys after every signature.',
+      'Make the verifier swappable via an upgrade or pluggable contract. In plain EVM code, upstream ethereum/lean-sphincs reports ~80.8k warm execution gas on Prague, 80,783 to 80,861 measured, for its 160-bit Geas verifier, versus ~146,000 gas in our local benchmarks for SLH-DSA-SHA2-128-24 and 3,000 for ecrecover. Under Glamsterdam’s 64-gas/byte calldata floor (EIP-7976), signature bytes dominate cost: ~433,000 gas for 6,772-byte leanSPHINCS, or 469,912 gas with full calldata, versus ~247,000 for 3,856-byte SLH-DSA. The leanSPHINCS verifier is under audit, while the SLH-DSA implementation is an unaudited research prototype. Meanwhile, committee members can rotate keys after every signature.',
     later:
       'With frame transactions, committee signatures travel in proof frames verified natively (23,500 gas for 160-bit leanSPHINCS) and checked via HASCLAIM.',
     sources: [
@@ -155,7 +155,7 @@ export const APP_PATTERNS: AppPattern[] = [
     today:
       'Review defence in depth now: check whether your verifier can be replaced, who controls upgrades, and what timelock protects users. Track withdrawals across [Tornado Cash](/privacy/projects/tornado-cash), [RAILGUN](/privacy/projects/railgun), and [Privacy Pools](/privacy/projects/privacy-pools) in our [BN254 flows tracker](/privacy/bn254-flows). There is still no cheap onchain post-quantum replacement: zkVMs like [SP1](/zk-catalog/sp1turbo), [RISC Zero](/zk-catalog/risc0), and [OpenVM](/zk-catalog/openvmprover) already prove hash-based STARKs internally and wrap them in BN254 only to save gas. The only direct onchain STARK verifier in our ZK catalog is StarkWare’s ([Starknet](/layer2s/projects/starknet), [Paradex](/layer2s/projects/paradex)), which splits one proof across 12 transactions (~5.7M gas today, ~10.0M under Glamsterdam’s EIP-7976 and EIP-8037 pricing) versus ~241,000 gas for a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call (181,000 for pairings). Direct Groth16 privacy pools will need to rewrite circuits for a hash-based proof system.',
     later:
-      'Nothing scheduled for Hegotá reduces onchain STARK verification costs. EIP-8288 (targeted for the fork after Hegotá) reserves a slot for protocol-verified STARK proofs but leaves the format unspecified. A separate research proposal explores letting contracts verify that a transaction carries a proof for their own circuit without running a full verifier in the EVM.',
+      'Nothing scheduled for Bogotá reduces onchain STARK verification costs. EIP-8288 (targeted for a later upgrade) reserves a slot for protocol-verified STARK proofs but leaves the format unspecified. A separate research proposal explores letting contracts verify that a transaction carries a proof for their own circuit without running a full verifier in the EVM.',
     sources: [
       {
         label: 'BN254 security warning (6 Dec 2026)',
@@ -187,7 +187,7 @@ export const APP_PATTERNS: AppPattern[] = [
     actionShort: 'Support adding a post-quantum signer.',
     risk: 'Passkeys use the P-256 elliptic curve, which is just as vulnerable to Shor’s algorithm as secp256k1.',
     today:
-      'Allow accounts to register a second signer so users can attach a post-quantum key alongside their passkey and switch over later. Standalone EVM verifiers take ~80.8k warm gas for 160-bit leanSPHINCS or ~146,000 for SLH-DSA-SHA2-128-24, and remain under audit. Under Glamsterdam’s calldata floor, signature bytes alone set a ~433,000-gas floor for leanSPHINCS or ~247,000 for SLH-DSA, absorbing execution.',
+      'Allow accounts to register a second signer so users can attach a post-quantum key alongside their passkey and switch over later. Standalone EVM verifiers take ~80.8k warm gas for 160-bit leanSPHINCS (under audit) or ~146,000 for SLH-DSA-SHA2-128-24 (unaudited prototype). Under Glamsterdam’s calldata floor, signature bytes alone set a ~433,000-gas floor for leanSPHINCS or ~247,000 for SLH-DSA, absorbing execution.',
     later:
       'In frame transactions, 160-bit leanSPHINCS signatures verify natively for 23,500 gas.',
     sources: [SPHINCS_REPO, LEAN_SPHINCS_GEAS_GAS, eip(7976), eip(8141)],
@@ -200,7 +200,7 @@ export const APP_PATTERNS: AppPattern[] = [
     risk: 'KZG commitments rely on BLS12-381 pairings and a trusted setup. A quantum attacker could recover the trusted setup’s secret from its public parameters and open any blob commitment to arbitrary fake data, tricking contracts that rely on the point-evaluation precompile.',
     today: 'No action yet: the Ethereum protocol must replace KZG first.',
     later:
-      'EIP-8479 proposes a hash-based replacement targeted after Hegotá. It does not yet specify how smart contracts query blob contents, so plan to update your blob-verification logic once that interface is defined.',
+      'EIP-8479 proposes a hash-based replacement targeted after Bogotá and Izar. It does not yet specify how smart contracts query blob contents, so plan to update your blob-verification logic once that interface is defined.',
     sources: [
       eip(4844),
       pr(12604, 8479),
@@ -217,7 +217,7 @@ export const APP_PATTERNS: AppPattern[] = [
     today:
       'No action yet: Ethereum’s consensus layer continues signing with BLS until it migrates to hash-based signatures.',
     later:
-      'If your contract verifies beacon chain state, PQ Orbit (EIP-8558) removes sync committees entirely, so light clients built on them will need a protocol redesign rather than just a new signature verifier. Direct verification of PQ Orbit core votes is drafted in EIP-8566.',
-    sources: [eip(8558), pr(13007, 8566)],
+      'If your contract verifies beacon chain state, PQ Orbit (EIP-8558) removes sync committees entirely, so light clients built on them will need a protocol redesign rather than just a new signature verifier. Direct verification of PQ Orbit core votes is drafted in EIP-8576.',
+    sources: [eip(8558), eip(8576)],
   },
 ]
