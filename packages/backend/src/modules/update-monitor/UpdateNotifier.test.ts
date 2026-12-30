@@ -1,17 +1,20 @@
 import { Logger } from '@l2beat/backend-tools'
-import type { ProjectService } from '@l2beat/config'
+import type { Project, ProjectService } from '@l2beat/config'
 import type { Database } from '@l2beat/database'
 import type { DiscoveryDiff } from '@l2beat/discovery'
 import { DISCORD_MAX_MESSAGE_LENGTH, type DiscordClient } from '@l2beat/shared'
 import {
   ChainSpecificAddress,
+  EthereumAddress,
   formatAsAsciiTable,
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
+import { renderProjectMarkdown } from './api/view/DashboardMarkdown'
 import type { UpdateMessagesService } from './UpdateMessagesService'
 import {
+  canTrackedTxsBeAffected,
   type DailyReminderChainEntry,
   generateTemplatizedStatus,
   UpdateNotifier,
@@ -339,8 +342,8 @@ describe(UpdateNotifier.name, () => {
           {
             params: {
               formula: 'functionCall',
-              address: ChainSpecificAddress(
-                'eth:0x1234567890123456789012345678901234567890',
+              address: EthereumAddress(
+                '0x1234567890123456789012345678901234567890',
               ),
               selector: '0x12345678',
             },
@@ -429,8 +432,8 @@ describe(UpdateNotifier.name, () => {
           {
             params: {
               formula: 'functionCall',
-              address: ChainSpecificAddress(
-                'eth:0x9999999999999999999999999999999999999999',
+              address: EthereumAddress(
+                '0x9999999999999999999999999999999999999999',
               ),
               selector: '0x12345678',
             },
@@ -674,4 +677,143 @@ describe(UpdateNotifier.name, () => {
       )
     })
   })
+})
+
+describe(canTrackedTxsBeAffected.name, () => {
+  const TRACKED = EthereumAddress('0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2')
+  const OTHER = EthereumAddress('0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48')
+
+  type Params =
+    Project<'trackedTxsConfig'>['trackedTxsConfig'][number]['params']
+
+  const byAddress: Params[] = [
+    {
+      formula: 'functionCall',
+      address: TRACKED,
+      selector: '0x12345678',
+      signature: 'function foo()',
+    },
+    {
+      formula: 'sharedBridge',
+      address: TRACKED,
+      selector: '0x12345678',
+      signature: 'function foo(uint256)',
+      firstParameter: 1,
+    },
+    {
+      formula: 'sharpSubmission',
+      address: TRACKED,
+      selector: '0x12345678',
+      programHashes: [],
+    },
+  ]
+
+  for (const params of byAddress) {
+    describe(params.formula, () => {
+      it('matches the same address on ethereum', async () => {
+        expect(await check([params], [`eth:${TRACKED}`])).toEqual(true)
+      })
+
+      it('does not match the same address on another chain', async () => {
+        expect(await check([params], [`arb1:${TRACKED}`])).toEqual(false)
+      })
+
+      it('does not match another address on ethereum', async () => {
+        expect(await check([params], [`eth:${OTHER}`])).toEqual(false)
+      })
+    })
+  }
+
+  describe('transfer', () => {
+    const from = OTHER
+    const to = TRACKED
+
+    it('matches on from and on to', async () => {
+      const params: Params = { formula: 'transfer', from, to }
+      expect(await check([params], [`eth:${from}`])).toEqual(true)
+      expect(await check([params], [`eth:${to}`])).toEqual(true)
+    })
+
+    it('does not match from or to on another chain', async () => {
+      const params: Params = { formula: 'transfer', from, to }
+      expect(await check([params], [`arb1:${from}`, `oeth:${to}`])).toEqual(
+        false,
+      )
+    })
+
+    it('matches only on to when from is not set', async () => {
+      const params: Params = { formula: 'transfer', to }
+      expect(await check([params], [`eth:${from}`])).toEqual(false)
+      expect(await check([params], [`eth:${to}`])).toEqual(true)
+    })
+  })
+
+  it('matches when any of the diffs and any of the configs match', async () => {
+    const other: Params = { formula: 'transfer', to: EthereumAddress.random() }
+    expect(
+      await check(
+        [other, ...byAddress],
+        [`arb1:${TRACKED}`, `eth:${OTHER}`, `eth:${TRACKED}`],
+      ),
+    ).toEqual(true)
+  })
+
+  it('ignores the case the address was written in', async () => {
+    expect(await check(byAddress, [`eth:${TRACKED.toLowerCase()}`])).toEqual(
+      true,
+    )
+  })
+
+  it('returns false when there are no diffs', async () => {
+    expect(await check(byAddress, [])).toEqual(false)
+  })
+
+  it('returns false when there is no tracked txs config', async () => {
+    expect(await check(undefined, [`eth:${TRACKED}`])).toEqual(false)
+    expect(await check([], [`eth:${TRACKED}`])).toEqual(false)
+  })
+
+  it('is shown as Yes on the project page', async () => {
+    const diff = toDiffs([`eth:${TRACKED}`])
+    const trackedTxsAffected = await canTrackedTxsBeAffected(
+      mockProjectService(byAddress),
+      'project-a',
+      diff,
+    )
+
+    const markdown = renderProjectMarkdown(
+      { name: 'project-a', changes: { diff, trackedTxsAffected } },
+      false,
+    )
+
+    expect(markdown).toInclude('- **Tracked txs affected**: Yes')
+  })
+
+  function check(params: Params[] | undefined, addresses: string[]) {
+    return canTrackedTxsBeAffected(
+      mockProjectService(params),
+      'project-a',
+      toDiffs(addresses),
+    )
+  }
+
+  function toDiffs(addresses: string[]): DiscoveryDiff[] {
+    return addresses.map((address) => ({
+      name: 'Contract',
+      address: ChainSpecificAddress(address),
+      addressType: 'Contract',
+      diff: [{ key: 'A', before: '1', after: '2' }],
+    }))
+  }
+
+  function mockProjectService(params: Params[] | undefined) {
+    return mockObject<ProjectService>({
+      getProject: mockFn().resolvesTo(
+        params && {
+          id: ProjectId('project-a'),
+          trackedTxsConfig: params.map((params) => ({ params })),
+        },
+      ),
+    })
+  }
 })
