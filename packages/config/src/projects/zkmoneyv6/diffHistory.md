@@ -1,3 +1,64 @@
+Generated with discovered.json: 0x6f57e54584aac965795dc122f453ed56acbe5b29
+
+# Diff at Wed, 30 Dec 2026 18:37:30 GMT:
+
+- id: 186d2488
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@2573fc6de5a44765600f70641ec306d922c21ead block: 1798555660
+- current timestamp: 1798655782
+
+## Description
+
+Refunds of withdrawals to another chain wait in single-use escrows that only their owner can empty.
+
+## Watched changes
+
+```diff
+    contract RecoveryEscrowFactory (eth:0xF13702e9Acf36C65a69ff896738d9a6cb9155028) [zkmoney/v6/RecoveryEscrowFactory] {
+    +++ description: Recovers refunds of withdrawals to another chain that Across could not complete. Each refund waits at an address derived from a salted commitment to its owner. Only the owner's signature can move it, and recovering publishes the owner's address.
+      type:
+-        "EOA"
++        "Contract"
+      proxyType:
+-        "EOA"
++        "immutable"
+      name:
++        "RecoveryEscrowFactory"
+      template:
++        "zkmoney/v6/RecoveryEscrowFactory"
+      sourceHashes:
++        ["0x50402a2b7514865b5221c180fa554fda261d91384abe20725b6b93a93443a1a5"]
+      description:
++        "Recovers refunds of withdrawals to another chain that Across could not complete. Each refund waits at an address derived from a salted commitment to its owner. Only the owner's signature can move it, and recovering publishes the owner's address."
+      deployerAddress:
++        "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4"
+      sinceTimestamp:
++        1798635131
+      sinceBlock:
++        26743236
+      values:
++        {"$bytecodeAddresses":["eth:0x3D602d80600A3D3981F3363d3d373d3D3D363d73","eth:0xa02D1185ff3C678FC822E60120504f346E35E466"],"$immutable":true,"$precompiles":["ecrecover"],"IMPLEMENTATION":"eth:0xa02D1185ff3C678FC822E60120504f346E35E466"}
+      implementationNames:
++        {"eth:0xF13702e9Acf36C65a69ff896738d9a6cb9155028":"RecoveryEscrowFactory"}
+      category:
++        {"name":"Local Infrastructure","priority":5}
+    }
+```
+
+```diff
++   Status: CREATED
+    contract RecoveryEscrow (eth:0xa02D1185ff3C678FC822E60120504f346E35E466) [zkmoney/v6/RecoveryEscrow]
+    +++ description: RecoveryEscrow implementation. A clone holds a refund in ETH or a token until the RecoveryEscrowFactory sends it to the address its owner signed.
+```
+
+## Source code changes
+
+```diff
+.../projects/zkmoneyv6/.flat/RecoveryEscrow.sol    |  481 +++
+ .../zkmoneyv6/.flat/RecoveryEscrowFactory.sol      | 4472 ++++++++++++++++++++
+ 2 files changed, 4953 insertions(+)
+```
+
 Generated with discovered.json: 0x7d8f6c4136f9b6b9185d8c270ae36a7fea99cac0
 
 # Diff at Tue, 29 Dec 2026 15:07:37 GMT:

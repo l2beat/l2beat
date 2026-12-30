@@ -1,7 +1,7 @@
 {
   "name": "zkmoneyv6",
-  "timestamp": 1798555660,
-  "configHash": "0xcf8131af60dec52ebcf3c95999e8ac55f4021364b0ba49a33be9595a48acde5d",
+  "timestamp": 1798655782,
+  "configHash": "0xad3e23a39e7b28ad287f61d89f7685842f5f6d2921ef9970d911f3c63ab7d958",
   "entries": [
     {
       "name": "ForwardingTable",
@@ -320,13 +320,13 @@
       "sinceTimestamp": 1796993867,
       "sinceBlock": 26607118,
       "values": {
-        "_$cachedAvailable": "59950270000000000000",
+        "_$cachedAvailable": "59980270000000000000",
         "_$freezeArchive": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "_$freezeCheckpointCount": 0,
         "_$freezeCheckpointNumber": 0,
         "_$freezeEpochNumber": 0,
         "_$frozen": false,
-        "_$lastUpdatedTime": 1798287923,
+        "_$lastUpdatedTime": 1798562135,
         "$bytecodeAddresses": [
           "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
           "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
@@ -1177,7 +1177,7 @@
           "eth:0xFa3Eb0bea439F1Dccc317946Ca11fB3E2d61A666"
         ],
         "$immutable": true,
-        "balance": "11402500090789405329184",
+        "balance": "17392829940780620639341",
         "owner": "eth:0xF20076E445e159B17fF3aaAAC567dc4b2e45FB8c",
         "spenderConfigs": [
           {
@@ -1934,12 +1934,12 @@
         "configSetter": "eth:0xd8dAD38BAc0800DA621AD3585577B1382491443D",
         "FEE_CONTROLLER": "eth:0xfEeC0FEE579Be52a5409cd75a42bCc9E6b149EF8",
         "maxReleaseLength": 20,
-        "nonce": 4,
+        "nonce": 6,
         "owner": "eth:0x000000000000000000000000000000000000dEaD",
-        "releaseCost": { "total": "6352148104968218658326", "fee": 0 },
+        "releaseCost": { "total": "5990329849991215310157", "fee": 0 },
         "resource": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
         "resourceRecipient": "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C",
-        "threshold": "6352148104968218658326",
+        "threshold": "5990329849991215310157",
         "TOKEN_JAR": "eth:0x65b63F30380bcCB1B9bA8594e71DCB32A2A0B8F8"
       },
       "fieldMeta": { "owner": { "severity": "MEDIUM" } },
@@ -2022,6 +2022,32 @@
       },
       "implementationNames": {
         "eth:0x9A7cB6392306A15C48F0DC34475b7cA6bdE3D2E4": "OxidePortal"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "RecoveryEscrow",
+      "address": "eth:0xa02D1185ff3C678FC822E60120504f346E35E466",
+      "type": "Contract",
+      "template": "zkmoney/v6/RecoveryEscrow",
+      "sourceHashes": [
+        "0x13d4c8c2b6129d925915911ded34a6b5371c4334cfee3ba3878b2d54ff4a2cf2"
+      ],
+      "proxyType": "immutable",
+      "description": "RecoveryEscrow implementation. A clone holds a refund in ETH or a token until the RecoveryEscrowFactory sends it to the address its owner signed.",
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1798635131,
+      "sinceBlock": 26743236,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+          "eth:0xEeeeeeeEEEeEEeeEEeeEEeEEEEEeeEEEeeEeEeed",
+          "eth:0xF13702e9Acf36C65a69ff896738d9a6cb9155028"
+        ],
+        "$immutable": true
+      },
+      "implementationNames": {
+        "eth:0xa02D1185ff3C678FC822E60120504f346E35E466": "RecoveryEscrow"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -2270,7 +2296,7 @@
         "FEE_ASSET": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
         "FEE_JUICE_PORTAL": "eth:0x534361be805CA30Bdb6404eC5E6cDAFFB3E9f3b3",
         "FEE_POOL": "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C",
-        "fundableBalance": "11402500090789405329184",
+        "fundableBalance": "17392829940780620639341",
         "L2_BENEFICIARY": "0x15cd6b14759b315baf74cd8f5934fa951ad9a2336e2968038835e84e1261612b",
         "MIN_FUNDABLE_BALANCE": "1000000000000000000000",
         "REGISTRY": "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
@@ -2413,13 +2439,13 @@
       "sinceTimestamp": 1793015927,
       "sinceBlock": 26276712,
       "values": {
-        "_$cachedAvailable": "98950400000000000000000",
+        "_$cachedAvailable": "99999990000000000000000",
         "_$freezeArchive": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "_$freezeCheckpointCount": 0,
         "_$freezeCheckpointNumber": 0,
         "_$freezeEpochNumber": 0,
         "_$frozen": false,
-        "_$lastUpdatedTime": 1798554863,
+        "_$lastUpdatedTime": 1798648859,
         "$bytecodeAddresses": [
           "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
           "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
@@ -2435,7 +2461,7 @@
         "$precompiles": ["ecrecover"],
         "FROZEN_DEPOSITS_REFUND_VERIFIER": "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3",
         "FROZEN_NOTES_REFUND_VERIFIER": "eth:0x880F3C8356A930522896A7c539157D4c87F95377",
-        "getCurrentAvailable": "99867066666666666666344",
+        "getCurrentAvailable": "100000000000000000000000",
         "GLOBAL_LIMIT": "100000000000000000000000",
         "INBOX": "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
         "L2_TOKEN": "0x11d2bed21a36289fd6f6a6af93a546b5be7115caf957f0f700f42d56e25fe0a3",
@@ -2653,7 +2679,7 @@
         "$precompilesIncomplete": true,
         "AZTEC": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
         "ETH_USD_FEED": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
-        "quote": "6179369866684301550897",
+        "quote": "6158916977693028737051",
         "RECIPIENT": "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C",
         "REGISTRY": "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
         "ROLLUP": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
@@ -2938,6 +2964,33 @@
       },
       "implementationNames": {
         "eth:0xE80d96eB67c620b0708E1949fd2a79fdACa553aE": "HonkVerifier"
+      },
+      "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "name": "RecoveryEscrowFactory",
+      "address": "eth:0xF13702e9Acf36C65a69ff896738d9a6cb9155028",
+      "type": "Contract",
+      "template": "zkmoney/v6/RecoveryEscrowFactory",
+      "sourceHashes": [
+        "0x50402a2b7514865b5221c180fa554fda261d91384abe20725b6b93a93443a1a5"
+      ],
+      "proxyType": "immutable",
+      "description": "Recovers refunds of withdrawals to another chain that Across could not complete. Each refund waits at an address derived from a salted commitment to its owner. Only the owner's signature can move it, and recovering publishes the owner's address.",
+      "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
+      "sinceTimestamp": 1798635131,
+      "sinceBlock": 26743236,
+      "values": {
+        "$bytecodeAddresses": [
+          "eth:0x3D602d80600A3D3981F3363d3d373d3D3D363d73",
+          "eth:0xa02D1185ff3C678FC822E60120504f346E35E466"
+        ],
+        "$immutable": true,
+        "$precompiles": ["ecrecover"],
+        "IMPLEMENTATION": "eth:0xa02D1185ff3C678FC822E60120504f346E35E466"
+      },
+      "implementationNames": {
+        "eth:0xF13702e9Acf36C65a69ff896738d9a6cb9155028": "RecoveryEscrowFactory"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
@@ -4637,6 +4690,14 @@
       "function refundUnprocessedDeposit(tuple(address executor, bytes userPayload, bytes relayerPayload, uint256 amount, bytes32 siloedNullifier, bytes32 messageHash, uint256 messageLeafIndex, bytes proof, bytes teeSignature) _args)",
       "function withdraw(tuple(tuple(address executor, bytes32 userPayloadHash, uint256 amount, uint256 proverTip, uint256 randomness) content, bytes userPayload, bytes relayerPayload, uint256 epochNumber, uint256 numCheckpointsInEpoch, uint256 leafIndex, bytes32[] path, uint256 checkpointNumber, bytes32 withdrawalId, bytes teeSignature) _args)"
     ],
+    "eth:0xa02D1185ff3C678FC822E60120504f346E35E466": [
+      "error RecoveryEscrow__EmptyBalance()",
+      "error RecoveryEscrow__EthTransferFailed()",
+      "error RecoveryEscrow__NotFactory()",
+      "error SafeERC20FailedOperation(address token)",
+      "event EscrowRecovered(address indexed token, address indexed target, uint256 amount)",
+      "function recover(address _token, address _target)"
+    ],
     "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3": [
       "constructor()",
       "function verify(bytes, bytes32[]) view returns (bool)"
@@ -5292,6 +5353,16 @@
       "error ValueGeLimbMax()",
       "function verify(bytes proof, bytes32[] publicInputs) view returns (bool verified)"
     ],
+    "eth:0xF13702e9Acf36C65a69ff896738d9a6cb9155028": [
+      "error FailedDeployment()",
+      "error InsufficientBalance(uint256 balance, uint256 needed)",
+      "error RecoveryAuthLib__InvalidSignature()",
+      "error RecoveryAuthLib__RecoveryCommitmentMismatch()",
+      "error RecoveryAuthLib__RecoveryExpired(uint256 deadline)",
+      "function IMPLEMENTATION() view returns (address)",
+      "function escrowOf(bytes32 _recoveryCommitment) view returns (address)",
+      "function recover(bytes32 _recoverySalt, address _account, bytes _signature, address _target, address _token, uint256 _deadline)"
+    ],
     "eth:0xF15780eB45c49a7cB4FB0BF178D3DaF0F1D68c8a": [
       "constructor()",
       "function verify(bytes, bytes32[]) view returns (bool)"
@@ -5465,6 +5536,8 @@
     "zkmoney/v6/OxidePortal": "0xc9f4f58ed25afad57e5cf29e60c45f2d87f4a95b2c408d125b2a600d1bef7cf3",
     "zkmoney/v6/PlainWithdrawalExecutor": "0x5aa1c243f12fc7fa0fd4a54d9eb43953e5f71d24687ce67229ab66503d2bf7e1",
     "zkmoney/v6/PortalFactory": "0xcdc6543f13492cc8ec9cb965f8515c8eba9a3592bb5c3263eb3ff8bb0d82daa6",
+    "zkmoney/v6/RecoveryEscrow": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
+    "zkmoney/v6/RecoveryEscrowFactory": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "zkmoney/v6/RegistrationControllerByFactory": "0xa691ea914e5159cae077e90b35cec1e5e2cde1c9e47e508b729a4cbbdc2c4603",
     "zkmoney/v6/RegistrationSIPA": "0xd2c68e7858153cdb3b7db447ee96d8da53d3eb8e68e1f66fb3a24eb53d6cc67c",
     "zkmoney/v6/ResolverVerifier": "0xccb5dc01ed678aced2fde148961ca1688b05f0cd8f4dd92bf3f62a7b508df33b",
@@ -5477,8 +5550,8 @@
     "zkmoney/v6/UnprocessedDepositRefundVerifier": "0x7597d2213cb07f1cfca0eab680b611acc813f6c9e7849accbff64abd84fd7f0d",
     "zkmoney/v6/UserOpSIPA": "0xd2c68e7858153cdb3b7db447ee96d8da53d3eb8e68e1f66fb3a24eb53d6cc67c"
   },
-  "usedBlockNumbers": { "ethereum": 26736665 },
-  "permissionsConfigHash": "0x60af572e0aba85cf62d6943e6680a48186e760796145c9644673be6a46f79588",
+  "usedBlockNumbers": { "ethereum": 26744942 },
+  "permissionsConfigHash": "0xce02b14bbfdcd86196efba3157afde1d26f36395c28d20d03a366e9208db5084",
   "permissions": {
     "eth:0x04Ffc6aD66934937737DD5Fea303bd0903B7625e": {
       "receivedPermissions": [

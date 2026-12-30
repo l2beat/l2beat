@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "RecoveryEscrow",
+  "category": "core",
+  "description": "RecoveryEscrow implementation. A clone holds a refund in ETH or a token until the RecoveryEscrowFactory sends it to the address its owner signed."
+}
