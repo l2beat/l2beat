@@ -4,6 +4,7 @@ import type {
 } from '@l2beat/config'
 import type { ReceiptLog } from '@l2beat/shared'
 import { EthereumAddress, type Log } from '@l2beat/shared-pure'
+import { utils } from 'ethers'
 import type {
   PrivacyRelayerActivityExtractResult,
   PrivacyRpcContext,
@@ -12,7 +13,6 @@ import { ERC20_TRANSFER_TOPIC } from '../utils/erc20'
 import { zkMoneyInterface } from './abi'
 import {
   findOperationWindow,
-  parseTransfer,
   parseTransfers,
   type TokenTransfer,
 } from './operation'
@@ -92,6 +92,7 @@ export function extractZkMoneyStablecoinWithdrawalRelayer(
  * tip first and splits the rest between recipients and adapters that swap,
  * bridge or save it. A tip counts only when it goes to the operation executor,
  * since a first transfer elsewhere can also be a payout without a tip.
+ * A recipient paid only in ETH leaves no transfer and is not recognized.
  */
 export function extractZkMoneyMultiStepWithdrawalRelayer(
   portalEvent: Log,
@@ -103,27 +104,32 @@ export function extractZkMoneyMultiStepWithdrawalRelayer(
     params,
     context,
     (transfers, amount, logs) => {
+      const [first] = transfers
       const paid = transfers.reduce(
         (sum, transfer) => sum + transfer.amount,
         0n,
       )
-      if (paid !== amount) return undefined
-      const tip =
-        transfers[0]?.to === params.operationExecutor ? transfers[0] : undefined
-      // Adapters pay out in any token, so whoever received one is a recipient.
-      const recipients = logs
-        .filter(isErc20Transfer)
-        .map(parseTransfer)
-        .filter((transfer) => transfer.logIndex !== tip?.logIndex)
-        .map((transfer) => transfer.to)
-      return { recipients, tip }
+      if (first === undefined || paid !== amount) return undefined
+      const tip = first.to === params.operationExecutor ? first : undefined
+      // Earlier logs can still forward the tip of a previous withdrawal.
+      const payoutLogs = logs.filter((log) =>
+        tip ? log.logIndex > tip.logIndex : log.logIndex >= first.logIndex,
+      )
+      return { recipients: findTransferRecipients(payoutLogs), tip }
     },
   )
 }
 
-/** NFT transfers share the topic but index the token id as a third argument. */
-function isErc20Transfer(log: ReceiptLog): boolean {
-  return log.topics[0] === ERC20_TRANSFER_TOPIC && log.topics.length === 3
+/**
+ * Adapters pay out in any token, so whoever receives one is a recipient. Any
+ * contract can emit such a log, so this reads the topic and decodes nothing.
+ */
+function findTransferRecipients(logs: ReceiptLog[]): EthereumAddress[] {
+  return logs.flatMap(({ topics: [topic, , to] }) =>
+    topic === ERC20_TRANSFER_TOPIC && to !== undefined
+      ? [EthereumAddress(utils.hexDataSlice(to, 12))]
+      : [],
+  )
 }
 
 function findStablecoinRecipient(

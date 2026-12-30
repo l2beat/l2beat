@@ -1,4 +1,5 @@
 import { expect } from 'earl'
+import { ERC20_TRANSFER_TOPIC } from '../utils/erc20'
 import { ReceiptLogCache } from '../utils/ReceiptLogCache'
 import {
   extractZkMoneyMultiStepWithdrawalRelayer,
@@ -377,6 +378,7 @@ function extractStablecoin(
 }
 
 describe(extractZkMoneyMultiStepWithdrawalRelayer.name, () => {
+  const MAX_WORD = `0x${'ff'.repeat(32)}`
   const portalEvent = withdrawal(1, { logIndex: 9 })
   const payout = [
     transfer(PORTAL, WITHDRAWAL_EXECUTOR, 100n, { logIndex: 1 }),
@@ -411,6 +413,47 @@ describe(extractZkMoneyMultiStepWithdrawalRelayer.name, () => {
     })
 
     expect(await extractMultiStep(portalEvent, rpc)).toEqual(undefined)
+  })
+
+  it('ignores the tip a batched withdrawal before it forwards', async () => {
+    const second = withdrawal(2, { logIndex: 14 })
+    const rpc = mockZkMoneyRpc({
+      target: ADAPTER,
+      receipt: [
+        ...payout,
+        transfer(OPERATION_EXECUTOR, BOB, 10n, { logIndex: 10 }),
+        transfer(PORTAL, WITHDRAWAL_EXECUTOR, 100n, { logIndex: 11 }),
+        transfer(WITHDRAWAL_EXECUTOR, OPERATION_EXECUTOR, 10n, {
+          logIndex: 12,
+        }),
+        transfer(WITHDRAWAL_EXECUTOR, ALICE, 90n, { logIndex: 13 }),
+        second,
+        transfer(OPERATION_EXECUTOR, BOB, 10n, { logIndex: 15 }),
+      ],
+    })
+
+    expect(await extractMultiStep(second, rpc)).toEqual({ relayerAddress: BOB })
+  })
+
+  it('does not decode transfer logs of unknown contracts', async () => {
+    const malformed = {
+      ...transfer(PSM_POCKET, ALICE, 1n, { logIndex: 6 }, ADAPTER),
+      topics: [ERC20_TRANSFER_TOPIC, MAX_WORD, MAX_WORD],
+      data: '0x',
+    }
+    const rpc = mockZkMoneyRpc({
+      target: OPERATION_EXECUTOR,
+      receipt: [
+        ...payout.slice(0, -1),
+        malformed,
+        portalEvent,
+        transfer(OPERATION_EXECUTOR, BOB, 10n, { logIndex: 10 }),
+      ],
+    })
+
+    expect(await extractMultiStep(portalEvent, rpc)).toEqual({
+      relayerAddress: BOB,
+    })
   })
 
   it('leaves a first transfer to another address unattributed', async () => {

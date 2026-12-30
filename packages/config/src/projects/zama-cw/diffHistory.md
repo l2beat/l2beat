@@ -9,7 +9,7 @@ Generated with discovered.json: 0x47cc84b2d7eb1cfa740ebe6ee10cd5cfc7899bab
 
 ## Description
 
-One KMS node's transaction sender runs MetaMask's smart account code through EIP-7702. Its role is the same.
+The ConfidentialSwap market maker 0xD872…30fe runs MetaMask's smart account code through EIP-7702.
 
 ## Watched changes
 

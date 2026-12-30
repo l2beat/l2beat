@@ -40,7 +40,7 @@ Tacit also serves an app at tacit.finance, which has gift links and moves in ETH
 
 The app reads the chain from Ethereum endpoints: Tacit's, three public ones and those in an onchain registry that the Tacit Operations Multisig fills. It rebuilds every block from Ethereum's logs and compares the result with the chain contract. With "Trust only my own node" in the settings, one node of yours replaces all of them. A page opened from disk forgets its settings when it closes, and a saved settings file brings them back.
 
-Spends, fee quotes and address lookups go to the leaders the user has switched on, by default only Tacit's. Tacit's forwarders carry these requests sealed. They see the user's IP but not the request, and the leader sees the request but not the IP. A leader the user adds by its URL is reached directly and sees both. Tacit's node passes waiting spends on to a second leader.
+Spends, fee quotes and address lookups go to the leaders the user has switched on, by default only Tacit's. Tacit's forwarders carry these requests sealed. They see the user's IP but not the request, and the leader sees the request but not the IP. If no forwarder answers, public Nostr relays carry the sealed requests. With those down too, the app reads fees from the leader directly, which shows it the IP, and asks before it sends a spend directly. A leader the user adds by its URL is reached directly and sees both. Tacit's node passes waiting spends on to a second leader.
 
 ### Swaps
 

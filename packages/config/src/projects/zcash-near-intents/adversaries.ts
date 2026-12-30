@@ -244,7 +244,7 @@ export const zcashNearIntentsAdversaries = definePrivacyAdversaries({
   advice: [
     {
       name: 'Set up',
-      text: `Turn on Tor and Private queries in Vizor before its first sync. In Vizor's settings, choose a PIR server and a lightwalletd server from different operators. Run any sync that catches up more than seven months of blocks, such as a restore, through an ${adviceLink('IP-hiding route', 'routes')}.`,
+      text: `Turn on Tor and Private queries in Vizor before its first sync. In Vizor's settings, enter a custom endpoint run by neither Valar Group nor Zcash Labs, so lightwalletd and the PIR server have different operators. Run any sync that catches up more than seven months of blocks, such as a restore, through an ${adviceLink('IP-hiding route', 'routes')}.`,
       against: ['networkObserver'],
     },
     {
