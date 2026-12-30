@@ -45,6 +45,23 @@ describe(SourcifyClient.name, () => {
       expect(source.rootFile).toEqual(undefined)
     })
 
+    it('returns constructor arguments without the 0x prefix', async () => {
+      const args =
+        '0000000000000000000000000882477e7895bdc5cea7cb1552ed914ab157fe56'
+      for (const constructorArguments of [`0x${args}`, args]) {
+        const client = clientReturning({
+          ...response('contracts/Proxy.sol:Proxy', {
+            'contracts/Proxy.sol': 'contract Proxy {}',
+          }),
+          creationBytecode: { transformationValues: { constructorArguments } },
+        })
+
+        const source = await client.getContractSource(EthereumAddress.random())
+
+        expect(source.constructorArguments).toEqual(args)
+      }
+    })
+
     it('returns an unverified source on a chain sourcify does not support', async () => {
       const httpClient = mockObject<HttpClient>({
         fetchRaw: mockFn().resolvesToOnce({

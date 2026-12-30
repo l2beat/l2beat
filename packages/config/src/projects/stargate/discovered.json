@@ -1,7 +1,7 @@
 {
   "name": "stargate",
-  "timestamp": 1797890876,
-  "configHash": "0x363c3969d8d4f73632c73e9fce9b1ba695bf1435d9336244b989e7c199962733",
+  "timestamp": 1798013548,
+  "configHash": "0xae1fd525a70c7ae889e0874042ed8d54094ce313647c11f583507687d32e25ac",
   "entries": [
     {
       "name": "TokenMessagingArbitrum",
@@ -94,14 +94,14 @@
         "owner": "arb1:0x184257d5b9e25A12D1dCafB697bFAaFE0F5CA150",
         "planner": "arb1:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": "2347887378000000000000",
+        "poolBalance": "2350115805000000000000",
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "arb1:0x0000000000000000000000000000000000000000",
         "treasurer": "arb1:0x146c8e409C113ED87C6183f4d25c50251DFfbb3a",
-        "treasuryFee": 136925977,
-        "tvl": "24704550000000000000"
+        "treasuryFee": 137016266,
+        "tvl": "24700400000000000000"
       },
       "implementationNames": {
         "arb1:0xA45B5130f36CDcA45667738e2a258AB09f4A5f7F": "StargatePoolNative"
@@ -153,13 +153,13 @@
         "owner": "arb1:0x184257d5b9e25A12D1dCafB697bFAaFE0F5CA150",
         "planner": "arb1:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": 1073058400030,
+        "poolBalance": 984433146100,
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "arb1:0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
         "treasurer": "arb1:0x146c8e409C113ED87C6183f4d25c50251DFfbb3a",
-        "treasuryFee": 13722375588,
+        "treasuryFee": 13751112116,
         "tvl": 74123921140
       },
       "implementationNames": {
@@ -207,14 +207,14 @@
         "owner": "base:0x7c20d58Cb9f3F3CF73b79a3fBDA3fFf412D7D82D",
         "planner": "base:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": 3335136040332,
+        "poolBalance": 3337637826258,
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "base:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "treasurer": "base:0xd47b03ee6d86Cf251ee7860FB2ACf9f91B9fD4d7",
-        "treasuryFee": 14394202802,
-        "tvl": 33983743980
+        "treasuryFee": 14405926074,
+        "tvl": 33983693980
       },
       "implementationNames": {
         "base:0x27a16dc786820B16E5c9028b75B99F6f604b5d26": "StargatePoolUSDC"
@@ -321,14 +321,14 @@
         "owner": "base:0x7c20d58Cb9f3F3CF73b79a3fBDA3fFf412D7D82D",
         "planner": "base:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": "756415407000000000000",
+        "poolBalance": "703754683000000000000",
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "base:0x0000000000000000000000000000000000000000",
         "treasurer": "base:0xd47b03ee6d86Cf251ee7860FB2ACf9f91B9fD4d7",
-        "treasuryFee": 122345381,
-        "tvl": "92875955000000000000"
+        "treasuryFee": 122464792,
+        "tvl": "92875698000000000000"
       },
       "implementationNames": {
         "base:0xdc181Bd607330aeeBEF6ea62e03e5e1Fb4B6F7C7": "StargatePoolNative"
@@ -367,9 +367,13 @@
       "name": "LayerZero Executor",
       "address": "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059",
       "type": "Contract",
-      "unverified": true,
+      "template": "layerzero/LayerZeroExecutor",
+      "sourceHashes": [
+        "0x4a43bdaa7c21f911802bc9e3457cf5fef469f43b372ea6944d53823caf2f53f2",
+        "0x6891a8076175399ab81d0c341d602a7f434c139a76a7b651648bd5ec324062ce"
+      ],
       "proxyType": "EIP1967 proxy",
-      "description": "Upgradeable contract referenced as an executor by LayerZero message libraries. Its current implementation is unverified, so execution and fee handling cannot be checked against source.",
+      "description": "Contract that can be used to execute LayerZero message payloads at the destination. Also manages fee logic, gas drop and permissioned addresses who can call this contract.",
       "deployerAddress": "eth:0x9F403140Bc0574D7d36eA472b82DAa1Bbd4eF327",
       "sinceTimestamp": 1706308043,
       "sinceBlock": 19093746,
@@ -400,11 +404,20 @@
             ["eth:0x1Ed8E51E8AB2A00B2805aEcf2C6aC0BB6521eaE0"]
           ]
         ],
-        "$upgradeCount": 4
+        "$upgradeCount": 4,
+        "allowlistSize": 0,
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "defaultMultiplierBps": 12000,
+        "endpoint": "eth:0x1a44076050125825900e736c501f859c50fE728c",
+        "localEidV2": 30101,
+        "paused": false,
+        "priceFeed": "eth:0xC03f31fD86a9077785b7bCf6598Ce3598Fa91113",
+        "receiveUln301": "eth:0x245B6e8FFE9ea5Fc301e32d16F66bD4C2123eEfC",
+        "workerFeeLib": "eth:0x4e9C57FD2Bd0f47C43F2D62642C1b05894fb9ed0"
       },
       "implementationNames": {
         "eth:0x173272739Bd7Aa6e4e214714048a9fE699453059": "OptimizedTransparentUpgradeableProxy",
-        "eth:0x1Ed8E51E8AB2A00B2805aEcf2C6aC0BB6521eaE0": ""
+        "eth:0x1Ed8E51E8AB2A00B2805aEcf2C6aC0BB6521eaE0": "Executor"
       }
     },
     {
@@ -786,13 +799,13 @@
         "owner": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413",
         "planner": "eth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": "2504072324000000000000",
+        "poolBalance": "2596092551000000000000",
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "eth:0x0000000000000000000000000000000000000000",
         "treasurer": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
-        "treasuryFee": 76252680,
+        "treasuryFee": 76287578,
         "tvl": "189957441000000000000"
       },
       "implementationNames": {
@@ -846,7 +859,7 @@
         "owner": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413",
         "planner": "eth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": 2374582258657,
+        "poolBalance": 3143185228657,
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
@@ -916,13 +929,13 @@
         "owner": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413",
         "planner": "eth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": 1896048885450,
+        "poolBalance": 2251250817099,
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
         "treasurer": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
-        "treasuryFee": 342253760423,
+        "treasuryFee": 343536726042,
         "tvl": 909361920498
       },
       "implementationNames": {
@@ -1283,13 +1296,13 @@
         "owner": "eth:0xBE634B030FEAaB661300667EaF82510a3a025413",
         "planner": "eth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": 37743191050889,
+        "poolBalance": 37926236592233,
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
         "treasurer": "eth:0x1041D127b2d4BC700F0F563883bC689502606918",
-        "treasuryFee": 319968139839,
+        "treasuryFee": 320093525689,
         "tvl": 1094429874577
       },
       "implementationNames": {
@@ -1517,14 +1530,14 @@
         "owner": "oeth:0xec230013182261343F235B8c92b443f90A8A3c86",
         "planner": "oeth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": 1983037868319,
+        "poolBalance": 2037866923315,
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "oeth:0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
         "treasurer": "oeth:0x644abb1e17291b4403966119d15Ab081e4a487e9",
-        "treasuryFee": 5456559534,
-        "tvl": 1306580497647
+        "treasuryFee": 5487376684,
+        "tvl": 1306579330521
       },
       "implementationNames": {
         "oeth:0xcE8CcA271Ebc0533920C83d39F417ED6A0abB7D0": "StargatePoolUSDC"
@@ -1575,14 +1588,14 @@
         "owner": "oeth:0xec230013182261343F235B8c92b443f90A8A3c86",
         "planner": "oeth:0xe37f7c80ceD04c4F243C0Fd04A5510D663CB88b5",
         "plannerFee": 0,
-        "poolBalance": "227580830000000000000",
+        "poolBalance": "203992913000000000000",
         "sharedDecimals": 6,
         "stargateType": 0,
         "status": 1,
         "token": "oeth:0x0000000000000000000000000000000000000000",
         "treasurer": "oeth:0x644abb1e17291b4403966119d15Ab081e4a487e9",
-        "treasuryFee": 56779678,
-        "tvl": "14531535000000000000"
+        "treasuryFee": 56792648,
+        "tvl": "14516535000000000000"
       },
       "implementationNames": {
         "oeth:0xe8CDF27AcD73a434D661C84887215F7598e7d0d3": "StargatePoolNative"
@@ -2312,6 +2325,69 @@
       "function messageLibType() pure returns (uint8)",
       "function supportsInterface(bytes4 interfaceId) view returns (bool)",
       "function version() pure returns (uint64 major, uint8 minor, uint8 endpointVersion)"
+    ],
+    "eth:0x1Ed8E51E8AB2A00B2805aEcf2C6aC0BB6521eaE0": [
+      "error Transfer_NativeFailed(address _to, uint256 _value)",
+      "error Transfer_ToAddressIsZero()",
+      "error Worker_NotAllowed()",
+      "error Worker_OnlyMessageLib()",
+      "error Worker_RoleRenouncingDisabled()",
+      "event DstConfigSet(tuple(uint32 dstEid, uint64 lzReceiveBaseGas, uint64 lzComposeBaseGas, uint16 multiplierBps, uint128 floorMarginUSD, uint128 nativeCap)[] params)",
+      "event Initialized(uint8 version)",
+      "event NativeDropApplied(tuple(uint32 srcEid, bytes32 sender, uint64 nonce) origin, uint32 dstEid, address oapp, tuple(address receiver, uint256 amount)[] params, bool[] success)",
+      "event Paused(address account)",
+      "event PriceFloorWhitelistSet(address indexed sender, bool whitelisted)",
+      "event ReceiveUln301Set(address receiveUln301)",
+      "event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole)",
+      "event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender)",
+      "event SetDefaultMultiplierBps(uint16 multiplierBps)",
+      "event SetPriceFeed(address priceFeed)",
+      "event SetSupportedOptionTypes(uint32 dstEid, uint8[] optionTypes)",
+      "event SetWorkerLib(address workerLib)",
+      "event Unpaused(address account)",
+      "event Withdraw(address lib, address to, uint256 amount)",
+      "function DEFAULT_ADMIN_ROLE() view returns (bytes32)",
+      "function allowlistSize() view returns (uint64)",
+      "function assignJob(uint32 _dstEid, address _sender, uint256 _calldataSize, bytes _options) returns (uint256 fee)",
+      "function assignJob(address _sender, bytes _options) returns (uint256 fee)",
+      "function compose302(address _from, address _to, bytes32 _guid, uint16 _index, bytes _message, bytes _extraData, uint256 _gasLimit) payable",
+      "function defaultMultiplierBps() view returns (uint16)",
+      "function dstConfig(uint32 dstEid) view returns (uint64 lzReceiveBaseGas, uint16 multiplierBps, uint128 floorMarginUSD, uint128 nativeCap, uint64 lzComposeBaseGas)",
+      "function endpoint() view returns (address)",
+      "function execute301(bytes _packet, uint256 _gasLimit)",
+      "function execute302(tuple(address receiver, tuple(uint32 srcEid, bytes32 sender, uint64 nonce) origin, bytes32 guid, bytes message, bytes extraData, uint256 gasLimit) _executionParams) payable",
+      "function getFee(uint32 _dstEid, address _sender, uint256 _calldataSize, bytes _options) view returns (uint256 fee)",
+      "function getFee(address _sender, bytes _options) view returns (uint256 fee)",
+      "function getRoleAdmin(bytes32 role) view returns (bytes32)",
+      "function getSupportedOptionTypes(uint32 _eid) view returns (uint8[])",
+      "function grantRole(bytes32 role, address account)",
+      "function hasAcl(address _sender) view returns (bool)",
+      "function hasRole(bytes32 role, address account) view returns (bool)",
+      "function initialize(address _endpoint, address _receiveUln301, address[] _messageLibs, address _priceFeed, address _roleAdmin, address[] _admins)",
+      "function localEidV2() view returns (uint32)",
+      "function nativeDrop(tuple(uint32 srcEid, bytes32 sender, uint64 nonce) _origin, uint32 _dstEid, address _oapp, tuple(address receiver, uint256 amount)[] _nativeDropParams, uint256 _nativeDropGasLimit) payable",
+      "function nativeDropAndExecute301(tuple(uint32 srcEid, bytes32 sender, uint64 nonce) _origin, tuple(address receiver, uint256 amount)[] _nativeDropParams, uint256 _nativeDropGasLimit, bytes _packet, uint256 _gasLimit) payable",
+      "function nativeDropAndExecute302(tuple(address receiver, uint256 amount)[] _nativeDropParams, uint256 _nativeDropGasLimit, tuple(address receiver, tuple(uint32 srcEid, bytes32 sender, uint64 nonce) origin, bytes32 guid, bytes message, bytes extraData, uint256 gasLimit) _executionParams) payable",
+      "function onUpgrade(address _receiveUln301)",
+      "function paused() view returns (bool)",
+      "function priceFeed() view returns (address)",
+      "function priceFloorWhitelist(address sender) view returns (bool whitelisted)",
+      "function receiveUln301() view returns (address)",
+      "function renounceRole(bytes32, address) pure",
+      "function revokeRole(bytes32 role, address account)",
+      "function setDefaultMultiplierBps(uint16 _multiplierBps)",
+      "function setDstConfig(tuple(uint32 dstEid, uint64 lzReceiveBaseGas, uint64 lzComposeBaseGas, uint16 multiplierBps, uint128 floorMarginUSD, uint128 nativeCap)[] _params)",
+      "function setPaused(bool _paused)",
+      "function setPriceFeed(address _priceFeed)",
+      "function setPriceFloorWhitelist(tuple(address sender, bool whitelisted)[] _params)",
+      "function setReceiveUln301(address _receiveUln301)",
+      "function setSupportedOptionTypes(uint32 _eid, uint8[] _optionTypes)",
+      "function setWorkerFeeLib(address _workerFeeLib)",
+      "function supportsInterface(bytes4 interfaceId) view returns (bool)",
+      "function withdrawFee(address _lib, address _to, uint256 _amount)",
+      "function withdrawToken(address _token, address _to, uint256 _amount)",
+      "function workerFeeLib() view returns (address)"
     ],
     "eth:0x268Ca24DAefF1FaC2ed883c598200CcbB79E931D": [
       "constructor(string _lpTokenName, string _lpTokenSymbol, address _token, uint8 _tokenDecimals, uint8 _sharedDecimals, address _endpoint, address _owner)",
@@ -3825,6 +3901,7 @@
     "layerzero/BlockedMessageLib": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c",
     "layerzero/DVN": "0x7e32d155099463e0fda9ec88f537f011145ca152add753ebb469484a9c01c391",
     "layerzero/EndpointV2": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
+    "layerzero/LayerZeroExecutor": "0x4c43c18e37be06b94b24a05a820a5fb26dbf23cce63bf20d4217cf905b5ad81b",
     "layerzero/OneSigMultisig": "0xc11771171058a9b7b769e672624ae0e1bc69bd278173d8b2fd0260d666354861",
     "layerzero/ReadLib1002": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
     "layerzero/ReceiveUln302": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
@@ -3839,10 +3916,10 @@
     "stargate/Treasurer": "0x893e4b5c910be84ccc45d870bef75de4b3fc748040df291137faab3705c83c24"
   },
   "usedBlockNumbers": {
-    "arbitrum": 535485058,
-    "base": 73502506,
-    "ethereum": 26681647,
-    "optimism": 161146049
+    "arbitrum": 535920844,
+    "base": 74115866,
+    "ethereum": 26691821,
+    "optimism": 161207385
   },
   "permissionsConfigHash": "0xe25e658279365224729f72f676f37ee370191d23ccf332cd3df9afba8301ae0d",
   "permissions": {

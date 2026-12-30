@@ -3,5 +3,11 @@
     "hash": "0x914fbceaba4b6418a09bd2104433bfcb47eed119a783154a8f7f6301c06a6d2b",
     "address": "eth:0xfE9AB78eD4f9f3DbB168d9f5E5213d78605C9805",
     "blockNumber": 24539253
+  },
+  "LayerZero Executor_v2.sol": {
+    "hash": "0x6891a8076175399ab81d0c341d602a7f434c139a76a7b651648bd5ec324062ce",
+    "address": "eth:0x1Ed8E51E8AB2A00B2805aEcf2C6aC0BB6521eaE0",
+    "chain": "ethereum",
+    "blockNumber": 26681648
   }
 }

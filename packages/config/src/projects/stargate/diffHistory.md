@@ -1,3 +1,58 @@
+Generated with discovered.json: 0x118392b43de1f2c7ac5e9146b2616a3a85070d85
+
+# Diff at Wed, 23 Dec 2026 08:13:36 GMT:
+
+- id: fecf71eb
+- author: Luca Donno (<donnoh99@gmail.com>)
+- comparing to: main@883586fdf0bb8fdd10c5a25bdf7284c0317ad603 block: 1797890876
+- current timestamp: 1798013548
+
+## Description
+
+The implementation the Executor was upgraded to in October is now read as verified: it is an exact match on Sourcify, which Ethereum discovery asks when Etherscan has no source. Compared to the previous implementation, admins can exempt senders from the USD fee floor and can set the V1 receive library (`receiveUln301`) without an upgrade.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797890876 (main branch discovery), not current.
+
+```diff
+    contract LayerZero Executor (eth:0x173272739Bd7Aa6e4e214714048a9fE699453059) [layerzero/LayerZeroExecutor] {
+    +++ description: Contract that can be used to execute LayerZero message payloads at the destination. Also manages fee logic, gas drop and permissioned addresses who can call this contract.
+      unverified:
+-        true
+      description:
+-        "Upgradeable contract referenced as an executor by LayerZero message libraries. Its current implementation is unverified, so execution and fee handling cannot be checked against source."
++        "Contract that can be used to execute LayerZero message payloads at the destination. Also manages fee logic, gas drop and permissioned addresses who can call this contract."
+      values.allowlistSize:
++        0
+      values.DEFAULT_ADMIN_ROLE:
++        "0x0000000000000000000000000000000000000000000000000000000000000000"
+      values.defaultMultiplierBps:
++        12000
+      values.endpoint:
++        "eth:0x1a44076050125825900e736c501f859c50fE728c"
+      values.localEidV2:
++        30101
+      values.paused:
++        false
+      values.priceFeed:
++        "eth:0xC03f31fD86a9077785b7bCf6598Ce3598Fa91113"
+      values.receiveUln301:
++        "eth:0x245B6e8FFE9ea5Fc301e32d16F66bD4C2123eEfC"
+      values.workerFeeLib:
++        "eth:0x4e9C57FD2Bd0f47C43F2D62642C1b05894fb9ed0"
+      implementationNames.eth:0x1Ed8E51E8AB2A00B2805aEcf2C6aC0BB6521eaE0:
+-        ""
++        "Executor"
+      template:
++        "layerzero/LayerZeroExecutor"
+      sourceHashes:
++        ["0x4a43bdaa7c21f911802bc9e3457cf5fef469f43b372ea6944d53823caf2f53f2","0x6891a8076175399ab81d0c341d602a7f434c139a76a7b651648bd5ec324062ce"]
+    }
+```
+
 Generated with discovered.json: 0x2c1d0d204ca441e803adc07a48017973c4f2dd57
 
 # Diff at Mon, 21 Dec 2026 22:09:00 GMT:

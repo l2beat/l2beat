@@ -124,6 +124,10 @@ export class CombiningEtherscanClient implements IEtherscanClient {
   }
 }
 
+// A verified source counts from any explorer. An unverified answer counts only
+// if the first explorer answered: when it is down, a fallback that does not know
+// the contract cannot say the contract is unverified. A fallback that is down
+// does not overrule the first explorer's answer, so its outage stops no run.
 async function findSource(
   rankedClients: RankedClient[],
   address: EthereumAddress,
@@ -131,7 +135,8 @@ async function findSource(
   failures?: string[],
 ): Promise<ContractSource | undefined> {
   let lastUnverified: ContractSource | undefined
-  for (const { explorer, client } of rankedClients) {
+  let firstFailed = false
+  for (const [rank, { explorer, client }] of rankedClients.entries()) {
     try {
       const source = await client.getContractSource(address, options)
       if (source.isVerified) {
@@ -139,12 +144,13 @@ async function findSource(
       }
       lastUnverified = source
     } catch (error) {
+      firstFailed ||= rank === 0
       // The explorer's type, without its URL
       const type = explorer.slice(0, explorer.indexOf(':'))
       failures?.push(`${type}: ${describeFailure(error)}`)
     }
   }
-  return lastUnverified
+  return firstFailed ? undefined : lastUnverified
 }
 
 /**

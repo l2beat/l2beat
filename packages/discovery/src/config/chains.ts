@@ -34,7 +34,10 @@ export const chains: ChainConfig[] = [
     chainId: 1,
     shortName: 'eth',
     multicall: getMulticall3Config(14353601),
-    explorer: { type: 'etherscan' },
+    // Sourcify only for contracts Etherscan has not verified. It also serves
+    // partial matches (the bytecode matches but the metadata hash, and so the
+    // original source text, does not), which count as verified.
+    explorer: [{ type: 'etherscan' }, { type: 'sourcify' }],
     coingeckoPlatform: 'ethereum',
   },
   {
