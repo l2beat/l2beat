@@ -8,7 +8,7 @@ export function UnitSourceView({
 }) {
   const lines = source.split('\n')
   return (
-    <div className="overflow-x-auto bg-surface-primary font-mono text-xs leading-5">
+    <div className="overflow-x-auto bg-surface-primary font-mono text-[11px] leading-[18px]">
       <table className="border-collapse">
         <tbody>
           {lines.map((line, i) => (

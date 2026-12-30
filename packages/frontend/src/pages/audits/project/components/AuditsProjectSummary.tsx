@@ -1,12 +1,9 @@
 import { formatInteger } from '@l2beat/shared-pure'
 import {
-  AUDITS_READING_MODE_META,
-  type AuditsReadingMode,
-} from '~/components/audits/AuditsReadingMode'
-import {
   formatShare,
   UNCOUNTED_UNITS_NOTE,
 } from '~/components/audits/auditStatus'
+import { CoverageInterval } from '~/components/audits/CoverageInterval'
 import {
   Tooltip,
   TooltipContent,
@@ -17,7 +14,6 @@ import type {
   AuditsProjectCodeNumbers,
   AuditsProjectDetails,
 } from '~/server/features/audits/types'
-import { cn } from '~/utils/cn'
 
 type Props = Pick<
   AuditsProjectDetails,
@@ -35,149 +31,116 @@ type Numbers = AuditsProjectCodeNumbers
 const FULLY_AUDITED_TOOLTIP = `Share of the critical contracts whose whole deployed source, every unit of every file, is identical to audited code. Contracts without verified source count as not covered. ${UNCOUNTED_UNITS_NOTE}`
 const LINES_TOOLTIP = `Deployed lines identical to an audited version: every line of identical units plus the unchanged lines of differing units. ${UNCOUNTED_UNITS_NOTE}`
 
-/**
- * The two shares under every reading at once: the protocol's own code read
- * strictly and read relaxed side by side, and the strict reading with
- * library code as a smaller line under them. A project without a scope has
- * no readings and shows its base numbers.
- */
+function contractShare(numbers: Numbers) {
+  return { covered: numbers.fullyCoveredContracts, total: numbers.contracts }
+}
+
 export function AuditsProjectSummary(props: Props) {
   const { scope, verifiers } = props
+  const strict = scope?.strict.projectCode
+  const relaxed = scope?.relaxed.projectCode
+  const withLibraries = scope?.strict.coverage.lines
   return (
     <>
-      {scope ? (
-        <>
-          <div className="grid gap-3 md:grid-cols-2">
-            <Reading mode="protocolOnly" numbers={scope.strict.projectCode} />
-            <Reading mode="relaxed" numbers={scope.relaxed.projectCode} />
-          </div>
-          <SmallReading
-            mode="withLibs"
-            numbers={{ ...scope.strict, contracts: props.contracts }}
-          />
-        </>
-      ) : (
-        <div className="rounded-lg bg-surface-secondary p-4 md:p-6">
-          <Shares numbers={props} />
-        </div>
-      )}
+      <div className="grid gap-4 md:grid-cols-2">
+        <Metric
+          label="Line coverage"
+          unit="lines"
+          tooltip={LINES_TOOLTIP}
+          withLibraries={withLibraries}
+        >
+          {strict && relaxed ? (
+            <CoverageInterval
+              strict={strict.coverage.lines}
+              relaxed={relaxed.coverage.lines}
+            />
+          ) : (
+            formatShare(
+              props.coverage.lines.covered,
+              props.coverage.lines.total,
+            )
+          )}
+        </Metric>
+        <Metric
+          label="Fully audited contracts"
+          unit="contracts"
+          tooltip={FULLY_AUDITED_TOOLTIP}
+          withLibraries={
+            scope && {
+              covered: scope.strict.fullyCoveredContracts,
+              total: props.contracts,
+            }
+          }
+        >
+          {strict && relaxed ? (
+            <CoverageInterval
+              metric="contracts"
+              strict={contractShare(strict)}
+              relaxed={contractShare(relaxed)}
+            />
+          ) : (
+            formatShare(props.fullyCoveredContracts, props.contracts)
+          )}
+        </Metric>
+      </div>
       {verifiers > 0 && <VerifiersNote verifiers={verifiers} />}
     </>
   )
 }
 
-function Reading({
-  mode,
-  numbers,
-}: {
-  mode: AuditsReadingMode
-  numbers: Numbers
-}) {
-  return (
-    <div className="rounded-lg bg-surface-secondary p-4 md:p-6">
-      <ReadingLabel mode={mode} className="mb-3 font-bold text-base" />
-      <Shares numbers={numbers} />
-    </div>
-  )
-}
-
-function Shares({ numbers }: { numbers: Numbers }) {
-  const { lines } = numbers.coverage
-  return (
-    <div className="grid grid-cols-2 gap-4">
-      <Share label="Fully audited contracts" tooltip={FULLY_AUDITED_TOOLTIP}>
-        {formatShare(numbers.fullyCoveredContracts, numbers.contracts)}
-      </Share>
-      <Share
-        label="Lines identical to audited"
-        tooltip={LINES_TOOLTIP}
-        note={`of ${formatInteger(lines.total)} lines`}
-      >
-        {formatShare(lines.covered, lines.total)}
-      </Share>
-    </div>
-  )
-}
-
-function Share({
+function Metric({
   label,
+  unit,
   tooltip,
-  note,
+  withLibraries,
   children,
 }: {
   label: string
+  unit: 'lines' | 'contracts'
   tooltip: string
-  note?: string
+  withLibraries?: { covered: number; total: number }
   children: React.ReactNode
 }) {
   return (
     <div>
-      <div className="flex items-center gap-1.5 text-label-value-13">
-        {label}
-        <Tooltip>
-          <TooltipTrigger aria-label="More info">
-            <InfoIcon className="size-3.5" />
-          </TooltipTrigger>
-          <TooltipContent>{tooltip}</TooltipContent>
-        </Tooltip>
-      </div>
-      <div className="mt-0.5 font-bold text-2xl leading-8 md:text-[28px] md:leading-9">
+      <div className="rounded-lg bg-surface-secondary/60 p-4 md:p-5">
+        <h3 className="mb-3 flex items-center gap-1.5 font-bold text-base">
+          {label}
+          <Tooltip>
+            <TooltipTrigger aria-label={`About ${label.toLowerCase()}`}>
+              <InfoIcon className="size-3.5" />
+            </TooltipTrigger>
+            <TooltipContent>{tooltip}</TooltipContent>
+          </Tooltip>
+        </h3>
         {children}
       </div>
-      {note && <div className="text-2xs text-secondary">{note}</div>}
-    </div>
-  )
-}
-
-/** The reading that also counts library code, on one quieter line. */
-function SmallReading({
-  mode,
-  numbers,
-}: {
-  mode: AuditsReadingMode
-  numbers: Numbers
-}) {
-  const { lines } = numbers.coverage
-  return (
-    <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 px-1 text-[13px]">
-      <ReadingLabel mode={mode} className="font-medium" />
-      <span>
-        Fully audited contracts{' '}
-        <span className="font-bold">
-          {formatShare(numbers.fullyCoveredContracts, numbers.contracts)}
-        </span>
-      </span>
-      <span>
-        Lines identical to audited{' '}
-        <span className="font-bold">
-          {formatShare(lines.covered, lines.total)}
-        </span>{' '}
-        <span className="text-2xs text-secondary">
-          of {formatInteger(lines.total)} lines
-        </span>
-      </span>
-    </div>
-  )
-}
-
-function ReadingLabel({
-  mode,
-  className,
-}: {
-  mode: AuditsReadingMode
-  className?: string
-}) {
-  return (
-    <div className={cn('flex items-center gap-1.5', className)}>
-      {AUDITS_READING_MODE_META[mode].label}
-      <Tooltip>
-        <TooltipTrigger aria-label="More info">
-          <InfoIcon className="size-3.5" />
-        </TooltipTrigger>
-        <TooltipContent className="max-w-[320px]">
-          {AUDITS_READING_MODE_META[mode].description}
-        </TooltipContent>
-      </Tooltip>
+      {withLibraries && (
+        <div className="mt-3 flex items-center justify-between gap-2 px-4 md:px-5">
+          <span className="flex items-center gap-1.5 font-medium text-sm">
+            Strict with libraries
+            <Tooltip>
+              <TooltipTrigger
+                aria-label={`About ${label.toLowerCase()} with libraries`}
+              >
+                <InfoIcon className="size-3.5" />
+              </TooltipTrigger>
+              <TooltipContent className="max-w-80">
+                The strict reading includes well-known external libraries in
+                this calculation.{' '}
+                {withLibraries.covered.toLocaleString('en-US')} of{' '}
+                {withLibraries.total.toLocaleString('en-US')}{' '}
+                {unit === 'lines'
+                  ? 'lines match audited code.'
+                  : 'contracts are fully audited.'}
+              </TooltipContent>
+            </Tooltip>
+          </span>
+          <span className="font-bold text-lg tabular-nums">
+            {formatShare(withLibraries.covered, withLibraries.total)}
+          </span>
+        </div>
+      )}
     </div>
   )
 }

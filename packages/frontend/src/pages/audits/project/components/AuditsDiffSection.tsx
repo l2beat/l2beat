@@ -172,6 +172,16 @@ export function AuditsDiffSection({
   )
   return (
     <>
+      <aside className="mb-4 rounded-lg bg-surface-secondary p-4 text-sm">
+        <h3 className="mb-1 font-bold">Critical contracts</h3>
+        <p>
+          Critical contracts can affect user funds, withdrawals or protocol
+          upgrades. We compare their verified onchain source with audited code
+          where a match exists. The diff excludes unverified contracts, ZK
+          verifiers and external programs such as ZK circuits and other proof
+          system programs.
+        </p>
+      </aside>
       <p className="mb-3 text-paragraph-15">
         Percentages show the share of deployed lines identical to audited code.
         Removed lines can still appear at 100%.

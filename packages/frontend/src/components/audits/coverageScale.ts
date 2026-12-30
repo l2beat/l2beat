@@ -59,3 +59,13 @@ function niceStep(raw: number): number {
   }
   return 10 * magnitude
 }
+
+// Adding one keeps a fully matched project at the baseline on a log axis.
+export function sparklineFraction(value: number, sharedMax: number) {
+  return Math.log1p(value) / Math.log1p(Math.max(1, sharedMax))
+}
+
+// Keep at least the top quartile visible and expand to include lower readings.
+export function intervalFloor(strictShare: number) {
+  return Math.min(75, 25 * Math.floor(strictShare * 4))
+}

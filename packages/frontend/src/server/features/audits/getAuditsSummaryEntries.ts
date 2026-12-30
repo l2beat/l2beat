@@ -32,10 +32,6 @@ export async function getAuditsSummaryEntries(): Promise<AuditsSummaryEntry[]> {
   const now = UnixTime.now()
 
   const entries = projects.map((project): AuditsSummaryEntry => {
-    // The table shows the strict reading where a project has a scope: only
-    // code an audit report explicitly includes counts, as on the project
-    // page. See
-    // docs/superpowers/specs/2026-11-17-audit-scope-explicitness-design.md.
     const strict =
       project.auditScope &&
       coverageUnderReading(project.auditCoverage, project.auditScope, 'strict')
@@ -80,6 +76,15 @@ export async function getAuditsSummaryEntries(): Promise<AuditsSummaryEntry[]> {
     return {
       id: project.id,
       slug: project.slug,
+      projectType: project.scalingInfo
+        ? project.scalingInfo.layer === 'layer2'
+          ? 'Layer 2'
+          : 'Layer 3'
+        : project.privacyInfo
+          ? 'Privacy'
+          : project.defiInfo
+            ? 'DeFi'
+            : 'Other',
       name: project.name,
       shortName: project.shortName,
       icon: manifest.getUrl(`/icons/${project.slug}.png`),
@@ -95,8 +100,18 @@ export async function getAuditsSummaryEntries(): Promise<AuditsSummaryEntry[]> {
       sharedReportsCount: model.matched.size - matchedOwn,
       discoveryTimestamp: model.coverage.discoveredAt,
       timeline: toAuditsSummaryTimeline(timeline),
+      relaxedHistory: relaxedModel
+        ? toSummaryCoverageHistory(
+            getAuditsCoverageHistory(
+              relaxedModel.coverage,
+              project.id,
+              relaxedModel.stackCollection,
+              project.auditScope,
+              'relaxed',
+            ),
+          )
+        : null,
       coverageHistory: toSummaryCoverageHistory(
-        // The same code and reading as the columns beside it.
         getAuditsCoverageHistory(
           model.coverage,
           project.id,

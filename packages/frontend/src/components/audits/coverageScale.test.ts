@@ -3,6 +3,8 @@ import {
   getCoverageTrendColor,
   getValueDomain,
   getValueTicks,
+  intervalFloor,
+  sparklineFraction,
 } from './coverageScale'
 
 describe(getValueDomain.name, () => {
@@ -40,5 +42,24 @@ describe(getCoverageTrendColor.name, () => {
     expect(getCoverageTrendColor(100, 50)).toEqual('var(--positive)')
     expect(getCoverageTrendColor(100, 100)).toEqual('var(--positive)')
     expect(getCoverageTrendColor(100, 150)).toEqual('var(--negative)')
+  })
+})
+
+describe(sparklineFraction.name, () => {
+  it('keeps zero at the baseline even for flat histories', () => {
+    expect(sparklineFraction(0, 0)).toEqual(0)
+  })
+  it('uses the same log scale across projects and readings', () => {
+    expect(sparklineFraction(9, 99)).toEqual(0.5)
+    expect(sparklineFraction(0, 99)).toEqual(0)
+    expect(sparklineFraction(99, 99)).toEqual(1)
+  })
+})
+
+describe(intervalFloor.name, () => {
+  it('includes the lowest share and leaves space for complete coverage', () => {
+    expect([0, 0.49, 0.74, 0.75, 1].map(intervalFloor)).toEqual([
+      0, 25, 50, 75, 75,
+    ])
   })
 })

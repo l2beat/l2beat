@@ -37,7 +37,7 @@ export function ContractList({
   return (
     <nav
       aria-label="Security perimeter"
-      className="shrink-0 overflow-y-auto overscroll-contain border-divider bg-surface-secondary/30 max-md:max-h-44 max-md:border-b md:w-[35%] md:max-w-[360px] md:border-r"
+      className="shrink-0 overflow-y-auto overscroll-contain border-divider bg-surface-secondary/30 max-md:max-h-44 max-md:border-b md:w-[28%] md:max-w-[280px] md:border-r"
     >
       {[...chains].map((chain) => {
         const entries = rows.filter((r) => r.contract.chain === chain)
@@ -89,8 +89,10 @@ export function ContractList({
                               : 'bg-positive',
                     )}
                   />
-                  <span className="wrap-anywhere min-w-0 font-medium">
-                    {contract.name.replace(/([a-z])([A-Z])/g, '$1\u200b$2')}
+                  <span className="min-w-0 font-medium">
+                    <span className="block truncate" title={contract.name}>
+                      {contract.name}
+                    </span>
                     <span className="sr-only"> {label}</span>
                     {major > 0 && (
                       <span
@@ -111,7 +113,9 @@ export function ContractList({
             })}
             {zk.map((v) => (
               <div key={v.address} className="px-3 py-2 text-[13px]">
-                {v.name}
+                <div className="truncate" title={v.name}>
+                  {v.name}
+                </div>
                 <div className="text-secondary text-xs">
                   ZK verifier{DOT_SEPARATOR}Not tracked yet
                 </div>

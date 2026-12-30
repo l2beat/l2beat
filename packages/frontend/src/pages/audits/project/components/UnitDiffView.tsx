@@ -30,7 +30,7 @@ export function UnitDiffView({
   const lines = source.split('\n')
   let cursor = startLine
   return (
-    <div className="overflow-x-auto bg-surface-primary font-mono text-xs leading-5">
+    <div className="overflow-x-auto bg-surface-primary font-mono text-[11px] leading-[18px]">
       <table className="w-full border-collapse">
         <tbody>
           {diff.hunks.map((hunk) => {

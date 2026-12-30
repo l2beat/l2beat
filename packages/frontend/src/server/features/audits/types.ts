@@ -88,6 +88,7 @@ export interface AuditsSummaryTimeline {
 }
 
 export interface AuditsSummaryEntry {
+  projectType: string
   id: string
   slug: string
   name: string
@@ -115,6 +116,7 @@ export interface AuditsSummaryEntry {
   timeline: AuditsSummaryTimeline
   /** Null when the coverage has no history. */
   coverageHistory: AuditsSummaryCoverageHistory | null
+  relaxedHistory: AuditsSummaryCoverageHistory | null
 }
 
 /**

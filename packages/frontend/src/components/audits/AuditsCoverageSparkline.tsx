@@ -1,4 +1,4 @@
-import { formatInteger, pluralize } from '@l2beat/shared-pure'
+import { pluralize } from '@l2beat/shared-pure'
 import {
   Tooltip,
   TooltipContent,
@@ -9,19 +9,19 @@ import type { AuditsSummaryCoverageHistory } from '~/server/features/audits/type
 import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
 import { getLabeledTicks, getTimeScale, getYearTicks } from './auditsTimeline'
-import { getCoverageTrendColor } from './coverageScale'
+import { sparklineFraction } from './coverageScale'
 import { getEasedStepPath } from './easedSteps'
 
-const WIDTH = 240
-const HEIGHT = 32
+const WIDTH = 218
+const HEIGHT = 38
 const PAD = 4
-// Room on the right for the value at the top of the plot, its only y label.
-const LABEL_WIDTH = 36
+// Room on the right for the current value, its only y label.
+const LABEL_WIDTH = 42
 const PLOT_RIGHT = WIDTH - PAD - LABEL_WIDTH
 // Zero, fully audited, is the bottom of the plot; year ticks and labels
 // hang below it.
-const PLOT_TOP = 2
-const PLOT_BOTTOM = 20
+const PLOT_TOP = 5
+const PLOT_BOTTOM = 26
 const CRISP = { shapeRendering: 'crispEdges' } as const
 /** The widest an eased change gets, see easedSteps. */
 const EASE_WIDTH = 9
@@ -31,22 +31,15 @@ function snap(x: number) {
   return Math.round(x) + 0.5
 }
 
-/**
- * AuditsCoverageChart at its MAX range on one line, without its event
- * markers: the uncovered lines from the launch to the present, rising from
- * zero at the bottom and colored by
- * whether the present is above the launch (red) or not (green). The highest
- * value is written at its own level, the top of the plot unless the series
- * is zero throughout, so that the scale is readable. A link to the full
- * chart.
- */
 export function AuditsCoverageSparkline({
   history,
+  sharedMax,
   to,
   href,
   className,
 }: {
   history: AuditsSummaryCoverageHistory
+  sharedMax: number
   /** The end of the range, the present. */
   to: number
   /** The project's full chart. */
@@ -61,10 +54,8 @@ export function AuditsCoverageSparkline({
   const toX = getTimeScale(launch, to, PAD, PLOT_RIGHT)
   const years = getYearTicks(launch, to)
   const labeled = getLabeledTicks(years, toX, 24)
-  const highest = Math.max(...points.map((point) => point.uncovered))
-  const max = Math.max(1, highest)
   const toY = (value: number) =>
-    PLOT_BOTTOM - (value / max) * (PLOT_BOTTOM - PLOT_TOP)
+    PLOT_BOTTOM - sparklineFraction(value, sharedMax) * (PLOT_BOTTOM - PLOT_TOP)
   const line =
     getEasedStepPath(
       points.map((point) => ({
@@ -75,10 +66,10 @@ export function AuditsCoverageSparkline({
       EASE_WIDTH,
     ) ?? ''
   const area = `${line} L${toX(to)} ${toY(0)} L${toX(first.timestamp)} ${toY(0)} Z`
-  const color = getCoverageTrendColor(first.uncovered, last.uncovered)
+  const color = 'var(--chart-stacked-purple)'
 
-  const now = `${formatInteger(last.uncovered)} unaudited ${pluralize(last.uncovered, 'line')} now`
-  const then = `${formatInteger(first.uncovered)} at the launch, ${formatTimestamp(launch)}`
+  const now = `${last.uncovered.toLocaleString('en-US')} unmatched ${pluralize(last.uncovered, 'line')} now`
+  const then = `${first.uncovered.toLocaleString('en-US')} at the launch, ${formatTimestamp(launch)}`
   const trend =
     last.uncovered < first.uncovered
       ? 'Fewer than at the launch.'
@@ -97,27 +88,23 @@ export function AuditsCoverageSparkline({
             // The label's glyph box reaches a pixel above the top edge.
             overflow="visible"
             role="img"
-            aria-label={`Unaudited lines over time, up to ${formatInteger(highest)}. ${now}, ${then}. ${trend}`}
+            aria-label={`Unmatched lines over time, shared log scale. ${now}, ${then}. ${trend}`}
           >
             <path d={area} fill={color} fillOpacity={0.15} />
-            <line
-              x1={PLOT_RIGHT}
-              x2={PLOT_RIGHT + 3}
-              y1={snap(toY(highest))}
-              y2={snap(toY(highest))}
-              stroke="var(--secondary)"
-              strokeOpacity={0.7}
-              {...CRISP}
+            <circle
+              cx={PLOT_RIGHT}
+              cy={toY(last.uncovered)}
+              r={2.5}
+              fill={color}
             />
             <text
-              x={PLOT_RIGHT + 5}
-              // Centered on the tick, but never above the top edge.
-              y={Math.max(toY(highest) + 1, PLOT_TOP + 3)}
-              fontSize={9}
-              fill="var(--secondary)"
+              x={PLOT_RIGHT + 6}
+              y={toY(last.uncovered)}
+              fontSize={10}
+              fill="var(--primary)"
               dominantBaseline="middle"
             >
-              {formatInteger(highest)}
+              {last.uncovered.toLocaleString('en-US')}
             </text>
             <path
               d={line}

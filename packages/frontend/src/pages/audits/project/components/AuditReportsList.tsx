@@ -155,7 +155,7 @@ function ProjectAuditsTable({
 }) {
   const [open, setOpen] = useState<string>()
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full min-w-[640px] border-collapse text-sm">
         <thead>
           <tr className="border-divider border-b">
