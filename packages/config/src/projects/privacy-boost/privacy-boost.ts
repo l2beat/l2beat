@@ -396,7 +396,7 @@ export const privacyBoost: BaseProject = {
       since: '2026-10-13',
       delivery: { type: 'hosted' },
       build: 'dpl_7SekJBGcp154uHXBgBZvDyT6ris1',
-      checked: '2026-12-21',
+      checked: '2026-12-29',
     },
     tokens: privacyTokens,
     trackedOn: ['base'],

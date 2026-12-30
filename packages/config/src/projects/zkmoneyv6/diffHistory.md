@@ -1,3 +1,78 @@
+Generated with discovered.json: 0x7d8f6c4136f9b6b9185d8c270ae36a7fea99cac0
+
+# Diff at Tue, 29 Dec 2026 15:07:37 GMT:
+
+- id: c6138b52
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@84296e4193bb74a64bcb2314ce43dcff3e395767 block: 1797888112
+- current timestamp: 1798555660
+
+## Description
+
+A fourth enclave signer is registered under the approved image.
+
+## Watched changes
+
+```diff
+    contract TeeRegistry (eth:0x8b705C3519169F29850D156574ec377B686bd9CD) [zkmoney/v6/TeeRegistry] {
+    +++ description: Registry of the TEE signers that the zk.money portals accept for withdrawals and refunds. Anyone can register a signer with an AWS Nitro attestation of the enclave image PCR0_HASH that is at most TEE_ATTESTATION_MAX_AGE seconds old. Registration also sends an L1->L2 message to L2_RECIPIENT, whose inclusion the zk.money contracts on Aztec prove to accept the signer there. Registrations are permanent, and the approved image cannot change.
++++ description: Registered TEE signers. Registrations are permanent.
+      values.teeSigners.3:
++        "eth:0x7A52F47737A36DAD5Eae0f93233cc72DF0064091"
+    }
+```
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1797888112 (main branch discovery), not current.
+
+```diff
+    contract PlainWithdrawalExecutor_WETH (eth:0x4cF15b2724e5EeF579a08f79574Ec8354EDBaF9B) [zkmoney/v6/PlainWithdrawalExecutor] {
+    +++ description: Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.
+      description:
+-        "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee."
++        "Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee."
+    }
+```
+
+```diff
+    contract PlainWithdrawalExecutor_steakUSDC (eth:0x5773073834628C430276Da525aDf48D9CF657689) [zkmoney/v6/PlainWithdrawalExecutor] {
+    +++ description: Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.
+      description:
+-        "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee."
++        "Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee."
+    }
+```
+
+```diff
+    contract PreviousPlainWithdrawalExecutor (eth:0x7C8c2147d1BB8B83e0a0501097372de170eE702a) [zkmoney/v6/PlainWithdrawalExecutor] {
+    +++ description: Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.
+      description:
+-        "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee."
++        "Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee."
+    }
+```
+
+```diff
+    contract PlainWithdrawalExecutor (eth:0x91446a27F07441677503CcE9e09FD052Eb404241) [zkmoney/v6/PlainWithdrawalExecutor] {
+    +++ description: Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.
+      description:
+-        "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee."
++        "Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee."
+    }
+```
+
+```diff
+    contract PlainWithdrawalExecutor_sUSDS (eth:0xF4e5723fadccb2c809109F434e3398c68a8662D0) [zkmoney/v6/PlainWithdrawalExecutor] {
+    +++ description: Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.
+      description:
+-        "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee."
++        "Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee."
+    }
+```
+
 Generated with discovered.json: 0x523c4297991750a3bc833090fd364c8d514e98af
 
 # Diff at Mon, 21 Dec 2026 21:23:02 GMT:

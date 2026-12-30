@@ -8,16 +8,18 @@ import type {
   PrivacyRelayerActivityExtractResult,
   PrivacyRpcContext,
 } from '../types'
+import { ERC20_TRANSFER_TOPIC } from '../utils/erc20'
 import { zkMoneyInterface } from './abi'
 import {
   findOperationWindow,
+  parseTransfer,
   parseTransfers,
   type TokenTransfer,
 } from './operation'
 
 /** Whom a withdrawal pays, and the tip that names its finalizer. */
 interface Payout {
-  recipient: EthereumAddress
+  recipients: EthereumAddress[]
   tip: TokenTransfer | undefined
 }
 
@@ -49,7 +51,7 @@ export function extractZkMoneyWithdrawalRelayer(
       principal.amount + (tip?.amount ?? 0n) !== amount
     )
       return undefined
-    return { recipient: principal.to, tip }
+    return { recipients: [principal.to], tip }
   })
 }
 
@@ -80,9 +82,48 @@ export function extractZkMoneyStablecoinWithdrawalRelayer(
       if (paid !== amount && !keepsDust) return undefined
 
       const recipient = findStablecoinRecipient(logs, routed, params)
-      return recipient && { recipient, tip }
+      return recipient && { recipients: [recipient], tip }
     },
   )
+}
+
+/**
+ * Identifies finalizers of the multi-step withdrawal executor, which pays the
+ * tip first and splits the rest between recipients and adapters that swap,
+ * bridge or save it. A tip counts only when it goes to the operation executor,
+ * since a first transfer elsewhere can also be a payout without a tip.
+ */
+export function extractZkMoneyMultiStepWithdrawalRelayer(
+  portalEvent: Log,
+  params: ZkMoneyWithdrawalRelayerParams,
+  context: PrivacyRpcContext,
+): Promise<PrivacyRelayerActivityExtractResult | undefined> {
+  return extractRelayer(
+    portalEvent,
+    params,
+    context,
+    (transfers, amount, logs) => {
+      const paid = transfers.reduce(
+        (sum, transfer) => sum + transfer.amount,
+        0n,
+      )
+      if (paid !== amount) return undefined
+      const tip =
+        transfers[0]?.to === params.operationExecutor ? transfers[0] : undefined
+      // Adapters pay out in any token, so whoever received one is a recipient.
+      const recipients = logs
+        .filter(isErc20Transfer)
+        .map(parseTransfer)
+        .filter((transfer) => transfer.logIndex !== tip?.logIndex)
+        .map((transfer) => transfer.to)
+      return { recipients, tip }
+    },
+  )
+}
+
+/** NFT transfers share the topic but index the token id as a third argument. */
+function isErc20Transfer(log: ReceiptLog): boolean {
+  return log.topics[0] === ERC20_TRANSFER_TOPIC && log.topics.length === 3
 }
 
 function findStablecoinRecipient(
@@ -134,9 +175,9 @@ async function extractRelayer(
     BigInt(args.executionAmount.toString()) - (fee?.amount ?? 0n),
     before,
   )
-  if (payout === undefined || payout.recipient === EthereumAddress.ZERO)
+  if (payout === undefined || payout.recipients[0] === EthereumAddress.ZERO)
     return undefined
-  const { recipient, tip } = payout
+  const { recipients, tip } = payout
 
   const finalizer = tip && resolveTipRecipient(after, tip, params)
   if (tip && finalizer === undefined) return undefined
@@ -145,7 +186,10 @@ async function extractRelayer(
     portalEvent.transactionHash,
   )
   const submitter = EthereumAddress(transaction.from)
-  if (submitter === recipient || finalizer === recipient) {
+  if (
+    recipients.includes(submitter) ||
+    (finalizer !== undefined && recipients.includes(finalizer))
+  ) {
     return undefined
   }
 

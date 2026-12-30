@@ -1,10 +1,12 @@
 import { expect } from 'earl'
 import { ReceiptLogCache } from '../utils/ReceiptLogCache'
 import {
+  extractZkMoneyMultiStepWithdrawalRelayer,
   extractZkMoneyStablecoinWithdrawalRelayer,
   extractZkMoneyWithdrawalRelayer,
 } from './relayers'
 import {
+  ADAPTER,
   ALICE,
   BOB,
   CURVE_3POOL,
@@ -370,6 +372,82 @@ function extractStablecoin(
   return extractZkMoneyStablecoinWithdrawalRelayer(
     event,
     STABLECOIN_RELAYER_PARAMS,
+    { rpc, receipts: new ReceiptLogCache(rpc) },
+  )
+}
+
+describe(extractZkMoneyMultiStepWithdrawalRelayer.name, () => {
+  const portalEvent = withdrawal(1, { logIndex: 9 })
+  const payout = [
+    transfer(PORTAL, WITHDRAWAL_EXECUTOR, 100n, { logIndex: 1 }),
+    transfer(WITHDRAWAL_EXECUTOR, OPERATION_EXECUTOR, 10n, { logIndex: 2 }),
+    transfer(WITHDRAWAL_EXECUTOR, FEE_BENEFICIARY, 1n, { logIndex: 3 }),
+    transfer(WITHDRAWAL_EXECUTOR, ADAPTER, 89n, { logIndex: 4 }),
+    transfer(PSM_POCKET, ALICE, 89n, { logIndex: 5 }, USDC),
+    portalEvent,
+  ]
+
+  it('counts a forwarded tip when an adapter pays the recipient', async () => {
+    const rpc = mockZkMoneyRpc({
+      target: OPERATION_EXECUTOR,
+      receipt: [
+        ...payout,
+        transfer(OPERATION_EXECUTOR, BOB, 10n, { logIndex: 10 }),
+      ],
+    })
+
+    expect(await extractMultiStep(portalEvent, rpc)).toEqual({
+      relayerAddress: BOB,
+    })
+  })
+
+  it('excludes a recipient of another token finalizing its own payout', async () => {
+    const rpc = mockZkMoneyRpc({
+      target: OPERATION_EXECUTOR,
+      receipt: [
+        ...payout,
+        transfer(OPERATION_EXECUTOR, ALICE, 10n, { logIndex: 10 }),
+      ],
+    })
+
+    expect(await extractMultiStep(portalEvent, rpc)).toEqual(undefined)
+  })
+
+  it('leaves a first transfer to another address unattributed', async () => {
+    const rpc = mockZkMoneyRpc({
+      target: ADAPTER,
+      receipt: [
+        transfer(WITHDRAWAL_EXECUTOR, ADAPTER, 10n, { logIndex: 1 }),
+        transfer(WITHDRAWAL_EXECUTOR, ALICE, 90n, { logIndex: 2 }),
+        portalEvent,
+      ],
+    })
+
+    expect(await extractMultiStep(portalEvent, rpc)).toEqual(undefined)
+  })
+
+  it('rejects transfers that do not account for the portal execution amount', async () => {
+    const rpc = mockZkMoneyRpc({
+      target: OPERATION_EXECUTOR,
+      receipt: [
+        transfer(WITHDRAWAL_EXECUTOR, OPERATION_EXECUTOR, 10n, { logIndex: 1 }),
+        transfer(WITHDRAWAL_EXECUTOR, ALICE, 89n, { logIndex: 2 }),
+        portalEvent,
+        transfer(OPERATION_EXECUTOR, BOB, 10n, { logIndex: 10 }),
+      ],
+    })
+
+    expect(await extractMultiStep(portalEvent, rpc)).toEqual(undefined)
+  })
+})
+
+function extractMultiStep(
+  event: ReturnType<typeof withdrawal>,
+  rpc: ReturnType<typeof mockZkMoneyRpc>,
+) {
+  return extractZkMoneyMultiStepWithdrawalRelayer(
+    event,
+    WITHDRAWAL_RELAYER_PARAMS,
     { rpc, receipts: new ReceiptLogCache(rpc) },
   )
 }

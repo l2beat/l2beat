@@ -8,9 +8,9 @@ import type { PrivacyFieldExposure } from '../../types'
 const INTENTS =
   'https://github.com/near/intents/blob/fa44ede9e874931c39a6c4246de82bc40f4f8d99/'
 const BRIDGE =
-  'https://github.com/Near-One/btc-bridge/blob/66d239120981ba58ae92f73dc6860e0369b4ad28/contracts/satoshi-bridge/src/'
+  'https://github.com/Near-One/btc-bridge/blob/de9e030b33864fc4fafd0d645ba553e366a4bb1f/contracts/satoshi-bridge/src/'
 const VIZOR =
-  'https://github.com/chainapsis/vizor-wallet/blob/c4724921633f784a6086babc045b03a83a8d8d75/'
+  'https://github.com/chainapsis/vizor-wallet/blob/faab1b47042ee31fd528cef1068a154f709b3398/'
 const WALLET_LIBRARIES =
   'https://github.com/zakura-core/wallet-libraries/blob/0074b990a635a3e53258c298ad976043a8d42c3e/'
 const DOCS = 'https://docs.near-intents.org/'
@@ -50,11 +50,11 @@ export const zcashNearIntentsAdversaries = definePrivacyAdversaries({
         },
         {
           title: 'Withdrawal message names the target Zcash address',
-          url: BRIDGE + 'api/token_receiver.rs#L12-L18',
+          url: BRIDGE + 'api/token_receiver.rs#L13-L19',
         },
         {
           title: 'Payouts are encrypted to an all-zero outgoing viewing key',
-          url: BRIDGE + 'zcash_utils/orchard_policy.rs#L11-L64',
+          url: BRIDGE + 'zcash_utils/orchard_policy.rs#L11-L65',
         },
         {
           title: 'Vizor creates a fresh shielded address for every quote',
@@ -99,7 +99,7 @@ export const zcashNearIntentsAdversaries = definePrivacyAdversaries({
     networkObserver: {
       sentiment: 'warning',
       exposureShort:
-        "Private queries show Valar's PIR server the block ranges where the wallet has activity, which can tie its payout and exit together.",
+        'Private queries show a PIR server the block ranges where the wallet has activity, which can tie its payout and exit together.',
       exposureContinued:
         "With Tor and Private queries on, lightwalletd receives no address or transaction id of the account. By default both are off, and lightwalletd gets the transparent addresses with the user's IP.",
       interior: {
@@ -109,7 +109,7 @@ export const zcashNearIntentsAdversaries = definePrivacyAdversaries({
         asset: 'exposed',
         linkage: {
           verdict: 'atRisk',
-          note: "Valar's PIR server sees the wallet's active block ranges, and lightwalletd its addresses unless Tor and Private queries are on.",
+          note: "The PIR server sees the wallet's active block ranges, and lightwalletd its addresses unless Tor and Private queries are on.",
         },
       },
       sources: [
@@ -117,13 +117,13 @@ export const zcashNearIntentsAdversaries = definePrivacyAdversaries({
           title: 'Private queries keep transparent lookups from lightwalletd',
           url:
             VIZOR +
-            'rust/src/wallet/sync_engine/enhancement/README.md#L376-L388',
+            'rust/src/wallet/sync_engine/enhancement/README.md#L382-L394',
         },
         {
           title: 'Each PIR request takes its own Tor circuit',
           url:
             VIZOR +
-            'rust/src/wallet/sync_engine/enhancement/transport/mod.rs#L186-L187',
+            'rust/src/wallet/sync_engine/enhancement/transport/mod.rs#L283-L284',
         },
         {
           title: 'PIR leaks: active block ranges and status timing',
@@ -244,7 +244,7 @@ export const zcashNearIntentsAdversaries = definePrivacyAdversaries({
   advice: [
     {
       name: 'Set up',
-      text: `Turn on Tor and Private queries in Vizor before its first sync. Run any sync that catches up more than seven months of blocks, such as a restore, through an ${adviceLink('IP-hiding route', 'routes')}.`,
+      text: `Turn on Tor and Private queries in Vizor before its first sync. In Vizor's settings, choose a PIR server and a lightwalletd server from different operators. Run any sync that catches up more than seven months of blocks, such as a restore, through an ${adviceLink('IP-hiding route', 'routes')}.`,
       against: ['networkObserver'],
     },
     {

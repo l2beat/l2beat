@@ -9,7 +9,7 @@ export const privacyPoolsV2Compliance = definePrivacyCompliance({
     level: 1,
     source: {
       title: 'Audit receipt',
-      url: 'https://github.com/0xbow-io/privacy-pools-website-v2/blob/c7e5470e0e96ba750d6ce2e7fcf19cca9eb56f28/services/audit-receipt.ts',
+      url: `${REFERENCE_APP.source.repository}/blob/${REFERENCE_APP.source.commit}/services/audit-receipt.ts`,
     },
   },
   privacy: [],

@@ -11,8 +11,8 @@ export const railgunCompliance = definePrivacyCompliance({
     level: 4,
     source: {
       title: 'RailOxide key export',
-      url: 'https://github.com/triamazikamno/railoxide/blob/v0.3.0-rc.2/bins/wallet/src/root/key_export.rs#L540-L548',
-      checked: '2026-11-27',
+      url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/bins/wallet/src/root/key_export.rs#L646-L665',
+      checked: '2026-12-29',
     },
   },
   privacy: [
@@ -41,7 +41,7 @@ export const railgunCompliance = definePrivacyCompliance({
       text: 'RailOxide cannot spend a blocked shield privately, but refunds it in public to the address that shielded it.',
       source: {
         title: 'RailOxide refunds a blocked shield to its origin',
-        url: 'https://github.com/triamazikamno/railoxide/blob/d9e244c059d01fb52c21b878cb596971f8c1208c/crates/wallet-ops/src/desktop/private_tx.rs#L427-L470',
+        url: 'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/crates/wallet-ops/src/desktop/private_tx/plan.rs#L425-L470',
       },
     },
   ],

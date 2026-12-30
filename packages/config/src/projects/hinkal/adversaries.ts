@@ -20,13 +20,13 @@ const POOL =
 // Hinkal names no open app. The cells are rated with its Chrome extension,
 // whose keys come from a recovery phrase on the device and which offers local
 // proving. Read from the served CRX, sha256
-// 4928242a99c47f1b6990a250ef2f0fbdd623e3fe861d979b998d8d9135f3ca59.
+// c36b64e5b57ad2d82f86883e34c168550536eb5a6b4c51c05b80256d0ca81382.
 export const REFERENCE_APP = {
   name: 'Hinkal Wallet',
   url: 'https://chromewebstore.google.com/detail/hinkal-wallet/khfjgapjfcdoffmklchibpepboholpbe',
   since: '2026-11-20',
-  version: '0.0.65',
-  checked: '2026-11-26',
+  version: '0.0.66',
+  checked: '2026-12-29',
   delivery: { type: 'latestOnly', store: 'Chrome Web Store' },
   checkedApps: [
     {
@@ -36,7 +36,7 @@ export const REFERENCE_APP = {
         "Sends the wallet signature that derives every Hinkal key, the spending key included, to Hinkal's enclave at sign-in, and scans and proves in the enclave with no local option.",
       fix: 'Derive keys on the device and offer local proving, as the Hinkal Wallet extension does.',
       source: 'https://app.hinkal.io',
-      checked: '2026-11-23',
+      checked: '2026-12-29',
     },
     {
       name: 'Hinkal MCP',
@@ -45,7 +45,7 @@ export const REFERENCE_APP = {
         "Hinkal's server creates and holds the wallet's recovery phrase and builds every transaction, while the user's machine keeps only an access key.",
       fix: "Derive the keys on the user's machine and prove there, as the Hinkal Wallet extension does with Local Proving.",
       source: 'https://www.npmjs.com/package/@hinkal/mcp/v/0.0.8',
-      checked: '2026-11-20',
+      checked: '2026-12-29',
     },
   ],
 } satisfies ProjectPrivacyReferenceApp
@@ -143,9 +143,9 @@ export function hinkalAdversaries(upgradeDelay: string) {
         sources: [
           {
             title:
-              'Hinkal Wallet 0.0.65 reads the balance of every public account at publicnode.com every 10 seconds',
+              'Hinkal Wallet 0.0.66 reads the balance of every public account at publicnode.com every 10 seconds',
             url: REFERENCE_APP.url,
-            checked: '2026-11-26',
+            checked: '2026-12-29',
           },
           {
             title:
@@ -176,9 +176,9 @@ export function hinkalAdversaries(upgradeDelay: string) {
           },
           {
             title:
-              'Hinkal Wallet 0.0.65 posts the sealed nullifying key to enclave-server.hinkal.io 6 seconds after wallet setup',
+              'Hinkal Wallet 0.0.66 posts the sealed nullifying key to enclave-server.hinkal.io 6 seconds after wallet setup',
             url: REFERENCE_APP.url,
-            checked: '2026-11-26',
+            checked: '2026-12-30',
           },
           { section: 'upgrades-and-governance' },
         ],

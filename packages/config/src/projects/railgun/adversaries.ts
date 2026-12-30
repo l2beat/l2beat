@@ -9,10 +9,10 @@ import type { PrivacyExposureMap } from '../../types'
 // Railgun names no reference wallet. The cells are rated with RailOxide, the
 // most private released open-source client we found.
 const RAILOXIDE =
-  'https://github.com/triamazikamno/railoxide/blob/07e644780d065f32dc9fb8cd891f7941955379a6/'
+  'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/'
 // The Railgun library the pinned RailOxide release builds on.
 const RAILGUN_RUST =
-  'https://github.com/triamazikamno/railgun-rust/blob/ef7cf63e977a26081003b88ea122365ec8da62b5/crates/'
+  'https://github.com/triamazikamno/railgun-rust/blob/567b148795ae95d5ca4adf9fce755a17bf1eb816/crates/'
 
 const INTERIOR: PrivacyExposureMap = {
   sender: 'private',
@@ -90,7 +90,7 @@ export function railgunAdversaries(upgradeDelay: string) {
           },
           {
             title: 'Sensitive reads go over their own isolated route',
-            url: `${RAILOXIDE}crates/wallet-ops/src/public_wallet/balances.rs#L158-L166`,
+            url: `${RAILOXIDE}crates/wallet-ops/src/public_wallet/balances.rs#L161-L169`,
           },
           {
             title: 'An isolated route never shares a Tor circuit',
@@ -159,7 +159,7 @@ export function railgunAdversaries(upgradeDelay: string) {
     advice: [
       {
         name: 'Set up',
-        text: `Run \`flatpak mask --user io.github.triamazikamno.RailOxide\`, so the reviewed release stays until you pick an update. Before unlocking RailOxide, set a ${toolLink('ethereumNode', 'local Ethereum node')} as the direct endpoint for reads, and keep one public endpoint for submissions.`,
+        text: `Run \`flatpak mask --user io.github.triamazikamno.RailOxide\`, so the reviewed release stays until you pick an update. Before unlocking RailOxide, use Connect your own node with a ${toolLink('ethereumNode', 'local Ethereum node')}.`,
         against: ['networkObserver'],
         outside: true,
       },

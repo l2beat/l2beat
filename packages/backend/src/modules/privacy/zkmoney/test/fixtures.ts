@@ -38,6 +38,7 @@ export const USDC_PSM = address(19)
 export const PSM_POCKET = address(20)
 export const SINGLE_TYPE_FACTORY = address(21)
 export const SINGLE_TYPE_IMPLEMENTATION = address(22)
+export const ADAPTER = address(23)
 
 export const CREDITED = 100n
 export const FUNDING_CUT = 1n

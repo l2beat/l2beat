@@ -10,7 +10,7 @@
     "eth:0x000000A04402Bf4D29ba783Fd385DFA1c7cFD836",
     "eth:0x00000231f50079Db98acd691211f2C64ACaA42B2",
     "eth:0x0000000000016243148c63Bf552735cb4C57c562",
-    "eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb"
+    "eth:0x000000007B0abD51C00a2f8ECfC625d983FD1eCA"
   ],
   "names": {
     "eth:0x006CD14F36F65eCbB29b2519cCBe63A0DC8549F2": "Tacit Operations Multisig",
@@ -45,7 +45,7 @@
         }
       }
     },
-    "eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb": {
+    "eth:0x000000007B0abD51C00a2f8ECfC625d983FD1eCA": {
       "fields": {
         "tacitWeiTarget": {
           "description": "Contract the name tacit.wei resolves to in WNS, which tacit.wei.limo serves.",

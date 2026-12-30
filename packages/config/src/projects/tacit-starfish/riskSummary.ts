@@ -31,7 +31,7 @@ export const tacitStarfishRiskSummary = definePrivacyRisks({
       see: ['networkObserver'],
     },
     {
-      text: "Tacit's leader matches the IPs of a deposit and later spend, or reads the lookup of a payee's name or short address.",
+      text: "Tacit ties a spend to its deposit by the IP its forwarders see, or reads the lookup of a payee's name.",
       see: ['privilegedInsider'],
     },
     {
