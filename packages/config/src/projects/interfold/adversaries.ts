@@ -1,7 +1,7 @@
 import { definePrivacyAdversaries } from '../../common/privacyAdversaries'
 
 const GOV =
-  'https://github.com/theinterfold/the-interfold-governance/blob/79c39e5c24d082b8556f15298236d98ed4cfcff4/'
+  'https://github.com/theinterfold/the-interfold-governance/blob/5a348e8be148c2963a6f3ffd21615b424b2fd246/'
 // Its two ballot verifiers compile byte for byte to the deployed ones (solc 0.8.28,
 // 1 optimizer run, paris), so a re-pin must keep that true.
 const CRISP =

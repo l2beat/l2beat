@@ -1507,6 +1507,10 @@ export type PrivacyRelayerExtractorConfig =
       extractor: 'zkMoneyStablecoinWithdrawalRelayer'
       params: ZkMoneyStablecoinWithdrawalRelayerParams
     }
+  | {
+      extractor: 'zkMoneyMultiStepWithdrawalRelayer'
+      params: ZkMoneyWithdrawalRelayerParams
+    }
 
 /** Locates a portal deposit's funding transfer and authenticates its sender with the SIPA factories. */
 export type ZkMoneyDepositParams = {

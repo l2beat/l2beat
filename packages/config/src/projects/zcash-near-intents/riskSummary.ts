@@ -8,7 +8,7 @@ export const zcashNearIntentsRiskSummary = definePrivacyRisks({
     'a threshold of the NEAR MPC nodes colludes to sign Zcash transactions from bridge addresses.',
   ],
   frozen: [
-    "the NEAR Intents multisig or the single-key account locker freezes the user's account in the Verifier.",
+    "the NEAR Intents multisig or one of two single-key account lockers freezes the user's account in the Verifier.",
     'the custodial bridge operator holds a deposit or withdrawal for a compliance review.',
     'the relayers stop and the Rainbow Bridge multisig rejects anyone who stakes to replace them.',
   ],
@@ -18,7 +18,7 @@ export const zcashNearIntentsRiskSummary = definePrivacyRisks({
       see: ['privilegedInsider'],
     },
     {
-      text: "Valar's PIR server ties the payout and the exit to one wallet through the block ranges its private queries reveal.",
+      text: 'the PIR server ties the payout and the exit to one wallet through the block ranges its private queries reveal.',
       see: ['networkObserver'],
     },
     {

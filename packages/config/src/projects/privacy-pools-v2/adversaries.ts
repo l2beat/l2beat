@@ -6,25 +6,25 @@ import {
 } from '../../common/privacyAdversaries'
 import type { ProjectPrivacyReferenceApp } from '../../types'
 
-// The v1.9.1 release bundle of the web app, loaded by its CID. It differs
+// The v1.10.0 release bundle of the web app, loaded by its CID. It differs
 // from privacypools.com in its build env: no Alchemy key, public endpoints.
 export const REFERENCE_APP = {
   name: 'Privacy Pools release bundle',
-  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.9.1',
+  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.10.0',
   since: '2026-11-18',
-  version: '1.9.1',
+  version: '1.10.0',
   delivery: {
     type: 'pinned',
     pin: {
       type: 'ipfs',
-      cid: 'bafybeieh6rzy7ey7yeh34dedcbeyisorgx2cpbqzcgbayllod36l53jbpa',
+      cid: 'bafybeifzyflewh553bj7zsjhgvqopqvfewruezletlv3cqo2ruu7borf7m',
     },
     rebuild:
-      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/docs/static-releases.md',
+      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/2ade6a0790ee6b8bd7c670453030df1eac9ff5c6/docs/static-releases.md',
   },
   source: {
     repository: 'https://github.com/0xbow-io/privacy-pools-website-v2',
-    commit: '3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34',
+    commit: '2ade6a0790ee6b8bd7c670453030df1eac9ff5c6',
   },
   checkedApps: [
     {

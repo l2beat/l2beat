@@ -31,7 +31,11 @@ export const tacitStarfishRiskSummary = definePrivacyRisks({
       see: ['networkObserver'],
     },
     {
-      text: "Tacit's leader matches the IPs of a deposit and later spend, or reads the lookup of a payee's name or short address.",
+      text: 'a user withdraws ETH from the IP they deposited from, so an Ethereum endpoint can tie the recipient to the depositing address.',
+      see: ['networkObserver'],
+    },
+    {
+      text: "Tacit ties a spend to its deposit by the IP its forwarders see, or reads the lookup of a payee's name.",
       see: ['privilegedInsider'],
     },
     {

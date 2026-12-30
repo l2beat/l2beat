@@ -13,7 +13,7 @@ A leader collects spends into a block and proves it twice, with the Ziren and th
 ### Flow
 
 1. **Open an account.** The app makes 24 random words, which are your account. Or your wallet signs a fixed message, and the app derives the account from the signature. Nothing goes onchain.
-2. **Deposit.** Your wallet sends the asset to the chain contract. Your address, the token and the amount are public. The note appears when the next block lands.
+2. **Deposit.** Your wallet sends the asset to the chain contract. Or you send it to a deposit address of your account, which Tacit's relay empties into the chain for a tip. The sender, token and amount are public. The note appears when the next block lands.
 3. **Receive.** You give the payer your Tacit V2 address, a long text from the Receive tab. Or you publish it, and payers enter its short form or a .wei, .gwei or .eth name that points to it.
 4. **Send.** The app proves the spend on your device and hands it to the leader's node. The block publishes its note hashes, nullifiers, encrypted memos and the new pool totals of each asset.
 5. **Withdraw.** A spend names an Ethereum address and an amount, and the chain contract pays that address when the block lands. Recipient, token and amount are public.
@@ -32,15 +32,15 @@ Notes, nullifiers and spend proofs use only hashes. A memo opens only with both 
 
 ### App
 
-The reference app, tacit.wei, is one HTML file stored as contract code on Ethereum, each version immutable. The reviewed version is the TacitV2Page8244 contract below. With IPFS Desktop running, `http://localhost:8080/ipfs/bafybeif3b6f6hew5yk7xrlkg66dw2hjrgxtbp25uxulfjcxwoantnsmwvm` loads the same file by its hash. Save it as HTML only. Your own node gives it too, with `cast call 0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > tacit.html`. The file's sha256 is `4e966f5265fb3f13d3f03abce64d6bde37f52fa5e24969b9bda3178216f4c756`. It runs from disk, Tor Browser included.
+The reference app, tacit.wei, is one HTML file stored as contract code on Ethereum, each version immutable. The reviewed version is the TacitV2Page8244 contract below. With IPFS Desktop running, `http://localhost:8080/ipfs/bafybeietpsklonwd6n3e7lztdhwpym4o3q33s6smdtyrf7oypzkci43tk4` loads the same file by its hash. Save it as HTML only. Your own node gives it too, with `cast call 0x000000007B0abD51C00a2f8ECfC625d983FD1eCA "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > tacit.html`. The file's sha256 is `188fcde2e20982cc0582955c0b74a5482778dbf5ee254e0baef2ed35a6797e84`. It runs from disk, Tor Browser included.
 
 Tacit also serves an app at tacit.finance, which has gift links and moves in ETH from a Tornado Cash note or TAC from Tacit V1, the earlier Tacit chain.
 
 ### Network
 
-The app reads the chain from Ethereum endpoints: Tacit's, two public ones and those in an onchain registry that the Tacit Operations Multisig fills. It rebuilds every block from Ethereum's logs and compares the result with the chain contract. With "Trust only my own node" in the settings, one node of yours replaces all of them. A page opened from disk forgets its settings when it closes, and a saved settings file brings them back.
+The app reads the chain from Ethereum endpoints: Tacit's, three public ones and those in an onchain registry that the Tacit Operations Multisig fills. It rebuilds every block from Ethereum's logs and compares the result with the chain contract. Before an ETH withdrawal or one with a swap, it asks at least one endpoint whether the recipient address runs code. With "Trust only my own node" in the settings, one node of yours replaces all of them. A page opened from disk forgets its settings when it closes, and a saved settings file brings them back.
 
-Spends, fee quotes and address lookups go to the leaders the user has switched on, by default only Tacit's. The user can add any leader by its URL. These calls go out directly, so a leader sees the user's IP. Tacit's node passes waiting spends on to a second leader.
+Spends, fee quotes and address lookups go to the leaders the user has switched on, by default only Tacit's. Tacit's forwarders carry these requests sealed. They see the user's IP but not the request, and the leader sees the request but not the IP. If no forwarder answers, public Nostr relays carry the sealed requests. With those down too, the app reads fees from the leader directly, which shows it the IP, and asks before it sends a spend directly. A leader the user adds by its URL is reached directly and sees both. Tacit's node passes waiting spends on to a second leader.
 
 ### Swaps
 

@@ -1,6 +1,6 @@
 {
   "name": "zkmoneyv6",
-  "timestamp": 1797888112,
+  "timestamp": 1798555660,
   "configHash": "0xcf8131af60dec52ebcf3c95999e8ac55f4021364b0ba49a33be9595a48acde5d",
   "entries": [
     {
@@ -320,13 +320,13 @@
       "sinceTimestamp": 1796993867,
       "sinceBlock": 26607118,
       "values": {
-        "_$cachedAvailable": "59995270000000000000",
+        "_$cachedAvailable": "59950270000000000000",
         "_$freezeArchive": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "_$freezeCheckpointCount": 0,
         "_$freezeCheckpointNumber": 0,
         "_$freezeEpochNumber": 0,
         "_$frozen": false,
-        "_$lastUpdatedTime": 1797876947,
+        "_$lastUpdatedTime": 1798287923,
         "$bytecodeAddresses": [
           "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
           "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
@@ -602,13 +602,13 @@
       "sinceTimestamp": 1793018447,
       "sinceBlock": 26276922,
       "values": {
-        "_$cachedAvailable": "99991070703469660603069",
+        "_$cachedAvailable": "98662347869746533399649",
         "_$freezeArchive": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "_$freezeCheckpointCount": 0,
         "_$freezeCheckpointNumber": 0,
         "_$freezeEpochNumber": 0,
         "_$frozen": false,
-        "_$lastUpdatedTime": 1797879431,
+        "_$lastUpdatedTime": 1798479563,
         "$bytecodeAddresses": [
           "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
           "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
@@ -892,13 +892,13 @@
       "sinceTimestamp": 1794498911,
       "sinceBlock": 26399894,
       "values": {
-        "_$cachedAvailable": "99999888140789446934772",
+        "_$cachedAvailable": "97126719909109344269665",
         "_$freezeArchive": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "_$freezeCheckpointCount": 0,
         "_$freezeCheckpointNumber": 0,
         "_$freezeEpochNumber": 0,
         "_$frozen": false,
-        "_$lastUpdatedTime": 1797252491,
+        "_$lastUpdatedTime": 1798475867,
         "$bytecodeAddresses": [
           "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
           "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
@@ -1021,7 +1021,7 @@
         "0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a"
       ],
       "proxyType": "immutable",
-      "description": "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
+      "description": "Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
       "critical": true,
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
       "sinceTimestamp": 1797506111,
@@ -1308,7 +1308,7 @@
         "0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a"
       ],
       "proxyType": "immutable",
-      "description": "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
+      "description": "Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
       "critical": true,
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
       "sinceTimestamp": 1796835119,
@@ -1516,6 +1516,11 @@
       "category": { "name": "Local Infrastructure", "priority": 5 }
     },
     {
+      "address": "eth:0x7A52F47737A36DAD5Eae0f93233cc72DF0064091",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
       "name": "PreviousPlainWithdrawalExecutor",
       "address": "eth:0x7C8c2147d1BB8B83e0a0501097372de170eE702a",
       "type": "Contract",
@@ -1524,7 +1529,7 @@
         "0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a"
       ],
       "proxyType": "immutable",
-      "description": "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
+      "description": "Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
       "critical": true,
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
       "sinceTimestamp": 1793018015,
@@ -1699,7 +1704,8 @@
         "teeSigners": [
           "eth:0x04Ffc6aD66934937737DD5Fea303bd0903B7625e",
           "eth:0xCb88D07F5d30837d3dE8a10fCDb7bA8aBb3fbeC6",
-          "eth:0xf979d02168Eb1d4612c5d547399c2850B5FE18f9"
+          "eth:0xf979d02168Eb1d4612c5d547399c2850B5FE18f9",
+          "eth:0x7A52F47737A36DAD5Eae0f93233cc72DF0064091"
         ]
       },
       "fieldMeta": {
@@ -1759,7 +1765,7 @@
         "0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a"
       ],
       "proxyType": "immutable",
-      "description": "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
+      "description": "Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
       "critical": true,
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
       "sinceTimestamp": 1796835119,
@@ -2407,13 +2413,13 @@
       "sinceTimestamp": 1793015927,
       "sinceBlock": 26276712,
       "values": {
-        "_$cachedAvailable": "99990114608599120751746",
+        "_$cachedAvailable": "98950400000000000000000",
         "_$freezeArchive": "0x0000000000000000000000000000000000000000000000000000000000000000",
         "_$freezeCheckpointCount": 0,
         "_$freezeCheckpointNumber": 0,
         "_$freezeEpochNumber": 0,
         "_$frozen": false,
-        "_$lastUpdatedTime": 1797881639,
+        "_$lastUpdatedTime": 1798554863,
         "$bytecodeAddresses": [
           "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
           "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
@@ -2429,7 +2435,7 @@
         "$precompiles": ["ecrecover"],
         "FROZEN_DEPOSITS_REFUND_VERIFIER": "eth:0xa460C3130D1701a94f76d1122362C0D127f1C6A3",
         "FROZEN_NOTES_REFUND_VERIFIER": "eth:0x880F3C8356A930522896A7c539157D4c87F95377",
-        "getCurrentAvailable": "100000000000000000000000",
+        "getCurrentAvailable": "99867066666666666666344",
         "GLOBAL_LIMIT": "100000000000000000000000",
         "INBOX": "eth:0x603B06cEcC1d537Aad83f1d46651e32014c5B6aD",
         "L2_TOKEN": "0x11d2bed21a36289fd6f6a6af93a546b5be7115caf957f0f700f42d56e25fe0a3",
@@ -2647,7 +2653,7 @@
         "$precompilesIncomplete": true,
         "AZTEC": "eth:0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
         "ETH_USD_FEED": "eth:0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419",
-        "quote": "6664356046690504270268",
+        "quote": "6179369866684301550897",
         "RECIPIENT": "eth:0x531e145176Ffc4bA2c7Ef12f4Ce1bb75AEE88c2C",
         "REGISTRY": "eth:0x35b22e09Ee0390539439E24f06Da43D83f90e298",
         "ROLLUP": "eth:0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f",
@@ -3033,7 +3039,7 @@
         "0x557fd23f0fa02460a25d8aaf0bf6c04e809f799d3defe2fae4ddd084dee51e2a"
       ],
       "proxyType": "immutable",
-      "description": "Default payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
+      "description": "Payout contract for withdrawals and refunds. Only the PORTAL can call it. It pays the recipient and relayer tip committed on Aztec. An ordinary withdrawal first pays FEE to BENEFICIARY, while refunds pay no fee.",
       "critical": true,
       "deployerAddress": "eth:0x2A1888d8Ba7375d6f3A153B606c74c77C4980CD4",
       "sinceTimestamp": 1796835119,
@@ -5471,8 +5477,8 @@
     "zkmoney/v6/UnprocessedDepositRefundVerifier": "0x7597d2213cb07f1cfca0eab680b611acc813f6c9e7849accbff64abd84fd7f0d",
     "zkmoney/v6/UserOpSIPA": "0xd2c68e7858153cdb3b7db447ee96d8da53d3eb8e68e1f66fb3a24eb53d6cc67c"
   },
-  "usedBlockNumbers": { "ethereum": 26681417 },
-  "permissionsConfigHash": "0x01b2af78457816f35aaa2bcf69ee916338a1f00f746f21a7c8c2ee3ee9711e15",
+  "usedBlockNumbers": { "ethereum": 26736665 },
+  "permissionsConfigHash": "0x60af572e0aba85cf62d6943e6680a48186e760796145c9644673be6a46f79588",
   "permissions": {
     "eth:0x04Ffc6aD66934937737DD5Fea303bd0903B7625e": {
       "receivedPermissions": [
@@ -5491,6 +5497,16 @@
           "from": "eth:0xa9863B8F573D62377d987ccb9AF6e0000f99D14a",
           "description": "authorize or refuse every name claim and sign custom registration fees.",
           "role": ".domainOwner"
+        }
+      ]
+    },
+    "eth:0x7A52F47737A36DAD5Eae0f93233cc72DF0064091": {
+      "receivedPermissions": [
+        {
+          "permission": "interact",
+          "from": "eth:0x8b705C3519169F29850D156574ec377B686bd9CD",
+          "description": "co-sign withdrawals and refunds. Without a signature from a registered TEE signer, no funds can leave the portals that use this registry.",
+          "role": ".teeSigners"
         }
       ]
     },

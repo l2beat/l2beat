@@ -17,6 +17,10 @@ export const zkMoneyV6RiskSummary = definePrivacyRisks({
       see: ['publicObserver'],
     },
     {
+      text: 'a user withdraws to another chain, which publishes their account next to the recipient.',
+      see: ['publicObserver'],
+    },
+    {
       text: "a user relies on today's anonymity set, which is still small.",
       see: ['chainAnalyst'],
     },

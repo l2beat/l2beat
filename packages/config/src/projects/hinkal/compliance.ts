@@ -6,7 +6,7 @@ const SDK = 'https://unpkg.com/@hinkal/common@0.4.1/common/src/'
 
 export const hinkalCompliance = definePrivacyCompliance({
   description:
-    "There is no onchain screening. Hinkal's [documentation](https://hinkal-team.gitbook.io/hinkal/security-and-compliance/compliance) says it screens every deposit with Merkle Science and keeps re-screening depositors with Chainalysis. The screening runs on Hinkal's servers: for the wallet services and relayers. The contracts accept any spend the user submits, but only Hinkal's SDK can create non-screened spends, not the reference app. With the enclave key Hinkal can view the notes of each hinkal wallet user, without the user's consent.",
+    "There is no onchain screening. Hinkal's [documentation](https://hinkal-team.gitbook.io/hinkal/security-and-compliance/compliance) says it screens every deposit with Merkle Science and keeps re-screening depositors. The screening runs on Hinkal's servers: for the wallet services and relayers. The contracts accept any spend the user submits, but only Hinkal's SDK can create non-screened spends, not the reference app. With the enclave key Hinkal can view the notes of each hinkal wallet user, without the user's consent.",
   privacy: [
     {
       rung: 1,
@@ -43,9 +43,9 @@ export const hinkalCompliance = definePrivacyCompliance({
       holders: [{ role: 'relayers', entity: 'Hinkal' }],
       text: "Hinkal's relayers can refuse a spend, but the contract accepts one the user submits in public with Hinkal's SDK.",
       source: {
-        title: 'Hinkal Wallet 0.0.65 sends every transaction to a relayer',
+        title: 'Hinkal Wallet 0.0.66 sends every transaction to a relayer',
         url: REFERENCE_APP.url,
-        checked: '2026-11-26',
+        checked: '2026-12-29',
       },
     },
   ],

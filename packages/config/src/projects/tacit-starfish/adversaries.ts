@@ -11,14 +11,14 @@ export const TACIT_REPOSITORY = 'https://github.com/z0r0z/tacit'
 // html() of the reviewed page equals the file that build/tacit-v2-dapp/build.mjs
 // makes at this commit, byte for byte, and its wasm core rebuilds from
 // contracts/starfish/wallet.
-export const TACIT_COMMIT = '623bb29f62b0f6029f15a47416fa394b94ec3301'
+export const TACIT_COMMIT = '14a7d928a515a985a41998ef601b5827820ed89b'
 const SRC = `${TACIT_REPOSITORY}/blob/${TACIT_COMMIT}/`
 const APP = SRC + 'build/tacit-v2-dapp/src/'
 const WALLET = SRC + 'dapp/starfish/wallet/'
 const CHAIN = SRC + 'contracts/starfish/src/TacitBlocksV2.sol'
 
-// Generation 3 of the tacit.wei page, which the name resolved to at review.
-export const REFERENCE_PAGE = 'eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb'
+// Generation 4 of the tacit.wei page, which the name resolved to at review.
+export const REFERENCE_PAGE = 'eth:0x000000007B0abD51C00a2f8ECfC625d983FD1eCA'
 // The link goes to html() of the pinned contract (F20 in Etherscan's ABI order),
 // not tacit.wei.limo, whose name Tacit can point at another page.
 export const REFERENCE_APP = {
@@ -39,7 +39,7 @@ export const REFERENCE_APP = {
       finding:
         'Opens an account only from a wallet signature, so a withdrawal without a gift link needs the depositing wallet connected, and its RPC provider sees that address.',
       fix: 'Offer an account from 24 words, as tacit.wei does.',
-      source: WALLET + 'remember.js#L45-L60',
+      source: WALLET + 'remember.js#L49-L65',
     },
   ],
 } satisfies ProjectPrivacyReferenceApp
@@ -75,7 +75,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       sources: [
         {
           title: 'A swap on withdrawal is finished by a wallet, in public',
-          url: APP + 'app.js#L295',
+          url: APP + 'app.js#L337',
         },
         {
           title: 'Note commitment and nullifier in the spend relation',
@@ -121,7 +121,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
         },
         {
           title: 'Amounts are typed freely, to eight decimals',
-          url: WALLET + 'starfish-v2.js#L948',
+          url: WALLET + 'starfish-v2.js#L1086',
         },
         {
           title:
@@ -137,9 +137,9 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
     networkObserver: {
       sentiment: 'good',
       exposureShort:
-        'An account opened with 24 words withdraws with no wallet connected, so no third party sees the depositing address near the withdrawal.',
+        'An account from 24 words withdraws without a wallet, so over an IP-hiding route no third party can link the withdrawal to its deposit.',
       exposureContinued:
-        "On a deposit, the app's default Ethereum endpoints all receive the depositing address, and before a payment to a name they receive the name. A withdrawal without a swap sends them only reads that name no user.",
+        "On a deposit, the app's default Ethereum endpoints all receive the depositing address. They also receive any name the user pays or withdraws to. An ETH withdrawal gives at least one of them the recipient address, which a shared IP can tie to the deposit.",
       interior: {
         sender: 'private',
         recipient: {
@@ -156,19 +156,20 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       sources: [
         {
           title: 'An account from 24 words asks for a wallet only to deposit',
-          url: APP + 'entry.js#L267-L300',
+          url: APP + 'entry.js#L379-L411',
         },
         {
           title: "The page's own endpoints and those of the onchain registry",
-          url: APP + 'entry.js#L42-L66',
+          url: APP + 'entry.js#L44-L65',
         },
         {
           title: "The depositing wallet's balance is read from every endpoint",
-          url: WALLET + 'starfish-v2-wallet.js#L1688-L1694',
+          url: WALLET + 'starfish-v2-wallet.js#L2183-L2190',
         },
         {
-          title: 'The withdrawal address is compared on the device',
-          url: WALLET + 'starfish-v2-wallet.js#L1618-L1624',
+          title:
+            'The page asks an endpoint whether the recipient address runs code',
+          url: APP + 'entry.js#L431-L432',
         },
       ],
     },
@@ -177,7 +178,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       exposureShort:
         'Tacit holds no key to any note, but its leader can leave out a spend, which then needs another leader or a public forced spend.',
       exposureContinued:
-        "The leader's node sees each deposit and spend whole, with the user's IP, so one IP ties a spend to the depositing address. It also looks up the payee's full address when the payer enters a name or short address.",
+        "The leader's node sees each deposit and spend whole. Tacit also runs the forwarders in front of it, which see the user's IP, and together they can tie a spend to the depositing address. The node also looks up the payee's full address when the payer enters a name or short address.",
       interior: {
         sender: {
           verdict: 'atRisk',
@@ -200,20 +201,20 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
           title: 'html(): the page, fixed per version',
         },
         {
-          title: 'The node keeps each pending spend whole, with its client',
+          title: 'The node keeps each pending spend whole',
           url: SRC + 'contracts/starfish/node/src/serve.rs#L210-L229',
         },
         {
+          title: "Requests to Tacit's leader go through Tacit's forwarders",
+          url: SRC + 'build/tacit-v2-dapp/README.md#L74',
+        },
+        {
           title: 'The leader gets a deposit before Ethereum does',
-          url: WALLET + 'starfish-v2-wallet.js#L1762-L1767',
+          url: WALLET + 'starfish-v2-wallet.js#L2258-L2263',
         },
         {
           title: 'A short address or name is looked up at the node',
-          url: WALLET + 'starfish-v2-wallet.js#L1809-L1862',
-        },
-        {
-          title: 'A forced spend is public as a whole',
-          url: CHAIN + '#L934-L942',
+          url: WALLET + 'starfish-v2-wallet.js#L2513-L2559',
         },
       ],
     },
@@ -235,7 +236,7 @@ export const tacitStarfishAdversaries = definePrivacyAdversaries({
       sources: [
         {
           title: 'The key is a hash of one wallet signature',
-          url: SRC + 'dapp/evm-wallet.js#L60-L77',
+          url: SRC + 'dapp/evm-wallet.js#L72-L90',
         },
         {
           title: 'The 24 words are random and hold the account key itself',
