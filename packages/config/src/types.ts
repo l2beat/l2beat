@@ -2736,6 +2736,7 @@ export type InteropPluginName =
   | 'circle-gateway'
   | 'debridge'
   | 'debridge-dln'
+  | 'eco'
   | 'gaszip'
   | 'gnosisbridge'
   | 'hyperlane'

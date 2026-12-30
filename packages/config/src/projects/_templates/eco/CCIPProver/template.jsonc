@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../../discovery/schemas/contract.v2.schema.json",
+  "category": "core",
+  "description": "Receives confirmations of deliveries on other chains as Chainlink CCIP messages and stores them for the Portal. It accepts them from a fixed list of senders.",
+  "ignoreRelatives": ["ROUTER"]
+}
