@@ -138,13 +138,12 @@ describe(simulate.name, () => {
     // 3,000 to verify and 100 to enter each proof, then 100 for the sender.
     expect(relayed(secp(32), [SELF_VERIFY])).toEqual(true)
     expect(relayed(secp(33), [SELF_VERIFY])).toEqual(false)
-    // An expiry or deploy frame's first access is cold (3,000 gas).
+    // An expiry frame's first access is cold (3,000 gas).
     expect(relayed(secp(31), [expiry, SELF_VERIFY])).toEqual(true)
     expect(relayed(secp(32), [expiry, SELF_VERIFY])).toEqual(false)
-    expect(relayed(secp(31), [DEPLOY, SELF_VERIFY])).toEqual(true)
-    expect(relayed(secp(32), [DEPLOY, SELF_VERIFY])).toEqual(false)
-    expect(relayed(secp(30), [expiry, DEPLOY, SELF_VERIFY])).toEqual(true)
-    expect(relayed(secp(31), [expiry, DEPLOY, SELF_VERIFY])).toEqual(false)
+    // A deploy frame pays cold factory access (3,000) plus EIP-8038 CREATE_ACCESS (12,000).
+    expect(relayed(secp(27), [DEPLOY, SELF_VERIFY])).toEqual(true)
+    expect(relayed(secp(28), [DEPLOY, SELF_VERIFY])).toEqual(false)
   })
 
   it('does not relay a VERIFY frame after the validation prefix', () => {

@@ -35,7 +35,7 @@ export const MEMPOOL_PREFIXES: MempoolPrefix[] = [
 ]
 
 export const MEMPOOL_PREFIXES_NOTE =
-  'Either prefix may be preceded by zero or more `PROOF` frames targeting protocol verifiers (`secp256k1` or `leanSPHINCS`) and up to one expiry frame: a `VERIFY` frame rejecting the transaction after a timestamp deadline. A deploy frame requires zero `flags`, `tx.nonce == 0`, empty sender code, and `salt || initcode` computing `tx.sender` via EIP-7997.'
+  'Either prefix may be preceded by zero or more `PROOF` frames targeting protocol verifiers (`secp256k1` or `leanSPHINCS`) and up to one expiry frame: a `VERIFY` frame rejecting the transaction after a timestamp deadline. A deploy frame requires zero `flags`, `tx.nonce == 0`, empty sender code, and `salt || initcode` computing `tx.sender` via EIP-7997. Because the 500,000-gas state cap keeps larger contract deployments out, wallets should delegate to already-deployed code. EIP-8141 estimates a keyed leanSPHINCS account needs about 64,000 execution gas and 231,030 state gas for the full prefix.'
 
 export const MEMPOOL_LIMITS: { value: string; label: string }[] = [
   {
@@ -76,7 +76,7 @@ export const MEMPOOL_SOURCES = [
 export const CHECKLIST: { title: string; body: string }[] = [
   {
     title: 'Estimate gas per frame',
-    body: 'Compute separate execution gas and state gas limits for every frame. Raising a state gas limit always raises `max_gas`. Raising an execution gas limit raises it only when standard gas exceeds the calldata floor plus state gas, because the calldata floor depends only on the frame count (70 bytes per frame) and frame data lengths. The upfront deposit remains capped by `max_fee`.',
+    body: 'Compute separate execution gas and state gas limits for every frame. Raising a state gas limit always raises `max_gas`. Raising an execution gas limit leaves the calldata floor unchanged and raises `max_gas` only when standard gas exceeds the calldata floor plus state gas. The floor depends only on the frame count (70 fixed bytes per frame), frame data lengths, and eligible protocol-verifier proof lengths. The upfront deposit remains capped by `max_fee`.',
   },
   {
     title: 'Read per-frame receipt statuses',

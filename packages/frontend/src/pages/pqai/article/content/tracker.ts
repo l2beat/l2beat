@@ -22,10 +22,10 @@ export const BLOB_THREAD = 'what_s the plan for blob txs_'
 
 export const TRACKER_UPDATED_AT = '2026-12-30'
 
-/** Target deadline for Bogotá spec freeze at the Lisbon interop (ACDE #252). */
-export const SCOPE_DECISION_DATE = '2027-01-18'
+/** Target cutoff for Bogotá spec freeze before the Jan 16 to 18 Lisbon interop (ACDE #252). */
+export const SCOPE_DECISION_DATE = '2027-01-16'
 
-export const ROADMAP_LEAD = `Protocol upgrades planned after Glamsterdam, as of ${formatGuideDate(TRACKER_UPDATED_AT)}. On December 29, core developers decoupled consensus from execution to ship post-quantum consensus first: an EIP-8560 attester-slashing pause on January 7, Glamsterdam on January 26, Heze (EIP-8483 validator pre-registration) tentatively around January 27, Izar (PQ Orbit), and Bogotá (frame transactions, spec freeze targeted by January 16 to 18).`
+export const ROADMAP_LEAD = `Protocol upgrades planned after Glamsterdam, as of ${formatGuideDate(TRACKER_UPDATED_AT)}. Client teams scheduled an EIP-8560 attester-slashing pause for January 7 ahead of Glamsterdam on January 26. On December 29, core developers decoupled consensus from execution to ship post-quantum consensus first: Heze tentatively around January 27, Izar (PQ Orbit), and Bogotá for frame transactions, targeting spec freeze before the January 16 to 18 Lisbon interop.`
 
 /** Status in the terms All Core Devs use. */
 export type TrackerStatus =
@@ -70,7 +70,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Introduces a transaction type where validation is handled by ordinary EVM code rather than a hardcoded secp256k1 signature. Any account, including a migrated EOA, can use it to authorize transactions with a post-quantum signature, batch calls, or have a sponsor pay gas.',
     latest:
-      'At ACDE #252 on December 29, core developers decoupled Bogotá (frame transactions, targeting end of Q1 or early Q2 2027 with spec freeze by January 16 to 18) from Heze. EIP-8141 merged public-mempool self-deployment via EIP-7997 (PR #13028), replaced declined EIP-4758 with PR #13016 (keeping tx.sender intact on SELFDESTRUCT while leaving EIP-6780 unchanged elsewhere), and adopted SSZ tree hashing over RLP wire encoding (PR #12845), changing the calldata floor to 70 fixed bytes per frame plus data. hegota-devnet-1 launched December 29 on tests-hegota-devnet@v1.0.0, while devnet-2 adds 9,000-gas base cost and reservoir gas (PR #12981). Open follow-ups cover Keystore-backed default accounts (EIP-8571, PR #13025, PR #13031, PR #13003, PR #12993), Category Labs’ codeless EOA drafts (EIP-8585, EIP-8586), transaction-scoped transient storage (PR #13054), and VERIFY-only APPROVE (PR #12907).',
+      'At ACDE #252 on December 29, core developers decoupled Bogotá from Heze, targeting end of Q1 or early Q2 2027 for frame transactions with spec freeze before the January 16 to 18 Lisbon interop. EIP-8141 merged public-mempool self-deployment via EIP-7997 (PR #13028), replaced declined EIP-4758 with PR #13016 so SELFDESTRUCT keeps tx.sender intact while leaving EIP-6780 unchanged elsewhere, and adopted SSZ tree hashing over RLP wire encoding (PR #12845), switching the calldata floor to 70 fixed bytes per frame plus data. hegota-devnet-1 launched December 29 on tests-hegota-devnet@v1.0.0, while devnet-2 adds 9,000-gas base cost and reservoir gas (PR #12981). Open follow-ups cover Keystore-backed default accounts (EIP-8571, PR #13025, PR #13031, PR #13003, PR #12993), Category Labs’ default-account drafts (EIP-8585 for codeless EOAs and EIP-8586 for keyed-account app code), transaction-scoped transient storage (PR #13054), and VERIFY-only APPROVE (PR #12907).',
     sources: [
       call('acde', 245, '00:23:06'),
       call('acde', 252, '01:05:01'),
@@ -143,7 +143,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Extends EIP-7702 with an ECDSA-disabled delegation indicator set via the SETSELFDELEGATE opcode (0xA7). Unlike reversible EIP-7702 delegations, this indicator locks out the EOA’s old secp256k1 key from signing transactions while keeping smart-account delegation behavior.',
     latest:
-      'Scheduled for Bogotá at ACDE #251 on December 17, while EIP-8298 was declined. Opcode 0xA7, initcode support, and EIP-8141’s default-code set-key and set-delegate paths are live on hegota-devnet-1, letting an EOA migrate to a post-quantum key in one transaction without deploying a wallet. Open default-account work explores storing keys in the Minimal Ethereum Keystore (EIP-8571, PR #13025, PR #13031, PR #13003, PR #12993), while Category Labs introduced codeless EOA alternatives (EIP-8585, EIP-8586) deferred to the January 5 PQ-EL breakout.',
+      'Scheduled for Bogotá at ACDE #251 on December 17, while EIP-8298 was declined. Opcode 0xA7, initcode support, and EIP-8141’s default-code set-key and set-delegate paths are live on hegota-devnet-1, letting an EOA migrate to a post-quantum key in one transaction without deploying a wallet. Open default-account work explores storing keys in the Minimal Ethereum Keystore (EIP-8571, PR #13025, PR #13031, PR #13003, PR #12993), while Category Labs introduced default-account alternatives (EIP-8585 for codeless EOAs, EIP-8586 for keyed-account app code) deferred to the January 5 PQ-EL breakout.',
     sources: [
       call('acde', 251, '00:42:15'),
       call('acde', 251, '01:39:21'),
@@ -226,7 +226,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Adds execution-layer predeploy contracts and EIP-7685 requests so validator and builder withdrawal addresses can register a leanXMSS public key with proof of possession before consensus moves off BLS in Izar (EIP-8558, building on EIP-8530). Unregistered 0x01 and 0x02 validators are exited at the consensus switch with a 16,384-epoch withdrawal delay. Validators still on legacy 0x00 BLS withdrawal credentials must upgrade them beforehand: they cannot register, cannot change credentials after Izar, and have their balances locked in state.',
     latest:
-      'At ACDE #252 on December 29, core developers split EIP-8483 out of Bogotá into Heze’s small EL companion (tentatively around January 27) so registration can start immediately after Glamsterdam, after Vitalik noted internal AI cryptanalysis pointing to weakened elliptic curves and worse impact on pairing curves like BLS. Separately, EIP-8560 (temporarily pausing automatic attester slashings while keeping proposer slashings) was pulled forward to a standalone January 7 consensus soft fork. EIP-8483’s zero registration fee and updated predeploy addresses merged (PR #12998, PR #13058, execution-specs#4236, with execution-specs#4277 splitting Heze from Bogotá). Developers also leaned toward dropping late registrations (consensus-specs#6104) while debating whether to drop the pre-Izar cutoff mini-fork (EIP-8588). leanXMSS has three staggered audits starting between December 23 and January 4.',
+      'At ACDE #252 on December 29, core developers split EIP-8483 out of Bogotá into Heze’s small EL companion, tentatively around January 27, so Heze can begin processing queued registrations right after Glamsterdam. Registration and verifier contracts can be deployed earlier, planned for January 7, letting stakers queue requests before Glamsterdam activates. The acceleration followed Vitalik noting internal AI cryptanalysis pointing to weakened elliptic curves and worse impact on pairing curves like BLS, while emphasizing no feasible attack on Ethereum’s curves has been built yet. Separately, client teams pulled EIP-8560 (temporarily pausing automatic attester slashings while keeping proposer slashings) forward to a standalone January 7 consensus soft fork. EIP-8483’s zero registration fee and updated predeploy addresses merged (PR #12998, PR #13058, execution-specs#4236), with open PR execution-specs#4277 splitting Heze from Bogotá. In the ACDT #109 CL breakout, developers leaned toward dropping the late-registration proposal (consensus-specs#6104) while debating whether to drop the pre-Izar cutoff mini-fork (EIP-8588). leanXMSS has three staggered audits starting between December 23 and January 4.',
     sources: [
       CL_UPGRADE_JAN7_POST,
       eip(8530),
@@ -239,8 +239,13 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       },
       call('acdc', 194, '01:02:37'),
       call('acdt', 109, '00:14:36'),
+      {
+        label: 'ACDT #109 CL breakout',
+        href: 'https://forkcast.org/calls/acdt/109/',
+      },
       call('acde', 252, '00:21:27'),
       call('acde', 252, '00:37:13'),
+      call('acde', 252, '00:46:58'),
       pr(12998),
       pr(13058),
       {
@@ -271,7 +276,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Replaces BLS validator attestations with hash-based leanXMSS signatures without waiting for leanVM proof aggregation. A core committee of 7,168 seats votes every epoch for fork choice and finality, while a sampled orbit of 1,024 seats also attests for scaled rewards without counting toward finality. These seat counts follow consensus-specs, while EIP-8558’s draft still lists 6,144 and 2,048. Every active, unslashed validator remains eligible to propose blocks. Max effective balance rises 4× to 8,192 ETH, trading lower economic finality and higher small-staker reward variance for faster post-quantum protection.',
     latest:
-      'Under December 29’s CL-first fork order, Izar moves ahead of Bogotá: fastest-case estimates target late January or early February 2027, while Lido flagged mid-February as the realistic minimum for operator readiness given leanXMSS key generation (~3 hours on a NUC or ~4 to 5 minutes on a GPU). orb-devnet-1 launched December 28 with Izar at genesis, consensus-specs v1.7.4 shipped December 29, and EIP-8394 (new deposit contract) merged into Izar on December 30 (consensus-specs#6117). Light-client verification of core votes is merged as EIP-8576 (formerly numbered 8566 in early discussion), validator key rotation is drafted in EIP-8581, and leanVM released bindings-v0.27.1 on December 28.',
+      'Under December 29’s CL-first fork order, Izar moves ahead of Bogotá. Fastest-case estimates target late January or early February 2027, while Lido flagged mid-February as the realistic minimum for contract and operator readiness. On the same call, Kev noted leanXMSS key generation takes ~3 hours on a NUC or ~4 to 5 minutes on a GPU. orb-devnet-1 launched December 28 with Izar at genesis, consensus-specs v1.7.4 shipped December 29, and EIP-8394’s consensus-layer deposit-request handling merged into Izar on December 30 (consensus-specs#6117). Light-client verification of core votes merged as a draft EIP (EIP-8576, formerly numbered 8566 in early discussion), validator key rotation is drafted in EIP-8581, and leanVM released bindings-v0.27.1 on December 28.',
     sources: [
       call('acdc', 194, '01:07:28'),
       call('acde', 252, '00:16:45'),
@@ -315,7 +320,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Proposed native verification for ML-DSA (Dilithium), NIST’s lattice-based standard, declined in October in favor of hash-based signatures. Accounts can still verify lattice schemes in contract code: in our local benchmarks of ZKNOX’s unaudited Yul/SWAR verifiers, ML-DSA-44 takes ~894,000 execution gas (~1.54M total under Glamsterdam’s calldata floor for its 21.2 KB expanded key, or ~32.5M one-time EIP-8037 state gas via SSTORE2), Keccak-based ETH-Dilithium takes ~539,000 gas, and Falcon-512 takes ~635,000 gas.',
     latest:
-      'At ACDE #251 on December 17, core developers placed additional protocol signature verifiers (ML-DSA-44, SLH-DSA EIP-8562, and P-384/P-521) at PFI, default out for Bogotá, pending final spec freeze by January 16 to 18. A keccak-f[1600] opcode (EIP-8563) was set default in (not yet SFI) to accelerate hash-based verifiers in EVM code. Either way, frame transactions let any account verify whatever signature scheme its contract code implements.',
+      'At ACDE #251 on December 17, core developers placed additional protocol signature verifiers (ML-DSA-44, SLH-DSA EIP-8562, and P-384/P-521) at PFI, default out for Bogotá, pending final spec freeze before the January 16 to 18 Lisbon interop. A keccak-f[1600] opcode (EIP-8563) was set default in (not yet SFI) to accelerate hash-based verifiers in EVM code. Either way, frame transactions let any account verify whatever signature scheme its contract code implements.',
     sources: [
       call('acde', 247, '01:27:03'),
       call('acde', 251, '01:17:46'),
@@ -344,7 +349,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       'Compresses all post-quantum signatures in a block into one STARK proof.',
     summary:
       'Folds every post-quantum signature in a block into a single STARK proof so multi-kilobyte signatures (6,772 bytes under the 160-bit hegota-devnet-1 parameters, up from 5,646 bytes on devnet-0) stop consuming block space individually.',
-    latest: `Bogotá will ship without aggregation, leaving a minimal 160-bit leanSPHINCS transfer at ${formatNumberWithCommas(PQ_TRANSFER_GAS)} gas under EIP-8141’s fixed 70-byte per-frame floor and 48-gas/byte proof floor. Izar also ships PQ Orbit without waiting for leanVM aggregation. Developers are choosing leanSPHINCS parameters so users only migrate once, and an open update (PR #13057) brings EIP-8288 to 40-byte leanSPHINCS proof frames.`,
+    latest: `Bogotá will ship without aggregation, leaving a minimal 160-bit leanSPHINCS transfer at ${formatNumberWithCommas(PQ_TRANSFER_GAS)} gas under EIP-8141’s fixed 70-byte per-frame floor and 48-gas/byte proof floor. Izar also ships PQ Orbit without waiting for leanVM aggregation. Developers are choosing leanSPHINCS parameters so users only migrate once, and an open update (PR #13057) updates EIP-8288 for leanSPHINCS proof frames with 40-byte keys and messages.`,
     sources: [
       call('aa', 8, '00:16:08'),
       call('focil', 47, '00:17:15'),
@@ -388,7 +393,7 @@ export const DECISIONS_DUE: DatedEvent[] = [
     date: SCOPE_DECISION_DATE,
     title: 'Bogotá spec freeze target',
     description:
-      'Target deadline at the January 16 to 18 Lisbon interop for freezing the Bogotá frame-transactions specification, shifted two weeks from December 29 at ACDE #252. A second devnet (hegota-devnet-2) is loosely targeted for mid-January with reservoir gas and the 9,000-gas frame base cost.',
+      'Target cutoff to freeze the Bogotá frame-transactions specification before the January 16 to 18 Lisbon interop, shifted roughly two weeks from December 29 at ACDE #252. A second devnet, hegota-devnet-2, is loosely targeted for mid-January with reservoir gas and the 9,000-gas frame base cost.',
     sources: [
       call('acde', 252, '01:06:52'),
       call('acde', 252, '01:10:09'),
@@ -399,7 +404,7 @@ export const DECISIONS_DUE: DatedEvent[] = [
     date: '2027-01-26',
     title: 'Glamsterdam on mainnet',
     description:
-      'Confirmed for January 26, 2027 at 14:40 UTC (epoch 505,600), with EIP-8560 now shipped earlier on January 7.',
+      'Confirmed for January 26, 2027 at 14:40 UTC (epoch 505,600), with EIP-8560 now scheduled earlier, for January 7.',
     sources: [
       call('acde', 251, '00:06:30'),
       call('acde', 252, '00:13:42'),
@@ -410,19 +415,20 @@ export const DECISIONS_DUE: DatedEvent[] = [
     date: '2027-01',
     title: 'Heze (CL + EIP-8483 EL companion)',
     description:
-      'Tentatively targeted around January 27, 2027, with operator software updates around January 17 to 18. Core developers split EIP-8483 validator pre-registration out of Bogotá into Heze’s small EL companion (name TBD) so registration can start immediately after Glamsterdam.',
+      'Tentatively targeted around January 27, 2027, with operator software updates around January 17 to 18. Core developers split EIP-8483 validator pre-registration out of Bogotá into Heze’s small EL companion (name TBD) so Heze can start processing queued registrations immediately after Glamsterdam. Registration contracts are planned to deploy earlier, around January 7, allowing stakers to queue requests beforehand.',
     sources: [
       call('acde', 252, '00:16:45'),
       call('acde', 252, '00:21:27'),
       call('acde', 252, '00:24:46'),
+      call('acde', 252, '00:46:58'),
       eip(8483),
     ],
   },
   {
-    date: '2027-02',
+    date: '2027',
     title: 'Izar (PQ Orbit) on mainnet',
     description:
-      'No mainnet date is set. Under the CL-first fork order, fastest-case estimates place Izar in late January or early February 2027, while Lido flagged mid-February as the realistic minimum for operator readiness and leanXMSS key generation. orb-devnet-1 launched December 28 with Izar at genesis.',
+      'No mainnet date is set. Under the CL-first fork order, fastest-case estimates place Izar in late January or early February 2027, while Lido flagged mid-February as the realistic minimum for contract and operator readiness. orb-devnet-1 launched December 28 with Izar at genesis.',
     sources: [
       call('acde', 252, '00:16:45'),
       call('acde', 252, '00:33:01'),
@@ -437,7 +443,7 @@ export const DECISIONS_DUE: DatedEvent[] = [
     date: '2027',
     title: 'Bogotá (frame transactions) on mainnet',
     description:
-      'No mainnet date is set. Retains the Bogotá name for frame transactions (EIP-8141, EIP-7851, EIP-8151, EIP-8565), targeting end of Q1 or early Q2 2027, later paired with CL+EL Jegota. hegota-devnet-1 launched December 29.',
+      'No mainnet date is set. Retains the Bogotá name for frame transactions (EIP-8141, EIP-7851, EIP-8151, EIP-8565), targeting end of Q1 or early Q2 2027, and may pair with the J-star consensus fork under the combined name Jegota. hegota-devnet-1 launched December 29.',
     sources: [
       call('acde', 252, '00:16:45'),
       call('acde', 252, '01:05:01'),

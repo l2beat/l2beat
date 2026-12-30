@@ -162,7 +162,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Default account details and open spec tweaks',
     status: 'Open PRs',
-    body: 'EIP-8141 merged delegating an EOA to `DEFAULT_ACCOUNT` (`0x8141`) with a post-quantum key in state for one-transaction migration. Open follow-ups explore moving default-account keys into the Minimal Ethereum Keystore (EIP-8571, PR #13025, PR #13031, PR #13003, PR #12993), Category Labs’ codeless EOA alternatives (EIP-8585, EIP-8586, deferred to the January 5 PQ-EL breakout), replacing frame state gas with reservoir gas in `hegota-devnet-2` (PR #12981, decided at ACDT #109), making transient storage transaction-scoped across frames (PR #13054), and restricting `APPROVE` to `VERIFY` frames (PR #12907).',
+    body: 'EIP-8141 merged delegating an EOA to `DEFAULT_ACCOUNT` (`0x8141`) with a post-quantum key in state for one-transaction migration. Open follow-ups explore moving default-account keys into the Minimal Ethereum Keystore (EIP-8571, PR #13025, PR #13031, PR #13003, PR #12993), Category Labs’ drafts for codeless EOAs (EIP-8585) and keyed-account app code (EIP-8586) deferred to the January 5 PQ-EL breakout, replacing frame state gas with reservoir gas in `hegota-devnet-2` (PR #12981, decided at ACDT #109), making transient storage transaction-scoped across frames (PR #13054), and restricting `APPROVE` to `VERIFY` frames (PR #12907).',
     sources: [
       eip(8571),
       eip(8585),
@@ -219,7 +219,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Signature aggregation format',
     status: 'After Bogotá',
-    body: 'The spec intentionally omits raw proof bytes from the signature hash so a future fork can strip them once a block-level aggregate STARK proof covers them, though the stripped wire encoding is not yet defined. Open PR #13057 updates EIP-8288 for 40-byte leanSPHINCS proof frames.',
+    body: 'The spec intentionally omits raw proof bytes from the signature hash so a future fork can strip them once a block-level aggregate STARK proof covers them, though the stripped wire encoding is not yet defined. Open PR #13057 updates EIP-8288 for leanSPHINCS proof frames with 40-byte keys and messages.',
     sources: [eip8141('aggregation', 'aggregation'), eip(8288), pr(13057)],
   },
 ]
@@ -353,7 +353,7 @@ export const TIMELINE: DatedEvent[] = [
     date: '2026-12-29',
     title: 'hegota-devnet-1 launched and ACDE #252 decisions',
     description:
-      'hegota-devnet-1 launched on tests-hegota-devnet@v1.0.0. At ACDE #252, core developers split EIP-8483 into Heze while keeping Bogotá for frame transactions, dropped EIP-4758 in favor of PR #13016 (keeping tx.sender intact on SELFDESTRUCT), adopted SSZ tree hashing over RLP wire encoding with a fixed 70-byte per-frame floor (PR #12845), and set January 16 to 18 as the Bogotá spec freeze target. Both PRs merged into EIP-8141 on December 30.',
+      'hegota-devnet-1 launched on tests-hegota-devnet@v1.0.0. At ACDE #252, core developers split EIP-8483 into Heze while keeping Bogotá for frame transactions, dropped EIP-4758 in favor of PR #13016 so SELFDESTRUCT keeps tx.sender intact, adopted SSZ tree hashing over RLP wire encoding with a fixed 70-byte per-frame floor (PR #12845), and targeted freezing the Bogotá spec before the January 16 to 18 Lisbon interop. Both PRs merged into EIP-8141 on December 30.',
     sources: [
       call('acde', 252, '01:05:01'),
       call('acde', 252, '01:10:09'),
@@ -371,7 +371,7 @@ export const TIMELINE: DatedEvent[] = [
     date: SCOPE_DECISION_DATE,
     title: 'Bogotá spec freeze target',
     description:
-      'Target deadline at the January 16 to 18 Lisbon interop for freezing the Bogotá frame-transactions specification, alongside a loosely targeted mid-January hegota-devnet-2 carrying reservoir gas (PR #12981) and the 9,000-gas frame base cost.',
+      'Target cutoff to freeze the Bogotá frame-transactions specification before the January 16 to 18 Lisbon interop, alongside a loosely targeted mid-January hegota-devnet-2 carrying reservoir gas (PR #12981) and the 9,000-gas frame base cost.',
     sources: [
       call('acde', 252, '01:06:52'),
       call('acdt', 109, '01:20:50'),
@@ -489,7 +489,7 @@ export const DEVNETS: Devnet[] = [
   {
     name: 'hegota-devnet-2',
     status: 'Planned (loosely mid-Jan)',
-    adds: '9,000-gas frame base cost and reservoir gas (PR #12981) decided at ACDT #109, alongside merged EIP-8141 updates (SSZ tree hashing PR #12845, tx.sender SELFDESTRUCT carve-out PR #13016, and self-deploy mempool PR #13028).',
+    adds: '9,000-gas frame base cost and reservoir gas (PR #12981) decided at ACDT #109, alongside merged EIP-8141 updates: SSZ tree hashing (PR #12845), the tx.sender SELFDESTRUCT carve-out (PR #13016), and self-deploy mempool rules (PR #13028).',
     sources: [
       call('acdt', 109, '01:20:50'),
       call('acdt', 109, '01:25:24'),

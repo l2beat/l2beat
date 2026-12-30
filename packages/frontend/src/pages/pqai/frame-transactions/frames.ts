@@ -80,6 +80,8 @@ const PROOF_GAS: Partial<Record<FrameTarget, number>> = {
  */
 const WARM_ACCESS = 100
 const COLD_ACCOUNT_ACCESS = 3_000
+/** EIP-8038 CREATE_ACCESS execution charge incurred by the EIP-7997 factory's CREATE2. */
+const CREATE_ACCESS = 12_000
 
 export const MAX_FRAMES = 64
 const MAX_VERIFY_GAS = 100_000
@@ -299,9 +301,9 @@ function checkMempool(
     }
   }
   // The cap covers the execution limits of the whole prefix: each proof
-  // frame's verifier and its access, plus at least the target's access for
-  // any expiry, deploy, and sender VERIFY frame. What deploy and VERIFY code
-  // runs on top isn't modelled.
+  // frame's verifier and its access, the target's access for any expiry,
+  // deploy, and sender VERIFY frame, plus EIP-8038's mandatory CREATE_ACCESS
+  // inside the EIP-7997 factory. Initcode and VERIFY code on top aren't modelled.
   const accessed = new Set<FrameTarget>(['sender'])
   const minimumGas = prefix.reduce((sum, f) => {
     if (f.mode === 'PROOF') {
@@ -309,12 +311,17 @@ function checkMempool(
     }
     const cold = !accessed.has(f.target)
     accessed.add(f.target)
-    return sum + (cold ? COLD_ACCOUNT_ACCESS : WARM_ACCESS)
+    const deployCost = isDeploy(f) ? CREATE_ACCESS : 0
+    return sum + (cold ? COLD_ACCOUNT_ACCESS : WARM_ACCESS) + deployCost
   }, 0)
+  const hasDeploy = rest.some(isDeploy)
   if (minimumGas > MAX_VERIFY_GAS) {
+    const minimumParts = hasDeploy
+      ? 'its proofs, frame entries, and factory CREATE2'
+      : 'its proofs and frame entries'
     return {
       relayed: false,
-      reason: `Its validation prefix needs at least ${formatNumberWithCommas(minimumGas)} gas for its proofs and frame entries, over the 100,000 the mempool allows.`,
+      reason: `Its validation prefix needs at least ${formatNumberWithCommas(minimumGas)} gas for ${minimumParts}, over the 100,000 the mempool allows.`,
     }
   }
   if (frames.slice(payerFrame + 1).some((f) => f.mode === 'VERIFY')) {
@@ -326,8 +333,8 @@ function checkMempool(
   }
 
   const left = formatNumberWithCommas(MAX_VERIFY_GAS - minimumGas)
-  const validationCode = rest.some(isDeploy)
-    ? 'its deploy and VERIFY code fit'
+  const validationCode = hasDeploy
+    ? 'its deploy initcode and VERIFY code fit'
     : 'its VERIFY code fits'
   return {
     relayed: true,

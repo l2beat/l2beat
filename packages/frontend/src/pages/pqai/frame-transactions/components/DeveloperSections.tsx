@@ -94,7 +94,11 @@ export function DeveloperSections() {
             ))}
           </ul>
           <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
-            <RuleList title="Allowed reads" items={MEMPOOL_ALLOWED} allowed />
+            <RuleList
+              title="Allowed in validation"
+              items={MEMPOOL_ALLOWED}
+              allowed
+            />
             <RuleList title="Banned in validation" items={MEMPOOL_BANNED} />
           </div>
           <SourceLinks sources={MEMPOOL_SOURCES} />
