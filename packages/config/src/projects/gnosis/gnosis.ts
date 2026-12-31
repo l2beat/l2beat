@@ -85,7 +85,7 @@ export const gnosis: ScalingProject = {
       explorers: ['https://gnosis.blockscout.com/'],
       bridges: ['https://bridge.gnosischain.com'],
       repositories: ['https://github.com/gnosischain'],
-      documentation: ['https://docs.gnosischain.com/'],
+      documentation: ['https://docs.gnosis.io/'],
       socialMedia: [
         'https://x.com/gnosischain',
         'https://discord.com/invite/gnosis',
