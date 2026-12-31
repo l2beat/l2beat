@@ -25,6 +25,9 @@ import { privacyPoolsAdvice, privacyPoolsParties } from './parties'
 
 const discovery = new ProjectDiscovery('privacy-pools')
 
+const SHUTDOWN_URL =
+  'https://0xbow.io/blog/pqai-update-privacy-pools-v1-deposits-frozen-v2-migration-live'
+
 const PRIVACY_POOLS_DEPOSIT_EVENT =
   '0xe3b53cd1a44fbf11535e145d80b8ef1ed6d57a73bf5daa7e939b6b01657d6549'
 const PRIVACY_POOLS_WITHDRAWAL_EVENT =
@@ -77,7 +80,7 @@ export const privacyPools: BaseProject = {
   statuses: {
     yellowWarning: undefined,
     redWarning: {
-      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254. No one can change the pools or their verifiers. Whoever breaks the curve can forge withdrawals and empty the pools.`,
+      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254. No one can change the pools or their verifiers. Whoever breaks the curve can forge withdrawals and empty the pools. 0xbow [asks every user to leave](${SHUTDOWN_URL}).`,
     },
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -85,7 +88,7 @@ export const privacyPools: BaseProject = {
   },
   display: {
     description:
-      'A privacy pool for any amount, where only deposits that 0xbow approves can be withdrawn privately.',
+      'A privacy pool for any amount that 0xbow is closing. Deposits it approved can still be withdrawn privately.',
     detailedDescription: readProjectMarkdown(
       'privacy-pools',
       'detailedDescription',
@@ -102,6 +105,18 @@ export const privacyPools: BaseProject = {
     badges: [],
   },
   milestones: [
+    {
+      // The multisig raised minimumDepositAmount to 1,000,000 ETH and to
+      // similar amounts in ten other pools in block 26751730 (17:24 UTC, tx
+      // 0x854d103f…76fe). DAI, BOLD and USD1 kept their minimum. Website
+      // v2.18.0 turned its deposits off the same day.
+      title: '0xbow closes v1 to new deposits',
+      url: SHUTDOWN_URL,
+      date: '2026-12-31T00:00:00Z',
+      description:
+        '0xbow ends deposits because of the BN254 warning and asks every user to withdraw or move to v2.',
+      type: 'general',
+    },
     // Both incidents fall on the day 0xbow fixed a key-entropy bug in its v1
     // SDK (bounty to z0r0zzz on @0xprivacypools, fix in website v2.12.0 on
     // 2026-03-19). 0xbow has not explained either root, so the texts stay
@@ -221,7 +236,7 @@ export const privacyPools: BaseProject = {
             '0xbow can change the page at any visit and read your recovery phrase.',
           fix: 'Put each release on IPFS with a build recipe that gives the same hash.',
           source: 'https://v1.privacypools.com',
-          checked: '2026-12-29',
+          checked: '2026-12-31',
         },
         {
           name: 'Cloaked web app',
@@ -238,7 +253,7 @@ export const privacyPools: BaseProject = {
             'Resumes each sync where the last one stopped. The RPC can match your deposit session to your withdrawal session, even from another IP address.',
           fix: "Start every sync at the pool's deployment block.",
           source:
-            'https://github.com/microprivacy/moneysurfer/blob/82ee3fab36e02c4c0018d3f7a095bfb9fd737b25/src/v1/chain.ts#L456-L493',
+            'https://github.com/microprivacy/moneysurfer/blob/da38fee9516eb2d864df7839b357f5eca1684b77/src/v1/chain.ts#L456-L493',
         },
         {
           name: 'kohaku-cli',
@@ -394,26 +409,21 @@ function getPrivacyPoolBuckets(): PrivacyPoolBucket[] {
   })
 }
 
+/** The vetting fee is left out, since it applies to deposits. */
 function formatPrivacyPoolsFeeSummary(): string {
   const grouped = new Map<string, string[]>()
 
-  for (const bucket of BUCKETS) {
-    const key = `${formatBasisPoints(
-      bucket.feeConfig.vettingFeeBPS,
-    )} vetting fee, ${formatBasisPoints(
-      bucket.feeConfig.maxRelayFeeBPS,
-    )} maximum relayer fee`
-    const symbols = grouped.get(key) ?? []
-    symbols.push(bucket.tokenInfo.symbol)
-    grouped.set(key, symbols)
+  for (const { feeConfig, tokenInfo } of BUCKETS) {
+    const cap = formatBasisPoints(feeConfig.maxRelayFeeBPS)
+    grouped.set(cap, [...(grouped.get(cap) ?? []), tokenInfo.symbol])
   }
 
   return Array.from(grouped.entries())
-    .map(([key, symbols]) => {
+    .map(([cap, symbols]) => {
       const sortedSymbols = symbols.sort((a, b) =>
         a.localeCompare(b, undefined, { numeric: true }),
       )
-      return `- ${key}: ${sortedSymbols.join(', ')}.`
+      return `- ${cap}: ${sortedSymbols.join(', ')}.`
     })
     .join('\n')
 }

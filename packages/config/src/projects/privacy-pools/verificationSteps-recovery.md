@@ -33,9 +33,9 @@ The local pool accepted all three proofs, including the spend of change. This ex
 
 ## Hosts of the approved list
 
-On 24 December 2026 we asked the public IPFS router who serves the two latest lists of the Entrypoint, `bafybeif7a2ewnwgysbtzgwf5526p4o53duxtkykoh7rvc624l4xmxb7g3i` and `bafybeiebrzq5or57wwdamqoelu6ako6ib5ghjuvmlojil2qxtqt5pv5g7m`.
+On 31 December 2026 we asked the public IPFS router who serves the three latest lists of the Entrypoint. A check of two other lists on 24 December gave the same answer.
 
-1. Read the `RootUpdated` events of the 30,000 blocks up to block 26,703,000. There were 27, each with a new list.
-2. Open `https://delegated-ipfs.dev/routing/v1/providers/<CID>` for each identifier. Both answers named two nodes of Pinata and no one else.
+1. Read the last `RootUpdated` events up to block 26,751,900. The three latest name `bafybeiexn5xkn2jqnp5bqmuy7e3hdglsnmixsdbcc4dfwcpwndmdtbeyja`, `bafybeihm2dvtfc337gagg7snbquz4peg5zixsebpopmtydyomltjvufeie` and `bafybeibs2ii6kcf763ab3x2alxvqru5c4nix3fv2chmikg2hsjqt2y7qw4`.
+2. Open `https://delegated-ipfs.dev/routing/v1/providers/<CID>` for each identifier. Each answer named two nodes of Pinata and no one else.
 
 A withdrawal must prove against the latest root. The root does not reveal which deposits the list holds. An older copy stops working with the next update.

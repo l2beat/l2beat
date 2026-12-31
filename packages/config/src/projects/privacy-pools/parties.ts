@@ -1,5 +1,6 @@
-import { curvePower, defineParties } from '../../common/parties'
-import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
+import { BN254_ADVISORY_SOURCE } from '../../common/bn254Advisory'
+import { defineParties, futureBreak } from '../../common/parties'
+import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
 // The ambire-common submodule of Ambire 7.3.2 (tag v7.3.2 at 0dad330), whose
@@ -12,11 +13,16 @@ const AMBIRE_COMMON =
 const KOHAKU =
   'https://github.com/ethereum/kohaku/blob/1852494e902db7166ecd2eb48e2702cc09102f9b/packages/privacy-pools/src/'
 
-// v1.2.1, the circuits behind the verified verifiers.
-const CIRCUITS =
-  'https://github.com/0xbow-io/privacy-pools-core/blob/a80836a47451e662f127af17e11430ffa976c234/packages/circuits/circuits/'
+// v1.privacypools.com 2.18.0, which closed deposits.
+const WEBSITE =
+  'https://github.com/0xbow-io/privacy-pools-website/blob/4ffb99bf822142c1b49d99eb992e87294ba6fa06/'
 const VERIFICATION =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/'
+
+// The pools take no new deposits, so the improvements name only what still
+// helps the people who hold one.
+const FREEZE_LIST =
+  'Decide on the last pending deposits, post a final approved list and give up every role over the Entrypoint.'
 
 const RELEASE = {
   section: 'reference-app',
@@ -26,15 +32,15 @@ const RELEASE = {
 export function privacyPoolsParties(multisig: string) {
   return defineParties({
     scope:
-      'Deposit ETH on Ethereum in the Ambire extension. After approval withdraw 0.1 ETH to a fresh address through a relayer.',
+      'Withdraw 0.1 ETH of an approved deposit made in the Ambire extension on Ethereum to a fresh address through a relayer. New deposits ended on 31 December 2026.',
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'About 1,440 addresses with an approved deposit could have made the same 0.1 ETH withdrawal. At 1 ETH about 460 remain.',
+        text: 'About 1,440 addresses with an approved deposit could have made the same 0.1 ETH withdrawal. At 1 ETH about 460 remain. No new deposits join them.',
         sources: [
           {
-            title: 'Depositors by amount to block 26,696,515',
-            checked: '2026-12-24',
+            title: 'Depositors by amount to block 26,751,900',
+            checked: '2026-12-31',
             url: VERIFICATION + 'verificationSteps-anonymity.md',
           },
           { section: 'privacy-approved-list' },
@@ -64,10 +70,10 @@ export function privacyPoolsParties(multisig: string) {
       who: "Ambire's RPC, fatlabs' CDN, 0xbow's list feed, Fast Relay and Cloaked Relay",
       privacy: {
         sentiment: 'warning',
-        text: "By default Ambire's RPC sees your depositing account and your recipient. Each relayer you ask sees recipient and amount. The steps keep deposit and recipient apart with a second browser profile and an IP-hiding route for the whole computer.",
+        text: "By default Ambire's RPC sees your depositing account and your recipient. Each relayer you ask sees recipient and amount. The steps keep them apart with a second browser profile and an IP-hiding route for the whole computer.",
         improvement: {
           to: 'good',
-          text: 'Send the requests of each private account through its own Tor or Nym route inside Ambire. Ambire also checks which depositors are Ambire accounts. Give that check a route of its own.',
+          text: 'Send the requests of each private account through its own Tor or Nym route inside Ambire. Give the check of which depositors use Ambire another route.',
         },
         sources: [
           {
@@ -101,7 +107,7 @@ export function privacyPoolsParties(multisig: string) {
             url:
               VERIFICATION +
               'verificationSteps-recovery.md#hosts-of-the-approved-list',
-            checked: '2026-12-24',
+            checked: '2026-12-31',
           },
           {
             title: "Ambire knows two routes, relayers and Kohaku's paymaster",
@@ -136,7 +142,7 @@ export function privacyPoolsParties(multisig: string) {
 
         improvement: {
           to: 'good',
-          text: 'Let Ambire refuse an approved list unless at least 1,000 earlier approved depositors remain on it. Count only deposits of at least 0.1 ETH.',
+          text: FREEZE_LIST,
         },
         sources: [
           {
@@ -152,10 +158,10 @@ export function privacyPoolsParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: `0xbow can drop your deposit from the approved list or never add it. The ${multisig} multisig can stop all private withdrawals at once. You can then only take the deposit back publicly to the depositing address (ragequit).`,
+        text: `0xbow can drop your deposit from the approved list. The ${multisig} multisig can stop all private withdrawals at once. You can then only take the deposit back publicly to the depositing address (ragequit).`,
         improvement: {
-          to: 'warning',
-          text: `Upgrade the Entrypoint to accept each approved list for 7 days after a newer one. Delay every change by the ${multisig} multisig by 7 days.`,
+          to: 'good',
+          text: FREEZE_LIST,
         },
         sources: [
           {
@@ -167,15 +173,15 @@ export function privacyPoolsParties(multisig: string) {
       },
       safety: {
         sentiment: 'warning',
-        text: `The ${multisig} multisig can replace the Entrypoint at once and steal deposits and relayed withdrawals that pass through it. It cannot touch funds that sit in a pool.`,
+        text: `The ${multisig} multisig can replace the Entrypoint at once and steal relayed withdrawals that pass through it. It cannot touch funds that sit in a pool.`,
         improvement: {
           to: 'good',
-          text: `Delay every change by the ${multisig} multisig by 30 days.`,
+          text: 'Give up every role over the Entrypoint.',
         },
         sources: [
           {
             contract: 'PrivacyPoolsEntrypoint',
-            title: 'Deposits and relayed withdrawals pass through it',
+            title: 'Relayed withdrawals pass through it',
           },
           {
             contract: 'PrivacyPoolETH',
@@ -186,58 +192,71 @@ export function privacyPoolsParties(multisig: string) {
       },
     },
     codebreaker: {
-      privacy: {
-        sentiment: 'good',
-        text: 'Notes are hashes onchain, which a break of elliptic curves does not open. The note secrets come from a key apart from your Ethereum accounts.',
+      privacy: futureBreak({
+        text: 'Breaking secp256k1, the curve of Ethereum wallets, opens accounts that the website derived from a wallet signature. About 740 of the 1,440 depositors joined after this option appeared and can drop out of your crowd.',
+        improvement:
+          'Let holders move their deposits to a version whose accounts never come from a wallet signature.',
         sources: [
-          { title: 'Commitment circuit', url: CIRCUITS + 'commitment.circom' },
           {
-            title: 'The key behind the note secrets',
+            title: 'The website derives phrases from wallet signatures',
+            url: WEBSITE + 'src/utils/walletSeed.ts#L35-L78',
+          },
+          {
+            title: 'Depositors since wallet signatures',
+            checked: '2026-12-31',
+            url:
+              VERIFICATION +
+              'verificationSteps-anonymity.md#depositors-since-wallet-signatures',
+          },
+          {
+            title: 'Your own notes come from a key that stays unpublished',
             url: AMBIRE_COMMON + 'src/consts/privacyPools.ts#L22-L37',
           },
         ],
+      }),
+      safety: {
+        sentiment: 'bad',
+        text: 'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pools.',
+        improvement: {
+          to: 'good',
+          text: 'Let holders move their deposits to a version whose proofs do not rest on BN254.',
+        },
+        sources: [BN254_ADVISORY_SOURCE, { section: 'trusted-setups' }],
       },
-      safety: curvePower(
-        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pools.',
-        { immutable: true },
-      ),
     },
   })
 }
 
 export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   {
-    name: 'Set up',
-    text: "Check `ambire-extension-v7.3.2-webkit.zip` from the [Ambire release](https://github.com/AmbireTech/extension/releases/tag/v7.3.2) against the hash under [Reference app](#reference-app) and extract it. On Chrome's extensions page turn on Developer mode, choose Load unpacked and pick the folder.",
+    name: 'Website deposits',
+    text: `Most deposits were made on v1.privacypools.com. If yours was too, these two sentences replace the other steps. If you use a wallet there, first choose "Download Recovery Phrase" in the menu. Then open the page in ${toolLink('torBrowser')}, choose "Use a recovery phrase" and withdraw to a fresh address without connecting a wallet.`,
+    outside: true,
   },
   {
-    name: 'Private account',
-    text: 'Under Accounts, Private, choose "Add a Privacy Pools account", then "Create new recovery phrase for it". Back up that phrase.',
-  },
-  {
-    name: 'Deposit',
-    text: 'Open your usual account and choose Send. Pick ETH and, in the list of recipients, your private account.',
-  },
-  {
-    name: 'Wait',
-    text: A.wait,
-    randomWait: true,
+    name: 'Load',
+    text: 'Check `ambire-extension-v7.3.2-webkit.zip` from the [Ambire release](https://github.com/AmbireTech/extension/releases/tag/v7.3.2) against the hash under [Reference app](#reference-app) and extract it. Open a new browser profile. On its extensions page turn on Developer mode, choose Load unpacked and pick the folder.',
+    outside: true,
   },
   {
     name: 'Separate',
-    text: `Once your deposit is approved, load the same extension in a new browser profile. ${A.ipHidingRoute('Ambire')} On the first screen choose "Set up privacy first", then "Max privacy" and "Turn on max privacy".`,
+    text: `${A.ipHidingRoute('Ambire')} On its first screen choose "Set up privacy first", then "Max privacy" and "Turn on max privacy".`,
     outside: true,
   },
   {
     name: 'Import',
-    text: 'Import only the phrase of the private account. Under Accounts, Private, choose "Add a Privacy Pools account", then Add beside that phrase.',
+    text: 'Import only the phrase of the private account. Under Accounts, Private, choose "Add a Privacy Pools account", then Add beside that phrase. If the phrase also belongs to your ordinary wallet, Ambire\'s RPC can tie the two together.',
+  },
+  {
+    name: 'Check the crowd',
+    text: 'In the private account choose Send and enter a common amount such as 0.1 ETH. Lower it if Ambire shows that fewer than 50 deposits cover you. Without new deposits the count for 0.1 ETH [falls below 50](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-anonymity.md#the-count-in-ambire) by 20 February 2027.',
   },
   {
     name: 'Withdraw',
-    text: `In the private account choose Send and keep 0xBow under "Send through", which uses a relayer. Withdraw a common amount such as 0.1 ETH. ${A.freshAddress}`,
+    text: `Keep 0xBow under "Send through", which uses a relayer. ${A.freshAddress} Withdraw the rest the same way on another day.`,
   },
   {
     name: 'Ragequit',
-    text: 'A declined or removed deposit still shows "Being verified". If that lasts longer than 7 days, open the token in the profile you deposited from and choose "Rage quit" to take it back publicly. If you already withdrew a part, wait until 0xbow lists the deposit again, since a ragequit links your last withdrawal to it.',
+    text: 'Wait up to 7 days for a deposit that shows "Being verified". Then open its token in the profile you deposited from and choose "Rage quit" to take it back publicly. If you already withdrew a part, wait until 0xbow lists the deposit again, since a ragequit links your last withdrawal to it.',
   },
 ]

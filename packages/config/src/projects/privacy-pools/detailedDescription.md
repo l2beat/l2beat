@@ -1,16 +1,22 @@
-You deposit ETH or ERC-20 tokens and withdraw to a fresh address, all at once or in parts. The withdrawal hides which deposit paid for it.
+You withdraw a deposit of ETH or ERC-20 tokens to a fresh address, all at once or in parts. The withdrawal hides which deposit paid for it. New deposits ended on 31 December 2026.
 
-0xbow is the association set provider (ASP). It keeps a list of deposits that can leave privately, the approved list. It can leave a deposit out or remove it later. A {{multisigStats}} multisig can at once replace the Entrypoint, the contract that deposits and relayed withdrawals pass through. The pools themselves cannot change. They pay any deposit back to its depositing address in public (ragequit).
+0xbow is the association set provider (ASP). It keeps a list of deposits that can leave privately, the approved list. It can remove a deposit at any time. A {{multisigStats}} multisig can at once replace the Entrypoint, the contract that relayed withdrawals pass through. The pools themselves cannot change. They pay any deposit back to its depositing address in public (ragequit).
 
-### Flow
+### Closing
 
-1. **Deposit**: You send funds through the Entrypoint, which keeps a vetting fee for some assets. It adds a hash of your note, the private record of the deposit, to the asset's pool. Your address and the amount are public.
-2. **Approval**: 0xbow adds the deposit to the approved list, within 7 days by its [estimate](https://github.com/0xbow-io/privacy-pools-website/blob/96b938a954dc555e23ead3b82b505af5db095973/src/config/constants.ts#L26-L27). The list's root goes onchain and the list itself to IPFS.
+The proofs rest on the elliptic curve BN254. The Ethereum Foundation [advises](https://blog.ethereum.org/2026/12/06/bn254-security-warning) treating it as insecure. 0xbow cannot replace it in immutable pools. It [asks every user](https://0xbow.io/blog/pqai-update-privacy-pools-v1-deposits-frozen-v2-migration-live) to withdraw or to move to [Privacy Pools v2](/privacy/projects/privacy-pools-v2), which uses the same curve.
+
+Without new deposits your withdrawal hides among fewer people as others leave. Common amounts on different days protect your privacy better than one large withdrawal. Each day of waiting leaves the rest of your funds in the pool.
+
+### How it worked
+
+1. **Deposit**: You sent funds through the Entrypoint. It added a hash of your note, the private record of the deposit, to the asset's pool. Your address and the amount are public.
+2. **Approval**: 0xbow added the deposit to the approved list, within 7 days by its [estimate](https://github.com/0xbow-io/privacy-pools-website/blob/4ffb99bf822142c1b49d99eb992e87294ba6fa06/src/config/constants.ts#L26-L27). The list's root goes onchain and the list itself to IPFS.
 3. **Withdraw**: The app proves that you own an approved, unspent deposit without revealing which. A relayer submits the proof and pays the gas for a fee from the withdrawal. The rest stays in a change note.
 
 ### Keys
 
-Your recovery phrase restores all your notes. A private account can have a phrase of its own, apart from the wallet's. Losing the phrase loses the funds.
+Your recovery phrase restores all your notes. In Ambire a private account can have a phrase of its own. The website can derive the phrase from [a wallet signature](https://github.com/0xbow-io/privacy-pools-website/blob/4ffb99bf822142c1b49d99eb992e87294ba6fa06/src/utils/walletSeed.ts#L35-L78). Losing the phrase loses the funds.
 
 ### App
 
@@ -20,13 +26,13 @@ The setting Max privacy turns off Ambire's other services and every network but 
 
 ### Deposits from the website
 
-Ambire cannot open deposits made on v1.privacypools.com. Withdraw them there in Tor Browser with your recovery phrase and no wallet connected. 0xbow can read the phrase at each visit. The command line tool [moneysurfer](https://github.com/microprivacy/moneysurfer/tree/v0.2.10) opens deposits made since 19 March 2026 without that page.
+Most deposits were made on v1.privacypools.com, before Ambire supported the pools. 0xbow can change that page and read your recovery phrase at each visit. The command line tool [moneysurfer](https://github.com/microprivacy/moneysurfer/tree/v0.2.11) opens deposits made since 19 March 2026 without the page.
 
 ### Exits
 
 If the relayers refuse, turn ["ERC-4337 smart account features"](https://github.com/AmbireTech/extension/blob/0dad3307d6e839bb04964b501e773e55bf723f4e/src/web/modules/privacy-pools/components/PrivacyPoolsBroadcasterBottomSheet/PrivacyPoolsBroadcasterBottomSheet.tsx#L206-L214) back on under Settings > Privacy. Then choose "Kohaku" in the Send settings. The company Pimlico then submits the withdrawal, which carries [a mark onchain](https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/src/consts/privacyPools.ts#L82-L93) that fewer withdrawals share.
 
-A **direct withdrawal** needs no relayer. You can rebuild an approved note from your recovery phrase and Ethereum logs. The proof also needs the approved list, whose IPFS address the Entrypoint publishes. The ETH pool pays the address that submits the proof. Gas for that address must not come from your depositing wallet. Ambire does not offer this route.
+A **direct withdrawal** needs no relayer. You can [rebuild an approved note](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md) from your recovery phrase and Ethereum logs. The proof also needs the approved list, whose IPFS address the Entrypoint publishes. The pool pays the address that submits the proof. Gas for that address must not come from your depositing wallet. Ambire does not offer this route.
 
 ### Ragequit
 
@@ -34,7 +40,7 @@ With a ragequit, the depositing address can take out a note's funds at any time,
 
 ### Fees
 
-Some pools charge a vetting fee on deposits, which the multisig can withdraw. Relayers set their own fee per withdrawal, within a cap per asset:
+Relayers set their own fee per withdrawal. The Entrypoint caps it per asset:
 {{feeSummary}}
 
 ### Anonymity set

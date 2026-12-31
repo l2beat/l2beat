@@ -1,3 +1,5 @@
-The {{multisigStats}} Privacy Pools Multisig owns the Entrypoint. Without delay it can upgrade the Entrypoint, register pools, set their fees and limits, end deposits into a pool and withdraw the vetting fees. It also appoints the accounts that post the approved list. Today these are the multisig itself and one key of 0xbow.
+The {{multisigStats}} Privacy Pools Multisig owns the Entrypoint. Without delay it can upgrade the Entrypoint, register pools, set their fees and limits and withdraw the vetting fees. It also appoints the accounts that post the approved list. Today these are the multisig itself and one key of 0xbow.
+
+On 31 December 2026 the multisig [raised the minimum deposit](https://etherscan.io/tx/0x854d103fa0af78189981278d5f6a2c9db186f42b4ded793ca4b69add120276fe#eventlog) to 1,000,000 ETH. Ten other pools got similar minimums. The pools for BOLD, DAI and USD1 still take deposits. The multisig can lower each minimum again.
 
 No one can change the code of the pools and verifiers. No key can stop a ragequit. It works without the Entrypoint. The multisig's signers are not publicly named.
