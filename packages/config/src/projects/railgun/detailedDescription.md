@@ -2,7 +2,7 @@ You move tokens into one pool contract on Ethereum and hold them as private note
 
 ### Architecture
 
-Your balance is a set of encrypted notes. Their hashes sit in public trees shared by all tokens. A new tree starts after 65,536 notes. Spending a note publishes the number of its tree and a mark that blocks a second spend, the nullifier. What remains of the note returns as a new note in the newest tree. A zero-knowledge proof shows that you own the spent note without revealing which one it is.
+Your balance is a set of encrypted notes. Their hashes sit in public trees shared by all tokens. A new tree starts after 65,536 notes. Spending a note publishes the number of its tree and a mark that prevents a second spend, the nullifier. What remains of the note returns as a new note in the newest tree. A zero-knowledge proof shows that you own the spent note without revealing which one it is.
 
 ### Flow
 

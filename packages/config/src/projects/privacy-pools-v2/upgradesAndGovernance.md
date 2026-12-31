@@ -2,4 +2,4 @@ A {{adminThreshold}} multisig holds every admin role without a delay. Its signer
 
 It can also set a vetting fee of up to 99.99% on deposits and a yield fee of up to {{maxYieldFee}}. One key of 0xbow posts the approved list.
 
-[Aave governance](https://app.aave.com/governance/) can upgrade the contracts behind the shares after a public vote and delay of at least 5 days. Aave's 4/7 guardian can instantly block deposits into a reserve (freeze) or deposits and withdrawals (pause).
+[Aave governance](https://app.aave.com/governance/) can upgrade the contracts behind the shares after a public vote and delay of at least 5 days. Aave's 4/7 guardian can instantly stop deposits into a reserve (freeze) or deposits and withdrawals (pause).

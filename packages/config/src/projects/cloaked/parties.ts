@@ -185,7 +185,7 @@ export const cloakedParties = defineParties({
 export const cloakedAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `${A.ipHidingRoute('a regular browser')} ${toolLink('torBrowser')} blocks passkeys. Cloaked still sees every payment, without your IP address.`,
+    text: `${A.ipHidingRoute('a regular browser')} ${toolLink('torBrowser')} turns off passkeys. Cloaked still sees every payment, without your IP address.`,
     outside: true,
   },
   {

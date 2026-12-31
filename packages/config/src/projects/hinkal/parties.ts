@@ -195,7 +195,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       liveness: {
         sentiment: 'bad',
-        text: `The ${v.multisig} multisig can block every withdrawal after ${v.upgradeDelay} with a verifier that rejects all proofs.`,
+        text: `The ${v.multisig} multisig can stop every withdrawal after ${v.upgradeDelay} with a verifier that rejects all proofs.`,
         improvement: TIMELOCK,
         sources: [{ section: 'upgrades-and-governance' }],
       },

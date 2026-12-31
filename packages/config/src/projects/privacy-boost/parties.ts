@@ -158,7 +158,7 @@ export function privacyBoostParties(v: {
       },
       liveness: {
         sentiment: 'bad',
-        text: `The relay can refuse your payment or withdrawal, as can the ${v.operatorMultisig} multisig by removing the relay. A forced withdrawal publishes your account and needs a proof that no released tool builds. The ${v.adminMultisig} multisig can block every exit with an upgrade.`,
+        text: `The relay can refuse your payment or withdrawal, as can the ${v.operatorMultisig} multisig by removing the relay. A forced withdrawal publishes your account and needs a proof that no released tool builds. The ${v.adminMultisig} multisig can close every exit with an upgrade.`,
 
         improvement: {
           to: 'warning',

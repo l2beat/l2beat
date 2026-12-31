@@ -4,7 +4,7 @@ Every deposit from a Starknet address needs a signature from the screener, a ser
 
 ### Architecture
 
-Your balance is a set of encrypted notes in one pool for all tokens. Spending a note publishes its nullifier, a mark that blocks a second spend. A zero-knowledge proof shows that you own the note without revealing which one it is.
+Your balance is a set of encrypted notes in one pool for all tokens. Spending a note publishes its nullifier, a mark that prevents a second spend. A zero-knowledge proof shows that you own the note without revealing which one it is.
 
 Payments travel over channels. The first payment to a contact opens one and names the recipient. Later payments only add encrypted notes. A recipient must register first, from their own Starknet account.
 

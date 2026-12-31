@@ -71,7 +71,7 @@ export function payyParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "Payy's servers deliver the notes and accept the payments. Its node is offline. The backend can also block a single wallet.",
+        text: "Payy's servers deliver the notes and accept the payments. Its node is offline. The backend can also refuse a single wallet.",
         sources: [
           {
             title: "Payy's node answers every request with an error",
