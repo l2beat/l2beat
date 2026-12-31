@@ -1,5 +1,5 @@
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
-import { defineParties } from '../../common/parties'
+import { defineParties, futureBreak } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import type {
   PartySource,
@@ -38,7 +38,7 @@ export const REFERENCE_APP = {
       finding:
         'Opens an account only from a wallet signature. A withdrawal then connects the depositing wallet, whose address its RPC provider sees. Only a gift link pays out without a wallet.',
       fix: 'Offer an account from 24 words, as tacit.wei does.',
-      source: WALLET + 'remember.js#L45-L60',
+      source: WALLET + 'remember.js#L49-L65',
     },
   ],
 } satisfies ProjectPrivacyReferenceApp
@@ -47,7 +47,10 @@ export const REFERENCE_APP = {
 const PAGE_LINK = `https://${REFERENCE_PAGE.replace('eth:', '').toLowerCase()}.w4eth.io/`
 
 /** IPFS Desktop's CID of the reviewed page, which holds the file's sha256. */
-const PAGE_CID = 'bafkreicoszxvezp3h4j5h4b2xtte2266g72s7jpcjfu3tpndc6bbn5ghky'
+const PAGE_CID = 'bafkreiayr7g6fyqjqlgalauvlqfxjjkie54nx5poevhaxlxs5u22m6l6qq'
+
+const VERIFICATION =
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/'
 
 const REVIEWED_PAGE: PartySource = {
   section: 'reference-app',
@@ -58,18 +61,18 @@ export const tacitStarfishParties = defineParties({
     'Deposit ETH, pay another user and withdraw on Ethereum with a saved copy of tacit.wei and an account from 24 words.',
   public: {
     privacy: {
-      sentiment: 'bad',
-      text: 'About 40 addresses could have made the same 0.1 ETH withdrawal. An unusual amount or a quick exit narrows the set further.',
+      sentiment: 'warning',
+      text: 'About 60 addresses could have made the same 0.1 ETH withdrawal. An unusual amount or a quick exit narrows the set further.',
       improvement: {
-        to: 'warning',
-        text: 'Reach 50 depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',
+        to: 'good',
+        text: 'Reach 1,000 depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',
       },
       sources: [
         {
           title:
-            '43 depositors of at least 0.1 ETH, returned deposits left out',
-          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-anonymity.md',
-          checked: '2026-12-24',
+            '64 depositors of at least 0.1 ETH, returned deposits left out',
+          url: VERIFICATION + 'verificationSteps-anonymity.md',
+          checked: '2026-12-31',
         },
         {
           contract: 'TacitBlocksV2',
@@ -92,30 +95,39 @@ export const tacitStarfishParties = defineParties({
     },
   },
   servers: {
-    who: "Tacit's node and the Ethereum endpoints the page lists",
+    who: "Tacit's leader and forwarders, and the Ethereum endpoints the page lists",
     privacy: {
       sentiment: 'bad',
-      text: 'Each request to the leader shows that it comes from a saved copy, which few people run. Tacit can guess that your withdrawal belongs to one of the few deposits made from such a copy. Your notes stay on your device.',
+      text: 'Tacit can match your withdrawal to one of the few deposits made from saved copies. Its forwarders see which copy sends a request, and its leader reads the content. Your notes stay on your device.',
       improvement: {
         to: 'good',
-        text: 'Let tacit.wei and tacit.finance send all requests over the same route from a sandboxed frame. Every app and copy then sends the same Origin header.',
+        text: 'Let tacit.wei and tacit.finance send the same requests from a sandboxed frame. Every app and copy then shows Tacit the same Origin header.',
       },
       sources: [
         {
-          title: 'The wallet scans every block in the browser',
-          url: WALLET + 'starfish-v2-wallet.js#L1396-L1406',
+          title: "Requests to Tacit's leader go through Tacit's forwarders",
+          url: SRC + 'build/tacit-v2-dapp/README.md?plain=1#L74',
         },
         {
-          title: 'Requests from a local copy',
-          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#two-copies-of-one-file',
-          checked: '2026-12-24',
+          title: "A forwarder run by the receiver's operator hides nothing",
+          url: SRC + 'docs/EVM-POOL.md?plain=1#L310-L311',
+        },
+        {
+          title: 'Requests from a saved copy',
+          url:
+            VERIFICATION +
+            'verificationSteps-network.md#two-copies-of-one-file',
+          checked: '2026-12-31',
+        },
+        {
+          title: 'The wallet scans every block in the browser',
+          url: WALLET + 'starfish-v2-wallet.js#L1855-L1888',
         },
       ],
     },
     liveness: {
       sentiment: 'warning',
-      text: 'The page sends a deposit only after a leader, who builds the blocks, accepts it. Tacit runs the only one it lists. If Tacit refuses, you have to run a leader yourself on a large server.',
-
+      text: 'Tacit can refuse your deposit. The page first asks a leader, who builds the blocks, and lists only the one Tacit runs. You can run your own on a large server.',
       improvement: {
         to: 'good',
         text: 'Let the page deposit when no leader accepts and post the deposit to Ethereum, as it does for payments.',
@@ -123,21 +135,21 @@ export const tacitStarfishParties = defineParties({
       sources: [
         {
           title: 'A deposit waits for a leader',
-          url: WALLET + 'starfish-v2-wallet.js#L1283-L1291',
+          url: WALLET + 'starfish-v2-wallet.js#L2258-L2263',
         },
         {
           title: "Tacit's leader is the only one listed, you can add your own",
-          url: SRC + 'build/tacit-v2-dapp/README.md?plain=1#L57',
+          url: SRC + 'build/tacit-v2-dapp/README.md?plain=1#L71',
         },
         {
           title: 'A leader needs provers on large machines',
-          url: SRC + 'docs/STARFISH-SELF-HOST.md?plain=1#L179-L183',
+          url: SRC + 'docs/STARFISH-SELF-HOST.md?plain=1#L183-L185',
         },
       ],
     },
     safety: {
       sentiment: 'warning',
-      text: 'Your balance counts shares of a pool, whose price the page takes from Ethereum endpoints by default. If all understate it, one payment can spend most of your balance. The steps use your own node instead, which takes a command line option and changed settings in Tor Browser.',
+      text: 'The page asks public Ethereum servers how much your private balance is worth. If all of them answer too low, one payment can take most of it. The steps ask your own node instead, which takes the command line.',
       improvement: {
         to: 'good',
         text: 'Let the page refuse a share value below 1 and show the most a payment can take. Warn before a second try while a refused payment can still land.',
@@ -145,14 +157,14 @@ export const tacitStarfishParties = defineParties({
       sources: [
         {
           title: 'A false pool rate under test',
-          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#false-pool-rate',
-          checked: '2026-12-24',
+          url: VERIFICATION + 'verificationSteps-network.md#false-pool-rate',
+          checked: '2026-12-31',
         },
       ],
     },
   },
   keyholders: {
-    who: 'Two leaders and the 2/5 Tacit Operations Multisig',
+    who: 'Leaders who hold a seat and the 2/5 Tacit Operations Multisig',
     privacy: {
       sentiment: 'good',
       text: "Only the recipient's keys open a note. No leader or contract role holds a viewing key.",
@@ -177,7 +189,7 @@ export const tacitStarfishParties = defineParties({
         },
         {
           title: 'The page posts a payment that no leader takes',
-          url: SRC + 'docs/STARFISH-SELF-HOST.md?plain=1#L118-L121',
+          url: SRC + 'docs/STARFISH-SELF-HOST.md?plain=1#L118-L123',
         },
         { section: 'upgrades-and-governance' },
       ],
@@ -192,10 +204,15 @@ export const tacitStarfishParties = defineParties({
     },
   },
   codebreaker: {
-    privacy: {
-      sentiment: 'good',
-      text: 'Breaking elliptic curves opens no note of an account made from 24 words.',
+    privacy: futureBreak({
+      text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from 24 words stays closed, but at most 37 of the 64 depositors would remain to hide you.',
+      improvement:
+        'Open new accounts only from 24 words. Green takes 1,000 depositors with such accounts.',
       sources: [
+        {
+          title: 'The key is a hash of one wallet signature',
+          url: SRC + 'dapp/evm-wallet.js#L72-L90',
+        },
         {
           title: 'A note opens only with both ML-KEM-768 and secp256k1',
           url: SRC + 'contracts/starfish/wallet/src/memo.rs#L63-L65',
@@ -204,8 +221,15 @@ export const tacitStarfishParties = defineParties({
           title: 'The 24 words are random and hold the account key',
           url: APP + 'phrase.js#L1-L10',
         },
+        {
+          title: 'Depositors before and after the 24 words',
+          url:
+            VERIFICATION +
+            'verificationSteps-anonymity.md#after-a-break-of-elliptic-curves',
+          checked: '2026-12-31',
+        },
       ],
-    },
+    }),
     safety: {
       sentiment: 'good',
       text: 'Every block needs two independent proofs today. Only the SP1 proof rests on a trusted setup and on elliptic curves.',
@@ -237,7 +261,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Page settings',
-    text: `Open the saved file in ${toolLink('torBrowser')} and replace all addresses under Ethereum endpoints in its settings with \`http://127.0.0.1:8545\`. Tick "Trust only my own node", choose Save and then "Save to file". Whenever you load that file, wait until the page shows "Verified by your node".`,
+    text: `Open the saved file in ${toolLink('torBrowser')} and replace all addresses under Ethereum endpoints in its settings with \`http://127.0.0.1:8545\`. Tick "Trust only my own node", choose Save and then "Save to file". Each time you open the page, wait for "Verified", choose "Load from file" and wait for "Verified by your node".`,
   },
   {
     name: 'Account',

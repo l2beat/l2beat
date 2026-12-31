@@ -2,7 +2,7 @@
 
 ## Count the depositors of an asset
 
-Use an Ethereum archive node and stop at [block 26,696,515](https://etherscan.io/block/26696515), the last one before 24 December 2026, 00:00 UTC.
+Use an Ethereum archive node and stop at [block 26,746,549](https://etherscan.io/block/26746549), the last one before 31 December 2026, 00:00 UTC.
 
 1. Read every `Deposited(bytes32,uint256,uint256,bytes32,address,address)` event of the [chain contract](https://etherscan.io/address/0x000000000000001a8f86d612db457d7c0252a282#code). The depositor is `refund`, the address that paid. Take `amount`, not `shares`. It has 8 decimals. `tokenOf` shows that asset 1 is ETH, 3 is DAI and 4 is wstETH.
 2. Count the distinct depositors with one deposit of at least 0.1 ETH, 0.1 wstETH or 200 DAI.
@@ -11,10 +11,16 @@ Use an Ethereum archive node and stop at [block 26,696,515](https://etherscan.io
 
 | Asset | Depositors | Without returned deposits | With ten times the amount | With any amount |
 | --- | --- | --- | --- | --- |
-| ETH | 48 | 43 | 32 | 132 |
-| wstETH | 21 | 18 | 9 | 35 |
-| DAI | 16 | 16 | 10 | 21 |
+| ETH | 73 | 64 | 46 | 178 |
+| wstETH | 25 | 21 | 12 | 39 |
+| DAI | 18 | 18 | 11 | 28 |
 
 The last two columns include returned deposits. The chain launched on 16 December 2026, which makes the count of the last 90 days the same.
 
 The figures count addresses, not people. One user may deposit from several addresses. Amounts and timing can narrow the set for an individual withdrawal.
+
+## After a break of elliptic curves
+
+A break of secp256k1 opens accounts made from a wallet signature. Accounts from 24 words stay closed. The contract does not show how an account was made.
+
+tacit.wei offers 24 words since 22 December 2026, 09:18 UTC, [block 26,684,988](https://etherscan.io/block/26684988). Of the 64 ETH depositors above, 27 made no deposit of at least 0.1 ETH after that block. The other 37 may have used either kind of account.

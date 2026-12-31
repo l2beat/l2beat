@@ -17,7 +17,7 @@ Whoever locks TAC gets a seat. Seat holders take turns as leader. After 20 minut
 ### Flow
 
 1. **Open an account**: The app makes 24 random words, which are your account. Nothing goes onchain.
-2. **Deposit**: Your wallet sends the asset to the chain contract. Your address, the token and the amount are public. The note appears when the next block lands.
+2. **Deposit**: Your wallet sends the asset to the chain contract. You can also pay a deposit address of your account, which Tacit's relay empties into the chain for a tip. The sender, the token and the amount are public. The note appears when the next block lands.
 3. **Receive**: You give the payer your Tacit V2 address, a long text from the Receive tab. Once you publish it, payers can enter its short form or a .wei, .gwei or .eth name whose `tacit2` text record holds it.
 4. **Send**: The app proves the payment on your device and hands it to the leader. The block publishes note hashes, nullifiers, encrypted memos and the new pool totals.
 5. **Withdraw**: A payment names an Ethereum address and an amount. The chain contract pays that address when the block lands. Recipient, token and amount are public. The withdrawal hides only among depositors of that token.
@@ -30,15 +30,17 @@ An account can also come from a wallet signature over a fixed message. The messa
 
 ### App
 
-The reference app, tacit.wei, is one HTML file stored as code of the TacitV2Page8244 contract. A new version needs a new contract. The gateway w4eth.io [serves the file](https://0x00000009daff44d0496aa5e2c3c0ef133b2e4abb.w4eth.io/) straight from that contract. Your own Ethereum node can [return the same bytes](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#two-copies-of-one-file).
+The reference app, tacit.wei, is one HTML file stored as code of the TacitV2Page8244 contract. A new version needs a new contract. The gateway w4eth.io [serves the file](https://0x000000007b0abd51c00a2f8ecfc625d983fd1eca.w4eth.io/) straight from that contract. Your own Ethereum node can [return the same bytes](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-network.md#two-copies-of-one-file).
 
 Firefox connects no wallet to a file opened from disk. Wallets connect to a copy in IPFS Desktop.
 
 ### Network
 
-The app reads the chain from Tacit's Ethereum endpoint, two public ones and those in an onchain registry. It rebuilds every block from Ethereum's logs and compares the result with the chain contract. The endpoints also report what a pool share is worth.
+The app reads the chain from Tacit's Ethereum endpoint, three public ones and those in an onchain registry. It rebuilds every block from Ethereum's logs and compares the result with the chain contract. The endpoints also report what a pool share is worth. Before an ETH withdrawal the app asks one of them whether the recipient address runs code.
 
-Payments, fee quotes and address lookups go to the leaders you switch on, by default only Tacit's. You can add a leader by its URL. Tacit's node also passes waiting payments to a second leader. That leader publishes no address you could add.
+Payments, fee quotes and address lookups go to the leaders you switch on, by default only Tacit's. Tacit's forwarders pass these requests on in sealed form. A forwarder sees your IP address and the leader sees the request. Tacit runs both. If no forwarder answers, public Nostr relays carry the sealed requests. If these fail too, the app reads fees from the leader directly and asks you before it sends a payment that way.
+
+You can add a leader by its URL. The app contacts it directly. Tacit's node also passes waiting payments to a second leader. That leader publishes no address you could add.
 
 ### Your own node
 
@@ -52,7 +54,7 @@ The app can swap other tokens into a deposit and a withdrawal into other tokens.
 
 ### Exits
 
-If the leader skips a payment for an hour or does not answer, the app lets you post it to Ethereum. That costs 0.001 to 0.01 ETH plus gas. It shows the sending wallet and a withdrawal's recipient and amount. After an hour the next block has to include it in queue order. Only a block after a 7-day standstill can leave it out.
+You can post a payment to Ethereum yourself. The app offers this under "Skip leaders" and for a payment that a leader has left out for an hour. It costs 0.001 to 0.01 ETH plus gas. It shows the sending wallet and a withdrawal's recipient and amount. After an hour the next block has to include it in queue order. Only a block after a 7-day standstill can leave it out.
 
 If the posted payment waits 30 days, or up to a year behind a full queue, anyone can close the chain for good. Everyone then withdraws each note from the contract, which takes an Ethereum node that serves old logs. Such a withdrawal publishes two keys that link all your payments.
 
