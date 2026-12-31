@@ -217,7 +217,6 @@ function createIndexers(
         daProvider: providers.da,
         daService: daService,
         daLayer: daLayer.name,
-        projectIds,
         batchSize: daLayer.batchSize,
         parents: [blobIndexer],
         indexerService,

@@ -1,6 +1,7 @@
 import type { Logger } from '@l2beat/backend-tools'
 import type { DaBlob, DaProvider } from '@l2beat/shared'
 import { assert, UnixTime } from '@l2beat/shared-pure'
+import uniq from 'lodash/uniq'
 import type { BlockDaIndexedConfig } from '../../../config/Config'
 import { withCoreFeatureRpcMetricsContext } from '../../../tools/coreFeatureRpcMetrics'
 import { Indexer } from '../../../tools/uif/Indexer'
@@ -23,7 +24,6 @@ export interface Dependencies
   daService: DaService
   daProvider: DaProvider
   daLayer: string
-  projectIds: string[]
   batchSize: number
   blobService: BlobService
 }
@@ -104,7 +104,7 @@ export class DaIndexer extends ManagedMultiIndexer<BlockDaIndexedConfig> {
           await this.$.db.dataAvailability.upsertMany(records)
           await this.$.db.syncMetadata.updateSyncedUntil(
             'dataAvailability',
-            this.$.projectIds,
+            uniq(configurations.map((c) => c.properties.projectId)),
             UnixTime.toEndOf(latestTimestamp, 'hour'),
             adjustedTo,
           )
