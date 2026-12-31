@@ -152,3 +152,116 @@ The latest list contains 40 of the 48. Half of these waited at most 27 hours. Th
 On 31 December 2026 we asked the public IPFS router who serves the latest list, `bafybeicwblnou6nijhxrhwb6j4suaunwug6v7wbasr37rche62dpiu5kzi` from block 26,751,933. Open `https://delegated-ipfs.dev/routing/v1/providers/<CID>` for the identifier. The answer named two nodes of Pinata and no one else. The latest list of 24 December and the one of 18 December above gave the same answer.
 
 The registry posted 993 roots from 3 September to the end of 10 December 2026, about ten a day. A proof must use the latest one. The list holds hashes of private labels and random fillers, which Ethereum does not show. An older copy stops working with the next update.
+
+## Public exit without 0xbow
+
+On 31 December 2026 we made fresh deposits of 1 ETH on a fork of Ethereum at block 26,752,263 and took them out in public. The fork kept chain ID 1 and all contracts unchanged. The [release bundle v1.10.0](https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.10.0) ran in Chromium with a test wallet. Every host of 0xbow was unreachable during the exits. For the deposits we answered two requests ourselves, the ASP's public key and the relayer's asset list.
+
+### With the release bundle
+
+| Situation | Result |
+| --- | --- |
+| Same tab as the deposit | "Exit a note" appears. The exit works. |
+| New browser, same wallet | The app does not find the deposit, also after three minutes and several refreshes. |
+| New browser, notes backup, PublicNode | "Exit failed: Registration check failed". PublicNode refuses old logs. |
+| New browser, notes backup, NOWNodes | The import takes over four minutes. The exit works. |
+
+In the last two rows the named endpoint served the logs up to the fork block. All other chain reads went to the fork. PublicNode is the app's own choice for Ethereum. NOWNodes at `https://public-eth.nownodes.io` serves old logs without an account. You set an endpoint in the app's connection settings.
+
+The app waits for [0xbow's event feed](https://github.com/0xbow-io/privacy-pools-website-v2/blob/2ade6a0790ee6b8bd7c670453030df1eac9ff5c6/components/sdk-provider.tsx#L3460-L3480) before it looks for deposits. It keeps the notes it found only as long as the tab is open. "Export Notes" under "Privacy & keys" saves them. "Import Notes" also starts the search on Ethereum. An [account key](https://github.com/0xbow-io/privacy-pools-website-v2/blob/2ade6a0790ee6b8bd7c670453030df1eac9ff5c6/components/ragequit-modal-provider.tsx#L388-L390) alone cannot exit in public, since the owner's wallet must send the exit.
+
+The exit pays yield shares. The app then asks for three more transactions: approve the shares, redeem them at Aave for WETH and unwrap that to ETH. After our exit the wallet held no shares and no WETH.
+
+### With the SDK
+
+The wallet's key is enough. Extract [SDK 1.2.0](https://github.com/0xbow-io/privacy-pools-website-v2/blob/2ade6a0790ee6b8bd7c670453030df1eac9ff5c6/vendor/privacy-pools-v2-sdk-1.2.0.tgz) and run `npm install --ignore-scripts` inside `package`. Put this script into `package/dist`. Set `RPC` to the fork, `KEY` to the private key of the depositor and `ARTIFACTS` to `site/artifacts` of the bundle. Run `node ragequit.mjs`.
+
+```js
+import { createPublicClient, createWalletClient, erc20Abi, http, keccak256, pad, parseAbi, toBytes, toHex, zeroAddress } from 'viem'
+import { privateKeyToAccount } from 'viem/accounts'
+import { mainnet } from 'viem/chains'
+import * as sdk from './index.js'
+
+const { RPC, KEY, ARTIFACTS } = process.env
+const vault = '0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed'
+const ppETH = '0x66051920D25af4E3596A8a46309F4D045F9D83B7'
+const zap = '0x33c1eEf370bBb447414156CFc4fDABD434776EAf'
+const weth = '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2'
+const fromBlock = toHex(25884231)
+const account = privateKeyToAccount(KEY)
+const node = createPublicClient({ chain: mainnet, transport: http(RPC) })
+const wallet = createWalletClient({ account, chain: mainnet, transport: http(RPC) })
+
+// The account keys follow from one wallet signature, as in the app.
+const addressHash = keccak256(toBytes(account.address))
+const signature = await account.signTypedData({
+  domain: { name: 'Standardized Secret Derivation', version: '1', verifyingContract: zeroAddress, salt: keccak256(toHex(sdk.APP_IDENTIFIER)) },
+  primaryType: 'SecretDerivation',
+  types: { SecretDerivation: [{ name: 'purpose', type: 'string' }, { name: 'addressHash', type: 'bytes32' }] },
+  message: { purpose: 'This signature is used to deterministically derive application-specific secrets from your master seed. It is not a transaction and will not cost any gas.', addressHash },
+})
+const keys = sdk.KeystoreManager.fromSignature(
+  { signature, signerAddress: account.address, addressHash, revocableKeyIndex: '0x0' },
+  { cryptoService: new sdk.CryptoService() },
+)
+
+// 0xbow does not answer. The SDK then reads the notes from Ethereum logs.
+const gone = async () => { throw new sdk.ASPUnavailable('offline') }
+const notes = new sdk.NoteManager({})
+const session = await sdk.PoolSessionBuilder.fromConfig({
+  chainId: 1, rpcUrl: RPC, ownerAddress: account.address, deploymentBlock: fromBlock,
+  circuitArtifactsDir: ARTIFACTS, aspPublicKey: pad('0x1'),
+  deployment: {
+    poolAddress: vault,
+    entrypointAddress: '0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3',
+    keystoreAddress: '0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71',
+    aspRegistryAddress: '0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0',
+    relaySwapsAddress: '0xd0395c08DD8eA7671a7A65bDca8E473e8E8260a8',
+  },
+}).withKeystoreManager(keys).withNoteManager(notes)
+  .withAspDataProvider({ getRoot: gone, getLeaves: gone, getLabelStatus: gone, getASPPublicKey: gone, getEventSnapshot: gone, getNoteEvents: gone })
+  .withRelayerInteractor({ getRelayers: () => [], getChainDetails: gone })
+  .create()
+await session.discoverNotes({ fromBlock })
+
+// Leave out notes that an earlier Ragequit event of this account names.
+const exits = await node.request({ method: 'eth_getLogs', params: [{ address: vault, fromBlock, toBlock: 'latest',
+  topics: ['0x507455b25c1a4595720da5b6a8f6b76e4aa36db987a63b47266112d3cbf2e103', pad(account.address)] }] })
+const open = notes.getNotes().filter(n => BigInt(n.value) > 0n && n.status !== 'SPENT'
+  && n.tokenId.toLowerCase() === ppETH.toLowerCase() && !exits.some(e => e.data.includes(n.commitment.slice(2).toLowerCase())))
+console.log('open ETH notes', open.length)
+
+const send = async (to, data) => {
+  const { status } = await node.waitForTransactionReceipt({ hash: await wallet.sendTransaction({ to, data }) })
+  if (status !== 'success') throw new Error('reverted')
+}
+const call = (address, abi, functionName, args) => wallet.writeContract({ address, abi, functionName, args })
+  .then(hash => node.waitForTransactionReceipt({ hash }))
+const balance = address => node.readContract({ address, abi: erc20Abi, functionName: 'balanceOf', args: [account.address] })
+
+const { ragequitTx } = await session.prepareRageQuit({ commitment: open[0].commitment })
+await send(ragequitTx.to, ragequitTx.data)
+const shares = await balance(ppETH)
+console.log('ppETH received', shares)
+await call(ppETH, erc20Abi, 'approve', [zap, shares])
+await call(zap, parseAbi(['function redeemToUnderlying(uint256,address) returns (uint256)']), 'redeemToUnderlying', [shares, account.address])
+const amount = await balance(weth)
+await call(weth, parseAbi(['function withdraw(uint256)']), 'withdraw', [amount])
+console.log('ETH received', amount)
+process.exit(0)
+```
+
+It found all notes in 5 seconds and finished in under 30. An exit of 0.996622054721157296 ppETH gave 1.000000462686424782 ETH.
+
+## Private withdrawal without 0xbow
+
+On the same fork we withdrew 0.1 ppETH of a deposit to a fresh address. The registry, the vault, the verifiers and the routers stayed unchanged.
+
+1. Read `latestIPFSCID()` of the ASPRegistry and fetch the file. The list `bafybeifawsklhlmhllm5qdb2pfzldseggxfpq52c3hltbl2hankmwpmzxm` has 13,385 entries. Its root equals `latestASPRoot()`.
+2. Append the hash of the deposit's label. Post the new root with `updateASPRoot` as the address that posted the last one. This stands for 0xbow's last approval.
+3. Create the session as above, now with the extended list in `getLeaves` and with the ETH router as `withYieldDeployment`. Mark the note `ACTIVE`.
+4. Call `session.yield.withdraw.prepareYieldWithdraw` with the fresh address as recipient. Send the result from a third address.
+
+The fresh address received 0.100338999816547103 ETH. The transaction's logs do not name the depositor.
+
+Without step 2 the deposit stays off the list and only the public exit remains. The run needed the list from a gateway of Pinata or Filebase. Two other public gateways refused us.

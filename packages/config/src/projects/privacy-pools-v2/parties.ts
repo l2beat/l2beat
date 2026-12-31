@@ -116,7 +116,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "0xbow publishes the approved list that every private withdrawal needs and runs the only relayer in the app. Ethereum stores only the list's hash. Apart from 0xbow we found the list only at the hosting company Pinata.",
+        text: "Every private withdrawal needs 0xbow's approved list, which we found only at 0xbow and the hosting company Pinata. 0xbow also runs the only relayer in the app. The public exit (ragequit) needs neither.",
 
         improvement: {
           to: 'warning',
@@ -263,6 +263,10 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   {
     name: 'Deposit',
     text: "Under Shield pick one of the suggested amounts of ETH on Ethereum. Take more than you plan to withdraw, since the relayer's fee comes on top. Ignore the outdated notice that deposits of yield assets are paused.",
+  },
+  {
+    name: 'Back up',
+    text: `Open "Privacy & keys" and save the file from "Export Notes". With it a new browser can exit without 0xbow's servers. Repeat this after each deposit.`,
   },
   {
     name: 'Wait',
