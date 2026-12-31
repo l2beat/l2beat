@@ -9,7 +9,7 @@ const ANONYMITY =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source. Put each release on IPFS, with the vault that holds your keys, and publish a build recipe that gives the same hash.',
+  text: 'Publish the source with a build recipe that gives the same hash. Put each release on IPFS, including the vault page that holds your keys.',
 } as const
 
 /**
@@ -27,16 +27,16 @@ export function privacyBoostParties(v: {
     public: {
       privacy: {
         sentiment: 'bad',
-        text: 'Only 11 addresses could have made the same 0.1 WETH withdrawal.',
+        text: 'Only 13 addresses could have made the same 0.1 WETH withdrawal.',
         improvement: {
           to: 'warning',
           text: 'Reach 50 depositors of at least 0.1 WETH. Deposits that return to their own address do not count.',
         },
         sources: [
           {
-            title: 'Count of depositors at Base block 74,400,121',
+            title: 'Count of depositors at Base block 77,424,121',
             url: ANONYMITY,
-            checked: '2026-12-24',
+            checked: '2026-12-31',
           },
         ],
       },
@@ -60,24 +60,26 @@ export function privacyBoostParties(v: {
       who: 'Sunnyside Labs and its RPC provider Alchemy',
       privacy: {
         sentiment: 'bad',
-        text: "Sunnyside Labs' server holds one of your keys, the nullifying key, and recognises every note you spend. It also learns the recipient of each private payment. Alchemy sees your wallet and account each time you connect.",
+        text: "With one of your keys, the nullifying key, Sunnyside Labs' server recognises every note you spend. It also learns the recipient of each private payment. Alchemy sees your wallet and account each time you connect.",
         improvement: {
           to: 'warning',
-          text: 'Prove payments on the device with a new nullifying key that never leaves it. Keep the account and recipients from the server. Let users set their own RPC.',
+          text: 'Keep the nullifying key inside an enclave whose code anyone can rebuild. Encrypt sign-in and recipients to it and let users set their own RPC.',
         },
         sources: [
           {
             title: 'The server holds the nullifying key of every account',
             url: 'https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/keyvault/types.d.ts#L107-L115',
+            checked: '2026-12-31',
           },
           {
             title: 'A server call names each recipient',
             url: 'https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/api/indexer-client.js#L303-L327',
+            checked: '2026-12-31',
           },
           {
             title: 'Data Alchemy receives',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-wallet.md',
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
         ],
       },
@@ -92,12 +94,12 @@ export function privacyBoostParties(v: {
           {
             title: 'Server and RPC addresses are fixed in the page',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-wallet.md',
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
           {
             title: 'The SDK builds no proof for a forced withdrawal',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-wallet.md#forced-withdrawal',
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
           {
             title: 'A forced withdrawal publishes account and notes',
@@ -118,6 +120,7 @@ export function privacyBoostParties(v: {
           {
             title: 'The server answers a wallet address with the keys to pay',
             url: 'https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/api/indexer-client.js#L303-L327',
+            checked: '2026-12-31',
           },
           {
             contract: 'PrivacyBoost',
@@ -134,7 +137,7 @@ export function privacyBoostParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Let users prove and submit private payments and withdrawals themselves at any time, without sharing keys with the enclave. Delay every change by the admin and operator multisigs by 7 days.',
+          text: 'Publish enclave code that anyone can rebuild and prove that it is what runs. Let new versions and auditors read only payments made 7 days after their announcement.',
         },
         sources: [
           {
@@ -154,7 +157,7 @@ export function privacyBoostParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Let users prove and submit private payments and withdrawals themselves at any time. Delay every change by the admin and operator multisigs by 7 days.',
+          text: 'Let users prove and submit private payments and withdrawals themselves at any time. Delay every change by the admin multisig by 7 days.',
         },
         sources: [
           {
@@ -166,7 +169,7 @@ export function privacyBoostParties(v: {
           {
             title: 'The SDK builds no proof for a forced withdrawal',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-wallet.md#forced-withdrawal',
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
         ],
       },
@@ -176,7 +179,7 @@ export function privacyBoostParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Let users prove and submit private payments and withdrawals themselves at any time. Delay every change by the admin and operator multisigs by 7 days.',
+          text: 'Release a tool that builds the proof for a forced withdrawal. Delay every change by the admin multisig by 14 days, twice the wait of a forced withdrawal.',
         },
         sources: [
           { section: 'upgrades-and-governance' },
@@ -187,20 +190,22 @@ export function privacyBoostParties(v: {
           {
             title: 'The SDK builds no proof for a forced withdrawal',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-wallet.md#forced-withdrawal',
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
         ],
       },
     },
     codebreaker: {
       privacy: futureBreak({
-        text: 'Breaking elliptic curves links past payments. It opens every note except those from portal deposits.',
+        text: 'Breaking secp256k1, the curve behind Ethereum signatures, links past payments. It opens every note except those from portal deposits.',
         improvement:
-          'Encrypt notes to post-quantum keys. Let no wallet signature open the backup or the account history. Reach 1,000 depositors who use them.',
+          'Protect notes, sign-in and the phrase backup with post-quantum keys that no wallet signature opens. Reach 1,000 depositors who use them.',
         sources: [
           {
-            title: 'Each output carries keys for its receiver and the enclave',
-            url: PROTOCOL + 'contracts/src/interfaces/IStructs.sol#L33-L56',
+            title: 'Notes are encrypted on chain with secp256k1 keys',
+            url:
+              PROTOCOL +
+              'docs/specs/privacy-boost-protocol/10-encryption-message-formats.md?plain=1#L242-L248',
           },
           {
             title: 'A portal note carries no ciphertext',
@@ -209,7 +214,7 @@ export function privacyBoostParties(v: {
         ],
       }),
       safety: curvePower(
-        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool. The trusted setup is weak too, with only 16 contributions per circuit.',
+        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool. The trusted setup is weak too, with only 16 contributions to each withdrawal circuit.',
       ),
     },
   })

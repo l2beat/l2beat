@@ -1,6 +1,6 @@
 # Wallet servers
 
-The [Privacy Boost wallet](https://app.privacyboost.io/personal) fixes its servers in the page. We read the scripts it served on 25 December 2026. To repeat this, open the page, search the loaded scripts for the strings below and compare the SHA-256.
+The [Privacy Boost wallet](https://app.privacyboost.io/personal) fixes its servers in the page. We read the scripts it served on 31 December 2026. To repeat this, open the page, search the loaded scripts for the strings below and compare the SHA-256.
 
 | Script | SHA-256 | Search for |
 | --- | --- | --- |
@@ -13,4 +13,6 @@ We recorded the requests of the wallet on 11 November 2026. After each connectio
 
 ## Forced withdrawal
 
-On 25 December 2026 we searched the published SDK, [version 1.3.8](https://www.npmjs.com/package/@sunnyside-io/privacy-boost/v/1.3.8). For a forced withdrawal it prepares [the approval that a Safe signs](https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/resources/Vault.js#L1960-L1968). We found no code that builds the proof and no call to `requestForcedWithdrawal`. The beta 2.0.0-rc.2 can also export the public terms of the withdrawal. It has no proof code and no such call either.
+On 31 December 2026 version 1.3.8 was the newest stable release of the published [SDK](https://www.npmjs.com/package/@sunnyside-io/privacy-boost/v/1.3.8). For a forced withdrawal it prepares [the approval that a Safe signs](https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/resources/Vault.js#L1960-L1968). We found no code that builds the proof and no call to `requestForcedWithdrawal`. The beta 2.0.0-rc.2 can also export the public terms of the withdrawal. It has no proof code and no such call either.
+
+The command line tool of [release 1.3.8](https://github.com/sunnyside-io/privacy-boost-sdk/releases/tag/v1.3.8) lists no command for a forced withdrawal (`privacy-boost-linux-x64.tar.gz`, SHA-256 `e4097ace7ae84daa85832cd2919767cc69e1997a3944a4677cf22f8bdb95005a`). The one of [2.0.0-rc.2](https://github.com/sunnyside-io/privacy-boost-sdk/releases/tag/v2.0.0-rc.2) only exports the public terms.
