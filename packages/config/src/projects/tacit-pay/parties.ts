@@ -229,7 +229,7 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Endpoints',
-    text: `Open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` in Firefox and choose Endpoints at the bottom. Enter \`https://${DEPOSIT_NODE}\` as your own Ethereum node and \`none\` as Ethereum relay. Enter \`https://${DEPOSIT_MIRROR}/ipfs/${KEY_CID}/\` as another mirror and save.`,
+    text: `Open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` in Firefox and choose Endpoints at the bottom. Enter \`https://${DEPOSIT_NODE}\` as your own node and \`none\` as Ethereum relay. Enter \`https://${DEPOSIT_MIRROR}/ipfs/${KEY_CID}/\` as another mirror and save.`,
   },
   {
     name: 'Shield',
