@@ -1,0 +1,76 @@
+name: Review policy
+
+# Posts the "Review policy" status: who still has to approve, by the risk of
+# the files a pull request changes. See docs/code-review.md.
+#
+# It runs the script from the default branch and only reads the pull request
+# through the API, so a pull request can neither change its own policy nor run
+# code with this token.
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+  issue_comment:
+    types: [created, edited]
+  merge_group:
+
+permissions: {}
+
+jobs:
+  check:
+    # A review on a pull request from a fork gets a read-only token, so there a
+    # teammate comments /review-policy instead.
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event_name == 'pull_request_review' &&
+        github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+        (github.event.comment.user.login == 'chatgpt-codex-connector[bot]' ||
+          startsWith(github.event.comment.body, '/review-policy')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
+    concurrency:
+      group: review-policy-${{ github.event.pull_request.number || github.event.issue.number }}
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/CODEOWNERS
+            .nvmrc
+            scripts/review
+          sparse-checkout-cone-mode: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - name: Post the status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/review/check.mts "$NUMBER"
+
+  # Pull requests reach the queue only once reviewed, but a required status has
+  # to exist on the queue's own commits too.
+  merge-queue:
+    if: github.event_name == 'merge_group'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      statuses: write
+    steps:
+      - name: Post the status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.merge_group.head_sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state=success \
+            -f context='Review policy' -f description='Reviewed before the queue'

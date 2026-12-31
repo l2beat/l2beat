@@ -104,6 +104,8 @@ If you want to add a new project you can do that by opening a PR. To do this you
    maintainers"**. Otherwise the latency before we can merge a PR greatly
    increases.
 
+How your PR gets reviewed, and what evidence it needs, is in [docs/code-review.md](docs/code-review.md).
+
 Adding a new project in this way will automatically update both the data fetching logic as well as
 the frontend.
 
