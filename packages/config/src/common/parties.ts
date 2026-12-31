@@ -35,7 +35,7 @@ export const PARTIES: Record<PartyId, { label: string; description: string }> =
     codebreaker: {
       label: 'Codebreaker',
       description:
-        'whoever breaks elliptic curves or kept the secret of a trusted setup.',
+        'whoever breaks the cryptography or kept the secret of its trusted setup.',
     },
   }
 
@@ -102,7 +102,7 @@ export const PARTY_ORDER: PartyId[] = [
   'codebreaker',
 ]
 
-/** A slice names the property of its worst cell, in this order on a tie. */
+/** On a tie, the cell that explains a slice in a tooltip. */
 const PROPERTY_PRIORITY: Record<PartyProperty, number> = {
   safety: 3,
   privacy: 2,
@@ -120,18 +120,19 @@ const SEVERITY: Record<PartySentiment, number> = {
   bad: 2,
 }
 
-const PROPERTY_VALUE: Record<
-  PartyProperty,
-  Record<'warning' | 'bad', string>
-> = {
-  privacy: { warning: 'Limited privacy', bad: 'Can expose you' },
-  liveness: { warning: 'Limited liveness', bad: 'Can stop you' },
-  safety: { warning: 'Limited safety', bad: 'Can take funds' },
+/** What a party without a limit does, completing "Can". */
+const HARM: Record<PartyProperty, string> = {
+  privacy: 'expose you',
+  liveness: 'stop you',
+  safety: 'take funds',
 }
 
-export function getPartyValue(
+const LIST = new Intl.ListFormat('en-GB', { type: 'conjunction' })
+
+/** Names every power in the colour of the slice. */
+function getPartyValue(
   sentiment: PartySentiment,
-  property: PartyProperty,
+  cells: Pick<PartySlice['cells'][number], 'property' | 'verdict'>[],
 ) {
   switch (sentiment) {
     case 'neutral':
@@ -140,15 +141,18 @@ export function getPartyValue(
       return 'Not reviewed'
     case 'good':
       return 'Low risk'
-    case 'bad':
     case 'warning':
-      return PROPERTY_VALUE[property][sentiment]
+      return `Limited ${LIST.format(cells.map(({ property }) => property))}`
+    case 'bad':
+      return `Can ${LIST.format(
+        cells.map(({ property, verdict }) => verdict ?? HARM[property]),
+      )}`
   }
 }
 
 type PartyConfig = Partial<Record<PartyProperty, PartyCell>> & { who?: string }
 
-/** Derives each slice from its cells: the worst colour and the property it names. */
+/** Derives each slice from its cells: the worst colour and the powers behind it. */
 export function defineParties(config: PartiesConfig): ProjectParties {
   return {
     scope: config.scope,
@@ -165,7 +169,7 @@ export function defineParties(config: PartiesConfig): ProjectParties {
         )
         return [{ ...cell, property }]
       })
-      const { sentiment, property, verdict } = cells.reduce((a, b) => {
+      const { sentiment, property } = cells.reduce((a, b) => {
         if (a.sentiment === b.sentiment) {
           return PROPERTY_PRIORITY[a.property] > PROPERTY_PRIORITY[b.property]
             ? a
@@ -182,7 +186,10 @@ export function defineParties(config: PartiesConfig): ProjectParties {
           sentiment === 'good' || sentiment === 'neutral'
             ? undefined
             : property,
-        value: verdict ?? getPartyValue(sentiment, property),
+        value: getPartyValue(
+          sentiment,
+          cells.filter((cell) => cell.sentiment === sentiment),
+        ),
         cells,
       }
     }),

@@ -56,7 +56,7 @@ export function interfoldParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        verdict: 'Can change vote',
+        verdict: 'change your vote',
         text: 'A changed page can encrypt a different choice. Your wallet shows only a commitment, which does not reveal the change.',
         improvement: RELEASE,
         sources: [
@@ -123,7 +123,7 @@ export function interfoldParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        verdict: 'Can change vote',
+        verdict: 'change your vote',
         text: "Interfold's server picks the file with the proposal text and the option names, unchecked against Ethereum. With swapped names your Yes counts as No.",
         improvement: {
           to: 'good',
@@ -240,7 +240,7 @@ export function interfoldParties(v: {
           { section: 'trusted-setups' },
           { contract: 'VotingEscrow', title: 'The escrow checks no proofs' },
         ],
-        verdict: 'Can change vote',
+        verdict: 'change your vote',
       },
     },
   })

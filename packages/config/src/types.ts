@@ -1649,7 +1649,7 @@ export interface PartyCell<S extends PartySentiment = PartySentiment> {
   sentiment: S
   /** Evidence for this specific power. */
   sources?: PartySource[]
-  /** When the generic value would misstate the effect, e.g. changing a vote. */
+  /** Completes "Can" where "take funds" would misstate the effect, e.g. "change your vote". */
   verdict?: string
   /** Name the actor, reach and any check or delay that limits it. */
   text: string
@@ -1686,9 +1686,9 @@ export interface PartySlice {
   who?: string
   /** Derived: the colour of the worst cell. */
   sentiment: PartySentiment
-  /** Derived: the property of the worst cell, safety before privacy before liveness. Includes unreviewed cells. */
+  /** Derived: the property of the cell that explains the slice in a tooltip. */
   property?: PartyProperty
-  /** Derived: what the slice says in a table, e.g. "Safety at risk". */
+  /** Derived: every power in the colour of the slice, e.g. "Can expose you and take funds". */
   value: string
   cells: (PartyCell & { property: PartyProperty })[]
 }

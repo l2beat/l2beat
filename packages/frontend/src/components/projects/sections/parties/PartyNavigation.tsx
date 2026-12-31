@@ -1,6 +1,6 @@
 import type { ProjectParties } from '@l2beat/config'
 import upperFirst from 'lodash/upperFirst'
-import { getPartyBlockId } from '~/components/parties/partyDetails'
+import { getPartyBlockId, PARTY_RISK } from '~/components/parties/partyDetails'
 import { PIZZA_PATHS } from '~/components/rosette/pizza/pizzaPaths'
 import { cn } from '~/utils/cn'
 import { sentimentToFillColor, sentimentToTextColor } from '~/utils/sentiment'
@@ -33,12 +33,11 @@ export function PartyNavigation({
           if (!label) return null
           const { x, y, anchor } = label
           const sentiment = isUnderReview ? 'UnderReview' : slice.sentiment
-          const verdict = isUnderReview ? 'Under review' : slice.value
           return (
             <a
               key={slice.id}
               href={`#${getPartyBlockId(slice.id)}`}
-              aria-label={`${slice.label}: ${verdict}`}
+              aria-label={`${slice.label}: ${isUnderReview ? 'Under review' : slice.value}`}
               className="group/slice cursor-pointer"
             >
               <title>{upperFirst(slice.description)}</title>
@@ -74,7 +73,7 @@ export function PartyNavigation({
                   sentimentToTextColor(sentiment, { vibrant: true }),
                 )}
               >
-                {verdict}
+                {isUnderReview ? 'Under review' : PARTY_RISK[sentiment]}
               </text>
             </a>
           )

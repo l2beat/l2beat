@@ -22,11 +22,11 @@ describe(defineParties.name, () => {
     keyholders: { privacy: bad, liveness: good, safety: unreviewed },
     codebreaker: { privacy: good, safety: good },
   }
-  it('breaks ties by property and preserves known exposures during a review', () => {
+  it('names every power in the worst colour and keeps known exposures during a review', () => {
     const { slices } = defineParties(config)
     expect(slices.map((s) => s.value)).toEqual([
       'Low risk',
-      'Can take funds',
+      'Can expose you and take funds',
       'Not reviewed',
       'Can expose you',
       'Low risk',
