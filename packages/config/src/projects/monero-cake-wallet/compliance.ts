@@ -9,7 +9,7 @@ export const moneroCakeWalletCompliance = definePrivacyCompliance({
     source: {
       title: 'Prove a Monero payment',
       url: 'https://docs.cakewallet.com/tutorials/prove-a-monero-payment',
-      checked: '2026-11-27',
+      checked: '2026-12-31',
     },
   },
   privacy: [
@@ -27,7 +27,7 @@ export const moneroCakeWalletCompliance = definePrivacyCompliance({
       source: {
         title: 'ChangeNOW: automated AML holds, KYC through SumSub',
         url: 'https://changenow.io/faq/kyc-aml',
-        checked: '2026-11-27',
+        checked: '2026-12-31',
       },
     },
   ],

@@ -89,7 +89,7 @@ export const moneroCakeWalletParties = defineParties({
         {
           title: 'ChangeNOW can put a swap on hold for identity verification',
           url: 'https://changenow.io/faq',
-          checked: '2026-12-19',
+          checked: '2026-12-31',
         },
       ],
     },
@@ -210,7 +210,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: `${A.commonAmounts} In the Ethereum wallet, tap the service above the Swap button and pick one for all deposits, such as ChangeNOW. Swap each amount into XMR, to a new Monero account under Select Receiver, and check the amount on the last screen before you swipe.`,
+    text: `${A.commonAmounts} In the Ethereum wallet, enter an amount under Swap, then tap the service above the Swap button and pick ChangeNOW. Pick it again for every deposit, since Cake returns to the best rate. Swap into XMR, to a new Monero account under Select Receiver, and check the amount on the last screen before you swipe.`,
   },
   {
     name: 'Wait',
@@ -223,6 +223,6 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Exit',
-    text: 'Swap the XMR into a new Ethereum wallet made with Create New Recovery Phrase. Pick a service that handled none of your deposits. XOSwap, Trocador and WhyNot pass orders on, possibly to that service. Check the amount and the network fee on the last screen.',
+    text: 'Swap the XMR into a new Ethereum wallet made with Create New Recovery Phrase. At the top right of Swap, open Swap providers, untick ChangeNOW and turn it off under Trocador too. Pick Trocador above the Swap button. Check its exchange, the amount and the network fee on the last screen.',
   },
 ]
