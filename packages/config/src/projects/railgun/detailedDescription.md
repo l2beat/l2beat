@@ -21,7 +21,7 @@ RailOxide is a desktop wallet with built-in Tor. On public endpoints, each read 
 
 A Private Proof of Innocence (PPoI) shows that your notes descend only from shields a screening list has accepted. RailOxide adds such a proof to every spend and builds it from a local copy of the list.
 
-Without a broadcaster, your own public account can submit. On Ethereum that account needs no ETH: the transaction pays a [block builder](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/crates/wallet-ops/src/settings/effective.rs#L12-L15) from the private balance.
+Without a broadcaster, your own public account can submit. On Ethereum that account needs no ETH, since your private balance pays the gas to [the company that builds the block](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/crates/wallet-ops/src/settings/effective.rs#L12-L15).
 
 ### Swaps
 

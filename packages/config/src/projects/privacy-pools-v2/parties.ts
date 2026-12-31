@@ -99,7 +99,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       who: "0xbow's relayer and data feeds, public RPC endpoints",
       privacy: {
         sentiment: 'bad',
-        text: 'Your browser names the release bundle in each request to 0xbow. GitHub counted four downloads of it by 31 December 2026. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
+        text: 'Each request shows 0xbow that it comes from the downloaded app. GitHub counted four downloads by 31 December 2026. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
         improvement: {
           to: 'good',
           text: 'Turn on the built-in Nym client by default, in the bundle and on privacypools.com. Ship it with the app and drop its online version check.',
