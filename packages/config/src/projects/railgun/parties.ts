@@ -118,11 +118,18 @@ export function railgunParties(v: {
       },
       safety: {
         sentiment: 'good',
-        text: "Your proof fixes recipient, amount and fee. The broadcaster's fee stays below the maximum you approve.",
+        text: 'Your proof fixes recipient, amount and fee, up to the maximum you approve. After a failed payment RailOxide spends the same notes again or warns you first.',
         sources: [
           {
             contract: 'RailgunSmartWallet',
             title: 'The proof binds outputs and transaction data',
+          },
+          {
+            title:
+              'A retry with different notes is refused or needs your consent',
+            url:
+              RAILOXIDE +
+              'bins/wallet/src/root/private_action/generation.rs#L181-L240',
           },
           {
             title: 'The review shows the maximum fee',

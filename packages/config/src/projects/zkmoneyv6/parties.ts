@@ -92,7 +92,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Aztec Labs can stop withdrawals in Desktop, which waits for its server and the screening company Predicate to clear each recipient. Without them you need your own nodes, saved contract addresses and a client that pays fees directly.',
+      text: 'Aztec Labs can stop withdrawals in Desktop, which waits for its server and the screening company Predicate to clear each recipient. Without them you need your own nodes, the contract addresses from Ethereum and a client that pays fees directly.',
       improvement: {
         to: 'good',
         text: 'Let Desktop pay fees without a sponsor and without naming the account, ship its contract list and run without an outside Aztec node. Let users withdraw when the recipient check refuses or does not answer.',

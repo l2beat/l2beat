@@ -98,8 +98,8 @@ export function privacyPoolsParties(multisig: string) {
         text: "Every private withdrawal needs 0xbow's approved list, which we found only at 0xbow and the hosting company Pinata. Ambire submits the withdrawal only through a relayer or the company Pimlico. The public exit (ragequit) takes none of them.",
 
         improvement: {
-          to: 'good',
-          text: 'Post the final approved list on Ethereum and include it in Ambire. Let Ambire submit a withdrawal from a wallet the user picks.',
+          to: 'warning',
+          text: 'Post the final approved list on Ethereum. Green takes a copy of it in Ambire and withdrawals from a wallet the user picks.',
         },
         sources: [
           {

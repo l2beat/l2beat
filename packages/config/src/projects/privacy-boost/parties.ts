@@ -236,6 +236,10 @@ export const privacyBoostAdvice = (v: {
     text: 'Open the [personal wallet](https://app.privacyboost.io/personal), since the start page opens an app for companies. Write down the recovery phrase it creates. Choose Shield and enter a common amount of WETH such as 0.1.',
   },
   {
+    name: 'Back up',
+    text: "Save the [proving keys](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-recovery.md#file-to-save) (430 MB) from Sunnyside Labs' server. With them and your phrase you can withdraw in public with [your own software](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-recovery.md#withdraw) if that server stops.",
+  },
+  {
     name: 'Check the contract',
     text: `Sunnyside Labs' server tells the app where to deposit. In MetaMask, click the name beside Spender in the allowance request and beside Interacting with in the deposit. Confirm only if both show \`${v.pool}\`.`,
   },

@@ -82,7 +82,7 @@ export const zkmoneyParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Aztec Labs can stop a refund in Desktop, which waits for its server and the screening company Predicate to clear the recipient. Without them you need the v5 archive, saved contract lists and a custom client. You can submit the refund from your own Ethereum wallet.',
+      text: 'Aztec Labs can stop a refund in Desktop, which waits for its server and the screening company Predicate to clear the recipient. Without them you need the v5 archive, the contract addresses from Ethereum and a custom client. You can submit the refund from your own Ethereum wallet.',
       sources: [
         {
           title:

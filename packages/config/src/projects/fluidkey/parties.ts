@@ -106,7 +106,7 @@ export const fluidkeyParties = (v: {
       },
       safety: {
         sentiment: 'bad',
-        text: "Fluidkey's server creates your receiving addresses and can return one that is not yours. You confirm once and the app signs every transfer the server lists. The list can name other recipients and all your Safes.",
+        text: "Fluidkey's server creates your receiving addresses and can return one that is not yours. You confirm once and the app signs every transfer the server lists, to any recipient and from all your Safes. It can also report a transfer as failed and execute it later.",
 
         improvement: {
           to: 'good',
