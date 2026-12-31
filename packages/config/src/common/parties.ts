@@ -67,7 +67,7 @@ export function curvePower(
         }
       : {
           to: 'warning',
-          text: 'Check every payout a second time without BN254, for example in an enclave whose code anyone can rebuild. Green takes proofs on hashes alone, or on a stronger curve with a trusted setup of at least 150 contributions.',
+          text: 'Check every deposit, payment and payout a second time without BN254, for example in an enclave whose code anyone can rebuild and run. Green takes proofs on hashes alone, or on a stronger curve with a trusted setup of at least 150 contributions.',
         },
     sources: [BN254_ADVISORY_SOURCE, { section: 'trusted-setups' }],
   }

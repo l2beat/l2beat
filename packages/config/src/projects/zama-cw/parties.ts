@@ -103,7 +103,7 @@ export function zamaCwParties(v: {
         text: 'Zama screens your address and can refuse it. Your own client can skip Zama and submit to the Gateway, the blockchain that takes the requests. The fees cost ETH and ZAMA.',
         improvement: {
           to: 'good',
-          text: 'Add a mode to the SDK that submits to the Gateway without the relay. Release an app with it that skips the screening.',
+          text: 'Release an app that submits to the Gateway without the relay and skips the screening. Let it bring ETH and ZAMA there and read both chains through nodes the user sets.',
         },
         sources: [
           {
@@ -141,7 +141,7 @@ export function zamaCwParties(v: {
         text: `Any ${v.kmsKeyThreshold} of the ${v.kmsSignerCount} decryption operators can decrypt every amount. Either governance multisig can also appoint an observer of all amounts without delay.`,
         improvement: {
           to: 'warning',
-          text: 'Accept only decryption operators that prove they run an enclave image users can rebuild. Delay every governance change by 7 days and keep governance from opening earlier amounts.',
+          text: 'Accept only coprocessors and decryption operators that prove they run an enclave image users can rebuild, and create a new key inside it. Delay every governance change by 7 days and keep governance from opening earlier amounts.',
         },
         sources: [
           {
@@ -161,7 +161,7 @@ export function zamaCwParties(v: {
         text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Transfers need signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, unwraps from ${v.kmsThreshold} of ${v.kmsSignerCount} decryption operators. Circle can block a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
-          text: 'Let anyone who runs the public enclave image join as coprocessor or decryption operator and receive a key share. Limit pauses to one of 30 days and leave 7 days without a pause before any other change. Make WETH, which no issuer can freeze, the default token.',
+          text: 'Let anyone who runs the public enclave image join as coprocessor or decryption operator and get a key share without consent of the present operators. Limit pauses to one of 30 days and leave 7 days without a pause before any other change. Make WETH, which no issuer can freeze, the default token.',
         },
         sources: [
           {
@@ -182,7 +182,7 @@ export function zamaCwParties(v: {
         text: `Either governance multisig can upgrade the tokens at once and take the deposits. Any ${v.kmsThreshold} of the ${v.kmsSignerCount} decryption operators can sign a false payout. Any ${v.coprocessorThreshold} of the ${v.coprocessorSignerCount} coprocessors can falsify balances.`,
         improvement: {
           to: 'warning',
-          text: 'Delay every governance change by 7 days. Accept only decryption operators and coprocessors that prove they run an enclave image users can rebuild.',
+          text: 'Let only a security council that meets Stage 1 change the contracts and signers. Accept only coprocessors and decryption operators that prove they run an enclave image users can rebuild.',
         },
         sources: [
           {
@@ -224,7 +224,7 @@ export function zamaCwParties(v: {
         text: 'At most 13 operators ran the trusted setup of the proofs behind encrypted amounts. Whoever holds all their secrets can unwrap more cUSDC than they own and drain the USDC.',
         improvement: {
           to: 'good',
-          text: 'Hold an announced, open ceremony with at least 150 contributions by publicly identified people. Publish every contribution.',
+          text: "Hold an announced, open ceremony with at least 150 contributions by publicly identified people. Publish the client's source and every contribution.",
         },
         sources: [
           {

@@ -99,7 +99,7 @@ export function privacyPoolsParties(multisig: string) {
 
         improvement: {
           to: 'good',
-          text: "Publish every change to the approved list on Ethereum. Let Ambire read it there and submit a withdrawal from the user's own wallet.",
+          text: 'Post the final approved list on Ethereum and include it in Ambire. Let Ambire submit a withdrawal from a wallet the user picks.',
         },
         sources: [
           {
@@ -195,7 +195,7 @@ export function privacyPoolsParties(multisig: string) {
       privacy: futureBreak({
         text: 'Breaking secp256k1, the curve of Ethereum wallets, opens accounts that the website derived from a wallet signature. Up to 740 of the 1,440 depositors may have such an account and would no longer hide you.',
         improvement:
-          'Let holders move their deposits to a version whose accounts never come from a wallet signature.',
+          'Let holders move their deposits to a version whose accounts never come from a wallet signature. Reach 1,000 depositors there.',
         sources: [
           {
             title: 'The website derives phrases from wallet signatures',

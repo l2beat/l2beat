@@ -99,7 +99,7 @@ export function interfoldParties(v: {
         text: "Interfold's two endpoints can void your ballot with a false key and hide the failure. The app reads the blockchain only through them. To use your own node you have to build the app yourself.",
         improvement: {
           to: 'good',
-          text: "Publish a release on IPFS with a setting for the user's own node.",
+          text: "Publish a release on IPFS that reads proposals and vote data from the user's own node. Let it store the ballot on Avail without Interfold's server.",
         },
         sources: [
           {
@@ -153,7 +153,7 @@ export function interfoldParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Accept only ciphernodes that prove they run an enclave image users can rebuild. Publish a build recipe for the program that adds up the ballots. Delay every upgrade and every change to the program and the committee size by 7 days.',
+          text: 'Accept only ciphernodes that prove they run an enclave image users can rebuild. Publish a build recipe for the program that adds up the ballots. Delay every multisig change by 7 days.',
         },
         sources: [
           {
@@ -200,7 +200,7 @@ export function interfoldParties(v: {
 
         improvement: {
           to: 'warning',
-          text: upgradeDelay,
+          text: `Let no pause stop a withdrawal of FOLD. ${upgradeDelay} Delay every other multisig change by 7 days.`,
         },
         sources: [
           { contract: 'VotingEscrowExitQueue' },
@@ -211,7 +211,7 @@ export function interfoldParties(v: {
     codebreaker: {
       privacy: {
         sentiment: 'bad',
-        text: 'The proofs rest on the BN254 curve, which counts as insecure. With a forged proof the ciphernodes decrypt one ballot instead of the total. Breaking the curve alone opens no ballot, since the encryption rests on lattices.',
+        text: 'The proofs rest on the BN254 curve, which counts as insecure. With a forged proof the ciphernodes decrypt one ballot instead of the total. The encryption itself rests on lattices.',
 
         improvement: {
           to: 'good',

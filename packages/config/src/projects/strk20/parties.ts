@@ -26,7 +26,7 @@ export const strk20Parties = defineParties({
       text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, worth over 200 dollars. The paymaster adds a public mark that shows which app sent the payment. Without the mark 77 depositors would fit.',
       improvement: {
         to: 'warning',
-        text: 'Give the payments of every wallet the same paymaster mark.',
+        text: 'Let AVNU give the payments of every wallet the same paymaster mark.',
       },
       sources: [
         {
@@ -88,7 +88,7 @@ export const strk20Parties = defineParties({
       text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses to prove yours, Bramble cannot deposit. You can still pay and withdraw on a strong PC with your own prover, discovery service and wallet software.',
       improvement: {
         to: 'good',
-        text: 'Find notes and prove in the app. Let wallets ask the screener for its signature directly and send payments without the paymaster.',
+        text: "Find notes and prove on the user's computer. Let wallets ask the screener for its signature directly and send payments from a separate account without the paymaster.",
       },
       sources: [
         {
@@ -158,7 +158,7 @@ export const strk20Parties = defineParties({
       text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 multisig can halt the pool at once with an upgrade.",
       improvement: {
         to: 'warning',
-        text: 'Let users force transactions and let anyone post proven Starknet blocks to Ethereum. Delay every multisig change by 7 days.',
+        text: 'Let users force transactions and let anyone post proven Starknet blocks to Ethereum. Delay every multisig change by 7 days more than a forced withdrawal takes.',
       },
       sources: [
         {

@@ -152,7 +152,7 @@ export const tacitStarfishParties = defineParties({
       text: 'The page asks public Ethereum servers how much your private balance is worth. If all of them answer too low, one payment can take most of it. The steps ask your own node instead, which takes the command line.',
       improvement: {
         to: 'good',
-        text: 'Let the page refuse a share value below 1 and show the most a payment can take. A payment that a leader refused can still land. Warn the user before a second try.',
+        text: 'Let the page refuse a share value below 1 and show the most a payment can take. Let a second try spend the same notes as the refused payment.',
       },
       sources: [
         {
@@ -180,7 +180,7 @@ export const tacitStarfishParties = defineParties({
       text: 'If leaders skip your payment, you can post it to Ethereum from the page. After 80 minutes anyone with 96 processor cores and a large GPU can produce the block that includes it. The 2/5 multisig can end new deposits.',
       improvement: {
         to: 'good',
-        text: 'In the next chain, let users settle an overdue payment on Ethereum with the proof from their own device. Give no one the power to end deposits.',
+        text: 'In the next chain, let users settle an overdue payment, deposit or withdrawal on Ethereum with the proof from their own device. Give no one the power to end deposits.',
       },
       sources: [
         {

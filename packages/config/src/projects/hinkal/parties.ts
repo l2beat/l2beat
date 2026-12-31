@@ -47,7 +47,7 @@ const RELEASE = {
 export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
   const TIMELOCK = {
     to: 'warning',
-    text: `Raise the timelock from ${v.upgradeDelay} to 7 days. Let users leave in that time without Hinkal's servers.`,
+    text: `Raise the timelock from ${v.upgradeDelay} to 7 days. Publish the proving files for withdrawals in one token (41 MB) outside Hinkal's servers.`,
   } as const
   return defineParties({
     scope:

@@ -25,7 +25,7 @@ export function railgunParties(v: {
   const sentiment = noticeSentiment(v.upgradeDelay)
   const LONGER_NOTICE = {
     to: 'good',
-    text: 'Let every vote take effect 30 days after its call. Lock new verification keys in their staging contract (stateToWaiting) before the vote on them starts.',
+    text: 'Let every vote take effect 30 days after its call.',
   } as const
   return defineParties({
     scope:
@@ -36,7 +36,7 @@ export function railgunParties(v: {
         text: 'Each unshield names the note tree it spends from. In tree 5, opened on 9 December 2026, about 630 addresses have shielded at least 0.1 ETH, 300 of them in the format that RailOxide shares with Railway. Earlier trees have 2,500 to 6,400.',
         improvement: {
           to: 'good',
-          text: 'Hide which tree an unshield spends from. Or let RailOxide hold an unshield until its note tree has 1,000 depositors of that amount.',
+          text: "Let RailOxide hold an unshield until 1,000 addresses have shielded that amount into its note tree in RailOxide's format.",
         },
         sources: [
           {
@@ -168,7 +168,7 @@ export function railgunParties(v: {
       privacy: futureBreak({
         text: 'Keys on Curve25519 encrypt the notes. Breaking elliptic curves opens every note and links past payments.',
         improvement:
-          'Let RailOxide draw a random key for each shield and each note and stop writing viewing keys onchain in any form. Reach 1,000 depositors who use it.',
+          'Let RailOxide draw a random key for each shield and each note and stop writing viewing keys onchain in any form. Reach 1,000 depositors who use it in one note tree.',
         sources: [
           {
             title: 'A key exchange on viewing keys encrypts each note',

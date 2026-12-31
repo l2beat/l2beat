@@ -176,7 +176,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: `0xbow can keep your deposit off the approved list. The ${multisig} multisig can pause withdrawals at once and close the public exit (ragequit) by upgrading the vault. Aave's guardian can stop you from redeeming your Aave shares for ETH.`,
         improvement: {
           to: 'warning',
-          text: `Accept each approved list for 7 days after a newer one and let a pause stop only deposits. Delay every other change by the ${multisig} multisig by 7 days. Let the app deposit plain ETH instead of Aave shares.`,
+          text: 'Accept each approved list for 7 days after a newer one, let a pause stop only deposits and delay every other change by 7 days. Move deposits from Aave shares to plain ETH and reach 50 depositors there.',
         },
         sources: [
           {
@@ -191,7 +191,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: `The ${multisig} multisig can replace the vault at once and take the pooled funds. Aave voters can take the ETH behind the shares after at least 5 days.`,
         improvement: {
           to: 'warning',
-          text: `Delay every change by the ${multisig} multisig by 7 days. Let the app deposit plain ETH instead of Aave shares.`,
+          text: `Delay every change by the ${multisig} multisig by 7 days. Move deposits from Aave shares to plain ETH and reach 50 depositors there.`,
         },
         sources: [
           { contract: 'PoolVault', title: 'Upgradeable by the multisig' },
@@ -203,7 +203,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       privacy: futureBreak({
         text: 'Breaking Curve25519 opens the notes of every registered account and links its withdrawals to its deposits.',
         improvement:
-          "Encrypt a user's own notes with a symmetric key from a random account secret. Encrypt deposit data to a post-quantum key of 0xbow. Reach 1,000 depositors who use both.",
+          "Derive every account key from a random secret, the nullifying key included, and encrypt a user's own notes symmetrically. Encrypt deposit data to a post-quantum key of 0xbow and reach 1,000 depositors who use both.",
         sources: [
           {
             contract: 'Keystore',
@@ -238,7 +238,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         // The change 0xbow has announced. It earns yellow, as for refunds of zk.money v5.
         improvement: {
           to: 'warning',
-          text: 'Release the second verifier, an enclave that checks every payout itself before the vault pays. Let anyone rebuild the code it runs.',
+          text: 'Release the second verifier, an enclave that checks every deposit, payment and payout itself before the vault accepts it. Let anyone rebuild the code it runs.',
         },
       },
     },
