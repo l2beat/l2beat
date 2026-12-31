@@ -13,13 +13,13 @@ On 25 December 2026 we built StarkWare's [transaction prover](https://github.com
 
 Bramble [stops waiting after 30 seconds](https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/packages/features/privacy/src/sdk/official-sdk-budget.ts#L46). It [repeats a request only when the prover is busy](https://github.com/starkware-libs/starknet-privacy/blob/b40bf109c8e5b97d9d6e8ec6db48b16b9d10a106/sdk/src/internal/proving-service.ts#L318-L326).
 
-The [published image](https://github.com/starkware-libs/starknet-privacy/blob/main/README.md) of the same tag stopped on this PC with an illegal instruction (`extrq`), which only AMD processors know.
+StarkWare builds its images for [AMD Zen 5 and ARM Neoverse V2 processors](https://github.com/starkware-libs/sequencer/blob/2601eb9e4b122e9263332a0bdc236e83cd2df91d/.github/workflows/starknet_transaction_prover_docker_publish.yml#L26-L32). The [image it recommends](https://github.com/starkware-libs/starknet-privacy/blob/efa0e6a2b873d87925ce21b5847c38147d07a734/README.md?plain=1#L46), `PRIVACY-0.14.4-RC.2`, stopped on this PC with an illegal instruction (`extrq`). The newer `PRIVACY-0.14.4-RC.3` stopped at its first proof with exit code 132, an illegal instruction too, on 31 December 2026.
 
 We did not prove a private payment or connect Bramble to this prover.
 
 ## A busy prover
 
-We read this in the source of Bramble 0.10.13 on 25 December 2026. We did not trigger a second try.
+We ran Bramble 0.10.13 offline on 31 December 2026 with its released SDK and mock servers. The mock prover answered each request with HTTP 429, and the mock discovery service then listed another note. One confirmed payment gave three signatures over three different notes for the same recipient. We did not run this on Starknet.
 
 1. A busy prover answers with [a rate limit error such as HTTP 429](https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/packages/features/privacy/src/sdk/official-sdk-errors.ts#L187-L213).
 2. Bramble then [prepares the payment from the start](https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/packages/features/privacy/src/sdk/official-sdk-preparation.ts#L240-L262). It [reads the notes again and builds a new request](https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/packages/features/privacy/src/sdk/official-sdk-preparation.ts#L191-L201).

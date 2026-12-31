@@ -12,7 +12,7 @@ const ANONYMITY =
 const FORCED_INCLUSION = {
   title: 'Starknet has no forced transactions',
   url: 'https://ethbeat.org/layer2s/projects/starknet#force-transactions',
-  checked: '2026-12-24',
+  checked: '2026-12-31',
 } as const
 
 export const strk20Parties = defineParties({
@@ -21,16 +21,16 @@ export const strk20Parties = defineParties({
   public: {
     privacy: {
       sentiment: 'bad',
-      text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, worth over 200 dollars. The paymaster adds a public mark that shows which app sent the payment. About 75 depositors would fit without the mark.',
+      text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, worth over 200 dollars. The paymaster adds a public mark that shows which app sent the payment. Without the mark 77 depositors would fit.',
       improvement: {
         to: 'warning',
         text: 'Give the payments of every wallet the same paymaster mark.',
       },
       sources: [
         {
-          title: 'Count of depositors at Starknet block 19,978,780',
+          title: 'Count of depositors at Starknet block 20,339,145',
           url: ANONYMITY,
-          checked: '2026-12-24',
+          checked: '2026-12-31',
         },
       ],
     },
@@ -83,7 +83,7 @@ export const strk20Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses to prove yours, you cannot deposit. Payments and withdrawals then take your own prover and discovery service on a strong PC and a client that pays its own gas.',
+      text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses yours, Bramble cannot deposit. You can still pay and withdraw with your own prover, discovery service and client on a strong PC.',
       improvement: {
         to: 'good',
         text: 'Find notes and prove in the app. Let wallets ask the screener for its signature directly and send payments without the paymaster.',
@@ -100,7 +100,7 @@ export const strk20Parties = defineParties({
         {
           title: 'Prover and discovery service run on a PC',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md',
-          checked: '2026-12-25',
+          checked: '2026-12-31',
         },
       ],
     },
@@ -119,7 +119,7 @@ export const strk20Parties = defineParties({
         {
           title: 'Bramble signs again when the prover is busy',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md#a-busy-prover',
-          checked: '2026-12-25',
+          checked: '2026-12-31',
         },
         {
           title: 'Each try spends the largest notes the service reports',
@@ -145,14 +145,14 @@ export const strk20Parties = defineParties({
         {
           title: "Starknet's blog post on the auditor key",
           url: 'https://www.starknet.io/blog/compliance-layer-onchain-privacy-strk20/',
-          checked: '2026-12-24',
+          checked: '2026-12-31',
         },
         { section: 'upgrades-and-governance' },
       ],
     },
     liveness: {
       sentiment: 'bad',
-      text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 multisig can halt the pool with an upgrade at once, the 2/4 multisig after one day.",
+      text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 multisig can halt the pool at once with an upgrade.",
       improvement: {
         to: 'warning',
         text: 'Let users force transactions on Starknet. Delay every multisig change by 7 days.',
@@ -168,7 +168,7 @@ export const strk20Parties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: "Ethereum does not check the proof behind a payment. StarkWare's sequencers can accept a false one and take the pooled funds. The 7/12 multisig can take them with an upgrade at once, the 2/4 multisig after one day.",
+      text: "Ethereum does not check the proof behind a payment. StarkWare's sequencers can accept a false one and take the pooled funds. Two multisigs can take them with an upgrade, the 7/12 at once and the 2/4 after one day.",
       improvement: {
         to: 'warning',
         text: "Let Ethereum's proof of Starknet cover the proof behind each payment. Let only a security council that meets Stage 1 upgrade the pool.",
@@ -178,7 +178,7 @@ export const strk20Parties = defineParties({
           title:
             "Starknet's program on Ethereum checks only the header of a payment proof",
           url: 'https://github.com/starkware-libs/sequencer/blob/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/apollo_starknet_os_program/src/cairo/starkware/starknet/core/os/execution/execution_constraints.cairo#L36-L87',
-          checked: '2026-12-25',
+          checked: '2026-12-31',
         },
         {
           title: 'The pool trusts the proof facts that the sequencer passes on',
@@ -190,7 +190,7 @@ export const strk20Parties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking elliptic curves opens every note and links past payments.',
+      text: 'Breaking the STARK curve, which Starknet uses for keys, opens every note and links past payments.',
       improvement:
         'Stop publishing viewing keys and user addresses under elliptic curves and use post-quantum keys that do not come from a wallet signature. Reach 1,000 depositors who use them.',
       sources: [
@@ -206,11 +206,11 @@ export const strk20Parties = defineParties({
     }),
     safety: {
       sentiment: 'good',
-      text: "Starknet's sequencers check each payment with a STARK proof, which rests on hashes and needs no trusted setup. The state it reads also rests on the STARK curve, which counts as secure today.",
+      text: "Each payment carries a STARK proof, which rests on hashes and needs no trusted setup. Starknet's state also rests on the STARK curve, which no known attack breaks today.",
       sources: [
         {
           title: 'The prover makes a STARK proof for each transaction',
-          url: 'https://github.com/starkware-libs/sequencer/blob/f2d0c93a057675f6c9eab7292c2fcb13a6dea24d/crates/starknet_transaction_prover/README.md?plain=1#L3-L4',
+          url: 'https://github.com/starkware-libs/sequencer/blob/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/starknet_transaction_prover/README.md?plain=1#L3-L4',
         },
         {
           title: 'Sequencers verify the proof of each transaction',
