@@ -1,4 +1,4 @@
-import { curvePower, defineParties } from '../../common/parties'
+import { curvePower, defineParties, futureBreak } from '../../common/parties'
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
 
@@ -206,13 +206,10 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
     },
     codebreaker: {
-      privacy: {
-        sentiment: 'bad',
+      privacy: futureBreak({
         text: 'Breaking elliptic curves opens every note and links past payments.',
-        improvement: {
-          to: 'warning',
-          text: 'Encrypt notes to post-quantum keys and publish no curve points of the account. Reach 50 depositors who use them.',
-        },
+        improvement:
+          'Encrypt notes to post-quantum keys and publish no curve points of the account. Reach 1,000 depositors who use them.',
         sources: [
           {
             title: 'Each note is sealed to Curve25519 keys',
@@ -229,7 +226,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
             url: `${CIRCUITS_REPOSITORY}/blob/${CIRCUITS_COMMIT}/circuits/StealthAddressCalculator.circom#L22-L33`,
           },
         ],
-      },
+      }),
       safety: curvePower(
         'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool. The one unnamed contributor to the weaker phase of the trusted setup can too, if they kept its secret.',
       ),

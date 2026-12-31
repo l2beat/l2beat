@@ -10,39 +10,15 @@ export type PoolSentiment = keyof typeof POOL_VERDICT
 export interface PoolVerdict {
   sentiment: PoolSentiment
   sees: string
-  /** The earlier party this verdict comes from, when it is worse. */
-  inheritedFrom?: Lens
 }
 
-const SEVERITY: Record<PoolSentiment, number> = {
-  good: 0,
-  warning: 1,
-  bad: 2,
-}
-
-/** An illustrative pool. Codebreaker also sees every public timing link. */
+/** An illustrative pool. Each party is rated on what it adds to the record. */
 export function getPoolVerdicts(
   design: PoolDesign,
   caughtShare: number,
 ): Record<Lens, PoolVerdict> {
-  const visible = timing(caughtShare)
-  const codebreaker = atLeast(
-    visible,
-    'public',
-    design.ellipticCurves
-      ? {
-          sentiment: 'bad',
-          sees: 'Breaking the elliptic-curve keys reveals every link in the archive.',
-        }
-      : {
-          sentiment: 'good',
-          sees: 'Post-quantum encryption keeps archived notes private.',
-        },
-    'The same timing links as Public.',
-  )
-
   return {
-    public: visible,
+    public: timing(caughtShare),
     app: design.canChangeApp
       ? {
           sentiment: 'bad',
@@ -70,7 +46,15 @@ export function getPoolVerdicts(
           sentiment: 'good',
           sees: 'No viewing key reveals the owners of the coins.',
         },
-    codebreaker,
+    codebreaker: design.ellipticCurves
+      ? {
+          sentiment: 'warning',
+          sees: 'Breaking the elliptic-curve keys reveals every link. No known attack does this today.',
+        }
+      : {
+          sentiment: 'good',
+          sees: 'Post-quantum encryption keeps recorded notes private.',
+        },
   }
 }
 
@@ -85,20 +69,5 @@ function timing(caughtShare: number): PoolVerdict {
   return {
     sentiment: caughtShare < 0.25 ? 'warning' : 'bad',
     sees: `About ${inHundred} in 100 withdrawals have just one or two possible deposits.`,
-  }
-}
-
-/** `own`, unless the earlier party's verdict is worse. */
-function atLeast(
-  before: PoolVerdict,
-  beforeLens: Lens,
-  own: PoolVerdict,
-  inheritedSees: string,
-): PoolVerdict {
-  if (SEVERITY[before.sentiment] <= SEVERITY[own.sentiment]) return own
-  return {
-    sentiment: before.sentiment,
-    sees: inheritedSees,
-    inheritedFrom: beforeLens,
   }
 }

@@ -1,5 +1,5 @@
 import { BN254_ADVISORY_SOURCE } from '../../common/bn254Advisory'
-import { defineParties } from '../../common/parties'
+import { defineParties, futureBreak } from '../../common/parties'
 import { toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
@@ -168,8 +168,7 @@ export const zkmoneyParties = defineParties({
     },
   },
   codebreaker: {
-    privacy: {
-      sentiment: 'bad',
+    privacy: futureBreak({
       text: 'Breaking elliptic curves opens every note sent to a published Aztec address and links past payments. Each zk.money name publishes one.',
       sources: [
         {
@@ -181,7 +180,7 @@ export const zkmoneyParties = defineParties({
           title: 'Names map to Aztec addresses',
         },
       ],
-    },
+    }),
     safety: {
       sentiment: 'warning',
       text: 'The proofs rest on the BN254 curve, which counts as insecure. A forged refund still needs a registered enclave, which checks the refunded notes itself. Anyone can rebuild its code.',

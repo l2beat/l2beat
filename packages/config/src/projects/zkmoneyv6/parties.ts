@@ -1,5 +1,5 @@
 import { BN254_ADVISORY_SOURCE } from '../../common/bn254Advisory'
-import { defineParties } from '../../common/parties'
+import { defineParties, futureBreak } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import type { PrivacyAdviceStep } from '../../types'
@@ -188,13 +188,10 @@ export const zkmoneyv6Parties = defineParties({
     },
   },
   codebreaker: {
-    privacy: {
-      sentiment: 'bad',
+    privacy: futureBreak({
       text: 'Breaking elliptic curves opens every note sent to a published Aztec address and links past payments. Each zk.money name publishes one.',
-      improvement: {
-        to: 'warning',
-        text: 'Encrypt notes, sweeps and withdrawal records to post-quantum keys and derive message tags from them. Reach 50 depositors who use them.',
-      },
+      improvement:
+        'Encrypt notes, sweeps and withdrawal records to post-quantum keys and derive message tags from them. Reach 1,000 depositors who use them.',
       sources: [
         {
           title: "Messages are encrypted to the recipient's address",
@@ -209,7 +206,7 @@ export const zkmoneyv6Parties = defineParties({
           title: 'Each name record holds an Aztec address',
         },
       ],
-    },
+    }),
     safety: {
       sentiment: 'bad',
       text: `The proofs rest on the BN254 curve, which counts as insecure. With a bond of ${HATCH_BOND} AZTEC a forger can write false deposits into Aztec's history. The enclave trusts that history and signs their withdrawal.`,

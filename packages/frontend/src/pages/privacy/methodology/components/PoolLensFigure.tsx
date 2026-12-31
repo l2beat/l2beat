@@ -27,7 +27,6 @@ import {
   type PoolScene,
   stepPoolScene,
 } from './poolLensScene'
-import type { PoolSentiment } from './poolVerdicts'
 import { getPoolVerdicts, POOL_VERDICT } from './poolVerdicts'
 
 import { useFigureAutoplay } from './useFigureAutoplay'
@@ -187,23 +186,6 @@ function PoolLens({ data }: { data: PrivacyMethodologyFigureData }) {
               </SentimentText>
             </p>
             <p className="mt-1 text-paragraph-14">{verdict.sees}</p>
-            {verdict.inheritedFrom && (
-              <InheritedNote
-                label={party.label}
-                from={
-                  data.parties.find((a) => a.id === verdict.inheritedFrom)
-                    ?.label ?? ''
-                }
-                sentiment={verdict.sentiment}
-                onGo={() =>
-                  pick(
-                    data.parties.findIndex(
-                      (a) => a.id === verdict.inheritedFrom,
-                    ),
-                  )
-                }
-              />
-            )}
             <p className="mt-1 text-paragraph-13 text-secondary">
               {upperFirst(party.text)}
             </p>
@@ -316,34 +298,6 @@ function DesignControl({
 }
 
 /** Why a verdict is worse than its own setting would make it. */
-function InheritedNote({
-  label,
-  from,
-  sentiment,
-  onGo,
-}: {
-  label: string
-  from: string
-  sentiment: PoolSentiment
-  onGo: () => void
-}) {
-  return (
-    <p className="motion-safe:fade-in mt-1 text-label-value-13 text-secondary motion-safe:animate-in">
-      <SentimentText sentiment={sentiment} vibrant className="font-bold">
-        {`${POOL_VERDICT[sentiment]} anyway:`}
-      </SentimentText>{' '}
-      the {label.toLowerCase()} sees everything the {from.toLowerCase()} sees.{' '}
-      <button
-        type="button"
-        onClick={onGo}
-        className="font-semibold text-brand-deep underline underline-offset-2"
-      >
-        See the {from.toLowerCase()}
-      </button>
-    </p>
-  )
-}
-
 function Choice({
   name,
   label,

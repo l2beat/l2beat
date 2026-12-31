@@ -1,4 +1,4 @@
-import { defineParties } from '../../common/parties'
+import { defineParties, futureBreak } from '../../common/parties'
 
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
@@ -180,13 +180,10 @@ export const moneroCakeWalletParties = defineParties({
     },
   },
   codebreaker: {
-    privacy: {
-      sentiment: 'bad',
+    privacy: futureBreak({
       text: 'Breaking elliptic curves reveals which output each Monero transaction spent and links both swaps.',
-      improvement: {
-        to: 'warning',
-        text: "Support Monero's FCMP++ and Carrot upgrade as soon as it activates. It keeps spent outputs hidden even if elliptic curves break.",
-      },
+      improvement:
+        "Support Monero's FCMP++ and Carrot upgrade as soon as it activates. It keeps spent outputs hidden even if elliptic curves break.",
       sources: [
         {
           title:
@@ -194,7 +191,7 @@ export const moneroCakeWalletParties = defineParties({
           url: MONERO + 'src/crypto/crypto.cpp#L621-L628',
         },
       ],
-    },
+    }),
     safety: {
       sentiment: 'good',
       text: "Monero's proofs (Bulletproofs+) need no trusted setup and do not use the BN254 curve.",

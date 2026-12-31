@@ -492,8 +492,7 @@ export function drawPoolScene(
         tokens.surface,
       )
     }
-    // The codebreaker inherits every catch the public makes.
-    if ((lens === 'public' || future) && trace.kind === 'caught') {
+    if (lens === 'public' && trace.kind === 'caught') {
       ctx.strokeStyle = toRgba(tokens.negative, fade)
       ctx.lineWidth = 2
       link(ctx, from(trace.owner), to)
@@ -508,8 +507,8 @@ export function drawPoolScene(
       ctx.lineWidth = 1
       if (linkLabel) corner(linkLabel, '#ffffff', tokens.negative)
     }
-    // The public and codebreaker mark withdrawals with timing catches instead.
-    if (!links && trace.kind === 'unknown' && lens !== 'public' && !future) {
+    // The public marks withdrawals with timing catches instead.
+    if (!links && trace.kind === 'unknown' && lens !== 'public') {
       tags.set(trace.recipient, [
         ctx,
         '?',

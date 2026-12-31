@@ -2,6 +2,7 @@ import { formatSeconds } from '@l2beat/shared-pure'
 import {
   curvePower,
   defineParties,
+  futureBreak,
   noticeSentiment,
 } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
@@ -164,14 +165,10 @@ export function railgunParties(v: {
           },
     },
     codebreaker: {
-      privacy: {
-        sentiment: 'bad',
+      privacy: futureBreak({
         text: 'Breaking elliptic curves opens every note and links past payments.',
-
-        improvement: {
-          to: 'warning',
-          text: 'Let RailOxide draw a random key for each shield and each note and stop writing viewing keys onchain in any form. Reach 50 depositors who use it.',
-        },
+        improvement:
+          'Let RailOxide draw a random key for each shield and each note and stop writing viewing keys onchain in any form. Reach 1,000 depositors who use it.',
         sources: [
           {
             title: 'A key exchange on viewing keys encrypts each note',
@@ -183,7 +180,7 @@ export function railgunParties(v: {
             url: `${RAILGUN_RUST}core/src/contracts/shield.rs#L178-L228`,
           },
         ],
-      },
+      }),
       safety: curvePower(
         'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool. The trusted setup is weak too, with only 20 contributions to its second phase.',
       ),

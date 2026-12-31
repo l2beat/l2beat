@@ -1,4 +1,4 @@
-import { defineParties } from '../../common/parties'
+import { defineParties, futureBreak } from '../../common/parties'
 
 import type { PrivacyAdviceStep } from '../../types'
 
@@ -179,13 +179,10 @@ export function zamaCwParties(v: {
       },
     },
     codebreaker: {
-      privacy: {
-        sentiment: 'bad',
+      privacy: futureBreak({
         text: 'Breaking elliptic curves reveals your wallet key and the governance keys. With either, an attacker can ask the operators to decrypt your past amounts.',
-        improvement: {
-          to: 'warning',
-          text: 'Let each permission to decrypt a past amount expire. Keep governance from granting new ones for past amounts.',
-        },
+        improvement:
+          'Let each permission to decrypt a past amount expire. Keep governance from granting new ones for past amounts.',
         sources: [
           {
             contract: 'Decryption',
@@ -201,7 +198,7 @@ export function zamaCwParties(v: {
             title: 'addObserver: the owner opens every amount to an address',
           },
         ],
-      },
+      }),
       // The 13 KMS nodes built the reference string for input proofs in turn
       // and publish no transcript. The coprocessors only drop the carries of an
       // input, so a forged one can hold values that break the balance check.

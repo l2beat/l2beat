@@ -33,17 +33,18 @@ describe(getPoolVerdicts.name, () => {
     })
   })
 
-  const flags: [keyof PoolDesign, Lens[]][] = [
-    ['canChangeApp', ['app']],
-    ['publicRpc', ['servers']],
-    ['viewingKeys', ['keyholders']],
-    ['ellipticCurves', ['codebreaker']],
+  const flags: [keyof PoolDesign, Lens, PoolSentiment][] = [
+    ['canChangeApp', 'app', 'bad'],
+    ['publicRpc', 'servers', 'bad'],
+    ['viewingKeys', 'keyholders', 'bad'],
+    // A future risk, since no one can break the curves today.
+    ['ellipticCurves', 'codebreaker', 'warning'],
   ]
-  for (const [flag, bad] of flags) {
-    it(`${flag} makes ${bad.join(', ')} bad and nobody else`, () => {
+  for (const [flag, party, expected] of flags) {
+    it(`${flag} makes ${party} ${expected} and nobody else`, () => {
       const result = sentiments({ [flag]: true })
       for (const [lens, sentiment] of Object.entries(result)) {
-        expect(sentiment).toEqual(bad.includes(lens as Lens) ? 'bad' : 'good')
+        expect(sentiment).toEqual(lens === party ? expected : 'good')
       }
     })
   }
@@ -64,18 +65,8 @@ describe(getPoolVerdicts.name, () => {
     }
   })
 
-  it('Codebreaker inherits timing leaks from Public', () => {
-    const { codebreaker } = getPoolVerdicts(PRIVATE, 0.1)
-    expect(codebreaker.sentiment).toEqual('warning')
-    expect(codebreaker.inheritedFrom).toEqual('public')
-  })
-  it('keeps the stronger cryptographic verdict', () => {
-    const { codebreaker } = getPoolVerdicts(
-      { ...PRIVATE, ellipticCurves: true },
-      0.1,
-    )
-    expect(codebreaker.sentiment).toEqual('bad')
-    expect(codebreaker.inheritedFrom).toEqual(undefined)
+  it('counts public timing leaks once', () => {
+    expect(sentiments({}, 1).codebreaker).toEqual('good')
   })
 })
 

@@ -1,4 +1,4 @@
-import { curvePower, defineParties } from '../../common/parties'
+import { curvePower, defineParties, futureBreak } from '../../common/parties'
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
@@ -193,13 +193,10 @@ export function privacyBoostParties(v: {
       },
     },
     codebreaker: {
-      privacy: {
-        sentiment: 'bad',
+      privacy: futureBreak({
         text: 'Breaking elliptic curves links past payments. It opens every note except those from portal deposits.',
-        improvement: {
-          to: 'warning',
-          text: 'Encrypt notes to post-quantum keys. Let no wallet signature open the backup or the account history. Reach 50 depositors who use them.',
-        },
+        improvement:
+          'Encrypt notes to post-quantum keys. Let no wallet signature open the backup or the account history. Reach 1,000 depositors who use them.',
         sources: [
           {
             title: 'Each output carries keys for its receiver and the enclave',
@@ -210,7 +207,7 @@ export function privacyBoostParties(v: {
             url: PROTOCOL + 'contracts/src/interfaces/IStructs.sol#L134-L141',
           },
         ],
-      },
+      }),
       safety: curvePower(
         'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool. The trusted setup is weak too, with only 16 contributions per circuit.',
       ),

@@ -154,9 +154,9 @@ export const cloakedParties = defineParties({
   },
   codebreaker: {
     privacy: {
-      sentiment: 'warning',
-      text: 'Breaking elliptic curves does not link the addresses of a passkey account. The app publishes nothing onchain that ties an address to an account. You hide among about 700 users.',
-      improvement: CROWD,
+      sentiment: 'good',
+      text: 'Breaking elliptic curves does not link the addresses of a passkey account. The app publishes nothing onchain that ties an address to an account.',
+
       sources: [
         {
           title: 'Two passkey outputs give the spending and viewing keys',
@@ -166,7 +166,6 @@ export const cloakedParties = defineParties({
           title: 'A hashed secret separates each address key',
           url: STEALTH + 'client/genStealthPrivateKey.ts#L17-L34',
         },
-        FEE_PAYERS,
       ],
     },
     safety: noProofs({

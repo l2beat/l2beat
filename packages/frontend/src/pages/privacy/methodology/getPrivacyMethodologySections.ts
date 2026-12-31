@@ -53,8 +53,8 @@ const PARTY_EXAMPLES: Record<PartyId, { red: string; green: string }> = {
     green: 'No key can change the contracts.',
   },
   codebreaker: {
-    red: 'Your payments are onchain, encrypted with elliptic curves.',
-    green: 'The chain stores only hashes.',
+    red: 'Withdrawals rest on proofs over the insecure BN254 curve.',
+    green: 'The chain stores only hashes. No proof needs a trusted setup.',
   },
 }
 
@@ -62,13 +62,13 @@ export function getPrivacyMethodologySections() {
   return {
     intro: joinBlocks([
       'The Sovereignty rosette shows who can expose you, stop you or take your funds. It rates five parties around an app.',
-      'The example pool below shows how timing narrows which deposit could have funded a withdrawal. The counter tracks how often at most two deposits fit.',
+      'Pick a party in the example pool below and change the design choice its rating depends on. Under Public, the counter tracks how often at most two deposits fit a withdrawal.',
     ]),
     ratings: joinBlocks([
       heading(2, 'Ratings'),
-      'We assume that each party turns against you or disappears, then rate what follows.',
+      'We assume that each party turns against you or disappears, then rate what it can do.',
       bulletList([
-        '**Privacy**: It exposes what the app promises to hide.',
+        '**Privacy**: It learns or reveals more of what the app promises to hide than the public record shows.',
         '**Liveness**: It stops the rated action or locks your funds.',
         '**Safety**: It takes your funds, hands them to others or acts in your name.',
       ]),
@@ -89,9 +89,9 @@ export function getPrivacyMethodologySections() {
             'Ordinary effort.',
           ],
           [
-            '**Time**: You can leave before the party can act.',
-            `${NOTICE_DAYS.yellow} days to leave.`,
-            `${NOTICE_DAYS.green} days to leave.`,
+            '**Time**: The party cannot act yet.',
+            `${NOTICE_DAYS.yellow} days to leave, or a record that only a future break of cryptography opens.`,
+            `${NOTICE_DAYS.green} days to leave, or a proof that only a future break of cryptography forges.`,
           ],
           [
             '**Reach**: The party gets only a part.',
@@ -113,6 +113,7 @@ export function getPrivacyMethodologySections() {
       'A **way around** takes ordinary effort with released apps and their settings, another wallet with ETH for gas, a hash check or a local Ethereum or IPFS node. It takes substantial effort with other use of the command line, contract calls, exported keys, your own software or a system-wide IP-hiding route. Another app for the same contracts counts, a competing service does not. The way must not reveal what the app hides or hand your keys to a website.',
       'A leak or a false value goes unnoticed. A way around either counts only if the steps on the page take it.',
       'The **time** to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days it takes to leave without help. A ten-day delay with a four-day withdrawal leaves six days and stays red. Leaving cannot undo what someone has already seen.',
+      `Breaking elliptic curves is a future risk. You can move your funds before that, while the record of your payments stays public. The BN254 curve is the exception: the Ethereum Foundation [advises](${BN254_ADVISORY.url}) treating it as insecure today.`,
       'A loss has a **reach** of one payment if it stays within the amount you confirmed and you would notice it before the next. A leak, a change you cannot see, an open token approval or a website that can ask you for any signature has no such limit. A clue about who paid must leave at least 50 candidates.',
       'An independent **check** counts only for what it verifies itself. Your own check of what you sign earns yellow if your wallet shows the full effect. A trusted setup also needs an open ceremony and identified contributors, as our [risk framework](#trusted-setup) defines them. The weaker of two phases counts. On the BN254 curve no setup counts, because whoever breaks the curve needs no secret.',
       'The **crowd** is the number of addresses that could have made the same payment of 0.1 ETH or 200 dollars, or the registered accounts if the app hides the recipient. Decoys and users who took their own deposit back do not count. Where an app gives each user many addresses, or a chain shows only transactions, we count ten as one user. A party that picks the crowd stays red, since it can shrink it to you alone.',
@@ -126,7 +127,7 @@ export function getPrivacyMethodologySections() {
       ]),
       heading(3, 'Reading the rosette'),
       'A slice shows the worst colour of its party and what the party can do. On a tie, safety comes before privacy and privacy before liveness. We show a question mark instead of green until the evidence is complete. A dash means that the app promises no privacy.',
-      'Public has a privacy rating only. App and Codebreaker have no liveness rating. A website that disappears counts under Servers.',
+      'Public is rated on the record itself and has a privacy rating only. App and Codebreaker have no liveness rating. A website that disappears counts under Servers.',
       'Every yellow or red rating of a live project names what would improve it. The colour moves once the change is live and we have checked it.',
     ]),
     parties: joinBlocks([
@@ -140,8 +141,6 @@ export function getPrivacyMethodologySections() {
         ]),
       ),
       'One company can be several parties. We sort each power by its source. Changing your code falls under App, refusing to serve you under Servers and withholding a signature the protocol requires under Keyholders. We combine what one operator learns in different roles.',
-      'Codebreaker reads the same record as Public once elliptic curves are broken. Its privacy rating can never be better than that of Public and appears as Archive in the summary.',
-      `The record stays public for good. For privacy we therefore assume that every elliptic curve breaks, including the one behind Ethereum signatures. Funds can still move before that. For safety we rate the proofs that someone can forge today, with the secret of a trusted setup or on a curve that counts as insecure. The Ethereum Foundation [advises](${BN254_ADVISORY.url}) treating BN254 that way.`,
     ]),
     // A raw heading, since markdown headings render without an id to link.
     ipHidingRoutes: joinBlocks([
@@ -213,7 +212,7 @@ export function getPrivacyMethodologySections() {
 
     columns: joinBlocks([
       heading(2, 'Summary table'),
-      'The [privacy summary](/privacy/summary) groups projects by privacy goal. Projects with the fewest red ratings come first, then those with the fewest yellow ones. Archive does not count. Select Privacy, Liveness or Safety to compare it across projects.',
+      'The [privacy summary](/privacy/summary) groups projects by privacy goal. Projects with the fewest red ratings come first, then those with the fewest yellow ones. Select Privacy, Liveness or Safety to compare it across projects.',
       `The anonymity set column counts the last ${ANONYMITY_SET_WINDOW_DAYS} days. The Public rating counts every user who could have made the payment. One person can control several addresses.`,
       bulletList([
         `**Anonymity set**: For link privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS.deposits)} For recipient privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS['key-registrations'])}`,

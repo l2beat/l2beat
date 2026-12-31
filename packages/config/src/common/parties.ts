@@ -71,6 +71,29 @@ export function curvePower(
   }
 }
 
+/**
+ * What the public record reveals once elliptic curves break. No one can do that
+ * today and no one can withdraw the record, so the power is limited. `text`
+ * names the curve and what it protects.
+ */
+export function futureBreak({
+  text,
+  improvement,
+  sources,
+}: {
+  text: string
+  /** Archived projects name none. */
+  improvement?: string
+  sources: PartySource[]
+}): PartyCell<'warning'> {
+  return {
+    sentiment: 'warning',
+    text: `${text} No known attack does this today.`,
+    improvement: improvement ? { to: 'good', text: improvement } : undefined,
+    sources,
+  }
+}
+
 export const PARTY_ORDER: PartyId[] = [
   'public',
   'app',
@@ -127,15 +150,6 @@ type PartyConfig = Partial<Record<PartyProperty, PartyCell>> & { who?: string }
 
 /** Derives each slice from its cells: the worst colour and the property it names. */
 export function defineParties(config: PartiesConfig): ProjectParties {
-  // Breaking cryptography can only add to the public record.
-  const archived = config.codebreaker.privacy?.sentiment
-  const present = config.public.privacy.sentiment
-  if (archived && archived !== 'UnderReview' && present !== 'UnderReview') {
-    assert(
-      SEVERITY[archived] >= SEVERITY[present],
-      'Codebreaker must account for what Public can already see',
-    )
-  }
   return {
     scope: config.scope,
     slices: PARTY_ORDER.map((id): PartySlice => {

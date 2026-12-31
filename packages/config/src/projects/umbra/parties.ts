@@ -1,4 +1,4 @@
-import { defineParties, noProofs } from '../../common/parties'
+import { defineParties, futureBreak, noProofs } from '../../common/parties'
 import { toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
@@ -150,13 +150,10 @@ export const umbraParties = defineParties({
     },
   },
   codebreaker: {
-    privacy: {
-      sentiment: 'bad',
+    privacy: futureBreak({
       text: 'Breaking elliptic curves opens every announcement and links past payments.',
-      improvement: {
-        to: 'good',
-        text: 'Deploy a registry and payment contract with post-quantum keys that do not come from a wallet signature. Reach 1,000 registered accounts there.',
-      },
+      improvement:
+        'Deploy a registry and payment contract with post-quantum keys that do not come from a wallet signature. Reach 1,000 registered accounts there.',
       sources: [
         {
           title: 'An elliptic-curve secret encrypts each announcement',
@@ -167,7 +164,7 @@ export const umbraParties = defineParties({
           title: 'Public viewing and spending keys of every account',
         },
       ],
-    },
+    }),
     safety: noProofs({ contract: 'Umbra' }),
   },
 })

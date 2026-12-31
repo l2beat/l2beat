@@ -140,8 +140,8 @@ export function payyParties(multisig: string) {
     },
     codebreaker: {
       privacy: {
-        sentiment: 'bad',
-        text: 'The public record already links withdrawals to deposits. Breaking elliptic curves reveals nothing more, because owners and amounts are hashed.',
+        sentiment: 'good',
+        text: 'Breaking elliptic curves reveals nothing beyond the public record. Owners and amounts are stored as hashes.',
         sources: [
           {
             title: 'Notes and owner addresses are Poseidon hashes',

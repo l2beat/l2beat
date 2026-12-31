@@ -229,12 +229,6 @@ function getPowerColumns(
 ) {
   return parties.flatMap(({ id, name, href, powers }, index) => {
     if (!powers[property]) return []
-    const title =
-      id === 'codebreaker'
-        ? property === 'safety'
-          ? 'Trusted setup'
-          : 'Archive'
-        : name
     return [
       columnHelper.accessor(
         (entry) =>
@@ -245,7 +239,7 @@ function getPowerColumns(
           ),
         {
           id: `${property}-${id}`,
-          header: title,
+          header: name,
           sortDescFirst: false,
           sortUndefined: 'last',
           meta: { align: 'center' },
@@ -255,7 +249,7 @@ function getPowerColumns(
               ? undefined
               : entry.parties[index]?.powers[property]
             const risk = cell?.sentiment ?? 'UnderReview'
-            const label = `${title}, ${PARTY_PROPERTIES[property]}, ${PARTY_RISK[risk]}`
+            const label = `${name}, ${PARTY_PROPERTIES[property]}, ${PARTY_RISK[risk]}`
             return (
               <Tooltip>
                 <TooltipTrigger asChild disabledOnTouch>

@@ -193,13 +193,8 @@ export const tacitStarfishParties = defineParties({
   },
   codebreaker: {
     privacy: {
-      sentiment: 'bad',
-      text: 'Breaking elliptic curves opens no note of an account made from 24 words. Your withdrawal still hides among only about 40 addresses.',
-
-      improvement: {
-        to: 'warning',
-        text: 'Open new accounts only from 24 words. Reach 50 new depositors of at least 0.1 ETH.',
-      },
+      sentiment: 'good',
+      text: 'Breaking elliptic curves opens no note of an account made from 24 words.',
       sources: [
         {
           title: 'A note opens only with both ML-KEM-768 and secp256k1',

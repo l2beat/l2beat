@@ -84,9 +84,4 @@ describe(defineParties.name, () => {
     expect(() => define('good', 'good')).toThrow(error)
     expect(() => define('UnderReview', 'good')).toThrow(error)
   })
-  it('requires Codebreaker to include existing public information', () => {
-    expect(() =>
-      defineParties({ ...config, public: { privacy: bad } }),
-    ).toThrow('Codebreaker must account for what Public can already see')
-  })
 })

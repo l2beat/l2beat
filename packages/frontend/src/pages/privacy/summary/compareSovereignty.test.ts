@@ -25,17 +25,6 @@ describe(compareSovereignty.name, () => {
     expect(sorted({ oneRed, manyYellow })).toEqual(['manyYellow', 'oneRed'])
   })
 
-  it('leaves out the archive and counts the trusted setup', () => {
-    const archive = project({
-      codebreaker: { privacy: 'bad', safety: 'neutral' },
-    })
-    const setup = project({
-      codebreaker: { privacy: 'good', safety: 'warning' },
-    })
-    expect(compareSovereignty(archive, project({}))).toEqual(0)
-    expect(sorted({ setup, archive })).toEqual(['archive', 'setup'])
-  })
-
   it('puts unreviewed projects last', () => {
     const red = project({ app: all('bad'), servers: all('bad') })
     const partly = project({ app: { privacy: 'good', safety: 'UnderReview' } })

@@ -1,4 +1,4 @@
-import { defineParties } from '../../common/parties'
+import { defineParties, futureBreak } from '../../common/parties'
 
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
@@ -189,14 +189,10 @@ export const strk20Parties = defineParties({
     },
   },
   codebreaker: {
-    privacy: {
-      sentiment: 'bad',
+    privacy: futureBreak({
       text: 'Breaking elliptic curves opens every note and links past payments.',
-
-      improvement: {
-        to: 'warning',
-        text: 'Stop publishing viewing keys and user addresses under elliptic curves and use post-quantum keys that do not come from a wallet signature. Reach 50 depositors who use them.',
-      },
+      improvement:
+        'Stop publishing viewing keys and user addresses under elliptic curves and use post-quantum keys that do not come from a wallet signature. Reach 1,000 depositors who use them.',
       sources: [
         {
           title: 'The pool stores a public viewing key for each address',
@@ -207,7 +203,7 @@ export const strk20Parties = defineParties({
           url: SNP + 'packages/privacy/src/hashes.cairo#L119-L148',
         },
       ],
-    },
+    }),
     safety: {
       sentiment: 'good',
       text: "Starknet's sequencers check each payment with a STARK proof, which rests on hashes and needs no trusted setup. The state it reads also rests on the STARK curve, which counts as secure today.",

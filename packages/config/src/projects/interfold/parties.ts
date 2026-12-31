@@ -205,11 +205,11 @@ export function interfoldParties(v: {
     codebreaker: {
       privacy: {
         sentiment: 'bad',
-        text: 'Breaking elliptic curves opens no recorded ballot. The public totals still reveal every choice in a unanimous vote. With a forged proof the ciphernodes decrypt one ballot instead of the total and publish a false result.',
+        text: 'The proofs rest on the BN254 curve, which counts as insecure. With a forged proof the ciphernodes decrypt one ballot instead of the total. Breaking the curve opens no recorded ballot.',
 
         improvement: {
           to: 'good',
-          text: 'Prove the winning option without publishing the total of each option. Have ciphernodes recompute that total before they decrypt it and accept only ballots with post-quantum signatures and proofs.',
+          text: 'Let ciphernodes recompute the total before they decrypt it and accept only ballots with post-quantum signatures and proofs.',
         },
         sources: [
           {

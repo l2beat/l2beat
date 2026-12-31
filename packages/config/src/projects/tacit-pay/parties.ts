@@ -1,5 +1,5 @@
 import { ChainSpecificAddress } from '@l2beat/shared-pure'
-import { curvePower, defineParties } from '../../common/parties'
+import { curvePower, defineParties, futureBreak } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
 
@@ -174,14 +174,9 @@ export const tacitPayParties = defineParties({
     },
   },
   codebreaker: {
-    privacy: {
-      sentiment: 'bad',
-      text: 'Breaking elliptic curves opens the notes of every account made by signing with a wallet that has sent a transaction. Accounts from a random key still hide among only 12 addresses.',
-
-      improvement: {
-        to: 'warning',
-        text: 'Open new accounts only from a random key and let every wallet fill unused outputs. Reach 50 new depositors of at least 0.1 ETH.',
-      },
+    privacy: futureBreak({
+      text: 'Breaking elliptic curves opens the notes of every account made by signing with a wallet that has sent a transaction.',
+      improvement: 'Open new accounts only from a random key.',
       sources: [
         {
           title: 'The key is a hash of one wallet signature',
@@ -197,7 +192,7 @@ export const tacitPayParties = defineParties({
           url: VERIFICATION + 'verificationSteps-anonymity.md',
         },
       ],
-    },
+    }),
     safety: curvePower(
       'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pool. The trusted setup is weak too, since one party could have made 175 of its 176 contributions.',
       { immutable: true },

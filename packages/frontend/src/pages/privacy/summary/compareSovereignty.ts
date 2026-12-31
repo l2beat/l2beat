@@ -6,8 +6,7 @@ type RankedProject = Pick<PrivacySummaryEntry, 'parties' | 'isUnderReview'>
 /**
  * Fewest red powers first, then fewest yellow ones. Counting powers instead of
  * slices moves a project up for each one it improves, even while another keeps
- * the slice red. The archive rating stays out, since it grades a future break
- * of cryptography. Projects with an unreviewed power go last.
+ * the slice red. Projects with an unreviewed power go last.
  */
 export function compareSovereignty(a: RankedProject, b: RankedProject): number {
   const left = ranking(a)
@@ -20,8 +19,8 @@ export function compareSovereignty(a: RankedProject, b: RankedProject): number {
 }
 
 function ranking({ parties, isUnderReview }: RankedProject) {
-  const ratings = parties.flatMap(({ id, powers }) => [
-    ...(id === 'codebreaker' ? [] : [powers.privacy?.sentiment]),
+  const ratings = parties.flatMap(({ powers }) => [
+    powers.privacy?.sentiment,
     powers.liveness?.sentiment,
     powers.safety?.sentiment,
   ])

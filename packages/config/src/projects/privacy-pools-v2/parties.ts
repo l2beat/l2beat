@@ -1,4 +1,4 @@
-import { curvePower, defineParties } from '../../common/parties'
+import { curvePower, defineParties, futureBreak } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
 
@@ -194,13 +194,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
     },
     codebreaker: {
-      privacy: {
-        sentiment: 'bad',
+      privacy: futureBreak({
         text: 'Breaking elliptic curves opens the notes of every registered account and links its withdrawals to its deposits.',
-        improvement: {
-          to: 'warning',
-          text: "Encrypt a user's own notes with a symmetric key from a random account secret. Encrypt deposit data to a post-quantum key of 0xbow. Reach 50 depositors who use both.",
-        },
+        improvement:
+          "Encrypt a user's own notes with a symmetric key from a random account secret. Encrypt deposit data to a post-quantum key of 0xbow. Reach 1,000 depositors who use both.",
         sources: [
           {
             contract: 'Keystore',
@@ -218,7 +215,7 @@ export function privacyPoolsV2Parties(multisig: string) {
               SDK + 'packages/evm-sdk/src/services/CryptoService.ts#L119-L166',
           },
         ],
-      },
+      }),
       safety: curvePower(
         'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the vault.',
       ),
