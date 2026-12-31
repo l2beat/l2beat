@@ -35,7 +35,7 @@ export const cloakedParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: "About 7,000 addresses have paid Cloaked's fee account on five chains. By funding and joint payments we can tell about 600 users apart. Any of them could own your address.",
+      text: "At least 600 separate users stand behind the 7,000 addresses that have paid Cloaked's fee on five chains. Any of them could own your address.",
       improvement: CROWD,
       sources: [FEE_PAYERS],
     },
@@ -154,7 +154,7 @@ export const cloakedParties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking the curve secp256k1 opens accounts made with a known email address or with a wallet that has sent a transaction. Nothing shows that 1,000 passkey accounts like yours would stay hidden.',
+      text: 'Breaking the curve secp256k1 opens accounts made with a known email address or with a wallet that has sent a transaction. Passkey accounts like yours stay closed. We cannot tell whether 1,000 of them remain to hide you.',
       improvement:
         'Open new accounts only with a passkey or with random keys kept in the backup file. Reach 1,000 users with such accounts.',
       sources: [

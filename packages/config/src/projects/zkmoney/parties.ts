@@ -63,7 +63,7 @@ export const zkmoneyParties = defineParties({
     who: "Aztec Labs' services, Predicate, Alchemy and XMTP",
     privacy: {
       sentiment: 'bad',
-      text: "Aztec Labs can make Desktop send it your notes and refund address. A false portal in its unsigned v5 list would vouch for Aztec Labs' own key instead of an enclave's. Desktop has no switch to keep that list fixed.",
+      text: 'Aztec Labs can make Desktop send it your notes and refund address. Its unsigned v5 list names the contract that tells Desktop which key belongs to an enclave. Desktop has no switch to keep that list fixed.',
       sources: [
         {
           title: 'Desktop loads the v5 list at every start',

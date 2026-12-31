@@ -156,7 +156,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result by withholding your new balance after a request. Without it an escape fails, because Open Anonymity can dispute one that uses the old balance.`,
+        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result by withholding your new balance after a request. An escape with your old balance fails, because Open Anonymity can dispute it.`,
         improvement: {
           to: 'warning',
           text: 'Deploy the concession vault from the zkAPI repository and let OA Chat start an escape at any time. A disputed escape then still pays all but the budget of your last request.',

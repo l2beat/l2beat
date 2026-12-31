@@ -95,7 +95,7 @@ export function privacyPoolsParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: '0xbow publishes the approved list that every private withdrawal needs. Ethereum stores only its root and its address on IPFS, where we found it only at the hosting company Pinata. Ambire submits a withdrawal only through a relayer or the company Pimlico.',
+        text: '0xbow publishes the approved list that every private withdrawal needs. Ethereum stores only its hash. Apart from 0xbow we found the list only at the hosting company Pinata. Ambire submits a withdrawal only through a relayer or the company Pimlico.',
 
         improvement: {
           to: 'good',
@@ -193,7 +193,7 @@ export function privacyPoolsParties(multisig: string) {
     },
     codebreaker: {
       privacy: futureBreak({
-        text: 'Breaking secp256k1, the curve of Ethereum wallets, opens accounts that the website derived from a wallet signature. About 740 of the 1,440 depositors joined after this option appeared and can drop out of your crowd.',
+        text: 'Breaking secp256k1, the curve of Ethereum wallets, opens accounts that the website derived from a wallet signature. Up to 740 of the 1,440 depositors may have such an account and would no longer hide you.',
         improvement:
           'Let holders move their deposits to a version whose accounts never come from a wallet signature.',
         sources: [

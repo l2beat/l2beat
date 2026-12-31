@@ -8,9 +8,18 @@ const ZKMONEY_REPO =
   'https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/'
 const OXIDE =
   'https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/'
-const HATCH_BOND = new ProjectDiscovery(
-  'aztecnetworkv6',
-).getContractValue<string>('EscapeHatch', 'getBondSizeFmt')
+const aztec = new ProjectDiscovery('aztecnetworkv6')
+const HATCH_BOND = aztec.getContractValue<string>(
+  'EscapeHatch',
+  'getBondSizeFmt',
+)
+const SEQUENCERS = aztec
+  .getContractValue<number>('Rollup', 'getActiveAttesterCount')
+  .toLocaleString('en-US')
+const SEQUENCER_STAKE = (
+  aztec.getContractValueBigInt('Rollup', 'getActivationThreshold') /
+  10n ** 18n
+).toLocaleString('en-US')
 const RECOVERY =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md'
 const AZTEC_NODE =
@@ -151,7 +160,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: `Every payment, withdrawal and refund needs an enclave that any AWS customer can register. If Aztec's sequencers skip you, forcing a transaction takes a bond of ${HATCH_BOND} AZTEC and a block proof. Once Aztec governance moves to a new rollup, after at least 12 days, only refunds release your funds.`,
+      text: `Every payment and withdrawal needs Aztec's ${SEQUENCERS} sequencers and an enclave. Anyone can join the sequencers with ${SEQUENCER_STAKE} AZTEC or register an enclave with an AWS account. Once Aztec governance moves to a new rollup, after at least 12 days, only refunds release your funds.`,
       improvement: {
         to: 'good',
         text: 'Deploy a version that needs no enclave and freezes at the earliest 30 days after a new rollup. Let the next Aztec rollup force transactions without a bond or a block proof from the user.',
@@ -162,7 +171,7 @@ export const zkmoneyv6Parties = defineParties({
           url: 'https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/guide/introduction.md?plain=1#L5',
         },
         {
-          title: "Aztec's bonded escape hatch",
+          title: "Aztec's sequencers and their stake",
           url: 'https://ethbeat.org/layer2s/projects/aztecnetworkv6#sequencing',
         },
         { section: 'upgrades-and-governance' },
@@ -214,7 +223,7 @@ export const zkmoneyv6Parties = defineParties({
     }),
     safety: {
       sentiment: 'bad',
-      text: `Whoever can forge proofs on the insecure BN254 curve can take the pooled DAI. The bond of ${HATCH_BOND} AZTEC lets a forger write false deposits into Aztec's history. The enclave trusts that history and signs their withdrawal.`,
+      text: `Whoever can forge proofs on the insecure BN254 curve can take the pooled DAI. With a bond of ${HATCH_BOND} AZTEC they can propose Aztec blocks that contain false deposits. The enclave trusts these blocks and signs the withdrawal.`,
       improvement: {
         to: 'warning',
         text: "Let the enclave verify Aztec's blocks itself before it signs.",

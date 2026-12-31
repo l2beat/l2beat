@@ -172,7 +172,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       who: `Hinkal's ${v.multisig} multisig`,
       privacy: {
         sentiment: 'bad',
-        text: `After ${v.upgradeDelay} the ${v.multisig} multisig can make every withdrawal name its deposit. It holds no key that opens notes.`,
+        text: `After ${v.upgradeDelay} the ${v.multisig} multisig can install a verifier that makes every withdrawal reveal its deposit. It holds no key that opens notes.`,
         improvement: TIMELOCK,
         sources: [
           {

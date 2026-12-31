@@ -116,7 +116,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "0xbow publishes the approved list that every private withdrawal needs and runs the only relayer in the app. Ethereum stores only the list's root and IPFS address. On IPFS we found it only at the hosting company Pinata.",
+        text: "0xbow publishes the approved list that every private withdrawal needs and runs the only relayer in the app. Ethereum stores only the list's hash. Apart from 0xbow we found the list only at the hosting company Pinata.",
 
         improvement: {
           to: 'warning',

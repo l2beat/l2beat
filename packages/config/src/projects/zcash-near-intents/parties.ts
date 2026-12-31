@@ -186,7 +186,7 @@ export const zcashNearIntentsParties = defineParties({
   codebreaker: {
     privacy: {
       sentiment: 'good',
-      text: 'Breaking Pallas, the elliptic curve behind shielded ZEC, shows what a published address received. The bridge already publishes this for your swap addresses, each of which has its own viewing key. Which coins you or the other users spent stays hidden.',
+      text: 'Breaking Pallas, the elliptic curve behind shielded ZEC, shows what a published address received. The bridge already publishes that for your swap addresses. Which coins you or other users spent stays hidden.',
       sources: [
         {
           title: 'Each swap address has its own viewing key',

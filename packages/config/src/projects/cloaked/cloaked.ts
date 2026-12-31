@@ -28,7 +28,7 @@ export const cloaked: BaseProject = {
   },
   display: {
     description:
-      'A wallet that receives every payment at a fresh Ethereum address, with passkey login and an Incognito balance in Privacy Pools.',
+      'A wallet that receives every payment at a fresh Ethereum address, with passkey login.',
     detailedDescription: readProjectMarkdown('cloaked', 'detailedDescription'),
     links: {
       websites: ['https://app.clkd.xyz'],

@@ -26,8 +26,8 @@ The open [recovery tool](https://github.com/cloakedxyz/clkd-recovery) derives yo
 
 ### Incognito
 
-The Incognito balance moves funds through [Privacy Pools](/privacy/projects/privacy-pools). Cloaked submits both the deposit and the withdrawal and [can link the two](https://clkd.xyz/docs/faq).
+The Incognito balance holds ETH, USDC or USDT in [Privacy Pools v1](/privacy/projects/privacy-pools) on Ethereum. Since 31 December 2026 neither the pools nor the app take deposits. To withdraw, open Send and select your private balance. Cloaked submits the withdrawal and [can link it](https://clkd.xyz/docs/privacy-pools) to your deposit. Without Cloaked, the recovery tool gives you a phrase to load on [v1.privacypools.com](https://v1.privacypools.com/account/load).
 
 ### Fees
 
-Gas comes out of the token you send. Swaps and bridges cost 0.70%. Incognito deposits pay the pool's fee and [a Cloaked fee](https://clkd.xyz/docs/terms).
+Gas comes out of the token you send. Swaps and bridges cost 0.70%.

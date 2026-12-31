@@ -57,7 +57,7 @@ export function tornadoCashParties(governanceDelay: number) {
       who: 'Registered relayers, The Graph and the listed RPC endpoints',
       privacy: {
         sentiment: 'warning',
-        text: "The indexing service The Graph serves the deposits newer than the app's own list of December 2025. It can leave one out to test whether it is yours. If it is, you see an error before you withdraw.",
+        text: 'The indexing service The Graph can test whether a certain deposit is yours. It serves all deposits since December 2025 and can leave that one out. If it is yours, the app shows you an error before you withdraw.',
         improvement: {
           to: 'good',
           text: "Read the deposits from the user's own Ethereum node when one is set. End that search at the newest block, since nodes reject requests beyond it.",
@@ -121,7 +121,7 @@ export function tornadoCashParties(governanceDelay: number) {
       },
       liveness: {
         sentiment: 'warning',
-        text: `No one can pause the pools. Voters can close the app's route to them (the router) ${notice} after a proposal. After that you have to send the app's proof to the pool yourself.`,
+        text: `No one can pause the pools. Voters can cut them off from the router, the contract the app goes through, ${notice} after a proposal. You then have to send the app's proof to the pool yourself.`,
         improvement: {
           to: 'good',
           text: 'Let the app deposit into the pools and withdraw from them directly when the router refuses.',
@@ -153,7 +153,7 @@ export function tornadoCashParties(governanceDelay: number) {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'Breaking Baby Jubjub, the curve behind the deposits, rules out most of them for a given withdrawal. About 3,800 of the 26,000 addresses remain. A note backup stored onchain opens completely.',
+        text: 'Breaking Baby Jubjub, the curve behind the deposits, rules out most deposits for a given withdrawal. About 3,800 of the 26,000 depositing addresses remain. A note backup stored onchain opens completely.',
         sources: [
           {
             title: 'Share of deposits that still fit',
