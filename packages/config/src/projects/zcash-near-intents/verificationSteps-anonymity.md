@@ -1,0 +1,20 @@
+# Transfers into Zcash's shielded pools
+
+The count starts on 29 July 2026, the day after the shielded pool Ironwood opened. Vizor swaps back only from this pool. On 31 December 2026, 0.2 ZEC cost about 200 dollars.
+
+## Count the transfers
+
+This [Blockchair query](https://api.blockchair.com/zcash/transactions?a=count()&q=time(2026-07-29..2026-12-30),is_coinbase(false),shielded_value_delta(20000000..)) counts transactions that add at least 0.2 ZEC to the shielded pools and mint no block reward. It returned 83,601.
+
+## Estimate the senders
+
+1. Draw 80 random moments in the period. Take the first ten matching transactions after each. Ours gave 794 different transactions.
+2. Read the transparent addresses that paid them. Ours were 563 addresses.
+3. Count the moments after which each address appears. In our sample 531 addresses appear after one moment and 11 after two.
+4. Estimate the addresses the sample missed with the Chao1 formula, 531 × 530 / (2 × 12). Added to the 563 it gives about 12,300, a lower bound.
+
+## Limits of the estimate
+
+One person can control several addresses. The formula treats all addresses that a sample can miss as equally busy, which keeps the result low. In our sample 21 addresses appear after three or more moments and paid half of the transfers. One of them is the NEAR bridge. Several shield block rewards for mining pools.
+
+We read 40 random transactions of the sample in full. Of these, 36 paid into Ironwood and 4 into the older pool Sapling.

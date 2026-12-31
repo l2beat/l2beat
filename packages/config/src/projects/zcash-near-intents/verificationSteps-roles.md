@@ -2,7 +2,7 @@
 
 Call `acl_get_permissioned_accounts` with no arguments on `intents.near` through any NEAR RPC. Then read `view_account` and `view_access_key_list` for each holder. `get_policy` on `intents.sputnik-dao.near` returns the signers and the threshold.
 
-On 2026-12-24:
+On 2026-12-31, at NEAR block 231,544,340:
 
 - `DAO`: `intents.sputnik-dao.near`, 3 of 5.
 - `PauseManager`: `8e69c33b…55d3`, `5024319f…692c`, `9600c0ec…63ae`, `ac39364a…f538`, `e33d30ea…68d0`, `c98fb45f…1c34` and `pm.bridge.near`. None holds contract code, and each has one full-access key. The first four are signers of the multisig.
@@ -11,8 +11,15 @@ On 2026-12-24:
 
 ## Roles in the Zcash connector
 
-Make the same calls on `zcash-connector.bridge.near`. On 2026-12-25, at NEAR block 230,571,235:
+Make the same calls on `zcash-connector.bridge.near`. On 2026-12-31, at NEAR block 231,544,341:
 
 - `DAO`: `rainbowbridge.sputnik-dao.near`, also the only super admin.
 - `PauseManager`: `bridge-ops.near` with five full-access keys and `pm.bridge.near` with one. Neither holds contract code.
 - `UnpauseManager`: no holder. The [deployed source](https://github.com/Near-One/btc-bridge/tree/de9e030b33864fc4fafd0d645ba553e366a4bb1f) gives no other role this right. The multisig must first grant the role to an account, which can then resume.
+
+## Roles in the upgrade controller
+
+Call `acl_get_permissioned_accounts` on `ctl-intents.near`. On 2026-12-31, at NEAR block 231,544,344:
+
+- `Updater`, which applies a release the multisig added: `8e69c33b…55d3`.
+- `Downgrader`, which rolls back to the previous release: `8e69c33b…55d3` and `ac39364a…f538`.

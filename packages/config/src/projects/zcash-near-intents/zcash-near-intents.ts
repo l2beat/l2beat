@@ -90,7 +90,7 @@ export const zcashNearIntents: BaseProject = {
           name: 'Zodl',
           icon: 'zodl',
           finding:
-            "Each sync sends your transparent addresses to a lightwalletd server, by default Zodl's own. It can link your payout and your exit.",
+            "Each sync sends your transparent addresses to a block server (lightwalletd), by default Zodl's own. It can link your payout and your exit.",
           fix: 'Fetch account records through private information retrieval, as Vizor does.',
           source:
             'https://github.com/zodl-inc/slipstream/blob/923bc7c84e4f013d2922fda603cfdad36022f677/core/src/engine.rs#L360-L392',
@@ -113,7 +113,7 @@ export const zcashNearIntents: BaseProject = {
           name: 'Cake Wallet',
           icon: 'monero-cake-wallet',
           finding:
-            'Its built-in Tor skips the Zcash wallet. The lightwalletd server gets each transaction with your IP address.',
+            'Its built-in Tor skips the Zcash wallet. The block server gets each transaction with your IP address.',
           fix: "Route the Zcash wallet's lightwalletd connections through the built-in Tor.",
           source:
             'https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/cw_zcash/lib/src/zcash_wallet.dart#L172-L196',
@@ -156,7 +156,7 @@ export const zcashNearIntents: BaseProject = {
         "The set is Zcash's shielded pool, outside the chains ETHBEAT indexes. Amounts entering and leaving the pool are public.",
     },
     software:
-      'Public source reproduces the Verifier, Zcash bridge, light client and Vizor for Linux. It also matches the ZEC, ETH, USDC and USDT bridge tokens.',
+      'Public source reproduces the swap contract, Zcash connector, light client and Vizor for Linux. It also matches the ZEC, ETH, USDC and USDT bridge tokens.',
     attributes: [
       PRIVACY_ATTRIBUTES.bridged,
       PRIVACY_ATTRIBUTES.zk,

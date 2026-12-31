@@ -6,7 +6,7 @@ import type { PrivacyAdviceStep } from '../../types'
 const BRIDGE =
   'https://github.com/Near-One/btc-bridge/blob/de9e030b33864fc4fafd0d645ba553e366a4bb1f/contracts/satoshi-bridge/src/'
 const VIZOR =
-  'https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/'
+  'https://github.com/chainapsis/vizor-wallet/blob/faab1b47042ee31fd528cef1068a154f709b3398/'
 const WALLET_LIBRARIES =
   'https://github.com/zakura-core/wallet-libraries/blob/a0f1e6781da9660137ef4c70d59f963cb15faaa3/'
 const DOCS = 'https://docs.near-intents.org/'
@@ -24,12 +24,12 @@ export const zcashNearIntentsParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'In the past year 111,000 transfers of at least 0.26 ZEC, now about 200 dollars, entered the shielded pool. Your Ethereum payout could come from any of them. If you swap back a similar amount soon after, the amounts can still link both swaps.',
+      text: 'Your Ethereum payout could come from most of the 84,000 transfers above 0.2 ZEC (200 dollars) that entered shielded pools in five months. A sample points to more than 10,000 different senders. If you swap back a similar amount soon after, the amounts can still link both swaps.',
       sources: [
         {
-          title: '110,765 transfers in a year, block rewards left out',
-          url: 'https://api.blockchair.com/zcash/transactions?a=count()&q=time(2025-12-24..2026-12-23),is_coinbase(false),shielded_value_delta(26000000..)',
-          checked: '2026-12-25',
+          title: 'Transfers and senders, counted from 29 July',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-anonymity.md',
+          checked: '2026-12-31',
         },
         {
           title:
@@ -64,42 +64,44 @@ export const zcashNearIntentsParties = defineParties({
     },
   },
   servers: {
-    who: "Intents Technology, Vizor's server, a lightwalletd server and Valar Group",
+    who: "Intents Technology, Vizor's server, a block server and a private query server",
     privacy: {
       sentiment: 'bad',
-      text: "Vizor's server and Intents Technology see the addresses and amounts of both swaps. The lightwalletd server, your source of Zcash blocks, and Valar Group see when your wallet last synced. Together these servers can match your swap into ZEC with your swap back.",
+      text: 'The servers behind Vizor can together match your swap into ZEC with your swap back. The private query server sees you prepare the first, while the block server receives the payment for the second. Both see which block your wallet read last.',
       improvement: {
         to: 'warning',
-        text: "Start every wallet's block download and swap payment checks at the same weekly height. Send private queries and status checks on a fixed schedule.",
+        text: "Start every wallet's block download and swap payment checks at the same weekly height. Send a fixed number of private queries at fixed times, with or without a swap.",
       },
       sources: [
         {
-          title: 'Quotes include the destination and refund address',
-          url:
-            VIZOR +
-            'lib/src/features/swap/domain/swap_address_plan.dart#L72-L84',
+          title: 'A payout address waits for a private lookup of its history',
+          url: VIZOR + 'rust/src/api/one_time_ivk.rs#L175-L178',
+        },
+        {
+          title: 'The block server broadcasts each payment',
+          url: VIZOR + 'rust/src/wallet/sync/send.rs#L8012-L8021',
         },
         {
           title: 'Each block request names its start height',
           url: VIZOR + 'rust/src/wallet/sync_engine/lwd.rs#L1296-L1317',
         },
         {
-          title: 'Each check for swap payments names the blocks it still needs',
+          title: 'Each check for swap payments names the first block it needs',
           url:
-            VIZOR + 'rust/src/wallet/sync_engine/swap_private.rs#L1239-L1304',
+            VIZOR + 'rust/src/wallet/sync_engine/swap_private.rs#L1325-L1329',
         },
       ],
     },
     liveness: {
       sentiment: 'bad',
-      text: 'If Intents Technology refuses you, the way back to Ethereum leads through a service such as ChangeNOW. It can demand identification. You can still spend your ZEC.',
+      text: 'If Intents Technology refuses you, Vizor offers no way back to Ethereum. You can still spend your ZEC.',
       improvement: {
         to: 'warning',
         text: ATOMIC_SWAPS,
       },
       sources: [
         {
-          title: 'Vizor swap service',
+          title: "Vizor's only swap service",
           url:
             VIZOR +
             'lib/src/features/swap/providers/swap_provider_config.dart#L6-L15',
@@ -107,18 +109,13 @@ export const zcashNearIntentsParties = defineParties({
         {
           title: '1Click terms, 7.7: the bridge can block a swap',
           url: DOCS + 'security-compliance/terms-of-service',
-          checked: '2026-12-24',
-        },
-        {
-          title: 'ChangeNOW can put a swap on hold for identity verification',
-          url: 'https://changenow.io/faq',
-          checked: '2026-12-25',
+          checked: '2026-12-31',
         },
       ],
     },
     safety: {
       sentiment: 'bad',
-      text: "Vizor's server tells the wallet how to convert your ZEC amount. With a false number the wallet sends 10 or 100 times the amount it shows. Intents Technology holds each swap until it pays you.",
+      text: "Vizor's server can make the wallet send 10 or 100 times the ZEC it shows. The wallet takes the number of decimals from that server. Intents Technology holds each swap until it pays you.",
       improvement: {
         to: 'warning',
         text: 'Convert ZEC amounts with the 8 decimals the app already defines.',
@@ -140,13 +137,13 @@ export const zcashNearIntentsParties = defineParties({
         {
           title: '1Click terms, 7.7: the bridge holds funds in transit',
           url: DOCS + 'security-compliance/terms-of-service',
-          checked: '2026-12-24',
+          checked: '2026-12-31',
         },
       ],
     },
   },
   keyholders: {
-    who: 'Two 3/5 NEAR multisigs, 11/16 MPC signers and eight pauser accounts',
+    who: "Two 3/5 multisigs, 11/16 signers of NEAR's MPC network, nine single accounts",
     privacy: {
       sentiment: 'good',
       text: 'No keyholder can read what you do with your shielded ZEC. The payout that brings it to you is public.',
@@ -164,7 +161,7 @@ export const zcashNearIntentsParties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: 'Any of seven single keys can halt all swaps at once. One of them and one more account can each pause the Zcash connector. Only the two 3/5 multisigs can resume them.',
+      text: 'Any of seven single keys can halt all swaps at once. Two keys can each lock any account in the swap contract. Only a 3/5 multisig can undo either.',
       // Miners of Zcash could still skip a transaction, as on the Monero page.
       improvement: {
         to: 'warning',
@@ -174,14 +171,14 @@ export const zcashNearIntentsParties = defineParties({
         {
           title: 'The role holders and how to read them',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-roles.md',
-          checked: '2026-12-24',
+          checked: '2026-12-31',
         },
         { section: 'upgrades-and-governance' },
       ],
     },
     safety: {
       sentiment: 'warning',
-      text: 'Either multisig or the MPC signers can take funds in transit without notice. The risk is limited to one swap at a time. None of them can reach the shielded ZEC in your wallet.',
+      text: 'Either multisig or 11 of the 16 MPC signers can take funds in transit without notice. The risk is limited to one swap at a time. None of them can reach the shielded ZEC in your wallet.',
       improvement: ATOMIC_SETTLEMENT,
       sources: [{ section: 'upgrades-and-governance' }],
     },
@@ -189,20 +186,21 @@ export const zcashNearIntentsParties = defineParties({
   codebreaker: {
     privacy: {
       sentiment: 'good',
-      text: 'Each swap uses a Zcash address with its own viewing key. Breaking elliptic curves opens only the payments to that address, which the bridge publishes anyway.',
+      text: 'Breaking Pallas, the elliptic curve behind shielded ZEC, shows what a published address received. The bridge already publishes this for your swap addresses, each of which has its own viewing key. Which coins you or the other users spent stays hidden.',
       sources: [
         {
-          title: 'Vizor selects the payout or refund key',
-          url: VIZOR + 'rust/src/api/one_time_ivk.rs#L175-L208',
-        },
-        {
-          title: 'Each address has its own incoming viewing key',
-          url: WALLET_LIBRARIES + 'zakura/one-time-ivk/README.md?plain=1#L1-L8',
+          title: 'Each swap address has its own viewing key',
+          url:
+            WALLET_LIBRARIES + 'zakura/one-time-ivk/README.md?plain=1#L44-L59',
         },
         {
           title:
             'The bridge publishes each payout with an all-zero viewing key',
           url: BRIDGE + 'zcash_utils/orchard_policy.rs#L11-L65',
+        },
+        {
+          title: 'The mark of a spend (nullifier) needs a secret key',
+          url: 'https://zips.z.cash/protocol/protocol.pdf#rhoandnullifiers',
         },
       ],
     },
@@ -228,20 +226,20 @@ export const zcashNearIntentsParties = defineParties({
 export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download `Vizor-linux-x86_64.AppImage` from the [Vizor 0.0.73 release](https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.73) and check it against the hash under [Reference app](#reference-app).',
+    text: 'Download `Vizor-linux-x86_64.AppImage` from the [Vizor 0.0.74 release](https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.74) and check it against the hash under [Reference app](#reference-app).',
     outside: true,
   },
   {
     name: 'Set up',
-    text: `On the first screen open the gear and turn on Use Tor and Private queries. Then choose Get started and write down the secret passphrase under Settings. If you restore a wallet or pause for about seven months, add a system-wide ${adviceLink('IP-hiding route', 'routes')}, since Vizor downloads that many blocks outside Tor.`,
+    text: `On the first screen open the gear and turn on Use Tor and Private queries. Enter a Custom endpoint that neither Valar Group nor Zcash Labs runs, such as \`zec.rocks:443\`, and choose Update endpoint. If you restore a wallet or pause for about seven months, add a system-wide ${adviceLink('IP-hiding route', 'routes')}, since Vizor downloads that many blocks outside Tor.`,
   },
   {
     name: 'Swap in',
-    text: 'In Settings turn on Enhance swap privacy. Swap ETH into ZEC and enter the address you pay from as refund address. Check for the One-time address label beside the ZEC payout, which hardware accounts do not get.',
+    text: 'After Get started, write down the secret passphrase under Settings and turn on Enhance swap privacy there. Swap ETH into ZEC and enter the address you pay from as refund address. Check for the One-time address label beside the ZEC payout, which hardware accounts do not get.',
   },
   {
     name: 'Hold',
-    text: 'Hold the ZEC for days. Open Vizor on other days too, since the lightwalletd server and Valar Group see when it last synced.',
+    text: 'Hold the ZEC for days. Open Vizor on other days too. Its servers then see more than the two days you swap.',
   },
   {
     name: 'Swap back',
