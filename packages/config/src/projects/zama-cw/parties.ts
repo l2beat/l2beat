@@ -160,9 +160,14 @@ export function zamaCwParties(v: {
         text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Transfers need signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, unwraps from ${v.kmsThreshold} of ${v.kmsSignerCount} decryption operators. Circle can block a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
-          text: 'Let anyone who runs the public enclave image join as coprocessor or decryption operator. Limit pauses to one of 30 days and leave 7 days without a pause before any other change. Make WETH, which no issuer can freeze, the default token.',
+          text: 'Let anyone who runs the public enclave image join as coprocessor or decryption operator and receive a key share. Limit pauses to one of 30 days and leave 7 days without a pause before any other change. Make WETH, which no issuer can freeze, the default token.',
         },
         sources: [
+          {
+            title: 'An unwrap without the operators stops at the payout',
+            url: RECOVERY + '#unwrap-without-the-operators',
+            checked: '2026-12-31',
+          },
           { contract: 'ConfidentialUSDCWrapper' },
           {
             contract: 'GatewayConfig',

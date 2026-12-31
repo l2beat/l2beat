@@ -30,6 +30,22 @@ A different payer submitted the following requests on behalf of another address.
 
 Read `contractAddress` and `userAddress` from each `VerifyProofRequest`. Use them as the target and sender of an Ethereum `eth_call`. [Build the input proof](#reconstruct-the-proofs) with the returned handle, all three signatures and the request’s `0x00` extra data. Call `confidentialTransfer(address,bytes32,bytes)` with recipient `0x0000000000000000000000000000000000001234`, that handle and the proof. Repeat at 26,670,654. All four calls returned a 32-byte handle. These are simulations. The 10 USDC payout above is a separate onchain observation.
 
+## Unwrap without the operators
+
+We tried to unwrap with no decryption operator and no coprocessor on a local fork of Ethereum at [block 26,752,290](https://etherscan.io/block/26752290), 31 December 2026. The payout stops at the decryption proof.
+
+1. Start `anvil --fork-url <Ethereum RPC> --fork-block-number 26752290`. Give a fresh account ETH and 100 test USDC (balance mapping in slot 9).
+2. Approve [cUSDC](https://etherscan.io/address/0xe978F22157048E5DB8E5d07971376e86671672B2#code) and call `wrap(account, 100000000)`. Read `confidentialBalanceOf(account)`.
+3. Call `unwrap(address,address,bytes32)` with your address twice and that handle. It succeeds without an input proof, since the handle already belongs to you. Ethereum burns the encrypted balance and records the request.
+4. Call `finalizeUnwrap(id, 100000000, proof)` with the ID from `UnwrapRequested`. An empty proof reverts with `EmptyDecryptionProof`. Seven signatures by other keys revert with `KMSInvalidSigner`.
+5. Call `mirrorKmsContextAndEpoch` on [ProtocolConfig](https://etherscan.io/address/0xD8236B57394f90726b26aB25D38CeAC776E1a7C4#code) and `upgradeToAndCall` on cUSDC from your account. They revert with `NotHostOwner` and `OwnableUnauthorizedAccount`.
+6. Impersonate three members of [ZamaGovMultisigB](https://etherscan.io/address/0xBc860b6a4C860C5424B84A056E53ACFb2C99a38F#code). Let them create, approve and execute a proposal that calls `mirrorKmsContextAndEpoch` with one new signer and all thresholds at 1.
+7. Sign the amount as [KMSVerifier](https://etherscan.io/address/0x77627828a55156b04Ac0DC0eb30467f1a552BB03#code) hashes it, with the extra data `0x00`. Repeat `finalizeUnwrap` with this signature. The account receives 100 USDC.
+
+- An unwrap ends only with seven of the 13 operators or with a governance multisig. The contract has no deadline and no payout in clear text.
+- New signers hold no share of the old key and cannot decrypt a balance. Governance has to take each amount on trust.
+- A payout that seven operators have already signed still works without them. [Anyone can submit it](#payout-from-another-address) while the contracts accept their signatures.
+
 ## Check the hosted client
 
 The [app](https://app.zama.org/) changes between deployments. These checks use the scripts of deployment `dpl_2oruv9hf4Y9RAWtRWL1Z2Ra7Wskp`, saved on 31 December 2026. To repeat them, search the loaded scripts for the expressions below. Compare the SHA-256 of each response body before formatting the JavaScript. A later deployment may remove the files.
