@@ -266,7 +266,7 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Back up',
-    text: `Open "Privacy & keys" and save the file from "Export Notes". With it a new browser can exit without 0xbow's servers. Repeat this after each deposit.`,
+    text: `Open "Privacy & keys" and save the file from "Export Notes". With it and an RPC endpoint that serves old logs, a new browser can exit without 0xbow's servers. Repeat this after each deposit.`,
   },
   {
     name: 'Wait',

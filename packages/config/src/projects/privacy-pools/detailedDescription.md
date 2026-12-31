@@ -1,4 +1,4 @@
-You withdraw a deposit of ETH or ERC-20 tokens to a fresh address, all at once or in parts. The withdrawal hides which deposit paid for it. New deposits ended on 31 December 2026, except for BOLD, DAI and USD1.
+You withdraw a deposit of ETH or ERC-20 tokens to a fresh address, all at once or in parts. The withdrawal hides which deposit paid for it. New deposits ended on 31 December 2026.
 
 0xbow is the association set provider (ASP). It keeps a list of deposits that can leave privately, the approved list. It can remove a deposit at any time. A {{multisigStats}} multisig can at once replace the Entrypoint, the contract that relayed withdrawals pass through. The pools themselves cannot change. They pay any deposit back to its depositing address in public (ragequit).
 

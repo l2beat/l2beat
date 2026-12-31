@@ -258,10 +258,12 @@ export function interfoldParties(v: {
   })
 }
 
-export const interfoldAdvice: PrivacyAdviceStep[] = [
+export const interfoldAdvice = (v: {
+  minimumVotes: number
+}): PrivacyAdviceStep[] => [
   {
     name: 'Lock',
-    text: 'Lock FOLD in the app and activate its voting power before a proposal is created. FOLD you activate later does not count in that vote.',
+    text: `Lock FOLD in the app and activate its voting power before a proposal is created. FOLD you activate later does not count in that vote. You need at least ${v.minimumVotes} FOLD of voting power to vote.`,
   },
   {
     name: 'Find the proposal',

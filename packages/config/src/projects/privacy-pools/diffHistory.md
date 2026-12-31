@@ -1,3 +1,150 @@
+Generated with discovered.json: 0x4608624b736c2990f1f4952ff536311ef53845d2
+
+# Diff at Thu, 31 Dec 2026 22:38:29 GMT:
+
+- id: 2637a1ce
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@cdd6c12618b917a9ba52d5bc9bc8bffafabf6d26 block: 1798555650
+- current timestamp: 1798756646
+
+## Description
+
+All pools are closed to new deposits: the multisig raised every minimum deposit to an amount no one can reach ([11 pools](https://etherscan.io/tx/0x854d103fa0af78189981278d5f6a2c9db186f42b4ded793ca4b69add120276fe#eventlog), [BOLD, DAI and USD1](https://etherscan.io/tx/0x34cc9b65478b42af2783653cf1b32455f61494171e50a2d8bac18c69aa7e003f#eventlog)). Withdrawals and ragequits still work. The maximum relayer fee of DAI and USD1 rose from 5% to 10%.
+
+## Watched changes
+
+```diff
+    contract PrivacyPoolUSDS (eth:0x05e4DBD71B56861eeD2Aaa12d00A797F04B5D3c0) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.assetConfigFromEntrypoint.minimumDepositAmount:
+-        "25000000000000000000"
++        "1000000000000000000000000000"
+    }
+```
+
+```diff
+    contract PrivacyPoolWstETH (eth:0x1A604E9DFa0EFDC7FFda378AF16Cb81243b61633) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.assetConfigFromEntrypoint.minimumDepositAmount:
+-        "10000000000000000"
++        "1000000000000000000000000"
+    }
+```
+
+```diff
+    contract PrivacyPoolDAI (eth:0x1c31C03B8CB2EE674D0F11De77135536db828257) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.assetConfigFromEntrypoint.minimumDepositAmount:
+-        "250000000000000000000"
++        "1000000000000000000000000000"
+      values.assetConfigFromEntrypoint.maxRelayFeeBPS:
+-        500
++        1000
+    }
+```
+
+```diff
+    contract PrivacyPoolWOETH (eth:0x7d2959bCFb936a84531518e8391DdBa844e03ebE) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.assetConfigFromEntrypoint.minimumDepositAmount:
+-        "10000000000000000"
++        "1000000000000000000000000"
+    }
+```
+
+```diff
+    contract PrivacyPoolUSDC (eth:0xb419c2867aB3CBc78921660cB95150d95A94ce86) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.assetConfigFromEntrypoint.minimumDepositAmount:
+-        25000000
++        1000000000000000
+    }
+```
+
+```diff
+    contract PrivacyPoolBOLD (eth:0xb4b5Fd38Fd4788071d7287e3cB52948e0d10b23E) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.assetConfigFromEntrypoint.minimumDepositAmount:
+-        "25000000000000000000"
++        "1000000000000000000000000000"
+    }
+```
+
+```diff
+    contract PrivacyPoolSUSDS (eth:0xBBdA2173CDFEA1c3bD7F2908798F1265301d750c) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.assetConfigFromEntrypoint.minimumDepositAmount:
+-        "25000000000000000000"
++        "1000000000000000000000000000"
+    }
+```
+
+```diff
+    contract PrivacyPoolUSD1 (eth:0xc0A8Bc0F4F982b4d4f1fFae8F4FCCb58c9B29c98) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.assetConfigFromEntrypoint.minimumDepositAmount:
+-        "250000000000000000000"
++        "1000000000000000000000000000"
+      values.assetConfigFromEntrypoint.maxRelayFeeBPS:
+-        500
++        1000
+    }
+```
+
+```diff
+    contract PrivacyPoolFrxUSD (eth:0xC6C769fac7AABEadd31a03fAe5Ca0Ec5B4C50f84) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.assetConfigFromEntrypoint.minimumDepositAmount:
+-        "25000000000000000000"
++        "1000000000000000000000000000"
+    }
+```
+
+```diff
+    contract PrivacyPoolFxUSD (eth:0xD14F4B36E1D1D98c218db782c49149876042BC56) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.assetConfigFromEntrypoint.minimumDepositAmount:
+-        "25000000000000000000"
++        "1000000000000000000000000000"
+    }
+```
+
+```diff
+    contract PrivacyPoolUSDe (eth:0xe6D36B33b00A7C0cB0C2a8d39D07e7dB0c526Abc) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.assetConfigFromEntrypoint.minimumDepositAmount:
+-        "25000000000000000000"
++        "1000000000000000000000000000"
+    }
+```
+
+```diff
+    contract PrivacyPoolUSDT (eth:0xe859C0bD25f260BaEE534Fb52e307D3b64D24572) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.assetConfigFromEntrypoint.minimumDepositAmount:
+-        25000000
++        1000000000000000
+    }
+```
+
+```diff
+    contract PrivacyPoolETH (eth:0xF241d57C6DebAe225c0F2e6eA1529373C9A9C9fB) [privacy-pools/PrivacyPoolSimple] {
+    +++ description: Native-asset Privacy Pool that escrows ETH commitments for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.assetConfigFromEntrypoint.minimumDepositAmount:
+-        "10000000000000000"
++        "1000000000000000000000000"
+    }
+```
+
+```diff
+    contract PrivacyPoolWBTC (eth:0xF973f4B180A568157Cd7A0E6006449139E6Bfc32) [privacy-pools/PrivacyPoolComplex] {
+    +++ description: ERC20 Privacy Pool that escrows one asset for one scope. Withdrawals and ragequits depend on the linked Groth16 verifiers and on the latest association-set root in the Entrypoint.
+      values.assetConfigFromEntrypoint.minimumDepositAmount:
+-        50000
++        2000000000000
+    }
+```
+
 Generated with discovered.json: 0x63b50965e4a66cb7f86a9d6b1dae0d004ee53be2
 
 # Diff at Mon, 21 Dec 2026 21:10:48 GMT:

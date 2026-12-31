@@ -67,7 +67,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: 'Open Anonymity supplies the list of deposits for each proof. If it cuts the list to one deposit, a request that succeeds names its payer. Only eight active deposits could have paid on 31 December 2026.',
         improvement: {
           to: 'warning',
-          text: 'Let OA Chat check the list of deposits against the vault before each request, as the SDK on main does. Reach 50 active deposits with enough credit for the same price tier. Let the app accept only rounded charges, since the total spend at withdrawal can match known requests.',
+          text: 'Let OA Chat check the list of deposits against the vault before each request and accept only one fixed charge per price tier. Reach 50 separate depositors per issuer with enough credit for the same tier.',
         },
         sources: [
           {
@@ -91,7 +91,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: 'If Open Anonymity refuses to issue an API key, you cannot use your credit. OA Chat cannot withdraw without its servers either. You can build the withdrawal yourself from your browser data before the deposit expires.',
         improvement: {
           to: 'warning',
-          text: 'In the next vault, let anyone register as an issuer of API keys. Let each deposit choose its issuer in OA Chat.',
+          text: 'In the concession vault, let anyone register as an issuer of API keys and let each deposit choose one. Let OA Chat send prompts to any API an issuer names.',
         },
         sources: [
           {
@@ -110,7 +110,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: 'Open Anonymity can charge the full budget of a request, whatever you used. Your app refuses a larger charge and shows how much you have used. It checks every vault transaction against the action you chose.',
         improvement: {
           to: 'good',
-          text: 'In the next vault, let a dispute count only charges your app has signed. Let the app sign a charge once it matches the cost OpenRouter reported.',
+          text: 'In the concession vault, let a dispute count only charges your app has signed. Show a fixed price before each request and sign it once the answer arrives.',
         },
         sources: [
           {
@@ -150,7 +150,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: 'The owner, a single key, can pause deposits and new withdrawals without notice. An escape still completes if it started before the pause.',
         improvement: {
           to: 'warning',
-          text: 'Deploy the concession vault from the zkAPI repository and renounce its ownership. Let OA Chat start an escape at any time, as the SDK on main does.',
+          text: 'Deploy the concession vault from the zkAPI repository, renounce its ownership and let each deposit choose who signs its balances from an open list. Let OA Chat start an escape at any time.',
         },
         sources: [
           {
@@ -165,7 +165,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result by withholding your new balance after a request. An escape with your old balance fails, because Open Anonymity can dispute it.`,
         improvement: {
           to: 'warning',
-          text: 'Deploy the concession vault from the zkAPI repository, where a pause stops the expiry clock. A disputed escape there still pays all but the budget of your last request. Let OA Chat start an escape at any time.',
+          text: 'Deploy the concession vault from the zkAPI repository, where a pause stops the expiry clock. Let OA Chat start an escape at any time and warn that it links your last request to your deposit.',
         },
         sources: [
           {
@@ -199,10 +199,17 @@ export function zkapiParties(v: { noteTtl: string }) {
           },
         ],
       },
-      safety: curvePower(
-        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the vault. The one party that ran the trusted setup can too, if it kept the secret.',
-        { immutable: true },
-      ),
+      safety: {
+        ...curvePower(
+          'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the vault. The one party that ran the trusted setup can too, if it kept the secret.',
+          { immutable: true },
+        ),
+        // The concession vault, which other cells ask for, checks BN254 as well.
+        improvement: {
+          to: 'good',
+          text: 'Give the concession vault proofs that rest on hashes alone before it goes live. A stronger curve also counts, with a trusted setup of at least 150 contributions by publicly identified people.',
+        },
+      },
     },
   })
 }

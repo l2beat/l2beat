@@ -9,7 +9,7 @@ const VERIFICATION =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source and a build recipe that gives the same hash. Put each release, vault included, on IPFS and let the backup file unlock the account there.',
+  text: 'Publish the source and a build recipe that gives the same hash. Put each release, vault included, on IPFS and let users create and unlock accounts there with a backup file of random keys.',
 } as const
 
 const CROWD = {
@@ -69,7 +69,7 @@ export const cloakedParties = defineParties({
 
       improvement: {
         to: 'good',
-        text: 'Add a local mode that derives addresses from viewing key node 1 and keeps that node in the vault. Read their balances and submit their sends through an RPC the user sets.',
+        text: "Add a local mode that derives addresses from viewing key node 1, keeps that node in the vault and uses only the user's RPC. Let the recovery tool derive node 1 too.",
       },
       sources: [
         {
@@ -157,7 +157,7 @@ export const cloakedParties = defineParties({
     privacy: futureBreak({
       text: 'Breaking the curve secp256k1 opens accounts made with a known email address or with a wallet that has sent a transaction. Passkey accounts like yours stay closed. We cannot tell whether 1,000 of them remain to hide you.',
       improvement:
-        'Open new accounts only with a passkey or with random keys kept in the backup file. Reach 1,000 users with such accounts.',
+        'Let each account with a passkey or random keys claim one public token at a separate address. Reach 1,000 claims.',
       sources: [
         {
           title:

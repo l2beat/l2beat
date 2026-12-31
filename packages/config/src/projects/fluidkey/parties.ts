@@ -63,7 +63,7 @@ export const fluidkeyParties = (v: {
 
         improvement: {
           to: 'good',
-          text: 'Add a local mode that derives Safes from viewing key node 1 and keeps that node on the device. Read their balances through an RPC the user sets and relay their signed sends without a login.',
+          text: "Add a local mode that derives Safes from viewing key node 1, keeps that node on the device and reads through the user's RPC. Relay its signed sends without a login and let SARA derive node 1 too.",
         },
         sources: [
           {
@@ -110,7 +110,7 @@ export const fluidkeyParties = (v: {
 
         improvement: {
           to: 'good',
-          text: 'Let "Verify address ownership" derive the address from the user\'s keys. Let the app refuse transfers that differ from the recipient and amount entered, and second tries with other Safes or nonces.',
+          text: `Let "Verify address ownership" derive the address from the user's keys. Let the app refuse transfers beyond the recipient, amount and fee shown, and second tries with other Safes or nonces.`,
         },
         sources: [
           {
@@ -169,7 +169,7 @@ export const fluidkeyParties = (v: {
       privacy: futureBreak({
         text: "A wallet's first transaction publishes its public key. Breaking the curve secp256k1 then opens every account with such a sign-in wallet, since a program can try all PINs. We cannot tell whether 1,000 of the 4,700 accounts would remain to hide you.",
         improvement:
-          'Give new accounts a random 128-bit code instead of the four-digit PIN, as the stealth account kit already allows. Reach 1,000 accounts with such a code.',
+          'Give new accounts a random 128-bit code instead of the four-digit PIN and mark their onchain score. Reach 1,000 marked accounts.',
         sources: [
           {
             title:

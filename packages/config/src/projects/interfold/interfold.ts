@@ -5,6 +5,7 @@ import {
   ProjectId,
   UnixTime,
 } from '@l2beat/shared-pure'
+import { formatEther } from 'ethers/lib/utils'
 import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
@@ -47,6 +48,15 @@ const [daoVoteCommitteeSize] = discovery.getContractValue<
 assert(
   COMMITTEES[daoVoteCommitteeSize] === voteCommittee,
   'Governance votes no longer request the smallest allowed committee: update the committee texts.',
+)
+
+const minimumVotes = Number(
+  formatEther(
+    discovery.getContractValue<string>(
+      'CrispTokenVoting',
+      'minVoterVotingPower',
+    ),
+  ),
 )
 
 assert(
@@ -209,7 +219,7 @@ export const interfold: BaseProject = {
       protects: 'linkage',
       text: 'Hides which option you chose. Your address, voting power, the time of your ballot and the total of each option are public.',
     },
-    advice: interfoldAdvice,
+    advice: interfoldAdvice({ minimumVotes }),
 
     upgradesAndGovernance: {
       content: readProjectMarkdown('interfold', 'upgradesAndGovernance', {

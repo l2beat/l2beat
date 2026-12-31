@@ -151,7 +151,7 @@ export const moneroCakeWalletParties = defineParties({
       text: 'Miners can leave out your transactions. Anyone can mine and include them. No key can pause Monero.',
       improvement: {
         to: 'good',
-        text: "Monero's developers can make nodes reject blocks that leave out long-waiting transactions.",
+        text: "Monero's developers can let each block list waiting transactions that the next blocks must include.",
       },
       sources: [
         {

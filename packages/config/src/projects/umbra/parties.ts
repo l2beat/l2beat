@@ -72,7 +72,7 @@ export const umbraParties = defineParties({
       text: "ScopeLift's indexer learns your registered address. In the same session its API learns the address you withdraw to. The chain shows which payment went there.",
       improvement: {
         to: 'good',
-        text: 'Download every announcement since the contract was deployed and give no server the registered address. Check stealth balances and broadcast withdrawals over a separate IP-hiding route.',
+        text: "Send every read and broadcast through an RPC the user sets, the payer's sanctions check included. Download all announcements without naming the registered address and drop Reown's address lookup.",
       },
       sources: [
         {
@@ -90,7 +90,7 @@ export const umbraParties = defineParties({
       text: "The hosted app cannot connect or withdraw without ScopeLift's Alchemy endpoint. You can derive the payment's key from your wallet with a script and send the ETH through any RPC.",
       improvement: {
         to: 'good',
-        text: 'Publish a release on IPFS with a setting for every RPC endpoint.',
+        text: 'Publish a release on IPFS with a setting for every RPC endpoint and without the screening of wallets.',
       },
       sources: [
         {
@@ -159,7 +159,7 @@ export const umbraParties = defineParties({
     privacy: futureBreak({
       text: "Breaking secp256k1, the curve of Ethereum's keys, links every past payment to its recipient.",
       improvement:
-        'Deploy a registry and payment contract with post-quantum keys that do not come from a wallet signature. Reach 1,000 registered accounts there.',
+        'Register post-quantum viewing keys in the ERC-6538 registry and announce payments through the ERC-5564 contract. Derive the keys without a wallet signature and reach 1,000 registered accounts.',
       sources: [
         {
           title: 'An elliptic-curve secret encrypts each announcement',

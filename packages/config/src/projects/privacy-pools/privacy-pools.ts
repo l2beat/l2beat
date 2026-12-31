@@ -108,7 +108,8 @@ export const privacyPools: BaseProject = {
     {
       // The multisig raised minimumDepositAmount to 1,000,000 ETH and to
       // similar amounts in ten other pools in block 26751730 (17:24 UTC, tx
-      // 0x854d103f…76fe). DAI, BOLD and USD1 kept their minimum. Website
+      // 0x854d103f…76fe), and in DAI, BOLD and USD1 in block 26752303 (19:19
+      // UTC, tx 0x34cc9b65…003f). Website
       // v2.18.0 turned its deposits off the same day.
       title: '0xbow closes v1 to new deposits',
       url: SHUTDOWN_URL,
