@@ -4,9 +4,9 @@ Hinkal runs the wallet, the relayers that submit every payment and an enclave wi
 
 ### Architecture
 
-Your balance is a set of encrypted notes. The pool stores their hashes in one tree for all tokens. Spending a note publishes its nullifier, a mark that blocks a second spend. A zero-knowledge proof shows that you own the note without revealing which one it is.
+Your balance is a set of encrypted notes. The pool stores their hashes in one tree for all tokens. Spending a note publishes its nullifier, a mark that blocks a second spend. A zero-knowledge proof shows that you own the note without revealing which one.
 
-Each note is encrypted to its recipient and to a fixed key of Hinkal's enclave. The enclave is a server in Google Cloud, and the wallet does not check its code. The pool leaves two tasks to contracts outside it. Verifiers check each proof. The HinkalHelper decides what they check and which relayers may submit.
+Each note is encrypted to its recipient and to a fixed key of Hinkal's enclave. The enclave is a server in Google Cloud. The wallet does not check its code. The pool leaves two tasks to other contracts. Verifiers check each proof. The HinkalHelper decides what they check and which relayers can submit.
 
 ### Flow
 

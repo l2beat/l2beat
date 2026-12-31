@@ -5,15 +5,17 @@ import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
 export const CIRCUITS_REPOSITORY =
   'https://github.com/Hinkal-Protocol/Hinkal-Contracts-Circuits'
 export const CIRCUITS_COMMIT = '61b6839aa80fc0c33bfdcde0323753c83cb2ce67'
-const SDK = 'https://app.unpkg.com/@hinkal/common@0.4.1/files/common/src/'
+const SDK = 'https://app.unpkg.com/@hinkal/common@0.4.2/files/common/src/'
 const VERIFICATION =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/'
+// Read from the served CRX, sha256
+// c36b64e5b57ad2d82f86883e34c168550536eb5a6b4c51c05b80256d0ca81382.
 export const REFERENCE_APP = {
   name: 'Hinkal Wallet',
   url: 'https://chromewebstore.google.com/detail/hinkal-wallet/khfjgapjfcdoffmklchibpepboholpbe',
   since: '2026-11-20',
-  version: '0.0.65',
-  checked: '2026-12-24',
+  version: '0.0.66',
+  checked: '2026-12-31',
   delivery: { type: 'latestOnly', store: 'Chrome Web Store' },
   checkedApps: [
     {
@@ -23,7 +25,7 @@ export const REFERENCE_APP = {
         "At sign-in it sends Hinkal's enclave the signature behind all your keys, the spending key included. The enclave also scans and proves, without a local option.",
       fix: 'Derive keys on the device and offer local proving, as the Hinkal Wallet extension does.',
       source: 'https://app.hinkal.io',
-      checked: '2026-11-23',
+      checked: '2026-12-29',
     },
     {
       name: 'Hinkal MCP',
@@ -32,7 +34,7 @@ export const REFERENCE_APP = {
         "Hinkal's server creates and holds your recovery phrase and builds every transaction. Your computer keeps only an access key.",
       fix: "Derive the keys on the user's computer and prove there, as the Hinkal Wallet extension does with Remote Proving off.",
       source: 'https://www.npmjs.com/package/@hinkal/mcp/v/0.0.8',
-      checked: '2026-11-20',
+      checked: '2026-12-29',
     },
   ],
 } satisfies ProjectPrivacyReferenceApp
@@ -60,9 +62,9 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         },
         sources: [
           {
-            title: 'Count of depositors at Ethereum block 26,696,515',
+            title: 'Count of depositors at Ethereum block 26,751,900',
             url: VERIFICATION + 'verificationSteps-anonymity.md',
-            checked: '2026-12-24',
+            checked: '2026-12-31',
           },
           { contract: 'Hinkal', title: 'Every transaction names its tokens' },
         ],
@@ -87,7 +89,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           {
             title: 'Your password opens the stored recovery phrase',
             url: VERIFICATION + 'verificationSteps-wallet.md#recovery-phrase',
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
         ],
       },
@@ -105,18 +107,18 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           {
             title: "Every note is encrypted to the enclave's key",
             url: `${SDK}data-structures/crypto-keys/encryptDecryptUtxo.mjs#L8-L27`,
-            checked: '2026-11-24',
+            checked: '2026-12-31',
           },
           {
             title: 'The wallet checks who runs the enclave and skips its code',
             url: VERIFICATION + 'verificationSteps-wallet.md#accepted-enclaves',
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
           {
             title:
               'The data sent with each payment lists the spent notes and amounts',
             url: `${SDK}functions/pre-transaction/buildCommitmentValidationData.mjs#L50-L62`,
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
         ],
       },
@@ -131,23 +133,23 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           {
             title: "The proving keys load from Hinkal's server",
             url: `${SDK}functions/snarkjs/constant.mjs#L4-L34`,
-            checked: '2026-12-24',
+            checked: '2026-12-31',
           },
           {
             title: "Payments go to Hinkal's relay API",
             url: `${SDK}functions/web3/functionCalls/transactCallRelayer.mjs#L12-L27`,
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
           {
             title: 'The extension has no switch to submit by itself',
             url: VERIFICATION + 'verificationSteps-wallet.md#relayed-payments',
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
         ],
       },
       safety: {
         sentiment: 'warning',
-        text: 'Your signature fixes recipient, amount and a fee in ETH, but never expires. Hinkal can report a payment as failed and still execute it. If you try again with other notes, you pay twice.',
+        text: 'Hinkal can report a payment as failed and execute it later, because your signature never expires. If you try again with other notes, you pay twice. Each signature fixes recipient, amount and a fee in ETH.',
         improvement: {
           to: 'good',
           text: 'Let a second try spend the same notes as the first. Convert a fee in another token at a price the user has seen.',
@@ -156,7 +158,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           {
             title: 'The wallet recomputes the hash it signs',
             url: VERIFICATION + 'verificationSteps-wallet.md#signed-fields',
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
           {
             contract: 'HinkalHelper',
@@ -182,7 +184,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
           {
             title: 'Only the recipient and the enclave hold keys to a note',
             url: `${SDK}data-structures/crypto-keys/encryptDecryptUtxo.mjs#L8-L27`,
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
         ],
       },
@@ -207,14 +209,14 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
     },
     codebreaker: {
       privacy: futureBreak({
-        text: 'Breaking elliptic curves opens every note and links past payments.',
+        text: 'Breaking the curves Curve25519 and Baby Jubjub opens every note and links past payments.',
         improvement:
           'Encrypt notes to post-quantum keys and publish no curve points of the account. Reach 1,000 depositors who use them.',
         sources: [
           {
             title: 'Each note is sealed to Curve25519 keys',
             url: `${SDK}crypto/ecdh-sealed-keys.mjs#L21-L28`,
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
           {
             contract: 'HinkalHelper',

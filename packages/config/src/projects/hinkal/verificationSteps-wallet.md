@@ -1,18 +1,18 @@
 # Wallet checks
 
-We read the code of Hinkal Wallet 0.0.65 from the [Chrome Web Store](https://chromewebstore.google.com/detail/hinkal-wallet/khfjgapjfcdoffmklchibpepboholpbe) on 25 December 2026. Unpack the extension and open `assets/ProviderRpcError-7eUKNMMz.js`. Its SHA-256 is `30465f9b4a09c9046a624f8c5f762d74f804bf29766e2c405d54340c6e3ffaab`.
+We read the code of Hinkal Wallet 0.0.66 from the [Chrome Web Store](https://chromewebstore.google.com/detail/hinkal-wallet/khfjgapjfcdoffmklchibpepboholpbe) on 31 December 2026. Unpack the extension and open `assets/ProviderRpcError-ULzm1NCT.js`. Its SHA-256 is `9fde3f341f51674716f28b57ef3df086a5e5e5e09347a5ac0277defb90bfa033`.
 
 ## Accepted enclaves
 
-Search for `ENCLAVE_ATTESTATION_REJECTED`. The wallet verifies a token that Google signs for the enclave. It checks the issuer, the hardware, the debug state, the image channel `STABLE` and the service account `production-enclave-vm-attest@henclave-project.iam.gserviceaccount.com`, which is named in `assets/nearIntents.utils-D7bQJrvq.js`. No check reads the digest of the image. The wallet therefore accepts any image that runs under this account.
+Search for `ENCLAVE_ATTESTATION_REJECTED`. The wallet verifies a token that Google signs for the enclave. It checks the issuer, the hardware, the debug state, the image channel `STABLE` and the service account `production-enclave-vm-attest@henclave-project.iam.gserviceaccount.com`, which is named in `assets/nearIntents.utils-B3cEHNU8.js`. No check reads the digest of the image. The wallet therefore accepts any image that runs under this account.
 
 ## Recovery phrase
 
-Open `assets/app-base-DoyhT3vf.js`. Its SHA-256 is `bc30a8537c515270983f7daa6a9aef8a6d9b8fc70ed282b1a020bd7a60d90a94`. Search for `handleUnlock`. The extension receives your password at every unlock. Search for `Not enough data to decrypt the phrases`. The same password decrypts the recovery phrase stored on your device.
+Open `assets/app-base-DcbOhYSB.js`. Its SHA-256 is `253e3696882bae7d4dcb0e220e6e2d315c9454b2532dd4519c4141f2e68be813`. Search for `handleUnlock`. The extension receives your password at every unlock. Search for `Not enough data to decrypt the phrases`. The same password decrypts the recovery phrase stored on your device.
 
 ## Relayed payments
 
-The wallet submits a withdrawal itself only if `isRelayerOff` is true. Open `assets/hinkal-button-BRf3TVqE.js` and search for `IS_RELAYER_OFF`. The value starts as false. Nothing in the extension calls `setIsRelayerOff`, the only function that changes it.
+The wallet submits a withdrawal itself only if `isRelayerOff` is true. Open `assets/hinkal-button-BBXuGGfx.js` and search for `IS_RELAYER_OFF`. The value starts as false. Nothing in the extension calls `setIsRelayerOff`, the only function that changes it.
 
 ## Signed fields
 
