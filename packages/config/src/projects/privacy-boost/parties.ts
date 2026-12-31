@@ -85,7 +85,7 @@ export function privacyBoostParties(v: {
       },
       liveness: {
         sentiment: 'bad',
-        text: "The wallet works only while Sunnyside Labs' server and Alchemy answer. It has no setting to replace either. Leaving without them takes software you write yourself and publishes your account.",
+        text: "The wallet works only while Sunnyside Labs' server and Alchemy answer, with no setting to replace either. Leaving without them takes your own software and a proving key that we found only on the company's server. It also publishes your account.",
         improvement: {
           to: 'good',
           text: "Let the app sync, prove and submit through any RPC without Sunnyside Labs' server.",
@@ -105,6 +105,11 @@ export function privacyBoostParties(v: {
             title: 'A forced withdrawal publishes account and notes',
             url:
               PROTOCOL + 'contracts/src/interfaces/IPrivacyBoost.sol#L582-L591',
+          },
+          {
+            title: 'Forced withdrawal on a fork with a saved proving key',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-recovery.md',
+            checked: '2026-12-31',
           },
         ],
       },
