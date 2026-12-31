@@ -15,7 +15,7 @@ export async function getPrivacyListSections(): Promise<LinkListSection[]> {
     select: ['privacyInfo', 'parties'],
     optional: ['display', 'archivedAt'],
   })
-  // The order of the table on the summary page.
+  // The order of the table on the summary page, except for ties.
   projects.sort((a, b) =>
     compareSovereignty(toRanked(a.parties), toRanked(b.parties)),
   )

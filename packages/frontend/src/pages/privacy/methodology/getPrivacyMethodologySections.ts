@@ -62,7 +62,7 @@ export function getPrivacyMethodologySections() {
   return {
     intro: joinBlocks([
       'The Sovereignty rosette shows who can expose you, stop you or take your funds. It rates five parties around an app.',
-      'Pick a party in the example pool below and change the design choice its rating depends on. Under Public, the counter shows how often a withdrawal fits only one or two deposits.',
+      'Pick a party in the example pool below and change the design choice its rating depends on. Under Public, the verdict shows how often a withdrawal fits only one or two deposits.',
     ]),
     ratings: joinBlocks([
       heading(2, 'Ratings'),
@@ -111,7 +111,7 @@ export function getPrivacyMethodologySections() {
         ],
       ),
       'A **way around** takes ordinary effort with released apps and their settings, another wallet with ETH for gas, a hash check or a local Ethereum or IPFS node. It takes substantial effort with other use of the command line, contract calls, exported keys, your own software or a system-wide IP-hiding route. Another app for the same contracts counts, a competing service does not. The way must not reveal what the app hides or hand your keys to a website.',
-      'You do not notice a leak or a false value. A way around them counts only if the steps on the page take it and leave no case open.',
+      'A leak or a false value does its damage before you can react. A way around them counts only if the steps on the page take it and leave no case open.',
       'The **time** to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days it takes to leave without help. A ten-day delay with a four-day withdrawal leaves six days and stays red. An exit in public saves your funds and gives up your privacy. It counts for safety only.',
       `Cryptography has a time limit as well. No known attack breaks an established elliptic curve today. You can still move your funds before one does, which is green. The record of your payments stays public, which is yellow. The BN254 curve is an exception: the Ethereum Foundation [advises](${BN254_ADVISORY.url}) treating it as insecure. Proofs on it are red.`,
       'A loss has a **reach** of one payment if it stays within the amount you confirmed and you would notice it before the next. A leak, a change you cannot see, an open token approval or a website that can ask you for any signature has no such limit. A clue about who paid must leave at least 50 candidates.',

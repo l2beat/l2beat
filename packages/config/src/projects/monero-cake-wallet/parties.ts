@@ -223,6 +223,6 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Exit',
-    text: 'Swap the XMR into a new Ethereum wallet made with Create New Recovery Phrase. Pick a service that handled none of your deposits. Avoid XOSwap and Trocador, which pass orders on. Check the amount and the network fee on the last screen.',
+    text: 'Swap the XMR into a new Ethereum wallet made with Create New Recovery Phrase. Pick a service that handled none of your deposits. XOSwap, Trocador and WhyNot pass orders on, possibly to that service. Check the amount and the network fee on the last screen.',
   },
 ]
