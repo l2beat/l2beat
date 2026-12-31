@@ -212,7 +212,7 @@ export function getPrivacyMethodologySections() {
 
     columns: joinBlocks([
       heading(2, 'Summary table'),
-      'The [privacy summary](/privacy/summary) groups projects by privacy goal. Projects with the fewest red ratings come first, then those with the fewest yellow ones. Both counts stand beside the rosette. Select Privacy, Liveness or Safety to compare it across projects.',
+      'The [privacy summary](/privacy/summary) groups projects by privacy goal. Projects with the fewest red slices come first, then those with the fewest yellow ones. The ratings behind the slices break ties. Select Privacy, Liveness or Safety to compare it across projects.',
       `The anonymity set column counts the last ${ANONYMITY_SET_WINDOW_DAYS} days. The Public rating counts every user who could have made the payment. One person can control several addresses.`,
       bulletList([
         `**Anonymity set**: For link privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS.deposits)} For recipient privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS['key-registrations'])}`,

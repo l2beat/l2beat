@@ -16,7 +16,6 @@ import {
 import { PartiesCell } from '~/components/parties/PartiesCell'
 import { PARTIES } from '~/components/parties/partiesUi'
 import {
-  PARTY_COUNTS,
   PARTY_PROPERTIES,
   PARTY_RATING,
   PARTY_RISK,
@@ -137,14 +136,13 @@ function getColumns(
                 scope={ctx.row.original.scope}
                 href={ctx.row.original.href}
                 isUnderReview={ctx.row.original.isUnderReview}
-                withCounts
               />
             ),
             sortDescFirst: false,
             sortingFn: (a, b) => compareSovereignty(a.original, b.original),
             meta: {
               align: 'center',
-              tooltip: `${PARTY_RATING} ${PARTY_COUNTS}`,
+              tooltip: PARTY_RATING,
             },
           }),
         ]

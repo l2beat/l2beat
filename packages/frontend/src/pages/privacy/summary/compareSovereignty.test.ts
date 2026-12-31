@@ -16,7 +16,16 @@ describe(compareSovereignty.name, () => {
     expect(sorted({ before, after })).toEqual(['after', 'before'])
   })
 
-  it('counts red powers before yellow ones', () => {
+  it('puts fewer red slices before fewer red powers', () => {
+    const oneSlice = project({ servers: all('bad') })
+    const twoSlices = project({
+      app: { privacy: 'bad' },
+      servers: { privacy: 'bad' },
+    })
+    expect(sorted({ twoSlices, oneSlice })).toEqual(['oneSlice', 'twoSlices'])
+  })
+
+  it('counts red slices before yellow ones', () => {
     const oneRed = project({ app: { privacy: 'good', safety: 'bad' } })
     const manyYellow = project({
       app: { privacy: 'warning', safety: 'warning' },
@@ -46,6 +55,8 @@ describe(getPowerRank.name, () => {
   })
 })
 
+const WORST_FIRST: PartySentiment[] = ['bad', 'warning', 'UnderReview', 'good']
+
 type Powers = Partial<Record<PartyProperty, PartySentiment>>
 
 function project(powers: Partial<Record<PartyId, Powers>>) {
@@ -54,6 +65,9 @@ function project(powers: Partial<Record<PartyId, Powers>>) {
     name: id,
     value: '',
     href: '',
+    sentiment: WORST_FIRST.find((sentiment) =>
+      Object.values(sentiments).includes(sentiment),
+    ),
     powers: Object.fromEntries(
       Object.entries(sentiments).map(([property, sentiment]) => [
         property,

@@ -82,7 +82,6 @@ describe(PartiesSection.name, () => {
       'Move the notes to the device.',
     ])
     expect(servers?.later).toEqual([])
-    expect(renderSection()).toInclude('2 red and 1 yellow of 11 ratings.')
   })
 
   it('lists each change once with every power it improves', () => {

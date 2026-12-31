@@ -1,13 +1,12 @@
 import type { PartySentiment } from '@l2beat/config'
-import { countRatings } from '~/components/parties/partyDetails'
 import type { PrivacySummaryEntry } from '~/server/features/privacy/getPrivacySummaryEntries'
 
 type RankedProject = Pick<PrivacySummaryEntry, 'parties' | 'isUnderReview'>
 
 /**
- * Fewest red powers first, then fewest yellow ones. Counting powers instead of
- * slices moves a project up for each one it improves, even while another keeps
- * the slice red. Projects with an unreviewed power go last.
+ * Follows the picture: fewest red slices first, then fewest yellow ones. The
+ * powers behind the slices break ties, which moves a project up for each one it
+ * improves. Projects with an unreviewed power go last.
  */
 export function compareSovereignty(a: RankedProject, b: RankedProject): number {
   const left = ranking(a)
@@ -20,8 +19,24 @@ export function compareSovereignty(a: RankedProject, b: RankedProject): number {
 }
 
 function ranking({ parties, isUnderReview }: RankedProject) {
-  const { red, yellow, open } = countRatings(parties)
-  return [Number(isUnderReview || open > 0), red, yellow]
+  const slices = parties.map((party) => party.sentiment)
+  const powers = parties.flatMap((party) =>
+    Object.values(party.powers).map((power) => power.sentiment),
+  )
+  return [
+    Number(isUnderReview || powers.includes('UnderReview')),
+    count(slices, 'bad'),
+    count(slices, 'warning'),
+    count(powers, 'bad'),
+    count(powers, 'warning'),
+  ]
+}
+
+function count(
+  sentiments: (PartySentiment | undefined)[],
+  sentiment: PartySentiment,
+) {
+  return sentiments.filter((other) => other === sentiment).length
 }
 
 /** Unknown and inapplicable powers stay last in either sort direction. */

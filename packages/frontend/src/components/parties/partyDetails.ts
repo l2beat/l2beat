@@ -14,10 +14,6 @@ import { PARTIES } from './partiesUi'
 export const PARTY_RATING =
   'Each slice is one party in the colour of its worst rating for privacy, liveness and safety.'
 
-/** Explains the numbers beside the rosette in the summary. */
-export const PARTY_COUNTS =
-  'The numbers count the red and yellow ratings behind the slices, 11 per project. Fewer red ratings rank higher, then fewer yellow ones.'
-
 /** Introduces the one action a project's ratings cover. */
 export const PARTY_SCOPE_LABEL = 'Rated action'
 
@@ -68,27 +64,6 @@ export interface PartyRosetteValue extends RosetteValue {
   powers: Partial<
     Record<PartyProperty, { sentiment: PartySentiment; text: string }>
   >
-}
-
-/** The red and yellow ratings, which order the summary. */
-export function countRatings(values: Pick<PartyRosetteValue, 'powers'>[]) {
-  const ratings = values.flatMap(({ powers }) =>
-    Object.values(powers).map((power) => power.sentiment),
-  )
-  const count = (sentiment: PartySentiment) =>
-    ratings.filter((rating) => rating === sentiment).length
-  return {
-    red: count('bad'),
-    yellow: count('warning'),
-    open: count('UnderReview'),
-    total: ratings.length - count('neutral'),
-  }
-}
-
-/** The same numbers as a sentence for the project page. */
-export function getRatingCount(parties: ProjectParties): string {
-  const { red, yellow, total } = countRatings(getPartyRosetteValues(parties))
-  return `${red} red and ${yellow} yellow of ${total} ratings.`
 }
 
 interface PartyChange {

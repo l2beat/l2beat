@@ -4,7 +4,6 @@ import compact from 'lodash/compact'
 import {
   getPartyHolder,
   getPartyImprovements,
-  getRatingCount,
   IMPROVEMENTS,
   PARTY_PROPERTIES,
   PARTY_RATING_LINK,
@@ -166,7 +165,7 @@ export function renderParties(
 ) {
   return joinBlocks([
     `**${PARTY_SCOPE_LABEL}:** ${parties.scope}`,
-    `${isUnderReview ? '' : `${getRatingCount(parties)} `}${link(PARTY_RATING_LINK, PRIVACY_METHODOLOGY_PATH)}`,
+    link(PARTY_RATING_LINK, PRIVACY_METHODOLOGY_PATH),
     hasAdvice
       ? `We assume you follow the privacy steps${referenceApp ? ' with the reference app' : ''}.`
       : '',
