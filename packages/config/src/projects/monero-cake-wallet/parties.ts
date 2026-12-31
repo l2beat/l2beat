@@ -112,7 +112,7 @@ export const moneroCakeWalletParties = defineParties({
       text: 'A swap service holds the funds of one swap until it pays or refunds you. It sets the amount you send and the Monero node sets the network fee. The last screen shows both.',
       improvement: {
         to: 'good',
-        text: ATOMIC_SWAPS,
+        text: 'Offer atomic swaps that settle or refund both sides. Let the app refuse network fees above a fixed cap.',
       },
       sources: [
         {
