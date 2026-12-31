@@ -81,7 +81,7 @@ export function zamaCwParties(v: {
       who: 'Zama, for the relay, blockchain reads and address screening',
       privacy: {
         sentiment: 'bad',
-        text: "Zama can give your browser a false encryption key and read the amount you send. The app checks the key against Ethereum only through Zama's own server. A payment with a false key fails.",
+        text: "Zama can give your browser a false encryption key and read the amount you send. The app checks the key against Ethereum only through Zama's own server. The payment then fails, but your amount has leaked.",
         improvement: {
           to: 'good',
           text: "Read the hashes of the key through the user's wallet, which the SDK already supports, or fix them in the app's code.",
@@ -119,7 +119,7 @@ export function zamaCwParties(v: {
       },
       safety: {
         sentiment: 'good',
-        text: "Zama's relay cannot change the amount. The app computes the identifier of each encrypted amount itself and rejects a different one. You enter the recipient's address, since Zama's server looks up ENS names.",
+        text: "Zama's relay cannot change the amount. The app computes the identifier of each encrypted amount itself and rejects a different one. The steps use the recipient's address, because Zama's server could answer an ENS name with a false one.",
         sources: [
           {
             title:

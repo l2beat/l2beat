@@ -143,7 +143,7 @@ export function railgunParties(v: {
       },
       liveness: {
         sentiment,
-        text: `RAIL voters can pause every withdrawal ${notice} after calling a vote.`,
+        text: `RAIL voters can pause every withdrawal ${notice} after calling a vote. You can leave in that time.`,
         improvement: LONGER_NOTICE,
         sources: [{ section: 'upgrades-and-governance' }],
       },

@@ -161,7 +161,7 @@ export const zcashNearIntentsParties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: 'Any of seven single keys can halt all swaps at once. Two keys can each lock any account in the swap contract. Only a 3/5 multisig can undo either.',
+      text: 'Any of seven single keys can halt all swaps at once. Two keys can each lock any account in the swap contract, which holds your funds only during a swap. Only a 3/5 multisig can undo either.',
       // Miners of Zcash could still skip a transaction, as on the Monero page.
       improvement: {
         to: 'warning',

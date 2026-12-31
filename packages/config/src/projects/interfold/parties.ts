@@ -27,7 +27,7 @@ export function interfoldParties(v: {
     public: {
       privacy: {
         sentiment: 'bad',
-        text: 'The total of each option is public. A unanimous vote reveals every choice, as in two of the three votes of October 2026. The latest had at most 52 voters.',
+        text: 'The total of each option is public. A unanimous vote reveals every choice, as in two of the three votes of October 2026.',
         improvement: {
           to: 'good',
           text: 'Prove the winning option without publishing the total of each option.',
@@ -96,7 +96,7 @@ export function interfoldParties(v: {
       },
       liveness: {
         sentiment: 'bad',
-        text: "The app reads the blockchain only through Interfold's two endpoints. To use your own node you have to build the app yourself. The endpoints can also void your ballot with a false key and hide the failure.",
+        text: "Interfold's two endpoints can void your ballot with a false key and hide the failure. The app reads the blockchain only through them. To use your own node you have to build the app yourself.",
         improvement: {
           to: 'good',
           text: "Publish a release on IPFS with a setting for the user's own node.",

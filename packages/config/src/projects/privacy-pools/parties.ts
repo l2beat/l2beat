@@ -95,7 +95,7 @@ export function privacyPoolsParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: '0xbow publishes the approved list that every private withdrawal needs. Ethereum stores only its hash. Apart from 0xbow we found the list only at the hosting company Pinata. Ambire submits a withdrawal only through a relayer or the company Pimlico.',
+        text: "Every private withdrawal needs 0xbow's approved list, which we found only at 0xbow and the hosting company Pinata. Ambire submits the withdrawal only through a relayer or the company Pimlico. The public exit (ragequit) takes none of them.",
 
         improvement: {
           to: 'good',
