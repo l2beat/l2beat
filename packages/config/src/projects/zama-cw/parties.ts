@@ -158,7 +158,7 @@ export function zamaCwParties(v: {
       liveness: {
         sentiment: 'bad',
         verdict: 'lock funds',
-        text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Transfers need signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, unwraps from ${v.kmsThreshold} of ${v.kmsSignerCount} decryption operators. Circle can block a payout after your cUSDC is burned.`,
+        text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Transfers need signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, unwraps from ${v.kmsThreshold} of ${v.kmsSignerCount} decryption operators. Circle can stop a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
           text: 'Let anyone who runs the enclave image join as coprocessor, or as decryption operator whose enclave gets a key share from the others. Allow one pause of 30 days, keep 7 days without a pause before other changes and default to WETH, which no issuer can freeze.',

@@ -77,7 +77,7 @@ export const zkmoneyv6Parties = defineParties({
     who: "Aztec Labs' services, Predicate, Alchemy, XMTP and PublicNode",
     privacy: {
       sentiment: 'warning',
-      text: "Desktop sends Aztec Labs your account's key ID every minute on the Accounts and Wallet screens and each withdrawal address as you enter it. Timing ties the two together. The steps keep them apart with two blocked servers, your own nodes and an IP-hiding route.",
+      text: "Desktop sends Aztec Labs your account's key ID every minute on the Accounts and Wallet screens and each withdrawal address as you enter it. Timing ties the two together. The steps keep them apart with two servers cut off, your own nodes and an IP-hiding route.",
       improvement: {
         to: 'good',
         text: 'Contact the invite service and the messaging network XMTP only when the user opens those features. Send every request through a built-in IP-hiding network, with a separate connection for each deposit, note and recipient.',
