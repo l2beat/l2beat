@@ -1,13 +1,13 @@
 # Crowd at 0.1 ETH
 
-At [Ethereum block 26,696,515](https://etherscan.io/block/26696515) on 23 December 2026, 12 addresses had deposited at least 0.1 ETH in a way that fits a withdrawal from anon.wei. In the whole pool it was 55. Both figures leave out addresses that got at least 90% of their funds back.
+At [Ethereum block 26,746,549](https://etherscan.io/block/26746549) on 30 December 2026, 12 addresses had deposited at least 0.1 ETH in a way that fits a withdrawal from anon.wei. In the whole pool it was 56. Both figures leave out addresses that got at least 90% of their funds back.
 
 | Deposits | At least | Depositing addresses | Without round trips |
 | --- | --- | ---: | ---: |
 | anon.wei pattern | 0.1 ETH | 12 | 12 |
-| anon.wei pattern | any amount | 56 | 49 |
-| Whole pool | 0.1 ETH | 94 | 55 |
-| Whole pool | 1 ETH | 57 | 21 |
+| anon.wei pattern | any amount | 55 | 48 |
+| Whole pool | 0.1 ETH | 96 | 56 |
+| Whole pool | 1 ETH | 58 | 21 |
 
 The pool opened in September 2026, which puts every deposit within the last 90 days.
 
@@ -19,7 +19,7 @@ Sweeps of deposit addresses use one output in every wallet. They count as well, 
 
 ## Count the addresses
 
-1. Read the [pool's](https://etherscan.io/address/0x000000c2A20657CE25f2Ba99737933D031AFBEE9#code) `Transact` events from block 26,069,245 to the pinned block. The sign of `extAmount` splits the 2,936 events into 1,242 deposits, 1,272 withdrawals and 422 transfers inside the pool.
+1. Read the [pool's](https://etherscan.io/address/0x000000c2A20657CE25f2Ba99737933D031AFBEE9#code) `Transact` events from block 26,069,245 to the pinned block. The sign of `extAmount` splits the 2,958 events into 1,247 deposits, 1,288 withdrawals and 423 transfers inside the pool.
 2. Keep deposits with two nonzero output leaves. There are 116 of them. Add the 33 sweeps.
 3. Take the transaction sender as the depositor. For a bundled deposit follow the calls through the entry point to the account that funded it.
 4. For a sweep, match the [router's](https://etherscan.io/address/0x0000006c96afa6f1cd4df8fe19bc0d8b6a6cd7b5#code) `Received` and `DepositBoxCompleted` events. Count whoever paid the deposit address since its last sweep. Leave out refunds from other deposit addresses and payouts from Tornado Cash, its paymaster `0xb0ffcdc890e969579d348f519a9c3920c2dd04a5` and the pools `0x000000000ed1eabd231be41d93b719056f7febfc` and `0x0155358241411db868ba714ae7c83a27087e3d6e`.

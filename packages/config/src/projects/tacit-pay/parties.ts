@@ -40,6 +40,13 @@ const VERIFICATION =
 // The CID IPFS Desktop shows for html() of the reviewed page, saved as one file.
 const PAGE_CID = 'bafkreib3ssvzqaywi4dvmnc525km2ijn3zlqm7qo7fo44fjr7sxm7xu4ba'
 
+// Servers of the deposit session. anon.wei and its registries use neither, so
+// the withdrawal session never reaches them.
+const DEPOSIT_NODE = 'public-eth.nownodes.io'
+const DEPOSIT_MIRROR = 'gateway.pinata.cloud'
+// Folder with the proving key and the witness program. The page checks both.
+const KEY_CID = 'bafybeia4yvn2zoggvgpjwg5vpwpt6aivjbcm6tgzxoxsukao2nm5yyypfy'
+
 const REVIEWED_PAGE = {
   section: 'reference-app',
   title: 'Reviewed page and rebuild',
@@ -47,19 +54,19 @@ const REVIEWED_PAGE = {
 
 export const tacitPayParties = defineParties({
   scope:
-    'Deposit ETH on Ethereum with a saved copy of anon.wei. Send it to a second account of yours and withdraw 0.1 ETH to a fresh address.',
+    'Deposit ETH on Ethereum with a saved copy of anon.wei into an account from a random key. Withdraw 0.1 ETH to a fresh address.',
   public: {
     privacy: {
       sentiment: 'bad',
-      text: 'Only 12 addresses could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of tacit.finance. With one format for all wallets there would be about 55.',
+      text: 'Only 12 addresses could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of tacit.finance. With one format for all wallets there would be 56.',
       improvement: {
         to: 'warning',
         text: 'Let tacit.finance fill every unused output with a note of zero value, as anon.wei does.',
       },
       sources: [
         {
-          title: 'Depositors by pattern to block 26,696,515',
-          checked: '2026-12-24',
+          title: 'Depositors by pattern to block 26,746,549',
+          checked: '2026-12-31',
           url: VERIFICATION + 'verificationSteps-anonymity.md',
         },
         {
@@ -100,19 +107,17 @@ export const tacitPayParties = defineParties({
   servers: {
     who: "Tacit's relay, which the Z DAO can swap, and public RPC endpoints",
     privacy: {
-      sentiment: 'bad',
-      text: 'Each request shows that it comes from a saved copy, which few people run. The RPC endpoints can guess that your withdrawal belongs to one of the few deposits made from such a copy. The second account in the steps hides the direct link but not this clue.',
+      sentiment: 'warning',
+      text: 'Each request shows that it comes from a saved copy, which few people run. The steps keep your deposit away from the servers that later see your withdrawal. They take a blocking rule and a random key from the command line.',
       improvement: {
         to: 'good',
-        text: 'Offer an account from 24 words, as tacit.wei, the app of Tacit Starfish, does. Let anon.wei and tacit.finance send all requests over the same route from a sandboxed frame. Servers then no longer see which app or copy sends a request (Origin header).',
+        text: 'Offer an account from 24 words, as tacit.wei, the app of Tacit Starfish, does. The steps then need no command line.',
       },
       sources: [
         {
-          title: 'Requests of each session',
-          checked: '2026-12-24',
-          url:
-            VERIFICATION +
-            'verificationSteps-app.md#second-account-in-tor-browser',
+          title: 'Requests of the deposit and of the withdrawal',
+          checked: '2026-12-31',
+          url: VERIFICATION + 'verificationSteps-app.md#quiet-deposit',
         },
       ],
     },
@@ -175,8 +180,9 @@ export const tacitPayParties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking elliptic curves opens the notes of every account made by signing with a wallet that has sent a transaction.',
-      improvement: 'Open new accounts only from a random key.',
+      text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from a random key stays closed, but at most 12 depositors would remain to hide you.',
+      improvement:
+        'Open new accounts only from a random key. Green takes 1,000 depositors with such accounts.',
       sources: [
         {
           title: 'The key is a hash of one wallet signature',
@@ -187,8 +193,8 @@ export const tacitPayParties = defineParties({
           url: PAGE + '#L4447-L4451',
         },
         {
-          title: 'Depositors by pattern to block 26,696,515',
-          checked: '2026-12-24',
+          title: 'Depositors by pattern to block 26,746,549',
+          checked: '2026-12-31',
           url: VERIFICATION + 'verificationSteps-anonymity.md',
         },
       ],
@@ -207,22 +213,27 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
     outside: true,
   },
   {
-    name: 'Second key',
+    name: 'Account key',
     text: 'Make a random key of 64 characters from 0-9 and a-f, for example with `openssl rand -hex 32`. If you lose it, the funds are lost.',
     outside: true,
   },
   {
-    name: 'Second account',
+    name: 'Account',
     text: `Open the saved file in ${toolLink('torBrowser')}. Choose "Sign in", then "Paste a key instead", and copy the address from the account button at the top right. The red warning on the page concerns wallet signatures.`,
     outside: true,
   },
   {
-    name: 'Sign in',
-    text: `In your usual browser open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` and sign in with your wallet. The page says to sign only on anon.wei.limo or tacit.finance. This address is safe too, since your IPFS node serves only the file with this hash.`,
+    name: 'Block servers',
+    text: `Install ${toolLink('ublockOrigin')} in Firefox and add \`*$3p,from=127.0.0.1,to=~${DEPOSIT_NODE}|~${DEPOSIT_MIRROR}\` under My filters, then choose Apply changes. Otherwise the servers that see your withdrawal also see your deposit.`,
+    outside: true,
+  },
+  {
+    name: 'Endpoints',
+    text: `Open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` in Firefox and choose Endpoints at the bottom. Enter \`https://${DEPOSIT_NODE}\` as your own Ethereum node and \`none\` as Ethereum relay. Enter \`https://${DEPOSIT_MIRROR}/ipfs/${KEY_CID}/\` as another mirror and save.`,
   },
   {
     name: 'Shield',
-    text: "Choose Ethereum at the top, since the page opens on Base. Shield ETH with the For field empty, a little more than you will withdraw to cover the relay's fees. Then choose Send and paste the second account's address under For.",
+    text: "On the same page choose Ethereum at the top and connect a wallet extension without signing in. Enter a little more ETH than you will withdraw to cover the relay's fee. Paste your account's address under For and choose Shield.",
   },
   {
     name: 'Wait',
@@ -231,6 +242,6 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Open the saved file in ${toolLink('torBrowser')} again with the second key and choose Ethereum. Withdraw a common amount such as 0.1 ETH through the relay. ${A.freshAddress}`,
+    text: `Open the saved file in ${toolLink('torBrowser')} again with your key and choose Ethereum. If your balance is missing, choose "Rebuild from the chain". Withdraw a common amount such as 0.1 ETH through the relay. ${A.freshAddress}`,
   },
 ]
