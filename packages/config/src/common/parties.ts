@@ -67,7 +67,7 @@ export function curvePower(
         }
       : {
           to: 'warning',
-          text: 'Require a second check that does not rest on BN254, such as an enclave whose code anyone can rebuild. Green takes proofs without BN254.',
+          text: 'Require a second check of every payout that does not rest on BN254, such as an enclave whose code anyone can rebuild. Green takes proofs without BN254.',
         },
     sources: [BN254_ADVISORY_SOURCE, { section: 'trusted-setups' }],
   }
