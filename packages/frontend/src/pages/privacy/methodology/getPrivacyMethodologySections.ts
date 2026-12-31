@@ -58,6 +58,19 @@ const PARTY_EXAMPLES: Record<PartyId, { red: string; green: string }> = {
   },
 }
 
+/** The changes most project pages ask for, so that a new app can start with them. */
+const FREQUENT_IMPROVEMENTS: Record<PartyId, string> = {
+  public:
+    'Give all transactions the same format, whichever wallet sends them. Suggest common amounts.',
+  app: 'Publish each release by its hash, with public source and a recipe that rebuilds it.',
+  servers:
+    'Let users set every endpoint and keep viewing keys on the device. Sign a second try only with the notes or the sequence number of the first.',
+  keyholders:
+    'Give up the role. Or delay every change by 30 days plus the time an exit takes, 7 days for yellow.',
+  codebreaker:
+    'Use proofs that rest on hashes. Draw viewing keys at random instead of deriving them from a wallet signature.',
+}
+
 export function getPrivacyMethodologySections() {
   return {
     intro: joinBlocks([
@@ -141,6 +154,15 @@ export function getPrivacyMethodologySections() {
         ]),
       ),
       'One company can be several parties. We sort each power by its source. Changing your code falls under App, refusing to serve you under Servers and withholding a signature the protocol requires under Keyholders. We combine what one operator learns in different roles.',
+      heading(3, 'Building for green'),
+      'A few design choices cause most red ratings. These changes come up most often on project pages.',
+      table(
+        ['Party', 'What earns a better colour'],
+        PARTY_ORDER.map((id) => [
+          `**${PARTIES[id].label}**`,
+          FREQUENT_IMPROVEMENTS[id],
+        ]),
+      ),
     ]),
     // A raw heading, since markdown headings render without an id to link.
     ipHidingRoutes: joinBlocks([
