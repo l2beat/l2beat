@@ -92,7 +92,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Aztec Labs can stop withdrawals in Desktop, which waits for its server and the screening company Predicate to clear each recipient. Without them you need your own nodes, the contract addresses from Ethereum and a client that pays fees directly.',
+      text: 'Aztec Labs can stop withdrawals in Desktop, which waits for its server and the screening company Predicate to clear each recipient. Without them you need your own nodes, a trusted list of the contract addresses and a client that pays fees directly.',
       improvement: {
         to: 'good',
         text: 'Let Desktop pay fees without a sponsor and without naming the account, ship its contract list and run without an outside Aztec node. Let users withdraw when the recipient check refuses or does not answer.',
@@ -209,7 +209,7 @@ export const zkmoneyv6Parties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking the Grumpkin curve opens every note sent to a published Aztec address and links past payments. Each zk.money name publishes one.',
+      text: 'Breaking the Grumpkin curve opens every note sent to a published Aztec address and links its deposits, payments and withdrawals. Each zk.money name publishes such an address.',
       improvement:
         'Encrypt notes, sweeps and withdrawal records to post-quantum keys and derive message tags from them. Reach 1,000 depositors who use them.',
       sources: [

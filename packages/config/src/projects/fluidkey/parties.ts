@@ -25,7 +25,7 @@ export const fluidkeyParties = (v: {
     public: {
       privacy: {
         sentiment: 'good',
-        text: "Fluidkey's onchain score sits at about 4,700 addresses, one per account according to Fluidkey. Any of these accounts could own a fresh Safe. Spending from several Safes together links them.",
+        text: "Fluidkey's onchain score sits at about 4,700 addresses, which we count as one account each. Any of these accounts could own a fresh Safe. Spending from several Safes together links them.",
         sources: [
           {
             title: '4,683 addresses held the score by 23 December 2026',
@@ -106,7 +106,7 @@ export const fluidkeyParties = (v: {
       },
       safety: {
         sentiment: 'bad',
-        text: "Fluidkey's server creates your receiving addresses and can return one that is not yours. You confirm once and the app signs every transfer the server lists, to any recipient and from all your Safes. It can also report a transfer as failed and execute it later.",
+        text: "Fluidkey's server creates your receiving addresses and can return one that is not yours. You confirm once and the app signs every transfer the server lists, to any recipient and from all your Safes. The server can also report a transfer as failed and execute it later, and a second try can then pay twice.",
 
         improvement: {
           to: 'good',

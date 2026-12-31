@@ -150,7 +150,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: 'The owner, a single key, can pause deposits and new withdrawals at once. An escape still completes if it started before the pause. Open Anonymity can withhold your new balance after a request and dispute an escape from the old one.',
         improvement: {
           to: 'warning',
-          text: "Deploy the concession vault from the zkAPI repository, renounce its ownership and let each deposit's API key issuer sign its balances. Let OA Chat start an escape at any time without naming an unbilled chat.",
+          text: "Deploy the concession vault from the zkAPI repository, renounce its ownership and let each deposit's API key issuer sign its balances. Change it so that an escape no longer publishes the number of an unbilled chat, and let OA Chat start one at any time.",
         },
         sources: [
           {
@@ -165,7 +165,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result by withholding your new balance after a request. An escape with your old balance fails, because Open Anonymity can dispute it.`,
         improvement: {
           to: 'warning',
-          text: 'Deploy the concession vault from the zkAPI repository, where a pause stops the expiry clock. Let OA Chat start an escape at any time without naming an unbilled chat.',
+          text: 'Deploy the concession vault from the zkAPI repository, where a pause stops the expiry clock. Let OA Chat start an escape at any time and warn that it ties an unbilled chat to your deposit.',
         },
         sources: [
           {

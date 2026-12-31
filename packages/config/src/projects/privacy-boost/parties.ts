@@ -136,7 +136,7 @@ export function privacyBoostParties(v: {
       },
     },
     keyholders: {
-      who: `Sunnyside Labs' enclave and relay, ${v.adminMultisig} admin and ${v.operatorMultisig} operator multisigs, Base's council`,
+      who: `Sunnyside Labs' enclave and relay, ${v.adminMultisig} admin and ${v.operatorMultisig} operator multisigs, Base's upgrade multisig`,
       privacy: {
         sentiment: 'bad',
         text: `Sunnyside Labs' enclave, whose code is unpublished, reads every transfer and note. The contracts accept transfers only from the company's relay. The ${v.adminMultisig} multisig can appoint auditors who can read past payments too.`,
@@ -182,13 +182,17 @@ export function privacyBoostParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${v.adminMultisig} multisig can upgrade the pool at once and take the pooled funds. The security council of the rollup Base could do the same through a change of the chain. Without the relay you leave only with your own software, after ${v.delay}.`,
+        text: `The ${v.adminMultisig} multisig can upgrade the pool at once and take the pooled funds. The pool runs on the rollup Base. Its security council and Coinbase can together do the same through a change of the chain. Without the relay you leave only with your own software, after ${v.delay}.`,
 
         improvement: {
           to: 'warning',
           text: 'Release a tool that builds the proof for a forced withdrawal. Delay every change by the admin multisig by 14 days, twice the wait of a forced withdrawal.',
         },
         sources: [
+          {
+            title: 'Who can upgrade Base',
+            url: 'https://ethbeat.org/layer2s/projects/base#permissions',
+          },
           { section: 'upgrades-and-governance' },
           {
             contract: 'PrivacyBoost',
@@ -234,10 +238,6 @@ export const privacyBoostAdvice = (v: {
   {
     name: 'Deposit',
     text: 'Open the [personal wallet](https://app.privacyboost.io/personal), since the start page opens an app for companies. Write down the recovery phrase it creates. Choose Shield and enter a common amount of WETH such as 0.1.',
-  },
-  {
-    name: 'Back up',
-    text: "Save the [proving keys](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-recovery.md#file-to-save) (430 MB) from Sunnyside Labs' server. With them and your phrase you can withdraw in public with [your own software](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-recovery.md#withdraw) if that server stops.",
   },
   {
     name: 'Check the contract',

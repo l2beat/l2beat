@@ -82,7 +82,7 @@ export const zkmoneyParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Aztec Labs can stop a refund in Desktop, which waits for its server and the screening company Predicate to clear the recipient. Without them you need the v5 archive, the contract addresses from Ethereum and a custom client. You can submit the refund from your own Ethereum wallet.',
+      text: 'Aztec Labs can stop a refund in Desktop, which waits for its server and the screening company Predicate to clear the recipient. Without them you need the v5 archive, a trusted list of the contract addresses and a custom client. You can submit the refund from your own Ethereum wallet.',
       sources: [
         {
           title:
@@ -169,7 +169,7 @@ export const zkmoneyParties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking the Grumpkin curve opens every note sent to a published Aztec address and links past payments. Each zk.money name publishes one.',
+      text: 'Breaking the Grumpkin curve opens every note sent to a published Aztec address and links its deposits, payments and withdrawals. Each zk.money name publishes such an address.',
       sources: [
         {
           title: 'An Aztec address is a point on Grumpkin',

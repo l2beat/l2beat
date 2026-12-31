@@ -118,7 +118,7 @@ export function railgunParties(v: {
       },
       safety: {
         sentiment: 'good',
-        text: 'Your proof fixes recipient, amount and fee, up to the maximum you approve. After a failed payment RailOxide spends the same notes again or warns you first.',
+        text: 'Your proof fixes recipient, amount and fee. RailOxide refuses a fee above the maximum you approve. While the payment form stays open, a second try spends the same notes or warns you first.',
         sources: [
           {
             contract: 'RailgunSmartWallet',

@@ -33,4 +33,4 @@ A browser names the page that sends a request in the `Origin` header. For the re
 
 The steps use NymVPN, which hides the IP address and leaves the headers as they are. On 10 December 2026 we made a deposit and a withdrawal that way with an earlier release. Each of the 732 and 440 requests to `api-v2.0xbow.io` carried the bundle's identifier. NymVPN used a different exit in each session.
 
-On 31 December 2026 GitHub counted no download of `site.car` or `bundle.tar` of v1.11.0 and two each of v1.10.0, some of them ours. 0xbow can tell the few people who run the bundle from everyone else and link their sessions.
+On 31 December 2026 GitHub counted no download of `site.car` or `bundle.tar` of v1.11.0 and two each of v1.10.0, some of them ours. On 1 January 2027 its 12 releases with files, the first of 17 November 2026, had 47 such downloads together. 0xbow can tell the few people who run the bundle from everyone else and link their sessions.

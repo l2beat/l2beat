@@ -149,7 +149,7 @@ export function interfoldParties(v: {
       who: `Two ${v.safeA} multisigs with the same signers, Interfold's ballot signer, ${v.members} ciphernodes`,
       privacy: {
         sentiment: 'bad',
-        text: `Any ${v.decryptionThreshold} of the ${v.members} ciphernodes drawn for a vote can decrypt every ballot in it. Either Interfold multisig can shrink the committee of future votes or replace the program that adds up the ballots at once.`,
+        text: `Any ${v.decryptionThreshold} of the ${v.members} ciphernodes drawn for a vote can decrypt every ballot in it. Either Interfold multisig can at once shrink the committee of future votes or replace the program that adds up the ballots.`,
 
         improvement: {
           to: 'warning',
