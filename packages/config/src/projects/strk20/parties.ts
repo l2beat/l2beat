@@ -9,6 +9,8 @@ const BRAMBLE =
   'https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/'
 const ANONYMITY =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-anonymity.md'
+const RECOVERY =
+  'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-recovery.md'
 const FORCED_INCLUSION = {
   title: 'Starknet has no forced transactions',
   url: 'https://ethbeat.org/layer2s/projects/starknet#force-transactions',
@@ -155,9 +157,14 @@ export const strk20Parties = defineParties({
       text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 multisig can halt the pool at once with an upgrade.",
       improvement: {
         to: 'warning',
-        text: 'Let users force transactions on Starknet. Delay every multisig change by 7 days.',
+        text: 'Let users force transactions and let anyone post proven Starknet blocks to Ethereum. Delay every multisig change by 7 days.',
       },
       sources: [
+        {
+          title: 'No path on Ethereum releases funds without the operators',
+          url: RECOVERY,
+          checked: '2026-12-31',
+        },
         FORCED_INCLUSION,
         {
           title: "Each deposit needs the screener's fresh signature",
