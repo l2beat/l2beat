@@ -8,9 +8,10 @@ const CIRCUITS =
 const VERIFICATION =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/'
 export const RECIPE =
-  'https://github.com/l2beat/l2beat/blob/83a6c60b4c865197aca0fac4ed4476e9d955498e/packages/config/src/projects/tornado-cash/verificationSteps-app.md'
+  'https://github.com/l2beat/l2beat/blob/84296e4193bb74a64bcb2314ce43dcff3e395767/packages/config/src/projects/tornado-cash/verificationSteps-app.md'
+// The commit governance pinned on tornadocash.eth (proposal 77).
 const APP =
-  'https://github.com/tornado-dao/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/'
+  'https://github.com/tornado-dao/classic-ui/blob/1d258f8ecdbe0c5240207233086a1a81c1cd499b/'
 
 const REBUILD = {
   title: 'Build recipe that gives the same IPFS hash',
@@ -28,8 +29,8 @@ export function tornadoCashParties(governanceDelay: number) {
         text: 'About 26,000 addresses could have made the same 0.1 ETH withdrawal. Pools for tokens have far smaller crowds.',
         sources: [
           {
-            title: 'Depositors per pool to block 26,696,515',
-            checked: '2026-12-24',
+            title: 'Depositors per pool to block 26,752,000',
+            checked: '2026-12-31',
             url: VERIFICATION + 'verificationSteps-anonymity.md',
           },
           {
@@ -56,7 +57,7 @@ export function tornadoCashParties(governanceDelay: number) {
       who: 'Registered relayers, The Graph and the listed RPC endpoints',
       privacy: {
         sentiment: 'warning',
-        text: 'The Graph serves newer deposits and can leave one out to test whether it is yours. If it is, you see an error before you withdraw. The Graph then knows when you tried, not which later withdrawal is yours.',
+        text: "The indexing service The Graph serves the deposits newer than the app's own list of December 2025. It can leave one out to test whether it is yours. If it is, you see an error before you withdraw.",
         improvement: {
           to: 'good',
           text: "Read the deposits from the user's own Ethereum node when one is set. End that search at the newest block, since nodes reject requests beyond it.",
@@ -65,13 +66,13 @@ export function tornadoCashParties(governanceDelay: number) {
           {
             title: 'Test with a missing deposit',
             url: VERIFICATION + 'verificationSteps-network.md#missing-deposit',
-            checked: '2026-12-24',
+            checked: '2026-12-31',
           },
         ],
       },
       liveness: {
         sentiment: 'warning',
-        text: 'If The Graph hides newer deposits, the app does not find yours. You then need the command line tool Tornado CLI and an Ethereum node that serves old logs. If a relayer refuses, you can pick another or withdraw from a wallet with no link to the deposit.',
+        text: 'If The Graph hides newer deposits, the app cannot withdraw any note. You then need the command line tool Tornado CLI and an Ethereum node that serves old logs. If a relayer refuses, you can pick another or withdraw from a wallet with no link to the deposit.',
         improvement: {
           to: 'good',
           text: "Read the deposits from the user's own Ethereum node when one is set. End that search at the newest block, since nodes reject requests beyond it.",
@@ -79,8 +80,10 @@ export function tornadoCashParties(governanceDelay: number) {
         sources: [
           {
             title: 'App and Tornado CLI without The Graph',
-            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-network.md',
-            checked: '2026-12-25',
+            url:
+              VERIFICATION +
+              'verificationSteps-network.md#newer-deposits-without-the-graph',
+            checked: '2026-12-31',
           },
           {
             title: 'Choosing a listed or custom relayer',
@@ -118,7 +121,7 @@ export function tornadoCashParties(governanceDelay: number) {
       },
       liveness: {
         sentiment: 'warning',
-        text: `No one can pause the pools. Voters can close the app's route to the pools ${notice} after a proposal. The website tacit.finance still reaches the pools, but its host can copy your note and take the deposit.`,
+        text: `No one can pause the pools. Voters can close the app's route to them (the router) ${notice} after a proposal. After that you have to send the app's proof to the pool yourself.`,
         improvement: {
           to: 'good',
           text: 'Let the app deposit into the pools and withdraw from them directly when the router refuses.',
@@ -130,12 +133,8 @@ export function tornadoCashParties(governanceDelay: number) {
           },
           {
             title: 'Withdrawal with the router closed',
-            checked: '2026-12-24',
+            checked: '2026-12-31',
             url: VERIFICATION + 'verificationSteps-recovery.md',
-          },
-          {
-            title: 'tacit.finance takes the full note',
-            url: 'https://github.com/src-company/tacit/blob/6f7a3da0775742a85771ea8c8340b7cabb61f5cb/dapp/fixed-pool-pay.js#L615-L634',
           },
         ],
       },
@@ -154,11 +153,11 @@ export function tornadoCashParties(governanceDelay: number) {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'Breaking elliptic curves rules out most deposits for a given withdrawal. About 4,000 of the 26,000 addresses remain. A note backup stored onchain opens completely.',
+        text: 'Breaking Baby Jubjub, the curve behind the deposits, rules out most of them for a given withdrawal. About 3,800 of the 26,000 addresses remain. A note backup stored onchain opens completely.',
         sources: [
           {
             title: 'Share of deposits that still fit',
-            checked: '2026-12-24',
+            checked: '2026-12-31',
             url:
               VERIFICATION +
               'verificationSteps-anonymity.md#after-a-break-of-elliptic-curves',
@@ -180,15 +179,33 @@ export function tornadoCashParties(governanceDelay: number) {
 
 export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
   const address = `http://localhost:8080/ipfs/${appCid}`
+  // A note holder leaves with the first steps. A new deposit starts below them.
   return [
     {
       name: 'Load',
-      text: `Set up ${toolLink('ipfsDesktop')} as its entry says. Under Files, import \`${appCid}\` from IPFS and set its pinning to the local node. If you already hold a note, continue with Connect Tor.`,
+      text: `Set up ${toolLink('ipfsDesktop')} as its entry says. Under Files, import \`${appCid}\` from IPFS and set its pinning to the local node.`,
       outside: true,
     },
     {
-      name: 'Block other servers',
-      text: `Install ${toolLink('ublockOrigin')} in Firefox and add \`*$3p,from=localhost,to=~ethereum-rpc.publicnode.com\` under My filters, then choose Apply changes. Otherwise each server sees that you run a local copy, which few people do. That can tie your withdrawal to your deposit.`,
+      name: 'Connect Tor',
+      text: `In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`localhost:8080, .localhost:8080\`. This lets it read your local copy, while everything else goes through Tor. Clear the setting after your last withdrawal, since any website can use it to detect your IPFS node.`,
+      outside: true,
+    },
+    {
+      name: 'Withdraw',
+      text: `Open \`${address}\` in ${toolLink('torBrowser')} without a wallet and paste one note. If the app says "There is no related deposit", stop and try again another day. Otherwise withdraw to a fresh address in a separate wallet.`,
+    },
+    {
+      name: 'Switch relayer',
+      text: 'If the relayer picked by the app refuses, open the settings icon above the note, pick another and save. Clear the note field and paste the note again, since the app updates the fee only then. If all refuse, choose Wallet there and pay the gas from an address with no link to you.',
+    },
+    {
+      name: 'More notes',
+      text: `Send each note to its own fresh address. Choose New Identity in ${toolLink('torBrowser')} and leave a few hours before the next one. Ten withdrawals in a row point to an address that made ten deposits.`,
+    },
+    {
+      name: 'New deposit',
+      text: `For a new deposit, continue here after Load. Install ${toolLink('ublockOrigin')} in Firefox and add \`*$3p,from=localhost,to=~ethereum-rpc.publicnode.com\` under My filters, then choose Apply changes. Otherwise each server sees that you run a local copy, which can tie your withdrawal to your deposit.`,
       outside: true,
     },
     {
@@ -204,15 +221,6 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
       name: 'Wait',
       text: A.wait,
       randomWait: true,
-    },
-    {
-      name: 'Connect Tor',
-      text: `In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`localhost:8080, .localhost:8080\`. This lets it read your local copy, while everything else goes through Tor. Clear the setting after your withdrawal, since any website can use it to detect your IPFS node.`,
-      outside: true,
-    },
-    {
-      name: 'Withdraw',
-      text: `Open \`${address}\` in ${toolLink('torBrowser')} without a wallet and paste one note. If the app says "There is no related deposit", stop and wait again. Otherwise pick a relayer with the settings icon above the note and withdraw to a fresh address in a separate wallet.`,
     },
   ]
 }

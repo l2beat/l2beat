@@ -1,6 +1,8 @@
 # Requests of the local copy
 
-Tested on 24 December 2026 with the [reviewed copy](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-app.md) served from `localhost:8080`. A proxy answered in place of The Graph and the relayers and passed RPC reads to a node. No deposit or withdrawal was sent.
+Tested on 24 December 2026 with the app's previous release, commit 4b1fbc4, served from `localhost:8080`. The current release 1d258f8 [changes only fee code](https://github.com/tornado-dao/classic-ui/compare/4b1fbc421fbee5b9450e61f455c47686d70bb18a...1d258f8ecdbe0c5240207233086a1a81c1cd499b) in `store/fees.js` and `store/metamask.js`. On 31 December we repeated the tests of The Graph with its [rebuilt files](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-app.md) and made-up deposits in Chromium. The app behaved the same.
+
+A proxy answered in place of The Graph and the relayers and passed RPC reads to a node. No deposit or withdrawal was sent.
 
 ## Origin header
 
@@ -11,7 +13,7 @@ A browser adds the address of the page to each request. For the local copy that 
 | Deposit, usual browser | The Graph, Pocket | the pool, the time, and for Pocket the depositing address |
 | Withdrawal, Tor Browser 16.0.4 | The Graph, Pocket or MEV Blocker, every registered relayer | the pool, the time and for the chosen relayer the withdrawal |
 
-The app [asks each registered relayer for its status](https://github.com/tornado-dao/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/store/relayer.js#L281-L293) when you open the Withdraw tab. It switches from Pocket to MEV Blocker when Pocket does not answer.
+The app [asks each registered relayer for its status](https://github.com/tornado-dao/classic-ui/blob/1d258f8ecdbe0c5240207233086a1a81c1cd499b/store/relayer.js#L281-L293) when you open the Withdraw tab. It switches from Pocket to MEV Blocker when Pocket does not answer.
 
 Setting `network.http.sendRefererHeader` and `network.http.sendOriginHeader` to 0 in Tor Browser removes `Referer` only. `ipfs routing findprovs -n 100 <CID>` found ten nodes that announce the copy. Nodes set up as we advise do not announce it, which leaves the number of users unknown.
 
@@ -30,7 +32,7 @@ The app does not use PublicNode by itself. The withdrawal session therefore reac
 3. Leave that deposit out of the answer. The app stops with "no related deposit" and asks nothing more.
 4. Leave out another deposit. The app continues as in step 2.
 
-The Graph can thus test one suspect per attempt. Only that user sees an error. With an own node set in the app, the deposits still come from The Graph.
+The Graph can thus test one suspect per attempt. With an own node set in the app, the deposits still come from The Graph.
 
 ## Newer deposits without The Graph
 
@@ -43,9 +45,15 @@ On 25 December 2026 we ran the app's own event update for the 0.1 ETH pool in Ch
 | blocked | node that rejects ranges past the newest block | 45,317 |
 | blocked | node that accepts them | 80,197, in 14 seconds |
 
-With a false answer the app reads only the blocks after the one The Graph names. When The Graph is blocked, the app [scans in steps](https://github.com/tornado-dao/classic-ui/blob/4b1fbc421fbee5b9450e61f455c47686d70bb18a/services/events.js#L352-L356) that end past the newest block. [Geth 1.17.12](https://github.com/ethereum/go-ethereum/blob/v1.17.12/eth/filters/api.go#L40) and [Nethermind 2.3.0](https://github.com/NethermindEth/nethermind/blob/2.3.0/src/Nethermind/Nethermind.JsonRpc/Modules/Eth/EthRpcModule.cs#L1164) reject the last step. The app then drops the whole scan.
+The app needs the newest deposits for older notes too. On 31 December it built the proof tree for a deposit from its own list while The Graph returned no newer ones. The pool did not know the root and the app stopped with "Invalid Root".
+
+With a false answer the app reads only the blocks after the one The Graph names. When The Graph is blocked, the app [scans in steps](https://github.com/tornado-dao/classic-ui/blob/1d258f8ecdbe0c5240207233086a1a81c1cd499b/services/events.js#L352-L356) that end past the newest block. [Geth 1.17.12](https://github.com/ethereum/go-ethereum/blob/v1.17.12/eth/filters/api.go#L40) and [Nethermind 2.3.0](https://github.com/NethermindEth/nethermind/blob/2.3.0/src/Nethermind/Nethermind.JsonRpc/Modules/Eth/EthRpcModule.cs#L1164) reject the last step. The app then drops the whole scan.
 
 Tornado CLI can [read deposits from an Ethereum node alone](https://github.com/tornado-dao/tornado-cli/blob/dcfa120d172d2dce4b543f9febe49b6b1c807c03/cli.js#L1533-L1549) and ends at the newest block.
+
+## Fee after switching the relayer
+
+On 31 December 2026 we pasted a 0.1 ETH note while a relayer with a fee of 0.35% was selected. The app offered 0.000509 ETH. Another relayer with 0.47% left this amount unchanged, also after pasting the same note over it. After clearing the field and pasting the note again the app offered 0.000635 ETH. A relayer refuses a fee below its own estimate.
 
 ## Withdrawal with Tornado CLI
 

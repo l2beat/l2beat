@@ -13,17 +13,13 @@ Each deposit has its own note, which the app shows once. Whoever holds the note 
 
 ### App
 
-The current release, `{{appCid}}`, builds from this [source commit](https://github.com/tornado-dao/classic-ui/tree/4b1fbc421fbee5b9450e61f455c47686d70bb18a).
+The current release, `{{appCid}}`, builds from this [source commit](https://github.com/tornado-dao/classic-ui/tree/1d258f8ecdbe0c5240207233086a1a81c1cd499b).
 
 Gateways like eth.limo also serve the app. A gateway can change the page and sees which of the app's lists of past deposits you download. A pinned copy in IPFS Desktop holds the app and all lists, about 150 MB.
 
 ### Network
 
-You can withdraw through a listed relayer without connecting a wallet. The relayer list, statistics and deposits newer than the app's lists come from The Graph, an indexing service, even with your own RPC endpoint.
-
-### Another app
-
-The Pay page of [tacit.finance](https://tacit.finance/pay/eth/) deposits into the four ETH pools and withdraws from them without the router. You can paste a note from the Tornado Cash app there. A paymaster contract pays the gas and takes its cost out of the note. The page works only while Tacit's servers answer. Tacit could also change it to copy your note and take the deposit.
+You can withdraw through a listed relayer without connecting a wallet. The app's lists end on 18 December 2025. Newer deposits, the relayer list and statistics come from The Graph, an indexing service, even with your own RPC endpoint.
 
 ### Fees
 
@@ -31,6 +27,6 @@ The pools charge no fee. Relayers take their fee from the withdrawal. Each withd
 
 ### Anonymity set
 
-Each pool has its own set: every address that deposited that token and amount. The pool does not show which of these deposits are already withdrawn.
+Each pool has its own set: every address that deposited that token and amount. The pool does not show which of these deposits are already withdrawn. When others leave for fresh addresses, your crowd stays the same.
 
 Five more ETH pools from 0.01 to 30 ETH, deployed in 2026, run the same code. No vote has added them to the router's list. The app does not offer them and few deposits use them.
