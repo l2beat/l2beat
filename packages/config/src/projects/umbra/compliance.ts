@@ -2,7 +2,7 @@ import { definePrivacyCompliance } from '../../common/privacyCompliance'
 
 // app.umbra.cash serves this commit and shows it in its footer.
 const UMBRA =
-  'https://github.com/ScopeLift/umbra-protocol/blob/53ed4af5e575919680a4e70c1a090feafe365275/'
+  'https://github.com/ScopeLift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/'
 
 const SCREENING_LISTS = {
   title: 'The hardcoded blocklists and the Chainalysis sanctions oracle',

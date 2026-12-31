@@ -1,6 +1,6 @@
 # Registered Umbra accounts
 
-At [Ethereum block 26,696,515](https://etherscan.io/block/26696515) on 23 December 2026, 12,054 accounts had registered keys. In the preceding 90 days 360 accounts registered.
+At [Ethereum block 26,752,000](https://etherscan.io/block/26752000) on 31 December 2026, 12,055 accounts had registered keys. In the preceding 90 days 82 accounts registered.
 
 ## Count the accounts
 
@@ -16,11 +16,11 @@ The withdrawal can narrow the set. [Kovács and Seres](https://arxiv.org/html/23
 
 ## Assets in use
 
-Read the `Announcement` events of [Umbra](https://etherscan.io/address/0xFb2dc580Eed955B528407b4d36FfaFe3da685401) from block 12,343,914 to block 26,696,515. The topic is `0x29877766fa2bfe3b90008d6d92f965eca91cbc5757ed775740e460799fb92219`. The second indexed argument is the asset, with `0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE` for ETH.
+Read the `Announcement` events of [Umbra](https://etherscan.io/address/0xFb2dc580Eed955B528407b4d36FfaFe3da685401) from block 12,343,914 to block 26,752,000. The topic is `0x29877766fa2bfe3b90008d6d92f965eca91cbc5757ed775740e460799fb92219`. The second indexed argument is the asset, with `0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE` for ETH.
 
 | Period | Payments | ETH | USDT | USDC |
 | --- | --- | --- | --- | --- |
-| Since deployment | 25,778 | 23,883 (93%) | 802 | 747 |
-| Last 90 days, from block 26,050,748 | 644 | 436 (68%) | 156 | 43 |
+| Since deployment | 25,784 | 23,883 (93%) | 808 | 747 |
+| Last 90 days, from block 26,106,381 | 371 | 157 (42%) | 162 | 43 |
 
-The ratings cover ETH for that reason.
+The ratings cover ETH, the asset of most payments since deployment.

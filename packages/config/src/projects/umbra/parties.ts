@@ -26,9 +26,9 @@ export const umbraParties = defineParties({
       text: 'If you withdraw to a fresh address, your payment could belong to any of about 12,000 registered accounts. A 2023 study traced 48.5% of withdrawals. Nearly all of those went to a registered address.',
       sources: [
         {
-          title: '12,054 accounts registered by 23 December 2026',
+          title: '12,055 accounts registered by 31 December 2026',
           url: VERIFICATION + 'verificationSteps-anonymity.md',
-          checked: '2026-12-24',
+          checked: '2026-12-31',
         },
         {
           title:
@@ -54,7 +54,7 @@ export const umbraParties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: 'A changed page can copy your spending key.',
+      text: 'ScopeLift can change the page and copy your spending key.',
       improvement: RELEASE,
       sources: [
         {
@@ -70,7 +70,6 @@ export const umbraParties = defineParties({
     privacy: {
       sentiment: 'bad',
       text: "ScopeLift's indexer learns your registered address. Its API learns the address you withdraw to. The chain shows which payment went there.",
-
       improvement: {
         to: 'good',
         text: 'Download every announcement since the contract was deployed and give no server the registered address. Check stealth balances and broadcast withdrawals over a separate IP-hiding route.',
@@ -104,7 +103,6 @@ export const umbraParties = defineParties({
     safety: {
       sentiment: 'warning',
       text: "The payer's RPC provider can return false public keys and redirect one payment before you notice. Your own provider can quote a false gas price and burn one withdrawal as fees.",
-
       improvement: {
         to: 'good',
         text: "Put the payee's public keys in the app's payment links and pay them without a lookup. Refuse a gas cost above the one the user has seen.",
@@ -151,7 +149,7 @@ export const umbraParties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking elliptic curves opens every announcement and links past payments.',
+      text: "Breaking secp256k1, the curve of Ethereum's keys, links every past payment to its recipient.",
       improvement:
         'Deploy a registry and payment contract with post-quantum keys that do not come from a wallet signature. Reach 1,000 registered accounts there.',
       sources: [
