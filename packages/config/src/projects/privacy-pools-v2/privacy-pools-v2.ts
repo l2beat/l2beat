@@ -34,6 +34,7 @@ import {
   privacyPoolsV2Advice,
   privacyPoolsV2Parties,
   REFERENCE_APP,
+  RISK_NOTICE,
 } from './parties'
 
 const discovery = new ProjectDiscovery('privacy-pools-v2')
@@ -150,6 +151,16 @@ export const privacyPoolsV2: BaseProject = {
     badges: [],
   },
   milestones: [
+    {
+      // v1 took no new deposits from 17:24 UTC. Website v1.10.1 (16:11 UTC)
+      // added "Move from v1". The second verifier has no date.
+      title: '0xbow warns of the BN254 risk in v2',
+      url: RISK_NOTICE,
+      date: '2026-12-31T00:00:00Z',
+      description:
+        '0xbow ends deposits into v1 and says v2 carries the same risk until a second verifier is live.',
+      type: 'general',
+    },
     {
       // Website v1.0.0 CHANGELOG: "First public release of the Privacy Pools
       // v2 web app, live at https://privacypools.com". v1 moved to

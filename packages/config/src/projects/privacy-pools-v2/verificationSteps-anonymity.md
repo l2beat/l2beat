@@ -1,21 +1,21 @@
 # Crowd at 0.1 ETH
 
-At [Ethereum block 26,696,515](https://etherscan.io/block/26696515) on 23 December 2026, 201 addresses had deposited at least 0.1 ETH. This leaves out addresses that got at least 90% of their funds back.
+At [Ethereum block 26,751,900](https://etherscan.io/block/26751900) on 31 December 2026, 229 depositors had deposited at least 0.1 ETH. This leaves out addresses that got at least 90% of their funds back.
 
 | Asset | Deposit of at least | Depositing addresses | Without round trips |
 | --- | --- | ---: | ---: |
-| ETH | 0.1 ETH | 224 | 201 |
-| ETH | 1 ETH | 111 | 99 |
-| ETH | 10 ETH | 25 | 22 |
-| USDC | 200 USDC | 142 | 134 |
-| USDT | 200 USDT | 52 | 47 |
+| ETH | 0.1 ETH | 252 | 229 |
+| ETH | 1 ETH | 128 | 115 |
+| ETH | 10 ETH | 30 | 26 |
+| USDC | 200 USDC | 162 | 152 |
+| USDT | 200 USDT | 58 | 53 |
 
 All of these deposits fall in the last 90 days.
 
 ## Count the addresses
 
 1. Read the `Deposited` events of the [PoolVault](https://etherscan.io/address/0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed#code) up to the pinned block. Drop a deposit when its transaction also emits `Transacted`. That is a swap of private notes.
-2. Take the transaction sender as the depositor. For an ERC-4337 transaction take the sender in `UserOperationEvent`.
+2. Take the transaction sender as the depositor. For an ERC-4337 transaction take the sender in `UserOperationEvent`. A deposit moved from v1 names no depositor, since a contract makes it. Its transaction also emits `Withdrawn` of a v1 pool. Count each of the three of at least 0.1 ETH as one depositor.
 3. Take `_underlyingIn` from the router's `Deposited` event. Without that event, call `convertToAssets` on the share token at the deposit block. Count distinct depositors with one deposit of at least the row's amount.
 4. For each address sum its deposits and what came back through the events below. Leave out an address that got back at least 90%.
 
@@ -29,4 +29,4 @@ The count is an upper bound. Only approved deposits give cover. The approved lis
 
 ## Choice of asset
 
-Up to the pinned block 1,999 transactions spent private notes. 1,008 withdrew ETH, the largest group. 78 swapped into another pool asset.
+Up to the pinned block 2,186 transactions spent private notes. 1,083 withdrew ETH, the largest group. 85 swapped into another pool asset.

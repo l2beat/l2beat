@@ -1,24 +1,25 @@
+import { BN254_ADVISORY_SOURCE } from '../../common/bn254Advisory'
 import { curvePower, defineParties, futureBreak } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
 
 export const REFERENCE_APP = {
   name: 'Privacy Pools release bundle',
-  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.9.1',
+  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.10.0',
   since: '2026-11-18',
-  version: '1.9.1',
+  version: '1.10.0',
   delivery: {
     type: 'pinned',
     pin: {
       type: 'ipfs',
-      cid: 'bafybeieh6rzy7ey7yeh34dedcbeyisorgx2cpbqzcgbayllod36l53jbpa',
+      cid: 'bafybeifzyflewh553bj7zsjhgvqopqvfewruezletlv3cqo2ruu7borf7m',
     },
     rebuild:
-      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/docs/static-releases.md',
+      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/2ade6a0790ee6b8bd7c670453030df1eac9ff5c6/docs/static-releases.md',
   },
   source: {
     repository: 'https://github.com/0xbow-io/privacy-pools-website-v2',
-    commit: '3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34',
+    commit: '2ade6a0790ee6b8bd7c670453030df1eac9ff5c6',
   },
   checkedApps: [
     {
@@ -41,6 +42,10 @@ const SDK = `${MONOREPO_REPOSITORY}/blob/c06c4b984da848cf517ee4a3e9b933d3188c06e
 const VERIFICATION =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/'
 
+/** 0xbow on the BN254 warning, 31 December 2026. */
+export const RISK_NOTICE =
+  'https://0xbow.io/blog/pqai-update-privacy-pools-v1-deposits-frozen-v2-migration-live'
+
 const RELEASE = {
   section: 'reference-app',
   title: 'Release hash and rebuild',
@@ -53,26 +58,26 @@ export function privacyPoolsV2Parties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'About 200 addresses have deposited enough for the same 0.1 ETH withdrawal. 0xbow reports 13 deposits on Ethereum as declined and 2 as undecided, which give no cover.',
+        text: 'About 230 addresses have deposited enough for the same 0.1 ETH withdrawal. 0xbow reports 16 deposits on Ethereum as declined and 4 as undecided, which give no cover.',
         improvement: {
           to: 'good',
           text: 'Reach 1,000 approved depositors of at least 0.1 ETH.',
         },
         sources: [
           {
-            title: 'Depositors by asset to block 26,696,515',
-            checked: '2026-12-24',
+            title: 'Depositors by asset to block 26,751,900',
+            checked: '2026-12-31',
             url: VERIFICATION + 'verificationSteps-anonymity.md',
           },
           {
             title: "0xbow's feed of declined deposits",
             url: 'https://api-v2.0xbow.io/labels/rejected?chainId=1',
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
           {
             title: "0xbow's feed of undecided deposits",
             url: 'https://api-v2.0xbow.io/labels/poi-required?chainId=1',
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
         ],
       },
@@ -94,15 +99,15 @@ export function privacyPoolsV2Parties(multisig: string) {
       who: "0xbow's relayer and data feeds, public RPC endpoints",
       privacy: {
         sentiment: 'bad',
-        text: 'Each request to 0xbow names the release bundle, which had five downloads on GitHub by 24 December 2026. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
+        text: 'Your browser names the release bundle in each request to 0xbow. GitHub counted four downloads of it by 31 December 2026. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
         improvement: {
           to: 'good',
-          text: 'Send every request through the built-in Nym client from the first load. Ship that client in the bundle, since its download names the bundle to other servers.',
+          text: 'Turn on the built-in Nym client by default, in the bundle and on privacypools.com. Ship it with the app and drop its online version check.',
         },
         sources: [
           {
             title: 'App markers in requests',
-            checked: '2026-12-24',
+            checked: '2026-12-31',
             url:
               VERIFICATION +
               'verificationSteps-network.md#app-markers-in-requests',
@@ -120,7 +125,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         sources: [
           {
             title: 'Hosts of the approved list',
-            checked: '2026-12-24',
+            checked: '2026-12-31',
             url:
               VERIFICATION +
               'verificationSteps-recovery.md#hosts-of-the-approved-list',
@@ -195,7 +200,7 @@ export function privacyPoolsV2Parties(multisig: string) {
     },
     codebreaker: {
       privacy: futureBreak({
-        text: 'Breaking elliptic curves opens the notes of every registered account and links its withdrawals to its deposits.',
+        text: 'Breaking Curve25519 opens the notes of every registered account and links its withdrawals to its deposits.',
         improvement:
           "Encrypt a user's own notes with a symmetric key from a random account secret. Encrypt deposit data to a post-quantum key of 0xbow. Reach 1,000 depositors who use both.",
         sources: [
@@ -216,9 +221,25 @@ export function privacyPoolsV2Parties(multisig: string) {
           },
         ],
       }),
-      safety: curvePower(
-        'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the vault.',
-      ),
+      safety: {
+        ...curvePower(
+          'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the vault. The second check that 0xbow announced is not live.',
+        ),
+        sources: [
+          BN254_ADVISORY_SOURCE,
+          {
+            title: '0xbow: the same risk applies to funds in v2',
+            url: RISK_NOTICE,
+            checked: '2026-12-31',
+          },
+          { section: 'trusted-setups' },
+        ],
+        // The change 0xbow has announced. It earns yellow, as for refunds of zk.money v5.
+        improvement: {
+          to: 'warning',
+          text: 'Release the second verifier, an enclave that checks every payout itself before the vault pays. Let anyone rebuild the code it runs.',
+        },
+      },
     },
   })
 }

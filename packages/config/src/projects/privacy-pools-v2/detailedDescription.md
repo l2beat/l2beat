@@ -2,6 +2,10 @@ You deposit ETH, USDC or USDT and earn yield on Aave. When you send, swap or wit
 
 0xbow runs the website and the only relayer in the app. As the association set provider (ASP) it also keeps a list of deposits that can move privately, the approved list. It can leave a deposit out or remove it later. A multisig can upgrade every core contract without delay. Your deposit goes into Aave and the pool holds yield shares for it.
 
+### BN254 risk
+
+The proofs rest on the elliptic curve BN254. The Ethereum Foundation [advises](https://blog.ethereum.org/2026/12/06/bn254-security-warning) treating it as insecure. For this reason 0xbow ended deposits into [Privacy Pools v1](/privacy/projects/privacy-pools) on 31 December 2026 and offered to move them here. 0xbow plans a second verifier, an enclave that checks each transaction on its own. "It isn't live yet, and until it is the same risk applies to funds in v2", [0xbow writes](https://0xbow.io/blog/pqai-update-privacy-pools-v1-deposits-frozen-v2-migration-live). It tells users who want to avoid this risk to withdraw to their own wallet until then.
+
 ### Architecture
 
 A note is a private record of value in one asset, owned by an Ethereum address. The PoolVault holds all assets, the tree of note hashes (state tree) and the marks of spent notes (nullifiers). For each account the Keystore records a public viewing key, a hash of the key behind its nullifiers and the policy that authorizes its spends. The ASPRegistry holds the root of the approved list. Assets enter as yield shares, ppETH, ppUSDC and ppUSDT, which wrap Aave v3 deposits.
@@ -14,33 +18,33 @@ Each deposit gets a label, a private ID that every note made from those funds in
 
 1. **Register**: Two transactions add your account and your public viewing key to the Keystore.
 2. **Deposit**: A router contract supplies your assets to Aave and deposits the shares. Your address and the amount are public.
-3. **Approval**: 0xbow adds the hash of your label to its list on IPFS and posts the root onchain. 0xbow [says](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/config/landing-content.tsx#L45) this often takes an hour. The longest wait we measured was [nine days](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#approval-times).
+3. **Approval**: 0xbow adds the hash of your label to its list on IPFS and posts the root onchain. 0xbow [says](https://github.com/0xbow-io/privacy-pools-website-v2/blob/2ade6a0790ee6b8bd7c670453030df1eac9ff5c6/config/landing-content.tsx#L45) this often takes an hour. The longest wait we measured was [nine days](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#approval-times).
 4. **Send**: Your proof spends notes and returns change. The payee gets one encrypted note per label. The relayer's fee is public and shows the asset.
 5. **Withdraw**: The relayer submits your proof. The router redeems the shares and pays your chosen address, minus the fee.
 
 ### Payments
 
-The app takes a payee's viewing key from 0xbow's feed [without checking it](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/services/viewing-key-cache.ts#L276-L312) against the Keystore. With a false key 0xbow could read the payment. Swapping into another asset first gives your funds a new label, which the payee cannot tie to your first deposit.
+The app takes a payee's viewing key from 0xbow's feed [without checking it](https://github.com/0xbow-io/privacy-pools-website-v2/blob/2ade6a0790ee6b8bd7c670453030df1eac9ff5c6/services/viewing-key-cache.ts#L276-L312) against the Keystore. With a false key 0xbow could read the payment. Swapping into another asset first gives your funds a new label, which the payee cannot tie to your first deposit.
 
 To pay someone without an account, you send them a claim link. Until they use it, neither of you can move the funds.
 
 ### Keys
 
-All keys come from one wallet signature or a passkey. The app can export the signature as your account key and sign in with it without a wallet. [Passkey accounts](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/components/sdk-provider.tsx#L4009-L4041) have no such key. Whoever has your private viewing key can read payments sent to your registered address. If you replace the key that authorizes your spends, the old one stays valid for {{rootLiveness}}.
+All keys come from one wallet signature or a passkey. The app can export the signature as your account key and sign in with it without a wallet. [Passkey accounts](https://github.com/0xbow-io/privacy-pools-website-v2/blob/2ade6a0790ee6b8bd7c670453030df1eac9ff5c6/components/sdk-provider.tsx#L4032-L4062) have no such key. Whoever has your private viewing key can read payments sent to your registered address. If you replace the key that authorizes your spends, the old one stays valid for {{rootLiveness}}.
 
 Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#payments-that-need-a-backup) if you request payment without a registered viewing key or leave "Include my wallet address" unchecked. The account key alone cannot restore those payments.
 
 ### App
 
-The rated app is the website's release bundle v1.9.1, loaded by its IPFS hash. On privacypools.com you blend in with more visitors, but 0xbow can change the page and take your account key and funds. The bundle contains 0xbow's SDK 1.2.0, which rebuilds byte for byte from its [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0).
+The rated app is the website's release bundle v1.10.0, loaded by its IPFS hash. On privacypools.com you blend in with more visitors, but 0xbow can change the page and take your account key and funds. The bundle contains 0xbow's SDK 1.2.0, which rebuilds byte for byte from its [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0).
 
-The app still shows a notice that deposits into Aave pools are paused. They have worked again [since 30 October 2026](https://etherscan.io/tx/0x716f5348bb484a80a407d202bf5dc86e2d9f6d08dc9661120265052db3cd45b5#eventlog).
+The app still shows a notice that deposits into Aave pools are paused. They have worked [since 30 October 2026](https://etherscan.io/tx/0x716f5348bb484a80a407d202bf5dc86e2d9f6d08dc9661120265052db3cd45b5#eventlog).
 
 ### Network
 
 The app reads the chain from public endpoints, on Ethereum from PublicNode. You can set your own. It downloads the pool's full event history and the approved list from 0xbow.
 
-With [Nym](https://github.com/0xbow-io/privacy-pools-website-v2/blob/3a8dd5d548ff88b8ad2282d5f42bd8b29272ea34/config/tor.ts#L130-L140) turned on, these requests leave through a mixnet. Three requests still go out directly: a version check at PublicNode, the download of Nym's client from the file host jsDelivr and the lookup of Nym's nodes. Each release accepts one version of that client. When Nym updates it, the option stops until the next release. Each new browser profile starts without the option and contacts 0xbow directly. NymVPN hides all traffic of the computer from the first request.
+With [Nym](https://github.com/0xbow-io/privacy-pools-website-v2/blob/2ade6a0790ee6b8bd7c670453030df1eac9ff5c6/config/tor.ts#L130-L140) turned on, these requests leave through a mixnet and no longer name the release bundle. At each load three requests still go out directly: a version check at PublicNode, the download of Nym's client from the file host jsDelivr and the lookup of Nym's nodes. When Nym updates its client, the option stops until the next release. Each new browser profile starts without the option and contacts 0xbow directly. NymVPN hides your IP address from the first request.
 
 ### Swaps and yield
 
