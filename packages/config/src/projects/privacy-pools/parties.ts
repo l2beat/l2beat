@@ -230,7 +230,7 @@ export function privacyPoolsParties(multisig: string) {
 export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Website deposits',
-    text: `Most deposits were made on v1.privacypools.com. If yours was too, these two sentences replace the other steps. If you use a wallet there, first choose "Download Recovery Phrase" in the menu. Then open the page in ${toolLink('torBrowser')}, choose "Use a recovery phrase" and withdraw to a fresh address without connecting a wallet.`,
+    text: `For a deposit made on v1.privacypools.com, follow only this step. If you use a wallet there, first choose "Download Recovery Phrase" in the menu. Then open the page in ${toolLink('torBrowser')}, choose "Use a recovery phrase" and withdraw to a fresh address without connecting a wallet.`,
     outside: true,
   },
   {

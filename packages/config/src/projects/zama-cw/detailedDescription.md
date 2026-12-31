@@ -16,7 +16,7 @@ The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fu
 
 ### App
 
-Before every transaction, the app sends your address to Zama, which has the analytics company [Elliptic](https://www.zama.org/legal/zama-app-privacy-notice) screen it. The app sends encrypted amounts and decryption requests through Zama's relay to the Gateway, a separate blockchain. Other clients need an [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) for the relay. The relay also tells the app where to load the two public files that encrypt your amounts. Ethereum stores their hashes. Any client can check a copy from another source. In vaults with a campaign of the reward service Merkl, the deposit form shares your vault balance with it [unless you opt out](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim).
+Before every transaction, the app sends your address to Zama, which has the analytics company [Elliptic](https://www.zama.org/legal/zama-app-privacy-notice) screen it. The app sends encrypted amounts and decryption requests through Zama's relay to the Gateway, a separate blockchain. Other clients need an [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) for the relay. The relay also names the two public files that encrypt your amounts. The app compares them with hashes stored on Ethereum and stops if they differ. In vaults with a campaign of the reward service Merkl, the deposit form shares your vault balance with it [unless you opt out](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim).
 
 ### Yield vaults
 

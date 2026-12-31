@@ -32,18 +32,28 @@ Read `contractAddress` and `userAddress` from each `VerifyProofRequest`. Use the
 
 ## Check the hosted client
 
-The [app](https://app.zama.org/) changes between deployments. These checks use scripts saved on 16 December 2026. To repeat them, search the loaded scripts for the expressions below. Compare the SHA-256 of each response body before formatting the JavaScript. A later deployment may remove the files.
+The [app](https://app.zama.org/) changes between deployments. These checks use the scripts of deployment `dpl_2oruv9hf4Y9RAWtRWL1Z2Ra7Wskp`, saved on 31 December 2026. To repeat them, search the loaded scripts for the expressions below. Compare the SHA-256 of each response body before formatting the JavaScript. A later deployment may remove the files.
 
 | Script under `/_next/static/immutable/chunks/` | SHA-256 |
 | --- | --- |
-| [2qr3bc5e4-xfl.js](https://app.zama.org/_next/static/immutable/chunks/2qr3bc5e4-xfl.js) | `245c82e96216dfb2e539d60b9807edc6755a2f9ecf03857c00171a33e9550660` |
-| [1fuixkinxkmy-.js](https://app.zama.org/_next/static/immutable/chunks/1fuixkinxkmy-.js) | `8a9b2cb59e14954559fbdcf1d95c0f8a7fe638f666ac182136b5d33d825ee663` |
-| [2ib079qtygbl0.js](https://app.zama.org/_next/static/immutable/chunks/2ib079qtygbl0.js) | `b22a7aa811228348c5ada0f1079e2d8b7847ce1add5f00cf40d5b491df0df922` |
+| [14vj8wzyv0qns.js](https://app.zama.org/_next/static/immutable/chunks/14vj8wzyv0qns.js) | `b92f3b4b6f20485d10e6e9f2b9e69f928e5b5e6957d38f726a3a7672326c9db3` |
+| [3nvjy857dsspw.js](https://app.zama.org/_next/static/immutable/chunks/3nvjy857dsspw.js) | `e8b4d5aded00731e4a2c0e4acb6131f5d48288ed8af016bf02ad956ec52825c4` |
+| [2f8a130mdmafa.js](https://app.zama.org/_next/static/immutable/chunks/2f8a130mdmafa.js) | `48f55ed94271dd68cc706fb8f04711c3286c77c428678178e1a9970d7fc0fb6c` |
+| [2t25xfhnxd4_1.js](https://app.zama.org/_next/static/immutable/chunks/2t25xfhnxd4_1.js) | `f02f48c82743c30869a2d9d9af9c51b65f616592780093d830b5bbd38e53249c` |
 
 1. Find `/api/screening/` in the first script. The app appends the lowercased wallet address and checks the response. The same script handles the `ScreeningBlocked` result.
 2. Find `/api/relayer/` in the second script. The app builds the relay URL using its own host and the chain ID.
 3. Find `fetchCoprocessorSignatures` in the third script. The SDK reads `getInputHandles()` from the local proof before asking the relay for signatures. Follow the request to `v2/input-proof`.
 4. Find `Unexpected handles list sizes`. The SDK rejects a reply with the wrong length, then checks each handle’s `bytes32Hex` against its local counterpart in order. A different handle stops the transfer. This check depends on running the reviewed code.
+
+## Check of the encryption key
+
+The app gets the public key and the reference string from the relay and compares both with hashes on Ethereum. Zama's server answers both requests.
+
+1. In the second script, the object with `/api/relayer/` also sets `network` to `viemChain.rpcUrls.default.http[0]`. The fourth script sets that address to `/api/rpc/1` on the app's own host.
+2. The [SDK](https://github.com/zama-ai/sdk/blob/08b97711e611cc7d555b2fdb1cdeff80e5b90164/packages/sdk/src/relayer/fhevm-relayer.ts#L117-L130) reads Ethereum through `network`. Its [key check](https://unpkg.com/@fhevm/sdk@0.13.9/core/key/verifyFheEncryptionKeyBytes-p.ts) asks the `KMSGeneration` contract for the active IDs and hashes. A mismatch throws an error before the app encrypts anything.
+3. On 31 December 2026 we connected an empty wallet and opened the pages for sending, unwrapping and vaults. The page sent every blockchain read to `/api/rpc/1`, including the lookup of an ENS name. It loads the key with the first encryption, which an empty wallet does not reach.
+4. We ran `@fhevm/sdk` 0.13.9 against a server on our own machine that played both endpoints. It served a key and a reference string that we made with `node-tfhe` 1.5.3. With the true hashes, the SDK stopped with `FHE public key digest mismatch`. With the hashes of our own files, it encrypted 1 cUSDC under our key and sent the result to `v2/input-proof`. No request reached Zama.
 
 ## Check the encryption materials
 

@@ -5,6 +5,7 @@ import type { PrivacyAdviceStep } from '../../types'
 const RECOVERY =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md'
 const HOSTED_CLIENT = RECOVERY + '#check-the-hosted-client'
+const KEY_CHECK = RECOVERY + '#check-of-the-encryption-key'
 const OZ =
   'https://github.com/OpenZeppelin/openzeppelin-confidential-contracts/blob/23ba15402346027f2416667acbb1e741179f8485/contracts/token/ERC7984/'
 const SDK =
@@ -33,7 +34,6 @@ export function zamaCwParties(v: {
       privacy: {
         sentiment: 'warning',
         text: 'The amounts you wrap and unwrap are public and limit what you can have paid. A new address that wraps 100 USDC and receives nothing pays at most 100 cUSDC.',
-
         improvement: {
           to: 'good',
           text: 'Let users wrap and unwrap through a shared pool that hides which cUSDC account an amount belongs to. Reach 1,000 users in it.',
@@ -78,18 +78,23 @@ export function zamaCwParties(v: {
       },
     },
     servers: {
-      who: "Zama's relay and address screening, blockchain read providers",
+      who: 'Zama, for the relay, blockchain reads and address screening',
       privacy: {
-        sentiment: 'UnderReview',
-        text: "The app encrypts the amount on your device with files that Zama's relay names. It checks them against Ethereum. We have not confirmed whose server answers that check.",
+        sentiment: 'bad',
+        text: "Zama can give your browser a false encryption key and read the amount you send. The app checks the key against Ethereum only through Zama's own server. A payment with a false key fails.",
+        improvement: {
+          to: 'good',
+          text: "Read the hashes of the key through the user's wallet, which the SDK already supports, or fix them in the app's code.",
+        },
         sources: [
           {
-            title: 'Encryption in the browser',
-            url: SDK + 'worker/encrypt.worker.ts#L118-L134',
+            title: "Zama's server names the key and answers its check",
+            url: KEY_CHECK,
+            checked: '2026-12-31',
           },
           {
-            title: 'Transfer input sent to the relay',
-            url: HOSTED_CLIENT,
+            title: 'The SDK reads through the connection the app chooses',
+            url: SDK + 'relayer/fhevm-relayer.ts#L117-L130',
           },
         ],
       },
@@ -98,7 +103,7 @@ export function zamaCwParties(v: {
         text: 'Zama screens your address and can refuse it. Your own client can send requests straight to the Gateway, the blockchain Zama uses for them, and pay the fees in ETH and ZAMA.',
         improvement: {
           to: 'good',
-          text: "Release an app that skips Zama's screening and relay and submits to the Gateway itself.",
+          text: 'Add a mode to the SDK that submits to the Gateway without the relay. Release an app with it that skips the screening.',
         },
         sources: [
           {
@@ -113,7 +118,7 @@ export function zamaCwParties(v: {
       },
       safety: {
         sentiment: 'good',
-        text: 'The relay cannot change the amount. The app computes the identifier of each encrypted amount itself and rejects a different one.',
+        text: "Zama's relay cannot change the amount. The app computes the identifier of each encrypted amount itself and rejects a different one. You enter the recipient's address, since Zama's server looks up ENS names.",
         sources: [
           {
             title:
@@ -180,7 +185,7 @@ export function zamaCwParties(v: {
     },
     codebreaker: {
       privacy: futureBreak({
-        text: 'Breaking elliptic curves reveals your wallet key and the governance keys. With either, an attacker can ask the operators to decrypt your past amounts.',
+        text: 'Breaking secp256k1, the curve of Ethereum wallets, reveals your key and the governance keys. With either, an attacker can ask the operators to decrypt your past amounts.',
         improvement:
           'Let each permission to decrypt a past amount expire. Keep governance from granting new ones for past amounts.',
         sources: [
@@ -224,11 +229,11 @@ export function zamaCwParties(v: {
 export const zamaCwAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Reject the prompt "Help us improve the app", which asks to share analytics with Google Analytics and Sentry. Sign in with an address that has past transactions on Ethereum, since Zama's screening refuses unused ones.`,
+    text: 'Reject the prompt "Help us improve the app". It shares how you use the app with Google Analytics and Sentry.',
   },
   {
     name: 'Pay',
-    text: 'Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Skip swaps, since the app sends Zama the amount in clear text to get a quote. Before a vault deposit, turn off "Eligible for ZAMA rewards", which shares your balance with Merkl.',
+    text: 'Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Enter the address of the recipient instead of an ENS name. Skip swaps, since the app sends Zama the amount in clear text to get a quote. Before a vault deposit, turn off "Eligible for ZAMA rewards", which shares your balance with Merkl.',
   },
   {
     name: 'Unwrap',
