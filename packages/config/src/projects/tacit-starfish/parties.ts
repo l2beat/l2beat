@@ -142,8 +142,8 @@ export const tacitStarfishParties = defineParties({
           url: SRC + 'build/tacit-v2-dapp/README.md?plain=1#L71',
         },
         {
-          title: 'A leader needs provers on large machines',
-          url: SRC + 'docs/STARFISH-SELF-HOST.md?plain=1#L183-L185',
+          title: "Tacit's leader proves on 96 cores and a GPU",
+          url: SRC + 'dapp/starfish/leaders/index.html#L464-L468',
         },
       ],
     },
@@ -177,7 +177,7 @@ export const tacitStarfishParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'If leaders skip your payment, you can post it to Ethereum from the page. After 80 minutes anyone with a large server can produce the block that includes it. The 2/5 multisig can end new deposits.',
+      text: 'If leaders skip your payment, you can post it to Ethereum from the page. After 80 minutes anyone with 96 processor cores and a large GPU can produce the block that includes it. The 2/5 multisig can end new deposits.',
       improvement: {
         to: 'good',
         text: 'In the next chain, let users settle an overdue payment on Ethereum with the proof from their own device. Give no one the power to end deposits.',
@@ -188,8 +188,9 @@ export const tacitStarfishParties = defineParties({
           title: 'backlogged: FORCE_DELAY (1 hour) plus WINDOW (20 minutes)',
         },
         {
-          title: 'The page posts a payment that no leader takes',
-          url: SRC + 'docs/STARFISH-SELF-HOST.md?plain=1#L118-L123',
+          title: 'A posted withdrawal and a new leader, tested without proofs',
+          url: VERIFICATION + 'verificationSteps-recovery.md',
+          checked: '2026-12-31',
         },
         { section: 'upgrades-and-governance' },
       ],
