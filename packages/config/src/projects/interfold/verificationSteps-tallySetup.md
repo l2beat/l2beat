@@ -27,7 +27,7 @@ The public totals are in the `PlaintextOutputPublished` event of the [Interfold 
 | [2026-10-19](https://etherscan.io/tx/0x687161e76146a9f223176a64992e93132cd988bd44f9543559e0301a41ef54c6#eventlog) | 72 | 53 | 579055, 0, 0 |
 | [2026-10-21](https://etherscan.io/tx/0x27250151215568eefedbf0242cf7e406b6eaf6e4496bb608edb36dce568ceef4#eventlog) | 57 | 52 | 497103, 800, 0 |
 
-No later vote took place before 2026-12-24.
+No later vote took place up to block 26,752,138 on 2026-12-31.
 
 ## Seats per draw
 

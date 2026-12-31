@@ -3,7 +3,7 @@ import { curvePower, defineParties } from '../../common/parties'
 import type { PrivacyAdviceStep } from '../../types'
 
 const GOV =
-  'https://github.com/theinterfold/the-interfold-governance/blob/79c39e5c24d082b8556f15298236d98ed4cfcff4/'
+  'https://github.com/theinterfold/the-interfold-governance/blob/5a348e8be148c2963a6f3ffd21615b424b2fd246/'
 const CRISP =
   'https://github.com/theinterfold/CRISP/blob/5f3ddfd895fa968a46df8928039c913a9f62a754/'
 const INTERFOLD =
@@ -72,10 +72,10 @@ export function interfoldParties(v: {
       who: "Interfold's CRISP server and blockchain read endpoints",
       privacy: {
         sentiment: 'bad',
-        text: "Interfold's server gives your browser the key that encrypts your ballot. With a false key Interfold can read your choice. Your ballot then does not count, and the same server can hide that from you.",
+        text: "Interfold's server can give your browser a false encryption key and read your choice. The same server answers the app's check of that key. It can also hide that your ballot then does not count.",
         improvement: {
           to: 'good',
-          text: "Publish a release with a setting for the user's own node.",
+          text: "Add a setting for the user's own node to the app.",
         },
         sources: [
           {
@@ -96,10 +96,10 @@ export function interfoldParties(v: {
       },
       liveness: {
         sentiment: 'bad',
-        text: "The app reads the blockchain only through Interfold's two endpoints. To use your own node you have to build the app yourself. With a false key the endpoints can also void your ballot and hide that from you.",
+        text: "The app reads the blockchain only through Interfold's two endpoints. To use your own node you have to build the app yourself. The endpoints can also void your ballot with a false key and hide the failure.",
         improvement: {
           to: 'good',
-          text: "Publish a release with a setting for the user's own node.",
+          text: "Publish a release on IPFS with a setting for the user's own node.",
         },
         sources: [
           {
@@ -209,7 +209,7 @@ export function interfoldParties(v: {
 
         improvement: {
           to: 'good',
-          text: 'Let ciphernodes recompute the total before they decrypt it and accept only ballots with post-quantum signatures and proofs.',
+          text: 'Let ciphernodes recompute the total before they decrypt it and accept only ballots whose proofs rest on hashes alone.',
         },
         sources: [
           {
@@ -235,6 +235,12 @@ export function interfoldParties(v: {
         ...curvePower(
           'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge ballots in your name and the result of a vote. A forged proof cannot touch your locked FOLD.',
         ),
+        // The shared second check fails here: an enclave that checks the total
+        // leaves forged ballots, one that checks signatures tells votes from masks.
+        improvement: {
+          to: 'good',
+          text: 'Prove keys, ballots, totals and decryptions with a system that rests on hashes alone.',
+        },
         sources: [
           BN254_ADVISORY_SOURCE,
           { section: 'trusted-setups' },
