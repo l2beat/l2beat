@@ -153,7 +153,8 @@ export const privacyPoolsV2: BaseProject = {
   milestones: [
     {
       // v1 took no new deposits from 17:24 UTC. Website v1.10.1 (16:11 UTC)
-      // added "Move from v1". The second verifier has no date.
+      // added "Move from v1", which v1.11.0 calls "Migrate from v1". The second
+      // verifier has no date.
       title: '0xbow warns of the BN254 risk in v2',
       url: RISK_NOTICE,
       date: '2026-12-31T00:00:00Z',

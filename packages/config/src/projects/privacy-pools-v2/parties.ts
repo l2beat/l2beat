@@ -5,21 +5,21 @@ import type { PrivacyAdviceStep, ProjectPrivacyReferenceApp } from '../../types'
 
 export const REFERENCE_APP = {
   name: 'Privacy Pools release bundle',
-  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.10.0',
+  url: 'https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.11.0',
   since: '2026-11-18',
-  version: '1.10.0',
+  version: '1.11.0',
   delivery: {
     type: 'pinned',
     pin: {
       type: 'ipfs',
-      cid: 'bafybeifzyflewh553bj7zsjhgvqopqvfewruezletlv3cqo2ruu7borf7m',
+      cid: 'bafybeieot4wunpfp3zsw4ph3x3h3mjwk67ngtxciqq52chuprbvtc3peii',
     },
     rebuild:
-      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/2ade6a0790ee6b8bd7c670453030df1eac9ff5c6/docs/static-releases.md',
+      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/docs/static-releases.md',
   },
   source: {
     repository: 'https://github.com/0xbow-io/privacy-pools-website-v2',
-    commit: '2ade6a0790ee6b8bd7c670453030df1eac9ff5c6',
+    commit: 'ca2ebac2db9ccd799d7cc858e9488decbcbc71a5',
   },
   checkedApps: [
     {
@@ -99,7 +99,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       who: "0xbow's relayer and data feeds, public RPC endpoints",
       privacy: {
         sentiment: 'bad',
-        text: 'Each request shows 0xbow that it comes from the downloaded app. GitHub counted four downloads by 31 December 2026. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
+        text: 'Each request shows 0xbow that it comes from the downloaded app. GitHub counted no downloads of version 1.11.0 by 31 December 2026. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
         improvement: {
           to: 'good',
           text: 'Turn on the built-in Nym client by default, in the bundle and on privacypools.com. Ship it with the app and drop its online version check.',
@@ -258,7 +258,7 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Connect',
-    text: 'Connect an ordinary wallet, since a smart contract wallet signs in with a passkey whose key cannot be exported. Confirm the one-time registration. Open "Privacy & keys" in the account menu and save the key that "Export Account Key" shows.',
+    text: 'Connect an ordinary wallet, since a smart contract wallet signs in with a passkey and gets no account key. Confirm the one-time registration. Open "Privacy & keys" in the account menu, choose "Export Keys" and save the "Account key".',
   },
   {
     name: 'Deposit',

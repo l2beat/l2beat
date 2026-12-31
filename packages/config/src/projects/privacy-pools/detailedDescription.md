@@ -8,6 +8,10 @@ You withdraw a deposit of ETH or ERC-20 tokens to a fresh address, all at once o
 
 Without new deposits your crowd shrinks when others take a deposit back in public or 0xbow drops one from its list. Common amounts on different days protect your privacy better than one large withdrawal. Each day of waiting leaves the rest of your funds exposed to a break of BN254.
 
+### Move to v2
+
+On Ethereum the v2 app moves ETH, USDC and USDT. [One transaction](https://etherscan.io/tx/0x72571f886840ceb94ed8f6e53192e6c18c9edddb3b42487858418035c40d6abf#eventlog) withdraws from v1 and deposits into v2. Everyone sees the amount and that the new v2 deposit came from v1. An amount that [few v1 deposits share](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/services/v1-move/common-amount.ts#L6) can reveal yours. With ["Send from my wallet"](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/components/move-from-v1.tsx#L537) that wallet becomes public too. The v2 release bundle finds v1 deposits on Ethereum only with [an RPC endpoint that serves old logs](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#public-exit-without-0xbow).
+
 ### How it worked
 
 1. **Deposit**: You sent funds through the Entrypoint. It added a hash of your note, the private record of the deposit, to the asset's pool. Your address and the amount are public.
