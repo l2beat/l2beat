@@ -13,25 +13,56 @@ Number 3 was never requested from Fluidkey.
 
 ## Your own copy of SARA
 
-SARA can show whether a new address is yours before you share it. On 25 December 2026 we built it at commit `749396a` and opened it in Chromium with every outside request blocked.
+SARA can show whether a new address is yours before you share it. SARA has no release or tag. Its ready copies are websites, one from Fluidkey and a [demo](https://sara-eight.vercel.app) on Vercel. On 25 December 2026 we built SARA at commit `749396a` and opened it in Chromium with every outside request blocked.
 
-1. Run `yarn install --frozen-lockfile` and `npx vite build --outDir build` in the repository. Serve the folder `build` on your computer. After this step SARA needs no internet.
-2. Connect the sign-in wallet as a browser wallet. A QR code for a phone wallet needs a WalletConnect project ID, which the source leaves empty.
+1. Build SARA with [Node.js](https://nodejs.org) 24 and serve it on your computer. After this step it derives Safes without internet.
+
+```sh
+git clone https://github.com/fluidkey/sara && cd sara
+git checkout 749396ac6bd4f0415a7d2dd2de83a8632d759b3d
+npx yarn@1.22.22 install --frozen-lockfile
+npx vite build --outDir build
+python3 -m http.server 3789 --bind 127.0.0.1 -d build
+```
+
+2. Open `http://127.0.0.1:3789`. Connect the sign-in wallet as a browser wallet. A QR code for a phone wallet needs a WalletConnect project ID, which the source leaves empty.
 3. Enter your PIN and choose "Generate Stealth Keys", then "Recover Stealth Accounts". Leave the auto-earn profile on "Disabled".
 4. Compare the list with the address in the Fluidkey app. Numbers 1 and 2 matched the two addresses the app had handed out for our test account on 11 November 2026.
 
 The list also shows the owner key of each Safe.
 
-## Spending
+On 31 December 2026 the build's main script `index-Ba8Kn8uv.js` was identical to the one at [recovery.fluidkey.com](https://recovery.fluidkey.com) (sha256 `0c8ede005e0f66206a29d0dda9286093445c0e08d67d6fc78275dc6d57409861`).
 
-1. Fork Ethereum with Anvil from block 26,702,487.
-2. Send 200 USDC to the undeployed Safe at number 3.
-3. Deploy it from an unrelated account with the [`createProxyWithNonce` call that SARA makes](https://github.com/fluidkey/sara/blob/749396ac6bd4f0415a7d2dd2de83a8632d759b3d/src/hooks/useDeployStealthSafe.ts#L73-L160).
-4. Derive the owner key with `generateStealthPrivateKey`. Sign a Safe transaction that transfers the USDC. Submit it from the unrelated account. The recipient received all 200 USDC.
+## Spending ETH
 
-SARA deploys from the wallet connected at that moment. Switch accounts after it has derived the Safes, or the deployment links your sign-in wallet to the Safe.
+On 31 December 2026 we moved ETH out of a Safe with our own copy of SARA and [Eternal Safe](https://github.com/eternalsafe/wallet) from IPFS. We used a new wallet, a random PIN and a fork of Ethereum from block 26,752,296. No request went to Fluidkey.
 
-This run signed the transfer with a script. [Eternal Safe](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/safe/verificationSteps-recovery.md) signs and executes payments from the same Safe version in a released app.
+1. Derive the Safes as [above](#your-own-copy-of-sara). To see balances, choose "Advanced settings" and enter an RPC under "Check balances onchain". Looking up 100 Safes took 21 seconds.
+2. Note the Safe and its "Signer Key". Import that key into your browser wallet.
+3. Switch the wallet to an account with ETH for gas and no link to you. Choose "Deploy" next to the Safe. The deployment used 258,568 gas.
+4. Send a little ETH for gas to the owner address of the Safe.
+5. Load Eternal Safe from your own IPFS node by its identifier `bafybeie35n6rokcysg6e7vfwhebxgrbrdmnnla4qjvqby7vn3yups3ldqa`. Open `/balances/?safe=eth:<Safe address>` and enter an RPC.
+6. Connect the owner account. Choose "New transaction" and "Send tokens". Enter a recipient and an amount, then "Execute".
+
+The Safe held 0.5 ETH. A first payment of 0.2 ETH went out by script, a second one through Eternal Safe. Both recipients received the full amount. A test script stood in for the browser wallet, and the fork answered in place of `eth.merkle.io`.
+
+The chain shows who pays the gas in steps 3 and 4. An account that pays for two Safes links them.
+
+### Deploy without the button
+
+SARA sends step 3 through the public RPC `eth.merkle.io`, which you cannot change. On 31 December 2026 it refused two of our three test requests. In that case deploy with [Foundry](https://getfoundry.sh). `OWNER` is the "Signer Address" of the Safe.
+
+```sh
+ZERO=0x0000000000000000000000000000000000000000
+INIT=$(cast calldata 'setup(address[],uint256,address,bytes,address,address,uint256,address)' "[$OWNER]" 1 $ZERO 0x 0xf48f2B2d2a534e402487b3ee7C18c33Aec0Fe5e4 $ZERO 0 $ZERO)
+cast send 0xa6B71E26C5e0845f74c812102Ca7114b6a896AB2 'createProxyWithNonce(address,bytes,uint256)' 0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552 $INIT 0 --interactive --rpc-url <RPC>
+```
+
+On the fork this call gives the same Safe address as SARA.
+
+### Tokens
+
+On 24 December 2026 the undeployed Safe at number 3 received 200 USDC on a fork from block 26,702,487. An unrelated account deployed it with the [call that SARA makes](https://github.com/fluidkey/sara/blob/749396ac6bd4f0415a7d2dd2de83a8632d759b3d/src/hooks/useDeployStealthSafe.ts#L73-L160). A script signed the transfer with the owner key. The recipient received all 200 USDC.
 
 ## Data sent and signed
 
