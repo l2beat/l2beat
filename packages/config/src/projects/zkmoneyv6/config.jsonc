@@ -35,7 +35,10 @@
     "eth:0xb213f9d275531bf66ac42447b8a27ca2fa701e2f",
     // Bridge-out to other chains through Across, which the features document
     // turns on.
-    "eth:0x482fcb714eb34075453a9e5954ebee9c85bc9142"
+    "eth:0x482fcb714eb34075453a9e5954ebee9c85bc9142",
+    // Holds refunds of withdrawals to another chain that Across cannot
+    // complete.
+    "eth:0xf13702e9acf36c65a69ff896738d9a6cb9155028"
   ],
   "names": {
     "eth:0x8F4105a55C457D796Adab90d5D9E649861E81625": "SwapEscrowFactory",

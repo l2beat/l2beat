@@ -5,11 +5,11 @@ import {
 } from '../../common/privacyAdversaries'
 import type { PrivacyExposureMap } from '../../types'
 
-// zk.money Desktop v0.1.36, the reference client. Its vendor/oxide submodule
+// zk.money Desktop v0.1.37, the reference client. Its vendor/oxide submodule
 // is Oxide 5204144. The approved enclave image builds from Oxide 3b5e1f7c8
 // (zkmoney-public f90b3f2). The cited Oxide lines are the same in both.
 const ZKMONEY_REPO =
-  'https://github.com/aztec-labs-eng/zkmoney/blob/b5026bd637c002af7764aae11018dca734703061/'
+  'https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/'
 const OXIDE =
   'https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/'
 // v6.0.0
@@ -43,19 +43,18 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
       sentiment: 'good',
       exposureShort: 'Private payments publish encrypted notes.',
       exposureContinued:
-        'Claiming a name ties it, its Aztec address and its registration deposit address to the wallet that funds the claim. A withdrawal to another chain publishes the account that owns the name next to the recipient and amount. The first payment to a new contact reveals the recipient through a handshake. L2 logs mark every transaction of the shared token contract.',
+        'Claiming a name ties it, its Aztec address and its registration deposit address to the wallet that funds the claim. The first payment to a new contact reveals the recipient through a handshake. L2 logs mark every transaction of the shared token contract.',
       interior: {
         ...INTERIOR,
         linkage: {
           verdict: 'atRisk',
-          note: 'Exposed for withdrawals to another chain.',
+          note: 'Exposed if the user recovers a stuck savings move, converted withdrawal or withdrawal to another chain.',
         },
       },
       sources: [
         {
-          title:
-            "Withdrawals to other chains name the user's account for refunds",
-          url: `${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/bridgeOut.ts#L99-L122`,
+          contract: 'MultiStepExecutor',
+          title: "Recovering a stuck withdrawal names the user's account",
         },
         {
           title: 'Fixed log tags on every token transaction',
@@ -90,7 +89,7 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
         },
         linkage: {
           verdict: 'atRisk',
-          note: 'Registration deposits and withdrawals to another chain are publicly tied to their name.',
+          note: 'Registration deposits are publicly tied to their name.',
         },
       },
       sources: [
@@ -253,8 +252,8 @@ export const zkMoneyV6Adversaries = definePrivacyAdversaries({
     },
     {
       name: 'Withdraw',
-      text: `Withdraw to Ethereum, since a withdrawal to another chain publishes your account. ${A.commonAmounts} ${A.freshAddress}`,
-      against: ['publicObserver', 'chainAnalyst'],
+      text: `${A.commonAmounts} ${A.freshAddress}`,
+      against: ['chainAnalyst'],
     },
   ],
 })

@@ -603,22 +603,22 @@ export const zkmoneyv6: BaseProject = {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
       name: 'zk.money Desktop',
-      url: 'https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.36',
+      url: 'https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.37',
       since: '2026-10-28',
       delivery: {
         type: 'pinned',
         pin: {
           type: 'sha256',
           file: 'zkmoney-desktop-linux-x86_64.AppImage',
-          hash: 'd3050ab6e82e6f2ae9b0422d99de79e7b34d32d016f04ebb49911969dd69a658',
+          hash: '853362e0a89af98c421ac69f3185b1a4ebce33da91edd34f673e2dbc8aab592f',
         },
         rebuild:
-          'https://github.com/aztec-labs-eng/zkmoney/blob/b5026bd637c002af7764aae11018dca734703061/.github/workflows/release-web-wallet-desktop.yml',
+          'https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/.github/workflows/release-web-wallet-desktop.yml',
       },
-      version: '0.1.36',
+      version: '0.1.37',
       source: {
         repository: 'https://github.com/aztec-labs-eng/zkmoney',
-        commit: 'b5026bd637c002af7764aae11018dca734703061',
+        commit: '68246549410ec9b3a631207c8a2efc1176776363',
       },
       checkedApps: [
         {
@@ -628,7 +628,7 @@ export const zkmoneyv6: BaseProject = {
             "Runs whatever code Aztec Labs' server sends on each visit, so a changed build could read the user's viewing keys.",
           fix: 'Serve each build under an onchain pin, such as an ENS contenthash, so every code change shows onchain.',
           source: 'https://wallet.zk.money',
-          checked: '2026-12-29',
+          checked: '2026-12-30',
         },
       ],
     },
