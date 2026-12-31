@@ -76,7 +76,7 @@ export function payyParties(multisig: string) {
           {
             title: "Payy's node answers every request with an error",
             url: 'https://validators.mainnet.payy.network/v0/stats',
-            checked: '2026-12-24',
+            checked: '2026-12-31',
           },
           {
             title: "Notes pass through a registry on Payy's backend",
