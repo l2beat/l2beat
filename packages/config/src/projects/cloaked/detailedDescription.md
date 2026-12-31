@@ -22,7 +22,9 @@ The vault is the part of the app that holds your keys and signs. It loads from C
 
 ### Recovery
 
-The open [recovery tool](https://github.com/cloakedxyz/clkd-recovery) derives your addresses and their private keys from your backup file and password, or from your wallet and PIN. It works offline. Each address needs ETH for gas to spend.
+The open [recovery tool](https://github.com/cloakedxyz/clkd-recovery) derives your addresses and their private keys from your backup file and password, or from your wallet and PIN. It works offline. An address with ETH pays its own gas. Tokens need ETH added.
+
+Cloaked hosts [a ready copy](https://recovery.clkd.xyz). Without it you [build the tool yourself](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/cloaked/verificationSteps-recovery.md#your-own-copy-of-the-tool) on the command line.
 
 ### Incognito
 
