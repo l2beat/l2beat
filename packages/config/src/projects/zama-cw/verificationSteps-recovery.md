@@ -163,7 +163,7 @@ These three calls reused historical inputs. They isolate who can pay. The live r
 
 The common reference string proves that an encrypted amount is well formed. Whoever knows its secret could prove a malformed one.
 
-1. The 13 operators build the string in turn, each with its own secret ([ceremony.rs](https://github.com/zama-ai/threshold-fhe/blob/c668fdd32a33270fc3ad2fd92b49267b734463dd/src/execution/zk/ceremony.rs#L704-L745)). `KMSGeneration` lists 13 senders for the active string. One operator who erased their secret makes it safe. We found no public transcript.
+1. Up to 13 operators each added a secret to the string in turn ([ceremony.rs](https://archive.softwareheritage.org/swh:1:cnt:3f74776d514c73796ae85974c3a4f52260456d21;origin=https://github.com/zama-ai/kms;visit=swh:1:snp:f745ba72e3ba5e358d26a68fed462e13610d4553;anchor=swh:1:rev:8a5897f62de21dce7d1c8500892d80efc675dfb2;path=/core/threshold/src/execution/zk/ceremony.rs;lines=863-964)). One who erased theirs makes it safe. We found no public transcript.
 2. After the proof, the coprocessors [clean each block of the amount](https://github.com/zama-ai/tfhe-rs/blob/638f4c8bab899659374b98df766ea7eb8acfc55f/tfhe/src/integer/ciphertext/compact_list.rs#L37-L106). This step cannot repair every malformed block.
 3. We simulated the wrapper's burn with tfhe-rs 1.5.4 and a malformed input. A balance of 100 accepted a burn of 32,505,856.
 4. The [wrapper](https://etherscan.io/address/0xe978F22157048E5DB8E5d07971376e86671672B2#code) pays USDC for each burn it accepts.
