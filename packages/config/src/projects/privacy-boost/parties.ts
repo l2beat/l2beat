@@ -85,6 +85,7 @@ export function privacyBoostParties(v: {
       },
       liveness: {
         sentiment: 'bad',
+        verdict: 'lock funds',
         text: "The wallet works only while Sunnyside Labs' server and Alchemy answer, with no setting to replace either. Leaving without them takes your own software and a proving key that we found only on the company's server. It also publishes your account.",
         improvement: {
           to: 'good',
@@ -158,6 +159,7 @@ export function privacyBoostParties(v: {
       },
       liveness: {
         sentiment: 'bad',
+        verdict: 'lock funds',
         text: `The relay can refuse your payment or withdrawal, as can the ${v.operatorMultisig} multisig by removing the relay. A forced withdrawal publishes your account and needs a proof that no released tool builds. The ${v.adminMultisig} multisig can close every exit with an upgrade.`,
 
         improvement: {

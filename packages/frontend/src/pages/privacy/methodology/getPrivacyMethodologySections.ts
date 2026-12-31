@@ -126,7 +126,7 @@ export function getPrivacyMethodologySections() {
         'Ethereum works: it includes your transactions and its signatures hold. A known flaw that is still live counts. Undiscovered software bugs do not.',
       ]),
       heading(3, 'Reading the rosette'),
-      'A slice has the worst colour among the powers of its party. Its label names every power in that colour. We show a question mark instead of green until the evidence is complete. A dash means that the app promises no privacy.',
+      'A slice has the worst colour among the powers of its party. Its label names every power in that colour. "Stop you" means that your funds can still leave, if only in public. "Lock funds" means that the party can close every way out. We show a question mark instead of green until the evidence is complete. A dash means that the app promises no privacy.',
       'Public is rated on the record itself and has a privacy rating only. App and Codebreaker have no liveness rating. A website that disappears counts under Servers.',
       'Every yellow or red rating of a live project names what would improve it. Changes that move a slice to its next colour come first. A colour moves once the change is live and we have checked it.',
     ]),

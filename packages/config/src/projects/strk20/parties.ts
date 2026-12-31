@@ -154,6 +154,7 @@ export const strk20Parties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
+      verdict: 'lock funds',
       text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 multisig can halt the pool at once with an upgrade.",
       improvement: {
         to: 'warning',

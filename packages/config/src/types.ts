@@ -1649,7 +1649,10 @@ export interface PartyCell<S extends PartySentiment = PartySentiment> {
   sentiment: S
   /** Evidence for this specific power. */
   sources?: PartySource[]
-  /** Completes "Can" where "take funds" would misstate the effect, e.g. "change your vote". */
+  /**
+   * Completes "Can" where the default misstates the effect: "lock funds" where
+   * the party can leave the user without any way out, "change your vote".
+   */
   verdict?: string
   /** Name the actor, reach and any check or delay that limits it. */
   text: string

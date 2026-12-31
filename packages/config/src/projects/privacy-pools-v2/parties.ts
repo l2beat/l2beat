@@ -172,6 +172,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
+        verdict: 'lock funds',
         text: `0xbow can keep your deposit off the approved list. The ${multisig} multisig can pause withdrawals at once and close the public exit (ragequit) by upgrading the vault. Aave's guardian can stop you from redeeming your Aave shares for ETH.`,
         improvement: {
           to: 'warning',

@@ -157,6 +157,7 @@ export function zamaCwParties(v: {
       },
       liveness: {
         sentiment: 'bad',
+        verdict: 'lock funds',
         text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Transfers need signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, unwraps from ${v.kmsThreshold} of ${v.kmsSignerCount} decryption operators. Circle can block a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',

@@ -81,6 +81,7 @@ export const fluidkeyParties = (v: {
       },
       liveness: {
         sentiment: 'bad',
+        verdict: 'lock funds',
         text: "Fluidkey's server gives each Safe a number that you need to compute its key. It can lock your funds behind a number too high to search for. The open recovery app SARA cannot find a high number that you do not know.",
 
         improvement: {

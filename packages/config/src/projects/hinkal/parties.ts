@@ -124,6 +124,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       liveness: {
         sentiment: 'bad',
+        verdict: 'lock funds',
         text: "Every withdrawal needs proving keys that only Hinkal's server provides. The extension submits only through Hinkal's relayers.",
         improvement: {
           to: 'good',
@@ -195,6 +196,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       liveness: {
         sentiment: 'bad',
+        verdict: 'lock funds',
         text: `The ${v.multisig} multisig can stop every withdrawal after ${v.upgradeDelay} with a verifier that rejects all proofs.`,
         improvement: TIMELOCK,
         sources: [{ section: 'upgrades-and-governance' }],

@@ -87,6 +87,7 @@ export const cloakedParties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
+      verdict: 'lock funds',
       text: "Cloaked's server gives each address a number that you need to compute its key. It can lock your funds behind a number too high to search for. The open recovery tool tries numbers in order and finds only low ones.",
 
       improvement: {

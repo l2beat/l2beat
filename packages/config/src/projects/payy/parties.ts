@@ -71,6 +71,7 @@ export function payyParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
+        verdict: 'lock funds',
         text: "Payy's servers deliver the notes and accept the payments. Its node is offline. The backend can also refuse a single wallet.",
         sources: [
           {
@@ -127,6 +128,7 @@ export function payyParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
+        verdict: 'lock funds',
         text: 'Only Payy can prove payments and withdrawals. It has stopped. You cannot release a balance on your own.',
         sources: [
           { contract: 'RollupV1', title: 'Only a prover can update the state' },

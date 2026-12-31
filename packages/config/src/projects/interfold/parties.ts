@@ -172,6 +172,7 @@ export function interfoldParties(v: {
       },
       liveness: {
         sentiment: 'bad',
+        verdict: 'lock funds',
         text: "Every ballot needs a signature from Interfold's server, even one you submit from your own wallet. Without it you cannot vote. Either Interfold multisig can also stop new votes and lock your FOLD by a pause or upgrade of the escrow.",
 
         improvement: {

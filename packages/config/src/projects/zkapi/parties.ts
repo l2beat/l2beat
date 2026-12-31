@@ -146,6 +146,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       liveness: {
         sentiment: 'bad',
+        verdict: 'lock funds',
         text: 'The owner, a single key, can pause deposits and new withdrawals without notice. An escape still completes if it started before the pause.',
         improvement: {
           to: 'warning',
