@@ -1,10 +1,8 @@
-You shield tokens on Ethereum, send them privately to other Railgun users, use them in DeFi and unshield them to any address. Inside the pool the chain does not show who pays whom, which token or how much.
-
-Voters who stake the RAIL token can change the pool's code or pause it. A vote takes effect {{executionDelay}} after it is called.
+You move tokens into one pool contract on Ethereum and hold them as private notes in a wallet on your device. From there you pay other Railgun users, trade in DeFi or withdraw to any address.
 
 ### Architecture
 
-Your balance is a set of encrypted notes. Their hashes sit in public trees shared by all tokens. A new tree starts after 65,536 notes. Spending a note publishes its nullifier, a mark that blocks a second spend, and the number of its tree. A zero-knowledge proof shows that you own the note without revealing which one it is.
+Your balance is a set of encrypted notes. Their hashes sit in public trees shared by all tokens. A new tree starts after 65,536 notes. Spending a note publishes the number of its tree and a mark that blocks a second spend, the nullifier. What remains of the note returns as a new note in the newest tree. A zero-knowledge proof shows that you own the spent note without revealing which one it is.
 
 ### Flow
 
@@ -19,15 +17,15 @@ Your recovery phrase derives a spending key and a viewing key. You can share the
 
 ### App
 
-RailOxide is a desktop wallet with built-in Tor. Each read that names one of your addresses gets its own Tor circuit.
+RailOxide is a desktop wallet with built-in Tor. On public endpoints, each read that names one of your addresses gets its own Tor circuit.
 
 A Private Proof of Innocence (PPoI) shows that your notes descend only from shields a screening list has accepted. RailOxide adds such a proof to every spend and builds it from a local copy of the list.
 
-Without a broadcaster, your own public account can submit. On Ethereum that account needs no ETH: the transaction pays a [block builder](https://github.com/triamazikamno/railoxide/blob/07e644780d065f32dc9fb8cd891f7941955379a6/crates/wallet-ops/src/settings/effective.rs#L12-L15) from the private balance.
+Without a broadcaster, your own public account can submit. On Ethereum that account needs no ETH: the transaction pays a [block builder](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/crates/wallet-ops/src/settings/effective.rs#L12-L15) from the private balance.
 
 ### Swaps
 
-RailOxide swaps through [CoW Protocol](https://docs.cow.fi/). Each swap uses a fresh account by default. The account signs an order that contains the unshield. At settlement the order unshields, trades and shields the proceeds, or CoW pays them to an address you name. The cross-chain services [Across and NEAR Intents](https://github.com/triamazikamno/railoxide/blob/07e644780d065f32dc9fb8cd891f7941955379a6/crates/wallet-ops/src/bridge/mod.rs#L1-L11) can deliver them on another chain.
+RailOxide swaps through [CoW Protocol](https://docs.cow.fi/). Each swap uses a fresh account by default. The account signs an order that contains the unshield. At settlement the order unshields, trades and shields the proceeds, or CoW pays them to an address you name. The cross-chain services [Across and NEAR Intents](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/crates/wallet-ops/src/bridge/mod.rs#L1-L11) can deliver them on another chain.
 
 An order publishes the nullifiers of its notes before it fills. If it never fills, a later spend of those notes is linked to it.
 

@@ -183,7 +183,6 @@ export const railgun: BaseProject = {
     detailedDescription: readProjectMarkdown('railgun', 'detailedDescription', {
       shieldFee: formatBasisPoints(shieldFee),
       unshieldFee: formatBasisPoints(unshieldFee),
-      executionDelay: formatSeconds(executionStartOffset, { fullUnit: true }),
     }),
     links: {
       websites: ['https://railgun.org'],
@@ -200,6 +199,15 @@ export const railgun: BaseProject = {
       description:
         "The pool's proxy is unpaused with the RailgunLogic implementation.",
       type: 'general',
+    },
+    {
+      // Posted 09:42 UTC. The post says itself that it gives no evidence.
+      title: 'Researcher urges users to withdraw',
+      url: 'https://x.com/drakefjustin/status/2138571461627420929',
+      date: '2026-12-31T00:00:00Z',
+      description:
+        'Justin Drake posts a personal call to leave BN254 pools. He gives no public evidence.',
+      type: 'disclosure',
     },
   ],
   escrows: TRACKED_TOKENS.map((token) => ({

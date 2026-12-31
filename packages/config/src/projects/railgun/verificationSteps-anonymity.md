@@ -24,7 +24,18 @@ Notes sit in trees of 65,536 entries. Each unshield publishes the number of the 
 | 4 | 25,849,756 | 2,461 |
 | 5 | 26,595,559 | 451 |
 
-On 25 December 2026, at [block 26,704,800](https://etherscan.io/block/26704800), tree 5 was 15 days old and held 12,933 entries. That is 20% of its capacity. By then 464 addresses had shielded at least 0.1 WETH into it. Up to 464 more origins moved older notes into it. A 0.1 ETH unshield from tree 5 therefore has at most 928 possible origins. Of 1,119 such unshields since the tree started, 981 name tree 5 alone. Tree 4 took 104 days to fill.
+The table stands at the block above. On 31 December 2026, at [block 26,751,864](https://etherscan.io/block/26751864), tree 5 was 22 days old and held 17,181 entries. That is 26% of its capacity. By then these addresses had one shield into it of at least the amount:
+
+| Token | Amount | Addresses |
+| --- | --- | ---: |
+| WETH | 0.1 | 629 |
+| USDT | 200 | 925 |
+| USDC | 200 | 199 |
+| DAI | 200 | 20 |
+
+RailOxide shields ETH [through a fresh account](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/crates/wallet-ops/src/public_wallet/native_shield.rs#L1-L6) that runs the adapter `0x1F74b4339990Db761bC0168F20D294A3a141497e`. RailOxide [states](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/bins/wallet/src/root/public_action/controls.rs#L27) that the Railway wallet sends the same transaction. Of the 629 addresses, 300 shielded this way. The others used older adapters, their own account or WETH.
+
+A further 860 transactions spent notes of older trees and created new ones in tree 5. Of these, 310 unshield only other tokens. The chain does not show the owners and amounts of the other 550. The page leaves them out. Of 1,435 unshields of at least 0.1 WETH since the tree started, 1,273 name tree 5 alone. Six days earlier, at block 26,704,800, the count was 464 addresses. Tree 4 took 104 days to fill.
 
 When half full, trees 0 to 4 had 3,042, 2,970, 1,845, 1,634 and 1,512 depositors of at least 0.1 WETH. These five figures still include shields that returned private notes.
 
@@ -34,5 +45,5 @@ When half full, trees 0 to 4 had 3,042, 2,970, 1,845, 1,634 and 1,512 depositors
 2. Drop each shield whose transaction also emits `Nullified`. It returns notes that were already private.
 3. Take the transaction sender as the depositor. Count distinct depositors with one shield of at least the amount. For recent activity, keep shields from block 26,050,748 onward.
 4. Find where ETH unshields went from the internal transactions of `0x4025ee6512dbbda97049bcf5aa5d38c54af6be8a`, `0xac9f360ae85469b27aeddeafc579ef2d052ad405` and `0xc3f2c8f9d5f0705de706b1302b7a039e1e11ac88`.
-5. Read the tree number from each `Shield` event and from `Nullified` for each spend. Count the depositors per tree. Count spends in the time of tree 5 that name an older tree.
+5. Read the tree number from each `Shield` event and from `Nullified` for each spend. Count the depositors per tree by the value in the event, after the fee. For notes moved into tree 5, count transactions that name an older tree and also emit `Transact` or `Shield`. Leave out those whose `Unshield` events name only other tokens. A shield has RailOxide's format if its transaction has type 4, authorizes the adapter above and calls `execute` on an account other than the sender.
 6. Sum shields and unshields per address and token. Drop addresses where `10 × unshielded ≥ 9 × shielded`.

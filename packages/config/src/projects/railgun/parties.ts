@@ -9,13 +9,13 @@ import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
 const RAILOXIDE =
-  'https://github.com/triamazikamno/railoxide/blob/07e644780d065f32dc9fb8cd891f7941955379a6/'
+  'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/'
 const RAILGUN_RUST =
-  'https://github.com/triamazikamno/railgun-rust/blob/ef7cf63e977a26081003b88ea122365ec8da62b5/crates/'
+  'https://github.com/triamazikamno/railgun-rust/blob/567b148795ae95d5ca4adf9fce755a17bf1eb816/crates/'
 const ANONYMITY =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-anonymity.md'
 const RELEASE_PAGE =
-  'https://github.com/triamazikamno/railoxide/releases/tag/v0.3.0-rc.4'
+  'https://github.com/triamazikamno/railoxide/releases/tag/v0.3.0-rc.5'
 
 export function railgunParties(v: {
   keySetterAuthorized: boolean
@@ -33,7 +33,7 @@ export function railgunParties(v: {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'Each unshield names the note tree it spends from. New shields enter tree 5, opened on 9 December 2026, where at most 928 addresses could have made the same 0.1 ETH unshield. Earlier trees have 2,500 to 6,400.',
+        text: 'Each unshield names the note tree it spends from. In tree 5, opened on 9 December 2026, about 630 addresses have shielded at least 0.1 ETH, 300 of them in the format of RailOxide. Earlier trees have 2,500 to 6,400.',
         improvement: {
           to: 'good',
           text: 'Hide which tree an unshield spends from. Or let RailOxide hold an unshield until its note tree has 1,000 depositors of that amount.',
@@ -42,7 +42,7 @@ export function railgunParties(v: {
           {
             title: 'Count of depositors per note tree',
             url: ANONYMITY,
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
         ],
       },
@@ -69,7 +69,7 @@ export function railgunParties(v: {
           },
           {
             title: 'The Flatpak sets up its update server',
-            url: RAILOXIDE + 'docs/flatpak.md?plain=1#L33-L53',
+            url: RAILOXIDE + 'docs/flatpak.md?plain=1#L33-L56',
           },
         ],
       },
@@ -78,12 +78,12 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'good',
-        text: 'Your own Ethereum node answers every lookup of your addresses and balances. The submission endpoint sees only your transaction, the broadcaster also its screening proof. RailOxide reaches every outside server through Tor.',
+        text: 'Your own Ethereum node answers every lookup of your addresses and balances. Public endpoints see only your shield, broadcasters only your payments and unshields with their screening proofs. RailOxide reaches every outside server through Tor.',
         sources: [
           {
             title: 'Requests in the recommended setup',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-network.md#requests-in-the-recommended-setup',
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
           {
             title: 'Data a broadcaster receives',
@@ -128,7 +128,7 @@ export function railgunParties(v: {
             title: 'The review shows the maximum fee',
             url:
               RAILOXIDE +
-              'bins/wallet/src/root/private_action/generation.rs#L99-L122',
+              'bins/wallet/src/root/private_action/generation.rs#L144-L172',
           },
         ],
       },
@@ -166,7 +166,7 @@ export function railgunParties(v: {
     },
     codebreaker: {
       privacy: futureBreak({
-        text: 'Breaking elliptic curves opens every note and links past payments.',
+        text: 'Keys on Curve25519 encrypt the notes. Breaking elliptic curves opens every note and links past payments.',
         improvement:
           'Let RailOxide draw a random key for each shield and each note and stop writing viewing keys onchain in any form. Reach 1,000 depositors who use it.',
         sources: [
@@ -195,17 +195,17 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
     outside: true,
   },
   {
-    name: 'Connect',
-    text: `Before you unlock a wallet, add a ${toolLink('ethereumNode', 'local Ethereum node')} in RailOxide with Direct on and Submit off. Keep one public endpoint with only Submit on and remove the others.`,
+    name: 'Set up',
+    text: `At the first start, choose Edit in Settings and switch on Mimic Railway by default. Your shields then look like those of the Railway wallet. On the next page, select Connect your own node and enter the address of a ${toolLink('ethereumNode', 'local Ethereum node')}.`,
     outside: true,
   },
   {
     name: 'Shield',
-    text: 'Create a wallet and write down its recovery phrase. Shield ETH, the asset with the most depositors.',
+    text: 'Create a wallet and write down its recovery phrase. Then shield ETH. If you already use Railgun, import the phrase of that wallet instead.',
   },
   {
     name: 'Watch',
-    text: 'Until you unshield, check [governance votes](https://stakerail.fi/) twice a week. Unshield before a vote takes effect if you disagree with it or if it changes the verification keys.',
+    text: 'Until you unshield, open Governance in RailOxide twice a week. Unshield before a vote takes effect if you disagree with it or if it changes the verification keys.',
   },
   {
     name: 'Wait',
@@ -214,14 +214,22 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Note tree',
-    text: 'Check in the Pool tab how full the tree with your notes is. If it is less than half full, wait longer. Earlier trees held 1,500 to 3,000 depositors of at least 0.1 ETH once half full.',
+    text: 'The unshield form names your note tree and counts its deposits that are large enough for the exit. In tree 5, each new deposit adds to your crowd. Trees 0 to 4 are full and gain no more.',
   },
   {
     name: 'Pay',
     text: 'Pay in ETH on Ethereum. Skip swaps through NEAR Intents, where the operator 1Click holds your funds until delivery.',
   },
   {
+    name: 'Amounts',
+    text: `${A.commonAmounts} The form warns you if an amount comes close to one of your deposits. What remains of a spent note moves to the newest tree.`,
+  },
+  {
     name: 'Unshield',
-    text: `${A.relayer('broadcaster')} ${A.commonAmounts} ${A.freshAddress}`,
+    text: `Choose ETH as the output. ${A.relayer('broadcaster')} ${A.freshAddress}`,
+  },
+  {
+    name: 'Leave sooner',
+    text: 'To leave without the random wait, start with notes in trees 0 to 4, where the crowds are larger. Users who left to a fresh address still count there. Users who went back to their shielding address drop out.',
   },
 ]
