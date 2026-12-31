@@ -128,7 +128,7 @@ export function getPrivacyMethodologySections() {
       heading(3, 'Reading the rosette'),
       'A slice has the worst colour among the powers of its party. Its label names every power in that colour. We show a question mark instead of green until the evidence is complete. A dash means that the app promises no privacy.',
       'Public is rated on the record itself and has a privacy rating only. App and Codebreaker have no liveness rating. A website that disappears counts under Servers.',
-      'Every yellow or red rating of a live project names what would improve it. The colour moves once the change is live and we have checked it.',
+      'Every yellow or red rating of a live project names what would improve it. Changes that move a slice to its next colour come first. A colour moves once the change is live and we have checked it.',
     ]),
     parties: joinBlocks([
       heading(2, 'Five parties'),
@@ -212,7 +212,7 @@ export function getPrivacyMethodologySections() {
 
     columns: joinBlocks([
       heading(2, 'Summary table'),
-      'The [privacy summary](/privacy/summary) groups projects by privacy goal. Projects with the fewest red ratings come first, then those with the fewest yellow ones. Select Privacy, Liveness or Safety to compare it across projects.',
+      'The [privacy summary](/privacy/summary) groups projects by privacy goal. Projects with the fewest red ratings come first, then those with the fewest yellow ones. Both counts stand beside the rosette. Select Privacy, Liveness or Safety to compare it across projects.',
       `The anonymity set column counts the last ${ANONYMITY_SET_WINDOW_DAYS} days. The Public rating counts every user who could have made the payment. One person can control several addresses.`,
       bulletList([
         `**Anonymity set**: For link privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS.deposits)} For recipient privacy, ${lowerFirst(ANONYMITY_SET_TOOLTIPS['key-registrations'])}`,
