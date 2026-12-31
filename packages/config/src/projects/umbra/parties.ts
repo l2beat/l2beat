@@ -94,8 +94,16 @@ export const umbraParties = defineParties({
       },
       sources: [
         {
-          title: 'Withdrawing with only an RPC, and each outage in the app',
-          url: VERIFICATION + 'verificationSteps-recovery.md',
+          title: 'Finding and spending a payment with a script and an RPC',
+          url:
+            VERIFICATION +
+            'verificationSteps-recovery.md#withdraw-with-only-an-rpc',
+          checked: '2026-12-31',
+        },
+        {
+          title: 'Each outage in the hosted app',
+          url:
+            VERIFICATION + 'verificationSteps-recovery.md#withdraw-in-the-app',
           checked: '2026-12-24',
         },
       ],
