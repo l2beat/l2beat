@@ -25,10 +25,17 @@ Etherscan's API serves Base, BNB Chain and OP Mainnet only with a paid key.
 
 On Ethereum alone the count was 2,631 addresses on 29 October 2026. Payers on Robinhood Chain are not counted.
 
+## From addresses to users
+
+Cloaked gives an account a new address for each payment. One account can own many of the 7,075. On 31 December 2026 we joined the addresses that share an owner.
+
+1. Decode the `execute` calls of the [Orchestrator](https://etherscan.io/address/0x36A7Cd5b1F475122A2b52580FC8e170A2Cd312eF) in the 4,991 fee-paying transactions. Each holds one or more signed payments.
+2. Join addresses that pay together in one transaction. Join an address with the recipient of its last transfer when it makes several. Cloaked puts the change there. This leaves 2,377 groups.
+3. For one address of each group, look up who sent the first ETH or tokens. The explorer answered for 2,354 groups.
+4. Join groups with the same funder, unless it is a contract or has sent more than 5,000 transactions. This leaves 1,906 groups.
+
+Of these, 610 got their first funds from a wallet of modest use. We count them as separate users. For the other 1,296 the source is an exchange, a bridge, a pool, another contract or unknown. The chain does not show how many users stand behind them.
+
 ## Limits of the count
 
-It counts addresses. Cloaked gives an account a new address for each payment, and one account can own many of the 7,075. The chain does not show which addresses share an owner unless they spend together. Joining addresses that paid the fee in one transaction leaves 1,708 groups on Ethereum. Six of the Ethereum addresses are contracts such as the Privacy Pools Entrypoint. Accounts with an EIP-7702 delegation do not count as contracts here.
-
-We count ten addresses as one user where an app gives each user many. That makes about 700 users.
-
-Addresses that have never paid a fee are missing from the count.
+One person can use several wallets. A payer who funds two Cloaked users joins them into one. Addresses that have never paid a fee are missing. Six of the Ethereum addresses are contracts such as the Privacy Pools Entrypoint.

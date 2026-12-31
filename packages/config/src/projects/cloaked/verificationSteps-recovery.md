@@ -50,3 +50,5 @@ Cloaked's server assigns the number of each address. The [signing vault](https:/
 3. Derive 500 numbers in a row. This took 0.4 seconds.
 
 At that speed a search through all numbers takes millions of years. The recovery tool starts with the [numbers up to the last one in your backup](https://github.com/cloakedxyz/clkd-recovery/blob/8637d8d6a138983f33d19c151cb93c81b707ea8b/src/app/page.tsx#L336-L340), or with 500, and counts on from there. Funds at a distant number stay out of reach unless Cloaked names it. We saw no such number in use.
+
+The app shows the number of a receiving address, counted from 1. On 31 December 2026 we changed the number in the server's answer to 288,230,376,151,724,089. The app showed "#288,230,376,151,724,090" beside the address.

@@ -12,9 +12,9 @@ Spending from several addresses together links them onchain.
 
 ### Keys
 
-The app creates your keys in the browser from a passkey or from a wallet signature with a four-digit PIN. An email login through MetaMask Embedded Wallets works too. Passkeys work with Apple Passwords, Google Password Manager, 1Password and security keys with hmac-secret.
+The app creates your keys in the browser. You sign up with a passkey, an email through MetaMask Embedded Wallets or a wallet signature with a four-digit PIN. Passkeys work with Apple Passwords, Google Password Manager, 1Password and security keys with hmac-secret.
 
-MetaMask Embedded Wallets [returns the root public key](https://app.unpkg.com/@toruslabs/torus.js@19.0.0/files/dist/lib.esm/index.js#L525-L537) of an account to anyone who knows its email address. Breaking elliptic curves would then open that account.
+Breaking elliptic curves turns a public key into a private key. MetaMask Embedded Wallets [returns the root public key](https://app.unpkg.com/@toruslabs/torus.js@19.0.0/files/dist/lib.esm/index.js#L525-L537) of an account to anyone who knows its email address. A wallet publishes its public key with its first transaction. A program can then try all 10,000 PINs. A passkey account publishes no key that leads to its other addresses.
 
 ### App
 

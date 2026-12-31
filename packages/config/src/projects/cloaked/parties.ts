@@ -1,4 +1,4 @@
-import { defineParties, noProofs } from '../../common/parties'
+import { defineParties, futureBreak, noProofs } from '../../common/parties'
 import { ADVICE_SNIPPETS as A, toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
@@ -14,13 +14,13 @@ const RELEASE = {
 
 const CROWD = {
   to: 'good',
-  text: 'Reach 10,000 addresses that have paid the fee account on any chain. Or let each account claim one public token at a separate address and reach 1,000 claims.',
+  text: 'Let each account claim one public token at a separate address and reach 1,000 claims, as Fluidkey did with its score. Or reach 1,000 separate users in our count of fee payers.',
 } as const
 
 const FEE_PAYERS = {
-  title: '7,075 addresses paid the fee Safe on five chains by 24 December 2026',
+  title: '7,075 fee payers and the payments that join them',
   url: VERIFICATION + 'verificationSteps-anonymity.md',
-  checked: '2026-12-25',
+  checked: '2026-12-31',
 }
 
 const RECOVERY = {
@@ -35,7 +35,7 @@ export const cloakedParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: "About 7,000 addresses have paid Cloaked's fee account on five chains. At ten addresses per user that makes about 700 users. Any of them could own your address.",
+      text: "About 7,000 addresses have paid Cloaked's fee account on five chains. By funding and joint payments we can tell about 600 users apart. Any of them could own your address.",
       improvement: CROWD,
       sources: [FEE_PAYERS],
     },
@@ -56,7 +56,7 @@ export const cloakedParties = defineParties({
         { section: 'reference-app', title: 'Hosted web app' },
         {
           title: 'The passkey output becomes the spending key',
-          url: STEALTH + 'client/genKeys.ts#L7-L67',
+          url: STEALTH + 'client/genKeys.ts#L34-L56',
         },
       ],
     },
@@ -69,7 +69,7 @@ export const cloakedParties = defineParties({
 
       improvement: {
         to: 'good',
-        text: "Create each address and find payments on the device with a new viewing key that never leaves it. Read the chain and send payments through the user's own RPC or a built-in IP-hiding route.",
+        text: 'Add a local mode that derives addresses from viewing key node 1 and keeps that node in the vault. Read their balances and submit their sends through an RPC the user sets.',
       },
       sources: [
         {
@@ -153,21 +153,28 @@ export const cloakedParties = defineParties({
     },
   },
   codebreaker: {
-    privacy: {
-      sentiment: 'good',
-      text: 'Breaking elliptic curves does not link the addresses of a passkey account. The app publishes nothing onchain that ties an address to an account.',
-
+    privacy: futureBreak({
+      text: 'Breaking the curve secp256k1 opens accounts made with a known email address or with a wallet that has sent a transaction. Nothing shows that 1,000 passkey accounts like yours would stay hidden.',
+      improvement:
+        'Open new accounts only with a passkey or with random keys kept in the backup file. Reach 1,000 users with such accounts.',
       sources: [
         {
-          title: 'Two passkey outputs give the spending and viewing keys',
-          url: STEALTH + 'client/genKeys.ts#L7-L67',
+          title:
+            'A wallet signature and four digits give all keys of an account',
+          url: STEALTH + 'client/genCloakedMessage.ts#L13-L48',
         },
         {
-          title: 'A hashed secret separates each address key',
-          url: STEALTH + 'client/genStealthPrivateKey.ts#L17-L34',
+          title:
+            'The email login returns a public key to anyone who names the email',
+          url: 'https://app.unpkg.com/@toruslabs/torus.js@19.0.0/files/dist/lib.esm/index.js#L525-L537',
+          checked: '2026-12-31',
+        },
+        {
+          title: 'Two passkey outputs give the spending and viewing keys',
+          url: STEALTH + 'client/genKeys.ts#L34-L56',
         },
       ],
-    },
+    }),
     safety: noProofs({
       title: "The address is built from the recipient's public key",
       url: STEALTH + 'shared/genStealthAddress.ts#L12-L46',
@@ -183,11 +190,11 @@ export const cloakedAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Sign up',
-    text: "Create your account with a passkey and a username that says nothing about you. Open Backup under the gear icon, download the file and keep its password, since the passkey works only on Cloaked's domain. Link no ENS name of yours.",
+    text: "Pick a username that says nothing about you and choose Create passkey below the email field. Open Backup under the gear icon, download the file and keep its password, since the passkey works only on Cloaked's domain. Link no ENS name of yours.",
   },
   {
     name: 'Receive',
-    text: 'Create a fresh address for each payment. Click its shield icon and use the address only if "Address matched your keys on this device" appears. Share the address itself, since Cloaked chooses the address behind a name or a payment link.',
+    text: 'Create a fresh address for each payment and click its shield icon. Share it only if "Address matched your keys on this device" appears and its number is close to your last one. Avoid names and payment links, since Cloaked chooses the address behind them.',
   },
   {
     name: 'Spend',

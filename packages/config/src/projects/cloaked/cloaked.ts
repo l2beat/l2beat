@@ -57,8 +57,8 @@ export const cloaked: BaseProject = {
       delivery: { type: 'hosted' },
       // Vercel deployment id of the served app (app.clkd.xyz/api/version),
       // signing vault auth.clkd.xyz/v24.
-      build: 'dpl_AkDBJN2tL447ZjUHTpYu4o4TsNqc',
-      checked: '2026-12-29',
+      build: 'dpl_Hc6VCFqP9BgzdJDDByMwjebARbkB',
+      checked: '2026-12-31',
       checkedApps: [
         {
           name: 'Cloaked browser extension',
