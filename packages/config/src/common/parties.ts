@@ -50,23 +50,25 @@ export function noProofs(source: PartySource): PartyCell {
 
 /**
  * Funds behind proofs on BN254 alone. Whoever breaks the curve needs no secret
- * of the setup, so the size of the ceremony no longer limits the power.
+ * of the setup, so the size of the ceremony no longer limits the power. An
+ * upgradeable pool gets the shorter path, a second check.
  */
 export function curvePower(
   text: string,
   { immutable = false } = {},
 ): PartyCell {
-  const setup =
-    'A new trusted setup needs at least 150 contributions by publicly identified people.'
   return {
     sentiment: 'bad',
     text,
-    improvement: {
-      to: 'good',
-      text: immutable
-        ? `Deploy a new version without BN254 and offer it in the app next to the old one. ${setup}`
-        : `Replace BN254 with a stronger curve or with proofs that rest on hashes alone. ${setup}`,
-    },
+    improvement: immutable
+      ? {
+          to: 'good',
+          text: 'Deploy a new version whose proofs rest on hashes alone and offer it in the app next to the old one. A stronger curve also counts, with a trusted setup of at least 150 contributions by publicly identified people.',
+        }
+      : {
+          to: 'warning',
+          text: 'Require a second check that does not rest on BN254, such as an enclave whose code anyone can rebuild. Green takes proofs without BN254.',
+        },
     sources: [BN254_ADVISORY_SOURCE, { section: 'trusted-setups' }],
   }
 }
