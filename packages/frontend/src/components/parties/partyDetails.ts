@@ -41,7 +41,7 @@ export const IMPROVEMENTS = {
   after: 'Rosette after these changes',
   later: 'Then',
   intro:
-    'A rating moves to the colour shown once the change is live and we have checked it. Report a change on',
+    'A rating moves to the colour shown once the change is live and we have checked it. Discuss a plan or report a change on',
   report: {
     title: 'the forum',
     url: externalLinks.articles.privacyAdversariesFramework,
