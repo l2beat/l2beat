@@ -23,6 +23,7 @@ export function tornadoCashParties(governanceDelay: number) {
   return defineParties({
     scope:
       'Deposit 0.1 ETH on Ethereum and withdraw it to a fresh address through a relayer. The note stays with you, without an onchain backup.',
+    start: { party: 'servers', power: 'privacy' },
     public: {
       privacy: {
         sentiment: 'good',

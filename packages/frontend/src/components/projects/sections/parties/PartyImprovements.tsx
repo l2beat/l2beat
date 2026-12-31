@@ -103,6 +103,11 @@ function Changes({
             ))}
           </ul>
           <div className="min-w-0 grow text-paragraph-14 md:text-paragraph-15">
+            {change.start && (
+              <strong className="mb-1 block font-semibold text-label-value-12 uppercase leading-5 tracking-wide">
+                {IMPROVEMENTS.start}
+              </strong>
+            )}
             <Markdown inline>{change.text}</Markdown>
           </div>
         </li>

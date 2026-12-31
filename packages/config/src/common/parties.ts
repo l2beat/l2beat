@@ -169,7 +169,15 @@ export function defineParties(config: PartiesConfig): ProjectParties {
               SEVERITY[cell.improvement.to] < SEVERITY[cell.sentiment]),
           `${id} ${property}: the improvement must name a better colour`,
         )
-        return [{ ...cell, property }]
+        if (config.start?.party !== id || config.start.power !== property) {
+          return [{ ...cell, property }]
+        }
+        assert(
+          cell.improvement,
+          `${id} ${property}: the change to start with is missing`,
+        )
+        const improvement = { ...cell.improvement, start: true }
+        return [{ ...cell, improvement, property }]
       })
       const { sentiment, property } = cells.reduce((a, b) => {
         if (a.sentiment === b.sentiment) {
