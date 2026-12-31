@@ -32,13 +32,15 @@ OpenRouter and the model provider can [read prompts and responses](https://githu
 
 ### Exits
 
-If Open Anonymity refuses to close your deposit, use the escape hatch in the withdrawal form. It works while the vault is unpaused and the deposit active. OA Chat [starts it only after](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/zkapi/services/withdrawalRecovery.mjs#L58-L67) Open Anonymity has settled your last chat. Keep the browser data and try again until the deposit expires. Anyone can finalize the escape after {{challengePeriod}} unless Open Anonymity challenges it.
+If Open Anonymity refuses to close your deposit, use the escape hatch in the withdrawal form. It works while the vault is unpaused. It needs the [list of deposits](https://github.com/ethereum/zkapi/blob/3342c95871e8422bb878ad40072687c241a68a5b/sdk/services/browserWalletRuntime.js#L848-L853) from Open Anonymity's server and [starts only after](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/zkapi/services/withdrawalRecovery.mjs#L58-L67) that server has settled your last chat. Anyone can finalize the escape after {{challengePeriod}} unless Open Anonymity challenges it.
 
-A challenge shows a request paid from the balance you claimed and cancels the escape. The one-time number (nullifier) they share links the request to your deposit. You need a newer signature to try again.
+A challenge shows a request paid from the balance you claimed and cancels the escape. The one-time number (nullifier) they share links the request to your deposit.
+
+Without the server you can [build the escape yourself](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-recovery.md) from the browser data and any Ethereum node.
 
 ### Expiry
 
-After the expiry anyone can send the whole deposit to the treasury. Only a pending escape prevents it. On 1 December 2026 the [treasury's own address](https://etherscan.io/address/0x7665Af7d8C08733A22d0ac370EE8c5e2E21379BB) did this to 75 deposits worth 0.7 ETH.
+After the expiry anyone can send the whole deposit to the treasury. Only a pending escape prevents it. On 1 December 2026 the [treasury's own address](https://etherscan.io/address/0x7665Af7d8C08733A22d0ac370EE8c5e2E21379BB) did this to 75 deposits worth 0.7 ETH. An escape still works after the expiry if no one has done it yet.
 
 ### Fees
 

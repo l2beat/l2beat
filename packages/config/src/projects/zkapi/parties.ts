@@ -88,7 +88,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       liveness: {
         sentiment: 'bad',
-        text: 'If Open Anonymity refuses to issue an API key, you cannot use your credit.',
+        text: 'If Open Anonymity refuses to issue an API key, you cannot use your credit. OA Chat cannot withdraw without its servers either. You can build the withdrawal yourself from your browser data before the deposit expires.',
         improvement: {
           to: 'warning',
           text: 'In the next vault, let anyone register as an issuer of API keys. Let each deposit choose its issuer in OA Chat.',
@@ -97,6 +97,11 @@ export function zkapiParties(v: { noteTtl: string }) {
           {
             title: 'The operator verifies the proof and issues the key',
             url: `${SRC}docs/api-spec.md?plain=1#L12`,
+          },
+          {
+            title: 'Withdrawal from the browser data without any server',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-recovery.md',
+            checked: '2026-12-31',
           },
         ],
       },
