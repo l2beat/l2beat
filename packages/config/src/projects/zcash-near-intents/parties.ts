@@ -178,7 +178,7 @@ export const zcashNearIntentsParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'Either multisig or 11 of the 16 MPC signers can take funds in transit at once. The risk is limited to one swap at a time. None of them can reach the shielded ZEC in your wallet.',
+      text: 'Either multisig or 11 of the 16 MPC signers can at once take funds in transit. The risk is limited to one swap at a time. None of them can reach the shielded ZEC in your wallet.',
       improvement: ATOMIC_SETTLEMENT,
       sources: [{ section: 'upgrades-and-governance' }],
     },

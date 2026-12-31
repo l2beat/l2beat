@@ -149,7 +149,7 @@ export const tacitStarfishParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'The page asks public Ethereum servers how much your private balance is worth. If all of them answer too low, one payment can take most of it. The steps ask your own node instead, which takes the command line. A refused payment can still land, and a second try then pays twice.',
+      text: 'The page asks public Ethereum servers how much your private balance is worth. If all of them answer too low, one payment can take most of it. The steps ask your own node instead, which takes the command line. A refused payment can still land. If a second try spends other notes, both go through.',
       improvement: {
         to: 'good',
         text: 'Let the page refuse a share value below the one on its release day and show the most a payment can take. Let a second try spend the same notes as the refused payment.',
@@ -159,6 +159,10 @@ export const tacitStarfishParties = defineParties({
           title: 'A false pool rate under test',
           url: VERIFICATION + 'verificationSteps-network.md#false-pool-rate',
           checked: '2026-12-31',
+        },
+        {
+          title: 'How a payment picks its notes',
+          url: SRC + 'contracts/starfish/wallet/src/wallet.rs#L639-L656',
         },
       ],
     },

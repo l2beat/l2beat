@@ -124,8 +124,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       liveness: {
         sentiment: 'bad',
-        verdict: 'lock funds',
-        text: "Every withdrawal needs proving keys that only Hinkal's server provides. The extension submits only through Hinkal's relayers.",
+        text: "Payments need proving files that only Hinkal's server provides. The extension submits only through Hinkal's relayers. With the files from the step Back up, your own script can still withdraw.",
         improvement: {
           to: 'warning',
           text: "Publish the proving files for payments and withdrawals in one token (73 MB) outside Hinkal's servers. Green takes an app that ships them and syncs and submits through any RPC.",
