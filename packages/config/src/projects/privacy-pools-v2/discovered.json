@@ -1,6 +1,6 @@
 {
   "name": "privacy-pools-v2",
-  "timestamp": 1797886668,
+  "timestamp": 1798555655,
   "configHash": "0x5cf4b56f4ae34bfe7a1ea2726606f4a2684ef9488fb031b0342a64f236e01a82",
   "entries": [
     {
@@ -127,7 +127,7 @@
         "$upgradeCount": 1,
         "ACCESS_ROUTER": "eth:0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160",
         "aspRegistry": "eth:0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0",
-        "currentRootIndex": 6,
+        "currentRootIndex": 5,
         "depositVerifier": "eth:0xEe96Ca04d2Ab2eC9A8803eb78F39b2875dFF6fdf",
         "keystore": "eth:0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71",
         "maxStateTreeSize": 4194304,
@@ -530,8 +530,8 @@
         ],
         "$upgradeCount": 1,
         "ACCESS_ROUTER": "eth:0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160",
-        "latestASPRoot": "13635327048400502067412334427074798921574392100604829374010946640889661250026",
-        "latestIPFSCID": "0x6261667962656965656834796867626274616877687a7477616c7a726c6266666f3632746b33686b32663371327975647a7a336a366b7a366f6171",
+        "latestASPRoot": "20576958887922680940166294268335310587692392754656744248767717012154315151752",
+        "latestIPFSCID": "0x626166796265696737716867337a37686b6675796962366c72736d6966627135756b6d36766f6f6d6b6c33636f3677723575636f6f687064333734",
         "UPGRADE_INTERFACE_VERSION": "5.0.0",
         "upgraders": ["eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6"]
       },
@@ -888,14 +888,14 @@
           "eth:0x4d5F47FA6A74757f35C14fD3a6Ef8E3C9BC514E8"
         ],
         "$immutable": true,
-        "accumulatedFees": "93458862800889758",
+        "accumulatedFees": "103931606350031916",
         "admin": "eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6",
         "asset": "eth:0x4d5F47FA6A74757f35C14fD3a6Ef8E3C9BC514E8",
-        "claimableFees": "93602471241925306",
+        "claimableFees": "103934239449226698",
         "decimals": 18,
-        "exchangeRate": "1003100586838649428",
+        "exchangeRate": "1003326763485835052",
         "feeBps": 2000,
-        "lastCheckpointBalance": "159844288962233930355",
+        "lastCheckpointBalance": "222004768751416771593",
         "MAX_BPS": 10000,
         "MAX_FEE_BPS": 2000,
         "name": "Privacy Pool ETH",
@@ -904,8 +904,8 @@
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "rewardsController": "eth:0x0000000000000000000000000000000000000000",
         "symbol": "ppETH",
-        "totalAssets": "159751404533197182792",
-        "totalSupply": "159257612475999368058"
+        "totalAssets": "221900847677463518806",
+        "totalSupply": "221165083752494070371"
       },
       "fieldMeta": {
         "feeBps": {
@@ -959,7 +959,7 @@
         "$precompiles": ["ecrecover"],
         "$upgradeCount": 1,
         "ACCESS_ROUTER": "eth:0x40a6bC296D87f71Ab31Ca3Bfb50513441fBD5160",
-        "currentRoot": "11543927335685011072283380992384553327856808445965208871593899358611823216575",
+        "currentRoot": "10882480391896490743159564949873833971379172189958215657264334773947293131945",
         "eip712Domain": {
           "fields": "0x0f",
           "name": "PrivacyPoolsKeystore",
@@ -1285,14 +1285,14 @@
           "eth:0x23878914EFE38d27C4D67Ab83ed1b93A74D4086a"
         ],
         "$immutable": true,
-        "accumulatedFees": 136871322,
+        "accumulatedFees": 162912620,
         "admin": "eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6",
         "asset": "eth:0x23878914EFE38d27C4D67Ab83ed1b93A74D4086a",
-        "claimableFees": 137309251,
+        "claimableFees": 163294758,
         "decimals": 18,
-        "exchangeRate": 1008480,
+        "exchangeRate": 1009006,
         "feeBps": 2000,
-        "lastCheckpointBalance": 124734426256,
+        "lastCheckpointBalance": 228450114848,
         "MAX_BPS": 10000,
         "MAX_FEE_BPS": 2000,
         "name": "Privacy Pool USDT",
@@ -1301,8 +1301,8 @@
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "rewardsController": "eth:0x0000000000000000000000000000000000000000",
         "symbol": "ppUSDT",
-        "totalAssets": 124599306650,
-        "totalSupply": "123551492947166089101061"
+        "totalAssets": 228288730783,
+        "totalSupply": "226250996097596321849049"
       },
       "fieldMeta": {
         "feeBps": {
@@ -1421,14 +1421,14 @@
           "eth:0x98C23E9d8f34FEFb1B7BD6a91B7FF122F4e16F5c"
         ],
         "$immutable": true,
-        "accumulatedFees": 456524645,
+        "accumulatedFees": 524547342,
         "admin": "eth:0xd563affc5ccA233514426e725c2d0b12C516a3e6",
         "asset": "eth:0x98C23E9d8f34FEFb1B7BD6a91B7FF122F4e16F5c",
-        "claimableFees": 456801167,
+        "claimableFees": 524769772,
         "decimals": 18,
-        "exchangeRate": 1009216,
+        "exchangeRate": 1009823,
         "feeBps": 2000,
-        "lastCheckpointBalance": 385414096558,
+        "lastCheckpointBalance": 500587410022,
         "MAX_BPS": 10000,
         "MAX_FEE_BPS": 2000,
         "name": "Privacy Pool USDC",
@@ -1437,8 +1437,8 @@
         "pendingOwner": "eth:0x0000000000000000000000000000000000000000",
         "rewardsController": "eth:0x0000000000000000000000000000000000000000",
         "symbol": "ppUSDC",
-        "totalAssets": 384958678002,
-        "totalSupply": "381443214218689186781098"
+        "totalAssets": 500063752404,
+        "totalSupply": "495199220621801388316612"
       },
       "fieldMeta": {
         "feeBps": {
@@ -2851,7 +2851,7 @@
     "privacy-pools-v2/PrivacyPoolRelay": "0x221ac8c5121c455f70bfa922fe255937c533ef583893255f7918b5f5de546360",
     "privacy-pools-v2/RelaySwaps": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d"
   },
-  "usedBlockNumbers": { "ethereum": 26681297 },
+  "usedBlockNumbers": { "ethereum": 26736665 },
   "permissionsConfigHash": "0x5745dce31b273a2f6cd9c69f715042cfd4f5726a1e481bbfff1ca0c63dde1d6f",
   "permissions": {
     "eth:0xa05B43E1dcdCe0c6A40471a602038BC346900758": {

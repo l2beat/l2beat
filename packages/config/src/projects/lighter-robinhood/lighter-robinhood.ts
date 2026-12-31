@@ -162,7 +162,8 @@ export const lighterRobinhood: ScalingProject = {
       usersHave7DaysToExit: false,
       usersCanExitWithoutCooperation: false,
       securityCouncilProperlySetUp: false,
-      noRedTrustedSetups: true,
+      // the BLS12-381 KZG setup extends Filecoin's phase 1 with a single contribution by Lighter
+      noRedTrustedSetups: false,
       programHashesReproducible: null,
       proverSourcePublished: false,
       verifierContractsReproducible: false,
@@ -218,7 +219,7 @@ export const lighterRobinhood: ScalingProject = {
         references: [
           {
             title: 'Deployed DesertVerifier on Robinhood Chain',
-            url: 'https://robinhoodchain.blockscout.com/address/0x93c83bdA3A45241729Ce150C1e3677bA7389c0D0',
+            url: 'https://robinhoodchain.blockscout.com/address/0xfAc0278BFFbB989489a2c2E16E77dbaBF57AA396',
           },
         ],
       },
@@ -266,11 +267,15 @@ export const lighterRobinhood: ScalingProject = {
       {
         title: 'Verification Keys Generation',
         description:
-          'Lighter uses a Plonk-based proof system which requires a trusted setup. The verification keys are hardcoded in the verifier contract on-chain. The Lighter prover repository contains a [script](https://github.com/elliottech/lighter-prover/blob/main/build_circuits.sh) that regenerates circuits and verification keys, but it does not reproduce the verification keys used by this deployment.',
+          "Lighter wraps its validity proof into a Plonk proof over BLS12-381, which requires a trusted setup. Its KZG setup extends the powers of tau of Filecoin's 2019 phase 1 ceremony (19 participants) with a single contribution made by Lighter itself, without a public call to participate. The verification keys are hardcoded in the verifier contract on-chain. The Lighter prover repository contains a [script](https://github.com/elliottech/lighter-prover/blob/main/build_circuits.sh) that regenerates circuits and verification keys, but it does not reproduce the verification keys used by this deployment.",
         references: [
           {
+            title: 'Lighter KZG setup ceremony',
+            url: 'https://github.com/elliottech/lighter-prover/tree/main/gnark-plonky2-verifier/trusted_setup/ceremony',
+          },
+          {
             title: 'ZK Lighter verifier verification keys',
-            url: 'https://robinhoodchain.blockscout.com/address/0xE0B8C532B3E7186d7c1305E396925449024114D8',
+            url: 'https://robinhoodchain.blockscout.com/address/0xc5e96aDb4826Bf0779e14E0931d01843B318f35f',
           },
         ],
       },
@@ -282,7 +287,7 @@ export const lighterRobinhood: ScalingProject = {
         references: [
           {
             title: 'Deployed DesertVerifier implementation',
-            url: 'https://robinhoodchain.blockscout.com/address/0x93c83bdA3A45241729Ce150C1e3677bA7389c0D0',
+            url: 'https://robinhoodchain.blockscout.com/address/0xfAc0278BFFbB989489a2c2E16E77dbaBF57AA396',
           },
         ],
       },
@@ -303,6 +308,15 @@ export const lighterRobinhood: ScalingProject = {
     ...discovery.getDiscoveredPermissions(),
   },
   milestones: [
+    {
+      title: 'Proofs move from BN254 to BLS12-381',
+      url: 'https://robinhoodchain.blockscout.com/tx/0xd884239ecede20cd8964e465f565ddb20cc6a00398799d1436382b64c9aca244',
+      date: '2026-12-24T00:00:00Z',
+      description:
+        'While BLS12-381 is a safer curve than BN254, the trusted setup shrinks from 176 participants to 20.',
+      type: 'general',
+      postQuantum: { updateId: '687e1f77' },
+    },
     {
       title: 'Lighter contracts deployed on Robinhood Chain',
       url: 'https://robinhoodchain.blockscout.com/tx/0x56119cbe72da40648b646b402e71c66a174a4e0e62a10d3a90f9c3b0d8ecdad3',

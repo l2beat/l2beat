@@ -409,8 +409,8 @@ export const zamaCw: BaseProject = {
       since: '2026-10-09',
       delivery: { type: 'hosted' },
       // Vercel deployment id of the served app, the data-dpl-id of its served HTML.
-      build: 'dpl_3DPgZCxMK68JdPaSpUSao17FtxtZ',
-      checked: '2026-12-21',
+      build: 'dpl_2BCFBbZoXNXLSnrbXLrzkZXYHCdG',
+      checked: '2026-12-29',
       checkedApps: [
         {
           name: 'Zerion',
@@ -429,7 +429,7 @@ export const zamaCw: BaseProject = {
           fix: 'Let users create and use a wallet without giving a name or email.',
           source:
             'https://play.google.com/store/apps/datasafety?id=org.bron.mobile',
-          checked: '2026-12-21',
+          checked: '2026-12-29',
         },
       ],
     },

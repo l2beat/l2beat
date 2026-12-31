@@ -1,3 +1,28 @@
+Generated with discovered.json: 0xa10c008edc5ae74e53cd4d780367b567b1cd99cd
+
+# Diff at Mon, 28 Dec 2026 12:34:41 GMT:
+
+- id: 65cba030
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@e21b502cf2d1df5009f3e545076605b106dd6d08 block: 1796030873
+- current timestamp: 1798461207
+
+## Description
+
+New custom route pins the calls of one EOA to the SHARP verifier that is currently the default.
+
+## Watched changes
+
+```diff
+    contract SHARPVerifierCallProxy (eth:0x47312450B3Ac8b5b8e247a6bB6d523e7605bDb60) [shared-sharp-verifier/SHARPVerifierCallProxy] {
+    +++ description: Upgradeable call router through which Starknet and other applications access SHARP fact registries. It uses `call`, not `delegatecall`, so facts and immutable verifier configuration remain at each target registry. The explicit `isValid` entry point always queries the default target. Other calls handled by the fallback, principally proof submissions, can be routed per caller to a still-active registry in the default target's reference chain. The default target can be replaced by eth:0x21F9eC47b19d95b5C2DDFB6Ae5D4F92fAdacAEc4 after 8d.
++++ description: Latest nonzero caller-to-registry fallback routes reconstructed from events. These are `call` targets, not delegatecall implementations. The stored route is usable only while the target is in the default registry's unexpired reference chain; otherwise the caller's fallback call reverts. This affects proof submissions but not the proxy's explicit `isValid`, which always queries the default target.
++++ severity: MEDIUM
+      values.customFactRegistryRoutes.11:
++        {"operator":"eth:0xDDAc42eAaBc20bB0DDaee07FFCcA802c8604D078","customReference":"eth:0x91C57B64738b80f4494d83b485AD3f9C0f95E2A3"}
+    }
+```
+
 Generated with discovered.json: 0xfff0c64d7ab2cc44be09a2e5dc19d23df08f8bb9
 
 # Diff at Mon, 14 Dec 2026 17:53:17 GMT:

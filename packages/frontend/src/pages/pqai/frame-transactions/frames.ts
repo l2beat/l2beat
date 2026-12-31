@@ -55,7 +55,7 @@ export const TARGETS: Record<
   ],
   SENDER: [{ target: 'contract', label: 'Any address' }],
   DEFAULT: [
-    { target: 'factory', label: 'Factory' },
+    { target: 'factory', label: 'EIP-7997 factory' },
     { target: 'contract', label: 'Any contract' },
   ],
 }
@@ -80,6 +80,8 @@ const PROOF_GAS: Partial<Record<FrameTarget, number>> = {
  */
 const WARM_ACCESS = 100
 const COLD_ACCOUNT_ACCESS = 3_000
+/** EIP-8038 CREATE_ACCESS execution charge incurred by the EIP-7997 factory's CREATE2. */
+const CREATE_ACCESS = 12_000
 
 export const MAX_FRAMES = 64
 const MAX_VERIFY_GAS = 100_000
@@ -87,17 +89,20 @@ const MAX_TX_GAS = 16_777_216
 const FRAME_TX_INTRINSIC_COST = 9_000
 const FLOOR_GAS_PER_BYTE = 64
 const PROOF_FLOOR_GAS_PER_BYTE = 48
-/** Minimum RLP byte lengths of protocol proof frames (66-to-82-byte claim + proof + RLP framing). */
-const MIN_PROOF_RLP_BYTES: Partial<Record<FrameTarget, number>> = {
-  secp256k1: 164,
-  leanSphincs: 6_889,
+/** Fixed non-data bytes priced per frame by EIP-8141's BasicFrame floor (70 bytes). */
+const FRAME_FIXED_FLOOR_BYTES = 70
+/** Minimum data byte lengths of protocol proof frames (claim + proof). */
+const MIN_PROOF_DATA_BYTES: Partial<Record<FrameTarget, number>> = {
+  secp256k1: 66 + 65,
+  leanSphincs: 82 + 6_772,
 }
 /** Signature bytes inside protocol proof frames priced at PROOF_FLOOR_GAS_PER_BYTE. */
 const MIN_PROOF_BYTES: Partial<Record<FrameTarget, number>> = {
   secp256k1: 65,
   leanSphincs: 6_772,
 }
-const MIN_OTHER_FRAME_RLP_BYTES = 9
+/** Minimum claim length for a contract proof frame (2 length bytes + 32B key + 32B msg). */
+const MIN_CLAIM_BYTES = 66
 
 export function targetLabel(frame: FrameSpec) {
   return (
@@ -239,14 +244,14 @@ function checkStatic(
     FRAME_TX_INTRINSIC_COST +
     frames.reduce((sum, f) => {
       if (f.mode !== 'PROOF') {
-        return sum + MIN_OTHER_FRAME_RLP_BYTES * FLOOR_GAS_PER_BYTE
+        return sum + FRAME_FIXED_FLOOR_BYTES * FLOOR_GAS_PER_BYTE
       }
-      const rlpBytes =
-        MIN_PROOF_RLP_BYTES[f.target] ?? MIN_OTHER_FRAME_RLP_BYTES
+      const dataBytes = MIN_PROOF_DATA_BYTES[f.target] ?? MIN_CLAIM_BYTES
       const proofBytes = MIN_PROOF_BYTES[f.target] ?? 0
       return (
         sum +
-        (rlpBytes - proofBytes) * FLOOR_GAS_PER_BYTE +
+        (FRAME_FIXED_FLOOR_BYTES + dataBytes - proofBytes) *
+          FLOOR_GAS_PER_BYTE +
         proofBytes * PROOF_FLOOR_GAS_PER_BYTE
       )
     }, 0)
@@ -258,11 +263,14 @@ function checkStatic(
   return undefined
 }
 
-/** The validation prefix the public mempool relays, after any protocol proof and expiry frames. */
+/** The validation prefixes the public mempool relays, after any protocol proof and expiry frames. */
 export const RELAYED_SHAPES: {
   name: string
   frames: ((f: FrameSpec) => boolean)[]
-}[] = [{ name: 'Self relay', frames: [isSelfVerify] }]
+}[] = [
+  { name: 'Self relay', frames: [isSelfVerify] },
+  { name: 'Self-deploy', frames: [isDeploy, isSelfVerify] },
+]
 
 function checkMempool(
   frames: FrameSpec[],
@@ -293,9 +301,9 @@ function checkMempool(
     }
   }
   // The cap covers the execution limits of the whole prefix: each proof
-  // frame's verifier and its access, plus at least the target's access for
-  // any expiry frame and the sender's VERIFY frame. What VERIFY code runs on
-  // top isn't modelled.
+  // frame's verifier and its access, the target's access for any expiry,
+  // deploy, and sender VERIFY frame, plus EIP-8038's mandatory CREATE_ACCESS
+  // inside the EIP-7997 factory. Initcode and VERIFY code on top aren't modelled.
   const accessed = new Set<FrameTarget>(['sender'])
   const minimumGas = prefix.reduce((sum, f) => {
     if (f.mode === 'PROOF') {
@@ -303,12 +311,17 @@ function checkMempool(
     }
     const cold = !accessed.has(f.target)
     accessed.add(f.target)
-    return sum + (cold ? COLD_ACCOUNT_ACCESS : WARM_ACCESS)
+    const deployCost = isDeploy(f) ? CREATE_ACCESS : 0
+    return sum + (cold ? COLD_ACCOUNT_ACCESS : WARM_ACCESS) + deployCost
   }, 0)
+  const hasDeploy = rest.some(isDeploy)
   if (minimumGas > MAX_VERIFY_GAS) {
+    const minimumParts = hasDeploy
+      ? 'its proofs, frame entries, and factory CREATE2'
+      : 'its proofs and frame entries'
     return {
       relayed: false,
-      reason: `Its validation prefix needs at least ${formatNumberWithCommas(minimumGas)} gas for its proofs and frame entries, over the 100,000 the mempool allows.`,
+      reason: `Its validation prefix needs at least ${formatNumberWithCommas(minimumGas)} gas for ${minimumParts}, over the 100,000 the mempool allows.`,
     }
   }
   if (frames.slice(payerFrame + 1).some((f) => f.mode === 'VERIFY')) {
@@ -320,9 +333,12 @@ function checkMempool(
   }
 
   const left = formatNumberWithCommas(MAX_VERIFY_GAS - minimumGas)
+  const validationCode = hasDeploy
+    ? 'its deploy initcode and VERIFY code fit'
+    : 'its VERIFY code fits'
   return {
     relayed: true,
-    reason: `Matches “${shape.name}”, provided its VERIFY code fits in the ${left} gas of validation left.`,
+    reason: `Matches “${shape.name}”, provided ${validationCode} in the ${left} gas of validation left.`,
   }
 }
 
@@ -330,14 +346,19 @@ function shapeMismatch(rest: FrameSpec[]) {
   if (rest.some((f) => f.mode === 'SENDER')) {
     return 'A SENDER frame runs inside the validation prefix, before anyone has paid.'
   }
-  if (rest.some(isDeploy)) {
-    return 'Deployments during validation are excluded from the public mempool.'
-  }
-  if (rest.some((f) => f.mode === 'DEFAULT')) {
-    return 'A DEFAULT frame runs inside the validation prefix, before anyone has paid.'
-  }
   if (rest.some((f) => f.target === 'expiry')) {
     return 'The expiry frame must come right after the proof frames.'
+  }
+  if (rest.filter(isDeploy).length > 1) {
+    return 'The public mempool allows at most one deploy frame.'
+  }
+  if (
+    rest.some((f) => f.mode === 'DEFAULT' && f.target === 'factory' && f.batch)
+  ) {
+    return 'A deploy frame in the public mempool cannot set the atomic-batch flag.'
+  }
+  if (rest.some((f) => f.mode === 'DEFAULT' && !isDeploy(f))) {
+    return 'A DEFAULT frame other than an EIP-7997 deploy frame runs inside the validation prefix, before anyone has paid.'
   }
   if (rest.some((f) => f.mode === 'VERIFY' && !f.scope)) {
     return 'Its validation prefix has a VERIFY frame that approves nothing.'
@@ -345,7 +366,7 @@ function shapeMismatch(rest: FrameSpec[]) {
   if (rest.some((f) => f.scope === 'payment' || f.scope === 'execution')) {
     return 'Sponsored or two-step payment approval is excluded from the public mempool.'
   }
-  return 'The public mempool only relays self-paying transactions where the sender approves execution and payment in one VERIFY frame.'
+  return 'The public mempool only relays self-paying transactions (optionally preceded by one EIP-7997 deploy frame) where the sender approves execution and payment in one VERIFY frame.'
 }
 
 function isSelfVerify(f: FrameSpec) {

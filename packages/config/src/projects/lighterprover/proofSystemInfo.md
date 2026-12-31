@@ -8,7 +8,7 @@ Lighter prover is a zk proving system for Lighter L2 based on [Plonky2](https://
 
 However Lighter wraps these STARK in a [gnark](https://github.com/Consensys/gnark) implementation of Plonk, which requires a trusted setup. The last Plonky2 layer hashes with Poseidon over the scalar field of the wrapper's curve, so that the Plonk circuit can verify it cheaply.
 
-Since December 2026 Lighter on Ethereum wraps over the BLS12-381 curve, verified onchain with the EIP-2537 precompiles, and uses a KZG setup that extends Filecoin's phase 1 powers of tau with one contribution by Lighter. Lighter on Robinhood still wraps over the BN254 curve and uses the Aztec Ignition setup.
+Since December 2026 Lighter wraps over the BLS12-381 curve on both Ethereum and Robinhood Chain, verified onchain with the EIP-2537 precompiles, and uses a KZG setup that extends Filecoin's phase 1 powers of tau with one contribution by Lighter.
 
 ### Lighter Circuits
 

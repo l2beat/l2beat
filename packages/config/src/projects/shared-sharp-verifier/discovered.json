@@ -1,6 +1,6 @@
 {
   "name": "shared-sharp-verifier",
-  "timestamp": 1796030873,
+  "timestamp": 1798461207,
   "configHash": "0xaa8e8cdceef80258131a6f103347c880384ca89ff0301baf3347b279233f1253",
   "entries": [
     {
@@ -1977,7 +1977,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 4 (50%)",
-        "nonce": 29,
+        "nonce": 30,
         "VERSION": "1.3.0"
       },
       "implementationNames": {
@@ -4060,6 +4060,10 @@
           {
             "operator": "eth:0x159eb6910E36AB09dF3798f174b9DB00f327B06c",
             "customReference": "eth:0x4956bda1d23F75B988644329c5B06BD1494a72b6"
+          },
+          {
+            "operator": "eth:0xDDAc42eAaBc20bB0DDaee07FFCcA802c8604D078",
+            "customReference": "eth:0x91C57B64738b80f4494d83b485AD3f9C0f95E2A3"
           }
         ],
         "ENABLE_WINDOW_DURATION_SLOT": "0xb00a6109e73dbe7bbf8d3f18fb9221d2d024dc2671e3d5ff02532ccc40590738",
@@ -13235,7 +13239,7 @@
     "shared-sharp-verifier/SHARPVerifier": "0x7db672aeec5c6fb61f1f15f2fc93d9f55fae209b742d6dae8ddcb9ec8a669237",
     "shared-sharp-verifier/SHARPVerifierCallProxy": "0xd6abe3c01cd750925365115c44550fef728ff685bfa5f1c7971181b2e375a918"
   },
-  "usedBlockNumbers": { "ethereum": 26527192 },
+  "usedBlockNumbers": { "ethereum": 26728845 },
   "permissionsConfigHash": "0x6731afe0452e9aa064ef3b72837fad3863a2f995a1d1e78e71f38bf922567056",
   "permissions": {
     "eth:0x21F9eC47b19d95b5C2DDFB6Ae5D4F92fAdacAEc4": {

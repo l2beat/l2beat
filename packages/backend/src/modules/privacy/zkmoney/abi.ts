@@ -9,6 +9,7 @@ export const zkMoneyInterface = new utils.Interface([
   'event EscrowExecuted(address indexed escrow, address tipRecipient)',
   'function cloneImplementation(address clone) view returns (address)',
   'function sipaIntentOf(address sipa) view returns (uint8)',
+  'function isSIPA(address sipa) view returns (bool)',
 ])
 
 export const DEPOSIT_TOPIC = zkMoneyInterface.getEventTopic('Deposit')

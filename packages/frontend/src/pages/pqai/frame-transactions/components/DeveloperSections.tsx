@@ -39,7 +39,7 @@ export function DeveloperSections() {
           <Paragraphs>{MEMPOOL_INTRO}</Paragraphs>
           <div>
             <h4 className="font-semibold text-label-value-16">
-              Relayed validation prefix
+              Relayed validation prefixes
             </h4>
             <ul>
               {MEMPOOL_PREFIXES.map((prefix) => (
@@ -94,7 +94,11 @@ export function DeveloperSections() {
             ))}
           </ul>
           <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
-            <RuleList title="Allowed reads" items={MEMPOOL_ALLOWED} allowed />
+            <RuleList
+              title="Allowed in validation"
+              items={MEMPOOL_ALLOWED}
+              allowed
+            />
             <RuleList title="Banned in validation" items={MEMPOOL_BANNED} />
           </div>
           <SourceLinks sources={MEMPOOL_SOURCES} />

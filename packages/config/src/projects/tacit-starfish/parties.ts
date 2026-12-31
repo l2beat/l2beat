@@ -11,13 +11,13 @@ export const TACIT_REPOSITORY = 'https://github.com/z0r0z/tacit'
 // html() of the reviewed page equals the file that build/tacit-v2-dapp/build.mjs
 // makes at this commit, byte for byte, and its wasm core rebuilds from
 // contracts/starfish/wallet.
-export const TACIT_COMMIT = '623bb29f62b0f6029f15a47416fa394b94ec3301'
+export const TACIT_COMMIT = '14a7d928a515a985a41998ef601b5827820ed89b'
 const SRC = `${TACIT_REPOSITORY}/blob/${TACIT_COMMIT}/`
 const APP = SRC + 'build/tacit-v2-dapp/src/'
 const WALLET = SRC + 'dapp/starfish/wallet/'
 
-// Generation 3 of the tacit.wei page, which the name resolved to at review.
-export const REFERENCE_PAGE = 'eth:0x00000009DaFf44d0496AA5E2C3c0eF133B2E4Abb'
+// Generation 4 of the tacit.wei page, which the name resolved to at review.
+export const REFERENCE_PAGE = 'eth:0x000000007B0abD51C00a2f8ECfC625d983FD1eCA'
 // The link goes to html() of the pinned contract (F20 in Etherscan's ABI order),
 // not tacit.wei.limo, whose name Tacit can point at another page.
 export const REFERENCE_APP = {

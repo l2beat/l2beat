@@ -68,22 +68,22 @@ export const zcashNearIntents: BaseProject = {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: {
       name: 'Vizor for Linux',
-      url: 'https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.73',
+      url: 'https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.74',
       since: '2026-11-18',
       delivery: {
         type: 'pinned',
         pin: {
           type: 'sha256',
           file: 'Vizor-linux-x86_64.AppImage',
-          hash: 'a8a7ad5f7e4e9f9be84f89e9c388b3f0a0eba70cfe42996cadcd14f50ca48d72',
+          hash: 'fffe1a7eddb5a0521c925ce5b48dbbe393eecb1c3123513a863af80844c00a86',
         },
         rebuild:
-          'https://github.com/chainapsis/vizor-wallet/blob/47c382a86b2cddc2c477e7f412b41a81984ff298/fastlane/linux/Fastfile',
+          'https://github.com/chainapsis/vizor-wallet/blob/faab1b47042ee31fd528cef1068a154f709b3398/fastlane/linux/Fastfile',
       },
-      version: '0.0.73',
+      version: '0.0.74',
       source: {
         repository: 'https://github.com/chainapsis/vizor-wallet',
-        commit: '47c382a86b2cddc2c477e7f412b41a81984ff298',
+        commit: 'faab1b47042ee31fd528cef1068a154f709b3398',
       },
       checkedApps: [
         {

@@ -221,7 +221,7 @@ export const privacyPools: BaseProject = {
             '0xbow can change the page at any visit and read your recovery phrase.',
           fix: 'Put each release on IPFS with a build recipe that gives the same hash.',
           source: 'https://v1.privacypools.com',
-          checked: '2026-12-21',
+          checked: '2026-12-29',
         },
         {
           name: 'Cloaked web app',
@@ -230,7 +230,7 @@ export const privacyPools: BaseProject = {
             'Its relay submits both your deposit and your withdrawal. Cloaked records which belong together.',
           fix: 'Track notes on the device and send withdrawals to a relayer with no tie to the Cloaked account.',
           source: 'https://clkd.xyz/docs/privacy',
-          checked: '2026-12-21',
+          checked: '2026-12-29',
         },
         {
           name: 'moneysurfer',

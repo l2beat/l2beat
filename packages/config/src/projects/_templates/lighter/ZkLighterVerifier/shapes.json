@@ -221,5 +221,17 @@
     "address": "eth:0xc3c3fCb808Df22f817261d1F1E60250e0bF79B6C",
     "chain": "ethereum",
     "blockNumber": 26606170
+  },
+  "ZkLighterVerifier_v0.0.36": {
+    "hash": "0x35588c43c410fa61754cf8dbf87877e6d2e234d79c6c6d197b99784fd21deea2",
+    "address": "eth:0x62FEFe16B5853E9b0fAad58788473fa9eed46B03",
+    "chain": "ethereum",
+    "blockNumber": 26728853
+  },
+  "ZkLighterVerifier_v0.0.37": {
+    "hash": "0xff5339b2a0a4e679502cba5c326ac598ecfdee00574d4866fbc2cd484b13fef1",
+    "address": "robinhood:0xc5e96aDb4826Bf0779e14E0931d01843B318f35f",
+    "chain": "robinhood",
+    "blockNumber": 148345067
   }
 }

@@ -44,11 +44,11 @@ import { formatGuideDate } from './formatGuideDate'
 import { linkList, sources, tableOf } from './markdownSources'
 
 const STATUS_LABELS: Record<TrackerStatus, string> = {
-  scheduled: 'Scheduled for Hegotá',
-  considered: 'Considered for Hegotá',
+  scheduled: 'Scheduled',
+  considered: 'Considered',
   draft: 'Draft',
-  declined: 'Declined for Hegotá',
-  later: 'After Hegotá',
+  declined: 'Declined',
+  later: 'Later upgrade',
 }
 
 /** The guide under the dashboard, for /pqai.md. Its site paths are resolved
@@ -107,7 +107,7 @@ function renderGuidance(summary: PostQuantumSummary) {
         bulletList([
           `**Signs with:** ${account.signsWith}`,
           `**Today:** ${account.now}`,
-          `**After Hegotá:** ${account.path}`,
+          `**After Bogotá:** ${account.path}`,
         ]),
         sources(account.sources),
       ]),
@@ -166,7 +166,22 @@ function renderNewStack() {
   ])
 }
 
+const IN_ACTIVE_SCOPE: TrackerStatus[] = ['scheduled', 'considered', 'draft']
+
 function renderRoadmap() {
+  const renderItems = (items: typeof TRACKER_ITEMS) =>
+    items.map((item) =>
+      joinBlocks([
+        heading(
+          5,
+          `${item.title} (${item.refs.map((ref) => ref.label).join(', ')})`,
+        ),
+        `**Status:** ${STATUS_LABELS[item.status]}${item.statusNote ? `, ${item.statusNote}` : ''}`,
+        item.summary,
+        `**Latest:** ${item.latest}`,
+        sources([...item.refs, ...item.sources]),
+      ]),
+    )
   return joinBlocks([
     heading(3, 'What core developers are building'),
     ROADMAP_LEAD,
@@ -177,17 +192,13 @@ function renderRoadmap() {
           `**${formatGuideDate(event.date)}: ${event.title}.** ${event.description} ${sources(event.sources)}`,
       ),
     ),
-    ...TRACKER_ITEMS.map((item) =>
-      joinBlocks([
-        heading(
-          4,
-          `${item.title} (${item.refs.map((ref) => ref.label).join(', ')})`,
-        ),
-        `**Status:** ${STATUS_LABELS[item.status]}${item.statusNote ? `, ${item.statusNote}` : ''}`,
-        item.summary,
-        `**Latest:** ${item.latest}`,
-        sources([...item.refs, ...item.sources]),
-      ]),
+    heading(4, 'Scheduled scope and active drafts'),
+    ...renderItems(
+      TRACKER_ITEMS.filter((i) => IN_ACTIVE_SCOPE.includes(i.status)),
+    ),
+    heading(4, 'Later upgrades and declined'),
+    ...renderItems(
+      TRACKER_ITEMS.filter((i) => !IN_ACTIVE_SCOPE.includes(i.status)),
     ),
   ])
 }

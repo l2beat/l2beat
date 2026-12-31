@@ -1,3 +1,32 @@
+Generated with discovered.json: 0xf198f2131794e47bdc08ac0b1845d0e72a7b662d
+
+# Diff at Mon, 28 Dec 2026 12:35:48 GMT:
+
+- id: 1702982d
+- author: Sergey Shemyakov (<sergey.shemyakov@l2beat.com>)
+- comparing to: main@e21b502cf2d1df5009f3e545076605b106dd6d08 block: 1797886679
+- current timestamp: 1798461282
+
+## Description
+
+[Proposal 77](https://etherscan.io/address/0xC1253c7718b81C3022Ae50B6D248bb7710425859) was executed: tornadocash.eth now points at a rebuilt and matching app version that only changes gas and fee settings, and the author received 100 TORN. [Proposal 78](https://etherscan.io/address/0x16E7B8b691a3cbA991789c047C55E0735A1Db000), in voting until 2026-12-30, would replace the app again to fix its compatibility with older relayers and pay its author 200 TORN.
+
+## Watched changes
+
+```diff
+    contract GovernanceProposalStateUpgrade (eth:0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce) [tornado-cash/GovernanceProposalStateUpgrade] {
+    +++ description: Upgradeable Tornado Cash governance contract that manages proposals, voting, execution, and treasury-connected governance modules. If you trust this contract, you trust its upgrade path and proposal rules to change protocol governance behavior.
++++ description: IPFS contenthash of tornadocash.eth, the app that governance pins.
++++ severity: HIGH
+      values.appContenthash:
+-        "0xe3010170122012a9c0344ccb44fd4fe38e545ecf573d328bfa50841428e4ada7ef3f64062011"
++        "0xe30101701220ac77b022a9ff18c4d778c56f83a6601656c11ae69d214b64b327d3b58fb4b9bf"
+      values.proposalCount:
+-        77
++        78
+    }
+```
+
 Generated with discovered.json: 0x8f0d963d09ee53fb39cbb9332dde9e5dd74d8a93
 
 # Diff at Mon, 21 Dec 2026 20:59:09 GMT:

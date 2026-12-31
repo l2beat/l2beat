@@ -35,14 +35,7 @@ export function createDefiRouter(
     })
 
     router.get('/defi/liquid-staking', async (req, res) => {
-      const data = await cache.get(
-        {
-          key: ['defi', 'liquid-staking', req.originalUrl],
-          ttl: 5 * 60,
-          staleWhileRevalidate: 25 * 60,
-        },
-        () => getLiquidStakingData(manifest, req.originalUrl, cache),
-      )
+      const data = await getLiquidStakingData(manifest, req.originalUrl, cache)
       const html = await render(data, req.originalUrl)
       res.status(200).send(html)
     })

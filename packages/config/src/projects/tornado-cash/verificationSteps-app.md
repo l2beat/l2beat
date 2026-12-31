@@ -1,4 +1,4 @@
-These steps rebuild the Tornado Cash app that tornadocash.eth pins and recompute its IPFS hash, `bafybeiasvhaditglit6u7y4okrpm6vz5gkf7uueecquojlnh547wibrace`. They follow the DAO's [recipe](https://github.com/tornado-dao/tornado-ipfs-ui/tree/d2aa401746e1b1195ff692a051636b8c5c43d2e5) with the commit that proposal 75 names. Two downloads differ. Debian packages come from archive.debian.org, and kubo comes from its GitHub release, checked against the published sha512. The app's build steps run without network.
+These steps rebuild the Tornado Cash app that tornadocash.eth pins and recompute its IPFS hash, `bafybeifmo6ycfkp7ddcno6gfn6b2myawk3arvzu5effwjmzh2o2y7nfzx4`. They follow the DAO's [recipe](https://github.com/tornado-dao/tornado-ipfs-ui/tree/d2aa401746e1b1195ff692a051636b8c5c43d2e5) with two download fixes: Debian packages come from archive.debian.org, and kubo comes from its GitHub release, checked against the published sha512. The app's build steps run without network.
 
 1. Install Docker with BuildKit, the default since Docker 23. Save this `Dockerfile` in an empty directory:
 
@@ -18,9 +18,9 @@ RUN wget -q https://github.com/ipfs/kubo/releases/download/v0.29.0/kubo_v0.29.0_
   && tar -xzf kubo_v0.29.0_linux-amd64.tar.gz && ./kubo/install.sh && rm -rf kubo kubo_v0.29.0_linux-amd64.tar.gz \
   && ipfs init
 
-# the commit that proposal 75 pinned
+# the commit that proposal 77 pinned
 ENV GIT_REPOSITORY=https://github.com/tornado-dao/classic-ui.git
-ENV GIT_COMMIT_HASH=4b1fbc421fbee5b9450e61f455c47686d70bb18a
+ENV GIT_COMMIT_HASH=1d258f8ecdbe0c5240207233086a1a81c1cd499b
 WORKDIR /app
 RUN git init && git remote add origin $GIT_REPOSITORY \
   && git fetch --depth 1 origin $GIT_COMMIT_HASH && git checkout $GIT_COMMIT_HASH
@@ -35,8 +35,8 @@ RUN --network=none ipfs add --cid-version 1 --quieter --only-hash --recursive ./
 2. Build it. This takes about 4 minutes and more than 3 GB of memory:
 
 ```bash
-docker build -t tornado-app-rebuild .
-docker run --rm --entrypoint cat tornado-app-rebuild /app/ipfs_hash.txt
+docker build --platform linux/amd64 -t tornado-app-rebuild .
+docker run --rm --platform linux/amd64 --entrypoint cat tornado-app-rebuild /app/ipfs_hash.txt
 ```
 
 3. Compare the printed hash with the contenthash of tornadocash.eth in its [ENS records](https://app.ens.domains/tornadocash.eth?tab=records). They must be equal.

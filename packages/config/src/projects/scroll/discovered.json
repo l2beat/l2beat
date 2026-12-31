@@ -1,6 +1,6 @@
 {
   "name": "scroll",
-  "timestamp": 1797504839,
+  "timestamp": 1798461288,
   "configHash": "0xc19a21b1a04e153b4129a5fc38c7321120a330643f5c21af6d486580d02a10eb",
   "entries": [
     {
@@ -354,6 +354,11 @@
     },
     {
       "address": "eth:0x174d1A887e971f7d0fe5C68b328c30e0ED743160",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "eth:0x1942b99f244aD21dB219bF339F47C56706B5904F",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -960,11 +965,11 @@
         "$upgradeCount": 3,
         "enforcedTxGateway": "eth:0x72CAcBcfDe2d1e19122F8A36a4d6676cd39d7A5d",
         "firstCrossDomainMessageIndex": 953885,
-        "getFirstUnfinalizedMessageEnqueueTime": 1797504131,
+        "getFirstUnfinalizedMessageEnqueueTime": 1798459739,
         "messageQueueV1": "eth:0x0d7E906BD9cAFa154b048cFa766Cc1E54E39AF9B",
         "messenger": "eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367",
-        "nextCrossDomainMessageIndex": 999524,
-        "nextUnfinalizedQueueIndex": 999523,
+        "nextCrossDomainMessageIndex": 999606,
+        "nextUnfinalizedQueueIndex": 999605,
         "owner": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6",
         "scrollChain": "eth:0xa13BAF47339d63B743e7Da8741db5456DAc1E556",
         "systemConfig": "eth:0x8432728A257646449245558B8b7Dbe51A16c7a4D"
@@ -978,6 +983,11 @@
         "eth:0x39C36c9026ac18104839A50c61a4507ea5052ECa": "L1MessageQueueV2"
       },
       "category": { "name": "Local Infrastructure", "priority": 5 }
+    },
+    {
+      "address": "eth:0x57D7782F2D06C5892B07786f8007826a4253F63E",
+      "type": "EOA",
+      "proxyType": "EOA"
     },
     {
       "name": "ZkEvmVerifierV0",
@@ -2215,14 +2225,14 @@
         "$upgradeCount": 8,
         "initialEuclidBatchIndex": 357915,
         "isEnforcedModeEnabled": false,
-        "lastFinalizedBatchIndex": 521770,
+        "lastFinalizedBatchIndex": 521987,
         "layer2ChainId": 534352,
         "messageQueueV1": "eth:0x0d7E906BD9cAFa154b048cFa766Cc1E54E39AF9B",
         "messageQueueV2": "eth:0x56971da63A3C0205184FEF096E9ddFc7A8C2D18a",
         "miscData": {
-          "lastCommittedBatchIndex": 521770,
-          "lastFinalizedBatchIndex": 521770,
-          "lastFinalizeTimestamp": 1797504479,
+          "lastCommittedBatchIndex": 521988,
+          "lastFinalizedBatchIndex": 521987,
+          "lastFinalizeTimestamp": 1798456247,
           "flags": 1,
           "reserved": 0
         },
@@ -2704,7 +2714,8 @@
         "$immutable": false,
         "$implementation": "eth:0x41675C099F32341bf84BFc5382aF534df5C7461a",
         "$members": [
-          "eth:0x8460aCc9A42D2CF07015a3e838df2E3aB37d30ae",
+          "eth:0x1942b99f244aD21dB219bF339F47C56706B5904F",
+          "eth:0x57D7782F2D06C5892B07786f8007826a4253F63E",
           "eth:0xEbbeeAA424AE904508465a41c927Be594C43Dc68",
           "eth:0x6aE9233a6a66B5E4bEFB7f3d6bBAd07873b1664b",
           "eth:0x716f84f747e2B75aBB917ff0bCb0a71C41AA8831"
@@ -2715,8 +2726,8 @@
         "domainSeparator": "0x9d809ba5e16ee286435b4fa5bc038f3341877a9889b061a2387a6052b0ea0b8d",
         "getChainId": 1,
         "GnosisSafe_modules": [],
-        "multisigThreshold": "3 of 4 (75%)",
-        "nonce": 6,
+        "multisigThreshold": "3 of 5 (60%)",
+        "nonce": 8,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -2968,7 +2979,7 @@
         "messenger": "eth:0x6774Bcbd5ceCeF1336b5300fb5186a12DDD8b367",
         "owner": "eth:0x798576400F7D662961BA15C6b3F3d813447a26a6",
         "router": "eth:0xF8B1378579659D8F7EE5f3C929c2f3E332E41Fd6",
-        "totalBridgedUSDC": 2863988766387,
+        "totalBridgedUSDC": 2835793812891,
         "withdrawPaused": false
       },
       "fieldMeta": {
@@ -3381,6 +3392,11 @@
     },
     {
       "address": "scr:0x15fC51143Ef108093AfFB37cCD3cB5F01886B194",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "scr:0x1942b99f244aD21dB219bF339F47C56706B5904F",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -3941,9 +3957,9 @@
       "sinceBlock": 0,
       "values": {
         "$immutable": true,
-        "messageRoot": "0x61573989b78512db3eb249c798592e156f48e378665c5b41f8d56da9df83797c",
+        "messageRoot": "0x5c83c96d6bb72692c2648b9104cee9c25e0e6420ab052b960a13e10bb3d57436",
         "messenger": "scr:0x781e90f1c8Fc4611c9b7497C3B47F99Ef6969CbC",
-        "nextMessageIndex": 324556,
+        "nextMessageIndex": 325077,
         "owner": "scr:0x13D24a7Ff6F5ec5ff0e9C40Fc3B8C9c01c65437B"
       },
       "fieldMeta": { "owner": { "severity": "MEDIUM" } },
@@ -3953,6 +3969,11 @@
     },
     {
       "address": "scr:0x558581b0345D986bA5bD6f04Efd27e2a5B991320",
+      "type": "EOA",
+      "proxyType": "EOA"
+    },
+    {
+      "address": "scr:0x57D7782F2D06C5892B07786f8007826a4253F63E",
       "type": "EOA",
       "proxyType": "EOA"
     },
@@ -5004,7 +5025,8 @@
         "$immutable": false,
         "$implementation": "scr:0x29fcB43b46531BcA003ddC8FCB67FFE91900C762",
         "$members": [
-          "scr:0x8460aCc9A42D2CF07015a3e838df2E3aB37d30ae",
+          "scr:0x1942b99f244aD21dB219bF339F47C56706B5904F",
+          "scr:0x57D7782F2D06C5892B07786f8007826a4253F63E",
           "scr:0xEbbeeAA424AE904508465a41c927Be594C43Dc68",
           "scr:0x6aE9233a6a66B5E4bEFB7f3d6bBAd07873b1664b",
           "scr:0x716f84f747e2B75aBB917ff0bCb0a71C41AA8831"
@@ -5014,8 +5036,8 @@
         "domainSeparator": "0x029831d720f25a6684c61fb304c8d1072fe98bcdeef7456bd144ef83b06e3325",
         "getChainId": 534352,
         "GnosisSafe_modules": [],
-        "multisigThreshold": "3 of 4 (75%)",
-        "nonce": 5,
+        "multisigThreshold": "3 of 5 (60%)",
+        "nonce": 6,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -5077,7 +5099,7 @@
         "PARTIAL_DELEGATION_ON_BEHALF_TYPEHASH": "0x4dc32b402562441e55773362ffddbdd57eec2eb28753a7f166665d8197ba1826",
         "PARTIAL_DELEGATION_TYPEHASH": "0x9e1d0b06d698eeb1f691c964a40ee9b7666a7daf34e6c53572763b42b9978f98",
         "symbol": "SCR",
-        "totalSupply": "999995987972413283548333807"
+        "totalSupply": "999038932554399510554213039"
       },
       "fieldMeta": { "$admin": { "severity": "MEDIUM" } },
       "implementationNames": {
@@ -7923,8 +7945,8 @@
     "scroll/SystemConfig": "0x9b33b6c888c1460d4702e2f5ef9eb200122d6c94a2f8db964ba3d798d8e23fd8",
     "tokens/circle/MasterMinter": "0x4ecc241fb1c41dc92b97207ddd89fc61a51d7a6fc2dc5b29fe727faadea66a2a"
   },
-  "usedBlockNumbers": { "ethereum": 26649588, "scroll": 36839284 },
-  "permissionsConfigHash": "0x1f504be05687b72c961a21eea6d4dbd13b3bd8caa1e4de2b95e9bf4228d26b4a",
+  "usedBlockNumbers": { "ethereum": 26728852, "scroll": 37317475 },
+  "permissionsConfigHash": "0x47d869fc76ff22eb8382a79861ec710d65fa6cc5f4575f12bb5c3e51e67b0ce8",
   "permissions": {
     "eth:0x0CD4c0F24a0A9f3E2Fe80ed385D8AD5a2FfECA44": {
       "directlyReceivedPermissions": [

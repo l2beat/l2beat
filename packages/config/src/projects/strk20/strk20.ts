@@ -175,7 +175,7 @@ export const strk20: BaseProject = {
           fix: 'Let users set their own discovery service and prover, as Bramble does.',
           source:
             'https://chromewebstore.google.com/detail/dlcobpjiigpikoobohmabehhmhfoodbb',
-          checked: '2026-12-21',
+          checked: '2026-12-29',
         },
         {
           name: 'Xverse extension',
@@ -185,7 +185,7 @@ export const strk20: BaseProject = {
           fix: 'Accept Tor connections on its privacy servers.',
           source:
             'https://chromewebstore.google.com/detail/idnnbdplmphpflfnlkomgpfbpcgelopg',
-          checked: '2026-12-21',
+          checked: '2026-12-29',
         },
         {
           name: 'Haven web app',
@@ -194,7 +194,7 @@ export const strk20: BaseProject = {
             'Reads your balances and transfers through PublicNode. No setting lets you use your own node.',
           fix: 'Let users set their own RPC, as Bramble does.',
           source: 'https://go.haven.hn',
-          checked: '2026-12-21',
+          checked: '2026-12-29',
         },
         {
           name: 'OffMarket web app',
@@ -203,7 +203,7 @@ export const strk20: BaseProject = {
             'Reports each deposit, trade and settled position to FullStory, a session recorder that is always on. FullStory can link them.',
           fix: 'Remove FullStory from the pages that handle private actions.',
           source: 'https://offmarket.cx',
-          checked: '2026-12-21',
+          checked: '2026-12-29',
         },
       ],
     },

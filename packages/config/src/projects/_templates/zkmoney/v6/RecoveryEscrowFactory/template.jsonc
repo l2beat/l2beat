@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../../../../../discovery/schemas/contract.v2.schema.json",
+  "displayName": "RecoveryEscrowFactory",
+  "category": "core",
+  "description": "Recovers refunds of withdrawals to another chain that Across could not complete. Each refund waits at an address derived from a salted commitment to its owner. Only the owner's signature can move it, and recovering publishes the owner's address."
+}

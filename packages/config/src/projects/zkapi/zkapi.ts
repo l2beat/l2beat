@@ -179,7 +179,7 @@ export const zkapi: BaseProject = {
       // landing and sign-in pages and the Fathom loader come from a private
       // repository, so the app counts as closed. Sources pin d2aefeee.
       build: 'Z5HBXFZC',
-      checked: '2026-12-21',
+      checked: '2026-12-29',
       checkedApps: [
         {
           name: 'openzk.app',
@@ -188,7 +188,7 @@ export const zkapi: BaseProject = {
             "Sends request proofs and withdrawals through OpenZK's server. OpenZK also sees the time and budget of each request.",
           fix: "Send zkAPI calls straight to Open Anonymity's servers, as OA Chat does.",
           source: 'https://openzk.app/zkapi/browser-config.json',
-          checked: '2026-12-21',
+          checked: '2026-12-29',
         },
         {
           name: 'zkapi-clientd',
