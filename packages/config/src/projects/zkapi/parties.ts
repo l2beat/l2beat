@@ -4,13 +4,12 @@ import type { PrivacyAdviceStep } from '../../types'
 
 const SRC =
   'https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/'
+// The SDK revision OA Chat bundles, before the app's own patches.
+const SDK =
+  'https://github.com/ethereum/zkapi/blob/3342c95871e8422bb878ad40072687c241a68a5b/sdk/services/browserWalletRuntime.js'
 const OA_CHAT =
   'https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/'
 
-const SELF_RECOVERY = {
-  to: 'warning',
-  text: 'Deploy the concession vault from the zkAPI repository, where a disputed escape still pays all but the budget of the last request. Renounce its ownership. Let the app start an escape at any time.',
-} as const
 const RELEASE = {
   to: 'good',
   text: 'Publish the private layer of the hosted app or drop it. Put each release on IPFS with a build recipe that gives the same hash.',
@@ -19,7 +18,7 @@ const RELEASE = {
 export function zkapiParties(v: { noteTtl: string }) {
   return defineParties({
     scope:
-      'Deposit ETH, query the default model through OA Chat and withdraw the unused balance.',
+      'Deposit ETH on Ethereum, query the default model through OA Chat and withdraw the unused balance.',
     public: {
       privacy: {
         sentiment: 'good',
@@ -47,7 +46,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: 'A changed page can read your deposit secret and funding key from browser storage and take your funds.',
+        text: 'Open Anonymity can take your funds with a changed page. It reads your deposit secret and funding key from browser storage.',
         improvement: RELEASE,
         sources: [
           {
@@ -56,7 +55,7 @@ export function zkapiParties(v: { noteTtl: string }) {
           },
           {
             title: 'The SDK stores the deposit secret in the browser',
-            url: `${SRC}sdk/services/browserWalletRuntime.js#L954-L968`,
+            url: `${SDK}#L978-L987`,
           },
         ],
       },
@@ -65,25 +64,25 @@ export function zkapiParties(v: { noteTtl: string }) {
       who: 'Open Anonymity, OpenRouter and the model provider',
       privacy: {
         sentiment: 'bad',
-        text: 'Only ten active deposits could have paid for a request on 20 December 2026. Open Anonymity supplies the list of deposits for each proof and can cut it down to one. OpenRouter and the model provider can read your prompts.',
+        text: 'Open Anonymity supplies the list of deposits for each proof. If it cuts the list to one deposit, a request that succeeds names its payer. Only eight active deposits could have paid on 31 December 2026.',
         improvement: {
           to: 'warning',
-          text: 'Let the app check the list of deposits against the vault before each request. Reach 50 active deposits with enough credit for the same price tier. Round charges, since the total spend at withdrawal can match known requests.',
+          text: 'Let OA Chat check the list of deposits against the vault before each request, as the SDK on main does. Reach 50 active deposits with enough credit for the same price tier. Let the app accept only rounded charges, since the total spend at withdrawal can match known requests.',
         },
         sources: [
           {
-            title: 'Active deposits at Ethereum block 26,670,654',
+            title: 'Active deposits at Ethereum block 26,751,900',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-anonymity.md',
-            checked: '2026-12-20',
+            checked: '2026-12-31',
           },
           {
             title: "The app loads the list from Open Anonymity's indexer",
-            url: `${SRC}sdk/services/browserWalletRuntime.js#L829-L834`,
+            url: `${SDK}#L848-L853`,
           },
           {
             title:
               'Requests use the list without checking it against the vault',
-            url: `${SRC}sdk/services/browserWalletRuntime.js#L1637`,
+            url: `${SDK}#L1661`,
           },
         ],
       },
@@ -92,7 +91,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: 'If Open Anonymity refuses to issue an API key, you cannot use your credit.',
         improvement: {
           to: 'warning',
-          text: 'In the next vault, let anyone issue API keys against the same deposits. Share the list of spent requests between issuers.',
+          text: 'In the next vault, let anyone register as an issuer of API keys. Let each deposit choose its issuer in OA Chat.',
         },
         sources: [
           {
@@ -106,7 +105,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: 'Open Anonymity can charge the full budget of a request, whatever you used. Your app refuses a larger charge and shows how much you have used. It checks every vault transaction against the action you chose.',
         improvement: {
           to: 'good',
-          text: 'Let the app compare each charge with the cost OpenRouter reported to it. Refuse any higher charge.',
+          text: 'In the next vault, let a dispute count only charges your app has signed. Let the app sign a charge once it matches the cost OpenRouter reported.',
         },
         sources: [
           {
@@ -128,7 +127,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       who: "One owner key and Open Anonymity's signing keys",
       privacy: {
         sentiment: 'good',
-        text: 'The signing keys sign your balance without reading it. If Open Anonymity withholds a signature, the app refuses to exit from an older balance. That blocks you and reveals nothing.',
+        text: 'Open Anonymity signs your balance without seeing it. If it withholds a signature, the app refuses to exit from an older balance. That blocks you and reveals nothing.',
         sources: [
           {
             title: 'The server signs a hidden balance',
@@ -143,7 +142,10 @@ export function zkapiParties(v: { noteTtl: string }) {
       liveness: {
         sentiment: 'bad',
         text: 'The owner, a single key, can pause deposits and new withdrawals without notice. An escape still completes if it started before the pause.',
-        improvement: SELF_RECOVERY,
+        improvement: {
+          to: 'warning',
+          text: 'Deploy the concession vault from the zkAPI repository and renounce its ownership. Let OA Chat start an escape at any time, as the SDK on main does.',
+        },
         sources: [
           {
             contract: 'ZkApiVault',
@@ -155,7 +157,10 @@ export function zkapiParties(v: { noteTtl: string }) {
       safety: {
         sentiment: 'bad',
         text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result by withholding your new balance after a request. Without it an escape fails, because Open Anonymity can dispute one that uses the old balance.`,
-        improvement: SELF_RECOVERY,
+        improvement: {
+          to: 'warning',
+          text: 'Deploy the concession vault from the zkAPI repository and let OA Chat start an escape at any time. A disputed escape then still pays all but the budget of your last request.',
+        },
         sources: [
           {
             contract: 'ZkApiVault',
@@ -172,7 +177,7 @@ export function zkapiParties(v: { noteTtl: string }) {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'The chain stores hashes, zero-knowledge proofs and, after a dispute, one masked balance commitment. Breaking elliptic curves opens none of them.',
+        text: 'The vault publishes hashes and zero-knowledge proofs. Both stay closed if elliptic curves break. A dispute adds a balance commitment on the Baby Jubjub curve, masked by a fresh random number.',
         sources: [
           {
             title: 'Note-bound commitments and assumptions',
@@ -217,6 +222,6 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   },
   {
     name: 'Withdraw',
-    text: `Withdraw before the deposit expires, about ${v.noteTtl} after you made it. After that anyone can send the full deposit to the treasury.`,
+    text: `Withdraw before the deposit expires, about ${v.noteTtl} after you made it. After that you can lose all of it.`,
   },
 ]

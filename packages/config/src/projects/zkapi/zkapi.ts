@@ -179,7 +179,7 @@ export const zkapi: BaseProject = {
       // landing and sign-in pages and the Fathom loader come from a private
       // repository, so the app counts as closed. Sources pin d2aefeee.
       build: 'Z5HBXFZC',
-      checked: '2026-12-29',
+      checked: '2026-12-31',
       checkedApps: [
         {
           name: 'openzk.app',

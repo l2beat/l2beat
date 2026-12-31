@@ -1,6 +1,6 @@
 With zkAPI you deposit ETH and pay for AI requests from it for about {{noteTtl}}. No request names the deposit that pays for it.
 
-Open Anonymity runs the app, issues the API keys and signs your balance. OpenRouter and the model provider receive your prompts. A single owner key can pause withdrawals until your deposit expires and then send the ETH to the treasury.
+Open Anonymity runs the app, issues the API keys and signs your balance. OpenRouter and the model provider receive your prompts. A single owner key can pause the vault and choose its treasury.
 
 ### Architecture
 
@@ -24,17 +24,21 @@ The deposit secret and the latest signed balance are the only way to recover unu
 
 ### App
 
-OA Chat is a hosted browser app with local build instructions. It downloads the list of all deposits (the note tree) and creates the proofs in the browser. By default, it routes prompts and chain reads through refraction.network, a relay that sees which hosts you contact. It can [fall back to direct connections](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/networkProxy.js#L7-L10). The hosted build adds private code for sign-in and Fathom analytics to its [public source](https://github.com/OpenAnonymity/oa-chat/tree/d2aefeee1d2a8d89f085c9cde3b4073b82804489).
+OA Chat is a hosted browser app with local build instructions. It downloads the list of all deposits (the note tree) and creates the proofs in the browser. By default, it routes prompts and chain reads through refraction.network, a relay that sees which hosts you contact. It can [fall back to direct connections](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/networkProxy.js#L7-L10). The hosted build adds private code for sign-in and Fathom analytics to its [public source](https://github.com/OpenAnonymity/oa-chat/tree/d2aefeee1d2a8d89f085c9cde3b4073b82804489). It sends error reports [straight to the monitoring service Sentry](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/docs/PRIVACY_MODEL.md?plain=1#L5-L16).
 
 ### Providers and verifier
 
-OpenRouter and the model provider can [read prompts and responses](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/zkapi-clientd/docs/PRIVACY.md) and link requests under one key. Open Anonymity's stations, which issue the keys, hold the OpenRouter accounts. A verifier in an enclave on Microsoft Azure checks that each station's account disables provider logging. Its attested image rebuilds from [public source](https://github.com/OpenAnonymity/oa-verifier/tree/a2916c6af618ee46a851af28dee201606de895d8). A station whose settings it cannot read stays approved for up to seven days. OA Chat pins only the verifier's address and leaves the attestation check to you. If the verifier does not answer, OA Chat still uses the key and shows "Verification not available". OA Chat [blocks a key](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/verifier.js#L998-L1012) that the verifier refuses.
+OpenRouter and the model provider can [read prompts and responses](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/zkapi-clientd/docs/PRIVACY.md) and link requests under one key. Open Anonymity's stations, which issue the keys, hold the OpenRouter accounts. A verifier in an enclave on Microsoft Azure checks that each station's account disables provider logging. Its attested image rebuilds from [public source](https://github.com/OpenAnonymity/oa-verifier/tree/a2916c6af618ee46a851af28dee201606de895d8). A station whose settings it cannot read stays approved for up to seven days. OA Chat pins only the verifier's address and leaves the attestation check to you. If the verifier does not answer, OA Chat still uses the key. OA Chat [blocks a key](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/verifier.js#L998-L1012) that the verifier refuses.
 
 ### Exits
 
 If Open Anonymity refuses to close your deposit, use the escape hatch in the withdrawal form. It works while the vault is unpaused and the deposit active. OA Chat [starts it only after](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/zkapi/services/withdrawalRecovery.mjs#L58-L67) Open Anonymity has settled your last chat. Keep the browser data and try again until the deposit expires. Anyone can finalize the escape after {{challengePeriod}} unless Open Anonymity challenges it.
 
-A challenge shows a request paid from the balance you claimed and cancels the escape. Both carry the same one-time number (nullifier), which links the request to your deposit. You need a newer signature to try again. A pending escape also protects the deposit after its expiry.
+A challenge shows a request paid from the balance you claimed and cancels the escape. The one-time number (nullifier) they share links the request to your deposit. You need a newer signature to try again.
+
+### Expiry
+
+After the expiry anyone can send the whole deposit to the treasury. Only a pending escape prevents it. On 1 December 2026 the [treasury's own address](https://etherscan.io/address/0x7665Af7d8C08733A22d0ac370EE8c5e2E21379BB) did this to 75 deposits worth 0.7 ETH.
 
 ### Fees
 
