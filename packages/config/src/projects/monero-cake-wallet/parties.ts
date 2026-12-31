@@ -112,7 +112,7 @@ export const moneroCakeWalletParties = defineParties({
       text: 'A swap service holds the funds of one swap until it pays or refunds you. It sets the amount you send and the Monero node sets the network fee. The last screen shows both.',
       improvement: {
         to: 'good',
-        text: 'Offer atomic swaps that settle or refund both sides. Let the app refuse network fees above a fixed cap.',
+        text: "Offer atomic swaps that settle or refund both sides. Let the app read each lock from the user's own Ethereum and Monero nodes.",
       },
       sources: [
         {
@@ -151,7 +151,7 @@ export const moneroCakeWalletParties = defineParties({
       text: 'Miners can leave out your transactions. Anyone can mine and include them. No key can pause Monero.',
       improvement: {
         to: 'good',
-        text: "Monero's developers can let each block list waiting transactions that the next blocks must include.",
+        text: "Monero's developers can add a consensus rule that forces miners to include waiting transactions.",
       },
       sources: [
         {

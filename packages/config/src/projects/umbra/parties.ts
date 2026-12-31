@@ -72,7 +72,7 @@ export const umbraParties = defineParties({
       text: "ScopeLift's indexer learns your registered address. In the same session its API learns the address you withdraw to. The chain shows which payment went there.",
       improvement: {
         to: 'good',
-        text: "Send every read and broadcast through an RPC the user sets, the payer's sanctions check included. Download all announcements without naming the registered address and drop Reown's address lookup.",
+        text: "Send every read and broadcast through an RPC the user sets and download all announcements without naming the registered address. Drop Reown's address lookup and the Gitcoin check that sends ScopeLift the withdrawal address.",
       },
       sources: [
         {
@@ -90,7 +90,7 @@ export const umbraParties = defineParties({
       text: "The hosted app cannot connect or withdraw without ScopeLift's Alchemy endpoint. You can derive the payment's key from your wallet with a script and send the ETH through any RPC.",
       improvement: {
         to: 'good',
-        text: 'Publish a release on IPFS with a setting for every RPC endpoint and without the screening of wallets.',
+        text: 'Publish a release on IPFS with a setting for every RPC endpoint and without any address screening.',
       },
       sources: [
         {
@@ -159,7 +159,7 @@ export const umbraParties = defineParties({
     privacy: futureBreak({
       text: "Breaking secp256k1, the curve of Ethereum's keys, links every past payment to its recipient.",
       improvement:
-        'Register post-quantum viewing keys in the ERC-6538 registry and announce payments through the ERC-5564 contract. Derive the keys without a wallet signature and reach 1,000 registered accounts.',
+        'Register post-quantum viewing keys in the ERC-6538 registry and announce payments through the ERC-5564 contract. Create the keys at random, back them up in a file and reach 1,000 accounts that use them.',
       sources: [
         {
           title: 'An elliptic-curve secret encrypts each announcement',

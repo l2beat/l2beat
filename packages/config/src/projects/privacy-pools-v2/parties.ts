@@ -238,7 +238,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         // The change 0xbow has announced. It earns yellow, as for refunds of zk.money v5.
         improvement: {
           to: 'warning',
-          text: 'Release the second verifier, an enclave that checks every deposit, payment and payout itself before the vault accepts it. Let anyone rebuild the code it runs.',
+          text: 'Release the second verifier, an enclave that checks every deposit, payment and payout without BN254 before the vault accepts it. Let anyone rebuild its code and run it for their own exit.',
         },
       },
     },

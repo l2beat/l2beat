@@ -20,7 +20,7 @@ export function interfoldParties(v: {
   safeA: string
   exitDays: number
 }) {
-  const upgradeDelay = `Delay every change to the escrow and its exit fee by ${v.exitDays + 7} days, 7 more than leaving takes.`
+  const upgradeDelay = `Delay every change to the contracts a FOLD withdrawal runs through by ${v.exitDays + 7} days, 7 more than leaving takes.`
   return defineParties({
     scope:
       'Lock FOLD on Ethereum, cast a secret ballot in an Interfold governance vote and withdraw the FOLD.',
@@ -99,7 +99,7 @@ export function interfoldParties(v: {
         text: "Interfold's two endpoints can void your ballot with a false key and hide the failure. The app reads the blockchain only through them. To use your own node you have to build the app yourself.",
         improvement: {
           to: 'good',
-          text: "Publish a release on IPFS that reads proposals and vote data from the user's own node. Let it store the ballot on Avail without Interfold's server.",
+          text: "Publish a release on IPFS that reads proposals and vote data from the user's own node. Let it pay for storing the ballot on Avail and post the receipt on Ethereum without Interfold's server.",
         },
         sources: [
           {

@@ -103,7 +103,7 @@ export function zamaCwParties(v: {
         text: 'Zama screens your address and can refuse it. Your own client can skip Zama and submit to the Gateway, the blockchain that takes the requests. The fees cost ETH and ZAMA.',
         improvement: {
           to: 'good',
-          text: 'Release an app that submits to the Gateway without the relay and skips the screening. Let it bring ETH and ZAMA there and read both chains through nodes the user sets.',
+          text: "Publish a release on IPFS that submits to the Gateway without the relay and skips the screening. Let it bring ETH and ZAMA there, run its own Gateway node and read Ethereum through the user's.",
         },
         sources: [
           {
@@ -161,7 +161,7 @@ export function zamaCwParties(v: {
         text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Transfers need signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, unwraps from ${v.kmsThreshold} of ${v.kmsSignerCount} decryption operators. Circle can block a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
-          text: 'Let anyone who runs the public enclave image join as coprocessor or decryption operator and get a key share without consent of the present operators. Limit pauses to one of 30 days and leave 7 days without a pause before any other change. Make WETH, which no issuer can freeze, the default token.',
+          text: 'Let anyone who runs the enclave image join as coprocessor, or as decryption operator whose enclave gets a key share from the others. Allow one pause of 30 days, keep 7 days without a pause before other changes and default to WETH, which no issuer can freeze.',
         },
         sources: [
           {

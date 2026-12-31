@@ -152,7 +152,7 @@ export const tacitStarfishParties = defineParties({
       text: 'The page asks public Ethereum servers how much your private balance is worth. If all of them answer too low, one payment can take most of it. The steps ask your own node instead, which takes the command line.',
       improvement: {
         to: 'good',
-        text: 'Let the page refuse a share value below 1 and show the most a payment can take. Let a second try spend the same notes as the refused payment.',
+        text: 'Let the page refuse a share value below the one on its release day and show the most a payment can take. Let a second try spend the same notes as the refused payment.',
       },
       sources: [
         {

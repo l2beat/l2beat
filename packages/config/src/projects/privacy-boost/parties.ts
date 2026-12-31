@@ -89,7 +89,7 @@ export function privacyBoostParties(v: {
         text: "The wallet works only while Sunnyside Labs' server and Alchemy answer, with no setting to replace either. Leaving without them takes your own software and a proving key that we found only on the company's server. It also publishes your account.",
         improvement: {
           to: 'good',
-          text: 'Let anyone submit epochs to the pool, for example through a forwarder contract on the relay list. Ship the proving keys and let the app sync, prove and submit through any RPC.',
+          text: 'Let anyone submit epochs to the pool, for example through a forwarder contract on its relay list. Publish a release on IPFS that ships the proving keys and syncs, proves and submits through any RPC.',
         },
         sources: [
           {
@@ -143,7 +143,7 @@ export function privacyBoostParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Publish enclave code that anyone can rebuild, prove that it runs and delay every change by the admin multisig by 7 days. Let new versions and auditors read only payments made 7 days after their announcement.',
+          text: 'Publish enclave code that anyone can rebuild, prove that it runs and create a new key inside it. Delay every admin multisig change by 7 days and let new versions and auditors read only payments made 7 days after their announcement.',
         },
         sources: [
           {

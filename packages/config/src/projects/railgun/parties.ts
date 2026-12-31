@@ -36,7 +36,7 @@ export function railgunParties(v: {
         text: 'Each unshield names the note tree it spends from. In tree 5, opened on 9 December 2026, about 630 addresses have shielded at least 0.1 ETH, 300 of them in the format that RailOxide shares with Railway. Earlier trees have 2,500 to 6,400.',
         improvement: {
           to: 'good',
-          text: "Let RailOxide hold an unshield until 1,000 addresses have shielded that amount into its note tree in RailOxide's format.",
+          text: 'Let RailOxide hold an unshield from a growing note tree until 1,000 addresses have shielded that amount in its format. Let it move notes out of full trees with fewer depositors.',
         },
         sources: [
           {

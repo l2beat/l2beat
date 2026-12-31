@@ -95,7 +95,7 @@ export const zkmoneyv6Parties = defineParties({
       text: 'Aztec Labs can stop withdrawals in Desktop, which waits for its server and the screening company Predicate to clear each recipient. Without them you need your own nodes, saved contract addresses and a client that pays fees directly.',
       improvement: {
         to: 'good',
-        text: 'Let Desktop pay fees from the account, ship its contract list and run without an outside Aztec node. Let users withdraw when the recipient check refuses or does not answer.',
+        text: 'Let Desktop pay fees without a sponsor and without naming the account, ship its contract list and run without an outside Aztec node. Let users withdraw when the recipient check refuses or does not answer.',
       },
       sources: [
         {
@@ -168,7 +168,7 @@ export const zkmoneyv6Parties = defineParties({
       text: `Every payment and withdrawal needs Aztec's ${SEQUENCERS} sequencers and an enclave. Anyone can join the sequencers with ${SEQUENCER_STAKE} AZTEC or register an enclave with an AWS account. Once Aztec governance moves to a new rollup, after at least 12 days, anyone can freeze all but refunds and already proven withdrawals.`,
       improvement: {
         to: 'good',
-        text: 'After Aztec moves its proofs off BN254, deploy a version that needs no enclave and freezes at the earliest 30 days after a new rollup. Let that rollup force transactions without a bond or a block proof from the user.',
+        text: 'After Aztec moves its proofs off BN254 and accepts forced transactions without a bond or block proof, deploy a version without enclaves. Let it freeze at the earliest 30 days after a new rollup and let Desktop send forced transactions.',
       },
       sources: [
         {
@@ -236,7 +236,7 @@ export const zkmoneyv6Parties = defineParties({
       text: `Whoever can forge proofs on the insecure BN254 curve can take the pooled DAI. With a bond of ${HATCH_BOND} AZTEC they can propose Aztec blocks that contain false deposits. The enclave trusts these blocks and signs the withdrawal.`,
       improvement: {
         to: 'warning',
-        text: "Let the enclave re-execute Aztec's blocks from Ethereum data before it signs.",
+        text: "Deploy a version whose enclave signs a spend only if it traces the notes to deposits on Ethereum without relying on Aztec's proofs.",
       },
       sources: [
         BN254_ADVISORY_SOURCE,

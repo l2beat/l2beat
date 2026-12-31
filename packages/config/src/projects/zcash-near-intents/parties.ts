@@ -70,7 +70,7 @@ export const zcashNearIntentsParties = defineParties({
       text: 'The servers behind Vizor can together match your swap into ZEC with your swap back. The private query server sees you prepare the first, while the block server receives the payment for the second. Both see which block your wallet read last.',
       improvement: {
         to: 'warning',
-        text: "Start every wallet's block download and swap payment checks at the same weekly height and send a fixed number of private queries at fixed times. Reach 50 wallets that sync each week.",
+        text: "Start every wallet's block download and swap payment checks at the same weekly height and send a fixed number of private queries at fixed times. Reach 50 wallets that sync each week and publish how many do.",
       },
       sources: [
         {
