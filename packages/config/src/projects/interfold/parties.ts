@@ -176,7 +176,7 @@ export function interfoldParties(v: {
 
         improvement: {
           to: 'warning',
-          text: `Accept each ballot with a proof that Avail stores it, without Interfold's signature. Let a pause work once, end within 30 days and leave the escrow open. ${upgradeDelay} Delay other changes by 7 days.`,
+          text: `Accept each ballot with a proof that Avail stores it, without Interfold's signature. Let a pause work once, end within 30 days and never block a withdrawal of FOLD. ${upgradeDelay} Delay other changes by 7 days.`,
         },
         sources: [
           {
@@ -186,6 +186,11 @@ export function interfoldParties(v: {
               'packages/crisp-contracts/contracts/CRISPProgram.sol#L723-L733',
           },
           { section: 'upgrades-and-governance' },
+          {
+            title: 'What each pause blocks, tested on a fork',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-recovery.md#pauses',
+            checked: '2026-12-31',
+          },
         ],
       },
       safety: {
