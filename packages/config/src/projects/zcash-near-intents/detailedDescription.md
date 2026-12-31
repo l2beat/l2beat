@@ -16,21 +16,21 @@ Tor, Private queries and Enhance swap privacy are off by default. Vizor's server
 
 ### Swap addresses
 
-With Enhance swap privacy, each swap uses a one-time Zcash address with its own viewing key. Vizor reserves [a payout address when you buy ZEC and a refund address when you sell it](https://github.com/chainapsis/vizor-wallet/blob/faab1b47042ee31fd528cef1068a154f709b3398/lib/src/features/swap/domain/swap_address_plan.dart#L38-L58). A swap back spends only funds in Zcash's newest shielded pool, [Ironwood](https://github.com/chainapsis/vizor-wallet/blob/faab1b47042ee31fd528cef1068a154f709b3398/rust/src/wallet/sync/send.rs#L1377-L1393).
+With Enhance swap privacy, each swap uses a one-time Zcash address with its own viewing key. Vizor reserves [a payout address when you buy ZEC and a refund address when you sell it](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/src/features/swap/domain/swap_address_plan.dart#L38-L58). A swap back spends only funds in Zcash's newest shielded pool, [Ironwood](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/rust/src/wallet/sync/send.rs#L1280-L1296).
 
 The library that creates these addresses warns that its method [still needs a cryptographic review](https://github.com/zakura-core/wallet-libraries/blob/a0f1e6781da9660137ef4c70d59f963cb15faaa3/zakura/one-time-ivk/README.md?plain=1#L1-L8) before live use.
 
 ### Refunds
 
-Vizor gives each swap [two hours](https://github.com/chainapsis/vizor-wallet/blob/faab1b47042ee31fd528cef1068a154f709b3398/lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L22) from the quote. If it is not done by then, [the refund starts](https://docs.near-intents.org/api-reference/oneclick/request-a-swap-quote). ZEC returns to the reserved address, other assets to the refund address you entered. If ZEC is missing, run Check swap history under Enhance swap privacy in the settings. If the money is still missing, write to support@vizor.cash.
+Vizor gives each swap [two hours](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L22) from the quote. If it is not done by then, [the refund starts](https://docs.near-intents.org/api-reference/oneclick/request-a-swap-quote). ZEC returns to the reserved address, other assets to the refund address you entered. If ZEC is missing, open Learn more under Enhance swap privacy in the settings and run Check swap history. If the money is still missing, write to support@vizor.cash.
 
 ### Network
 
-A block server (lightwalletd) sends Vizor the blocks and broadcasts your payments. Private queries go to a second server, run by [Valar Group or Zcash Labs](https://github.com/valargroup/wallet-pir-config/blob/0d7f1ff2cea1a5c2760f6c59ea55b1b42ac000de/prod/dynamic-wallet-pir-config.json). Its experimental private information retrieval (PIR) hides the transparent address or transaction you look up. By default Vizor picks both servers by speed. Zcash Labs can then hold both roles. A custom endpoint [fixes the block server](https://github.com/chainapsis/vizor-wallet/blob/faab1b47042ee31fd528cef1068a154f709b3398/lib/src/core/config/rpc_endpoint_config.dart#L353-L362).
+A block server (lightwalletd) sends Vizor the blocks and broadcasts your payments. Private queries go to a second server, run by [Valar Group or Zcash Labs](https://github.com/valargroup/wallet-pir-config/blob/0d7f1ff2cea1a5c2760f6c59ea55b1b42ac000de/prod/dynamic-wallet-pir-config.json). Its experimental private information retrieval (PIR) hides the transparent address or transaction you look up. By default Vizor picks both servers by speed. Zcash Labs can then hold both roles. A custom endpoint [fixes the block server](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/src/core/config/rpc_endpoint_config.dart#L353-L362).
 
 ### Tor
 
-Each private query and each call to Vizor's swap server uses a separate Tor circuit. With both Tor and Private queries enabled, Vizor [skips Tor for blocks](https://github.com/chainapsis/vizor-wallet/blob/faab1b47042ee31fd528cef1068a154f709b3398/rust/src/wallet/sync_engine/mod.rs#L688-L700) when at least 256 MiB are pending, roughly seven months of blocks. The block server then sees your IP address.
+Each private query and each call to Vizor's swap server uses a separate Tor circuit. With both Tor and Private queries enabled, Vizor [skips Tor for blocks](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/rust/src/wallet/sync_engine/mod.rs#L688-L700) when at least 256 MiB are pending, roughly seven months of blocks. The block server then sees your IP address.
 
 ### Relayers
 

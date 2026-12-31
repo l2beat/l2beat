@@ -6,7 +6,7 @@ import type { PrivacyAdviceStep } from '../../types'
 const BRIDGE =
   'https://github.com/Near-One/btc-bridge/blob/de9e030b33864fc4fafd0d645ba553e366a4bb1f/contracts/satoshi-bridge/src/'
 const VIZOR =
-  'https://github.com/chainapsis/vizor-wallet/blob/faab1b47042ee31fd528cef1068a154f709b3398/'
+  'https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/'
 const WALLET_LIBRARIES =
   'https://github.com/zakura-core/wallet-libraries/blob/a0f1e6781da9660137ef4c70d59f963cb15faaa3/'
 const DOCS = 'https://docs.near-intents.org/'
@@ -57,8 +57,8 @@ export const zcashNearIntentsParties = defineParties({
       sources: [
         { section: 'reference-app', title: 'Reference app and build details' },
         {
-          title: 'Vizor for Linux has no updater of its own',
-          url: VIZOR + 'lib/src/providers/linux_update_provider.dart#L28-L45',
+          title: 'The update notice opens the release page in your browser',
+          url: VIZOR + 'lib/app.dart#L3463-L3480',
         },
       ],
     },
@@ -79,7 +79,7 @@ export const zcashNearIntentsParties = defineParties({
         },
         {
           title: 'The block server broadcasts each payment',
-          url: VIZOR + 'rust/src/wallet/sync/send.rs#L8012-L8021',
+          url: VIZOR + 'rust/src/wallet/sync/send.rs#L7238-L7247',
         },
         {
           title: 'Each block request names its start height',
@@ -107,7 +107,7 @@ export const zcashNearIntentsParties = defineParties({
             'lib/src/features/swap/providers/swap_provider_config.dart#L6-L15',
         },
         {
-          title: '1Click terms, 7.7: the bridge can block a swap',
+          title: '1Click terms, 7.7: the bridge can reject or freeze a swap',
           url: DOCS + 'security-compliance/terms-of-service',
           checked: '2026-12-31',
         },
@@ -211,12 +211,12 @@ export const zcashNearIntentsParties = defineParties({
         {
           title: 'Halo 2 in the current shielded pool (Ironwood)',
           url: 'https://zips.z.cash/zip-0229',
-          checked: '2026-12-25',
+          checked: '2026-12-31',
         },
         {
           title: 'Halo 2 replaced a proof system with a trusted setup',
           url: 'https://zips.z.cash/zip-0224',
-          checked: '2026-12-25',
+          checked: '2026-12-31',
         },
       ],
     },
@@ -226,7 +226,7 @@ export const zcashNearIntentsParties = defineParties({
 export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'Download `Vizor-linux-x86_64.AppImage` from the [Vizor 0.0.74 release](https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.74) and check it against the hash under [Reference app](#reference-app).',
+    text: 'Download `Vizor-linux-x86_64.AppImage` from the [Vizor 0.0.75 release](https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.75) and check it against the hash under [Reference app](#reference-app).',
     outside: true,
   },
   {

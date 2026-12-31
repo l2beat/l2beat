@@ -3,7 +3,7 @@ import { definePrivacyCompliance } from '../../common/privacyCompliance'
 const TERMS = {
   title: '1Click terms: screening, delays, blocks and freezes',
   url: 'https://docs.near-intents.org/security-compliance/terms-of-service',
-  checked: '2026-11-27',
+  checked: '2026-12-31',
 }
 const FORCE_WITHDRAW = {
   title: 'The multisig can withdraw from any account to any receiver',
@@ -16,13 +16,13 @@ export const zcashNearIntentsCompliance = definePrivacyCompliance({
   disclosure: {
     tool: {
       name: 'Vizor',
-      url: 'https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.74',
+      url: 'https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.75',
     },
     level: 4,
     source: {
       title: 'Vizor v0.0.61 release notes',
-      url: 'https://github.com/chainapsis/vizor-wallet/blob/release/v0.0.66/release_notes/v0.0.61.md',
-      checked: '2026-11-27',
+      url: 'https://github.com/chainapsis/vizor-wallet/blob/release/v0.0.75/release_notes/v0.0.61.md',
+      checked: '2026-12-31',
     },
   },
   privacy: [],
