@@ -125,7 +125,11 @@ export const tacitPayParties = defineParties({
       sentiment: 'good',
       text: `If the relay refuses, the page can send the withdrawal from another wallet of yours without a link to the deposit. For that, open the page in Tor Browser from your own IPFS node, which takes [one changed setting](${VERIFICATION}verificationSteps-app.md#limits-of-a-wallet-account).`,
       sources: [
-        { title: 'Switch to your own wallet', url: PAGE + '#L5564-L5575' },
+        {
+          title: "Withdrawal without Tacit's servers",
+          url: VERIFICATION + 'verificationSteps-recovery.md',
+          checked: '2026-12-31',
+        },
         {
           title: 'Wallets on a saved file and on a local copy',
           url:

@@ -27,7 +27,7 @@ A .wei, .gwei or .eth name can publish your Tacit address in its `finance.tacit`
 
 ### App
 
-anon.wei is one HTML page stored as contract code on Ethereum. No one can change a published version. The reviewed one is the TacitPay8244 contract below. anon.wei.limo is a gateway that serves whichever version the Z DAO names. [Check the page by its hash](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-app.md) and open your saved copy. The page checks the proving files it downloads against hashes it contains.
+anon.wei is one HTML page stored as contract code on Ethereum. No one can change a published version. The reviewed one is the TacitPay8244 contract below. anon.wei.limo is a gateway that serves whichever version the Z DAO names. [Check the page by its hash](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-app.md) and open your saved copy. The page checks the proving files it downloads against hashes it contains. They come from tacit.finance, an IPFS gateway or contracts on the test network Base Sepolia. You can also load your own copy.
 
 ### Network
 
@@ -37,7 +37,7 @@ Under Endpoints you can set your own node and another relay or none. A wallet th
 
 ### Exits
 
-Any account can submit your proof. If another transaction lands first, the proof expires and the page makes a new one. You can sweep your own deposit addresses without a fee.
+Any account can submit your proof. If another transaction lands first, the proof expires and the page makes a new one. You can sweep your own deposit addresses without a fee. [In a test without Tacit's servers](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-recovery.md) the page rebuilt a balance and withdrew it from another wallet.
 
 ### Fees
 
