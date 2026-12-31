@@ -28,7 +28,7 @@ export const moneroCakeWalletParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'Each Monero spend names 16 possible outputs. After three transfers to yourself your payout could come from tens of thousands of transactions. A similar amount returning soon after your deposit can still link both swaps.',
+      text: 'Each Monero payment names 16 possible coins as its source. After three transfers to yourself, your payout could come from tens of thousands of transactions. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
         {
           title: 'Nodes require 15 decoys beside each real output',
@@ -39,12 +39,6 @@ export const moneroCakeWalletParties = defineParties({
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/monero-cake-wallet/verificationSteps-anonymity.md',
           checked: '2026-12-24',
         },
-        {
-          title:
-            'The deposit is a plain transfer from the wallet to the address the service returned',
-          url:
-            CAKE + 'lib/new-ui/viewmodels/swap/bloc/swap_bloc.dart#L843-L866',
-        },
       ],
     },
   },
@@ -52,7 +46,7 @@ export const moneroCakeWalletParties = defineParties({
     who: 'Cake Labs, which builds the Android release',
     privacy: {
       sentiment: 'bad',
-      text: "No one can rebuild Cake Labs' Android release from its public source. A hidden change can send Cake Labs your keys.",
+      text: 'Cake Labs can hide a change in its Android release that sends it your keys. No one can rebuild the release from its public source.',
       improvement: RELEASE,
       sources: [
         {
@@ -82,7 +76,6 @@ export const moneroCakeWalletParties = defineParties({
     privacy: {
       sentiment: 'bad',
       text: 'Each swap service receives your addresses and the amount. Together, the services can match both swaps. A service such as ChangeNOW can demand identification before it pays you.',
-
       improvement: {
         to: 'warning',
         text: 'Offer atomic swaps that at least 50 users make within 30 days with similar amounts.',
@@ -156,7 +149,6 @@ export const moneroCakeWalletParties = defineParties({
     liveness: {
       sentiment: 'warning',
       text: 'Miners can leave out your transactions. Anyone can mine and include them. No key can pause Monero.',
-
       improvement: {
         to: 'good',
         text: "Monero's developers can make nodes reject blocks that leave out long-waiting transactions.",
@@ -181,9 +173,9 @@ export const moneroCakeWalletParties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking elliptic curves reveals which output each Monero transaction spent and links both swaps.',
+      text: 'Breaking Curve25519, the elliptic curve behind Monero, reveals which coin each payment spent and links both swaps.',
       improvement:
-        "Support Monero's FCMP++ and Carrot upgrade as soon as it activates. It keeps spent outputs hidden even if elliptic curves break.",
+        "Support Monero's FCMP++ and Carrot upgrade once it activates. Spends of coins received after it stay hidden even if elliptic curves break.",
       sources: [
         {
           title:
@@ -218,7 +210,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: `${A.commonAmounts} Swap each from the Ethereum wallet into XMR and pick a new Monero account under Select Receiver. Note which swap service handles it and check the amount on the last screen before you swipe.`,
+    text: `${A.commonAmounts} In the Ethereum wallet, tap the service above the Swap button and pick one for all deposits, such as ChangeNOW or XOSwap. Swap each amount into XMR, to a new Monero account under Select Receiver, and check the amount on the last screen before you swipe.`,
   },
   {
     name: 'Wait',
@@ -231,6 +223,6 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Exit',
-    text: 'Swap the XMR into a new Ethereum wallet made with Create New Recovery Phrase. Tap the service above the Swap button and choose one that handled none of your deposits. Check the amount and the network fee on the last screen.',
+    text: 'Swap the XMR into a new Ethereum wallet made with Create New Recovery Phrase. Pick a service that handled none of your deposits. Check the amount and the network fee on the last screen.',
   },
 ]
