@@ -99,10 +99,10 @@ export function privacyPoolsV2Parties(multisig: string) {
       who: "0xbow's relayer and data feeds, public RPC endpoints",
       privacy: {
         sentiment: 'bad',
-        text: 'Each request shows 0xbow that it comes from the downloaded app. GitHub counted no downloads of version 1.11.0 by 31 December 2026. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
+        text: 'Each request shows 0xbow that it comes from a local copy, which few people run. GitHub counted 47 downloads of all releases together by 1 January 2027. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
         improvement: {
-          to: 'good',
-          text: 'Turn on the built-in Nym client by default, in the bundle and on privacypools.com. Ship it with the app and drop its online version check.',
+          to: 'warning',
+          text: 'Let privacypools.com and the bundle send the same requests from a sandboxed frame. Every copy then shows 0xbow the same Origin header. Green takes the built-in Nym client, shipped with the app and on by default in both.',
         },
         sources: [
           {
@@ -173,7 +173,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       liveness: {
         sentiment: 'bad',
         verdict: 'lock funds',
-        text: `0xbow can keep your deposit off the approved list. The ${multisig} multisig can pause withdrawals at once and close the public exit (ragequit) by upgrading the vault. Aave's guardian can stop you from redeeming your Aave shares for ETH.`,
+        text: `0xbow can drop your deposit from the approved list at any time. The ${multisig} multisig can pause withdrawals at once and close the public exit (ragequit) by upgrading the vault. Aave's guardian can stop you from redeeming your Aave shares for ETH.`,
         improvement: {
           to: 'warning',
           text: 'Accept each approved list for 7 days after a newer one, let a pause stop only deposits and delay every other change by 7 days. Move deposits from Aave shares to plain ETH and reach 50 depositors there.',

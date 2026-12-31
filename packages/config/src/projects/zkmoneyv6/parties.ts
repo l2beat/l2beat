@@ -52,7 +52,7 @@ export const zkmoneyv6Parties = defineParties({
     who: 'Aztec Labs, which builds Desktop',
     privacy: {
       sentiment: 'good',
-      text: 'You run a fixed release that matches its public source. Desktop does not update itself.',
+      text: 'You run a fixed release that matches its public source. An update reaches you only when you install it.',
       sources: [
         { section: 'reference-app', title: 'Release and rebuild' },
         {
@@ -63,7 +63,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'You run a fixed release that matches its public source. A new release runs only after you install it.',
+      text: 'You run a fixed release that matches its public source. An update reaches you only when you install it.',
       sources: [
         { section: 'reference-app', title: 'Release and rebuild' },
         {
@@ -189,7 +189,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'One Aztec Labs key can point a zk.money name at another account at once and redirect one payment before your contact notices. No key can change the portal or take its DAI.',
+      text: 'Desktop pays contacts only by name. One Aztec Labs key can point a name at another account at once and redirect one payment before your contact notices. No key can change the portal or take its DAI.',
       improvement: {
         to: 'good',
         text: "Let Desktop open payment request links, which already hold the payee's address. Or delay changes to the name registry by 30 days.",
@@ -209,7 +209,7 @@ export const zkmoneyv6Parties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking the Grumpkin curve opens every note sent to a published Aztec address and ties its deposits, payments and withdrawals together. Each zk.money name publishes one.',
+      text: 'Breaking the Grumpkin curve opens every note sent to a published Aztec address and links past payments. Each zk.money name publishes one.',
       improvement:
         'Encrypt notes, sweeps and withdrawal records to post-quantum keys and derive message tags from them. Reach 1,000 depositors who use them.',
       sources: [

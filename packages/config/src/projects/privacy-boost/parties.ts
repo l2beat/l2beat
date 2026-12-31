@@ -136,7 +136,7 @@ export function privacyBoostParties(v: {
       },
     },
     keyholders: {
-      who: `Sunnyside Labs' enclave and relay, ${v.adminMultisig} admin and ${v.operatorMultisig} operator multisigs`,
+      who: `Sunnyside Labs' enclave and relay, ${v.adminMultisig} admin and ${v.operatorMultisig} operator multisigs, Base's council`,
       privacy: {
         sentiment: 'bad',
         text: `Sunnyside Labs' enclave, whose code is unpublished, reads every transfer and note. The contracts accept transfers only from the company's relay. The ${v.adminMultisig} multisig can appoint auditors who can read past payments too.`,
@@ -182,7 +182,7 @@ export function privacyBoostParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${v.adminMultisig} multisig can upgrade the pool at once and take the pooled funds. Without the relay you leave only with your own software, after ${v.delay}.`,
+        text: `The ${v.adminMultisig} multisig can upgrade the pool at once and take the pooled funds. The security council of the rollup Base could do the same through a change of the chain. Without the relay you leave only with your own software, after ${v.delay}.`,
 
         improvement: {
           to: 'warning',

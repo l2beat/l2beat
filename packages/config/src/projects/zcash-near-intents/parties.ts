@@ -24,7 +24,7 @@ export const zcashNearIntentsParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'Your Ethereum payout could come from most of the 84,000 transfers above 0.2 ZEC (200 dollars) that entered shielded pools in five months. A sample points to more than 10,000 different senders. If you swap back a similar amount soon after, the amounts can still link both swaps.',
+      text: 'Your Ethereum payout could come from most of the 84,000 transfers above 0.2 ZEC (200 dollars) that entered shielded pools in five months. A sample points to at least 12,000 sending addresses, and ten count as one user. If you swap back a similar amount soon after, the amounts can still link both swaps.',
       sources: [
         {
           title: 'Transfers and senders, counted from 29 July',
@@ -178,7 +178,7 @@ export const zcashNearIntentsParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'Either multisig or 11 of the 16 MPC signers can take funds in transit without notice. The risk is limited to one swap at a time. None of them can reach the shielded ZEC in your wallet.',
+      text: 'Either multisig or 11 of the 16 MPC signers can take funds in transit at once. The risk is limited to one swap at a time. None of them can reach the shielded ZEC in your wallet.',
       improvement: ATOMIC_SETTLEMENT,
       sources: [{ section: 'upgrades-and-governance' }],
     },
@@ -206,7 +206,7 @@ export const zcashNearIntentsParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: "Zcash's proofs (Halo 2) need no trusted setup and do not use the BN254 curve.",
+      text: "Zcash's proofs (Halo 2) need no trusted setup. They rest on the curves Pallas and Vesta, which no known attack breaks today.",
       sources: [
         {
           title: 'Halo 2 in the current shielded pool (Ironwood)',

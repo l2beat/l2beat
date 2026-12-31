@@ -34,7 +34,7 @@ Cloaked gives an account a new address for each payment. One account can own man
 3. For one address of each group, look up who sent the first ETH or tokens. The explorer answered for 2,354 groups.
 4. Join groups with the same funder, unless it is a contract or has sent more than 5,000 transactions. This leaves 1,906 groups.
 
-Of these, 610 got their first funds from a wallet of modest use. We count them as separate users. For the other 1,296 the source is an exchange, a bridge, a pool, another contract or unknown. The chain does not show how many users stand behind them.
+The methodology counts ten addresses of such a wallet as one user, which gives about 700. The chain confirms the order of magnitude. Of these groups, 610 got their first funds from a wallet of modest use. We count them as separate users. For the other 1,296 the source is an exchange, a bridge, a pool, another contract or unknown. The chain does not show how many users stand behind them.
 
 ## Limits of the count
 

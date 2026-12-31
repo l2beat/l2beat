@@ -158,7 +158,7 @@ export function privacyPoolsParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: `0xbow can drop your deposit from the approved list. The ${multisig} multisig can stop all private withdrawals at once. You can then only take the deposit back publicly to the depositing address (ragequit).`,
+        text: `0xbow can drop your deposit from the approved list at any time. The ${multisig} multisig can stop all private withdrawals at once. You can then only take the deposit back publicly to the depositing address (ragequit).`,
         improvement: {
           to: 'good',
           text: FREEZE_LIST,
@@ -173,7 +173,7 @@ export function privacyPoolsParties(multisig: string) {
       },
       safety: {
         sentiment: 'warning',
-        text: `The ${multisig} multisig can replace the Entrypoint at once and steal relayed withdrawals that pass through it. It cannot touch funds that sit in a pool.`,
+        text: `The ${multisig} multisig can replace the Entrypoint at once and take one relayed withdrawal before you notice. It cannot touch funds that sit in a pool.`,
         improvement: {
           to: 'good',
           text: 'Give up every role over the Entrypoint.',

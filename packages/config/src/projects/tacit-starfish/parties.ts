@@ -98,7 +98,7 @@ export const tacitStarfishParties = defineParties({
     who: "Tacit's leader and forwarders, and the Ethereum endpoints the page lists",
     privacy: {
       sentiment: 'bad',
-      text: 'Tacit can match your withdrawal to one of the few deposits made from saved copies. Its forwarders see which copy sends a request. Its leader reads the content. Your notes stay on your device.',
+      text: 'Tacit can match your withdrawal to one of the few deposits made from local copies. Its forwarders see which copy sends a request. Its leader reads the content. Your notes stay on your device.',
       improvement: {
         to: 'good',
         text: 'Let tacit.wei and tacit.finance send the same requests from a sandboxed frame. Every app and copy then shows Tacit the same Origin header.',
