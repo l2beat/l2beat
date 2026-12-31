@@ -3,15 +3,15 @@ import { defineParties, futureBreak } from '../../common/parties'
 import { toolLink } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
 
-// Desktop v0.1.33, whose recovery client refunds v5 balances.
+// Desktop v0.1.37, whose recovery client refunds v5 balances.
 const ZKMONEY_REPO =
-  'https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/'
+  'https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/'
 const VERIFICATION =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/'
 
 export const zkmoneyParties = defineParties({
   scope:
-    'Refund DAI that froze on Aztec v5 to Ethereum with Desktop 0.1.33. The ratings exclude sUSDS.',
+    'Refund DAI that froze on Aztec v5 to Ethereum with Desktop 0.1.37. The ratings exclude sUSDS.',
   public: {
     privacy: {
       sentiment: 'warning',
@@ -60,10 +60,10 @@ export const zkmoneyParties = defineParties({
     },
   },
   servers: {
-    who: "Aztec Labs' services, Alchemy and XMTP",
+    who: "Aztec Labs' services, Predicate, Alchemy and XMTP",
     privacy: {
       sentiment: 'bad',
-      text: "Aztec Labs' unsigned v5 list names the portal that vouches for the enclave's key. With a false entry Desktop sends your notes and refund address to a key of Aztec Labs. Desktop has no switch to keep that list fixed.",
+      text: "Aztec Labs can make Desktop send it your notes and refund address. A false portal in its unsigned v5 list would vouch for Aztec Labs' own key instead of an enclave's. Desktop has no switch to keep that list fixed.",
       sources: [
         {
           title: 'Desktop loads the v5 list at every start',
@@ -82,7 +82,7 @@ export const zkmoneyParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Desktop asks Aztec Labs to screen the recipient and stops if the server refuses or fails. Without Aztec Labs you need the v5 archive, saved contract lists and a custom client. You can submit the refund from your own Ethereum wallet.',
+      text: 'Aztec Labs can stop a refund in Desktop, which waits for its server and the screening company Predicate to clear the recipient. Without them you need the v5 archive, saved contract lists and a custom client. You can submit the refund from your own Ethereum wallet.',
       sources: [
         {
           title:
@@ -92,17 +92,17 @@ export const zkmoneyParties = defineParties({
         },
         {
           title: 'A refused or failed screening stops the withdrawal',
-          url: `${ZKMONEY_REPO}packages/docs/content/address-screening.md?plain=1#L10-L16`,
+          url: `${ZKMONEY_REPO}packages/docs/content/address-screening.md?plain=1#L7-L16`,
         },
       ],
     },
     safety: {
       sentiment: 'bad',
-      text: "Aztec Labs' unsigned list names the contract that pays your refund. A false entry can redirect your whole v5 balance, since Desktop refunds it in one run.",
+      text: 'Aztec Labs can redirect your whole v5 balance, which Desktop refunds in one run. Its unsigned list names the contract that pays each refund.',
       sources: [
         {
           title: 'On mainnet the list is checked only for its format',
-          url: `${ZKMONEY_REPO}packages/core/src/oxide/index.ts#L129-L174`,
+          url: `${ZKMONEY_REPO}packages/core/src/oxide/index.ts#L115-L182`,
         },
         {
           title: 'A refund pays the contract the list names',
@@ -119,7 +119,7 @@ export const zkmoneyParties = defineParties({
     who: 'Registered enclave signers. The DAI portal has no owner.',
     privacy: {
       sentiment: 'warning',
-      text: 'The enclave reads every refund it signs. Anyone can rebuild the only image it may run. AWS Nitro keeps the contents from the host.',
+      text: 'The enclave reads every refund it signs. Anyone can rebuild the only image the portal accepts. AWS Nitro keeps the contents from the host.',
       sources: [
         {
           contract: 'ZkMoneyPortal',
@@ -169,8 +169,12 @@ export const zkmoneyParties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking elliptic curves opens every note sent to a published Aztec address and links past payments. Each zk.money name publishes one.',
+      text: 'Breaking the Grumpkin curve opens every note sent to a published Aztec address and links past payments. Each zk.money name publishes one.',
       sources: [
+        {
+          title: 'An Aztec address is a point on Grumpkin',
+          url: 'https://github.com/AztecProtocol/aztec-packages/blob/49a592109ec4f18d79212b43d621891aaf36f7b6/noir-projects/noir-protocol-circuits/crates/types/src/address/aztec_address.nr#L94-L102',
+        },
         {
           title: "Messages are encrypted to the recipient's address",
           url: 'https://github.com/AztecProtocol/aztec-packages/blob/49a592109ec4f18d79212b43d621891aaf36f7b6/noir-projects/aztec-nr/aztec/src/messages/encryption/aes128.nr#L221-L245',
@@ -183,7 +187,7 @@ export const zkmoneyParties = defineParties({
     }),
     safety: {
       sentiment: 'warning',
-      text: 'The proofs rest on the BN254 curve, which counts as insecure. A forged refund still needs a registered enclave, which checks the refunded notes itself. Anyone can rebuild its code.',
+      text: 'The proofs rest on the insecure BN254 curve. A forged refund still needs a registered enclave, which checks the refunded notes itself. Anyone can rebuild its code.',
       sources: [
         BN254_ADVISORY_SOURCE,
         { section: 'trusted-setups' },
@@ -200,7 +204,7 @@ export const zkmoneyParties = defineParties({
 export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'On a computer with Chrome or Chromium, download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) for Linux and check it against the hash under [Reference app](#reference-app). The [Windows and macOS versions](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#windows-and-macos-builds) hold the same code without a developer signature. Turn off any system proxy, or Desktop [opens the hosted wallet](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/chrome.js#L171-L177).',
+    text: 'On a computer with Chrome or Chromium, download [Desktop 0.1.37](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.37) for Linux and check it against the hash under [Reference app](#reference-app). The [Windows and macOS versions](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#windows-and-macos-builds) hold the same code without a developer signature. Turn off any system proxy, or Desktop [opens the hosted wallet](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/web-wallet-desktop/src/chrome.js#L171-L177).',
     outside: true,
   },
   {
@@ -210,7 +214,7 @@ export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Block two servers',
-    text: 'Before the first start, add as administrator `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file (`/etc/hosts`, on Windows `C:\\Windows\\System32\\drivers\\etc\\hosts`).',
+    text: 'Two servers receive the key ID of your account. Before the first start, add as administrator `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file (`/etc/hosts`, on Windows `C:\\Windows\\System32\\drivers\\etc\\hosts`).',
     outside: true,
   },
   {

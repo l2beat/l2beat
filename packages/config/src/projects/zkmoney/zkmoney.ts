@@ -316,22 +316,22 @@ export const zkmoney: BaseProject = {
     // The portals only refund since the freeze. This release refunds v5 balances.
     referenceApp: {
       name: 'zk.money Desktop',
-      url: 'https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33',
+      url: 'https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.37',
       since: '2026-12-24',
       delivery: {
         type: 'pinned',
         pin: {
           type: 'sha256',
           file: 'zkmoney-desktop-linux-x86_64.AppImage',
-          hash: 'c1eb1e841124eca45e35e9ef60a7737b89542058e36eeb0db4f428dbcafba1a5',
+          hash: '853362e0a89af98c421ac69f3185b1a4ebce33da91edd34f673e2dbc8aab592f',
         },
         rebuild:
-          'https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/.github/workflows/release-web-wallet-desktop.yml',
+          'https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/.github/workflows/release-web-wallet-desktop.yml',
       },
-      version: '0.1.33',
+      version: '0.1.37',
       source: {
         repository: 'https://github.com/aztec-labs-eng/zkmoney',
-        commit: '9213be557b5ebe906f739a0dac3032f38d554070',
+        commit: '68246549410ec9b3a631207c8a2efc1176776363',
       },
     },
     anonymitySet: { type: 'partially-attributed' },

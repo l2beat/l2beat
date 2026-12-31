@@ -2,11 +2,11 @@ No key can change Aztec v5's rollup or zk.money's portals and payout contracts. 
 
 ### Enclave signers
 
-Anyone can register a DAI signer with an AWS Nitro attestation of the approved image up to {{attestationMaxAge}} old. DAI has {{teeSignerCount}} registered signers, and sUSDS has {{susdsTeeSignerCount}}. The portals have no owner any more. No one can approve another image.
+Anyone can register a DAI signer with an AWS Nitro attestation of the approved image up to {{attestationMaxAge}} old. DAI has {{teeSignerCount}} registered signers, sUSDS {{susdsTeeSignerCount}}. The portals have no owner any more. No one can approve another image.
 
 ### Services
 
-Aztec Labs controls the hosted wallet, the Desktop releases and the two unsigned lists that name the payout contracts. zk.money on Aztec v6 uses the same names, and its page says [who can reassign them](/privacy/projects/zkmoneyv6#upgrades-and-governance).
+Aztec Labs controls the hosted wallet, the Desktop releases and the two unsigned lists that name the payout contracts. zk.money on Aztec v6 uses the same names. Its page says [who can reassign them](/privacy/projects/zkmoneyv6#upgrades-and-governance).
 
 ### Savings asset
 
