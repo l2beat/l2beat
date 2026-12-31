@@ -130,3 +130,55 @@ On 24 December 2026 we ran two more checks with Desktop 0.1.33.
 2. Repeat over NymVPN with a random exit and only the account service blocked. The withdrawal reached the amount again. Two of nine exits got HTTP 403 from `wallet.zk.money`, which stops the recipient check. Another exit worked.
 
 We did not submit a withdrawal. In the source, the [withdrawal](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L878-L892) and the v5 refund never call the account service. The invite row on the [Accounts](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/web-wallet/src/ui/portfolio/PortfolioScreen/PortfolioScreen.tsx#L118) and [Wallet](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/web-wallet/src/ui/wallet/WalletScreen/WalletScreen.tsx#L146) screens sends it the key ID [every minute](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/wallet-features/src/flows/invite/loadInvite.ts#L31-L41). After you sign, the app [returns to Wallet](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/wallet-features/src/flows/withdraw/withdrawScreenFlow.ts#L570-L581) by itself.
+
+## Withdraw without Aztec Labs
+
+On 31 December 2026 we checked which steps you can do if Aztec Labs is gone and Aztec's sequencers keep running.
+
+| Step | With what | Tested |
+| --- | --- | --- |
+| Sign with your passkey | Desktop | [Browser test](#check-a-registered-passkey) |
+| Read your balance | Your own Aztec and Ethereum nodes, plus a saved contract list | [Desktop stops without the list](#app-without-the-contract-list) |
+| Get an enclave signature | The approved image on your own AWS account | [Registration replayed](#register-an-enclave) |
+| Pay the Aztec fee | A client that spends Fee Juice | [Simulated](#check-independent-fee-options) |
+| Pay out on Ethereum | Any wallet with ETH | [Settlements replayed](#finish-a-proven-dai-withdrawal) |
+
+We did not run all steps together. One account registered all four enclaves.
+
+### App without the contract list
+
+We started Desktop 0.1.37 with a saved test account, the shipped copy on and `cdn.zk.money` pointed to `0.0.0.0`. The account opened. The app could not load the DAI token and sent no request to any Ethereum or Aztec node. With `cdn.zk.money` reachable it asked both. With all Aztec Labs hosts blocked it stopped with "zk.money cannot reach the network".
+
+[Aztec Labs' own instructions](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/docs/content/exit.md?plain=1#L50-L53) say that a withdrawal still needs its address screening and its fee sponsor.
+
+### Register an enclave
+
+[Oxide's guide](https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/enclave/index.md) covers build, start and registration. We tested only the registration.
+
+1. Fork Ethereum at block 26,703,749. Check that `isTeeRegistered(0x7A52F47737A36DAD5Eae0f93233cc72DF0064091)` on the [TeeRegistry](https://etherscan.io/address/0x8b705C3519169F29850D156574ec377B686bd9CD) returns false.
+2. Send the calls of the next seven transactions to the registry again, unchanged and from a fresh address. The [last one](https://etherscan.io/tx/0x3593acfd92bf0a722abf48abbf846fc0264f588b5ef39908f7fbe5d0c6697036) is `registerTee`.
+3. All seven succeed and use 77 million gas together. The registry then returns true.
+
+A new enclave needs its own attestation from AWS. We did not start one.
+
+## Freeze the portals
+
+1. Fork Ethereum at block 26,751,497. Call `freeze()` on the [DAI portal](https://etherscan.io/address/0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042) from a fresh address. It reverts with `OxidePortal__RollupStillCanonical`.
+2. As Aztec's governance contract, call `addRollup` on Aztec's registry, which `REGISTRY()` of the portal names. Use a contract that returns an unused version number.
+3. Call `freeze()` again from the fresh address. It succeeds and records checkpoint 76,634.
+4. Send the call of [this settlement](https://etherscan.io/tx/0xff1802a9c218cf2739d96ac853cc8b96917b56ec5c63f39426369145f405b0c0) from the fresh address. The withdrawal was proven before the freeze and still pays out.
+
+## Refund v6 notes after a freeze
+
+Desktop 0.1.37 refunds only deployments [on another rollup than its own](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/core/src/oxide/index.ts#L557-L572), such as v5. A v6 refund needs a client built from [Oxide's library](https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/sdk/refunds.md).
+
+We ran Oxide's own test at commit [fe1400f](https://github.com/aztec-labs-eng/oxide/tree/fe1400faafcb10529fff9c7b8abe33157b5cefb6) in a container without network. It needs the Aztec 6.0.0 toolchain and ran within 5 GB of memory.
+
+1. Build the repository. In `yarn-project/end-to-end` run `yarn test:e2e src/e2e_frozen_notes_refund.test.ts`.
+2. The test starts a local Aztec network, deposits, freezes the portals and refunds the notes with real refund proofs. All 16 cases passed.
+3. One account refunds with the second of its two passkeys. A repeated refund and a refund with a foreign passkey fail.
+4. Run `src/e2e_oxide_portal/frozen_withdrawals.test.ts` the same way. A withdrawal proven before the freeze pays out. One started after it fails and leaves its notes to a refund.
+
+The test uses its own root certificate instead of AWS's and runs the enclave's code outside Nitro. No v6 refund exists on Ethereum.
+
+A refund reads Aztec's state at the freeze. You need an archive node of the old rollup or a [snapshot](https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/portal/freeze.md?plain=1#L43-L56) made while one still runs.

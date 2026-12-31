@@ -107,6 +107,11 @@ export const zkmoneyv6Parties = defineParties({
           url: RECOVERY,
           checked: '2026-12-31',
         },
+        {
+          title: 'Desktop reads no balance without the contract list',
+          url: RECOVERY + '#app-without-the-contract-list',
+          checked: '2026-12-31',
+        },
       ],
     },
     safety: {
@@ -160,7 +165,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: `Every payment and withdrawal needs Aztec's ${SEQUENCERS} sequencers and an enclave. Anyone can join the sequencers with ${SEQUENCER_STAKE} AZTEC or register an enclave with an AWS account. Once Aztec governance moves to a new rollup, after at least 12 days, only refunds release your funds.`,
+      text: `Every payment and withdrawal needs Aztec's ${SEQUENCERS} sequencers and an enclave. Anyone can join the sequencers with ${SEQUENCER_STAKE} AZTEC or register an enclave with an AWS account. Once Aztec governance moves to a new rollup, after at least 12 days, anyone can freeze all but refunds and already proven withdrawals.`,
       improvement: {
         to: 'good',
         text: 'Deploy a version that needs no enclave and freezes at the earliest 30 days after a new rollup. Let the next Aztec rollup force transactions without a bond or a block proof from the user.',
@@ -175,6 +180,11 @@ export const zkmoneyv6Parties = defineParties({
           url: 'https://ethbeat.org/layer2s/projects/aztecnetworkv6#sequencing',
         },
         { section: 'upgrades-and-governance' },
+        {
+          title: 'Registration, freeze and refund repeated without Aztec Labs',
+          url: RECOVERY + '#withdraw-without-aztec-labs',
+          checked: '2026-12-31',
+        },
       ],
     },
     safety: {

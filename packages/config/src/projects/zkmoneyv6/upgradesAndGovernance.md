@@ -2,7 +2,7 @@ No key can change Aztec's v6 rollup or zk.money's portals, enclave registry and 
 
 ### Enclave signers and freeze
 
-Anyone can [register a signer](https://oxide.aztec-labs.com/enclave/register) with an AWS Nitro attestation of the approved image up to {{attestationMaxAge}} old. All portals share the same signers. [One account](https://etherscan.io/address/0x2258b106a394f5459e9a3182d0b409f5dd9b503c) has registered every one so far. If [Aztec governance](https://stake.aztec.network/governance) makes another rollup canonical, anyone can freeze the portals for good. A vote with its delays takes at least 12 days. Only refunds then release funds.
+Anyone can [register a signer](https://oxide.aztec-labs.com/enclave/register) with an AWS Nitro attestation of the approved image up to {{attestationMaxAge}} old. All portals share the same signers. [One account](https://etherscan.io/address/0x2258b106a394f5459e9a3182d0b409f5dd9b503c) has registered every one so far. If [Aztec governance](https://stake.aztec.network/governance) makes another rollup canonical, anyone can freeze the portals for good. A vote with its delays takes at least 12 days. The portals then pay only refunds and withdrawals proven before the freeze. Desktop 0.1.37 cannot refund v6, which takes a [client of your own](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#refund-v6-notes-after-a-freeze).
 
 ### Names and deposit addresses
 
