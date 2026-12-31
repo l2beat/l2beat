@@ -29,7 +29,7 @@ export const moneroCakeWalletParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'After three transfers to yourself, your payout could come from tens of thousands of transactions. Each one names 16 possible coins as its source. A similar amount returning soon after your deposit can still link both swaps.',
+      text: 'After three transfers to yourself, each with 16 possible sources, your payout could come from tens of thousands of transactions. Ten count as one user. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
         {
           title: 'Nodes require 15 decoys beside each real output',
@@ -187,7 +187,7 @@ export const moneroCakeWalletParties = defineParties({
     }),
     safety: {
       sentiment: 'good',
-      text: "Monero's proofs (Bulletproofs+) need no trusted setup and do not use the BN254 curve.",
+      text: "Monero's proofs (Bulletproofs+) need no trusted setup. They rest on Curve25519, which no known attack breaks today.",
       sources: [
         {
           title: 'The public parameters come from a hash',

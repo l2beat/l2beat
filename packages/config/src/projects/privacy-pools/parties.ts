@@ -99,8 +99,8 @@ export function privacyPoolsParties(multisig: string) {
         text: "Every private withdrawal needs 0xbow's approved list, which we found only at 0xbow and the hosting company Pinata. Ambire submits the withdrawal only through a relayer or the company Pimlico. The public exit (ragequit) takes none of them.",
 
         improvement: {
-          to: 'good',
-          text: 'Post the final approved list on Ethereum and include it in Ambire. Let Ambire submit a withdrawal from a wallet the user picks.',
+          to: 'warning',
+          text: 'Post the final approved list on Ethereum. Green takes a copy of it in Ambire and withdrawals from a wallet the user picks.',
         },
         sources: [
           {
@@ -159,7 +159,7 @@ export function privacyPoolsParties(multisig: string) {
       },
       liveness: {
         sentiment: 'bad',
-        text: `0xbow can drop your deposit from the approved list. The ${multisig} multisig can stop all private withdrawals at once. You can then only take the deposit back publicly to the depositing address (ragequit).`,
+        text: `0xbow can drop your deposit from the approved list at any time. The ${multisig} multisig can stop all private withdrawals at once. You can then only take the deposit back publicly to the depositing address (ragequit).`,
         improvement: {
           to: 'good',
           text: FREEZE_LIST,
@@ -174,7 +174,7 @@ export function privacyPoolsParties(multisig: string) {
       },
       safety: {
         sentiment: 'warning',
-        text: `The ${multisig} multisig can replace the Entrypoint at once and steal relayed withdrawals that pass through it. It cannot touch funds that sit in a pool.`,
+        text: `The ${multisig} multisig can replace the Entrypoint at once and take one relayed withdrawal before you notice. It cannot touch funds that sit in a pool.`,
         improvement: {
           to: 'good',
           text: 'Give up every role over the Entrypoint.',

@@ -73,10 +73,10 @@ export function interfoldParties(v: {
       who: "Interfold's CRISP server and blockchain read endpoints",
       privacy: {
         sentiment: 'bad',
-        text: "Interfold's server can give your browser a false encryption key and read your choice. The same server answers the app's check of that key.",
+        text: "Interfold's server can give your browser a false encryption key and read your choice. The same server answers the app's check of that key. Your ballot then fails, but your choice has leaked.",
         improvement: {
           to: 'good',
-          text: "Add a setting for the user's own node to the app.",
+          text: "Read the committee key through the user's wallet, or add a setting for the user's own node.",
         },
         sources: [
           {
@@ -150,7 +150,7 @@ export function interfoldParties(v: {
       who: `Two ${v.safeA} multisigs with the same signers, Interfold's ballot signer, ${v.members} ciphernodes`,
       privacy: {
         sentiment: 'bad',
-        text: `Any ${v.decryptionThreshold} of the ${v.members} ciphernodes drawn for a vote can decrypt every ballot in it. Either Interfold multisig can shrink the committee of future votes or replace the program that adds up the ballots without notice.`,
+        text: `Any ${v.decryptionThreshold} of the ${v.members} ciphernodes drawn for a vote can decrypt every ballot in it. Either Interfold multisig can at once shrink the committee of future votes or replace the program that adds up the ballots.`,
 
         improvement: {
           to: 'warning',

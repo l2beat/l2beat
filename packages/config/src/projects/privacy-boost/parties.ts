@@ -137,7 +137,7 @@ export function privacyBoostParties(v: {
       },
     },
     keyholders: {
-      who: `Sunnyside Labs' enclave and relay, ${v.adminMultisig} admin and ${v.operatorMultisig} operator multisigs`,
+      who: `Sunnyside Labs' enclave and relay, ${v.adminMultisig} admin and ${v.operatorMultisig} operator multisigs, Base's upgrade multisig`,
       privacy: {
         sentiment: 'bad',
         text: `Sunnyside Labs' enclave, whose code is unpublished, reads every transfer and note. The contracts accept transfers only from the company's relay. The ${v.adminMultisig} multisig can appoint auditors who can read past payments too.`,
@@ -183,13 +183,17 @@ export function privacyBoostParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${v.adminMultisig} multisig can upgrade the pool at once and take the pooled funds. Without the relay you leave only with your own software, after ${v.delay}.`,
+        text: `The ${v.adminMultisig} multisig can upgrade the pool at once and take the pooled funds. The pool runs on the rollup Base. Its security council and Coinbase can together do the same through a change of the chain. Without the relay you leave only with your own software, after ${v.delay}.`,
 
         improvement: {
           to: 'warning',
           text: 'Release a tool that builds the proof for a forced withdrawal. Delay every change by the admin multisig by 14 days, twice the wait of a forced withdrawal.',
         },
         sources: [
+          {
+            title: 'Who can upgrade Base',
+            url: 'https://ethbeat.org/layer2s/projects/base#permissions',
+          },
           { section: 'upgrades-and-governance' },
           {
             contract: 'PrivacyBoost',

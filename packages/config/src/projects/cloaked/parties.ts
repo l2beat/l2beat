@@ -36,7 +36,7 @@ export const cloakedParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: "At least 600 separate users stand behind the 7,000 addresses that have paid Cloaked's fee on five chains. Any of them could own your address.",
+      text: "About 7,000 addresses have paid Cloaked's fee on five chains. Each payment uses a new address, and ten count as one user. Any of these users could own your address.",
       improvement: CROWD,
       sources: [FEE_PAYERS],
     },
@@ -108,7 +108,7 @@ export const cloakedParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed and execute it later. If you retry from another address, you pay twice.',
+      text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed and execute it later. A second try from another address then pays twice. One from the same address can too, because the vault does not check the sequence number.',
       improvement: {
         to: 'good',
         text: 'Let the vault sign a second try only from the same address with the sequence number of the first.',

@@ -125,11 +125,10 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       liveness: {
         sentiment: 'bad',
-        verdict: 'lock funds',
-        text: "Every withdrawal needs proving keys that only Hinkal's server provides. The extension submits only through Hinkal's relayers.",
+        text: "Payments need proving files that only Hinkal's server provides. The extension submits only through Hinkal's relayers. With the files from the step Back up, your own script can still withdraw.",
         improvement: {
-          to: 'good',
-          text: "Ship the proving keys for payments in one token (73 MB) with the app. Let it sync and submit through any RPC without Hinkal's servers.",
+          to: 'warning',
+          text: "Publish the proving files for payments and withdrawals in one token (73 MB) outside Hinkal's servers. Green takes an app that ships them and syncs and submits through any RPC.",
         },
         sources: [
           {
@@ -156,7 +155,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       safety: {
         sentiment: 'warning',
-        text: 'Hinkal can report a payment as failed and execute it later, because your signature never expires. If you try again with other notes, you pay twice. Each signature fixes recipient, amount and a fee in ETH.',
+        text: 'Hinkal can report a payment as failed and execute it later, because your signature never expires. A second try with other notes then pays twice. Each signature fixes recipient, amount and a fee in ETH.',
         improvement: {
           to: 'good',
           text: 'Let a second try spend the same notes as the first. Convert a fee in another token at a price the user has seen.',
@@ -248,6 +247,10 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
     text: 'Create the wallet with a recovery phrase and write it down. A Google sign-up leaves the encrypted phrase with Hinkal.',
+  },
+  {
+    name: 'Back up',
+    text: "Save the two [files for a withdrawal](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#files-to-save) (41 MB) from Hinkal's server. With them and your phrase a script can withdraw if that server stops.",
   },
   {
     name: 'Shield',

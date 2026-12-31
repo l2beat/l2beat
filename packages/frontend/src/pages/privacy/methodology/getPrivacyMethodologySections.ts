@@ -58,6 +58,19 @@ const PARTY_EXAMPLES: Record<PartyId, { red: string; green: string }> = {
   },
 }
 
+/** The changes most project pages ask for, so that a new app can start with them. */
+const FREQUENT_IMPROVEMENTS: Record<PartyId, string> = {
+  public:
+    'Give all transactions the same format, whichever wallet sends them. Suggest common amounts.',
+  app: 'Publish each release by its hash, with public source and a recipe that rebuilds it.',
+  servers:
+    'Let users set every endpoint and keep viewing keys on the device. Sign a second try only with the notes or the sequence number of the first.',
+  keyholders:
+    'Give up the role. Or delay every change by 30 days plus the time an exit takes, 7 days for yellow.',
+  codebreaker:
+    'Use proofs that rest on hashes. Draw viewing keys at random instead of deriving them from a wallet signature.',
+}
+
 export function getPrivacyMethodologySections() {
   return {
     intro: joinBlocks([
@@ -113,15 +126,15 @@ export function getPrivacyMethodologySections() {
       'A **way around** takes ordinary effort with released apps and their settings, another wallet with ETH for gas, a hash check or a local Ethereum or IPFS node. It takes substantial effort with other use of the command line, contract calls, exported keys, your own software or a system-wide IP-hiding route. Another app for the same contracts counts, a competing service does not. The way must not reveal what the app hides or hand your keys to a website.',
       'A leak or a false value does its damage before you can react. A way around them counts only if the steps on the page take it and leave no case open.',
       'The **time** to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days it takes to leave without help. A ten-day delay with a four-day withdrawal leaves six days and stays red. An exit in public saves your funds and gives up your privacy. It counts for safety only.',
-      `Cryptography has a time limit as well. No known attack breaks an established elliptic curve today. You can still move your funds before one does, which is green. The record of your payments stays public, which is yellow. The BN254 curve is an exception: the Ethereum Foundation [advises](${BN254_ADVISORY.url}) treating it as insecure. Proofs on it are red.`,
+      `Cryptography has a time limit as well. No known attack breaks an established elliptic curve today. You can still move your funds before one does, which is green. The record of your payments stays public, which is yellow. The BN254 curve is an exception: the Ethereum Foundation [advises](${BN254_ADVISORY.url}) treating it as insecure. A protection that rests on proofs over it is red.`,
       'A loss has a **reach** of one payment if it stays within the amount you confirmed and you would notice it before the next. A leak, a change you cannot see, an open token approval or a website that can ask you for any signature has no such limit. A clue about who paid must leave at least 50 candidates.',
       'An independent **check** counts only for what it verifies itself. Your own check of what you sign earns yellow if your wallet shows the full effect. A trusted setup also needs an open ceremony and identified contributors, as our [risk framework](#trusted-setup) defines them. The weaker of two phases counts.',
-      'The **crowd** is the number of separate users who could have made the same payment of 0.1 ETH or 200 dollars, or who could own the address if the app hides the recipient. An address counts as one user unless the chain ties several together. Anything the payment shows splits the crowd, such as its token or the format of the wallet. Decoys and users who took their own deposit back do not count. A small public crowd counts once, under Public. A party that picks your crowd is red, since it can shrink it to you alone.',
+      'The **crowd** is the number of separate users who could have made the same payment of 0.1 ETH or 200 dollars, or who could own the address if the app hides the recipient. An address counts as one user unless the chain ties several together. Where each payment uses a new address or the chain shows only transactions, ten count as one user. Anything the payment shows splits the crowd, such as its token or the format of the wallet. Fake deposits and users who took their own deposit back do not count. A small public crowd counts once, under Public. A party that picks your crowd is red, since it can shrink it to you alone.',
       heading(3, 'Assumptions'),
       bulletList([
         'Each page names one action, network and asset. We follow it from a released app to settlement. A feature is out of scope if you get the same result without it.',
         `You follow the [steps](#${PRIVACY_ADVICE_ANCHOR}) on the page with the [reference app](#${PRIVACY_REFERENCE_APP_ANCHOR}). Your device, your browser and any separate wallet work as they should.`,
-        'Providers you can choose from count as one party. If an app offers two relayers, we ask what happens when both refuse.',
+        'Providers you can choose from count as one party. If an app offers two relayers, we ask what happens when both refuse. What they learn counts one by one where the steps keep them apart, and the page says what they could learn together.',
         'A party outside the project, like the issuer of a token, counts if the contracts build in its power or the app leaves you no alternative.',
         'Ethereum works: it includes your transactions and its signatures hold today. A known flaw that is still live counts. Undiscovered software bugs do not.',
       ]),
@@ -141,6 +154,15 @@ export function getPrivacyMethodologySections() {
         ]),
       ),
       'One company can be several parties. We sort each power by its source. Changing your code falls under App, refusing to serve you under Servers and withholding a signature the protocol requires under Keyholders. We combine what one operator learns in different roles.',
+      heading(3, 'Building for green'),
+      'A few design choices cause most red ratings. These changes come up most often on project pages.',
+      table(
+        ['Party', 'What earns a better colour'],
+        PARTY_ORDER.map((id) => [
+          `**${PARTIES[id].label}**`,
+          FREQUENT_IMPROVEMENTS[id],
+        ]),
+      ),
     ]),
     // A raw heading, since markdown headings render without an id to link.
     ipHidingRoutes: joinBlocks([

@@ -53,7 +53,7 @@ export const zkmoneyv6Parties = defineParties({
     who: 'Aztec Labs, which builds Desktop',
     privacy: {
       sentiment: 'good',
-      text: 'You run a fixed release that matches its public source. Desktop does not update itself.',
+      text: 'You run a fixed release that matches its public source. An update reaches you only when you install it.',
       sources: [
         { section: 'reference-app', title: 'Release and rebuild' },
         {
@@ -64,7 +64,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'You run a fixed release that matches its public source. A new release runs only after you install it.',
+      text: 'You run a fixed release that matches its public source. An update reaches you only when you install it.',
       sources: [
         { section: 'reference-app', title: 'Release and rebuild' },
         {
@@ -78,7 +78,7 @@ export const zkmoneyv6Parties = defineParties({
     who: "Aztec Labs' services, Predicate, Alchemy, XMTP and PublicNode",
     privacy: {
       sentiment: 'warning',
-      text: "Desktop sends Aztec Labs your account's key ID every minute on the Accounts and Wallet screens and each withdrawal address as you enter it. Timing ties the two together. The steps keep them apart with two blocked servers, your own nodes and an IP-hiding route.",
+      text: "Desktop sends Aztec Labs your account's key ID every minute on the Accounts and Wallet screens and each withdrawal address as you enter it. Timing ties the two together. The steps keep them apart with two servers cut off, your own nodes and an IP-hiding route.",
       improvement: {
         to: 'good',
         text: 'Contact the invite service and the messaging network XMTP only when the user opens those features. Send every request through a built-in IP-hiding network, with a separate connection for each deposit, note and recipient.',
@@ -93,7 +93,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Aztec Labs can stop withdrawals in Desktop, which waits for its server and the screening company Predicate to clear each recipient. Without them you need your own nodes, saved contract addresses and a client that pays fees directly.',
+      text: 'Aztec Labs can stop withdrawals in Desktop, which waits for its server and the screening company Predicate to clear each recipient. Without them you need your own nodes, a trusted list of the contract addresses and a client that pays fees directly.',
       improvement: {
         to: 'good',
         text: 'Let Desktop pay fees without a sponsor and without naming the account, ship its contract list and run without an outside Aztec node. Let users withdraw when the recipient check refuses or does not answer.',
@@ -190,7 +190,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'One Aztec Labs key can point a zk.money name at another account at once and redirect one payment before your contact notices. No key can change the portal or take its DAI.',
+      text: 'Desktop pays contacts only by name. One Aztec Labs key can point a name at another account at once and redirect one payment before your contact notices. No key can change the portal or take its DAI.',
       improvement: {
         to: 'good',
         text: "Let Desktop open payment request links, which already hold the payee's address. Or delay changes to the name registry by 30 days.",
@@ -210,7 +210,7 @@ export const zkmoneyv6Parties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking the Grumpkin curve opens every note sent to a published Aztec address and ties its deposits, payments and withdrawals together. Each zk.money name publishes one.',
+      text: 'Breaking the Grumpkin curve opens every note sent to a published Aztec address and links its deposits, payments and withdrawals. Each zk.money name publishes such an address.',
       improvement:
         'Encrypt notes, sweeps and withdrawal records to post-quantum keys and derive message tags from them. Reach 1,000 depositors who use them.',
       sources: [

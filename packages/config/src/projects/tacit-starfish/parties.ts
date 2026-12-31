@@ -99,7 +99,7 @@ export const tacitStarfishParties = defineParties({
     who: "Tacit's leader and forwarders, and the Ethereum endpoints the page lists",
     privacy: {
       sentiment: 'bad',
-      text: 'Tacit can match your withdrawal to one of the few deposits made from saved copies. Its forwarders see which copy sends a request. Its leader reads the content. Your notes stay on your device.',
+      text: 'Tacit can match your withdrawal to one of the few deposits made from local copies. Its forwarders see which copy sends a request. Its leader reads the content. Your notes stay on your device.',
       improvement: {
         to: 'good',
         text: 'Let tacit.wei and tacit.finance send the same requests from a sandboxed frame. Every app and copy then shows Tacit the same Origin header.',
@@ -150,7 +150,7 @@ export const tacitStarfishParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'The page asks public Ethereum servers how much your private balance is worth. If all of them answer too low, one payment can take most of it. The steps ask your own node instead, which takes the command line.',
+      text: 'The page asks public Ethereum servers how much your private balance is worth. If all of them answer too low, one payment can take most of it. The steps ask your own node instead, which takes the command line. A refused payment can still land. If a second try spends other notes, both go through.',
       improvement: {
         to: 'good',
         text: 'Let the page refuse a share value below the one on its release day and show the most a payment can take. Let a second try spend the same notes as the refused payment.',
@@ -160,6 +160,10 @@ export const tacitStarfishParties = defineParties({
           title: 'A false pool rate under test',
           url: VERIFICATION + 'verificationSteps-network.md#false-pool-rate',
           checked: '2026-12-31',
+        },
+        {
+          title: 'How a payment picks its notes',
+          url: SRC + 'contracts/starfish/wallet/src/wallet.rs#L639-L656',
         },
       ],
     },

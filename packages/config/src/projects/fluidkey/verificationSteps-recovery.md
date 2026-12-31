@@ -68,7 +68,7 @@ On 24 December 2026 the undeployed Safe at number 3 received 200 USDC on a fork 
 
 On 31 December 2026 the [web app](https://app.fluidkey.com) loaded `entrypoint-a1fd5d1b423514da2431a0820a607cc3.js`, version 1.87.1 (sha256 `58a0fdb1be3c795038546290040887a09cae55cce0b4a262be1ac4a3d52eb329`).
 
-1. Search for `buildAcceptStepApprovals`. When you confirm an action, the app takes its steps from the server's answer to `GET_ACTION`. It signs every step with the status `Quote`. `buildAcceptStepTypedData` copies recipient and amount from the answer into the signed message. We found no comparison with the recipient or amount on the screen.
+1. Search for `buildAcceptStepApprovals`. When you confirm an action, the app takes its steps from the server's answer to `GET_ACTION`. It signs every step with the status `Quote`. `buildAcceptStepTypedData` copies recipient and amount from the answer into the signed message. We found no comparison with the recipient or amount on the screen. The answer also holds the data to sign (`dataToSign`) and the Safe's nonce (`safeNonce`). The server can have two transfers with successive nonces signed and execute both.
 2. Search for `viewingKeyInitialNode`. At signup the app sends this node with both public keys. The server derives the viewing key of every payment from it. The app always sends node 0. The path is [hardened](https://github.com/fluidkey/fluidkey-stealth-account-kit/blob/2a4ccfafef127165c11ba16fc16235c919698ec2/src/extractViewingPrivateKeyNode.ts#L13-L30), so node 0 reveals no other node.
 3. Search for `IsAddressOwnedBySmartAccount`. The address check in the app is this query. It asks the same server that created the address.
 

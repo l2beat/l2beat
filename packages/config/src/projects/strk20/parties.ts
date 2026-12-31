@@ -138,7 +138,7 @@ export const strk20Parties = defineParties({
       text: "The auditor key opens every user's viewing key and history. Starknet's blog says that Financial Privacy Inc holds it and two multisigs keep backups. The 7/12 multisig can also replace the key at once.",
       improvement: {
         to: 'warning',
-        text: 'Stop encrypting viewing keys and user addresses to the auditor and let users replace their viewing key. Delay every multisig change by 7 days.',
+        text: 'Stop encrypting viewing keys and user addresses to the auditor and let users replace their viewing key. Let only a security council that meets Stage 1 change the pool.',
       },
       sources: [
         {
@@ -159,7 +159,7 @@ export const strk20Parties = defineParties({
       text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 multisig can halt the pool at once with an upgrade.",
       improvement: {
         to: 'warning',
-        text: 'Let users force transactions, keep their proofs valid until forcing ends and let anyone post proven Starknet blocks to Ethereum. Delay every multisig change by 7 days more than a forced withdrawal takes.',
+        text: 'Let users force transactions, keep their proofs valid until forcing ends and let anyone post proven Starknet blocks to Ethereum. Let only a security council that meets Stage 1 change the pool.',
       },
       sources: [
         {

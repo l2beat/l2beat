@@ -15,7 +15,7 @@ export const zkmoneyParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 60 addresses could have made the same 200 DAI refund. Its amount is public and can match a single deposit.',
+      text: 'About 60 addresses could have made the same 200 DAI refund. A refund pays out your whole balance. Without private payments before it, the amount can match your deposit alone.',
       sources: [
         {
           title: '60 depositors of at least 200 DAI to block 26,696,515',
@@ -33,7 +33,7 @@ export const zkmoneyParties = defineParties({
     who: 'Aztec Labs, which builds Desktop',
     privacy: {
       sentiment: 'good',
-      text: 'You run a fixed release that matches its public source. Desktop does not update itself.',
+      text: 'You run a fixed release that matches its public source. An update reaches you only when you install it.',
       sources: [
         { section: 'reference-app', title: 'Release and rebuild' },
         {
@@ -49,7 +49,7 @@ export const zkmoneyParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'You run a fixed release that matches its public source. A new release runs only after you install it.',
+      text: 'You run a fixed release that matches its public source. An update reaches you only when you install it.',
       sources: [
         { section: 'reference-app', title: 'Release and rebuild' },
         {
@@ -82,7 +82,7 @@ export const zkmoneyParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Aztec Labs can stop a refund in Desktop, which waits for its server and the screening company Predicate to clear the recipient. Without them you need the v5 archive, saved contract lists and a custom client. You can submit the refund from your own Ethereum wallet.',
+      text: 'Aztec Labs can stop a refund in Desktop, which waits for its server and the screening company Predicate to clear the recipient. Without them you need the v5 archive, a trusted list of the contract addresses and a custom client. You can submit the refund from your own Ethereum wallet.',
       sources: [
         {
           title:
@@ -169,7 +169,7 @@ export const zkmoneyParties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking the Grumpkin curve opens every note sent to a published Aztec address and links past payments. Each zk.money name publishes one.',
+      text: 'Breaking the Grumpkin curve opens every note sent to a published Aztec address and links its deposits, payments and withdrawals. Each zk.money name publishes such an address.',
       sources: [
         {
           title: 'An Aztec address is a point on Grumpkin',
@@ -187,7 +187,7 @@ export const zkmoneyParties = defineParties({
     }),
     safety: {
       sentiment: 'warning',
-      text: 'The proofs rest on the insecure BN254 curve. A forged refund still needs a registered enclave, which checks the refunded notes itself. Anyone can rebuild its code.',
+      text: "The proofs rest on the insecure BN254 curve. A forged refund still needs a registered enclave, which checks the notes against Aztec's record frozen in October 2026. Anyone can rebuild its code.",
       sources: [
         BN254_ADVISORY_SOURCE,
         { section: 'trusted-setups' },

@@ -139,10 +139,10 @@ export function zamaCwParties(v: {
       who: `${v.kmsSignerCount} decryption operators, ${v.coprocessorSignerCount} coprocessors, ${v.multisigA}, ${v.multisigB} and ${v.gatewayMultisig} multisigs, Circle`,
       privacy: {
         sentiment: 'bad',
-        text: `Any ${v.kmsKeyThreshold} of the ${v.kmsSignerCount} decryption operators can decrypt every amount. Either governance multisig can also appoint an observer of all amounts without delay.`,
+        text: `Any ${v.kmsKeyThreshold} of the ${v.kmsSignerCount} decryption operators can decrypt every amount. Either governance multisig can also at once appoint an observer of all amounts.`,
         improvement: {
           to: 'warning',
-          text: 'Accept only coprocessors and decryption operators that prove they run an enclave image users can rebuild, and create a new key inside it. Delay every governance change by 7 days and keep governance from opening earlier amounts.',
+          text: 'Accept only coprocessors and decryption operators that prove they run an enclave image users can rebuild, and create a new key inside it. Let only a security council that meets Stage 1 change the contracts, signers and observers.',
         },
         sources: [
           {
@@ -159,10 +159,10 @@ export function zamaCwParties(v: {
       liveness: {
         sentiment: 'bad',
         verdict: 'lock funds',
-        text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Transfers need signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, unwraps from ${v.kmsThreshold} of ${v.kmsSignerCount} decryption operators. Circle can block a payout after your cUSDC is burned.`,
+        text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Transfers need signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, unwraps from ${v.kmsThreshold} of ${v.kmsSignerCount} decryption operators. Circle can stop a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
-          text: 'Let anyone who runs the enclave image join as coprocessor, or as decryption operator whose enclave gets a key share from the others. Allow one pause of 30 days, keep 7 days without a pause before other changes and default to WETH, which no issuer can freeze.',
+          text: 'Let anyone who runs the enclave image join as coprocessor, or as decryption operator whose enclave gets a key share from the others. Allow one pause of 30 days. Let only a security council that meets Stage 1 change the contracts and signers. Default to WETH, which no issuer can freeze.',
         },
         sources: [
           {
@@ -224,8 +224,8 @@ export function zamaCwParties(v: {
         sentiment: 'bad',
         text: 'At most 13 operators ran the trusted setup of the proofs behind encrypted amounts. Whoever holds all their secrets can unwrap more cUSDC than they own and drain the USDC.',
         improvement: {
-          to: 'good',
-          text: "Hold an announced, open ceremony with at least 150 contributions by publicly identified people. Publish the client's source and every contribution.",
+          to: 'warning',
+          text: "Repeat the setup as an announced, open ceremony with at least 30 contributions by publicly identified people. Publish the client's source and every contribution. Green takes 150.",
         },
         sources: [
           {

@@ -133,7 +133,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       who: "One owner key and Open Anonymity's signing keys",
       privacy: {
         sentiment: 'good',
-        text: 'Open Anonymity signs your balance without seeing it. If it withholds a signature, the app refuses to exit from an older balance. That blocks you and reveals nothing.',
+        text: 'Open Anonymity signs your balance without seeing it. If it withholds a signature, the app refuses to exit from an older balance. That stops you and reveals nothing.',
         sources: [
           {
             title: 'The server signs a hidden balance',
@@ -148,10 +148,10 @@ export function zkapiParties(v: { noteTtl: string }) {
       liveness: {
         sentiment: 'bad',
         verdict: 'lock funds',
-        text: 'The owner, a single key, can pause deposits and new withdrawals without notice. An escape still completes if it started before the pause.',
+        text: 'The owner, a single key, can pause deposits and new withdrawals at once. An escape still completes if it started before the pause. Open Anonymity can withhold your new balance after a request and dispute an escape from the old one.',
         improvement: {
           to: 'warning',
-          text: "Deploy the concession vault from the zkAPI repository, renounce its ownership and let each deposit's API key issuer sign its balances. Let OA Chat start an escape at any time.",
+          text: "Deploy the concession vault from the zkAPI repository, renounce its ownership and let each deposit's API key issuer sign its balances. Change it so that an escape no longer publishes the number of an unbilled chat, and let OA Chat start one at any time.",
         },
         sources: [
           {
@@ -166,7 +166,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result by withholding your new balance after a request. An escape with your old balance fails, because Open Anonymity can dispute it.`,
         improvement: {
           to: 'warning',
-          text: 'Deploy the concession vault from the zkAPI repository, where a pause stops the expiry clock. Let OA Chat start an escape at any time and warn that it links an unbilled chat to your deposit.',
+          text: 'Deploy the concession vault from the zkAPI repository, where a pause stops the expiry clock. Let OA Chat start an escape at any time and warn that it ties an unbilled chat to your deposit.',
         },
         sources: [
           {

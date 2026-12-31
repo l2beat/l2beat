@@ -63,11 +63,11 @@ export function curvePower(
     improvement: immutable
       ? {
           to: 'good',
-          text: 'Deploy a new version whose proofs rest on hashes alone and offer it in the app next to the old one. A stronger curve also counts, with a trusted setup of at least 150 contributions by publicly identified people.',
+          text: 'Deploy a new version with a second independent proof without BN254, or with proofs on hashes alone. Offer it in the app next to the old one. A stronger curve also counts, with a trusted setup of at least 150 contributions by publicly identified people.',
         }
       : {
           to: 'warning',
-          text: 'Check every step that creates or spends funds in the pool a second time without BN254, for example in an enclave whose code anyone can rebuild and run. Green takes proofs on hashes alone, or on a stronger curve with a trusted setup of at least 150 identified contributors.',
+          text: 'Check every step that creates or spends funds in the pool a second time without BN254, for example in an enclave whose code anyone can rebuild and run. Green takes a second independent proof without BN254, or proofs on hashes alone. A stronger curve also counts, with a trusted setup of at least 150 contributions by publicly identified people.',
         },
     sources: [BN254_ADVISORY_SOURCE, { section: 'trusted-setups' }],
   }
