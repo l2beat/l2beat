@@ -263,6 +263,6 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Etherscan shows how many others have [used the pool](https://etherscan.io/address/0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4) since your deposit. ${A.commonAmounts} Use Private Send with the gas fee in ETH to pay a fresh address of a separate wallet. Unshield pays only accounts of this wallet.`,
+    text: `Check on [Etherscan](https://etherscan.io/address/0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4) that the pool has new transactions since your deposit. ${A.commonAmounts} Use Private Send with the gas fee in ETH to pay a fresh address of a separate wallet. Unshield pays only accounts of this wallet.`,
   },
 ]

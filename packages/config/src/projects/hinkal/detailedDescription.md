@@ -31,4 +31,4 @@ Your public accounts connect to dapps. They delegate control to the HinkalWallet
 
 ### Fees
 
-The contracts take no fee. The wallet charges 0.25% on shields, private sends and unshields and 0.35% on swaps and bridges, plus gas. All of it goes to Hinkal's relayer.
+The contracts take no fee. The wallet charges 0.25% on shields, private sends and withdrawals and 0.35% on swaps and bridges, plus gas. All of it goes to Hinkal's relayer.

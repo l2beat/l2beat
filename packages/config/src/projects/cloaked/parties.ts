@@ -35,7 +35,7 @@ export const cloakedParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: "At least 600 separate users stand behind the 7,000 addresses that have paid Cloaked's fee. Any of them could own your address.",
+      text: "At least 600 separate users stand behind the 7,000 addresses that have paid Cloaked's fee on five chains. Any of them could own your address.",
       improvement: CROWD,
       sources: [FEE_PAYERS],
     },

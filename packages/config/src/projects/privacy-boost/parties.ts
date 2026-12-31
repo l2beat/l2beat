@@ -250,6 +250,6 @@ export const privacyBoostAdvice = (v: {
   },
   {
     name: 'Withdraw',
-    text: `Basescan shows how many others have [used the pool](https://basescan.org/address/0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40) since your deposit. Choose Unshield, then Another wallet, since the app preselects the wallet you deposited from. Withdraw a common amount such as 0.1 WETH. To spend it, the address needs ETH for gas from a source without a link to you. ${A.freshAddress}`,
+    text: `Check on [Basescan](https://basescan.org/address/0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40) that the pool has new transactions since your deposit. Choose Unshield, then Another wallet, since the app preselects the wallet you deposited from. Withdraw a common amount such as 0.1 WETH. To spend it, the address needs ETH for gas from a source without a link to you. ${A.freshAddress}`,
   },
 ]

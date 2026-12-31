@@ -211,7 +211,7 @@ export function interfoldParties(v: {
     codebreaker: {
       privacy: {
         sentiment: 'bad',
-        text: 'The proofs rest on the BN254 curve, which counts as insecure. With a forged proof the ciphernodes decrypt one ballot instead of the total. The curve alone opens no ballot, since the encryption rests on lattices.',
+        text: 'The proofs rest on the BN254 curve, which counts as insecure. With a forged proof the ciphernodes decrypt one ballot instead of the total. Breaking the curve alone opens no ballot, since the encryption rests on lattices.',
 
         improvement: {
           to: 'good',

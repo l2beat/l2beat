@@ -40,7 +40,7 @@ The proofs that come with encrypted amounts rest on a trusted setup. Up to {{kms
 
 ### Paying the Gateway directly
 
-[One caller](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#check-a-caller-paid-withdrawal) paid the Gateway with its own client and unwrapped 10 USDC. No released app offers this. The wallet that pays also signs every request. That publicly links all accounts it serves.
+[One address](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#check-a-caller-paid-withdrawal) paid the Gateway itself and unwrapped 10 USDC. No released app offers this. The wallet that pays also signs every request. That publicly links all accounts it serves.
 
 ### Fees
 

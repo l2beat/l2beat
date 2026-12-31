@@ -6,7 +6,7 @@ You withdraw a deposit of ETH or ERC-20 tokens to a fresh address, all at once o
 
 0xbow cannot replace the insecure curve BN254 in immutable pools. It [asks every user](https://0xbow.io/blog/pqai-update-privacy-pools-v1-deposits-frozen-v2-migration-live) to withdraw or to move to [Privacy Pools v2](/privacy/projects/privacy-pools-v2), which uses the same curve.
 
-Without new deposits your crowd can only shrink, each time someone takes a deposit back in public. Common amounts on different days protect your privacy better than one large withdrawal. Each day of waiting leaves the rest of your funds exposed to a break of BN254.
+Without new deposits your crowd shrinks when others take a deposit back in public or 0xbow drops one from its list. Common amounts on different days protect your privacy better than one large withdrawal. Each day of waiting leaves the rest of your funds exposed to a break of BN254.
 
 ### How it worked
 

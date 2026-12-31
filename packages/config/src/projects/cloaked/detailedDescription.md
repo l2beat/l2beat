@@ -14,11 +14,11 @@ Spending from several addresses together links them onchain.
 
 The app creates your keys in the browser. You sign up with a passkey, an email through MetaMask Embedded Wallets or a wallet signature with a four-digit PIN. Passkeys work with Apple Passwords, Google Password Manager, 1Password and security keys with hmac-secret.
 
-An attacker who breaks elliptic curves starts from a public key. MetaMask Embedded Wallets [returns yours](https://app.unpkg.com/@toruslabs/torus.js@19.0.0/files/dist/lib.esm/index.js#L525-L537) to anyone who knows your email address. A wallet publishes its key with its first transaction, which leaves only 10,000 PINs to try. A passkey account publishes no key that leads to its other addresses.
+An attacker who breaks elliptic curves starts from a public key. For an email account, MetaMask Embedded Wallets [returns it](https://app.unpkg.com/@toruslabs/torus.js@19.0.0/files/dist/lib.esm/index.js#L525-L537) to anyone who knows the address. A wallet publishes its key with its first transaction, which leaves only 10,000 PINs to try. A passkey account publishes no key that leads to its other addresses.
 
 ### App
 
-The vault is the part of the app that holds your keys and signs. It loads from Cloaked at each visit, also inside the browser extension. The RPC provider Alchemy answers some reads for Cloaked and learns your linked ENS name, tokens and contracts. WalletConnect's maker Reown sees your IP whenever a sign-in or approval opens. A payment link loads its font from Google, which learns your Cloaked name and the payer's IP. The email login page loads hCaptcha, Google Analytics and Segment.
+The vault is the part of the app that holds your keys and signs. It loads from Cloaked at each visit, also inside the browser extension. It sends some reads straight to the RPC provider Alchemy, which learns your linked ENS name, tokens and contracts. WalletConnect's maker Reown sees your IP whenever a sign-in or approval opens. A payment link loads its font from Google, which learns your Cloaked name and the payer's IP. The email login page loads hCaptcha, Google Analytics and Segment.
 
 ### Recovery
 
