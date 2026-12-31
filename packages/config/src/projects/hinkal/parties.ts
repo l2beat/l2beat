@@ -95,7 +95,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
     },
     servers: {
-      who: "Hinkal's enclave, relayers and file server, and publicnode.com",
+      who: "Hinkal's enclave, relayers and file server, publicnode.com for blockchain reads",
       privacy: {
         sentiment: 'bad',
         text: "Hinkal's enclave holds a key that opens every note. The wallet accepts any enclave that Hinkal runs, whatever its code. The relayers learn which notes each payment spends.",
@@ -263,6 +263,6 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Check on Etherscan that others have [used the pool](https://etherscan.io/address/0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4) since your deposit. ${A.commonAmounts} Use Private Send with the gas fee in ETH to pay a fresh address of a separate wallet. Unshield pays only accounts of this wallet.`,
+    text: `Etherscan shows how many others have [used the pool](https://etherscan.io/address/0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4) since your deposit. ${A.commonAmounts} Use Private Send with the gas fee in ETH to pay a fresh address of a separate wallet. Unshield pays only accounts of this wallet.`,
   },
 ]

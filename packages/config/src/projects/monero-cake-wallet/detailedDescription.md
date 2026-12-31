@@ -1,6 +1,6 @@
 Cake Wallet lets you swap an Ethereum asset for XMR, Monero's coin, and later swap back to another Ethereum address. Monero hides the path between the two swaps.
 
-Cake Labs builds the wallet and chooses which swap services it offers. Each service holds your deposit until it pays out or refunds you.
+Cake Labs builds the wallet. Companies such as ChangeNOW carry out each swap.
 
 ### Architecture
 

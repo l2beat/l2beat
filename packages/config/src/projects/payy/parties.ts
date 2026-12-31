@@ -6,7 +6,7 @@ const PAYY =
 export function payyParties(multisig: string) {
   return defineParties({
     scope:
-      'Pay USDC to another Payy user and withdraw it to Ethereum. Settlement has been halted since September 2026. The ratings cover past payments and the balances left behind.',
+      'Pay USDC to another Payy user and withdraw it to Ethereum. The ratings cover payments before the halt and the balances left behind.',
     public: {
       privacy: {
         sentiment: 'bad',

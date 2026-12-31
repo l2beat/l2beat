@@ -110,7 +110,7 @@ export const safe: BaseProject = {
         `v${v130} was audited by G0 Group, v${v141} by Ackee Blockchain except for one small ERC-4337 compatibility fix, and v${v150} by Certora and Ackee Blockchain.`,
       ],
       additionalConsiderations: [
-        "Owners sign a transaction hash, so a compromised interface can make them sign something else. This is how Bybit's account was drained in February 2025.",
+        "A compromised interface can show owners one transaction and have them sign another. This is how Bybit's account was drained in February 2025.",
         'Delegatecalls, modules and guards are as safe as the code they point to.',
         'No circuit breakers or rate limits beyond what an account adds itself. A bug in an implementation would reach every account using it.',
       ],

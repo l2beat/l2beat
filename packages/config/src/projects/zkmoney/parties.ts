@@ -15,7 +15,7 @@ export const zkmoneyParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 60 addresses could have made the same 200 DAI withdrawal. A refund also publishes its amount, which can match a single deposit.',
+      text: 'About 60 addresses could have made the same 200 DAI refund. Its amount is public and can match a single deposit.',
       sources: [
         {
           title: '60 depositors of at least 200 DAI to block 26,696,515',
@@ -214,7 +214,7 @@ export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Block two servers',
-    text: 'Two servers receive the key ID of your account. Before the first start, add as administrator `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file (`/etc/hosts`, on Windows `C:\\Windows\\System32\\drivers\\etc\\hosts`).',
+    text: 'Two servers receive an identifier of your account (key ID). Before the first start, add as administrator `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file (`/etc/hosts`, on Windows `C:\\Windows\\System32\\drivers\\etc\\hosts`).',
     outside: true,
   },
   {

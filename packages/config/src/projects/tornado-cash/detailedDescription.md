@@ -27,6 +27,6 @@ The pools charge no fee. Relayers take their fee from the withdrawal. Each withd
 
 ### Anonymity set
 
-Each pool has its own set: every address that deposited that token and amount. The pool does not show which of these deposits are already withdrawn. When others leave for fresh addresses, your crowd stays the same.
+Your crowd in a pool is every address that deposited there and did not take its deposit back. The pool does not show which of these deposits are already withdrawn. When others leave for fresh addresses, your crowd stays the same.
 
 Five more ETH pools from 0.01 to 30 ETH, deployed in 2026, run the same code. No vote has added them to the router's list. The app does not offer them and few deposits use them.

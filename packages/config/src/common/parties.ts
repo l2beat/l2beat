@@ -43,7 +43,7 @@ export const PARTIES: Record<PartyId, { label: string; description: string }> =
 export function noProofs(source: PartySource): PartyCell {
   return {
     sentiment: 'good',
-    text: 'Your funds do not depend on zero-knowledge proofs or a trusted setup.',
+    text: 'Your funds do not depend on zero-knowledge proofs or a trusted setup. No known attack breaks the keys of your wallet today.',
     sources: [source],
   }
 }
@@ -67,7 +67,7 @@ export function curvePower(
         }
       : {
           to: 'warning',
-          text: 'Require a second check of every payout that does not rest on BN254, such as an enclave whose code anyone can rebuild. Green takes proofs without BN254.',
+          text: 'Check every payout a second time without BN254, for example in an enclave whose code anyone can rebuild. Green takes proofs that rest on hashes alone.',
         },
     sources: [BN254_ADVISORY_SOURCE, { section: 'trusted-setups' }],
   }

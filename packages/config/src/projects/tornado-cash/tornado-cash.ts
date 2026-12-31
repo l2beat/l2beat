@@ -396,8 +396,7 @@ export const tornadoCash: BaseProject = {
       })),
     },
 
-    software:
-      'Circuits, contracts, app and relayer are open source. A rebuild of the current app release gives the same IPFS hash.',
+    software: 'Circuits, contracts, app and relayer are open source.',
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.fixedAmounts],
     promise: {
       protects: 'linkage',
@@ -471,7 +470,7 @@ export const tornadoCash: BaseProject = {
     privacy: {
       sentiment: 'good',
       points: [
-        'Unconditional privacy.',
+        'No one has to approve a deposit or a withdrawal.',
         'Clearly defined anonymity set per fixed-denomination pool.',
       ],
     },
@@ -479,7 +478,7 @@ export const tornadoCash: BaseProject = {
       sentiment: 'warning',
       points: ['Simple design.'],
       missing: [
-        'A withdrawal needs only a valid Groth16 proof over the BN254 curve, which the Ethereum Foundation advised in December 2026 to treat as insecure. Whoever breaks the curve can forge proofs and empty every pool, and nobody can pause the pools to stop it.',
+        'A withdrawal needs only a valid Groth16 proof over the BN254 curve, which the Ethereum Foundation advised in December 2026 to treat as insecure. Whoever breaks the curve can forge proofs and empty every pool. No one can pause the pools to stop it.',
         'Brittle onchain governance (token voting) controls the official frontend (ENS+IPFS).',
       ],
       notReviewed: ['Formal verification.'],

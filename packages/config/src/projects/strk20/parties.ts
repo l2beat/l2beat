@@ -85,7 +85,7 @@ export const strk20Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses yours, Bramble cannot deposit. You can still pay and withdraw with your own prover, discovery service and client on a strong PC.',
+      text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses to prove yours, Bramble cannot deposit. You can still pay and withdraw on a strong PC with your own prover, discovery service and wallet software.',
       improvement: {
         to: 'good',
         text: 'Find notes and prove in the app. Let wallets ask the screener for its signature directly and send payments without the paymaster.',
@@ -245,7 +245,7 @@ export const strk20Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'In Send, turn on Private beside both From and To, since both start off. Your first payment to a contact names them, although the review calls the recipient confidential. DeFi actions are public.',
+    text: "In Send, turn on Private beside both From and To, since both start off. Your first payment to a contact names them, although Bramble's Review screen calls the recipient confidential. DeFi actions are public.",
   },
   {
     name: 'Wait',

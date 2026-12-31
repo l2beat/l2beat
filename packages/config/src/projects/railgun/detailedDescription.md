@@ -13,7 +13,7 @@ Your balance is a set of encrypted notes. Their hashes sit in public trees share
 
 ### Keys
 
-Your recovery phrase derives a spending key and a viewing key. You can share the viewing key, which discloses all your private transactions. If you lose the phrase, the balance is lost. A phrase from Railway, another Railgun wallet, opens the same balance in RailOxide, the wallet we rate. Railway's screening server can still link your earlier notes.
+Your recovery phrase derives a spending key and a viewing key. You can share the viewing key, which discloses all your private transactions. If you lose the phrase, the balance is lost. A phrase from Railway, another Railgun wallet, opens the same balance in RailOxide, the wallet we rate. The server that screened your notes for Railway can still link them.
 
 ### App
 

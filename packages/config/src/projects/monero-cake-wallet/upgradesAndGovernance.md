@@ -1,4 +1,4 @@
-The route has no Ethereum contracts. Three parties can change it.
+Three parties can change this route.
 
 ### Cake Labs
 

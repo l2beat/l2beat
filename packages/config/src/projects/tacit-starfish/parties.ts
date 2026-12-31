@@ -62,7 +62,7 @@ export const tacitStarfishParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 60 addresses could have made the same 0.1 ETH withdrawal. An unusual amount or a quick exit narrows the set further.',
+      text: 'At most 64 addresses could have made the same 0.1 ETH withdrawal. An unusual amount or a quick exit narrows the set further.',
       improvement: {
         to: 'good',
         text: 'Reach 1,000 depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',
@@ -98,7 +98,7 @@ export const tacitStarfishParties = defineParties({
     who: "Tacit's leader and forwarders, and the Ethereum endpoints the page lists",
     privacy: {
       sentiment: 'bad',
-      text: 'Tacit can match your withdrawal to one of the few deposits made from saved copies. Its forwarders see which copy sends a request, and its leader reads the content. Your notes stay on your device.',
+      text: 'Tacit can match your withdrawal to one of the few deposits made from saved copies. Its forwarders see which copy sends a request. Its leader reads the content. Your notes stay on your device.',
       improvement: {
         to: 'good',
         text: 'Let tacit.wei and tacit.finance send the same requests from a sandboxed frame. Every app and copy then shows Tacit the same Origin header.',
@@ -152,7 +152,7 @@ export const tacitStarfishParties = defineParties({
       text: 'The page asks public Ethereum servers how much your private balance is worth. If all of them answer too low, one payment can take most of it. The steps ask your own node instead, which takes the command line.',
       improvement: {
         to: 'good',
-        text: 'Let the page refuse a share value below 1 and show the most a payment can take. Warn before a second try while a refused payment can still land.',
+        text: 'Let the page refuse a share value below 1 and show the most a payment can take. A payment that a leader refused can still land. Warn the user before a second try.',
       },
       sources: [
         {
@@ -197,7 +197,7 @@ export const tacitStarfishParties = defineParties({
     },
     safety: {
       sentiment: 'good',
-      text: 'No key can change the contracts or move your ETH. The 2/5 multisig can drop one of the two proof systems after 7 days. The other still checks every block and suffices to refuse a false one.',
+      text: 'No key can change the contracts or move your ETH. The 2/5 multisig can drop the SP1 proof after 7 days. The Ziren proof still refuses every false block.',
       sources: [
         { contract: 'TacitBlocksV2' },
         { section: 'upgrades-and-governance' },

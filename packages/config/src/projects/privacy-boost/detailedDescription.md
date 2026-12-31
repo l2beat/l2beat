@@ -6,7 +6,7 @@ The operator, Sunnyside Labs, runs the enclave that receives every payment and t
 
 Your balance is a set of encrypted notes. The pool stores their hashes in a public tree. Spending a note publishes its nullifier, a mark that prevents a second spend.
 
-The enclave, an isolated server, collects the payments and withdrawals that users sign. It proves them in one batch, an epoch, which the relay submits. Its code is unpublished. No one outside can check how it handles your data.
+The enclave, an isolated server, collects the payments and withdrawals that users sign. It proves them in one batch, an epoch, which the relay submits.
 
 ### Flow
 
@@ -27,7 +27,7 @@ The hosted wallet at app.privacyboost.io/personal is the only public app for ind
 
 ### Exits
 
-The contracts accept a forced withdrawal of up to {{maxForcedInputs}} notes without the relay. Anyone can execute it {{forcedWithdrawalDelay}} after the request. No released tool builds the proof it needs. The circuits and proving keys are public.
+The contracts accept a forced withdrawal of up to {{maxForcedInputs}} notes without the relay. Anyone can execute it {{forcedWithdrawalDelay}} after the request. No released tool builds the proof it needs. The circuits are public.
 
 ### Fees
 

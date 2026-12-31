@@ -1,6 +1,6 @@
 zk.money lets you deposit DAI, pay contacts by name and withdraw to Ethereum. Payments on Aztec, a privacy rollup on Ethereum, hide who pays whom and how much. You can also move DAI into sUSDS savings and hold ETH.
 
-Portals on Ethereum hold the funds. Every withdrawal and refund needs a zk proof and the signature of a registered enclave, an isolated program on AWS Nitro. Aztec Labs controls names and the contract lists that the released wallet uses.
+Portals on Ethereum hold the funds. Every payment, withdrawal and refund needs a zk proof and the signature of a registered enclave, an isolated program on AWS Nitro. Aztec Labs controls names and the contract lists that the released wallet uses.
 
 ### Architecture
 
@@ -22,7 +22,7 @@ Passkeys are tied to auth.zk.money. The desktop app (Desktop) serves that site's
 
 Desktop lets you replace the Ethereum endpoint (Alchemy by default), the Aztec nodes and the enclave. Two services stay with Aztec Labs. The account service signs each name claim. The screening server passes each withdrawal address to the company [Predicate](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/docs/content/address-screening.md?plain=1#L3-L18), which checks it against a sanctions policy.
 
-The messaging network XMTP carries requests between contacts and receives your account's key ID.
+The messaging network XMTP carries requests between contacts and receives an identifier of your account (key ID).
 
 PublicNode's Optimism endpoint receives each recipient entered on the Withdraw page and each address typed into a recipient search or new contact. That lookup finds accounts of the crypto card ether.fi Cash.
 
@@ -54,9 +54,7 @@ Balances of the frozen v5 deployment move here through refunds. The wallet direc
 
 ### Late withdrawals
 
-If no relayer submits a withdrawal [within an hour](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L106-L125), Desktop lets you submit it yourself. You need ETH for gas.
-
-You can also [recover the funds](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L180-L196) of a late withdrawal that converts DAI or adds ETH, of a stuck savings move and of a failed transfer through Across. A recovery publishes the amount together with the Ethereum account that owns your name.
+You can [recover the funds](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L180-L196) of a late withdrawal that converts DAI or adds ETH, of a stuck savings move and of a failed transfer through Across. A recovery publishes the amount together with the Ethereum account that owns your name.
 
 After a [freeze of the portals](#upgrades-and-governance), a refund publishes recipient and amount on Ethereum.
 

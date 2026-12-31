@@ -64,7 +64,7 @@ export const cloaked: BaseProject = {
           name: 'Cloaked browser extension',
           icon: 'cloaked',
           finding:
-            "Sends the address you connect to an app, together with your IP address, to Alchemy under Cloaked's key.",
+            "Sends the address you connect to an app, together with your IP address, to Alchemy, Cloaked's RPC provider.",
           fix: "Check the address only through Cloaked's own RPC proxy, which gets the same call anyway.",
           source:
             'https://chromewebstore.google.com/detail/cloaked-wallet/fkmajmlmeapjaocpldkbnpigplgpelpo',

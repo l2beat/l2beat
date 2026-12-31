@@ -33,7 +33,7 @@ export function railgunParties(v: {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'Each unshield names the note tree it spends from. In tree 5, opened on 9 December 2026, about 630 addresses have shielded at least 0.1 ETH, 300 of them in the format of RailOxide. Earlier trees have 2,500 to 6,400.',
+        text: 'Each unshield names the note tree it spends from. In tree 5, opened on 9 December 2026, about 630 addresses have shielded at least 0.1 ETH, 300 of them in the format that RailOxide shares with Railway. Earlier trees have 2,500 to 6,400.',
         improvement: {
           to: 'good',
           text: 'Hide which tree an unshield spends from. Or let RailOxide hold an unshield until its note tree has 1,000 depositors of that amount.',
@@ -196,7 +196,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Set up',
-    text: `At the first start, choose Edit in Settings and switch on Mimic Railway by default. Your shields then look like those of the Railway wallet. On the next page, select Connect your own node and enter the address of a ${toolLink('ethereumNode', 'local Ethereum node')}.`,
+    text: `At the first start, choose Edit in Settings and switch on "Mimic Railway by default". Your shields then look like those of the Railway wallet. On the next page, select "Connect your own node" and enter the address of a ${toolLink('ethereumNode', 'local Ethereum node')}.`,
     outside: true,
   },
   {
@@ -214,7 +214,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Note tree',
-    text: 'The unshield form names your note tree and counts its deposits that are large enough for the exit. In tree 5, each new deposit adds to your crowd. Trees 0 to 4 are full and gain no more.',
+    text: 'The unshield form names your note tree and counts its deposits that are large enough for the exit. In tree 5, wait if it counts fewer than 50, since each new deposit adds to your crowd. Trees 0 to 4 are full and gain no more.',
   },
   {
     name: 'Pay',

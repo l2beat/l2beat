@@ -276,7 +276,7 @@ export const payy: ScalingProject = {
     tokens: [],
     zkCatalogIds: [ProjectId('barretenberg')],
     software:
-      'The Payy app is closed source. The contracts, circuits and node are published without a license and can be built locally. Ethereum holds no transaction data. The node that served it is offline.',
+      'The contracts, circuits and node are published without a license and can be built locally.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,

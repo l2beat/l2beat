@@ -13,7 +13,7 @@ Phase 2 is a gnark-native MPC ceremony finalized on 23 September 2026. The publi
 round record reports **16 participants** and **192 accepted contributions**, 16 per circuit.
 Participants are identified by GitHub username, and four of them show a Sunnyside Labs affiliation there.
 The coordinator served plain HTTP and contributions carry no signatures, so participant names rest on the coordinator's records.
-The public verification bundle, published on 29 October 2026, re-derives every registered key from these contributions.
+The public verification bundle, published on 29 October 2026, re-derives every key of this round from these contributions.
 
 - Phase 1 ceremony and fork: <https://github.com/privacy-ethereum/perpetualpowersoftau/blob/b077232729db7c9eb65b63c4aaaa0ac4a1b0bba2/README.md#note-on-chain-fork>.
 - Ceremony repository and contributor tooling: [https://github.com/sunnyside-io/privacy-boost-ceremony](https://github.com/sunnyside-io/privacy-boost-ceremony)

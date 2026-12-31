@@ -69,7 +69,7 @@ export const umbraParties = defineParties({
     who: "ScopeLift's indexer, API and Alchemy endpoint, the wallet's RPC provider",
     privacy: {
       sentiment: 'bad',
-      text: "ScopeLift's indexer learns your registered address. Its API learns the address you withdraw to. The chain shows which payment went there.",
+      text: "ScopeLift's indexer learns your registered address. In the same session its API learns the address you withdraw to. The chain shows which payment went there.",
       improvement: {
         to: 'good',
         text: 'Download every announcement since the contract was deployed and give no server the registered address. Check stealth balances and broadcast withdrawals over a separate IP-hiding route.',
@@ -144,7 +144,7 @@ export const umbraParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "The owner can raise the toll just before a payment. The app does not show the new toll, only the total in the payer's wallet does. No key can touch ETH you received.",
+      text: "The owner can raise the toll just before a payment. Only the total in the payer's wallet shows the new toll. No key can touch ETH you received.",
       improvement: RENOUNCE,
       sources: [
         { contract: 'Umbra', title: 'setToll and collectTolls' },
@@ -178,7 +178,7 @@ export const umbraParties = defineParties({
 export const umbraAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Install your wallet's Firefox extension in ${toolLink('torBrowser')} and open the app there.`,
+    text: `Install your wallet's Firefox extension in ${toolLink('torBrowser')} and open the app there. Turn off error reports in the footer.`,
     outside: true,
   },
   {

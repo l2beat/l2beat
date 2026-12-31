@@ -138,7 +138,7 @@ export function zamaCwParties(v: {
       who: `${v.kmsSignerCount} decryption operators, ${v.coprocessorSignerCount} coprocessors, ${v.multisigA}, ${v.multisigB} and ${v.gatewayMultisig} multisigs, Circle`,
       privacy: {
         sentiment: 'bad',
-        text: `Any ${v.kmsKeyThreshold} of the ${v.kmsSignerCount} decryption operators can decrypt every amount. Either governance multisig can also let an observer read all amounts without notice.`,
+        text: `Any ${v.kmsKeyThreshold} of the ${v.kmsSignerCount} decryption operators can decrypt every amount. Either governance multisig can also appoint an observer of all amounts without delay.`,
         improvement: {
           to: 'warning',
           text: 'Accept only decryption operators that prove they run an enclave image users can rebuild. Delay every governance change by 7 days and keep governance from opening earlier amounts.',

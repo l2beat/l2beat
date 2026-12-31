@@ -4,7 +4,7 @@ You deposit ETH, USDC or USDT and earn yield on Aave. When you send, swap or wit
 
 ### BN254 risk
 
-The proofs rest on the elliptic curve BN254. The Ethereum Foundation [advises](https://blog.ethereum.org/2026/12/06/bn254-security-warning) treating it as insecure. For this reason 0xbow ended deposits into [Privacy Pools v1](/privacy/projects/privacy-pools) on 31 December 2026 and offered to move them here. 0xbow plans a second verifier, an enclave that checks each transaction on its own. "It isn't live yet, and until it is the same risk applies to funds in v2", [0xbow writes](https://0xbow.io/blog/pqai-update-privacy-pools-v1-deposits-frozen-v2-migration-live). It tells users who want to avoid this risk to withdraw to their own wallet until then.
+Because of the BN254 warning 0xbow ended deposits into [Privacy Pools v1](/privacy/projects/privacy-pools) on 31 December 2026 and offered to move them here. 0xbow plans a second verifier, an enclave that checks each transaction on its own. "It isn't live yet, and until it is the same risk applies to funds in v2", [0xbow writes](https://0xbow.io/blog/pqai-update-privacy-pools-v1-deposits-frozen-v2-migration-live). It tells users who want to avoid this risk to withdraw to their own wallet until then.
 
 ### Architecture
 
@@ -12,7 +12,7 @@ A note is a private record of value in one asset, owned by an Ethereum address. 
 
 ### Labels
 
-Each deposit gets a label, a private ID that every note made from those funds inherits. The [approved list](#privacy-approved-list) contains hashes of approved labels and decoys. Only 0xbow can read which deposit a label belongs to. A payee sees the label and can often infer the deposit from past lists.
+Each deposit gets a label, a private ID that every note made from those funds inherits. The [approved list](#privacy-approved-list) contains hashes of approved labels and decoys. 0xbow can decrypt which deposit a label belongs to. A payee sees the label and can often infer the deposit from past lists.
 
 ### Flow
 
@@ -56,7 +56,7 @@ Each share gains value as yield accrues. Losses in the Aave reserve also affect 
 
 The public exit (**ragequit**) pays out a note's full value in shares without approval, even during a pause. The app then turns the shares into ETH. Everyone sees your address, the amount, the label and the transaction that made the note. A full state tree or an upgrade of the vault can close this exit.
 
-Without 0xbow's servers a new browser needs your notes backup and an RPC endpoint that serves old logs. [A script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#public-exit-without-0xbow) needs only the wallet.
+Without 0xbow's servers a new browser needs your notes backup and an RPC endpoint that serves old logs. [A script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#public-exit-without-0xbow) does the same with the wallet's private key in place of the backup.
 
 For a **direct withdrawal** without the relayer, anyone can submit your proof, which fixes the recipient. This takes [0xbow's SDK](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#private-withdrawal-without-0xbow) and the last approved list.
 

@@ -227,7 +227,7 @@ export const privacyBoost: BaseProject = {
         maxForcedInputs: String(maxForcedInputs),
         giftRoutes: publicGiftExitLive
           ? 'Both work through the relay or a public gift exit.'
-          : 'Both need the relay. The public gift exit in the contracts does not work, because its verifier lacks the verification key.',
+          : 'Both need the relay. The contracts can also pay a gift to a public address without it. This does not work today, because the verifier lacks the verification key.',
       },
     ),
     links: {
@@ -293,6 +293,11 @@ export const privacyBoost: BaseProject = {
       {
         proofSystem: ZK_CATALOG_TAGS.Groth16.Gnark,
         ...TRUSTED_SETUPS.PrivacyBoostv3,
+      },
+      // Still behind the deposit and portal deposit verifiers.
+      {
+        proofSystem: ZK_CATALOG_TAGS.Groth16.Gnark,
+        ...TRUSTED_SETUPS.PrivacyBoostv2,
       },
     ],
     projectsForTvs: [

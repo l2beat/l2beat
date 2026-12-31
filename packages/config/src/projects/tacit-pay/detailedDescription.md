@@ -1,10 +1,10 @@
 You shield ETH into a private balance, pay any Tacit address and withdraw any part to any address. Who pays whom and how much stays hidden inside the pool. A withdrawal does not show which deposit paid for it.
 
-The contracts have no owner, pause or upgrade. Tacit's relay submits your transactions by default. You can also send them from a wallet. The Z DAO, a token vote, controls the app's name and its default relay. It can add RPC endpoints.
+The contracts have no owner, pause or upgrade. Tacit's relay submits your transactions by default. You can also send them from a wallet. The Z DAO, a token vote, controls the app's name and default servers.
 
 ### Architecture
 
-A note is a private record of ETH. Onchain it is a hash of its value, its owner's key and a random value. The TacitEvmPool holds all deposits, a tree of note hashes and the spent nullifiers. A nullifier marks a note as spent without naming it. One proof spends up to two notes and creates up to two. Each new note carries a memo with its value, encrypted to the recipient's view key. Your app finds your notes by trying to decrypt every memo on your device.
+A note is a private record of ETH. Onchain it is a hash of its value, its owner's key and a random value. The TacitEvmPool holds all deposits, a tree of note hashes and the spent nullifiers. A nullifier marks a note as spent without naming it. One proof spends up to two notes and creates up to two. Each new note carries a memo with its value, which only the recipient's view key opens. Your app finds your notes by trying to decrypt every memo on your device.
 
 ### Deposit addresses
 
@@ -27,7 +27,7 @@ A .wei, .gwei or .eth name can publish your Tacit address in its `finance.tacit`
 
 ### App
 
-anon.wei is one HTML page stored as contract code on Ethereum. No one can change a published version. The reviewed one is the TacitPay8244 contract below. anon.wei.limo is a gateway that serves whichever version the Z DAO names. [Check the page by its hash](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-app.md) and open your saved copy. The page checks the proving files it downloads against hashes it contains. They come from tacit.finance, an IPFS gateway or contracts on the test network Base Sepolia. You can also load your own copy.
+anon.wei is one HTML page stored as contract code on Ethereum. No one can change a published version. The reviewed one is the TacitPay8244 contract below. anon.wei.limo is a gateway that serves whichever version the Z DAO names. [Check the page by its hash](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-app.md) and open your saved copy. To make proofs, the page downloads files from tacit.finance, an IPFS gateway or contracts on the test network Base Sepolia. It checks them against hashes it contains. You can also load these files yourself.
 
 ### Network
 

@@ -266,7 +266,7 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Fix the contracts',
-    text: 'Start Desktop. Before you create an account, open Endpoint Settings from the tray icon, on macOS from the Dock menu. Turn on "Use the shipped copy, whatever the live service says", or Aztec Labs can name a false portal whose enclave key reads your payments.',
+    text: 'Start Desktop. Before you create an account, open Endpoint Settings from the tray icon, on macOS from the Dock menu. Turn on "Use the shipped copy, whatever the live service says". Otherwise Aztec Labs can name a false portal and make the app encrypt your payments to its own key.',
   },
   {
     name: 'Use your nodes',
@@ -279,7 +279,7 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Register',
-    text: 'The first deposit registers the name. The app can then pay your gas on Aztec. Send it from a wallet without a public link to you.',
+    text: 'Send the first deposit from a wallet without a public link to you. It registers the name. The app can then pay your gas on Aztec.',
   },
   {
     name: 'Block two servers',
@@ -305,6 +305,6 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Release a late withdrawal',
-    text: 'After an hour without a relayer, choose "Release it now" and pay the gas from a wallet no one can tie to you. The other choice, "Recover DAI", publishes your account.',
+    text: 'After [an hour](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L106-L125) without a relayer, choose "Release it now" and pay the gas from a wallet no one can tie to you. The other choice, "Recover DAI", publishes your account.',
   },
 ]

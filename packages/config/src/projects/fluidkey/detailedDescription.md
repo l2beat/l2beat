@@ -1,6 +1,6 @@
 Fluidkey gives you a fresh receiving address for every payment and shows them all as one account. A payer sends to an address or to your name, such as l2beat.fkey.eth. Outsiders see separate payments. Fluidkey sees them all.
 
-Your keys control the addresses. Fluidkey creates them and finds your payments with a second key, the viewing key. It reads the balances and prepares every send that your app signs.
+Your spending key controls the addresses. Fluidkey creates each address and finds your payments with a second key, the viewing key. It reads the balances and prepares every send that your app signs.
 
 ### Flow
 
@@ -16,7 +16,7 @@ With a Google, Apple, email or Farcaster login on the web, code of the login pro
 
 ### App
 
-The web app gets addresses and balances from Fluidkey's server. The app's "Verify address ownership" check asks the same server and cannot catch a false address. The analytics service Plausible receives your username when someone opens your payment page, the support chat Intercom when you open Support. Sentry receives app errors. Over Tor the 18 MB of code can take minutes to load. The mobile app updates its code from Expo between store releases.
+The web app gets addresses and balances from Fluidkey's server. The app's "Verify address ownership" check asks the same server and cannot catch a false address. The analytics service Plausible receives your username when someone opens your payment page, the support chat Intercom when you open Support. Sentry receives app errors. Over Tor the 18 MB of code can take minutes to load. The mobile app gets new code from the update service Expo between store releases.
 
 Noah handles bank transfers. [Sumsub or Noah](https://docs.fluidkey.com/guides/how-to-complete-kyc-on-fluidkey) checks your identity. [Fluidkey receives your identity details](https://www.fluidkey.com/privacy) after verification.
 
@@ -36,4 +36,4 @@ Fluidkey computes a score for each account, partly from its balance. The score i
 
 ### Fees
 
-On Ethereum you pay the gas shown in the app. Other chains include [20 free sends a day](https://docs.fluidkey.com/readme/fee-structure). Auto-earn is free, except for 1% a year on USDC on Base if you choose the Yield profile. Bank transfers have [their own fees](https://docs.fluidkey.com/readme/bank).
+On Ethereum you pay the gas shown in the app. On other chains you get [20 free sends a day](https://docs.fluidkey.com/readme/fee-structure). Auto-earn is free, except for 1% a year on USDC on Base if you choose the Yield profile. Bank transfers have [their own fees](https://docs.fluidkey.com/readme/bank).

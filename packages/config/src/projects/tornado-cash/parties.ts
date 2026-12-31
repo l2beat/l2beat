@@ -224,7 +224,7 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
     },
     {
       name: 'Deposit',
-      text: 'Connect a wallet extension and choose an ETH pool, since token pools have far fewer depositors. Save the note yourself. If the app offers an onchain backup of the note, untick it.',
+      text: 'Connect a wallet extension and choose an ETH pool, since token pools have far fewer depositors. Save the note yourself. If the app offers an onchain backup of the note, untick it. After the wait, start again at Connect Tor.',
     },
     {
       name: 'Wait',

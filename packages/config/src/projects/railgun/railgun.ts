@@ -363,7 +363,7 @@ export const railgun: BaseProject = {
     ],
     promise: {
       protects: 'linkage',
-      text: 'Hides sender, recipient, token and amount of payments inside the pool and which shield funds which unshield. Shields and unshields are public.',
+      text: 'Hides sender, recipient, token and amount of payments inside the pool and which deposit (shield) funds which withdrawal (unshield). Deposits and withdrawals are public.',
     },
     advice: railgunAdvice,
     compliance: railgunCompliance,

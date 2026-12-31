@@ -21,7 +21,7 @@ export const safeParties = defineParties({
       text: 'Safe Labs can change the page at any visit and ask owners to sign a call that gives away the Safe. A wallet that shows raw calldata does not explain that effect.',
       improvement: {
         to: 'good',
-        text: 'Publish the build settings of the IPFS release with a recipe that gives the same hash.',
+        text: "Publish the build settings of Safe{Wallet}'s IPFS release with a recipe that gives the same hash.",
       },
       sources: [
         {
@@ -50,7 +50,7 @@ export const safeParties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: 'When an owner signs from the queue, the gateway supplies every field and the summary they read. A substituted call can give away the Safe if enough owners sign it.',
+      text: "When an owner signs a proposed transaction, Safe Labs' gateway supplies every field and the summary they read. A substituted call can give away the Safe if enough owners sign it.",
       improvement: {
         to: 'good',
         text: 'Decode every signed field in the app from onchain data alone. Warn when a call could change owners, modules or code, or pay a refund.',

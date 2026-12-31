@@ -1,6 +1,6 @@
-Vizor, a Zcash wallet, lets you swap Ethereum assets for shielded ZEC and later swap back to a different Ethereum address. Zcash hides the path between the two swaps.
+Vizor, a Zcash wallet, lets you swap Ethereum assets for a private (shielded) balance in ZEC, the coin of Zcash. You can later swap back to a different Ethereum address. Zcash hides the path between the two swaps.
 
-Intents Technology runs 1Click, the swap service of NEAR Intents, which settles on the NEAR blockchain. It holds the Ethereum funds, screens each swap and can freeze balances. NEAR's multiparty computation (MPC) network signs the Zcash payouts. You can spend shielded ZEC without either. Returning to Ethereum from Vizor needs Intents Technology and the contracts on NEAR.
+Intents Technology runs 1Click, the swap service of NEAR Intents, which settles on the NEAR blockchain. It holds the Ethereum funds, screens each swap and can freeze balances. NEAR's multiparty computation (MPC) network signs the Zcash payouts.
 
 ### Flow
 
@@ -8,11 +8,11 @@ Intents Technology runs 1Click, the swap service of NEAR Intents, which settles 
 2. **Swap to ZEC**: Market makers quote through Intents Technology's relay. The winning quote settles in the [swap contract](https://nearblocks.io/address/intents.near) (Verifier), where balances and swaps are public.
 3. **Receive ZEC**: The [connector](https://nearblocks.io/address/zcash-connector.bridge.near), a bridge contract on NEAR, burns the wrapped ZEC. The burn message names your shielded address. Anyone can read the address and amount of this payout, because the connector encrypts them to [a key everyone knows](https://github.com/Near-One/btc-bridge/blob/de9e030b33864fc4fafd0d645ba553e366a4bb1f/contracts/satoshi-bridge/src/zcash_utils/orchard_policy.rs#L11-L65).
 4. **Hold or spend**: Shielded transfers hide the sender, recipient and amount. The amounts entering and leaving the pool are public.
-5. **Return to Ethereum**: Pay ZEC to the connector's transparent (public) deposit address. A relayer proves the deposit to `zcash-client.bridge.near`. The wrapped ZEC is minted and swapped. Intents Technology pays your Ethereum address from its treasury.
+5. **Return to Ethereum**: Pay ZEC to the connector's transparent (public) deposit address. A relayer proves the deposit to `zcash-client.bridge.near`, a contract that checks Zcash blocks. The connector mints wrapped ZEC, which the swap contract exchanges. Intents Technology pays your Ethereum address from its treasury.
 
 ### App
 
-The ratings cover Vizor 0.0.74 for Linux with Tor, Private queries and Enhance swap privacy enabled. All three settings default to off. Vizor's server handles quotes, deposits and status checks. The mobile apps are not reviewed.
+Tor, Private queries and Enhance swap privacy are off by default. Vizor's server handles quotes, deposits and status checks. The mobile apps are not reviewed.
 
 ### Swap addresses
 

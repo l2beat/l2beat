@@ -60,7 +60,7 @@ export function privacyBoostParties(v: {
       who: 'Sunnyside Labs and its RPC provider Alchemy',
       privacy: {
         sentiment: 'bad',
-        text: "With one of your keys, the nullifying key, Sunnyside Labs' server recognises every note you spend. It also learns the recipient of each private payment. Alchemy sees your wallet and account each time you connect.",
+        text: "Sunnyside Labs' server holds one of your keys, the nullifying key, and recognises every note you spend. It also learns the recipient of each private payment. Alchemy sees your wallet and account each time you connect.",
         improvement: {
           to: 'warning',
           text: 'Keep the nullifying key inside an enclave whose code anyone can rebuild. Encrypt sign-in and recipients to it and let users set their own RPC.',
@@ -250,6 +250,6 @@ export const privacyBoostAdvice = (v: {
   },
   {
     name: 'Withdraw',
-    text: `Choose Unshield, then Another wallet, since the app preselects the wallet you deposited from. Withdraw a common amount such as 0.1 WETH, which arrives without ETH for gas. ${A.freshAddress}`,
+    text: `Basescan shows how many others have [used the pool](https://basescan.org/address/0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40) since your deposit. Choose Unshield, then Another wallet, since the app preselects the wallet you deposited from. Withdraw a common amount such as 0.1 WETH. To spend it, the address needs ETH for gas from a source without a link to you. ${A.freshAddress}`,
   },
 ]

@@ -28,7 +28,7 @@ export const moneroCakeWalletParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'Each Monero payment names 16 possible coins as its source. After three transfers to yourself, your payout could come from tens of thousands of transactions. A similar amount returning soon after your deposit can still link both swaps.',
+      text: 'After three transfers to yourself, your payout could come from tens of thousands of transactions. Each one names 16 possible coins as its source. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
         {
           title: 'Nodes require 15 decoys beside each real output',
@@ -46,7 +46,7 @@ export const moneroCakeWalletParties = defineParties({
     who: 'Cake Labs, which builds the Android release',
     privacy: {
       sentiment: 'bad',
-      text: 'Cake Labs can hide a change in its Android release that sends it your keys. No one can rebuild the release from its public source.',
+      text: 'Cake Labs can take your keys through a hidden change in its Android release. No one can rebuild the release from its public source.',
       improvement: RELEASE,
       sources: [
         {
@@ -210,7 +210,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: `${A.commonAmounts} In the Ethereum wallet, tap the service above the Swap button and pick one for all deposits, such as ChangeNOW or XOSwap. Swap each amount into XMR, to a new Monero account under Select Receiver, and check the amount on the last screen before you swipe.`,
+    text: `${A.commonAmounts} In the Ethereum wallet, tap the service above the Swap button and pick one for all deposits, such as ChangeNOW. Swap each amount into XMR, to a new Monero account under Select Receiver, and check the amount on the last screen before you swipe.`,
   },
   {
     name: 'Wait',
@@ -218,11 +218,11 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Separate',
-    text: 'Open the Monero wallet, tap the pencil beside the Ethereum wallet you deposited from and choose Delete. Swipe Cake out of the recent apps and reconnect the IP-hiding route until your IP address changes.',
+    text: 'Open the Monero wallet, tap the pencil beside the Ethereum wallet you deposited from and choose Delete. Its recovery phrase restores it later. Swipe Cake out of the recent apps and reconnect the IP-hiding route until your IP address changes.',
     outside: true,
   },
   {
     name: 'Exit',
-    text: 'Swap the XMR into a new Ethereum wallet made with Create New Recovery Phrase. Pick a service that handled none of your deposits. Check the amount and the network fee on the last screen.',
+    text: 'Swap the XMR into a new Ethereum wallet made with Create New Recovery Phrase. Pick a service that handled none of your deposits. Avoid XOSwap and Trocador, which pass orders on. Check the amount and the network fee on the last screen.',
   },
 ]

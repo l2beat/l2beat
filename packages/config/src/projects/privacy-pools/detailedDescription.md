@@ -1,12 +1,12 @@
-You withdraw a deposit of ETH or ERC-20 tokens to a fresh address, all at once or in parts. The withdrawal hides which deposit paid for it. New deposits ended on 31 December 2026.
+You withdraw a deposit of ETH or ERC-20 tokens to a fresh address, all at once or in parts. The withdrawal hides which deposit paid for it. New deposits ended on 31 December 2026, except for BOLD, DAI and USD1.
 
 0xbow is the association set provider (ASP). It keeps a list of deposits that can leave privately, the approved list. It can remove a deposit at any time. A {{multisigStats}} multisig can at once replace the Entrypoint, the contract that relayed withdrawals pass through. The pools themselves cannot change. They pay any deposit back to its depositing address in public (ragequit).
 
 ### Closing
 
-The proofs rest on the elliptic curve BN254. The Ethereum Foundation [advises](https://blog.ethereum.org/2026/12/06/bn254-security-warning) treating it as insecure. 0xbow cannot replace it in immutable pools. It [asks every user](https://0xbow.io/blog/pqai-update-privacy-pools-v1-deposits-frozen-v2-migration-live) to withdraw or to move to [Privacy Pools v2](/privacy/projects/privacy-pools-v2), which uses the same curve.
+0xbow cannot replace the insecure curve BN254 in immutable pools. It [asks every user](https://0xbow.io/blog/pqai-update-privacy-pools-v1-deposits-frozen-v2-migration-live) to withdraw or to move to [Privacy Pools v2](/privacy/projects/privacy-pools-v2), which uses the same curve.
 
-Without new deposits your withdrawal hides among fewer people as others leave. Common amounts on different days protect your privacy better than one large withdrawal. Each day of waiting leaves the rest of your funds in the pool.
+Without new deposits your crowd can only shrink, each time someone takes a deposit back in public. Common amounts on different days protect your privacy better than one large withdrawal. Each day of waiting leaves the rest of your funds exposed to a break of BN254.
 
 ### How it worked
 

@@ -88,7 +88,7 @@ export const privacyPools: BaseProject = {
   },
   display: {
     description:
-      'A privacy pool for any amount that 0xbow is closing. Deposits it approved can still be withdrawn privately.',
+      'A privacy pool for deposits of any amount. Its operator 0xbow is closing it. You can still withdraw approved deposits privately.',
     detailedDescription: readProjectMarkdown(
       'privacy-pools',
       'detailedDescription',

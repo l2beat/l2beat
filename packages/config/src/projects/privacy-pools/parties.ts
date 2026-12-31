@@ -219,7 +219,7 @@ export function privacyPoolsParties(multisig: string) {
         text: 'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pools.',
         improvement: {
           to: 'good',
-          text: 'Let holders move their deposits to a version whose proofs do not rest on BN254.',
+          text: 'Let holders move their deposits to a version whose proofs rest on hashes alone.',
         },
         sources: [BN254_ADVISORY_SOURCE, { section: 'trusted-setups' }],
       },
@@ -249,7 +249,7 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Check the crowd',
-    text: 'In the private account choose Send and enter a common amount such as 0.1 ETH. Lower it if Ambire shows that fewer than 50 deposits cover you. Without new deposits the count for 0.1 ETH [falls below 50](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-anonymity.md#the-count-in-ambire) by 20 February 2027.',
+    text: 'In the private account choose Send and enter a common amount such as 0.1 ETH. Lower it if Ambire shows that fewer than 50 deposits cover you. Send nothing at zero, since the list may then hold only your deposit. Without new deposits the count for 0.1 ETH [falls below 50](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-anonymity.md#the-count-in-ambire) by 20 February 2027.',
   },
   {
     name: 'Withdraw',
@@ -257,6 +257,6 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Ragequit',
-    text: 'Wait up to 7 days for a deposit that shows "Being verified". Then open its token in the profile you deposited from and choose "Rage quit" to take it back publicly. If you already withdrew a part, wait until 0xbow lists the deposit again, since a ragequit links your last withdrawal to it.',
+    text: 'If a deposit still shows "Being verified" after 7 days, open its token in the profile you deposited from. Choose "Rage quit" to take it back publicly. If you already withdrew a part, wait until 0xbow lists the deposit again, since a ragequit links your last withdrawal to it.',
   },
 ]

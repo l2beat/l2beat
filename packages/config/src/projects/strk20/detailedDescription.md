@@ -10,9 +10,9 @@ Payments travel over channels. The first payment to a contact opens one and name
 
 ### Flow
 
-1. **Register**: Your wallet publishes your viewing key, encrypted to the auditor key.
+1. **Register**: Your wallet publishes your viewing key, which opens your notes, encrypted to the auditor key. Whoever holds the auditor key can read every user's history.
 2. **Deposit**: The screener checks your address for links to crime, sanctions and services that hide the origin of funds. If it refuses, the tokens stay with you. Otherwise the pool creates a note. Address, token and amount are public.
-3. **Transfer**: The prover proves that you can spend your notes. By default it sits behind the gateway of Starknet Holdings, which publishes the wallet Bramble. A paymaster submits the transaction and takes its fee from your notes.
+3. **Transfer**: A prover shows that you can spend your notes. By default it is a server behind the gateway of Starknet Holdings, which publishes the wallet Bramble. A paymaster submits the transaction and takes its fee from your notes.
 4. **Withdraw**: The pool pays any address. Recipient, token and amount are public. Your own address is published encrypted to the auditor key.
 
 ### Shadow accounts
@@ -33,10 +33,10 @@ Bramble is an open-source browser extension from Starknet Holdings. Each GitHub 
 
 ### Network
 
-By default Bramble sends your viewing key to Starknet Holdings' gateway, which passes it to StarkWare's discovery service to find your notes. The gateway submits private transactions through the paymaster of the exchange AVNU. Starknet Holdings' explorer Starkscan supplies activity, NFTs and staking.
+By default Bramble sends your viewing key to Starknet Holdings' gateway. The discovery service of StarkWare, the developer of Starknet, gets it from there to find your notes. The gateway submits private transactions through the paymaster of the exchange AVNU. Starknet Holdings' explorer Starkscan supplies activity, NFTs and staking.
 
-The settings accept your own Starknet node, discovery service, [prover](https://github.com/starkware-libs/sequencer/tree/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/starknet_transaction_prover) and paymaster. StarkWare [recommends](https://github.com/starkware-libs/sequencer/blob/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/starknet_transaction_prover/README.md?plain=1#L498-L508) 96 GB for the prover. We built one on [a PC with 24 GB](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md). A proof took about 20 seconds. Bramble waits 30. It still uses the gateway when your node fails and asks it to sponsor each deposit to your own balance.
+The settings accept your own Starknet node, discovery service, [prover](https://github.com/starkware-libs/sequencer/tree/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/starknet_transaction_prover) and paymaster. StarkWare [recommends](https://github.com/starkware-libs/sequencer/blob/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/starknet_transaction_prover/README.md?plain=1#L498-L508) 96 GB of memory for the prover. Ours proved a public transaction on [a PC with 24 GB](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md). A proof took about 20 seconds. Bramble waits 30. It still uses the gateway when your node fails and asks it to sponsor each deposit to your own balance.
 
 ### Fees
 
-Every pool transaction pays a fixed STRK fee plus gas. Two multisigs [can change this fee](#upgrades-and-governance) at any time.
+Every pool transaction pays a fixed STRK fee plus gas.

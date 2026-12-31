@@ -168,10 +168,10 @@ export const umbra: BaseProject = {
         CROP_NOTES.passesWalkawayTest(
           'nobody can stop a recipient from claiming a payment already sent to them, and withdrawals can always be self-relayed.',
         ),
-        'The contracts censor nobody - the owner can only raise the ETH toll on contract-routed payments, which applies to everyone equally. The hosted app refuses sanctioned and blocklisted addresses.',
+        'The contracts screen no one. The owner can raise the ETH toll, for all payments alike. The hosted app refuses sanctioned and blocklisted addresses.',
       ],
       missing: [
-        'ERC-20 stealth transfers are currently relayed only by Umbra Cash relayer, privacy guarantees are weakened if it censors withdrawals.',
+        "The app withdraws ERC-20 tokens only through ScopeLift's relayer. If it refuses, you need ETH for gas from another source, which can weaken your privacy.",
       ],
     },
     openSource: {

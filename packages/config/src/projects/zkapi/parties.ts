@@ -46,7 +46,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: 'Open Anonymity can take your funds with a changed page. It reads your deposit secret and funding key from browser storage.',
+        text: 'Open Anonymity can take your funds with a changed page. That page can read your deposit secret and funding key from browser storage.',
         improvement: RELEASE,
         sources: [
           {
@@ -165,7 +165,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result by withholding your new balance after a request. An escape with your old balance fails, because Open Anonymity can dispute it.`,
         improvement: {
           to: 'warning',
-          text: 'Deploy the concession vault from the zkAPI repository and let OA Chat start an escape at any time. A disputed escape then still pays all but the budget of your last request.',
+          text: 'Deploy the concession vault from the zkAPI repository, where a pause stops the expiry clock. A disputed escape there still pays all but the budget of your last request. Let OA Chat start an escape at any time.',
         },
         sources: [
           {

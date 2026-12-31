@@ -108,7 +108,7 @@ export const tacitPayParties = defineParties({
     who: "Tacit's relay, which the Z DAO can swap, and public RPC endpoints",
     privacy: {
       sentiment: 'warning',
-      text: 'Each request shows that it comes from a saved copy, which few people run. The steps keep your deposit away from the servers that later see your withdrawal. They take a blocking rule and a random key from the command line.',
+      text: 'Each request shows that it comes from a saved copy, which few people run. The steps keep your deposit away from the servers that later see your withdrawal. They take a blocking rule in the browser and a random key from the command line.',
       improvement: {
         to: 'good',
         text: 'Offer an account from 24 words, as tacit.wei, the app of Tacit Starfish, does. The steps then need no command line.',
@@ -145,7 +145,7 @@ export const tacitPayParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'Your proof fixes recipient, amount and fee. After you confirm, the page accepts a relay fee up to 20% higher than shown.',
+      text: 'After you confirm, the page accepts a relay fee up to 20% higher than shown. Your proof then fixes recipient, amount and fee.',
       improvement: {
         to: 'good',
         text: 'Ask the user again before the page accepts a higher fee.',
@@ -224,7 +224,6 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Account',
     text: `Open the saved file in ${toolLink('torBrowser')}. Choose "Sign in", then "Paste a key instead", and copy the address from the account button at the top right. The red warning on the page concerns wallet signatures.`,
-    outside: true,
   },
   {
     name: 'Block servers',

@@ -6,14 +6,14 @@ Hinkal runs the wallet, the relayers that submit every payment and an enclave wi
 
 Your balance is a set of encrypted notes. The pool stores their hashes in one tree for all tokens. Spending a note publishes its nullifier, a mark that prevents a second spend. A zero-knowledge proof shows that you own the note without revealing which one.
 
-Each note is encrypted to its recipient and to a fixed key of Hinkal's enclave. The enclave is a server in Google Cloud. The wallet does not check its code. The pool leaves two tasks to other contracts. Verifiers check each proof. The HinkalHelper decides what they check and which relayers can submit.
+Each note is encrypted to its recipient and to a fixed key of Hinkal's enclave. The enclave is a server in Google Cloud. The pool leaves two tasks to other contracts. Verifiers check each proof. The HinkalHelper decides what they check and which relayers can submit.
 
 ### Flow
 
 1. **Shield**: A public account of your wallet deposits into the pool. Its address, token and amount are public.
 2. **Send**: A private send creates a note for another private address. Hinkal's relayer submits it. Token and fee are public.
 3. **Receive**: You share a private address or a payment link. A payer without a private balance deposits to it in public.
-4. **Unshield**: The pool pays any address. Recipient, token and amount are public.
+4. **Withdraw**: The pool pays any address. Recipient, token and amount are public.
 
 ### Keys
 

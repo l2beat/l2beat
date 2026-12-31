@@ -1,8 +1,8 @@
-No key can change Aztec v5's rollup or zk.money's portals and payout contracts. Both portals are frozen for good.
+No key can change Aztec v5's rollup or zk.money's portals and payout contracts.
 
 ### Enclave signers
 
-Anyone can register a DAI signer with an AWS Nitro attestation of the approved image up to {{attestationMaxAge}} old. DAI has {{teeSignerCount}} registered signers, sUSDS {{susdsTeeSignerCount}}. The portals have no owner any more. No one can approve another image.
+Anyone can register a DAI signer with an AWS Nitro attestation of the approved image. The attestation can be at most {{attestationMaxAge}} old. DAI has {{teeSignerCount}} registered signers, sUSDS {{susdsTeeSignerCount}}. The portals have no owner any more. No one can approve another image.
 
 ### Services
 

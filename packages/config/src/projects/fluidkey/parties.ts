@@ -82,7 +82,7 @@ export const fluidkeyParties = (v: {
       liveness: {
         sentiment: 'bad',
         verdict: 'lock funds',
-        text: "Fluidkey's server gives each Safe a number that you need to compute its key. It can lock your funds behind a number too high to search for. The open recovery app SARA cannot find a high number that you do not know.",
+        text: "Fluidkey's server gives each Safe a number that you need to compute its key. It can lock your funds behind a number too high for the open recovery app SARA to find.",
 
         improvement: {
           to: 'warning',
@@ -167,7 +167,7 @@ export const fluidkeyParties = (v: {
     },
     codebreaker: {
       privacy: futureBreak({
-        text: 'Breaking the curve secp256k1 opens every account whose sign-in wallet has sent a transaction, since a program can try all PINs. We cannot tell whether 1,000 of the 4,700 accounts would remain to hide you.',
+        text: "A wallet's first transaction publishes its public key. Breaking the curve secp256k1 then opens every account with such a sign-in wallet, since a program can try all PINs. We cannot tell whether 1,000 of the 4,700 accounts would remain to hide you.",
         improvement:
           'Give new accounts a random 128-bit code instead of the four-digit PIN, as the stealth account kit already allows. Reach 1,000 accounts with such a code.',
         sources: [

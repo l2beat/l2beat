@@ -58,7 +58,7 @@ export function privacyPoolsV2Parties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'About 230 addresses have deposited enough for the same 0.1 ETH withdrawal. 0xbow reports 16 deposits on Ethereum as declined and 4 as undecided, which give no cover.',
+        text: 'About 230 addresses have deposited enough for the same 0.1 ETH withdrawal. The count can include some of the 16 deposits 0xbow declined and the 4 it has not decided. These give no cover.',
         improvement: {
           to: 'good',
           text: 'Reach 1,000 approved depositors of at least 0.1 ETH.',
@@ -262,7 +262,7 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: "Under Shield pick one of the suggested amounts of ETH on Ethereum. Take more than you plan to withdraw, since the relayer's fee comes on top. Ignore the outdated notice that deposits of yield assets are paused.",
+    text: "Under Shield pick one of the suggested amounts of ETH on Ethereum. Take more than you plan to withdraw, since the withdrawal also pays the relayer's fee. Ignore the outdated notice that deposits of yield assets are paused.",
   },
   {
     name: 'Back up',
@@ -279,6 +279,6 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Ragequit',
-    text: 'If the app marks your deposit "Rejected", connect the wallet you deposited from. Choose Exit in the menu of that deposit, the public exit (ragequit). Do so only if you never spent from it.',
+    text: 'If the app marks your deposit "Rejected", connect the wallet you deposited from. Choose Exit in the menu of that deposit, the public exit (ragequit). Do so only if you never spent from it, since the exit shows the transaction that made the note.',
   },
 ]

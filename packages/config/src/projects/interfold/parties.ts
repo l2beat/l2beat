@@ -72,7 +72,7 @@ export function interfoldParties(v: {
       who: "Interfold's CRISP server and blockchain read endpoints",
       privacy: {
         sentiment: 'bad',
-        text: "Interfold's server can give your browser a false encryption key and read your choice. The same server answers the app's check of that key. It can also hide that your ballot then does not count.",
+        text: "Interfold's server can give your browser a false encryption key and read your choice. The same server answers the app's check of that key.",
         improvement: {
           to: 'good',
           text: "Add a setting for the user's own node to the app.",
@@ -211,7 +211,7 @@ export function interfoldParties(v: {
     codebreaker: {
       privacy: {
         sentiment: 'bad',
-        text: 'The proofs rest on the BN254 curve, which counts as insecure. With a forged proof the ciphernodes decrypt one ballot instead of the total. Breaking the curve opens no recorded ballot.',
+        text: 'The proofs rest on the BN254 curve, which counts as insecure. With a forged proof the ciphernodes decrypt one ballot instead of the total. The curve alone opens no ballot, since the encryption rests on lattices.',
 
         improvement: {
           to: 'good',

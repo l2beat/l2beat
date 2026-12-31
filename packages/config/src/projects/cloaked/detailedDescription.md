@@ -1,6 +1,6 @@
 Cloaked gives you a fresh receiving address for every payment and shows them all as one account. A payer sends to an address or to your name, such as ltwobeat.clkd.eth. Outsiders see separate payments. Cloaked sees them all.
 
-Your keys control the addresses. Cloaked creates them and finds your payments with a second key, the viewing key. It reads the balances and prepares every send that your app signs.
+Your spending key controls the addresses. Cloaked creates each address and finds your payments with a second key, the viewing key. It reads the balances and prepares every send that your app signs.
 
 ### Flow
 
@@ -14,11 +14,11 @@ Spending from several addresses together links them onchain.
 
 The app creates your keys in the browser. You sign up with a passkey, an email through MetaMask Embedded Wallets or a wallet signature with a four-digit PIN. Passkeys work with Apple Passwords, Google Password Manager, 1Password and security keys with hmac-secret.
 
-Breaking elliptic curves turns a public key into a private key. MetaMask Embedded Wallets [returns the root public key](https://app.unpkg.com/@toruslabs/torus.js@19.0.0/files/dist/lib.esm/index.js#L525-L537) of an account to anyone who knows its email address. A wallet publishes its public key with its first transaction. A program can then try all 10,000 PINs. A passkey account publishes no key that leads to its other addresses.
+An attacker who breaks elliptic curves starts from a public key. MetaMask Embedded Wallets [returns yours](https://app.unpkg.com/@toruslabs/torus.js@19.0.0/files/dist/lib.esm/index.js#L525-L537) to anyone who knows your email address. A wallet publishes its key with its first transaction, which leaves only 10,000 PINs to try. A passkey account publishes no key that leads to its other addresses.
 
 ### App
 
-The vault is the part of the app that holds your keys and signs. It loads from Cloaked at each visit, also inside the browser extension. The RPC provider Alchemy answers some reads under Cloaked's key and learns your linked ENS name, tokens and contracts. WalletConnect's maker Reown sees your IP whenever a sign-in or approval opens. A payment link loads its font from Google, which learns your Cloaked name and the payer's IP. The email login page loads hCaptcha, Google Analytics and Segment.
+The vault is the part of the app that holds your keys and signs. It loads from Cloaked at each visit, also inside the browser extension. The RPC provider Alchemy answers some reads for Cloaked and learns your linked ENS name, tokens and contracts. WalletConnect's maker Reown sees your IP whenever a sign-in or approval opens. A payment link loads its font from Google, which learns your Cloaked name and the payer's IP. The email login page loads hCaptcha, Google Analytics and Segment.
 
 ### Recovery
 

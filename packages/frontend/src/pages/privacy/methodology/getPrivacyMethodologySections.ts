@@ -62,7 +62,7 @@ export function getPrivacyMethodologySections() {
   return {
     intro: joinBlocks([
       'The Sovereignty rosette shows who can expose you, stop you or take your funds. It rates five parties around an app.',
-      'Pick a party in the example pool below and change the design choice its rating depends on. Under Public, the counter tracks how often at most two deposits fit a withdrawal.',
+      'Pick a party in the example pool below and change the design choice its rating depends on. Under Public, the counter shows how often a withdrawal fits only one or two deposits.',
     ]),
     ratings: joinBlocks([
       heading(2, 'Ratings'),
@@ -79,7 +79,7 @@ export function getPrivacyMethodologySections() {
         '**Red**: You depend on it without a limit.',
       ]),
       heading(3, 'Limits'),
-      'Every power starts red. The strongest limit we can verify sets its colour. If a party holds several powers, the worst one counts.',
+      'Every power starts red. The strongest limit we can verify sets its colour. If a party can do the same harm in several ways, the worst one counts.',
       table(
         ['Limit', 'Yellow', 'Green'],
         [
@@ -123,12 +123,12 @@ export function getPrivacyMethodologySections() {
         `You follow the [steps](#${PRIVACY_ADVICE_ANCHOR}) on the page with the [reference app](#${PRIVACY_REFERENCE_APP_ANCHOR}). Your device, your browser and any separate wallet work as they should.`,
         'Providers you can choose from count as one party. If an app offers two relayers, we ask what happens when both refuse.',
         'A party outside the project, like the issuer of a token, counts if the contracts build in its power or the app leaves you no alternative.',
-        'Ethereum works: it includes your transactions and its signatures hold. A known flaw that is still live counts. Undiscovered software bugs do not.',
+        'Ethereum works: it includes your transactions and its signatures hold today. A known flaw that is still live counts. Undiscovered software bugs do not.',
       ]),
       heading(3, 'Reading the rosette'),
       'A slice has the worst colour among the powers of its party. Its label names every power in that colour. "Stop you" means that your funds can still leave, if only in public. "Lock funds" means that the party can close every way out. We show a question mark instead of green until the evidence is complete. A dash means that the app promises no privacy.',
       'Public is rated on the record itself and has a privacy rating only. App and Codebreaker have no liveness rating. A website that disappears counts under Servers.',
-      'Every yellow or red rating of a live project names what would improve it. Changes that move a slice to its next colour come first. A colour moves once the change is live and we have checked it.',
+      'Every yellow or red rating of a live project names what would improve it. Changes that move a slice to its next colour come first.',
     ]),
     parties: joinBlocks([
       heading(2, 'Five parties'),
@@ -167,9 +167,9 @@ export function getPrivacyMethodologySections() {
       heading(3, 'Relayers'),
       "A relayer submits the exit and takes its fee from the withdrawn funds. The receiving address needs no gas from a wallet you own. Gas you pay yourself shows your wallet's fingerprint, such as its fee habits, even from a fresh address. If every relayer refuses, a relayed withdrawal from another privacy app can fund a fresh wallet with gas.",
       heading(3, 'Timing and amounts'),
-      `Wait a random time before you withdraw. Project pages draw a time within ${ANONYMITY_SET_WINDOW_DAYS} days, the period over which we count users. Check that others have deposited and withdrawn similar amounts since your deposit. A wait cannot hide a distinctive amount or create cover in a quiet pool.`,
+      `Wait a random time before you withdraw. Project pages draw a time within ${ANONYMITY_SET_WINDOW_DAYS} days. Check that others have deposited and withdrawn similar amounts since your deposit. A wait cannot hide a distinctive amount or create cover in a quiet pool.`,
       heading(3, 'Sessions'),
-      'Start a new session for each step. In Tor Browser, use New Identity. With a system-wide route, reconnect for a different exit and open a new private browsing session. Signing in to the same account again links both sessions. Remove the deposit wallet before exiting if the app loads all your wallets together.',
+      'Start a new session for each step. In Tor Browser, use New Identity. With a system-wide route, reconnect for a different exit and open a new private browsing session. Signing in to the same account again links both sessions. Remove the deposit wallet before you withdraw if the app loads all your wallets together.',
       heading(3, 'Wallet in Tor Browser'),
       'Tor Browser comes without a wallet. A wallet extension such as MetaMask can make your browser stand out to websites. The extension keeps its accounts across restarts. Keep only the account you need for this step. If you use WalletConnect, the phone needs its own IP-hiding route. Otherwise the relay and the wallet’s RPC provider can see the phone’s IP address.',
       heading(3, 'Own node'),

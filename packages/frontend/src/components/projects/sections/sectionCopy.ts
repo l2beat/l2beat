@@ -150,7 +150,7 @@ const ANONYMITY_SET_COPY: Record<
   'key-registrations': (windowDays) => ({
     indexingNote:
       'Historical anonymity-set data is still being indexed. Charts will appear once the key registration history is complete.',
-    historicDescription: `How many unique registrants you could have blended in with if you received a stealth address transfer on a particular day after registering keys during the previous ${windowDays} days. This metric is a proxy for the historic anonymity set and shows how it developed over time.`,
+    historicDescription: `How many unique registrants you could have blended in with if you received a stealth address transfer on a particular day after registering keys during the previous ${windowDays} days. Accounts registered earlier hide you as well. The Public rating counts them all.`,
     looksBackwardsNote:
       'The metric looks backwards: it counts key registrations that already happened, and a registered address has not necessarily received any transfers. Your real anonymity also depends on registrations made after yours, which cannot be known in advance.',
     durationTitle: 'Estimated anonymity set by waiting time',

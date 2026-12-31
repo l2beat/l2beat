@@ -12,11 +12,11 @@ The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fu
 
 1. **Wrap**: You deposit a token into its confidential wrapper, such as USDC into cUSDC. Your address and the amount are public.
 2. **Transfer**: Your wallet encrypts the amount. Coprocessors update the balances. If your balance is too low, the transfer can succeed on Ethereum with zero tokens sent. Check in your wallet how much was sent.
-3. **Unwrap**: The wrapper marks the amount for public decryption. Anyone can submit the signed result to release USDC to the chosen recipient. An open payout does not expire. After a pause or a freeze by Circle, USDC's issuer, choose Finalize under Activity.
+3. **Unwrap**: The wrapper marks the amount for public decryption. Anyone can submit the signed result to release USDC to the chosen recipient. An open payout does not expire. If a pause or a freeze by Circle, USDC's issuer, stopped yours, choose Finalize under Activity once it ends.
 
 ### App
 
-Before every transaction, the app sends your address to Zama, which has the analytics company [Elliptic](https://www.zama.org/legal/zama-app-privacy-notice) screen it. The app sends encrypted amounts and decryption requests through Zama's relay to the Gateway, a separate blockchain. Other clients need an [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) for the relay. The relay also names the two public files that encrypt your amounts. The app compares them with hashes stored on Ethereum and stops if they differ. In vaults with a campaign of the reward service Merkl, the deposit form [shares your vault balance](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim) with it. Turn off "Eligible for ZAMA rewards" to prevent that.
+Before every transaction, the app sends your address to Zama, which has the analytics company [Elliptic](https://www.zama.org/legal/zama-app-privacy-notice) screen it. The app sends encrypted amounts and decryption requests through Zama's relay to the Gateway, a separate blockchain. Other clients need an [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) for the relay. The relay also names the two public files your app encrypts with. The app compares them with hashes on Ethereum, which it reads through Zama's server. In vaults with a campaign of the reward service Merkl, the deposit form [shares your vault balance](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim) with it. Turn off "Eligible for ZAMA rewards" to prevent that.
 
 ### Yield vaults
 
@@ -24,13 +24,15 @@ Vault deposits are batched. You join the open batch with an encrypted amount. Af
 
 ### Swaps
 
-A swap is a sealed-bid auction on ConfidentialSwap. It locks your tokens in the swap contract's escrow until it settles or you reclaim them. Approved market makers quote every order, including decoys. Only one is approved today. The winner is public, sees the real order and must settle it within a time window.
+A swap is a sealed-bid auction on ConfidentialSwap. It locks your tokens in the swap contract's escrow until it settles or you reclaim them. It hides your real order among decoys. Approved market makers quote all of them. Only one is approved today. The winner is public, sees the real order and must settle it within a time window.
 
 ### Decryption operators
 
-The [operators](https://docs.zama.org/protocol/addresses/mainnet/core#operator-staking) are Zama, Dfns, Figment, Fireblocks, InfStones, Unit410, LayerZero, Ledger, Omakase, Stake Capital, OpenZeppelin, Etherscan and Conduit. Each holds a share of the FHE secret key and a key that signs results for Ethereum. An onchain access list (ACL) decides which account can request decryption of an amount. Your app needs answers from {{userDecryptionThreshold}} operators to show your own balance. [Zama states](https://docs.zama.org/protocol/protocol/overview/kms) that the operators run in AWS Nitro enclaves. Ethereum checks only their signatures. Removing an operator onchain leaves its key share intact.
+The [operators](https://docs.zama.org/protocol/addresses/mainnet/core#operator-staking) are Zama, Dfns, Figment, Fireblocks, InfStones, Unit410, LayerZero, Ledger, Omakase, Stake Capital, OpenZeppelin, Etherscan and Conduit. Each holds a share of the FHE secret key and a key that signs results for Ethereum. An onchain access list (ACL) decides which account can request decryption of an amount. Your app collects {{userDecryptionThreshold}} answers before it shows your own balance. {{kmsKeyThreshold}} would be enough to decrypt it. [Zama states](https://docs.zama.org/protocol/protocol/overview/kms) that the operators run in AWS Nitro enclaves. Ethereum checks only their signatures. Removing an operator onchain leaves its key share intact.
 
-The operators also generated the trusted setup for the proofs that come with encrypted amounts.
+### Trusted setup
+
+The proofs that come with encrypted amounts rest on a trusted setup. Up to {{kmsSignerCount}} decryption operators each added a secret in turn. One who erased theirs makes it safe. We found [no public transcript](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#effect-of-a-forged-input).
 
 ### Coprocessors
 
@@ -38,7 +40,7 @@ The operators also generated the trusted setup for the proofs that come with enc
 
 ### Paying the Gateway directly
 
-You can skip Zama's relay and pay the Gateway yourself with your own client. [One caller](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#check-a-caller-paid-withdrawal) unwrapped 10 USDC this way. No released app offers it. The wallet that pays also signs every request. That publicly links all accounts it serves.
+[One caller](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#check-a-caller-paid-withdrawal) paid the Gateway with its own client and unwrapped 10 USDC. No released app offers this. The wallet that pays also signs every request. That publicly links all accounts it serves.
 
 ### Fees
 
