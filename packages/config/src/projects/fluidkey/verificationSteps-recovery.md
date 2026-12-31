@@ -35,13 +35,25 @@ This run signed the transfer with a script. [Eternal Safe](https://github.com/l2
 
 ## Data sent and signed
 
-On 25 December 2026 the [web app](https://app.fluidkey.com) loaded `entrypoint-72526033d77a9d3a764bc9b0404dfd99.js` (sha256 `f2d9eee79cece9174429b5b933b342a6270f4b6c9899b5704325a3e146a5ef3b`).
+On 31 December 2026 the [web app](https://app.fluidkey.com) loaded `entrypoint-a1fd5d1b423514da2431a0820a607cc3.js`, version 1.87.1 (sha256 `58a0fdb1be3c795038546290040887a09cae55cce0b4a262be1ac4a3d52eb329`).
 
-1. Search for `buildAcceptStepApprovals`. When you confirm an action, the app asks the server for its steps with `GET_ACTION`. It signs every step with the status `Quote`. `buildAcceptStepTypedData` copies recipient and amount from the answer into the signed message. We found no comparison with the recipient or amount on the screen.
-2. Search for `viewingKeyInitialNode`. At signup the app sends this node with both public keys. The server derives the viewing key of every payment from it.
+1. Search for `buildAcceptStepApprovals`. When you confirm an action, the app takes its steps from the server's answer to `GET_ACTION`. It signs every step with the status `Quote`. `buildAcceptStepTypedData` copies recipient and amount from the answer into the signed message. We found no comparison with the recipient or amount on the screen.
+2. Search for `viewingKeyInitialNode`. At signup the app sends this node with both public keys. The server derives the viewing key of every payment from it. The app always sends node 0. The path is [hardened](https://github.com/fluidkey/fluidkey-stealth-account-kit/blob/2a4ccfafef127165c11ba16fc16235c919698ec2/src/extractViewingPrivateKeyNode.ts#L13-L30), so node 0 reveals no other node.
 3. Search for `IsAddressOwnedBySmartAccount`. The address check in the app is this query. It asks the same server that created the address.
 
-We read this code and did not submit a funded payment.
+We read this code and did not submit a funded payment. In a recorded session with a new wallet, the login, receive and send screens contacted no RPC provider.
+
+## Keys from the sign-in wallet
+
+The app accepts only wallets that give the same signature twice. The wallet's private key and the PIN therefore give all keys of the account.
+
+1. On 31 December 2026 we signed up with a new wallet and a four-digit PIN. The app showed two receiving addresses.
+2. For each PIN from 0000 on, create the message with `generateFluidkeyMessage` and sign it with the wallet's key. Derive Safes 0 to 3 as [above](#safes-fluidkey-never-issued).
+3. Compare them with the first and last digits of the addresses in the app.
+
+The right PIN came up after 53 seconds and gave the first address as Safe 1. With this PIN the second address is Safe 6. All 10,000 PINs took 255 seconds on one core.
+
+A wallet's first transaction publishes its public key. Whoever breaks secp256k1 computes the private key from it. The chain does not show which wallets are Fluidkey sign-ins. We therefore cannot count the accounts that would stay hidden.
 
 ## Highest Safe number
 

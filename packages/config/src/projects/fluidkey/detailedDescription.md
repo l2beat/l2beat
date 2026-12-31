@@ -10,17 +10,19 @@ Your keys control the addresses. Fluidkey creates them and finds your payments w
 
 ### Keys
 
-Your keys come from a wallet signature and a four-digit PIN. With a Google, Apple, email or Farcaster login on the web, code of the login provider Privy creates that signature. The mobile apps create the keys on the device.
+Your keys come from a wallet signature and a four-digit PIN. The PIN and the wallet's address are the only inputs of the signed message. Whoever learns the wallet's key can try all 10,000 PINs [in minutes](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/fluidkey/verificationSteps-recovery.md#keys-from-the-sign-in-wallet).
+
+With a Google, Apple, email or Farcaster login on the web, code of the login provider Privy creates the signature. The mobile apps create the keys on the device.
 
 ### App
 
-The web app reads the chain through Fluidkey's proxy to Alchemy. This RPC provider can group the Safes you open in one session. The app's "Verify address ownership" check asks the server that created the address. It cannot catch a false one. The analytics service Plausible receives your username when someone opens your payment page, the support chat Intercom when you open Support. Sentry receives app errors. Over Tor the 20 MB of code can take minutes to load. The mobile app updates its code from Expo between store releases.
+The web app gets addresses and balances from Fluidkey's server. The app's "Verify address ownership" check asks the same server and cannot catch a false address. The analytics service Plausible receives your username when someone opens your payment page, the support chat Intercom when you open Support. Sentry receives app errors. Over Tor the 18 MB of code can take minutes to load. The mobile app updates its code from Expo between store releases.
 
 Noah handles bank transfers. [Sumsub or Noah](https://docs.fluidkey.com/guides/how-to-complete-kyc-on-fluidkey) checks your identity. [Fluidkey receives your identity details](https://www.fluidkey.com/privacy) after verification.
 
 ### Recovery
 
-The open recovery app [SARA](https://github.com/fluidkey/sara) derives your Safes and their owner keys from your sign-in wallet and PIN. It tries the address numbers in a range you enter. Connect another account before you deploy a Safe with it. Otherwise the deployment links your sign-in wallet to that Safe. [Eternal Safe](https://github.com/eternalsafe/wallet) then sends the funds with the owner key.
+The open recovery app [SARA](https://github.com/fluidkey/sara) derives your Safes and their owner keys from your sign-in wallet and PIN. It tries the numbers in a range you enter. Connect another account before you deploy a Safe. Otherwise the deployment links your sign-in wallet to that Safe. [Eternal Safe](https://github.com/eternalsafe/wallet) then sends the funds with the owner key.
 
 Before you share a new address, check that SARA lists it. Raise the range if you have more than 100 Safes. [Your own copy](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/fluidkey/verificationSteps-recovery.md#your-own-copy-of-sara) runs offline and connects only a browser wallet. Import the phrase of your sign-in wallet there. Fluidkey hosts [the public one](https://recovery.fluidkey.com).
 

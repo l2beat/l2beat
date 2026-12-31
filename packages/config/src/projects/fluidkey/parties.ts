@@ -1,4 +1,4 @@
-import { defineParties, noProofs } from '../../common/parties'
+import { defineParties, futureBreak, noProofs } from '../../common/parties'
 
 import { ADVICE_SNIPPETS as A } from '../../common/privacyAdvice'
 import type { PrivacyAdviceStep } from '../../types'
@@ -50,7 +50,7 @@ export const fluidkeyParties = (v: {
         sources: [
           {
             title: 'A wallet signature gives the viewing and spending keys',
-            url: KIT + 'generateKeysFromSignature.ts#L11-L36',
+            url: KIT + 'generateKeysFromSignature.ts#L12-L36',
           },
         ],
       },
@@ -63,7 +63,7 @@ export const fluidkeyParties = (v: {
 
         improvement: {
           to: 'good',
-          text: "Create each address and find payments on the device with a new viewing key that never leaves it. Read the chain and send payments through the user's own RPC or a built-in IP-hiding route.",
+          text: 'Add a local mode that derives Safes from viewing key node 1 and keeps that node on the device. Read their balances through an RPC the user sets and relay their signed sends without a login.',
         },
         sources: [
           {
@@ -71,7 +71,7 @@ export const fluidkeyParties = (v: {
             url:
               VERIFICATION +
               'verificationSteps-recovery.md#data-sent-and-signed',
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
           {
             title: 'Part of the viewing key that the service receives',
@@ -109,7 +109,7 @@ export const fluidkeyParties = (v: {
 
         improvement: {
           to: 'good',
-          text: 'Let "Verify address ownership" derive the address from the user\'s keys. Before the app signs, let it compare every transfer with the recipient and amount the user entered. Let a second try reuse the Safes and nonces of the first.',
+          text: 'Let "Verify address ownership" derive the address from the user\'s keys. Let the app refuse transfers that differ from the recipient and amount entered, and second tries with other Safes or nonces.',
         },
         sources: [
           {
@@ -117,7 +117,7 @@ export const fluidkeyParties = (v: {
             url:
               VERIFICATION +
               'verificationSteps-recovery.md#data-sent-and-signed',
-            checked: '2026-12-25',
+            checked: '2026-12-31',
           },
         ],
       },
@@ -145,7 +145,7 @@ export const fluidkeyParties = (v: {
           },
           {
             title: 'The key of each Safe comes from your spending key',
-            url: KIT + 'generateStealthPrivateKey.ts#L11-L21',
+            url: KIT + 'generateStealthPrivateKey.ts#L10-L21',
           },
         ],
       },
@@ -165,27 +165,26 @@ export const fluidkeyParties = (v: {
       },
     },
     codebreaker: {
-      privacy: {
-        sentiment: 'good',
-        text: 'The steps use a sign-in wallet that has never sent a transaction. Breaking elliptic curves then links none of your Safes. The app publishes nothing onchain that ties a Safe to your account.',
+      privacy: futureBreak({
+        text: 'Breaking the curve secp256k1 opens every account whose sign-in wallet has sent a transaction, despite the PIN. Nothing shows that 1,000 of the 4,700 accounts would stay hidden.',
+        improvement:
+          'Give new accounts a random 128-bit code instead of the four-digit PIN, as the stealth account kit already allows. Reach 1,000 accounts with such a code.',
         sources: [
           {
-            title: 'A hashed secret separates each one-time owner',
-            url: KIT + 'generateStealthPrivateKey.ts#L11-L21',
-          },
-          {
-            title: 'A wallet signature gives the viewing and spending keys',
-            url: KIT + 'generateKeysFromSignature.ts#L11-L36',
-          },
-          {
-            title: 'A fresh Safe carries no mark of its account',
+            title:
+              'Finding the PIN and the Safes from the key of a sign-in wallet',
             url:
               VERIFICATION +
-              'verificationSteps-anonymity.md#limits-of-the-count',
-            checked: '2026-12-24',
+              'verificationSteps-recovery.md#keys-from-the-sign-in-wallet',
+            checked: '2026-12-31',
+          },
+          {
+            title:
+              'Only the PIN and the wallet address enter the signed message',
+            url: KIT + 'utils/generateFluidkeyMessage.ts#L10-L23',
           },
         ],
-      },
+      }),
       safety: noProofs({
         title: "The app's Safes match a 1/1 Safe without modules",
         url:
@@ -209,7 +208,7 @@ export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Back up',
-    text: 'Set a PIN, leave "Backup PIN with Fluidkey" off and skip auto-earn. Keep the PIN and the recovery phrase of the wallet. They recover your Safes without Fluidkey, unless it gave one a number too high to search for.',
+    text: 'Set a PIN, leave "Backup PIN with Fluidkey" off and skip auto-earn. Keep the PIN and the recovery phrase of the wallet. They let you recover your Safes with SARA.',
     outside: true,
   },
   {
