@@ -389,4 +389,21 @@ export const TRUSTED_SETUPS = {
       "Universal KZG setup for Lighter's Plonk wrapper over BLS12-381. It extends the powers of tau of Filecoin's 2019 phase 1 ceremony (19 participants) with a single contribution made by Lighter in December 2026, without a public call to participate. The setup is secure if at least one of these 20 participants discarded their secret.",
     longDescription: readMarkdown('common/trustedSetups/LighterFilecoinKZG.md'),
   },
+  ZamaInputProofs: {
+    id: 'ZamaInputProofs',
+    name: 'Zama input proof setup',
+    risk: 'red',
+    phases: {
+      phase1: {
+        // The string differs from the starting value, so at least one step ran.
+        count: { min: 1, max: 13 },
+        unit: 'participants',
+        description:
+          'The upper bound is the 13 operators who signed the result.',
+      },
+    },
+    shortDescription:
+      'Universal trusted setup over BLS12-446 for the proofs that come with encrypted amounts. At most 13 participants, all operators of the Zama Protocol, contributed. There was no public call to participate, and no transcript is published.',
+    longDescription: readMarkdown('common/trustedSetups/ZamaInputProofs.md'),
+  },
 } as const satisfies Record<string, TrustedSetup>
