@@ -1,4 +1,5 @@
 import type { PartySentiment } from '@l2beat/config'
+import { countRatings } from '~/components/parties/partyDetails'
 import type { PrivacySummaryEntry } from '~/server/features/privacy/getPrivacySummaryEntries'
 
 type RankedProject = Pick<PrivacySummaryEntry, 'parties' | 'isUnderReview'>
@@ -19,18 +20,8 @@ export function compareSovereignty(a: RankedProject, b: RankedProject): number {
 }
 
 function ranking({ parties, isUnderReview }: RankedProject) {
-  const ratings = parties.flatMap(({ powers }) => [
-    powers.privacy?.sentiment,
-    powers.liveness?.sentiment,
-    powers.safety?.sentiment,
-  ])
-  const count = (sentiment: PartySentiment) =>
-    ratings.filter((rating) => rating === sentiment).length
-  return [
-    Number(isUnderReview || count('UnderReview') > 0),
-    count('bad'),
-    count('warning'),
-  ]
+  const { red, yellow, open } = countRatings(parties)
+  return [Number(isUnderReview || open > 0), red, yellow]
 }
 
 /** Unknown and inapplicable powers stay last in either sort direction. */

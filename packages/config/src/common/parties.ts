@@ -130,7 +130,7 @@ const HARM: Record<PartyProperty, string> = {
 const LIST = new Intl.ListFormat('en-GB', { type: 'conjunction' })
 
 /** Names every power in the colour of the slice. */
-function getPartyValue(
+export function getPartyValue(
   sentiment: PartySentiment,
   cells: Pick<PartySlice['cells'][number], 'property' | 'verdict'>[],
 ) {

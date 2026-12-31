@@ -4,6 +4,7 @@ import compact from 'lodash/compact'
 import {
   getPartyHolder,
   getPartyImprovements,
+  getRatingCount,
   IMPROVEMENTS,
   PARTY_PROPERTIES,
   PARTY_RATING_LINK,
@@ -165,7 +166,7 @@ export function renderParties(
 ) {
   return joinBlocks([
     `**${PARTY_SCOPE_LABEL}:** ${parties.scope}`,
-    link(PARTY_RATING_LINK, PRIVACY_METHODOLOGY_PATH),
+    `${isUnderReview ? '' : `${getRatingCount(parties)} `}${link(PARTY_RATING_LINK, PRIVACY_METHODOLOGY_PATH)}`,
     hasAdvice
       ? `We assume you follow the privacy steps${referenceApp ? ' with the reference app' : ''}.`
       : '',
@@ -174,7 +175,7 @@ export function renderParties(
     software ? joinBlocks(['**Software**', software]) : '',
     ...parties.slices.map((slice) =>
       joinBlocks([
-        heading(level, slice.label),
+        heading(level, `${slice.label}: ${slice.value}`),
         getPartyHolder(slice),
         ...slice.cells.flatMap((cell) => [
           `**${PARTY_PROPERTIES[cell.property]}** ${withSentiment(cell.text, cell.sentiment)}`,
@@ -187,7 +188,7 @@ export function renderParties(
 
 function renderImprovements(parties: ProjectParties) {
   const changes = getPartyImprovements(parties).flatMap((role) =>
-    role.changes.map(({ powers, text }) => {
+    [...role.next, ...role.later].map(({ powers, text }) => {
       const colours = powers.map(
         ({ property, from, to }) =>
           `${PARTY_PROPERTIES[property]} (${from} to ${to})`,

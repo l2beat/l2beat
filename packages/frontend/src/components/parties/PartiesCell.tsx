@@ -13,6 +13,7 @@ import { cn } from '~/utils/cn'
 import { sentimentToOpaqueBgColor } from '~/utils/sentiment'
 import { PARTIES } from './partiesUi'
 import {
+  countRatings,
   PARTY_PROPERTIES,
   PARTY_RISK,
   type PartyRosetteValue,
@@ -20,6 +21,8 @@ import {
 
 interface Props {
   isUnderReview: boolean
+  /** Shows the numbers that order the summary next to the rosette. */
+  withCounts?: boolean
   iconClassName?: string
   linkClassName?: string
   scope?: string
@@ -34,9 +37,11 @@ export function PartiesCell({
   scope,
   href,
   isUnderReview,
+  withCounts,
   iconClassName,
   linkClassName,
 }: Props) {
+  const { red, yellow } = countRatings(values)
   return (
     <Tooltip contentInHtml>
       <TooltipTrigger asChild disabledOnTouch>
@@ -52,6 +57,13 @@ export function PartiesCell({
             background={false}
             disableSectionLinking
           />
+          {withCounts && !isUnderReview && (
+            <span className="ml-2 hidden w-12 text-left font-medium text-label-value-12 text-secondary leading-4 md:block">
+              {red} red
+              <br />
+              {yellow} yellow
+            </span>
+          )}
         </TableLink>
       </TooltipTrigger>
       <TooltipContent fitContent collisionPadding={16}>

@@ -5,6 +5,7 @@ import { PARTIES } from '~/components/parties/partiesUi'
 import {
   getPartyBlockId,
   getPartyHolder,
+  getRatingCount,
   PARTY_PROPERTIES,
   PARTY_RATING_LINK,
   PARTY_RISK,
@@ -62,12 +63,12 @@ export function PartiesSection({
               {referenceApp && ' with the reference app'}.
             </p>
           )}
-          <CustomLink
-            href={PRIVACY_METHODOLOGY_PATH}
-            className="text-paragraph-13"
-          >
-            {PARTY_RATING_LINK}
-          </CustomLink>
+          <p className="text-paragraph-13 text-secondary">
+            {!sectionProps.isUnderReview && `${getRatingCount(parties)} `}
+            <CustomLink href={PRIVACY_METHODOLOGY_PATH}>
+              {PARTY_RATING_LINK}
+            </CustomLink>
+          </p>
         </div>
       </div>
       {!sectionProps.isUnderReview && <PartyImprovements parties={parties} />}

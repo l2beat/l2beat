@@ -21,7 +21,7 @@ import { openLinkedDetails } from '../openLinkedDetails'
 /** What the project can change, per role, and the colour each change earns. */
 export function PartyImprovements({ parties }: { parties: ProjectParties }) {
   const roles = getPartyImprovements(parties)
-  const count = sumBy(roles, (role) => role.changes.length)
+  const count = sumBy(roles, ({ next, later }) => next.length + later.length)
   if (count === 0) return null
 
   return (
@@ -62,42 +62,64 @@ export function PartyImprovements({ parties }: { parties: ProjectParties }) {
       <ul className="divide-y divide-divider">
         {roles.map((role) => (
           <li key={role.id} className="px-4 py-3">
-            <h3 className="font-bold text-label-value-15">{role.label}</h3>
-            <ul>
-              {role.changes.map((change) => (
-                <li
-                  key={change.text}
-                  className="mt-2 flex items-start gap-2 md:gap-4"
-                >
-                  <ul className="w-26 shrink-0">
-                    {change.powers.map(({ property, from, to }) => (
-                      <li
-                        key={property}
-                        className="flex h-5 items-center gap-1 font-semibold text-label-value-12 uppercase tracking-wide"
-                        title={`${PARTY_RISK[from]} to ${PARTY_RISK[to]}`}
-                      >
-                        <Stick sentiment={from} />
-                        <ArrowRightIcon className="size-2.5 fill-current" />
-                        <Stick sentiment={to} />
-                        <span className="ml-0.5">
-                          {PARTY_PROPERTIES[property]}
-                        </span>
-                        <span className="sr-only">
-                          {`, ${PARTY_RISK[from]} to ${PARTY_RISK[to]}`}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="min-w-0 grow text-paragraph-14 md:text-paragraph-15">
-                    <Markdown inline>{change.text}</Markdown>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <h3 className="flex items-center gap-1.5 font-bold text-label-value-15">
+              {role.label}
+              <Step from={role.from} to={role.to} />
+            </h3>
+            <Changes changes={role.next} />
+            {role.later.length > 0 && (
+              <>
+                <h4 className="mt-3 font-medium text-label-value-13 text-secondary">
+                  {IMPROVEMENTS.later}
+                </h4>
+                <Changes changes={role.later} />
+              </>
+            )}
           </li>
         ))}
       </ul>
     </details>
+  )
+}
+
+function Changes({
+  changes,
+}: {
+  changes: ReturnType<typeof getPartyImprovements>[number]['next']
+}) {
+  return (
+    <ul>
+      {changes.map((change) => (
+        <li key={change.text} className="mt-2 flex items-start gap-2 md:gap-4">
+          <ul className="w-26 shrink-0">
+            {change.powers.map(({ property, from, to }) => (
+              <li
+                key={property}
+                className="flex h-5 items-center gap-1.5 font-semibold text-label-value-12 uppercase tracking-wide"
+              >
+                <Step from={from} to={to} />
+                {PARTY_PROPERTIES[property]}
+              </li>
+            ))}
+          </ul>
+          <div className="min-w-0 grow text-paragraph-14 md:text-paragraph-15">
+            <Markdown inline>{change.text}</Markdown>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function Step({ from, to }: { from: PartySentiment; to: PartySentiment }) {
+  const label = `${PARTY_RISK[from]} to ${PARTY_RISK[to]}`
+  return (
+    <span className="flex items-center gap-1" title={label}>
+      <Stick sentiment={from} />
+      <ArrowRightIcon className="size-2.5 fill-current" />
+      <Stick sentiment={to} />
+      <span className="sr-only">{label}</span>
+    </span>
   )
 }
 
