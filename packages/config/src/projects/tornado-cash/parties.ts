@@ -86,6 +86,13 @@ export function tornadoCashParties(governanceDelay: number) {
             checked: '2026-12-31',
           },
           {
+            title: 'Withdrawal with Tornado CLI and a node alone',
+            checked: '2026-12-31',
+            url:
+              VERIFICATION +
+              'verificationSteps-recovery.md#with-tornado-cli-and-an-ethereum-node',
+          },
+          {
             title: 'Choosing a listed or custom relayer',
             url: APP + 'store/relayer.js#L343-L401',
           },
@@ -134,7 +141,9 @@ export function tornadoCashParties(governanceDelay: number) {
           {
             title: 'Withdrawal with the router closed',
             checked: '2026-12-31',
-            url: VERIFICATION + 'verificationSteps-recovery.md',
+            url:
+              VERIFICATION +
+              'verificationSteps-recovery.md#withdrawal-without-the-router',
           },
         ],
       },

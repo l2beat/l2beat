@@ -49,17 +49,10 @@ The app needs the newest deposits for older notes too. On 31 December it built t
 
 With a false answer the app reads only the blocks after the one The Graph names. When The Graph is blocked, the app [scans in steps](https://github.com/tornado-dao/classic-ui/blob/1d258f8ecdbe0c5240207233086a1a81c1cd499b/services/events.js#L352-L356) that end past the newest block. [Geth 1.17.12](https://github.com/ethereum/go-ethereum/blob/v1.17.12/eth/filters/api.go#L40) and [Nethermind 2.3.0](https://github.com/NethermindEth/nethermind/blob/2.3.0/src/Nethermind/Nethermind.JsonRpc/Modules/Eth/EthRpcModule.cs#L1164) reject the last step. The app then drops the whole scan.
 
-Tornado CLI can [read deposits from an Ethereum node alone](https://github.com/tornado-dao/tornado-cli/blob/dcfa120d172d2dce4b543f9febe49b6b1c807c03/cli.js#L1533-L1549) and ends at the newest block.
+On 31 December we blocked The Graph and every other host except one public endpoint without an account. We tried Pocket and MEV Blocker, both on the app's list, and NOWNodes. The app kept its 45,317 deposits each time. Pocket and NOWNodes reject ranges past the newest block. With each of the three, part of the log requests failed.
+
+Tornado CLI can [read deposits from an Ethereum node alone](https://github.com/tornado-dao/tornado-cli/blob/dcfa120d172d2dce4b543f9febe49b6b1c807c03/cli.js#L1533-L1549) and ends at the newest block. The [recovery steps](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-recovery.md#with-tornado-cli-and-an-ethereum-node) show a full withdrawal.
 
 ## Fee after switching the relayer
 
 On 31 December 2026 we pasted a 0.1 ETH note while a relayer with a fee of 0.35% was selected. The app offered 0.000509 ETH. Another relayer with 0.47% left this amount unchanged, also after pasting the same note over it. After clearing the field and pasting the note again the app offered 0.000635 ETH. A relayer refuses a fee below its own estimate.
-
-## Withdrawal with Tornado CLI
-
-On 25 December 2026 we made a deposit of 0.1 ETH on a fork of Ethereum at block 26,704,805 and withdrew it with Tornado CLI at commit `dcfa120`. Its container reached only the forked node.
-
-1. `node cli.js syncEvents deposit eth 0.1 1 --rpc <node> --only-rpc` read 80,202 deposits in 8 minutes. If the node takes longer than 10 seconds for an answer, the command stops. Run it again to resume. Without this command the withdrawal ends with "Deposit not found in cache".
-2. `node cli.js withdraw <note> <recipient> --rpc <node> --only-rpc --private-key <key>` read 73,662 withdrawals in 13 minutes, made the proof in 2 seconds and paid the recipient. The key [must belong to the recipient](https://github.com/tornado-dao/tornado-cli/blob/dcfa120d172d2dce4b543f9febe49b6b1c807c03/cli.js#L611-L615), who also pays the gas. Use a fresh key, since the default accounts of Anvil forward incoming ETH.
-
-We did not test a relayer.
