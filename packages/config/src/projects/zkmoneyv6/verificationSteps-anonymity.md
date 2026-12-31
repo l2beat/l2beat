@@ -2,7 +2,7 @@
 
 ## Trace the depositors
 
-Use an Ethereum archive node and stop at [block 26,696,515](https://etherscan.io/block/26696515), the last one before 24 December 2026, 00:00 UTC.
+Use an Ethereum archive node and stop at [block 26,746,549](https://etherscan.io/block/26746549), the last one before 31 December 2026, 00:00 UTC.
 
 1. Read every DAI `Transfer` into the [portal](https://etherscan.io/address/0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042#code).
 2. Check the code of each sender. A minimal proxy of a `DepositSIPA`, `RegistrationSIPA` or `AddPasskeySIPA` implementation is a deposit address. Take the senders of DAI, USDC and USDT to it as the depositors. Any other sender is itself the depositor.
@@ -12,10 +12,10 @@ Use an Ethereum archive node and stop at [block 26,696,515](https://etherscan.io
 
 | Depositors of DAI | Count |
 | --- | --- |
-| At least 200 | 90 |
-| At least 2,000 | 35 |
-| Any amount | 293 |
+| At least 200 | 92 |
+| At least 2,000 | 37 |
+| Any amount | 294 |
 
-No depositor of at least 200 DAI got 90% back at the same address. Another 349 deposits came from v5, 30 of them of at least 200 DAI. The portal took its first deposit on 26 October 2026, which makes the count of the last 90 days the same.
+The table leaves out 16 addresses that got 90% back, one of them a depositor of at least 200 DAI. Another 355 deposits came from v5, 30 of them of at least 200 DAI. The portal took its first deposit on 26 October 2026, which makes the count of the last 90 days the same.
 
 The figures count addresses, not people. One user may deposit from several addresses. Amounts and timing can narrow the set for an individual withdrawal.

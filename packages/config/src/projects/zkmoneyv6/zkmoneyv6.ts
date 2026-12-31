@@ -11,7 +11,6 @@ import { utils } from 'ethers'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
@@ -336,15 +335,6 @@ const descriptionValues = {
   susdsDepositFee: formatToken(
     susdsDeposit.beneficiaryFee + susdsDeposit.sweepTip,
     susdsUnderlying,
-  ),
-  withdrawalFee: formatToken(
-    discovery.getContractValueBigInt('PlainWithdrawalExecutor', 'FEE'),
-  ),
-  registrationFee: formatToken(
-    discovery.getContractValueBigInt(
-      'RegistrationController',
-      'REGISTRATION_FEE',
-    ),
   ),
 }
 

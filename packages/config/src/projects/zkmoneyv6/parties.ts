@@ -5,7 +5,7 @@ import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import type { PrivacyAdviceStep } from '../../types'
 
 const ZKMONEY_REPO =
-  'https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/'
+  'https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/'
 const OXIDE =
   'https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/'
 const HATCH_BOND = new ProjectDiscovery(
@@ -15,10 +15,13 @@ const RECOVERY =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md'
 const AZTEC_NODE =
   'https://github.com/aztec-labs-eng/aztec-node/blob/d2e67c1d938f06a6476dd7d4bd01e73771923dd1/'
+// v6.0.0, whose Noir libraries the node uses.
+const AZTEC_PACKAGES =
+  'https://github.com/AztecProtocol/aztec-packages/blob/0219f11d8133970df3974fe5ae65e006bf8c193a/'
 
 export const zkmoneyv6Parties = defineParties({
   scope:
-    'Use Desktop to deposit DAI, pay a contact on Aztec v6 and withdraw DAI to Ethereum. The ratings exclude savings and ETH.',
+    'Use Desktop to deposit DAI, pay a contact on Aztec v6 and withdraw DAI to Ethereum. The ratings exclude savings, ETH and withdrawals to other chains.',
   public: {
     privacy: {
       sentiment: 'warning',
@@ -29,9 +32,9 @@ export const zkmoneyv6Parties = defineParties({
       },
       sources: [
         {
-          title: '90 depositors of at least 200 DAI to block 26,696,515',
+          title: '92 depositors of at least 200 DAI to block 26,746,549',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-anonymity.md',
-          checked: '2026-12-24',
+          checked: '2026-12-31',
         },
       ],
     },
@@ -62,45 +65,44 @@ export const zkmoneyv6Parties = defineParties({
     },
   },
   servers: {
-    who: "Aztec Labs' services, Alchemy, XMTP and PublicNode",
+    who: "Aztec Labs' services, Predicate, Alchemy, XMTP and PublicNode",
     privacy: {
       sentiment: 'warning',
-      text: "Desktop sends Aztec Labs your account's key ID while the Accounts or Wallet screen is open and later each withdrawal address. Aztec Labs can match the two by time. The steps keep them apart with two blocked servers, your own nodes and an IP-hiding route.",
-
+      text: "Desktop sends Aztec Labs your account's key ID every minute on the Accounts and Wallet screens and each withdrawal address as you enter it. Timing ties the two together. The steps keep them apart with two blocked servers, your own nodes and an IP-hiding route.",
       improvement: {
         to: 'good',
-        text: 'Stop sending the key ID and withdrawal recipients to Aztec Labs and XMTP. Route all requests, including lookups of spent notes, through a built-in IP-hiding network.',
+        text: 'Contact the invite service and the messaging network XMTP only when the user opens those features. Route all requests, including lookups of spent notes, through a built-in IP-hiding network.',
       },
       sources: [
         {
           title: 'Requests of Desktop with and without both servers',
           url: RECOVERY + '#app-without-the-account-service',
-          checked: '2026-12-24',
+          checked: '2026-12-31',
         },
       ],
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Desktop asks Aztec Labs to screen each recipient and stops if the server refuses or fails. Without Aztec Labs you need your own nodes, saved contract addresses and a client that pays fees directly.',
+      text: 'Aztec Labs can stop withdrawals in Desktop, which waits for its server and the screening company Predicate to clear each recipient. Without them you need your own nodes, saved contract addresses and a client that pays fees directly.',
       improvement: {
         to: 'good',
-        text: 'Let Desktop pay fees from the account, ship its contract lists and run without an outside Aztec node. Let users withdraw to a recipient that the check refuses.',
+        text: 'Let Desktop pay fees from the account, ship its contract list and run without an outside Aztec node. Let users withdraw to a recipient that the check refuses.',
       },
       sources: [
         {
           title: 'Recipient check and fee sponsor come before the withdrawal',
-          url: `${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L754-L788`,
+          url: `${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L878-L892`,
         },
         {
-          title: 'Direct fee payment simulated, a past settlement replayed',
+          title: 'Direct fee payment simulated, past settlements replayed',
           url: RECOVERY,
-          checked: '2026-12-24',
+          checked: '2026-12-31',
         },
       ],
     },
     safety: {
       sentiment: 'warning',
-      text: "The steps fix the portal and the account code to those of the release. Aztec Labs' unsigned list still names the deposit and payout contracts. A changed list can redirect one deposit or withdrawal before you notice.",
+      text: 'Aztec Labs can redirect one deposit or withdrawal before you notice. Its unsigned list names the contracts that take deposits and pay withdrawals. The steps fix the portal and the code of your account to the release.',
       improvement: {
         to: 'good',
         text: 'Ship the list of deposit and payout contracts with each release, as Desktop already does for the portal. Read both from the release by default.',
@@ -109,15 +111,16 @@ export const zkmoneyv6Parties = defineParties({
         {
           title: 'Desktop with false lists, with and without the shipped copy',
           url: RECOVERY + '#app-with-false-contract-lists',
-          checked: '2026-12-25',
+          checked: '2026-12-31',
         },
         {
           title: 'A deposit goes through the contracts the list names',
           url: `${ZKMONEY_REPO}packages/front-core/src/oxide/sipaRoute.ts#L29-L56`,
         },
         {
-          title: 'A withdrawal pays the contract the list names',
-          url: `${ZKMONEY_REPO}packages/sdk/src/services/withdrawal/plainWithdrawal.ts#L206-L216`,
+          title:
+            'The list names the payout contract, checked only for its format',
+          url: `${ZKMONEY_REPO}packages/core/src/oxide/holdings.ts#L187-L203`,
         },
       ],
     },
@@ -126,8 +129,7 @@ export const zkmoneyv6Parties = defineParties({
     who: "Registered enclave signers, one Aztec Labs key, Aztec's sequencers and governance",
     privacy: {
       sentiment: 'warning',
-      text: 'The enclave reads every payment and withdrawal it signs. Anyone can rebuild the only image it may run. AWS Nitro keeps the contents from the host.',
-
+      text: 'The enclave reads every payment and withdrawal it signs. Anyone can rebuild the only image the registry accepts. AWS Nitro keeps the contents from the host.',
       improvement: {
         to: 'good',
         text: 'Deploy a version whose payments, withdrawals and refunds need no enclave.',
@@ -149,8 +151,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: "Every payment, withdrawal and refund needs an enclave that any AWS customer can register. If Aztec's sequencers skip you, forcing a transaction takes a bond and a block proof. Once Aztec governance moves to a new rollup, after at least 12 days, only refunds release your funds.",
-
+      text: `Every payment, withdrawal and refund needs an enclave that any AWS customer can register. If Aztec's sequencers skip you, forcing a transaction takes a bond of ${HATCH_BOND} AZTEC and a block proof. Once Aztec governance moves to a new rollup, after at least 12 days, only refunds release your funds.`,
       improvement: {
         to: 'good',
         text: 'Deploy a version that needs no enclave and freezes at the earliest 30 days after a new rollup. Let the next Aztec rollup force transactions without a bond or a block proof from the user.',
@@ -189,10 +190,14 @@ export const zkmoneyv6Parties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking elliptic curves opens every note sent to a published Aztec address and links past payments. Each zk.money name publishes one.',
+      text: 'Breaking the Grumpkin curve opens every note sent to a published Aztec address and ties its deposits, payments and withdrawals together. Each zk.money name publishes one.',
       improvement:
         'Encrypt notes, sweeps and withdrawal records to post-quantum keys and derive message tags from them. Reach 1,000 depositors who use them.',
       sources: [
+        {
+          title: 'An Aztec address is a point on Grumpkin',
+          url: `${AZTEC_PACKAGES}noir-projects/fnd/noir-protocol-circuits/crates/types/src/address/aztec_address.nr#L94-L102`,
+        },
         {
           title: "Messages are encrypted to the recipient's address",
           url: `${AZTEC_NODE}noir-projects/aztec-nr/aztec/src/messages/encryption/aes128.nr#L235-L266`,
@@ -209,7 +214,7 @@ export const zkmoneyv6Parties = defineParties({
     }),
     safety: {
       sentiment: 'bad',
-      text: `The proofs rest on the BN254 curve, which counts as insecure. With a bond of ${HATCH_BOND} AZTEC a forger can write false deposits into Aztec's history. The enclave trusts that history and signs their withdrawal.`,
+      text: `Whoever can forge proofs on the insecure BN254 curve can take the pooled DAI. The bond of ${HATCH_BOND} AZTEC lets a forger write false deposits into Aztec's history. The enclave trusts that history and signs their withdrawal.`,
       improvement: {
         to: 'warning',
         text: "Let the enclave verify Aztec's blocks itself before it signs.",
@@ -232,7 +237,7 @@ export const zkmoneyv6Parties = defineParties({
 export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   {
     name: 'Install',
-    text: 'On a computer with Chrome or Chromium, download [Desktop 0.1.33](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.33) for Linux and check it against the hash under [Reference app](#reference-app). The [Windows and macOS versions](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#windows-and-macos-builds) hold the same code without a developer signature. Turn off any system proxy, or Desktop [opens the hosted wallet](https://github.com/aztec-labs-eng/zkmoney/blob/9213be557b5ebe906f739a0dac3032f38d554070/packages/web-wallet-desktop/src/chrome.js#L171-L177).',
+    text: 'On a computer with Chrome or Chromium, download [Desktop 0.1.37](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.37) for Linux and check it against the hash under [Reference app](#reference-app). The [Windows and macOS versions](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#windows-and-macos-builds) hold the same code without a developer signature. Turn off any system proxy, or Desktop [opens the hosted wallet](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/web-wallet-desktop/src/chrome.js#L171-L177).',
     outside: true,
   },
   {
@@ -259,7 +264,7 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Block two servers',
-    text: 'Once the name is registered, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file (`/etc/hosts`, on Windows `C:\\Windows\\System32\\drivers\\etc\\hosts`) as administrator. Restart Desktop before the next deposit. Invites, payment requests and contacts by QR code or link stop working.',
+    text: 'Two servers receive the key ID of your account. Once the name is registered, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file (`/etc/hosts`, on Windows `C:\\Windows\\System32\\drivers\\etc\\hosts`) as administrator and restart Desktop. Invites, payment requests and contacts by QR code or link stop working.',
     outside: true,
   },
   {
@@ -277,6 +282,10 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Split your total into common amounts such as 200 DAI and keep the 5 dollars of ETH the app adds for gas. ${A.freshAddress} If the app says "Couldn't verify this address", reconnect the IP-hiding route for another exit.`,
+    text: `Choose DAI, split your total into common amounts such as 200 DAI and keep the 5 dollars of ETH the app adds for gas. ${A.freshAddress} If the app says "Couldn't verify this address", reconnect the IP-hiding route for another exit.`,
+  },
+  {
+    name: 'Release a late withdrawal',
+    text: 'After an hour without a relayer, choose "Release it now" and pay the gas from a wallet no one can tie to you. The other choice, "Recover DAI", publishes your account.',
   },
 ]
