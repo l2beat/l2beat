@@ -109,7 +109,7 @@ export function getPrivacyMethodologySections() {
           [
             '**Reach**: The party gets only a part.',
             'One lost payment while the rest of your funds stays safe, clues that only narrow down what the app hides, a single pause of at most 30 days, or a stop of new deposits while you can still leave.',
-            '',
+            'Not enough for green.',
           ],
           [
             '**Check**: Someone independent would have to fail too.',

@@ -5,7 +5,7 @@ Intents Technology runs 1Click, the swap service of NEAR Intents, which settles 
 ### Flow
 
 1. **Deposit**: Send ETH or an ERC-20 to the address in your 1Click quote. Intents Technology moves it to its [treasury](https://etherscan.io/address/0x2CfF890f0378a11913B6129B2E97417a2c302680) and mints a wrapped token on NEAR. The [mint memo](https://nearblocks.io/address/eth.omft.near) identifies your Ethereum transaction.
-2. **Swap to ZEC**: Market makers quote through Intents Technology's relay. The winning quote settles in the [swap contract](https://nearblocks.io/address/intents.near) (Verifier), where balances and swaps are public.
+2. **Swap to ZEC**: Market makers quote through Intents Technology's relay. The winning quote settles in the [swap contract](https://nearblocks.io/address/intents.near), where balances and swaps are public.
 3. **Receive ZEC**: The [connector](https://nearblocks.io/address/zcash-connector.bridge.near), a bridge contract on NEAR, burns the wrapped ZEC. The burn message names your shielded address. Anyone can read the address and amount of this payout, because the connector encrypts them to [a key everyone knows](https://github.com/Near-One/btc-bridge/blob/de9e030b33864fc4fafd0d645ba553e366a4bb1f/contracts/satoshi-bridge/src/zcash_utils/orchard_policy.rs#L11-L65).
 4. **Hold or spend**: Shielded transfers hide the sender, recipient and amount. The amounts entering and leaving the pool are public.
 5. **Return to Ethereum**: Pay ZEC to the connector's transparent (public) deposit address. A relayer proves the deposit to `zcash-client.bridge.near`, a contract that checks Zcash blocks. The connector mints wrapped ZEC, which the swap contract exchanges. Intents Technology pays your Ethereum address from its treasury.
@@ -30,7 +30,7 @@ A block server (lightwalletd) sends Vizor the blocks and broadcasts your payment
 
 ### Tor
 
-Each private query and each call to Vizor's swap server uses a separate Tor circuit. With both Tor and Private queries enabled, Vizor [skips Tor for blocks](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/rust/src/wallet/sync_engine/mod.rs#L688-L700) when at least 256 MiB are pending, roughly seven months of blocks. The block server then sees your IP address.
+Each private query and each call to Vizor's swap server takes its own route through Tor. With both Tor and Private queries enabled, Vizor [skips Tor for blocks](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/rust/src/wallet/sync_engine/mod.rs#L688-L700) when at least 256 MiB are pending, roughly seven months of blocks. The block server then sees your IP address.
 
 ### Relayers
 

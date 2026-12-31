@@ -24,7 +24,7 @@ The deposit secret and the latest signed balance are the only way to recover unu
 
 ### App
 
-OA Chat is a hosted browser app with local build instructions. It downloads the list of all deposits and creates the proofs in the browser. By default, it routes prompts and chain reads through refraction.network, a relay that sees which hosts you contact. It can [fall back to direct connections](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/networkProxy.js#L7-L10). The hosted build adds private code for sign-in and Fathom analytics to its [public source](https://github.com/OpenAnonymity/oa-chat/tree/d2aefeee1d2a8d89f085c9cde3b4073b82804489). It sends error reports [straight to the monitoring service Sentry](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/docs/PRIVACY_MODEL.md?plain=1#L5-L16).
+OA Chat is a hosted browser app with local build instructions. It downloads the list of all deposits and creates the proofs in the browser. By default, it routes prompts and chain reads through `refraction.network`, a relay that sees which hosts you contact. It can [fall back to direct connections](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/networkProxy.js#L7-L10). The hosted build adds private code for sign-in and Fathom analytics to its [public source](https://github.com/OpenAnonymity/oa-chat/tree/d2aefeee1d2a8d89f085c9cde3b4073b82804489). It sends error reports [straight to the monitoring service Sentry](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/docs/PRIVACY_MODEL.md?plain=1#L5-L16).
 
 ### Providers and verifier
 
