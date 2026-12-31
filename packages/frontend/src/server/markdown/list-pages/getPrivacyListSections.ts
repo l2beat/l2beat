@@ -1,4 +1,6 @@
 import type { ProjectParties } from '@l2beat/config'
+import { getPartyRosetteValues } from '~/components/parties/partyDetails'
+import { compareSovereignty } from '~/pages/privacy/summary/compareSovereignty'
 import { ps } from '~/server/projects'
 import {
   firstSentence,
@@ -13,6 +15,10 @@ export async function getPrivacyListSections(): Promise<LinkListSection[]> {
     select: ['privacyInfo', 'parties'],
     optional: ['display', 'archivedAt'],
   })
+  // The order of the table on the summary page.
+  projects.sort((a, b) =>
+    compareSovereignty(toRanked(a.parties), toRanked(b.parties)),
+  )
   const active = projects.filter((p) => !p.archivedAt)
   // /privacy/archived has no markdown version, so they stay findable here.
   const archived = projects.filter((p) => p.archivedAt)
@@ -30,6 +36,10 @@ export async function getPrivacyListSections(): Promise<LinkListSection[]> {
         ]
       : []),
   ]
+}
+
+function toRanked(parties: ProjectParties) {
+  return { parties: getPartyRosetteValues(parties), isUnderReview: false }
 }
 
 function privacyLink(project: {
