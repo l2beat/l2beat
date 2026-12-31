@@ -100,7 +100,7 @@ export function zamaCwParties(v: {
       },
       liveness: {
         sentiment: 'warning',
-        text: 'Zama screens your address and can refuse it. Your own client can send requests straight to the Gateway, the blockchain Zama uses for them, and pay the fees in ETH and ZAMA.',
+        text: 'Zama screens your address and can refuse it. Your own client can skip Zama and submit to the Gateway, the blockchain that takes the requests. The fees cost ETH and ZAMA.',
         improvement: {
           to: 'good',
           text: 'Add a mode to the SDK that submits to the Gateway without the relay. Release an app with it that skips the screening.',
@@ -113,6 +113,7 @@ export function zamaCwParties(v: {
           {
             title: 'Wallet screening and the built-in relay address',
             url: HOSTED_CLIENT,
+            checked: '2026-12-31',
           },
         ],
       },
@@ -124,6 +125,11 @@ export function zamaCwParties(v: {
             title:
               'The bundled SDK checks each returned handle against the local ciphertext',
             url: HOSTED_CLIENT,
+          },
+          {
+            title: "ENS lookups go to Zama's server",
+            url: KEY_CHECK,
+            checked: '2026-12-31',
           },
         ],
       },
@@ -154,7 +160,7 @@ export function zamaCwParties(v: {
         text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Transfers need signatures from ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors, unwraps from ${v.kmsThreshold} of ${v.kmsSignerCount} decryption operators. Circle can block a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
-          text: 'Let anyone who runs the rebuildable enclave join as coprocessor or decryption operator. Let every pause work once and end within 30 days. Give users 7 days without a pause before any other change. Make WETH, which no issuer can freeze, the default token.',
+          text: 'Let anyone who runs the public enclave image join as coprocessor or decryption operator. Limit pauses to one of 30 days and leave 7 days without a pause before any other change. Make WETH, which no issuer can freeze, the default token.',
         },
         sources: [
           { contract: 'ConfidentialUSDCWrapper' },
@@ -233,7 +239,7 @@ export const zamaCwAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Enter the address of the recipient instead of an ENS name. Skip swaps, since the app sends Zama the amount in clear text to get a quote. Before a vault deposit, turn off "Eligible for ZAMA rewards", which shares your balance with Merkl.',
+    text: "Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Enter the recipient's address instead of an ENS name. Skip swaps, since the app sends Zama the amount in clear text to get a quote.",
   },
   {
     name: 'Unwrap',

@@ -6,17 +6,17 @@ Two groups of operators run the protocol. {{coprocessorSignerCount}} coprocessor
 
 ### Architecture
 
-The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fully homomorphic encryption (FHE), which lets contracts compute on encrypted amounts. One FHE key pair protects every balance and amount. Wallets encrypt with its public key, and the coprocessors compute on the ciphertexts without decrypting them.
+The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fully homomorphic encryption (FHE), which lets contracts compute on encrypted amounts. One FHE key pair protects every balance and amount. Wallets encrypt amounts with its public key.
 
 ### Flow
 
 1. **Wrap**: You deposit a token into its confidential wrapper, such as USDC into cUSDC. Your address and the amount are public.
 2. **Transfer**: Your wallet encrypts the amount. Coprocessors update the balances. If your balance is too low, the transfer can succeed on Ethereum with zero tokens sent. Check in your wallet how much was sent.
-3. **Unwrap**: The wrapper marks the amount for public decryption. Anyone can submit the signed result to release USDC to the chosen recipient. An open payout does not expire. If a pause or a freeze by Circle, USDC's issuer, delays it, choose Finalize under Activity afterwards.
+3. **Unwrap**: The wrapper marks the amount for public decryption. Anyone can submit the signed result to release USDC to the chosen recipient. An open payout does not expire. After a pause or a freeze by Circle, USDC's issuer, choose Finalize under Activity.
 
 ### App
 
-Before every transaction, the app sends your address to Zama, which has the analytics company [Elliptic](https://www.zama.org/legal/zama-app-privacy-notice) screen it. The app sends encrypted amounts and decryption requests through Zama's relay to the Gateway, a separate blockchain. Other clients need an [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) for the relay. The relay also names the two public files that encrypt your amounts. The app compares them with hashes stored on Ethereum and stops if they differ. In vaults with a campaign of the reward service Merkl, the deposit form shares your vault balance with it [unless you opt out](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim).
+Before every transaction, the app sends your address to Zama, which has the analytics company [Elliptic](https://www.zama.org/legal/zama-app-privacy-notice) screen it. The app sends encrypted amounts and decryption requests through Zama's relay to the Gateway, a separate blockchain. Other clients need an [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) for the relay. The relay also names the two public files that encrypt your amounts. The app compares them with hashes stored on Ethereum and stops if they differ. In vaults with a campaign of the reward service Merkl, the deposit form [shares your vault balance](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim) with it. Turn off "Eligible for ZAMA rewards" to prevent that.
 
 ### Yield vaults
 
@@ -30,7 +30,7 @@ A swap is a sealed-bid auction on ConfidentialSwap. It locks your tokens in the 
 
 The [operators](https://docs.zama.org/protocol/addresses/mainnet/core#operator-staking) are Zama, Dfns, Figment, Fireblocks, InfStones, Unit410, LayerZero, Ledger, Omakase, Stake Capital, OpenZeppelin, Etherscan and Conduit. Each holds a share of the FHE secret key and a key that signs results for Ethereum. An onchain access list (ACL) decides which account can request decryption of an amount. Your app needs answers from {{userDecryptionThreshold}} operators to show your own balance. [Zama states](https://docs.zama.org/protocol/protocol/overview/kms) that the operators run in AWS Nitro enclaves. Ethereum checks only their signatures. Removing an operator onchain leaves its key share intact.
 
-The operators also generated the setup for the proofs that come with encrypted amounts. Only the coprocessors check these proofs.
+The operators also generated the trusted setup for the proofs that come with encrypted amounts.
 
 ### Coprocessors
 
