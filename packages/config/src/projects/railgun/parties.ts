@@ -95,7 +95,7 @@ export function railgunParties(v: {
       },
       liveness: {
         sentiment: 'warning',
-        text: 'RailOxide spends a note only with a proof that one fixed screening list accepted its origin (PPoI). The contracts do not ask for it. Without the list, you and the recipient need your own software to spend.',
+        text: "RailOxide spends a note only with a proof that one fixed screening list accepted its origin (PPoI). The contracts do not ask for it. Without the list, you withdraw from the command line with a published script and Railgun's released library.",
         improvement: {
           to: 'good',
           text: 'Let users spend notes in RailOxide without a PPoI.',
@@ -110,9 +110,9 @@ export function railgunParties(v: {
             url: RAILGUN_RUST + 'poi/src/poi.rs#L19-L34',
           },
           {
-            title: 'Payment and unshield reproduced without the list',
-            checked: '2026-12-18',
-            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-recovery.md',
+            title: 'Script and withdrawal on a fork without the list',
+            checked: '2026-12-31',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-recovery.md#withdraw-from-the-command-line',
           },
         ],
       },

@@ -31,7 +31,7 @@ An order publishes the nullifiers of its notes before it fills. If it never fill
 
 ### Exits
 
-If RailOxide or its screening list disappears, your own software can rebuild your notes from the recovery phrase and Ethereum's logs. The account that submits the transaction is public. Gas paid from the wallet that shielded can link it to the unshield.
+If RailOxide or its screening list disappears, [a script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-recovery.md#withdraw-from-the-command-line) with Railgun's released library rebuilds your notes from the recovery phrase and Ethereum's logs. It then withdraws them. The account that submits the transaction is public. Gas paid from the wallet that shielded can link it to the unshield.
 
 ### Fees
 
