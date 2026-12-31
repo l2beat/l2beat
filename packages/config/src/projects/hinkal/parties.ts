@@ -145,6 +145,11 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
             url: VERIFICATION + 'verificationSteps-wallet.md#relayed-payments',
             checked: '2026-12-31',
           },
+          {
+            title: 'Withdrawal on a fork with saved keys and without Hinkal',
+            url: VERIFICATION + 'verificationSteps-recovery.md',
+            checked: '2026-12-31',
+          },
         ],
       },
       safety: {
