@@ -1,13 +1,13 @@
-// Safe{Wallet} web-v1.117.0 (37ffe790), with a separate wallet displaying raw fields.
+// Safe{Wallet} web-v1.118.0 (39735386), with a separate wallet displaying raw fields.
 
 import { defineParties, noProofs } from '../../common/parties'
 
 const WALLET =
-  'https://github.com/safe-global/safe-wallet-monorepo/blob/37ffe790823fb6c4b80cdd89b6126f3fa866f5fa/'
+  'https://github.com/safe-global/safe-wallet-monorepo/blob/397353869a1c698eeace1bf148e4b1dd6c971467/'
 
 export const safeParties = defineParties({
   scope:
-    'Send funds from an Ethereum Safe without modules or guards. The owners use Safe{Wallet} web 1.117.0 and a wallet that shows raw calldata.',
+    'Send funds from an Ethereum Safe without modules or guards. The owners use Safe{Wallet} web 1.118.0 and a wallet that shows raw calldata.',
   public: {
     privacy: {
       sentiment: 'neutral',
@@ -21,7 +21,7 @@ export const safeParties = defineParties({
       text: 'Safe Labs can change the page at any visit and ask owners to sign a call that gives away the Safe. A wallet that shows raw calldata does not explain that effect.',
       improvement: {
         to: 'good',
-        text: 'Publish the build settings of the IPFS release so that users can rebuild it and check its hash.',
+        text: 'Publish the build settings of the IPFS release with a recipe that gives the same hash.',
       },
       sources: [
         {
