@@ -103,7 +103,7 @@ export function zamaCwParties(v: {
         text: 'Zama screens your address and can refuse it. Your own client can skip Zama and submit to the Gateway, the blockchain that takes the requests. The fees cost ETH and ZAMA.',
         improvement: {
           to: 'good',
-          text: "Publish a release on IPFS that submits to the Gateway without the relay and skips the screening. Let it bring ETH and ZAMA there, run its own Gateway node and read Ethereum through the user's.",
+          text: 'Publish a desktop app on IPFS that submits to the Gateway without the relay and skips the screening. Let it bring ETH and ZAMA there, run a Gateway node and read Ethereum and Arbitrum through nodes the user sets.',
         },
         sources: [
           {

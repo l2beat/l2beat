@@ -150,7 +150,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: 'The owner, a single key, can pause deposits and new withdrawals without notice. An escape still completes if it started before the pause.',
         improvement: {
           to: 'warning',
-          text: 'Deploy the concession vault from the zkAPI repository, renounce its ownership and let the API key issuer each deposit chose sign its balances. Let OA Chat start an escape at any time.',
+          text: "Deploy the concession vault from the zkAPI repository, renounce its ownership and let each deposit's API key issuer sign its balances. Let OA Chat start an escape at any time.",
         },
         sources: [
           {
