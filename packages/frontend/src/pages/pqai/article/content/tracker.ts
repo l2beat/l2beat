@@ -449,20 +449,14 @@ export const DECISIONS_DUE: DatedEvent[] = [
     date: '2027-01-07',
     title: 'EIP-8560: attester slashing pause',
     description:
-      'Standalone consensus-layer soft fork activating January 7, 2027 at 06:27:35 UTC (mainnet epoch 501,248), with Hoodi and Sepolia the same day. Pulled forward from Glamsterdam to pause automatic attester slashings while keeping proposer slashings active. EIP-8560 specifies that the pause ends at Izar, but consensus-specs v1.7.5 keeps attester slashings disabled there (consensus-specs#6135), so no end date is settled. Open draft consensus-specs#6151 proposes restoring them in Izar. All eight consensus clients have listed releases (including Silver’s alpha), and ethPandaOps tracks validator readiness live.',
+      'Consensus soft fork activating January 7 at 06:27:35 UTC (Hoodi and Sepolia the same day) to pause automatic attester slashings while keeping proposer slashings active. EIP-8560 ends the pause at Izar, though consensus-specs v1.7.5 keeps attester slashings disabled there, leaving the end date open. All eight consensus clients have listed releases.',
     sources: [
       CL_UPGRADE_JAN7_POST,
       EIP_8560_TRACKER,
       eip(8560),
-      call('acde', 252, '00:03:38'),
-      call('acdt', 109, '00:08:29'),
       {
         label: 'consensus-specs#6135',
         href: 'https://github.com/ethereum/consensus-specs/pull/6135',
-      },
-      {
-        label: 'consensus-specs#6151',
-        href: 'https://github.com/ethereum/consensus-specs/pull/6151',
       },
     ],
   },
@@ -470,10 +464,10 @@ export const DECISIONS_DUE: DatedEvent[] = [
     date: SCOPE_DECISION_DATE,
     title: 'Bogotá spec freeze target',
     description:
-      'Target cutoff to freeze the Bogotá frame-transactions specification before the January 16 to 18 Lisbon interop, shifted roughly two weeks from December 29 at ACDE #252. A second devnet, hegota-devnet-2, is loosely targeted for mid-January with reservoir gas and the 9,000-gas frame base cost.',
+      'Target cutoff to freeze the Bogotá frame-transactions specification before the January 16 to 18 Lisbon interop. A second devnet, hegota-devnet-2, is loosely targeted for mid-January to test updated frame gas rules.',
     sources: [
       call('acde', 252, '01:06:52'),
-      call('acde', 252, '01:10:09'),
+      call('acdt', 109, '01:20:50'),
       call('acdt', 109, '01:24:38'),
     ],
   },
@@ -481,7 +475,7 @@ export const DECISIONS_DUE: DatedEvent[] = [
     date: '2027-01-26',
     title: 'Glamsterdam on mainnet',
     description:
-      'Confirmed for January 26, 2027 at 14:40 UTC (epoch 505,600), with EIP-8560 now scheduled earlier, for January 7.',
+      'Confirmed mainnet activation on January 26 at 14:40 UTC (epoch 505,600). The attester-slashing pause (EIP-8560) was pulled forward out of this upgrade to January 7.',
     sources: [
       call('acde', 251, '00:06:30'),
       call('acde', 252, '00:13:42'),
@@ -490,60 +484,39 @@ export const DECISIONS_DUE: DatedEvent[] = [
   },
   {
     date: '2027-01',
-    title: 'Heze (CL + EIP-8483 EL companion)',
+    title: 'Heze (validator pre-registration)',
     description:
-      'Tentatively targeted around January 27, 2027 on mainnet, with Justin Traglia planning to propose Sepolia for January 12 at ACDT #110 on January 4. Core developers split EIP-8483 validator pre-registration out of Bogotá into Heze’s small EL companion so Heze can start processing queued registrations immediately after Glamsterdam. Registration contracts are planned to deploy earlier, around January 7. Heze also activates EIP-8365 so deposits creating new 0x00 validators are skipped and the ETH is permanently lost, while existing 0x00 validators can still receive top-ups until Izar. EIP-8365 and the EF notice warn pending pre-fork deposits are lost too, though consensus-specs#6107 in v1.7.5 exempts deposits from pre-Heze slots. The planned heze-devnet-0 (not yet launched) and tests-heze-devnet@v4.1.0 target the fork.',
+      'Tentatively targeted around January 27 on mainnet, with a January 12 Sepolia proposal planned for ACDT #110. Begins processing EIP-8483 validator pre-registrations (contracts planned around January 7) and activates EIP-8365, skipping deposits that create new 0x00 validators without refunding the ETH.',
     sources: [
       call('acde', 252, '00:16:45'),
-      call('acde', 252, '00:21:27'),
       call('acde', 252, '00:46:58'),
       discord('interop-_', '2026-12-31'),
-      DISALLOW_0X00_POST,
       eip(8365),
       eip(8483),
-      {
-        label: 'consensus-specs#6107',
-        href: 'https://github.com/ethereum/consensus-specs/pull/6107',
-      },
-      {
-        label: 'heze-devnet-0 spec',
-        href: 'https://notes.ethereum.org/@ethpandaops/heze-devnet-0',
-      },
-      {
-        label: 'tests-heze-devnet@v4.1.0',
-        href: 'https://github.com/ethereum/execution-specs/releases/tag/tests-heze-devnet%40v4.1.0',
-      },
     ],
   },
   {
     date: '2027',
     title: 'Izar (PQ Orbit) on mainnet',
     description:
-      'No mainnet date is set, with Justin Traglia planning to propose Sepolia for January 18 at ACDT #110. Under the CL-first fork order, fastest-case estimates place Izar in late January or early February 2027, while Lido flagged mid-February as the realistic minimum for contract and operator readiness. consensus-specs v1.7.5 cuts the core committee to 5,120 seats and the unregistered withdrawal delay to 2,048 epochs. The planned 200-node orb-devnet-2 builds on v1.7.5 to benchmark core sizes from 4,096 to 19,456 from genesis.',
+      'No mainnet date is set, with a January 18 Sepolia proposal planned for ACDT #110. Fastest-case estimates target late January or early February, while Lido flagged mid-February as the realistic minimum for staking operators. Moves consensus attestations off BLS onto leanXMSS.',
     sources: [
       call('acde', 252, '00:16:45'),
       call('acde', 252, '00:33:01'),
       discord('interop-_', '2026-12-31'),
       eip(8558),
-      {
-        label: 'consensus-specs v1.7.5',
-        href: 'https://github.com/ethereum/consensus-specs/releases/tag/v1.7.5',
-      },
-      {
-        label: 'orb-devnet-2 spec',
-        href: 'https://notes.ethereum.org/@ethpandaops/orb-devnet-2',
-      },
     ],
   },
   {
     date: '2027',
     title: 'Bogotá (frame transactions) on mainnet',
     description:
-      'No mainnet date is set. Retains the Bogotá name for frame transactions (EIP-8141, EIP-7851, EIP-8151, EIP-8565), targeting end of Q1 or early Q2 2027, and may pair with the J-star consensus fork under the combined name Jegota. hegota-devnet-1 launched December 29.',
+      'No mainnet date is set. Targets end of Q1 or early Q2 2027 for frame transactions (EIP-8141) and account migration so EOAs can retire old keys and switch to post-quantum signatures. The first devnet, hegota-devnet-1, launched December 29.',
     sources: [
-      call('acde', 252, '00:16:45'),
       call('acde', 252, '01:05:01'),
       eip(8141),
+      eip(7851),
+      eip(8151),
       {
         label: 'hegota-devnet-1',
         href: 'https://hegota-devnet-1.ethpandaops.io',
