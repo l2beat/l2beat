@@ -1,6 +1,6 @@
 import { definePrivacyCompliance } from '../../common/privacyCompliance'
 
-// zk.money Desktop v0.5.0, the client from before the freeze.
+// zk.money Desktop 0.1.37, which holds the refund of v5.
 const ZKMONEY_REPO =
   'https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/'
 export const zkMoneyCompliance = definePrivacyCompliance({
