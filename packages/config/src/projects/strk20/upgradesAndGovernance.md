@@ -1,1 +1,9 @@
-The governance multisig, a 7/12, holds the governance, security and upgrade roles of the pool and the anonymizer, and can replace either's code at once. The app multisig, a 2/4, owns a delayed executor that can upgrade both behind a one-day delay. Both multisigs hold the pool's app role, which sets the fee, the fee collector, the proof validity window and which DeFi helpers need screening. The security governor role, held by the governance multisig, can replace the auditor and screener keys at once. Pausing the pool needs a role nobody holds, which the governance multisig can grant.
+A 7/12 multisig can upgrade the pool and the anonymizer at once. It can also replace the auditor and screener keys and grant the right to pause the pool. No one holds that right today. [Starknet's blog](https://www.starknet.io/blog/compliance-layer-onchain-privacy-strk20/) calls it the Starknet Security Council and says it holds a backup of the auditor key. At 7 of 12 its threshold is below the 75% that [Stage 1](/stages) asks of a security council.
+
+A 3/4 multisig of two StarkWare and two Financial Privacy Inc signers holds a second backup of the auditor key.
+
+A 2/4 multisig can upgrade both contracts after one day.
+
+Either upgrading multisig can at any time set the fee, its recipient, the lifetime of a proof and which DeFi helper contracts need screening.
+
+Starknet itself can change too. Another multisig, the 9/12 [security council on Ethereum](https://ethbeat.org/layer2s/projects/starknet#permissions), can replace Starknet's core contract at once. A 2/6 multisig of StarkWare can do so after 8 days.

@@ -5,6 +5,7 @@ import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscov
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { safeParties } from './parties'
 
 const discovery = new ProjectDiscovery('safe')
 
@@ -66,6 +67,7 @@ export const safe: BaseProject = {
   defiInfo: {
     category: 'Multisig',
   },
+  parties: safeParties,
   // Declared empty on purpose: accounts depend on no oracle, bridge or other
   // external contract. Modules and guards are chosen per account by its owners.
   externalDependencies: [],
@@ -73,7 +75,7 @@ export const safe: BaseProject = {
     censorshipResistance: {
       sentiment: 'good',
       points: [
-        CROP_NOTES.infiniteExitWindow,
+        CROP_NOTES.immutableCore,
         'Anyone can create an account, and anyone can submit a transaction once enough owners have signed it.',
         "Only an account's owners, and the modules they enable, can act for it or change its rules.",
         CROP_NOTES.passesWalkawayTest(
@@ -108,7 +110,7 @@ export const safe: BaseProject = {
         `v${v130} was audited by G0 Group, v${v141} by Ackee Blockchain except for one small ERC-4337 compatibility fix, and v${v150} by Certora and Ackee Blockchain.`,
       ],
       additionalConsiderations: [
-        "Owners sign a transaction hash, so a compromised interface can make them sign something else. This is how Bybit's account was drained in February 2025.",
+        "A compromised interface can show owners one transaction and have them sign another. This is how Bybit's account was drained in February 2025.",
         'Delegatecalls, modules and guards are as safe as the code they point to.',
         'No circuit breakers or rate limits beyond what an account adds itself. A bug in an implementation would reach every account using it.',
       ],

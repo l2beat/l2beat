@@ -13,6 +13,7 @@ import {
 /** Copy shared by the HTML page and its markdown alternate. */
 export const REFERENCE_APP = {
   title: 'Reference app',
+  detailsId: 'reference-app',
   tooltip: 'The most private app we checked. The privacy ratings assume it.',
   listTitle: 'Apps',
   referenceChip: 'Reference',
@@ -43,7 +44,7 @@ export const DELIVERY = {
       label: 'Latest only',
       sentiment: 'warning',
       description:
-        'The store gives every user the same build per version but offers only the latest, so the reviewed one can disappear. Only the version can be checked.',
+        'The store gives every user the same build per version and offers only the latest. The reviewed one can disappear, and you can check only its version number.',
     },
     hosted: {
       label: 'Hosted',
@@ -68,7 +69,7 @@ export const DELIVERY = {
       label: 'Closed',
       sentiment: 'bad',
       description:
-        "The source is not public, so our review rests on the app's observed behaviour.",
+        "No public source matches this build. Our review rests on the app's observed behaviour.",
     },
   },
 } as const

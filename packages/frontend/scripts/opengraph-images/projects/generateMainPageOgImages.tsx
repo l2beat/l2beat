@@ -125,7 +125,7 @@ export const mainPages: MainPage[] = [
     path: 'privacy/summary',
     title: 'Privacy protocols',
     description:
-      'Privacy protocols on Ethereum, rated by what they hide from each adversary.',
+      'Privacy apps rated by who can expose you, stop you or take your funds.',
   },
   {
     path: 'defi/liquid-staking',

@@ -7,13 +7,13 @@ deposit circuits keep their second round keys.
 It uses the `ppot_0080` files from the public
 [Perpetual Powers of Tau](https://github.com/privacy-ethereum/perpetualpowersoftau) ceremony as Phase 1.
 These contain 61 participant contributions and one public randomness beacon.
-Contribution 0078 resumes from 0058 after a fork, so the included IDs are
-0001–0058 and 0078–0080, rather than the first 80 contributions.
+The included IDs are 0001–0058 and 0078–0080, because contribution 0078 resumes
+from 0058 after a fork.
 Phase 2 is a gnark-native MPC ceremony finalized on 23 September 2026. The published
 round record reports **16 participants** and **192 accepted contributions**, 16 per circuit.
 Participants are identified by GitHub username, and four of them show a Sunnyside Labs affiliation there.
 The coordinator served plain HTTP and contributions carry no signatures, so participant names rest on the coordinator's records.
-The public verification bundle, published on 29 October 2026, re-derives every registered key from these contributions.
+The public verification bundle, published on 29 October 2026, re-derives every key of this round from these contributions.
 
 - Phase 1 ceremony and fork: <https://github.com/privacy-ethereum/perpetualpowersoftau/blob/b077232729db7c9eb65b63c4aaaa0ac4a1b0bba2/README.md#note-on-chain-fork>.
 - Ceremony repository and contributor tooling: [https://github.com/sunnyside-io/privacy-boost-ceremony](https://github.com/sunnyside-io/privacy-boost-ceremony)

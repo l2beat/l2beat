@@ -1,0 +1,5 @@
+{
+  "term": "Post-quantum",
+  "definition": "Built to withstand quantum computers, which would break elliptic curves.",
+  "isSpicy": false
+}

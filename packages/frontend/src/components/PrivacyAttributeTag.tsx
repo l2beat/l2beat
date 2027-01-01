@@ -1,5 +1,5 @@
 import type { PrivacyAttribute } from '@l2beat/config'
-import { PRIVACY_CHIP_BASE_CLASS_NAME } from '~/pages/privacy/adversaries/privacyAdversaryUi'
+import { PRIVACY_CHIP_BASE_CLASS_NAME } from '~/pages/privacy/privacyChips'
 import { cn } from '~/utils/cn'
 import { Tooltip, TooltipContent, TooltipTrigger } from './core/tooltip/Tooltip'
 

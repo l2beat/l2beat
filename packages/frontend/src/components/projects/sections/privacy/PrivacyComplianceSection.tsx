@@ -1,6 +1,6 @@
 import type {
+  PartySource,
   PrivacyComplianceRung,
-  PrivacySource,
   ProjectPrivacyCompliance,
 } from '@l2beat/config'
 import type { ReactNode } from 'react'
@@ -29,6 +29,9 @@ export function PrivacyComplianceSection({
   const { disclosure } = compliance
   return (
     <ProjectSection {...sectionProps}>
+      <p className="mb-3 text-paragraph-15 md:text-paragraph-16">
+        {COMPLIANCE.scope}
+      </p>
       <Markdown className="text-paragraph-15 md:text-paragraph-16">
         {compliance.description}
       </Markdown>
@@ -141,7 +144,7 @@ function Power({ text, source }: PrivacyComplianceRung['powers'][number]) {
 }
 
 /** A section source stays unresolved, and unlinked, when the page lacks that section. */
-function SourceLink({ source }: { source: PrivacySource }) {
+function SourceLink({ source }: { source: PartySource }) {
   if (!('url' in source)) return null
   return <CustomLink href={source.url}>{source.title}</CustomLink>
 }

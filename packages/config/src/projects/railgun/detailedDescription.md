@@ -1,34 +1,38 @@
-Railgun lets the user shield tokens on Ethereum, send them privately to other Railgun users, use them in DeFi and unshield them to any address. Sender, recipient, token and amount stay hidden inside the pool, including which shield funds which unshield. Shields and unshields are public.
-
-No operator holds a key into the pool. RAIL stakers govern the core contract through a DAO, whose upgrades wait {{executionDelay}}, and two key setters stage the verification keys its votes authorize. Leaving is permissionless: the user can submit their own unshield at any time.
+You move tokens into one pool contract on Ethereum and hold them as private notes in a wallet on your device. From there you pay other Railgun users, trade in DeFi or withdraw to any address.
 
 ### Architecture
 
-Balances are encrypted notes in a public tree of commitments. Spending a note publishes its nullifier, and a zk-SNARK proves the spend without revealing which note it was. Each note is encrypted to the recipient's 0zk address.
+Your balance is a set of encrypted notes. Their hashes sit in public trees. A new tree starts after 65,536 notes. Spending a note publishes the number of its tree and a mark that prevents a second spend, the nullifier. What remains of the note returns as a new note in the newest tree. A zero-knowledge proof shows that you own the spent note without revealing which one it is.
 
 ### Flow
 
-1. **Shield.** You send tokens to the pool, which creates a note for your 0zk address. Your address, token and amount are public.
-2. **Transfer.** Your wallet proves the spend locally. A [broadcaster](https://docs.railgun.org/developer-guide/wallet/transactions/unshielding), reached over the [Waku network](https://docs.railgun.org/wiki/learn/privacy-system/community-broadcasters), submits it and pays the gas for a fee paid in a private note.
-3. **DeFi.** A DeFi bundle unshields tokens to an adapter contract, runs the calls and shields the results back in one transaction. Tokens and amounts of the calls are public.
-4. **Unshield.** The pool pays out to any address. Recipient, token and amount are public.
+1. **Shield**: You send tokens to the pool, which creates a note for your private Railgun (0zk) address. Your address, token and amount are public.
+2. **Transfer**: Your wallet proves the spend on your device. A broadcaster, reached over the [Waku network](https://docs.railgun.org/wiki/learn/privacy-system/community-broadcasters), submits it. It pays the gas and takes its fee in a private note.
+3. **DeFi**: One transaction unshields tokens to an adapter contract, runs the calls and shields the results. Tokens and amounts of the calls are public.
+4. **Unshield**: The pool pays out to any address. Recipient, token and amount are public.
 
 ### Keys
 
-The user's wallet derives spending and viewing keys from a recovery phrase. The user can share a read-only viewing key, which discloses all their private transactions.
+Your recovery phrase derives a spending key and a viewing key. You can share the viewing key, which discloses all your private transactions. If you lose the phrase, the balance is lost. A phrase from Railway, another Railgun wallet, opens the same balance in RailOxide, the wallet we rate. The server that screened your notes for Railway can still link them.
 
 ### App
 
-The app sends its traffic over built-in Tor, each sensitive call on its own circuit. It builds Private Proofs of Innocence (PPoI) from a local copy of the lists. Instead of a broadcaster, the user can submit from a public account that pays the gas. On Ethereum, a public account without ETH can submit too, and the transaction pays a [block builder](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/crates/wallet-ops/src/settings/effective.rs#L12-L15) from the private balance.
+RailOxide is a desktop wallet with built-in Tor. On public endpoints, each read that names one of your addresses takes its own route through Tor.
+
+A Private Proof of Innocence (PPoI) shows that your notes descend only from shields a screening list has accepted. RailOxide adds such a proof to every spend and builds it from a local copy of the list.
+
+Without a broadcaster, your own public account can submit. On Ethereum that account needs no ETH, since your private balance pays the gas to [the company that builds the block](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/crates/wallet-ops/src/settings/effective.rs#L12-L15).
 
 ### Swaps
 
-The app swaps through [CoW Protocol](https://docs.cow.fi/). By default, each swap uses a fresh swap account as its adapter. A broadcaster submits the account's EIP-7702 delegation to RelayAdapt7702. The account signs a CoW order, which the app sends over a separate Tor circuit. The order carries the signed unshield, so its nullifiers are public before it fills. At settlement the account unshields, trades and shields the proceeds back, or CoW pays them to an address the user names. [Across or NEAR Intents](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/crates/wallet-ops/src/bridge/mod.rs#L1-L11) can deliver them on another chain instead. The account ties the setup to the swap, and an unfilled order to the later spend of its notes.
+RailOxide swaps through [CoW Protocol](https://docs.cow.fi/). Each swap uses a fresh account by default. The account signs an order that contains the unshield. When the order fills, it unshields, trades and shields the proceeds, or CoW pays them to an address you name. The cross-chain services [Across and NEAR Intents](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/crates/wallet-ops/src/bridge/mod.rs#L1-L11) can deliver them on another chain. Skip swaps through NEAR Intents. Intents Technology, which runs its swap service 1Click, can [freeze a swap](https://docs.near-intents.org/security-compliance/terms-of-service) while it holds your funds.
+
+An order publishes the nullifiers of its notes before it fills. If it never fills, a later spend of those notes is linked to it.
+
+### Recovery
+
+If RailOxide or its screening list disappears, [a script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-recovery.md#withdraw-from-the-command-line) with Railgun's released library rebuilds your notes from the recovery phrase and Ethereum's logs. It then withdraws them. The account that submits the transaction is public. Gas paid from the wallet that shielded can link it to the unshield.
 
 ### Fees
 
-Shields pay a protocol fee of {{shieldFee}} and unshields {{unshieldFee}}, both to the Railgun Treasury. The NFT fee is {{nftFee}}. Broadcasters charge their own fee per transaction.
-
-### Anonymity set
-
-Each token has its own anonymity set. Private transfers between users mix their notes within it.
+The pool charges {{shieldFee}} on shields and {{unshieldFee}} on unshields, paid to the Railgun treasury.

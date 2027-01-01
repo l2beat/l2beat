@@ -1,13 +1,15 @@
-Aztec Network's v6 rollup and zk.money's portals, enclave registry and payout contracts are immutable.
+No key can change zk.money's portals, enclave registry and payout contracts or the verifier of Aztec's v6 rollup. Aztec's governance can change the rollup's fees, rewards and sequencer queue, slash sequencers and replace the slashing contract by vote.
 
 ### Enclave signers and freeze
 
-Anyone can register a signer with an AWS Nitro attestation of the approved image up to {{attestationMaxAge}} old. All portals share {{teeSignerCount}} signers. If [Aztec governance](https://stake.aztec.network/governance) makes another rollup canonical, anyone can freeze the portals for good, leaving only refunds.
+Anyone can [register a signer](https://oxide.aztec-labs.com/enclave/register) with an AWS Nitro attestation of the approved image. The attestation can be at most {{attestationMaxAge}} old. [One account](https://etherscan.io/address/0x2258b106a394f5459e9a3182d0b409f5dd9b503c) has registered every signer so far. If [Aztec governance](https://stake.aztec.network/governance) makes another rollup canonical, anyone can freeze the portals for good. A vote with its delays takes at least 12 days. The portals then pay only refunds and withdrawals proven before the freeze. Desktop 0.1.37 cannot refund v6, which takes a [client of your own](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#refund-v6-notes-after-a-freeze).
 
-### Deposit addresses and names
+### Names and deposit addresses
 
-One Aztec Labs EOA owns the NameRegistry, the ForwardingTable and zk.money in ENS. It can swap the resolver and registration code, which can redirect future payments and reassign names. It can also route unlisted tokens and bless code for the previous deposit factory. Deposit addresses keep the code and table they were created with. The DNS holder can reclaim zk.money in ENS. A second EOA authorizes name claims.
+One Aztec Labs EOA owns the NameRegistry, the ForwardingTable and zk.money in ENS. It can replace the resolver and the registration contract at once. A new contract can reassign names and redirect future payments to them. The EOA can also add deposit routes for new tokens. Existing deposit addresses keep the code and table they were created with.
+
+Whoever controls the web domain zk.money can reclaim that name in ENS. A second EOA, the key of Aztec Labs' account service, signs each name claim.
 
 ### Savings asset
 
-[Sky governance](https://vote.sky.money/) can upgrade sUSDS and change its savings rate.
+[Sky governance](https://vote.sky.money/) can upgrade sUSDS, changing balances and transfer rules.

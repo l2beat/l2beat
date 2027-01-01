@@ -5,6 +5,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
+import { PARTIES } from '~/components/parties/partiesUi'
+import { getPartyBlockId } from '~/components/parties/partyDetails'
 import { BasicTableHeaderDividerRow } from '~/components/table/BasicTable'
 import {
   Table,
@@ -26,10 +28,6 @@ import type { Bn254Flows } from '~/server/features/privacy/bn254-flows/bn254Stat
 import type { Bn254Protocol } from '~/server/features/privacy/bn254-flows/getBn254Tracker'
 import { cn } from '~/utils/cn'
 import { PrivacySentimentDot } from '../../PrivacySentimentDot'
-import {
-  PRIVACY_COLUMN_DESCRIPTIONS,
-  PRIVACY_COLUMN_SECTION_IDS,
-} from '../../privacySummaryColumns'
 import { DotWithLabel } from '../../summary/components/DotWithLabel'
 import { AWAITING_DATA } from '../bn254Advisory'
 import { NET_FLOW_DESCRIPTION } from '../bn254FlowsCopy'
@@ -79,9 +77,9 @@ const COLUMNS: {
       'Value deposited since the advisory, for the tokens we index in the protocol.',
   },
   {
-    label: 'Onchain exit',
+    label: 'Keyholders',
     align: 'center',
-    tooltip: `Onchain exit window. ${PRIVACY_COLUMN_DESCRIPTIONS.exitWindow}`,
+    tooltip: 'Can protocol authorities take your funds?',
   },
 ]
 
@@ -210,7 +208,7 @@ function ProtocolRow({
         </FlowCell>
       </TableCell>
       <TableCell align="center">
-        <ExitWindowCell protocol={protocol} />
+        <KeyholdersCell protocol={protocol} />
       </TableCell>
     </TableRow>
   )
@@ -236,32 +234,32 @@ export function DepositedFigure({ flows }: { flows: Bn254Flows }) {
   )
 }
 
-/**
- * The rating as the summary table shows it, with its explanation on hover.
- * Not PrivacyAssessmentCell: its risk tooltip pulls a chunk into every L2
- * project page once a third page kind shares it (e2e/nav-perf).
- */
-function ExitWindowCell({ protocol }: { protocol: Bn254Protocol }) {
+/** The safety rating of the keyholders, with its explanation on hover. */
+function KeyholdersCell({ protocol }: { protocol: Bn254Protocol }) {
   return (
     <Tooltip>
       <TooltipTrigger
         asChild
         disabledOnTouch
-        aria-label={protocol.exitWindow.value}
+        aria-label={`${protocol.name}, keyholders: ${protocol.keyholders.value}`}
       >
         <TableLink
-          href={`${protocol.href}#${PRIVACY_COLUMN_SECTION_IDS.exitWindow}`}
+          href={`${protocol.href}#${
+            protocol.keyholders.sentiment === 'UnderReview'
+              ? PARTIES.sectionId
+              : getPartyBlockId('keyholders')
+          }`}
         >
           <DotWithLabel
             dot={
-              <PrivacySentimentDot sentiment={protocol.exitWindow.sentiment} />
+              <PrivacySentimentDot sentiment={protocol.keyholders.sentiment} />
             }
-            label={protocol.exitWindow.value}
+            label={protocol.keyholders.value}
           />
         </TableLink>
       </TooltipTrigger>
       <TooltipContent className="max-w-[320px]">
-        {protocol.exitWindow.description}
+        {protocol.keyholders.description}
       </TooltipContent>
     </Tooltip>
   )

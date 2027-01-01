@@ -1,6 +1,6 @@
 {
   "name": "privacy-pools",
-  "timestamp": 1798555650,
+  "timestamp": 1798756646,
   "configHash": "0x7051501e582ee197960b18e4686b109130977bb9a8da130b5b806e6bd3744174",
   "entries": [
     {
@@ -62,7 +62,7 @@
         "ASSET": "eth:0xdC035D45d973E3EC169d2276DDab16f1e407384F",
         "assetConfigFromEntrypoint": {
           "pool": "eth:0x05e4DBD71B56861eeD2Aaa12d00A797F04B5D3c0",
-          "minimumDepositAmount": "25000000000000000000",
+          "minimumDepositAmount": "1000000000000000000000000000",
           "vettingFeeBPS": 0,
           "maxRelayFeeBPS": 1000
         },
@@ -141,14 +141,14 @@
         "ASSET": "eth:0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
         "assetConfigFromEntrypoint": {
           "pool": "eth:0x1A604E9DFa0EFDC7FFda378AF16Cb81243b61633",
-          "minimumDepositAmount": "10000000000000000",
+          "minimumDepositAmount": "1000000000000000000000000",
           "vettingFeeBPS": 0,
           "maxRelayFeeBPS": 1000
         },
-        "currentRoot": "11708434487161775467657393558747630352198799280720421383211775129233695317515",
-        "currentRootIndex": 45,
+        "currentRoot": "11805742138734372069008080147552373784895433302223806795202829894360442848440",
+        "currentRootIndex": 53,
         "currentTreeDepth": 7,
-        "currentTreeSize": 109,
+        "currentTreeSize": 117,
         "dead": false,
         "ENTRYPOINT": "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
         "MAX_TREE_DEPTH": 32,
@@ -220,9 +220,9 @@
         "ASSET": "eth:0x6B175474E89094C44Da98b954EedeAC495271d0F",
         "assetConfigFromEntrypoint": {
           "pool": "eth:0x1c31C03B8CB2EE674D0F11De77135536db828257",
-          "minimumDepositAmount": "250000000000000000000",
+          "minimumDepositAmount": "1000000000000000000000000000",
           "vettingFeeBPS": 0,
-          "maxRelayFeeBPS": 500
+          "maxRelayFeeBPS": 1000
         },
         "currentRoot": "8757033454904432156973289459442558518208406315935215927549237083660907200892",
         "currentRootIndex": 14,
@@ -332,7 +332,7 @@
           "eth:0x1f4Fe25Cf802a0605229e0Dc497aAf653E86E187"
         ],
         "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "latestRoot": "14191442319181452709447987272864851273755274733668515439365612067924510040123",
+        "latestRoot": "20645424224123533944302822469318429571284639815365877908621610444009886136040",
         "ownerRoleMembers": ["eth:0xAd7f9A19E2598b6eFE0A25C84FB1c87F81eB7159"],
         "registeredPools": [
           "eth:0xF241d57C6DebAe225c0F2e6eA1529373C9A9C9fB",
@@ -416,7 +416,7 @@
         "ASSET": "eth:0xDcEe70654261AF21C44c093C300eD3Bb97b78192",
         "assetConfigFromEntrypoint": {
           "pool": "eth:0x7d2959bCFb936a84531518e8391DdBa844e03ebE",
-          "minimumDepositAmount": "10000000000000000",
+          "minimumDepositAmount": "1000000000000000000000000",
           "vettingFeeBPS": 0,
           "maxRelayFeeBPS": 1000
         },
@@ -517,7 +517,7 @@
         "getChainId": 1,
         "GnosisSafe_modules": [],
         "multisigThreshold": "2 of 4 (50%)",
-        "nonce": 37,
+        "nonce": 41,
         "VERSION": "1.4.1"
       },
       "implementationNames": {
@@ -564,18 +564,18 @@
         "ASSET": "eth:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
         "assetConfigFromEntrypoint": {
           "pool": "eth:0xb419c2867aB3CBc78921660cB95150d95A94ce86",
-          "minimumDepositAmount": 25000000,
+          "minimumDepositAmount": 1000000000000000,
           "vettingFeeBPS": 50,
           "maxRelayFeeBPS": 1000
         },
-        "currentRoot": "20071565037538698144081903345348877348487554527851620285898998823289822443159",
-        "currentRootIndex": 45,
+        "currentRoot": "861118192984873571976776327166137333386580935931650633329092988527845585040",
+        "currentRootIndex": 59,
         "currentTreeDepth": 12,
-        "currentTreeSize": 2989,
+        "currentTreeSize": 3003,
         "dead": false,
         "ENTRYPOINT": "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
         "MAX_TREE_DEPTH": 32,
-        "nonce": 956,
+        "nonce": 958,
         "RAGEQUIT_VERIFIER": "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
         "ROOT_HISTORY_SIZE": 64,
         "SCOPE": "16452108168275993030962142353354044100680963945240756716593099151407051066232",
@@ -643,7 +643,7 @@
         "ASSET": "eth:0x6440f144b7e50D6a8439336510312d2F54beB01D",
         "assetConfigFromEntrypoint": {
           "pool": "eth:0xb4b5Fd38Fd4788071d7287e3cB52948e0d10b23E",
-          "minimumDepositAmount": "25000000000000000000",
+          "minimumDepositAmount": "1000000000000000000000000000",
           "vettingFeeBPS": 50,
           "maxRelayFeeBPS": 1000
         },
@@ -722,7 +722,7 @@
         "ASSET": "eth:0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD",
         "assetConfigFromEntrypoint": {
           "pool": "eth:0xBBdA2173CDFEA1c3bD7F2908798F1265301d750c",
-          "minimumDepositAmount": "25000000000000000000",
+          "minimumDepositAmount": "1000000000000000000000000000",
           "vettingFeeBPS": 0,
           "maxRelayFeeBPS": 1000
         },
@@ -801,9 +801,9 @@
         "ASSET": "eth:0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
         "assetConfigFromEntrypoint": {
           "pool": "eth:0xc0A8Bc0F4F982b4d4f1fFae8F4FCCb58c9B29c98",
-          "minimumDepositAmount": "250000000000000000000",
+          "minimumDepositAmount": "1000000000000000000000000000",
           "vettingFeeBPS": 0,
-          "maxRelayFeeBPS": 500
+          "maxRelayFeeBPS": 1000
         },
         "currentRoot": "1938958159603283255431077364784051774988555246897545236528266932543254414887",
         "currentRootIndex": 5,
@@ -880,14 +880,14 @@
         "ASSET": "eth:0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
         "assetConfigFromEntrypoint": {
           "pool": "eth:0xC6C769fac7AABEadd31a03fAe5Ca0Ec5B4C50f84",
-          "minimumDepositAmount": "25000000000000000000",
+          "minimumDepositAmount": "1000000000000000000000000000",
           "vettingFeeBPS": 0,
           "maxRelayFeeBPS": 1000
         },
-        "currentRoot": "21564387559896677099613010849254368936598381047941192743036989698544061997439",
-        "currentRootIndex": 19,
+        "currentRoot": "6427173104093562867863627799766814562393425487102323935003224709071368478248",
+        "currentRootIndex": 20,
         "currentTreeDepth": 5,
-        "currentTreeSize": 19,
+        "currentTreeSize": 20,
         "dead": false,
         "ENTRYPOINT": "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
         "MAX_TREE_DEPTH": 32,
@@ -959,7 +959,7 @@
         "ASSET": "eth:0x085780639CC2cACd35E474e71f4d000e2405d8f6",
         "assetConfigFromEntrypoint": {
           "pool": "eth:0xD14F4B36E1D1D98c218db782c49149876042BC56",
-          "minimumDepositAmount": "25000000000000000000",
+          "minimumDepositAmount": "1000000000000000000000000000",
           "vettingFeeBPS": 0,
           "maxRelayFeeBPS": 1000
         },
@@ -1067,7 +1067,7 @@
         "ASSET": "eth:0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
         "assetConfigFromEntrypoint": {
           "pool": "eth:0xe6D36B33b00A7C0cB0C2a8d39D07e7dB0c526Abc",
-          "minimumDepositAmount": "25000000000000000000",
+          "minimumDepositAmount": "1000000000000000000000000000",
           "vettingFeeBPS": 0,
           "maxRelayFeeBPS": 1000
         },
@@ -1146,14 +1146,14 @@
         "ASSET": "eth:0xdAC17F958D2ee523a2206206994597C13D831ec7",
         "assetConfigFromEntrypoint": {
           "pool": "eth:0xe859C0bD25f260BaEE534Fb52e307D3b64D24572",
-          "minimumDepositAmount": 25000000,
+          "minimumDepositAmount": 1000000000000000,
           "vettingFeeBPS": 50,
           "maxRelayFeeBPS": 1000
         },
-        "currentRoot": "10577165664135132065840078513825833092611084838679307065354187996799868377538",
-        "currentRootIndex": 0,
+        "currentRoot": "20029937859254613602876509201433286174754712207481092975371377295988597719022",
+        "currentRootIndex": 5,
         "currentTreeDepth": 12,
-        "currentTreeSize": 2112,
+        "currentTreeSize": 2117,
         "dead": false,
         "ENTRYPOINT": "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
         "MAX_TREE_DEPTH": 32,
@@ -1230,18 +1230,18 @@
         "ASSET": "eth:0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
         "assetConfigFromEntrypoint": {
           "pool": "eth:0xF241d57C6DebAe225c0F2e6eA1529373C9A9C9fB",
-          "minimumDepositAmount": "10000000000000000",
+          "minimumDepositAmount": "1000000000000000000000000",
           "vettingFeeBPS": 50,
           "maxRelayFeeBPS": 1000
         },
-        "currentRoot": "12773336681259274201543181740588119400930592766191364857503949412579649982196",
-        "currentRootIndex": 3,
+        "currentRoot": "5420087178489158448161060062380537222881744964927618454714988881293570891095",
+        "currentRootIndex": 57,
         "currentTreeDepth": 14,
-        "currentTreeSize": 14979,
+        "currentTreeSize": 15033,
         "dead": false,
         "ENTRYPOINT": "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
         "MAX_TREE_DEPTH": 32,
-        "nonce": 6687,
+        "nonce": 6696,
         "RAGEQUIT_VERIFIER": "eth:0xa45ACa8604a73D80C551fAad6355A5c3A5565eC6",
         "ROOT_HISTORY_SIZE": 64,
         "SCOPE": "4916574638117198869413701114161172350986437430914933850166949084132905299523",
@@ -1309,14 +1309,14 @@
         "ASSET": "eth:0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
         "assetConfigFromEntrypoint": {
           "pool": "eth:0xF973f4B180A568157Cd7A0E6006449139E6Bfc32",
-          "minimumDepositAmount": 50000,
+          "minimumDepositAmount": 2000000000000,
           "vettingFeeBPS": 0,
           "maxRelayFeeBPS": 1000
         },
-        "currentRoot": "9562170474815051780940689515544641544566639692976049787215732790044715548966",
-        "currentRootIndex": 15,
-        "currentTreeDepth": 4,
-        "currentTreeSize": 15,
+        "currentRoot": "15746388042654393739507306490310558563502504718613351526458611998738366277327",
+        "currentRootIndex": 17,
+        "currentTreeDepth": 5,
+        "currentTreeSize": 17,
         "dead": false,
         "ENTRYPOINT": "eth:0x6818809EefCe719E480a7526D76bD3e561526b46",
         "MAX_TREE_DEPTH": 32,
@@ -2255,7 +2255,7 @@
     "privacy-pools/PrivacyPoolSimple": "0xca9e6d12b1da3fb6a5974b9e8f7dbd953f42ee4eabe82264cf4427211addfc78",
     "privacy-pools/WithdrawalVerifier": "0x6fbb45d11251921c07e800160fe95b7bb7e81f6f3b7d0c02107126e904d8cd9c"
   },
-  "usedBlockNumbers": { "ethereum": 26736664 },
+  "usedBlockNumbers": { "ethereum": 26753286 },
   "permissionsConfigHash": "0xd11ec2bf6ab3df00943720f72b31f82fa6a5639c0669e6f25097f975d24cbc60",
   "permissions": {
     "eth:0x1f4Fe25Cf802a0605229e0Dc497aAf653E86E187": {

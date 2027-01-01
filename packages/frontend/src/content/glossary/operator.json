@@ -1,5 +1,5 @@
 {
   "term": "Operator",
-  "definition": "An operator is the entity charged with managing a rollup and progressing its state. A rollup operator can be a centralized sequencer, proposer, prover, challenger, pauser of admin that is able to perform upgrades.",
+  "definition": "The person or company that runs a service, such as a server, a relayer or a chain. In a rollup, the operator progresses its state. A rollup operator can be a centralized sequencer, proposer, prover, challenger, pauser of admin that is able to perform upgrades.",
   "isSpicy": false
 }

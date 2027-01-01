@@ -320,6 +320,13 @@ export const zkCatalogTags = [
       'Pairing-friendly 381-bit prime field Weierstrass elliptic curve with a 255-bit scalar field. Ethereum supports its operations natively through the EIP-2537 precompiles.',
   },
   {
+    id: 'BLS12-446',
+    type: ZkCatalogTagType.curve,
+    name: 'BLS12-446',
+    description:
+      'Pairing-friendly 446-bit prime field Weierstrass elliptic curve with a 299-bit scalar field, used by Zama.',
+  },
+  {
     id: 'Grumpkin',
     type: ZkCatalogTagType.curve,
     name: 'Grumpkin',
@@ -427,6 +434,13 @@ export const zkCatalogTags = [
     type: ZkCatalogTagType.Other,
     name: 'App-specific circuits',
     description: 'This project uses custom app-specific ZK circuits.',
+  },
+  {
+    id: 'TfheZkPok',
+    type: ZkCatalogTagType.Other,
+    name: 'tfhe-zk-pok',
+    description:
+      "Zama's Rust library for zero-knowledge proofs that an amount is encrypted correctly with TFHE. It needs a universal trusted setup.",
   },
 ] as const satisfies ZkCatalogTag[]
 

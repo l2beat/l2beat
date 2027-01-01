@@ -1,0 +1,1 @@
+Your app proves that it encrypted an amount correctly. The proof goes to Zama's Gateway together with the amount. {{coprocessorSignerCount}} coprocessors check it offchain. No contract verifies it. Ethereum accepts an amount that {{coprocessorThreshold}} of them sign.

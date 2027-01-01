@@ -1,12 +1,18 @@
 import type { DehydratedState } from '@tanstack/react-query'
 import { HydrationBoundary } from '@tanstack/react-query'
+import lowerFirst from 'lodash/lowerFirst'
 import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
 import { VerticalSeparator } from '~/components/core/VerticalSeparator'
+import { CustomLink } from '~/components/link/CustomLink'
 import { HighlightableLinkContextProvider } from '~/components/link/highlightable/HighlightableLinkContext'
 import { PrivacyAttributeTag } from '~/components/PrivacyAttributeTag'
 import { ProjectIconList } from '~/components/ProjectIconList'
+import { PartiesCell } from '~/components/parties/PartiesCell'
+import { PARTIES } from '~/components/parties/partiesUi'
+import type { PartyRosetteValue } from '~/components/parties/partyDetails'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { DesktopProjectLinks } from '~/components/projects/links/DesktopProjectLinks'
+import { MobileProjectLinks } from '~/components/projects/links/MobileProjectLinks'
 import { DesktopProjectNavigation } from '~/components/projects/navigation/DesktopProjectNavigation'
 import { projectDetailsToNavigationSections } from '~/components/projects/navigation/types'
 import { ProjectDetails } from '~/components/projects/ProjectDetails'
@@ -21,15 +27,11 @@ import type { AppLayoutProps } from '~/layouts/AppLayout'
 import { AppLayout } from '~/layouts/AppLayout'
 import { SideNavLayout } from '~/layouts/SideNavLayout'
 import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getPrivacyProjectEntry'
-import { getPrivacyAdversariesSummary } from '~/server/features/privacy/utils/toPrivacyAdversariesSummary'
 import type { ProjectSectionLink } from '~/server/features/projects/getProjectSectionLinks'
 import type { ProjectVersionLinks } from '~/server/features/projects/getProjectVersionLinks'
 import { cn } from '~/utils/cn'
-import {
-  getPrivacyAdversaryRosetteValues,
-  PRIVACY_ADVERSARIES_SECTION_ID,
-} from '../adversaries/privacyAdversaryUi'
-import { PrivacyProjectRiskProfile } from './components/PrivacyProjectRiskProfile'
+import { sentimentToOpaqueBgColor } from '~/utils/sentiment'
+import { ADVICE } from '../adviceUi'
 import {
   MOBILE_SUMMARY_ROWS,
   PrivacyProjectStats,
@@ -54,7 +56,6 @@ export function PrivacyProjectPage({
 }: Props) {
   const navigationSections = projectDetailsToNavigationSections(entry.sections)
   const isNavigationEmpty = navigationSections.length === 0
-  const adversaries = getPrivacyAdversariesSummary(entry.sections)
 
   return (
     <AppLayout {...props}>
@@ -128,6 +129,45 @@ export function PrivacyProjectPage({
                     >
                       <div className="flex">
                         <div className="w-full min-w-0">
+                          {/* Who can do harm comes before the numbers. */}
+                          <div className="flex items-start gap-4">
+                            <div className="xl:hidden">
+                              <PartiesCell
+                                projectName={entry.name}
+                                values={entry.sovereignty}
+                                href=""
+                                isUnderReview={entry.isUnderReview}
+                                iconClassName="size-12 md:size-14"
+                              />
+                            </div>
+                            <div>
+                              <a
+                                href={`#${PARTIES.sectionId}`}
+                                className="font-bold text-label-value-15 hover:underline"
+                              >
+                                {PARTIES.title}
+                              </a>
+                              <p className="mt-1 text-paragraph-14">
+                                {entry.promise}
+                              </p>
+                              <RedSlices
+                                values={entry.sovereignty}
+                                isUnderReview={entry.isUnderReview}
+                              />
+                              {entry.sections.some(
+                                ({ type }) => type === 'PrivacyAdviceSection',
+                              ) && (
+                                <CustomLink
+                                  href={`#${ADVICE.sectionId}`}
+                                  className="mt-2 inline-block text-paragraph-14"
+                                >
+                                  {ADVICE.title}
+                                </CustomLink>
+                              )}
+                            </div>
+                          </div>
+
+                          <HorizontalSeparator className="max-md:my-2 md:my-4" />
                           <PrivacyProjectStats
                             totalValueLockedUsd={
                               entry.summary.totalValueLockedUsd
@@ -142,17 +182,6 @@ export function PrivacyProjectPage({
                             anonymitySet={entry.summary.anonymitySet}
                             anonymitySetType={entry.summary.anonymitySetType}
                             relayerStat={entry.summary.relayerStat}
-                          />
-
-                          <HorizontalSeparator className="max-md:my-2 md:mt-4" />
-                          <PrivacyProjectRiskProfile
-                            trustedSetup={entry.trustedSetup}
-                            exitWindow={entry.exitWindow}
-                            adversaries={adversaries}
-                            href={entry.href}
-                            isUnderReview={entry.isUnderReview}
-                            reproducibility={entry.reproducibility}
-                            className="md:mt-4"
                           />
 
                           <HorizontalSeparator className="max-md:my-2 md:mt-4" />
@@ -197,22 +226,28 @@ export function PrivacyProjectPage({
                                 ))}
                               />
                             )}
-                            {entry.referenceApp && (
+                            {/* Links into the section that a review hides. */}
+                            {entry.referenceApp && !entry.isUnderReview && (
                               <PrivacyReferenceAppStat
                                 app={entry.referenceApp}
-                                href={`#${PRIVACY_ADVERSARIES_SECTION_ID}`}
                               />
                             )}
                           </div>
                         </div>
                         <VerticalSeparator className="mr-8 ml-12 h-[unset] self-stretch max-xl:hidden" />
                         <BigPizzaRosette
-                          values={getPrivacyAdversaryRosetteValues(adversaries)}
+                          values={entry.sovereignty}
                           isUnderReview={entry.isUnderReview}
                           size="small"
                           className="my-auto max-xl:hidden"
                         />
                       </div>
+
+                      <HorizontalSeparator className="my-2 md:hidden" />
+                      <MobileProjectLinks
+                        projectLinks={entry.projectLinks}
+                        className="md:hidden"
+                      />
 
                       <HorizontalSeparator className="my-4 max-md:hidden" />
                       <div className="max-md:hidden">
@@ -253,5 +288,37 @@ export function PrivacyProjectPage({
         </SideNavLayout>
       </HydrationBoundary>
     </AppLayout>
+  )
+}
+
+/** Each red slice in words. The rosette explains its colours only on hover. */
+export function RedSlices({
+  values,
+  isUnderReview,
+}: {
+  values: PartyRosetteValue[]
+  isUnderReview: boolean
+}) {
+  const red = values.filter(({ sentiment }) => sentiment === 'bad')
+  if (isUnderReview || red.length === 0) return null
+  return (
+    <ul className="mt-2 flex flex-col gap-1 text-paragraph-14">
+      {red.map(({ id, name, value, href }) => (
+        <li key={id}>
+          <a href={href} className="flex items-baseline gap-2 hover:underline">
+            <span
+              aria-hidden="true"
+              className={cn(
+                'size-2.5 shrink-0 rounded-xs',
+                sentimentToOpaqueBgColor('bad'),
+              )}
+            />
+            <span>
+              <span className="font-bold">{name}</span> {lowerFirst(value)}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
   )
 }

@@ -8,15 +8,15 @@ import type { PrivacySummaryEntry } from '~/server/features/privacy/getPrivacySu
 import { ps } from '~/server/projects'
 import { getPrivacySummaryGroups } from './privacySummaryGroups'
 
-// Grouping reads only the promise.
-function entry(id: string, protects: PrivacyField): PrivacySummaryEntry {
+function entry(
+  id: string,
+  protects: PrivacyField,
+  category: PrivacySummaryEntry['category']['id'] = 'pool',
+): PrivacySummaryEntry {
   const fields: Partial<PrivacySummaryEntry> = {
     id,
-    adversaries: {
-      promise: { protects, text: '' },
-      promiseLabel: '',
-      cells: [],
-    },
+    promise: { protects, text: '' },
+    category: { id: category, label: '', description: '' },
   }
   return fields as PrivacySummaryEntry
 }
@@ -40,6 +40,19 @@ describe(getPrivacySummaryGroups.name, () => {
     ])
   })
 
+  it('keeps API requests and ballots out of the payment ranking', () => {
+    const groups = getPrivacySummaryGroups([
+      entry('api', 'linkage', 'anonymousAccess'),
+      entry('vote', 'linkage', 'secretBallot'),
+      entry('pay', 'linkage'),
+    ])
+    expect(groups.map((group) => group.field)).toEqual([
+      'linkage',
+      'anonymousAccess',
+      'secretBallot',
+    ])
+  })
+
   it('describes the anonymity set as key registrations only for recipient privacy', () => {
     const groups = getPrivacySummaryGroups([
       entry('a', 'linkage'),
@@ -60,28 +73,21 @@ describe(getPrivacySummaryGroups.name, () => {
     ])
   })
 
-  it('throws for a promise without a table', () => {
-    expect(() => getPrivacySummaryGroups([entry('a', 'sender')])).toThrow(
-      'No privacy summary table for protocols protecting sender',
-    )
-  })
-
-  it('has a table, labelled as in the config, for every promise in it', async () => {
+  it('has a table for every promise in it', async () => {
     const projects = await ps.getProjects({ select: ['privacyInfo'] })
     const groups = getPrivacySummaryGroups(
       projects.map((project) =>
-        entry(project.id, project.privacyInfo.adversaries.promise.protects),
+        entry(
+          project.id,
+          project.privacyInfo.promise.protects,
+          project.privacyInfo.category.id,
+        ),
       ),
     )
 
     expect(groups.flatMap((group) => group.entries).length).toEqual(
       projects.length,
     )
-    const fields = projects[0]?.privacyInfo.adversaries.fields ?? []
-    for (const group of groups) {
-      const field = fields.find((field) => field.id === group.field)
-      expect(field?.promiseLabel).toEqual(group.label)
-    }
   })
 
   // The header names one kind of anonymity set per table, so a project
@@ -90,7 +96,11 @@ describe(getPrivacySummaryGroups.name, () => {
     const projects = await ps.getProjects({ select: ['privacyInfo'] })
     const groups = getPrivacySummaryGroups(
       projects.map((project) =>
-        entry(project.id, project.privacyInfo.adversaries.promise.protects),
+        entry(
+          project.id,
+          project.privacyInfo.promise.protects,
+          project.privacyInfo.category.id,
+        ),
       ),
     )
 

@@ -17,7 +17,7 @@ import type {
  * A power sets a rung only if a user of the reference app cannot avoid it:
  * one the app lets them route around is described, not graded. It must also
  * be able to target a chosen user or chosen funds: pausing or rewriting
- * everything at once is a governance risk, which the risk summary covers.
+ * everything at once is a governance risk, which Sovereignty covers.
  * A power is the app's, not the protocol's, when the protocol's contracts
  * accept the action without it, so an app that anyone could build avoids it.
  * Its ladder then shows the protocol and the reference app apart. Where the
@@ -56,7 +56,7 @@ const FUNDS: Rung[] = [
   {
     label: 'Refused at entry, or public exit only',
     describe: (holders) =>
-      `${holders} can refuse a deposit, or block the private exit while the user can always withdraw publicly. No funds get stuck. The public exit shows where the funds came from and may need a tool other than the reference app.`,
+      `${holders} can refuse a deposit or the private exit. The user can still withdraw publicly, which can show where the funds came from and may need a tool other than the reference app.`,
   },
   {
     label: 'Frozen',
@@ -74,7 +74,7 @@ const DISCLOSURE: PrivacyComplianceStanding[] = [
   {
     label: 'One payment',
     description:
-      'The user can only reveal a single payment, or one withdrawal with its deposit.',
+      'The user can reveal a single payment, or one withdrawal with its deposit, without the rest.',
   },
   {
     label: 'One account, bounded',

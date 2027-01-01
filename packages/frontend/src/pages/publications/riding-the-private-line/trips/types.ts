@@ -1,16 +1,22 @@
-import type { PrivacyAdversaryId } from '@l2beat/config'
 import { v } from '@l2beat/validate'
 
-/** Config's labels, repeated here because importing config values breaks hydration. */
-export const WATCHERS: { id: PrivacyAdversaryId; name: string }[] = [
+/** The adversaries that the reviews rated on the day of the rides. */
+export type WatcherId = v.infer<typeof WatcherId>
+const WatcherId = v.enum([
+  'publicObserver',
+  'chainAnalyst',
+  'networkObserver',
+  'privilegedInsider',
+  'futureAdversary',
+])
+
+export const WATCHERS: { id: WatcherId; name: string }[] = [
   { id: 'publicObserver', name: 'Public observer' },
   { id: 'chainAnalyst', name: 'Chain analyst' },
   { id: 'networkObserver', name: 'Network observer' },
   { id: 'privilegedInsider', name: 'Privileged insider' },
   { id: 'futureAdversary', name: 'Future adversary' },
 ]
-
-const WatcherId = v.enum(WATCHERS.map(({ id }) => id))
 
 /** One kind of data on the map, drawn as a line. */
 export type Lane = v.infer<typeof Lane>

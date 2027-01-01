@@ -1,12 +1,12 @@
 import { definePrivacyCompliance } from '../../common/privacyCompliance'
-import { REFERENCE_APP } from './adversaries'
+import { REFERENCE_APP } from './parties'
 
 // @hinkal/common 0.4.1, the SDK the extension bundles.
 const SDK = 'https://unpkg.com/@hinkal/common@0.4.1/common/src/'
 
 export const hinkalCompliance = definePrivacyCompliance({
   description:
-    "There is no onchain screening. Hinkal's [documentation](https://hinkal-team.gitbook.io/hinkal/security-and-compliance/compliance) says it screens every deposit with Merkle Science and keeps re-screening depositors. The screening runs on Hinkal's servers: for the wallet services and relayers. The contracts accept any spend the user submits, but only Hinkal's SDK can create non-screened spends, not the reference app. With the enclave key Hinkal can view the notes of each hinkal wallet user, without the user's consent.",
+    "There is no onchain screening. Hinkal's [documentation](https://hinkal-team.gitbook.io/hinkal/security-and-compliance/compliance) says it screens every deposit with Merkle Science and keeps re-screening depositors. It says a flagged depositor can then withdraw only in public, to the depositing address. Hinkal's [privacy policy](https://hinkal.io/privacy-policy) names another screening company, Chainalysis. The documentation also describes a zero-knowledge screening proof, which the [published circuits](https://github.com/Hinkal-Protocol/Hinkal-Contracts-Circuits) do not contain. The contracts accept any spend the user submits. The reference app sends every spend through Hinkal's relayers. You can withdraw without them and their screening, for example with [our script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#withdraw).",
   privacy: [
     {
       rung: 1,
@@ -31,7 +31,7 @@ export const hinkalCompliance = definePrivacyCompliance({
   funds: [
     {
       rung: 1,
-      text: 'The contracts check no addresses and accept a spend its signer submits directly, so no one can block one.',
+      text: "The contracts check no addresses and accept a spend its signer submits directly, so no one can block a single user's spend.",
       source: {
         contract: 'HinkalHelper',
         title: 'Accepts a spend sent by its own signer, without a relayer',
@@ -41,7 +41,7 @@ export const hinkalCompliance = definePrivacyCompliance({
       rung: 2,
       layer: 'app',
       holders: [{ role: 'relayers', entity: 'Hinkal' }],
-      text: "Hinkal's relayers can refuse a spend, but the contract accepts one the user submits in public with Hinkal's SDK.",
+      text: "Hinkal's relayers can refuse a spend, but the contract accepts one that users submit themselves in public, for example with our script.",
       source: {
         title: 'Hinkal Wallet 0.0.66 sends every transaction to a relayer',
         url: REFERENCE_APP.url,

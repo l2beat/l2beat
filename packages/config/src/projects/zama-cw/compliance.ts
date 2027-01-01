@@ -5,7 +5,7 @@ const WRAPPER =
 
 export const zamaCwCompliance = definePrivacyCompliance({
   description:
-    "Each token's owner, controlled by the multisigs, can block users and check them against the underlying token's denylist, as cUSDC does with USDC's blacklist. It can also appoint a pauser that halts the token, and observers that decrypt all of its balances and amounts. No token has a pauser or an observer. ConfidentialSwap has its own compliance address, set at deployment. Issuers of underlying tokens like USDC can freeze a token's whole escrow. The Zama app also sends the connected address to Elliptic before each action, which a direct contract call skips. It also blocks the app or some of its features by the country of the user's IP address.",
+    "Each token's owner, controlled by the multisigs, can block users and check them against the underlying token's denylist, as cUSDC does with USDC's blacklist. It can also appoint a pauser that halts the token, and observers that decrypt all of its balances and amounts. No token has a pauser of its own or an observer. Shared pausers can halt all tokens at once. A compliance address set at deployment can decrypt every order and amount in ConfidentialSwap. Issuers of underlying tokens like USDC can freeze a token's whole escrow. Zama also has Elliptic screen the connected address before each action, which a direct contract call skips. It also blocks the app or some of its features by the country of the user's IP address.",
   disclosure: {
     tool: { name: 'Zama SDK', url: 'https://github.com/zama-ai/sdk' },
     level: 2,
@@ -18,7 +18,7 @@ export const zamaCwCompliance = definePrivacyCompliance({
   privacy: [
     {
       rung: 2,
-      holders: [{ role: 'governance multisigs', entity: 'Zama' }],
+      holders: [{ role: 'governance multisigs' }],
       text: 'The governance multisigs can appoint observers that decrypt all balances and amounts, and each decryption is a public Zama Gateway request naming the observer.',
       source: {
         title: 'Only the owner can appoint an observer',
@@ -29,7 +29,7 @@ export const zamaCwCompliance = definePrivacyCompliance({
   funds: [
     {
       rung: 3,
-      holders: [{ role: 'governance multisigs', entity: 'Zama' }],
+      holders: [{ role: 'governance multisigs' }],
       text: "Each token's owner, controlled by the governance multisigs, can block users, which freezes their balances.",
       source: {
         title: 'The owner can block any user',

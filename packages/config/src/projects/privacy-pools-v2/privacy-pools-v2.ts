@@ -12,11 +12,7 @@ import { formatBasisPoints } from '../../common/formatBasisPoints'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -31,14 +27,15 @@ import type {
   ProjectPrivacyToken,
 } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
+import { privacyPoolsV2Compliance } from './compliance'
 import {
   MONOREPO_COMMIT,
   MONOREPO_REPOSITORY,
-  privacyPoolsV2Adversaries,
+  privacyPoolsV2Advice,
+  privacyPoolsV2Parties,
   REFERENCE_APP,
-} from './adversaries'
-import { privacyPoolsV2Compliance } from './compliance'
-import { privacyPoolsV2RiskSummary } from './riskSummary'
+  RISK_NOTICE,
+} from './parties'
 
 const discovery = new ProjectDiscovery('privacy-pools-v2')
 
@@ -78,6 +75,7 @@ assert(
 )
 const rootLiveness = formatSeconds(
   discovery.getContractValue<number>('Keystore', 'keystoreRootLiveness'),
+  { fullUnit: true },
 )
 const ADMIN_ROLES = [
   'defaultAdmins',
@@ -131,7 +129,7 @@ export const privacyPoolsV2: BaseProject = {
   discoveryInfo: getDiscoveryInfo([discovery]),
   ossificationHistory: discovery.getOssificationHistory(SINCE_TIMESTAMP),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 spend proofs on BN254. The admin Safe can replace the verifiers and pause deposits and spends at once. Privacy Pools v2 opened to the public on 2026-10-20 after a capped beta. We are still early, so the ratings rest on the design and ignore the small anonymity set.`,
+    yellowWarning: `${BN254_ADVISORY} The pool checks Groth16 spend proofs on BN254. Whoever breaks the curve can forge withdrawals and empty the pool. The ${adminThreshold} multisig can replace the verifiers and pause deposits and spends at once.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -139,7 +137,7 @@ export const privacyPoolsV2: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger with private transfers, swaps and Aave yield inside the pool, where only deposits the ASP approves can be spent privately.',
+      'Hold ETH and tokens in a shielded balance, pay other users privately, swap and earn with Aave. Only deposits that 0xbow approves can be spent privately.',
     detailedDescription: readProjectMarkdown(
       'privacy-pools-v2',
       'detailedDescription',
@@ -153,6 +151,26 @@ export const privacyPoolsV2: BaseProject = {
     badges: [],
   },
   milestones: [
+    {
+      // Posted 09:42 UTC. The post says itself that it gives no evidence.
+      title: 'Researcher urges users to withdraw',
+      url: 'https://x.com/drakefjustin/status/2138571461627420929',
+      date: '2026-12-31T00:00:00Z',
+      description:
+        'Justin Drake posts a personal call to leave BN254 pools. He gives no public evidence.',
+      type: 'disclosure',
+    },
+    {
+      // v1 took no new deposits from 17:24 UTC. Website v1.10.1 (16:11 UTC)
+      // added "Move from v1", which v1.11.0 calls "Migrate from v1". The second
+      // verifier has no date.
+      title: '0xbow warns of the BN254 risk in v2',
+      url: RISK_NOTICE,
+      date: '2026-12-31T00:00:00Z',
+      description:
+        '0xbow ends deposits into v1 and says v2 carries the same risk until a second verifier is live.',
+      type: 'general',
+    },
     {
       // Website v1.0.0 CHANGELOG: "First public release of the Privacy Pools
       // v2 web app, live at https://privacypools.com". v1 moved to
@@ -174,7 +192,7 @@ export const privacyPoolsV2: BaseProject = {
       url: `${MONOREPO_REPOSITORY}/blob/${MONOREPO_COMMIT}/CHANGELOG.md`,
       date: '2026-10-20T00:00:00Z',
       description:
-        'From 2026-09-01 until this rotation, every verifier held a developer key, not the ceremony key.',
+        'Keys from a public ceremony replace single-contributor keys in use since 1 September 2026.',
       type: 'incident',
     },
     {
@@ -182,7 +200,7 @@ export const privacyPoolsV2: BaseProject = {
       // mainnet deposit in block 25893288, 2026-09-03 00:47 UTC. The v1 site
       // invited users with "deposits capped at $100 for now".
       title: 'Mainnet beta with a $100 deposit cap',
-      url: 'https://github.com/0xbow-io/privacy-pools-website/pull/232',
+      url: 'https://github.com/0xbow-io/privacy-pools-website-v2/blob/v1.0.0/config/environments.ts#L128-L133',
       date: '2026-09-03T00:00:00Z',
       description:
         'The production contracts take their first deposits, capped at $100 each by the ASP and the app.',
@@ -235,6 +253,7 @@ export const privacyPoolsV2: BaseProject = {
       },
     ],
   },
+  parties: privacyPoolsV2Parties(adminThreshold),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,
     referenceApp: REFERENCE_APP,
@@ -256,43 +275,19 @@ export const privacyPoolsV2: BaseProject = {
       sinceTimestamp: getSinceTimestamp(ASP_REGISTRY),
       extractor: 'privacyPoolsV2AspRootUpdated',
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'The admin Safe can instantly upgrade the PoolVault, which holds every deposit.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The release bundle loads by its hash and rebuilds from public source.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            "Reshields and cross-chain swaps run LI.FI's calldata, which the app checks only for its own deposit.",
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          "New deposits need the ASP's approval to be spent privately. The app offers only 0xbow's relayer.",
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
-      description:
-        "Contracts, circuits, SDK, relayer and website are public and build locally, the contracts under a Business Source License. The 27 verifiers rebuild from the circuit sources and ceremony keys, and the website's release bundle byte for byte.",
-    },
+    software:
+      'Contracts, circuits, relayer and website are public, the contracts under a Business Source License. The 27 verifiers and the release bundle match a rebuild.',
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
       PRIVACY_ATTRIBUTES.defi,
       PRIVACY_ATTRIBUTES.anyAmount,
     ],
-    adversaries: privacyPoolsV2Adversaries,
-    riskSummary: privacyPoolsV2RiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which deposit funds which withdrawal and who pays whom inside the pool, for deposits that 0xbow approves. Deposits and withdrawals are public.',
+    },
+    advice: privacyPoolsV2Advice,
     compliance: privacyPoolsV2Compliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown(

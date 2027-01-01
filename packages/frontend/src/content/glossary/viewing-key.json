@@ -1,0 +1,6 @@
+{
+  "term": "Viewing key",
+  "match": ["Viewing keys", "private viewing key"],
+  "definition": "A key that reads private payments and cannot spend them.",
+  "isSpicy": false
+}

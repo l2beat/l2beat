@@ -1,5 +1,7 @@
 These steps rebuild the Tornado Cash app that tornadocash.eth pins and recompute its IPFS hash, `bafybeifmo6ycfkp7ddcno6gfn6b2myawk3arvzu5effwjmzh2o2y7nfzx4`. They follow the DAO's [recipe](https://github.com/tornado-dao/tornado-ipfs-ui/tree/d2aa401746e1b1195ff692a051636b8c5c43d2e5) with two download fixes: Debian packages come from archive.debian.org, and kubo comes from its GitHub release, checked against the published sha512. The app's build steps run without network.
 
+On 21 December 2026 our build of commit `1d258f8ecdbe0c5240207233086a1a81c1cd499b` gave exactly this hash, which covers every file of the app. The npm packages and the proving key are inputs that we did not rebuild.
+
 1. Install Docker with BuildKit, the default since Docker 23. Save this `Dockerfile` in an empty directory:
 
 ```dockerfile
@@ -32,12 +34,13 @@ RUN --network=none yarn generate:lts
 RUN --network=none ipfs add --cid-version 1 --quieter --only-hash --recursive ./dist > ipfs_hash.txt && cat ipfs_hash.txt
 ```
 
-2. Build it. This takes about 4 minutes:
+2. Build it. This takes about 4 minutes and more than 3 GB of memory:
 
 ```bash
 docker build --platform linux/amd64 -t tornado-app-rebuild .
 docker run --rm --platform linux/amd64 --entrypoint cat tornado-app-rebuild /app/ipfs_hash.txt
 ```
 
-3. Compare the printed hash with the contenthash of tornadocash.eth in its [ENS records](https://app.ens.domains/tornadocash.eth?tab=records). They must be equal.
+3. To use the built files, run `docker create --name t tornado-app-rebuild && docker cp t:/app/dist ./dist && docker rm t`.
+4. Compare the printed hash with the contenthash of tornadocash.eth in its [ENS records](https://app.ens.domains/tornadocash.eth?tab=records). They must be equal.
 

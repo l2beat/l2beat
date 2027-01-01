@@ -2300,7 +2300,7 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       title: 'Virtual Starknet OS',
       proverSystemProject: ProjectId('stwo'),
       description:
-        'Proves correct execution of a single Starknet transaction against a recent finalized block, used for client-side proving (e.g. STRK-20 privacy pool actions). The Starknet OS only accepts client proof facts whose program hash is in its hardcoded allowlist, which contains this hash and the previous virtual OS hash.',
+        'Proves correct execution of a single Starknet transaction against a recent finalized block, used for client-side proving (e.g. STRK-20 privacy pool actions). The Starknet OS only accepts client proof facts whose program hash is in its hardcoded allowlist, which contains this hash and the previous virtual OS hash. It checks this hash and the block, not the proof itself. The sequencers of StarkWare check the proof.',
       programUrl:
         'https://github.com/starkware-libs/sequencer/tree/APOLLO-0.14.4-RC.8/crates/apollo_starknet_os_program/src/cairo/starkware/starknet/core/os',
       verificationStatus: 'successful',
@@ -2313,7 +2313,7 @@ Note: \`cargo prove vkey --elf <path-to-elf-file>\` prints a different SP1 vkey 
       title: 'Virtual Starknet OS',
       proverSystemProject: ProjectId('stwo'),
       description:
-        'Proves correct execution of a single Starknet transaction against a recent finalized block, used for client-side proving (e.g. STRK-20 privacy pool actions). The Starknet OS only accepts client proof facts whose program hash is in its hardcoded allowlist. This hash was the only allowlisted entry in the v0.14.3 OS and remains allowlisted alongside the newer virtual OS hash in the v0.14.4 OS.',
+        'Proves correct execution of a single Starknet transaction against a recent finalized block, used for client-side proving (e.g. STRK-20 privacy pool actions). The Starknet OS only accepts client proof facts whose program hash is in its hardcoded allowlist. This hash was the only allowlisted entry in the v0.14.3 OS and remains allowlisted alongside the newer virtual OS hash in the v0.14.4 OS. It checks this hash and the block, not the proof itself. The sequencers of StarkWare check the proof.',
       programUrl:
         'https://github.com/starkware-libs/sequencer/tree/APOLLO-0.14.3-RC.11/crates/apollo_starknet_os_program/src/cairo/starkware/starknet/core/os',
       verificationStatus: 'successful',

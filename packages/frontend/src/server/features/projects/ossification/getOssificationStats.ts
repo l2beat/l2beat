@@ -1,8 +1,4 @@
-import type {
-  ExitWindowRisk,
-  ProjectPrivacyInfo,
-  ProjectScalingRisks,
-} from '@l2beat/config'
+import type { ExitWindowRisk, ProjectScalingRisks } from '@l2beat/config'
 import type { OssificationResult } from '@l2beat/shared/frontend'
 import { UnixTime } from '@l2beat/shared-pure'
 import { calculateExposure, type Exposure } from './calculateExposure'
@@ -24,7 +20,7 @@ export interface OssificationStats {
   /** Null without a value series or with unverified contracts */
   exposure: Exposure | null
   valueSource: OssificationValueSource | null
-  /** Absent for DeFi, which has no exit window in config yet */
+  /** Only scaling projects have an exit window rating. */
   exitWindow?: OssificationExitWindow
   timeline: OssificationTimeline
 }
@@ -51,7 +47,6 @@ interface OssificationTimeline {
 
 export interface OssificationStatsProject extends OssificationSeriesProject {
   scalingRisks?: ProjectScalingRisks
-  privacyInfo?: ProjectPrivacyInfo
 }
 
 export async function getOssificationStats(
@@ -95,12 +90,9 @@ export async function getOssificationStats(
 function getExitWindow(
   project: OssificationStatsProject,
 ): OssificationExitWindow | undefined {
-  const risk = project.scalingRisks
-    ? (project.scalingRisks.stacked ?? project.scalingRisks.self).exitWindow
-    : project.privacyInfo?.exitWindow
-  if (!risk) {
-    return undefined
-  }
+  if (!project.scalingRisks) return undefined
+  const { stacked, self } = project.scalingRisks
+  const risk = (stacked ?? self).exitWindow
   const { value, sentiment, description, warning, regular, orderHint } = risk
   return { value, sentiment, description, warning, regular, orderHint }
 }

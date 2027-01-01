@@ -26,16 +26,18 @@ export function PrivacyMethodologyPage({
     <PublicationLayout publication={publication} wide {...props}>
       <Section>{sections.intro}</Section>
       <PoolLensFigure data={figures} />
+      <Section>{sections.parties}</Section>
       <Section>{sections.ratings}</Section>
+      {/* What project steps link, before the rules that only raters need. */}
+      <Section>{sections.advice}</Section>
+      <Section>{sections.limits}</Section>
       <CrowdFigure />
-      <Section>{sections.adversaries}</Section>
-      <Section>{sections.ipHidingRoutes}</Section>
       <Section>{sections.referenceApp}</Section>
       <Section>{sections.categories}</Section>
       <CategoryMachinesFigure data={figures} />
       <Section>{sections.columns}</Section>
-      {/* Not part of the framework: the habits project steps link. */}
-      <Section>{sections.advice}</Section>
+      {/* Reference for the steps of project pages. */}
+      <Section>{sections.ipHidingRoutes}</Section>
     </PublicationLayout>
   )
 }

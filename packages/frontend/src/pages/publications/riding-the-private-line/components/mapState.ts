@@ -1,16 +1,16 @@
-import type { PrivacyAdversaryId } from '@l2beat/config'
+import type { WatcherId } from '../trips/types'
 
 export type Selection =
   | { type: 'stop'; id: string; ghost: boolean }
   | { type: 'place'; id: string }
   | { type: 'step'; id: string; number: number }
-  | { type: 'watcher'; id: PrivacyAdversaryId }
+  | { type: 'watcher'; id: WatcherId }
 
 export interface MapState {
   trip: number
   comparison?: number
   // Keep the filter while inspecting individual stops and switching trips.
-  watcher?: PrivacyAdversaryId
+  watcher?: WatcherId
   selected?: Selection
 }
 

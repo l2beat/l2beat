@@ -1,4 +1,3 @@
-import type { PrivacyAdversaryId } from '@l2beat/config'
 import type { ReactNode } from 'react'
 import { cn } from '~/utils/cn'
 import { DOT_SEPARATOR } from '~/utils/dotSeparator'
@@ -8,7 +7,14 @@ import {
   type TripMap,
 } from '../trips/compareTrips'
 import { getReceived, WATCHERS } from '../trips/trips'
-import type { LaneUse, Place, Stop, Trip, Verdict } from '../trips/types'
+import type {
+  LaneUse,
+  Place,
+  Stop,
+  Trip,
+  Verdict,
+  WatcherId,
+} from '../trips/types'
 import type { Selection } from './mapState'
 import { VERDICT_TEXT, VerdictDot, WatchMarkIcon } from './marks'
 
@@ -150,7 +156,7 @@ function WatcherDetails({
 }: {
   trip: Trip
   other: Trip | undefined
-  id: PrivacyAdversaryId
+  id: WatcherId
   name: string
 }) {
   const verdict = trip.verdicts[id]

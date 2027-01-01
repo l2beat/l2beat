@@ -380,7 +380,7 @@ export const aztecnetworkv6: ScalingProject = {
           tokens: [token],
           ...ESCROW.CANONICAL_ADD_TA,
           description:
-            'Escrow of [zk.money](/privacy/projects/zkmoneyv6). Each withdrawal needs a proven Aztec message and a signature from a registered AWS Nitro enclave.',
+            'Escrow of [zk.money](/privacy/projects/zkmoneyv6). Each withdrawal needs a proven Aztec message and a signature from a registered AWS Nitro enclave. Anyone can freeze the escrow once Aztec moves to a new rollup. It then pays only refunds and withdrawals proven before.',
         }),
       ),
     ],

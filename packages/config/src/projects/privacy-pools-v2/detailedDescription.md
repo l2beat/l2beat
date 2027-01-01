@@ -1,47 +1,63 @@
-Privacy Pools v2 by 0xbow lets you deposit ETH, USDC or USDT, then send, swap, earn Aave yield and withdraw without a visible link to the deposit. Only deposits that 0xbow's association set provider (ASP) approves can be spent privately. Depositors, recipients, amounts and timing at the pool's edges stay public.
+You deposit ETH, USDC or USDT and earn yield on Aave. When you send, swap or withdraw, the proof hides which deposit you spent.
 
-Users trust 0xbow, which runs the ASP, the only relayer and the website, and a multisig that can upgrade every core contract without delay. The ASP can withhold or revoke approval for any deposit. Users also trust Aave, which holds the assets behind the yield shares. Exiting is permissionless: a note's owner can ragequit it from the vault, losing their privacy, unless that multisig blocks it.
+0xbow runs the website and the only relayer in the app. As the association set provider (ASP) it also keeps a list of deposits that can move privately, the approved list. Your deposit goes into Aave and the pool holds yield shares for it.
+
+### BN254 risk
+
+0xbow plans a second verifier, an enclave that checks each transaction on its own. It [tells users](https://0xbow.io/blog/pqai-update-privacy-pools-v1-deposits-frozen-v2-migration-live) who want to avoid the risk from BN254 to withdraw to their own wallet until then.
 
 ### Architecture
 
-A note is a private record of value in one asset, owned by an Ethereum address and carrying the label of its deposit. The PoolVault holds all assets and a state tree of note commitments and spent nullifiers. The Keystore holds each account's registration: a hash of its nullifying key, its auth policy and an X25519 viewing public key. The ASPRegistry holds the latest root of the approved labels. USDC, USDT and ETH enter as yield shares, ppUSDC, ppUSDT and ppETH, which wrap Aave v3 deposits.
+A note is a private record of value in one asset, owned by an Ethereum address. The PoolVault holds all assets and the tree of note hashes (state tree).
 
 ### Labels
 
-Each deposit gets a label, a private ID that every note created from those funds inherits. Only the depositor and the ASP, and in some cases the recipient, can tie a label to its deposit. Notes from different deposits never merge. The [approved list](#privacy-approved-list), controlled by the ASP, determines which labels can be spent privately.
+Each deposit gets a label, a private ID that every note made from those funds inherits. The [approved list](#privacy-approved-list) contains hashes of approved labels and decoys. 0xbow can decrypt which deposit a label belongs to. A payee sees the label and can often infer the deposit from past lists.
 
 ### Flow
 
-1. **Register.** Two transactions from your wallet add your account to the Keystore and publish your viewing public key.
-2. **Shield.** You deposit through the Entrypoint. USDC, USDT and ETH pass through a PPRouter that supplies Aave and deposits the shares. Your address, asset and amount are public, and the data that ties the deposit to its label goes onchain encrypted to the ASP.
-3. **Approval.** The ASP screens the depositor, adds the label's hash to its list and posts the root onchain, with the list on IPFS.
-4. **Send.** A transact proof spends your notes and creates one for the recipient, encrypted to their viewing key and published onchain, plus change for you. An unregistered recipient gets a claim link instead. 0xbow's relayer submits the proof and takes its fee as a public withdrawal.
-5. **Withdraw.** The relayer pays any address, minus its fee. Change stays as a note.
+1. **Register**: Two transactions add your account and your public viewing key to the Keystore.
+2. **Deposit**: A router contract supplies your assets to Aave and deposits the shares. Your address and the amount are public.
+3. **Approval**: 0xbow [says](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/config/landing-content.tsx#L45) this often takes an hour. It can take [more than a week](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#approval-times).
+4. **Send**: Your proof spends notes and returns change. The payee gets one encrypted note per label. The relayer's fee is public and shows the asset.
+5. **Withdraw**: The relayer submits your proof. The router redeems the shares and pays your chosen address, minus the fee. A withdrawal reveals asset and amount.
+
+### Payments
+
+The app takes a payee's viewing key from 0xbow's feed [without checking it](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/services/viewing-key-cache.ts#L288-L324) against the Keystore. With a false key 0xbow could read the payment. Swapping into another asset first gives your funds a new label, which the payee cannot tie to your first deposit.
+
+To pay someone without an account, you send them a claim link. Until they use it, neither of you can move the funds.
 
 ### Keys
 
-All keys derive from one signature of the user's wallet. Contract wallets and signers that cannot sign the same way twice can use a passkey instead. The derived account key can be exported from the app. Sharing the viewing private key reveals every incoming note, a receipt reveals one payment. The revocable key can be rotated, and the old one stays valid for {{rootLiveness}}.
+All keys come from one wallet signature or a passkey. The app exports the signature as your account key, which signs in without a wallet. If you replace the key that authorizes your spends, the old one stays valid for {{rootLiveness}}.
+
+Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#payments-that-need-a-backup) if you request payment without a registered viewing key or leave "Include my wallet address" unchecked.
 
 ### App
 
-The rated app is the website's v1.10.0 release bundle, loaded by its CID. It reads the chain from public endpoints, PublicNode on Ethereum, unless the user sets an endpoint per chain. 0xbow also hosts the app at privacypools.com, which reads the chain from Alchemy under 0xbow's key. The app downloads the pool's events whole from the ASP but offers only 0xbow's relayer. Its connection settings route requests through Nym, or through Tor with a gateway the user runs. Three chain reads and the route's client code, served by jsDelivr, bypass the route. Privacy Pools v2 is deployed on BNB Chain, Citrea, Optimism, Base, Arbitrum and Robinhood Chain, which ETHBEAT does not track.
+The rated app is the website's release bundle v1.11.0, loaded by its IPFS hash. On privacypools.com you blend in with more visitors, but 0xbow can change the page and take your account key and funds.
+
+The app reads the chain from public endpoints, on Ethereum from PublicNode. You can set your own.
 
 ### Swaps and yield
 
-The yield shares keep a fixed share count while their value grows, so the share count encodes the exchange rate on the deposit day. Withdraw-and-swap sends the withdrawn asset through LI.FI to another token or chain, with the route bound into the proof. A reshield swaps into another pool asset and deposits again in the same transaction, as a fresh deposit that needs approval again.
+A swap into another pool asset withdraws, trades and deposits again in one transaction. The new deposit needs its own approval.
 
-### Exits
+Losses in the Aave reserve affect the shares.
 
-**Ragequit.** The note's current owner can take out its full value, approved or not, directly from the vault, also while it is paused. It publishes the owner, the amount, the label and the commitment, which names the transaction that created the note.
+### Recovery
 
-**Claim link.** A payment to an unregistered address can only be claimed with the link the payer holds. Until then the funds can neither move nor exit.
+Keep the downloaded release, your account key and the phrase of the wallet you deposited from. Save your notes again after each deposit.
 
-**Relaying.** The contracts accept a proof from any address, and no relayer can change its recipient. A relayer other than 0xbow's needs the user's own build of the website or another client.
+Without 0xbow's servers a new browser needs your notes backup and an RPC endpoint that serves old logs. Free endpoints often refuse such requests. [A script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#public-exit-without-0xbow) does the same with the wallet's private key in place of the backup.
+
+For a **direct withdrawal** without the relayer, anyone can submit your proof, which fixes the recipient. This takes [0xbow's SDK](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#private-withdrawal-without-0xbow) and the last approved list.
+
+### Ragequit
+
+The public exit (**ragequit**) pays out a note's full value in shares without approval, even during a pause. The app then turns the shares into ETH. Everyone sees your address, the amount, the label and the transaction that made the note.
 
 ### Fees
 
-Deposits pay no vetting fee, though the multisig can [set one](#upgrades-and-governance). The relayer quotes its fee per request and takes it from the sent or withdrawn asset. You accept the fee before sending, and the relayer cannot raise it. The yield shares keep {{yieldFee}} of the Aave yield for 0xbow.
-
-### Anonymity set
-
-One vault holds every asset, but a withdrawal names its asset. The set is therefore the ASP-approved deposits of that asset whose notes hold at least the withdrawn amount. Notes that transfers and reshields created from them count too. We count every depositor of the asset, approved or not.
+Deposits pay no vetting fee today. The yield shares keep {{yieldFee}} of the Aave yield for the multisig.

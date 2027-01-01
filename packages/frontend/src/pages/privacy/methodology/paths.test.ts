@@ -1,7 +1,7 @@
 import {
   ADVICE_ANCHORS,
   PRIVACY_METHODOLOGY_URL,
-} from '@l2beat/config/build/common/privacyAdversaries'
+} from '@l2beat/config/build/common/privacyAdvice'
 import { expect } from 'earl'
 import { PRIVACY_METHODOLOGY_PATH, PRIVACY_ROUTES_ANCHOR } from './paths'
 

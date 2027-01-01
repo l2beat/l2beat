@@ -1,5 +1,13 @@
 {
   "term": "RPC (Remote Procedure Call)",
-  "definition": "A protocol that a program uses to request a service from a program located on another computer in a network without having to understand the network details.",
+  "match": [
+    "RPC",
+    "RPCs",
+    "RPC endpoint",
+    "RPC endpoints",
+    "RPC provider",
+    "RPC providers"
+  ],
+  "definition": "A server that answers questions about the blockchain and passes on transactions. Wallets and apps use one unless you run your own node. It sees what you ask for and from which IP address.",
   "isSpicy": false
 }

@@ -7,20 +7,16 @@ import {
 } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
+import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { zamaCwAdversaries } from './adversaries'
 import { zamaCwCompliance } from './compliance'
-import { zamaCwRiskSummary } from './riskSummary'
+import { zamaCwAdvice, zamaCwParties } from './parties'
 
 const discovery = new ProjectDiscovery('zama-cw')
 
@@ -163,9 +159,35 @@ assert(
 // Shamir sharing of degree t: t + 1 operators reconstruct the FHE key.
 const kmsKeyThreshold =
   discovery.getContractValue<number>('ProtocolConfig', 'getMpcThreshold') + 1
+// The trusted setup entry describes the reference string with ID 0x05…01.
+assert(
+  BigInt(
+    discovery.getContractValue<string>(
+      'eth:0xf102cC9A9D2174630c394f5b7B7D63104E348daa',
+      'getActiveCrsId',
+    ),
+  ) ===
+    (5n << 248n) + 1n,
+  'A new reference string is active: update the trusted setup entry.',
+)
 const multisigAStats = discovery.getMultisigStats('ZamaGovMultisigA')
 const multisigBStats = discovery.getMultisigStats('ZamaGovMultisigB')
 const defiMultisigStats = discovery.getMultisigStats('ZamaDeFiMultisig')
+
+const coreSigners = discovery.getContractValue<string[]>(
+  'ZamaGovMultisigB',
+  '$members',
+)
+const defiSigners = discovery.getContractValue<string[]>(
+  'ZamaDeFiMultisig',
+  '$members',
+)
+assert(
+  coreSigners.length === defiSigners.length &&
+    coreSigners.every((signer) => defiSigners.includes(signer)) &&
+    multisigBStats === defiMultisigStats,
+  'Zama core and DeFi signers or thresholds diverged. Review governance.',
+)
 // Batchers of retired generations carry a V1 or V2 suffix and stay paused.
 const batcherMinAges = discovery
   .getContracts()
@@ -183,15 +205,23 @@ assert(
   'Vault batchers differ in minimum batch age: update the vaults text.',
 )
 const minBatchAgeHours = Math.round(batcherMinAges[0] / 3600)
+assert(
+  discovery.getContractValue<string[]>('ConfidentialSwap', 'marketMakerAC')
+    .length === 1,
+  'The number of approved market makers changed: update the swaps text.',
+)
 const gatewaySafeStats = discovery.getMultisigStats('SafeL2')
-const aclPauserCount = discovery.getContractValue<string[]>(
-  'PauserSet',
-  'pausers',
-).length
-const gatewayPauserCount = discovery.getContractValue<string[]>(
-  'GatewayPauserSet',
-  'pausers',
-).length
+const [aclPausers, gatewayPausers] = ['PauserSet', 'GatewayPauserSet'].map(
+  (name) =>
+    discovery
+      .getContractValue<ChainSpecificAddress[]>(name, 'pausers')
+      .map((pauser) => ChainSpecificAddress.address(pauser))
+      .sort(),
+)
+assert(
+  aclPausers.join() === gatewayPausers.join(),
+  'The Ethereum and Gateway pausers differ: update the pauser texts.',
+)
 
 function formatZama(wei: string): string {
   return (Number(BigInt(wei) / 10n ** 14n) / 10_000).toString()
@@ -278,13 +308,10 @@ export const zamaCw: BaseProject = {
     unverifiedContracts: [],
   },
   display: {
-    description:
-      'Confidential amounts for ERC-20 tokens on Ethereum: wrappers that encrypt balances and transfer amounts with FHE, decrypted by a committee of KMS operators.',
+    description: `Wrap ERC-20 tokens on Ethereum to hide your balance and payment amounts. Any ${kmsKeyThreshold} of ${kmsSignerCount} operators together can decrypt them.`,
     detailedDescription: readProjectMarkdown('zama-cw', 'detailedDescription', {
       kmsThreshold,
       kmsSignerCount,
-      kmsKeyThreshold,
-      coprocessorThreshold,
       coprocessorSignerCount,
       minBatchAgeHours,
       inputPrice,
@@ -368,6 +395,17 @@ export const zamaCw: BaseProject = {
     associatedTokens: [],
     warnings: [],
   },
+  parties: zamaCwParties({
+    kmsKeyThreshold,
+    kmsThreshold,
+    kmsSignerCount,
+    coprocessorThreshold,
+    coprocessorSignerCount,
+    pauserCount: aclPausers.length,
+    multisigA: multisigAStats,
+    multisigB: multisigBStats,
+    gatewayMultisig: gatewaySafeStats,
+  }),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.confidentialAmounts,
     referenceApp: {
@@ -376,23 +414,23 @@ export const zamaCw: BaseProject = {
       since: '2026-10-09',
       delivery: { type: 'hosted' },
       // Vercel deployment id of the served app, the data-dpl-id of its served HTML.
-      build: 'dpl_2BCFBbZoXNXLSnrbXLrzkZXYHCdG',
-      checked: '2026-12-29',
+      build: 'dpl_2oruv9hf4Y9RAWtRWL1Z2Ra7Wskp',
+      checked: '2026-12-31',
       checkedApps: [
         {
           name: 'Zerion',
           icon: 'zerion',
           finding:
-            "Decrypts the user's confidential balances on Zerion's servers, so Zerion sees every amount the user reveals.",
+            "Decrypts your confidential balances on Zerion's servers. Zerion sees every amount you reveal.",
           fix: 'Decrypt balances on the device under a key only the device holds.',
           source:
-            'https://github.com/zeriontech/zerion-wallet-extension/blob/f6d7b5bd0326fb641e5d4a0f8609e1c2346a5910/docs/adr/0007-signed-permits-live-in-storage-session.md#L5',
+            'https://github.com/zeriontech/zerion-wallet-extension/blob/f6d7b5bd0326fb641e5d4a0f8609e1c2346a5910/docs/adr/0007-signed-permits-live-in-storage-session.md?plain=1#L5',
         },
         {
           name: 'Bron',
           icon: 'bron',
           finding:
-            "Ties the wallet to the user's name and email in a Bron account, which its store listing says Bron shares with other companies.",
+            'Ties your wallet to a Bron account with your name and email. Its store listing says that Bron shares them with other companies.',
           fix: 'Let users create and use a wallet without giving a name or email.',
           source:
             'https://play.google.com/store/apps/datasafety?id=org.bron.mobile',
@@ -407,32 +445,8 @@ export const zamaCw: BaseProject = {
       description:
         'Only amounts are hidden. Every transfer names its sender and recipient.',
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description: `Zama's governance multisigs can instantly upgrade every wrapper, and ${kmsThreshold} of ${kmsSignerCount} KMS signers can release any amount.`,
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            'Zama serves the app at each visit, and no wallet can show the amount of a confidential transfer it asks to sign.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            "A swap's minimum output comes from Zama's quote, so a low quote lets the market maker settle low.",
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason: `Every unwrap needs a decryption signed by ${kmsThreshold} of ${kmsSignerCount} KMS operators, and every input needs ${coprocessorThreshold} of ${coprocessorSignerCount} coprocessors.`,
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description: "Zama's app is closed source.",
-    },
+    software:
+      "Zama's app is closed source. The software of the coprocessors and the decryption operators is not public.",
     attributes: [
       PRIVACY_ATTRIBUTES.fhe,
       PRIVACY_ATTRIBUTES.privateAmounts,
@@ -440,16 +454,14 @@ export const zamaCw: BaseProject = {
       {
         ...PRIVACY_ATTRIBUTES.defi,
         description:
-          'Deposits into Morpho vaults and swaps between confidential tokens, with encrypted amounts.',
+          'Deposits into yield vaults and swaps between confidential tokens, with encrypted amounts.',
       },
     ],
-    adversaries: zamaCwAdversaries(kmsKeyThreshold, kmsSignerCount),
-    riskSummary: zamaCwRiskSummary({
-      kmsSignerCount,
-      kmsKeyThreshold,
-      coprocessorThreshold,
-      coprocessorSignerCount,
-    }),
+    promise: {
+      protects: 'amount',
+      text: 'Hides your balance and the amounts you send. Senders, recipients and every wrap and unwrap amount are public.',
+    },
+    advice: zamaCwAdvice,
     compliance: zamaCwCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('zama-cw', 'upgradesAndGovernance', {
@@ -457,10 +469,30 @@ export const zamaCw: BaseProject = {
         multisigBStats,
         defiMultisigStats,
         gatewaySafeStats,
-        aclPauserCount,
-        gatewayPauserCount,
+        pauserCount: aclPausers.length,
       }),
     },
+  },
+  zkCatalogInfo: {
+    creator: 'Zama',
+    techStack: {
+      zkVM: [
+        ZK_CATALOG_TAGS.Other.TfheZkPok,
+        ZK_CATALOG_TAGS.curve['BLS12-446'],
+      ],
+    },
+    proofSystemInfo: readProjectMarkdown('zama-cw', 'proofSystemInfo', {
+      coprocessorThreshold,
+      coprocessorSignerCount,
+    }),
+    trustedSetups: [
+      {
+        proofSystem: ZK_CATALOG_TAGS.Other.TfheZkPok,
+        ...TRUSTED_SETUPS.ZamaInputProofs,
+      },
+    ],
+    // Coprocessors check the proofs offchain.
+    verifierHashes: [],
   },
   permissions: discovery.getDiscoveredPermissions(),
   contracts: {

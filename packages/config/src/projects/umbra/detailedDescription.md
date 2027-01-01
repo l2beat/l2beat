@@ -1,18 +1,32 @@
-Umbra Cash is a stealth-address protocol that lets anyone pay the user at a fresh address, so the payment does not identify them as its recipient. The user registers once, and payers find their keys in a public registry. Payer, amount and token stay public, and so does where the funds go next.
+With Umbra you register once and receive each payment at a fresh address. The payment does not name your registered address.
 
-Users trust ScopeLift, which hosts the app, runs its indexer and relays token withdrawals. The contracts are immutable, and their owner can only set a fee on new payments. Onchain, leaving needs no one: ETH lands at the stealth address itself, and any account can relay a token withdrawal.
+ETH lands directly at this fresh address, called a stealth address. Only a key derived from your wallet signature can spend it. ScopeLift hosts the app and indexes the payments.
 
 ### Flow
 
-1. **Register.** The app derives a spending and a viewing key from a wallet signature and publishes the public keys in the StealthKeyRegistry.
-2. **Pay.** The payer's app derives a fresh stealth address from those keys and pays through the Umbra contract. ETH goes straight to the address, tokens wait in the contract. An event publishes the address with a secret only the viewing key decrypts.
-3. **Scan.** The recipient's app fetches every payment since registration and decrypts each locally.
-4. **Withdraw.** ETH leaves in a plain transfer that pays its own gas. Tokens leave through a relayer, which pays the gas for a fee against the recipient's signature.
+1. **Register**: The app derives spending and viewing keys from your wallet signature. The StealthKeyRegistry stores their public keys next to your address.
+2. **Pay**: The payer looks up those keys, derives a fresh address and pays it through Umbra. An event announces the address and an encrypted secret.
+3. **Scan**: Your app downloads the announcements since your registration and tests them locally with your viewing key.
+4. **Withdraw**: Your app signs a transfer from the stealth address and sends it through your wallet's RPC. The gas comes out of the payment.
 
 ### App
 
-The app is built from public source, while its indexer and relayer API are closed. It finds payments through the indexer, relays token withdrawals through the API and checks every address it handles with its mainnet RPC, Alchemy. The app warns before withdrawals to registered, named or otherwise known addresses. A local build can leave the indexer out and read the chain from the user's own node. It sends Reown the address of the user's wallet, and building it needs a WalletConnect project id and L2 subgraph URLs. The [privacy policy](https://app.umbra.cash/privacy) keeps IP logs for up to 90 days.
+Your wallet's RPC provider sees your address, your stealth addresses and the withdrawal. The connect dialog, made by Reown, sends your address there. Tor hides your IP from these services.
+
+### Your own node
+
+Your own node can replace your wallet's RPC provider. The requests to ScopeLift remain. The node's peers see your IP address, unless it runs behind an IP-hiding route.
+
+### Recovery
+
+Save the phrase of the wallet you registered with. Its signature gives the key of every payment. Advanced mode shows the private key of each payment, which any wallet can import. Without the app, [a script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/umbra/verificationSteps-recovery.md#withdraw-with-only-an-rpc) finds your payments through a public RPC and derives their keys in minutes.
+
+You can also [build the reviewed source](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/umbra/verificationSteps-recovery.md#build-the-app-yourself) with your own RPC endpoints.
+
+### Tokens
+
+Tokens wait in the Umbra contract until the stealth key signs a withdrawal. The app sends that withdrawal only through ScopeLift's relayer, which learns the stealth address and takes a fee in the token. Without the relayer, export the key, add ETH from an address with no link to you and call `withdrawToken`. Avoid tokens that take a fee on transfer or change balances.
 
 ### Fees
 
-Each payment through the Umbra contract pays the owner's ETH toll, {{toll}}. Token withdrawals through the relayer pay its fee in the withdrawn token, and ETH withdrawals pay only gas.
+Each payment through the Umbra contract pays the owner's toll, now {{toll}}.

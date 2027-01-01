@@ -10,11 +10,7 @@ import { formatBasisPoints } from '../../common/formatBasisPoints'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -24,11 +20,13 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { privacyPoolsAdversaries } from './adversaries'
 import { privacyPoolsCompliance } from './compliance'
-import { privacyPoolsRiskSummary } from './riskSummary'
+import { privacyPoolsAdvice, privacyPoolsParties } from './parties'
 
 const discovery = new ProjectDiscovery('privacy-pools')
+
+const SHUTDOWN_URL =
+  'https://0xbow.io/blog/pqai-update-privacy-pools-v1-deposits-frozen-v2-migration-live'
 
 const PRIVACY_POOLS_DEPOSIT_EVENT =
   '0xe3b53cd1a44fbf11535e145d80b8ef1ed6d57a73bf5daa7e939b6b01657d6549'
@@ -82,7 +80,7 @@ export const privacyPools: BaseProject = {
   statuses: {
     yellowWarning: undefined,
     redWarning: {
-      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254, and the pools and their verifiers are immutable, so anyone who can break the curve can forge withdrawals. The multisig can upgrade the Entrypoint, not the pools.`,
+      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254. No one can change the pools or their verifiers. Whoever breaks the curve can forge withdrawals and empty the pools. 0xbow [asks every user to leave](${SHUTDOWN_URL}).`,
     },
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -90,7 +88,7 @@ export const privacyPools: BaseProject = {
   },
   display: {
     description:
-      'A privacy pool system for any amount, where only centrally approved deposits can be withdrawn privately.',
+      'A privacy pool for deposits of any amount. Its operator 0xbow is closing it. You can still withdraw approved deposits privately.',
     detailedDescription: readProjectMarkdown(
       'privacy-pools',
       'detailedDescription',
@@ -98,7 +96,7 @@ export const privacyPools: BaseProject = {
     ),
     links: {
       websites: ['https://v1.privacypools.com'],
-      documentation: ['https://docs.privacypools.com'],
+      documentation: ['https://docs.privacypools.com/introduction/v1-vs-v2'],
       repositories: [
         'https://github.com/0xbow-io/privacy-pools-core',
         'https://github.com/0xbow-io/privacy-pools-website',
@@ -107,6 +105,28 @@ export const privacyPools: BaseProject = {
     badges: [],
   },
   milestones: [
+    {
+      // Posted 09:42 UTC. The post says itself that it gives no evidence.
+      title: 'Researcher urges users to withdraw',
+      url: 'https://x.com/drakefjustin/status/2138571461627420929',
+      date: '2026-12-31T00:00:00Z',
+      description:
+        'Justin Drake posts a personal call to leave BN254 pools. He gives no public evidence.',
+      type: 'disclosure',
+    },
+    {
+      // The multisig raised minimumDepositAmount to 1,000,000 ETH and to
+      // similar amounts in ten other pools in block 26751730 (17:24 UTC, tx
+      // 0x854d103f…76fe), and in DAI, BOLD and USD1 in block 26752303 (19:19
+      // UTC, tx 0x34cc9b65…003f). Website
+      // v2.18.0 turned its deposits off the same day.
+      title: '0xbow closes v1 to new deposits',
+      url: SHUTDOWN_URL,
+      date: '2026-12-31T00:00:00Z',
+      description:
+        '0xbow ends deposits because of the BN254 warning and asks every user to withdraw or move to v2.',
+      type: 'general',
+    },
     // Both incidents fall on the day 0xbow fixed a key-entropy bug in its v1
     // SDK (bounty to z0r0zzz on @0xprivacypools, fix in website v2.12.0 on
     // 2026-03-19). 0xbow has not explained either root, so the texts stay
@@ -195,6 +215,7 @@ export const privacyPools: BaseProject = {
       },
     ],
   },
+  parties: privacyPoolsParties(multisigStats),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.pool,
     referenceApp: {
@@ -210,7 +231,7 @@ export const privacyPools: BaseProject = {
           hash: '365e8626febaadec737e8fef2f9a33597e3a957128ee98048f7d58bd12bde35b',
         },
         rebuild:
-          'https://github.com/AmbireTech/extension/blob/0dad3307d6e839bb04964b501e773e55bf723f4e/.github/workflows/build-extensions.yml',
+          'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-build.md',
       },
       version: '7.3.2',
       source: {
@@ -222,16 +243,16 @@ export const privacyPools: BaseProject = {
           name: 'v1.privacypools.com',
           icon: 'privacy-pools',
           finding:
-            "0xbow serves the website anew at each visit, so a changed build could read the user's recovery phrase.",
-          fix: 'Serve each build under an onchain pin, such as an ENS contenthash, so every code change shows onchain.',
+            '0xbow can change the page at any visit and read your recovery phrase.',
+          fix: 'Put each release on IPFS with a build recipe that gives the same hash.',
           source: 'https://v1.privacypools.com',
-          checked: '2026-12-29',
+          checked: '2026-12-31',
         },
         {
           name: 'Cloaked web app',
           icon: 'cloaked',
           finding:
-            'Its relay submits both the deposit and the withdrawal, and Cloaked keeps which belong together.',
+            'Its relay submits both your deposit and your withdrawal. Cloaked records which belong together.',
           fix: 'Track notes on the device and send withdrawals to a relayer with no tie to the Cloaked account.',
           source: 'https://clkd.xyz/docs/privacy',
           checked: '2026-12-29',
@@ -239,16 +260,16 @@ export const privacyPools: BaseProject = {
         {
           name: 'moneysurfer',
           finding:
-            'Resumes each sync where its last run stopped, so the RPC can tie the deposit run to the withdrawal run across IPs.',
+            'Resumes each sync where the last one stopped. The RPC can match your deposit session to your withdrawal session, even from another IP address.',
           fix: "Start every sync at the pool's deployment block.",
           source:
-            'https://github.com/microprivacy/moneysurfer/blob/82ee3fab36e02c4c0018d3f7a095bfb9fd737b25/src/v1/chain.ts#L456-L493',
+            'https://github.com/microprivacy/moneysurfer/blob/da38fee9516eb2d864df7839b357f5eca1684b77/src/v1/chain.ts#L456-L493',
         },
         {
           name: 'kohaku-cli',
           icon: 'kohaku-cli',
           finding:
-            'Its release rebuilds from public source, but it cannot withdraw deposits made on v1.privacypools.com. It withdraws only through its own paymaster contract, which marks each withdrawal onchain as made with this app.',
+            "Withdraws only through Kohaku's paymaster, which Ambire also offers. This shows onchain. Few of the ETH pool's withdrawals go that way.",
           fix: 'Offer the relayers Ambire uses as a withdrawal path.',
           source:
             'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/plugins.ts#L252-L256',
@@ -275,38 +296,14 @@ export const privacyPools: BaseProject = {
       sinceTimestamp: UnixTime(ENTRYPOINT.sinceTimestamp),
       extractor: 'privacyPoolsRootUpdated',
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.noneOnAction,
-          description:
-            'The Privacy Pools multisig can instantly upgrade the Entrypoint, which handles every deposit and relayed withdrawal, while ragequit from the immutable pools bypasses it.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The release zip, loaded unpacked, rebuilds from public source and changes only when the user installs another.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'Relayers cannot change recipient or fee, which the proof binds.',
-        },
-      },
-      walkawayTest: {
-        passed: false,
-        reason:
-          'Private withdrawals need the ASP to approve each deposit and keep posting roots.',
-      },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
-      description:
-        "The verifiers' keys and Ambire's release zip rebuild from public source and match what runs.",
-    },
+    software:
+      'The verification keys and Ambire’s extension files match a rebuild from public source.',
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],
-    adversaries: privacyPoolsAdversaries,
-    riskSummary: privacyPoolsRiskSummary,
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which deposit funds which withdrawal, for deposits that 0xbow approves. Addresses, amounts and timing are public.',
+    },
+    advice: privacyPoolsAdvice,
     compliance: privacyPoolsCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('privacy-pools', 'upgradesAndGovernance', {
@@ -422,26 +419,21 @@ function getPrivacyPoolBuckets(): PrivacyPoolBucket[] {
   })
 }
 
+/** The vetting fee is left out, since it applies to deposits. */
 function formatPrivacyPoolsFeeSummary(): string {
   const grouped = new Map<string, string[]>()
 
-  for (const bucket of BUCKETS) {
-    const key = `${formatBasisPoints(
-      bucket.feeConfig.vettingFeeBPS,
-    )} vetting fee, ${formatBasisPoints(
-      bucket.feeConfig.maxRelayFeeBPS,
-    )} maximum relayer fee`
-    const symbols = grouped.get(key) ?? []
-    symbols.push(bucket.tokenInfo.symbol)
-    grouped.set(key, symbols)
+  for (const { feeConfig, tokenInfo } of BUCKETS) {
+    const cap = formatBasisPoints(feeConfig.maxRelayFeeBPS)
+    grouped.set(cap, [...(grouped.get(cap) ?? []), tokenInfo.symbol])
   }
 
   return Array.from(grouped.entries())
-    .map(([key, symbols]) => {
+    .map(([cap, symbols]) => {
       const sortedSymbols = symbols.sort((a, b) =>
         a.localeCompare(b, undefined, { numeric: true }),
       )
-      return `- ${key}: ${sortedSymbols.join(', ')}.`
+      return `- ${cap}: ${sortedSymbols.join(', ')}.`
     })
     .join('\n')
 }

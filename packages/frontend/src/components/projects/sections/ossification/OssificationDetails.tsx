@@ -3,7 +3,6 @@ import {
   formatAddress,
   formatSeconds,
 } from '@l2beat/shared-pure'
-import { NotApplicableBadge } from '~/components/badge/NotApplicableBadge'
 import {
   Collapsible,
   CollapsibleContent,
@@ -94,17 +93,15 @@ export function OssificationDetails({
             {formatContractCount(ossification.contractCount)}
           </SecondLine>
         </ChartStatsItem>
-        <ChartStatsItem
-          className={STACKED_ITEM}
-          label="Exit window"
-          tooltip={OSSIFICATION_TOOLTIPS.exitWindow}
-        >
-          {ossification.exitWindow ? (
+        {ossification.exitWindow && (
+          <ChartStatsItem
+            className={STACKED_ITEM}
+            label="Exit window"
+            tooltip={OSSIFICATION_TOOLTIPS.exitWindow}
+          >
             <ExitWindowCell value={ossification.exitWindow} />
-          ) : (
-            <NotApplicableBadge />
-          )}
-        </ChartStatsItem>
+          </ChartStatsItem>
+        )}
       </ChartStats>
       <CriticalContracts contracts={ossification.contracts} />
     </div>

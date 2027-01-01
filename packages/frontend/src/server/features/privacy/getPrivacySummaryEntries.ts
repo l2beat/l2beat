@@ -1,19 +1,21 @@
 import type {
   PrivacyCategory,
-  PrivacyExitWindow,
-  PrivacySummaryValue,
+  PrivacyPromise,
   ProjectRedWarning,
 } from '@l2beat/config'
 import { UnixTime } from '@l2beat/shared-pure'
 import groupBy from 'lodash/groupBy'
-import { sortTableValues } from '~/components/table/sorting/sortTableValues'
+import {
+  getPartyRosetteValues,
+  type PartyRosetteValue,
+} from '~/components/parties/partyDetails'
 import {
   getRowBackgroundColor,
   type RowBackgroundColor,
 } from '~/components/table/utils/rowType'
 import { env } from '~/env'
-import { getPrivacyAdversariesTableValue } from '~/pages/privacy/adversaries/privacyAdversaryUi'
 import { isVerifiedBuild } from '~/pages/privacy/referenceAppUi'
+import { compareSovereignty } from '~/pages/privacy/summary/compareSovereignty'
 import { getDb } from '~/server/database'
 import { seededNoise } from '~/server/features/utils/seededNoise'
 import { manifest } from '~/utils/Manifest'
@@ -22,13 +24,7 @@ import {
   getPrivacyAnonymitySetSummaries,
   type PrivacyAnonymitySetSummary,
 } from './anonymity-set/getPrivacyAnonymitySetSummaries'
-import type { PrivacyAdversariesSummary, PrivacyProject } from './types'
-import {
-  getPrivacyTrustedSetup,
-  type PrivacyTrustedSetup,
-} from './utils/getPrivacyTrustedSetup'
-import { toPrivacyAdversariesSummary } from './utils/toPrivacyAdversariesSummary'
-
+import type { PrivacyProject } from './types'
 export interface PrivacySummaryEntry {
   id: string
   slug: string
@@ -48,10 +44,9 @@ export interface PrivacySummaryEntry {
   redWarning?: ProjectRedWarning
   backgroundColor: RowBackgroundColor
   category: PrivacyCategory
-  trustedSetup: PrivacyTrustedSetup
-  exitWindow: PrivacyExitWindow
-  reproducibility: PrivacySummaryValue
-  adversaries: PrivacyAdversariesSummary
+  promise: PrivacyPromise
+  scope: string
+  parties: PartyRosetteValue[]
   quantumResistant?: boolean
   /** The reference app is pinned and reproducible. */
   verifiedBuild: boolean
@@ -183,13 +178,9 @@ function getPrivacySummaryBaseEntry(
       redWarning: project.statuses.redWarning,
     }),
     category: project.privacyInfo.category,
-    trustedSetup: getPrivacyTrustedSetup(
-      project.trustedSetups,
-      project.allProofsRequired,
-    ),
-    exitWindow: project.privacyInfo.exitWindow,
-    reproducibility: project.privacyInfo.reproducibility,
-    adversaries: toPrivacyAdversariesSummary(project.privacyInfo.adversaries),
+    promise: project.privacyInfo.promise,
+    scope: project.parties.scope,
+    parties: getPartyRosetteValues(project.parties),
     quantumResistant: project.privacyInfo.quantumResistant,
     verifiedBuild:
       !!project.privacyInfo.referenceApp &&
@@ -223,17 +214,13 @@ function getPoolsTracked(project: PrivacyProject): number {
   )
 }
 
-/** Sorts by privacy. */
 function comparePrivacySummaryEntries(
   a: PrivacySummaryEntry,
   b: PrivacySummaryEntry,
 ): number {
-  const byPrivacy = sortTableValues(
-    getPrivacyAdversariesTableValue(b.adversaries),
-    getPrivacyAdversariesTableValue(a.adversaries),
-  )
-  if (byPrivacy !== 0) {
-    return byPrivacy
+  const bySovereignty = compareSovereignty(a, b)
+  if (bySovereignty !== 0) {
+    return bySovereignty
   }
 
   if (a.isTracked !== b.isTracked) {

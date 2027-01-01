@@ -12,11 +12,7 @@ import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { CROP_NOTES } from '../../common/crops'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ZK_CATALOG_ATTESTERS } from '../../common/zkCatalogAttesters'
 import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
 import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
@@ -26,9 +22,8 @@ import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { RECIPE, tornadoCashAdversaries } from './adversaries'
 import { tornadoCashCompliance } from './compliance'
-import { tornadoCashRiskSummary } from './riskSummary'
+import { RECIPE, tornadoCashAdvice, tornadoCashParties } from './parties'
 
 const discovery = new ProjectDiscovery('tornado-cash')
 
@@ -49,9 +44,6 @@ const BABYJUBJUB_SUBGROUP_ORDER =
   2736030358979909402780800718157159386076813972158567259200215660948447373041n
 const ELLIPTIC_CURVE_BREAK_PASS_RATE =
   1 - Math.exp(-Number(2n ** 248n) / Number(BABYJUBJUB_SUBGROUP_ORDER))
-const ELLIPTIC_CURVE_BREAK_PASS_PERCENT = `${Math.round(
-  ELLIPTIC_CURVE_BREAK_PASS_RATE * 100,
-)}%`
 
 const proposalThreshold = discovery.getContractValueBigInt(
   'GovernanceProposalStateUpgrade',
@@ -97,7 +89,6 @@ const tornStaked = discovery.getContractValueBigInt(
 
 // From proposal to execution, the shortest time any governance change takes.
 const governanceDelay = votingDelay + votingPeriod + executionDelay
-const upgradeDelay = formatSeconds(governanceDelay, { fullUnit: true })
 
 const stakeLockPeriod = formatSeconds(
   voteExtendTime + executionExpiration + executionDelay,
@@ -105,9 +96,9 @@ const stakeLockPeriod = formatSeconds(
 
 // The IPFS app pinned on tornadocash.eth by proposal 77. ETHBEAT rebuilt this
 // CID from tornado-dao/classic-ui 1d258f8 with verificationSteps-app.md
-// (the DAO's recipe with two download fixes) on 2026-12-28. A new pin fails
+// (the DAO's recipe with two download fixes) on 2026-12-21. A new pin fails
 // this assert until verificationSteps-app.md rebuilds it and the
-// reproducibility text is checked.
+// software description is checked.
 const REBUILT_APP_CID =
   'bafybeifmo6ycfkp7ddcno6gfn6b2myawk3arvzu5effwjmzh2o2y7nfzx4'
 const appCid = contenthashToCid(
@@ -189,7 +180,7 @@ export const tornadoCash: BaseProject = {
   statuses: {
     yellowWarning: undefined,
     redWarning: {
-      text: `${BN254_ADVISORY} The pools check Groth16 withdrawal proofs on BN254 and no one can change or pause them, so anyone who can break the curve can forge withdrawals.`,
+      text: `${BN254_ADVISORY} On 6 December 2026 it recommended that Tornado Cash users withdraw their funds in the coming weeks. The pools check Groth16 withdrawal proofs on BN254. No one can change or pause them. Whoever breaks the curve can forge withdrawals and empty the pools.`,
     },
     emergencyWarning: undefined,
     reviewStatus: undefined,
@@ -197,7 +188,7 @@ export const tornadoCash: BaseProject = {
   },
   display: {
     description:
-      'An unconditional privacy pool of fixed amounts with immutable contracts, and an app pinned on ENS by token governance.',
+      'Deposit a fixed amount of ETH or a token and later withdraw it to a fresh address. No one can change or pause the pools.',
     detailedDescription: readProjectMarkdown(
       'tornado-cash',
       'detailedDescription',
@@ -223,7 +214,7 @@ export const tornadoCash: BaseProject = {
       url: 'https://www.coindesk.com/tech/2020/05/18/developers-of-ethereum-privacy-tool-tornado-cash-smash-their-keys',
       date: '2020-05-18T00:00:00Z',
       description:
-        'The developers set the operator of every pool to zero, so no one can change the pools.',
+        'The developers set the operator of every pool to zero. Since then no one can change the pools.',
       type: 'general',
     },
     {
@@ -281,6 +272,15 @@ export const tornadoCash: BaseProject = {
         'A US jury convicts a developer of conspiracy to run an unlicensed money transmitting business.',
       type: 'general',
     },
+    {
+      // Posted 09:42 UTC. The post says itself that it gives no evidence.
+      title: 'Researcher urges users to withdraw',
+      url: 'https://x.com/drakefjustin/status/2138571461627420929',
+      date: '2026-12-31T00:00:00Z',
+      description:
+        'Justin Drake posts a personal call to leave BN254 pools. He gives no public evidence.',
+      type: 'disclosure',
+    },
   ],
   escrows: BUCKETS.map((bucket) => ({
     address: ChainSpecificAddress.address(bucket.address),
@@ -334,6 +334,7 @@ export const tornadoCash: BaseProject = {
       },
     ],
   },
+  parties: tornadoCashParties(governanceDelay),
   privacyInfo: {
     category: PRIVACY_CATEGORIES.pool,
     anonymitySetEllipticCurveBreak: {
@@ -361,7 +362,7 @@ export const tornadoCash: BaseProject = {
           // putBin() runs new Uint32Array(NodeCrypto.randomBytes(32)) and packs
           // one byte per 32-bit word (src/groth16.js#L307-L310,L546-L551).
           finding:
-            "With Tor on, its fee checks reach the RPC directly, so the RPC sees the user's IP next to each deposit and withdrawal. Its Node prover also packs Groth16 blinding bytes one per 32-bit word, leaving 64-bit blinding scalars, so if elliptic-curve cryptography breaks, its withdrawals can be linked exactly.",
+            'With Tor on, its fee checks still reach the RPC directly and show it your IP address next to each deposit and withdrawal. Its proofs use only 64 random bits, which lets a break of elliptic curves link each withdrawal to its deposit.',
           fix: 'Send the fee checks through the Tor proxy and pass full 32-byte random words to the Groth16 prover.',
           source:
             'https://github.com/tornado-dao/tornado-cli/blob/dcfa120d172d2dce4b543f9febe49b6b1c807c03/cli.js#L1943',
@@ -370,10 +371,10 @@ export const tornadoCash: BaseProject = {
           name: 'kohaku-cli',
           icon: 'kohaku-cli',
           finding:
-            "With the user's own Ethereum node, everything else goes through built-in Tor, and it can withdraw through the classic app's relayers. By default it withdraws through its own paymaster contract, which marks each withdrawal onchain as made with this app.",
+            "By default it withdraws through the paymaster contract of the Kohaku library. Each withdrawal shows onchain that it was made with Kohaku software. It can also use the classic app's relayers.",
           fix: 'Make the registered relayers the default withdrawal path, as in the classic app.',
           source:
-            'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/tornado-relayer.ts#L18',
+            'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/tornado-relayer.ts#L14-L19',
         },
       ],
     },
@@ -394,39 +395,14 @@ export const tornadoCash: BaseProject = {
         extractor: 'tornadoCashWithdrawal',
       })),
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.delayOnAction(governanceDelay),
-          description: `TORN governance can upgrade the router's pool registry after ${upgradeDelay}, which then reaches only later deposits when approvals are capped.`,
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The reviewed release loads by its IPFS hash, which governance cannot change, unlike the tornadocash.eth record.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'Relayers cannot change recipient, relayer or fee, which the proof binds.',
-        },
-      },
-      walkawayTest: { passed: true },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.full,
-      description:
-        'The circuits, contracts, app and relayer are open source. Each app release names its commit and a build recipe for its IPFS hash, and rebuilding the current release reproduces it.',
-    },
+
+    software: 'Circuits, contracts, app and relayer are open source.',
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.fixedAmounts],
-    adversaries: tornadoCashAdversaries(
-      upgradeDelay,
-      REBUILT_APP_CID,
-      ELLIPTIC_CURVE_BREAK_PASS_PERCENT,
-    ),
-    riskSummary: tornadoCashRiskSummary({
-      upgradeDelay,
-    }),
+    promise: {
+      protects: 'linkage',
+      text: 'Hides which deposit funds which withdrawal. Everything else is public.',
+    },
+    advice: tornadoCashAdvice(REBUILT_APP_CID),
     compliance: tornadoCashCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('tornado-cash', 'upgradesAndGovernance'),
@@ -459,18 +435,17 @@ export const tornadoCash: BaseProject = {
                 description: `Permissionless execution within ${formatSeconds(executionExpiration)}`,
               },
             ],
-            note: 'The DAO controls protocol and periphery components, but cannot upgrade or modify existing pools.',
           },
-          'Exit window': `**${formatSeconds(executionDelay)}** for DAO-controlled changes — an accepted proposal remains timelocked for this period before it can be executed. Existing Tornado Cash pools are immutable and cannot be upgraded by the DAO.`,
+          'Exit window': `**${formatSeconds(governanceDelay)}** from the submission of a proposal to its earliest execution.`,
         },
         tokenGovernance: {
           'Governance token': `\`TORN\`, 1 token = 1 vote, delegated. Total supply: **${formatNumber(Number(tornTotalSupply / 10n ** 18n))} TORN**, DAO-owned TORN (unavailable for voting): **${formatNumber(Number(tornTreasury / 10n ** 18n))} TORN**, staked for voting: **${formatNumber(Number(tornStaked / 10n ** 18n))} TORN**, the rest is circulating supply.`,
-          'Stake lock': `After voting or proposing, staked tokens are locked for **${stakeLockPeriod}** after proposal ends, preventing governance hopping.`,
+          'Stake lock': `Tokens used to vote or propose stay locked until **${stakeLockPeriod}** after the proposal ends.`,
           'Voting venue':
-            '[Governance contract](https://etherscan.io/address/0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce) on Ethereum. Proposals are viewable on the [governance page](https://tornadocash.eth.limo/governance) of the app, see the App section above.',
+            '[Governance contract](https://etherscan.io/address/0x5efda50f22d34F262c29268506C5Fa42cB56A1Ce) on Ethereum. The app lists proposals on its [governance page](https://tornadocash.eth.limo/governance).',
           'Proposal threshold': `**${formatNumber(Number(proposalThreshold / 10n ** 18n))} TORN** locked in governance.`,
-          Quorum: `**${formatNumber(Number(quorumVotes / 10n ** 18n))} TORN**, with a simple majority required for acceptance.`,
-          'Execution model': `**Permissionless execution after an onchain vote and timelock.** An accepted proposal waits ${formatSeconds(executionDelay)} and can then be executed by anyone within ${formatSeconds(executionExpiration)}. Proposal executable payload is committed in the \`propose()\` transaction.`,
+          Quorum: `**${formatNumber(Number(quorumVotes / 10n ** 18n))} TORN** and a simple majority.`,
+          'Execution model': `An accepted proposal waits ${formatSeconds(executionDelay)}. Anyone can then execute it within ${formatSeconds(executionExpiration)}. The proposal names the contract that runs.`,
         },
       },
     },
@@ -495,7 +470,7 @@ export const tornadoCash: BaseProject = {
     privacy: {
       sentiment: 'good',
       points: [
-        'Unconditional privacy.',
+        'No one has to approve a deposit or a withdrawal.',
         'Clearly defined anonymity set per fixed-denomination pool.',
       ],
     },
@@ -503,7 +478,7 @@ export const tornadoCash: BaseProject = {
       sentiment: 'warning',
       points: ['Simple design.'],
       missing: [
-        'A withdrawal needs only a valid Groth16 proof over the BN254 curve, which the Ethereum Foundation advised in December 2026 to treat as insecure. Whoever breaks the curve can forge proofs and empty every pool, and nobody can pause the pools to stop it.',
+        'A withdrawal needs only a valid Groth16 proof over the BN254 curve, which the Ethereum Foundation advised in December 2026 to treat as insecure. Whoever breaks the curve can forge proofs and empty every pool. No one can pause the pools to stop it.',
         'Brittle onchain governance (token voting) controls the official frontend (ENS+IPFS).',
       ],
       notReviewed: ['Formal verification.'],

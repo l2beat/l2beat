@@ -1,13 +1,21 @@
-The route touches three governed systems on NEAR, each can change instantly. The Ethereum side runs on EOAs.
+The route uses four governed systems on NEAR. Each can change without notice. Intents Technology's Ethereum accounts are EOAs. The multisig signers are unnamed NEAR accounts. Anyone can [read the role holders](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-roles.md) from a NEAR RPC.
 
-### NEAR Intents Verifier (`intents.near`)
+### Swap contract
 
-`intents.sputnik-dao.near`, a 3/5 multisig, holds the `DAO` role and is super admin, so it can grant every other role. Upgrades go through `ctl-intents.near`, a controller whose only admin is the same multisig, and deploy at once. One EOA there can apply a release the multisig added. That EOA and a second one can each roll back to the previous release. Seven accounts hold `PauseManager` and can halt all swaps and withdrawals, and only the multisig can resume them. Two EOAs hold `UnrestrictedAccountLocker` and can each lock any user account. A locked account keeps receiving deposits, while its intents and withdrawals stop until the multisig unlocks it.
+`intents.sputnik-dao.near`, a 3/5 multisig, can upgrade `intents.near` at once and grant every role on it. One single-key account can apply a release that the multisig added. That account and a second one can each roll back to the previous release.
 
-### Custodial "PoA" bridge (`omft.near`, `eth.omft.near`)
+Seven single-key accounts can each halt all swaps and withdrawals. Only the multisig can resume. Two single-key accounts can each lock any user account.
 
-The `poa-factory` contract `omft.near` deploys one token per bridged asset. It mints on the signal of `TokenDepositer`: `bridge-mng.near`, an EOA, and `int-mnt-dao.sputnik-dao.near`, a 3/3 multisig. NEAR takes every mint on trust. The NEAR Intents multisig is super admin.
+### Private shard
 
-### Zcash connector (`zcash-connector.bridge.near`, `zec.omft.near`, `zcash-client.bridge.near`)
+1Click's swaps [settle on NEAR's private shard](https://docs.near-intents.org/changelog/entries/2026-10-27-1click-confidential), a fork of NEAR that [a small set of validators](https://docs.near-intents.org/integration/market-makers/confidential-intents) runs. Meanwhile the tokens sit in [its treasury](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-roles.md#treasury-of-the-private-shard). One key controls it, whose holder is not public.
 
-`rainbowbridge.sputnik-dao.near`, a 3/5 multisig, governs the connector, the token's controller and the light client, and sets the bridge fees. `bridge-ops.near` can stage code and pause the connector, and `pm.bridge.near` can pause it. `omni-relayer.bridge.near`, `intents-relayer.near` and `bridge-ops.near` prove deposits against the light client, whose headers `zcash-relayer.near` relays. Withdrawals are signed by the NEAR MPC network `v1.signer` (11/16, see the [MPC operators page](https://mpc-operators.nearone.org/)) on request of a relayer. These four hold roles that make them relayers, and the multisig can reject anyone else who applies. Anyone can refund a deposit the connector never credited, once the light client holds its block. The refund waits two days. Without a refund address in the deposit message, it waits 100 years unless the multisig shortens that. The multisig or `omni-relayer.bridge.near` can reject the refund until then.
+### Ethereum bridge
+
+Intents Technology [operates this bridge](https://docs.near-intents.org/security-compliance/terms-of-service), which the ratings count under Servers. NEAR verifies no Ethereum deposit. `bridge-mng.near`, a single key, can mint any amount of the wrapped Ethereum assets. So can `int-mnt-dao.sputnik-dao.near`, a 3/3 multisig, and the multisig of the swap contract, which can also replace the other two.
+
+### Zcash connector
+
+`rainbowbridge.sputnik-dao.near`, a 3/5 multisig, can at once replace the code of the connector `zcash-connector.bridge.near` and of its light client and set the bridge fees. The NEAR MPC network `v1.signer` (11/16, see the [MPC operators page](https://mpc.nearone.org)) signs every ZEC payout. `bridge-ops.near` and `pm.bridge.near`, one of the seven accounts above, can each pause the connector until this multisig resumes it.
+
+If a deposit is never credited, anyone can request a refund and execute it two days later. During the wait the multisig or `omni-relayer.bridge.near` can reject it. Without a refund address in the deposit message the wait is 100 years, unless the multisig shortens it. Vizor gives Intents Technology [a refund address with each quote](https://github.com/chainapsis/vizor-wallet/blob/0f881918f5c7eb2aa99c77a77effe52fe7e0b906/lib/src/features/swap/domain/swap_address_plan.dart#L38-L58).

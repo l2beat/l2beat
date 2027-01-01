@@ -1,84 +1,55 @@
-import type { PrivacyAdversarySentiment } from '@l2beat/config'
 import type { Lens, PoolDesign } from './poolLensScene'
 
+export type PoolSentiment = 'good' | 'warning' | 'bad'
+
 export interface PoolVerdict {
-  sentiment: PrivacyAdversarySentiment
+  sentiment: PoolSentiment
   sees: string
-  /** The earlier adversary this verdict comes from, when it is worse. */
-  inheritedFrom?: Lens
 }
 
-const SEVERITY: Record<PrivacyAdversarySentiment, number> = {
-  good: 0,
-  warning: 1,
-  bad: 2,
-}
-
-/**
- * The verdicts follow from the pool's design and, for the chain analyst,
- * from the share of withdrawals timing gives away (`caughtShare`). The
- * public observer, chain analyst and future adversary see the same public
- * data with increasing ability, so each one is at least as bad as the one
- * before.
- */
+/** An illustrative pool. Each party is rated on what it adds to the record. */
 export function getPoolVerdicts(
   design: PoolDesign,
   caughtShare: number,
 ): Record<Lens, PoolVerdict> {
-  const publicObserver: PoolVerdict = design.linksDeposit
-    ? {
-        sentiment: 'bad',
-        sees: 'Each withdrawal can be linked to the deposit it spends, so anyone can follow the link.',
-      }
-    : {
-        sentiment: 'good',
-        sees: 'Every deposit and every withdrawal, but nothing that ties one to the other.',
-      }
-
-  const chainAnalyst = atLeast(
-    publicObserver,
-    'publicObserver',
-    timing(caughtShare),
-    'Every link the public observer can follow, at least.',
-  )
-
-  const futureAdversary = atLeast(
-    chainAnalyst,
-    'chainAnalyst',
-    design.ellipticCurves
+  return {
+    public: timing(caughtShare),
+    app: design.canChangeApp
       ? {
           sentiment: 'bad',
-          sees: 'The archived pool, years later: the elliptic-curve keys on each note break, and every link comes out.',
+          sees: 'A changed app can send each deposit and its withdrawal to the provider.',
         }
       : {
           sentiment: 'good',
-          sees: 'The archived pool, years later, but the post-quantum protection on each note still holds.',
+          sees: 'The pinned, verified app keeps the link on your device.',
         },
-    'Everything the chain analyst finds today, at least.',
-  )
-
-  return {
-    publicObserver,
-    chainAnalyst,
-    networkObserver: design.publicRpc
+    servers: design.publicRpc
       ? {
           sentiment: 'bad',
           sees: "The user's own IP on both the deposit and the withdrawal request, so the two are linked.",
         }
       : {
           sentiment: 'good',
-          sees: 'Every request, each through a different Tor exit, so none points back to a sender.',
+          sees: 'The server sees Tor exit addresses. This example assumes requests carry no shared identifier.',
         },
-    privilegedInsider: design.viewingKeys
+    keyholders: design.viewingKeys
       ? {
           sentiment: 'bad',
-          sees: 'The inside of the pool: it holds viewing keys, so every coin keeps its owner.',
+          sees: 'The viewing key reveals the owner of each coin.',
         }
       : {
           sentiment: 'good',
-          sees: 'The pool it runs, but with no viewing keys the coins inside are grey to it too.',
+          sees: 'No viewing key reveals the owners of the coins.',
         },
-    futureAdversary,
+    codebreaker: design.ellipticCurves
+      ? {
+          sentiment: 'warning',
+          sees: 'Breaking the elliptic-curve keys reveals every link. No known attack does this today.',
+        }
+      : {
+          sentiment: 'good',
+          sees: 'Post-quantum encryption keeps recorded notes private.',
+        },
   }
 }
 
@@ -87,26 +58,11 @@ function timing(caughtShare: number): PoolVerdict {
   if (caughtShare < 0.01) {
     return {
       sentiment: 'good',
-      sees: 'Timing, but enough coins are always waiting: fewer than 1 in 100 withdrawals stands out.',
+      sees: 'Fewer than 1 in 100 withdrawals has just one or two possible deposits.',
     }
   }
   return {
     sentiment: caughtShare < 0.25 ? 'warning' : 'bad',
-    sees: `Timing. Too few coins are waiting for about ${inHundred} in 100 withdrawals, which gives their deposits away.`,
-  }
-}
-
-/** `own`, unless the earlier adversary's verdict is worse. */
-function atLeast(
-  before: PoolVerdict,
-  beforeLens: Lens,
-  own: PoolVerdict,
-  inheritedSees: string,
-): PoolVerdict {
-  if (SEVERITY[before.sentiment] <= SEVERITY[own.sentiment]) return own
-  return {
-    sentiment: before.sentiment,
-    sees: inheritedSees,
-    inheritedFrom: beforeLens,
+    sees: `About ${inHundred} in 100 withdrawals have just one or two possible deposits.`,
   }
 }

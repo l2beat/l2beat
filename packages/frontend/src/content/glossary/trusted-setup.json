@@ -1,5 +1,6 @@
 {
   "term": "Trusted setup",
-  "definition": "Generation of a piece of data that must then be used for some cryptographic protocol to run. Generating this data requires some secret information. The \"trust\" comes from the fact the secret must be destroyed after the ceremony, otherwise cryptographic properties of the protocol could be broken. Once the data is generated, and the secrets are forgotten, no further participation from the creators of the ceremony is required.\nThere are two types of trusted setups for SNARKs: (i) trusted setup per circuit where it is generated from scratch for each circuit, (ii) trusted universal setup per proving system where it can be used for several circuits.",
+  "match": ["Trusted setups"],
+  "definition": "Creates the data that a proof system needs to run. Each contributor adds a secret and should delete it. Whoever has the secrets of all contributors can forge proofs, which means one honest contributor keeps the setup safe.\nSome setups serve a single circuit. Universal setups serve many.",
   "isSpicy": false
 }

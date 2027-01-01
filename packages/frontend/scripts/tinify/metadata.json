@@ -1426,7 +1426,7 @@
   "static/images/architecture/privacy-pools.png": "3436667a12899346cf51b431fba6ce46",
   "static/images/architecture/railgun.png": "7d07b74824338d9c272cec90d974d993",
   "static/images/architecture/tornado-cash.png": "64e55bb445c7f5d935b967ab4ff5276b",
-  "static/meta-images/privacy/summary/opengraph-image.png": "0cf45a5e3153523f05f930c3c0590904",
+  "static/meta-images/privacy/summary/opengraph-image.png": "183c6858dbc2402e282cccafdf6de729",
   "static/images/badges/Compliance.png": "8243156ef3f8d66d6d58e8f5bb11fac4",
   "static/images/badges/PrivateTransfers.png": "8b09f0ba2b12cf654fd3e68e57a0904f",
   "static/images/badges/SmartContractInteractions.png": "740fad5242d7dd7e346c5f2d71a4fe87",
@@ -1665,5 +1665,6 @@
   "static/meta-images/layer2s/projects/tacit-starfish/opengraph-image.png": "4c11c037c78eb13ba2f38ee1229a2517",
   "static/meta-images/privacy/projects/tacit-starfish/opengraph-image.png": "6101a80b941833ee217c82429d796b40",
   "static/meta-images/zk-catalog/projects/starfishprover/opengraph-image.png": "2b4036b2087b68dcbcf46f36899b48a1",
-  "static/meta-images/publications/four-rollup-design-lessons-from-metis.png": "5115357796a76e69ea0ed1b0a06ba4b4"
+  "static/meta-images/publications/four-rollup-design-lessons-from-metis.png": "5115357796a76e69ea0ed1b0a06ba4b4",
+  "static/meta-images/zk-catalog/projects/zama-confidential-tokens/opengraph-image.png": "72b75557f2af68376cb3c6fa50b9bcea"
 }

@@ -376,14 +376,14 @@ export const aztecnetwork: ScalingProject = {
         tokens: ['DAI'],
         ...ESCROW.CANONICAL_ADD_TA,
         description:
-          'zk.money escrow. Withdrawals need a proven Aztec L2->L1 message and a signature from a TEE signer (AWS Nitro enclave) registered on the portal, so exits depend on a live enclave running the approved image.',
+          'Frozen escrow of [zk.money v5](/privacy/projects/zkmoney). Balances leave through refunds, which need a proof and the signature of a registered AWS Nitro enclave.',
       }),
       discovery.getEscrowDetails({
         address: zkMoneySusdsPortal.address,
         tokens: ['sUSDS'],
         ...ESCROW.CANONICAL_ADD_TA,
         description:
-          'zk.money sUSDS escrow. Withdrawals need a proven Aztec L2->L1 message and a signature from a registered AWS Nitro enclave signer.',
+          'Frozen sUSDS escrow of [zk.money v5](/privacy/projects/zkmoney). Balances leave through refunds, which need a proof and the signature of a registered AWS Nitro enclave.',
       }),
     ],
     daTracking: [

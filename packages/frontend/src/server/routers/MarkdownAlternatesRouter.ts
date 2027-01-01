@@ -93,7 +93,7 @@ const LIST_PAGE_DOCUMENTS: Record<
   '/privacy/summary': {
     title: `Privacy protocols on ${SITE_NAME_WITH_FORMER}`,
     summary:
-      'Privacy protocols on Ethereum and its layer 2s tracked by ETHBEAT, with their category and exit window.',
+      'Privacy protocols on Ethereum and its layer 2s tracked by ETHBEAT, with their category and five Sovereignty ratings.',
     notes: PRIVACY_SUMMARY_DESCRIPTION,
     getSections: getPrivacyListSections,
   },

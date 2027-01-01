@@ -1,7 +1,6 @@
-import type { PrivacyExitWindow, PrivacySummaryValue } from '@l2beat/config'
+import type { PartySentiment } from '@l2beat/config'
 
-type PrivacySentiment = (PrivacyExitWindow | PrivacySummaryValue)['sentiment']
-
+type PrivacySentiment = PartySentiment | undefined
 export function sentimentToRiskDot(sentiment: PrivacySentiment) {
   switch (sentiment) {
     case 'good':

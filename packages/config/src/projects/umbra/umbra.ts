@@ -3,20 +3,15 @@ import { formatEther } from 'ethers/lib/utils'
 import { CROP_NOTES } from '../../common/crops'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-import {
-  definePrivacyExitWindow,
-  PRIVACY_EXIT_WINDOW,
-  PRIVACY_REPRODUCIBILITY,
-} from '../../common/privacySummaryValues'
+
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
 import { getTokenByAddress } from '../../tokens/getTokenByAddress'
 import type { BaseProject, ProjectPrivacyToken } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
-import { umbraAdversaries } from './adversaries'
 import { umbraCompliance } from './compliance'
-import { umbraRiskSummary } from './riskSummary'
+import { umbraAdvice, umbraParties } from './parties'
 
 const discovery = new ProjectDiscovery('umbra')
 
@@ -101,7 +96,7 @@ export const umbra: BaseProject = {
   },
   display: {
     description:
-      'A stealth-address payment protocol for an existing wallet: the user registers once, and anyone can pay them at a fresh address.',
+      'A payment app that gives an existing wallet a fresh receiving address for every payment.',
     detailedDescription: readProjectMarkdown('umbra', 'detailedDescription', {
       toll: `${Number(formatEther(discovery.getContractValue<number>('Umbra', 'toll')))} ETH`,
     }),
@@ -119,6 +114,7 @@ export const umbra: BaseProject = {
     },
     badges: [],
   },
+  parties: umbraParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.stealthAddress,
     referenceApp: {
@@ -147,42 +143,18 @@ export const umbra: BaseProject = {
       event: STEALTH_KEY_CHANGED_EVENT,
       extractor: 'umbraStealthKeyChanged',
     },
-    exitWindow: definePrivacyExitWindow({
-      channels: {
-        onchain: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The contracts are immutable, and the owner sets only the toll on new payments.',
-        },
-        app: {
-          ...PRIVACY_EXIT_WINDOW.none,
-          description:
-            'ScopeLift serves the app anew at each visit, and the app signs withdrawals with keys it derives, without a wallet prompt.',
-        },
-        servers: {
-          ...PRIVACY_EXIT_WINDOW.infinite,
-          description:
-            'The relayer cannot change recipient, token or fee, which the stealth key signs.',
-        },
-      },
-      walkawayTest: { passed: true },
-    }),
-    reproducibility: {
-      ...PRIVACY_REPRODUCIBILITY.partial,
-      description:
-        'The contracts, the umbra-js library and the frontend are open source and build locally. The hosted app is not a pinned build, so a user cannot check the code it serves.',
-    },
+
+    software:
+      'The contracts, the umbra-js library and the frontend are open source and build locally. You cannot check that the hosted app serves this code.',
     attributes: [
       PRIVACY_ATTRIBUTES.anyAmount,
       PRIVACY_ATTRIBUTES.stealthAddresses,
     ],
-    adversaries: umbraAdversaries(
-      discovery.getContractValue<number>(
-        'StealthKeyRegistry',
-        'registeredAddresses',
-      ),
-    ),
-    riskSummary: umbraRiskSummary,
+    promise: {
+      protects: 'recipient',
+      text: 'Hides which registered account receives a payment. Sender, asset, amount and next destination stay public.',
+    },
+    advice: umbraAdvice,
     compliance: umbraCompliance,
     upgradesAndGovernance: {
       content: readProjectMarkdown('umbra', 'upgradesAndGovernance'),
@@ -196,10 +168,10 @@ export const umbra: BaseProject = {
         CROP_NOTES.passesWalkawayTest(
           'nobody can stop a recipient from claiming a payment already sent to them, and withdrawals can always be self-relayed.',
         ),
-        'The contracts censor nobody - the owner can only raise the ETH toll on contract-routed payments, which applies to everyone equally. The hosted app refuses sanctioned and blocklisted addresses.',
+        'The contracts screen no one. The owner can raise the ETH toll, for all payments alike. The hosted app refuses sanctioned and blocklisted addresses.',
       ],
       missing: [
-        'ERC-20 stealth transfers are currently relayed only by Umbra Cash relayer, privacy guarantees are weakened if it censors withdrawals.',
+        "The app withdraws ERC-20 tokens only through ScopeLift's relayer. If it refuses, you need ETH for gas from another source, which can weaken your privacy.",
       ],
     },
     openSource: {
@@ -222,7 +194,7 @@ export const umbra: BaseProject = {
     security: {
       sentiment: 'good',
       points: [
-        'A small, immutable, externally audited contract set with no proof system and no trusted setup.',
+        'Small, immutable contracts with no proof system and no trusted setup. An external audit in March 2021 covered the Umbra contract. StealthKeyRegistry and UmbraBatchSend came later.',
       ],
     },
   },

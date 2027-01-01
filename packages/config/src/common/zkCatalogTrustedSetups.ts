@@ -59,7 +59,7 @@ export const TRUSTED_SETUPS = {
     },
     risk: 'red',
     shortDescription:
-      'Trusted setup ceremony for SP1 Hypercube (release v6.0.0) Groth16 final wrap circuits. Phase 2 of the ceremony was organized by Succinct and includes 18 participants from 8 different organizations, without public calls to participate.',
+      'Trusted setup ceremony for SP1 Hypercube (release v6.1.0) Groth16 final wrap circuits. Phase 2 of the ceremony was organized by Succinct and includes 18 participants from 8 different organizations, without public calls to participate.',
     longDescription: readMarkdown(
       'common/trustedSetups/SP1HypercubeGroth16_v6_1_0.md',
     ),
@@ -150,11 +150,11 @@ export const TRUSTED_SETUPS = {
   Halo2KZG: {
     id: 'Halo2KZG',
     name: 'Halo2 KZG over BN254',
-    contributionCount: 71,
-    phases: { phase1: { count: 71, unit: 'contributions' } },
+    contributionCount: 65,
+    phases: { phase1: { count: 65, unit: 'contributions' } },
     risk: 'yellow',
     shortDescription:
-      'Trusted setup for KZG commitments managed by Halo2 team on the base of the first 71 contributions to the Perpetual Powers of Tau contributions.',
+      'Trusted setup for KZG commitments of Halo2 proofs. It rests on 65 contributions to the Perpetual Powers of Tau.',
     longDescription: readMarkdown('common/trustedSetups/Halo2KZG.md'),
   },
   Zircuit: {
@@ -334,7 +334,7 @@ export const TRUSTED_SETUPS = {
       },
     },
     shortDescription:
-      'Circuit-specific trusted setup for the Groth16 transact circuit over BN254. Phase 1 used 54 participant contributions and a public randomness beacon. Phase 2 counts 176 contributions from 120 keys, however there are no public identifiers and no public ceremony announcement, so it impossible to verify whether Phase 2 participants were distinct entities.',
+      'Circuit-specific trusted setup for the Groth16 transact circuit over BN254. Phase 1 used 54 participant contributions and a public randomness beacon. Phase 2 counts 176 contributions from 120 keys. We found no public announcement by the organizer. The transcript names no contributor, and only one contribution is tied to a public account. That leaves open whether they were different people.',
     longDescription: readMarkdown('common/trustedSetups/TacitPay.md'),
   },
   TacitPraxis: {
@@ -388,5 +388,22 @@ export const TRUSTED_SETUPS = {
     shortDescription:
       "Universal KZG setup for Lighter's Plonk wrapper over BLS12-381. It extends the powers of tau of Filecoin's 2019 phase 1 ceremony (19 participants) with a single contribution made by Lighter in December 2026, without a public call to participate. The setup is secure if at least one of these 20 participants discarded their secret.",
     longDescription: readMarkdown('common/trustedSetups/LighterFilecoinKZG.md'),
+  },
+  ZamaInputProofs: {
+    id: 'ZamaInputProofs',
+    name: 'Zama input proof setup',
+    risk: 'red',
+    phases: {
+      phase1: {
+        // The string differs from the starting value, so at least one step ran.
+        count: { min: 1, max: 13 },
+        unit: 'participants',
+        description:
+          'The upper bound is the 13 operators who signed the result.',
+      },
+    },
+    shortDescription:
+      'Universal trusted setup over BLS12-446 for the proofs that come with encrypted amounts. At most 13 participants, all operators of the Zama Protocol, contributed. There was no public call to participate, and no transcript is published.',
+    longDescription: readMarkdown('common/trustedSetups/ZamaInputProofs.md'),
   },
 } as const satisfies Record<string, TrustedSetup>

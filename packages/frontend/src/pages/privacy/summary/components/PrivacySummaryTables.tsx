@@ -1,3 +1,7 @@
+import type { PartyProperty } from '@l2beat/config'
+import { useState } from 'react'
+import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
+import { PARTY_PROPERTIES } from '~/components/parties/partyDetails'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { TableSectionHeader } from '~/components/table/TableSectionHeader'
 import { PrivacyRosetteLegend } from '../../rosette/PrivacyRosetteLegend'
@@ -13,17 +17,41 @@ export function PrivacySummaryTables({
 }: {
   groups: PrivacySummaryGroup[]
 }) {
+  const [property, setProperty] = useState<PartyProperty | 'all'>('all')
   return (
     <div className="mt-4 flex flex-col gap-4">
       <PrivacyRosetteLegend />
+      <RadioGroup
+        name="sovereigntyProperty"
+        aria-label="Compare one property"
+        value={property}
+        onValueChange={(value) => setProperty(value as PartyProperty | 'all')}
+      >
+        <RadioGroupItem value="all">All</RadioGroupItem>
+        {Object.entries(PARTY_PROPERTIES).map(([id, label]) => (
+          <RadioGroupItem key={id} value={id}>
+            {label}
+          </RadioGroupItem>
+        ))}
+      </RadioGroup>
       {groups.map((group) => (
-        <PrivacySummaryGroupCard key={group.field} group={group} />
+        <PrivacySummaryGroupCard
+          key={group.field}
+          group={group}
+          property={property}
+        />
       ))}
     </div>
   )
 }
 
-function PrivacySummaryGroupCard({ group }: { group: PrivacySummaryGroup }) {
+function PrivacySummaryGroupCard({
+  group,
+  property,
+}: {
+  group: PrivacySummaryGroup
+  property: PartyProperty | 'all'
+}) {
   return (
     <PrimaryCard className="flex min-w-0 flex-col">
       <TableSectionHeader
@@ -33,6 +61,8 @@ function PrivacySummaryGroupCard({ group }: { group: PrivacySummaryGroup }) {
       />
       <div className="min-w-0">
         <PrivacySummaryTable
+          key={property}
+          property={property}
           entries={group.entries}
           hiddenColumns={group.hiddenColumns}
           anonymitySetTooltip={group.anonymitySetTooltip}

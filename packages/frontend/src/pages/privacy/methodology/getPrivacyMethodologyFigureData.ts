@@ -1,9 +1,4 @@
-import {
-  PRIVACY_ADVERSARIES,
-  PRIVACY_ADVERSARY_ORDER,
-  PRIVACY_FIELD_ORDER,
-  PRIVACY_FIELDS,
-} from '@l2beat/config/build/common/privacyAdversaries'
+import { PARTIES, PARTY_ORDER } from '@l2beat/config/build/common/parties'
 import { PRIVACY_CATEGORIES } from '@l2beat/config/build/common/privacyCategories'
 
 export type PrivacyMethodologyFigureData = ReturnType<
@@ -16,16 +11,18 @@ export type PrivacyMethodologyFigureData = ReturnType<
  */
 export function getPrivacyMethodologyFigureData() {
   return {
-    /** In spine order: public observer, chain analyst, network observer, insider, future. */
-    adversaries: PRIVACY_ADVERSARY_ORDER.map((id) => ({
+    parties: PARTY_ORDER.map((id) => ({
       id,
-      label: PRIVACY_ADVERSARIES[id].label,
-      text: PRIVACY_ADVERSARIES[id].description,
+      label: PARTIES[id].label,
+      text: PARTIES[id].description,
     })),
-    fields: PRIVACY_FIELD_ORDER.map((id) => ({
-      id,
-      label: PRIVACY_FIELDS[id].label,
-    })),
+    fields: [
+      { id: 'sender', label: 'Sender' },
+      { id: 'recipient', label: 'Recipient' },
+      { id: 'asset', label: 'Asset' },
+      { id: 'amount', label: 'Amount' },
+      { id: 'linkage', label: 'Link' },
+    ],
     categories: Object.values(PRIVACY_CATEGORIES).map(
       ({ id, label, description }) => ({ id, label, description }),
     ),

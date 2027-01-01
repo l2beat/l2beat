@@ -143,18 +143,18 @@ const ANONYMITY_SET_COPY: Record<
     looksBackwardsNote:
       'The metric looks backwards: it counts deposits that already happened, including from addresses that have since withdrawn. Your real anonymity also depends on deposits made after yours, which cannot be known in advance.',
     durationTitle: 'Estimated anonymity set by holding duration',
-    durationDescription: `An estimate of how many unique depositors you blend in with, depending on how long you leave your deposit in the pool. It is based on historic data of past deposits: each point counts depositors from the preceding period, so holding for up to ${windowDays} days effectively means blending in with everyone who deposited during the last ${windowDays} days.`,
+    durationDescription: `An estimate of how many unique depositors you blend in with, depending on how long you leave your deposit in the pool. Each point counts the depositors of the preceding period. If you hold for ${windowDays} days, you blend in with everyone who deposited in that time.`,
     durationLabel: 'holding duration',
     countedUntil: (date) => `Counted over deposits up to ${date}.`,
   }),
   'key-registrations': (windowDays) => ({
     indexingNote:
       'Historical anonymity-set data is still being indexed. Charts will appear once the key registration history is complete.',
-    historicDescription: `How many unique registrants you could have blended in with if you received a stealth address transfer on a particular day after registering keys during the previous ${windowDays} days. This metric is a proxy for the historic anonymity set and shows how it developed over time.`,
+    historicDescription: `How many unique registrants you could have blended in with if you received a stealth address transfer on a particular day after registering keys during the previous ${windowDays} days. Accounts registered earlier hide you as well. The Public rating counts them all.`,
     looksBackwardsNote:
       'The metric looks backwards: it counts key registrations that already happened, and a registered address has not necessarily received any transfers. Your real anonymity also depends on registrations made after yours, which cannot be known in advance.',
     durationTitle: 'Estimated anonymity set by waiting time',
-    durationDescription: `An estimate of how many unique registrants you blend in with, depending on how long you wait between registering keys and receiving a stealth address transfer. It is based on historic data of past registrations: each point counts registrants from the preceding period, so waiting for up to ${windowDays} days effectively means blending in with everyone who registered during the last ${windowDays} days.`,
+    durationDescription: `An estimate of how many unique registrants you blend in with, depending on how long you wait between registering keys and receiving a stealth address transfer. Each point counts the registrants of the preceding period. If you wait ${windowDays} days, you blend in with everyone who registered in that time.`,
     durationLabel: 'waiting time',
     countedUntil: (date) => `Counted over registrations up to ${date}.`,
   }),
