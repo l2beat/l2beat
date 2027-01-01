@@ -20,6 +20,7 @@ const RENOUNCE = {
 export const umbraParties = defineParties({
   scope:
     "Register once, receive ETH at a stealth address on Ethereum and withdraw it in the hosted app. The ratings exclude tokens, which the app withdraws only through ScopeLift's relayer.",
+  start: { party: 'keyholders', power: 'safety' },
   public: {
     privacy: {
       sentiment: 'good',

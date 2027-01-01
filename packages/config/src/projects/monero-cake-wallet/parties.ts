@@ -25,6 +25,7 @@ const ATOMIC_SWAPS =
 export const moneroCakeWalletParties = defineParties({
   scope:
     'Swap an Ethereum asset for XMR in Cake Wallet on Android, hold it and swap back to a fresh Ethereum address.',
+  start: { party: 'app', power: 'safety' },
   public: {
     privacy: {
       sentiment: 'good',

@@ -55,6 +55,7 @@ const REVIEWED_PAGE = {
 export const tacitPayParties = defineParties({
   scope:
     'Deposit ETH on Ethereum with a saved copy of anon.wei into an account from a random key. Withdraw 0.1 ETH to a fresh address.',
+  start: { party: 'public', power: 'privacy' },
   public: {
     privacy: {
       sentiment: 'bad',

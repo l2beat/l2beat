@@ -30,6 +30,7 @@ export function railgunParties(v: {
   return defineParties({
     scope:
       'Shield ETH, pay another Railgun user and unshield ETH to a fresh address on Ethereum with RailOxide for Linux.',
+    start: { party: 'servers', power: 'liveness' },
     public: {
       privacy: {
         sentiment: 'warning',

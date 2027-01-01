@@ -6,6 +6,7 @@ import {
   getImprovedRosetteValues,
   getPartyImprovements,
   getPartyRosetteValues,
+  getPartyStep,
   IMPROVEMENTS,
   PARTY_PROPERTIES,
   PARTY_RISK,
@@ -66,6 +67,11 @@ export function PartyImprovements({ parties }: { parties: ProjectParties }) {
               {role.label}
               <Step from={role.from} to={role.to} />
             </h3>
+            {role.from !== role.to && (
+              <p className="mt-1 text-paragraph-13 text-secondary">
+                {getPartyStep(role)}
+              </p>
+            )}
             <Changes changes={role.next} />
             {role.later.length > 0 && (
               <>
@@ -103,6 +109,11 @@ function Changes({
             ))}
           </ul>
           <div className="min-w-0 grow text-paragraph-14 md:text-paragraph-15">
+            {change.start && (
+              <strong className="mb-1 block font-semibold text-label-value-12 uppercase leading-5 tracking-wide">
+                {IMPROVEMENTS.start}
+              </strong>
+            )}
             <Markdown inline>{change.text}</Markdown>
           </div>
         </li>

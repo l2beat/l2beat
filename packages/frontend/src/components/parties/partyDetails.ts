@@ -40,6 +40,7 @@ export const IMPROVEMENTS = {
   today: 'Rosette today',
   after: 'Rosette after these changes',
   later: 'Then',
+  start: 'Start here',
   intro:
     'A rating moves to the colour shown once the change is live and we have checked it. Discuss a plan or report a change on',
   report: {
@@ -68,6 +69,8 @@ export interface PartyRosetteValue extends RosetteValue {
 
 interface PartyChange {
   text: string
+  /** The one change of the project we would make first. */
+  start: boolean
   powers: {
     property: PartyProperty
     from: PartySentiment
@@ -86,10 +89,23 @@ interface PartyMilestone {
   later: PartyChange[]
 }
 
-/** Changes by party. Powers that the same change improves share one entry. */
+/**
+ * Changes by party, the party to start with first. Powers that the same change
+ * improves share one entry.
+ */
 export function getPartyImprovements(
   parties: ProjectParties,
 ): PartyMilestone[] {
+  const milestones = getMilestones(parties)
+  const isStart = ({ next, later }: PartyMilestone) =>
+    [...next, ...later].some(({ start }) => start)
+  return [
+    ...milestones.filter(isStart),
+    ...milestones.filter((milestone) => !isStart(milestone)),
+  ]
+}
+
+function getMilestones(parties: ProjectParties): PartyMilestone[] {
   return parties.slices.flatMap(({ id, label, sentiment, cells }) => {
     const powers = cells.flatMap(
       ({ property, sentiment: from, improvement }) =>
@@ -99,6 +115,7 @@ export function getPartyImprovements(
     const texts = [...new Set(powers.map((power) => power.text))]
     const changes = texts.map((text) => ({
       text,
+      start: powers.some((power) => power.text === text && power.start),
       powers: powers
         .filter((power) => power.text === text)
         .map(({ property, from, to }) => ({ property, from, to })),
@@ -124,6 +141,17 @@ export function getPartyImprovements(
       },
     ]
   })
+}
+
+/** Says whether one change moves the slice or all under `next` are needed. */
+export function getPartyStep({
+  to,
+  next,
+}: Pick<PartyMilestone, 'to' | 'next'>): string {
+  const colour = to === 'good' ? 'green' : 'yellow'
+  return next.length === 1
+    ? `This change turns the slice ${colour}.`
+    : `Together these changes turn the slice ${colour}.`
 }
 
 const WORST_FIRST: PartySentiment[] = [

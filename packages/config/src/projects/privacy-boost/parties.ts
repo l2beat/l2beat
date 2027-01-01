@@ -24,6 +24,7 @@ export function privacyBoostParties(v: {
   return defineParties({
     scope:
       'Deposit WETH with the hosted Privacy Boost wallet, pay another user and withdraw WETH to a fresh address on Base.',
+    start: { party: 'keyholders', power: 'liveness' },
     public: {
       privacy: {
         sentiment: 'bad',

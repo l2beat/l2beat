@@ -22,6 +22,7 @@ export const fluidkeyParties = (v: {
   defineParties({
     scope:
       'Sign in with your own wallet, receive ETH at a fresh Safe address on Ethereum and spend it in the web app. The ratings exclude names, auto-earn, sends through exchanges (Hide Trail) and bank transfers.',
+    start: { party: 'servers', power: 'safety' },
     public: {
       privacy: {
         sentiment: 'good',

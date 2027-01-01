@@ -306,7 +306,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
 
     it('lists what the project can improve before the reference app', () => {
       expect(privacy()).toInclude(
-        '**Improvements**\n\nA rating moves to the colour shown once the change is live and we have checked it. Discuss a plan or report a change on [the forum](https://forum.ethbeat.org/t/privacy-adversaries-framework/455).\n\n- **App** Safety (bad to good): Publish a pinned release.\n\n**Apps**',
+        '**Improvements**\n\nA rating moves to the colour shown once the change is live and we have checked it. Discuss a plan or report a change on [the forum](https://forum.ethbeat.org/t/privacy-adversaries-framework/455).\n\n- **App:** This change turns the slice green.\n- **App** Safety (bad to good): Publish a pinned release.\n\n**Apps**',
       )
     })
 

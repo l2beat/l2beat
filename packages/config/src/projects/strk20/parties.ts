@@ -20,6 +20,7 @@ const FORCED_INCLUSION = {
 export const strk20Parties = defineParties({
   scope:
     'Deposit STRK from a Starknet address, pay an existing contact and withdraw STRK to a fresh address with Bramble.',
+  start: { party: 'public', power: 'privacy' },
   public: {
     privacy: {
       sentiment: 'bad',

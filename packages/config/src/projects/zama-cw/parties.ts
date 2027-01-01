@@ -30,6 +30,7 @@ export function zamaCwParties(v: {
   return defineParties({
     scope:
       'Wrap USDC, transfer cUSDC privately and unwrap it on Ethereum. The ratings exclude swaps and yield vaults.',
+    start: { party: 'servers', power: 'privacy' },
     public: {
       privacy: {
         sentiment: 'warning',

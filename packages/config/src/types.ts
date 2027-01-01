@@ -1644,6 +1644,8 @@ export interface PartyImprovement {
   to: 'good' | 'warning'
   /** Everything the colour needs, since the power gets it once this is live. */
   text: string
+  /** Set by defineParties on the change named in `start`. */
+  start?: boolean
 }
 
 export interface PartyCell<S extends PartySentiment = PartySentiment> {
@@ -1675,6 +1677,8 @@ type Visibility =
 export type PartiesConfig = Visibility & {
   /** One outcome, from entry through recovery, on the assessed deployment. */
   scope: string
+  /** The change we would make first: the least work for the biggest gain. */
+  start?: { party: PartyId; power: PartyProperty }
   app: { who: string; safety: AssessedPower }
   servers: { who: string; liveness: AssessedPower; safety: AssessedPower }
   keyholders: { who: string; liveness: AssessedPower; safety: AssessedPower }

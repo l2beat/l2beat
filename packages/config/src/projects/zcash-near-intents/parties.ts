@@ -21,6 +21,7 @@ const ATOMIC_SWAPS =
 export const zcashNearIntentsParties = defineParties({
   scope:
     'Swap an Ethereum asset for shielded ZEC and back to a fresh Ethereum address. Use a Vizor software account on Linux with Enhance swap privacy enabled.',
+  start: { party: 'servers', power: 'safety' },
   public: {
     privacy: {
       sentiment: 'good',
