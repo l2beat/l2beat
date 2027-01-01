@@ -38,9 +38,11 @@ The proofs that come with encrypted amounts rest on a trusted setup. Up to {{kms
 
 [Artifact, Blockscape, Luganodes, P2P and Zama](https://github.com/zama-ai/protocol-registry/blob/944485d168957ae5857e675281eec0329c7fb9ff/mainnet.md#operator-staking) run the coprocessors, which compute on ciphertexts and check every encrypted input. Ethereum accepts any input that {{coprocessorThreshold}} of {{coprocessorSignerCount}} of them sign. Zama stores all ciphertexts in a [public bucket](https://coprocessor-1.mainnet.zama.org/). The Gateway, an L3 on Arbitrum, relays decryption requests and publishes who reads which balance and when. If all copies of a ciphertext disappear, even the decryption operators cannot recover that balance.
 
-### Paying the Gateway directly
+### Recovery
 
-[One address](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#check-a-caller-paid-withdrawal) paid the Gateway itself and unwrapped 10 USDC. No released app offers this. The wallet that pays also signs every request. That publicly links all accounts it serves.
+Your wallet's key is all you need to save. Every unwrap needs the signatures of {{kmsThreshold}} of the {{kmsSignerCount}} decryption operators. [Without them](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#unwrap-without-the-operators) the deposits stay locked until governance names new ones.
+
+If Zama's relay stops, your own client can pay the Gateway itself. [One address](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#check-a-caller-paid-withdrawal) paid the Gateway itself and unwrapped 10 USDC. No released app offers this. The wallet that pays also signs every request. That publicly links all accounts it serves.
 
 ### Fees
 

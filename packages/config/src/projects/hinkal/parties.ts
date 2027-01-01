@@ -249,7 +249,7 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Back up',
-    text: "Save the two [files for a withdrawal](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#files-to-save) (41 MB) from Hinkal's server. With them and your phrase a script can withdraw if that server stops.",
+    text: "Save the two [files for a withdrawal](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#files-to-save) (41 MB) from Hinkal's server. With them, your phrase and a script of your own you can withdraw if that server stops.",
   },
   {
     name: 'Shield',

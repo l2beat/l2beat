@@ -218,7 +218,7 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Account key',
-    text: 'Make a random key of 64 characters from 0-9 and a-f, for example with `openssl rand -hex 32`. If you lose it, the funds are lost.',
+    text: 'Make a random key of 64 characters from 0-9 and a-f, for example with `openssl rand -hex 32`. If you lose it, the funds are lost. Save it together with the two [proving files](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-recovery.md#sources-of-the-proving-key), which every withdrawal needs.',
     outside: true,
   },
   {

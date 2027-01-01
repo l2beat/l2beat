@@ -35,7 +35,9 @@ The app reads the chain through public RPC endpoints and gets the pool's history
 
 Under Endpoints you can set your own node and another relay or none. A wallet that uses your node also sends the shield through it. The node's peers then see its IP address.
 
-### Exits
+### Recovery
+
+Save your key and two [proving files](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-recovery.md#sources-of-the-proving-key) (33 MB), since no withdrawal works without them. They cannot be made again. The page is stored on Ethereum.
 
 Any account can submit your proof. If another transaction lands first, the proof expires and the page makes a new one. You can sweep your own deposit addresses without a fee. [In a test without Tacit's servers](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-recovery.md) the page rebuilt a balance and withdrew it from another wallet.
 

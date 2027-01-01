@@ -245,7 +245,7 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Swap in',
-    text: 'After Get started, write down the secret passphrase under Settings and turn on Enhance swap privacy there. Swap ETH into ZEC and enter the address you pay from as refund address. Check for the One-time address label beside the ZEC payout, which hardware accounts do not get.',
+    text: 'After Get started, write down the secret passphrase and birthday height under Settings and turn on Enhance swap privacy there. Swap ETH into ZEC and enter the address you pay from as refund address. Check for the One-time address label beside the ZEC payout, which hardware accounts do not get.',
   },
   {
     name: 'Hold',

@@ -52,13 +52,17 @@ A swap into another pool asset withdraws, trades and deposits again in one trans
 
 Each share gains value as yield accrues. Losses in the Aave reserve also affect the shares. The vault also accepts plain ETH, which the app no longer offers for deposits.
 
-### Exits
+### Recovery
 
-The public exit (**ragequit**) pays out a note's full value in shares without approval, even during a pause. The app then turns the shares into ETH. Everyone sees your address, the amount, the label and the transaction that made the note. A full state tree or an upgrade of the vault can close this exit.
+Save your notes after each deposit, the account key and the phrase of the wallet you deposited from.
 
 Without 0xbow's servers a new browser needs your notes backup and an RPC endpoint that serves old logs. Both free endpoints we tried refused requests. [A script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#public-exit-without-0xbow) does the same with the wallet's private key in place of the backup.
 
 For a **direct withdrawal** without the relayer, anyone can submit your proof, which fixes the recipient. This takes [0xbow's SDK](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#private-withdrawal-without-0xbow) and the last approved list.
+
+### Ragequit
+
+The public exit (**ragequit**) pays out a note's full value in shares without approval, even during a pause. The app then turns the shares into ETH. Everyone sees your address, the amount, the label and the transaction that made the note. A full state tree or an upgrade of the vault can close this exit.
 
 ### Fees
 

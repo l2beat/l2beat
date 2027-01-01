@@ -29,6 +29,10 @@ A swap hands shielded funds to a contract registered on the pool, which returns 
 
 Your public accounts connect to dapps. They delegate control to the HinkalWallet contract. It takes orders from the Emporium, a contract that Hinkal's multisig can upgrade. An Emporium upgrade can move everything these accounts hold.
 
+### Recovery
+
+If Hinkal's servers stop, you need your recovery phrase, two [files saved beforehand](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#files-to-save), an RPC endpoint and your own script. We [withdrew this way](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#result) on a fork of Ethereum. We found no second copy of the files. The address that submits the withdrawal pays the gas and is public next to the recipient.
+
 ### Fees
 
 The contracts take no fee. The wallet charges 0.25% on shields, private sends and withdrawals and 0.35% on swaps and bridges, plus gas. All of it goes to Hinkal's relayer.

@@ -30,7 +30,7 @@ OA Chat is a hosted browser app with local build instructions. It downloads the 
 
 OpenRouter and the model provider can [read prompts and responses](https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/zkapi-clientd/docs/PRIVACY.md) and link requests under one key. Open Anonymity's stations, which issue the keys, hold the OpenRouter accounts. Open Anonymity's verifier, in an enclave on Microsoft Azure, checks that each station's account disables provider logging. Its attested image rebuilds from [public source](https://github.com/OpenAnonymity/oa-verifier/tree/a2916c6af618ee46a851af28dee201606de895d8). A station whose settings it cannot read stays approved for up to seven days. OA Chat checks only the verifier's address. Checking its attestation is left to you. If the verifier does not answer, OA Chat still uses the key. OA Chat [refuses a key](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/services/verifier.js#L998-L1012) that the verifier refuses.
 
-### Exits
+### Recovery
 
 If Open Anonymity refuses to close your deposit, use the escape hatch in the withdrawal form. It works while the vault is unpaused. It needs the [list of deposits](https://github.com/ethereum/zkapi/blob/3342c95871e8422bb878ad40072687c241a68a5b/sdk/services/browserWalletRuntime.js#L848-L853) from Open Anonymity's server and [starts only after](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/zkapi/services/withdrawalRecovery.mjs#L58-L67) that server has settled your last chat. Anyone can finalize the escape after {{challengePeriod}} unless Open Anonymity challenges it.
 

@@ -52,11 +52,15 @@ A page opened from disk forgets its settings when it closes. A saved settings fi
 
 The app can swap other tokens into a deposit and a withdrawal into other tokens. After a withdrawal, a wallet finishes the swap in a public transaction. That links the wallet to the withdrawal. If no one finishes the swap within 6 hours, the recipient can be refunded in the withdrawn token.
 
-### Exits
+### Recovery
 
-You can post a payment to Ethereum yourself. The app offers this under "Skip leaders" and for a payment that a leader has left out for an hour. It costs 0.001 to 0.01 ETH plus gas. It shows the sending wallet and a withdrawal's recipient and amount. After an hour the next block has to include it in queue order. If blocks stood still for 7 days, the next one may skip it. You then post it again.
+Save the 24 words. The page is stored on Ethereum, and you can enter its settings again.
 
-If it waits 30 days, or up to a year behind a full queue, anyone can close the chain for good. You then withdraw each note from the contract. This takes a day and an Ethereum node that serves old logs. This exit publishes two keys that link all your payments. [Both ways ran](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-recovery.md) on a fork without Tacit's servers, the first without real block proofs.
+Without a leader you post a payment to Ethereum yourself. The app offers this under "Skip leaders" and for a payment that a leader has left out for an hour. It costs 0.001 to 0.01 ETH plus gas. It shows the sending wallet and a withdrawal's recipient and amount. After an hour the next block has to include it in queue order. If blocks stood still for 7 days, the next one may skip it. You then post it again.
+
+### Closing the chain
+
+If a posted payment waits 30 days, or up to a year behind a full queue, anyone can close the chain for good. You then withdraw each note from the contract. This takes a day and an Ethereum node that serves old logs. This exit publishes two keys that link all your payments. [Both ways ran](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-recovery.md) on a fork without Tacit's servers, the first without real block proofs.
 
 ### Fees
 

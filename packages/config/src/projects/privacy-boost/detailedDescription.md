@@ -25,7 +25,9 @@ A spend needs the secrets of the note and a signature from your wallet or a regi
 
 The hosted wallet at app.privacyboost.io/personal is the only public app for individuals. Each visit loads the newest version of its closed core. Other apps can build on the same core through an SDK.
 
-### Exits
+### Recovery
+
+Save the recovery phrase and the [proving key](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-recovery.md) (22 MB), which we found only on the server of Sunnyside Labs.
 
 The contracts accept a forced withdrawal of up to {{maxForcedInputs}} notes without the relay. Anyone can execute it {{forcedWithdrawalDelay}} after the request. No released tool builds the proof it needs. The circuits are public.
 
