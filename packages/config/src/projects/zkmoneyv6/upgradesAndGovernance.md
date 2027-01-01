@@ -12,4 +12,4 @@ Whoever controls the web domain zk.money can reclaim that name in ENS. A second 
 
 ### Savings asset
 
-[Sky governance](https://vote.sky.money/) can upgrade sUSDS and change its savings rate.
+[Sky governance](https://vote.sky.money/) can upgrade sUSDS, changing balances and transfer rules. Its authorized rate controller can change the savings rate.

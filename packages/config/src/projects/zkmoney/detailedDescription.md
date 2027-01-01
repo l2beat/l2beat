@@ -1,5 +1,7 @@
 zk.money on version 5 of the privacy rollup Aztec let you pay privately in DAI and hold savings in sUSDS, Sky's savings token. Payments hid who paid whom and how much. The portals, the two Ethereum contracts that hold the funds, froze when Aztec switched to v6. You recover a balance through a refund.
 
+In August 2026 Aztec [disclosed a flaw](https://aztec.network/blog/alpha-v5-proving-system-vulnerability) in the proofs of v5. It cannot tell whether anyone used it. A note forged before the freeze counts like a real one and can take a refund.
+
 A refund needs a proof of your notes, your passkey's signature and the signature of a registered enclave, an isolated program on AWS Nitro. Recipient and amount become public on Ethereum.
 
 ### Upgrade or refund
