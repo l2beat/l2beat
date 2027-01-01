@@ -185,10 +185,10 @@ export const zkapi: BaseProject = {
           name: 'openzk.app',
           icon: 'openzk-app',
           finding:
-            "Sends request proofs and withdrawals through OpenZK's server. OpenZK also sees the time and budget of each request.",
-          fix: "Send zkAPI calls straight to Open Anonymity's servers, as OA Chat does.",
-          source: 'https://openzk.app/zkapi/browser-config.json',
-          checked: '2026-12-29',
+            'Did not load on 31 December 2026 and 1 January 2027. Your browser still holds a deposit made there.',
+          source:
+            'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-recovery.md#deposits-made-at-openzkapp',
+          checked: '2027-01-01',
         },
         {
           name: 'zkapi-clientd',

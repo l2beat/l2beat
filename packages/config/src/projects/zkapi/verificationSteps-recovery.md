@@ -4,7 +4,7 @@ On 31 December 2026 we withdrew zkAPI deposits on local forks of Ethereum from b
 
 ## Read the browser data
 
-OA Chat does not load without its server. The deposit stays in the browser profile under the name `chat.openanonymity.ai`.
+The deposit stays in the browser profile under the name `chat.openanonymity.ai`. While OA Chat's page loads, go straight to step 3. Steps 1 and 2 replace the page if that server is gone.
 
 1. Copy the browser profile. Serve a blank page over HTTPS on port 8443 of your computer: `openssl req -x509 -newkey rsa:2048 -nodes -keyout k.pem -out c.pem -days 1 -subj /CN=localhost`, then `openssl s_server -accept 8443 -key k.pem -cert c.pem -www`.
 2. Start Chromium with `--user-data-dir=<copy> --host-resolver-rules="MAP chat.openanonymity.ai 127.0.0.1:8443" --ignore-certificate-errors`. Open `https://chat.openanonymity.ai`.
@@ -21,9 +21,19 @@ indexedDB.open('zkapi-browser-wallet-fresh-20260930-mainnet-v1').onsuccess = (op
 }
 ```
 
-While OA Chat still loads, step 3 works on its own page. The state changes with every request. Use the newest one. The script cannot use a deposit that OA Chat has not confirmed yet.
+The state changes with every request. Use the newest one. The script cannot use a deposit that OA Chat has not confirmed yet.
 
 The address you funded matters only for ETH left on it. Its key lies encrypted in the IndexedDB `oa-zkapi-address-funding-v1`. The page can decrypt it by AES-GCM with the `browserKey` and the `iv` of the [same record](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/zkapi/services/addressFundingProvider.mjs#L83-L88). The additional data is the JSON list `[format, version, scope, address, backedUp, pendingHash, custody, keyId]`.
+
+### Deposits made at openzk.app
+
+The app openzk.app uses the same vault and SDK. It did not load on 31 December 2026 and 1 January 2027. Its deposits lie under the name `https://openzk.app`.
+
+1. Open `https://openzk.app` in the browser you deposited with. The console of the developer tools also works on Cloudflare's error page.
+2. Run `await indexedDB.databases()`. The SDK's default name is `zkapi-browser-wallet-v1`.
+3. Put that name into the lines of step 3 above and run them.
+
+We ran the console on the error page, but had no deposit made there.
 
 ## Withdraw with the script
 
