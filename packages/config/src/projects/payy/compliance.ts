@@ -5,7 +5,7 @@ const PAYY =
 
 export const payyCompliance = definePrivacyCompliance({
   description:
-    "KYC is required for the Payy card and fiat ramps, not for transfers. Payy's backend can block a wallet or an IP address from its services, and its validator can refuse any transaction. The protocol has no view key, but Payy's backend ties each wallet to its KYC record and the notes the app reports.",
+    "Payy required KYC for its card and fiat ramps, not for transfers. Its backend could block a wallet or an IP address. Its validator has stopped, and no balance can leave today. The protocol has no view key, but Payy's backend ties each wallet to its KYC record and the notes the app reports.",
   privacy: [
     {
       rung: 3,

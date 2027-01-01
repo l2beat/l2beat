@@ -5,7 +5,7 @@ const ZKMONEY_REPO =
   'https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/'
 export const zkMoneyV6Compliance = definePrivacyCompliance({
   description:
-    'The reference wallet screens withdrawal recipients through Predicate, via zk.money, and stops when screening fails. The relayer screens token movements against OFAC and optionally Predicate. zk.money has no onchain censoring.\n\nA refused withdrawal can still go through an enclave the user [runs and registers](https://oxide.aztec-labs.com/enclave/).',
+    'The reference wallet screens the wallet you deposit from and each withdrawal recipient through Predicate, via zk.money. It stops when screening fails. The relayer screens token movements against OFAC and optionally Predicate. The contracts screen no one.\n\nIf the relayer refuses, you can [finish the withdrawal yourself](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/docs/content/trust.md?plain=1#L17). If the wallet refuses, you need a client of your own.',
   privacy: [],
   funds: [
     {
