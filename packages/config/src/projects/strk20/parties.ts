@@ -183,7 +183,7 @@ export const strk20Parties = defineParties({
       text: "Ethereum does not check the proof behind a payment. StarkWare's sequencers can accept a false one and take the pooled funds. Two multisigs can take them with an upgrade, the 7/12 at once and the 2/4 after one day.",
       improvement: {
         to: 'warning',
-        text: 'Let the proof of Starknet that Ethereum checks also cover the proof of each payment. Let only a security council that meets Stage 1 upgrade the pool.',
+        text: "Let the proof of Starknet that Ethereum checks also cover the proof of each payment. Let only a security council that meets Stage 1 upgrade the pool, the STRK token, its bridge, Starknet's core contract and its proof verifier.",
       },
       sources: [
         {

@@ -81,7 +81,7 @@ export const zkmoneyv6Parties = defineParties({
       text: "Desktop sends Aztec Labs your account's key ID every minute on the Accounts and Wallet screens, and each withdrawal address as you enter it. Timing ties the two together. The steps prevent this with two blocked servers, your own nodes and an IP-hiding route.",
       improvement: {
         to: 'good',
-        text: 'Contact the invite service and the messaging network XMTP only when the user opens those features. Send every request through a built-in IP-hiding network, with a separate connection for each deposit, note and recipient.',
+        text: 'Contact the invite service and the messaging network XMTP only when the user opens those features. Send every request in the form the website uses, through a built-in IP-hiding network, with a separate connection for each deposit, note and recipient.',
       },
       sources: [
         {
@@ -169,7 +169,7 @@ export const zkmoneyv6Parties = defineParties({
       text: `Every payment and withdrawal needs Aztec's ${SEQUENCERS} sequencers, which anyone can join with ${SEQUENCER_STAKE} AZTEC, and an enclave, which anyone can register with an AWS account. Aztec governance can move to a new rollup after at least 12 days, which lets anyone freeze everything but refunds and withdrawals already proven. Proving took less than two hours so far.`,
       improvement: {
         to: 'good',
-        text: 'After Aztec moves its proofs off BN254 and accepts forced transactions without a bond or block proof, deploy a version without enclaves. Let it freeze at the earliest 30 days after a new rollup and let Desktop send forced transactions.',
+        text: 'After Aztec moves its proofs off BN254 and accepts forced transactions without a bond or block proof, deploy a version without enclaves. Let it freeze at the earliest 30 days after a new rollup. Let Desktop send forced transactions and work without a registered name.',
       },
       sources: [
         {

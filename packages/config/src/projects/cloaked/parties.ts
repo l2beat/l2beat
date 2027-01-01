@@ -208,7 +208,7 @@ export const cloakedAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Check',
-    text: 'If a send shows as failed, look up its sending address on a block explorer. If the funds are gone, the payment went through. If they are still there, send again from that address only. Before you confirm, check that this empties the address, which stops the first send.',
+    text: 'If a send shows as failed, look on a block explorer for a payment from its sending address to the recipient, internal transactions included. If there is one, do not send again. Otherwise send again from that address only. Before you confirm, check in the signing details that this empties the address, which stops the first send.',
     outside: true,
   },
 ]
