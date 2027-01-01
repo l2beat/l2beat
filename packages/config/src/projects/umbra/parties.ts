@@ -9,7 +9,7 @@ const VERIFICATION =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish each release on IPFS with a build recipe that gives the same hash.',
+  text: 'Put each release on IPFS with a build recipe that gives the same hash.',
 } as const
 
 const RENOUNCE = {

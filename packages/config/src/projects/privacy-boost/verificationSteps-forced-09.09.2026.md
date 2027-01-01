@@ -25,7 +25,7 @@ Helper scripts implementing all of the reproduction steps are in the
    build information embedded in the signed `ceremony/v0.0.x` release binaries. 
    
    The public ceremony
-   repository pins gnark v0.14.0 instead, which compiles to different constraint systems, so its
+   repository pins gnark v0.14.0 at commit `e645b68d`, which compiles to different constraint systems, so its
    `verify-public` command fails at the R1CS hash check. The script archive contains a per-circuit
    helper built against gnark v0.15.0 that recompiles each circuit's R1CS from its spec, checks it
    against the manifest, fetches and digest-checks the pinned Perpetual Powers of Tau artifact for

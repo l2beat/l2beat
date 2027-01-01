@@ -11,7 +11,7 @@ const INTERFOLD =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish each release on IPFS with a build recipe that gives the same hash.',
+  text: 'Put each release on IPFS with a build recipe that gives the same hash.',
 } as const
 
 export function interfoldParties(v: {
