@@ -32,3 +32,13 @@ Intents Technology runs the swap service 1Click. Its [explorer](https://explorer
 3. Count ten Bitcoin, Litecoin or Dash addresses as one user. There were 137. Leave out the 80 senders that got at least 90% back at the same address. About 390 users remain.
 
 A reader of the explorer knows that a swap back came from Vizor. Anyone who holds ZEC in Vizor can make it, whatever they paid with. We therefore count senders from all chains. People who sent ZEC to Vizor from elsewhere add cover that nobody can count.
+
+## Zodl's swaps in the public explorer
+
+The same explorer lists [Zodl's swaps](https://explorer.near-intents.org/?referral=zodl). On 1 January 2027 we read all 53,855 completed ones from 29 July to 31 December 2026.
+
+1. Keep swaps into ZEC of at least 0.2. There were 9,736.
+2. Count the distinct senders. There were 4,646. Leave out the 428 that got at least 90% back at the same address, which leaves 4,218.
+3. Count ten Bitcoin, Litecoin, Dogecoin or Dash addresses as one user. There were 1,271. About 3,070 users remain.
+
+A swap back with Zodl could come from any of them. It could also come from anyone who sent ZEC to Zodl from another wallet.

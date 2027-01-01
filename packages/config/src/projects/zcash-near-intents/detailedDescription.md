@@ -20,6 +20,14 @@ The swap settings offer a route called Confidential. Vizor says it [keeps deposi
 
 NEAR Intents [warns](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/confidential-swaps) that deposit and payout stay public on their own chains. Observers can often pair them by time and amount. Intents Technology [still sees the swap](https://docs.near-intents.org/security-compliance/terms-of-service) and can disclose it. The ratings assume the default route. We have tried neither with funds.
 
+### Swap back with Zodl
+
+Swapping back from Zodl, another Zcash wallet, hides you among [about 3,000 users](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-anonymity.md#zodls-swaps-in-the-public-explorer) instead of 390. Only Intents Technology then handles both swaps.
+
+Open Zodl for Android in airplane mode, create a wallet and enable Tor Protection under Advanced Settings. Then go online, send your ZEC from Vizor to the Zcash Shielded Address and wait for days. Swap back under Swap.
+
+The ratings leave this route out. The bridge can publish a refund address of your Zodl wallet. Breaking the curve Pallas would show what that wallet received.
+
 ### Swap addresses
 
 With Enhance swap privacy, each swap uses a one-time Zcash address.

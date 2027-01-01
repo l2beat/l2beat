@@ -33,6 +33,36 @@ We compared the folder `release/bundle` below `build/linux` with `usr/bin` in th
 
 The nine second copies of app libraries in `usr/lib` are identical too. We did not compare the bundled system libraries, such as GStreamer. We did not build an AppImage.
 
+## Rebuild Zodl's wallet library
+
+Zodl 3.25.1 for Android takes one part prebuilt, the library `libzcashwalletsdk.so` with the keys and the sync. On 1 January 2027 we built it from [zodl-android-wallet-sdk v9.2.0](https://github.com/zodl-inc/zodl-android-wallet-sdk/tree/b369c6c8acf58e8d7bc9f90f0cb6dced6b72aa77), commit `b369c6c8acf58e8d7bc9f90f0cb6dced6b72aa77`. Upstream starts cargo through Gradle. We made the same call without Gradle:
+
+```sh
+# in rust:1.99.1-bookworm@sha256:e6f2cff35d0f309acf8433b4f05878ed77092602c5065cc81801177da0bb3a9c
+# with CARGO_HOME=/home/runner/.cargo, since the library holds that path
+# NDK: android-ndk-r27-linux.zip from Google, unpacked. WRAPPER: linker-wrapper.sh and .py from rust-android-gradle 0.9.6
+git clone https://github.com/zodl-inc/zodl-android-wallet-sdk && cd zodl-android-wallet-sdk
+git checkout b369c6c8acf58e8d7bc9f90f0cb6dced6b72aa77 && cd backend-lib
+rustup target add aarch64-linux-android && cargo fetch --locked
+B=$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin; T=aarch64-linux-android; CC=$B/${T}27-clang
+env CARGO_NDK_MAJOR_VERSION=27 CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$WRAPPER/linker-wrapper.sh \
+  CC_$T=$CC CXX_$T=$CC++ AR_$T=$B/llvm-ar CLANG_PATH=$CC RUSTFLAGS='--cfg zcash_voting' \
+  RUST_ANDROID_GRADLE_PYTHON_COMMAND=python3 RUST_ANDROID_GRADLE_LINKER_WRAPPER_PY=$WRAPPER/linker-wrapper.py \
+  RUST_ANDROID_GRADLE_CC=$CC RUST_ANDROID_GRADLE_CC_LINK_ARG=-Wl,-z,max-page-size=16384 \
+  cargo build --release --target=$T --features slipstream
+$B/llvm-strip --strip-unneeded -o libzcashwalletsdk.so target/$T/release/libzcashwalletsdk.so
+```
+
+For armv7 use the target `armv7-linux-androideabi` and the compiler `armv7a-linux-androideabi27-clang`. Both libraries equal those in the released APK:
+
+| File | SHA-256 |
+| --- | --- |
+| `app-zcashmainnet-foss-release.apk` | `32d056ba21b355bc49aafedd6278f1de4fa1114fe74b5b9e41b4c7a0a03d7bba` |
+| `lib/arm64-v8a/libzcashwalletsdk.so`, released and rebuilt | `b27b35b5aa98d68fb1675b227a5211d8f119c823c0ab879a67a27b75240d95a8` |
+| `lib/armeabi-v7a/libzcashwalletsdk.so`, released and rebuilt | `5d6be157ce009f147d92fe2755b4b071eedb442a3a0f89c7c6aceae669f9340c` |
+
+[F-Droid](https://f-droid.org/packages/co.electriccoin.zcash.foss/) builds each release again and publishes it only if it equals the file on GitHub. On 1 January 2027 its newest was 3.25.0, which holds the same `libzcashwalletsdk.so`. We did not rebuild the rest of 3.25.1. Two more libraries come prebuilt: Keystone's `libur_registry_ffi.so`, for hardware wallets, and the camera's barcode reader.
+
 ## The contracts on NEAR
 
 On 30 November 2026 we rebuilt the contracts from the commit, build image and command that each one names in `contract_source_metadata`. Pass the same values as `NEP330_…` variables and start from an empty `target` folder, or the hash differs. The code hash of an account is the SHA-256 of its code in base58. On NEAR, `view_account` returns it.
