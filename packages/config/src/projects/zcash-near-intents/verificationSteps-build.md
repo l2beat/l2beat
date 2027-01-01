@@ -61,7 +61,7 @@ For armv7 use the target `armv7-linux-androideabi` and the compiler `armv7a-linu
 | `lib/arm64-v8a/libzcashwalletsdk.so`, released and rebuilt | `b27b35b5aa98d68fb1675b227a5211d8f119c823c0ab879a67a27b75240d95a8` |
 | `lib/armeabi-v7a/libzcashwalletsdk.so`, released and rebuilt | `5d6be157ce009f147d92fe2755b4b071eedb442a3a0f89c7c6aceae669f9340c` |
 
-[F-Droid](https://f-droid.org/packages/co.electriccoin.zcash.foss/) builds each release again and publishes it only if it equals the file on GitHub. On 1 January 2027 its newest was 3.25.0, which holds the same `libzcashwalletsdk.so`. We did not rebuild the rest of 3.25.1. Two more libraries come prebuilt: Keystone's `libur_registry_ffi.so`, for hardware wallets, and the camera's barcode reader.
+[F-Droid](https://f-droid.org/packages/co.electriccoin.zcash.foss/) builds each release again and publishes it only if it equals the file on GitHub. On 1 January 2027 its newest was 3.25.0. Its file equals GitHub's, SHA-256 `765eea98b473e5fc791820aeef7f442f0f89e567a26eefa7b7f3e534bbad41a7`, and holds the same `libzcashwalletsdk.so`. We did not rebuild the rest of 3.25.1. Two more libraries come prebuilt: Keystone's `libur_registry_ffi.so`, for hardware wallets, and the camera's barcode reader.
 
 ## The contracts on NEAR
 
