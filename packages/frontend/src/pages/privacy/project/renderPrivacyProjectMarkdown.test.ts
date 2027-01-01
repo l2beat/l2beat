@@ -364,13 +364,16 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
 
     expect(compliance).toInclude(
+      'This section covers powers meant for compliance.',
+    )
+    expect(compliance).toInclude(
       "**Privacy:** Nobody can see. No one can view users' activity without their consent.",
     )
     expect(compliance).toInclude(
       '**Funds, Protocol:** Nobody can stop an exit. No one can block or hold a withdrawal.\n\n- The pool screens no one. [Pool](https://example.com/pool)',
     )
     expect(compliance).toInclude(
-      '**Funds, Reference app:** Refused at entry, or public exit only. Acme (relayers) can refuse a deposit,',
+      '**Funds, Reference app:** Refused at entry, or public exit only. Acme (relayers) can refuse a deposit or',
     )
     expect(compliance).toInclude(
       '- Relayers can refuse a withdrawal. [Relayer docs](https://example.com/relayers)',

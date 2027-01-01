@@ -56,7 +56,7 @@ const FUNDS: Rung[] = [
   {
     label: 'Refused at entry, or public exit only',
     describe: (holders) =>
-      `${holders} can refuse a deposit, or block the private exit while the user can always withdraw publicly. No funds get stuck. The public exit shows where the funds came from and may need a tool other than the reference app.`,
+      `${holders} can refuse a deposit or the private exit. The user can still withdraw publicly, which can show where the funds came from and may need a tool other than the reference app.`,
   },
   {
     label: 'Frozen',

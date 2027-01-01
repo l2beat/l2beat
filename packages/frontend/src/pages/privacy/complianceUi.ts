@@ -4,6 +4,9 @@ import type { PrivacyComplianceLayer } from '@l2beat/config'
 export const COMPLIANCE = {
   sectionId: 'compliance',
   title: 'Compliance',
+  /** Keeps a power that the ratings cover from reading as a contradiction. */
+  scope:
+    'This section covers powers meant for compliance. The Sovereignty ratings cover all others.',
   disclosureLabel: 'User self-disclosure',
   /** Completed by the link to the app or tool. */
   disclosureTool: 'Available in',
