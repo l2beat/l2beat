@@ -68,7 +68,7 @@ function hold() {
     return
   }
   const mark = marks.find(({ element }) => element.getClientRects().length > 0)
-  if (mark) {
+  if (mark && !isTurning()) {
     const { top, height } = mark.element.getBoundingClientRect()
     const offset =
       top + height * mark.depth - window.innerHeight / 2 - mark.fromMiddle
@@ -83,6 +83,13 @@ function hold() {
   // page out again can come after the deadline
   if (performance.now() < holdUntil) requestAnimationFrame(hold)
   else holding = false
+}
+
+// While an iPhone Duo opens, Safari lays the page out at its new width before
+// the window takes that width, and puts the page in place itself once it has.
+// Correcting in between shows as a jump. Zoomed in, the two always differ.
+function isTurning() {
+  return window.visualViewport?.scale === 1 && window.innerWidth !== getWidth()
 }
 
 function stopHolding() {
