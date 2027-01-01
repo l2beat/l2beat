@@ -233,6 +233,7 @@ export function zamaCwParties(v: {
           text: "Repeat the setup as an announced, open ceremony with at least 30 contributions by publicly identified people. Publish the client's source and every contribution. Green takes 150.",
         },
         sources: [
+          { section: 'trusted-setups' },
           {
             title: 'From a forged input to an oversized payout',
             url: RECOVERY + '#effect-of-a-forged-input',

@@ -7,7 +7,8 @@ import {
 } from '@l2beat/shared-pure'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
-
+import { ZK_CATALOG_TAGS } from '../../common/zkCatalogTags'
+import { TRUSTED_SETUPS } from '../../common/zkCatalogTrustedSetups'
 import { ProjectDiscovery } from '../../discovery/ProjectDiscovery'
 import { generateDiscoveryDrivenContracts } from '../../templates/generateDiscoveryDrivenSections'
 import { getDiscoveryInfo } from '../../templates/getDiscoveryInfo'
@@ -162,6 +163,17 @@ assert(
 // Shamir sharing of degree t: t + 1 operators reconstruct the FHE key.
 const kmsKeyThreshold =
   discovery.getContractValue<number>('ProtocolConfig', 'getMpcThreshold') + 1
+// The trusted setup entry describes the reference string with ID 0x05…01.
+assert(
+  BigInt(
+    discovery.getContractValue<string>(
+      'eth:0xf102cC9A9D2174630c394f5b7B7D63104E348daa',
+      'getActiveCrsId',
+    ),
+  ) ===
+    (5n << 248n) + 1n,
+  'A new reference string is active: update the trusted setup entry.',
+)
 const multisigAStats = discovery.getMultisigStats('ZamaGovMultisigA')
 const multisigBStats = discovery.getMultisigStats('ZamaGovMultisigB')
 const defiMultisigStats = discovery.getMultisigStats('ZamaDeFiMultisig')
@@ -467,6 +479,27 @@ export const zamaCw: BaseProject = {
         pauserCount: aclPausers.length,
       }),
     },
+  },
+  zkCatalogInfo: {
+    creator: 'Zama',
+    techStack: {
+      zkVM: [
+        ZK_CATALOG_TAGS.Other.TfheZkPok,
+        ZK_CATALOG_TAGS.curve['BLS12-446'],
+      ],
+    },
+    proofSystemInfo: readProjectMarkdown('zama-cw', 'proofSystemInfo', {
+      coprocessorThreshold,
+      coprocessorSignerCount,
+    }),
+    trustedSetups: [
+      {
+        proofSystem: ZK_CATALOG_TAGS.Other.TfheZkPok,
+        ...TRUSTED_SETUPS.ZamaInputProofs,
+      },
+    ],
+    // Coprocessors check the proofs offchain.
+    verifierHashes: [],
   },
   permissions: discovery.getDiscoveredPermissions(),
   contracts: {
