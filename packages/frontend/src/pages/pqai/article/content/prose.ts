@@ -14,8 +14,8 @@ import { EIP_8141_SPEC, LEAN_SPHINCS_REPO, type Source } from './sources'
 export const ARTICLE_TITLE = 'Moving Ethereum off elliptic curves'
 
 export const INTRO = [
-  'Every Ethereum transaction today relies on a secp256k1 elliptic-curve key, and many smart contracts verify elliptic-curve signatures or pairing-based proofs inside the EVM. Elliptic curves and pairings are compact because they depend on rich algebraic structure, which also makes them vulnerable to two converging threats: classical mathematical breakthroughs accelerated by frontier AI (already underscored by the December 6 BN254 advisory), and future quantum computers running Shor’s algorithm.',
-  'To shrink Ethereum’s cryptographic assumptions down to minimal, unstructured hash functions like Keccak-256, core developers are building a hash-based replacement stack. This guide maps what is at risk, what accounts and apps can do now, how the new stack works, and what is shipping across Heze, Izar, and Bogotá. The dashboard above tracks which projects rely on quantum-vulnerable cryptography today.',
+  'Every Ethereum transaction today relies on a secp256k1 elliptic-curve key, and many smart contracts verify elliptic-curve signatures or pairing-based proofs inside the EVM. Elliptic curves and pairings are compact because they depend on rich algebraic structure, which also makes them vulnerable to two converging threats: classical mathematical breakthroughs accelerated by frontier AI, underscored by the December 6 BN254 advisory, and future quantum computers running Shor’s algorithm.',
+  'To shrink Ethereum’s cryptographic assumptions down to minimal, unstructured hash functions like Keccak-256, core developers are building a hash-based replacement stack across Heze, Izar, and Bogotá. The dashboard above tracks which projects rely on quantum-vulnerable cryptography today.',
 ].join('\n\n')
 
 export const BN254_WARNING = `**December 6, 2026 security warning on BN254:** Ethereum Foundation researchers [warned](${BN254_ADVISORY.url}) that the BN254 elliptic curve should now be treated as insecure, including against classical, non-quantum attackers. Ethereum L1 and ordinary wallets holding ETH or tokens are not affected. [Tornado Cash](/privacy/projects/tornado-cash) users are advised to calmly withdraw over the coming weeks, [RAILGUN](/privacy/projects/railgun) and [Privacy Pools](/privacy/projects/privacy-pools) users should check those apps for guidance, and rollups, bridges, and apps relying on BN254 proofs should review their defence in depth.`
@@ -44,7 +44,7 @@ export interface ThreatRow {
 }
 
 export const THREATS_LEAD =
-  'Not all cryptography carries the same attack surface. Pairing-based BN254 already carries a classical security warning, elliptic curves rely on algebraic structure exposed to both classical breakthroughs and quantum computers, and hash-based primitives minimize assumptions.'
+  'Attack surfaces differ by primitive. Pairing-based BN254 already carries a classical security warning. Elliptic curves rely on algebraic structure exposed to both classical breakthroughs and quantum computers, whereas hash-based primitives minimize assumptions.'
 
 export const THREAT_MAP: ThreatRow[] = [
   {
@@ -55,7 +55,7 @@ export const THREAT_MAP: ThreatRow[] = [
       '[Tornado Cash](/privacy/projects/tornado-cash), [RAILGUN](/privacy/projects/railgun), [Privacy Pools](/privacy/projects/privacy-pools), Groth16 and PLONK rollup verifiers',
     whatBreaks: `Treated as insecure even against classical, non-quantum attackers since the December 6, 2026 Ethereum Foundation advisory. Track live withdrawals in our [BN254 flows tracker](${BN254_FLOWS_PATH}).`,
     replacement:
-      'Hash-based STARKs (no cheap L1 verifier yet, so review defence in depth and upgradeability now).',
+      'Hash-based STARKs. No cheap L1 verifier exists yet, so review defence in depth and upgradeability now.',
   },
   {
     primitive: 'secp256k1',

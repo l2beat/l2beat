@@ -46,7 +46,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: 'Throughout this guide, we measure computational work in **Keccak permutations**, runs of the core mixing step `Keccak-f[1600]`. Keccak-256 runs it once for every 136 bytes it absorbs, padding included. Any Keccak-256 input up to 135 bytes costs 1 permutation, and larger inputs cost more.',
+      text: 'Computational work below is measured in **Keccak permutations**, runs of the core mixing step `Keccak-f[1600]`. Keccak-256 runs it once for every 136 bytes it absorbs, padding included. Any Keccak-256 input up to 135 bytes costs 1 permutation, and larger inputs cost more.',
     },
     { kind: 'architecture', focus: 'all' },
     {
@@ -86,7 +86,7 @@ export const LEVEL_1: Level = {
     },
     {
       kind: 'prose',
-      text: `Verification gas is only part of the bill. Carrying 6,772 bytes of signature data onchain dominates transaction cost: a plain post-quantum ETH transfer takes ${formatNumberWithCommas(PQ_TRANSFER_GAS)} gas in total, of which ${formatNumberWithCommas(PQ_PROOF_FRAME_GAS)} gas pays for the proof frame at the calldata floor. See the [cost breakdown](/pqai/frame-transactions#gas) for the full math.`,
+      text: `Verification gas is only part of the bill. Carrying 6,772 bytes of signature data onchain dominates transaction cost: a plain post-quantum ETH transfer takes ${formatNumberWithCommas(PQ_TRANSFER_GAS)} gas in total, of which ${formatNumberWithCommas(PQ_PROOF_FRAME_GAS)} gas pays for the proof frame at the calldata floor (full [cost breakdown](/pqai/frame-transactions#gas)).`,
     },
     { kind: 'heading', text: 'Role in Ethereum' },
     {

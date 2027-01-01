@@ -63,7 +63,7 @@ export const EOA_TRANSFER: FrameExample = {
   short: 'EOA transfer',
   frames: [SIGNATURE_PROOF, SENDER_APPROVES, SEND_ETH],
   explanation:
-    'When an account has no contract code (or delegates to `DEFAULT_ACCOUNT` at `0x8141` with a post-quantum key stored in state), Ethereum runs built-in **default code** that checks its key’s claim and executes `APPROVE`. This lets EOAs use frame transactions immediately, and migrate to a post-quantum key in one transaction via `SET_KEY_SELECTOR` without deploying a wallet contract.',
+    'When an account has no contract code, or delegates to `DEFAULT_ACCOUNT` (`0x8141`) with a post-quantum key stored in state, Ethereum runs built-in **default code** that checks its key’s claim and executes `APPROVE`. This lets EOAs use frame transactions immediately, and migrate to a post-quantum key in one transaction via `SET_KEY_SELECTOR` without deploying a wallet contract.',
   mempool: 'Relayed.',
 }
 

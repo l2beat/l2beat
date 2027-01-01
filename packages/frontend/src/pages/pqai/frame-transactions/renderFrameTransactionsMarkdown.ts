@@ -93,7 +93,7 @@ export function renderFrameTransactionsMarkdown(pageUrl: string) {
       numberedList(
         FRAME_ORDER.map(
           (step) =>
-            `${step.modes.join(' and ')}: ${step.label}${step.inPrefix ? ' (validation prefix)' : ''}`,
+            `${step.modes.join(' and ')}: ${lowerAfterColon(step.label)}${step.inPrefix ? ' (validation prefix)' : ''}`,
         ),
       ),
       FRAME_ORDER_NOTE,
@@ -225,7 +225,7 @@ export function renderFrameTransactionsMarkdown(pageUrl: string) {
       bulletList(
         TIMELINE.map(
           (event) =>
-            `**${formatGuideDate(event.date)}: ${event.title}.** ${event.description} ${sources(event.sources)}`,
+            `**${formatGuideDate(event.date)}: ${lowerAfterColon(event.title)}.** ${event.description} ${sources(event.sources)}`,
         ),
       ),
       heading(3, 'Devnets'),
@@ -251,4 +251,11 @@ export function renderFrameTransactionsMarkdown(pageUrl: string) {
 
 function fieldList(fields: string[]) {
   return fields.map((f) => `\`${f}\``).join(', ')
+}
+
+function lowerAfterColon(text: string) {
+  if (/^(?:ACDE|Bogotá|EIP-|Hegotá|hegota-|leanSPHINCS|tests-|\d)/.test(text)) {
+    return text
+  }
+  return text.charAt(0).toLowerCase() + text.slice(1)
 }

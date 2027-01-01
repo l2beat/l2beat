@@ -173,7 +173,7 @@ export const LEVEL_6: Level = {
     },
     {
       kind: 'prose',
-      text: 'Both signer and verifier compute the **message digest** in a **single** Keccak-256 call: `d = Keccak-256(R | P | root | FRAME | m)` (120 bytes in, 1 permutation). Only the first 27 bytes of `d` are read: the first 170 bits of **bytes 0–21** give the 17 FORS leaf indices (10 bits each, MSB first, leaving the low 6 bits of byte 21 unread), the low 25 bits of **bytes 22–25** give the bottom tree index (7 top bits unread), and the low 5 bits of **byte 26** give the bottom leaf index (3 top bits unread), so `idx = tree × 32 + leaf`. Bytes 27–31 are ignored.',
+      text: 'Both signer and verifier compute the **message digest** in a **single** Keccak-256 call: `d = Keccak-256(R | P | root | FRAME | m)` (120 bytes in, 1 permutation). Only the first 27 bytes of `d` are read: the first 170 bits of **bytes 0–21** give the 17 FORS leaf indices (10 bits each, MSB first), leaving the low 6 bits of byte 21 unread. The low 25 bits of **bytes 22–25** give the bottom tree index (7 top bits unread), and the low 5 bits of **byte 26** give the bottom leaf index (3 top bits unread), so `idx = tree × 32 + leaf`. Bytes 27–31 are ignored.',
     },
     { kind: 'widget', widget: 'digestBits' },
     { kind: 'heading', text: 'WOTS+C encoding' },

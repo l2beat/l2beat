@@ -115,7 +115,7 @@ const GAS_RULES: { charge: string; gas: string }[] = [
   { charge: 'Data', gas: 'EIP-7976 rates, proofs as non-zero bytes' },
   {
     charge: 'Floor, paid if larger',
-    gas: '9,000 + 64 per byte (70 fixed bytes per frame plus frame data, 48 per protocol-verifier proof byte)',
+    gas: '9,000 + 64 per byte across 70 fixed bytes per frame plus frame data, discounted to 48 per protocol-verifier proof byte',
   },
 ]
 

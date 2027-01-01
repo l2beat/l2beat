@@ -88,7 +88,7 @@ export const CHECKLIST: { title: string; body: string }[] = [
   },
   {
     title: 'Bind account approval to the signature hash',
-    body: 'Account validation should check an all-zero `msg` (32 bytes for `secp256k1`, 40 bytes for 160-bit `leanSPHINCS`) via `HASCLAIM(verifier, offset, length)`, which stands for the canonical `SHAKE256` signature hash of that length. Accepting any non-zero `msg` (intended for app proofs, offchain permits, or paymaster quotes) lets an attacker replay the proof alongside different frames. Reject untrusted caller-supplied zero messages unless you intend to verify the signature hash.',
+    body: 'Account validation should check an all-zero `msg` (32 bytes for `secp256k1`, 40 bytes for 160-bit `leanSPHINCS`) via `HASCLAIM(verifier, offset, length)`, which stands for the canonical `SHAKE256` signature hash of that length. Accepting any non-zero `msg`, which is intended for app proofs, offchain permits, or paymaster quotes, lets an attacker replay the proof alongside different frames. Reject untrusted caller-supplied zero messages unless you intend to verify the signature hash.',
   },
   {
     title: 'Hardcode verifiers by address',
@@ -145,19 +145,19 @@ const OPCODES: {
     code: '0xb1',
     name: 'FRAMEDATALOAD',
     gas: '3',
-    does: "Loads 32 bytes of a frame's data.",
+    does: 'Loads 32 bytes of a frame’s data.',
   },
   {
     code: '0xb2',
     name: 'FRAMEDATACOPY',
     gas: 'As CALLDATACOPY',
-    does: "Copies a frame's data to memory.",
+    does: 'Copies a frame’s data to memory.',
   },
   {
     code: '0xb3',
     name: 'FRAMEPARAM',
     gas: '2',
-    does: "Reads a frame's target, mode, value, and once run, its status.",
+    does: 'Reads a frame’s target, mode, value, and once run, its status.',
   },
   {
     code: '0xb4',

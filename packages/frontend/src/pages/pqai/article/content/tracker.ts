@@ -141,7 +141,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     statusNote: '160-bit merged, under audit',
     oneLiner: 'The hash-based signature scheme verified natively in EIP-8141.',
     summary:
-      'A stateless, hash-based post-quantum signature scheme built entirely on Keccak (Keccak-256 for verification, SHAKE256 for key derivation). EIP-8141 specifies the 160-bit parameter set (6,772-byte signatures, 40-byte keys and messages, 23,500 verification gas), running on hegota-devnet-1 up from the 144-bit parameters on hegota-devnet-0.',
+      'A stateless, hash-based post-quantum signature scheme built entirely on Keccak (Keccak-256 for verification, SHAKE256 for key derivation). EIP-8141 specifies the 160-bit parameter set with 6,772-byte signatures, 40-byte keys and messages, and 23,500 verification gas. It runs on hegota-devnet-1, up from the 144-bit parameters on hegota-devnet-0.',
     latest:
       'PR #12932 merged 160-bit leanSPHINCS into EIP-8141 on December 21 for hegota-devnet-1 (live December 29). Upstream ethereum/lean-sphincs published prerelease v0.3 on December 27, generalizing the QRPM security proofs to adaptive variable-width quantum rounds in {direct} counting mode (PR #165), alongside 130,687 standard or 33,981,680 automated signing requests and a ~80.8k warm-gas Geas EVM verifier on Prague. Open PR #13074 proposes claiming the 32-byte Keccak-256 hash of a leanSPHINCS public key instead of the raw 40-byte key, and standalone EIP drafts remain open (PR #13011, PR #13013). A keccak-f[1600] opcode (EIP-8563) stays default in while SLH-DSA protocol verifiers (EIP-8562) stay at PFI, default out.',
     sources: [
@@ -386,7 +386,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     statusNote: 'Bogotá',
     oneLiner: 'A precompile for NIST’s lattice-based signature standard.',
     summary:
-      'Proposed native verification for ML-DSA (Dilithium), NIST’s lattice-based standard, declined in October in favor of hash-based signatures. Accounts can still verify lattice schemes in contract code: in our local benchmarks of ZKNOX’s unaudited Yul/SWAR verifiers, ML-DSA-44 takes ~894,000 execution gas (~1.54M total under Glamsterdam’s calldata floor for its 21.2 KB expanded key, or ~32.5M one-time EIP-8037 state gas via SSTORE2), Keccak-based ETH-Dilithium takes ~539,000 gas, and Falcon-512 takes ~635,000 gas.',
+      'Proposed native verification for ML-DSA (Dilithium), NIST’s lattice-based standard, declined in October in favor of hash-based signatures. Accounts can still verify lattice schemes in contract code. In our local benchmarks of ZKNOX’s unaudited Yul/SWAR verifiers, ML-DSA-44 takes ~894,000 execution gas, rising to ~1.54M total under Glamsterdam’s calldata floor for its 21.2 KB expanded key, or ~32.5M one-time EIP-8037 state gas via SSTORE2. Keccak-based ETH-Dilithium takes ~539,000 gas, and Falcon-512 takes ~635,000 gas.',
     latest:
       'At ACDE #251 on December 17, core developers placed additional protocol signature verifiers (ML-DSA-44, SLH-DSA EIP-8562, and P-384/P-521) at PFI, default out for Bogotá, pending final spec freeze before the January 16 to 18 Lisbon interop. A keccak-f[1600] opcode (EIP-8563) was set default in (not yet SFI) to accelerate hash-based verifiers in EVM code. Either way, frame transactions let any account verify whatever signature scheme its contract code implements.',
     sources: [

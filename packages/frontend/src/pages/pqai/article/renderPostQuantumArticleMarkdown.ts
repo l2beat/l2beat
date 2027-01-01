@@ -23,6 +23,7 @@ import {
   IMMUTABLE_TODAY,
 } from './content/guidance'
 import {
+  ARTICLE_SECTIONS,
   ARTICLE_TITLE,
   BN254_TRACKER_CTA,
   BN254_WARNING,
@@ -142,12 +143,12 @@ function renderGuidance(summary: PostQuantumSummary) {
 
 function renderNewStack() {
   return joinBlocks([
-    heading(3, 'How the new stack works'),
+    heading(3, ARTICLE_SECTIONS.newStack.title),
     NEW_STACK_LEAD,
     bulletList(
       NEW_STACK.map(
         (piece) =>
-          `**${piece.title}** (${piece.role}): ${piece.summary} ${piece.guide ? `${link(piece.guide.label, piece.guide.href)}. ` : ''}${sources(piece.sources)}`,
+          `**${piece.title}.** ${piece.role}. ${piece.summary} ${piece.guide ? `${link(piece.guide.label, piece.guide.href)}. ` : ''}${sources(piece.sources)}`,
       ),
     ),
     heading(4, 'What a post-quantum signature costs'),

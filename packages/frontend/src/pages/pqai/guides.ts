@@ -23,19 +23,19 @@ export const PQAI_GUIDES: PqaiGuide[] = [
   {
     title: 'Frame transactions',
     illustration: 'frames',
-    summary: 'How accounts could choose signature checks',
-    readNext: 'How accounts could use leanSPHINCS',
+    summary: 'Accounts choose their own signature checks',
+    readNext: 'Using leanSPHINCS with frame transactions',
     navTitle: 'Frame txs',
     href: FRAME_TRANSACTIONS_PATH,
     tag: 'EIP-8141',
     pitch:
-      'How accounts would choose their own signature check: lifecycle, proof frames, worked examples, gas and mempool rules.',
+      'Accounts choose their own signature check: lifecycle, proof frames, worked examples, gas, and mempool rules.',
   },
   {
     title: 'leanSPHINCS',
     illustration: 'tree',
     summary: 'Hash-based signatures in seven levels',
-    readNext: 'How hashes and trees form a signature',
+    readNext: 'Hashes and trees behind a signature',
     href: LEANSPHINCS_PATH,
     // The guide's level count; a test keeps it in step with the levels.
     tag: '7 levels',

@@ -142,18 +142,30 @@ function renderTotals(
       `  - ${POST_QUANTUM_KIND_LABELS[kind]}: ${summary.contracts[kind]} (${formatPercent(summary.contracts[kind], totalContracts)}). ${POST_QUANTUM_KIND_TOOLTIPS[kind]}`,
   )
 
+  const tvsCaveats = [
+    summary.staleTvsProjects > 0
+      ? `${summary.staleTvsProjects} ${summary.staleTvsProjects === 1 ? "project's value has" : "projects' values have"} stopped updating and count at the last known value.`
+      : undefined,
+    summary.unavailableTvsProjects > 0
+      ? `${summary.unavailableTvsProjects} ${summary.unavailableTvsProjects === 1 ? 'project with tracked TVS has' : 'projects with tracked TVS have'} no recent value and ${summary.unavailableTvsProjects === 1 ? 'is' : 'are'} missing from the sums.`
+      : undefined,
+  ].filter((caveat): caveat is string => caveat !== undefined)
+
   return joinBlocks([
     heading(2, 'Totals'),
     [
       ...tvsLines,
-      `- Affected projects: ${summary.affectedProjects} of ${summary.reviewedProjects} reviewed (${summary.trackedProjects} listed on ETHBEAT${summary.reviewedProjects < summary.trackedProjects ? ', unreviewed projects are not counted as unaffected' : ''})`,
-      `- Projects and project TVS sum by highest-friction migration path (per-project TVS without L2/L3 overlap deduplication${summary.staleTvsProjects > 0 ? `; ${summary.staleTvsProjects} ${summary.staleTvsProjects === 1 ? "project's value has" : "projects' values have"} stopped updating and count at the last known value` : ''}${summary.unavailableTvsProjects > 0 ? `; ${summary.unavailableTvsProjects} ${summary.unavailableTvsProjects === 1 ? 'project with tracked TVS has' : 'projects with tracked TVS have'} no recent value and ${summary.unavailableTvsProjects === 1 ? 'is' : 'are'} missing from the sums` : ''}):`,
+      `- Affected projects: ${summary.affectedProjects} of ${summary.reviewedProjects} reviewed (${summary.trackedProjects} listed on ETHBEAT).${summary.reviewedProjects < summary.trackedProjects ? ' Unreviewed projects are not counted as unaffected.' : ''}`,
+      '- Projects and project TVS sum by highest-friction migration path (per-project TVS without L2/L3 overlap deduplication):',
       ...tierLines,
       `- Migrated projects: ${summary.migratedProjects} of ${everAffected}`,
-      `- Affected contracts and signers by migration path: ${totalContracts} (shared contracts take their highest-friction classification across projects)`,
+      `- Affected contracts and signers by migration path: ${totalContracts}. Shared contracts take their highest-friction classification across projects.`,
       ...contractLines,
     ].join('\n'),
-    `Projects are listed by value secured (TVS), highest first. ${POST_QUANTUM_PROJECT_TVS_DISCLAIMER}. A project appears here only after its contracts were reviewed.`,
+    [
+      `Projects are listed by value secured (TVS), highest first. ${POST_QUANTUM_PROJECT_TVS_DISCLAIMER}. A project appears here only after its contracts were reviewed.`,
+      ...tvsCaveats,
+    ].join(' '),
     `${POST_QUANTUM_BN254_ADVISORY.text} Source: ${POST_QUANTUM_BN254_ADVISORY.url}`,
   ])
 }
@@ -186,7 +198,7 @@ function renderCryptography(projects: PostQuantumProjects) {
     bulletList(
       used.map(
         (primitive) =>
-          `${primitive}: ${POST_QUANTUM_PRIMITIVE_NOTES[primitive]}`,
+          `${primitive}: ${lowerAfterColon(POST_QUANTUM_PRIMITIVE_NOTES[primitive])}`,
       ),
     ),
   ])
@@ -292,7 +304,7 @@ function renderAffected({ affected }: PostQuantumProjects) {
       joinBlocks([
         heading(3, projectLink(project)),
         `Type: ${POST_QUANTUM_CATEGORY_LABELS[project.category]}`,
-        `Migration path: ${POST_QUANTUM_TIER_LABELS[getProjectTier(project.contracts)]}${project.hasIncompletePrecompileScan ? ` (${POST_QUANTUM_INCOMPLETE_SCAN_NOTE})` : ''}`,
+        `Migration path: ${POST_QUANTUM_TIER_LABELS[getProjectTier(project.contracts)]}${project.hasIncompletePrecompileScan ? `. ${POST_QUANTUM_INCOMPLETE_SCAN_NOTE}` : ''}`,
         `TVS: ${formatProjectTvs(project.tvs)}`,
         `Cryptography: ${getPrimitives(project.contracts).join(', ')}`,
         table(
@@ -373,4 +385,9 @@ function projectLink(
   return project.href
     ? `[${project.name}](${PRODUCTION_ORIGIN}${project.href}.md)`
     : project.name
+}
+
+function lowerAfterColon(text: string): string {
+  if (/^(?:ECDSA|EdDSA|KZG)\b/.test(text)) return text
+  return text.charAt(0).toLowerCase() + text.slice(1)
 }
