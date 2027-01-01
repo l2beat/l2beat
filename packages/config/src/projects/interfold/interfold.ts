@@ -113,7 +113,7 @@ export const interfold: BaseProject = {
       'interfold',
       'detailedDescription',
       {
-        exitWait: formatSeconds(escrowCooldown, { fullUnit: true }),
+        exitWait: `${escrowCooldown / UnixTime.DAY} days`,
         committeeMembers: voteCommittee.members,
         bond: (
           BigInt(
