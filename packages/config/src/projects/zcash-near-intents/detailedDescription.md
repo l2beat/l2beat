@@ -1,14 +1,14 @@
 Vizor, a Zcash wallet, lets you swap Ethereum assets for a private (shielded) balance in ZEC, the coin of Zcash. You can later swap back to a different Ethereum address. Zcash hides the path between the two swaps.
 
-Intents Technology runs 1Click, the swap service of NEAR Intents. It holds the Ethereum funds, screens each swap and can freeze balances. Swaps settle on a private shard of the NEAR blockchain. NEAR's multiparty computation (MPC) network signs the Zcash payouts.
+Intents Technology runs 1Click, the swap service of NEAR Intents. It holds the Ethereum funds, screens each swap and can freeze balances. Swaps settle on NEAR's private shard, a separate blockchain that a small set of validators runs. NEAR's multiparty computation (MPC) network signs the Zcash payouts.
 
 ### Flow
 
 1. **Deposit**: Send ETH or an ERC-20 to the address in your 1Click quote. Intents Technology moves it to its [treasury](https://etherscan.io/address/0x2CfF890f0378a11913B6129B2E97417a2c302680) and mints a wrapped token on NEAR. The [mint memo](https://nearblocks.io/address/eth.omft.near) identifies your Ethereum transaction.
-2. **Swap to ZEC**: Market makers quote through Intents Technology's relay. Your tokens move from the [swap contract](https://nearblocks.io/address/intents.near) to the [private shard's treasury](https://nearblocks.io/address/51e8f94d77b5e90dc9852ca6113771e11e8382ce69473a75e313e41665de7cbe). The winning quote [settles on that shard](https://docs.near-intents.org/changelog/entries/2026-10-27-1click-confidential), which the public cannot read.
+2. **Swap to ZEC**: Market makers quote through Intents Technology's relay. Within the [swap contract](https://nearblocks.io/address/intents.near) your tokens move to the account of the [private shard's treasury](https://nearblocks.io/address/51e8f94d77b5e90dc9852ca6113771e11e8382ce69473a75e313e41665de7cbe). The winning quote [settles on that shard](https://docs.near-intents.org/changelog/entries/2026-10-27-1click-confidential), which the public cannot read. On the default route the swap service still lists the swap in its [public explorer](https://explorer.near-intents.org/).
 3. **Receive ZEC**: The [connector](https://nearblocks.io/address/zcash-connector.bridge.near), a bridge contract on NEAR, burns the wrapped ZEC. The burn message names your shielded address. Anyone can read the address and amount of this payout, because the connector encrypts them to [a key everyone knows](https://github.com/Near-One/btc-bridge/blob/de9e030b33864fc4fafd0d645ba553e366a4bb1f/contracts/satoshi-bridge/src/zcash_utils/orchard_policy.rs#L11-L65).
 4. **Hold or spend**: Shielded transfers hide the sender, recipient and amount. The amounts entering and leaving the pool are public.
-5. **Return to Ethereum**: Pay ZEC to the connector's transparent (public) deposit address. A relayer proves the deposit to `zcash-client.bridge.near`, a contract that checks Zcash blocks. The connector mints wrapped ZEC, which takes the same way through the private shard. Intents Technology pays your Ethereum address from its treasury.
+5. **Return to Ethereum**: Pay ZEC to the connector's transparent (public) deposit address. A relayer proves the deposit to `zcash-client.bridge.near`, a contract that checks Zcash blocks. The connector mints wrapped ZEC. It is swapped on the private shard as in step 2. Intents Technology pays your Ethereum address from its treasury.
 
 ### App
 
@@ -18,7 +18,7 @@ Tor, Private queries and Enhance swap privacy are off by default. Vizor's server
 
 The swap settings offer a route called Confidential. It is [off by default](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/src/features/swap/models/swap_state.dart#L51-L58) and [resets](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/app.dart#L702-L708) when you leave the swap screens. Vizor says it [keeps deposits and payouts from being linked](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/release_notes/v0.0.65.md) through NEAR Intents.
 
-NEAR [warns](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/confidential-swaps) that both stay public on their own chains, where close times and similar amounts often pair them. Intents Technology [still sees the swap](https://docs.near-intents.org/security-compliance/terms-of-service) and can disclose it. The ratings assume the default route.
+NEAR Intents [warns](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/confidential-swaps) that deposit and payout stay public on their own chains. Observers can often pair them by time and amount. Intents Technology [still sees the swap](https://docs.near-intents.org/security-compliance/terms-of-service) and can disclose it. The ratings assume the default route.
 
 ### Swap addresses
 
@@ -50,4 +50,4 @@ Relayers post Zcash headers, credit deposits and request withdrawals. New relaye
 
 ### Fees
 
-Vizor's server adds a 0.67% app fee to each quote. Vizor [splits it with Intents Technology](https://docs.near-intents.org/resources/fees). Each swap also pays a bridge withdrawal fee, 0.000035 ETH on Ethereum or 0.00032 ZEC on Zcash. We read these fees from quotes on 2026-12-31.
+Vizor's server adds a 0.67% app fee to each quote. Vizor [splits it with Intents Technology](https://docs.near-intents.org/resources/fees). If a swap fills at a better price than quoted, NEAR Intents keeps half of the gain. Each swap also pays a bridge withdrawal fee, 0.000035 ETH on Ethereum or 0.00032 ZEC on Zcash. We read the app fee and the bridge fees from quotes on 2026-12-31.

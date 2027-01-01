@@ -6,7 +6,7 @@ const SDK = 'https://unpkg.com/@hinkal/common@0.4.1/common/src/'
 
 export const hinkalCompliance = definePrivacyCompliance({
   description:
-    "There is no onchain screening. Hinkal's [documentation](https://hinkal-team.gitbook.io/hinkal/security-and-compliance/compliance) says it screens every deposit with Merkle Science and keeps re-screening depositors. It also describes a zero-knowledge screening proof, which the [published circuits](https://github.com/Hinkal-Protocol/Hinkal-Contracts-Circuits) do not contain. The contracts accept any spend the user submits. The reference app sends every spend through Hinkal's relayers. A spend without screening takes the user's own script.",
+    "There is no onchain screening. Hinkal's [documentation](https://hinkal-team.gitbook.io/hinkal/security-and-compliance/compliance) says it screens every deposit with Merkle Science and keeps re-screening depositors. It says a flagged depositor can then withdraw only in public, to the depositing address. Hinkal's [privacy policy](https://hinkal.io/privacy-policy) names another screening company, Chainalysis. The documentation also describes a zero-knowledge screening proof, which the [published circuits](https://github.com/Hinkal-Protocol/Hinkal-Contracts-Circuits) do not contain. The contracts accept any spend the user submits. The reference app sends every spend through Hinkal's relayers. A spend without screening takes the user's own script.",
   privacy: [
     {
       rung: 1,

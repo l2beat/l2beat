@@ -205,7 +205,7 @@ export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Sign in',
-    text: `${A.torBrowser} Under Advanced choose Connect Wallet, pick the phone wallet from the list and scan the code. Skip the Google, Apple, email and Farcaster logins, since Privy then [holds part of your key](https://docs.privy.io/security/wallet-infrastructure/architecture).`,
+    text: `${A.torBrowser} Under Advanced choose Connect Wallet, pick the phone wallet from the list and scan the code. Skip the Google, Apple, email and Farcaster logins, since Privy then [holds at least part of your key](https://docs.privy.io/security/wallet-infrastructure/architecture).`,
     outside: true,
   },
   {
