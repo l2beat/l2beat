@@ -16,7 +16,7 @@ The pool lives on Starknet. A withdrawal needs a Starknet block, and Ethereum ac
 | `Starknet.sendMessageToL2(pool, apply_actions, [1])` with 0.01 ETH | succeeds, only records the message |
 
 - The bridge pays out only after a Starknet block has sent it a message. The operators post that block to Ethereum.
-- To cancel a deposit from Ethereum to Starknet, call `depositCancelRequest`, wait five days and call `depositReclaim`. That returns a deposit Starknet never processed. It does not reach funds in the pool.
+- To cancel a deposit from Ethereum to Starknet, call `depositCancelRequest`, wait 432,100 seconds (five days) and call `depositReclaim`. That returns a deposit Starknet never processed. It does not reach funds in the pool.
 - No function takes a storage proof against `stateRoot()`. The root proves your balance on Starknet, yet no contract pays out on it.
 
 `isOperator` returns true for [one account](https://etherscan.io/address/0x2C169DFe5fBbA12957Bdd0Ba47d9CEDbFE260CA7) and a [3/12 multisig](https://etherscan.io/address/0xF6b0B3e8f57396CecFD788D60499DB49Ee6AbC6B) of Starknet's security council. If StarkWare's sequencers stop, that multisig has to post a proven block with your withdrawal. Otherwise governance has to appoint a new operator or upgrade the contracts.

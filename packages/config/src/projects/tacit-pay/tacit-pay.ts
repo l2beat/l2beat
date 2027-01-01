@@ -292,7 +292,7 @@ export const tacitPay: BaseProject = {
     privacy: {
       sentiment: 'warning',
       points: [
-        'No one can screen users. Only the user holds viewing keys, and proofs are made on the device.',
+        'Nothing in the contracts or the app screens users. Only the user holds viewing keys, and proofs are made on the device.',
       ],
       missing: [
         "anon.wei's transactions differ in shape from other apps'. A withdrawal of 0.1 ETH hides among 12 addresses, and timing and amounts can pair the two ends.",

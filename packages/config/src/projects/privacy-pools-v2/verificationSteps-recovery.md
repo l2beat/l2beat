@@ -259,7 +259,7 @@ It found all notes in 5 seconds and finished in under 30. An exit of 0.996622054
 On the fork at block 26,752,263 we withdrew 0.1 ppETH of a deposit to a fresh address. The registry, the vault, the verifiers and the routers stayed unchanged.
 
 1. Read `latestIPFSCID()` of the ASPRegistry and fetch the file. The list `bafybeifawsklhlmhllm5qdb2pfzldseggxfpq52c3hltbl2hankmwpmzxm` has 13,385 entries. Its root equals `latestASPRoot()`.
-2. Append `Poseidon(label)` of the deposit to the list and rebuild its root. Call `updateASPRoot(root, cid)` with any text as `cid`, as the address that posted the last one (`anvil_impersonateAccount`). This stands for 0xbow's last approval.
+2. Append `Poseidon(label)` of the deposit to the list and rebuild its root. Call `updateASPRoot(root, cid)` with any non-empty bytes as `cid`, such as `0x01`, as the address that posted the last one (`anvil_impersonateAccount`). This stands for 0xbow's last approval.
 3. Create the session as above, with the ETH router as `withYieldDeployment`. Run `discoverNotes` while `getLeaves` still throws, or the SDK scans from block zero. Then return the extended list there and call `notes.updateNoteStatus(commitment, 'ACTIVE')`.
 4. Call `session.yield.withdraw.prepareYieldWithdraw` with the fresh address as recipient. Send the result from a third address.
 
