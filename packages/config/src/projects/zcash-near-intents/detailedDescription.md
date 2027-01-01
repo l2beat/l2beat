@@ -50,4 +50,4 @@ Relayers post Zcash headers, credit deposits and request withdrawals. New relaye
 
 ### Fees
 
-Vizor's server adds a 0.67% app fee to each quote. Vizor [splits it with Intents Technology](https://docs.near-intents.org/resources/fees). Each swap also pays a bridge withdrawal fee, 0.000035 ETH on Ethereum or 0.00032 ZEC on Zcash. We read these fees from quotes on 2026-12-31.
+Vizor's server adds a 0.67% app fee to each quote. Vizor [splits it with Intents Technology](https://docs.near-intents.org/resources/fees). If a swap fills at a better price than quoted, NEAR Intents keeps half of the gain. Each swap also pays a bridge withdrawal fee, 0.000035 ETH on Ethereum or 0.00032 ZEC on Zcash. We read these fees from quotes on 2026-12-31.

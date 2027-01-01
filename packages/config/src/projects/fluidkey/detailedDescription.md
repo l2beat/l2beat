@@ -18,7 +18,7 @@ With a Google, Apple, email or Farcaster login on the web, code of the login pro
 
 The web app gets addresses and balances from Fluidkey's server. The app's "Verify address ownership" check asks the same server and cannot catch a false address. The analytics service Plausible receives your username when someone opens your payment page, the support chat Intercom when you open Support. Sentry receives app errors. Over Tor the 18 MB of code can take minutes to load. The mobile app gets new code from the update service Expo between store releases.
 
-Noah handles bank transfers. [Sumsub or Noah](https://docs.fluidkey.com/guides/how-to-complete-kyc-on-fluidkey) checks your identity. [Fluidkey receives your identity details](https://www.fluidkey.com/privacy) after verification.
+Noah handles bank transfers. [Sumsub or Noah](https://docs.fluidkey.com/guides/how-to-complete-kyc-on-fluidkey) checks your identity. For the bank feature, Fluidkey's providers check your identity document and face. [Fluidkey receives your identity details](https://www.fluidkey.com/privacy) after verification.
 
 ### Recovery
 

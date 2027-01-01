@@ -22,7 +22,7 @@ Passkeys are tied to auth.zk.money. The desktop app (Desktop) serves that site's
 
 Desktop lets you replace the Ethereum endpoint (Alchemy by default), the Aztec nodes and the enclave. Two services stay with Aztec Labs. The account service signs each name claim. The screening server passes each withdrawal address to the company [Predicate](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/docs/content/address-screening.md?plain=1#L3-L18), which checks it against a sanctions policy.
 
-The messaging network XMTP carries requests between contacts and receives an identifier of your account (key ID).
+The messaging network XMTP carries requests between contacts and receives an identifier of your account (key ID). Its operator [shuts the network down](https://blog.xmtp.org/self-hosted-xmtp/) on 1 February 2027.
 
 PublicNode's Optimism endpoint receives each recipient entered on the Withdraw page and each address typed into a recipient search or new contact. That lookup finds accounts of the crypto card ether.fi Cash.
 
@@ -42,7 +42,7 @@ ETH sent to a deposit address is wrapped and escrowed in a WETH portal with its 
 
 ### Names
 
-A registered name publishes your Aztec address and keys on Ethereum. ENS-compatible wallets resolve it to a deposit address through a resolver operator. The only operator today is Aztec Labs. It can link deposits to your name.
+A registered name publishes your Aztec address and keys on Ethereum. ENS-compatible wallets resolve it to a deposit address through a resolver operator. The only operator today is Aztec Labs. It can link deposits to your name. zk.money's [terms](https://docs.zk.money/terms) name Obsidion Labs Limited as the company behind the app and let it revoke any name.
 
 ### Resolver
 
