@@ -4,7 +4,7 @@ const VAULT =
   'https://github.com/ethereum/zkapi/blob/045b444ea1b52538d1b40273c7cb6ed09468a052/protocol/contracts/src/ZkApiVault.sol'
 
 export const zkApiCompliance = definePrivacyCompliance({
-  description: `The vault has no onchain screening. The operator can refuse keys or clearance. It can also cancel an escape with the user's request proof, which [publishes that request's link](${VAULT}#L162-L188) onchain.`,
+  description: `The vault has no onchain screening. The operator can refuse keys or clearance. It can also cancel an escape with the user's request proof, which [publishes that request's link](${VAULT}#L162-L188) onchain. After a request it can withhold the new signed balance. It can then cancel every escape that starts from the old balance.`,
   privacy: [],
   funds: [
     {

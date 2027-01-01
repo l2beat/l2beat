@@ -115,7 +115,6 @@ export const interfold: BaseProject = {
       {
         exitWait: formatSeconds(escrowCooldown, { fullUnit: true }),
         committeeMembers: voteCommittee.members,
-        decryptionThreshold: voteCommittee.decryptionThreshold,
         bond: (
           BigInt(
             discovery.getContractValue<string>(

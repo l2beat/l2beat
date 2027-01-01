@@ -2,7 +2,7 @@ import { definePrivacyCompliance } from '../../common/privacyCompliance'
 
 export const moneroCakeWalletCompliance = definePrivacyCompliance({
   description:
-    'Monero itself has no screening. The swap services Cake Wallet uses to exchange XMR can freeze a deposit automatically and hold it for identity and compliance checks, as [ChangeNOW documents](https://changenow.io/faq). Its [terms](https://changenow.io/terms-of-use/changenow-terms) let it seize the funds of users from the countries it bars.',
+    'Monero itself has no screening. Cake Labs says it [receives no keys](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/PRIVACY.md?plain=1#L37), and we found no block list in its source. The swap services Cake Wallet uses to exchange XMR can freeze a deposit automatically and hold it for identity and compliance checks, as [ChangeNOW documents](https://changenow.io/faq). Its [terms](https://changenow.io/terms-of-use/changenow-terms) let it seize the funds of users from the countries it bars.',
   disclosure: {
     tool: { name: 'Cake Wallet', url: 'https://cakewallet.com' },
     level: 1,

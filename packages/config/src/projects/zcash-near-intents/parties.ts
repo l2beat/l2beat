@@ -161,7 +161,7 @@ export const zcashNearIntentsParties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: "Any of seven single keys can halt all swaps at once, as can the validators of NEAR's private shard. Two keys can each lock any account in the swap contract until a 3/5 multisig opens it again. Between swaps you can still spend your ZEC.",
+      text: "A single key of any of eight accounts can halt your swaps at once, as can the validators of NEAR's private shard. Two keys can each lock any account in the swap contract until a 3/5 multisig opens it again. Between swaps you can still spend your ZEC.",
       // Yellow at best: Zcash's miners, a role open to anyone, can still skip a transaction.
       improvement: {
         to: 'warning',

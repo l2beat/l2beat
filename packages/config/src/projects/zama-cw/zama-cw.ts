@@ -121,10 +121,6 @@ const kmsThreshold = discovery.getContractValue<number>(
   'KMSVerifier',
   'getThreshold',
 )
-const userDecryptionThreshold = discovery.getContractValue<number>(
-  'ProtocolConfig',
-  'getUserDecryptionThreshold',
-)
 const kmsSignerCount = discovery.getContractValue<string[]>(
   'KMSVerifier',
   'getKmsSigners',
@@ -304,9 +300,6 @@ export const zamaCw: BaseProject = {
     detailedDescription: readProjectMarkdown('zama-cw', 'detailedDescription', {
       kmsThreshold,
       kmsSignerCount,
-      kmsKeyThreshold,
-      userDecryptionThreshold,
-      coprocessorThreshold,
       coprocessorSignerCount,
       minBatchAgeHours,
       inputPrice,
@@ -449,7 +442,7 @@ export const zamaCw: BaseProject = {
       {
         ...PRIVACY_ATTRIBUTES.defi,
         description:
-          'Deposits into Morpho vaults and swaps between confidential tokens, with encrypted amounts.',
+          'Deposits into yield vaults and swaps between confidential tokens, with encrypted amounts.',
       },
     ],
     promise: {
