@@ -187,19 +187,20 @@ export function renderParties(
 }
 
 function renderImprovements(parties: ProjectParties) {
-  const changes = getPartyImprovements(parties).flatMap((role) => [
-    ...(role.from === role.to
-      ? []
-      : [`**${role.label}:** ${getPartyStep(role)}`]),
-    ...[...role.next, ...role.later].map(({ powers, text, start }) => {
-      const colours = powers.map(
-        ({ property, from, to }) =>
-          `${PARTY_PROPERTIES[property]} (${from} to ${to})`,
-      )
-      const change = `**${role.label}** ${colours.join(', ')}: ${text}`
-      return start ? `${IMPROVEMENTS.start}: ${change}` : change
-    }),
-  ])
+  const changes = getPartyImprovements(parties).flatMap((role) => {
+    const step = getPartyStep(role)
+    return [
+      ...(step ? [`**${role.label}:** ${step}`] : []),
+      ...[...role.next, ...role.later].map(({ powers, text, start }) => {
+        const colours = powers.map(
+          ({ property, from, to }) =>
+            `${PARTY_PROPERTIES[property]} (${from} to ${to})`,
+        )
+        const change = `**${role.label}** ${colours.join(', ')}: ${text}`
+        return start ? `${IMPROVEMENTS.start}: ${change}` : change
+      }),
+    ]
+  })
   if (changes.length === 0) return ''
   return joinBlocks([
     `**${IMPROVEMENTS.title}**`,

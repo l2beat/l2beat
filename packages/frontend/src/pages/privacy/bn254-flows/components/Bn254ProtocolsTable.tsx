@@ -5,6 +5,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '~/components/core/tooltip/Tooltip'
+import { PARTIES } from '~/components/parties/partiesUi'
 import { getPartyBlockId } from '~/components/parties/partyDetails'
 import { BasicTableHeaderDividerRow } from '~/components/table/BasicTable'
 import {
@@ -78,7 +79,7 @@ const COLUMNS: {
   {
     label: 'Keyholders',
     align: 'center',
-    tooltip: 'Can protocol authorities move funds or block your last exit?',
+    tooltip: 'Can protocol authorities take your funds?',
   },
 ]
 
@@ -240,9 +241,15 @@ function KeyholdersCell({ protocol }: { protocol: Bn254Protocol }) {
       <TooltipTrigger
         asChild
         disabledOnTouch
-        aria-label={protocol.keyholders.value}
+        aria-label={`${protocol.name}, keyholders: ${protocol.keyholders.value}`}
       >
-        <TableLink href={`${protocol.href}#${getPartyBlockId('keyholders')}`}>
+        <TableLink
+          href={`${protocol.href}#${
+            protocol.keyholders.sentiment === 'UnderReview'
+              ? PARTIES.sectionId
+              : getPartyBlockId('keyholders')
+          }`}
+        >
           <DotWithLabel
             dot={
               <PrivacySentimentDot sentiment={protocol.keyholders.sentiment} />

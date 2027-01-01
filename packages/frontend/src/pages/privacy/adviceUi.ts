@@ -16,7 +16,7 @@ export const ADVICE = {
   waitAfterDeposit: 'after your deposit',
   /** Under the control once a wait is drawn. */
   redrawWaitNote: 'Clicking often to get a shorter time reduces privacy.',
-  methodologyLink: 'Every habit explained',
+  methodologyLink: 'How these steps protect you',
   methodologyHref: PRIVACY_ADVICE_HREF,
 } as const
 

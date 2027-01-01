@@ -19,7 +19,7 @@ export function zkapiParties(v: { noteTtl: string }) {
   return defineParties({
     scope:
       'Deposit ETH on Ethereum, query the default model through OA Chat and withdraw the unused balance.',
-    start: { party: 'codebreaker', power: 'safety' },
+    start: { party: 'codebreaker', property: 'safety' },
     public: {
       privacy: {
         sentiment: 'good',

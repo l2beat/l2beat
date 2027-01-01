@@ -24,7 +24,7 @@ export function interfoldParties(v: {
   return defineParties({
     scope:
       'Lock FOLD on Ethereum, cast a secret ballot in an Interfold governance vote and withdraw the FOLD.',
-    start: { party: 'app', power: 'safety' },
+    start: { party: 'app', property: 'safety' },
     public: {
       privacy: {
         sentiment: 'bad',

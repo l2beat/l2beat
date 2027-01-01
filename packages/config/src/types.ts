@@ -1644,8 +1644,6 @@ export interface PartyImprovement {
   to: 'good' | 'warning'
   /** Everything the colour needs, since the power gets it once this is live. */
   text: string
-  /** Set by defineParties on the change named in `start`. */
-  start?: boolean
 }
 
 export interface PartyCell<S extends PartySentiment = PartySentiment> {
@@ -1678,7 +1676,7 @@ export type PartiesConfig = Visibility & {
   /** One outcome, from entry through recovery, on the assessed deployment. */
   scope: string
   /** The change we would make first: the least work for the biggest gain. */
-  start?: { party: PartyId; power: PartyProperty }
+  start?: { party: PartyId; property: PartyProperty }
   app: { who: string; safety: AssessedPower }
   servers: { who: string; liveness: AssessedPower; safety: AssessedPower }
   keyholders: { who: string; liveness: AssessedPower; safety: AssessedPower }
@@ -1698,7 +1696,11 @@ export interface PartySlice {
   property?: PartyProperty
   /** Derived: every power in the colour of the slice, e.g. "Can expose you and take funds". */
   value: string
-  cells: (PartyCell & { property: PartyProperty })[]
+  cells: (PartyCell & {
+    property: PartyProperty
+    /** `start` marks the change named in `start` of the config. */
+    improvement?: { start?: boolean }
+  })[]
 }
 
 /** Sovereignty: the user's privacy, liveness and safety against each of five parties. Author with defineParties. */

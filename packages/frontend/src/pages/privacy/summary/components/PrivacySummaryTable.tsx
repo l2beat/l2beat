@@ -250,13 +250,17 @@ function getPowerColumns(
               ? undefined
               : entry.parties[index]?.powers[property]
             const risk = cell?.sentiment ?? 'UnderReview'
-            const label = `${name}, ${PARTY_PROPERTIES[property]}, ${PARTY_RISK[risk]}`
+            const label = `${entry.name}, ${name}, ${PARTY_PROPERTIES[property]}, ${PARTY_RISK[risk]}`
             return (
               <Tooltip>
                 <TooltipTrigger asChild disabledOnTouch>
                   <TableLink
                     aria-label={label}
-                    href={`${entry.href}${href}-${property}`}
+                    href={`${entry.href}${
+                      entry.isUnderReview
+                        ? `#${PARTIES.sectionId}`
+                        : `${href}-${property}`
+                    }`}
                     className="justify-center"
                   >
                     {risk === 'neutral' || risk === 'UnderReview' ? (

@@ -61,28 +61,29 @@ export function PartyImprovements({ parties }: { parties: ProjectParties }) {
         .
       </p>
       <ul className="divide-y divide-divider">
-        {roles.map((role) => (
-          <li key={role.id} className="px-4 py-3">
-            <h3 className="flex items-center gap-1.5 font-bold text-label-value-15">
-              {role.label}
-              <Step from={role.from} to={role.to} />
-            </h3>
-            {role.from !== role.to && (
-              <p className="mt-1 text-paragraph-13 text-secondary">
-                {getPartyStep(role)}
-              </p>
-            )}
-            <Changes changes={role.next} />
-            {role.later.length > 0 && (
-              <>
-                <h4 className="mt-3 font-medium text-label-value-13">
-                  {IMPROVEMENTS.later}
-                </h4>
-                <Changes changes={role.later} />
-              </>
-            )}
-          </li>
-        ))}
+        {roles.map((role) => {
+          const step = getPartyStep(role)
+          return (
+            <li key={role.id} className="px-4 py-3">
+              <h3 className="flex items-center gap-1.5 font-bold text-label-value-15">
+                {role.label}
+                <Step from={role.from} to={role.to} />
+              </h3>
+              {step && (
+                <p className="mt-1 text-paragraph-13 text-secondary">{step}</p>
+              )}
+              <Changes changes={role.next} />
+              {role.later.length > 0 && (
+                <>
+                  <h4 className="mt-3 font-medium text-label-value-13">
+                    {IMPROVEMENTS.later}
+                  </h4>
+                  <Changes changes={role.later} />
+                </>
+              )}
+            </li>
+          )
+        })}
       </ul>
     </details>
   )

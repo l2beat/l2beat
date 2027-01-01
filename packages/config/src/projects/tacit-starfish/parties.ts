@@ -60,7 +60,7 @@ const REVIEWED_PAGE: PartySource = {
 export const tacitStarfishParties = defineParties({
   scope:
     'Deposit ETH, pay another user and withdraw on Ethereum with a saved copy of tacit.wei and an account from 24 words.',
-  start: { party: 'servers', power: 'privacy' },
+  start: { party: 'servers', property: 'privacy' },
   public: {
     privacy: {
       sentiment: 'warning',

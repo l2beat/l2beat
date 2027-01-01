@@ -30,8 +30,7 @@ export function toolLink(id: PrivacyToolId, text?: string) {
 }
 
 /**
- * Imperative sentences for `advice` steps, one per habit the methodology
- * explains. A step prints one unchanged or writes its own sentence.
+ * Imperative sentences for `advice` steps, one per habit. A step prints one unchanged or writes its own sentence.
  */
 export const ADVICE_SNIPPETS = {
   /** Pools. `relayer` is the project's word for it. */

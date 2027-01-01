@@ -52,7 +52,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
   return defineParties({
     scope:
       'Deposit ETH with the Hinkal Wallet extension, pay another Hinkal user and withdraw ETH to a fresh address on Ethereum. The ratings exclude swaps, scheduled sends, deposit addresses and bridges.',
-    start: { party: 'keyholders', power: 'safety' },
+    start: { party: 'keyholders', property: 'safety' },
     public: {
       privacy: {
         sentiment: 'warning',

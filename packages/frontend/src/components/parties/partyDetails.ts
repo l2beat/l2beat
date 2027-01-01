@@ -120,6 +120,7 @@ function getMilestones(parties: ProjectParties): PartyMilestone[] {
         .filter((power) => power.text === text)
         .map(({ property, from, to }) => ({ property, from, to })),
     }))
+    changes.sort((a, b) => Number(b.start) - Number(a.start))
     const isNext = ({ powers }: PartyChange) =>
       powers.some(({ from }) => from === sentiment)
     const next = changes.filter(isNext)
@@ -143,11 +144,16 @@ function getMilestones(parties: ProjectParties): PartyMilestone[] {
   })
 }
 
-/** Says whether one change moves the slice or all under `next` are needed. */
+/**
+ * Says whether one change moves the slice or all under `next` are needed.
+ * Undefined if another power keeps the slice where it is.
+ */
 export function getPartyStep({
+  from,
   to,
   next,
-}: Pick<PartyMilestone, 'to' | 'next'>): string {
+}: Pick<PartyMilestone, 'from' | 'to' | 'next'>): string | undefined {
+  if (from === to || (to !== 'good' && to !== 'warning')) return undefined
   const colour = to === 'good' ? 'green' : 'yellow'
   return next.length === 1
     ? `This change turns the slice ${colour}.`

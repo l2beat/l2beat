@@ -55,7 +55,7 @@ export function privacyPoolsV2Parties(multisig: string) {
   return defineParties({
     scope:
       'Deposit ETH on Ethereum. After approval withdraw 0.1 ETH to a fresh address through the relayer. The ratings exclude payments, claim links and swaps.',
-    start: { party: 'codebreaker', power: 'safety' },
+    start: { party: 'codebreaker', property: 'safety' },
     public: {
       privacy: {
         sentiment: 'warning',

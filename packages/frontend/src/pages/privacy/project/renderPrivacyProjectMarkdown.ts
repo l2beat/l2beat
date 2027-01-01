@@ -122,10 +122,11 @@ function getFacts(entry: ProjectPrivacyEntry) {
       label: 'Attributes',
       value: entry.attributes.map((attribute) => attribute.label).join(', '),
     },
-    entry.referenceApp && {
-      label: REFERENCE_APP.title,
-      value: formatReferenceApp(entry.referenceApp),
-    },
+    !entry.isUnderReview &&
+      entry.referenceApp && {
+        label: REFERENCE_APP.title,
+        value: formatReferenceApp(entry.referenceApp),
+      },
   ])
 }
 

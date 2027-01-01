@@ -156,6 +156,12 @@ type PartyConfig = Partial<Record<PartyProperty, PartyCell>> & { who?: string }
 
 /** Derives each slice from its cells: the worst colour and the powers behind it. */
 export function defineParties(config: PartiesConfig): ProjectParties {
+  const { start } = config
+  const first: PartyConfig | undefined = start && config[start.party]
+  assert(
+    !start || first?.[start.property]?.improvement,
+    `start: ${start?.party} ${start?.property} has no improvement`,
+  )
   return {
     scope: config.scope,
     slices: PARTY_ORDER.map((id): PartySlice => {
@@ -169,14 +175,11 @@ export function defineParties(config: PartiesConfig): ProjectParties {
               SEVERITY[cell.improvement.to] < SEVERITY[cell.sentiment]),
           `${id} ${property}: the improvement must name a better colour`,
         )
-        if (config.start?.party !== id || config.start.power !== property) {
-          return [{ ...cell, property }]
+        const isStart = start?.party === id && start.property === property
+        const improvement = cell.improvement && {
+          ...cell.improvement,
+          ...(isStart && { start: true }),
         }
-        assert(
-          cell.improvement,
-          `${id} ${property}: the change to start with is missing`,
-        )
-        const improvement = { ...cell.improvement, start: true }
         return [{ ...cell, improvement, property }]
       })
       const { sentiment, property } = cells.reduce((a, b) => {

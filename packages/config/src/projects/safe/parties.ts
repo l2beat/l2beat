@@ -8,7 +8,7 @@ const WALLET =
 export const safeParties = defineParties({
   scope:
     'Send funds from an Ethereum Safe without modules or guards. The owners use Safe{Wallet} web 1.118.0 and a wallet that shows raw calldata.',
-  start: { party: 'app', power: 'safety' },
+  start: { party: 'app', property: 'safety' },
   public: {
     privacy: {
       sentiment: 'neutral',

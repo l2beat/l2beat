@@ -681,7 +681,9 @@ describe('getProjects', () => {
           'reference-app': privacyInfo?.referenceApp,
           'privacy-approved-list': privacyInfo?.approvedList,
           'upgrades-and-governance': privacyInfo?.upgradesAndGovernance,
-          'trusted-setups': project.zkCatalogInfo ?? privacyInfo?.zkCatalogIds,
+          'trusted-setups':
+            project.zkCatalogInfo?.trustedSetups.length ||
+            privacyInfo?.zkCatalogIds?.length,
         }
         for (const cell of cells) {
           const location = `${project.id} ${cell.role} ${cell.property}`

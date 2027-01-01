@@ -33,7 +33,7 @@ export function privacyPoolsParties(multisig: string) {
   return defineParties({
     scope:
       'Withdraw 0.1 ETH of an approved deposit made in the Ambire extension on Ethereum to a fresh address through a relayer. New deposits ended on 31 December 2026.',
-    start: { party: 'keyholders', power: 'privacy' },
+    start: { party: 'keyholders', property: 'privacy' },
     public: {
       privacy: {
         sentiment: 'good',

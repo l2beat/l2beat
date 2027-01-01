@@ -30,7 +30,7 @@ import {
 /** A typical red rating per party and the change that project pages ask for most. */
 const PARTY_EXAMPLES: Record<PartyId, { red: string; better: string }> = {
   public: {
-    red: 'Fewer than 50 users could have made your withdrawal.',
+    red: `Fewer than ${CROWD.yellow} users could have made your withdrawal.`,
     better:
       'Give all transactions the same format, whichever wallet sends them. Suggest common amounts.',
   },
@@ -46,8 +46,7 @@ const PARTY_EXAMPLES: Record<PartyId, { red: string; better: string }> = {
   },
   keyholders: {
     red: "The team's multisig can replace the contract that holds your funds without delay.",
-    better:
-      'Give up the role. Or delay every change by the time an exit takes plus 30 days, or plus 7 for yellow.',
+    better: `Give up the role. Or delay every change by the time an exit takes plus ${NOTICE_DAYS.green} days, or plus ${NOTICE_DAYS.yellow} for yellow.`,
   },
   codebreaker: {
     red: 'Withdrawals rest on proofs over the insecure BN254 curve.',

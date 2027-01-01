@@ -87,6 +87,34 @@ describe(PartiesSection.name, () => {
     expect(servers?.later).toEqual([])
   })
 
+  it('starts with the change that the project names', () => {
+    const red = (text: string) =>
+      ({
+        sentiment: 'bad',
+        text: 'Harm.',
+        improvement: { to: 'good', text },
+      }) as const
+    const milestones = getPartyImprovements(
+      defineParties({
+        scope: 'Deposit and withdraw ETH on Ethereum.',
+        start: { party: 'servers', property: 'safety' },
+        public: { privacy: low },
+        app: { who: 'App', privacy: low, safety: red('One.') },
+        servers: {
+          who: 'Server',
+          privacy: red('Two.'),
+          liveness: low,
+          safety: red('Three.'),
+        },
+        keyholders: { who: 'None', privacy: low, liveness: low, safety: low },
+        codebreaker: { privacy: low, safety: low },
+      }),
+    )
+    expect(
+      milestones.flatMap(({ next }) => next.map(({ text }) => text)),
+    ).toEqual(['Three.', 'Two.', 'One.'])
+  })
+
   it('moves a slice by everything that one change improves', () => {
     const text = 'Move the notes to the device.'
     const improvement = { to: 'good', text } as const

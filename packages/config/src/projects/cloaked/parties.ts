@@ -32,7 +32,7 @@ const RECOVERY = {
 export const cloakedParties = defineParties({
   scope:
     'Sign up with a passkey, receive ETH at a fresh Ethereum address and spend it in the web app. The ratings exclude names, payment links, swaps and Incognito.',
-  start: { party: 'servers', power: 'privacy' },
+  start: { party: 'servers', property: 'privacy' },
   public: {
     privacy: {
       sentiment: 'warning',

@@ -31,7 +31,7 @@ const AZTEC_PACKAGES =
 export const zkmoneyv6Parties = defineParties({
   scope:
     'Use Desktop to deposit DAI, pay a contact on Aztec v6 and withdraw DAI to Ethereum. The ratings exclude savings, ETH and withdrawals to other chains.',
-  start: { party: 'codebreaker', power: 'safety' },
+  start: { party: 'codebreaker', property: 'safety' },
   public: {
     privacy: {
       sentiment: 'warning',
