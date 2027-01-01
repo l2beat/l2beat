@@ -103,7 +103,7 @@ export const tacitStarfishParties = defineParties({
       text: 'Few people use a local copy of the page. Tacit can match your withdrawal to one of the few deposits made from such copies. Its forwarders see which copy sends a request. Its leader reads the content.',
       improvement: {
         to: 'good',
-        text: 'Let tacit.wei and tacit.finance send the same requests from a sandboxed frame, so that every copy shows Tacit the same Origin header.',
+        text: 'Let tacit.wei and tacit.finance send the same requests from a sandboxed frame, so that Tacit cannot tell a saved copy from the website.',
       },
       sources: [
         {

@@ -103,7 +103,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: 'Each request shows 0xbow which release you run from a local copy. By 1 January 2027 GitHub counted about 50 downloads of the bundle across all releases, some of them ours. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
         improvement: {
           to: 'warning',
-          text: 'Let privacypools.com and the bundle send the same requests from a sandboxed frame, so that every copy shows 0xbow the same Origin header.',
+          text: 'Let privacypools.com and the bundle send the same requests from a sandboxed frame, so that no server can tell the bundle from the website.',
         },
         sources: [
           {
@@ -160,7 +160,7 @@ export function privacyPoolsV2Parties(multisig: string) {
 
         improvement: {
           to: 'warning',
-          text: 'Let each release ship the approved list and refuse one that drops more than 10 of its entries. Accept each approved list for 7 days after a newer one, pause only deposits and delay every other change by 7 days.',
+          text: "Let the app refuse an approved list that drops more than 10 entries of its release's list. Let the vault accept each list for 7 days after a newer one, a pause stop only deposits and other changes wait 7 days.",
         },
         sources: [
           {
@@ -177,7 +177,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: `0xbow can drop your deposit from the approved list at any time. The ${multisig} multisig can pause withdrawals at once and close the public exit (ragequit) by upgrading the vault. Aave's guardian can stop you from redeeming your Aave shares for ETH.`,
         improvement: {
           to: 'warning',
-          text: 'Accept each approved list for 7 days after a newer one, pause only deposits and delay every other change by 7 days. Offer plain ETH deposits in the app next to Aave shares and reach 50 depositors there.',
+          text: 'Let the vault accept each approved list for 7 days after a newer one, a pause stop only deposits and other changes wait 7 days. Offer plain ETH deposits in the app next to Aave shares and reach 50 depositors there.',
         },
         sources: [
           {

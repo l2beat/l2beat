@@ -102,7 +102,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: "Hinkal's enclave holds a key that opens every note. The wallet accepts any enclave that Hinkal runs, whatever its code. The relayers learn which notes each payment spends.",
         improvement: {
           to: 'warning',
-          text: 'Let the wallet encrypt only to a new key made inside an enclave whose code anyone can rebuild. Name spent notes and accounts to no other server and let users set their own RPC.',
+          text: 'Encrypt notes to no enclave and prove on the device by default, or use only an enclave with a new key whose rebuildable code the wallet checks. Name spent notes and accounts only to the RPC the user sets.',
         },
         sources: [
           {

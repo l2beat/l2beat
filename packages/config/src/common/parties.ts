@@ -63,11 +63,11 @@ export function curvePower(
     improvement: immutable
       ? {
           to: 'good',
-          text: 'Deploy a new version whose proofs avoid BN254 and need no trusted setup, or one that our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates green. Offer it in the app next to the old one.',
+          text: 'Deploy a new version in which every deposit and spend needs a proof without BN254, and offer it in the app next to the old one. That proof needs no trusted setup, or one that our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates green.',
         }
       : {
           to: 'warning',
-          text: 'Check every step that creates or spends funds in the pool a second time without BN254, in an enclave whose code anyone can rebuild and run.',
+          text: 'Check every step that creates or spends funds in the pool a second time without BN254. Use an enclave whose code anyone can rebuild and run, or a proof that needs no trusted setup.',
         },
     sources: [BN254_ADVISORY_SOURCE, { section: 'trusted-setups' }],
   }

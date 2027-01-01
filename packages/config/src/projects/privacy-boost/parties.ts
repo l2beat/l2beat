@@ -140,7 +140,7 @@ export function privacyBoostParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Let the app encrypt only to a new key made inside an enclave whose code anyone can rebuild. Delay every admin multisig change and new enclave version by 7 days, and keep past payments closed to new auditors and versions.',
+          text: 'Let the app encrypt only to a new key made inside an enclave whose code anyone can rebuild. Announce each admin change and enclave version 7 days ahead, and give new versions and auditors no key to earlier payments.',
         },
         sources: [
           {
