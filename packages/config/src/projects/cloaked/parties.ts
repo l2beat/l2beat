@@ -70,7 +70,7 @@ export const cloakedParties = defineParties({
 
       improvement: {
         to: 'good',
-        text: "Add a local mode that derives addresses from viewing key number 1, keeps that key in the vault and uses only the user's RPC. Let the recovery tool derive that key too.",
+        text: "Add a local mode that derives addresses from viewing key `node 1`, keeps it in the vault and uses only the user's RPC. Let the recovery tool derive it too.",
       },
       sources: [
         {
