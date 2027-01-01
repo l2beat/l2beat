@@ -1,6 +1,6 @@
 # Rebuild the release
 
-On 29 December 2026 we rebuilt RailOxide 0.3.0-rc.5 for x86_64 Linux from commit `9e681516a5e4771fabf0069e7e8d81200373a90f`. We ran the command of its [release workflow](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/.github/workflows/flatpak-release.yml#L140-L148) without `--isolate`, in the same builder image. Check out the commit and unpack the release's `RailOxide-v0.3.0-rc.5-build-provenance.tar.gz` beside it. The script needs four files from that folder.
+On 29 December 2026 we rebuilt RailOxide 0.3.0-rc.5 for x86_64 Linux from commit `9e681516a5e4771fabf0069e7e8d81200373a90f`. We ran the command of its [release workflow](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/.github/workflows/flatpak-release.yml#L140-L148) without `--isolate`, in the same builder image. In the container, clone the repository, check out the commit and unpack the release's `RailOxide-v0.3.0-rc.5-build-provenance.tar.gz` inside the checkout. Put `RailOxide-v0.3.0-rc.5-x86_64.flatpak` there too.
 
 ```sh
 # privileged container of ghcr.io/flathub-infra/flatpak-github-actions@sha256:2f06ee4d6948bf5ab39b7d6cb6d4c9e73847323ae46ddb6b57313a0dee75d4ff
@@ -16,7 +16,7 @@ flatpak build-import-bundle /tmp/rel RailOxide-v0.3.0-rc.5-x86_64.flatpak
 ostree --repo=/tmp/rel checkout -U "$(ostree --repo=/tmp/rel refs | grep ^app/ | head -1)" released
 diff -r released/files out/flatpak/x86_64/hardware/build/files
 ```
- All 24 installed files are identical.
+All 24 installed files are identical.
 
 | File | SHA-256 |
 | --- | --- |

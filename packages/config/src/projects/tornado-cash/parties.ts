@@ -191,7 +191,7 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
   return [
     {
       name: 'Load',
-      text: `Set up ${toolLink('ipfsDesktop')} as its entry says. Under Files choose Import, From IPFS and enter \`${appCid}\`. In its menu choose Set pinning and Local node.`,
+      text: `Set up ${toolLink('ipfsDesktop')} as its entry says. Under Files choose Import, From IPFS and enter \`${appCid}\`. In the menu of the new entry choose Set pinning, Local node and Apply.`,
       outside: true,
     },
     {
@@ -205,7 +205,7 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
     },
     {
       name: 'Switch relayer',
-      text: 'If the relayer picked by the app refuses, open the settings icon above the note, pick another and save. Clear the note field and paste the note again, since the app updates the fee only then. If all listed relayers refuse, withdraw with [Tornado CLI](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-recovery.md#with-tornado-cli-and-an-ethereum-node). The receiving address then pays the gas, which must come from a source without a link to you.',
+      text: `If the relayer picked by the app refuses, open the settings icon above the note, pick another and save. Clear the note field and paste the note again, since the app updates the fee only then. If all listed relayers refuse, withdraw with [Tornado CLI](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-recovery.md#with-tornado-cli-and-an-ethereum-node) and your own ${toolLink('ethereumNode')}, since the tool shows any other node your IP address. The receiving address then pays the gas, which must come from a source without a link to you.`,
     },
     {
       name: 'More notes',

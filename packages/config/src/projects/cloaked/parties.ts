@@ -136,7 +136,7 @@ export const cloakedParties = defineParties({
       sources: [
         {
           title: 'The delegate contract has no admin',
-          url: 'https://etherscan.io/address/0x7c27e3aecbf42879b64d76f604dc3430f4886462#readContract',
+          url: `${VERIFICATION}verificationSteps-recovery.md#spending`,
         },
         {
           title: 'The spending key and a shared secret give the address key',
@@ -159,7 +159,7 @@ export const cloakedParties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking the curve secp256k1 opens accounts made with a known email address or with a wallet that has sent a transaction. Passkey accounts like yours stay closed. We cannot tell whether 1,000 of them remain to hide you.',
+      text: 'Breaking the curve secp256k1 opens accounts made with a known email address or with a wallet that has sent a transaction. Passkey accounts like yours stay closed. Fewer than 1,000 of them remain to hide you.',
       improvement:
         'Let each account with a passkey or random keys claim one public token at a separate address. Reach 1,000 claims.',
       sources: [

@@ -78,7 +78,7 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'good',
-        text: 'Your own Ethereum node answers every lookup of your addresses and balances. Public endpoints see only your shield. Broadcasters get your payments encrypted and your unshields in the open, and can tell that both come from RailOxide. RailOxide reaches every outside server through Tor.',
+        text: 'Your own Ethereum node answers every lookup of your addresses and balances. Public endpoints see only your shield. Broadcasters get your payments encrypted and your unshields in the open. They can tell that both come from RailOxide, which leaves the crowd of its format, counted under Public. RailOxide reaches every outside server through Tor.',
         sources: [
           {
             title: 'Requests in the recommended setup',
@@ -147,7 +147,7 @@ export function railgunParties(v: {
       },
       liveness: {
         sentiment,
-        text: `RAIL voters can pause every withdrawal ${notice} after calling a vote. You can leave in that time.`,
+        text: `RAIL voters can pause every withdrawal ${notice} after calling a vote. You can unshield at any moment before.`,
         improvement: LONGER_NOTICE,
         sources: [{ section: 'upgrades-and-governance' }],
       },

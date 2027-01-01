@@ -63,7 +63,7 @@ export function curvePower(
     improvement: immutable
       ? {
           to: 'good',
-          text: 'Deploy a new version with a second independent proof without BN254, or with proofs on hashes alone. Offer it in the app next to the old one. A stronger curve also counts, as far as our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates its setup yellow or green.',
+          text: 'Deploy a new version with a second independent proof without BN254, or with proofs on hashes alone. Offer it in the app next to the old one. A stronger curve also counts if our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates its setup green.',
         }
       : {
           to: 'warning',

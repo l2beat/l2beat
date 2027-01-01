@@ -96,7 +96,7 @@ export function interfoldParties(v: {
       },
       liveness: {
         sentiment: 'bad',
-        text: "Interfold's two endpoints can void your ballot with a false key and hide the failure. The app reads the blockchain only through them. To use your own node you have to build the app yourself.",
+        text: "Interfold's two endpoints can void your ballot with a false key and hide the failure. The app reads the blockchain only through them. To use your own node you have to build the app yourself, which the steps leave out.",
         improvement: {
           to: 'good',
           text: "Publish a release on IPFS that reads proposals and vote data from the user's own node. Let it pay for storing the ballot on Avail and post the receipt on Ethereum without Interfold's server.",

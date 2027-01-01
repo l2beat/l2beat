@@ -374,7 +374,7 @@ export const tornadoCash: BaseProject = {
             "By default it withdraws through the paymaster contract of the Kohaku library. Each withdrawal shows onchain that it was made with Kohaku software. It can also use the classic app's relayers.",
           fix: 'Make the registered relayers the default withdrawal path, as in the classic app.',
           source:
-            'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/tornado-relayer.ts#L18',
+            'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/plugins.ts#L361-L372',
         },
       ],
     },

@@ -20,6 +20,14 @@ Address number 5 was never requested from Cloaked. The tool gave its address and
 
 The gas transfer is public. An address with a link to you would connect you to the payment.
 
+Cloaked installs [this delegate contract](https://etherscan.io/address/0x7c27e3aecbf42879b64d76f604dc3430f4886462#code) with the first send. Ask a node for its admin:
+
+```sh
+cast call 0x7c27e3aecbf42879b64d76f604dc3430f4886462 "admin()(address)" --rpc-url <node>
+```
+
+On 1 January 2027 it returned the zero address.
+
 ## Your own copy of the tool
 
 The tool has no release, tag or package. Cloaked hosts a ready copy at [recovery.clkd.xyz](https://recovery.clkd.xyz) and at its older domain staycloaked.xyz. We found no other. On 31 December 2026 we built the tool from source and ran it with every outside request blocked.

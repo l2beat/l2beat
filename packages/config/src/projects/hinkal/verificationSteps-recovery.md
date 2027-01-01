@@ -4,7 +4,7 @@ On 31 December 2026 we withdrew ETH from the pool with a recovery phrase, an RPC
 
 ## Files to save
 
-Every proof needs a proving key and a witness program. Hinkal serves both at `https://wallet-prodv12.hinkal.io/verifiers-v4/`. The pair `1x2x1` proves a withdrawal of one token from up to two notes. The pair `1x2x2` proves a payment, which also makes a note for your change. Both together have 82 MB. More notes take more withdrawals or the larger pair.
+Every proof needs a proving key and a witness program. Hinkal serves both at `https://wallet-prodv12.hinkal.io/verifiers-v4/`. The pair `1x2x1` proves a withdrawal of one token from up to two notes. The pair `1x2x2` proves a private payment, with one note for the payee and one for your change. Both together have 82 MB. More than two notes take several withdrawals or the pair `1x6x1`.
 
 | File | Size | SHA-256 |
 | --- | ---: | --- |

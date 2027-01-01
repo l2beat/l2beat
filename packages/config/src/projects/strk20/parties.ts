@@ -59,7 +59,7 @@ export const strk20Parties = defineParties({
     },
   },
   servers: {
-    who: "Starknet Holdings' gateway, StarkWare's discovery service and AVNU's paymaster",
+    who: "Starknet Holdings' gateway, the discovery service behind it and AVNU's paymaster",
     privacy: {
       sentiment: 'bad',
       text: "Starknet Holdings' gateway receives your viewing key, which opens your whole history. Payments and withdrawals can avoid that with your own discovery service and prover. Deposits cannot.",

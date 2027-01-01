@@ -44,4 +44,4 @@ We read the pool's `Withdrawal` events in blocks 15,753,989 to 20,339,145, from 
 | 1,000 STRK | 4 | 4 |
 | 5,000 STRK | 1 | 1 |
 
-No larger round amount is common. 500 STRK were worth about 37 dollars, and smaller amounts take more withdrawals. 205 depositors had deposited enough for one. Only 7 of them did so without the relay, as Bramble does.
+No larger round amount is common. 500 STRK were worth about 37 dollars, and smaller amounts take more withdrawals. 205 addresses had deposited at least 500 STRK at once and not taken it back. Only 7 of them deposited without the relay, as Bramble does.

@@ -207,7 +207,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         // The concession vault, which other cells ask for, checks BN254 as well.
         improvement: {
           to: 'good',
-          text: 'Give the concession vault from the zkAPI repository proofs that rest on hashes alone before it goes live. A stronger curve also counts, as far as our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates its setup yellow or green.',
+          text: 'Give the concession vault from the zkAPI repository proofs that rest on hashes alone before it goes live. A stronger curve also counts if our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates its setup green.',
         },
       },
     },
