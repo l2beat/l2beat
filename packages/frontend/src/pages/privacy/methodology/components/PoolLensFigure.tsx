@@ -2,6 +2,7 @@ import * as Tabs from '@radix-ui/react-tabs'
 import upperFirst from 'lodash/upperFirst'
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { RadioGroup, RadioGroupItem } from '~/components/core/RadioGroup'
+import { PARTY_RISK } from '~/components/parties/partyDetails'
 import { PizzaRosetteIcon } from '~/components/rosette/pizza/PizzaRosetteIcon'
 import {
   RosetteTooltipContextProvider,
@@ -27,8 +28,7 @@ import {
   type PoolScene,
   stepPoolScene,
 } from './poolLensScene'
-import { getPoolVerdicts, POOL_VERDICT } from './poolVerdicts'
-
+import { getPoolVerdicts } from './poolVerdicts'
 import { useFigureAutoplay } from './useFigureAutoplay'
 
 type PoolVerdicts = ReturnType<typeof getPoolVerdicts>
@@ -182,7 +182,7 @@ function PoolLens({ data }: { data: PrivacyMethodologyFigureData }) {
                 vibrant
                 className="motion-safe:fade-in font-bold motion-safe:animate-in"
               >
-                {POOL_VERDICT[verdict.sentiment]}
+                {PARTY_RISK[verdict.sentiment]}
               </SentimentText>
             </p>
             <p className="mt-1 text-paragraph-14">{verdict.sees}</p>
@@ -297,7 +297,6 @@ function DesignControl({
   )
 }
 
-/** Why a verdict is worse than its own setting would make it. */
 function Choice({
   name,
   label,
@@ -409,7 +408,7 @@ function VerdictRosette({
         return sentiment
           ? {
               name: label,
-              value: POOL_VERDICT[sentiment],
+              value: PARTY_RISK[sentiment],
               sentiment,
             }
           : { name: label, value: 'Not seen yet', sentiment: 'neutral' }

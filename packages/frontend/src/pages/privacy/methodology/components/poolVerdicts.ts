@@ -1,11 +1,6 @@
 import type { Lens, PoolDesign } from './poolLensScene'
 
-export const POOL_VERDICT = {
-  good: 'Low risk',
-  warning: 'Limited risk',
-  bad: 'High risk',
-}
-export type PoolSentiment = keyof typeof POOL_VERDICT
+export type PoolSentiment = 'good' | 'warning' | 'bad'
 
 export interface PoolVerdict {
   sentiment: PoolSentiment

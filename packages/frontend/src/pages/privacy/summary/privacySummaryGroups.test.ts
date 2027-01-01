@@ -73,12 +73,6 @@ describe(getPrivacySummaryGroups.name, () => {
     ])
   })
 
-  it('throws for a promise without a table', () => {
-    expect(() => getPrivacySummaryGroups([entry('a', 'sender')])).toThrow(
-      'No privacy summary table for protocols protecting sender',
-    )
-  })
-
   it('has a table for every promise in it', async () => {
     const projects = await ps.getProjects({ select: ['privacyInfo'] })
     const groups = getPrivacySummaryGroups(

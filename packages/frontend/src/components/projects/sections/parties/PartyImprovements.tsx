@@ -69,7 +69,7 @@ export function PartyImprovements({ parties }: { parties: ProjectParties }) {
             <Changes changes={role.next} />
             {role.later.length > 0 && (
               <>
-                <h4 className="mt-3 font-medium text-label-value-13 text-secondary">
+                <h4 className="mt-3 font-medium text-label-value-13">
                   {IMPROVEMENTS.later}
                 </h4>
                 <Changes changes={role.later} />

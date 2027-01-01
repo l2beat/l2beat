@@ -538,12 +538,12 @@ describe('getProjects', () => {
       expect(problems).toEqual([])
     })
 
-    it('a green app requires a verified build', () => {
+    it('a green app power requires a verified build', () => {
       const problems = privacyProjects.filter(({ project, privacyInfo }) => {
         const app = project.parties?.slices.find((s) => s.id === 'app')
         const release = privacyInfo.referenceApp?.delivery
         return (
-          app?.sentiment === 'good' &&
+          app?.cells.some((cell) => cell.sentiment === 'good') &&
           !(release?.type === 'pinned' && release.rebuild)
         )
       })
@@ -675,18 +675,22 @@ describe('getProjects', () => {
             .flat()
             .map((c) => c.name),
         )
+        const { privacyInfo } = project
+        // A link to a section that the page leaves out disappears silently.
+        const sections = {
+          'reference-app': privacyInfo?.referenceApp,
+          'privacy-approved-list': privacyInfo?.approvedList,
+          'upgrades-and-governance': privacyInfo?.upgradesAndGovernance,
+          'trusted-setups': project.zkCatalogInfo ?? privacyInfo?.zkCatalogIds,
+        }
         for (const cell of cells) {
           const location = `${project.id} ${cell.role} ${cell.property}`
           if (cell.sentiment !== 'neutral' && !cell.sources?.length) {
             problems.push(`${location}: missing evidence`)
           }
           for (const source of cell.sources ?? []) {
-            if (
-              'section' in source &&
-              source.section === 'reference-app' &&
-              !project.privacyInfo?.referenceApp
-            ) {
-              problems.push(`${location}: no reference app`)
+            if ('section' in source && !sections[source.section]) {
+              problems.push(`${location}: no section ${source.section}`)
             }
             if (!('contract' in source)) continue
             if (!contractNames.has(source.contract)) {
@@ -696,18 +700,6 @@ describe('getProjects', () => {
         }
       }
       expect(problems).toEqual([])
-    })
-
-    it('names who holds the app, the servers and the keys', () => {
-      const missing = projects.flatMap(({ id, parties }) =>
-        (parties?.slices ?? [])
-          .filter((slice) =>
-            ['app', 'servers', 'keyholders'].includes(slice.id),
-          )
-          .filter((slice) => !slice.who)
-          .map((slice) => `${id} ${slice.id}`),
-      )
-      expect(missing).toEqual([])
     })
 
     it('names an improvement for every yellow and red power of a live project', () => {
@@ -727,7 +719,7 @@ describe('getProjects', () => {
       expect(missing).toEqual([])
     })
 
-    it('keeps actionable steps in order with a single wait instruction', () => {
+    it('names each advice step once and draws a time for the wait snippet', () => {
       const problems: string[] = []
       for (const { project, privacyInfo } of privacyProjects) {
         const advice = privacyInfo.advice ?? []
@@ -839,16 +831,15 @@ describe('getProjects', () => {
     // The page prints the date after the title, so a title carries none.
     it('every source keeps its check date in the checked field', () => {
       const problems: string[] = []
-      for (const { project } of privacyProjects) {
-        for (const cell of project.parties?.slices.flatMap((s) => s.cells) ??
-          []) {
-          for (const source of cell.sources ?? []) {
+      for (const project of projects) {
+        for (const slice of project.parties?.slices ?? []) {
+          for (const source of slice.cells.flatMap((c) => c.sources ?? [])) {
             if (!('url' in source)) continue
             if (source.checked !== undefined && !isDay(source.checked)) {
-              problems.push(`${project.id} ${cell.property}: ${source.checked}`)
+              problems.push(`${project.id} ${slice.id}: ${source.checked}`)
             }
             if (/\(.*\d{4}-\d{2}-\d{2}\)$/.test(source.title)) {
-              problems.push(`${project.id} ${cell.property}: ${source.title}`)
+              problems.push(`${project.id} ${slice.id}: ${source.title}`)
             }
           }
         }

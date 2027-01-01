@@ -233,11 +233,7 @@ export function DepositedFigure({ flows }: { flows: Bn254Flows }) {
   )
 }
 
-/**
- * The rating as the summary table shows it, with its explanation on hover.
- * Not PrivacyAssessmentCell: its risk tooltip pulls a chunk into every L2
- * project page once a third page kind shares it (e2e/nav-perf).
- */
+/** The safety rating of the keyholders, with its explanation on hover. */
 function KeyholdersCell({ protocol }: { protocol: Bn254Protocol }) {
   return (
     <Tooltip>

@@ -143,6 +143,7 @@ export function PrivacyProjectPage({
                           <div className="flex items-center gap-4 md:mt-4">
                             <div className="xl:hidden">
                               <PartiesCell
+                                projectName={entry.name}
                                 values={entry.sovereignty}
                                 href=""
                                 isUnderReview={entry.isUnderReview}
@@ -204,7 +205,8 @@ export function PrivacyProjectPage({
                                 ))}
                               />
                             )}
-                            {entry.referenceApp && (
+                            {/* Links into the section that a review hides. */}
+                            {entry.referenceApp && !entry.isUnderReview && (
                               <PrivacyReferenceAppStat
                                 app={entry.referenceApp}
                               />

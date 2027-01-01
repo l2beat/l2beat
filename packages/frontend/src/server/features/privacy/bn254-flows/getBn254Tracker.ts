@@ -60,6 +60,13 @@ export interface Bn254Pool {
 function getKeyholderControl(
   project: PrivacyProject,
 ): Bn254Protocol['keyholders'] {
+  if (project.statuses.reviewStatus) {
+    return {
+      value: getPartyValue('UnderReview', []),
+      sentiment: 'UnderReview',
+      description: 'This project is under review.',
+    }
+  }
   const safety = project.parties.slices
     .find((s) => s.id === 'keyholders')
     ?.cells.find((c) => c.property === 'safety')

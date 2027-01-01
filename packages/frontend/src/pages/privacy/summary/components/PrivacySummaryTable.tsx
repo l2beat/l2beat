@@ -132,6 +132,7 @@ function getColumns(
             header: PARTIES.title,
             cell: (ctx) => (
               <PartiesCell
+                projectName={ctx.row.original.name}
                 values={ctx.getValue()}
                 scope={ctx.row.original.scope}
                 href={ctx.row.original.href}

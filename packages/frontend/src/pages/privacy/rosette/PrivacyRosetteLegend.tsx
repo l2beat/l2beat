@@ -1,5 +1,5 @@
 import { CustomLink } from '~/components/link/CustomLink'
-import { PARTY_RATING } from '~/components/parties/partyDetails'
+import { PARTY_RATING, PARTY_RISK } from '~/components/parties/partyDetails'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { PizzaRosetteIcon } from '~/components/rosette/pizza/PizzaRosetteIcon'
 import type { RosetteValue } from '~/components/rosette/types'
@@ -10,17 +10,17 @@ import { PRIVACY_METHODOLOGY_PATH } from '../methodology/paths'
 const LEGEND = [
   {
     sentiment: 'good',
-    label: 'Low risk',
+    label: PARTY_RISK.good,
     description: 'You do not depend on this party.',
   },
   {
     sentiment: 'warning',
-    label: 'Limited risk',
+    label: PARTY_RISK.warning,
     description: 'You depend on it within a limit.',
   },
   {
     sentiment: 'bad',
-    label: 'High risk',
+    label: PARTY_RISK.bad,
     description: 'You depend on it without a limit.',
   },
 ] as const

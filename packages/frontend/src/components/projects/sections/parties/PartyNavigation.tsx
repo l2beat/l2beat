@@ -15,13 +15,7 @@ const LABELS = [
   { x: 210, y: 121, anchor: 'start' },
 ] as const
 
-export function PartyNavigation({
-  parties,
-  isUnderReview,
-}: {
-  parties: ProjectParties
-  isUnderReview?: boolean
-}) {
+export function PartyNavigation({ parties }: { parties: ProjectParties }) {
   return (
     <nav aria-label="Sovereignty details" className="w-80 max-w-full shrink-0">
       <svg
@@ -32,12 +26,11 @@ export function PartyNavigation({
           const label = LABELS[i]
           if (!label) return null
           const { x, y, anchor } = label
-          const sentiment = isUnderReview ? 'UnderReview' : slice.sentiment
           return (
             <a
               key={slice.id}
               href={`#${getPartyBlockId(slice.id)}`}
-              aria-label={`${slice.label}: ${isUnderReview ? 'Under review' : slice.value}`}
+              aria-label={`${slice.label}: ${slice.value}`}
               className="group/slice cursor-pointer"
             >
               <title>{upperFirst(slice.description)}</title>
@@ -46,7 +39,7 @@ export function PartyNavigation({
                 d={PIZZA_PATHS[i]}
                 className={cn(
                   'motion-safe:transition-opacity',
-                  sentimentToFillColor(sentiment),
+                  sentimentToFillColor(slice.sentiment),
                 )}
               />
               <rect
@@ -70,10 +63,10 @@ export function PartyNavigation({
                 textAnchor={anchor}
                 className={cn(
                   'fill-current font-medium text-[13px] opacity-0 group-hover/slice:opacity-100 group-focus-visible/slice:opacity-100',
-                  sentimentToTextColor(sentiment, { vibrant: true }),
+                  sentimentToTextColor(slice.sentiment, { vibrant: true }),
                 )}
               >
-                {isUnderReview ? 'Under review' : PARTY_RISK[sentiment]}
+                {PARTY_RISK[slice.sentiment]}
               </text>
             </a>
           )

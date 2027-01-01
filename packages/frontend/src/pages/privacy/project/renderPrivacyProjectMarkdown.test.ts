@@ -427,6 +427,7 @@ const PARTIES = defineParties({
     },
   },
   app: {
+    who: 'App',
     privacy: low,
     safety: {
       sentiment: 'bad',
@@ -435,11 +436,12 @@ const PARTIES = defineParties({
     },
   },
   servers: {
+    who: 'Server',
     privacy: low,
     safety: low,
     liveness: { sentiment: 'good', text: 'Withdraw with a local node.' },
   },
-  keyholders: { privacy: low, safety: low, liveness: low },
+  keyholders: { who: 'Multisig', privacy: low, safety: low, liveness: low },
   codebreaker: {
     privacy: { sentiment: 'bad', text: 'The archive exposes deposits.' },
     safety: { sentiment: 'good', text: 'No proof to forge.' },
@@ -540,6 +542,7 @@ const SECTIONS: ProjectDetailsSection[] = [
     props: {
       id: 'sovereignty',
       title: 'Sovereignty',
+      hideChildrenIfUnderReview: true,
       parties: PARTIES,
       software: 'The client can be built locally.',
       hasAdvice: true,

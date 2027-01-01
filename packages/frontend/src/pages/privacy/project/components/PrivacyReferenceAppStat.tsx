@@ -23,10 +23,6 @@ export function PrivacyReferenceAppStat({ app }: Props) {
         <>
           <a
             href={`#${REFERENCE_APP.detailsId}`}
-            onClick={() => {
-              const details = document.getElementById(REFERENCE_APP.detailsId)
-              if (details instanceof HTMLDetailsElement) details.open = true
-            }}
             className="flex items-center gap-1.5 hover:underline"
           >
             <img

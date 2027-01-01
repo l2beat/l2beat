@@ -366,6 +366,7 @@ export async function getPrivacyProjectEntry(
       software: details.software,
       hasAdvice: !!details.advice,
       isUnderReview: !!details.statuses.reviewStatus,
+      hideChildrenIfUnderReview: true,
     },
   }
   sections.splice(sovereigntyIndex, 0, sovereignty)

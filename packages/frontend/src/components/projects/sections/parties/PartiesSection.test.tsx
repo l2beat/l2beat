@@ -14,6 +14,7 @@ const parties = defineParties({
   scope: 'Deposit and withdraw ETH on Ethereum.',
   public: { privacy: low },
   app: {
+    who: 'App',
     privacy: low,
     safety: {
       sentiment: 'bad',
@@ -22,6 +23,7 @@ const parties = defineParties({
     },
   },
   servers: {
+    who: 'Server',
     privacy: {
       sentiment: 'bad',
       text: 'The server reads your notes.',
@@ -34,7 +36,7 @@ const parties = defineParties({
     },
     safety: low,
   },
-  keyholders: { privacy: low, liveness: low, safety: low },
+  keyholders: { who: 'Multisig', privacy: low, liveness: low, safety: low },
   codebreaker: { privacy: low, safety: low },
 })
 
@@ -47,6 +49,7 @@ function renderSection(isUnderReview = false) {
         sectionOrder="2"
         parties={parties}
         isUnderReview={isUnderReview}
+        hideChildrenIfUnderReview
       />,
     ),
   )
@@ -84,6 +87,22 @@ describe(PartiesSection.name, () => {
     expect(servers?.later).toEqual([])
   })
 
+  it('moves a slice by everything that one change improves', () => {
+    const text = 'Move the notes to the device.'
+    const improvement = { to: 'good', text } as const
+    const [app] = getPartyImprovements({
+      ...parties,
+      slices: parties.slices.slice(1, 2).map((slice) => ({
+        ...slice,
+        cells: [
+          { ...low, property: 'privacy', sentiment: 'bad', improvement },
+          { ...low, property: 'safety', sentiment: 'warning', improvement },
+        ],
+      })),
+    })
+    expect([app?.from, app?.to]).toEqual(['bad', 'good'])
+  })
+
   it('lists each change once with every power it improves', () => {
     const html = renderSection()
     expect(html).toInclude(
@@ -96,19 +115,14 @@ describe(PartiesSection.name, () => {
       'title="High risk to Limited risk"',
       'title="Limited risk to Low risk"',
     )
-    expect(renderSection(true)).not.toInclude('sovereignty-improvements')
   })
 
   it('omits the privacy assumption for projects without privacy steps', () => {
     expect(renderSection()).not.toInclude('We assume', '#stay-private')
   })
 
-  it('keeps navigation available without announcing preliminary ratings', () => {
-    const html = renderSection(true)
-    expect(html).toInclude(
-      'href="#sovereignty-app"',
-      'aria-label="App: Under review"',
-    )
-    expect(html).not.toInclude('aria-label="App: Safety at risk"')
+  it('hides preliminary ratings during a review', () => {
+    expect(renderSection()).toInclude('Can take funds')
+    expect(renderSection(true)).not.toInclude('Can take funds')
   })
 })

@@ -47,7 +47,7 @@ export function renderBn254FlowsMarkdown(tracker: Bn254Tracker): string {
     '',
     '## Protocols',
     '',
-    '| Protocol | Value secured | Net flow since advisory | Withdrawn since advisory | Deposited since advisory | Keyholders (take) |',
+    '| Protocol | Value secured | Net flow since advisory | Withdrawn since advisory | Deposited since advisory | Keyholders (safety) |',
     '| --- | --- | --- | --- | --- | --- |',
   )
   for (const protocol of tracker.protocols) {

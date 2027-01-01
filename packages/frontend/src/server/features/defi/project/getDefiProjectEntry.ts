@@ -294,6 +294,7 @@ export async function getDefiProjectEntry(
         title: PARTIES.title,
         parties: resolvePartySources(project.parties, sections),
         isUnderReview,
+        hideChildrenIfUnderReview: true,
       },
     })
   }

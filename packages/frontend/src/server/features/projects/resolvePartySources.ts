@@ -21,8 +21,6 @@ const SOURCE_SECTION_ID: Record<
   SectionId
 > = {
   'privacy-approved-list': 'privacy-approved-list',
-  permissions: 'permissions',
-  verifiers: 'verifiers',
   'trusted-setups': 'trusted-setups',
   'upgrades-and-governance': 'upgrades-and-governance',
 }

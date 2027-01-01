@@ -16,15 +16,9 @@ export const ADVICE = {
   waitAfterDeposit: 'after your deposit',
   /** Under the control once a wait is drawn. */
   redrawWaitNote: 'Clicking often to get a shorter time reduces privacy.',
-  /** Our word for the steps, as the framework uses it, linking to this section. */
-  label: 'Advice',
   methodologyLink: 'Every habit explained',
   methodologyHref: PRIVACY_ADVICE_HREF,
 } as const
-
-export function getAdviceStepId(index: number): string {
-  return `${ADVICE.sectionId}-${index + 1}`
-}
 
 /** Under the draw button: the range the wait comes from. */
 export function getWaitNote(windowDays: number): string {
