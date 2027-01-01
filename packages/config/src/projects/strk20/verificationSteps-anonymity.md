@@ -1,4 +1,4 @@
-# Crowd at 5,000 STRK
+# Crowd of depositors
 
 77 addresses had deposited at least 5,000 STRK at once and not taken it back by [Starknet block 20,339,145](https://voyager.online/block/20339145). This is the last block before 31 December 2026, 00:00 UTC. 5,000 STRK were worth about 368 dollars.
 

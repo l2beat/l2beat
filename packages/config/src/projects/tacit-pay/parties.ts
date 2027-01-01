@@ -109,7 +109,7 @@ export const tacitPayParties = defineParties({
     who: "Tacit's relay, which the Z DAO can swap, and public RPC endpoints",
     privacy: {
       sentiment: 'warning',
-      text: 'Each request shows that it comes from a local copy, which few people run. Together, the servers of your deposit and of your withdrawal could match the two. The steps keep them apart, which takes a raw 64-character key from the command line.',
+      text: 'Each request shows that it comes from a local copy, which few people run. Together, the servers of your deposit and of your withdrawal could match the two. The steps keep them apart with a blocking rule in the browser and a raw 64-character key from the command line.',
       improvement: {
         to: 'good',
         text: 'Offer an account from 24 words, as tacit.wei does. Let anon.wei and tacit.finance send the same requests to the same servers from a sandboxed frame, so that no server can tell a saved copy from the website.',

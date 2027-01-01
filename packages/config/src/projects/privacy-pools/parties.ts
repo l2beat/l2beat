@@ -220,7 +220,7 @@ export function privacyPoolsParties(multisig: string) {
         text: 'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pools.',
         improvement: {
           to: 'good',
-          text: 'Let holders move their deposits to a version whose proofs avoid BN254 and need no trusted setup, or one that our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates green.',
+          text: 'Let holders move their deposits to a version where every withdrawal needs a proof that avoids BN254. That proof must need no trusted setup, or one that our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates green.',
         },
         sources: [BN254_ADVISORY_SOURCE, { section: 'trusted-setups' }],
       },

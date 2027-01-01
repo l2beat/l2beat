@@ -256,7 +256,7 @@ export const zamaCwAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: "Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Enter the recipient's address instead of an ENS name. If a payment shows as failed, send it again only if your wallet shows that it failed too. Check that your balance fell by the amount, since a transfer above your balance sends nothing and still succeeds. Skip swaps, since the app [sends Zama the amount in clear text](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#amount-of-a-swap) for a reference price.",
+    text: "Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Enter the recipient's address instead of an ENS name. If a payment shows as failed, do not send it again while your wallet shows it as pending or confirmed. Check that your balance fell by the amount, since a transfer above your balance sends nothing and still succeeds. Skip swaps, since the app [sends Zama the amount in clear text](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#amount-of-a-swap) for a reference price.",
   },
   {
     name: 'Unwrap',

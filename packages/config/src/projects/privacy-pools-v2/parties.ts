@@ -59,7 +59,7 @@ export function privacyPoolsV2Parties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'About 223 users (229 addresses) have deposited at least 0.1 ETH and not taken it back. The count can include some of the 16 deposits 0xbow declined and the 4 it has not decided. These give no cover.',
+        text: 'About 223 users (229 depositors) have deposited at least 0.1 ETH and not taken it back. The count can include some of the 16 deposits 0xbow declined and the 4 it has not decided. These give no cover.',
         improvement: {
           to: 'good',
           text: 'Reach 1,000 approved depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',
@@ -202,7 +202,7 @@ export function privacyPoolsV2Parties(multisig: string) {
     },
     codebreaker: {
       privacy: futureBreak({
-        text: 'Breaking Curve25519 opens the notes of every registered account and links its withdrawals to its deposits. Breaking secp256k1, the curve of Ethereum wallets, opens them too.',
+        text: 'Breaking Curve25519 opens the notes of every registered account and links its withdrawals to its deposits. Breaking secp256k1, the curve of Ethereum wallets, also opens accounts made from a wallet signature.',
         improvement:
           "Derive every account key from a random secret, the nullifying key included, and encrypt a user's own notes symmetrically. Encrypt deposit data to a post-quantum key of 0xbow and reach 1,000 depositors who use both.",
         sources: [
