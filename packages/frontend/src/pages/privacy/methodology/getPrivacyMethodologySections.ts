@@ -79,7 +79,7 @@ export function getPrivacyMethodologySections() {
     ]),
     ratings: joinBlocks([
       heading(2, 'Ratings'),
-      'We rate what each party can do if it turns against you or disappears.',
+      `We rate what each party can do if it turns against you or disappears. You follow the [steps](#${PRIVACY_ADVICE_ANCHOR}) on the project page with the [reference app](#${PRIVACY_REFERENCE_APP_ANCHOR}).`,
       bulletList([
         '**Privacy**: It exposes what the app promises to hide.',
         '**Liveness**: It stops the rated action or locks your funds.',
@@ -87,20 +87,20 @@ export function getPrivacyMethodologySections() {
       ]),
       'Each power gets a colour.',
       bulletList([
-        '**Green**: You do not depend on the party.',
+        '**Green**: You do not depend on the party, or a strong limit holds it.',
         '**Yellow**: You depend on it within a limit.',
         '**Red**: You depend on it without a limit.',
       ]),
       heading(3, 'Reading the rosette'),
-      'A slice shows the worst colour of its party. Its label names every power in that colour.',
+      'A slice shows the worst colour of its party. Its label names every power in that colour: "expose you" for privacy, "stop you" or "lock funds" for liveness, "take funds" for safety.',
       bulletList([
         '**Stop you**: The party can stop the action. Your funds can still leave, if only in public.',
         '**Lock funds**: The party can stop the action and close every way out.',
         '**Question mark**: We have not rated this power yet.',
-        '**Dash**: This power does not apply.',
+        '**Dash**: This power does not apply. Public has only a privacy rating. App and Codebreaker have no liveness rating.',
       ]),
       heading(3, 'Limits'),
-      'Every rating starts at red. It is green if we can show that the party does not have the power, for example because your app refuses a false answer. Otherwise the strongest limit we can verify sets its colour. If a party can do the same harm in several ways, the worst one counts.',
+      'Every rating starts at red. It is green if we can show that the party does not have the power, for example because your app refuses a false answer. Otherwise a limit can lift it. For each way to do harm, the strongest limit we can verify counts. Across several ways, the worst colour counts. Cryptography has its own rule below.',
       table(
         ['Limit', 'Yellow', 'Green'],
         [
@@ -134,9 +134,9 @@ export function getPrivacyMethodologySections() {
       heading(3, 'Exact rules'),
       heading(4, 'Assumptions'),
       'Each page names one action, network and asset. We follow it from a released app to settlement. A feature is out of scope if you get the same result without it.',
-      `You follow the [steps](#${PRIVACY_ADVICE_ANCHOR}) on the page with the [reference app](#${PRIVACY_REFERENCE_APP_ANCHOR}). Your device, browser and separate wallet work as they should. Ethereum includes your transactions and its signatures hold today. Only known flaws that are still live count.`,
+      'Your device, browser and separate wallet work as they should. Ethereum includes your transactions and its signatures hold today. Only known flaws that are still live count.',
       heading(4, 'Parties'),
-      'Each power counts under its source. A service or website that refuses you, disappears or publishes what it receives counts under Servers. Withholding a signature or picking your crowd counts under Keyholders if the contracts enforce it. Public has only a privacy rating. App and Codebreaker have no liveness rating.',
+      'Each power counts under its source. A service or website that refuses you, disappears or publishes what it receives counts under Servers. Withholding a signature or picking your crowd counts under Keyholders if the contracts enforce it.',
       'Providers you can choose from count as one party. We combine what one operator learns in different roles. Companies that the steps separate also count as one, unless their owners are known and different. Then the page says what they could learn together.',
       'A party outside the project counts if the contracts build in its power or the app leaves you no alternative. A token issuer belongs to Keyholders.',
       heading(4, 'Way around'),
