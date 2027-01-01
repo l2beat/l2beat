@@ -112,7 +112,7 @@ export function privacyBoostParties(v: {
       },
       safety: {
         sentiment: 'warning',
-        text: "Sunnyside Labs' server names the keys behind your payee's wallet address. It can name its own keys and receive one payment before your payee notices. A withdrawal to a public address goes where you typed.",
+        text: "Sunnyside Labs' server names the keys behind your payee's wallet address. It can name its own keys instead. One payment then goes to Sunnyside Labs before your payee notices. A withdrawal to a public address goes where you typed.",
 
         improvement: {
           to: 'good',

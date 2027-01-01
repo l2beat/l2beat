@@ -99,7 +99,7 @@ export const tacitStarfishParties = defineParties({
     who: "Tacit's leader and forwarders, and the Ethereum endpoints the page lists",
     privacy: {
       sentiment: 'bad',
-      text: 'Tacit can match your withdrawal to one of the few deposits made from local copies. Its forwarders see which copy sends a request. Its leader reads the content. Your notes stay on your device.',
+      text: 'Few people use a local copy of the page. Tacit can match your withdrawal to one of the few deposits made from such copies. Its forwarders see which copy sends a request. Its leader reads the content. Your notes stay on your device.',
       improvement: {
         to: 'good',
         text: 'Let tacit.wei and tacit.finance send the same requests from a sandboxed frame. Every app and copy then shows Tacit the same Origin header.',
@@ -262,7 +262,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Own node',
-    text: `Run an ${toolLink('ethereumNode')} that accepts requests from both copies of the page, in Geth with \`--http\` and \`--http.corsdomain "null,http://127.0.0.1:8080"\`. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. In the preferences of its NoScript extension tick LAN under Default, again after each start of the browser.`,
+    text: `Run an ${toolLink('ethereumNode')} against false values of your balance. It has to accept requests from both copies of the page, in Geth with \`--http\` and \`--http.corsdomain "null,http://127.0.0.1:8080"\`. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. In the preferences of its NoScript extension tick LAN under Default, again after each start of the browser.`,
     outside: true,
   },
   {

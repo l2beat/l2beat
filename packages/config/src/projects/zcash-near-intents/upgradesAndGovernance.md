@@ -1,10 +1,14 @@
-The route uses three governed systems on NEAR. Each can change without notice. Intents Technology's Ethereum accounts are EOAs. The multisig signers are unnamed NEAR accounts. Anyone can [read the role holders](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-roles.md) from a NEAR RPC.
+The route uses four governed systems on NEAR. Each can change without notice. Intents Technology's Ethereum accounts are EOAs. The multisig signers are unnamed NEAR accounts. Anyone can [read the role holders](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-roles.md) from a NEAR RPC.
 
 ### Swap contract
 
 `intents.sputnik-dao.near`, a 3/5 multisig, can upgrade `intents.near` at once and grant every role on it. Upgrades go through the controller `ctl-intents.near`. One single-key account can apply a release that the multisig added there. That account and a second one can each roll back to the previous release.
 
 Seven single-key accounts can each halt all swaps and withdrawals. Four of them are signers of the multisig. Only the multisig can resume. Two single-key accounts can each lock any user account. A locked account keeps receiving deposits, while its intents and withdrawals stop until the multisig unlocks it.
+
+### Private shard
+
+Since 27 October 2026 swaps [settle on a private shard](https://docs.near-intents.org/changelog/entries/2026-10-27-1click-confidential), a copy of NEAR that [a small group of validators](https://docs.near-intents.org/integration/market-makers/confidential-intents) runs. Meanwhile the tokens sit in [its treasury](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-roles.md#treasury-of-the-private-shard), an account without contract code. One key controls it, whose holder is not public.
 
 ### Ethereum bridge
 

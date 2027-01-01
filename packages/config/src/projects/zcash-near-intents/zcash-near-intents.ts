@@ -165,7 +165,7 @@ export const zcashNearIntents: BaseProject = {
     ],
     promise: {
       protects: 'linkage',
-      text: 'Hides which Ethereum deposit belongs to which later payout. Both Ethereum transfers and both swaps on NEAR are public.',
+      text: 'Hides which Ethereum deposit belongs to which later payout. Both Ethereum transfers are public. The swap service lists both swaps in a public explorer.',
     },
     advice: zcashNearIntentsAdvice,
     compliance: zcashNearIntentsCompliance,

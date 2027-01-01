@@ -78,7 +78,7 @@ export const zkmoneyv6Parties = defineParties({
     who: "Aztec Labs' services, Predicate, Alchemy, XMTP and PublicNode",
     privacy: {
       sentiment: 'warning',
-      text: "Desktop sends Aztec Labs your account's key ID every minute on the Accounts and Wallet screens and each withdrawal address as you enter it. Timing ties the two together. The steps keep them apart with two servers cut off, your own nodes and an IP-hiding route.",
+      text: "Desktop sends Aztec Labs your account's key ID every minute on the Accounts and Wallet screens and each withdrawal address as you enter it. Timing ties the two together. The steps prevent this with two blocked servers, your own nodes and an IP-hiding route.",
       improvement: {
         to: 'good',
         text: 'Contact the invite service and the messaging network XMTP only when the user opens those features. Send every request through a built-in IP-hiding network, with a separate connection for each deposit, note and recipient.',
@@ -166,7 +166,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: `Every payment and withdrawal needs Aztec's ${SEQUENCERS} sequencers and an enclave. Anyone can join the sequencers with ${SEQUENCER_STAKE} AZTEC or register an enclave with an AWS account. Once Aztec governance moves to a new rollup, after at least 12 days, anyone can freeze all but refunds and already proven withdrawals.`,
+      text: `Every payment and withdrawal needs Aztec's ${SEQUENCERS} sequencers and an enclave. Anyone can join the sequencers with ${SEQUENCER_STAKE} AZTEC or register an enclave with an AWS account. Aztec governance can move to a new rollup after at least 12 days. Anyone can then freeze everything but refunds and withdrawals already proven.`,
       improvement: {
         to: 'good',
         text: 'After Aztec moves its proofs off BN254 and accepts forced transactions without a bond or block proof, deploy a version without enclaves. Let it freeze at the earliest 30 days after a new rollup and let Desktop send forced transactions.',

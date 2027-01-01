@@ -232,7 +232,7 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   },
   {
     name: 'Check',
-    text: `Before you withdraw, choose New Chat, which bills your last chat. If the ETH amount under Balance details has not fallen, chat again and repeat this. A withdrawal before that bill [carries the number of your last chat](${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L416-L418) and ties it to your deposit.`,
+    text: `Before you withdraw, note the ETH amount under Balance details and choose New Chat, which bills your last chat. If the amount has not fallen, chat again and repeat this. A withdrawal before that bill [carries the number of your last chat](${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L416-L418) and ties it to your deposit.`,
   },
   {
     name: 'Withdraw',

@@ -154,7 +154,7 @@ export const zcashNearIntentsParties = defineParties({
     },
   },
   keyholders: {
-    who: "Two 3/5 multisigs, 11/16 signers of NEAR's MPC network, nine single accounts",
+    who: "Two 3/5 multisigs, 11/16 signers of NEAR's MPC network, ten single accounts, its private shard",
     privacy: {
       sentiment: 'good',
       text: 'No keyholder can read what you do with your shielded ZEC. The payout that brings it to you is public.',
@@ -172,7 +172,7 @@ export const zcashNearIntentsParties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: 'Any of seven single keys can halt all swaps at once. Two keys can each lock any account in the swap contract, which holds your funds only during a swap. Only a 3/5 multisig can undo either.',
+      text: "Any of seven single keys can halt all swaps at once, as can the validators of NEAR's private shard. Two keys can each lock any account in the swap contract, through which your funds pass. Only a 3/5 multisig can undo a halt or lock there.",
       // Yellow at best: Zcash's miners, a role open to anyone, can still skip a transaction.
       improvement: {
         to: 'warning',
@@ -189,7 +189,7 @@ export const zcashNearIntentsParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'Either multisig or 11 of the 16 MPC signers can at once take funds in transit. The risk is limited to one swap at a time. None of them can reach the shielded ZEC in your wallet.',
+      text: "Either multisig, 11 of the 16 MPC signers or the single key of the private shard's treasury can at once take funds in transit. The risk is limited to one swap at a time. None of them can reach the shielded ZEC in your wallet.",
       improvement: ATOMIC_SETTLEMENT,
       sources: [{ section: 'upgrades-and-governance' }],
     },
