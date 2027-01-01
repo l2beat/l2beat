@@ -230,7 +230,7 @@ export const barretenberg: BaseProject = {
           'verificationSteps-0x0f8581a9',
         ),
         description:
-          'UltraHonk verifier generated with Barretenberg from the final proof aggregation Noir circuit (agg_final) of Payy. The hash is the verification key hash hardcoded in the deployed verifier contract.',
+          'UltraHonk verifier generated with Barretenberg from the final proof aggregation Noir circuit (agg_final) of Payy. The hash is the verification key hash hardcoded in the deployed verifier contract. The verifier accepted a false proof in September 2026. Our check covers only that it matches its source.',
       },
       {
         hash: getVerifierKeyHash(

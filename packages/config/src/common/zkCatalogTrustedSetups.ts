@@ -59,7 +59,7 @@ export const TRUSTED_SETUPS = {
     },
     risk: 'red',
     shortDescription:
-      'Trusted setup ceremony for SP1 Hypercube (release v6.0.0) Groth16 final wrap circuits. Phase 2 of the ceremony was organized by Succinct and includes 18 participants from 8 different organizations, without public calls to participate.',
+      'Trusted setup ceremony for SP1 Hypercube (release v6.1.0) Groth16 final wrap circuits. Phase 2 of the ceremony was organized by Succinct and includes 18 participants from 8 different organizations, without public calls to participate.',
     longDescription: readMarkdown(
       'common/trustedSetups/SP1HypercubeGroth16_v6_1_0.md',
     ),
