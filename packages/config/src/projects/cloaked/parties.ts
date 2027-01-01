@@ -209,7 +209,7 @@ export const cloakedAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Check',
-    text: 'If a send shows as failed, look on a block explorer for a payment from its sending address to the recipient, internal transactions included. If there is one, do not send again. Otherwise send again from that address only. Before you confirm, check in the signing details that this empties the address, which stops the first send. If it does not, do not confirm. Receive nothing at this address again.',
+    text: `If a send fails or hangs, look on a block explorer for a payment from its sending address to the recipient, internal and token transfers included. If there is one, do not send again. Otherwise send again from that address only. Check in the signing details that this empties it, which stops the first send. If it does not, cancel and move its whole balance to a fresh address with the [recovery tool](${VERIFICATION}verificationSteps-recovery.md#spending). Receive nothing at the old address again.`,
     outside: true,
   },
 ]
