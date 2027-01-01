@@ -330,7 +330,7 @@ export const railgun: BaseProject = {
           name: 'kohaku-cli',
           icon: 'kohaku-cli',
           finding:
-            'Unshields only through its own paymaster contract. Each unshield shows onchain that it was made with this app, which few people use.',
+            'Unshields only through the paymaster contract of the Kohaku library. Each unshield shows onchain that it was made with Kohaku software.',
           fix: 'Offer the public broadcasters as an unshield path, as RailOxide does.',
           source:
             'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/plugins.ts#L342-L358',
@@ -354,7 +354,7 @@ export const railgun: BaseProject = {
     },
 
     software:
-      "The contracts, the circuits, RailOxide and the screening list's node are open source. RailOxide's release rebuilds from its tag.",
+      "RailOxide and the screening list's node are open source. The source of the contracts and circuits is public, without a license to use it. RailOxide's release rebuilds from its tag.",
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.transfers,
@@ -406,7 +406,7 @@ export const railgun: BaseProject = {
           'Exit window': `**${formatSeconds(executionStartOffset)}** from the call of a vote to its earliest execution. You can unshield your funds during this time.`,
         },
         tokenGovernance: {
-          'Governance token': `\`RAIL\` 1 token = 1 vote, delegated. Total supply: **${formatNumber(Number(railTotalSupply / 10n ** 18n))} RAIL**, DAO-owned treasury (unavailable for voting): **${formatNumber(railTreasuryBalance)} RAIL**, staked for voting: **${formatNumber(railStaked)} RAIL**, the rest is circulating supply.`,
+          'Governance token': `\`RAIL\` 1 token = 1 vote, delegated. Total supply: **${formatNumber(Number(railTotalSupply / 10n ** 18n))} RAIL**, DAO-owned treasury (unavailable for voting): **${formatNumber(railTreasuryBalance)} RAIL**, held by the staking contract: **${formatNumber(railStaked)} RAIL**, the rest is circulating supply.`,
           'Stake lock': `Unstaking takes **${formatSeconds(stakeLocktime)}**.`,
           'Voting venue':
             '[Voting contract](https://etherscan.io/address/0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC) on Ethereum. The community runs two voting sites, [stakerail.fi](https://stakerail.fi/) and [railstaker.io](https://railstaker.io/). Each proposal names the IPFS hash of its text.',

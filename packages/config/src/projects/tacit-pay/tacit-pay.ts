@@ -296,7 +296,7 @@ export const tacitPay: BaseProject = {
       ],
       missing: [
         "anon.wei's transactions differ in shape from other apps'. A withdrawal of 0.1 ETH hides among 12 addresses, and timing and amounts can pair the two ends.",
-        "Tacit's relay, the default, sees recipient and user IP of every exit it submits.",
+        "Tacit's relay, the default, sees the recipient and the connecting IP address of every exit it submits.",
       ],
     },
     security: {

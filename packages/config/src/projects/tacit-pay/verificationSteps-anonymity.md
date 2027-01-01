@@ -9,7 +9,7 @@ At [Ethereum block 26,746,549](https://etherscan.io/block/26746549) on 30 Decemb
 | Whole pool | 0.1 ETH | 96 | 56 |
 | Whole pool | 1 ETH | 58 | 21 |
 
-The pool opened in September 2026, which puts every deposit within the last 90 days.
+The pool opened on 27 September 2026. All but 10 of its 1,247 deposits fall within the last 90 days.
 
 ## Wallet patterns
 

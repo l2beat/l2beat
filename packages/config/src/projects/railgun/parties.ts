@@ -51,7 +51,7 @@ export function railgunParties(v: {
       who: 'triamazikamno, the pseudonymous developer of RailOxide',
       privacy: {
         sentiment: 'good',
-        text: 'You run a fixed release that matches its public source. Its publisher cannot change your copy.',
+        text: 'You run a fixed release that matches its public source. With manual updates, its publisher cannot change your copy.',
         sources: [
           {
             section: 'reference-app',
@@ -78,7 +78,7 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'good',
-        text: 'Your own Ethereum node answers every lookup of your addresses and balances. Public endpoints see only your shield. Broadcasters see only your payments and unshields with their screening proofs. RailOxide reaches every outside server through Tor.',
+        text: 'Your own Ethereum node answers every lookup of your addresses and balances. Public endpoints see only your shield. Broadcasters see your payments and unshields with their screening proofs, and that they come from RailOxide. RailOxide reaches every outside server through Tor.',
         sources: [
           {
             title: 'Requests in the recommended setup',
@@ -159,7 +159,7 @@ export function railgunParties(v: {
           }
         : {
             sentiment,
-            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. If the vote installs new verification keys, one account can swap them unnoticed until the vote takes effect. You can unshield before that.`,
+            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. If the vote installs new verification keys, one account can swap them without an event until the vote takes effect. You can unshield before that.`,
             improvement: LONGER_NOTICE,
             sources: [{ section: 'upgrades-and-governance' }],
           },
@@ -214,7 +214,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Note tree',
-    text: 'The unshield form names your note tree and counts its deposits that are large enough for the exit. In tree 5, wait if it counts fewer than 50, since each new deposit adds to your crowd. Trees 0 to 4 are full and gain no more.',
+    text: 'The unshield form names your note tree and counts its deposits that are large enough for the exit. It counts deposits, which are more than users. In tree 5, wait if it shows fewer than 100, since each new deposit adds to your crowd. Trees 0 to 4 are full and gain no more.',
   },
   {
     name: 'Pay',

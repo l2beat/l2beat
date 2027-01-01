@@ -111,7 +111,7 @@ export const tacitPayParties = defineParties({
       text: 'Each request shows that it comes from a local copy, which few people run. The steps take a blocking rule in the browser and a raw 64-character key, made for example on the command line.',
       improvement: {
         to: 'good',
-        text: 'Offer an account from 24 words, as tacit.wei, the app of Tacit Starfish, does. The steps then need no raw key.',
+        text: 'Offer an account from 24 words, as tacit.wei, the app of Tacit Starfish, does. Send the same Origin header from the website and every copy.',
       },
       sources: [
         {
