@@ -15,12 +15,12 @@ export const zkmoneyParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 60 addresses could have made the same 200 DAI refund. A refund pays out your whole balance. Without private payments before it, the amount can match your deposit alone.',
+      text: 'About 50 users could have made the same 200 DAI refund, and each further refund can lower that. A refund pays out your whole balance. Without private payments before it, the amount can match your deposit alone.',
       sources: [
         {
-          title: '60 depositors of at least 200 DAI to block 26,696,515',
+          title: 'Depositors with at least 200 DAI left, block 26,754,032',
           url: `${VERIFICATION}verificationSteps-anonymity.md`,
-          checked: '2026-12-24',
+          checked: '2027-01-01',
         },
         {
           contract: 'ZkMoneyPortal',
