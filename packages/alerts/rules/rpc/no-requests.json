@@ -1,0 +1,35 @@
+{
+  "id": "cdc06df6-c37e-48ff-8b52-a85c6b52a8b4",
+  "name": "[RPC] No requests",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "msg:\"handled request\"",
+        "language": "kuery"
+      },
+      "index": "f75487ad-36fe-4ae7-a443-38ee1e85bc02"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 5,
+    "timeWindowUnit": "m",
+    "threshold": [1],
+    "thresholdComparator": "<",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

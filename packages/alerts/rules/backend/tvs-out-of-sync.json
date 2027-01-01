@@ -1,0 +1,37 @@
+{
+  "id": "c91c4d61-5790-4709-a10d-3b8eeb0585a5",
+  "name": "[Backend] TVS out of sync",
+  "enabled": false,
+  "tags": ["tvs"],
+  "rule_type_id": ".es-query",
+  "consumer": "logs",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "labels.feature.keyword : \"tvs\" AND message.keyword: \"Metrics\"",
+        "language": "kuery"
+      },
+      "index": "59b7dfc6-95de-4aba-b88b-1dc00fd4ace0"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 12,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "aggType": "min",
+    "aggField": "parameters.delay",
+    "groupBy": "top",
+    "termField": "service.name.keyword",
+    "termSize": 1000,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

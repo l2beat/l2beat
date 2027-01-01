@@ -1,0 +1,37 @@
+{
+  "id": "b3d62f34-05d8-4c97-96df-a9112428bc1e",
+  "name": "[ALERTS-TEST] [Backend] Indexer ticks failing (half or more in 24h)",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-production-*, l2beat-tvs-production-*",
+        "| WHERE message.keyword IN (\"Ticking\", \"Tick failed\")",
+        "| STATS ticking = COUNT(*) WHERE message.keyword == \"Ticking\", failed = COUNT(*) WHERE message.keyword == \"Tick failed\" BY service.name.keyword",
+        "// the tile: ifelse(ticking > 10, failed / ticking, 0), red from 0.5",
+        "| WHERE ticking > 10 AND failed * 2 >= ticking",
+        "| EVAL failure_ratio = ROUND(TO_DOUBLE(failed) / ticking, 3)"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

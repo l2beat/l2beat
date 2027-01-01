@@ -1,0 +1,11 @@
+{
+  "f75487ad-36fe-4ae7-a443-38ee1e85bc02": "l2beat-new-rpc*,l2beat-rpc-prod-*",
+  "08f219b0-b102-45b0-940d-19a1be6f6d0e": "l2beat-production-*",
+  "5a26f8e1-4d53-4461-98da-1662344a9b3e": "l2beat-production-*,l2beat-tvs-production-*",
+  "3d752979-5ab4-43a7-99a0-9443a3f46a38": "l2beat-staging*,l2beat-tvs-staging-*",
+  "59b7dfc6-95de-4aba-b88b-1dc00fd4ace0": "l2beat-tvs-production*",
+  "62c03f8a-0532-47ad-a15e-6af81a0ea6a2": "l2beat-update-monitor-prod-*",
+  "055dfd6d-1826-44ff-9b5f-c41b3e44ecac": "l2beat-website-prod*",
+  "8af17dd4-3048-4a1e-82f2-b1c9d6c28ac0": "provider-usage*",
+  "9e231276-9f2d-44fe-ad68-087c826ebdaa": "public-api-*"
+}

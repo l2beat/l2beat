@@ -1,0 +1,32 @@
+{
+  "id": "aeb4dbfe-337a-4244-ae55-0b588dae4c8d",
+  "name": "[Backend] No indexer heartbeats for 75m",
+  "enabled": true,
+  "tags": ["indexers"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "searchSource",
+    "timeField": "@timestamp",
+    "searchConfiguration": {
+      "query": {
+        "query": "message.keyword : \"Heartbeat\"",
+        "language": "kuery"
+      },
+      "index": "08f219b0-b102-45b0-940d-19a1be6f6d0e"
+    },
+    "timeWindowSize": 75,
+    "timeWindowUnit": "m",
+    "threshold": [1],
+    "thresholdComparator": "<",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

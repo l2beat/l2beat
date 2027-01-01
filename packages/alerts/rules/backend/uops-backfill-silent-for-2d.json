@@ -1,0 +1,39 @@
+{
+  "id": "a3dd1e89-62aa-4b2c-9e7e-c8f8c5f522be",
+  "name": "[Backend] UOPS backfill silent for 2d",
+  "enabled": true,
+  "tags": ["activity", "uops"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-production-*",
+        "| WHERE message.keyword IN (\"Heartbeat\", \"Metrics\") AND service.name.keyword LIKE \"UopsBackfillIndexer*\"",
+        "| EVAL hb_ts = CASE(message.keyword == \"Heartbeat\", @timestamp, NULL),",
+        "  ok_ts = CASE(message.keyword == \"Metrics\" AND parameters.success == true, @timestamp, NULL)",
+        "| STATS first_heartbeat = MIN(hb_ts), last_heartbeat = MAX(hb_ts), last_success = MAX(ok_ts) BY service.name.keyword",
+        "// One update recounts one UTC day: 10h or more on a fast chain (43,200 blocks at a quarter of the RPC rate),",
+        "// and once the declared range is done the indexer still advances once a day.",
+        "// Silent = running, but no day finished for 2 days (or since its first Heartbeat).",
+        "// A chain with sub-second blocks can need more than 2 days per day: raise the limit for it before declaring its backfill.",
+        "| WHERE last_heartbeat >= NOW() - 2 hours",
+        "  AND COALESCE(last_success, first_heartbeat) < NOW() - 48 hours"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 5,
+    "timeWindowUnit": "d",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 1000,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

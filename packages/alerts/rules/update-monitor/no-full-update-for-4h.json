@@ -1,0 +1,26 @@
+{
+  "id": "995f1983-3359-4d81-9a10-6aeb66134b34",
+  "name": "[ALERTS-TEST] [Update Monitor] No full update for 4h",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "index": ["l2beat-update-monitor-prod-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 4,
+    "timeWindowUnit": "h",
+    "thresholdComparator": "<",
+    "threshold": [1],
+    "filterKuery": "service.name: \"UpdateMonitor\" and message: \"Full update finished\""
+  }
+}

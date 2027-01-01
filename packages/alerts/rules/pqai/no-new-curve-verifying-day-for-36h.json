@@ -1,0 +1,37 @@
+{
+  "id": "9bcd84fe-117d-4d60-a02a-2dc6d9c647b6",
+  "name": "[PQAI] No new curve verifying day for 36h",
+  "enabled": true,
+  "tags": ["PQAI"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The indexer runs (heartbeats) but has saved no day for 36h. Normally yesterday lands about 03:00 UTC,",
+        "// and an incomplete day is read again only every 6h, so 30h can pass between two good days.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"CurveVerifyingTxsIndexer\"",
+        "  AND message.keyword IN (\"Heartbeat\", \"Saved curve verifying day\", \"Saved missing curve verifying day\")",
+        "| EVAL heartbeat_at = CASE(message.keyword == \"Heartbeat\", @timestamp, NULL),",
+        "  saved_at = CASE(message.keyword != \"Heartbeat\", @timestamp, NULL)",
+        "| STATS first_heartbeat = MIN(heartbeat_at), last_heartbeat = MAX(heartbeat_at), last_saved = MAX(saved_at)",
+        "| WHERE last_heartbeat >= NOW() - 2 hours AND COALESCE(last_saved, first_heartbeat) < NOW() - 36 hours"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 3,
+    "timeWindowUnit": "d",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

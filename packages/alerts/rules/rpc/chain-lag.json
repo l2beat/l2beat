@@ -1,0 +1,37 @@
+{
+  "id": "252167e0-a617-48e3-9542-8a1f8ba05b8d",
+  "name": "[RPC] Chain lag",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "msg:\"Step\"",
+        "language": "kuery"
+      },
+      "index": "f75487ad-36fe-4ae7-a443-38ee1e85bc02"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 4,
+    "timeWindowUnit": "h",
+    "threshold": [500],
+    "thresholdComparator": ">",
+    "size": 100,
+    "aggType": "min",
+    "aggField": "difference",
+    "groupBy": "top",
+    "termField": "chain.keyword",
+    "termSize": 200,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

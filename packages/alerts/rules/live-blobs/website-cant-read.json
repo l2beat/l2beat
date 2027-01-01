@@ -1,0 +1,32 @@
+{
+  "id": "782d074a-f3fe-4958-9023-8e5feed1ab01",
+  "name": "[Live blobs] Website can't read",
+  "enabled": true,
+  "tags": ["Live blobs"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1m"
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "message.keyword : \"Live blobs unreadable\" or (message.keyword : \"Request processed\" and parameters.url.keyword : /api/trpc/da.liveBlobs* and parameters.status >= 500)",
+        "language": "kuery"
+      },
+      "index": "055dfd6d-1826-44ff-9b5f-c41b3e44ecac"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 5,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

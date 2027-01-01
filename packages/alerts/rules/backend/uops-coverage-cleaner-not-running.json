@@ -1,0 +1,32 @@
+{
+  "id": "d8e87deb-db6c-4832-8ea6-344570b1be66",
+  "name": "[Backend] UOPS coverage cleaner not running",
+  "enabled": true,
+  "tags": ["activity", "uops"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "searchSource",
+    "searchConfiguration": {
+      "query": {
+        "query": "service.name.keyword : \"UopsCoverageCleaner\" and message.keyword : \"Deleted old UOPS coverage\"",
+        "language": "kuery"
+      },
+      "index": "5a26f8e1-4d53-4461-98da-1662344a9b3e"
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 26,
+    "timeWindowUnit": "h",
+    "threshold": [1],
+    "thresholdComparator": "<",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

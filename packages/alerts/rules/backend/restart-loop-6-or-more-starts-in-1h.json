@@ -1,0 +1,26 @@
+{
+  "id": "783c61c8-989b-41fa-bf98-eddbbdea91c7",
+  "name": "[ALERTS-TEST] [Backend] Restart loop (6 or more starts in 1h)",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "index": ["l2beat-production-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 1,
+    "timeWindowUnit": "h",
+    "thresholdComparator": ">=",
+    "threshold": [6],
+    "filterKuery": "service.name.keyword : \"Application\" and message.keyword : \"Starting\""
+  }
+}

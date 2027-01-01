@@ -1,0 +1,37 @@
+{
+  "id": "5130f538-3d43-4a51-a7c6-905a8100d603",
+  "name": "[Backend] Costs out of sync",
+  "enabled": false,
+  "tags": ["costs"],
+  "rule_type_id": ".es-query",
+  "consumer": "logs",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "service.name.keyword : L2Costs*",
+        "language": "kuery"
+      },
+      "index": "5a26f8e1-4d53-4461-98da-1662344a9b3e"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 12,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "aggType": "min",
+    "aggField": "parameters.delay",
+    "groupBy": "top",
+    "termField": "service.name.keyword",
+    "termSize": 1000,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

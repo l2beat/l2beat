@@ -1,0 +1,35 @@
+{
+  "id": "1cf99f83-f495-4514-9669-300afe7fc95d",
+  "name": "[Interop] Syncers persistently behind",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "labels.module: \"interop\" and (message: \"Syncers are behind the aggregation threshold\" or message: \"Syncers have a pending wipe or resync\" or message: \"Syncers have no synced range\")",
+        "language": "kuery"
+      },
+      "index": "5a26f8e1-4d53-4461-98da-1662344a9b3e"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 3,
+    "timeWindowUnit": "h",
+    "threshold": [3],
+    "thresholdComparator": ">",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

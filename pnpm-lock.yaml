@@ -184,6 +184,19 @@ importers:
         specifier: ^3.0.2
         version: 3.0.2
 
+  packages/alerts:
+    dependencies:
+      '@l2beat/validate':
+        specifier: workspace:*
+        version: link:../validate
+    devDependencies:
+      '@l2beat/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      tsx:
+        specifier: ^4.23.0
+        version: 4.23.15
+
   packages/backend:
     dependencies:
       '@koa/router':

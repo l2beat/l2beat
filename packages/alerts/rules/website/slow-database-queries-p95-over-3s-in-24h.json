@@ -1,0 +1,35 @@
+{
+  "id": "bb31ba5a-eb34-4a42-bbf5-85f40f0d937f",
+  "name": "[ALERTS-TEST] [Website] Slow database queries (p95 over 3s in 24h)",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-website-prod*",
+        "| WHERE message.keyword == \"Query executed\"",
+        "| STATS p95_ms = PERCENTILE(parameters.durationMs, 95), queries = COUNT(*)",
+        "| WHERE p95_ms >= 3000"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "0866981a-a778-4c3e-b3c5-265f73d1da62",
+  "name": "[ALERTS-TEST] [TokenDB] Ingestion loop slower than 75% of its interval",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM tokens-backend-*",
+        "| WHERE service.name.keyword == \"TokenIngestionLoop\"",
+        "| STATS longest_ms = MAX(parameters.durationMs), interval_ms = LAST(parameters.intervalMs, @timestamp) WHERE parameters.intervalMs IS NOT NULL",
+        "| WHERE TO_DOUBLE(longest_ms) / interval_ms >= 0.75",
+        "| EVAL ratio = ROUND(TO_DOUBLE(longest_ms) / interval_ms, 2)"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "2bd063e9-88e4-4a7d-82e9-45556e7dc5d4",
+  "name": "[Backend] Liveness out of sync",
+  "enabled": false,
+  "tags": ["liveness"],
+  "rule_type_id": ".es-query",
+  "consumer": "logs",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "searchConfiguration": {
+      "query": {
+        "query": "labels.feature.keyword :\"liveness\"  AND message.keyword : \"Metrics\" ",
+        "language": "kuery"
+      },
+      "index": "5a26f8e1-4d53-4461-98da-1662344a9b3e"
+    },
+    "timeField": "@timestamp",
+    "searchType": "searchSource",
+    "timeWindowSize": 12,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "aggType": "min",
+    "aggField": "parameters.delay",
+    "groupBy": "top",
+    "termField": "service.name.keyword",
+    "termSize": 1000,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

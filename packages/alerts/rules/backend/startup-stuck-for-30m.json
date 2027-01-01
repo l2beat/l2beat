@@ -1,0 +1,36 @@
+{
+  "id": "15eff0c6-5921-4c09-ba41-5c6525d7bbb8",
+  "name": "[Backend] Startup stuck for 30m",
+  "enabled": true,
+  "tags": ["indexers"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"Application\" AND message.keyword IN (\"Starting\", \"Started\")",
+        "// Application.start logs Started after every module's start has returned.",
+        "| EVAL start_ts = CASE(message.keyword == \"Starting\", @timestamp, NULL),",
+        "  started_ts = CASE(message.keyword == \"Started\", @timestamp, NULL)",
+        "| STATS last_start = MAX(start_ts), last_started = MAX(started_ts)",
+        "| WHERE last_start < NOW() - 30 minutes",
+        "  AND (last_started IS NULL OR last_started < last_start)"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 3,
+    "timeWindowUnit": "d",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 1000,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

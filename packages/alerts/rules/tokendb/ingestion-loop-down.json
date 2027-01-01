@@ -1,0 +1,26 @@
+{
+  "id": "8fe4b466-8815-4ddb-9cf9-6fa11d897b0f",
+  "name": "[TokenDB] Ingestion loop down",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "aggType": "count",
+    "termSize": 5,
+    "thresholdComparator": "<",
+    "timeWindowSize": 5,
+    "timeWindowUnit": "m",
+    "groupBy": "all",
+    "threshold": [1],
+    "index": ["tokens-backend-*"],
+    "timeField": "@timestamp",
+    "filterKuery": "service.name : \"TokenIngestionLoop\" and message.keyword : \"Token ingestion queue drain finished\""
+  }
+}

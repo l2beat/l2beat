@@ -1,0 +1,36 @@
+{
+  "id": "eaf9b3c6-c75e-42db-b230-871384aa0518",
+  "name": "[ALERTS-TEST] [RPC] Rate limit pacing over 200 ms per request",
+  "enabled": true,
+  "tags": ["alerts-test", "daily"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-rpc-prod*",
+        "| WHERE msg.keyword IN (\"RPC\", \"Rate limit pacing\")",
+        "| STATS requests = COUNT(*) WHERE msg.keyword == \"RPC\", slept_ms = SUM(sleep_ms) WHERE msg.keyword == \"Rate limit pacing\"",
+        "| WHERE requests > 0 AND TO_DOUBLE(COALESCE(slept_ms, 0)) / requests >= 200",
+        "| EVAL pacing_ms_per_request = ROUND(TO_DOUBLE(COALESCE(slept_ms, 0)) / requests, 1)"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 1,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

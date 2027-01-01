@@ -1,0 +1,26 @@
+{
+  "id": "ff33c2d9-67dd-4fb4-b6bc-e5e5faa06657",
+  "name": "[Public API] Server errors (5xx)",
+  "enabled": true,
+  "tags": ["Public API"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "aggType": "count",
+    "termSize": 5,
+    "thresholdComparator": ">=",
+    "threshold": [3],
+    "timeWindowSize": 10,
+    "timeWindowUnit": "m",
+    "groupBy": "all",
+    "index": ["public-api-*"],
+    "timeField": "@timestamp",
+    "filterKuery": "message.keyword : \"Request processed\" and parameters.status >= 500"
+  }
+}

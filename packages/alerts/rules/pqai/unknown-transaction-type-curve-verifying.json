@@ -1,0 +1,35 @@
+{
+  "id": "3f35f7bb-a70c-43c8-acc0-3b843182c9b4",
+  "name": "[PQAI] Unknown transaction type (curve verifying)",
+  "enabled": true,
+  "tags": ["PQAI"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// A day has a transaction type the precompile page does not know (e.g. EIP-8141 frame transactions).",
+        "// The page says every transaction is secp256k1-signed, and every retry is a billed Dune read. See packages/backend/src/modules/post-quantum/README.md#alerts",
+        "FROM l2beat-production-*",
+        "| WHERE labels.feature.keyword == \"post-quantum\" AND message.keyword == \"Update failed\"",
+        "  AND error.message.keyword == \"Unknown transaction types\"",
+        "| STATS failures = COUNT(*), latest = MAX(@timestamp)",
+        "| WHERE failures > 0"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 1,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

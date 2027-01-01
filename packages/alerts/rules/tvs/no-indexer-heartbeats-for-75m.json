@@ -1,0 +1,32 @@
+{
+  "id": "a04f2c9a-8c4b-407f-aea6-ad75a2c0c693",
+  "name": "[TVS] No indexer heartbeats for 75m",
+  "enabled": true,
+  "tags": ["tvs"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "searchSource",
+    "timeField": "@timestamp",
+    "searchConfiguration": {
+      "query": {
+        "query": "message.keyword : \"Heartbeat\"",
+        "language": "kuery"
+      },
+      "index": "59b7dfc6-95de-4aba-b88b-1dc00fd4ace0"
+    },
+    "timeWindowSize": 75,
+    "timeWindowUnit": "m",
+    "threshold": [1],
+    "thresholdComparator": "<",
+    "size": 100,
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false,
+    "sourceFields": []
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "129b437e-05b5-4b29-b835-f6843492d821",
+  "name": "[CROPS API] Attestation not live for 1h",
+  "enabled": true,
+  "tags": ["CROPS API"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "FROM l2beat-production-* | WHERE message == \"CROPS API probed\" AND parameters.inSync == false | STATS outOfSync = COUNT(*) | WHERE outOfSync >= 10"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 60,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

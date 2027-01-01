@@ -1,0 +1,33 @@
+{
+  "id": "4faa995c-b414-4305-8306-2f82c49487bc",
+  "name": "[PQAI] Curve verifying day stored as missing",
+  "enabled": true,
+  "tags": ["PQAI"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// Dune still lacked part of the day 3 days after it ended: the day is a permanent gap on the page.",
+        "// Replay it (billed) or leave it visible. See packages/backend/src/modules/post-quantum/README.md#recover-a-missing-day",
+        "FROM l2beat-production-*",
+        "| WHERE labels.feature.keyword == \"post-quantum\" AND message.keyword == \"Saved missing curve verifying day\"",
+        "| KEEP @timestamp, parameters.day"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "372d037f-d085-4829-a4ce-885c3ba0cc18",
+  "name": "[Live BN254] Behind",
+  "enabled": true,
+  "tags": ["Live BN254"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The loop runs, but the newest block of a chain was 90 s old or more on every run of the last 2 minutes (normally about 30 s on Ethereum, 5 s on Base).",
+        "// /privacy/bn254-flows then falls back to hourly figures: all of them at 180 s on Ethereum, only Privacy Boost at 120 s on Base. Usually the RPC's indexed height of that chain is lagging or stuck.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword LIKE \"LivePrivacyFlowsLoop*\" AND message.keyword == \"Stored live flows\"",
+        "| EVAL chain = CASE(service.name.keyword LIKE \"*:base\", \"base\", \"ethereum\")",
+        "| STATS least_delay_seconds = MIN(parameters.delaySeconds), runs = COUNT(*) BY chain",
+        "| WHERE runs >= 3 AND least_delay_seconds >= 90"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 2,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}
