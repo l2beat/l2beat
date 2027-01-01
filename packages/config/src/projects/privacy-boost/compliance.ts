@@ -10,8 +10,8 @@ export function privacyBoostCompliance(auditorCount: number) {
     privacy: [
       {
         rung: 3,
-        holders: [{ role: 'auditor role' }],
-        text: "Auditors appointed by the admin multisig can query any address's balance and history, and the access log is unverifiable.",
+        holders: [{ role: 'admin multisig' }],
+        text: "The admin multisig can appoint auditors at once. They can query any address's balance and history, and the access log is unverifiable.",
         source: { contract: 'AuditGateway' },
       },
     ],

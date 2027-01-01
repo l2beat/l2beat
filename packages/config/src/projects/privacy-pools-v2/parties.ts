@@ -99,7 +99,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       who: "0xbow's relayer and data feeds, public RPC endpoints",
       privacy: {
         sentiment: 'bad',
-        text: 'Each request shows 0xbow which release you run from a local copy. By 1 January 2027 GitHub counted no download of version 1.11.0 and 47 of all releases together. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
+        text: 'Each request shows 0xbow which release you run from a local copy. By 1 January 2027 GitHub counted about 50 downloads of all releases together. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
         improvement: {
           to: 'warning',
           text: 'Let privacypools.com and the bundle send the same requests from a sandboxed frame. Every copy then shows 0xbow the same Origin header. Green takes the built-in Nym client, shipped with the app and on by default in both.',
