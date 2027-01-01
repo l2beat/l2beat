@@ -98,7 +98,7 @@ The receipt cannot tell us how the sender obtained the note, list, state or proo
 
 In [block 26,650,573](https://etherscan.io/tx/0x083d5310c8d92711361f31fc073c22af4bec4f4364ef80ea18e6307905c20356#eventlog), `PoolVault.Transacted` records ppUSDC leaving the pool. In the same receipt, `PPRouterETH.Deposited` and `PoolVault.Deposited` agree on 29,412,110,914,950,821 ppETH base units.
 
-Call [RelaySwaps.executeUnwrapped](https://etherscan.io/address/0xd0395c08DD8eA7671a7A65bDca8E473e8E8260a8#code) with the original transaction input, zero value and sender `0x0000000000000000000000000000000000001234` using `eth_call`. At block 26,650,572 it succeeded. At 26,650,573 it returned `PoolVault_CommitmentAlreadyUsed`. Another sender could submit the prepared route. The receipt cannot establish how the route was obtained or whether the ASP approved the new label.
+Call [RelaySwaps.executeUnwrapped](https://etherscan.io/address/0xd0395c08DD8eA7671a7A65bDca8E473e8E8260a8#code) with the original transaction input, zero value and sender `0x0000000000000000000000000000000000001234` using `eth_call`. At block 26,650,572 it succeeded. At 26,650,573 it returned `PoolVault_CommitmentAlreadyUsed`. Another sender could submit the prepared route. The receipt cannot establish how the route was obtained or whether the ASP approved the new label. The app [checks](https://github.com/0xbow-io/privacy-pools-v2-monorepo/blob/c06c4b984da848cf517ee4a3e9b933d3188c06e0/packages/core-sdk/src/utils/SwapExecutorCall.ts#L346-L409) that the new deposit has your target, data and amount and that the trade runs through LI.FI's own contracts. The contract RelaySwaps enforces no minimum output for these swaps.
 
 ## Fresh reshield without APIs
 

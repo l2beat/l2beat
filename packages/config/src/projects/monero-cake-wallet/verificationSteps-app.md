@@ -21,6 +21,14 @@ The app forgets the picked service when you close Swap. The next swap starts wit
 
 To switch an exchange off in Trocador, tap the icon at the top right of Swap. Open Swap providers and tap Trocador.
 
+Trocador lets you [switch single exchanges off](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/lib/exchange/provider/trocador/trocador_exchange_provider.dart#L239-L242) and [names the chosen one](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/lib/new-ui/widgets/swap_page/swap_confirm_sheet.dart#L213-L222) on the last screen.
+
+## Who sees your IP address in 6.7.0
+
+Cake sends Ethereum deposits to Blink Labs' private mempool by default. If Blink fails, Cake submits through the RPC.
+
+[Built-in Tor](https://docs.cakewallet.com/features/privacy-and-security/built-in-tor) is off by default. Without it, the swap services, Blink, Etherscan, the nodes, Cake's price API and the data provider [Moralis](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/lib/reactions/on_current_wallet_change.dart#L94-L113) see your IP address. With Tor on, requests can [share a circuit](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/cw_core/lib/utils/tor/torch.dart#L65-L70) for up to ten minutes.
+
 ## Atomic Wallet
 
 On 27 October 2026 we ran version [1.45.3](https://releases.atomicwallet.io/atomicwallet-1.45.3.apk) for Android in an emulator. Its APK had the SHA-256 `fadee1cf86dbd2244a9cd55d2feca742f39c03524b040da35cf941434ab01597`, the same as in Atomic's `sha256sum.txt` on that day. On 1 January 2027 [Atomic's link list](https://releases.atomicwallet.io/download/latest-android.txt) still named this version. Its settings, security and Monero screens offer no Tor, proxy or node setting. The app bundle holds no code for Tor or SOCKS proxies.

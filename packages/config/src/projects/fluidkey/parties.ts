@@ -128,7 +128,7 @@ export const fluidkeyParties = (v: {
       who: `A ${v.resolverStats} multisig over names, a ${v.earnStats} multisig over auto-earn and the score token`,
       privacy: {
         sentiment: 'good',
-        text: 'The multisigs control names, auto-earn and the score token. None of them opens a payment. A payer who has your address looks up no name.',
+        text: 'The multisigs control names, auto-earn and the score token. None of them opens a payment.',
         sources: [
           { contract: 'OffchainResolver' },
           { contract: 'FluidkeyEarnModule' },
@@ -200,7 +200,7 @@ export const fluidkeyParties = (v: {
 export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Phone wallet',
-    text: 'Create a new wallet on your phone and never send a transaction from it. Give the phone its own IP-hiding route.',
+    text: 'Create a new wallet on your phone and never send a transaction from it, which would publish its public key. Give the phone its own IP-hiding route.',
     outside: true,
   },
   {
@@ -210,15 +210,15 @@ export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Back up',
-    text: 'Set a PIN, leave "Backup PIN with Fluidkey" off and skip auto-earn. Keep the PIN and the recovery phrase of the wallet. They let you recover your Safes with SARA.',
+    text: 'Set a PIN, leave "Backup PIN with Fluidkey" off and skip auto-earn. Keep the PIN and the recovery phrase of the wallet.',
     outside: true,
   },
   {
     name: 'Receive',
-    text: 'Choose "Refresh one-time address" for each payment. Share the address itself, since Fluidkey can redirect a name. Once a payment arrives, open it in the activity list and add its payer under "Select Labels".',
+    text: 'Choose "Refresh one-time address" for each payment. Share the address itself, since Fluidkey can redirect a name. For a large payment, first check the address with SARA as described under Recovery. Once a payment arrives, open it in the activity list and add its payer under "Select Labels".',
   },
   {
     name: 'Spend',
-    text: 'Change "Using labels: All" to a single label and send to an address with no public link to you.',
+    text: `Change "Using labels: All" to a single label, since a send from several payers' Safes links them, and send to an address with no public link to you.`,
   },
 ]

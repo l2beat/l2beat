@@ -17,6 +17,8 @@ Make the same calls on `zcash-connector.bridge.near`. On 2026-12-31, at NEAR blo
 - `PauseManager`: `bridge-ops.near` with five full-access keys and a sixth that can call any function of the connector, and `pm.bridge.near` with one. Neither holds contract code.
 - `UnpauseManager`: no holder. The [deployed source](https://github.com/Near-One/btc-bridge/blob/de9e030b33864fc4fafd0d645ba553e366a4bb1f/contracts/satoshi-bridge/src/lib.rs#L178) gives no other role this right. The multisig must first grant the role to an account, which can then resume.
 
+Relayers post Zcash headers, credit deposits and request withdrawals. New relayers stake 1,000 NEAR and wait seven days, during which the Rainbow Bridge multisig can reject them.
+
 ## Roles in the upgrade controller
 
 Call `acl_get_permissioned_accounts` on `ctl-intents.near`. On 2026-12-31, at NEAR block 231,544,344:

@@ -19,7 +19,7 @@ const RENOUNCE = {
 
 export const umbraParties = defineParties({
   scope:
-    "Register once, receive ETH at a stealth address on Ethereum and withdraw it in the hosted app. The ratings exclude tokens, which the app withdraws only through ScopeLift's relayer.",
+    'Register once, receive ETH at a stealth address on Ethereum and withdraw it in the hosted app. The ratings exclude tokens.',
   start: { party: 'keyholders', power: 'safety' },
   public: {
     privacy: {
@@ -179,7 +179,7 @@ export const umbraParties = defineParties({
 export const umbraAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Install your wallet's Firefox extension in ${toolLink('torBrowser')} and open the app there. Under Settings at the bottom of the page, switch off "Error reporting" at each visit, since the browser forgets it when it closes.`,
+    text: `Install your wallet's Firefox extension in ${toolLink('torBrowser')} and open the app there. Under Settings at the bottom of the page, switch off "Error reporting" to ScopeLift at each visit, since the browser forgets it.`,
     outside: true,
   },
   {

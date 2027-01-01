@@ -82,7 +82,7 @@ export function zamaCwParties(v: {
       who: 'Zama, for the relay, blockchain reads and address screening',
       privacy: {
         sentiment: 'bad',
-        text: "Zama can give your browser a false encryption key and read the amount you send. The app checks the key against Ethereum only through Zama's own server. The payment then fails, but your amount has leaked.",
+        text: "Zama can give your browser a false encryption key and read the amount you send. The app checks the key against Ethereum only through Zama's own server.",
         improvement: {
           to: 'good',
           text: "Read the hashes of the key through the user's wallet, which the SDK already supports, or fix them in the app's code.",
@@ -101,7 +101,7 @@ export function zamaCwParties(v: {
       },
       liveness: {
         sentiment: 'warning',
-        text: 'Zama screens your address and can refuse it. Your own client can skip Zama and submit to the Gateway, the blockchain that takes the requests. The fees cost ETH and ZAMA.',
+        text: 'Zama screens your address and can refuse it. Your own client can skip Zama and submit to the Gateway, the blockchain that takes the requests.',
         improvement: {
           to: 'good',
           text: 'Publish a desktop app on IPFS that submits to the Gateway without the relay and skips the screening. Let it bring ETH and ZAMA there, run a Gateway node and read Ethereum and Arbitrum through nodes the user sets.',
@@ -141,7 +141,7 @@ export function zamaCwParties(v: {
       },
     },
     keyholders: {
-      who: `${v.kmsSignerCount} decryption operators, ${v.coprocessorSignerCount} coprocessors, ${v.multisigA}, ${v.multisigB} and ${v.gatewayMultisig} multisigs, Circle`,
+      who: `${v.kmsSignerCount} decryption operators, ${v.coprocessorSignerCount} coprocessors, ${v.multisigA}, ${v.multisigB} and ${v.gatewayMultisig} multisigs, ${v.pauserCount} pausers, Circle`,
       privacy: {
         sentiment: 'bad',
         text: `Any ${v.kmsKeyThreshold} of the ${v.kmsSignerCount} decryption operators can decrypt every amount. Either governance multisig can also at once appoint an observer of all amounts.`,
@@ -252,11 +252,11 @@ export const zamaCwAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Wrap',
-    text: 'If you hold no cUSDC yet, wrap a round amount well above your first payment. Everyone sees that amount and your address.',
+    text: 'If you hold no cUSDC yet, wrap a round amount well above your first payment.',
   },
   {
     name: 'Pay',
-    text: "Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Enter the recipient's address instead of an ENS name. If a payment shows as failed, look it up in your wallet and do not send it again once it is confirmed there. Skip swaps, since the app [sends Zama the amount in clear text](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#amount-of-a-swap) for a reference price.",
+    text: "Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Enter the recipient's address instead of an ENS name. If a payment shows as failed, look it up in your wallet and do not send it again once it is confirmed there. Check that your balance fell by the amount, since a transfer above your balance sends nothing and still succeeds. Skip swaps, since the app [sends Zama the amount in clear text](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#amount-of-a-swap) for a reference price.",
   },
   {
     name: 'Unwrap',

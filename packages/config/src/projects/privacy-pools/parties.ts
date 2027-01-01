@@ -37,7 +37,7 @@ export function privacyPoolsParties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'About 1,370 users with an approved deposit could have made the same 0.1 ETH withdrawal. They hold about 1,440 addresses, which we joined by shared funding. At 1 ETH about 460 addresses remain. No new deposits join them.',
+        text: 'About 1,370 users with an approved deposit could have made the same 0.1 ETH withdrawal. They hold about 1,440 addresses. At 1 ETH about 460 addresses remain.',
         sources: [
           {
             title: 'Depositors by amount to block 26,751,900',
@@ -231,12 +231,12 @@ export function privacyPoolsParties(multisig: string) {
 export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Website deposits',
-    text: `For a deposit made on v1.privacypools.com, follow only this step. If you use a wallet there, first choose "Download Recovery Phrase" in the menu. Then open the page in ${toolLink('torBrowser')}. Choose Connect, "Use a recovery phrase" and "Manually load an account". Paste the phrase, choose Load Account and withdraw to a fresh address without connecting a wallet.`,
+    text: `For a deposit made on v1.privacypools.com, follow only this step. If you use a wallet there, first choose "Download Recovery Phrase" in the menu. Then open the page in ${toolLink('torBrowser')}. Choose Connect, "Use a recovery phrase" and "Manually load an account". Paste the phrase, choose Load Account and withdraw to a fresh address without connecting a wallet. If the page shows "Key Migration Needed", first choose "Continue with Migration", wait for "Migration Successful" and sign in again on another day.`,
     outside: true,
   },
   {
     name: 'Load',
-    text: 'Check `ambire-extension-v7.3.2-webkit.zip` from the [Ambire release](https://github.com/AmbireTech/extension/releases/tag/v7.3.2) against the hash under [Reference app](#reference-app) and extract it. Open a new browser profile. On its extensions page turn on Developer mode, choose Load unpacked and pick the folder.',
+    text: 'Check `ambire-extension-v7.3.2-webkit.zip` from the [Ambire release](https://github.com/AmbireTech/extension/releases/tag/v7.3.2) against the hash under [Reference app](#reference-app) and extract it. Open a new browser profile. On its extensions page turn on Developer mode, choose Load unpacked and pick the folder, since the Chrome Web Store build updates itself.',
     outside: true,
   },
   {
@@ -246,7 +246,7 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Import',
-    text: 'Import only the phrase of the private account. Under Accounts, Private, choose "Add a Privacy Pools account", then Add beside that phrase. If the phrase also belongs to your ordinary wallet, Ambire\'s RPC can tie the two together.',
+    text: 'Import only the phrase of the private account and keep a copy, since every way out needs it. Under Accounts, Private, choose "Add a Privacy Pools account", then Add beside that phrase. If the phrase also belongs to your ordinary wallet, Ambire\'s RPC can tie the two together.',
   },
   {
     name: 'Check the crowd',
@@ -254,7 +254,7 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Open the gear in Send and leave 0xBow selected under "Send through". It uses a relayer. ${A.freshAddress} Withdraw the rest the same way on another day.`,
+    text: `${A.freshAddress} Withdraw the rest the same way on another day.`,
   },
   {
     name: 'Ragequit',

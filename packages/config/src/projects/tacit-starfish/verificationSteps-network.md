@@ -40,3 +40,11 @@ The rate never falls below 1. A page that refuses lower values would limit the l
 4. Geth 1.17.12 with `--http.corsdomain "null,http://127.0.0.1:8080"` sent the header that lets a browser read the answer to both copies and to no other address.
 
 Tor Browser clears the NoScript tick at every start. Wait until the page shows "Verified", then ten more seconds, before you load the settings. The page [reuses a read for four seconds](https://github.com/z0r0z/tacit/blob/14a7d928a515a985a41998ef601b5827820ed89b/build/tacit-v2-dapp/src/entry.js#L121). Loaded sooner, it shows "Verified by your node" without asking your node.
+
+## Servers the page picks
+
+The app reads the chain from Tacit's Ethereum endpoint, three public ones and those in an onchain registry. It rebuilds every block from Ethereum's logs and compares the result with the chain contract. The endpoints also report what a pool share is worth. Before an ETH withdrawal the app asks one of them whether the recipient address runs code.
+
+If no forwarder answers, public Nostr relays carry the sealed requests. If these fail too, the app reads fees from the leader directly and asks you before it sends a payment that way.
+
+You can add a leader by its URL. The app contacts it directly. Tacit's node also passes waiting payments to a second leader. That leader publishes no address you could add.

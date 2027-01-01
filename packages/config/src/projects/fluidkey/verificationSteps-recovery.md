@@ -81,6 +81,8 @@ On 31 December 2026 the [web app](https://app.fluidkey.com) loaded `entrypoint-a
 
 We read this code and did not submit a funded payment. In a recorded session with a new wallet, the login, receive and send screens contacted no RPC provider.
 
+The analytics service Plausible receives your username when someone opens your payment page, the support chat Intercom when you open Support. Sentry receives app errors.
+
 ## Keys from the sign-in wallet
 
 The app accepts only wallets that give the same signature twice. The wallet's private key and the PIN therefore give all keys of the account.

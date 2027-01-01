@@ -29,3 +29,7 @@ The AppImage has this SHA-256:
 `853362e0a89af98c421ac69f3185b1a4ebce33da91edd34f673e2dbc8aab592f`
 
 The build does not cover its other 83 files. On 1 January 2027 we compared its runtime with the official [Electron 43.8.7](https://github.com/electron/electron/releases/tag/v43.8.7). Of Electron's 74 files, 72 are identical and packaging leaves out two. Not compared are the start script, six system libraries, the icon, the build time and the launcher's 67 npm files, such as node-forge. The launcher's ten source files [match the repository](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey). The build takes compiled contracts and circuits from the repository.
+
+## Other builds
+
+The [token verification steps](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-token.md) compare a fresh source build with the DAI and sUSDS L2 contracts pinned by their Ethereum portals. The [verifier steps](https://ethbeat.org/zk-catalog/barretenberg#verifiers) regenerate the keys and Solidity verifiers of the refund and resolver circuits. The [enclave build](https://github.com/aztec-labs-eng/zkmoney-public/blob/f90b3f24ad4dbe936070c6abc38bffea047006ba/README.md#reproduce-the-enclave-image) rebuilds the approved image, whose PCR0 hash the TeeRegistry holds. The v5 recovery client has [its own recipe](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#rebuild-the-recovery-client).

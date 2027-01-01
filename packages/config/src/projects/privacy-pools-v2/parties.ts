@@ -92,7 +92,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       },
       safety: {
         sentiment: 'good',
-        text: 'You run a fixed release that matches its public source. The page at privacypools.com can change at any visit. Your copy stays the same.',
+        text: 'You run a fixed release that matches its public source. The page at privacypools.com can change at any visit.',
         sources: [RELEASE],
       },
     },
@@ -249,12 +249,12 @@ export function privacyPoolsV2Parties(multisig: string) {
 export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   {
     name: 'Load',
-    text: `Set up ${toolLink('ipfsDesktop')} as its entry says and import \`site.car\` (1.3 GB) from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}) under Files, Import, From CAR. The app is then at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`. A [rebuild](${REFERENCE_APP.delivery.rebuild}) from the reviewed source gives the same hash.`,
+    text: `Set up ${toolLink('ipfsDesktop')} as its entry says and import \`site.car\` (1.3 GB) from the [v${REFERENCE_APP.version} release](${REFERENCE_APP.url}) under Files, Import, From CAR. The app is then at \`http://localhost:8080/ipfs/${REFERENCE_APP.delivery.pin.cid}\`.`,
     outside: true,
   },
   {
     name: 'Hide your IP',
-    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile before you open the app. The relayer address that the app uses by default refuses most Tor exits.`,
+    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile before you open the app.`,
     outside: true,
   },
   {
@@ -263,11 +263,11 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: "Under Shield pick one of the suggested amounts of ETH on Ethereum. Take more than you plan to withdraw, since the withdrawal also pays the relayer's fee. Ignore the outdated notice that deposits of yield assets are paused.",
+    text: "Under Shield pick one of the suggested amounts of ETH on Ethereum. Take more than you plan to withdraw, since the withdrawal also pays the relayer's fee. Ignore the [outdated](https://etherscan.io/tx/0x716f5348bb484a80a407d202bf5dc86e2d9f6d08dc9661120265052db3cd45b5#eventlog) notice that deposits of yield assets are paused.",
   },
   {
     name: 'Back up',
-    text: `Open "Privacy & keys" and save the file from "Export Notes". With it and an RPC endpoint that serves old logs, a new browser can exit without 0xbow's servers. Repeat this after each deposit.`,
+    text: `Open "Privacy & keys" and save the file from "Export Notes". Repeat this after each deposit.`,
   },
   {
     name: 'Wait',
@@ -280,6 +280,6 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Ragequit',
-    text: 'If the app marks your deposit "Rejected", connect the wallet you deposited from. Choose Exit in the menu of that deposit, the public exit (ragequit). Do so only if you never spent from it, since the exit shows the transaction that made the note.',
+    text: 'If the app marks your deposit "Rejected", connect the wallet you deposited from. Choose Exit in the menu of that deposit, the public exit (ragequit). The exit shows the transaction that made the note. If you already spent from the deposit, that ties the spend to you.',
   },
 ]

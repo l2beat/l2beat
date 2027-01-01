@@ -63,7 +63,7 @@ export const strk20Parties = defineParties({
     who: "Starknet Holdings' gateway, the discovery service behind it and AVNU's paymaster",
     privacy: {
       sentiment: 'bad',
-      text: "Starknet Holdings' gateway receives your viewing key, which opens your whole history. Payments and withdrawals can avoid that with your own discovery service and prover. Deposits cannot.",
+      text: "Starknet Holdings' gateway receives your viewing key, which opens your whole history. Your own discovery service and prover do not prevent that, since every deposit goes through the gateway's prover.",
       improvement: {
         to: 'warning',
         text: 'Let wallets ask the screener for its signature directly. It covers only the address and the time.',
@@ -135,7 +135,7 @@ export const strk20Parties = defineParties({
     who: "7/12, 3/4 and 2/4 multisigs, the auditor, the screener, StarkWare's sequencers",
     privacy: {
       sentiment: 'bad',
-      text: "The auditor key opens every user's viewing key and history. Starknet's blog says that Financial Privacy Inc holds it in an enclave and two multisigs keep backups. The 7/12 multisig can also replace the key at once.",
+      text: "The auditor key opens every user's viewing key and history. Starknet's blog says that Financial Privacy Inc holds it in an enclave and two multisigs keep backups.",
       improvement: {
         to: 'warning',
         text: 'Stop encrypting viewing keys and user addresses to the auditor. Or encrypt both to a new key made inside an enclave whose code anyone can rebuild, without backups. Let it open only payments made at least 7 days after a public notice. Let users replace their viewing key. Let only a security council of at least 8 named members, 75% of whom must sign, change the pool.',
@@ -246,7 +246,7 @@ export const strk20Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Create an account',
-    text: 'Create a new account in Bramble and write down its recovery phrase. Under Settings, Network, Advanced endpoints, open Product analytics and untick "Share pseudonymous gateway usage". Send STRK to the account. The first Shield deploys it and asks you to confirm "Activate private balances".',
+    text: 'Create a new account in Bramble and write down its recovery phrase. Under Settings, Network, Advanced endpoints, open Product analytics and untick "Share pseudonymous gateway usage", which marks all your requests with one ID. Send STRK to the account. The first Shield deploys it and asks you to confirm "Activate private balances".',
   },
   {
     name: 'Deposit',
@@ -254,7 +254,7 @@ export const strk20Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'In Send, pick the contact first. On the next page turn on Private beside both From and To, since both start off. Your first payment to a contact names them, although the page "Review send" calls the recipient confidential. DeFi actions are public.',
+    text: 'In Send, pick the contact first. On the next page turn on Private beside both From and To, since both start off. A side you leave off is public, and so is the amount. Your first payment to a contact names them, although the page "Review send" calls the recipient confidential.',
   },
   {
     name: 'Wait',

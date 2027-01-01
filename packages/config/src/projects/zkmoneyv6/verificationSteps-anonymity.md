@@ -19,3 +19,7 @@ Use an Ethereum archive node and stop at [block 26,746,549](https://etherscan.io
 The table leaves out 16 addresses that got 90% back, one of them a depositor of at least 200 DAI. Another 355 deposits came from v5, 30 of them of at least 200 DAI. The portal took its first deposit on 26 October 2026, which makes the count of the last 90 days the same.
 
 The figures count addresses, not people. We join depositors whose first ETH came from the same personal wallet, which can be a depositor itself. Such a wallet has at most 5,000 transactions and no code except an EIP-7702 delegation. This leaves 84 of the 92. An address without ETH counts by its first token. We leave out NEAR Intents as a funder, since it serves strangers. On the other side, ten of the 92 have more than 5,000 transactions, as exchanges do. They paid into about 30 deposit addresses of that size, perhaps for as many users. Amounts and timing can narrow the set for an individual withdrawal.
+
+## Chart on the page
+
+The chart traces each deposit to the address that funded it. It leaves out deposits without a single traceable funder and counts each migration from v5 as one depositor. Moves out of savings do not count, because the mover already holds funds in zk.money.

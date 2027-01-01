@@ -15,6 +15,8 @@ Steps 2 and 4 need a test script of your own. We ran them with Desktop 0.1.33. T
 
 The contract checks the enclave signature and the proof. The enclave must run the approved image. The DAI image [can be rebuilt](./verificationSteps-enclave.md), the sUSDS image could not. The proof checks the [holder’s signature](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L576-L625). We checked the archive, refund flow and historical Ethereum calls separately. We did not produce a new proof from a holder’s private note.
 
+[One refund](https://etherscan.io/tx/0x06aa0bd57b2a4386c9f19ff9e34ca4959e3b934f522e5df79d78db0b1b856236) used 2.6 million gas. Desktop [calculates the cost it shows](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L857-L877) with about 1 million.
+
 ## Rebuild the recovery client
 
 On 24 December 2026 we built the client from the public source of Desktop 0.1.33. Its manifest and all 113 listed files matched the release byte for byte. Desktop 0.1.37 ships the same files, and its source of the client is unchanged. The build compiles no Noir and uses the contract and circuit artifacts stored in the two repositories.

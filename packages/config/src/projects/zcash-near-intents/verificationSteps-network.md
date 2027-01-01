@@ -12,6 +12,12 @@ Counted on 1 January 2027 for Vizor 0.0.75, with the steps on the project page f
 
 Zcash made 3,464 blocks in the last day (`blocks_24h` in [Blockchair's API](https://api.blockchair.com/zcash/stats)). Desktop copies of Vizor fetched the three update files of version 0.0.74 about 570 times a day. The files are `appcast.xml`, `releases.win-x64-mainnet.json` and `linux-update.json`. We divided their `download_count` in [GitHub's API](https://api.github.com/repos/chainapsis/vizor-wallet/releases/tags/release/v0.0.74) by the days until release 0.0.75. Few wallets therefore stop at the same block.
 
+## Settings that change what they receive
+
+By default Vizor picks the block server and the private query server by speed. Zcash Labs can then hold both roles. A custom endpoint [fixes the block server](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/src/core/config/rpc_endpoint_config.dart#L353-L362).
+
+Each private query and each call to Vizor's swap server takes its own route through Tor. With both Tor and Private queries enabled, Vizor [skips Tor for blocks](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/rust/src/wallet/sync_engine/mod.rs#L688-L700) when at least 256 MiB are pending, roughly seven months of blocks. The block server then sees your IP address.
+
 ## Count the swaps
 
 1. Take Vizor's completed swaps [from the public explorer](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-anonymity.md#vizors-swaps-in-the-public-explorer) since 29 July 2026.

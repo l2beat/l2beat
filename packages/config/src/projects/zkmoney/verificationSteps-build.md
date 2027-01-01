@@ -16,3 +16,7 @@ On 30 December 2026 we rebuilt the rest of the wallet from the [0.1.37 release w
 | `manifest.json` of the v5 client, released and rebuilt | `960f7cea2f99c87fb994fa41cd0dd03ff5bb7ef5c53cee00c6e266d09b74750d` |
 
 We did not build an AppImage. On 1 January 2027 we compared its runtime with the official [Electron 43.8.7](https://github.com/electron/electron/releases/tag/v43.8.7). Of Electron's 74 files, 72 are identical and packaging leaves out two. The launcher's source files [match the repository](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey). The `VITE_` settings are not in the repository. We read them from the released app.
+
+## Contracts and verifiers
+
+The [token verification steps](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-token.md) compare a fresh source build with the DAI and sUSDS L2 contracts pinned by their Ethereum portals. The [verifier steps](https://ethbeat.org/zk-catalog/barretenberg#verifiers) regenerate the keys and Solidity verifiers of the refund and resolver circuits.

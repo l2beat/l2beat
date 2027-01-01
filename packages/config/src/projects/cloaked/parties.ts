@@ -36,7 +36,7 @@ export const cloakedParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: "About 7,000 addresses have paid Cloaked's fee on five chains. We count ten as one user, since each payment uses a new address. Any of these users could own your address.",
+      text: "About 7,000 addresses have paid Cloaked's fee on five chains. We count ten as one user, since each payment uses a new address. Any of these roughly 700 users could own your address.",
       improvement: CROWD,
       sources: [FEE_PAYERS],
     },
@@ -89,7 +89,7 @@ export const cloakedParties = defineParties({
     liveness: {
       sentiment: 'bad',
       verdict: 'lock funds',
-      text: "Cloaked's server gives each address a number that you need to compute its key. It can lock your funds behind a number too high to search for. The open recovery tool tries numbers in order and finds only low ones.",
+      text: "Cloaked's server gives each address a number that you need to compute its key. It can lock your funds behind a number too high to search for.",
 
       improvement: {
         to: 'warning',
@@ -128,7 +128,7 @@ export const cloakedParties = defineParties({
     who: 'Two keys that each control all Cloaked names',
     privacy: {
       sentiment: 'good',
-      text: "The two keys' only power over the contracts is how names resolve. A payer who has your address looks up no name.",
+      text: "The two keys' only power over the contracts is how names resolve.",
       sources: [{ section: 'upgrades-and-governance' }],
     },
     liveness: {
@@ -192,7 +192,7 @@ export const cloakedParties = defineParties({
 export const cloakedAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `${A.ipHidingRoute('a regular browser')} ${toolLink('torBrowser')} turns off passkeys. Cloaked still sees every payment, without your IP address.`,
+    text: `${A.ipHidingRoute('a regular browser')} ${toolLink('torBrowser')} turns off passkeys.`,
     outside: true,
   },
   {
@@ -201,7 +201,7 @@ export const cloakedAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Receive',
-    text: 'Create a fresh address for each payment and click its shield icon. Share it only if "Address matched your keys on this device" appears and its number is close to your last one. Avoid names and payment links, since Cloaked chooses the address behind them.',
+    text: 'Create a fresh address for each payment and click its shield icon. Share it only if "Address matched your keys on this device" appears, since Cloaked could return an address that is not yours, and its number is close to your last one. Avoid names and payment links, since Cloaked chooses the address behind them.',
   },
   {
     name: 'Spend',
@@ -209,7 +209,7 @@ export const cloakedAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Check',
-    text: 'If a send shows as failed, look up its sending address on a block explorer. If the funds are still there, send again from that address only. Check that this empties the address, which stops the first send.',
+    text: 'If a send shows as failed, look up its sending address on a block explorer. If the funds are gone, the payment went through. If they are still there, send again from that address only. Before you confirm, check that this empties the address, which stops the first send.',
     outside: true,
   },
 ]

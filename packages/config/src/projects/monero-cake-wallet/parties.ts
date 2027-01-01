@@ -72,7 +72,7 @@ export const moneroCakeWalletParties = defineParties({
     who: "Swap services such as ChangeNOW, and Cake's default nodes",
     privacy: {
       sentiment: 'bad',
-      text: 'Each swap service receives your addresses and the amount. Two services that share their data can match both swaps, and you cannot check whether one company fills both. ChangeNOW can demand identification before it pays you, and its terms require it from EU and US residents before a swap.',
+      text: 'Each swap service receives your addresses and the amount. Two services that share their data can match both swaps, and you cannot check whether one company fills both. ChangeNOW can demand identification before it pays you.',
       improvement: {
         to: 'warning',
         text: 'Offer two swap services that fill their own orders and have different, publicly named owners, and let users fix one for each direction. Or offer atomic swaps that at least 50 users make within 30 days with similar amounts.',
@@ -145,7 +145,7 @@ export const moneroCakeWalletParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Miners can leave out your transactions. Anyone can mine and include them. No key can pause Monero.',
+      text: 'Miners can leave out your transactions. Anyone can mine and include them.',
       improvement: {
         to: 'good',
         text: "Monero's developers can add a consensus rule that forces miners to include waiting transactions.",
@@ -197,7 +197,7 @@ export const moneroCakeWalletParties = defineParties({
 export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Check the arm64-v8a APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) against the hash under [Reference app](#reference-app) and install it. The ratings do not cover the Google Play build, which updates itself, or the App Store build, which has no hash to check. ${A.ipHidingRoute('Cake')}`,
+    text: `Check the arm64-v8a APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) against the hash under [Reference app](#reference-app) and install it. The ratings do not cover the Google Play build or the App Store build. ${A.ipHidingRoute('Cake')}`,
 
     outside: true,
   },
@@ -207,7 +207,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pick ChangeNOW',
-    text: 'Check first whether [its terms](#detailed-description) exclude you or ask for identification. In the Ethereum wallet, enter an amount under Swap, then tap the service above the Swap button and pick ChangeNOW. Pick it again for every deposit. After an exit, tick it under Swap providers first.',
+    text: 'Check first whether [its terms](#detailed-description) exclude you or ask for identification. They also forbid hiding your IP address. In the Ethereum wallet, enter an amount under Swap, then tap the service above the Swap button and pick ChangeNOW. Pick it again for every deposit. After an exit, tick it under Swap providers first.',
   },
   {
     name: 'Deposit',
@@ -215,15 +215,15 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Wait',
-    text: 'Hold the XMR for days. In that time send it three times, at least 20 minutes apart, to the address under Receive of the same Monero account. Exit at a different time of day than you deposited.',
+    text: 'Hold the XMR for days. In that time send it three times, at least 20 minutes apart, to the address under Receive of the same Monero account. Each transfer adds decoys between your two swaps. Exit at a different time of day than you deposited.',
   },
   {
     name: 'Separate',
-    text: 'Open the Monero wallet, tap the pencil beside the Ethereum wallet you deposited from and choose Delete. Its recovery phrase restores it later. Swipe Cake out of the recent apps and reconnect the IP-hiding route until your IP address changes.',
+    text: 'Open the Monero wallet, tap the pencil beside the Ethereum wallet you deposited from and choose Delete. Otherwise the servers that read Ethereum see both of your addresses. Its recovery phrase restores it later. Swipe Cake out of the recent apps and reconnect the IP-hiding route until your IP address changes.',
     outside: true,
   },
   {
     name: 'Exit',
-    text: 'Swap one Monero account at a time, into a new Ethereum wallet made with Create New Recovery Phrase. Tap the icon at the top right of Swap and open Swap providers. Untick ChangeNOW, then tap Trocador and turn it off there too. Pick Trocador above the Swap button. On the last screen, check the amount, the network fee and that Trocador did not pick ChangeNOW.',
+    text: 'Swap one Monero account at a time, into a new Ethereum wallet made with Create New Recovery Phrase. Tap the icon at the top right of Swap and open Swap providers. Untick ChangeNOW, since it could match both swaps. Tap Trocador, turn ChangeNOW off there too and pick Trocador above the Swap button. On the last screen, check the amount, the network fee and that Trocador did not pick ChangeNOW.',
   },
 ]

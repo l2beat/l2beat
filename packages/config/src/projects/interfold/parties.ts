@@ -73,7 +73,7 @@ export function interfoldParties(v: {
       who: "Interfold's CRISP server and blockchain read endpoints",
       privacy: {
         sentiment: 'bad',
-        text: "Interfold's server can give your browser a false encryption key and read your choice. The same server answers the app's check of that key. Your ballot then fails, but your choice has leaked.",
+        text: "Interfold's server can give your browser a false encryption key and read your choice. The same server answers the app's check of that key.",
         improvement: {
           to: 'good',
           text: "Read the committee key through the user's wallet, or add a setting for the user's own node.",
@@ -174,7 +174,7 @@ export function interfoldParties(v: {
       liveness: {
         sentiment: 'bad',
         verdict: 'lock funds',
-        text: "Every ballot needs a signature from Interfold's server, even one you submit from your own wallet. Without it you cannot vote. Either Interfold multisig can also stop new votes and lock your FOLD by a pause or upgrade of the escrow.",
+        text: "Every ballot needs a signature from Interfold's server, even one you submit from your own wallet. Either Interfold multisig can also stop new votes and lock your FOLD by a pause or upgrade of the escrow.",
 
         improvement: {
           to: 'warning',
@@ -269,11 +269,11 @@ export const interfoldAdvice = (v: {
   },
   {
     name: 'Find the proposal',
-    text: "Once a vote is open, open the newest ProposalCreated event of the [proposal contract](https://etherscan.io/address/0x39c19c224a7B3F444a3C117605096ca9F1FC82ed#events) on Etherscan. Its proposalId must equal the last number in the app's address.",
+    text: "Once a vote is open, open the newest ProposalCreated event of the [proposal contract](https://etherscan.io/address/0x39c19c224a7B3F444a3C117605096ca9F1FC82ed#events) on Etherscan. Its proposalId must equal the last number in the app's address. If it differs, do not vote there.",
   },
   {
     name: 'Compare the text',
-    text: 'In the data of the event, switch the row that starts with 6970 and the two rows below it to Text. Together they give an address that starts with ipfs://. Open the part after it at `https://gateway.pinata.cloud/ipfs/` and vote only if the text matches the page.',
+    text: "In the data of the event, switch the row that starts with 6970 and the two rows below it to Text. Together they give an address that starts with ipfs://. Open the part after it at `https://gateway.pinata.cloud/ipfs/` and vote only if the text matches the page. Interfold's server could show you swapped options.",
   },
   {
     name: 'Vote',
@@ -281,6 +281,6 @@ export const interfoldAdvice = (v: {
   },
   {
     name: 'Take FOLD back',
-    text: `Choose "Start withdrawal", which stops your voting power at once, and "Withdraw FOLD" ${v.exitDays} days later. If the app is gone, make calls 3 to 5 of [this list](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-recovery.md#lock-and-withdraw) from your wallet.`,
+    text: `Choose "Start withdrawal", which stops your voting power at once, and "Withdraw FOLD" ${v.exitDays} days later. If the app is gone, make calls 3 to 5 of [our recovery guide](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-recovery.md#lock-and-withdraw) from your wallet.`,
   },
 ]

@@ -56,6 +56,8 @@ We tried to unwrap with no decryption operator and no coprocessor on a local for
 
 - An unwrap ends only with three of the five coprocessors and seven of the 13 operators, or with a governance multisig. The contract has no deadline and no payout in clear text.
 - New signers hold no share of the old key and cannot decrypt a balance. Governance has to take each amount on trust.
+- [Zama's docs](https://docs.zama.org/protocol/protocol/overview/kms) say that independent custodians hold encrypted fragments of each share, which a quorum of them can restore.
+- ZamaGovMultisigB, one of the governance multisigs, [published the hashes](https://etherscan.io/tx/0xd89e2d7a3ac00675c42cc5cdcb2197470eac4865e55382eff1285f0c1fcf0c97#eventlog) of the operators' enclave images on Ethereum.
 - A payout that seven operators have already signed still works without them. [Anyone can submit it](#payout-from-another-address) while the contracts accept their signatures.
 
 ## Check the hosted client
@@ -70,7 +72,7 @@ The [app](https://app.zama.org/) changes between deployments. These checks use t
 | [2t25xfhnxd4_1.js](https://app.zama.org/_next/static/immutable/chunks/2t25xfhnxd4_1.js) | `f02f48c82743c30869a2d9d9af9c51b65f616592780093d830b5bbd38e53249c` |
 
 1. Find `/api/screening/` in the first script. The app appends the lowercased wallet address and checks the response. The same script handles the `ScreeningBlocked` result.
-2. Find `/api/relayer/` in the second script. The app builds the relay URL using its own host and the chain ID.
+2. Find `/api/relayer/` in the second script. The app builds the relay URL using its own host and the chain ID. Other clients need an [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) for the relay.
 3. Find `fetchCoprocessorSignatures` in the third script. The SDK reads `getInputHandles()` from the local proof before asking the relay for signatures. Follow the request to `v2/input-proof`.
 4. Find `Unexpected handles list sizes`. The SDK rejects a reply with the wrong length, then checks each handle’s `bytes32Hex` against its local counterpart in order. A different handle stops the transfer. This check depends on running the reviewed code.
 

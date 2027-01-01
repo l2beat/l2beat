@@ -17,4 +17,4 @@ The script writes to `release-out/artifacts`. It builds twice in containers with
 
 The IPFS hash of the site is `bafybeieot4wunpfp3zsw4ph3x3h3mjwk67ngtxciqq52chuprbvtc3peii`, as released.
 
-Some inputs are prebuilt. The script downloads 147 circuit files and checks their hashes. The repository's `vendor` folder holds 0xbow's SDKs and its anon-rpc packages. This build does not compile them.
+Some inputs are prebuilt. The script downloads 147 circuit files and checks their hashes. The repository's `vendor` folder holds 0xbow's SDKs and its anon-rpc packages. This build does not compile them. The bundle contains 0xbow's SDK 1.2.0, built from [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0) with a [public patch](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/patches/@privacy-pools-v2%252Fsdk@.%252Fvendor%252Fprivacy-pools-v2-sdk-1.2.0.tgz.patch) that shows swap fees.

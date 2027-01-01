@@ -64,7 +64,7 @@ export const zkmoneyParties = defineParties({
     who: "Aztec Labs' services, Predicate, Alchemy and XMTP",
     privacy: {
       sentiment: 'bad',
-      text: 'Aztec Labs can make Desktop send it your notes and refund address. Desktop asks a contract which key belongs to an enclave. Aztec Labs names that contract in an unsigned list. Desktop has no switch to keep that list fixed. You would have to host a configuration of your own.',
+      text: 'Aztec Labs can make Desktop send it your notes and refund address. Desktop asks a contract which key belongs to an enclave. Aztec Labs names that contract in an unsigned list. Desktop has no switch to keep that list fixed.',
       sources: [
         {
           title: 'Desktop loads the v5 list at every start',
@@ -83,7 +83,7 @@ export const zkmoneyParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Aztec Labs can stop a refund in Desktop, which waits for its server and the screening company Predicate to clear the recipient. Without them you need the v5 archive, a trusted list of the contract addresses and a custom client. You can submit the refund from your own Ethereum wallet.',
+      text: 'Aztec Labs can stop a refund in Desktop, which waits for its server and the screening company Predicate to clear the recipient. Without them you need the v5 archive, a trusted list of the contract addresses and a custom client.',
       sources: [
         {
           title:
@@ -188,7 +188,7 @@ export const zkmoneyParties = defineParties({
     }),
     safety: {
       sentiment: 'warning',
-      text: "The proofs rest on the insecure BN254 curve. A forged refund still needs a registered enclave, which checks the notes against Aztec's record frozen in October 2026. Anyone can rebuild its code.",
+      text: "The proofs rest on the insecure BN254 curve. A forged refund still needs a registered enclave, whose code anyone can rebuild. It pays only notes in Aztec's record frozen in October 2026, including any forged before.",
       sources: [
         BN254_ADVISORY_SOURCE,
         { section: 'trusted-setups' },

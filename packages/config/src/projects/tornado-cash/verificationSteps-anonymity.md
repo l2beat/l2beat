@@ -11,6 +11,8 @@ At [Ethereum block 26,752,000](https://etherscan.io/block/26752000) on 31 Decemb
 
 At block 26,696,515 on 23 December 2026 the largest token pool, 10,000 DAI, had 1,178 depositing addresses without round trips. Pools for 100 DAI, USDC or USDT had between 246 and 632.
 
+Five more ETH pools from 0.01 to 30 ETH, deployed in 2026, run the same code. No vote has added them to the router's list. The app does not offer them and few deposits use them.
+
 ## Count the addresses
 
 1. Take the pool addresses from the [InstanceRegistry](https://etherscan.io/address/0xB20c66C4DE72433F3cE747b58B86830c459CA911#code).

@@ -79,7 +79,7 @@ export const zkmoneyv6Parties = defineParties({
     who: "Aztec Labs' services, Predicate, Alchemy, XMTP and PublicNode",
     privacy: {
       sentiment: 'warning',
-      text: "Desktop sends Aztec Labs your account's key ID every minute on the Accounts and Wallet screens and each withdrawal address as you enter it. Timing ties the two together. The steps prevent this with two blocked servers, your own nodes and an IP-hiding route.",
+      text: "Desktop sends Aztec Labs your account's key ID every minute and each withdrawal address as you enter it. Timing ties the two together. The steps prevent this with two blocked servers, your own nodes and an IP-hiding route.",
       improvement: {
         to: 'good',
         text: 'Contact the invite service and the messaging network XMTP only when the user opens those features. Send every request through a built-in IP-hiding network, with a separate connection for each deposit, note and recipient.',
@@ -94,7 +94,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Aztec Labs can stop withdrawals in Desktop, which waits for its server and the screening company Predicate to clear each recipient. Without them you need your own nodes, a trusted list of the contract addresses and a client that pays fees directly.',
+      text: 'Aztec Labs can stop withdrawals in Desktop, which waits for its server and the screening company Predicate to clear each recipient. Without them you need your own nodes and enclave, a trusted list of the contract addresses and a client that pays fees directly.',
       improvement: {
         to: 'good',
         text: 'Let Desktop pay fees without a sponsor and without naming the account, ship its contract list and run without an outside Aztec node. Let users withdraw when the recipient check refuses or does not answer.',
@@ -167,7 +167,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: `Every payment and withdrawal needs Aztec's ${SEQUENCERS} sequencers, which anyone can join with ${SEQUENCER_STAKE} AZTEC, and an enclave, which anyone can register with an AWS account. Aztec governance can move to a new rollup after at least 12 days. Anyone can then freeze everything but refunds and withdrawals already proven, which took less than two hours so far.`,
+      text: `Every payment and withdrawal needs Aztec's ${SEQUENCERS} sequencers, which anyone can join with ${SEQUENCER_STAKE} AZTEC, and an enclave, which anyone can register with an AWS account. Aztec governance can move to a new rollup after at least 12 days, which lets anyone freeze everything but refunds and withdrawals already proven. Proving took less than two hours so far.`,
       improvement: {
         to: 'good',
         text: 'After Aztec moves its proofs off BN254 and accepts forced transactions without a bond or block proof, deploy a version without enclaves. Let it freeze at the earliest 30 days after a new rollup and let Desktop send forced transactions.',
@@ -196,7 +196,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "Desktop finds a contact's account only by name. One Aztec Labs key can point a name at another account at once and redirect one payment before your contact notices. No key can change the portal or take its DAI.",
+      text: 'One Aztec Labs key can point a name at another account at once and redirect one payment before your contact notices. No key can change the portal or take its DAI.',
       improvement: {
         to: 'good',
         text: "Let Desktop open payment request links, which already hold the payee's address. Or delay changes to the name registry by 30 days.",
@@ -273,16 +273,16 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Fix the contracts',
-    text: 'Start Desktop. Before you create an account, open Endpoint Settings from the tray icon, on macOS from the Dock menu. Without a tray icon, close Desktop and start it again with `--settings`. Turn on "Use the shipped copy, whatever the live service says". Otherwise Aztec Labs can name a false portal and make the app encrypt your payments to its own key.',
+    text: 'Start Desktop. Before you create an account, open Endpoint Settings from the tray icon, on macOS from the Dock menu. Without a tray icon, close Desktop and start it again with `--settings`. Turn on "Use the shipped copy, whatever the live service says". Otherwise Aztec Labs can name a false contract and make the app encrypt your payments to its own key.',
   },
   {
     name: 'Use your nodes',
-    text: `In the same window enter your own ${toolLink('aztecNode')} and ${toolLink('ethereumNode')}, which replace those of Aztec Labs and Alchemy. Choose "Save and relaunch". A lasting notice then confirms that the app takes the portal from its release.`,
+    text: `In the same window enter your own ${toolLink('aztecNode')} and ${toolLink('ethereumNode')}. Choose "Save and relaunch". A lasting notice then confirms that the app takes the portal from its release.`,
     outside: true,
   },
   {
     name: 'Create an account',
-    text: 'Choose "Create account", then "Add passkey" and keep the random name (tag) the app offers. Add a backup passkey before you choose "Activate account", since it costs a fee later.',
+    text: 'Choose "Create account", then "Add passkey" and keep the random name the app offers. Add a backup passkey before you choose "Activate account".',
   },
   {
     name: 'Register',
@@ -290,7 +290,7 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Block two servers',
-    text: 'Two servers receive the key ID of your account. Once the name is registered, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file (`/etc/hosts`, on Windows `C:\\Windows\\System32\\drivers\\etc\\hosts`) as administrator and restart Desktop. Invites, payment requests and contacts by QR code or link stop working.',
+    text: 'Two servers receive an identifier of your account (key ID). Once the name is registered, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file (`/etc/hosts`, on Windows `C:\\Windows\\System32\\drivers\\etc\\hosts`) as administrator and restart Desktop. Invites, payment requests and contacts by QR code or link stop working.',
     outside: true,
   },
   {
@@ -299,7 +299,7 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Desktop looks the name up again for every payment and does not show the address behind it. Start small. Ask your contact on another channel whether each payment arrived before you send the next.',
+    text: 'Start small. Ask your contact on another channel whether each payment arrived before you send the next.',
   },
   {
     name: 'Wait',

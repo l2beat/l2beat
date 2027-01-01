@@ -1,6 +1,6 @@
-You deposit a fixed amount of ETH or a token and later withdraw it to an address with no visible link to the deposit. Each pool takes one amount, like 0.1 ETH. Within a pool amounts reveal nothing.
+You deposit a fixed amount of ETH or a token and later withdraw it to an address with no visible link to the deposit. Each pool takes one amount, such as 0.1, 1, 10 or 100 ETH. Within a pool amounts reveal nothing.
 
-Anyone can send a withdrawal proof straight to a pool. Holders of the TORN token vote on the app at tornadocash.eth and on the pools its router contract serves. Anyone with an ENS name and the minimum stake of TORN can register as a relayer, and voters can remove one.
+Holders of the TORN token vote on the app at tornadocash.eth and on the pools its router contract serves. Anyone with an ENS name and the minimum stake of TORN can register as a relayer.
 
 ### Flow
 
@@ -19,7 +19,7 @@ Gateways like eth.limo also serve the app. A gateway can change the page and see
 
 ### Network
 
-You can withdraw through a listed relayer without connecting a wallet. The app's lists end on 18 December 2025. Newer deposits, the relayer list and statistics come from The Graph, an indexing service, even with your own RPC endpoint. The Graph Foundation [runs the server](https://thegraph.com/blog/subgraph-studio-traffic-to-network/) that takes these queries, and independent operators answer them.
+The app's lists end on 18 December 2025. Newer deposits, the relayer list and statistics come from The Graph, an indexing service, even with your own RPC endpoint. The Graph Foundation [runs the server](https://thegraph.com/blog/subgraph-studio-traffic-to-network/) that takes these queries, and independent operators answer them.
 
 ### Recovery
 
@@ -27,10 +27,8 @@ Save each note and a copy of [Tornado CLI](https://github.com/tornado-dao/tornad
 
 ### Fees
 
-The pools charge no fee. Relayers take their fee from the withdrawal. In some pools, such as 1 ETH, a registered relayer also pays TORN stakers from its own stake. The 0.1 ETH pool [takes none](https://etherscan.io/address/0x5f6c97C6AD7bdd0AE7E0Dd4ca33A4ED3fDabD4D7#readProxyContract). Voters set the rate.
+The pools charge no fee. Relayers take their fee from the withdrawal.
 
 ### Anonymity set
 
 Your crowd in a pool is every address that deposited there and did not take its deposit back. The pool does not show which of these deposits are already withdrawn. When others leave for fresh addresses, your crowd stays the same.
-
-Five more ETH pools from 0.01 to 30 ETH, deployed in 2026, run the same code. No vote has added them to the router's list. The app does not offer them and few deposits use them.

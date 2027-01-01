@@ -68,7 +68,7 @@ export const zcashNearIntentsParties = defineParties({
     who: "Intents Technology, Vizor's server, a block server and a private query server",
     privacy: {
       sentiment: 'bad',
-      text: 'The private query server alone can narrow your swap back to a few candidates, often to yours alone. It sees when your ZEC arrives and when you swap back. Each check for new payments names the first block your wallet still needs, which can identify the wallet. The swap service also publishes each Vizor swap in its explorer, with your Ethereum address, amount and time.',
+      text: 'The private query server alone can narrow your swap back to a few candidates, often to yours alone. It sees when your ZEC arrives and when you swap back. Each check for new payments names the first block your wallet still needs, which can identify the wallet.',
       improvement: {
         to: 'warning',
         text: "Start each session's block download and private queries at heights that at least 50 wallets share. Publish how many do.",
@@ -77,11 +77,6 @@ export const zcashNearIntentsParties = defineParties({
         {
           title: 'Candidates for each server alone',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-network.md',
-          checked: '2027-01-01',
-        },
-        {
-          title: "Vizor's swaps in the public explorer",
-          url: 'https://explorer.near-intents.org/?referral=vizor',
           checked: '2027-01-01',
         },
         {
@@ -157,22 +152,17 @@ export const zcashNearIntentsParties = defineParties({
     who: "Two 3/5 multisigs, 11/16 signers of NEAR's MPC network, eleven single accounts, the validators of NEAR's private shard",
     privacy: {
       sentiment: 'good',
-      text: 'No keyholder can read what you do with your shielded ZEC. The payout that brings it to you is public.',
+      text: 'No keyholder can read what you do with your shielded ZEC.',
       sources: [
         {
           title: "Orchard viewing keys derive from the wallet's spending key",
           url: 'https://zips.z.cash/protocol/protocol.pdf#orchardkeycomponents',
         },
-        {
-          title:
-            'The bridge publishes each payout with an all-zero viewing key',
-          url: BRIDGE + 'zcash_utils/orchard_policy.rs#L11-L65',
-        },
       ],
     },
     liveness: {
       sentiment: 'bad',
-      text: "Any of seven single keys can halt all swaps at once, as can the validators of NEAR's private shard. Two keys can each lock any account in the swap contract until a 3/5 multisig opens it again. Between swaps you can still spend your ZEC.",
+      text: "A single key of any of eight accounts can halt your swaps at once, as can the validators of NEAR's private shard. Two keys can each lock any account in the swap contract until a 3/5 multisig opens it again. Between swaps you can still spend your ZEC.",
       // Yellow at best: Zcash's miners, a role open to anyone, can still skip a transaction.
       improvement: {
         to: 'warning',
@@ -189,7 +179,7 @@ export const zcashNearIntentsParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: "Either multisig, 11 of the 16 MPC signers or the single key of the private shard's treasury can at once take funds in transit. The risk is limited to one swap at a time. None of them can reach the shielded ZEC in your wallet.",
+      text: "Either multisig, 11 of the 16 MPC signers or the single key of the private shard's treasury can at once take funds in transit. The risk is limited to one swap at a time.",
       improvement: ATOMIC_SETTLEMENT,
       sources: [{ section: 'upgrades-and-governance' }],
     },
@@ -242,11 +232,11 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Set up',
-    text: `On the first screen open the gear and turn on Use Tor and Private queries. Enter a Custom endpoint that neither Valar Group nor Zcash Labs runs, such as \`zec.rocks:443\`, and choose Update endpoint. If you restore a wallet or pause for about seven months, add a system-wide ${adviceLink('IP-hiding route', 'routes')}, since Vizor downloads that many blocks outside Tor.`,
+    text: `On the first screen open the gear and turn on Use Tor and Private queries. Enter a Custom endpoint that neither Valar Group nor Zcash Labs runs, such as \`zec.rocks:443\`, and choose Update endpoint. One of these two companies answers your private queries. If you restore a wallet or pause for about seven months, add a system-wide ${adviceLink('IP-hiding route', 'routes')}, since Vizor [downloads that many blocks outside Tor](${VIZOR}rust/src/wallet/sync_engine/mod.rs#L688-L700).`,
   },
   {
     name: 'Back up',
-    text: 'After Get started, open Secret passphrase under Settings and write down the words and the Birthday block height. Turn on Enhance swap privacy there too.',
+    text: 'After Get started, open Secret passphrase under Settings and write down the words and the Birthday block height. Turn on Enhance swap privacy there too, which gives each swap its own address.',
   },
   {
     name: 'Swap in',
@@ -258,6 +248,6 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Swap back',
-    text: `Swap back only a part of your ZEC, or combine the ZEC of several swaps, since a similar amount can link both swaps. ${A.freshAddress} Check that the recipient field shows it.`,
+    text: `Swap back only a part of your ZEC, or combine the ZEC of several swaps, since a similar amount can link both. ${A.freshAddress} Check that the recipient field shows it.`,
   },
 ]
