@@ -156,10 +156,9 @@ export function renderParties(
     referenceApp,
     software,
     hasAdvice,
-    isUnderReview,
   }: Pick<
     PartiesSectionProps,
-    'parties' | 'referenceApp' | 'software' | 'hasAdvice' | 'isUnderReview'
+    'parties' | 'referenceApp' | 'software' | 'hasAdvice'
   >,
   level: number,
 ) {
@@ -169,7 +168,7 @@ export function renderParties(
     hasAdvice
       ? `We assume you follow the privacy steps${referenceApp ? ' with the reference app' : ''}.`
       : '',
-    isUnderReview ? '' : renderImprovements(parties),
+    renderImprovements(parties),
     referenceApp ? renderReferenceApps(referenceApp) : '',
     software ? joinBlocks(['**Software**', software]) : '',
     ...parties.slices.map((slice) =>

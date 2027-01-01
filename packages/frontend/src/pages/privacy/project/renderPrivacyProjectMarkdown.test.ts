@@ -539,6 +539,7 @@ const SECTIONS: ProjectDetailsSection[] = [
     props: {
       id: 'sovereignty',
       title: 'Sovereignty',
+      hideChildrenIfUnderReview: true,
       parties: PARTIES,
       software: 'The client can be built locally.',
       hasAdvice: true,

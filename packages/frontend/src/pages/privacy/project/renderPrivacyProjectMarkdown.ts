@@ -36,6 +36,7 @@ export function renderPrivacyProjectMarkdown(
     summary: {
       warnings: [
         ...getProjectStatusWarnings({
+          archivedAt: entry.archivedAt,
           underReviewStatus: entry.isUnderReview ? 'config' : undefined,
         }),
         ...compact([
@@ -48,7 +49,7 @@ export function renderPrivacyProjectMarkdown(
         { label: 'Privacy promise', value: entry.promise },
         ...getFacts(entry),
       ],
-      risks: entry.sovereignty,
+      risks: entry.isUnderReview ? [] : entry.sovereignty,
       description: entry.description,
     },
     header: {

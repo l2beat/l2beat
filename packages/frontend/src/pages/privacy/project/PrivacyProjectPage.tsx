@@ -204,7 +204,8 @@ export function PrivacyProjectPage({
                                 ))}
                               />
                             )}
-                            {entry.referenceApp && (
+                            {/* Links into the section that a review hides. */}
+                            {entry.referenceApp && !entry.isUnderReview && (
                               <PrivacyReferenceAppStat
                                 app={entry.referenceApp}
                               />

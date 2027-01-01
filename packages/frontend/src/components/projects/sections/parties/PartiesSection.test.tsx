@@ -49,6 +49,7 @@ function renderSection(isUnderReview = false) {
         sectionOrder="2"
         parties={parties}
         isUnderReview={isUnderReview}
+        hideChildrenIfUnderReview
       />,
     ),
   )
@@ -98,19 +99,14 @@ describe(PartiesSection.name, () => {
       'title="High risk to Limited risk"',
       'title="Limited risk to Low risk"',
     )
-    expect(renderSection(true)).not.toInclude('sovereignty-improvements')
   })
 
   it('omits the privacy assumption for projects without privacy steps', () => {
     expect(renderSection()).not.toInclude('We assume', '#stay-private')
   })
 
-  it('keeps navigation available without announcing preliminary ratings', () => {
-    const html = renderSection(true)
-    expect(html).toInclude(
-      'href="#sovereignty-app"',
-      'aria-label="App: Under review"',
-    )
-    expect(html).not.toInclude('aria-label="App: Safety at risk"')
+  it('hides preliminary ratings during a review', () => {
+    expect(renderSection()).toInclude('Can take funds')
+    expect(renderSection(true)).not.toInclude('Can take funds')
   })
 })

@@ -29,6 +29,8 @@ import { PartyImprovements } from './PartyImprovements'
 import { PartyNavigation } from './PartyNavigation'
 
 export interface PartiesSectionProps extends ProjectSectionProps {
+  /** Required, so that no page shows preliminary ratings during a review. */
+  hideChildrenIfUnderReview: true
   parties: ProjectParties
   referenceApp?: PrivacyReferenceApp
   software?: string
@@ -45,10 +47,7 @@ export function PartiesSection({
   return (
     <ProjectSection {...sectionProps}>
       <div className="flex flex-col items-center gap-3 md:flex-row md:gap-6">
-        <PartyNavigation
-          parties={parties}
-          isUnderReview={sectionProps.isUnderReview}
-        />
+        <PartyNavigation parties={parties} />
         <div className="space-y-1 text-pretty text-paragraph-15 md:text-paragraph-16">
           <p>
             <strong>{PARTY_SCOPE_LABEL}:</strong> {parties.scope}
@@ -69,7 +68,7 @@ export function PartiesSection({
           </p>
         </div>
       </div>
-      {!sectionProps.isUnderReview && <PartyImprovements parties={parties} />}
+      <PartyImprovements parties={parties} />
       {referenceApp ? (
         <PrivacyReferenceApps app={referenceApp} software={software} />
       ) : software ? (
