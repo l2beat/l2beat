@@ -8,6 +8,7 @@ import {
   UnixTime,
 } from '@l2beat/shared-pure'
 import { utils } from 'ethers'
+import { BN254_ADVISORY } from '../../common/bn254Advisory'
 import { PRIVACY_ANONYMITY_SET_MINIMUM_AMOUNTS } from '../../common/privacyAnonymitySets'
 import { PRIVACY_ATTRIBUTES } from '../../common/privacyAttributes'
 import { PRIVACY_CATEGORIES } from '../../common/privacyCategories'
@@ -26,7 +27,7 @@ import type {
 } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { zkMoneyV6Compliance } from './compliance'
-import { zkMoneyV6Advice, zkmoneyv6Parties } from './parties'
+import { HATCH_BOND, zkMoneyV6Advice, zkmoneyv6Parties } from './parties'
 
 const discovery = new ProjectDiscovery('zkmoneyv6')
 const aztecVote = new ProjectDiscovery('shared-aztec').getContractValue<{
@@ -534,7 +535,7 @@ export const zkmoneyv6: BaseProject = {
   // Shared registries deployed for v5 count from the v6 portal deployment.
   ossificationHistory: discovery.getOssificationHistory(PORTAL_SINCE),
   statuses: {
-    yellowWarning: undefined,
+    yellowWarning: `${BN254_ADVISORY} Aztec's proofs rest on BN254. Whoever forges one and posts a bond of ${HATCH_BOND} AZTEC can invent deposits and take the pooled DAI.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,

@@ -9,7 +9,7 @@ const ZKMONEY_REPO =
 const OXIDE =
   'https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/'
 const aztec = new ProjectDiscovery('aztecnetworkv6')
-const HATCH_BOND = aztec.getContractValue<string>(
+export const HATCH_BOND = aztec.getContractValue<string>(
   'EscapeHatch',
   'getBondSizeFmt',
 )
