@@ -7,7 +7,7 @@ On 31 December 2026 a private balance left the pool with every server of Tacit o
 1. Fork Ethereum with Anvil 1.8.6 and `--chain-id 1`. Serve the saved page at `http://127.0.0.1:<port>/ipfs/bafkreib3ssvzqaywi4dvmnc525km2ijn3zlqm7qo7fo44fjr7sxm7xu4ba`. Block all other hosts except the source of the proving key.
 2. Choose Endpoints. Enter the fork as your own Ethereum node and `none` as relay for each chain.
 3. Shield 1 ETH from a first wallet to the address of an account from a random key.
-4. Open the page in a new browser profile with the same endpoints. Sign in with the key and choose "Rebuild from the chain" under Activity.
+4. Open the page in a new browser profile with the same endpoints. Sign in with the key. Open "Rebuild from the chain" under Activity and choose "Rebuild".
 5. Connect a second wallet. Withdraw 0.1 ETH to a fresh address.
 
 The page showed 1 ETH after the rebuild. The second wallet sent the withdrawal and paid the gas, about 411,000 units. The recipient got exactly 0.1 ETH. The first wallet took no part.

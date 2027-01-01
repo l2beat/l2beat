@@ -3,13 +3,14 @@
 On 29 December 2026 we rebuilt the Ambire extension 7.3.2 for Chrome from commit `0dad3307d6e839bb04964b501e773e55bf723f4e`. We followed the [release workflow](https://github.com/AmbireTech/extension/blob/0dad3307d6e839bb04964b501e773e55bf723f4e/.github/workflows/build-extensions.yml) on Ubuntu 24.04 with Node 24.24.0 and Yarn 1.22.22:
 
 ```sh
-# in /home/runner/work/ambire-app/ambire-app, with the submodule src/ambire-common
+# in /home/runner/work/ambire-app/ambire-app, a clone of the commit
+git -c url.https://github.com/.insteadOf=git@github.com: submodule update --init
 yarn setup:ci
 # write .env here
 NODE_OPTIONS=--max-old-space-size=4096 yarn build:extensions:webkit
 ```
 
-The 16 settings in `.env` are not in the repository. We read them from the released `background.js` and `manifest.json`.
+The workflow lists the names of the 16 settings in `.env`. Their values are not in the repository. We read them from the released `background.js` and `manifest.json`.
 
 All 1,681 files in `build/webkit-prod` equal those in the released zip. The zips differ only in their metadata:
 

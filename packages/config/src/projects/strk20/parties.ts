@@ -85,7 +85,7 @@ export const strk20Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses to prove yours, Bramble cannot deposit. Payments and withdrawals need no screener. We ran the prover and the discovery service on a strong PC, but no whole payment.',
+      text: 'Only provers that the screener has registered can prove a deposit. If Starknet Holdings refuses to prove yours, Bramble cannot deposit. Without Starknet Holdings you can pay and withdraw only with your own prover, discovery service and wallet software. We ran the first two on a strong PC, but no whole payment.',
       improvement: {
         to: 'good',
         text: "Find notes and prove on the user's computer. Let wallets ask the screener for its signature directly and send payments from a separate account without the paymaster.",
@@ -244,12 +244,16 @@ export const strk20Advice: PrivacyAdviceStep[] = [
     outside: true,
   },
   {
+    name: 'Create an account',
+    text: 'Create a new account in Bramble and write down its recovery phrase. Under Settings, Network, Advanced endpoints, open Product analytics and untick "Share pseudonymous gateway usage". Send STRK to the account. The first Shield deploys it and asks you to confirm "Activate private balances".',
+  },
+  {
     name: 'Deposit',
-    text: 'Under Settings, Network, Advanced endpoints, turn off Product analytics. Create an account, write down its recovery phrase and send STRK to it. Choose Shield to move it into your own private balance and leave some public for fees. Do not pay a new contact straight from the public balance, since that transaction names you both.',
+    text: 'Choose Shield again to move STRK into your own private balance and leave some public for fees. Do not pay a new contact straight from the public balance, since that transaction names you both.',
   },
   {
     name: 'Pay',
-    text: "In Send, turn on Private beside both From and To, since both start off. Your first payment to a contact names them, although Bramble's Review screen calls the recipient confidential. DeFi actions are public.",
+    text: 'In Send, pick the contact first. On the next page turn on Private beside both From and To, since both start off. Your first payment to a contact names them, although the page "Review send" calls the recipient confidential. DeFi actions are public.',
   },
   {
     name: 'Wait',

@@ -67,7 +67,7 @@ export const zcashNearIntentsParties = defineParties({
     who: "Intents Technology, Vizor's server, a block server and a private query server",
     privacy: {
       sentiment: 'bad',
-      text: 'The private query server alone can narrow your swap back to one or two candidates. It sees when your ZEC arrives and when you swap back. Each request names the first block your wallet still needs, which identifies the wallet. The swap service also publishes each Vizor swap in its explorer, with your Ethereum address, amount and time.',
+      text: 'The private query server alone can narrow your swap back to about two candidates. It sees when your ZEC arrives and when you swap back. Each check for new payments names the first block your wallet still needs, which can identify the wallet. The swap service also publishes each Vizor swap in its explorer, with your Ethereum address, amount and time.',
       improvement: {
         to: 'warning',
         text: "Start each session's block download and private queries at heights that at least 50 wallets share. Publish how many do.",
@@ -153,7 +153,7 @@ export const zcashNearIntentsParties = defineParties({
     },
   },
   keyholders: {
-    who: "Two 3/5 multisigs, 11/16 signers of NEAR's MPC network, ten single accounts, the validators of NEAR's private shard",
+    who: "Two 3/5 multisigs, 11/16 signers of NEAR's MPC network, eleven single accounts, the validators of NEAR's private shard",
     privacy: {
       sentiment: 'good',
       text: 'No keyholder can read what you do with your shielded ZEC. The payout that brings it to you is public.',
@@ -245,7 +245,7 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Swap in',
-    text: 'After Get started, write down the secret passphrase and birthday height under Settings and turn on Enhance swap privacy there. Swap ETH into ZEC and enter the address you pay from as refund address. Check for the One-time address label beside the ZEC payout, which hardware accounts do not get. Then send the ETH from your other wallet to the address Vizor shows.',
+    text: 'After Get started, open Secret passphrase under Settings and write down the words and the Birthday block height. Turn on Enhance swap privacy there too. Swap ETH into ZEC and enter the address you pay from as refund address. Check for the One-time address label beside the ZEC payout, which hardware accounts do not get. Then send the ETH from your other wallet to the address Vizor shows.',
   },
   {
     name: 'Hold',

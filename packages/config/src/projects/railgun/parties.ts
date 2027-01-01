@@ -200,12 +200,12 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Set up',
-    text: `At the first start, choose Edit in Settings and switch on "Mimic Railway by default". Your shields then look like those of the Railway wallet. On the next page, select "Connect your own node" and enter the address of a ${toolLink('ethereumNode', 'local Ethereum node')}.`,
+    text: `At the first start, tick "I understand the risks". On the page Connection choose "Edit in Settings…", switch on "Mimic Railway by default" and save. Your shields then look like those of the Railway wallet. On the page Chains open "Connect your own node" and pick Ethereum. Enter the address of a ${toolLink('ethereumNode', 'local Ethereum node')} and choose Done.`,
     outside: true,
   },
   {
     name: 'Shield',
-    text: 'Create a wallet and write down its recovery phrase. Then shield ETH. If you already use Railgun, import the phrase of that wallet instead.',
+    text: 'Set a vault password, choose "Generate new wallet" and write down the recovery phrase. If you already use Railgun, choose "Import recovery phrase" instead. Then shield ETH.',
   },
   {
     name: 'Watch',

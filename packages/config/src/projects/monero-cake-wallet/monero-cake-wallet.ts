@@ -115,7 +115,7 @@ export const moneroCakeWallet: BaseProject = {
           fix: 'Add built-in Tor that carries every request.',
           source:
             'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/monero-cake-wallet/verificationSteps-app.md#atomic-wallet',
-          checked: '2026-12-29',
+          checked: '2026-10-27',
         },
       ],
     },

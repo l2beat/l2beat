@@ -223,7 +223,7 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Account',
-    text: `Open the saved file in ${toolLink('torBrowser')}. Choose "Sign in", then "Paste a key instead", and copy the address from the account button at the top right. The red warning on the page concerns wallet signatures.`,
+    text: `Open the saved file in ${toolLink('torBrowser')}. Choose "Sign in", then "Paste a key instead", enter the key and choose "open". Click the account button at the top right and choose "Copy address". The red warning on the page concerns wallet signatures.`,
   },
   {
     name: 'Block servers',
@@ -232,7 +232,7 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Endpoints',
-    text: `Open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` in Firefox and choose Endpoints at the bottom. Enter \`https://${DEPOSIT_NODE}\` in the field for your own node and \`none\` as Ethereum relay. Enter \`https://${DEPOSIT_MIRROR}/ipfs/${KEY_CID}/\` as another mirror and save.`,
+    text: `Open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` in Firefox and choose Endpoints at the bottom. Enter \`https://${DEPOSIT_NODE}\` in the field "Ethereum · your own node" and \`none\` as Ethereum relay. Enter \`https://${DEPOSIT_MIRROR}/ipfs/${KEY_CID}/\` as "Another mirror for the proving key" and save.`,
   },
   {
     name: 'Shield',
@@ -245,6 +245,6 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Open the saved file in ${toolLink('torBrowser')} again with your key and choose Ethereum. If your balance is missing, choose "Rebuild from the chain". Withdraw a common amount such as 0.1 ETH through the relay. ${A.freshAddress}`,
+    text: `Open the saved file in ${toolLink('torBrowser')} again with your key and choose Ethereum. If your balance is missing, open "Rebuild from the chain" under Activity and choose "Rebuild". Withdraw a common amount such as 0.1 ETH through the relay. ${A.freshAddress}`,
   },
 ]

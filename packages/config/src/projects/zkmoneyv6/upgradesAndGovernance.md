@@ -1,4 +1,4 @@
-No key can change zk.money's portals, enclave registry and payout contracts or the verifier of Aztec's v6 rollup. Aztec's governance can change the rollup's fees, rewards and sequencer queue by vote.
+No key can change zk.money's portals, enclave registry and payout contracts or the verifier of Aztec's v6 rollup. Aztec's governance can change the rollup's fees, rewards and sequencer queue, slash sequencers and replace the slashing contract by vote.
 
 ### Enclave signers and freeze
 

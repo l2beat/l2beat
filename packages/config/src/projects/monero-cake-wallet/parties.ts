@@ -202,11 +202,11 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Create wallets',
-    text: 'Create an Ethereum wallet and a Monero wallet in Cake and write down the recovery phrase of each. Under Settings, Monero Settings, Accounts, add one Monero account for each swap.',
+    text: 'Create an Ethereum wallet and a Monero wallet in Cake and write down the recovery phrase of each. Then open the Monero wallet and choose Add Account under Settings, Monero Settings, Accounts, once for each swap.',
   },
   {
     name: 'Deposit',
-    text: `${A.commonAmounts} In the Ethereum wallet, enter an amount under Swap, then tap the service above the Swap button and pick ChangeNOW. Pick it again for every deposit, since Cake returns to the best rate. Check first whether [its terms](#detailed-description) exclude you or ask for identification. Swap into XMR, to a new Monero account under Select Receiver, and check the amount on the last screen before you swipe.`,
+    text: `${A.commonAmounts} In the Ethereum wallet, enter an amount under Swap, then tap the service above the Swap button and pick ChangeNOW. Pick it again for every deposit. After an exit, tick it under Swap providers first. Check first whether [its terms](#detailed-description) exclude you or ask for identification. Swap into XMR, to a new Monero account under Select Receiver, and check the amount on the last screen before you swipe.`,
   },
   {
     name: 'Wait',
@@ -219,6 +219,6 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Exit',
-    text: 'Swap one Monero account at a time, into a new Ethereum wallet made with Create New Recovery Phrase. At the top right of Swap, open Swap providers, untick ChangeNOW and turn it off under Trocador too. Pick Trocador above the Swap button. On the last screen, check the amount, the network fee and that Trocador did not pick ChangeNOW.',
+    text: 'Swap one Monero account at a time, into a new Ethereum wallet made with Create New Recovery Phrase. Tap the icon at the top right of Swap and open Swap providers. Untick ChangeNOW, then tap Trocador and turn it off there too. Pick Trocador above the Swap button. On the last screen, check the amount, the network fee and that Trocador did not pick ChangeNOW.',
   },
 ]

@@ -29,4 +29,4 @@ The count is an upper bound. Only approved deposits give cover. The approved lis
 
 ## Choice of asset
 
-Up to the pinned block 2,186 transactions spent private notes. 1,083 paid out ETH, the largest group. In 101 of them at most 0.0015 ETH left, probably only the relayer's fee for a private payment. 85 swapped into another pool asset.
+Up to the pinned block 2,186 transactions spent private notes. 1,083 took ETH out of the pool, the largest group. In 101 of them only the relayer was paid, at most 0.0016 ETH, probably its fee for a private payment. 85 swapped into another pool asset.

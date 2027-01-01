@@ -36,7 +36,7 @@ export function privacyPoolsParties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'About 1,370 users with an approved deposit could have made the same 0.1 ETH withdrawal. At 1 ETH about 460 addresses remain. No new deposits join them.',
+        text: 'About 1,440 addresses with an approved deposit could have made the same 0.1 ETH withdrawal, or 1,370 users by shared funding. At 1 ETH about 460 addresses remain. No new deposits join them.',
         sources: [
           {
             title: 'Depositors by amount to block 26,751,900',
@@ -230,7 +230,7 @@ export function privacyPoolsParties(multisig: string) {
 export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Website deposits',
-    text: `For a deposit made on v1.privacypools.com, follow only this step. If you use a wallet there, first choose "Download Recovery Phrase" in the menu. Then open the page in ${toolLink('torBrowser')}, choose "Use a recovery phrase" and withdraw to a fresh address without connecting a wallet.`,
+    text: `For a deposit made on v1.privacypools.com, follow only this step. If you use a wallet there, first choose "Download Recovery Phrase" in the menu. Then open the page in ${toolLink('torBrowser')}. Choose Connect, "Use a recovery phrase" and "Manually load an account". Paste the phrase, choose Load Account and withdraw to a fresh address without connecting a wallet.`,
     outside: true,
   },
   {
@@ -253,7 +253,7 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Keep 0xBow under "Send through", which uses a relayer. ${A.freshAddress} Withdraw the rest the same way on another day.`,
+    text: `Leave 0xBow selected under "Send settings", the gear in Send. It uses a relayer. ${A.freshAddress} Withdraw the rest the same way on another day.`,
   },
   {
     name: 'Ragequit',

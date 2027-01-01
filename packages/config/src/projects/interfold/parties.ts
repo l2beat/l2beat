@@ -280,6 +280,6 @@ export const interfoldAdvice = (v: {
   },
   {
     name: 'Take FOLD back',
-    text: `Start the withdrawal, which stops your voting power at once, and claim the FOLD ${v.exitDays} days later. If the app is gone, make calls 3 to 5 of [this list](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-recovery.md#lock-and-withdraw) from your wallet.`,
+    text: `Choose "Start withdrawal", which stops your voting power at once, and "Withdraw FOLD" ${v.exitDays} days later. If the app is gone, make calls 3 to 5 of [this list](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-recovery.md#lock-and-withdraw) from your wallet.`,
   },
 ]

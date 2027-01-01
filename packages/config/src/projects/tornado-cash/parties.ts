@@ -191,7 +191,7 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
   return [
     {
       name: 'Load',
-      text: `Set up ${toolLink('ipfsDesktop')} as its entry says. Under Files, import \`${appCid}\` from IPFS and set its pinning to the local node.`,
+      text: `Set up ${toolLink('ipfsDesktop')} as its entry says. Under Files choose Import, From IPFS and enter \`${appCid}\`. In its menu choose Set pinning and Local node.`,
       outside: true,
     },
     {
@@ -201,11 +201,11 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
     },
     {
       name: 'Withdraw',
-      text: `Open \`${address}\` in ${toolLink('torBrowser')} without a wallet and paste one note. If the app says "There is no related deposit", stop and try again another day with the same note. Otherwise withdraw to a fresh address in a separate wallet.`,
+      text: `Open \`${address}\` in ${toolLink('torBrowser')} without a wallet, choose Withdraw and paste one note. If the app says "There is no related deposit", stop and try again another day with the same note. Otherwise withdraw to a fresh address in a separate wallet.`,
     },
     {
       name: 'Switch relayer',
-      text: 'If the relayer picked by the app refuses, open the settings icon above the note, pick another and save. Clear the note field and paste the note again, since the app updates the fee only then. If all refuse, choose Wallet there and pay the gas from an address with no link to you.',
+      text: 'If the relayer picked by the app refuses, open the settings icon above the note, pick another and save. Clear the note field and paste the note again, since the app updates the fee only then. If all listed relayers refuse, withdraw with [Tornado CLI](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-recovery.md#with-tornado-cli-and-an-ethereum-node). The receiving address then pays the gas, which must come from a source without a link to you.',
     },
     {
       name: 'More notes',
@@ -218,7 +218,7 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
     },
     {
       name: 'Set the endpoint',
-      text: `Open \`${address}\` in Firefox. In the settings choose Custom under RPC endpoint, paste \`https://ethereum-rpc.publicnode.com\` and save it once the app shows "RPC status: OK".`,
+      text: `Open \`${address}\` in Firefox. Choose Settings, then Change RPC. Choose Custom under RPC endpoint, paste \`https://ethereum-rpc.publicnode.com\` and save it once the app shows "RPC status: OK".`,
       outside: true,
     },
     {

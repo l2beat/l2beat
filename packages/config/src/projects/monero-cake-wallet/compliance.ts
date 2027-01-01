@@ -16,7 +16,10 @@ export const moneroCakeWalletCompliance = definePrivacyCompliance({
     {
       rung: 1,
       text: 'Monero has no operator that could refuse or view a payment. Cake Labs says it receives no keys, and we found no block list in its source.',
-      source: { section: 'upgrades-and-governance' },
+      source: {
+        title: 'Cake Labs on keys',
+        url: 'https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/PRIVACY.md?plain=1#L37',
+      },
     },
   ],
   funds: [

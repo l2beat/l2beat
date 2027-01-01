@@ -36,7 +36,7 @@ Save the [request backup](https://github.com/l2beat/l2beat/blob/main/packages/co
 
 ### App
 
-The rated app is the website's release bundle v1.11.0, loaded by its IPFS hash. On privacypools.com you blend in with more visitors, but 0xbow can change the page and take your account key and funds. The bundle contains 0xbow's SDK 1.2.0, built from [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0) with a [public patch](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/patches/@privacy-pools-v2%252Fsdk@.%252Fvendor%252Fprivacy-pools-v2-sdk-1.2.0.tgz.patch) for swap fees.
+The rated app is the website's release bundle v1.11.0, loaded by its IPFS hash. On privacypools.com you blend in with more visitors, but 0xbow can change the page and take your account key and funds. The bundle contains 0xbow's SDK 1.2.0, built from [public source](https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/c06c4b984da848cf517ee4a3e9b933d3188c06e0) with a [public patch](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/patches/@privacy-pools-v2%252Fsdk@.%252Fvendor%252Fprivacy-pools-v2-sdk-1.2.0.tgz.patch) that shows swap fees.
 
 The app still shows a notice that deposits into Aave pools are paused. They have worked [since 30 October 2026](https://etherscan.io/tx/0x716f5348bb484a80a407d202bf5dc86e2d9f6d08dc9661120265052db3cd45b5#eventlog).
 
@@ -48,7 +48,7 @@ With [Nym](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9
 
 ### Swaps and yield
 
-A swap into another pool asset withdraws, trades and deposits again in one transaction. The exchange aggregator LI.FI supplies the trade. The app [checks](https://github.com/0xbow-io/privacy-pools-v2-monorepo/blob/c06c4b984da848cf517ee4a3e9b933d3188c06e0/packages/core-sdk/src/utils/SwapExecutorCall.ts#L346-L409) that the new deposit has your target, data and amount and that only listed exchanges trade. The contract RelaySwaps enforces no minimum output for these swaps. The new deposit needs its own approval.
+A swap into another pool asset withdraws, trades and deposits again in one transaction. The exchange aggregator LI.FI supplies the trade. The app [checks](https://github.com/0xbow-io/privacy-pools-v2-monorepo/blob/c06c4b984da848cf517ee4a3e9b933d3188c06e0/packages/core-sdk/src/utils/SwapExecutorCall.ts#L346-L409) that the new deposit has your target, data and amount and that the trade runs through LI.FI's own contracts. The contract RelaySwaps enforces no minimum output for these swaps. The new deposit needs its own approval.
 
 Each share gains value as yield accrues. Losses in the Aave reserve also affect the shares. The vault also accepts plain ETH, which the app no longer offers for deposits.
 

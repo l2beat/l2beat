@@ -10,7 +10,7 @@ Without new deposits your crowd shrinks when others take a deposit back in publi
 
 ### Move to v2
 
-On Ethereum the v2 app moves ETH, USDC and USDT. [One transaction](https://etherscan.io/tx/0x72571f886840ceb94ed8f6e53192e6c18c9edddb3b42487858418035c40d6abf#eventlog) withdraws from v1 and deposits into v2. Everyone sees the amount and that the new v2 deposit came from v1. An amount that [few v1 deposits share](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/services/v1-move/common-amount.ts#L6) can reveal yours. With ["Send from my wallet"](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/components/move-from-v1.tsx#L537) that wallet becomes public too. The v2 release bundle finds v1 deposits on Ethereum only with [an RPC endpoint that serves old logs](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/config/prod-deployments.ts#L99-L105).
+On Ethereum the v2 app moves ETH, USDC and USDT. [One transaction](https://etherscan.io/tx/0x72571f886840ceb94ed8f6e53192e6c18c9edddb3b42487858418035c40d6abf#eventlog) withdraws from v1 and deposits into v2. Everyone sees the amount and that the new v2 deposit came from v1. An amount that [few v1 deposits share](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/services/v1-move/common-amount.ts#L6) can reveal yours. With ["Send from my wallet"](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/components/move-from-v1.tsx#L537) that wallet becomes public too. The v2 release bundle finds v1 deposits on Ethereum only with [an RPC endpoint that serves old logs](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/services/v1-move/public-feed.ts#L100-L124).
 
 ### How it worked
 
@@ -30,7 +30,7 @@ The setting Max privacy turns off Ambire's other services and every network but 
 
 ### Deposits from the website
 
-Most ETH deposits are older than Ambire's support, which began on 1 December 2026. If you deposited on v1.privacypools.com, 0xbow can change that page and read your recovery phrase at each visit. The command line tool [moneysurfer](https://github.com/microprivacy/moneysurfer/tree/v0.2.11) opens deposits made since [19 March 2026](https://github.com/0xbow-io/privacy-pools-website/blob/main/CHANGELOG.md) without the page.
+Most ETH deposits are older than Ambire's support, which began on 1 December 2026. If you deposited on v1.privacypools.com, 0xbow can change that page and read your recovery phrase at each visit. The command line tool [moneysurfer](https://github.com/microprivacy/moneysurfer/tree/v0.2.11) opens deposits made since [19 March 2026](https://github.com/0xbow-io/privacy-pools-website/blob/4ffb99bf822142c1b49d99eb992e87294ba6fa06/CHANGELOG.md?plain=1#L207-L227) without the page.
 
 ### Exits
 

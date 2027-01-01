@@ -27,7 +27,7 @@ export function privacyBoostParties(v: {
     public: {
       privacy: {
         sentiment: 'bad',
-        text: 'Only 13 addresses had deposited at least 0.1 WETH at once and not taken it back.',
+        text: 'Only 13 addresses had deposited 0.1 WETH or more in one transfer and not taken it back. Your withdrawal hides among them.',
         improvement: {
           to: 'warning',
           text: 'Reach 50 depositors of at least 0.1 WETH. Deposits that return to their own address do not count.',
@@ -63,7 +63,7 @@ export function privacyBoostParties(v: {
         text: "Sunnyside Labs' server holds one of your keys, the nullifying key, and recognises every note you spend. It also learns the recipient of each private payment. Alchemy sees your wallet and account each time you connect.",
         improvement: {
           to: 'warning',
-          text: "Keep the nullifying key inside an enclave whose code anyone can rebuild. Let the app check the enclave's proof before it encrypts sign-in and recipients to it. Let users set their own RPC.",
+          text: "Keep the nullifying key inside an enclave whose code anyone can rebuild. Let the app check the enclave's hardware attestation before it encrypts sign-in and recipients to it. Let users set their own RPC.",
         },
         sources: [
           {

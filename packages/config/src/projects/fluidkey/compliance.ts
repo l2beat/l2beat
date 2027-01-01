@@ -21,7 +21,7 @@ export const fluidkeyCompliance = definePrivacyCompliance({
     {
       rung: 2,
       holders: [{ role: 'relayer', entity: 'Fluidkey' }],
-      text: 'Fluidkey can refuse to submit a send, but the open tools SARA and Eternal Safe still move the funds.',
+      text: 'Fluidkey can refuse to submit a send. The open tools SARA and Eternal Safe then move the funds of every Safe that SARA finds.',
       source: {
         contract: 'SmartAccountRelayer',
         title: "Fluidkey's relayer contract submits every send",

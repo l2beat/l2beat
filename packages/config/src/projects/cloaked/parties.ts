@@ -135,6 +135,10 @@ export const cloakedParties = defineParties({
       text: 'Your address is a plain account. The first send adds a contract that no admin can change. The two name keys have no power over it.',
       sources: [
         {
+          title: 'The delegate contract has no admin',
+          url: 'https://etherscan.io/address/0x7c27e3aecbf42879b64d76f604dc3430f4886462#readContract',
+        },
+        {
           title: 'The spending key and a shared secret give the address key',
           url: STEALTH + 'client/genStealthPrivateKey.ts#L17-L34',
         },

@@ -18,7 +18,7 @@ Tor, Private queries and Enhance swap privacy are off by default. Vizor's server
 
 The swap settings offer a route called Confidential. It is [off by default](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/src/features/swap/models/swap_state.dart#L51-L58) and [resets](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/app.dart#L702-L708) when you leave the swap screens. Vizor says it [keeps deposits and payouts from being linked](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/release_notes/v0.0.65.md) through NEAR Intents.
 
-NEAR Intents [warns](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/confidential-swaps) that deposit and payout stay public on their own chains. Observers can often pair them by time and amount. Intents Technology [still sees the swap](https://docs.near-intents.org/security-compliance/terms-of-service) and can disclose it. The ratings assume the default route, and we have not tried this one with funds.
+NEAR Intents [warns](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/confidential-swaps) that deposit and payout stay public on their own chains. Observers can often pair them by time and amount. Intents Technology [still sees the swap](https://docs.near-intents.org/security-compliance/terms-of-service) and can disclose it. The ratings assume the default route. We have tried neither with funds.
 
 ### Swap addresses
 
@@ -32,9 +32,9 @@ Vizor gives each swap [two hours](https://github.com/chainapsis/vizor-wallet/blo
 
 ### Recovery
 
-Save the secret passphrase of 24 words and the [birthday height](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/src/features/settings/screens/settings_seed_phrase_screen.dart#L1247) shown with it. Other Zcash wallets, such as [Zkool](https://github.com/hhanh00/zkool2/blob/7cb233f6/README.md?plain=1#L13), restore your normal address from them.
+Save the secret passphrase of 24 words and the [Birthday block height](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/src/features/settings/screens/settings_seed_phrase_screen.dart#L1247) shown with it. Other Zcash wallets, such as [Zkool](https://github.com/hhanh00/zkool2/blob/7cb233f6/README.md?plain=1#L13), restore your normal address from them.
 
-Swap payouts go to one-time addresses. Those wallets find such ZEC only after you send it to your own address under Receive in Vizor. We have not checked whether that transfer helps Vizor's servers link your swaps. Vizor finds the payouts only through a [private query server](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/docs/near-swap-receiving.md?plain=1#L50) of Valar Group or Zcash Labs. If both stop, someone has to run the [public code](https://github.com/valargroup/wallet-pir) and you enter that server as Custom. After a restore, turn on Enhance swap privacy or run Check swap history, or such payouts [can stay missing](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/docs/near-swap-receiving.md?plain=1#L28).
+Swap payouts go to one-time addresses. Those wallets find such ZEC only after you send it to your own address under Receive in Vizor. We have not checked whether that transfer helps Vizor's servers link your swaps. Vizor finds the payouts only through a [private query server](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/docs/near-swap-receiving.md?plain=1#L50) of Valar Group or Zcash Labs. If both stop, someone has to run the [public code](https://github.com/valargroup/wallet-pir) and you enter that server under PIR endpoint as Custom endpoint. After a restore, turn on Enhance swap privacy or run Check swap history, or such payouts [can stay missing](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/docs/near-swap-receiving.md?plain=1#L28).
 
 ### Network
 
@@ -50,4 +50,4 @@ Relayers post Zcash headers, credit deposits and request withdrawals. New relaye
 
 ### Fees
 
-Vizor's server adds a 0.67% app fee to each quote. Vizor [splits it with Intents Technology](https://docs.near-intents.org/resources/fees). If a swap fills at a better price than quoted, NEAR Intents keeps half of the gain. Each swap also pays a bridge withdrawal fee, 0.000035 ETH on Ethereum or 0.00032 ZEC on Zcash. We read the app fee and the bridge fees from quotes on 2026-12-31.
+Vizor's server adds a 0.67% app fee to each quote. By default Intents Technology [keeps half of such a fee](https://docs.near-intents.org/resources/fees). If a swap fills at a better price than quoted, NEAR Intents keeps half of the gain. Each swap also pays a bridge withdrawal fee, 0.000035 ETH on Ethereum or 0.00032 ZEC on Zcash. We read the app fee and the bridge fees from quotes on 2026-12-31.

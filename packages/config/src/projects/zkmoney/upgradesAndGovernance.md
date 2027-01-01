@@ -1,4 +1,4 @@
-No key can change Aztec v5's rollup or zk.money's portals and payout contracts.
+No key can change zk.money's portals and payout contracts or the verifier of Aztec v5's rollup.
 
 ### Enclave signers
 

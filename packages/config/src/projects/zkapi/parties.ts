@@ -223,7 +223,7 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   },
   {
     name: 'Deposit',
-    text: 'Choose "Send to address" and send ETH to the address the app shows, only as much as you will use before the deposit expires. Use a wallet without a public link to you, since few deposits are active.',
+    text: 'Choose "Continue with Ethereum wallet", then "Send to address". Send ETH to the address the app shows, only as much as you will use before the deposit expires. Once it has arrived, press Deposit. Use a wallet without a public link to you, since few deposits are active.',
   },
   {
     name: 'Chat',

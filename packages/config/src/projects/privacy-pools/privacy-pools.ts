@@ -269,7 +269,7 @@ export const privacyPools: BaseProject = {
           name: 'kohaku-cli',
           icon: 'kohaku-cli',
           finding:
-            "Withdraws only through Kohaku's paymaster, which Ambire also offers. This shows onchain. Only 84 of the ETH pool's 8,322 withdrawals went that way.",
+            "Withdraws only through Kohaku's paymaster, which Ambire also offers. This shows onchain. By 31 December 2026 only 84 of the ETH pool's 8,322 withdrawals went that way.",
           fix: 'Offer the relayers Ambire uses as a withdrawal path.',
           source:
             'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/plugins.ts#L252-L256',

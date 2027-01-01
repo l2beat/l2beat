@@ -178,7 +178,7 @@ export const umbraParties = defineParties({
 export const umbraAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Install your wallet's Firefox extension in ${toolLink('torBrowser')} and open the app there. Turn off error reports in the footer.`,
+    text: `Install your wallet's Firefox extension in ${toolLink('torBrowser')} and open the app there. Under Settings at the bottom of the page, switch off "Error reporting".`,
     outside: true,
   },
   {

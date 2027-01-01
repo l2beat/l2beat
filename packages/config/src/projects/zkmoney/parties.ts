@@ -64,7 +64,7 @@ export const zkmoneyParties = defineParties({
     who: "Aztec Labs' services, Predicate, Alchemy and XMTP",
     privacy: {
       sentiment: 'bad',
-      text: 'Aztec Labs can make Desktop send it your notes and refund address. Desktop asks a contract which key belongs to an enclave. Aztec Labs names that contract in an unsigned list. Desktop has no switch to keep that list fixed.',
+      text: 'Aztec Labs can make Desktop send it your notes and refund address. Desktop asks a contract which key belongs to an enclave. Aztec Labs names that contract in an unsigned list. Desktop has no switch to keep that list fixed. You would have to host a configuration of your own.',
       sources: [
         {
           title: 'Desktop loads the v5 list at every start',
@@ -76,7 +76,7 @@ export const zkmoneyParties = defineParties({
         },
         {
           title:
-            'Lists carry no signature and the settings cover only the v6 list',
+            'Lists carry no signature and the shipped copy fixes only the v6 list',
           url: `${ZKMONEY_REPO}packages/web-wallet-desktop/src/config.js#L36-L54`,
         },
       ],
@@ -220,15 +220,15 @@ export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Use your nodes',
-    text: `Start Desktop and choose Endpoints at the top right before you log in. Enter your own ${toolLink('aztecNode')}, ${toolLink('ethereumNode')} and, as old network node, your [v5 archive](${VERIFICATION}verificationSteps-recovery.md#restore-the-v5-snapshot). Choose "Save & reload".`,
+    text: `Start Desktop and choose Endpoints at the top right before you log in. Enter your own ${toolLink('aztecNode')}, ${toolLink('ethereumNode')} and, as "Old network node URL", your [v5 archive](${VERIFICATION}verificationSteps-recovery.md#restore-the-v5-snapshot). Choose "Save & reload".`,
     outside: true,
   },
   {
     name: 'Choose the exit',
-    text: `Log in with your passkey. Choose "Withdraw instead", then "Publicly, pay with your wallet". The choice "Privately, pay with zk.money" first [moves your name to v6](${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/zkMoneyExit.ts#L1-L5) and publicly ties the payout address to it.`,
+    text: `Log in with your passkey. Choose "Withdraw instead", then "Publicly, pay with your wallet" and "Continue". The choice "Privately, pay with zk.money" first [moves your name to v6](${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/zkMoneyExit.ts#L1-L5). The refund follows within minutes, and that timing ties the payout address to the name.`,
   },
   {
     name: 'Refund',
-    text: `Paste the address of a new wallet that holds 0.005 ETH for gas from a source without a link to you. Desktop then opens a page in your usual browser, where the extension of that wallet sends the refund. If the app says "Couldn't verify this address", reconnect the IP-hiding route to get another IP address.`,
+    text: `Paste the address of a new wallet that holds 0.005 ETH for gas from a source without a link to you. Tick "I checked this address", choose "Continue" and then "Confirm with passkey". Desktop opens a page in your usual browser. Choose "Open wallet & send" there. If the app says "Couldn't verify this address", reconnect the IP-hiding route to get another IP address.`,
   },
 ]

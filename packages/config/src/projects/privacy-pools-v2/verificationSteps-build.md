@@ -1,13 +1,13 @@
 # Rebuild the release
 
-On 31 December 2026 we rebuilt the release bundle v1.11.0 from commit `ca2ebac2db9ccd799d7cc858e9488decbcbc71a5`. We followed 0xbow's [recipe](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/docs/static-releases.md), which needs Git, Node and Docker:
+On 31 December 2026 we rebuilt the release bundle v1.11.0 from commit `ca2ebac2db9ccd799d7cc858e9488decbcbc71a5`. We followed 0xbow's [recipe](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/docs/static-releases.md), without Git LFS, since the script downloads the circuits itself. It needs Git, Node and Docker:
 
 ```sh
 git clone --branch v1.11.0 https://github.com/0xbow-io/privacy-pools-website-v2 && cd privacy-pools-website-v2
 node scripts/release/reproducible.mjs
 ```
 
-The script builds twice in containers with Node 22.23.5, Bun 1.4.5 and Kubo 0.43.1. Both builds gave the hashes in the release's `SHA256SUMS`:
+The script writes to `release-out/artifacts`. It builds twice in containers with Node 22.23.5, Bun 1.4.5 and Kubo 0.43.1. Both builds gave the hashes in the release's `SHA256SUMS`:
 
 | File | SHA-256 |
 | --- | --- |

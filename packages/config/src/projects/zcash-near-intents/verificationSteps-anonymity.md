@@ -15,7 +15,7 @@ This [Blockchair query](https://api.blockchair.com/zcash/transactions?a=count()&
 1. Draw 80 random moments in the period. Take the first ten matching transactions after each. Ours gave 794 different transactions.
 2. Read the transparent addresses that paid them. Ours were 563 addresses.
 3. Count the moments after which each address appears. In our sample 531 addresses appear after one moment and 11 after two.
-4. Estimate the addresses the sample missed with the Chao1 formula, 531 × 530 / (2 × 12). Added to the 563 it gives about 12,300, a lower bound. Ten count as one user, which leaves about 1,230.
+4. Estimate the addresses the sample missed with the Chao1 formula, 531 × 530 / (2 × 12). Added to the 563 it gives about 12,300, a lower bound. Ten count as one user, which leaves about 1,230. About 1,100 of them paid into Ironwood, the pool from which Vizor swaps back.
 
 ### Limits of the estimate
 

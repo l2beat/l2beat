@@ -28,7 +28,7 @@ Before you share a new address, check that SARA lists it. SARA shows numbers 0 t
 
 ### Auto-earn
 
-With auto-earn on, Fluidkey's relayers move incoming tokens into yield vaults without asking again.
+With auto-earn on, Fluidkey's relayers move incoming tokens into yield vaults without asking again. A vault can [lose money or delay withdrawals](https://docs.fluidkey.com/readme/earn).
 
 ### Score
 

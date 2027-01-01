@@ -18,4 +18,12 @@ The build takes the WebAssembly wallet core from the repository. We rebuilt that
 
 `42c4adcb7856d1851af18afd2b4e6b91f453bc01c226e75cb6cdd2610e18ee8e`
 
-The core embeds its build paths. Use `/root/pass3/src` for the source and `/root/beta-final/rust/cargo` as `CARGO_HOME`. We did not rebuild the fonts and the bundled JavaScript libraries.
+The core embeds its build paths. Use `/root/pass3/src` for the source and `/root/beta-final/rust/cargo` as `CARGO_HOME`:
+
+```sh
+cd /root/pass3/src/contracts/starfish/wallet
+cargo build --release --locked --lib --target wasm32-unknown-unknown --no-default-features --features wasm
+wasm-bindgen --target web --out-dir out --out-name tacit_wallet_v2 target/wasm32-unknown-unknown/release/tacit_wallet_v2.wasm
+```
+
+ We did not rebuild the fonts and the bundled JavaScript libraries.
