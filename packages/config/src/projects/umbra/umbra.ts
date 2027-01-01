@@ -194,7 +194,7 @@ export const umbra: BaseProject = {
     security: {
       sentiment: 'good',
       points: [
-        'A small, immutable, externally audited contract set with no proof system and no trusted setup.',
+        'Small, immutable contracts with no proof system and no trusted setup. An external audit in March 2021 covered the Umbra contract. StealthKeyRegistry and UmbraBatchSend came later.',
       ],
     },
   },

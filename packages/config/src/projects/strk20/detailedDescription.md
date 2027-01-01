@@ -17,7 +17,7 @@ Payments travel over channels. The first payment to a contact opens one and name
 
 ### Shadow accounts
 
-DeFi apps can act for you through a shadow account, a contract that the pool deploys for one user and one app. The pool sends tokens to it, runs the app's calls and returns the results as notes. Anyone with your viewing key can find your shadow accounts.
+DeFi apps can act for you through a shadow account, a contract that StarkWare's anonymizer contract deploys for one user and one app. The pool sends tokens to it. The anonymizer [runs the app's calls](https://github.com/starkware-libs/starknet-privacy/blob/fcc7c90f544ceb08621c32616bde29f1fdcbeb54/packages/shadow_account_anonymizer/src/shadow_account_anonymizer.cairo#L412-L418) and returns the results as notes. Anyone with your viewing key can find your shadow accounts.
 
 The [anonymizer](https://voyager.online/contract/0x04f33230dc57855c6e7eabe66dfa0fde82c5458fd0e54827cdb7cb4c474888a7) contract owns every shadow account. Whoever upgrades it can take what the accounts hold.
 
@@ -33,7 +33,7 @@ Bramble is an open-source browser extension from Starknet Holdings. Each GitHub 
 
 ### Network
 
-By default Bramble sends your viewing key to Starknet Holdings' gateway. The discovery service of StarkWare, the developer of Starknet, gets it from there to find your notes. The gateway submits private transactions through the paymaster of the exchange AVNU. Starknet Holdings' explorer Starkscan supplies activity, NFTs and staking.
+By default Bramble sends your viewing key to Starknet Holdings' gateway. The discovery service of StarkWare, the developer of Starknet, [gets it from there](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md#the-discovery-service-behind-the-gateway) to find your notes. Each request also carries a [random ID](https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/docs/OPERATIONS.md?plain=1#L97-L110) that stays the same until you turn off Product analytics. The gateway submits private transactions through the paymaster of the exchange AVNU. Starknet Holdings' explorer Starkscan supplies activity, NFTs and staking.
 
 The settings accept your own Starknet node, discovery service, [prover](https://github.com/starkware-libs/sequencer/tree/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/starknet_transaction_prover) and paymaster. StarkWare [recommends](https://github.com/starkware-libs/sequencer/blob/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/starknet_transaction_prover/README.md?plain=1#L498-L508) 96 GB of memory for the prover. Ours proved a public transaction on [a PC with 24 GB](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md). A proof took about 20 seconds. Bramble waits 30. It still uses the gateway when your node fails. It also asks the gateway to sponsor each deposit to your own balance.
 

@@ -200,7 +200,7 @@ export const strk20: BaseProject = {
           name: 'OffMarket web app',
           icon: 'offmarket',
           finding:
-            'Reports each deposit, trade and settled position to FullStory, a session recorder that is always on. FullStory can link them.',
+            'Reports each deposit, trade and settled position to FullStory, a session recorder that starts with the app. FullStory can link them.',
           fix: 'Remove FullStory from the pages that handle private actions.',
           source: 'https://offmarket.cx',
           checked: '2026-12-29',

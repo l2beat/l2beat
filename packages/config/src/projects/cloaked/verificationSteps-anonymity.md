@@ -1,6 +1,6 @@
 # Addresses linked to Cloaked
 
-By the end of 24 December 2026, 7,075 distinct addresses had paid the [fee Safe](https://etherscan.io/address/0x145444c66A32A0464059D400Dc488CCf4704f9B5), which has the same address on every chain.
+By the end of 24 December 2026, 7,075 distinct addresses had paid the [fee Safe](https://etherscan.io/address/0x145444c66A32A0464059D400Dc488CCf4704f9B5), which has the same address on every chain. On BNB Chain no Safe is deployed there yet.
 
 | Chain | Last block | Addresses |
 | --- | ---: | ---: |

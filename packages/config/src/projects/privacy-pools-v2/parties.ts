@@ -25,8 +25,8 @@ export const REFERENCE_APP = {
     {
       name: 'Casberi',
       finding:
-        "When you open the send screen, the Mac app names your account to 0xbow's relayer in a fee quote. The same relayer then gets the recipient.",
-      fix: 'Quote fees without naming an account until the recipient is set, as the release bundle does.',
+        "When you open the send screen, the Mac app 3.0.36 names your account to 0xbow's relayer in a fee quote. The same relayer then gets the recipient.",
+      fix: 'Ship the fix that Casberi for iPhone has had since December. Its fee quotes name no account.',
       source:
         'https://github.com/alexanderchopan/casberi/blob/095e43840070f5c4fcb0264d1c701ba68111c9db/Casberi/Casberi/Model/PrivateMove.swift#L367-L372',
     },

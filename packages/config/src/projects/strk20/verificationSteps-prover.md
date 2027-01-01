@@ -43,3 +43,12 @@ We did not hold a registered account and found no real note.
 In blocks 19,441,977 to 20,041,977, 926 transactions contain a withdrawal from the pool. In 175 of them, sent by 15 accounts, the account called the pool directly. [One example](https://voyager.online/tx/0x1737fc296d44a0d33ca1a4b384fa5e7bc3d387aaae15a3adfd521aa488cea3e). The other 751 went through AVNU's forwarder, which [accepts only its own relayers](https://github.com/avnu-labs/paymaster/blob/e0f6ea71469fd44bf2f1ab8cd0800a87e80428c6/contracts/src/forwarder.cairo#L184-L192).
 
 Bramble [requires a paymaster for transfers and withdrawals](https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/docs/STRK20_PRIVACY.md?plain=1#L85-L88). The direct route takes a client of your own. We did not run a whole payment this way.
+
+## The discovery service behind the gateway
+
+Bramble does not name the company that runs the discovery service behind its gateway. On 27 October 2026 we asked the gateway and StarkWare's public service for their status in the same second. Both returned the same block, the same hash and the same delay. We infer that the gateway passes requests on to StarkWare.
+
+```
+curl -s https://wallet.nodes.starknet.org/api/strk20/discovery/health
+curl -s https://discovery-service.alpha-mainnet.sw-dev.io/health
+```

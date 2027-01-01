@@ -200,7 +200,7 @@ export const privacyPoolsV2: BaseProject = {
       // mainnet deposit in block 25893288, 2026-09-03 00:47 UTC. The v1 site
       // invited users with "deposits capped at $100 for now".
       title: 'Mainnet beta with a $100 deposit cap',
-      url: 'https://github.com/0xbow-io/privacy-pools-website/pull/232',
+      url: 'https://github.com/0xbow-io/privacy-pools-website-v2/blob/v1.0.0/config/environments.ts#L128-L133',
       date: '2026-09-03T00:00:00Z',
       description:
         'The production contracts take their first deposits, capped at $100 each by the ASP and the app.',

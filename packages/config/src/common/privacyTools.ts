@@ -42,7 +42,7 @@ export const PRIVACY_TOOLS = {
     anchor: 'tool-nymvpn',
     names: ['NymVPN'],
     head: '[NymVPN](https://nym.com/download) with the Random profile',
-    text: "a paid install. Routes all traffic on desktop and mobile, including UDP. It blocks some ports. The other profiles pick gateways near you and fail our second check in some regions. Under Settings, Data, privacy & logs, turn off 'Your connection quality', which reports statistics under a persistent id.",
+    text: "a paid install. Routes all traffic on desktop and mobile, including UDP. It blocks some ports. The other profiles pick gateways near you and fail our second check in some regions. Under Settings, Data, privacy & logs, turn off 'Your connection quality', which reports statistics under a persistent id, and 'Your app errors & crashes', which sends reports to Sentry.",
   },
   orbot: {
     kind: 'route',
@@ -63,7 +63,7 @@ export const PRIVACY_TOOLS = {
     anchor: 'tool-ipfs-desktop',
     names: ['IPFS Desktop'],
     head: '[IPFS Desktop](https://docs.ipfs.tech/install/ipfs-desktop/)',
-    text: 'a free install. Loads an app by its hash without a public gateway. Its [repository](https://github.com/ipfs/ipfs-desktop#maintainer-info) says it has no dedicated maintainer at the moment. By default it tells the network what it holds, serves it to peers, announces itself on the local network and can open a router port. Under Settings, Kubo Config, add `"Enabled": false` to `Provide` and `"ServerEnabled": false` to `Bitswap`. Set `Discovery.MDNS.Enabled` to `false` and `Swarm.DisableNatPortMap` to `true`, then save and restart it. Imported files need the [CID profile](https://github.com/ipfs/ipfs-desktop/releases/tag/v0.50.0) Modern CIDv1, which you pick under Settings in the tray menu. [Kubo](https://github.com/ipfs/kubo/releases/latest) does the same from the command line after `ipfs config profile apply unixfs-v1-2025`. It [has none either](https://github.com/ipfs/kubo#maintainer-info).',
+    text: 'a free install. Loads an app by its hash without a public gateway. Its [repository](https://github.com/ipfs/ipfs-desktop#maintainer-info) says it has no dedicated maintainer at the moment. By default it tells the network which files you add or pin and serves all it holds to peers. It also announces itself on the local network and can open a router port. Under Settings, Kubo Config, add `"Enabled": false` to `Provide` and `"ServerEnabled": false` to `Bitswap`. Set `Discovery.MDNS.Enabled` to `false` and `Swarm.DisableNatPortMap` to `true`, then save and restart it. Imported files need the [CID profile](https://github.com/ipfs/ipfs-desktop/releases/tag/v0.50.0) Modern CIDv1. New installs use it, older ones pick it under Settings in the tray menu. [Kubo](https://github.com/ipfs/kubo/releases/latest) does the same from the command line after `ipfs config profile apply unixfs-v1-2025`. It [has none either](https://github.com/ipfs/kubo#maintainer-info).',
   },
   ublockOrigin: {
     kind: 'tool',

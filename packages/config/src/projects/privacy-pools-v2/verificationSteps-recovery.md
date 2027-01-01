@@ -151,7 +151,7 @@ The latest list contains 40 of the 48. Half of these waited at most 27 hours. Th
 
 On 31 December 2026 we asked the public IPFS router who serves the latest list, `bafybeihbrsjnfc5nlkqhilrrhwcpavtmkbfoton2spi2d4htvwoe2skmwe` from block 26,753,108. Open `https://delegated-ipfs.dev/routing/v1/providers/<CID>` for the identifier. The answer named two nodes of Pinata and no one else. The latest list of 24 December and the one of 18 December above gave the same answer.
 
-The registry posted 993 roots from 3 September to the end of 10 December 2026, about ten a day. A proof must use the latest one. The list holds hashes of private labels and random fillers, which Ethereum does not show. An older copy stops working with the next update.
+The registry posted 1,361 roots from 3 September 2026 to 1 January 2027, about 26 a day in the last week. A proof must use the latest one. The list holds hashes of private labels and random fillers, which Ethereum does not show. An older copy stops working with the next update.
 
 ## Public exit without 0xbow
 

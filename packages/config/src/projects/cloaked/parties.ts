@@ -127,12 +127,12 @@ export const cloakedParties = defineParties({
     who: 'Two keys that each control all Cloaked names',
     privacy: {
       sentiment: 'good',
-      text: 'The two keys only decide how names resolve. A payer who has your address looks up no name.',
+      text: "The two keys' only power over the contracts is how names resolve. A payer who has your address looks up no name.",
       sources: [{ section: 'upgrades-and-governance' }],
     },
     liveness: {
       sentiment: 'good',
-      text: 'Your address is a plain account. The two name keys have no power over it.',
+      text: 'Your address is a plain account. The first send adds a contract that no admin can change. The two name keys have no power over it.',
       sources: [
         {
           title: 'The spending key and a shared secret give the address key',
@@ -167,7 +167,7 @@ export const cloakedParties = defineParties({
         {
           title:
             'The email login returns a public key to anyone who names the email',
-          url: 'https://app.unpkg.com/@toruslabs/torus.js@19.0.0/files/dist/lib.esm/index.js#L525-L537',
+          url: 'https://app.unpkg.com/@toruslabs/torus.js@19.0.0/files/dist/lib.esm/index.js#L525-L549',
           checked: '2026-12-31',
         },
         {
