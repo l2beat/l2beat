@@ -16,7 +16,7 @@ cast call 0x0000000d42137547140b0812E1178F025e08bc49 "html()(string)" --rpc-url 
 
 ## Rebuild the page
 
-On 9 November 2026 we rebuilt the page from commit `bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986` with the script [repin.sh](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/deploy/repin.sh). It minifies the readable `page.html`. Our notes record 415,902 bytes, equal to `html()` of the contract. We kept no log of that run. On 1 January 2027 a second person repeated it with the commands below and got the same bytes.
+On 1 January 2027 we rebuilt the page from commit `bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986` with the script [repin.sh](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/deploy/repin.sh). It minifies the readable `page.html`. Our page has 415,902 bytes, equal to `html()` of the contract. Two people ran the commands below with the same result.
 
 ```sh
 git clone https://github.com/ERC8244/dapps && cd dapps

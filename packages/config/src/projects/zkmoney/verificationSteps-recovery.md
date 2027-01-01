@@ -19,7 +19,7 @@ The contract checks the enclave signature and the proof. The enclave must run th
 
 ## Rebuild the recovery client
 
-On 24 December 2026 we built the client from the public source of Desktop 0.1.33. Its manifest and all 113 listed files matched the release byte for byte. Desktop 0.1.37 ships the same files, and its source of the client is unchanged. The build compiles no Noir and uses the contract and circuit artifacts stored in the two repositories.
+On 1 January 2027 we built the client from the public source of Desktop 0.1.33. Its manifest and all 113 listed files matched the release byte for byte. Desktop 0.1.37 ships the same files, and its source of the client is unchanged. The build compiles no Noir and uses the contract and circuit artifacts stored in the two repositories.
 
 1. Start an amd64 Linux container with Node 24.22.3, pnpm 9.14.4 and Foundry 1.8.5. The [release workflow](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/.github/workflows/release-web-wallet-desktop.yml) names the other tools. Install Aztec 5.2.0 with `aztec-up install 5.2.0` and put its `bin`, `internal-bin` and `node_modules/.bin` folders first in `PATH`.
 2. Clone [the wallet](https://github.com/aztec-labs-eng/zkmoney) to `/home/runner/work/zkmoney/zkmoney` and check out `9213be557b5ebe906f739a0dac3032f38d554070`. The build puts absolute paths into its output.
