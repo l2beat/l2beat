@@ -217,9 +217,12 @@ export const interfold: BaseProject = {
     zkCatalogIds: [ProjectId('barretenberg'), ProjectId('openvmprover')],
     promise: {
       protects: 'linkage',
-      text: 'Hides which option you chose. Your address, voting power, the time of your ballot and the total of each option are public.',
+      text: 'Hides which option you chose. The ballot under your address, its time, your voting power and the total of each option are public.',
     },
-    advice: interfoldAdvice({ minimumVotes }),
+    advice: interfoldAdvice({
+      minimumVotes,
+      exitDays: escrowCooldown / UnixTime.DAY,
+    }),
 
     upgradesAndGovernance: {
       content: readProjectMarkdown('interfold', 'upgradesAndGovernance', {

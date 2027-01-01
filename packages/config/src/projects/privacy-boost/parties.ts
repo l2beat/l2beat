@@ -143,7 +143,7 @@ export function privacyBoostParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Publish enclave code that anyone can rebuild, prove that it runs and create a new key inside it. Delay every admin multisig change by 7 days and let new versions and auditors read only payments made 7 days after their announcement.',
+          text: 'Publish enclave code that anyone can rebuild, prove that it runs and create a new key inside it. Delay every admin multisig change by 7 days. Let new enclave versions and auditors read only payments made 7 days after their announcement.',
         },
         sources: [
           {
@@ -182,7 +182,7 @@ export function privacyBoostParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${v.adminMultisig} multisig can upgrade the pool at once and take the pooled funds. The pool runs on the rollup Base. Its security council and Coinbase can together do the same through a change of the chain. Without the relay you leave only with your own software, after ${v.delay}.`,
+        text: `The ${v.adminMultisig} multisig can upgrade the pool at once and take the pooled funds. The pool runs on the rollup Base. Base's security council and Coinbase can together take the funds by changing the chain. Without the relay you leave only with your own software, after ${v.delay}.`,
 
         improvement: {
           to: 'warning',

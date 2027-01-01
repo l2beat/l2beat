@@ -18,7 +18,7 @@ By default Aztec Labs' archive node answers your note lookups. You can [restore 
 
 ### Enclave images
 
-Each portal accepts one enclave image. The DAI image is published and [rebuilds from public source](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-enclave.md). The sUSDS image is unpublished. The commit that Aztec Labs names for it [builds a different one](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-enclave.md#susds-image). sUSDS holders depend on Aztec Labs' registered signers. [Oxide's guide](https://oxide.aztec-labs.com/enclave/) explains how to run an enclave. On v5 you register it at the portal instead of a registry.
+Each portal accepts one enclave image. The DAI image is published and [rebuilds from public source](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-enclave.md). The sUSDS image is unpublished. The source version that Aztec Labs names for it [builds a different image](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-enclave.md#susds-image). sUSDS holders depend on Aztec Labs' registered signers. [Oxide's guide](https://oxide.aztec-labs.com/enclave/) explains how to run an enclave. On v5 you register it at the portal instead of a registry.
 
 ### Public records
 

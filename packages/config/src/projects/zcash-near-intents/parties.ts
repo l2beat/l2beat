@@ -24,7 +24,7 @@ export const zcashNearIntentsParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'Your Ethereum payout could come from most of the 84,000 transfers above 0.2 ZEC (200 dollars) that entered shielded pools in five months. A sample points to at least 12,000 sending addresses, and ten count as one user. If you swap back a similar amount soon after, the amounts can still link both swaps.',
+      text: 'Your Ethereum payout could come from most of the 84,000 transfers above 0.2 ZEC (200 dollars) that entered shielded pools in five months. A sample points to at least 12,000 sending addresses. We count ten as one user. If you swap back a similar amount soon after, the amounts can still link both swaps.',
       sources: [
         {
           title: 'Transfers and senders, counted from 29 July',
@@ -253,6 +253,6 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Swap back',
-    text: `Swap back only a part of your ZEC or several payouts together, since a similar amount can link both swaps. ${A.freshAddress} Check that the recipient field shows it.`,
+    text: `Swap back only a part of your ZEC, or combine the ZEC of several swaps, since a similar amount can link both swaps. ${A.freshAddress} Check that the recipient field shows it.`,
   },
 ]

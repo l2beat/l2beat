@@ -28,7 +28,7 @@ export const moneroCakeWalletParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'The blockchains do not show which Monero transaction belongs to your payout. Monero carries about 32,000 a day, and ten count as one user. A similar amount returning soon after your deposit can still link both swaps.',
+      text: 'The blockchains do not show which Monero transaction belongs to your payout. Monero carries about 32,000 a day. We count ten as one user. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
         {
           title: 'What the blockchains show, and transactions a day',
@@ -219,6 +219,6 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Exit',
-    text: 'Swap the XMR into a new Ethereum wallet made with Create New Recovery Phrase. At the top right of Swap, open Swap providers, untick ChangeNOW and turn it off under Trocador too. Pick Trocador above the Swap button. Check its exchange, the amount and the network fee on the last screen.',
+    text: 'Swap the XMR into a new Ethereum wallet made with Create New Recovery Phrase. At the top right of Swap, open Swap providers, untick ChangeNOW and turn it off under Trocador too. Pick Trocador above the Swap button. On the last screen, check the amount, the network fee and that Trocador did not pick ChangeNOW.',
   },
 ]

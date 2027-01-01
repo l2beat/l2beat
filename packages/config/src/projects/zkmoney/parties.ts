@@ -63,7 +63,7 @@ export const zkmoneyParties = defineParties({
     who: "Aztec Labs' services, Predicate, Alchemy and XMTP",
     privacy: {
       sentiment: 'bad',
-      text: 'Aztec Labs can make Desktop send it your notes and refund address. Its unsigned v5 list names the contract that tells Desktop which key belongs to an enclave. Desktop has no switch to keep that list fixed.',
+      text: 'Aztec Labs can make Desktop send it your notes and refund address. Desktop asks a contract which key belongs to an enclave. Aztec Labs names that contract in an unsigned list. Desktop has no switch to keep that list fixed.',
       sources: [
         {
           title: 'Desktop loads the v5 list at every start',
@@ -228,6 +228,6 @@ export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Refund',
-    text: `Paste the address of a new wallet that holds 0.005 ETH for gas from a source without a link to you. Desktop then opens a page in your usual browser, where the extension of that wallet sends the refund. If the app says "Couldn't verify this address", reconnect the IP-hiding route for another exit.`,
+    text: `Paste the address of a new wallet that holds 0.005 ETH for gas from a source without a link to you. Desktop then opens a page in your usual browser, where the extension of that wallet sends the refund. If the app says "Couldn't verify this address", reconnect the IP-hiding route to get another IP address.`,
   },
 ]

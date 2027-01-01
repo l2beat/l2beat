@@ -217,7 +217,7 @@ export function zkapiParties(v: { noteTtl: string }) {
 export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   {
     name: 'Set up',
-    text: `${A.ipHidingRoute('a regular browser')} Avoid ${toolLink('torBrowser')} and private windows, which delete your deposit secret when they close.`,
+    text: `${A.ipHidingRoute('a regular browser')} Avoid ${toolLink('torBrowser')} and private windows, which delete your deposit secret when they close. Keep the site data until you have withdrawn, since it holds the only copy of your deposit secret.`,
 
     outside: true,
   },
@@ -231,10 +231,10 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   },
   {
     name: 'Check',
-    text: `Before you withdraw, choose New Chat, which bills your last chat. If the ETH amount under Balance details has not fallen, chat again and repeat this. Without that bill the withdrawal [carries the number of your last chat](${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L416-L418) and ties it to your deposit.`,
+    text: `Before you withdraw, choose New Chat, which bills your last chat. If the ETH amount under Balance details has not fallen, chat again and repeat this. Otherwise the withdrawal [carries the number of your last chat](${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L416-L418) and ties it to your deposit.`,
   },
   {
     name: 'Withdraw',
-    text: `Withdraw before the deposit expires, about ${v.noteTtl} after you made it. After that you can lose all of it.`,
+    text: `Withdraw before the deposit expires, about ${v.noteTtl} after you made it, even if the last chat is still unbilled. After that you can lose all of it.`,
   },
 ]

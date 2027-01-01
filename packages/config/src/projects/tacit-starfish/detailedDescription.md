@@ -12,7 +12,7 @@ Each payment spends up to two notes and creates two. Each new note carries a mem
 
 A leader collects payments into a block and proves it twice, with the Ziren and the SP1 proof system. Each block posts its note hashes, memos, nullifiers, deposits and withdrawals to Ethereum.
 
-Whoever locks TAC gets a seat. Seat holders take turns as leader. After 20 minutes without a block, anyone can submit one. A payment you post to Ethereum opens the next block to anyone after 80 minutes. Tacit's leader has landed most blocks and one other address the rest. Anyone can run a leader on a large server, since both provers and the proving key are public.
+Whoever locks TAC gets a seat. Seat holders take turns as leader. After 20 minutes without a block, anyone can submit one. If you post a payment to Ethereum, anyone may submit the next block 80 minutes later. Tacit's leader has landed most blocks and one other address the rest. Anyone can run a leader on a large server, since both provers and the proving key are public.
 
 ### Flow
 
@@ -56,7 +56,7 @@ The app can swap other tokens into a deposit and a withdrawal into other tokens.
 
 You can post a payment to Ethereum yourself. The app offers this under "Skip leaders" and for a payment that a leader has left out for an hour. It costs 0.001 to 0.01 ETH plus gas. It shows the sending wallet and a withdrawal's recipient and amount. After an hour the next block has to include it in queue order. If blocks stood still for 7 days, the next one may skip it. You then post it again.
 
-If it waits 30 days, or up to a year behind a full queue, anyone can close the chain for good. You then withdraw each note from the contract. This takes a day and an Ethereum node that serves old logs. It publishes two keys that link all your payments. [Both ways ran](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-recovery.md) on a fork without Tacit's servers, the first without real block proofs.
+If it waits 30 days, or up to a year behind a full queue, anyone can close the chain for good. You then withdraw each note from the contract. This takes a day and an Ethereum node that serves old logs. This exit publishes two keys that link all your payments. [Both ways ran](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-recovery.md) on a fork without Tacit's servers, the first without real block proofs.
 
 ### Fees
 

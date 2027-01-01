@@ -119,7 +119,7 @@ export function zamaCwParties(v: {
       },
       safety: {
         sentiment: 'good',
-        text: "Zama's relay cannot change the amount, since the app rejects an encrypted amount with another identifier. Zama's server could name a false payee for an ENS name or report a sent payment as failed. The steps avoid both.",
+        text: "Zama's relay cannot swap in another amount, since the app checks the identifier of each encrypted amount. Zama's server could name a false payee for an ENS name or report a sent payment as failed. The steps avoid both.",
         sources: [
           {
             title:
@@ -254,6 +254,6 @@ export const zamaCwAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Unwrap',
-    text: 'Choose Unshield (unwrap) for only a part of what you hold, after several payments have arrived. An unwrap after a single payment can reveal its amount. Splitting does not help, since anyone can add up the unwraps of an address.',
+    text: 'Choose Unshield (unwrap) for only a part of what you hold, after several payments have arrived. An unwrap after a single payment can reveal its amount. Keep a rest, since anyone can add up all unwraps of an address.',
   },
 ]

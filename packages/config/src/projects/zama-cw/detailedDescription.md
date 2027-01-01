@@ -12,11 +12,11 @@ The tokens follow [ERC-7984](https://eips.ethereum.org/EIPS/eip-7984) and use fu
 
 1. **Wrap**: You deposit a token into its confidential wrapper, such as USDC into cUSDC. Your address and the amount are public.
 2. **Transfer**: Your wallet encrypts the amount. Coprocessors update the balances. If your balance is too low, the transfer can succeed on Ethereum with zero tokens sent. Check in your wallet how much was sent.
-3. **Unwrap**: The wrapper marks the amount for public decryption. Anyone can submit the signed result to release USDC to the chosen recipient. An open payout does not expire. If a pause or a freeze by Circle, USDC's issuer, stopped yours, choose Finalize under Activity once it ends.
+3. **Unwrap**: The wrapper marks the amount for public decryption. Anyone can submit the signed result to release USDC to the chosen recipient. An open payout does not expire. If a pause or a freeze by USDC's issuer Circle stopped your payout, choose Finalize under Activity once it ends.
 
 ### App
 
-Before every transaction, the app sends your address to Zama, which has the analytics company [Elliptic](https://www.zama.org/legal/zama-app-privacy-notice) screen it. The app sends encrypted amounts and decryption requests through Zama's relay to the Gateway, a separate blockchain. Other clients need an [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) for the relay. The relay also names the two public files your app encrypts with. The app compares them with hashes on Ethereum, which it reads through Zama's server. In vaults with a campaign of the reward service Merkl, the deposit form [shares your vault balance](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim) with it. Turn off "Eligible for ZAMA rewards" to prevent that.
+Before every transaction, the app sends your address to Zama, which has the analytics company [Elliptic](https://www.zama.org/legal/zama-app-privacy-notice) screen it. The app sends encrypted amounts and decryption requests through Zama's relay to the Gateway, a separate blockchain. Other clients need an [API key](https://docs.zama.org/protocol/sdk/guides/relayer-api-keys) for the relay. The relay also tells the app which two public files to encrypt with. The app compares them with hashes on Ethereum, which it reads through Zama's server. In vaults with a campaign of the reward service Merkl, the deposit form [shares your vault balance](https://www.zama.org/post/confidential-rewards-with-merkl-are-now-available-to-claim) with it. Turn off "Eligible for ZAMA rewards" to prevent that.
 
 ### Yield vaults
 

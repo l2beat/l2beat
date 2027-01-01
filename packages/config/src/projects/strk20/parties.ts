@@ -108,7 +108,7 @@ export const strk20Parties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: 'Your signature fixes recipient, amount and fee, but never expires. If Starknet Holdings answers that its prover is busy, Bramble signs the payment again, up to three tries in total. If it also changes the list of your notes, each try spends different ones and it can execute all three.',
+      text: 'Your signature fixes recipient, amount and fee, but never expires. If Starknet Holdings answers that its prover is busy, Bramble signs the payment again, up to three tries in total. If it also changes the list of your notes, each try spends different notes. It can then execute all three.',
       improvement: {
         to: 'good',
         text: "Let every retry, including the app's own, spend the same notes as the first try.",
@@ -183,7 +183,7 @@ export const strk20Parties = defineParties({
       text: "Ethereum does not check the proof behind a payment. StarkWare's sequencers can accept a false one and take the pooled funds. Two multisigs can take them with an upgrade, the 7/12 at once and the 2/4 after one day.",
       improvement: {
         to: 'warning',
-        text: "Let Ethereum's proof of Starknet cover the proof behind each payment. Let only a security council that meets Stage 1 upgrade the pool.",
+        text: 'Let the proof of Starknet that Ethereum checks also cover the proof of each payment. Let only a security council that meets Stage 1 upgrade the pool.',
       },
       sources: [
         {
