@@ -23,13 +23,13 @@ export const PQAI_GUIDES: PqaiGuide[] = [
   {
     title: 'Frame transactions',
     illustration: 'frames',
-    summary: 'Accounts choose their own signature checks',
-    readNext: 'Using leanSPHINCS with frame transactions',
+    summary: 'Proposed signature checks chosen by accounts',
+    readNext: 'Proposed account support for leanSPHINCS',
     navTitle: 'Frame txs',
     href: FRAME_TRANSACTIONS_PATH,
     tag: 'EIP-8141',
     pitch:
-      'Accounts choose their own signature check: lifecycle, proof frames, worked examples, gas, and mempool rules.',
+      'Draft EIP-8141 proposal letting accounts choose their own signature check: lifecycle, proof frames, worked examples, gas, and mempool rules.',
   },
   {
     title: 'leanSPHINCS',
