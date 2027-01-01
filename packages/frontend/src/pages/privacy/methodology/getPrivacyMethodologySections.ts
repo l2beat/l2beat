@@ -116,7 +116,7 @@ export function getPrivacyMethodologySections() {
           ],
           [
             '**Reach**: The party gets only a part.',
-            'One lost payment or clues that only narrow down a hidden amount or vote. A single pause of at most 30 days or a stop of new deposits while everything else goes on.',
+            'One lost payment. Clues that only narrow down a hidden amount or vote. A single pause of at most 30 days. A stop of new deposits while everything else goes on.',
             'Never.',
           ],
           [
@@ -137,15 +137,15 @@ export function getPrivacyMethodologySections() {
       `You follow the [steps](#${PRIVACY_ADVICE_ANCHOR}) on the page with the [reference app](#${PRIVACY_REFERENCE_APP_ANCHOR}). Your device, browser and separate wallet work as they should. Ethereum includes your transactions and its signatures hold today. Only known flaws that are still live count.`,
       heading(4, 'Parties'),
       'Each power counts under its source. A service or website that refuses you, disappears or publishes what it receives counts under Servers. Withholding a signature or picking your crowd counts under Keyholders if the contracts enforce it. Public has only a privacy rating. App and Codebreaker have no liveness rating.',
-      'Providers you can choose from count as one party. We combine what one operator learns in different roles. Companies that the steps separate count alone if their owners are known and different, otherwise as one. The page then says what they could learn together.',
-      'A party outside the project, such as a token issuer, counts if the contracts build in its power or the app leaves you no alternative.',
+      'Providers you can choose from count as one party. We combine what one operator learns in different roles. Companies that the steps separate also count as one, unless their owners are known and different. Then the page says what they could learn together.',
+      'A party outside the project counts if the contracts build in its power or the app leaves you no alternative. A token issuer belongs to Keyholders.',
       heading(4, 'Way around'),
       'Ordinary effort covers released apps and their settings, an unlinked wallet with ETH for gas, a hash check and a local Ethereum or IPFS node. Substantial effort covers other command-line use, contract calls, exported keys, your own software and a system-wide IP-hiding route.',
       "Another app for the same contracts counts. A competing service or an exit alone does not. The way must not reveal what the app hides or hand your keys to a website. A way around a leak or a false value counts only if the page's steps take it every time.",
       heading(4, 'Time'),
       'The time to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days it takes to leave without help, using the longest wait of the last year. A sale to someone else is no exit. A ten-day delay with a four-day withdrawal leaves six days and stays red. An exit in public counts for safety only.',
       heading(4, 'Reach'),
-      'One lost payment or one tested guess about you is yellow if you would notice it before the next. The loss may not exceed the payment you are making. A leak, a change you cannot see, an open token approval or a website that can ask for any signature has no such limit. A clue about who paid is rated by the crowd that remains.',
+      'One lost payment or one tested guess about you is yellow if you would notice it before the next. The loss may not exceed the payment you are making. A leak, a change you cannot see, an open token approval or a website that can ask for any signature is not a limited loss. A clue about who paid is rated by the crowd that remains.',
       heading(4, 'Check'),
       'A check counts only for what it verifies itself. A security council counts if the harm needs its signatures, not if your rescue does. Your own check of what you sign earns yellow if your wallet shows the full effect. A trusted setup also needs an open ceremony and identified contributors, as our [risk framework](#trusted-setup) defines them. The weaker of two phases counts.',
       heading(4, 'Cryptography'),
@@ -154,7 +154,7 @@ export function getPrivacyMethodologySections() {
       heading(4, 'Crowd'),
       'The crowd is the number of separate users who could have made the same payment of 0.1 ETH or 200 dollars. If the app hides the recipient, it is the number who could own the address. Their payment or address must look like yours in token, fee and wallet format. Fake deposits and users who took their own deposit back do not count.',
       'An address counts as one user unless the chain ties several together. If the chain shows only payments or one-time addresses, every ten count as one user.',
-      'A small crowd counts once, under Public. A smaller one that only a server can see counts under Servers. A party that picks your crowd is red, since it can shrink it to you alone.',
+      'A small crowd counts once, under Public. If a server can tell apart a smaller one, that crowd counts under Servers. A party that picks your crowd is red, since it can shrink it to you alone.',
     ]),
     // A raw heading, since markdown headings render without an id to link.
     ipHidingRoutes: joinBlocks([
