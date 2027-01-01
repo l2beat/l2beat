@@ -71,7 +71,7 @@ export const moneroCakeWalletParties = defineParties({
     who: "Swap services such as ChangeNOW, and Cake's default nodes",
     privacy: {
       sentiment: 'bad',
-      text: 'Each swap service receives your addresses and the amount. You cannot check whether one company fills both swaps or how many others swap similar amounts. A service such as ChangeNOW can demand identification before it pays you.',
+      text: 'Each swap service receives your addresses and the amount. Two services can match both swaps together, and you cannot check whether one company fills both. A service such as ChangeNOW can demand identification before it pays you.',
       improvement: {
         to: 'warning',
         text: 'Offer atomic swaps that at least 50 users make within 30 days with similar amounts.',

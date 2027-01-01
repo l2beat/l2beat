@@ -10,7 +10,7 @@ Counted on 1 January 2027 for Vizor 0.0.75, with the steps on the project page f
 | Private query server | [A second query as soon as your payout is found](https://github.com/zakura-core/wallet-libraries/blob/a0f1e6781da9660137ef4c70d59f963cb15faaa3/docs/receiver-pir.md) | [A lookup of the refund address after you pay](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/docs/near-swap-receiving.md#detection) | [The first block your wallet still needs](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/rust/src/wallet/sync_engine/swap_private.rs#L1325-L1329) |
 | Block server | That your wallet is open | [The payment itself](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/rust/src/wallet/sync/send.rs#L7238-L7247) | [The first block your wallet still needs](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/rust/src/wallet/sync_engine/lwd.rs#L1296-L1317) |
 
-Zcash made 3,464 blocks in the last day. Desktop copies of Vizor fetched the [update file](https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.74) of version 0.0.74 about 570 times a day. Few wallets therefore stop at the same block.
+Zcash made 3,464 blocks in the last day. Desktop copies of Vizor fetched the three update files of version 0.0.74 about 570 times a day (`download_count` in [GitHub's API](https://api.github.com/repos/chainapsis/vizor-wallet/releases/tags/release/v0.0.74)). Few wallets therefore stop at the same block.
 
 ## Count the swaps
 
@@ -22,12 +22,13 @@ Zcash made 3,464 blocks in the last day. Desktop copies of Vizor fetched the [up
 | Server alone | Candidates | Median | Lowest | Highest |
 | --- | --- | ---: | ---: | ---: |
 | Swap service | senders | 527 | 447 | 576 |
+| Private query server, lookup within 5 minutes of the payment | swaps back | 1 | 1 | 5 |
 | Private query server, 5 sessions of 20 minutes | swaps back | 3 | 0 | 13 |
 | Private query server, 20 sessions of an hour | swaps back | 33 | 9 | 73 |
 | Block server, 5 sessions of 20 minutes | swaps in | 3 | 1 | 13 |
 | Block server, 20 sessions of an hour | swaps in | 16 | 3 | 40 |
 
-Swaps back go to fresh addresses, so ten of them count as one user.
+The session rows use swaps into ZEC from 11 November to 20 December 2026, with three draws each. The rows of the private query server leave out your own swap back, those of the block server include your swap in. Swaps back go to fresh addresses, and ten of them count as one user.
 
 ## Limits
 

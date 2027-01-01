@@ -198,7 +198,7 @@ export const strk20Parties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: "Breaking the elliptic curve of Starknet's keys opens every note and links past payments.",
+      text: "Breaking the elliptic curve of Starknet's keys (STARK curve) opens every note and links past payments.",
       improvement:
         'Stop publishing viewing keys and user addresses under elliptic curves and use post-quantum keys that do not come from a wallet signature. Reach 1,000 depositors who use them.',
       sources: [

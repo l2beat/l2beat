@@ -109,7 +109,7 @@ export const zkapi: BaseProject = {
   statuses: {
     yellowWarning: `${BN254_ADVISORY} An immutable verifier checks Groth16 request and withdrawal proofs on BN254. Whoever breaks the curve can forge withdrawals and empty the vault. The owner can pause new withdrawals at once.`,
     redWarning: {
-      text: 'The vault owner can stop withdrawals until your deposit expires. Anyone can then send it to a treasury that the owner chooses.',
+      text: 'The vault owner can pause new withdrawals until your deposit expires. Anyone can then send it to a treasury that the owner chooses.',
       detailAnchor: 'permissions',
     },
     emergencyWarning: discovery.getContractValue<boolean>(

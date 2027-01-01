@@ -15,7 +15,7 @@ This [Blockchair query](https://api.blockchair.com/zcash/transactions?a=count()&
 1. Draw 80 random moments in the period. Take the first ten matching transactions after each. Ours gave 794 different transactions.
 2. Read the transparent addresses that paid them. Ours were 563 addresses.
 3. Count the moments after which each address appears. In our sample 531 addresses appear after one moment and 11 after two.
-4. Estimate the addresses the sample missed with the Chao1 formula, 531 × 530 / (2 × 12). Added to the 563 it gives about 12,300, a lower bound.
+4. Estimate the addresses the sample missed with the Chao1 formula, 531 × 530 / (2 × 12). Added to the 563 it gives about 12,300, a lower bound. Ten count as one user, which leaves about 1,230.
 
 ### Limits of the estimate
 
@@ -25,9 +25,10 @@ We read 40 random transactions of the sample in full. Of these, 36 paid into Iro
 
 ## Vizor's swaps in the public explorer
 
-Intents Technology runs the swap service 1Click. Its [explorer](https://explorer.near-intents.org/?referral=vizor) lists each swap with both addresses, amount and time. It also shows the name of the app and the account that receives the app's fee. On 1 January 2027 we read all 8,728 completed swaps made with Vizor between 24 July and 31 December 2026.
+Intents Technology runs the swap service 1Click. Its [explorer](https://explorer.near-intents.org/?referral=vizor) lists each swap with recipient, amount and time. It names the sender unless the swap was paid from shielded ZEC. It also shows the name of the app and the account that receives the app's fee. On 1 January 2027 we read all 8,728 completed swaps (`status` is `SUCCESS`) made with Vizor between 24 July and 31 December 2026. The pages hold 50 swaps each, as JSON under `initialTransactions.items`. `prevCursor` leads to the next one.
 
-1. Keep swaps into ZEC of at least 0.2 ZEC since 29 July, the day after the shielded pool Ironwood opened. Vizor swaps back only from this pool. There were 1,418.
+1. Keep swaps into ZEC with `amountOutFormatted` of at least 0.2 since 29 July, the day after the shielded pool Ironwood opened. Vizor swaps back only from this pool. There were 1,418.
 2. Count the distinct senders (`quoteTransactions[0].sender`). There were 590, of which 191 sent from Ethereum. The four busiest made 261 of the swaps.
+3. Count ten Bitcoin, Litecoin or Dash addresses as one user. There were 137. Leave out the 80 senders that got at least 90% back at the same address. About 390 users remain.
 
 A reader of the explorer knows that a swap back came from Vizor. Anyone who holds ZEC in Vizor can make it, whatever they paid with. We therefore count senders from all chains. People who sent ZEC to Vizor from elsewhere add cover that nobody can count.
