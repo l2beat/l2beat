@@ -364,6 +364,9 @@ describe(renderPrivacyProjectMarkdown.name, () => {
     )
 
     expect(compliance).toInclude(
+      'This section covers powers meant for compliance.',
+    )
+    expect(compliance).toInclude(
       "**Privacy:** Nobody can see. No one can view users' activity without their consent.",
     )
     expect(compliance).toInclude(

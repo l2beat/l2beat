@@ -29,6 +29,9 @@ export function PrivacyComplianceSection({
   const { disclosure } = compliance
   return (
     <ProjectSection {...sectionProps}>
+      <p className="mb-3 text-paragraph-15 md:text-paragraph-16">
+        {COMPLIANCE.scope}
+      </p>
       <Markdown className="text-paragraph-15 md:text-paragraph-16">
         {compliance.description}
       </Markdown>

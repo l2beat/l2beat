@@ -121,6 +121,7 @@ export function renderPrivacyCompliance({
 }: Pick<PrivacyComplianceSectionProps, 'compliance' | 'referenceAppLabel'>) {
   const { disclosure } = compliance
   return joinBlocks([
+    COMPLIANCE.scope,
     compliance.description,
     ...compliance.ladders.flatMap((ladder) =>
       ladder.layers.flatMap((layer) => {
