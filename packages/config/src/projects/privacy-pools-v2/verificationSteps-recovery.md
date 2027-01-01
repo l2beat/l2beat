@@ -175,23 +175,66 @@ The exit pays yield shares. The app then asks for three more transactions: appro
 
 ### With the SDK
 
-You need the key of the depositing wallet, whose account was registered before the deposit. Extract [SDK 1.2.0](https://github.com/0xbow-io/privacy-pools-website-v2/raw/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/vendor/privacy-pools-v2-sdk-1.2.0.tgz) and run `npm install --ignore-scripts` inside `package`. Put this script into `package/dist`. Set `RPC` to the fork, `KEY` to the private key of the depositor and `ARTIFACTS` to `site/artifacts` of the bundle. The folder `public/artifacts` of the [repository](https://github.com/0xbow-io/privacy-pools-website-v2/tree/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/public/artifacts) holds the same files, of which the exit needs only `ragequit` (9.2 MB, Git LFS). Run `node ragequit.mjs` once per note, until it prints `open ETH notes 0`. Free endpoints can refuse the log search. Then run it again. The script covers only ETH. For other tokens use the [release bundle](#with-the-release-bundle).
+You need the key of the depositing wallet, whose account was registered before the deposit. Extract [SDK 1.2.0](https://github.com/0xbow-io/privacy-pools-website-v2/raw/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/vendor/privacy-pools-v2-sdk-1.2.0.tgz) and run `npm install --ignore-scripts` inside `package`. Save the script below as `ragequit.mjs` in `package/dist`. The commands need a terminal on Linux or macOS. On Windows use WSL.
+
+The exit needs the folder `ragequit` with three circuit files. The release bundle has it under `site/artifacts`. You can also take it from the [repository](https://github.com/0xbow-io/privacy-pools-website-v2/tree/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/public/artifacts/ragequit) (9.2 MB). Fetch the two large files from `https://media.githubusercontent.com/media/0xbow-io/privacy-pools-website-v2/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/public/artifacts/ragequit/`, since the raw link gives only a pointer.
+
+1. Run `read -rs KEY; export KEY` and enter the private key of the depositing wallet. Nothing shows while you type.
+2. Run `RPC=<your Ethereum node> ARTIFACTS=<folder that holds ragequit> node ragequit.mjs` to list your notes.
+3. Repeat with `NOTE=<number from the list>` for a dry run, then with `SEND=1`.
+
+The exit shows your account, the amount and the transaction that made the note. A note from a private transaction is marked, because its exit links your account to that transaction. The script covers ETH, USDC and USDT. It does not see payments to a payment request. We did not test USDT. If the script stops halfway, run it again with `SEND=1`. It then redeems the yield shares left in the wallet.
 
 ```js
-import { createPublicClient, createWalletClient, erc20Abi, http, keccak256, pad, parseAbi, toBytes, toHex, zeroAddress } from 'viem'
+// Takes one note of a Privacy Pools v2 account out in public (ragequit), with its private key, an Ethereum RPC and the saved circuit files.
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
+import { createPublicClient, createWalletClient, encodeFunctionData, formatEther, formatUnits, getAddress, http, keccak256, parseAbi, parseEventLogs, pad, toBytes, toHex, zeroAddress } from 'viem'
 import { privateKeyToAccount } from 'viem/accounts'
 import { mainnet } from 'viem/chains'
 import * as sdk from './index.js'
 
-const { RPC, KEY, ARTIFACTS } = process.env
+// Prints one plain line per error and never a key.
+const stop = (text) => { console.error(text); process.exit(1) }
+process.on('uncaughtException', (error) => stop(`Stopped: ${error.shortMessage ?? error.message}`))
+const { RPC, KEY = '', ARTIFACTS, NOTE } = process.env
+const SEND = process.env.SEND === '1'
+const key = KEY.trim().replace(/^(0x)?/, '0x')
+if (!/^https?:\/\/\S+$/.test(RPC ?? '')) stop('Set RPC to the http address of an Ethereum node.')
+if (!/^0x[0-9a-fA-F]{64}$/.test(key)) stop('KEY is not a private key. It has 64 characters from 0-9 and a-f.')
+const FILES = {
+  'groth16_pkey.zkey': '044abe871b1b79fecb6b4ca6128d08a142d7ce8665f439032953bae92f6ab076',
+  'groth16_vkey.json': 'ea987f112952f0eda4acd5cfe76ea6a3e8114467b1159207b1aedd8b1c631913',
+  'ragequit_js/ragequit.wasm': '95108046f922d9cb08a1d4e42c88708af03233551a5e13a7118d7a6eff5d31c4',
+}
+for (const [file, hash] of Object.entries(FILES)) {
+  const path = `${ARTIFACTS}/ragequit/${file}`
+  if (!existsSync(path)) stop(`${path} is missing. Set ARTIFACTS to the folder that holds the folder ragequit.`)
+  if (createHash('sha256').update(readFileSync(path)).digest('hex') !== hash) stop(`${path} is damaged. Download it again.`)
+}
+
 const vault = '0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed'
-const ppETH = '0x66051920D25af4E3596A8a46309F4D045F9D83B7'
-const zap = '0x33c1eEf370bBb447414156CFc4fDABD434776EAf'
-const weth = '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2'
-const fromBlock = toHex(25884231)
-const account = privateKeyToAccount(KEY)
-const node = createPublicClient({ chain: mainnet, transport: http(RPC) })
+const WETH = '0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2'
+// The vault holds yield shares. Each zap turns them into the token at Aave.
+const TOKENS = [
+  { name: 'ETH', decimals: 18, token: WETH, share: '0x66051920D25af4E3596A8a46309F4D045F9D83B7', zap: '0x33c1eEf370bBb447414156CFc4fDABD434776EAf' },
+  { name: 'USDC', decimals: 6, token: '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48', share: '0xC246aFb23482fF9596E9cee5f1f678eFe0EB1ad6', zap: '0x9Ea986BcDF6784D85B518b15bEEE1E65b585817B' },
+  { name: 'USDT', decimals: 6, token: '0xdAC17F958D2ee523a2206206994597C13D831ec7', share: '0xA4cF419558Ef36CC6FfB666195684dC963910426', zap: '0xDC3D922df81FC7B7f58229431ED91acB0482f3A5' },
+]
+const abi = parseAbi([
+  'function balanceOf(address) view returns (uint256)', 'function convertToAssets(uint256) view returns (uint256)', 'function approve(address, uint256) returns (bool)',
+  'function redeemToUnderlying(uint256, address) returns (uint256)', 'function spentNullifiers(uint256) view returns (uint256)', 'function withdraw(uint256)',
+  'event Deposited(uint256 outputCommitment, address indexed asset, uint256 depositedValue, address indexed caller)',
+])
+const START = 25884231n
+const fromBlock = toHex(START)
+const account = privateKeyToAccount(key)
+const node = createPublicClient({ chain: mainnet, transport: http(RPC, { retryCount: 5, timeout: 60_000 }) })
 const wallet = createWalletClient({ account, chain: mainnet, transport: http(RPC) })
+if (await node.getChainId() !== 1) stop('RPC is not a node of Ethereum mainnet.')
+const noLogs = (error) => stop(`The RPC refused to search the logs: ${error.details ?? error.message.match(/Details: (.*)/)?.[1] ?? error.message}\nUse an RPC that serves old logs, 10,000 blocks at a time.`)
+if (!(await node.getLogs({ address: vault, fromBlock: START, toBlock: START + 999n }).catch(noLogs)).length) stop('The RPC returns no old logs. Use another one.')
+const read = (address, functionName, ...args) => node.readContract({ address, abi, functionName, args })
 
 // The account keys follow from one wallet signature, as in the app.
 const addressHash = keccak256(toBytes(account.address))
@@ -223,32 +266,67 @@ const session = await sdk.PoolSessionBuilder.fromConfig({
   .withAspDataProvider({ getRoot: gone, getLeaves: gone, getLabelStatus: gone, getASPPublicKey: gone, getEventSnapshot: gone, getNoteEvents: gone })
   .withRelayerInteractor({ getRelayers: () => [], getChainDetails: gone })
   .create()
-await session.discoverNotes({ fromBlock })
+await session.discoverNotes({ fromBlock }).catch(noLogs)
 
-// Leave out notes that an earlier Ragequit event of this account names.
-const exits = await node.request({ method: 'eth_getLogs', params: [{ address: vault, fromBlock, toBlock: 'latest',
-  topics: ['0x507455b25c1a4595720da5b6a8f6b76e4aa36db987a63b47266112d3cbf2e103', pad(account.address)] }] })
-const open = notes.getNotes().filter(n => BigInt(n.value) > 0n && n.status !== 'SPENT'
-  && n.tokenId.toLowerCase() === ppETH.toLowerCase() && !exits.some(e => e.data.includes(n.commitment.slice(2).toLowerCase())))
-console.log('open ETH notes', open.length)
-
-const send = async (to, data) => {
-  const { status } = await node.waitForTransactionReceipt({ hash: await wallet.sendTransaction({ to, data }) })
-  if (status !== 'success') throw new Error('reverted')
+// Lists every note of value whose nullifier the vault has not seen.
+const notesOf = new sdk.NoteComputationService({ hashService: await sdk.PoseidonHashService.create(), cryptoService: new sdk.CryptoService() })
+const open = []
+for (const note of notes.getNotes()) {
+  const nullifier = notesOf.computeNullifier(keys.getPrivateNullifyingKey(), note.commitment)
+  if (BigInt(note.value) && !await read(vault, 'spentNullifiers', BigInt(nullifier))) open.push(note)
 }
-const call = (address, abi, functionName, args) => wallet.writeContract({ address, abi, functionName, args })
-  .then(hash => node.waitForTransactionReceipt({ hash }))
-const balance = address => node.readContract({ address, abi: erc20Abi, functionName: 'balanceOf', args: [account.address] })
+const find = (share) => TOKENS.find((t) => t.share === getAddress(share))
+const show = async (t, shares) => t ? `${formatUnits(await read(t.share, 'convertToAssets', shares), t.decimals)} ${t.name}` : 'an unknown token'
+console.log('account', account.address, 'has', open.length, 'open notes')
+for (const note of open) {
+  const { logs } = await node.getTransactionReceipt({ hash: note.txHash })
+  note.deposit = parseEventLogs({ abi, eventName: 'Deposited', logs }).some((log) => log.args.outputCommitment === BigInt(note.commitment))
+  note.text = await show(find(note.tokenId), BigInt(note.value))
+  console.log(' ', note.commitment.slice(0, 10), note.text, note.deposit ? 'from a deposit' : `from the private transaction ${note.txHash}`)
+}
+// Shares in the wallet come from an exit that stopped halfway.
+const left = []
+for (const t of TOKENS) if (await read(t.share, 'balanceOf', account.address)) left.push(t)
+for (const t of left) console.log('  in the wallet:', await show(t, await read(t.share, 'balanceOf', account.address)), 'as yield shares. The next run with SEND=1 redeems them.')
+const note = open.find((n) => n.commitment.slice(0, 10) === NOTE)
+if (NOTE && !note) stop('Nothing sent. No open note has this number.')
+if (!note && !left.length) stop(open.length ? 'Nothing sent. Set NOTE to the number of a note, such as 0x12345678.' : 'Nothing to take out.')
+if (note && !find(note.tokenId)) stop(`Nothing sent. The script does not know the token ${note.tokenId}.`)
 
-const { ragequitTx } = await session.prepareRageQuit({ commitment: open[0].commitment })
-await send(ragequitTx.to, ragequitTx.data)
-const shares = await balance(ppETH)
-console.log('ppETH received', shares)
-await call(ppETH, erc20Abi, 'approve', [zap, shares])
-await call(zap, parseAbi(['function redeemToUnderlying(uint256,address) returns (uint256)']), 'redeemToUnderlying', [shares, account.address])
-const amount = await balance(weth)
-await call(weth, parseAbi(['function withdraw(uint256)']), 'withdraw', [amount])
-console.log('ETH received', amount)
+// Makes the proof. The gas estimate runs the whole call, so a wrong proof fails here.
+const { maxFeePerGas } = await node.estimateFeesPerGas()
+let exit, gas = 0n
+if (note) {
+  exit = (await session.prepareRageQuit({ commitment: note.commitment })).ragequitTx
+  gas = (await node.estimateGas({ account, to: exit.to, data: exit.data })) * 12n / 10n
+  console.log('exit', note.text, 'to', account.address)
+  if (!note.deposit) console.log('WARNING: this links your account in public to the private transaction above.')
+}
+const need = (gas + 700_000n) * maxFeePerGas // the steps after the exit took 332,000 gas
+console.log('gas for all steps up to', formatEther(need), 'ETH')
+if (await node.getBalance({ address: account.address }) < need) stop('Nothing sent. The account has too little ETH for gas.')
+if (!SEND) stop('Nothing sent. Check the note, then repeat with SEND=1.')
+
+const send = async (name, to, data, limit) => {
+  const hash = await wallet.sendTransaction({ to, data, gas: limit })
+  console.log(name, hash)
+  if ((await node.waitForTransactionReceipt({ hash })).status !== 'success') stop(`${name} failed. Run the script again.`)
+}
+const call = (name, to, functionName, ...args) => send(name, to, encodeFunctionData({ abi, functionName, args }))
+if (note) {
+  await send('exit', exit.to, exit.data, gas)
+  if (!left.includes(find(note.tokenId))) left.push(find(note.tokenId))
+}
+for (const t of left) {
+  const before = await read(t.token, 'balanceOf', account.address)
+  const shares = await read(t.share, 'balanceOf', account.address)
+  await call('approve', t.share, 'approve', t.zap, shares)
+  await call('redeem', t.zap, 'redeemToUnderlying', shares, account.address)
+  const amount = await read(t.token, 'balanceOf', account.address) - before
+  console.log('received', formatUnits(amount, t.decimals), t.token === WETH ? 'WETH, now unwrapping it to ETH' : t.name)
+  if (t.token === WETH) await call('unwrap', WETH, 'withdraw', amount)
+}
+console.log('done')
 process.exit(0)
 ```
 

@@ -1,6 +1,6 @@
 # Requests of the local copy
 
-Tested on 24 December 2026 with the app's previous release, commit 4b1fbc4, served from `localhost:8080`. The current release 1d258f8 [changes only fee code](https://github.com/tornado-dao/classic-ui/compare/4b1fbc421fbee5b9450e61f455c47686d70bb18a...1d258f8ecdbe0c5240207233086a1a81c1cd499b) in `store/fees.js` and `store/metamask.js`. On 31 December we repeated the tests of The Graph with its [rebuilt files](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-app.md) and made-up deposits in Chromium. The app behaved the same.
+Tested on 24 December 2026 with the app's previous release, commit 4b1fbc4, served from `localhost:8080`. To serve it, run `ipfs add --cid-version 1 -r dist` and `ipfs daemon --offline`, then open `http://<CID>.ipfs.localhost:8080`. The current release 1d258f8 [changes only fee code](https://github.com/tornado-dao/classic-ui/compare/4b1fbc421fbee5b9450e61f455c47686d70bb18a...1d258f8ecdbe0c5240207233086a1a81c1cd499b) in `store/fees.js` and `store/metamask.js`. On 31 December we repeated the tests of The Graph with its [rebuilt files](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-app.md) and made-up deposits in Chromium. The app behaved the same. On 1 January 2027 a second person repeated this file with 1d258f8 and found the same servers and headers.
 
 A proxy answered in place of The Graph and the relayers and passed RPC reads to a node. No deposit or withdrawal was sent.
 
@@ -11,17 +11,17 @@ A browser adds the address of the page to each request. For the local copy that 
 | Session | Servers contacted | What they get besides the CID |
 | --- | --- | --- |
 | Deposit, usual browser | The Graph, Pocket | the pool, the time, and for Pocket the depositing address |
-| Withdrawal, Tor Browser 16.0.4 | The Graph, Pocket or MEV Blocker, every registered relayer | the pool, the time and for the chosen relayer the withdrawal |
+| Withdrawal, Tor Browser 16.0.4 | The Graph, Pocket or MEV Blocker, every registered relayer with at least 500 TORN staked and a host name | the pool, the time and for the chosen relayer the withdrawal |
 
-The app [asks each registered relayer for its status](https://github.com/tornado-dao/classic-ui/blob/1d258f8ecdbe0c5240207233086a1a81c1cd499b/store/relayer.js#L281-L293) when you open the Withdraw tab. It switches from Pocket to MEV Blocker when Pocket does not answer.
+Tor Browser opens the local copy once `network.proxy.no_proxies_on` in `about:config` is `localhost:8080, .localhost:8080`. The app [asks each registered relayer for its status](https://github.com/tornado-dao/classic-ui/blob/1d258f8ecdbe0c5240207233086a1a81c1cd499b/store/relayer.js#L281-L293) when you open the Withdraw tab. It switches from Pocket to MEV Blocker when Pocket does not answer.
 
-Setting `network.http.sendRefererHeader` and `network.http.sendOriginHeader` to 0 in Tor Browser removes `Referer` only. `ipfs routing findprovs -n 100 <CID>` found ten nodes that announce the copy. Nodes set up as we advise do not announce it, which leaves the number of users unknown.
+Setting `network.http.sendRefererHeader` and `network.http.sendOriginHeader` to 0 in Tor Browser removes `Referer` only. `ipfs routing findprovs -n 100 <CID>` found ten nodes that announce the copy, and five on 1 January 2027. Nodes set up as we advise do not announce it, which leaves the number of users unknown.
 
 ## Quiet deposit session
 
-1. Use Firefox with uBlock Origin 1.78.2 and the filter `*$3p,from=localhost,to=~ethereum-rpc.publicnode.com`.
+1. Use Firefox with uBlock Origin 1.78.2. Enter the filter `*$3p,from=localhost,to=~ethereum-rpc.publicnode.com` under My filters and choose Apply changes.
 2. Open the app. Without the filter it contacted The Graph and Pocket. With the filter it contacted no one and reported that its RPC endpoints are down.
-3. Set `https://ethereum-rpc.publicnode.com` as RPC, connect a test wallet and start a 0.1 ETH deposit. The app passed the transaction to the wallet. Only PublicNode received a request.
+3. Set `https://ethereum-rpc.publicnode.com` as RPC, connect a wallet whose address holds more than 0.1 ETH and start a 0.1 ETH deposit. The app passed the transaction to the wallet. Only PublicNode received a request.
 
 The app does not use PublicNode by itself. The withdrawal session therefore reaches none of the servers that saw the deposit.
 
@@ -41,9 +41,11 @@ On 25 December 2026 we ran the app's own event update for the 0.1 ETH pool in Ch
 | The Graph | Ethereum endpoint | Deposits after the update |
 | --- | --- | --- |
 | false: no deposits, a block about 110 behind the newest | PublicNode | 45,328 |
-| blocked | PublicNode | stopped, since it refuses logs of old blocks |
+| blocked | PublicNode | none, since it refuses every request for old logs |
 | blocked | node that rejects ranges past the newest block | 45,317 |
 | blocked | node that accepts them | 80,197, in 14 seconds |
+
+The scan counts deposits in the blocks where two steps meet twice. On 1 January 2027 the first withdrawal after such a scan stopped with "Invalid Root". A second attempt in the same session worked.
 
 The app needs the newest deposits for older notes too. On 31 December it built the proof tree for a deposit from its own list while The Graph returned no newer ones. The pool did not know the root and the app stopped with "Invalid Root".
 
@@ -55,4 +57,4 @@ Tornado CLI can [read deposits from an Ethereum node alone](https://github.com/t
 
 ## Fee after switching the relayer
 
-On 31 December 2026 we pasted a 0.1 ETH note while a relayer with a fee of 0.35% was selected. The app offered 0.000509 ETH. Another relayer with 0.47% left this amount unchanged, also after pasting the same note over it. After clearing the field and pasting the note again the app offered 0.000635 ETH. A relayer refuses a fee below its own estimate.
+On 31 December 2026 we pasted a 0.1 ETH note while a relayer with a fee of 0.35% was selected. The app offered 0.000509 ETH, which is 0.1 ETH minus "Tokens to receive" in the withdrawal settings. "Total fee" there already shows the new relayer. Another relayer with 0.47% left this amount unchanged, also after pasting the same note over it. After clearing the field and pasting the note again the app offered 0.000635 ETH. A relayer refuses a fee below its own estimate.

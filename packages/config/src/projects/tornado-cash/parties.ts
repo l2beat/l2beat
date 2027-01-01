@@ -75,7 +75,7 @@ export function tornadoCashParties(governanceDelay: number) {
         text: 'If The Graph hides newer deposits, the app cannot withdraw any note. You then need the command line tool Tornado CLI and an Ethereum node that serves old logs. If a relayer refuses, you can pick another or withdraw from a wallet with no link to the deposit.',
         improvement: {
           to: 'good',
-          text: "Read the deposits from the user's own Ethereum node when one is set. End that search at the newest block, since nodes reject requests beyond it.",
+          text: "Read the deposits from the user's own Ethereum node when one is set. End that search at the newest block, since nodes reject requests beyond it, and count each deposit once.",
         },
         sources: [
           {

@@ -43,17 +43,17 @@ npx next start -H 127.0.0.1
 ```
 
 2. Disconnect from the internet. Open `http://127.0.0.1:3000` and choose Passkey. Select the backup file and enter its password. If you signed up with a wallet and a PIN, choose Wallet + PIN instead, connect that wallet, enter the PIN and sign. The tool then lists 500 addresses.
-3. Choose "Derive 500 More" to list addresses you created after the backup. Choose "Export JSON". The file holds the private keys of all listed addresses.
+3. Choose "Derive 500 More" to list addresses you created after the backup. Choose "Export JSON". The file holds the private keys of all listed addresses. Delete it when you are done.
 4. The tool shows no balances. Reconnect and look them up in the folder of the exported file.
 
 ```sh
-node -e 'for (const k of JSON.parse(fs.readFileSync("cloaked-recovery-backup.json"))) console.log(k.nonce, k.address)' |
+node -e 'for (const k of JSON.parse(fs.readFileSync(process.argv[1]))) console.log(k.nonce, k.address)' cloaked-recovery-*.json |
 while read n a; do echo "$n $a $(cast balance --ether $a --rpc-url https://ethereum-rpc.publicnode.com < /dev/null)"; done
 ```
 
-This finds only ETH. For a token use `cast erc20 balance <token> $a` in place of `cast balance --ether $a`.
+If you exported twice, name the newest file instead of the pattern. This finds only ETH on Ethereum. The addresses are the same on other chains, so repeat it with an RPC of each chain you used. We took that from the code and did not test it. For a token use `cast erc20 balance <token> $a` in place of `cast balance --ether $a`.
 
-5. Send the ETH from each funded address. Enter its private key when asked. Leave a little ETH for gas. A wallet that imports private keys works too.
+5. Send the ETH from each funded address. Enter its private key when asked. Leave a little ETH for gas. `cast` sends at once and does not check capital letters, so compare the whole address first. A wallet that imports private keys works too.
 
 ```sh
 cast send <recipient> --value 0.499ether --interactive --rpc-url https://ethereum-rpc.publicnode.com

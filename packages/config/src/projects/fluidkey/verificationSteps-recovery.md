@@ -37,7 +37,7 @@ On 31 December 2026 the build's main script `index-Ba8Kn8uv.js` was identical to
 
 On 31 December 2026 we moved ETH out of a Safe with our own copy of SARA and [Eternal Safe](https://github.com/eternalsafe/wallet) from IPFS. We used a new wallet, a random PIN and a fork of Ethereum from block 26,752,296. No request went to Fluidkey.
 
-1. Derive the Safes as [above](#your-own-copy-of-sara). To see balances, choose "Advanced settings" and enter an RPC under "Check balances onchain". Looking up 100 Safes took 21 seconds.
+1. Derive the Safes as [above](#your-own-copy-of-sara). SARA lists Safes 0 to 99. Raise "Last Nonce" for more. To see balances, choose "Advanced settings" and enter an RPC under "Check balances onchain". A token shows only if you enter it under "Token balance address". The addresses are the same on other chains, so repeat this with an RPC of each chain you used. We took that from the code and did not test it. Looking up 100 Safes took 21 seconds.
 2. Note the Safe and its "Signer Key". Import that key into your browser wallet.
 3. Switch the wallet to an account with ETH for gas and no link to you. Choose "Deploy" next to the Safe. The deployment used 258,568 gas.
 4. Send a little ETH for gas to the owner address of the Safe.
@@ -55,11 +55,13 @@ The chain shows who pays the gas in steps 3 and 4. An account that pays for two 
 
 ### Deploy without the button
 
-SARA sends step 3 through the public RPC `eth.merkle.io`, which you cannot change. On 31 December 2026 it refused two of our three test requests, on 1 January 2027 all three. In that case deploy with [Foundry](https://getfoundry.sh). `OWNER` is the "Signer Address" of the Safe.
+SARA sends step 3 through the public RPC `eth.merkle.io`, which you cannot change. On 31 December 2026 it refused two of our three test requests, on 1 January 2027 all three. In that case deploy with [Foundry](https://getfoundry.sh). `OWNER` is the "Signer Address" of the Safe. The `cast call` must print your Safe before you send.
 
 ```sh
+OWNER=<Signer Address>
 ZERO=0x0000000000000000000000000000000000000000
 INIT=$(cast calldata 'setup(address[],uint256,address,bytes,address,address,uint256,address)' "[$OWNER]" 1 $ZERO 0x 0xf48f2B2d2a534e402487b3ee7C18c33Aec0Fe5e4 $ZERO 0 $ZERO)
+cast call 0xa6B71E26C5e0845f74c812102Ca7114b6a896AB2 'createProxyWithNonce(address,bytes,uint256)(address)' 0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552 $INIT 0 --rpc-url <RPC>
 cast send 0xa6B71E26C5e0845f74c812102Ca7114b6a896AB2 'createProxyWithNonce(address,bytes,uint256)' 0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552 $INIT 0 --interactive --rpc-url <RPC>
 ```
 

@@ -1,6 +1,6 @@
 Each token address must come from its Ethereum portal, rather than the wallet's unsigned deployment manifest. This check compares a fresh public-source build with the contract class of the DAI and sUSDS instances those portals pin. Both instances share one class.
 
-1. Install the Aztec `6.0.0` toolchain with `VERSION=6.0.0 bash -i <(curl -s https://install.aztec.network)`.
+1. Install the Aztec `6.0.0` toolchain with `VERSION=6.0.0 bash -i <(curl -sL https://install.aztec.network)`. It takes 1.5 GB.
 2. Clone [zkmoney-public](https://github.com/aztec-labs-eng/zkmoney-public) and check out `8fd198412a956f214639b5782d3a86e3d47ca60e`. Compile the token without the monorepo:
    ```bash
    cd vendor/oxide/noir-projects/oxide_token_contract

@@ -30,13 +30,13 @@ The setting Max privacy turns off Ambire's other services and every network but 
 
 ### Deposits from the website
 
-Most ETH deposits are older than Ambire's support, which began on 1 December 2026. If you deposited on v1.privacypools.com, 0xbow can change that page and read your recovery phrase at each visit. The command line tool [moneysurfer](https://github.com/microprivacy/moneysurfer/tree/v0.2.11) opens deposits made since [19 March 2026](https://github.com/0xbow-io/privacy-pools-website/blob/4ffb99bf822142c1b49d99eb992e87294ba6fa06/CHANGELOG.md?plain=1#L207-L227) without the page.
+Most ETH deposits are older than Ambire's support, which began on 1 December 2026. If you deposited on v1.privacypools.com, 0xbow can change that page and read your recovery phrase at each visit. [Our script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md#withdraw-with-your-phrase) opens ETH deposits on Ethereum with your recovery phrase, without the page. The command line tool [moneysurfer](https://github.com/microprivacy/moneysurfer/tree/v0.2.11) also names tokens, Optimism and Arbitrum, for deposits since [19 March 2026](https://github.com/0xbow-io/privacy-pools-website/blob/4ffb99bf822142c1b49d99eb992e87294ba6fa06/CHANGELOG.md?plain=1#L207-L227). We did not test it.
 
 ### Exits
 
 If the relayers refuse, turn ["ERC-4337 smart account features"](https://github.com/AmbireTech/extension/blob/0dad3307d6e839bb04964b501e773e55bf723f4e/src/web/modules/privacy-pools/components/PrivacyPoolsBroadcasterBottomSheet/PrivacyPoolsBroadcasterBottomSheet.tsx#L206-L214) back on under Settings > Privacy. Then open the gear in Send and choose "Kohaku" under "Send through". The company Pimlico then submits the withdrawal, which carries [a mark onchain](https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/src/consts/privacyPools.ts#L82-L93) that fewer withdrawals share.
 
-A **direct withdrawal** needs no relayer. You can [rebuild an approved note](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md) from your recovery phrase and Ethereum logs. The proof also needs the approved list, whose IPFS address the Entrypoint publishes. The pool pays the address that submits the proof. Gas for that address must not come from your depositing wallet. Ambire does not offer this route.
+A **direct withdrawal** needs no relayer. For ETH on Ethereum [our script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md#withdraw-with-your-phrase) makes it from your recovery phrase, an Ethereum node and the approved list. The Entrypoint publishes the list's IPFS address. The pool pays the address that submits the proof. Gas for that address must not come from your depositing wallet. Ambire does not offer this route.
 
 ### Ragequit
 

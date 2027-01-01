@@ -5,7 +5,7 @@ Tested on 31 December 2026 with the reviewed page, SHA-256 `188fcde2e20982cc0582
 ## Two copies of one file
 
 1. Save the page as "Web Page, HTML only". In IPFS Desktop set CID Profile to "Modern CIDv1 (unixfs-v1-2025)" and import the file. The CID must be `bafkreiayr7g6fyqjqlgalauvlqfxjjkie54nx5poevhaxlxs5u22m6l6qq`. It contains the file's SHA-256. Your own Ethereum node returns the same file with `cast call 0x000000007B0abD51C00a2f8ECfC625d983FD1eCA "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > tacit.html`.
-2. Open `http://127.0.0.1:8080/ipfs/<CID>` in the usual browser. On 24 December, with the previous version of the page, MetaMask 13.61.1 announced itself there and WalletConnect showed its pairing code. On the saved file neither worked in Firefox 150.
+2. Open `http://127.0.0.1:8080/ipfs/<CID>` in the usual browser. On 1 January 2027 MetaMask 13.61.1 announced itself there in Firefox 150 and WalletConnect showed its pairing code. On the saved file neither worked.
 3. Open the saved file in Tor Browser.
 
 | Copy | `Origin` header that each server receives |
@@ -34,9 +34,9 @@ The rate never falls below 1. A page that refuses lower values would limit the l
 
 ## Own node
 
-1. We opened the saved file in Tor Browser 16.0.1 with "Trust only my own node" and a node on this computer. By default the page showed "Not verified" and no request reached the node.
+1. We opened the saved file in Tor Browser 16.0.1, from `archive.torproject.org`, with "Trust only my own node" and a node on this computer. By default the page showed "Not verified" and no request reached the node.
 2. We set `network.proxy.no_proxies_on` in `about:config` to `127.0.0.1:8545` and ticked LAN under Default in NoScript's options. The page showed "Verified by your node".
-3. In Chromium we loaded a saved settings file into the page opened from disk. After that the page asked only the own node and Tacit's forwarders. Until then it had asked its default endpoints.
-4. Geth 1.17.12 with `--http.corsdomain "null,http://127.0.0.1:8080"` accepted requests from both copies and refused one from another address.
+3. In Chromium we loaded a saved settings file into the page opened from disk. Once the first check had finished, the page asked only the own node and Tacit's forwarders. Until then it had asked its default endpoints.
+4. Geth 1.17.12 with `--http.corsdomain "null,http://127.0.0.1:8080"` sent the header that lets a browser read the answer to both copies and to no other address.
 
-Tor Browser clears the NoScript tick at every start. Wait until the page shows "Verified" before you load the settings. If you load them within seconds of opening the page, it can reuse its last read and show "Verified by your node" too early.
+Tor Browser clears the NoScript tick at every start. Wait until the page shows "Verified", then ten more seconds, before you load the settings. The page [reuses a read for four seconds](https://github.com/z0r0z/tacit/blob/14a7d928a515a985a41998ef601b5827820ed89b/build/tacit-v2-dapp/src/entry.js#L121). Loaded sooner, it shows "Verified by your node" without asking your node.
