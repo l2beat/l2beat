@@ -132,7 +132,7 @@ export const strk20Parties = defineParties({
     },
   },
   keyholders: {
-    who: "7/12, 3/4 and 2/4 multisigs, the auditor, the screener, StarkWare's sequencers",
+    who: "7/12, 3/4 and 2/4 multisigs, the auditor, the screener, StarkWare's sequencers, Starknet's council",
     privacy: {
       sentiment: 'bad',
       text: "The auditor key opens every user's viewing key and history. Starknet's blog says that Financial Privacy Inc holds it in an enclave and two multisigs keep backups.",
@@ -159,7 +159,7 @@ export const strk20Parties = defineParties({
       text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 and the 2/4 multisig can each stop all withdrawals at once, for example by an unlimited fee.",
       improvement: {
         to: 'warning',
-        text: 'Let users force transactions, keep their proofs valid until forcing ends and let anyone post proven Starknet blocks to Ethereum. Let only a security council of at least 8 named members, 75% of whom must sign, change the pool, any of its settings or the STRK token.',
+        text: "Let users force transactions, keep their proofs valid until forcing ends and let anyone post proven Starknet blocks to Ethereum. Let only a security council of at least 8 named members, 75% of whom must sign, change the pool, any of its settings, Starknet's core contract and its proof verifier.",
       },
       sources: [
         {
@@ -181,10 +181,10 @@ export const strk20Parties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: "Ethereum does not check the proof behind a payment. StarkWare's sequencers can accept a false one and take the pooled funds. Two multisigs can take them with an upgrade, the 7/12 at once and the 2/4 after one day.",
+      text: "StarkWare's sequencers can accept a false payment proof and take the pooled funds, since Ethereum does not check it. Two multisigs can take them by upgrading the pool, the 7/12 at once and the 2/4 after one day. Starknet's council can take them at once by changing the chain.",
       improvement: {
         to: 'warning',
-        text: "Let the proof of Starknet that Ethereum checks also cover the proof of each payment. Let only a security council of at least 8 named members, 75% of whom must sign, upgrade the pool, the STRK token, its bridge, Starknet's core contract and its proof verifier.",
+        text: "Let the proof of Starknet that Ethereum checks also cover the proof of each payment. Let only a security council of at least 8 named members, 75% of whom must sign, upgrade the pool, the STRK bridge on Ethereum, Starknet's core contract and its proof verifier.",
       },
       sources: [
         {
@@ -196,6 +196,10 @@ export const strk20Parties = defineParties({
         {
           title: 'The pool trusts the proof facts that the sequencer passes on',
           url: SNP + 'packages/privacy/src/privacy.cairo#L808-L843',
+        },
+        {
+          title: 'Who can upgrade Starknet',
+          url: 'https://ethbeat.org/layer2s/projects/starknet#permissions',
         },
         { section: 'upgrades-and-governance' },
       ],
