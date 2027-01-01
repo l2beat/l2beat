@@ -12,7 +12,7 @@ const FORCE_WITHDRAW = {
 
 export const zcashNearIntentsCompliance = definePrivacyCompliance({
   description:
-    'Intents Technology Ltd. (British Virgin Islands) screens every quote against the NEAR Intents AML portal, Binance AML, AMLBot, PureFi and TRM Labs. Its [terms](https://docs.near-intents.org/security-compliance/terms-of-service) let it delay, block or freeze bridged funds and collect IP and wallet addresses. Its reach ends at swaps in transit: shielded ZEC in the wallet is outside it. Market makers pass KYB, end users swap without an account.',
+    'Intents Technology Ltd. (British Virgin Islands) [screens quotes](https://docs.near-intents.org/security-compliance/risk-and-compliance) with its own AML portal, Binance AML, AMLBot and PureFi. TRM Labs checks those that lead to a swap. Its [terms](https://docs.near-intents.org/security-compliance/terms-of-service) let it delay, block or freeze bridged funds and collect IP and wallet addresses. Its reach ends at swaps in transit: shielded ZEC in the wallet is outside it. Market makers pass KYB, end users swap without an account.',
   disclosure: {
     tool: {
       name: 'Vizor',
@@ -29,14 +29,14 @@ export const zcashNearIntentsCompliance = definePrivacyCompliance({
   funds: [
     {
       rung: 4,
-      holders: [{ role: 'multisig', entity: 'NEAR Intents' }],
+      holders: [{ role: 'NEAR Intents multisig' }],
       text: "The NEAR Intents multisig can move the funds in a swap to any account without the user's signature, never shielded ZEC in the wallet.",
       source: FORCE_WITHDRAW,
     },
     {
       rung: 2,
       holders: [{ role: 'quote service', entity: 'Intents Technology Ltd.' }],
-      text: 'Intents Technology screens every quote and can refuse a swap before the funds enter it.',
+      text: 'Intents Technology screens quotes and can refuse a swap before the funds enter it.',
       source: TERMS,
     },
   ],

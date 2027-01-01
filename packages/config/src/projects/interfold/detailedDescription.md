@@ -27,7 +27,11 @@ Interfold governance votes count locked FOLD, FOLD bonded by ciphernode operator
 
 A second CRISP program takes ballots on the layer 2 Aztec and has run no vote yet. Its voters register an address with a [ZKPassport proof](https://github.com/theinterfold/CRISP/blob/5f3ddfd895fa968a46df8928039c913a9f62a754/extensions/aztec/contracts/crisp_aztec/src/identity.nr#L4-L15) of their ID document. Anyone who has read its chip, such as the issuing state, can link it to that address.
 
-Each voter counts by token weight or equally. With equal weights only a unanimous result reveals a choice.
+### Results
+
+Each voter counts by token weight or equally. With equal weights only a unanimous result reveals a choice. Token weights are public. A voter with more weight than an option's total did not put all of it there.
+
+The last private vote ended on 21 October 2026. The [present voting contract](https://etherscan.io/address/0x39c19c224a7B3F444a3C117605096ca9F1FC82ed#events) dates from 30 November and has run none.
 
 ### App
 

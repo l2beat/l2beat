@@ -2,7 +2,7 @@ import { definePrivacyCompliance } from '../../common/privacyCompliance'
 
 export const privacyPoolsCompliance = definePrivacyCompliance({
   description:
-    "The ASP screens each depositing address before approving its deposit, under 0xbow's own due diligence. It asks for a Proof of Association for funds withdrawn from Tornado Cash, created by this [separate app](https://tornado.0xbow.io). Every withdrawal must prove against the ASP's latest [approved list](#privacy-approved-list), so a later list can revoke an earlier approval. A deposit without approval can leave only by ragequit.",
+    "The ASP screened each depositing address before approving its deposit, under 0xbow's own due diligence. New deposits ended on 31 December 2026. For funds withdrawn from Tornado Cash it asked for a Proof of Association, created by this [separate app](https://tornado.0xbow.io). Every withdrawal must prove against the ASP's latest [approved list](#privacy-approved-list), so a later list can revoke an earlier approval. A deposit without approval can leave only by ragequit.",
   privacy: [],
   funds: [
     {

@@ -5,7 +5,7 @@ const STEALTH =
 
 export const cloakedCompliance = definePrivacyCompliance({
   description:
-    "Cloaked uses the user's IP address for sanctions and geographic checks and can refuse quotes or relays, for example for tokenized stocks. Its [terms](https://clkd.xyz/docs/terms) let it refuse to relay a transaction it believes breaks the law or the terms, and suspend an account it suspects of fraud. Incoming payments land at addresses that check nothing. A refused user moves their funds with the open recovery tool, outside the app. Its server also refuses users from restricted regions by IP address.",
+    "Cloaked [uses the user's IP address](https://www.clkd.xyz/docs/privacy) for sanctions and geographic checks and can refuse quotes or relays, for example for tokenized stocks. Its [terms](https://clkd.xyz/docs/terms) let it refuse to relay a transaction it believes breaks the law or the terms, and suspend an account it suspects of fraud. Incoming payments land at addresses that check nothing. A refused user moves their funds with the open recovery tool, outside the app.",
   privacy: [
     {
       rung: 3,

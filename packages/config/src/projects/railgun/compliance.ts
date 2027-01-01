@@ -2,7 +2,7 @@ import { definePrivacyCompliance } from '../../common/privacyCompliance'
 
 export const railgunCompliance = definePrivacyCompliance({
   description:
-    "Screening happens only offchain. A [PPoI](https://docs.railgun.org/wiki/assurance/private-proofs-of-innocence) proves that a note descends only from shields a list provider accepted. The default list checks deposits against Chainalysis's sanctions API. A list provider judges each shield once, about an hour after it. Normal broadcasters and RailOxide require a PPoI for every spend. RailOxide can only refund a blocked shield, in public, to the address that made it.",
+    "Screening happens only offchain. A [PPoI](https://docs.railgun.org/wiki/assurance/private-proofs-of-innocence) proves that a note descends only from shields a list provider accepted. The rules of the default list are not public. Railgun's documentation names Elliptic, ScamSniffer, PureFi, SlowMist and Chainalysis as its data providers. A list provider judges each shield once, about an hour after it. Normal broadcasters and RailOxide require a PPoI for every spend. RailOxide can only refund a blocked shield, in public, to the address that made it.",
   disclosure: {
     tool: {
       name: 'RailOxide',
@@ -18,11 +18,8 @@ export const railgunCompliance = definePrivacyCompliance({
   privacy: [
     {
       rung: 1,
-      text: 'There is no viewing key for the pool.',
-      source: {
-        title: 'Open list node: a shield is allowed or blocked once',
-        url: 'https://github.com/Railgun-Community/private-proof-of-innocence/blob/4b1eaf6ef19099dbfd6b43b1ca78d2ce0132a752/packages/node/src/local-list-provider.ts#L10-L61',
-      },
+      text: "There is no viewing key for the pool. Only the keys of a note's two parties open it.",
+      source: { contract: 'RailgunSmartWallet' },
     },
   ],
   funds: [
