@@ -162,11 +162,23 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Default account details and open spec tweaks',
     status: 'Open PRs',
-    body: 'EIP-8141 merged delegating an EOA to `DEFAULT_ACCOUNT` (`0x8141`) with a post-quantum key in state for one-transaction migration. Keystore Breakout #1 on December 30 leaned toward a shared Keystore (EIP-8571) without in-place mutation or `setDelegate`, preferring ERC-7562 associated-storage mempool rules while EIP vs ERC status remains open. Other open drafts cover Category Labs’ drafts for codeless EOAs (EIP-8585) and keyed-account app code (EIP-8586) deferred to the January 5 PQ-EL breakout, claiming 32-byte Keccak-256 key hashes for leanSPHINCS (PR #13074), proposer-independent mempool validation simulation (PR #13035), replacing frame state gas with reservoir gas in `hegota-devnet-2` (PR #12981, decided at ACDT #109), transaction-scoped transient storage (PR #13054), and restricting `APPROVE` to `VERIFY` frames (PR #12907).',
+    body: 'EIP-8141 merged delegating an EOA to `DEFAULT_ACCOUNT` (`0x8141`) with a post-quantum key in state for one-transaction migration. At Keystore Breakout #1 on December 30, participants broadly favored a shared Keystore (EIP-8571), while Mislav Javor backed dropping in-place mutation (still open for input), moving `setDelegate` out, and using ERC-7562 associated-storage mempool rules, with EIP vs ERC status still open. Other open drafts cover Category Labs’ drafts for codeless EOAs (EIP-8585) and keyed-account app code (EIP-8586) deferred to the January 5 PQ-EL breakout, claiming 32-byte Keccak-256 key hashes for leanSPHINCS (PR #13074), proposer-independent mempool validation simulation (PR #13035), replacing frame state gas with reservoir gas in `hegota-devnet-2` (PR #12981, decided at ACDT #109), transaction-scoped transient storage (PR #13054), and restricting `APPROVE` to `VERIFY` frames (PR #12907).',
     sources: [
       {
-        label: 'Keystore Breakout #1 (Dec 30)',
-        href: 'https://forkcast.org/calls/one-off-2361/001',
+        label: 'Keystore Breakout #1, 00:14:02',
+        href: 'https://forkcast.org/calls/one-off-2361/001#00:14:02',
+      },
+      {
+        label: 'Keystore Breakout #1, 00:35:12',
+        href: 'https://forkcast.org/calls/one-off-2361/001#00:35:12',
+      },
+      {
+        label: 'Keystore Breakout #1, 00:36:16',
+        href: 'https://forkcast.org/calls/one-off-2361/001#00:36:16',
+      },
+      {
+        label: 'Keystore Breakout #1, 00:53:10',
+        href: 'https://forkcast.org/calls/one-off-2361/001#00:53:10',
       },
       eip(8571),
       eip(8585),

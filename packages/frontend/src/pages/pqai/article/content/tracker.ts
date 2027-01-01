@@ -80,7 +80,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Introduces a transaction type where validation is handled by ordinary EVM code rather than a hardcoded secp256k1 signature. Any account, including a migrated EOA, can use it to authorize transactions with a post-quantum signature, batch calls, or have a sponsor pay gas.',
     latest:
-      'At ACDE #252 on December 29, core developers decoupled Bogotá from Heze, targeting end of Q1 or early Q2 2027 for frame transactions with spec freeze before the January 16 to 18 Lisbon interop. EIP-8141 merged public-mempool self-deployment via EIP-7997 (PR #13028), replaced declined EIP-4758 with PR #13016 so SELFDESTRUCT keeps tx.sender intact while leaving EIP-6780 unchanged elsewhere, and adopted SSZ tree hashing over RLP wire encoding (PR #12845), switching the calldata floor to 70 fixed bytes per frame plus data. hegota-devnet-1 launched December 29 on tests-hegota-devnet@v1.0.0, while devnet-2 adds 9,000-gas base cost and reservoir gas (PR #12981). Keystore Breakout #1 on December 30 leaned toward a shared Keystore (EIP-8571) without in-place mutation or setDelegate, preferring ERC-7562 associated-storage mempool rules, while EIP vs ERC status stays open. Other open drafts cover Category Labs’ default-account alternatives (EIP-8585 for codeless EOAs, EIP-8586 for keyed-account app code), 32-byte key-hash claims for leanSPHINCS (PR #13074), proposer-independent mempool validation simulation (PR #13035), transaction-scoped transient storage (PR #13054), and VERIFY-only APPROVE (PR #12907).',
+      'At ACDE #252 on December 29, core developers decoupled Bogotá from Heze, targeting end of Q1 or early Q2 2027 for frame transactions with spec freeze before the January 16 to 18 Lisbon interop. EIP-8141 merged public-mempool self-deployment via EIP-7997 (PR #13028), replaced declined EIP-4758 with PR #13016 so SELFDESTRUCT keeps tx.sender intact while leaving EIP-6780 unchanged elsewhere, and adopted SSZ tree hashing over RLP wire encoding (PR #12845), switching the calldata floor to 70 fixed bytes per frame plus data. hegota-devnet-1 launched December 29 on tests-hegota-devnet@v1.0.0, while devnet-2 adds 9,000-gas base cost and reservoir gas (PR #12981). At Keystore Breakout #1 on December 30, participants broadly favored a shared Keystore (EIP-8571), while Mislav Javor backed dropping in-place mutation (still open for input), moving setDelegate out, and using ERC-7562 associated-storage mempool rules. EIP vs ERC status stays open. Other open drafts cover Category Labs’ default-account alternatives (EIP-8585 for codeless EOAs, EIP-8586 for keyed-account app code), 32-byte key-hash claims for leanSPHINCS (PR #13074), proposer-independent mempool validation simulation (PR #13035), transaction-scoped transient storage (PR #13054), and VERIFY-only APPROVE (PR #12907).',
     sources: [
       call('acde', 245, '00:23:06'),
       call('acde', 252, '01:05:01'),
@@ -88,8 +88,20 @@ export const TRACKER_ITEMS: TrackerItem[] = [
       call('acde', 252, '01:28:51'),
       call('acdt', 109, '01:20:50'),
       {
-        label: 'Keystore Breakout #1 (Dec 30)',
-        href: 'https://forkcast.org/calls/one-off-2361/001',
+        label: 'Keystore Breakout #1, 00:14:02',
+        href: 'https://forkcast.org/calls/one-off-2361/001#00:14:02',
+      },
+      {
+        label: 'Keystore Breakout #1, 00:35:12',
+        href: 'https://forkcast.org/calls/one-off-2361/001#00:35:12',
+      },
+      {
+        label: 'Keystore Breakout #1, 00:36:16',
+        href: 'https://forkcast.org/calls/one-off-2361/001#00:36:16',
+      },
+      {
+        label: 'Keystore Breakout #1, 00:53:10',
+        href: 'https://forkcast.org/calls/one-off-2361/001#00:53:10',
       },
       eip(4758),
       eip(7997),
@@ -160,14 +172,14 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Extends EIP-7702 with an ECDSA-disabled delegation indicator set via the SETSELFDELEGATE opcode (0xA7). Unlike reversible EIP-7702 delegations, this indicator locks out the EOA’s old secp256k1 key from signing transactions while keeping smart-account delegation behavior.',
     latest:
-      'Scheduled for Bogotá at ACDE #251 on December 17, while EIP-8298 was declined. Opcode 0xA7, initcode support, and EIP-8141’s default-code set-key and set-delegate paths are live on hegota-devnet-1, letting an EOA migrate to a post-quantum key in one transaction without deploying a wallet. Keystore Breakout #1 on December 30 leaned toward keeping setDelegate separate from the shared Keystore (EIP-8571), while Category Labs’ default-account alternatives (EIP-8585 for codeless EOAs, EIP-8586 for keyed-account app code) wait for the January 5 PQ-EL breakout.',
+      'Scheduled for Bogotá at ACDE #251 on December 17, while EIP-8298 was declined. Opcode 0xA7, initcode support, and EIP-8141’s default-code set-key and set-delegate paths are live on hegota-devnet-1, letting an EOA migrate to a post-quantum key in one transaction without deploying a wallet. At Keystore Breakout #1 on December 30, Mislav Javor agreed with lightclient’s request to move setDelegate out of the shared Keystore (EIP-8571), while Category Labs’ default-account alternatives (EIP-8585 for codeless EOAs, EIP-8586 for keyed-account app code) wait for the January 5 PQ-EL breakout.',
     sources: [
       call('acde', 251, '00:42:15'),
       call('acde', 251, '01:39:21'),
       call('acde', 252, '01:34:39'),
       {
-        label: 'Keystore Breakout #1 (Dec 30)',
-        href: 'https://forkcast.org/calls/one-off-2361/001',
+        label: 'Keystore Breakout #1, 00:36:16',
+        href: 'https://forkcast.org/calls/one-off-2361/001#00:36:16',
       },
       eip(8298),
       eip(8571),
@@ -248,7 +260,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Adds execution-layer predeploy contracts and EIP-7685 requests so validator and builder withdrawal addresses can register a leanXMSS public key with proof of possession before consensus moves off BLS in Izar (EIP-8558, building on EIP-8530). 0x01 and 0x02 validators without a finalized PQ registration before Izar exit by the fork and become withdrawable no sooner than 2,048 epochs (~9 days, cut from 16,384 epochs in consensus-specs v1.7.5) after it, with later scheduled withdrawal dates preserved. Slashed validators and those already withdrawable before the fork are exempt. Starting in Heze (EIP-8365), deposits creating new 0x00 validators, including pending pre-fork deposits, are skipped and the deposited ETH is permanently lost, while existing 0x00 validators keep validating and receiving top-ups until Izar. Existing 0x00 validators must upgrade credentials before Izar: under current specs, they cannot register, cannot change credentials after Izar, and have their balances locked in state. Open draft consensus-specs#6150 proposes preserving credential updates in Izar.',
     latest:
-      'At ACDE #252 on December 29, core developers split EIP-8483 out of Bogotá into Heze’s small EL companion, tentatively around January 27, so Heze can begin processing queued registrations right after Glamsterdam. Registration and verifier contracts can be deployed earlier, planned for January 7, letting stakers queue requests before Glamsterdam activates. The acceleration followed Vitalik noting internal AI cryptanalysis pointing to weakened elliptic curves and worse impact on pairing curves like BLS, while emphasizing no feasible attack on Ethereum’s curves has been built yet. Separately, all eight consensus clients now have releases for the January 7 EIP-8560 attester-slashing pause soft fork, tracked live by ethPandaOps. On December 30 and 31, tests-heze-devnet@v4.1.0 and the heze-devnet-0 spec were published to test 46,000 queued registrations draining at activation, noting Heze remains a placeholder EL fork name. EIP-8483 clarified duplicate keys and consolidations (PR #13073, PR #13079, PR #13082), and the EF published a December 31 warning on 0x00 validators. Open PR execution-specs#4277 splits Heze from Bogotá, while the ACDT #109 CL breakout leaned toward dropping late registrations (closed consensus-specs#6104) and debated the pre-Izar cutoff (EIP-8588). leanXMSS has three staggered audits starting between December 23 and January 4.',
+      'At ACDE #252 on December 29, core developers split EIP-8483 out of Bogotá into Heze’s small EL companion, tentatively around January 27, so Heze can begin processing queued registrations right after Glamsterdam. Registration and verifier contracts can be deployed earlier, planned for January 7, letting stakers queue requests before Glamsterdam activates. The acceleration followed Vitalik noting internal AI cryptanalysis pointing to weakened elliptic curves and worse impact on pairing curves like BLS, while emphasizing no feasible attack on Ethereum’s curves has been built yet. Separately, all eight consensus clients have listed releases (including Silver’s alpha) for the January 7 EIP-8560 attester-slashing pause soft fork, tracked live by ethPandaOps. On December 30 and 31, tests-heze-devnet@v4.1.0 (noting Heze remains a placeholder EL fork name) and the heze-devnet-0 spec were published. The planned heze-devnet-0, not yet launched, targets 46,000 queued registrations draining at activation. EIP-8483 clarified duplicate keys, exiting validators, and consolidations (PR #13073, PR #13079, PR #13082), and the EF published a December 31 warning on 0x00 validators. Open PR execution-specs#4277 splits Heze from Bogotá, while the ACDT #109 CL breakout leaned toward dropping late registrations (closed consensus-specs#6104) and debated the pre-Izar cutoff (EIP-8588). leanXMSS has three staggered audits starting between December 23 and January 4.',
     sources: [
       CL_UPGRADE_JAN7_POST,
       EIP_8560_TRACKER,
@@ -314,7 +326,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     summary:
       'Replaces BLS validator attestations with hash-based leanXMSS signatures without waiting for leanVM proof aggregation. A core committee of 5,120 seats votes every epoch for fork choice and finality, while a sampled orbit of 1,024 seats also attests for scaled rewards without counting toward finality. These seat counts follow consensus-specs v1.7.5 (down from 7,168 core seats in v1.7.4), while EIP-8558’s draft still lists 6,144 and 2,048. Every active, unslashed validator remains eligible to propose blocks. Max effective balance rises 4× to 8,192 ETH, trading lower economic finality and higher small-staker reward variance for faster post-quantum protection.',
     latest:
-      'Under December 29’s CL-first fork order, Izar moves ahead of Bogotá. Fastest-case estimates target late January or early February 2027, while Lido flagged mid-February as the realistic minimum for contract and operator readiness. On the same call, Kevaundray Wedderburn noted leanXMSS key generation takes ~3 hours on a NUC or ~4 to 5 minutes on a GPU. On December 31, consensus-specs v1.7.5 cut the core committee to 5,120 seats (consensus-specs#6137), cut the unregistered withdrawal delay to 2,048 epochs (consensus-specs#6138), and left attester slashings disabled in Izar for simplicity (consensus-specs#6135), though open draft consensus-specs#6151 proposes re-enabling them. EIP-8394’s registry-backed post-quantum deposit contract draft was updated December 31 (PR #12968), with deployment constants still open. Initial Izar consensus-layer deposit handling merged December 30 (consensus-specs#6117), while separate top-up request handling remains unresolved. Following orb-devnet-1, the planned 200-node orb-devnet-2 spec builds on v1.7.5 to benchmark core sizes from 4,096 to 19,456, and developers proposed Sepolia Heze on January 12 and Sepolia Izar on January 18 ahead of ACDT #110 on January 4. Light-client verification of core votes merged as a draft EIP (EIP-8576, formerly numbered 8566), validator key rotation is drafted in EIP-8581, and leanVM released bindings-v0.27.1 on December 28.',
+      'Under December 29’s CL-first fork order, Izar moves ahead of Bogotá. Fastest-case estimates target late January or early February 2027, while Lido flagged mid-February as the realistic minimum for contract and operator readiness. On the same call, Kevaundray Wedderburn noted leanXMSS key generation takes ~3 hours on a NUC or ~4 to 5 minutes on a GPU. On December 31, consensus-specs v1.7.5 cut the core committee to 5,120 seats (consensus-specs#6137), cut the unregistered withdrawal delay to 2,048 epochs (consensus-specs#6138), and left attester slashings disabled in Izar for simplicity (consensus-specs#6135), though open draft consensus-specs#6151 proposes re-enabling them. EIP-8394’s registry-backed post-quantum deposit contract draft was updated December 31 (PR #12968), with deployment constants still open. Initial Izar consensus-layer deposit handling merged December 30 (consensus-specs#6117), while separate top-up request handling remains unresolved. Following orb-devnet-1, the planned 200-node orb-devnet-2 spec builds on v1.7.5 to benchmark core sizes from 4,096 to 19,456, and Justin Traglia plans to propose Sepolia Heze on January 12 and Sepolia Izar on January 18 at ACDT #110 on January 4. Light-client verification of core votes merged as a draft EIP (EIP-8576, formerly numbered 8566), validator key rotation is drafted in EIP-8581, and leanVM released bindings-v0.27.1 on December 28.',
     sources: [
       call('acdc', 194, '01:07:28'),
       call('acde', 252, '00:16:45'),
@@ -429,13 +441,21 @@ export const DECISIONS_DUE: DatedEvent[] = [
     date: '2027-01-07',
     title: 'EIP-8560: attester slashing pause',
     description:
-      'Standalone consensus-layer soft fork activating January 7, 2027 at 06:27:35 UTC (mainnet epoch 501,248), with Hoodi and Sepolia the same day. Pulled forward from Glamsterdam to temporarily pause automatic attester slashings while keeping proposer slashings active. All eight consensus clients have releases available, and ethPandaOps tracks validator readiness live.',
+      'Standalone consensus-layer soft fork activating January 7, 2027 at 06:27:35 UTC (mainnet epoch 501,248), with Hoodi and Sepolia the same day. Pulled forward from Glamsterdam to pause automatic attester slashings while keeping proposer slashings active. EIP-8560 specifies that the pause ends at Izar, but consensus-specs v1.7.5 keeps attester slashings disabled there (consensus-specs#6135), so no end date is settled. Open draft consensus-specs#6151 proposes restoring them in Izar. All eight consensus clients have listed releases (including Silver’s alpha), and ethPandaOps tracks validator readiness live.',
     sources: [
       CL_UPGRADE_JAN7_POST,
       EIP_8560_TRACKER,
       eip(8560),
       call('acde', 252, '00:03:38'),
       call('acdt', 109, '00:08:29'),
+      {
+        label: 'consensus-specs#6135',
+        href: 'https://github.com/ethereum/consensus-specs/pull/6135',
+      },
+      {
+        label: 'consensus-specs#6151',
+        href: 'https://github.com/ethereum/consensus-specs/pull/6151',
+      },
     ],
   },
   {
@@ -464,7 +484,7 @@ export const DECISIONS_DUE: DatedEvent[] = [
     date: '2027-01',
     title: 'Heze (CL + EIP-8483 EL companion)',
     description:
-      'Tentatively targeted around January 27, 2027 on mainnet, with Sepolia proposed for January 12 ahead of ACDT #110 on January 4. Core developers split EIP-8483 validator pre-registration out of Bogotá into Heze’s small EL companion so Heze can start processing queued registrations immediately after Glamsterdam. Registration contracts are planned to deploy earlier, around January 7. Heze also activates EIP-8365 so deposits creating new 0x00 validators, including pending pre-fork deposits, are skipped and the ETH is permanently lost, while existing 0x00 validators can still receive top-ups until Izar. heze-devnet-0 and tests-heze-devnet@v4.1.0 target the fork.',
+      'Tentatively targeted around January 27, 2027 on mainnet, with Justin Traglia planning to propose Sepolia for January 12 at ACDT #110 on January 4. Core developers split EIP-8483 validator pre-registration out of Bogotá into Heze’s small EL companion so Heze can start processing queued registrations immediately after Glamsterdam. Registration contracts are planned to deploy earlier, around January 7. Heze also activates EIP-8365 so deposits creating new 0x00 validators, including pending pre-fork deposits, are skipped and the ETH is permanently lost, while existing 0x00 validators can still receive top-ups until Izar. The planned heze-devnet-0 (not yet launched) and tests-heze-devnet@v4.1.0 target the fork.',
     sources: [
       call('acde', 252, '00:16:45'),
       call('acde', 252, '00:21:27'),
@@ -487,7 +507,7 @@ export const DECISIONS_DUE: DatedEvent[] = [
     date: '2027',
     title: 'Izar (PQ Orbit) on mainnet',
     description:
-      'No mainnet date is set, with Sepolia proposed for January 18 ahead of ACDT #110. Under the CL-first fork order, fastest-case estimates place Izar in late January or early February 2027, while Lido flagged mid-February as the realistic minimum for contract and operator readiness. consensus-specs v1.7.5 cuts the core committee to 5,120 seats and the unregistered withdrawal delay to 2,048 epochs. The planned 200-node orb-devnet-2 builds on v1.7.5 to benchmark core sizes from 4,096 to 19,456 from genesis.',
+      'No mainnet date is set, with Justin Traglia planning to propose Sepolia for January 18 at ACDT #110. Under the CL-first fork order, fastest-case estimates place Izar in late January or early February 2027, while Lido flagged mid-February as the realistic minimum for contract and operator readiness. consensus-specs v1.7.5 cuts the core committee to 5,120 seats and the unregistered withdrawal delay to 2,048 epochs. The planned 200-node orb-devnet-2 builds on v1.7.5 to benchmark core sizes from 4,096 to 19,456 from genesis.',
     sources: [
       call('acde', 252, '00:16:45'),
       call('acde', 252, '00:33:01'),
