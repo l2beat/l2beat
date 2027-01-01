@@ -2,6 +2,18 @@
 
 The Gateway takes requests directly. One address paid for its own input verification and public decryption, then received 10 USDC on Ethereum. The signature threshold has changed since that withdrawal.
 
+The Gateway's RPC is `https://rpc-zama-gateway-mainnet.t.conduit.xyz`, chain ID 261131.
+
+## Unwrap without the app
+
+We checked each of these calls, but have not run the whole chain with our own funds.
+
+1. Call `unwrap(you, you, handle)` on the [token](https://etherscan.io/address/0xe978F22157048E5DB8E5d07971376e86671672B2#code). `confidentialBalanceOf(you)` returns the handle of your full balance. Take the ID from `UnwrapRequested`.
+2. [Fund an account](#fund-a-gateway-request) on the Gateway with ETH and 0.1 ZAMA. Approve [ProtocolPayment](https://explorer.mainnet.zama.org/address/0x7E179E45E5fe0a21015Be25185363B4F2F2F7e89) for the ZAMA.
+3. Call `publicDecryptionRequest([ID], 0x00)` on [Decryption](https://explorer.mainnet.zama.org/address/0x0f6024a97684f7d90ddb0fAAD79cB15F2C888D24). It reverts with `CiphertextMaterialNotFound` until three of the five coprocessors have registered the encrypted amount.
+4. Wait for `PublicDecryptionResponse`, which holds the amount and the signatures of seven operators. [Build the proof](#reconstruct-the-proofs) from it.
+5. Call `finalizeUnwrap(ID, amount, proof)` on the token. Amounts have six decimals, also for cWETH.
+
 ## Check a caller-paid withdrawal
 
 Use the receipts below. Each number links to a transaction in that block. Compare the caller on the Gateway request with the sender on Ethereum. The operators submit the responses separately.
@@ -42,7 +54,7 @@ We tried to unwrap with no decryption operator and no coprocessor on a local for
 6. Impersonate three members of [ZamaGovMultisigB](https://etherscan.io/address/0xBc860b6a4C860C5424B84A056E53ACFb2C99a38F#code). Let them create, approve and execute a proposal that calls `mirrorKmsContextAndEpoch` with one new signer and all thresholds at 1.
 7. Sign the amount as [KMSVerifier](https://etherscan.io/address/0x77627828a55156b04Ac0DC0eb30467f1a552BB03#code) hashes it, with the extra data `0x00`. Repeat `finalizeUnwrap` with this signature. The account receives 100 USDC.
 
-- An unwrap ends only with seven of the 13 operators or with a governance multisig. The contract has no deadline and no payout in clear text.
+- An unwrap ends only with three of the five coprocessors and seven of the 13 operators, or with a governance multisig. The contract has no deadline and no payout in clear text.
 - New signers hold no share of the old key and cannot decrypt a balance. Governance has to take each amount on trust.
 - A payout that seven operators have already signed still works without them. [Anyone can submit it](#payout-from-another-address) while the contracts accept their signatures.
 
@@ -112,7 +124,7 @@ Use the following transactions from 19 December 2026. Match requests to response
 | Unwrap request | [5,022,562](https://explorer.mainnet.zama.org/tx/0x1a56cd340b33959ca6eed18292d59bb6b1c4b403d343b4de0839f3b0909af893) | [5,022,565](https://explorer.mainnet.zama.org/tx/0xdc3d9dd4790b78361deec8033e3b290dc3faeff6de7ab95f0ffca02f217a4ebd) | [unwrap](https://etherscan.io/tx/0xbbde69bf3be043f0277150d4d545c833d89350f3af7d02d2da9147df92eb0987) |
 | Public decryption | [5,022,591](https://explorer.mainnet.zama.org/tx/0xdccb709878c3a63c4287e1b918953735111c4d2445f37727b1d0e41f4caa3d1b) | [5,022,594](https://explorer.mainnet.zama.org/tx/0x7129e867a2750c91e20176ae636c3649ccc0a31296f1b5220d319e6399c7b3f4) | [finalizeUnwrap](https://etherscan.io/tx/0x5927cc098c94740cabc71870016da6a14e91f93005e976a7a50b9726387b159a#eventlog) |
 
-1. For each input, concatenate the handle count and signature count (one byte each), handles, signatures and request extra data. Preserve event order. Both proofs match the wrapper’s calldata byte for byte.
+1. Use `VerifyProofResponse` for inputs and `PublicDecryptionResponse` for payouts, the second event in each receipt. For each input, concatenate the handle count and signature count (one byte each), handles, signatures and request extra data. Preserve event order. Both proofs match the wrapper’s calldata byte for byte.
 2. Match the handle in the public decryption request to the unwrap ID. Concatenate the one-byte signature count, signatures and response extra data. The result matches the final proof. The decoded result matches the USDC transfer of 7,718,043,948 base units.
 3. Check the ZAMA transfers in the three request receipts. The same address paid all three fees. The transfer callback also emitted a reverse transfer. The logs establish proof acceptance alone. They cannot establish what the recipient kept.
 
@@ -136,7 +148,7 @@ The Gateway charges ETH for gas and ZAMA for protocol fees. One [payer](https://
 
 1. Find the Inbox on the [Gateway deployment page](https://hub.conduit.xyz/share/IZ6SRVHPIY8BfKxabWQKP). On Arbitrum One, the payer called [depositEth()](https://arbiscan.io/tx/0x47159197d96ff5ce6e2e0993b713de32374c4bff30b337bea7645c86032bad1e) with 0.005 ETH at block 525,282,468. Read message number `0x14d1` in the Inbox log.
 2. On the [Gateway deposit](https://explorer.mainnet.zama.org/tx/0x4b9efa67622991594f8802163fb49a3a52e19d11596ad005272887e87ba16b3f), compare the RPC transaction’s `requestId` with that number. The recipient matches the original sender. Its ETH balance rose by 5 × 10¹⁵ wei between blocks 4,322,033 and 4,322,034.
-3. At Arbitrum block 535,036,347 the [Inbox](https://arbiscan.io/address/0x893a8A0d0FC49cEA7d27dac7E5Ab760639A041C7#readProxyContract) returned false for both `allowListEnabled()` and `paused()`. Simulate `depositEth()` with the same value from `0x0000000000000000000000000000000000001234`. Use `eth_call` with only the sender’s ETH balance overridden to 1 ETH. The call returned 5,483. A simulation queues no message.
+3. At Arbitrum block 535,036,347 (archive RPC, for example `https://arbitrum-one.public.blastapi.io`) the [Inbox](https://arbiscan.io/address/0x893a8A0d0FC49cEA7d27dac7E5Ab760639A041C7#readProxyContract) returned false for both `allowListEnabled()` and `paused()`. Simulate `depositEth()` with the same value from `0x0000000000000000000000000000000000001234`. Use `eth_call` with only the sender’s ETH balance overridden to 1 ETH. The call returned 5,483. A simulation queues no message.
 
 ### Trace ZAMA from Ethereum
 
@@ -153,7 +165,7 @@ Check the token transfers in two later Gateway receipts. The same payer spent 0.
 Fork the [Gateway](https://explorer.mainnet.zama.org/block/5023100) at block 5,023,100 with Anvil, chain ID 31337 and the Shanghai hardfork. Use a fresh local account with test ETH.
 
 1. Give it 2.1 test [ZAMA](https://explorer.mainnet.zama.org/address/0xcE762c7FDaac795D31a266B9247F8958c159c6d4) on the fork. The balance mapping uses slot 5. Verify the balance with `balanceOf`.
-2. Call [verifyProofRequest](https://explorer.mainnet.zama.org/address/0xcB1bB072f38bdAF0F328CdEf1Fc6eDa1DF029287) with the first request’s fields except the generated ID. Without approval it reverts with `ERC20InsufficientAllowance`.
+2. Call [verifyProofRequest](https://explorer.mainnet.zama.org/address/0xcB1bB072f38bdAF0F328CdEf1Fc6eDa1DF029287) with the fields of the first request in [Reconstruct the proofs](#reconstruct-the-proofs), except the generated ID. Without approval it reverts with `ERC20InsufficientAllowance`.
 3. Approve [ProtocolPayment](https://explorer.mainnet.zama.org/address/0x7E179E45E5fe0a21015Be25185363B4F2F2F7e89) for exactly 2.1 ZAMA. Submit both input requests, then call [publicDecryptionRequest](https://explorer.mainnet.zama.org/address/0x0f6024a97684f7d90ddb0fAAD79cB15F2C888D24) with the third request’s handle array and extra data.
 4. Compare each emitted request with the original. Only the IDs changed. The fee collector gained 1, 1 and 0.1 ZAMA. The payer’s final balance was zero.
 
