@@ -21,16 +21,23 @@ describe(PartiesCell.name, () => {
     } as const,
   }))
 
-  function description(isUnderReview: boolean) {
-    const html = renderOnServer(
+  function render(isUnderReview: boolean) {
+    return renderOnServer(
       <PartiesCell
+        projectName="Railgun"
         href="/project"
         values={values}
         isUnderReview={isUnderReview}
       />,
     )
-    return getTooltipTriggerDescription(html).text
   }
+  function description(isUnderReview: boolean) {
+    return getTooltipTriggerDescription(render(isUnderReview)).text
+  }
+
+  it('names the project in its link', () => {
+    expect(render(false)).toInclude('aria-label="Railgun Sovereignty"')
+  })
 
   it('includes all five ratings and reasons in the server-rendered HTML', () => {
     const text = description(false)
@@ -43,12 +50,9 @@ describe(PartiesCell.name, () => {
   it('shows each power even when the worst one hides an incomplete review', () => {
     const text = description(false)
     for (const label of [
-      'Privacy',
-      'Liveness',
-      'Safety',
-      'Low risk',
-      'Not reviewed',
-      'Limited risk',
+      'Privacy: Low risk.',
+      'Liveness: Not reviewed.',
+      'Safety: Limited risk.',
     ]) {
       expect(text).toInclude(label)
     }

@@ -19,6 +19,8 @@ import {
 } from './partyDetails'
 
 interface Props {
+  /** Names the link, e.g. "Railgun Sovereignty". */
+  projectName: string
   isUnderReview: boolean
   iconClassName?: string
   linkClassName?: string
@@ -30,6 +32,7 @@ interface Props {
 
 /** The Sovereignty rosette, linking to its section on the project page. */
 export function PartiesCell({
+  projectName,
   values,
   scope,
   href,
@@ -42,7 +45,7 @@ export function PartiesCell({
       <TooltipTrigger asChild disabledOnTouch>
         <TableLink
           href={`${href}#${PARTIES.sectionId}`}
-          aria-label={PARTIES.title}
+          aria-label={`${projectName} ${PARTIES.title}`}
           className={linkClassName}
         >
           <PizzaRosetteIcon
@@ -100,7 +103,9 @@ function PowerTable({ values }: { values: PartyRosetteValue[] }) {
               const risk = value.powers[property]?.sentiment ?? 'neutral'
               return (
                 <td key={property} className="pt-2.5 text-center">
-                  <span className="sr-only">{PARTY_RISK[risk]}</span>
+                  <span className="sr-only">
+                    {`${PARTY_PROPERTIES[property]}: ${PARTY_RISK[risk]}. `}
+                  </span>
                   {risk === 'UnderReview' || risk === 'neutral' ? (
                     <span aria-hidden="true" className="text-secondary">
                       {risk === 'UnderReview' ? '?' : '–'}

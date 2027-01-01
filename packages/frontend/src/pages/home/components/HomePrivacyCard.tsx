@@ -76,6 +76,7 @@ export function HomePrivacyCard({
             middle: true,
             cell: (protocol) => (
               <PartiesCell
+                projectName={protocol.name}
                 values={protocol.parties}
                 href={protocol.href}
                 isUnderReview={protocol.isUnderReview}
