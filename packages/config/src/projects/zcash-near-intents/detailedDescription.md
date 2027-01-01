@@ -24,6 +24,12 @@ The library that creates these addresses warns that its method [still needs a cr
 
 Vizor gives each swap [two hours](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L22) from the quote. If it is not done by then, [the refund starts](https://docs.near-intents.org/api-reference/oneclick/request-a-swap-quote). ZEC returns to the reserved address, other assets to the refund address you entered. If ZEC is missing, open Learn more under Enhance swap privacy in the settings and run Check swap history. If the money is still missing, write to support@vizor.cash.
 
+### Recovery
+
+Save the secret passphrase of 24 words and the [birthday height](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/src/features/settings/screens/settings_seed_phrase_screen.dart#L1247) shown with it. Other Zcash wallets, such as [Zkool](https://github.com/hhanh00/zkool2/blob/7cb233f6/README.md?plain=1#L13), restore your normal address from them.
+
+Swap payouts go to one-time addresses, which those wallets do not find. Vizor finds them only through a [private query server](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/docs/near-swap-receiving.md?plain=1#L50) of Valar Group or Zcash Labs. If both stop, someone has to run the [public code](https://github.com/valargroup/wallet-pir) and you enter that server as Custom. After a restore, turn on Enhance swap privacy or run Check swap history, or such payouts [can stay missing](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/docs/near-swap-receiving.md?plain=1#L28).
+
 ### Network
 
 A block server (lightwalletd) sends Vizor the blocks and broadcasts your payments. Private queries go to a second server, run by [Valar Group or Zcash Labs](https://github.com/valargroup/wallet-pir-config/blob/0d7f1ff2cea1a5c2760f6c59ea55b1b42ac000de/prod/dynamic-wallet-pir-config.json). Its experimental private information retrieval (PIR) hides the transparent address or transaction you look up. By default Vizor picks both servers by speed. Zcash Labs can then hold both roles. A custom endpoint [fixes the block server](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/src/core/config/rpc_endpoint_config.dart#L353-L362).

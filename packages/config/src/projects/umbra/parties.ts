@@ -70,10 +70,10 @@ export const umbraParties = defineParties({
     who: "ScopeLift's indexer, API and Alchemy endpoint, the wallet's RPC provider",
     privacy: {
       sentiment: 'bad',
-      text: "ScopeLift's indexer learns your registered address. In the same session its API learns the address you withdraw to. The chain shows which payment went there.",
+      text: "ScopeLift's servers see your registered address and the address you withdraw to in one session. The chain shows which payment went there. ScopeLift then knows that it is yours.",
       improvement: {
         to: 'good',
-        text: "Send every read and broadcast through an RPC the user sets and download all announcements without naming the registered address. Drop Reown's address lookup and the Gitcoin check that sends ScopeLift the withdrawal address.",
+        text: "Send every read and broadcast through an RPC the user sets, as the app already scans when the indexer fails. Download all announcements without naming the registered address. Drop Reown's address lookup and the Gitcoin check that sends ScopeLift the withdrawal address.",
       },
       sources: [
         {
@@ -185,6 +185,10 @@ export const umbraAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Register',
     text: 'Open Setup in the app and choose "Setup account" weeks before you receive your first payment. A payment soon after a registration points to the new account.',
+  },
+  {
+    name: 'Receive',
+    text: 'Give payers your registered address or its ENS name. Ask a new payer for a small first payment and wait until the app shows it.',
   },
   {
     name: 'Withdraw',

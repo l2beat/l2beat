@@ -278,7 +278,7 @@ Generated with discovered.json: 0xf77fdf569ab172a6d7c0bda1eb7d49051d03ef75
 
 ## Description
 
-7702 delegation.
+The account that receives collected tolls switched to a smart account. The toll is zero.
 
 ## Watched changes
 

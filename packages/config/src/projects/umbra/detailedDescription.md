@@ -21,7 +21,7 @@ Your own node can replace your wallet's RPC provider, which could otherwise quot
 
 ### Recovery
 
-The app reads payments from your wallet's RPC when the indexer fails. Advanced mode shows the private key of each payment, which any wallet can import. Without the app, [a script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/umbra/verificationSteps-recovery.md#withdraw-with-only-an-rpc) finds your payments through a public RPC and derives their keys in minutes.
+Save the phrase of the wallet you registered with. Its signature gives the key of every payment. The app reads payments from your wallet's RPC when the indexer fails. Advanced mode shows the private key of each payment, which any wallet can import. Without the app, [a script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/umbra/verificationSteps-recovery.md#withdraw-with-only-an-rpc) finds your payments through a public RPC and derives their keys in minutes.
 
 You can also build the reviewed source with your own RPC endpoints, a WalletConnect project ID and L2 subgraph URLs. Leave the indexer URL empty. Stop walletconnect.org and web3modal.org with a content blocker and use an [IP-hiding route](/publications/privacy-methodology#routes). The ratings cover the hosted app.
 

@@ -134,7 +134,7 @@ export const tacitPay: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger for ETH with private transfers, immutable contracts and an app stored on Ethereum.',
+      'Hold ETH in a shielded balance on Ethereum and pay other users privately. The contracts are immutable and each app version is stored on Ethereum.',
     detailedDescription: readProjectMarkdown(
       'tacit-pay',
       'detailedDescription',
@@ -305,7 +305,7 @@ export const tacitPay: BaseProject = {
         'The pool, router and verifier are immutable and have no owner.',
       ],
       missing: [
-        "One party could have made 175 of the 176 trusted setup contributions, since only one is tied to a public account. With that contributor's secret too, it could forge proofs and drain the pool.",
+        "One party could have made 175 of the 176 trusted setup contributions, since only one is tied to a public account. If it also had that contributor's secret, it could forge proofs and drain the pool.",
         'No audit covers the pool, its router or its circuit.',
         'No circuit breaker or limit caps what a forged proof could take.',
       ],

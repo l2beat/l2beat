@@ -247,7 +247,7 @@ export const zkapi: BaseProject = {
       },
     ],
     software:
-      "The browser app and the local client zkapi-clientd have public source and build instructions. The hosted app does not rebuild from that source. No rebuild confirms the local client's releases or the stations.",
+      "The browser app and the local client zkapi-clientd have public source and build instructions. The hosted app adds a private layer for sign-in and analytics and does not rebuild from that source. No rebuild confirms the local client's releases or the stations.",
     attributes: [PRIVACY_ATTRIBUTES.zk, PRIVACY_ATTRIBUTES.anyAmount],
     promise: {
       protects: 'linkage',

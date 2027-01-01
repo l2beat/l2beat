@@ -101,8 +101,8 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         sentiment: 'bad',
         text: "Hinkal's enclave holds a key that opens every note. The wallet accepts any enclave that Hinkal runs, whatever its code. The relayers learn which notes each payment spends.",
         improvement: {
-          to: 'good',
-          text: "Make proving on the device the default. Stop encrypting notes to the enclave's key and stop naming spent notes and accounts to Hinkal. Let users set their own RPC and hide their IP through a built-in network.",
+          to: 'warning',
+          text: 'Run enclave code that anyone can rebuild, with a new key made inside, and let the wallet accept only that code. Name spent notes and accounts to no other server and let users set their own RPC. Green takes proving on the device by default, without notes encrypted to the enclave, and a built-in network that hides the IP address.',
         },
         sources: [
           {
@@ -250,7 +250,7 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Back up',
-    text: "Save the two [files for a withdrawal](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#files-to-save) (41 MB) from Hinkal's server. With them and your phrase a script can withdraw if that server stops.",
+    text: "Save the two [files for a withdrawal](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#files-to-save) (41 MB) from Hinkal's server. With them, your phrase and a script of your own you can withdraw if that server stops.",
   },
   {
     name: 'Shield',
@@ -267,6 +267,6 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Check on [Etherscan](https://etherscan.io/address/0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4) that the pool has new transactions since your deposit. ${A.commonAmounts} Use Private Send with the gas fee in ETH to pay a fresh address of a separate wallet. Unshield pays only accounts of this wallet.`,
+    text: `Check on [Etherscan](https://etherscan.io/address/0x7cb60446d7635C68EDf1c568cac74A1f98c1Cfa4) that the pool has new transactions since your deposit. ${A.commonAmounts} Use Private Send with the gas fee in ETH to pay a fresh address of a separate wallet, since Unshield pays only accounts of this wallet.`,
   },
 ]

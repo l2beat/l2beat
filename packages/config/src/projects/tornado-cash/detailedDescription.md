@@ -21,6 +21,10 @@ Gateways like eth.limo also serve the app. A gateway can change the page and see
 
 You can withdraw through a listed relayer without connecting a wallet. The app's lists end on 18 December 2025. Newer deposits, the relayer list and statistics come from The Graph, an indexing service, even with your own RPC endpoint.
 
+### Recovery
+
+Save each note and a copy of [Tornado CLI](https://github.com/tornado-dao/tornado-cli/tree/dcfa120d172d2dce4b543f9febe49b6b1c807c03). With both and an Ethereum node that serves old logs you can [withdraw](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-recovery.md#with-tornado-cli-and-an-ethereum-node) without the app, The Graph and the relayers. The receiving address sends the withdrawal and needs some ETH for gas first. Take that ETH from a source without a link to you.
+
 ### Fees
 
 The pools charge no fee. Relayers take their fee from the withdrawal. Each withdrawal through a registered relayer also moves part of the relayer's TORN stake to TORN stakers. Voters set the rate.

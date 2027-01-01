@@ -87,7 +87,7 @@ export function privacyBoostParties(v: {
       liveness: {
         sentiment: 'bad',
         verdict: 'lock funds',
-        text: "The wallet works only while Sunnyside Labs' server and Alchemy answer, with no setting to replace either. Leaving without them takes your own software and a proving key that we found only on the company's server. It also publishes your account.",
+        text: "The wallet works only while Sunnyside Labs' server and Alchemy answer, with no setting to replace either. Without them no released app can use your recovery phrase. A forced withdrawal takes your own software and a proving key that we found only on the company's server.",
         improvement: {
           to: 'good',
           text: 'Let anyone submit epochs to the pool, for example through a forwarder contract on its relay list. Publish a release on IPFS that ships the proving keys and syncs, proves and submits through any RPC.',
@@ -140,11 +140,11 @@ export function privacyBoostParties(v: {
       who: `Sunnyside Labs' enclave and relay, ${v.adminMultisig} admin and ${v.operatorMultisig} operator multisigs, Base's upgrade multisig`,
       privacy: {
         sentiment: 'bad',
-        text: `Sunnyside Labs' enclave, whose code is unpublished, reads every transfer and note. The contracts accept transfers only from the company's relay. The ${v.adminMultisig} multisig can appoint auditors who can read past payments too.`,
+        text: `Sunnyside Labs' enclave, whose code is unpublished, reads every transfer and note. The contracts accept transfers only from the company's relay. The ${v.adminMultisig} multisig can appoint auditors, none today, who can read past payments too.`,
 
         improvement: {
           to: 'warning',
-          text: 'Publish enclave code that anyone can rebuild, prove that it runs and create a new key inside it. Delay every admin multisig change by 7 days and let new versions and auditors read only payments made 7 days after their announcement.',
+          text: 'Publish enclave code that anyone can rebuild, prove that it runs and create a new key inside it. Delay every admin multisig change by 7 days. Let new enclave versions and auditors read only payments made 7 days after their announcement.',
         },
         sources: [
           {
@@ -183,7 +183,7 @@ export function privacyBoostParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${v.adminMultisig} multisig can upgrade the pool at once and take the pooled funds. The pool runs on the rollup Base. Its security council and Coinbase can together do the same through a change of the chain. Without the relay you leave only with your own software, after ${v.delay}.`,
+        text: `The ${v.adminMultisig} multisig can upgrade the pool at once and take the pooled funds. The pool runs on the rollup Base. Base's security council and Coinbase can together take the funds by changing the chain. Without the relay you leave only with your own software, after ${v.delay}.`,
 
         improvement: {
           to: 'warning',

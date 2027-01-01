@@ -137,7 +137,7 @@ export const privacyPoolsV2: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger with private transfers, swaps and Aave yield, where only deposits that 0xbow approves can be spent privately.',
+      'Hold ETH and tokens in a shielded balance, pay other users privately, swap and earn with Aave. Only deposits that 0xbow approves can be spent privately.',
     detailedDescription: readProjectMarkdown(
       'privacy-pools-v2',
       'detailedDescription',
@@ -151,6 +151,15 @@ export const privacyPoolsV2: BaseProject = {
     badges: [],
   },
   milestones: [
+    {
+      // Posted 09:42 UTC. The post says itself that it gives no evidence.
+      title: 'Researcher urges users to withdraw',
+      url: 'https://x.com/drakefjustin/status/2138571461627420929',
+      date: '2026-12-31T00:00:00Z',
+      description:
+        'Justin Drake posts a personal call to leave BN254 pools. He gives no public evidence.',
+      type: 'disclosure',
+    },
     {
       // v1 took no new deposits from 17:24 UTC. Website v1.10.1 (16:11 UTC)
       // added "Move from v1", which v1.11.0 calls "Migrate from v1". The second

@@ -109,7 +109,7 @@ export const strk20Parties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: 'Your signature fixes recipient, amount and fee, but never expires. If Starknet Holdings answers that its prover is busy, Bramble signs the payment again, up to three tries in total. If it also changes the list of your notes, each try spends different ones and it can execute all three.',
+      text: 'Your signature fixes recipient, amount and fee, but never expires. If Starknet Holdings answers that its prover is busy, Bramble signs the payment again, up to three tries in total. If it also changes the list of your notes, each try spends different notes. It can then execute all three.',
       improvement: {
         to: 'good',
         text: "Let every retry, including the app's own, spend the same notes as the first try.",
@@ -135,10 +135,10 @@ export const strk20Parties = defineParties({
     who: "7/12, 3/4 and 2/4 multisigs, the auditor, the screener, StarkWare's sequencers",
     privacy: {
       sentiment: 'bad',
-      text: "The auditor key opens every user's viewing key and history. Starknet's blog says that Financial Privacy Inc holds it and two multisigs keep backups. The 7/12 multisig can also replace the key at once.",
+      text: "The auditor key opens every user's viewing key and history. Starknet's blog says that Financial Privacy Inc holds it in an enclave and two multisigs keep backups. The 7/12 multisig can also replace the key at once.",
       improvement: {
         to: 'warning',
-        text: 'Stop encrypting viewing keys and user addresses to the auditor and let users replace their viewing key. Let only a security council that meets Stage 1 change the pool.',
+        text: 'Stop encrypting viewing keys to the auditor. Or keep that key, without backups, only in an enclave whose code anyone can rebuild and which opens only payments made 7 days after a public notice. Let users replace their viewing key. Let only a security council that meets Stage 1 change the pool.',
       },
       sources: [
         {
@@ -184,7 +184,7 @@ export const strk20Parties = defineParties({
       text: "Ethereum does not check the proof behind a payment. StarkWare's sequencers can accept a false one and take the pooled funds. Two multisigs can take them with an upgrade, the 7/12 at once and the 2/4 after one day.",
       improvement: {
         to: 'warning',
-        text: "Let Ethereum's proof of Starknet cover the proof behind each payment. Let only a security council that meets Stage 1 upgrade the pool.",
+        text: 'Let the proof of Starknet that Ethereum checks also cover the proof of each payment. Let only a security council that meets Stage 1 upgrade the pool.',
       },
       sources: [
         {

@@ -168,9 +168,9 @@ export const fluidkeyParties = (v: {
     },
     codebreaker: {
       privacy: futureBreak({
-        text: "A wallet's first transaction publishes its public key. Breaking the curve secp256k1 then opens every account with such a sign-in wallet, since a program can try all PINs. We cannot tell whether 1,000 of the 4,700 accounts would remain to hide you.",
+        text: "A wallet's first transaction publishes its public key. Breaking the curve secp256k1 then opens every account with such a sign-in wallet, since a program can try all PINs. We cannot tell whether 1,000 of the 4,700 accounts would stay closed and hide you.",
         improvement:
-          'Give new accounts a random 128-bit code instead of the four-digit PIN, mark their onchain score and let SARA accept the code. Reach 1,000 marked accounts.',
+          'Give new accounts a random 128-bit code instead of the four-digit PIN and let SARA accept it. Mint a separate score token to accounts that use it and reach 1,000 of them.',
         sources: [
           {
             title:

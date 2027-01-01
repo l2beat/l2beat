@@ -11,12 +11,21 @@
       "severity": "MEDIUM",
       "type": "PERMISSION",
       "permissions": [
-        { "type": "act" },
+        { "type": "act", "delay": "{{ownerExecutionDelay}}" },
         {
           "type": "interact",
           "description": "grant or revoke delegated caller permissions and transfer ownership of the Delegator."
         }
       ]
+    },
+    "ownerExecutionDelay": {
+      "description": "Seconds from the call of a vote until the owner, the Voting contract, can execute it through this contract.",
+      "handler": {
+        "type": "call",
+        "address": "{{ owner }}",
+        "method": "function EXECUTION_START_OFFSET() view returns (uint256)",
+        "args": []
+      }
     },
     "$delegatedPermissionsRaw": {
       "description": "Internal raw delegated permission map keyed by caller, reconstructed from GrantPermission and RevokePermission events before filtering out callers with no remaining permissions.",

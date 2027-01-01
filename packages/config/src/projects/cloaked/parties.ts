@@ -36,7 +36,7 @@ export const cloakedParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: "About 7,000 addresses have paid Cloaked's fee on five chains. Each payment uses a new address, and ten count as one user. Any of these users could own your address.",
+      text: "About 7,000 addresses have paid Cloaked's fee on five chains. We count ten as one user, since each payment uses a new address. Any of these users could own your address.",
       improvement: CROWD,
       sources: [FEE_PAYERS],
     },
@@ -108,7 +108,7 @@ export const cloakedParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed and execute it later. A second try from another address then pays twice. One from the same address can too, because the vault does not check the sequence number.',
+      text: 'The vault signs only the recipient and amount you entered. Cloaked can report a send as failed and execute it later. A second try from another address then pays twice. A second try from the same address can too, because the vault does not check its sequence number.',
       improvement: {
         to: 'good',
         text: 'Let the vault sign a second try only from the same address with the sequence number of the first.',
@@ -204,7 +204,7 @@ export const cloakedAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Check',
-    text: 'If a send shows as failed, look up its sending address on a block explorer. If the funds are still there, send again from that address only. Once it is empty, the first send can no longer go through.',
+    text: 'If a send shows as failed, look up its sending address on a block explorer. If the funds are still there, send again from that address only. Check that this empties the address, which stops the first send.',
     outside: true,
   },
 ]

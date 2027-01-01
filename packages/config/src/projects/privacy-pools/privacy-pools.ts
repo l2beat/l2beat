@@ -106,6 +106,15 @@ export const privacyPools: BaseProject = {
   },
   milestones: [
     {
+      // Posted 09:42 UTC. The post says itself that it gives no evidence.
+      title: 'Researcher urges users to withdraw',
+      url: 'https://x.com/drakefjustin/status/2138571461627420929',
+      date: '2026-12-31T00:00:00Z',
+      description:
+        'Justin Drake posts a personal call to leave BN254 pools. He gives no public evidence.',
+      type: 'disclosure',
+    },
+    {
       // The multisig raised minimumDepositAmount to 1,000,000 ETH and to
       // similar amounts in ten other pools in block 26751730 (17:24 UTC, tx
       // 0x854d103f…76fe), and in DAI, BOLD and USD1 in block 26752303 (19:19

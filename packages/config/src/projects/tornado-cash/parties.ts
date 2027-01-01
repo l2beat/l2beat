@@ -163,7 +163,7 @@ export function tornadoCashParties(governanceDelay: number) {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'Breaking Baby Jubjub, the curve behind the deposits, rules out most deposits for a given withdrawal. About 3,800 of the 26,000 depositing addresses remain. A note backup stored onchain opens completely.',
+        text: 'Whoever breaks Baby Jubjub, the curve behind the deposits, can rule out most deposits as the source of a withdrawal. About 3,800 of the 26,000 depositing addresses remain. A note backup stored onchain opens completely.',
         sources: [
           {
             title: 'Share of deposits that still fit',
@@ -203,7 +203,7 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
     },
     {
       name: 'Withdraw',
-      text: `Open \`${address}\` in ${toolLink('torBrowser')} without a wallet and paste one note. If the app says "There is no related deposit", stop and try again another day. Otherwise withdraw to a fresh address in a separate wallet.`,
+      text: `Open \`${address}\` in ${toolLink('torBrowser')} without a wallet and paste one note. If the app says "There is no related deposit", stop and try again another day with the same note. Otherwise withdraw to a fresh address in a separate wallet.`,
     },
     {
       name: 'Switch relayer',

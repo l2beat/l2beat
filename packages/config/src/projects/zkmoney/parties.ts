@@ -15,10 +15,11 @@ export const zkmoneyParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 50 users could have made the same 200 DAI refund, and each further refund can lower that. A refund pays out your whole balance. Without private payments before it, the amount can match your deposit alone.',
+      text: 'About 50 users could have made the same 200 DAI refund. Each further refund can lower that. A refund pays out your whole balance. Without private payments before it, the amount can match your deposit alone.',
       sources: [
         {
-          title: 'Depositors with at least 200 DAI left, block 26,754,032',
+          title:
+            'Depositors of at least 200 DAI without visible refunds, block 26,754,032',
           url: `${VERIFICATION}verificationSteps-anonymity.md`,
           checked: '2027-01-01',
         },
@@ -63,7 +64,7 @@ export const zkmoneyParties = defineParties({
     who: "Aztec Labs' services, Predicate, Alchemy and XMTP",
     privacy: {
       sentiment: 'bad',
-      text: 'Aztec Labs can make Desktop send it your notes and refund address. Its unsigned v5 list names the contract that tells Desktop which key belongs to an enclave. Desktop has no switch to keep that list fixed.',
+      text: 'Aztec Labs can make Desktop send it your notes and refund address. Desktop asks a contract which key belongs to an enclave. Aztec Labs names that contract in an unsigned list. Desktop has no switch to keep that list fixed.',
       sources: [
         {
           title: 'Desktop loads the v5 list at every start',
@@ -228,6 +229,6 @@ export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Refund',
-    text: `Paste the address of a new wallet that holds 0.005 ETH for gas from a source without a link to you. Desktop then opens a page in your usual browser, where the extension of that wallet sends the refund. If the app says "Couldn't verify this address", reconnect the IP-hiding route for another exit.`,
+    text: `Paste the address of a new wallet that holds 0.005 ETH for gas from a source without a link to you. Desktop then opens a page in your usual browser, where the extension of that wallet sends the refund. If the app says "Couldn't verify this address", reconnect the IP-hiding route to get another IP address.`,
   },
 ]

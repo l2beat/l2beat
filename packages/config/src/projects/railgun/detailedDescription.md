@@ -29,9 +29,9 @@ RailOxide swaps through [CoW Protocol](https://docs.cow.fi/). Each swap uses a f
 
 An order publishes the nullifiers of its notes before it fills. If it never fills, a later spend of those notes is linked to it.
 
-### Exits
+### Recovery
 
-If RailOxide or its screening list disappears, [a script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-recovery.md#withdraw-from-the-command-line) with Railgun's released library rebuilds your notes from the recovery phrase and Ethereum's logs. It then withdraws them. The account that submits the transaction is public. Gas paid from the wallet that shielded can link it to the unshield.
+Save the recovery phrase. If RailOxide or its screening list disappears, [a script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-recovery.md#withdraw-from-the-command-line) with Railgun's released library rebuilds your notes from the recovery phrase and Ethereum's logs. It then withdraws them. The account that submits the transaction is public. Gas paid from the wallet that shielded can link it to the unshield.
 
 ### Fees
 
