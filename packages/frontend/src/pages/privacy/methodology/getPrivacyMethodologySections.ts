@@ -49,7 +49,7 @@ const PARTY_EXAMPLES: Record<PartyId, { red: string; better: string }> = {
     better: `Give up the role. Or delay every change by the time an exit takes plus ${NOTICE_DAYS.green} days, or plus ${NOTICE_DAYS.yellow} for yellow.`,
   },
   codebreaker: {
-    red: 'Withdrawals rest on proofs over the insecure BN254 curve.',
+    red: 'Withdrawals rest on proofs over the BN254 curve, which counts as insecure.',
     better:
       'Use proofs that rest on hashes. Draw viewing keys at random instead of deriving them from a wallet signature.',
   },
@@ -96,7 +96,7 @@ export function getPrivacyMethodologySections() {
         '**Stop you**: The party can stop the action, a question of liveness. Your funds can still leave, if only in public.',
         '**Lock funds**: The party can stop the action and close every way out.',
         '**Question mark**: We have not rated this power yet.',
-        '**Dash**: This power does not apply. Public has only a privacy rating. App and Codebreaker have no liveness rating.',
+        '**Dash**: This power does not apply, or the app promises no privacy. Public has only a privacy rating. App and Codebreaker have no liveness rating.',
       ]),
       heading(3, 'Limits'),
       'Every rating starts at red. It is green if we can show that the party does not have the power, for example because your app refuses a false answer. Otherwise a limit can lift it. For each way to do harm, the strongest limit we can verify counts. Across several ways, the worst colour counts. A future break has its own rule under Cryptography.',
@@ -115,7 +115,7 @@ export function getPrivacyMethodologySections() {
           ],
           [
             '**Reach**: The party gets only a part.',
-            'One lost payment. Clues that only narrow down a hidden amount or vote. A single pause of at most 30 days. A stop of new deposits while everything else goes on.',
+            'One lost payment. Clues that only narrow down a hidden amount or vote. A single pause of at most 30 days. A stop of new deposits or incoming payments while everything else goes on.',
             'Never.',
           ],
           [
@@ -135,24 +135,24 @@ export function getPrivacyMethodologySections() {
       'Each page names one action, network and asset. We follow it from a released app to settlement. A feature is out of scope if you get the same result without it.',
       'Your device, browser and separate wallet work as they should. Ethereum includes your transactions and its signatures hold today. Only known flaws that are still live count.',
       heading(4, 'Parties'),
-      'Each power counts under its source. A service or website that refuses you, disappears or publishes what it receives counts under Servers. Withholding a signature or picking your crowd counts under Keyholders if the contracts enforce it.',
-      'Providers you can choose from count as one party. We combine what one operator learns in different roles. Companies that the steps separate also count as one, unless their owners are known and different. Then the page says what they could learn together.',
+      'Each power counts under its source. A service or website that refuses you, disappears or publishes what it receives counts under Servers. Withholding a signature or picking your crowd counts under Keyholders if the contracts enforce it. An enclave whose signature the contracts demand counts there too, what it reads included.',
+      'Providers you can choose from count as one party, websites included. We combine what one operator learns in different roles. Companies that the steps separate also count as one, unless their owners are known and different. Then the page says what they could learn together.',
       'A party outside the project counts if the contracts build in its power or the app leaves you no alternative. A token issuer that counts is a keyholder.',
       heading(4, 'Way around'),
       'Ordinary effort covers released apps and their settings, an unlinked wallet with ETH for gas, a hash check and a local Ethereum or IPFS node. Substantial effort covers other command-line use, contract calls, exported keys, your own software and a system-wide IP-hiding route.',
-      "Another app for the same contracts counts. A competing service or an exit alone does not. The way must not reveal what the app hides or hand your keys to a website. A way around a leak or a false value counts only if the page's steps take it every time.",
+      "Another app for the same contracts counts. A competing service or an exit alone does not. A role stays open to anyone if the only company in between is a cloud provider that serves everybody. The way must not reveal what the app hides or hand your keys to a website. A way around a leak or a false value counts only if the page's steps take it every time.",
       heading(4, 'Time'),
-      'The time to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days it takes to leave without help, using the longest wait of the last year. A sale to someone else is no exit. A ten-day delay with a four-day withdrawal leaves six days and stays red. An exit in public counts for safety only.',
+      'The time to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days it takes to leave without help, using the longest wait of the last year. An exit within a day counts as zero. We also subtract any pause that can start without the same notice. A sale to someone else is no exit. A ten-day delay with a four-day withdrawal leaves six days and stays red. An exit in public counts for safety only.',
       heading(4, 'Reach'),
-      'One lost payment or one tested guess about you is yellow if you would notice it before the next. The loss may not exceed the payment you are making. A leak, a change you cannot see, an open token approval or a website that can ask for any signature has no such limit. A clue about who paid is rated by the crowd that remains.',
+      'One lost payment or one tested guess about you is yellow if you would notice it before the next. The loss may not exceed the payment you are making. Your whole balance is more than one payment. A leak, a change you cannot see, an open token approval or a website that can ask for any signature has no such limit. A clue about who paid is rated by the crowd that remains.',
       heading(4, 'Check'),
       'A check counts only for what it verifies itself. A security council counts if the harm needs its signatures, not if your rescue does. Your own check of what you sign earns yellow if your wallet shows the full effect. A trusted setup also needs an open ceremony and identified contributors, as our [risk framework](#trusted-setup) defines them. The weaker of two phases counts.',
       heading(4, 'Cryptography'),
-      'No known attack breaks an established elliptic curve today. A future break leaves safety green, since you can move your funds before it. It makes privacy yellow if it would open the record of your payments or leave fewer than 1,000 users to hide you. Proofs and records on hashes alone survive it. A trusted setup is rated by the limit Check.',
-      `The BN254 curve is an exception, since the Ethereum Foundation [advises](${BN254_ADVISORY.url}) treating it as insecure. A protection that rests only on proofs over it is red.`,
+      'No known attack breaks the elliptic curves in use today, with one exception. A future break leaves safety green, since you can move your funds before it. It makes privacy yellow if it would open the record of your payments or open so many other accounts that fewer than 1,000 users remain to hide you. Proofs and records on hashes alone survive it. A trusted setup is rated by the limit Check.',
+      `The exception is the BN254 curve, since the Ethereum Foundation [advises](${BN254_ADVISORY.url}) treating it as insecure. A protection that rests only on proofs over it is red under Codebreaker.`,
       heading(4, 'Crowd'),
-      'The crowd is the number of separate users who could have made the same payment of 0.1 ETH or 200 dollars. If the app hides the recipient, it is the number who could own the address. Their payment or address must look like yours in token, fee and wallet format. Fake deposits and users who took their own deposit back do not count.',
-      'An address counts as one user unless the chain ties several together. If the chain shows only payments or one-time addresses, every ten count as one user.',
+      'The crowd is the number of separate users who could have made the same payment of 0.1 ETH or 200 dollars. If the app hides the recipient, it is the number who could own the address. Their payment or address must look like yours in token, fee and wallet format. Fake deposits and users who took at least 90% of their deposit back do not count. If the chain splits a pool, we count the part that a new deposit joins. In a vote, the crowd is every voter whose choice the result leaves open.',
+      'An address counts as one user unless the chain ties several together, for example by the personal wallet that first funded them. If the chain shows only payments or one-time addresses, every ten count as one user.',
       'A small crowd counts once: under Servers if only a server can see it, otherwise under Public. A party that picks your crowd is red, since it can shrink it to you alone.',
     ]),
     // A raw heading, since markdown headings render without an id to link.
@@ -191,7 +191,7 @@ export function getPrivacyMethodologySections() {
     referenceApp: joinBlocks([
       // A raw heading, since markdown headings render without an id to link.
       `<h2 id="${PRIVACY_REFERENCE_APP_ANCHOR}">Reference app</h2>`,
-      'We rate the released app that reveals the least while completing the action.',
+      'We rate the released app that reveals the least while completing the action. Without a privacy promise, we rate the one that needs the fewest parties.',
       'The first label says how the app reaches you.',
       bulletList(
         Object.values(DELIVERY.kinds).map(
@@ -204,7 +204,7 @@ export function getPrivacyMethodologySections() {
           (source) => `**${source.label}**: ${source.description}`,
         ),
       ),
-      `A pinned, reproducible app is shown as a **${VERIFIED_BUILD.label}**. It is green if only you can update it. Public source alone keeps a hosted app red. A release that no one can rebuild stays red.`,
+      `A pinned, reproducible app is shown as a **${VERIFIED_BUILD.label}**. It is green if only you can update it, and red if its maker can do so without you. Public source alone keeps a hosted app red. A release that no one can rebuild stays red.`,
     ]),
 
     categories: joinBlocks([
