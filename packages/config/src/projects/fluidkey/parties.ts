@@ -124,10 +124,10 @@ export const fluidkeyParties = (v: {
       },
     },
     keyholders: {
-      who: `A ${v.resolverStats} multisig over names, a ${v.earnStats} multisig over auto-earn`,
+      who: `A ${v.resolverStats} multisig over names, a ${v.earnStats} multisig over auto-earn and the score token`,
       privacy: {
         sentiment: 'good',
-        text: 'The multisigs only control names and auto-earn. A payer who has your address looks up no name.',
+        text: 'The multisigs control names, auto-earn and the score token. None of them opens a payment. A payer who has your address looks up no name.',
         sources: [
           { contract: 'OffchainResolver' },
           { contract: 'FluidkeyEarnModule' },
