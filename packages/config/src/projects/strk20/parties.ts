@@ -23,7 +23,7 @@ export const strk20Parties = defineParties({
   public: {
     privacy: {
       sentiment: 'bad',
-      text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, worth about 370 dollars. The paymaster adds a public mark that shows which app sent the payment. Without the mark 77 depositors would fit.',
+      text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, worth about 370 dollars. The paymaster adds a public mark that shows which app sent the payment.',
       improvement: {
         to: 'warning',
         text: 'Let AVNU give the payments of every wallet the same paymaster mark.',
@@ -134,7 +134,7 @@ export const strk20Parties = defineParties({
     who: "7/12, 3/4 and 2/4 multisigs, the auditor, the screener, StarkWare's sequencers",
     privacy: {
       sentiment: 'bad',
-      text: "The auditor key opens every user's viewing key and history. Starknet's blog says that Financial Privacy Inc holds it in an enclave and two multisigs keep backups. The 7/12 multisig can also replace the key at once.",
+      text: "The auditor key opens every user's viewing key and history. Starknet's blog says that Financial Privacy Inc holds it in an enclave and two multisigs keep backups.",
       improvement: {
         to: 'warning',
         text: 'Stop encrypting viewing keys and user addresses to the auditor. Or encrypt both to a new key made inside an enclave whose code anyone can rebuild, without backups. Let it open only payments made at least 7 days after a public notice. Let users replace their viewing key. Let only a security council that meets Stage 1 change the pool.',
@@ -253,7 +253,7 @@ export const strk20Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'In Send, pick the contact first. On the next page turn on Private beside both From and To, since both start off. Your first payment to a contact names them, although the page "Review send" calls the recipient confidential. DeFi actions are public.',
+    text: 'In Send, pick the contact first. On the next page turn on Private beside both From and To, since both start off. Your first payment to a contact names them, although the page "Review send" calls the recipient confidential.',
   },
   {
     name: 'Wait',

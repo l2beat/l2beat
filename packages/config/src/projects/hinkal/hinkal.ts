@@ -120,10 +120,7 @@ export const hinkal: BaseProject = {
   display: {
     description:
       'Hold ETH and ERC-20 tokens on Ethereum in a shielded balance, pay other users privately and swap. Hinkal can read every note.',
-    detailedDescription: readProjectMarkdown('hinkal', 'detailedDescription', {
-      multisigStats,
-      timelockDelay: formatSeconds(timelockDelay, { fullUnit: true }),
-    }),
+    detailedDescription: readProjectMarkdown('hinkal', 'detailedDescription'),
     links: {
       websites: ['https://hinkal.io'],
       documentation: ['https://hinkal-team.gitbook.io/hinkal'],

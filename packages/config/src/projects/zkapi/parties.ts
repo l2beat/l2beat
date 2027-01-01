@@ -88,7 +88,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       liveness: {
         sentiment: 'bad',
-        text: 'If Open Anonymity refuses to issue an API key, you cannot use your credit. OA Chat cannot withdraw without its servers either. You can withdraw with our script and your browser data before the deposit expires.',
+        text: 'If Open Anonymity refuses to issue an API key, you cannot use your credit. You can withdraw with our script and your browser data before the deposit expires.',
         improvement: {
           to: 'warning',
           text: 'In the concession vault from the zkAPI repository, let anyone register as an issuer of API keys and let each deposit choose one. Let OA Chat send prompts to any API an issuer names.',
@@ -162,7 +162,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       safety: {
         sentiment: 'bad',
-        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result by withholding your new balance after a request. An escape with your old balance fails, because Open Anonymity can dispute it.`,
+        text: `The owner can pause withdrawals until your deposit expires after about ${v.noteTtl}, then send it to the treasury. Open Anonymity can force the same result by withholding your new balance after a request.`,
         improvement: {
           to: 'warning',
           text: 'Deploy the concession vault from the zkAPI repository, where a pause stops the expiry clock. Let OA Chat start an escape at any time and warn that it ties an unbilled chat to your deposit.',
@@ -223,7 +223,7 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   },
   {
     name: 'Deposit',
-    text: 'Choose "Continue with Ethereum wallet", then "Send to address". Send ETH to the address the app shows, only as much as you will use before the deposit expires. Once it has arrived, press Deposit. Use a wallet without a public link to you, since few deposits are active.',
+    text: 'Choose "Continue with Ethereum wallet", then "Send to address". Send ETH to the address the app shows, only as much as you will use before the deposit expires. Once it has arrived, press Deposit. Use a wallet without a public link to you.',
   },
   {
     name: 'Chat',

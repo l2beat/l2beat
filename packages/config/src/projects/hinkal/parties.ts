@@ -124,7 +124,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "Payments need proving files that only Hinkal's server provides. The extension submits only through Hinkal's relayers. With the files from the step Back up, our script can still withdraw. It makes no private payments.",
+        text: "Payments need proving files that only Hinkal's server provides. The extension submits only through Hinkal's relayers. With the files from the step Back up, our script can still withdraw.",
         improvement: {
           to: 'warning',
           text: "Publish the proving files for payments and withdrawals in one token (82 MB) outside Hinkal's servers. Green takes an app that ships them and syncs and submits through any RPC.",
@@ -253,7 +253,7 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Shield',
-    text: 'Shield ETH on Ethereum, the token most depositors use. Continue only if the gas fee is in ETH too, since Hinkal can [inflate a fee](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-fee.md) in another token. A click on the icon beside Gas fee changes the token.',
+    text: 'Shield ETH on Ethereum. Continue only if the gas fee is in ETH too, since Hinkal can [inflate a fee](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-fee.md) in another token. A click on the icon beside Gas fee changes the token.',
   },
   {
     name: 'Pay',
