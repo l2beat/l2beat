@@ -137,7 +137,7 @@ export const strk20Parties = defineParties({
       text: "The auditor key opens every user's viewing key and history. Starknet's blog says that Financial Privacy Inc holds it in an enclave and two multisigs keep backups. The 7/12 multisig can also replace the key at once.",
       improvement: {
         to: 'warning',
-        text: 'Stop encrypting viewing keys and user addresses to the auditor. Or encrypt both to a new key made inside an enclave whose code anyone can rebuild, without backups. Let it open only payments made at least 7 days after a public notice. Let users replace their viewing key. Let only a security council that meets Stage 1 change the pool.',
+        text: 'Stop encrypting viewing keys and user addresses to the auditor. Or encrypt both to a new key made inside an enclave whose code anyone can rebuild, without backups. Let it open only payments made at least 7 days after a public notice. Let users replace their viewing key. Let only a security council of at least 8 named members, 75% of whom must sign, change the pool.',
       },
       sources: [
         {
@@ -158,7 +158,7 @@ export const strk20Parties = defineParties({
       text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 and the 2/4 multisig can each stop all withdrawals at once, for example by an unlimited fee.",
       improvement: {
         to: 'warning',
-        text: 'Let users force transactions, keep their proofs valid until forcing ends and let anyone post proven Starknet blocks to Ethereum. Let only a security council that meets Stage 1 change the pool and its fee.',
+        text: 'Let users force transactions, keep their proofs valid until forcing ends and let anyone post proven Starknet blocks to Ethereum. Let only a security council of at least 8 named members, 75% of whom must sign, change the pool and its fee.',
       },
       sources: [
         {
@@ -183,7 +183,7 @@ export const strk20Parties = defineParties({
       text: "Ethereum does not check the proof behind a payment. StarkWare's sequencers can accept a false one and take the pooled funds. Two multisigs can take them with an upgrade, the 7/12 at once and the 2/4 after one day.",
       improvement: {
         to: 'warning',
-        text: 'Let the proof of Starknet that Ethereum checks also cover the proof of each payment. Let only a security council that meets Stage 1 upgrade the pool.',
+        text: 'Let the proof of Starknet that Ethereum checks also cover the proof of each payment. Let only a security council of at least 8 named members, 75% of whom must sign, upgrade the pool.',
       },
       sources: [
         {

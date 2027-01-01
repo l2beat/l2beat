@@ -132,7 +132,7 @@ export function getPrivacyMethodologySections() {
           ],
           [
             '**Check**: Someone independent would have to fail too.',
-            'A security council that meets [Stage 1](/stages), an enclave whose code anyone can rebuild, or a trusted setup with at least 30 contributions.',
+            'A security council of at least 8 named members, 75% of whom must sign, an enclave whose code anyone can rebuild, or a trusted setup with at least 30 contributions.',
             'A second independent proof, or a trusted setup with at least 150 contributions.',
           ],
           [
@@ -167,7 +167,7 @@ export function getPrivacyMethodologySections() {
       heading(4, 'Reach'),
       'One lost payment or one tested guess about you is yellow if you would notice it before the next. The loss may not exceed the payment you are making. A leak, a change you cannot see, an open token approval or a website that can ask for any signature has no such limit. A clue about who paid is rated by the crowd that remains.',
       heading(4, 'Check'),
-      'A check counts only for what it verifies itself. Your own check of what you sign earns yellow if your wallet shows the full effect. A trusted setup also needs an open ceremony and identified contributors, as our [risk framework](#trusted-setup) defines them. The weaker of two phases counts.',
+      'A check counts only for what it verifies itself. A security council counts if the harm needs its signatures, not if your rescue does. Your own check of what you sign earns yellow if your wallet shows the full effect. A trusted setup also needs an open ceremony and identified contributors, as our [risk framework](#trusted-setup) defines them. The weaker of two phases counts.',
       heading(4, 'Cryptography'),
       'No known attack breaks an established elliptic curve today. Safety is green, since you can move your funds before one does. Privacy is yellow if a break would open the record of your payments or leave fewer than 1,000 users to hide you.',
       `The BN254 curve is an exception, since the Ethereum Foundation [advises](${BN254_ADVISORY.url}) treating it as insecure. A protection that rests only on proofs over it is red.`,
