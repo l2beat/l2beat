@@ -1,10 +1,10 @@
 # Withdrawal without Sunnyside Labs
 
-On 31 December 2026 we withdrew WETH from the pool with the account's keys, the login wallet, an RPC and one saved file. We used a local fork of Base from block 77,770,000 and fresh keys. No server of Sunnyside Labs took part in the withdrawal.
+On 31 December 2026 we withdrew WETH from the pool with the account's keys, the login wallet, an RPC, one saved file and the public source of the circuits. We used a local fork of Base from block 77,770,000 and fresh keys. No server of Sunnyside Labs took part in the withdrawal.
 
 ## File to save
 
-The proof needs the proving key `f13.pk`. Sunnyside Labs serves it inside [prod-20260923-keys.tar.gz](https://file.ceremony.privacyboost.io/prod-20260923-keys.tar.gz) (430 MB). Save it while that server runs.
+The proof needs the proving key `f13.pk`. Sunnyside Labs serves it inside [prod-20260923-keys.tar.gz](https://file.ceremony.privacyboost.io/prod-20260923-keys.tar.gz) (430 MB). Save it while that server runs. `curl -s <address> | tar xzf - keys/f13.pk keys/f13.vk` keeps only the two files. Clone [privacy-boost-protocol](https://github.com/sunnyside-io/privacy-boost-protocol/tree/5792c139b9529ed80643262d75b5489055be11b0) too, since the proof needs its circuits.
 
 | File | Size | SHA-256 |
 | --- | ---: | --- |
@@ -15,19 +15,23 @@ The key contains a secret of the [trusted setup](./verificationSteps-round3-23.0
 
 ## Keys
 
-The withdrawal needs the account's viewing key, nullifying key and salt. We created the account for this test and held all three. We do not describe how to get them out of the wallet.
+The withdrawal needs the account's viewing key, nullifying key and salt. We created the account for this test with `createAccount` on the AuthRegistry and held all three. We do not describe how to get them out of the wallet.
 
 The wallet's default backup of the recovery phrase lies on Sunnyside Labs' server. Write the phrase down yourself.
 
 ## Withdraw
 
-1. Read all events of the [pool](https://basescan.org/address/0x71a0fd3c76e3e937d8275a3cb6a467b70123bd40#code) since block 50,794,242. Fetch the transaction of each epoch and take the note commitments from its input in order. The first output of a withdrawal is a public marker and stays out of the tree.
+1. Read all events of the [pool](https://basescan.org/address/0x71a0fd3c76e3e937d8275a3cb6a467b70123bd40#code) since block 50,794,242. Four of them add notes: `EpochSubmitted`, `DepositEpochSubmitted`, `PortalDepositEpochSubmitted` and `GiftSettled`. Fetch each transaction and take the note commitments from its input in order, fee notes last. Leave out zeros used as padding and the first output of a withdrawal, a public marker. `countOld` and `countNew` check each step.
 2. Build the tree of depth 24 with [Poseidon2](https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/prover/hash/poseidon2t4.go#L353-L355). Its root equals `treeRoot(0)`.
-3. [Decrypt](https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/docs/specs/privacy-boost-protocol/10-encryption-message-formats.md) the notes with the viewing key.
+3. [Decrypt](https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/docs/specs/privacy-boost-protocol/10-encryption-message-formats.md) the notes with the viewing key. Deposits carry them in `DepositRequested`, payments in the input of the epoch. Compute each [nullifier](https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/docs/specs/privacy-boost-protocol/03-core-data-structures.md#4-nullifier-derivation) and keep the notes for which `nullifierSpent` is false. One withdrawal takes up to 13 notes of one token.
 4. Compute the [digest](https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/contracts/src/lib/LibDigest.sol) `PB:FORCED_WITHDRAW:v3` with authorization mode 1. The specification still describes an older version.
-5. Call `approveSpend` on the [AuthRegistry](https://basescan.org/address/0x4daC7dA2c8cA097B3e0FF42aBFCebd2833196eB3#code) from the login wallet. It takes a commitment to the digest and an expiry of at most 30 days.
-6. Prove with the [circuit](https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/frontend/forced_withdraw_circuit.go), gnark v0.16.3 and `f13.pk`. The shape is 13 inputs, depth 24 and 16 roots.
-7. Call `requestForcedWithdrawal` from any address. Wait 3,024,000 blocks and call `executeForcedWithdrawal` with the same nullifiers and commitments.
+5. Call `approveSpend` on the [AuthRegistry](https://basescan.org/address/0x4daC7dA2c8cA097B3e0FF42aBFCebd2833196eB3#code) from the login wallet. It takes the account ID (`computeAccountId` of login address and salt), a commitment to the digest (`computeSpendApprovalCommitment` with a random blinding) and an expiry of at most 30 days.
+6. Prove with the [circuit](https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/frontend/forced_withdraw_circuit.go), gnark v0.16.3 and `f13.pk`. The shape is 13 inputs, depth 24 and 16 roots. `computeSpendApprovalBatchId` and `getSpendApprovalBatchInfo` of the AuthRegistry give the place of the approval. Pack it as [LibForced](https://github.com/sunnyside-io/privacy-boost-protocol/blob/5792c139b9529ed80643262d75b5489055be11b0/contracts/src/lib/LibForced.sol#L351-L368) reads it, version 1. Set the unused key and R8 to the point (0, 1) and other unused fields to zero.
+7. Call `requestForcedWithdrawal` from any address. Wait 3,024,000 blocks, which is 7 days, and call `executeForcedWithdrawal` with the same nullifiers and commitments.
+
+## Repeat it on a fork
+
+On 1 January 2027 a second person repeated the withdrawal from this page. `https://base.gateway.tenderly.co` served 10,000 blocks per event search and `https://mainnet.base.org` the transactions. Reading the pool took 17 minutes. Start anvil with `--prune-history`, or the 3,024,000 blocks fill the disk. The withdrawal took about 365 lines of code.
 
 ## Result
 
