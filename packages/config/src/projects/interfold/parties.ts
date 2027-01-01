@@ -146,14 +146,14 @@ export function interfoldParties(v: {
       },
     },
     keyholders: {
-      who: `Two ${v.safeA} multisigs with the same signers, Interfold's ballot signer, ${v.members} ciphernodes`,
+      who: `Two ${v.safeA} multisigs with the same signers, Interfold's ballot signer, ${v.members} ciphernodes, Chainlink, Avail's relayers`,
       privacy: {
         sentiment: 'bad',
         text: `Any ${v.decryptionThreshold} of the ${v.members} ciphernodes drawn for a vote can decrypt every ballot in it. Either Interfold multisig can at once shrink the committee of future votes or replace the program that adds up the ballots.`,
 
         improvement: {
           to: 'warning',
-          text: 'Accept only ciphernodes that prove they run an enclave whose code anyone can rebuild. Delay every change by 7 days, votes included, and publish a build recipe for the program that adds up the ballots.',
+          text: 'Accept only ciphernodes that prove they run an enclave whose code anyone can rebuild. Delay every change by 7 days, also those passed by a vote, and publish a build recipe for the program that adds up the ballots.',
         },
         sources: [
           {
@@ -173,13 +173,18 @@ export function interfoldParties(v: {
       liveness: {
         sentiment: 'bad',
         verdict: 'lock funds',
-        text: "Every ballot needs a signature from Interfold's server, even one you submit from your own wallet. Either Interfold multisig can also stop new votes and lock your FOLD by a pause or upgrade of the escrow. Each vote also needs a random number from Chainlink and Avail's bridge.",
+        text: "Every ballot needs a signature from Interfold's server, even one you submit from your own wallet. Either Interfold multisig can also stop new votes and lock your FOLD by a pause or upgrade of the escrow. Each vote also needs Avail's bridge and a random number from Chainlink.",
 
         improvement: {
           to: 'warning',
-          text: `Accept each ballot with a proof that Avail or Ethereum stores it, and draw committees without Chainlink if it stays silent. Delay changes behind a withdrawal by ${exitDelay} days, others by 7, and allow one 30-day pause that leaves withdrawals open.`,
+          text: `Accept each ballot and the total with a proof that Ethereum stores it, and draw committees without Chainlink if it stays silent. Delay changes to the contracts behind a withdrawal by ${exitDelay} days, others by 7, and allow one 30-day pause that leaves withdrawals open.`,
         },
         sources: [
+          {
+            contract: 'CiphernodeRegistry',
+            title: 'The registry asks Chainlink for a random number per vote',
+          },
+          { contract: 'AvailVectorXDataAvailabilityVerifier' },
           {
             title: 'Required input availability signature',
             url:
@@ -200,7 +205,7 @@ export function interfoldParties(v: {
 
         improvement: {
           to: 'warning',
-          text: `Delay every change to the contracts behind a withdrawal by ${exitDelay} days, 7 more than it takes, and every other change by 7, votes included. Let no pause stop a withdrawal.`,
+          text: `Delay every change to the contracts behind a withdrawal by ${exitDelay} days, 7 more than it takes, and every other change by 7, also those passed by a vote. Let no pause stop a withdrawal.`,
         },
         sources: [
           { contract: 'VotingEscrowExitQueue' },

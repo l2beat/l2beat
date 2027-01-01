@@ -8,7 +8,7 @@ The contract CiphernodeRegistry draws {{committeeMembers}} ciphernodes, the serv
 
 A program in the zkVM OpenVM adds up the encrypted ballots and proves the sum.
 
-Ethereum checks four kinds of proof for a vote. They cover the committee key, each signed ballot, the sum and its decryption.
+Ethereum checks four kinds of zero-knowledge proof for a vote. They cover the committee key, each signed ballot, the sum and its decryption.
 
 ### Flow
 

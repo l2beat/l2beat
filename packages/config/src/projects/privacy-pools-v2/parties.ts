@@ -159,7 +159,7 @@ export function privacyPoolsV2Parties(multisig: string) {
 
         improvement: {
           to: 'warning',
-          text: "Let the app refuse an approved list that drops more than 10 entries of its release's list. Let the vault accept each list for 7 days after a newer one, a pause stop only deposits and other changes wait 7 days.",
+          text: 'Let the app refuse an approved list that drops more than 10 entries of the list shipped with the app. Let the vault accept each list for 7 days after a newer one and a pause stop only deposits. Delay every other change by the multisig by 7 days.',
         },
         sources: [
           {
@@ -176,7 +176,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: `0xbow can drop your deposit from the approved list at any time. The ${multisig} multisig can pause withdrawals at once and close the public exit (ragequit) by upgrading the vault. Aave's guardian can stop you from redeeming your Aave shares for ETH.`,
         improvement: {
           to: 'warning',
-          text: 'Let the vault accept each approved list for 7 days after a newer one, a pause stop only deposits and other changes wait 7 days. Offer plain ETH deposits in the app next to Aave shares and reach 50 depositors there.',
+          text: 'Let the vault accept each approved list for 7 days after a newer one and a pause stop only deposits. Delay every other change by the multisig by 7 days. Offer plain ETH deposits in the app next to Aave shares and reach 50 depositors there.',
         },
         sources: [
           {

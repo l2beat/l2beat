@@ -63,7 +63,7 @@ export function curvePower(
     improvement: immutable
       ? {
           to: 'good',
-          text: 'Deploy a new version in which every deposit and spend needs a proof without BN254, and offer it in the app next to the old one. That proof needs no trusted setup, or one that our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates green.',
+          text: 'Deploy a new version in which a forged BN254 proof moves no funds, and offer it in the app next to the old one. Use proofs that need no trusted setup, or one that our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates green.',
         }
       : {
           to: 'warning',

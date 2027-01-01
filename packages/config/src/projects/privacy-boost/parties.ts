@@ -9,7 +9,7 @@ const ANONYMITY =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source. Put each release, vault page included, on IPFS with a build recipe that gives the same hash.',
+  text: 'Publish the source. Put each release, with the vault page that holds your keys, on IPFS with a build recipe that gives the same hash.',
 } as const
 
 /**
@@ -139,7 +139,7 @@ export function privacyBoostParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Let the app encrypt only to a new key made inside an enclave whose code anyone can rebuild. Announce each admin change and enclave version 7 days ahead, and give new versions and auditors no key to earlier payments.',
+          text: 'Let the app encrypt only to a new key made inside an enclave whose code anyone can rebuild. Delay each admin change and enclave version by 7 days, and let new versions and auditors read only payments made after that.',
         },
         sources: [
           {
