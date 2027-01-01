@@ -186,3 +186,12 @@ We ran Oxide's own test at commit [fe1400f](https://github.com/aztec-labs-eng/ox
 The test uses its own root certificate instead of AWS's and runs the enclave's code outside Nitro. No v6 refund exists on Ethereum.
 
 A refund reads Aztec's state at the freeze. You need an archive node of the old rollup or a [snapshot](https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/portal/freeze.md?plain=1#L43-L56) made while one still runs.
+
+## Waiting time of a withdrawal
+
+A withdrawal can be paid out on Ethereum once Aztec has proven the checkpoint that contains it. We measured this wait for every checkpoint of the [rollup](https://etherscan.io/address/0xE37A2663Cc9c119BA41572C40fAb0bbb23a5402f#code) from block 26,160,102 to [block 26,755,713](https://etherscan.io/block/26755713), 1 January 2027.
+
+1. Read `CheckpointProposed`, `L2ProofVerified` and `PrunedPending`.
+2. For each proof take the oldest checkpoint it covers. The wait is the time between both transactions.
+
+The rollup took 77,390 checkpoints. The longest wait was 1.1 hours. The longest time without any proof was 1.6 hours, on 4 December 2026. On one occasion the rollup dropped checkpoints that had no proof in time. A withdrawal in such a checkpoint has to be included again.

@@ -99,7 +99,7 @@ export function railgunParties(v: {
       },
       liveness: {
         sentiment: 'warning',
-        text: "RailOxide spends a note only with a proof that one fixed screening list accepted its origin (PPoI). The contracts do not ask for it. Without the list, you withdraw from the command line with a published script and Railgun's released library.",
+        text: "RailOxide spends a note only with a proof that one fixed screening list accepted its origin (PPoI). The contracts do not ask for it. Without the list, you can pay and withdraw from the command line with Railgun's released library. We publish a script for the withdrawal.",
         improvement: {
           to: 'good',
           text: 'Let users send and unshield without a PPoI when they submit the transaction themselves. Broadcasters can keep asking for one.',

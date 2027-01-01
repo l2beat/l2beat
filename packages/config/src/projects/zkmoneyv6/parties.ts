@@ -165,7 +165,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: `Every payment and withdrawal needs Aztec's ${SEQUENCERS} sequencers and an enclave. Anyone can join the sequencers with ${SEQUENCER_STAKE} AZTEC or register an enclave with an AWS account. Aztec governance can move to a new rollup after at least 12 days. Anyone can then freeze everything but refunds and withdrawals already proven.`,
+      text: `Every payment and withdrawal needs Aztec's ${SEQUENCERS} sequencers, which anyone can join with ${SEQUENCER_STAKE} AZTEC, and an enclave, which anyone can register with an AWS account. Aztec governance can move to a new rollup after at least 12 days. Anyone can then freeze everything but refunds and withdrawals already proven, which took less than two hours so far.`,
       improvement: {
         to: 'good',
         text: 'After Aztec moves its proofs off BN254 and accepts forced transactions without a bond or block proof, deploy a version without enclaves. Let it freeze at the earliest 30 days after a new rollup and let Desktop send forced transactions.',
@@ -180,6 +180,11 @@ export const zkmoneyv6Parties = defineParties({
           url: 'https://ethbeat.org/layer2s/projects/aztecnetworkv6#sequencing',
         },
         { section: 'upgrades-and-governance' },
+        {
+          title: 'How long withdrawals waited for their proof',
+          url: RECOVERY + '#waiting-time-of-a-withdrawal',
+          checked: '2027-01-01',
+        },
         {
           title: 'Registration, freeze and refund repeated without Aztec Labs',
           url: RECOVERY + '#withdraw-without-aztec-labs',
