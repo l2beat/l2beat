@@ -82,7 +82,7 @@ function PowerTable({ values }: { values: PartyRosetteValue[] }) {
         <tr>
           <th className="pr-4 text-heading-16">{PARTIES.title}</th>
           {properties.map((property) => (
-            <th key={property} className="px-2 text-center text-label-value-14">
+            <th key={property} className="px-2 text-center text-label-value-14 uppercase">
               {PARTY_PROPERTIES[property]}
             </th>
           ))}
