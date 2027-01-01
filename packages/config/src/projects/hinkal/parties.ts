@@ -41,7 +41,7 @@ export const REFERENCE_APP = {
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source and a build recipe that gives the same hash. Let users install that build outside the Chrome Web Store.',
+  text: 'Publish the source and a build recipe that gives the same hash. Let users install that build outside the Chrome Web Store, without automatic updates.',
 } as const
 
 export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
@@ -101,7 +101,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: "Hinkal's enclave holds a key that opens every note. The wallet accepts any enclave that Hinkal runs, whatever its code. The relayers learn which notes each payment spends.",
         improvement: {
           to: 'warning',
-          text: 'Send notes and keys to no enclave by default, or only to one whose rebuildable code the wallet checks, with new keys made inside. Name spent notes and accounts only to the RPC the user sets.',
+          text: 'Send notes and keys to no enclave by default, or only to one whose rebuildable code the wallet checks, with new enclave keys made inside. Name spent notes and accounts only to the RPC the user sets.',
         },
         sources: [
           {

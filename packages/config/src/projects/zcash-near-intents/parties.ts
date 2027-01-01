@@ -148,7 +148,7 @@ export const zcashNearIntentsParties = defineParties({
     },
   },
   keyholders: {
-    who: "Two 3/5 multisigs, 11/16 signers of NEAR's MPC network, eleven single accounts, the validators of NEAR's private shard",
+    who: "Two 3/5 multisigs, 11/16 signers of NEAR's MPC network, eleven single accounts, the validators of NEAR's private shard, Zcash's miners",
     privacy: {
       sentiment: 'good',
       text: 'No keyholder can read what you do with your shielded ZEC.',

@@ -177,7 +177,7 @@ export function interfoldParties(v: {
 
         improvement: {
           to: 'warning',
-          text: `Accept each ballot and the total with a proof that Ethereum stores it, and draw committees without Chainlink if it stays silent. Delay changes to the contracts behind a withdrawal by ${exitDelay} days, others by 7, and allow one 30-day pause that leaves withdrawals open.`,
+          text: `Accept each ballot and the total with a proof that Ethereum stores it, and draw committees without Chainlink if it stays silent. Delay changes to the contracts behind a withdrawal by ${exitDelay} days, others by 7, also those passed by a vote, and allow one 30-day pause that leaves withdrawals open.`,
         },
         sources: [
           {
@@ -220,7 +220,7 @@ export function interfoldParties(v: {
 
         improvement: {
           to: 'good',
-          text: 'Let ciphernodes recompute the total before they decrypt it and accept only ballots whose proofs rest on hashes alone.',
+          text: 'Let ciphernodes recompute the total before they decrypt it and accept only ballots whose proofs avoid BN254 and need no trusted setup.',
         },
         sources: [
           {

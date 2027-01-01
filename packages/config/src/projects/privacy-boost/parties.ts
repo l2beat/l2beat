@@ -116,7 +116,7 @@ export function privacyBoostParties(v: {
 
         improvement: {
           to: 'good',
-          text: "Show each user the full address that contains their keys. Fix the pool's address in the app.",
+          text: "Show each user the full address that contains their keys. A payment to it skips the server. Fix the pool's address in the app.",
         },
         sources: [
           {

@@ -23,7 +23,7 @@ export const strk20Parties = defineParties({
   public: {
     privacy: {
       sentiment: 'bad',
-      text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, worth about 370 dollars. The paymaster adds a public mark that shows which app sent the payment. Without the mark 77 depositors would fit.',
+      text: 'Only 5 addresses could have made the same withdrawal of 3,000 STRK, worth about 220 dollars. The paymaster adds a public mark that shows which app sent the payment. Without the mark 102 addresses would fit.',
       improvement: {
         to: 'warning',
         text: 'Let AVNU give the payments of every wallet the same paymaster mark.',
@@ -158,7 +158,7 @@ export const strk20Parties = defineParties({
       text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 and the 2/4 multisig can each stop all withdrawals at once, for example by an unlimited fee.",
       improvement: {
         to: 'warning',
-        text: 'Let users force transactions, keep their proofs valid until forcing ends and let anyone post proven Starknet blocks to Ethereum. Let only a security council that meets Stage 1 change the pool and its fee.',
+        text: 'Let users force transactions, keep their proofs valid until forcing ends and let anyone post proven Starknet blocks to Ethereum. Let only a security council that meets Stage 1 change the pool or any of its settings.',
       },
       sources: [
         {
