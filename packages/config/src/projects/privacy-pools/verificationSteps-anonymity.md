@@ -19,7 +19,7 @@ A withdrawal spends one note and leaves change under the same deposit label. A l
 3. For each address sum its deposits. Sum what came back through a ragequit, a relayed withdrawal to it or a direct withdrawal. Leave out an address that got back at least 90%.
 4. Take the IPFS identifier from the last `RootUpdated` event, `bafybeibs2ii6kcf763ab3x2alxvqru5c4nix3fv2chmikg2hsjqt2y7qw4` in block 26,751,798. The file lists 7,554 labels for all pools. For the last column keep deposits whose `_label` is in the file and has no ragequit.
 
-The counts are upper bounds. A deposit may already be spent, which the pool hides. One person can use several addresses.
+The counts are upper bounds. A deposit may already be spent, which the pool hides. One person can use several addresses. Joining depositors whose first ETH came from the same personal wallet, one without code and with at most 5,000 transactions, or from another depositor leaves 1,371 of the 1,439.
 
 Ambire [added the pools](https://github.com/AmbireTech/extension/releases/tag/v7.0.0) on 1 December 2026. From block 26,534,063 on, the ETH pool took 124 of its 5,876 nonzero deposits. All others came from other apps.
 

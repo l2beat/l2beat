@@ -1,6 +1,6 @@
 # Crowd at 0.1 ETH
 
-At [Ethereum block 26,751,900](https://etherscan.io/block/26751900) on 31 December 2026, 229 depositors had deposited at least 0.1 ETH. This leaves out addresses that got at least 90% of their funds back.
+At [Ethereum block 26,751,900](https://etherscan.io/block/26751900) on 31 December 2026, 229 depositors had deposited at least 0.1 ETH. This leaves out addresses that got at least 90% of their funds back. Joining depositors whose first ETH came from the same personal wallet, one without code and with at most 5,000 transactions, or from another depositor leaves 223.
 
 | Asset | Deposit of at least | Depositing addresses | Without round trips |
 | --- | --- | ---: | ---: |

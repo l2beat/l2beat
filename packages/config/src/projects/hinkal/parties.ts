@@ -55,7 +55,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'About 70 addresses could have made the same 0.1 ETH withdrawal. Only deposits of the same token count.',
+        text: 'About 60 users could have made the same 0.1 ETH withdrawal. Only deposits of the same token count.',
         improvement: {
           to: 'good',
           text: 'Reach 1,000 depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',
