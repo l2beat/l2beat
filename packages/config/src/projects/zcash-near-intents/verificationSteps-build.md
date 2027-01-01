@@ -1,6 +1,6 @@
 # Rebuild the release
 
-On 31 December 2026 we rebuilt Vizor 0.0.75 for Linux from commit `03a421f10eba0b2a4288ded9142af177d4c65452`. The settings come from the [release script](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/fastlane/linux/Fastfile) and from the released files. We used Ubuntu 22.04, CMake 3.31.6, Flutter 3.47.8 through fvm and Rust 1.100.1. The system packages came from `snapshot.ubuntu.com/ubuntu/20261213T000000Z`:
+On 1 January 2027 we rebuilt Vizor 0.0.76 for Linux from commit `0f881918f5c7eb2aa99c77a77effe52fe7e0b906`. The settings come from the [release script](https://github.com/chainapsis/vizor-wallet/blob/0f881918f5c7eb2aa99c77a77effe52fe7e0b906/fastlane/linux/Fastfile) and from the released files. We used Ubuntu 22.04, CMake 3.31.6, Flutter 3.47.8 through fvm and Rust 1.100.1. The system packages came from `snapshot.ubuntu.com/ubuntu/20261213T000000Z`:
 
 ```sh
 apt-get install -y --no-install-recommends curl git unzip zip xz-utils file python3 binutils \
@@ -14,8 +14,8 @@ Then run:
 
 ```sh
 # in /home/runner/work/vizor-wallet-deployment/vizor-wallet-deployment/source, a clone of the commit, with HOME=/home/runner
-export VIZOR_RUST_TOOLCHAIN=1.100.1 VIZOR_RELEASE_VERSION=0.0.75 VIZOR_RELEASE_BUILD_NAME=0.0.75 \
-  VIZOR_RELEASE_BUILD_NUMBER=206 VIZOR_RELEASE_FLAVOR=mainnet VIZOR_RELEASE_ARCH=x86_64 \
+export VIZOR_RUST_TOOLCHAIN=1.100.1 VIZOR_RELEASE_VERSION=0.0.76 VIZOR_RELEASE_BUILD_NAME=0.0.76 \
+  VIZOR_RELEASE_BUILD_NUMBER=208 VIZOR_RELEASE_FLAVOR=mainnet VIZOR_RELEASE_ARCH=x86_64 \
   VIZOR_RELEASE_REPOSITORY=chainapsis/vizor-wallet VIZOR_UPDATE_CHECK_ENABLED=true \
   VIZOR_COINGECKO_PRICE_BASE_URL=https://functions.vizor.cash/api/v3 \
   VIZOR_WALLET_LINK_BACKEND_URL=https://functions.vizor.cash
@@ -27,11 +27,11 @@ We compared the folder `release/bundle` below `build/linux` with `usr/bin` in th
 
 | File | SHA-256 |
 | --- | --- |
-| `Vizor-linux-x86_64.AppImage` | `3c5abc99b5ba0554201c1566fbe2a2e01b641f57277c0923ed62b4c8d26a0ed9` |
+| `Vizor-linux-x86_64.AppImage` | `eac91b537a5d1496c62697aaf83a381ee0fe4a0bfb67773a763b40de1314a674` |
 | `vizor`, released | `902aef336df192c4aa7eefe26179039dc75aa61ebb5c981d27ef5068922cc0ad` |
 | `vizor`, rebuilt | `f15873b465b8f59b133d94062e8f12bfc135f825c75185a0334a35c5ab605d0c` |
 
-The 45 files outside `usr/bin` include second copies of app libraries. We did not compare the bundled system libraries, such as GStreamer. We did not build an AppImage.
+The nine second copies of app libraries in `usr/lib` are identical too. We did not compare the bundled system libraries, such as GStreamer. We did not build an AppImage.
 
 ## The contracts on NEAR
 

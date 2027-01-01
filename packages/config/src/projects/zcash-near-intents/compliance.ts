@@ -16,12 +16,12 @@ export const zcashNearIntentsCompliance = definePrivacyCompliance({
   disclosure: {
     tool: {
       name: 'Vizor',
-      url: 'https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.75',
+      url: 'https://github.com/chainapsis/vizor-wallet/releases/tag/release/v0.0.76',
     },
     level: 4,
     source: {
       title: 'Vizor v0.0.61 release notes',
-      url: 'https://github.com/chainapsis/vizor-wallet/blob/release/v0.0.75/release_notes/v0.0.61.md',
+      url: 'https://github.com/chainapsis/vizor-wallet/blob/release/v0.0.76/release_notes/v0.0.61.md',
       checked: '2026-12-31',
     },
   },

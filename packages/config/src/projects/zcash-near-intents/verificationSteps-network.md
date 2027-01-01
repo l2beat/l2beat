@@ -1,22 +1,22 @@
 # What each server alone can match
 
-Counted on 1 January 2027 for Vizor 0.0.75, with the steps on the project page followed and for completed swaps.
+Counted on 1 January 2027 for Vizor 0.0.75, with the steps on the project page followed and for completed swaps. Release 0.0.76 [changes only](https://github.com/chainapsis/vizor-wallet/compare/release/v0.0.75...release/v0.0.76) how hardware wallets merge their notes.
 
 ## What each server receives
 
 | Server | Swap in | Swap back | What ties the two |
 | --- | --- | --- | --- |
 | Swap service, through Vizor's server | Both addresses, amount, deposit address | The same | Nothing but amount and time. Each call uses its own Tor circuit and each swap its own Zcash address |
-| Private query server | [A second query as soon as your payout is found](https://github.com/zakura-core/wallet-libraries/blob/a0f1e6781da9660137ef4c70d59f963cb15faaa3/docs/receiver-pir.md) | [A lookup of the refund address after you pay](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/docs/near-swap-receiving.md#detection) | [The first block your wallet still needs](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/rust/src/wallet/sync_engine/swap_private.rs#L1325-L1329) |
-| Block server | That your wallet is open | [The payment itself](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/rust/src/wallet/sync/send.rs#L7238-L7247) | [The first block your wallet still needs](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/rust/src/wallet/sync_engine/lwd.rs#L1296-L1317) |
+| Private query server | [A second query as soon as your payout is found](https://github.com/zakura-core/wallet-libraries/blob/a0f1e6781da9660137ef4c70d59f963cb15faaa3/docs/receiver-pir.md) | [A lookup of the refund address after you pay](https://github.com/chainapsis/vizor-wallet/blob/0f881918f5c7eb2aa99c77a77effe52fe7e0b906/docs/near-swap-receiving.md#detection) | [The first block your wallet still needs](https://github.com/chainapsis/vizor-wallet/blob/0f881918f5c7eb2aa99c77a77effe52fe7e0b906/rust/src/wallet/sync_engine/swap_private.rs#L1325-L1329) |
+| Block server | That your wallet is open | [The payment itself](https://github.com/chainapsis/vizor-wallet/blob/0f881918f5c7eb2aa99c77a77effe52fe7e0b906/rust/src/wallet/sync/send.rs#L7238-L7247) | [The first block your wallet still needs](https://github.com/chainapsis/vizor-wallet/blob/0f881918f5c7eb2aa99c77a77effe52fe7e0b906/rust/src/wallet/sync_engine/lwd.rs#L1296-L1317) |
 
 Zcash made 3,464 blocks in the last day (`blocks_24h` in [Blockchair's API](https://api.blockchair.com/zcash/stats)). Desktop copies of Vizor fetched the three update files of version 0.0.74 about 570 times a day. The files are `appcast.xml`, `releases.win-x64-mainnet.json` and `linux-update.json`. We divided their `download_count` in [GitHub's API](https://api.github.com/repos/chainapsis/vizor-wallet/releases/tags/release/v0.0.74) by the days until release 0.0.75. Few wallets therefore stop at the same block.
 
 ## Settings that change what they receive
 
-By default Vizor picks the block server and the private query server by speed. Zcash Labs can then hold both roles. A custom endpoint [fixes the block server](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/src/core/config/rpc_endpoint_config.dart#L353-L362).
+By default Vizor picks the block server and the private query server by speed. Zcash Labs can then hold both roles. A custom endpoint [fixes the block server](https://github.com/chainapsis/vizor-wallet/blob/0f881918f5c7eb2aa99c77a77effe52fe7e0b906/lib/src/core/config/rpc_endpoint_config.dart#L353-L362).
 
-Each private query and each call to Vizor's swap server takes its own route through Tor. With both Tor and Private queries enabled, Vizor [skips Tor for blocks](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/rust/src/wallet/sync_engine/mod.rs#L688-L700) when at least 256 MiB are pending, roughly seven months of blocks. The block server then sees your IP address.
+Each private query and each call to Vizor's swap server takes its own route through Tor. With both Tor and Private queries enabled, Vizor [skips Tor for blocks](https://github.com/chainapsis/vizor-wallet/blob/0f881918f5c7eb2aa99c77a77effe52fe7e0b906/rust/src/wallet/sync_engine/mod.rs#L688-L700) when at least 256 MiB are pending, roughly seven months of blocks. The block server then sees your IP address.
 
 ## Count the swaps
 
