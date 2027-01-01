@@ -15,45 +15,64 @@ export function useBreakpoint(): Breakpoint | undefined {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }
 
-export function breakpointFromWidth(width: number): Breakpoint {
+export function findBreakpoint(
+  clears: (minWidth: number) => boolean,
+): Breakpoint {
   let breakpoint: Breakpoint = 'xs'
   for (const [name, minWidth] of MIN_WIDTHS) {
-    if (width >= minWidth) breakpoint = name
+    if (clears(minWidth)) breakpoint = name
   }
   return breakpoint
 }
 
-// One window listener shared by every consumer. `resize` is a discrete event
-// for React, so a setState per consumer would flush a separate synchronous
-// render between listeners; sharing a store turns a breakpoint change into a
-// single render pass and makes the other resize events free.
+// One set of listeners shared by every consumer, so a breakpoint change is a
+// single render pass and every other resize costs nothing.
+//
+// They listen to the media queries the CSS uses, not to `resize`: when a phone
+// folds or unfolds, `innerWidth` can still hold the old width during the last
+// resize event, which would leave the page on the other display's layout.
 let current: Breakpoint | undefined
+let queries: Map<number, MediaQueryList> | undefined
 const subscribers = new Set<() => void>()
 
 function subscribe(onChange: () => void) {
   if (subscribers.size === 0) {
-    window.addEventListener('resize', onWindowResize)
+    queries = new Map(
+      MIN_WIDTHS.map(([, minWidth]) => [
+        minWidth,
+        window.matchMedia(`(min-width: ${minWidth}px)`),
+      ]),
+    )
+    for (const query of queries.values()) {
+      query.addEventListener('change', onQueryChange)
+    }
   }
   subscribers.add(onChange)
   return () => {
     subscribers.delete(onChange)
     if (subscribers.size === 0) {
-      window.removeEventListener('resize', onWindowResize)
-      // Nobody hears resizes now, so the next consumer must measure afresh.
+      for (const query of queries?.values() ?? []) {
+        query.removeEventListener('change', onQueryChange)
+      }
+      queries = undefined
+      // Nobody hears changes now, so the next consumer must measure afresh.
       current = undefined
     }
   }
 }
 
-function onWindowResize() {
-  const next = breakpointFromWidth(window.innerWidth)
+function onQueryChange() {
+  const next = findBreakpoint(
+    (minWidth) => queries?.get(minWidth)?.matches ?? false,
+  )
   if (next === current) return
   current = next
   for (const notify of subscribers) notify()
 }
 
 function getSnapshot() {
-  current ??= breakpointFromWidth(window.innerWidth)
+  // Not `matches`, which forces a style recalculation during hydration.
+  current ??= findBreakpoint((minWidth) => window.innerWidth >= minWidth)
   return current
 }
 

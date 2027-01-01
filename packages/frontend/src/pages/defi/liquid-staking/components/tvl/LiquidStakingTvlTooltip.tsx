@@ -2,6 +2,7 @@ import { formatCurrency } from '@l2beat/shared-pure'
 import type { ChartUnit } from '~/components/chart/types'
 import {
   ChartTooltipRow,
+  ChartTooltipRows,
   ChartTooltipTitle,
   ChartTooltipWrapper,
 } from '~/components/core/chart/ChartTooltip'
@@ -67,7 +68,7 @@ export function LiquidStakingTvlTooltip({
             />
           )
         )}
-        <div className="mt-2 flex flex-col gap-2">
+        <ChartTooltipRows className="mt-2 flex flex-col gap-2">
           {supply !== null && total !== null && (
             <TooltipRow label={base.label}>
               <Value value={total} total={supply} unit={unit} />
@@ -108,7 +109,7 @@ export function LiquidStakingTvlTooltip({
               />
             </div>
           )}
-        </div>
+        </ChartTooltipRows>
       </div>
     </ChartTooltipWrapper>
   )

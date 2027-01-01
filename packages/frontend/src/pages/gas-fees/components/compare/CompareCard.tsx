@@ -54,7 +54,7 @@ export function CompareCard({
         </p>
       )}
       {hasBothSides && (
-        <h2 className="font-bold text-2xl leading-tight md:text-3xl">
+        <h2 className="font-bold text-2xl leading-tight md:text-pretty md:text-3xl">
           L2s process{' '}
           <span className="text-brand-deep">
             {formatShare(stats.l2Share.txCount)}
@@ -93,11 +93,13 @@ export function CompareCard({
       <HorizontalSeparator />
       {hasBothSides && (
         <>
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:gap-8">
-            <div className="lg:border-divider lg:border-r lg:pr-8">
-              <FlowBars stats={stats} />
+          <div className="@container">
+            <div className="grid @min-[840px]:grid-cols-[minmax(0,1fr)_minmax(0,340px)] @min-[840px]:gap-8 gap-6">
+              <div className="@min-[840px]:border-divider @min-[840px]:border-r @min-[840px]:pr-8">
+                <FlowBars stats={stats} />
+              </div>
+              <CostTracks stats={stats} />
             </div>
-            <CostTracks stats={stats} />
           </div>
           <HorizontalSeparator />
         </>

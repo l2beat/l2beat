@@ -77,7 +77,14 @@ const DialogContent = ({
           isFullScreenOnMobile &&
             'max-md:inset-0 max-md:translate-x-0 max-md:translate-y-0 max-md:animate-none! max-md:rounded-none',
           !isFullScreenOnMobile &&
-            'max-md:w-[calc(100%-1rem)] max-md:rounded-md',
+            'w-[calc(100%-1rem)] max-w-[calc(100vw-1rem)] max-md:w-[calc(100%-1rem)] max-md:rounded-md',
+          // A dialog taller than a short screen scrolls instead of running
+          // off both edges, where its close button is out of reach. Without a
+          // variant, so a dialog's own `max-h-*` or `overflow-*` replaces it.
+          !fullScreen && 'max-h-[calc(100dvh-2rem)] overflow-y-auto',
+          fullScreenMobile && 'max-md:max-h-none',
+          !fullScreen &&
+            (fullScreenMobile ? 'md:dialog-in-segment' : 'dialog-in-segment'),
           fullScreen &&
             'inset-0 max-w-none translate-x-0 translate-y-0 rounded-none border-0 md:rounded-none',
           className,

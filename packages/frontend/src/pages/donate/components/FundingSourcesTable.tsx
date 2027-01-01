@@ -2,13 +2,15 @@ import { fundingSources } from '../DonatePage'
 
 export function FundingSourcesTable() {
   return (
-    <div className="mt-4 overflow-x-auto pb-3">
+    <div className="@container mt-4 overflow-x-auto pb-3">
       <table>
         <thead>
           <tr className="h-8 border-divider border-b pt-2 pb-2.5 text-left font-medium text-[13px] text-primary uppercase">
-            <th className="md:min-w-[300px]">Source / project</th>
-            <th className="md:pl-4">Tier</th>
-            <th className="max-md:hidden md:pl-4">Description</th>
+            <th className="@2xl:min-w-[200px] lg:min-w-[300px]">
+              Source / project
+            </th>
+            <th className="@2xl:pl-4">Tier</th>
+            <th className="@max-2xl:hidden @2xl:pl-4">Description</th>
           </tr>
         </thead>
         <tbody>
@@ -19,14 +21,16 @@ export function FundingSourcesTable() {
             >
               <td className="py-2 pr-4">
                 {item.source}
-                <div className="mt-1 text-paragraph-14 text-secondary md:hidden">
+                <div className="mt-1 @2xl:hidden text-paragraph-14 text-secondary">
                   {item.description}
                 </div>
               </td>
-              <td className="whitespace-nowrap py-2 align-top md:px-4 md:align-middle">
+              <td className="whitespace-nowrap @2xl:px-4 py-2 align-top @2xl:align-middle">
                 {item.tier}
               </td>
-              <td className="py-2 max-md:hidden md:px-4">{item.description}</td>
+              <td className="@max-2xl:hidden @2xl:px-4 py-2">
+                {item.description}
+              </td>
             </tr>
           ))}
         </tbody>

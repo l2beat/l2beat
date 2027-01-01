@@ -60,15 +60,15 @@ export function PlantLegendSection() {
         size="md"
       />
       <PrimaryCard className="max-md:mx-4 max-md:rounded-xl">
-        <div className="grid gap-6 sm:grid-cols-2 min-[1024px]:grid-cols-5">
+        <div className="grid gap-6 min-[1024px]:grid-cols-5">
           {PLANTS.map((plant, index) => (
             <article
               key={plant.title}
-              className="flex items-start gap-4 sm:flex-col sm:gap-3"
+              className="flex items-start gap-4 min-[1024px]:flex-col min-[1024px]:gap-3"
             >
               {/* Pulled back so the soil lines up with the text: 12 px from the centred phone slot, 7 px from the bare plant. */}
               <CropPlant
-                className="max-sm:-ml-3 sm:-ml-[7px] h-14 shrink-0 max-sm:w-14 max-sm:justify-center"
+                className="max-[1024px]:-ml-3 min-[1024px]:-ml-[7px] h-14 shrink-0 max-[1024px]:w-14 max-[1024px]:justify-center"
                 sentiment={plant.sentiment}
                 status={plant.status}
                 delay={index * 0.05}

@@ -33,7 +33,7 @@ export function MobileSelectedLink({
 
   return (
     <>
-      <VerticalSeparator className="h-10" />
+      <VerticalSeparator className="h-10 short:h-7" />
       <span className="font-bold text-base">{title}</span>
     </>
   )

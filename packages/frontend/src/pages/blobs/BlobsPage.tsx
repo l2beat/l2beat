@@ -37,12 +37,12 @@ export function BlobsPage({
       <SideNavLayout>
         <MainPageHeader>Blobs</MainPageHeader>
         {/* On mobile the sections run edge to edge, split by a line */}
-        <div className="flex flex-col md:gap-4 [&_.primary-card]:max-md:border-divider [&_.primary-card]:max-md:border-b">
+        <div className="@container flex flex-col md:gap-4 [&_.primary-card]:max-md:border-divider [&_.primary-card]:max-md:border-b">
           {/* The cards share their rows, so both charts start level however
               tall either header is. Each card's one column may shrink below
               its chart, or a chart drawn wider holds the card at that width
               when the window narrows */}
-          <div className="grid grid-cols-2 gap-4 max-lg:hidden">
+          <div className="@4xl:grid hidden grid-cols-2 gap-4">
             <PrimaryCard className="row-span-2 grid grid-cols-1 grid-rows-subgrid">
               {tvsChart}
             </PrimaryCard>
@@ -53,7 +53,7 @@ export function BlobsPage({
           {/* Phones open on what the page is about, the value it secures
               one swipe away */}
           <ChartTabs
-            className="lg:hidden"
+            className="@4xl:hidden"
             charts={[throughputChart, tvsChart]}
             labels={['Data posted chart', 'L2s value secured chart']}
           />

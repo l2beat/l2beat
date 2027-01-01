@@ -226,16 +226,16 @@ export function TransferDetailsDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="max-h-[560px] w-max max-w-[calc(100vw-1rem)] gap-0 overflow-hidden bg-surface-primary px-0 pt-0 pb-3 md:w-[920px]">
+      <DialogContent className="flex w-max max-w-[calc(100vw-1rem)] flex-col gap-0 bg-surface-primary px-0 pt-0 pb-3 md:max-h-[min(560px,90dvh)] md:w-[920px] md:overflow-hidden">
         <DialogClose />
-        <DialogHeader className="fade-out-to-bottom-3 sticky top-0 z-10 bg-surface-primary px-6 pt-6 pb-4">
+        <DialogHeader className="fade-out-to-bottom-3 sticky top-0 z-10 shrink-0 bg-surface-primary px-6 pt-6 pb-4">
           <DialogTitle>{title}</DialogTitle>
           {subtitle}
         </DialogHeader>
         <div
           ref={scrollContainerRef}
           onScroll={(e) => handleScroll(e.currentTarget)}
-          className="max-h-[460px] overflow-x-auto overflow-y-auto"
+          className="max-h-[460px] min-h-0 overflow-x-auto overflow-y-auto"
         >
           <div className="mx-6">
             {transferList}

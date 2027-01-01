@@ -20,7 +20,7 @@ export function DigitStrip({
 }) {
   return (
     <span className="flex flex-col gap-1">
-      <span className="grid grid-cols-[repeat(10,minmax(0,1fr))] gap-0.5 sm:grid-cols-[repeat(20,minmax(0,1fr))] md:grid-cols-[repeat(40,minmax(0,1fr))]">
+      <span className="grid grid-cols-[repeat(10,minmax(0,1fr))] gap-0.5 sm:grid-cols-[repeat(20,minmax(0,1fr))] min-[768px]:grid-cols-[repeat(40,minmax(0,1fr))]">
         {digits.map((d, i) => {
           const isSelected = selected === i
           const cellClass = cn(

@@ -69,7 +69,7 @@ export function PastUpgradesDialog({
     <>
       <Dialog>
         <DialogTrigger className="max-md:hidden">{trigger}</DialogTrigger>
-        <DialogContent className="flex max-h-[90dvh] w-full flex-col overflow-y-hidden bg-surface-primary md:max-w-[720px]">
+        <DialogContent className="flex max-h-[90dvh] flex-col overflow-y-hidden bg-surface-primary md:max-w-[720px]">
           <DialogClose />
           <DialogHeader>
             <DialogTitle>Past upgrades</DialogTitle>

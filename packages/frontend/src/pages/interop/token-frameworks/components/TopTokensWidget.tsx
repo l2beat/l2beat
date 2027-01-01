@@ -68,7 +68,7 @@ export function TopTokensWidget({
       tabs={tabs}
       isLoading={isLoading}
       transfer={transfer}
-      className="md:col-span-2 lg:row-span-5"
+      className="md:col-span-2 lg:row-span-5 min-[900px]:max-lg:col-span-1"
       getTabData={(activeTab) => {
         const items =
           activeTab === 'all'

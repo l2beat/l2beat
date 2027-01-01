@@ -59,7 +59,7 @@ export function RecentAnomalies({ projectsWithAnomalies, className }: Props) {
         Recent major anomalies
       </h2>
       <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-        <div className="space-y-3">
+        <div className="space-y-3 empty:hidden">
           {firstColumns.map((projectWithAnomalies) => (
             <AnomalyCollapsible
               key={projectWithAnomalies.name}
@@ -67,7 +67,7 @@ export function RecentAnomalies({ projectsWithAnomalies, className }: Props) {
             />
           ))}
         </div>
-        <div className="space-y-3">
+        <div className="space-y-3 empty:hidden">
           {secondColumns.map((projectWithAnomalies) => (
             <AnomalyCollapsible
               key={projectWithAnomalies.name}
@@ -75,7 +75,7 @@ export function RecentAnomalies({ projectsWithAnomalies, className }: Props) {
             />
           ))}
         </div>
-        <div className="space-y-3">
+        <div className="space-y-3 empty:hidden">
           {thirdColumns.map((projectWithAnomalies) => (
             <AnomalyCollapsible
               key={projectWithAnomalies.name}

@@ -64,7 +64,7 @@ function PublicationsGrid({
   publications: PublicationEntry[]
 }) {
   return (
-    <div className="grid grid-cols-1 gap-x-4 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       {publications.map((publication) => (
         <PublicationCard publication={publication} key={publication.id} />
       ))}

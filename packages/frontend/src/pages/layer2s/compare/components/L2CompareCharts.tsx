@@ -129,7 +129,7 @@ export function L2CompareCharts({
     )
 
   return (
-    <section className="flex flex-col gap-4 max-md:mt-4 md:mt-2">
+    <section className="flex flex-col gap-4 max-md:mt-4 max-md:pb-4 md:mt-2">
       <CompareSeriesProvider projects={selectedProjects}>
         <div className="flex flex-col gap-3 max-md:px-4">
           <CompareProjectPicker

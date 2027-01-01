@@ -1,7 +1,7 @@
 import { expect } from 'earl'
-import { breakpointFromWidth } from './useBreakpoint'
+import { findBreakpoint } from './useBreakpoint'
 
-describe(breakpointFromWidth.name, () => {
+describe(findBreakpoint.name, () => {
   // Probes one pixel either side of every threshold, so an off-by-one in a
   // boundary fails the test for that boundary alone.
   const cases = [
@@ -21,7 +21,9 @@ describe(breakpointFromWidth.name, () => {
 
   for (const [width, breakpoint] of cases) {
     it(`maps ${width}px to ${breakpoint}`, () => {
-      expect(breakpointFromWidth(width)).toEqual(breakpoint)
+      expect(findBreakpoint((minWidth) => width >= minWidth)).toEqual(
+        breakpoint,
+      )
     })
   }
 })

@@ -34,7 +34,7 @@ export function FlowsGraphPanel({
   topChainId,
   linkChains,
   className,
-  maxSizeClassName = 'max-w-[max(min(70svh,calc(100svh-20rem)),30rem)]',
+  maxSizeClassName = 'max-w-[max(min(70svh,calc(100svh-20rem)),min(30rem,calc(100svh-4rem)))]',
 }: FlowsGraphPanelProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const { width, height } = useResizeObserver({ ref: containerRef })

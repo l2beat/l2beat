@@ -29,14 +29,14 @@ export function TippingCard({
 
   return (
     <PrimaryCard>
-      <div ref={ref} className="flex flex-col gap-4">
+      <div ref={ref} className="@container flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Eyebrow>Tipping on Ethereum{DOT_SEPARATOR}L1 only</Eyebrow>
           <LiveStatus live={live} />
         </div>
         {/* Without a live read there is no claim to make about the tip now */}
         {(fastSpread || (payers && overtipped > 0)) && (
-          <h2 className="font-bold text-2xl leading-tight md:text-3xl">
+          <h2 className="font-bold text-2xl leading-tight md:text-pretty md:text-3xl">
             {fastSpread && (
               <span className="lg:block">
                 You can pay up to{' '}
@@ -71,8 +71,8 @@ export function TippingCard({
         <OverpayEntry />
         <LiveTiers live={live} walletIcons={walletIcons} />
         {/* One column takes its width from the card, not from what it holds */}
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 border-divider border-t pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:gap-8">
-          <div className="lg:border-divider lg:border-r lg:pr-8">
+        <div className="grid @min-[840px]:grid-cols-[minmax(0,1fr)_minmax(0,340px)] grid-cols-[minmax(0,1fr)] gap-8 border-divider border-t pt-6">
+          <div className="@min-[840px]:border-divider @min-[840px]:border-r @min-[840px]:pr-8">
             <PriceOfSpeedSection speed={tipping.speed} />
           </div>
           <TipPayersSection payers={payers} />

@@ -25,36 +25,32 @@ import { CropTooltip } from './CropTooltip'
 export function GardenTable({ entries }: { entries: GardenEntry[] }) {
   const entranceHold = useEntranceHold()
   return (
-    <Table
-      className={cn('md:min-w-[680px]', entranceHold)}
-      header={<CropLettersHeader />}
-      stickyHeader
-    >
+    <Table className={entranceHold} header={<CropLettersHeader />} stickyHeader>
       <TableBody>
         {entries.map((entry, rowIndex) => (
           <TableRow key={entry.slug} highlightId={undefined}>
-            <TableCell className="whitespace-nowrap max-md:py-3 max-md:pr-0">
+            <TableCell className="whitespace-nowrap max-sm:py-3 max-sm:pr-0">
               {/* On phones the row stacks, so all four plants show without a sideways scroll. */}
               <div className="flex items-center justify-between gap-3">
                 <ProjectCell entry={entry} />
-                <div className="md:hidden">
+                <div className="sm:hidden">
                   <MetricCell metric={entry.metric} />
                 </div>
               </div>
               <EvaluatedCrops
                 entry={entry}
                 rowIndex={rowIndex}
-                className={cn(PHONE_PLANTS_CLASS, 'mt-2 md:hidden')}
+                className={cn(PHONE_PLANTS_CLASS, 'mt-2 sm:hidden')}
               />
             </TableCell>
-            <TableCell className="py-3 max-md:hidden">
+            <TableCell className="py-3 max-sm:hidden">
               <EvaluatedCrops
                 entry={entry}
                 rowIndex={rowIndex}
-                className="flex justify-center gap-3.5"
+                className="flex justify-center gap-1 md:gap-3.5"
               />
             </TableCell>
-            <TableCell align="right" className="max-md:hidden">
+            <TableCell align="right" className="max-sm:hidden">
               <MetricCell metric={entry.metric} />
             </TableCell>
           </TableRow>
@@ -77,16 +73,16 @@ function CropLettersHeader() {
       <TableHeader>
         <TableHeaderRow {...stickyTableColumnRowProps}>
           {/* The body cell's insets, so the letters sit over their plants. */}
-          <TableHead className="max-md:pr-0 max-md:first:pl-3">
-            <CropLetters className={cn(PHONE_PLANTS_CLASS, 'md:hidden')} />
+          <TableHead className="max-sm:pr-0 max-sm:first:pl-3">
+            <CropLetters className={cn(PHONE_PLANTS_CLASS, 'sm:hidden')} />
           </TableHead>
-          <TableHead className="max-md:hidden">
-            <CropLetters className="mx-auto flex gap-3.5" />
+          <TableHead className="max-sm:hidden">
+            <CropLetters className="mx-auto flex justify-center gap-1 md:gap-3.5" />
           </TableHead>
-          <TableHead className="max-md:hidden" />
+          <TableHead className="max-sm:hidden" />
         </TableHeaderRow>
         {/* Sets the stuck header apart from the rows it covers, as on other tables. Desktop has none. */}
-        <TableHeaderRow className="md:hidden">
+        <TableHeaderRow className="sm:hidden">
           <th colSpan={3} className="mx-0.5 h-0.5 rounded-full bg-divider" />
         </TableHeaderRow>
       </TableHeader>

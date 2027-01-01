@@ -55,7 +55,7 @@ export function ProjectL2Summary({ project }: Props) {
     <section
       id="summary"
       data-role="nav-section"
-      className="w-full scroll-mt-[100vh] border-divider px-4 max-md:border-b md:rounded-xl md:bg-surface-primary md:px-6 md:py-5"
+      className="@container/summary w-full scroll-mt-[100vh] border-divider px-4 max-md:border-b md:rounded-xl md:bg-surface-primary md:px-6 md:py-5"
     >
       <div className="flex">
         <div className="w-full">
@@ -64,7 +64,7 @@ export function ProjectL2Summary({ project }: Props) {
           <div
             className={cn(
               'grid gap-x-10 gap-y-4',
-              project.type === 'layer2' && 'md:grid-cols-2',
+              project.type === 'layer2' && 'sm:grid-cols-2',
             )}
           >
             <div>
@@ -226,7 +226,7 @@ export function ProjectL2Summary({ project }: Props) {
             </>
           )}
         </div>
-        <VerticalSeparator className="mx-6 h-[unset] self-stretch max-lg:hidden" />
+        <VerticalSeparator className="mx-6 h-[unset] self-stretch max-lg:@max-[740px]/summary:hidden" />
 
         <ProjectL2Rosette project={project} size="small" />
       </div>
@@ -251,7 +251,7 @@ export function ProjectL2Summary({ project }: Props) {
         <MobileProjectLinks projectLinks={project.header.links} />
       </div>
       <div className="max-md:hidden">
-        <div className="mt-6 flex flex-col gap-4 px-4 max-md:mt-2 md:px-0 lg:flex-row lg:gap-8">
+        <div className="mt-6 flex @min-[740px]/summary:flex-row flex-col @min-[740px]/summary:gap-8 gap-4 px-4 max-md:mt-2 md:px-0 lg:flex-row lg:gap-8">
           {project.header.badges && project.header.badges.length > 0 && (
             <BadgesSection badges={project.header.badges} withDialog />
           )}

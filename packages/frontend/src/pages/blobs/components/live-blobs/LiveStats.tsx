@@ -76,16 +76,16 @@ export function LiveStats({
     <div>
       {/* The heading comes first to be read first, and stands right of the
           numbers where there is room */}
-      <div className="flex flex-col gap-4 md:flex-row-reverse md:items-start md:justify-between">
+      <div className="flex @2xl/live:flex-row-reverse flex-col @2xl/live:items-start @2xl/live:justify-between gap-4">
         {/* The countdown sits under the heading whatever the status says, so
             the numbers below do not move when it changes */}
         <div className="flex flex-col gap-2">
           <LiveHeading status={status} ethereum={ethereum} />
           {/* Where there is room it stands over the belt instead. Held in
               place until live, or the heading would shift as it comes */}
-          <NextBlock hidden={status !== 'live'} className="md:hidden" />
+          <NextBlock hidden={status !== 'live'} className="@2xl/live:hidden" />
         </div>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-3 md:flex md:items-end md:gap-x-8">
+        <dl className="@2xl/live:flex grid @md/live:grid-cols-3 grid-cols-2 @2xl/live:items-end @2xl/live:gap-x-8 gap-x-6 gap-y-3">
           {/* The labels stand from the first paint and only the numbers wait,
               so nothing shifts as they come */}
           <Stat label="Blobs posted" arrival={arrival}>

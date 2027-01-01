@@ -5,6 +5,7 @@ import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
 import { Skeleton } from '~/components/core/Skeleton'
 import { EM_DASH } from '~/consts/characters'
 import type { InteropTokenDashboardData } from '~/server/features/layer2s/interop/getInteropTokenData'
+import { cn } from '~/utils/cn'
 import { InteropNoDataBadge } from '../../components/InteropNoDataBadge'
 import { InteropTopPathValue } from '../../components/InteropTopPathValue'
 import { TopProtocolsCell } from '../../components/protocols/TopProtocolsCell'
@@ -38,7 +39,7 @@ export function InteropTokenSummary({
       data-role="nav-section"
       className="mt-4 flex w-full scroll-mt-[100vh] flex-col border-divider px-4 max-md:border-b max-md:pb-6 md:rounded-lg md:bg-surface-primary md:p-6"
     >
-      <div className="grid grid-cols-1 gap-x-3 max-md:gap-y-3 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-x-3 max-md:gap-y-3 sm:grid-cols-2 sm:max-md:grid-flow-row-dense sm:max-md:gap-x-10 md:max-lg:gap-y-4 lg:grid-cols-3">
         <StatsItem
           title="Category"
           isLoading={isLoading}
@@ -60,9 +61,7 @@ export function InteropTokenSummary({
           unavailableReason={unavailableReason}
           value={token ? formatInteger(token.transferCount) : EM_DASH}
         />
-      </div>
-      <HorizontalSeparator className="my-4" />
-      <div className="grid grid-cols-1 gap-x-3 max-md:gap-y-3 md:grid-cols-3">
+        <HorizontalSeparator className="my-1 sm:max-lg:hidden lg:col-span-3 lg:my-4" />
         <StatsItem
           title="Last 24h avg. transfer time"
           isLoading={isLoading}
@@ -71,7 +70,7 @@ export function InteropTokenSummary({
             token?.avgDuration ? (
               <AvgDurationCell
                 className="font-bold text-label-value-16"
-                splitClassName="flex-row gap-3 text-label-value-16 font-bold md:gap-3"
+                splitClassName="flex-row gap-3 text-label-value-16 font-bold max-md:flex-wrap max-md:justify-end md:gap-3"
                 averageDuration={token.avgDuration}
               />
             ) : token ? (
@@ -93,6 +92,7 @@ export function InteropTokenSummary({
         />
         <StatsItem
           title="Last 24h top path"
+          className="sm:max-md:col-span-full"
           isLoading={isLoading}
           // The top path is picked by volume, so it needs a reliable price too.
           unavailableReason={usdUnavailableReason}
@@ -104,9 +104,7 @@ export function InteropTokenSummary({
             )
           }
         />
-      </div>
-      <HorizontalSeparator className="my-4" />
-      <div className="grid grid-cols-1 gap-x-3 max-md:gap-y-3 md:grid-cols-3">
+        <HorizontalSeparator className="my-1 sm:max-lg:hidden lg:col-span-3 lg:my-4" />
         <StatsItem
           title="Protocols used"
           href="#interop-protocols"
@@ -139,12 +137,14 @@ function StatsItem({
   value,
   isLoading,
   href,
+  className,
   unavailableReason,
 }: {
   title: string
   value: ReactNode
   isLoading: boolean
   href?: string
+  className?: string
   /** Shown as a no-data badge instead of the value, which also drops the link. */
   unavailableReason?: string
 }) {
@@ -165,15 +165,17 @@ function StatsItem({
       </div>
     </>
   )
-  const className =
-    'flex gap-4 max-md:items-center max-md:justify-between md:flex-col md:gap-3'
+  const itemClassName = cn(
+    'flex gap-4 max-md:items-center max-md:justify-between md:flex-col md:gap-3',
+    className,
+  )
 
   return link ? (
-    <a href={link} className={`group ${className}`}>
+    <a href={link} className={cn('group', itemClassName)}>
       {content}
     </a>
   ) : (
-    <div className={className}>{content}</div>
+    <div className={itemClassName}>{content}</div>
   )
 }
 

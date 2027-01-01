@@ -81,11 +81,11 @@ export function LiquidStakingProjectSummary({
     // Figures first (TVL, yield, cost of exit), then the six risks in two
     // rows of three, so every column lines up.
     <div>
-      <ul className="grid gap-4 md:grid-cols-3">
+      <ul className="grid gap-4 sm:max-md:grid-cols-2 sm:max-md:gap-x-10 md:grid-cols-3">
         {stats.slice(0, 3).map(renderStat)}
       </ul>
       <HorizontalSeparator className="my-4" />
-      <ul className="grid gap-4 md:grid-cols-3">
+      <ul className="grid gap-4 sm:max-md:grid-cols-2 sm:max-md:gap-x-10 md:grid-cols-3">
         {stats.slice(3).map(renderStat)}
       </ul>
     </div>

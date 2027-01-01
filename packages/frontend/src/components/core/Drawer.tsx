@@ -99,13 +99,20 @@ const DrawerContent = ({
     <DrawerPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-2xl bg-surface-primary outline-none',
+        'fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto max-h-[90dvh] flex-col rounded-t-2xl bg-surface-primary outline-none',
         className,
       )}
       {...props}
     >
-      <div className="mx-auto my-4 h-2 w-[100px] shrink-0 rounded-full bg-gray-400 dark:bg-zinc-700" />
-      <div className={cn('px-4 pb-4', contentClassName)}>{children}</div>
+      <div className="mx-auto my-4 short:my-3 h-2 w-[100px] shrink-0 rounded-full bg-gray-400 dark:bg-zinc-700" />
+      <div
+        className={cn(
+          'min-h-0 overflow-y-auto overscroll-contain px-4 pb-4',
+          contentClassName,
+        )}
+      >
+        {children}
+      </div>
     </DrawerPrimitive.Content>
   </DrawerPortal>
 )

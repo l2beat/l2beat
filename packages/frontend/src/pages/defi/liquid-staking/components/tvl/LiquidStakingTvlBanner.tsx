@@ -36,47 +36,49 @@ export function LiquidStakingTvlBanner({
   rangePreset?: ChartRangeOptionValue | 'custom'
 }) {
   return (
-    <div className="flex flex-col gap-4 border-divider border-b px-4 py-4 md:flex-row md:items-center md:justify-between md:gap-6 md:px-6 md:py-5">
-      {latest ? (
-        <>
-          <div className="min-w-0 md:flex-1">
-            <div className="mb-1 font-medium text-label-value-12 text-secondary">
-              As of {formatTimestamp(latest.timestamp, { mode: 'date' })}
+    <div className="@container border-divider border-b">
+      <div className="flex @2xl:flex-row flex-col @2xl:items-center @2xl:justify-between @2xl:gap-6 gap-4 px-4 py-4 md:px-6 md:py-5">
+        {latest ? (
+          <>
+            <div className="min-w-0 @2xl:flex-1">
+              <div className="mb-1 font-medium text-label-value-12 text-secondary">
+                As of {formatTimestamp(latest.timestamp, { mode: 'date' })}
+              </div>
+              <StakeSentence latest={latest} />
+              <LiquidSentence projects={projects} latest={latest} />
             </div>
-            <StakeSentence latest={latest} />
-            <LiquidSentence projects={projects} latest={latest} />
-          </div>
-          {(changes?.stake || changes?.supply) && (
-            <div className="grid grid-cols-2 gap-x-5 tabular-nums md:flex md:items-center">
-              {changes.stake && (
-                <ChangeStat
-                  label="Staked"
-                  change={changes.stake}
-                  period={formatChangePeriod(changes.stake, {
-                    preset: rangePreset,
-                    latestTimestamp: latest.timestamp,
-                  })}
-                />
-              )}
-              {changes.stake && changes.supply && (
-                <div className="hidden h-8 w-px bg-divider md:block" />
-              )}
-              {changes.supply && (
-                <ChangeStat
-                  label="Supply"
-                  change={changes.supply}
-                  period={formatChangePeriod(changes.supply, {
-                    preset: rangePreset,
-                    latestTimestamp: latest.timestamp,
-                  })}
-                />
-              )}
-            </div>
-          )}
-        </>
-      ) : (
-        <NoDataBadge size="regular" />
-      )}
+            {(changes?.stake || changes?.supply) && (
+              <div className="@2xl:flex grid grid-cols-2 @2xl:items-center gap-x-5 tabular-nums">
+                {changes.stake && (
+                  <ChangeStat
+                    label="Staked"
+                    change={changes.stake}
+                    period={formatChangePeriod(changes.stake, {
+                      preset: rangePreset,
+                      latestTimestamp: latest.timestamp,
+                    })}
+                  />
+                )}
+                {changes.stake && changes.supply && (
+                  <div className="@2xl:block hidden h-8 w-px bg-divider" />
+                )}
+                {changes.supply && (
+                  <ChangeStat
+                    label="Supply"
+                    change={changes.supply}
+                    period={formatChangePeriod(changes.supply, {
+                      preset: rangePreset,
+                      latestTimestamp: latest.timestamp,
+                    })}
+                  />
+                )}
+              </div>
+            )}
+          </>
+        ) : (
+          <NoDataBadge size="regular" />
+        )}
+      </div>
     </div>
   )
 }
@@ -162,7 +164,10 @@ function ChangeStat({
   period: string
 }) {
   return (
-    <div className="text-left md:text-right" title={formatChangeDates(change)}>
+    <div
+      className="text-left @2xl:text-right"
+      title={formatChangeDates(change)}
+    >
       <div className="font-bold text-heading-20 text-primary leading-tight">
         <span className="whitespace-nowrap">
           {formatSigned(change.value, formatPercent)}

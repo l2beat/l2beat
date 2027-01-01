@@ -248,11 +248,14 @@ function BadgesDialogBody({
           mobile ? 'min-h-[100cqh]' : 'min-h-48 flex-1 pb-0 md:pb-0',
         )}
         contentClassName={cn(
+          // The cards' columns follow the dialog's width, which is half the
+          // window's on a folded screen.
+          '@container',
           !mobile &&
             '-mx-3 md:-mx-4 min-h-0 flex-1 overflow-y-auto px-3 pb-8 [mask-image:linear-gradient(to_bottom,#000_calc(100%-40px),transparent)] md:px-4 md:pb-10',
         )}
       >
-        <div className="grid grid-cols-3 gap-3.5 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7">
+        <div className="grid @2xl:grid-cols-6 @4xl:grid-cols-7 @lg:grid-cols-4 grid-cols-3 gap-3.5">
           {data.projects.map((project) => (
             <CustomLink
               key={project.slug}
@@ -442,9 +445,9 @@ function BadgesDialogSkeleton({ mobile }: { mobile?: boolean }) {
         </div>
       </section>
       <HorizontalSeparator />
-      <section className="px-3 py-4 md:px-4 md:py-5">
+      <section className="@container px-3 py-4 md:px-4 md:py-5">
         <Skeleton className="h-5 w-40" />
-        <div className="mt-4 grid grid-cols-3 gap-3.5 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7">
+        <div className="mt-4 grid @2xl:grid-cols-6 @4xl:grid-cols-7 @lg:grid-cols-4 grid-cols-3 gap-3.5">
           {Array.from({ length: 24 }).map((_, i) => (
             <Skeleton key={i} className="h-32 rounded-lg" />
           ))}

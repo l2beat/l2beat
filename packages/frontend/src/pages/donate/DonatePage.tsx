@@ -61,18 +61,18 @@ interface HeaderProps {
 function Header({ networks, qrCodeUrl }: HeaderProps) {
   return (
     <PrimaryCard className="overflow-hidden">
-      <div className="grid md:grid-cols-12">
-        <div className="leading-normal md:col-span-7">
+      <div className="grid sm:grid-cols-12">
+        <div className="leading-normal sm:col-span-7 sm:max-lg:pr-4">
           <DonationDescription />
           <QrCodeSection
             mobile
-            className="mt-8 mb-4 md:hidden"
+            className="mt-8 mb-4 sm:hidden"
             qrCodeUrl={qrCodeUrl}
           />
           <DonationNetworks networks={networks} />
         </div>
         <QrCodeSection
-          className="col-span-5 hidden md:flex"
+          className="col-span-5 hidden sm:flex"
           qrCodeUrl={qrCodeUrl}
         />
       </div>
@@ -108,12 +108,12 @@ function DonationNetworks({ networks }: { networks: HeaderProps['networks'] }) {
       <span className="font-medium text-brand-deep text-xs uppercase">
         Donate through
       </span>
-      <div className="mt-2 flex flex-col gap-2 md:flex-row md:flex-wrap">
+      <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         {networks.map((network) => (
           <CustomLink
             key={network.name}
             variant="plain"
-            className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-divider bg-surface-secondary py-3 text-label-value-13 transition-colors duration-200 hover:bg-surface-secondary/50 md:w-max md:px-3 md:py-1.5"
+            className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-divider bg-surface-secondary py-3 text-label-value-13 transition-colors duration-200 hover:bg-surface-secondary/50 sm:w-max sm:px-3 sm:py-1.5"
             href={network.linkURL}
             underline={false}
           >

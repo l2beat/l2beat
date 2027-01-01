@@ -79,14 +79,28 @@ export function Bn254PoolsDialog({
 }) {
   const breakpoint = useBreakpoint()
   const title = `${protocol.name} pools`
-  const body = <PoolsBody protocol={protocol} pools={pools} />
+  const tokens = getTokens(pools)
+  // Kept here, as the body remounts when a resize swaps the drawer and dialog
+  const [picked, setPicked] = useState(tokens[0]?.symbol)
+  const body = (
+    <PoolsBody
+      protocol={protocol}
+      pools={pools}
+      tokens={tokens}
+      picked={picked}
+      setPicked={setPicked}
+    />
+  )
 
   if (breakpoint === 'xs' || breakpoint === 'sm') {
     return (
       <Drawer open={isOpen} onOpenChange={setIsOpen} autoFocus>
-        <DrawerContent onCloseAutoFocus={onCloseAutoFocus}>
+        <DrawerContent
+          contentClassName="flex flex-col overflow-hidden"
+          onCloseAutoFocus={onCloseAutoFocus}
+        >
           <DrawerTitle className="mb-1 text-xl">{title}</DrawerTitle>
-          <div className="max-h-[70dvh] overflow-y-auto">{body}</div>
+          <div className="max-h-[70dvh] min-h-0 overflow-y-auto">{body}</div>
         </DrawerContent>
       </Drawer>
     )
@@ -109,12 +123,16 @@ export function Bn254PoolsDialog({
 function PoolsBody({
   protocol,
   pools,
+  tokens,
+  picked,
+  setPicked,
 }: {
   protocol: Bn254Protocol
   pools: Bn254Pool[]
+  tokens: PoolToken[]
+  picked: string | undefined
+  setPicked: (symbol: string) => void
 }) {
-  const tokens = getTokens(pools)
-  const [picked, setPicked] = useState(tokens[0]?.symbol)
   // The pools have no live figures, so they say so beside live ones.
   const isLive = useContext(Bn254FiguresSource) === 'live'
 
@@ -252,9 +270,14 @@ function PoolRow({ pool }: { pool: Bn254Pool }) {
   )
 }
 
+interface PoolToken {
+  symbol: string
+  icon: string
+}
+
 /** The tokens in the order of their pools: largest value first. */
 function getTokens(pools: Bn254Pool[]) {
-  const tokens: { symbol: string; icon: string }[] = []
+  const tokens: PoolToken[] = []
   for (const pool of pools) {
     if (!tokens.some((token) => token.symbol === pool.token)) {
       tokens.push({ symbol: pool.token, icon: pool.icon })

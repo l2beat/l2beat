@@ -195,11 +195,17 @@ export function LiquidStakingTvlRail({
             ref={trackScrollFades}
             className={cn(ROW_GROUP, 'lg:min-h-24 lg:flex-1 lg:basis-0')}
           >
-            {protocolLayers.map(renderRow)}
+            {/* With companies, the protocols are one column and the companies
+                the other, level with each other */}
+            <div
+              className={
+                companies.length > 0 ? 'flex flex-col gap-0.5' : 'contents'
+              }
+            >
+              {protocolLayers.map(renderRow)}
+            </div>
             {companies.length > 0 && (
-              // In the two-column grid the companies start a row of their
-              // own, so one tall cell doesn't stretch a protocol's row.
-              <div className="md:max-lg:col-start-1 lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1">
+              <div className="lg:mt-0.5 lg:border-divider lg:border-t lg:pt-1">
                 {otherLayers.map(renderRow)}
                 <div
                   className="ml-1.5 flex flex-col gap-0.5 border-divider border-l pl-2.5"

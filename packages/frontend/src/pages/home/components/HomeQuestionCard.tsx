@@ -13,22 +13,23 @@ import { HomeCardHeader } from './HomeCardHeader'
 const CONTACT_EMAIL = 'hello@ethbeat.org'
 
 /**
- * The page's close: public questions go to the forum (two thirds), anything
- * else to our email (one third), copied on click. Side by side from md, a divider between them.
+ * The page's close: public questions go to the forum, anything else to our
+ * email, copied on click. Side by side from sm, a divider between them: halves
+ * first, as a third is too narrow for the email's title, then 2 : 1 from lg.
  */
 export function HomeQuestionCard({ className }: { className?: string }) {
   return (
     // In ink, closing the page as the pink mandate opens it.
     <HomeCard
       className={cn(
-        'home-inverted grid grid-cols-1 gap-6 text-primary md:grid-cols-3 md:gap-0',
+        'home-inverted grid grid-cols-1 gap-6 text-primary sm:grid-cols-2 sm:gap-0 lg:grid-cols-3',
         className,
       )}
     >
       <QuestionPart
         title="Have a question?"
         description="Ask about our data, provide feedback on our frameworks, or request research into a new project."
-        className="md:col-span-2 md:pr-8"
+        className="sm:pr-6 md:pr-8 lg:col-span-2"
       >
         <a
           href={externalLinks.forum}
@@ -43,7 +44,7 @@ export function HomeQuestionCard({ className }: { className?: string }) {
       <QuestionPart
         title="Want to reach us directly?"
         description="Comment on an assessment, propose a collaboration, or just say hello."
-        className="border-divider max-md:border-t max-md:pt-6 md:border-l md:pl-8"
+        className="border-divider max-sm:border-t max-sm:pt-6 sm:border-l sm:pl-6 md:pl-8"
       >
         <CopyEmailButton />
       </QuestionPart>

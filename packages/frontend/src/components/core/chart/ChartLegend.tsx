@@ -15,12 +15,15 @@ export function ChartLegend({
   leading,
   secondary,
   align = 'center',
+  wrap = false,
   className,
 }: {
   leading?: ReactNode
   /** Second legend row rendered directly beneath the main items, above any onboarding hint. */
   secondary?: ReactNode
   align?: 'center' | 'start'
+  /** Breaks onto more lines when narrow instead of scrolling sideways, for a legend that is the only key to its colours. */
+  wrap?: boolean
   className?: string
 }) {
   const contentRef = useRef<HTMLDivElement>(null)
@@ -60,7 +63,13 @@ export function ChartLegend({
           className="-m-[3px] min-w-0"
           childrenClassName="p-[3px]"
         >
-          <div className="flex h-3.5 w-max items-center gap-2" ref={contentRef}>
+          <div
+            className={cn(
+              'flex items-center gap-2',
+              wrap ? 'flex-wrap justify-center gap-y-1' : 'h-3.5 w-max',
+            )}
+            ref={contentRef}
+          >
             {items.map(({ key, config }) => {
               const isHidden = !isSeriesSelected(interactiveLegend, key)
               const Item = interactiveLegend ? 'button' : 'div'

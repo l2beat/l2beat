@@ -10,6 +10,7 @@ import {
 import {
   Popover,
   PopoverContent,
+  PopoverPortal,
   PopoverTrigger,
 } from '~/components/core/Popover'
 import { InfoIcon } from '~/icons/Info'
@@ -152,15 +153,18 @@ export function ChainsMultiSelect({
         <PopoverTrigger className="max-md:hidden" asChild>
           {trigger}
         </PopoverTrigger>
-        <PopoverContent
-          className="!bg-surface-primary max-w-95 p-4"
-          align="start"
-          side="bottom"
-        >
-          {selectionMessage}
-          <div className={cn(selectionMessage && 'mt-2.5')}>{chainsList}</div>
-          <div className={cn(onSelectAll ? 'mt-3' : 'mt-1')}>{footer}</div>
-        </PopoverContent>
+        {/* Out of the sections' size containers, which throw off its position. */}
+        <PopoverPortal>
+          <PopoverContent
+            className="!bg-surface-primary max-w-95 p-4"
+            align="start"
+            side="bottom"
+          >
+            {selectionMessage}
+            <div className={cn(selectionMessage && 'mt-2.5')}>{chainsList}</div>
+            <div className={cn(onSelectAll ? 'mt-3' : 'mt-1')}>{footer}</div>
+          </PopoverContent>
+        </PopoverPortal>
       </Popover>
     </div>
   )

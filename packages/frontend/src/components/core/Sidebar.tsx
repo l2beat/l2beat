@@ -191,7 +191,10 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<'div'>) {
 function SidebarFooter({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
-      className={cn('flex flex-col gap-4 px-5 pb-5', className)}
+      className={cn(
+        'flex flex-col gap-4 px-5 pb-5 short:max-lg:pb-3',
+        className,
+      )}
       {...props}
     />
   )

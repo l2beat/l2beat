@@ -173,7 +173,7 @@ export function LiquidStakingTvlChart({
       : ''
 
   return (
-    <PrimaryCard className="p-0 md:p-0 lg:col-span-2">
+    <PrimaryCard className="@4xl:col-span-2 p-0 md:p-0">
       <LiquidStakingTvlBanner
         projects={projects}
         latest={latest}
@@ -262,7 +262,7 @@ export function LiquidStakingTvlChart({
               meta={chartMeta}
               isLoading={isLoading}
               isPlaceholderData={isPlaceholderData}
-              className="h-[240px] min-h-[240px] md:h-[288px] md:min-h-[288px] lg:h-full lg:min-h-0 2xl:h-full 2xl:min-h-0"
+              className="h-[240px] min-h-[240px] max-lg:short:h-[188px] max-lg:short:min-h-[188px] md:h-[288px] md:min-h-[288px] lg:h-full lg:min-h-0 2xl:h-full 2xl:min-h-0"
               // The hidden legend still matches the frame's
               // :has(.chart-legend), so beside the rail the watermark and
               // loader keep their places for a chart without one.

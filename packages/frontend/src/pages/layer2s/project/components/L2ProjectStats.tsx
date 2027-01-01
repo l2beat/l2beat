@@ -187,7 +187,7 @@ export function ProjectL2Stats({ project, className }: Props) {
   return (
     <div
       className={cn(
-        'grid h-fit grid-cols-1 gap-x-6 gap-y-3',
+        'grid h-fit grid-cols-1 gap-x-6 gap-y-3 sm:max-md:grid-cols-2 sm:max-md:gap-x-10',
         groups === 3 && 'md:grid-cols-[repeat(3,auto)]',
         groups === 4 && 'md:grid-cols-[repeat(4,auto)]',
         className,

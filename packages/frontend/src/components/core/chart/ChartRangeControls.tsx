@@ -55,8 +55,9 @@ export function ChartRangeControls({
   options,
   fullWidth = false,
 }: Props) {
-  const [drawerOpen, setDrawerOpen] = useState(false)
-  const [popoverOpen, setPopoverOpen] = useState(false)
+  // Shared by the drawer and the popover, so the picker stays open and only
+  // changes form when a resize, such as unfolding a phone, crosses `md`
+  const [isOpen, setIsOpen] = useState(false)
 
   const { track } = useTracking()
   const isClient = useIsClient()
@@ -90,12 +91,12 @@ export function ChartRangeControls({
   if (showSelect) {
     return (
       <Drawer
-        open={drawerOpen}
+        open={isOpen}
         onOpenChange={(open) => {
           if (!open) {
             track('chartRangeSelected', { name, value: selectedOption })
           }
-          setDrawerOpen(open)
+          setIsOpen(open)
         }}
       >
         <DrawerTrigger
@@ -127,7 +128,7 @@ export function ChartRangeControls({
             options={options}
             setValue={(range) => {
               setValue(range)
-              setDrawerOpen(false)
+              setIsOpen(false)
             }}
             selectedOption={selectedOption}
           />
@@ -139,7 +140,7 @@ export function ChartRangeControls({
             value={value}
             onChange={(range) => {
               onDayRangeChange(range)
-              setDrawerOpen(false)
+              setIsOpen(false)
             }}
           />
         </DrawerContent>
@@ -148,7 +149,7 @@ export function ChartRangeControls({
   }
 
   return (
-    <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PredefinedOptions
         layout={fullWidth ? 'full-width-bar' : 'bar'}
         name={name}
@@ -185,7 +186,7 @@ export function ChartRangeControls({
           value={value}
           onChange={(range) => {
             onDayRangeChange(range)
-            setPopoverOpen(false)
+            setIsOpen(false)
           }}
         />
       </PopoverContent>

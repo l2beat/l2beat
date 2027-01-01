@@ -6,6 +6,7 @@ import type { ChartMeta } from '~/components/core/chart/ChartContext'
 import { ChartLegendToggleAll } from '~/components/core/chart/ChartLegendToggleAll'
 import {
   ChartTooltipRow,
+  ChartTooltipRows,
   ChartTooltipTitle,
   ChartTooltipValue,
   ChartTooltipWrapper,
@@ -153,7 +154,10 @@ function CustomTooltip({
             value={total !== null ? formatCurrency(total, 'usd') : 'No data'}
           />
         )}
-        <div className="mt-2 flex flex-col gap-2">
+        <ChartTooltipRows
+          key={row.timestamp}
+          className="mt-2 flex flex-col gap-2"
+        >
           {[...visible]
             .sort((a, b) => (b.value ?? 0) - (a.value ?? 0))
             .map((entry) => {
@@ -172,7 +176,7 @@ function CustomTooltip({
                 </ChartTooltipRow>
               )
             })}
-        </div>
+        </ChartTooltipRows>
       </div>
     </ChartTooltipWrapper>
   )

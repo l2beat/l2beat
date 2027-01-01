@@ -25,18 +25,18 @@ export function MandatePage(props: AppLayoutProps) {
   return (
     <DeclarationLayout {...props}>
       <Belief />
-      {/* From lg the sources sit beside the argument, in the room its
+      {/* From 900px the sources sit beside the argument, in the room its
           measure leaves; below it they close the sheet, so the verbs
           follow the argument directly. */}
       <PrimaryCard
         className={cn(
           SHEET,
-          'flex flex-col lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-16',
+          'flex flex-col min-[900px]:grid min-[900px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] min-[900px]:gap-x-16',
         )}
       >
         <Argument />
-        <Sources className="max-lg:order-last max-lg:mt-16 md:max-lg:mt-24 lg:col-start-2 lg:row-start-1 lg:pt-1.5" />
-        <Verbs className="lg:col-span-2" />
+        <Sources className="max-[900px]:order-last max-[900px]:mt-16 md:max-[900px]:mt-24 min-[900px]:col-start-2 min-[900px]:row-start-1 min-[900px]:pt-1.5" />
+        <Verbs className="min-[900px]:col-span-2" />
       </PrimaryCard>
       <Pledge />
     </DeclarationLayout>
@@ -162,7 +162,7 @@ function Verbs({ className }: { className?: string }) {
       {MANDATE.verbs.map((verb) => (
         <section
           key={verb.name}
-          className="grid gap-x-16 gap-y-3 lg:not-last:min-h-36 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-baseline"
+          className="grid gap-x-16 gap-y-3 min-[900px]:not-last:min-h-36 min-[900px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[900px]:items-baseline"
         >
           <h2 className={STATEMENT}>{verb.name}</h2>
           <p className={BODY}>

@@ -61,12 +61,12 @@ export function L2SummaryPage({
         <HydrationBoundary state={queryState}>
           <SideNavLayout>
             <MainPageHeader>Summary</MainPageHeader>
-            <div className="grid grid-cols-2 gap-4 max-lg:hidden">
+            <div className="hidden grid-cols-2 gap-4 min-[900px]:grid">
               <PrimaryCard>{tvsChart}</PrimaryCard>
               <PrimaryCard>{activityChart}</PrimaryCard>
             </div>
             <ChartTabs
-              className="lg:hidden"
+              className="min-[900px]:hidden"
               charts={[tvsChart, activityChart]}
             />
             <TvsDisplayControlsContextProvider

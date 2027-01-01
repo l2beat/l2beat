@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import {
   Dialog,
   DialogClose,
@@ -32,10 +32,12 @@ interface Props {
 
 export function RecentChangesDialog({ trigger }: Props) {
   const { isMobile } = useDevice()
+  // Above both branches, so unfolding a phone doesn't close what was open.
+  const [open, setOpen] = useState(false)
 
   if (isMobile) {
     return (
-      <Drawer>
+      <Drawer open={open} onOpenChange={setOpen}>
         <DrawerTrigger asChild>{trigger}</DrawerTrigger>
         <DrawerContent
           className="max-h-[90dvh]"
@@ -54,7 +56,7 @@ export function RecentChangesDialog({ trigger }: Props) {
   }
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className="primary-card flex max-h-[90dvh] w-[768px] flex-col overflow-hidden bg-surface-primary p-0 lg:w-[900px]">
         <DialogClose className="top-5 right-5" />

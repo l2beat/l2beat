@@ -60,7 +60,7 @@ const RANGE_OPTIONS = GAS_FEES_RANGES.map(({ value, label }) => ({
 }))
 /** Taller than a regular chart: it is the card's main content, and the flags take the top of it */
 const CHART_HEIGHT =
-  'h-[290px] min-h-[290px] md:h-[400px] md:min-h-[400px] 2xl:h-[400px] 2xl:min-h-[400px]'
+  'h-[290px] min-h-[290px] md:h-[400px] md:min-h-[400px] 2xl:h-[400px] 2xl:min-h-[400px] short:h-[220px] short:min-h-[220px]'
 
 export function FeeChart({
   chains,
@@ -165,44 +165,46 @@ export function FeeChart({
           options={RANGE_OPTIONS}
         />
       </div>
-      {/* Stacked below md, whatever fits: the unit toggle must not move when it changes how many tabs there are */}
-      <div className="flex flex-col gap-2 border-divider border-b md:flex-row md:items-end md:justify-between">
-        <div className="flex gap-5 overflow-x-auto">
-          {metricsOf(unit).map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              aria-pressed={tab === metric}
-              data-state={tab === metric ? 'checked' : 'unchecked'}
-              onClick={() => setMetric(tab)}
-              className="whitespace-nowrap border-transparent border-b-2 pt-1 pb-2 font-semibold text-[13px] text-secondary transition-colors hover:text-primary data-[state=checked]:border-brand data-[state=checked]:text-primary md:text-sm"
-            >
-              {METRIC_LABELS[tab].tab}
-            </button>
-          ))}
-        </div>
-        <div className="flex items-center gap-4 pb-1.5">
-          <Toggle
-            label="Unit"
-            value={unit}
-            options={[
-              { value: 'usd', label: 'USD' },
-              { value: 'gas', label: 'Gas' },
-            ]}
-            onChange={(next: FeeUnit) => {
-              if (next !== unit)
-                setMetric(next === 'gas' ? 'gasPrice' : DEFAULT_METRIC)
-            }}
-          />
-          <Toggle
-            label="Scale"
-            value={scale}
-            options={[
-              { value: 'log', label: 'Log' },
-              { value: 'lin', label: 'Lin' },
-            ]}
-            onChange={setScale}
-          />
+      {/* Stacked below @2xl, whatever fits: the unit toggle must not move when it changes how many tabs there are */}
+      <div className="@container">
+        <div className="flex @2xl:flex-row flex-col @2xl:items-end @2xl:justify-between gap-2 border-divider border-b">
+          <div className="flex gap-5 overflow-x-auto">
+            {metricsOf(unit).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                aria-pressed={tab === metric}
+                data-state={tab === metric ? 'checked' : 'unchecked'}
+                onClick={() => setMetric(tab)}
+                className="whitespace-nowrap border-transparent border-b-2 pt-1 pb-2 font-semibold text-[13px] text-secondary transition-colors hover:text-primary data-[state=checked]:border-brand data-[state=checked]:text-primary md:text-sm"
+              >
+                {METRIC_LABELS[tab].tab}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-4 pb-1.5">
+            <Toggle
+              label="Unit"
+              value={unit}
+              options={[
+                { value: 'usd', label: 'USD' },
+                { value: 'gas', label: 'Gas' },
+              ]}
+              onChange={(next: FeeUnit) => {
+                if (next !== unit)
+                  setMetric(next === 'gas' ? 'gasPrice' : DEFAULT_METRIC)
+              }}
+            />
+            <Toggle
+              label="Scale"
+              value={scale}
+              options={[
+                { value: 'log', label: 'Log' },
+                { value: 'lin', label: 'Lin' },
+              ]}
+              onChange={setScale}
+            />
+          </div>
         </div>
       </div>
       <div>

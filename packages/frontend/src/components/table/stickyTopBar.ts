@@ -28,8 +28,10 @@ export function stickyTopBarRef(bar: HTMLElement | null) {
       ? Number.parseFloat(style.top) || 0
       : settledTop
     const height = bar.getBoundingClientRect().height
-    // A bar hidden at this width covers nothing, whatever its offsets say.
-    const bottom = height === 0 ? 0 : top + height
+    // A bar hidden at this width, or left unpinned on a short screen, covers
+    // nothing, whatever its offsets say.
+    const covers = height > 0 && style.position !== 'static'
+    const bottom = covers ? top + height : 0
     parent.style.setProperty(TOP_VARIABLE, `${bottom}px`)
   }
   const resizeObserver = new ResizeObserver(publish)

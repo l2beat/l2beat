@@ -68,7 +68,11 @@ const CommandDialog = ({
           // the top edge of short viewports (phones in landscape), so there
           // it is centred instead, and its list shrinks to fit what's left.
           'md:max-h-[calc(100dvh-2rem)] md:grid-rows-[minmax(0,1fr)] md:[@media(max-height:768px)]:top-1/2',
-          !fullScreenMobile && 'max-md:top-1/3',
+          // On taller tablets a long list is pushed down just enough to keep
+          // its top, with the close button, on screen.
+          'md:max-lg:[@media(min-height:769px)]:translate-y-[max(-50%,calc(1rem-25dvh))]',
+          !fullScreenMobile &&
+            'max-md:top-1/3 max-md:grid-rows-[minmax(0,1fr)] sm:max-w-lg max-md:[@media(max-height:540px)]:top-1/2',
           contentClassName,
         )}
         onEscapeKeyDown={onEscapeKeyDown}

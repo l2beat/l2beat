@@ -155,7 +155,7 @@ function IntentBridgesContent({
             />
           </div>
         </div>
-        <div className="flex flex-col md:col-span-2 md:gap-4 lg:h-0 lg:min-h-full">
+        <div className="flex flex-col md:col-span-2 md:gap-4 lg:h-0 lg:min-h-full min-[900px]:max-lg:grid min-[900px]:max-lg:grid-cols-2">
           <IntentTopTokensWidget
             intentBridges={intentBridges}
             data={data}

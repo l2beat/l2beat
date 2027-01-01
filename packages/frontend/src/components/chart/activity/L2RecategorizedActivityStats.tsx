@@ -34,7 +34,7 @@ export function L2RecategorizedActivityStats({ entries }: Props) {
   )
 
   return (
-    <StatsGrid className="my-2">
+    <StatsGrid className="my-2 min-[900px]:grid-cols-4">
       <Stat
         type="rollups"
         metric={metric}

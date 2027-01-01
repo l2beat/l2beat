@@ -22,8 +22,8 @@ export function TokensPage({ queryState, ...props }: Props) {
           Tokens
         </MainPageHeader>
         <HydrationBoundary state={queryState}>
-          <div className="max-md:px-4">
-            <div className="mb-3">
+          <div className="max-md:px-4 max-md:pb-4">
+            <div className="mb-3 max-md:mt-3">
               <TokenGraphTilesLegend />
             </div>
             <TokenGraphGrid onOpen={setOpened} />

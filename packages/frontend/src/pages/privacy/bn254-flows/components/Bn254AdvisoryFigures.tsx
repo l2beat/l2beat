@@ -37,7 +37,7 @@ export function Bn254AdvisoryFigures({
 }) {
   const { valueSecured, flows } = tracker.totals
   return (
-    <div className="overflow-hidden bg-surface-primary md:rounded-xl">
+    <div className="@container overflow-hidden bg-surface-primary md:rounded-xl">
       <Bn254WarningCard dateMode="datetime" className="md:rounded-none">
         <p className="text-paragraph-15">
           {BN254_ADVISORY.summary}{' '}
@@ -46,7 +46,7 @@ export function Bn254AdvisoryFigures({
       </Bn254WarningCard>
       <div className="flex flex-col gap-5 p-4 md:gap-6 md:px-6 md:pt-6 md:pb-5">
         <Bn254LiveStatus live={live} />
-        <div className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-8">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-6 @4xl:max-lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)] @4xl:max-lg:gap-x-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-8">
           <Figure
             label={live.tracker ? 'Value secured now' : 'Value secured'}
             tooltip="Value held by the protocols below, in USD."
@@ -138,7 +138,7 @@ function Figure({
             'whitespace-nowrap font-bold tabular-nums leading-none tracking-[-0.03em]',
             // Half of a 320px phone fits "−$123.45 M" only at 24px.
             lead
-              ? 'text-heading-24 md:text-heading-48 md:leading-none min-[375px]:text-heading-32'
+              ? 'text-heading-24 @4xl:max-lg:text-heading-40 md:text-heading-48 md:leading-none min-[375px]:text-heading-32'
               : 'text-heading-24 md:text-heading-32 md:leading-none',
           )}
         >

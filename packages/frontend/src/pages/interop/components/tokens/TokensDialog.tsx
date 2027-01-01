@@ -119,7 +119,7 @@ export function TokensDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="primary-card flex max-h-3/5 w-[1120px] max-w-[calc(100vw-1rem)] flex-col gap-0 overflow-hidden bg-surface-primary px-0 pt-0 pb-0">
+      <DialogContent className="primary-card flex w-[1120px] max-w-[calc(100vw-1rem)] flex-col gap-0 bg-surface-primary px-0 pt-0 pb-0 md:max-h-[max(60dvh,min(90dvh,30rem))] md:overflow-hidden">
         <DialogClose />
         <Tabs
           name="tokens"

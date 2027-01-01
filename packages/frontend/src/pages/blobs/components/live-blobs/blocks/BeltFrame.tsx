@@ -1,8 +1,8 @@
 import { Fragment, type ReactNode } from 'react'
 import { Skeleton } from '~/components/core/Skeleton'
 
-/** Just tall enough for a full rack (at most 21 rows of 21 px) with its caption and numbers */
-export const BELT_HEIGHT = 'h-[24rem] md:h-[34rem]'
+/** Just tall enough for a full rack (at most 21 rows of 21 px) with its caption and numbers, or on a short screen a rack of smaller tiles that fits it whole */
+export const BELT_HEIGHT = 'h-[24rem] md:h-[34rem] short:h-[21rem]'
 
 /** Here rather than beside LivePulse, so the first-paint skeleton does not wait for the belt's code */
 export function PulseSkeleton() {

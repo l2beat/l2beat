@@ -24,7 +24,7 @@ interface FlowsStatsPanelProps {
 
 // On phones the sub-cards join into one stack split by dividers.
 const CARDS_GRID_CLASS_NAME =
-  'grid @min-[640px]:grid-cols-2 grid-cols-1 gap-2 max-sm:gap-0 @min-[640px]:[&>*:first-child]:row-span-3 max-sm:[&>*:not(:first-child)]:rounded-t-none max-sm:[&>*:not(:first-child)]:border-t-0 max-sm:[&>*:not(:last-child)]:rounded-b-none'
+  'grid @min-[520px]:grid-cols-2 grid-cols-1 gap-2 max-sm:gap-0 @min-[520px]:[&>*:first-child]:row-span-3 max-sm:[&>*:not(:first-child)]:rounded-t-none max-sm:[&>*:not(:first-child)]:border-t-0 max-sm:[&>*:not(:last-child)]:rounded-b-none'
 const CARD_CLASS_NAME =
   'rounded-lg border border-divider bg-surface-primary px-4 py-3'
 
@@ -53,9 +53,10 @@ export function FlowsStatsPanel({
   })
 
   return (
-    // The placeholder and the stats share one grid cell, so the panel is
-    // always as tall as the tallest view, chain stats. Picking a route, a
-    // bridge or other chains doesn't change the section's height.
+    // The placeholder and the stats share one grid cell, so beside the graph
+    // the panel is always as tall as the tallest view, chain stats. Picking a
+    // route, a bridge or other chains doesn't change the section's height.
+    // Stacked under the graph, that space would show as a gap.
     <div className="@container grid *:[grid-area:1/1]">
       <StatsPlaceholder isLoading={isLoading} />
       <div>
@@ -90,7 +91,12 @@ export function FlowsStatsPanel({
 /** The chain stats' layout with every row filled: hidden, or a skeleton while loading. */
 function StatsPlaceholder({ isLoading }: { isLoading: boolean }) {
   return (
-    <div aria-hidden className={cn(!isLoading && 'invisible')}>
+    <div
+      aria-hidden
+      className={cn(
+        !isLoading && 'invisible @max-[720px]/flows-section:hidden',
+      )}
+    >
       <div className="invisible mb-2.5 font-bold text-label-value-14 uppercase leading-5">
         Chain stats
       </div>

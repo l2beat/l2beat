@@ -228,7 +228,7 @@ export function LiveBlocks({ live, status, posters, limits }: Props) {
           // level with the bay's caption, at the belt's free right end
           <NextBlock
             hidden={status !== 'live'}
-            className="pointer-events-none absolute right-0 max-md:hidden"
+            className="pointer-events-none absolute right-0 @max-2xl/live:hidden"
             style={{ top: layout.bayCaptionY - NEXT_BLOCK_ABOVE_BASELINE }}
           />
         )}
