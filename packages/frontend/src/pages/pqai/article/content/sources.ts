@@ -83,6 +83,16 @@ export const CL_UPGRADE_JAN7_POST: Source = {
   href: 'https://blog.ethereum.org/en/2026/12/29/cl-upgrade-jan727',
 }
 
+export const DISALLOW_0X00_POST: Source = {
+  label: 'EF 0x00 validators post (31 Dec 2026)',
+  href: 'https://blog.ethereum.org/en/2026/12/31/disallow-new-0x00-validators',
+}
+
+export const EIP_8560_TRACKER: Source = {
+  label: 'EIP-8560 validator tracker',
+  href: 'https://lab.ethpandaops.io/ethereum/forks/eip-8560',
+}
+
 /** EIP-8141 at the pinned commit that the cost figures and the frame
  *  transactions guide follow. When the spec moves, reread both and move
  *  the pin. */

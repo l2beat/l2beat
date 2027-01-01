@@ -35,6 +35,7 @@ import {
 } from './content/prose'
 import {
   DECISIONS_DUE,
+  IN_ACTIVE_SCOPE,
   ROADMAP_LEAD,
   TRACKER_ITEMS,
   TRACKER_UPDATED_AT,
@@ -165,8 +166,6 @@ function renderNewStack() {
     tableOf(PQ_TRANSFER_TABLE),
   ])
 }
-
-const IN_ACTIVE_SCOPE: TrackerStatus[] = ['scheduled', 'considered', 'draft']
 
 function renderRoadmap() {
   const renderItems = (items: typeof TRACKER_ITEMS) =>

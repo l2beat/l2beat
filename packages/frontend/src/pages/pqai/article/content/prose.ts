@@ -181,6 +181,7 @@ export const NEW_STACK: StackPiece[] = [
 ]
 
 export const FURTHER_READING = [
+  '[0x00 Validators Are Going Away, Starting with Heze](https://blog.ethereum.org/en/2026/12/31/disallow-new-0x00-validators), the December 31, 2026 Ethereum Foundation notice on EIP-8365 and migrating legacy 0x00 validator credentials before Izar.',
   '[Consensus Layer upgrade for January 7, 2027](https://blog.ethereum.org/en/2026/12/29/cl-upgrade-jan727), the December 29, 2026 Ethereum Foundation announcement pausing automatic attester slashings (EIP-8560).',
   '[No need to move out: from EOA to PQ in one transaction](https://ethresear.ch/t/no-need-to-move-out-from-eoa-to-pq-in-one-transaction/26495), a walkthrough of Bogotá’s one-transaction EOA migration via default code and frame transactions.',
   '[PQAI #2: Cryptographic War Mode](https://blog.ethereum.org/2026/12/08/pqai-2), the December 8, 2026 Ethereum Foundation update targeting Q1 2027.',

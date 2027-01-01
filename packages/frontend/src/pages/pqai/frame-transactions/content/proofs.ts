@@ -3,7 +3,7 @@
  * EIP-8141 at the commit `EIP_8141_SPEC` pins. Prose is Markdown.
  */
 import { formatNumberWithCommas } from '@l2beat/shared-pure'
-import { eip, eip8141 } from '../../article/content/sources'
+import { eip, eip8141, pr } from '../../article/content/sources'
 import type { TableData } from '../../article/content/table'
 
 export const PROOFS_INTRO = [
@@ -56,7 +56,7 @@ export const CONTRACT_VERIFIERS =
 export const PROOF_RATIONALE: { title: string; body: string }[] = [
   {
     title: 'Forward compatibility with aggregation',
-    body: 'Carrying a multi-kilobyte post-quantum signature or a 100+ kB STARK in every transaction eats into block bandwidth and gas. Because later frames cannot read proof bytes and the signature hash commits only to claims and proof lengths, a future upgrade (EIP-8288, with open PR #13057 updating it to 40-byte keys and messages) can strip individual proofs and replace them with one block-wide aggregate proof without breaking user signatures.',
+    body: 'Carrying a multi-kilobyte post-quantum signature or a 100+ kB STARK in every transaction eats into block bandwidth and gas. Because later frames cannot read proof bytes and the signature hash commits only to claims and proof lengths, a future upgrade can strip eligible proofs and replace them with one block-wide aggregate proof without breaking user signatures. Open PR #13057 updates EIP-8288 to aggregate eligible leanSPHINCS proof frames with 40-byte keys and messages, while leaving a reserved slot for future STARK aggregation.',
   },
   {
     title: 'Claim-only protocol verifiers',
@@ -80,4 +80,5 @@ export const PROOF_SOURCES = [
   eip8141('aggregation', 'aggregation'),
   eip8141('non-EVM verifiers', 'non-evm-verifiers'),
   eip(8288),
+  pr(13057),
 ]
