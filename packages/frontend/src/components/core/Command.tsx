@@ -117,7 +117,8 @@ const CommandInput = ({
       <CommandPrimitive.Input
         ref={ref}
         className={cn(
-          'flex h-11 w-full bg-transparent py-3 text-sm outline-none placeholder:text-secondary! disabled:cursor-not-allowed disabled:opacity-50',
+          // iOS zooms the page into a focused field whose text is under 16px
+          'flex h-11 w-full bg-transparent py-3 pointer-coarse:text-base text-sm outline-none placeholder:text-secondary! disabled:cursor-not-allowed disabled:opacity-50',
           className,
         )}
         {...props}

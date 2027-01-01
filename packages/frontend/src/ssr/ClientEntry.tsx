@@ -1,4 +1,5 @@
 import { hydrateRoot } from 'react-dom/client'
+import { keepReadingPlace } from '~/utils/keepReadingPlace'
 import { linkGlossaryTerms } from '~/utils/markdown/glossaryPlugin'
 import { watchThemeChanges } from '~/utils/theme'
 import { getPageElement } from '../pages/getPageElement'
@@ -18,6 +19,7 @@ async function main() {
 
   hydrateRoot(root, pageElement)
   watchThemeChanges()
+  keepReadingPlace()
   installSpeculationRules()
 }
 
