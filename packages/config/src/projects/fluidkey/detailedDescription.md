@@ -24,16 +24,16 @@ Noah handles bank transfers. [Sumsub and Noah](https://docs.fluidkey.com/guides/
 
 The open recovery app [SARA](https://github.com/fluidkey/sara) derives your Safes and their owner keys from your sign-in wallet and PIN. It tries the numbers in a range you enter. Deploy each Safe from a separate account without a link to you. Then send the funds in [Eternal Safe](https://github.com/eternalsafe/wallet) with the owner key. Its address needs a little ETH for gas.
 
-Before you share a new address, check that SARA lists it. Raise the range if you have more than 100 Safes. [Your own copy](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/fluidkey/verificationSteps-recovery.md#your-own-copy-of-sara) derives Safes offline. It takes the command line and a browser wallet that holds the phrase of your sign-in wallet. Fluidkey hosts [a ready copy](https://recovery.fluidkey.com).
+Before you share a new address, check that SARA lists it. SARA shows numbers 0 to 99 by default. Raise the range if the address is missing, since Fluidkey can skip numbers. [Your own copy](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/fluidkey/verificationSteps-recovery.md#your-own-copy-of-sara) derives Safes offline. It takes the command line and a browser wallet that holds the phrase of your sign-in wallet. Fluidkey hosts [a ready copy](https://recovery.fluidkey.com).
 
 ### Auto-earn
 
-With auto-earn on, Fluidkey's relayers move incoming tokens into yield vaults without asking again. Money in a vault keeps the vault's risks and withdrawal limits after you turn auto-earn off.
+With auto-earn on, Fluidkey's relayers move incoming tokens into yield vaults without asking again.
 
 ### Score
 
-Fluidkey computes a score for each account, partly from its balance. The score is a token on Base at a separate address of your account. You claim it or Fluidkey sends it. The token cannot be transferred. The address holds nothing else and shows that someone uses Fluidkey.
+Fluidkey computes a score for each account, partly from its balance. The score is a token on Base at a separate address of your account. You claim it or Fluidkey sends it. The token cannot be transferred. Fluidkey says the address [holds no other information](https://www.fluidkey.com/blog/fluidkey-score). It shows that someone uses Fluidkey.
 
 ### Fees
 
-On Ethereum you pay the gas shown in the app. On other chains you get [20 free sends a day](https://docs.fluidkey.com/readme/fee-structure). Auto-earn is free, except for 1% a year on USDC on Base if you choose the Yield profile. Bank transfers have [their own fees](https://docs.fluidkey.com/readme/bank).
+On Ethereum you pay the gas shown in the app. On other chains you get [20 free sends a day](https://docs.fluidkey.com/readme/fee-structure). Auto-earn is free, except for 1% a year on USDC on Base in Yield, the [default profile](https://docs.fluidkey.com/readme/earn). Bank transfers have [their own fees](https://docs.fluidkey.com/readme/bank).

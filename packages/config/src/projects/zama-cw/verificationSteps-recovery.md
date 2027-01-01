@@ -169,3 +169,7 @@ The common reference string proves that an encrypted amount is well formed. Whoe
 4. The [wrapper](https://etherscan.io/address/0xe978F22157048E5DB8E5d07971376e86671672B2#code) pays USDC for each burn it accepts.
 
 We produced no forged proof, which needs the secret. The deployed coprocessor code is private since December 2026.
+
+## Amount of a swap
+
+On 31 December 2026 we opened the swap form of app.zama.org with a wallet without funds and typed an amount. Less than a second later the page asked `app.zama.org/api/execution-quote` for a price. The parameter `amountIn` held the amount in clear text. The page repeated the request every 30 seconds. To check it, open the browser's network tools before you type. Zama's [guide](https://docs.zama.org/protocol/confidential-swap/guides/first-swap.md) says that plaintext values never leave your browser.

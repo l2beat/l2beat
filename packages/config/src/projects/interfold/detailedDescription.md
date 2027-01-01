@@ -31,7 +31,7 @@ A second CRISP program takes ballots on the layer 2 Aztec and has run no vote ye
 
 Each voter counts by token weight or equally. With equal weights only a unanimous result reveals a choice. Token weights are public. If your weight exceeds an option's total, everyone sees that you did not put all of it there.
 
-The last private vote ended on 21 October 2026. The [present voting contract](https://etherscan.io/address/0x39c19c224a7B3F444a3C117605096ca9F1FC82ed#events) dates from 30 November and has run none.
+The last private vote ended on 21 October 2026. The [present proposal contract](https://etherscan.io/address/0x39c19c224a7B3F444a3C117605096ca9F1FC82ed#events) dates from 30 November and has run none.
 
 ### App
 

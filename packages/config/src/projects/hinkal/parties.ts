@@ -31,7 +31,7 @@ export const REFERENCE_APP = {
       name: 'Hinkal MCP',
       icon: 'hinkal',
       finding:
-        "Hinkal's server creates and holds your recovery phrase and builds every transaction. Your computer keeps only an access key.",
+        "Hinkal's server creates and holds your wallet. Your computer keeps only an access key.",
       fix: "Derive the keys on the user's computer and prove there, as the Hinkal Wallet extension does with Remote Proving off.",
       source: 'https://www.npmjs.com/package/@hinkal/mcp/v/0.0.8',
       checked: '2026-12-29',
@@ -127,7 +127,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: "Payments need proving files that only Hinkal's server provides. The extension submits only through Hinkal's relayers. With the files from the step Back up, your own script can still withdraw.",
         improvement: {
           to: 'warning',
-          text: "Publish the proving files for payments and withdrawals in one token (73 MB) outside Hinkal's servers. Green takes an app that ships them and syncs and submits through any RPC.",
+          text: "Publish the proving files for payments and withdrawals in one token (82 MB) outside Hinkal's servers. Green takes an app that ships them and syncs and submits through any RPC.",
         },
         sources: [
           {

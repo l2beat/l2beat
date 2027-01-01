@@ -188,7 +188,7 @@ export const hinkal: BaseProject = {
       url: 'https://blocksec.com/blog/web3-security-hinkal-double-spend',
       date: '2026-07-02T00:00:00Z',
       description:
-        "An attacker takes about 772K USDC of other users' deposits from the previous pool.",
+        'An attacker takes about 800K USDC from the previous pool, most of it from other users.',
       type: 'incident',
     },
   ],

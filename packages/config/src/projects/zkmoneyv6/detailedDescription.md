@@ -20,7 +20,7 @@ Passkeys are tied to auth.zk.money. The desktop app (Desktop) serves that site's
 
 ### App
 
-Desktop lets you replace the Ethereum endpoint (Alchemy by default), the Aztec nodes and the enclave. Two services stay with Aztec Labs. The account service signs each name claim. The screening server passes each withdrawal address to the company [Predicate](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/docs/content/address-screening.md?plain=1#L3-L18), which checks it against a sanctions policy.
+Desktop lets you replace the Ethereum endpoint (Alchemy by default), the Aztec nodes and the enclave. Three services stay with Aztec Labs. One serves the [contract list](https://cdn.zk.money/manifest/v6/v6-prod/releases.json). The account service signs each name claim. The screening server passes each withdrawal address to the company [Predicate](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/docs/content/address-screening.md?plain=1#L3-L18), which checks it against a sanctions policy.
 
 The messaging network XMTP carries requests between contacts and receives an identifier of your account (key ID). Its operator [shuts the network down](https://blog.xmtp.org/self-hosted-xmtp/) on 1 February 2027.
 
@@ -60,7 +60,7 @@ After a [freeze of the portals](#upgrades-and-governance) you need your own clie
 
 ### Late withdrawals
 
-You can [recover the funds](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L180-L196) of a late withdrawal that converts DAI or adds ETH, of a stuck savings move and of a failed transfer through Across. A recovery publishes the amount together with the Ethereum account that owns your name.
+You can [recover the funds](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L180-L196) of a late withdrawal that converts DAI or adds ETH, of a [stuck savings move](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L146-L149) and of a failed transfer through Across. A recovery publishes the amount together with the Ethereum account that owns your name.
 
 ### Fees
 

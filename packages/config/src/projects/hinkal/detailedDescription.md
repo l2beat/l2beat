@@ -25,7 +25,7 @@ Your recovery phrase derives your public accounts and one private account. The p
 
 ### Swaps and public accounts
 
-A swap hands shielded funds to a contract registered on the pool, which returns the result as new notes. Tokens and amounts are public. A faulty contract can lose only what that transaction sent it. Swaps use the exchange aggregator LI.FI. Bridges use the swap network NEAR Intents. It names the address to pay, which the wallet does not check.
+A swap hands shielded funds to a contract registered on the pool, which returns the result as new notes. Tokens and amounts are public. A faulty contract can lose only what that transaction sent it. Swaps and [bridges](https://hinkal-team.gitbook.io/hinkal/hinkal-wallet/cross-chain-swaps-and-sends) from Ethereum use the exchange aggregator LI.FI.
 
 Your public accounts connect to dapps. They delegate control to the HinkalWallet contract. It takes orders from the Emporium, a contract that Hinkal's multisig can upgrade. An Emporium upgrade can move everything these accounts hold.
 

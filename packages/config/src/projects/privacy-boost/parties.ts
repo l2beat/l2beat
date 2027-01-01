@@ -27,7 +27,7 @@ export function privacyBoostParties(v: {
     public: {
       privacy: {
         sentiment: 'bad',
-        text: 'Only 13 addresses could have made the same 0.1 WETH withdrawal.',
+        text: 'Only 13 addresses had deposited at least 0.1 WETH at once and not taken it back.',
         improvement: {
           to: 'warning',
           text: 'Reach 50 depositors of at least 0.1 WETH. Deposits that return to their own address do not count.',
@@ -63,11 +63,12 @@ export function privacyBoostParties(v: {
         text: "Sunnyside Labs' server holds one of your keys, the nullifying key, and recognises every note you spend. It also learns the recipient of each private payment. Alchemy sees your wallet and account each time you connect.",
         improvement: {
           to: 'warning',
-          text: 'Keep the nullifying key inside an enclave whose code anyone can rebuild. Encrypt sign-in and recipients to it and let users set their own RPC.',
+          text: "Keep the nullifying key inside an enclave whose code anyone can rebuild. Let the app check the enclave's proof before it encrypts sign-in and recipients to it. Let users set their own RPC.",
         },
         sources: [
           {
-            title: 'The server holds the nullifying key of every account',
+            title:
+              'The server ordinarily holds the nullifying key of an account',
             url: 'https://app.unpkg.com/@sunnyside-io/privacy-boost@1.3.8/files/dist/keyvault/types.d.ts#L107-L115',
             checked: '2026-12-31',
           },

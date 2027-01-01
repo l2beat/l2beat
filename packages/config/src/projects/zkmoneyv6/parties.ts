@@ -189,7 +189,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'Desktop pays contacts only by name. One Aztec Labs key can point a name at another account at once and redirect one payment before your contact notices. No key can change the portal or take its DAI.',
+      text: "Desktop finds a contact's account only by name. One Aztec Labs key can point a name at another account at once and redirect one payment before your contact notices. No key can change the portal or take its DAI.",
       improvement: {
         to: 'good',
         text: "Let Desktop open payment request links, which already hold the payee's address. Or delay changes to the name registry by 30 days.",
@@ -305,6 +305,6 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Release a late withdrawal',
-    text: '"Release it now" appears once a proven withdrawal has waited [an hour](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L106-L125) for a relayer. Pay the gas from a wallet no one can tie to you. The other choice, "Recover DAI", publishes your account.',
+    text: '"Release it now" appears once a proven withdrawal has waited [an hour](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L180-L196) for a relayer. Pay the gas from a wallet no one can tie to you. The other choice, "Recover DAI", publishes your account.',
   },
 ]

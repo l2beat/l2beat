@@ -1,6 +1,6 @@
 You deposit a fixed amount of ETH or a token and later withdraw it to an address with no visible link to the deposit. Each pool takes one amount, like 0.1 ETH. Within a pool amounts reveal nothing.
 
-Anyone can send a withdrawal proof straight to a pool. Holders of the TORN token vote on the app at tornadocash.eth, on the relayers it lists and on the pools its router contract serves.
+Anyone can send a withdrawal proof straight to a pool. Holders of the TORN token vote on the app at tornadocash.eth and on the pools its router contract serves. Anyone who stakes TORN can register as a relayer, and voters can remove one.
 
 ### Flow
 
@@ -27,7 +27,7 @@ Save each note and a copy of [Tornado CLI](https://github.com/tornado-dao/tornad
 
 ### Fees
 
-The pools charge no fee. Relayers take their fee from the withdrawal. Each withdrawal through a registered relayer also moves part of the relayer's TORN stake to TORN stakers. Voters set the rate.
+The pools charge no fee. Relayers take their fee from the withdrawal. In some pools, such as 1 ETH, a registered relayer also pays TORN stakers from its own stake. The 0.1 ETH pool [takes none](https://etherscan.io/address/0x5f6c97C6AD7bdd0AE7E0Dd4ca33A4ED3fDabD4D7#readProxyContract). Voters set the rate.
 
 ### Anonymity set
 

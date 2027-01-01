@@ -132,7 +132,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       who: "One owner key and Open Anonymity's signing keys",
       privacy: {
         sentiment: 'good',
-        text: 'Open Anonymity signs your balance without seeing it. If it withholds a signature, the app refuses to exit from an older balance. That stops you and reveals nothing.',
+        text: 'Open Anonymity signs your balance without seeing it. If it withholds a signature, the app refuses to exit from an older balance.',
         sources: [
           {
             title: 'The server signs a hidden balance',
@@ -235,6 +235,6 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   },
   {
     name: 'Withdraw',
-    text: `Withdraw before the deposit expires, about ${v.noteTtl} after you made it. After that you can lose all of it. If the app refuses because a chat is still unbilled, [build the withdrawal yourself](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-recovery.md) before then.`,
+    text: `Withdraw before the deposit expires, about ${v.noteTtl} after you made it. After that you can lose all of it. If the app refuses because a chat is still unbilled, [build the withdrawal yourself](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-recovery.md) before then. It ties that chat to your deposit.`,
   },
 ]

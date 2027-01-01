@@ -323,7 +323,7 @@ export const tacitStarfish: ScalingProject = {
     },
     sequencerFailure: {
       ...RISK_VIEW.SEQUENCER_FORCE_VIA_L1(FORCE_DELAY),
-      description: `If the leader leaves a spend out, a user can force it through Ethereum. Blocks must take it in queue order after ${forceDelay}, and after ${forceOpenDelay} anyone with both provers can submit a block that does. If no block lands for ${skipAfter}, the next one may skip it and the user must post it again. A freeze, which opens exits without a prover, takes 30 days, about 81 after repeated skips, or up to 365 behind a flooded queue.`,
+      description: `If the leader leaves a spend out, a user can force it through Ethereum. Blocks must take it in queue order after ${forceDelay}, and after ${forceOpenDelay} anyone with both provers can submit a block that does. If no block lands for ${skipAfter}, the next one may skip it and the user must post it again. A freeze, which opens exits without a prover, takes 30 days, about 80 after repeated skips, or up to 365 behind a flooded queue.`,
     },
     proposerFailure: {
       ...RISK_VIEW.PROPOSER_SELF_PROPOSE_WHITELIST_DROPPED(WINDOW),

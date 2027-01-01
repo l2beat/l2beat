@@ -2,4 +2,4 @@ A {{adminMultisigStats}} admin multisig can upgrade the pool, the registries and
 
 A {{operatorMultisigStats}} operator multisig chooses which relays can submit payments. The treasury multisig has the same signers and threshold. Two of these signers also sit on the admin multisig.
 
-DeFi calls go through a gateway contract. The operator multisig chooses the gateways of the pool and can pause the current one. The admin multisig sets which contracts and functions a gateway can call.
+DeFi calls go through a gateway contract. The operator multisig chooses the gateways of the pool and can pause the current one. The admin multisig sets which contracts and functions a gateway can call. The operator multisig can remove them.

@@ -31,7 +31,7 @@ export const hinkalCompliance = definePrivacyCompliance({
   funds: [
     {
       rung: 1,
-      text: 'The contracts check no addresses and accept a spend its signer submits directly, so no one can block one.',
+      text: "The contracts check no addresses and accept a spend its signer submits directly, so no one can block a single user's spend.",
       source: {
         contract: 'HinkalHelper',
         title: 'Accepts a spend sent by its own signer, without a relayer',

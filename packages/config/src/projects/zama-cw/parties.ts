@@ -6,8 +6,8 @@ const RECOVERY =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md'
 const HOSTED_CLIENT = RECOVERY + '#check-the-hosted-client'
 const KEY_CHECK = RECOVERY + '#check-of-the-encryption-key'
-const OZ =
-  'https://github.com/OpenZeppelin/openzeppelin-confidential-contracts/blob/23ba15402346027f2416667acbb1e741179f8485/contracts/token/ERC7984/'
+const WRAPPER =
+  'https://github.com/zama-ai/protocol-apps/blob/85eef95c797da20875fe7eeae7f8d212d760486f/contracts/confidential-wrapper/contracts/extensions/ERC7984ERC20WrapperUpgradeable.sol'
 const SDK =
   'https://github.com/zama-ai/sdk/blob/08b97711e611cc7d555b2fdb1cdeff80e5b90164/packages/sdk/src/'
 
@@ -41,11 +41,11 @@ export function zamaCwParties(v: {
         sources: [
           {
             title: 'Wrap event carries the clear amount',
-            url: OZ + 'extensions/ERC7984ERC20Wrapper.sol#L256',
+            url: WRAPPER + '#L116',
           },
           {
             title: 'Unwrap makes the burned amount publicly decryptable',
-            url: OZ + 'extensions/ERC7984ERC20Wrapper.sol#L262-L268',
+            url: WRAPPER + '#L249-L255',
           },
         ],
       },
@@ -226,7 +226,7 @@ export function zamaCwParties(v: {
       // input, so a forged one can hold values that break the balance check.
       safety: {
         sentiment: 'bad',
-        text: 'At most 13 operators ran the trusted setup of the proofs behind encrypted amounts. Whoever holds all their secrets can unwrap more cUSDC than they own and drain the USDC.',
+        text: 'At most 13 operators ran the trusted setup of the proofs behind encrypted amounts. Whoever holds all their secrets could unwrap more cUSDC than they own and drain the USDC. We simulated this with public code, not with the deployed coprocessors.',
         improvement: {
           to: 'warning',
           text: "Repeat the setup as an announced, open ceremony with at least 30 contributions by publicly identified people. Publish the client's source and every contribution. Green takes 150.",
@@ -246,7 +246,7 @@ export function zamaCwParties(v: {
 export const zamaCwAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: 'Reject the prompt "Help us improve the app". It shares how you use the app with Google Analytics and Sentry.',
+    text: 'Reject the prompt "Help us improve the app". It shares how you use the app with Google Analytics.',
   },
   {
     name: 'Wrap',
@@ -254,7 +254,7 @@ export const zamaCwAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: "Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Enter the recipient's address instead of an ENS name. If a payment shows as failed, look it up in your wallet and do not send it again once it is confirmed there. Skip swaps, since the app sends Zama the amount in clear text to get a quote.",
+    text: "Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Enter the recipient's address instead of an ENS name. If a payment shows as failed, look it up in your wallet and do not send it again once it is confirmed there. Skip swaps, since the app [sends Zama the amount in clear text](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#amount-of-a-swap) for a reference price.",
   },
   {
     name: 'Unwrap',

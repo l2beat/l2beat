@@ -20,3 +20,9 @@ Tested on 31 December 2026 in an Android 14 emulator with the pre-release [6.7.2
 The app forgets the picked service when you close Swap. The next swap starts with the best rate again.
 
 To switch an exchange off in Trocador, tap the icon at the top right of Swap. Open Swap providers and tap Trocador.
+
+## Atomic Wallet
+
+On 27 October 2026 we ran version 1.45.3 for Android in an emulator. Its APK had the SHA-256 `fadee1cf86dbd2244a9cd55d2feca742f39c03524b040da35cf941434ab01597`, the same as in Atomic's `sha256sum.txt`. Its settings, security and Monero screens offer no Tor, proxy or node setting. The app bundle holds no code for Tor or SOCKS proxies.
+
+We created a wallet, asked for a quote from ETH to XMR and opened the Monero wallet. Every connection went out directly, most of them to servers under atomicwallet.io.

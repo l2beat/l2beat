@@ -23,4 +23,4 @@ The figures count addresses, not people. We join depositors whose first ETH came
 
 A break of secp256k1 opens accounts made from a wallet signature. Accounts from 24 words stay closed. The contract does not show how an account was made.
 
-The public source of tacit.wei offers 24 words since 22 December 2026, 09:18 UTC, [block 26,684,988](https://etherscan.io/block/26684988). The page with it went onchain a day later. Of the 64 ETH depositors above, 27 made no deposit of at least 0.1 ETH after that block. The other 37 may have used either kind of account.
+The public source of tacit.wei offers 24 words since [22 December 2026, 13:08 UTC](https://github.com/z0r0z/tacit/commit/c2316c3e71), [block 26,686,141](https://etherscan.io/block/26686141). The page with it went onchain a day later. Of the 64 ETH depositors above, 28 made no deposit of at least 0.1 ETH after that block. The other 36 may have used either kind of account.

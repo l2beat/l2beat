@@ -28,7 +28,7 @@ export const moneroCakeWalletParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'The blockchains do not show which Monero transaction belongs to your payout. Monero carries about 32,000 transactions a day. We count ten as one user. A similar amount returning soon after your deposit can still link both swaps.',
+      text: 'The blockchains do not show which Monero transaction belongs to your payout. Monero carries about 30,000 transactions a day. We count ten as one user. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
         {
           title: 'What the blockchains show, and transactions a day',

@@ -36,7 +36,7 @@ export function privacyPoolsParties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'About 1,440 addresses with an approved deposit could have made the same 0.1 ETH withdrawal. At 1 ETH about 460 remain. No new deposits join them.',
+        text: 'About 1,370 users with an approved deposit could have made the same 0.1 ETH withdrawal. At 1 ETH about 460 addresses remain. No new deposits join them.',
         sources: [
           {
             title: 'Depositors by amount to block 26,751,900',

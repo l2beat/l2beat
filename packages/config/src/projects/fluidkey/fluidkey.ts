@@ -97,7 +97,7 @@ export const fluidkey: BaseProject = {
       url: 'https://docs.fluidkey.com/security/incident-2026-11-19#what-we-changed',
       date: '2026-11-20T00:00:00Z',
       description:
-        "From v1.79.22, the user's key signs a transfer only after the user confirms it in the app.",
+        "From v1.79.22, Fluidkey's servers accept a transfer only if the user's own key signed it.",
       type: 'general',
     },
   ],

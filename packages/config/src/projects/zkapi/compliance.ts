@@ -10,7 +10,7 @@ export const zkApiCompliance = definePrivacyCompliance({
     {
       rung: 3,
       holders: [{ role: 'operator', entity: 'Open Anonymity' }],
-      text: 'The operator, Open Anonymity, can refuse a cooperative close and, by withholding a signed update, cancel an escape from a balance already spent from.',
+      text: 'The operator, Open Anonymity, can refuse a cooperative close and, by withholding a signed update, cancel an escape from a balance already spent from. After the expiry anyone can send that deposit to the treasury.',
       source: {
         title: 'Any request proof for the withdrawn balance cancels an escape',
         url: `${VAULT}#L162-L188`,

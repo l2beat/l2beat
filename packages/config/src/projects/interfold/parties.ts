@@ -30,7 +30,7 @@ export function interfoldParties(v: {
         text: 'The total of each option is public. A unanimous vote reveals every choice, as in two of the three votes of October 2026.',
         improvement: {
           to: 'good',
-          text: 'Prove the winning option without publishing the total of each option.',
+          text: 'Prove the winning option without publishing the total of each option. Reach 1,000 voters per vote.',
         },
         sources: [
           {

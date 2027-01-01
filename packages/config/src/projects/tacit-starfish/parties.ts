@@ -38,7 +38,7 @@ export const REFERENCE_APP = {
       finding:
         'Opens an account only from a wallet signature. A withdrawal then connects the depositing wallet, whose address its RPC provider sees. Only a gift link pays out without a wallet.',
       fix: 'Offer an account from 24 words, as tacit.wei does.',
-      source: WALLET + 'remember.js#L49-L65',
+      source: WALLET + 'page.js#L27',
     },
   ],
 } satisfies ProjectPrivacyReferenceApp
@@ -62,7 +62,7 @@ export const tacitStarfishParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'At most 64 addresses could have made the same 0.1 ETH withdrawal. An unusual amount or a quick exit narrows the set further.',
+      text: 'Your withdrawal hides among the 64 addresses that deposited at least 0.1 ETH at once and did not take it back. An unusual amount or a quick exit narrows the set further.',
       improvement: {
         to: 'good',
         text: 'Reach 1,000 depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',
@@ -152,7 +152,7 @@ export const tacitStarfishParties = defineParties({
       text: 'The page asks public Ethereum servers how much your private balance is worth. If all of them answer too low, one payment can take most of it. The steps ask your own node instead, which takes the command line. A payment shown as refused can still land. A second try with other notes then pays twice.',
       improvement: {
         to: 'good',
-        text: 'Let the page refuse a share value below the one on its release day and show the most a payment can take. Let a second try spend the same notes as the refused payment.',
+        text: 'Let the page check the share value itself, for example with a light client, and show the most a payment can take. Let a second try spend the same notes as the refused payment.',
       },
       sources: [
         {
@@ -210,7 +210,7 @@ export const tacitStarfishParties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from 24 words stays closed, but at most 37 of the 64 depositors would remain to hide you.',
+      text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from 24 words stays closed, but at most 36 of the 64 depositors would remain to hide you.',
       improvement:
         'Open new accounts only from 24 words. Green takes 1,000 depositors with such accounts.',
       sources: [

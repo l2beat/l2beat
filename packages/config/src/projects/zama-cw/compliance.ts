@@ -5,7 +5,7 @@ const WRAPPER =
 
 export const zamaCwCompliance = definePrivacyCompliance({
   description:
-    "Each token's owner, controlled by the multisigs, can block users and check them against the underlying token's denylist, as cUSDC does with USDC's blacklist. It can also appoint a pauser that halts the token, and observers that decrypt all of its balances and amounts. No token has a pauser of its own or an observer. Shared pausers can halt all tokens at once. A compliance address set at deployment can decrypt every order and amount in ConfidentialSwap. Issuers of underlying tokens like USDC can freeze a token's whole escrow. The Zama app also sends the connected address to Elliptic before each action, which a direct contract call skips. It also blocks the app or some of its features by the country of the user's IP address.",
+    "Each token's owner, controlled by the multisigs, can block users and check them against the underlying token's denylist, as cUSDC does with USDC's blacklist. It can also appoint a pauser that halts the token, and observers that decrypt all of its balances and amounts. No token has a pauser of its own or an observer. Shared pausers can halt all tokens at once. A compliance address set at deployment can decrypt every order and amount in ConfidentialSwap. Issuers of underlying tokens like USDC can freeze a token's whole escrow. Zama also has Elliptic screen the connected address before each action, which a direct contract call skips. It also blocks the app or some of its features by the country of the user's IP address.",
   disclosure: {
     tool: { name: 'Zama SDK', url: 'https://github.com/zama-ai/sdk' },
     level: 2,

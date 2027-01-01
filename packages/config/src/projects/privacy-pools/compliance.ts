@@ -8,7 +8,7 @@ export const privacyPoolsCompliance = definePrivacyCompliance({
     {
       rung: 2,
       holders: [{ role: 'ASP', entity: '0xbow' }],
-      text: "0xbow's ASP can block a private withdrawal, but the depositing address can always ragequit from the immutable pool in public.",
+      text: "0xbow's ASP can block a private withdrawal. The depositing address can still ragequit in public, unless the issuer of a token like USDC freezes its pool.",
       source: {
         contract: 'PrivacyPoolETH',
         title: 'Only the depositing address can ragequit',
