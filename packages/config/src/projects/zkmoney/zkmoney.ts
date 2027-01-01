@@ -326,7 +326,7 @@ export const zkmoney: BaseProject = {
           hash: '853362e0a89af98c421ac69f3185b1a4ebce33da91edd34f673e2dbc8aab592f',
         },
         rebuild:
-          'https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/.github/workflows/release-web-wallet-desktop.yml',
+          'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-build.md',
       },
       version: '0.1.37',
       source: {

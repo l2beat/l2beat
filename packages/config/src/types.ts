@@ -1438,9 +1438,10 @@ export type ProjectPrivacyAppPin =
   | { type: 'sha256'; file: string; hash: string }
 
 /**
- * Public build recipe we followed from `source` to the same bytes as the
- * build, apart from differences we can explain, such as build paths. Set only
- * after such a rebuild, so it marks the app as reproducible.
+ * Our public record of a rebuild: the recipe we followed from `source` to the
+ * same bytes as the build, the result and the differences we can explain, such
+ * as build paths. Set only after such a rebuild, so it marks the app as
+ * reproducible.
  */
 export type ProjectPrivacyAppRebuild = string
 

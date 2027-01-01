@@ -12,7 +12,7 @@ export const REFERENCE_APP = {
     type: 'pinned',
     pin: { type: 'contract', address: ChainSpecificAddress(REFERENCE_PAGE) },
     rebuild:
-      'https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/deploy/repin.sh',
+      'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-app.md#rebuild-the-page',
   },
   source: {
     repository: 'https://github.com/ERC8244/dapps',

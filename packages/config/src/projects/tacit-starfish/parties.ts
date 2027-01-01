@@ -29,7 +29,8 @@ export const REFERENCE_APP = {
   delivery: {
     type: 'pinned',
     pin: { type: 'contract', address: ChainSpecificAddress(REFERENCE_PAGE) },
-    rebuild: `${SRC}build/tacit-v2-dapp/README.md#build-and-verify`,
+    rebuild:
+      'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-build.md',
   },
   checkedApps: [
     {

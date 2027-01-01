@@ -14,7 +14,19 @@ The same bytes come out of the [contract](https://etherscan.io/address/0x0000000
 cast call 0x0000000d42137547140b0812E1178F025e08bc49 "html()(string)" --rpc-url <node> --json | jq -j '.[0]' > anon.html
 ```
 
-A [rebuild](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/deploy/repin.sh) from the public source gives the same hash. Run `npm ci` first. On Linux the script stops with a `sed` error after it has written the page.
+## Rebuild the page
+
+On 9 November 2026 we rebuilt the page from commit `bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986` with the script [repin.sh](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/deploy/repin.sh). It minifies the readable `page.html`. Our notes record 415,902 bytes, equal to `html()` of the contract. We kept no log of that run.
+
+```sh
+git clone https://github.com/ERC8244/dapps && cd dapps
+git checkout bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986
+npm ci --ignore-scripts
+sh tacit-pay/deploy/repin.sh
+sha256sum tacit-pay/dapp/page.min.html
+```
+
+The commit already holds a minified page with the same hash. Delete it before you start, to be sure that you compare your own build. On Linux the script stops with a `sed` error after it has written the page.
 
 ## Account in Tor Browser
 

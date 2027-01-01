@@ -231,7 +231,7 @@ export const privacyPools: BaseProject = {
           hash: '365e8626febaadec737e8fef2f9a33597e3a957128ee98048f7d58bd12bde35b',
         },
         rebuild:
-          'https://github.com/AmbireTech/extension/blob/0dad3307d6e839bb04964b501e773e55bf723f4e/.github/workflows/build-extensions.yml',
+          'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-build.md',
       },
       version: '7.3.2',
       source: {

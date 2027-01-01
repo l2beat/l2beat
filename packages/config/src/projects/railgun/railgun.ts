@@ -281,7 +281,7 @@ export const railgun: BaseProject = {
           hash: '3038aaa8abae2fe5fee4e0e4cddc46d7534a238ea7b20bf8f08353c8a4ca7071',
         },
         rebuild:
-          'https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/.github/workflows/flatpak-release.yml',
+          'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-build.md',
       },
       version: '0.3.0-rc.5',
       source: {

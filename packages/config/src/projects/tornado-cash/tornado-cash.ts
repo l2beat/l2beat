@@ -96,7 +96,7 @@ const stakeLockPeriod = formatSeconds(
 
 // The IPFS app pinned on tornadocash.eth by proposal 77. ETHBEAT rebuilt this
 // CID from tornado-dao/classic-ui 1d258f8 with verificationSteps-app.md
-// (the DAO's recipe with two download fixes) on 2026-12-28. A new pin fails
+// (the DAO's recipe with two download fixes) on 2026-12-21. A new pin fails
 // this assert until verificationSteps-app.md rebuilds it and the
 // software description is checked.
 const REBUILT_APP_CID =

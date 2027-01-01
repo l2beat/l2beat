@@ -159,7 +159,7 @@ export const strk20: BaseProject = {
           hash: '9a8252631dbf695216bac0a513113113c734193a2d0b17e64a236482f6d06cd9',
         },
         rebuild:
-          'https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/BUILDING.md',
+          'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-build.md',
       },
       version: '0.10.13',
       source: {

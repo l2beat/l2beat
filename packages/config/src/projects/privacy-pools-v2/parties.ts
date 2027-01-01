@@ -15,7 +15,7 @@ export const REFERENCE_APP = {
       cid: 'bafybeieot4wunpfp3zsw4ph3x3h3mjwk67ngtxciqq52chuprbvtc3peii',
     },
     rebuild:
-      'https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/docs/static-releases.md',
+      'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-build.md',
   },
   source: {
     repository: 'https://github.com/0xbow-io/privacy-pools-website-v2',

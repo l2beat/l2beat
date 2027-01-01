@@ -96,7 +96,7 @@ export const zcashNearIntents: BaseProject = {
           hash: '3c5abc99b5ba0554201c1566fbe2a2e01b641f57277c0923ed62b4c8d26a0ed9',
         },
         rebuild:
-          'https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/fastlane/linux/Fastfile',
+          'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-build.md',
       },
       version: '0.0.75',
       source: {
@@ -174,7 +174,7 @@ export const zcashNearIntents: BaseProject = {
         "The set is Zcash's shielded pool, outside the chains ETHBEAT indexes. Amounts entering and leaving the pool are public.",
     },
     software:
-      'Public source reproduces the swap contract, Zcash connector, light client and Vizor for Linux. It also matches the ZEC, ETH, USDC and USDT bridge tokens.',
+      'Public source reproduces the swap contract, Zcash connector, light client and the app files of Vizor for Linux, without its bundled system libraries. It also matches the ZEC, ETH, USDC and USDT bridge tokens.',
     attributes: [
       PRIVACY_ATTRIBUTES.bridged,
       PRIVACY_ATTRIBUTES.zk,
