@@ -15,7 +15,7 @@ export const zkmoneyParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 50 users (51 or 52) could have made the same 200 DAI refund. Each further refund can lower that. A refund pays out your whole balance. Without private payments before it, the amount can match your deposit alone.',
+      text: 'Between 51 and 54 users could have made the same 200 DAI refund. Each further refund can lower that. A refund pays out your whole balance. Without private payments before it, the amount can match your deposit alone.',
       sources: [
         {
           title:

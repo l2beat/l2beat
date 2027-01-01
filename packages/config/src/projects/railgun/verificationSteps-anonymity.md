@@ -9,7 +9,7 @@ At [Ethereum block 26,696,515](https://etherscan.io/block/26696515), 23 December
 | USDC | 200 | 3,633 | 771 | 3,462 |
 | DAI | 200 | 984 | 86 | 899 |
 
-The last column is an upper bound. ETH unshields leave through the RelayAdapt contracts, and 53,824 of 58,876 could be followed to a payout address. Payouts through the EIP-7702 adapters were not followed. One person can control several addresses.
+The last column is an upper bound. ETH unshields leave through the RelayAdapt contracts, and about 53,000 of 58,876 could be followed to a payout of the same amount. Payouts through the EIP-7702 adapters were not followed. One person can control several addresses.
 
 ## Crowd per note tree
 
@@ -43,7 +43,7 @@ When half full, trees 0 to 4 had 3,042, 2,970, 1,845, 1,634 and 1,512 depositors
 
 1. Read `Shield` events (topic `0x3a5b9dc26075a3801a6ddccf95fec485bb7500a91b44cec1add984c21ee6db3b`) and `Unshield` events of the [pool](https://etherscan.io/address/0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9#code) up to the pinned block. Drop zero amounts. Earlier event formats, used until block 16,788,910, are not counted.
 2. Drop each shield whose transaction also emits `Nullified`. It returns notes that were already private.
-3. Take the transaction sender as the depositor. Count distinct depositors with one shield of at least the amount. For recent activity, keep shields from block 26,050,748 onward.
+3. Take the transaction sender as the depositor. Count distinct depositors with one shield of at least the amount, after the fee. For recent activity, keep shields from block 26,050,748 onward.
 4. Find where ETH unshields went from the internal transactions of `0x4025ee6512dbbda97049bcf5aa5d38c54af6be8a`, `0xac9f360ae85469b27aeddeafc579ef2d052ad405` and `0xc3f2c8f9d5f0705de706b1302b7a039e1e11ac88`.
 5. Read the tree number from each `Shield` event and from `Nullified` for each spend. Count the depositors per tree by the value in the event, after the fee. For notes moved into tree 5, count transactions that name an older tree and also emit `Transact` or `Shield`. Leave out those whose `Unshield` events name only other tokens. A shield has RailOxide's format if its transaction has type 4, authorizes the adapter above and calls `execute` on an account other than the sender.
 6. Sum shields and unshields per address and token. Drop addresses where `10 × unshielded ≥ 9 × shielded`.
