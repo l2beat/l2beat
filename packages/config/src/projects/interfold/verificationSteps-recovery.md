@@ -11,7 +11,7 @@ On 31 December 2026 we withdrew locked FOLD on a local fork of Ethereum from [bl
 
 ## Lock and withdraw
 
-The fork needs an RPC that serves old state, such as `https://gateway.tenderly.co/public/mainnet`. Start it with `anvil --fork-url <RPC> --fork-block-number 26751900`. Give a fresh address ETH with `cast rpc anvil_setBalance`. Send it 1,000 FOLD from a holder with `cast rpc anvil_impersonateAccount <holder>` and `cast send --unlocked --from <holder>`. Amounts have 18 decimals. Make every call below from that address.
+The fork needs an RPC that serves old state, such as `https://gateway.tenderly.co/public/mainnet`. Start it with `anvil --fork-url <RPC> --fork-block-number 26751900`. Give a fresh address and a FOLD holder ETH with `cast rpc anvil_setBalance`. Send 1,000 FOLD from the holder to the address with `cast rpc anvil_impersonateAccount <holder>` and `cast send --unlocked --from <holder>`. Amounts have 18 decimals. Make every call below from that address.
 
 1. Call `approve(VotingEscrow, amount)` on FOLD and `createLock(amount)` on VotingEscrow. `lastLockId()` returns the number of the lock.
 2. Call `delegate(yourAddress)` on EscrowVotesAdapter. This activates the voting power. The withdrawal works without it.

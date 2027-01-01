@@ -34,7 +34,7 @@ export const zkmoneyv6Parties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'At least 90 addresses could have made the same 200 DAI withdrawal.',
+      text: 'At least 84 users could have made the same 200 DAI withdrawal.',
       improvement: {
         to: 'good',
         text: 'Reach 1,000 depositors of at least 200 DAI. Deposits that return to their own address do not count.',

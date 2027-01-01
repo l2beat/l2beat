@@ -6,7 +6,7 @@ The Gateway's RPC is `https://rpc-zama-gateway-mainnet.t.conduit.xyz`, chain ID 
 
 ## Unwrap without the app
 
-We checked each of these calls, but have not run the whole chain with our own funds.
+We checked each call on its own. We have not run all five in a row with our own funds.
 
 1. Call `unwrap(you, you, handle)` on the [token](https://etherscan.io/address/0xe978F22157048E5DB8E5d07971376e86671672B2#code). `confidentialBalanceOf(you)` returns the handle of your full balance. Take the ID from `UnwrapRequested`.
 2. [Fund an account](#fund-a-gateway-request) on the Gateway with ETH and 0.1 ZAMA. Approve [ProtocolPayment](https://explorer.mainnet.zama.org/address/0x7E179E45E5fe0a21015Be25185363B4F2F2F7e89) for the ZAMA.

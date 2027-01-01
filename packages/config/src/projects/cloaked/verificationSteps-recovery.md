@@ -67,7 +67,7 @@ cast send <token> 'transfer(address,uint256)' <recipient> <amount> --interactive
 
 We used the repository's [test backup](https://github.com/cloakedxyz/clkd-recovery/blob/8637d8d6a138983f33d19c151cb93c81b707ea8b/src/lib/fixtures/README.md), which records 42 as its last number. It is the file `recovery-kit-v1-passkey.json` with the password `correct-horse-battery-staple`. The tool derived numbers 0 to 42 in 3 seconds and numbers up to 542 in 3 more.
 
-On a fork from block 26,752,296 we gave number 100 a balance of 0.5 ETH and number 101 one of 0.3 ETH. We also gave number 101 the delegate contract that Cloaked installs with the first send. Both sent their ETH with the exported key and paid their own gas. On 1 January 2027 we repeated this without any network. The token command moved 200 USDC from number 5.
+On a fork from block 26,752,296 we gave number 100 a balance of 0.5 ETH and number 101 one of 0.3 ETH. We also gave number 101 the delegate contract that Cloaked installs with the first send. Both sent their ETH with the exported key and paid their own gas. On 1 January 2027 we exported the keys again on a computer without any network and repeated the payments on a fork. The token command moved 200 USDC from number 5.
 
 The endpoint sees your IP address and all addresses you look up. Use an [IP-hiding route](https://ethbeat.org/publications/privacy-methodology#routes). Send each balance to a separate address to keep them unlinked onchain.
 

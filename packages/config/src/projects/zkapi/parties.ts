@@ -88,7 +88,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       },
       liveness: {
         sentiment: 'bad',
-        text: 'If Open Anonymity refuses to issue an API key, you cannot use your credit. OA Chat cannot withdraw without its servers either. You can build the withdrawal yourself from your browser data before the deposit expires.',
+        text: 'If Open Anonymity refuses to issue an API key, you cannot use your credit. OA Chat cannot withdraw without its servers either. You can withdraw with our script and your browser data before the deposit expires.',
         improvement: {
           to: 'warning',
           text: 'In the concession vault from the zkAPI repository, let anyone register as an issuer of API keys and let each deposit choose one. Let OA Chat send prompts to any API an issuer names.',

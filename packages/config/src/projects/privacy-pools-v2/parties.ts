@@ -107,7 +107,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         sources: [
           {
             title: 'App markers in requests',
-            checked: '2026-12-31',
+            checked: '2027-01-01',
             url:
               VERIFICATION +
               'verificationSteps-network.md#app-markers-in-requests',

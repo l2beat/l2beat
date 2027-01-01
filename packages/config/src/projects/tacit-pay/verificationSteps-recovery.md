@@ -30,6 +30,6 @@ The page tries `tacit.finance`, Filebase, `ipfs.orbitor.dev` and the contracts i
 
 An unused account read all events of the pool from the fork in under 5 seconds. Through a node that serves 1,500 blocks per request it took 53. For that we set the fork as own node and `none` as catch-up registry.
 
-The page's own [public nodes](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/dapp/page.html#L3142-L3148) serve at most 10,000 blocks per request. A new browser showed recent notes after 38 seconds on one day and 97 on another, then it reads the older history. It had read 48% after 406 and 338 seconds, when we stopped. At that pace the whole history takes about 14 minutes. An older note appears only then.
+The page's own [public nodes](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/dapp/page.html#L3142-L3148) serve at most 10,000 blocks per request. A new browser showed recent notes after 38 seconds on one day and 97 on another, then it reads the older history. It had read 48% after 406 and 338 seconds, when we stopped. At that pace the whole history takes 12 to 14 minutes. An older note appears only then.
 
 "Rebuild from the chain" also reads Base and Robinhood Chain. With their public nodes in reach it was not done after 4 minutes. You can withdraw on Ethereum without that button as soon as the balance shows.
