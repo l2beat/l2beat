@@ -29,6 +29,8 @@ To check the SDK separately from these clients, use [sendToken](https://github.c
 
 This tests fee selection through dispatch. It did not spend Fee Juice, prove a new transaction or obtain a new enclave signature. The settlement below used an existing proof.
 
+A sponsor pays the gas of your transactions on Aztec if you hold a registered name or a voucher from a registered account. Desktop stalls if the sponsor runs out of funds or fees exceed its allowance.
+
 ## Identify the payout contracts
 
 Use an RPC that serves old blocks. On 1 January 2027 `https://eth.drpc.org` did, PublicNode did not. Start from the Ethereum contracts below. At [block 26,663,007](https://etherscan.io/block/26663007), call `PORTAL()` and `ASSET()` on each plain payout contract. Compare with the portal address and its `UNDERLYING()`. Read the Aztec token from `L2_TOKEN()`.
@@ -70,6 +72,10 @@ This step needs a test script of your own.
 In the wallet’s pinned SDK, call [BaseWallet.completeFeeOptions](https://github.com/aztec-labs-eng/aztec-node/blob/d2e67c1d938f06a6476dd7d4bd01e73771923dd1/yarn-project/wallet-sdk/src/base-wallet/base_wallet.ts#L280-L301) with a test sender. Supply gas limits and price caps locally. Let a stub node return `txsLimits.gas` from `getNodeInfo`. Omitting `feePayer` selects an existing Fee Juice balance. The sender’s address selects a claim and a different address selects an external payer.
 
 Build a [claim](https://github.com/aztec-labs-eng/aztec-node/blob/d2e67c1d938f06a6476dd7d4bd01e73771923dd1/yarn-project/aztec.js/src/fee/fee_juice_payment_method_with_claim.ts) with a test secret, amount 1 and leaf index 1. Its execution payload calls `claim_and_end_setup` on address 3 with the sender and secret. This checks call construction only.
+
+## Recover a late withdrawal
+
+You can [recover the funds](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L180-L196) of a late withdrawal that converts DAI or adds ETH, of a [stuck savings move](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L146-L149) and of a failed transfer through Across. A recovery publishes the amount together with the Ethereum account that owns your name.
 
 ## Burn and signed checkpoint
 
@@ -114,11 +120,11 @@ On 31 December 2026 we started Desktop 0.1.37 for Linux several times without an
 3. Shipped copy on, contract list changed. The app stopped with "Something went wrong". The browser console names the cause, "no deployment for pinned portal".
 4. On 25 December 2026 we opened Endpoint Settings of Desktop 0.1.33 from the tray icon, turned on "Use the shipped copy, whatever the live service says" and chose "Save and relaunch". The app showed the notice. It fetched the contract list and the list for v5.
 
-The portal names the registry that [vouches for the enclave's key](https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/yarn-project/oxide-client/src/fleet_signer.ts#L169-L190). `OBSIDION_BOOT_FROM_BAKED_PROFILE=1` sets the same switch at the start. On 31 December 2026 the shipped and the live profile were the same document.
+The portal names the registry that [vouches for the enclave's key](https://github.com/aztec-labs-eng/oxide/blob/5204144401c3ca98d33f472573f17dffb0dd10ac/yarn-project/oxide-client/src/fleet_signer.ts#L169-L190). Without the shipped copy, Aztec Labs can name a false portal and make the app encrypt your payments to its own key. `OBSIDION_BOOT_FROM_BAKED_PROFILE=1` sets the same switch at the start. On 31 December 2026 the shipped and the live profile were the same document.
 
 The profile names the portal and [the code of your account](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/config-client/src/toContractServiceConfig.ts#L25-L71). The contract list [arrives without a signature](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/core/src/oxide/index.ts#L711-L744).
 
-The app always fetches [the list for v5](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/config-client/src/walletProfile.ts#L183-L207) live.
+The app always fetches [the list for v5](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/config-client/src/walletProfile.ts#L183-L207) live. A separate unsigned list switches on withdrawals through Across, a bridge. Across receives the amount and route for a quote and later the [transaction hash](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/wallet-features/src/flows/withdraw/bridgeOutQuote.ts#L294-L307). The wallet reads the payout through a public endpoint of the destination chain, which the settings cannot change.
 
 ## App without the account service
 
@@ -134,6 +140,12 @@ On 24 December 2026 we ran two more checks with Desktop 0.1.33.
 2. Repeat over NymVPN with a random exit and only the account service blocked. The withdrawal reached the amount again. Two of nine exits got HTTP 403 from `wallet.zk.money`, which stops the recipient check. Another exit worked.
 
 We did not submit a withdrawal. In the source, the [withdrawal](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L878-L892) and the v5 refund never call the account service. The invite row on the [Accounts](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/web-wallet/src/ui/portfolio/PortfolioScreen/PortfolioScreen.tsx#L118) and [Wallet](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/web-wallet/src/ui/wallet/WalletScreen/WalletScreen.tsx#L146) screens sends it the key ID [every minute](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/wallet-features/src/flows/invite/loadInvite.ts#L31-L41). After you sign, the app [returns to Wallet](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/wallet-features/src/flows/withdraw/withdrawScreenFlow.ts#L570-L581) by itself.
+
+The messaging network XMTP carries requests between contacts and receives an identifier of your account (key ID). Its operator [shuts the network down](https://blog.xmtp.org/self-hosted-xmtp/) on 1 February 2027.
+
+PublicNode's Optimism endpoint receives each recipient entered on the Withdraw page and each address typed into a recipient search or new contact. That lookup finds accounts of the crypto card ether.fi Cash.
+
+The screening server passes each withdrawal address to the company [Predicate](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/docs/content/address-screening.md?plain=1#L3-L18), which checks it against a sanctions policy.
 
 ## Withdraw without Aztec Labs
 
@@ -154,6 +166,8 @@ We did not run all steps together. One account registered all four enclaves.
 We started Desktop 0.1.37 with a saved test account, the shipped copy on and `cdn.zk.money` pointed to `0.0.0.0`. The account opened. The app could not load the DAI token and sent no request to any Ethereum or Aztec node. With `cdn.zk.money` reachable it asked both. With all Aztec Labs hosts blocked it stopped with "zk.money cannot reach the network".
 
 [Aztec Labs' own instructions](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/docs/content/exit.md?plain=1#L50-L53) say that a withdrawal still needs its address screening and its fee sponsor.
+
+The [contract list](https://cdn.zk.money/manifest/v6/v6-prod/releases.json) loads live, even with the shipped configuration on. To replace the list, turn that setting off and enter another Configuration URL.
 
 ### Register an enclave
 

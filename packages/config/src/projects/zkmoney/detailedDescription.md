@@ -10,24 +10,20 @@ The desktop app (Desktop) can also move your balance to [zk.money on Aztec v6](/
 
 ### Recovery
 
-Desktop's recovery client pays your balance to an Ethereum address. The portal pays the notes that were unspent at the freeze, without a deadline. One refund pays at most {{transactionAmountCap}}. Desktop sends a larger balance in several.
+The portal pays the notes that were unspent at the freeze, without a deadline. One refund pays at most {{transactionAmountCap}}. Desktop sends a larger balance in several.
 
-The portal charges nothing. The relayer deducts [0.1 DAI](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/core/src/constants/index.ts#L542) from each refund. If you [send the refund from your own wallet](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#direct-refund-route), you pay the gas and that wallet becomes public. [One refund](https://etherscan.io/tx/0x06aa0bd57b2a4386c9f19ff9e34ca4959e3b934f522e5df79d78db0b1b856236) used 2.6 million gas. Desktop [calculates the cost it shows](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L857-L877) with about 1 million. We tested this route with a simulated wallet and did not refund a holder's note.
+The relayer deducts [0.1 DAI](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/core/src/constants/index.ts#L542) from each refund. If you [send the refund from your own wallet](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#direct-refund-route), you pay the gas and that wallet becomes public. We tested this route with a simulated wallet and did not refund a holder's note.
 
 Without Aztec Labs you need your passkey, the v5 archive, a saved contract list and a client of your own. We ran no whole refund this way.
 
 ### The v5 archive
 
-By default Aztec Labs' archive node answers your note lookups. You can [restore the v5 snapshot](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#restore-the-v5-snapshot) from Arweave and serve it on your computer instead. The change starts a fresh scan for the notes you held at the freeze.
+By default Aztec Labs' archive node answers your note lookups. You can [restore the v5 snapshot](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#restore-the-v5-snapshot) from Arweave and serve it on your computer instead.
 
 ### Enclave images
 
-Each portal accepts one enclave image. The DAI image is published and [rebuilds from public source](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-enclave.md). The sUSDS image is unpublished. The source version that Aztec Labs names for it [builds a different image](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-enclave.md#susds-image). sUSDS holders depend on Aztec Labs' registered signers. [Oxide's guide](https://oxide.aztec-labs.com/enclave/) explains how to run an enclave. On v5 you register it at the portal instead of a registry.
+Each portal accepts one enclave image. The sUSDS image is unpublished. sUSDS holders depend on Aztec Labs' registered signers.
 
 ### Public records
 
-Names publish Aztec addresses and keys on Ethereum. Reusing a deposit address linked those deposits. Each move into or out of savings published the DAI and share amounts under one escrow address. Other wallets asked a resolver operator for the address behind a name. That operator could tie those payments to the owner of the name.
-
-### Source verification
-
-The [token verification steps](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-token.md) compare a fresh source build with the DAI and sUSDS L2 contracts pinned by their Ethereum portals. The [verifier steps](/zk-catalog/barretenberg#verifiers) regenerate the keys and Solidity verifiers of the refund and resolver circuits. The [recovery client](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#rebuild-the-recovery-client) of Desktop rebuilds from source byte for byte.
+Names publish Aztec addresses and keys on Ethereum. Reusing a deposit address linked those deposits. Each move into or out of savings published the DAI and share amounts under one escrow address.

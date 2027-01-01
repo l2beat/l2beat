@@ -22,6 +22,8 @@ The DAI portal accepts signers only from one enclave image. Its `$approvedTeePcr
 
 With today's Debian packages, only OpenSSL, the certificate bundle and package records differed from the published image. The enclave's own files matched.
 
+[Oxide's guide](https://oxide.aztec-labs.com/enclave/) explains how to run an enclave. On v5 you register it at the portal instead of a registry.
+
 ## sUSDS image
 
 The image that the sUSDS portal accepts is unpublished. The [contract list](https://d1ylrbyes5g693.cloudfront.net/prod.v4.json) gives its PCR0 and names [Oxide commit `52b123e5`](https://github.com/aztec-labs-eng/oxide/tree/52b123e5be4adf92ab05eabd3a173ce812ce5e97). On 25 December 2026 we built that commit with the BuildKit 0.32.2 and Nitro CLI 1.5.0 that its [release workflow](https://github.com/aztec-labs-eng/oxide/blob/52b123e5be4adf92ab05eabd3a173ce812ce5e97/.github/workflows/tee-release.yml#L47-L51) pins. The result is a different image.

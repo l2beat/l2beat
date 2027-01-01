@@ -51,7 +51,7 @@ export function privacyBoostParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        text: 'A changed page can copy the recovery phrase that controls your funds.',
+        text: 'A changed page can copy your keys and take your funds.',
         improvement: RELEASE,
         sources: [{ section: 'reference-app', title: 'Hosted wallet' }],
       },
@@ -178,7 +178,7 @@ export function privacyBoostParties(v: {
       },
       safety: {
         sentiment: 'bad',
-        text: `The ${v.adminMultisig} multisig can upgrade the pool at once and take the pooled funds. The pool runs on the rollup Base. Base's security council and Coinbase can together take the funds by changing the chain. Without the relay you leave only with your own software, after ${v.delay}.`,
+        text: `The ${v.adminMultisig} multisig can upgrade the pool at once and take the pooled funds. Base's security council and Coinbase can together take the funds by changing the chain. Without the relay you leave only with your own software, after ${v.delay}.`,
 
         improvement: {
           to: 'warning',
@@ -233,7 +233,7 @@ export const privacyBoostAdvice = (v: {
 }): PrivacyAdviceStep[] => [
   {
     name: 'Deposit',
-    text: 'Open the [personal wallet](https://app.privacyboost.io/personal), since the start page opens an app for companies. Write down the recovery phrase it creates. Choose Shield and enter a common amount of WETH such as 0.1.',
+    text: 'Open the [personal wallet](https://app.privacyboost.io/personal). Write down the recovery phrase it creates. Choose Shield and enter a common amount of WETH such as 0.1.',
   },
   {
     name: 'Check the contract',
@@ -250,6 +250,6 @@ export const privacyBoostAdvice = (v: {
   },
   {
     name: 'Withdraw',
-    text: `Check on [Basescan](https://basescan.org/address/0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40) that the pool has new transactions since your deposit. Choose Unshield, then Another wallet, since the app preselects the wallet you deposited from. Withdraw a common amount such as 0.1 WETH. To spend it, the address needs ETH for gas from a source without a link to you. ${A.freshAddress}`,
+    text: `Check on [Basescan](https://basescan.org/address/0x71A0fD3C76E3E937d8275A3cb6a467b70123bD40) that the pool has new transactions since your deposit. Choose Unshield, then Another wallet, since the app preselects the wallet you deposited from, which links both. Withdraw a common amount such as 0.1 WETH. To spend it, the address needs ETH for gas from a source without a link to you. ${A.freshAddress}`,
   },
 ]

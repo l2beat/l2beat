@@ -88,7 +88,7 @@ export const cloakedParties = defineParties({
     liveness: {
       sentiment: 'bad',
       verdict: 'lock funds',
-      text: "Cloaked's server gives each address a number that you need to compute its key. It can lock your funds behind a number too high to search for. The open recovery tool tries numbers in order and finds only low ones.",
+      text: "Cloaked's server gives each address a number that you need to compute its key. It can lock your funds behind a number too high to search for.",
 
       improvement: {
         to: 'warning',
@@ -127,7 +127,7 @@ export const cloakedParties = defineParties({
     who: 'Two keys that each control all Cloaked names',
     privacy: {
       sentiment: 'good',
-      text: "The two keys' only power over the contracts is how names resolve. A payer who has your address looks up no name.",
+      text: "The two keys' only power over the contracts is how names resolve.",
       sources: [{ section: 'upgrades-and-governance' }],
     },
     liveness: {
@@ -191,7 +191,7 @@ export const cloakedParties = defineParties({
 export const cloakedAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `${A.ipHidingRoute('a regular browser')} ${toolLink('torBrowser')} turns off passkeys. Cloaked still sees every payment, without your IP address.`,
+    text: `${A.ipHidingRoute('a regular browser')} ${toolLink('torBrowser')} turns off passkeys.`,
     outside: true,
   },
   {

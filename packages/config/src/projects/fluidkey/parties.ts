@@ -127,7 +127,7 @@ export const fluidkeyParties = (v: {
       who: `A ${v.resolverStats} multisig over names, a ${v.earnStats} multisig over auto-earn and the score token`,
       privacy: {
         sentiment: 'good',
-        text: 'The multisigs control names, auto-earn and the score token. None of them opens a payment. A payer who has your address looks up no name.',
+        text: 'The multisigs control names, auto-earn and the score token. None of them opens a payment.',
         sources: [
           { contract: 'OffchainResolver' },
           { contract: 'FluidkeyEarnModule' },
@@ -209,7 +209,7 @@ export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Back up',
-    text: 'Set a PIN, leave "Backup PIN with Fluidkey" off and skip auto-earn. Keep the PIN and the recovery phrase of the wallet. They let you recover your Safes with SARA.',
+    text: 'Set a PIN, leave "Backup PIN with Fluidkey" off and skip auto-earn. Keep the PIN and the recovery phrase of the wallet.',
     outside: true,
   },
   {

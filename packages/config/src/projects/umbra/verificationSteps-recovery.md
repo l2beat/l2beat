@@ -19,6 +19,10 @@ We then made requests fail inside the page:
 
 The app checks your wallet and the destination against a [sanctions list](https://github.com/ScopeLift/umbra-protocol/blob/8def54a0df702f9b45ca7c33b4a38cef934ed95e/umbra-js/src/utils/utils.ts#L1183-L1188) through that endpoint. A failed check stops both steps.
 
+ScopeLift's endpoint at the RPC provider Alchemy receives your registered address and the address you withdraw to. It also looks up each payer's ENS name.
+
+The app reports errors to ScopeLift until you turn that off in the footer. The [privacy policy](https://app.umbra.cash/privacy) allows server logs with IP addresses for up to 90 days, for registered users up to 5 years.
+
 ## Withdraw with only an RPC
 
 Every payment stands as an `Announcement` event of the [Umbra contract](https://etherscan.io/address/0xFb2dc580Eed955B528407b4d36FfaFe3da685401) on Ethereum. The script below reads these events from an RPC and derives the keys of your payments. The commands need a terminal on Linux or macOS. On Windows use WSL.
@@ -140,3 +144,7 @@ The endpoint sees your IP address and the payments whose balance the script read
 2. Enter the recipient's registered address and send 0.2 ETH in the hosted app.
 
 The app paid an address that only the attacker's key controls. It showed no warning.
+
+## Build the app yourself
+
+You can also build the reviewed source with your own RPC endpoints, a WalletConnect project ID and L2 subgraph URLs. Leave the indexer URL empty. Stop walletconnect.org and web3modal.org with a content blocker and use an [IP-hiding route](https://ethbeat.org/publications/privacy-methodology#routes).

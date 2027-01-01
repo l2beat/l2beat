@@ -6,8 +6,8 @@ Anyone can register a DAI signer with an AWS Nitro attestation of the approved i
 
 ### Services
 
-Aztec Labs controls the hosted wallet, the Desktop releases and the two unsigned lists that name the payout contracts. zk.money on Aztec v6 uses the same names. Its page says [who can reassign them](/privacy/projects/zkmoneyv6#upgrades-and-governance).
+Aztec Labs controls the hosted wallet, the Desktop releases and the two unsigned lists that name the payout contracts.
 
 ### Savings asset
 
-[Sky governance](https://vote.sky.money/) can upgrade sUSDS, changing balances and transfer rules. Its authorized rate controller can change the savings rate.
+[Sky governance](https://vote.sky.money/) can upgrade sUSDS, changing balances and transfer rules.
