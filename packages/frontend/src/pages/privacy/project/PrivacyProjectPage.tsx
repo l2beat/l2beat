@@ -1,14 +1,18 @@
 import type { DehydratedState } from '@tanstack/react-query'
 import { HydrationBoundary } from '@tanstack/react-query'
+import lowerFirst from 'lodash/lowerFirst'
 import { HorizontalSeparator } from '~/components/core/HorizontalSeparator'
 import { VerticalSeparator } from '~/components/core/VerticalSeparator'
+import { CustomLink } from '~/components/link/CustomLink'
 import { HighlightableLinkContextProvider } from '~/components/link/highlightable/HighlightableLinkContext'
 import { PrivacyAttributeTag } from '~/components/PrivacyAttributeTag'
 import { ProjectIconList } from '~/components/ProjectIconList'
 import { PartiesCell } from '~/components/parties/PartiesCell'
 import { PARTIES } from '~/components/parties/partiesUi'
+import type { PartyRosetteValue } from '~/components/parties/partyDetails'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { DesktopProjectLinks } from '~/components/projects/links/DesktopProjectLinks'
+import { MobileProjectLinks } from '~/components/projects/links/MobileProjectLinks'
 import { DesktopProjectNavigation } from '~/components/projects/navigation/DesktopProjectNavigation'
 import { projectDetailsToNavigationSections } from '~/components/projects/navigation/types'
 import { ProjectDetails } from '~/components/projects/ProjectDetails'
@@ -26,6 +30,8 @@ import type { ProjectPrivacyEntry } from '~/server/features/privacy/project/getP
 import type { ProjectSectionLink } from '~/server/features/projects/getProjectSectionLinks'
 import type { ProjectVersionLinks } from '~/server/features/projects/getProjectVersionLinks'
 import { cn } from '~/utils/cn'
+import { sentimentToOpaqueBgColor } from '~/utils/sentiment'
+import { ADVICE } from '../adviceUi'
 import {
   MOBILE_SUMMARY_ROWS,
   PrivacyProjectStats,
@@ -122,7 +128,7 @@ export function PrivacyProjectPage({
                       className="scroll-mt-[100vh] border-divider max-md:rounded-none max-md:border-b max-md:pt-0"
                     >
                       <div className="flex">
-                        <div className="w-full min-w-0">
+                        <div className="flex w-full min-w-0 flex-col">
                           <PrivacyProjectStats
                             totalValueLockedUsd={
                               entry.summary.totalValueLockedUsd
@@ -139,8 +145,9 @@ export function PrivacyProjectPage({
                             relayerStat={entry.summary.relayerStat}
                           />
 
-                          <HorizontalSeparator className="max-md:my-2 md:mt-4" />
-                          <div className="flex items-center gap-4 md:mt-4">
+                          <HorizontalSeparator className="max-md:-order-1 max-md:my-2 md:mt-4" />
+                          {/* Phones show who can do harm before the numbers. */}
+                          <div className="max-md:-order-2 flex items-start gap-4 max-md:mt-4 max-md:mb-2 md:mt-4">
                             <div className="xl:hidden">
                               <PartiesCell
                                 projectName={entry.name}
@@ -160,6 +167,19 @@ export function PrivacyProjectPage({
                               <p className="mt-1 text-paragraph-14">
                                 {entry.promise}
                               </p>
+                              {!entry.isUnderReview && (
+                                <RedSlices values={entry.sovereignty} />
+                              )}
+                              {entry.sections.some(
+                                ({ props }) => props.id === ADVICE.sectionId,
+                              ) && (
+                                <CustomLink
+                                  href={`#${ADVICE.sectionId}`}
+                                  className="mt-2 inline-block text-paragraph-14"
+                                >
+                                  {ADVICE.title}
+                                </CustomLink>
+                              )}
                             </div>
                           </div>
 
@@ -222,6 +242,12 @@ export function PrivacyProjectPage({
                         />
                       </div>
 
+                      <HorizontalSeparator className="my-2 md:hidden" />
+                      <MobileProjectLinks
+                        projectLinks={entry.projectLinks}
+                        className="md:hidden"
+                      />
+
                       <HorizontalSeparator className="my-4 max-md:hidden" />
                       <div className="max-md:hidden">
                         <div className="flex flex-col gap-4 px-4 max-md:mt-2 md:px-0 lg:flex-row lg:gap-8">
@@ -261,5 +287,31 @@ export function PrivacyProjectPage({
         </SideNavLayout>
       </HydrationBoundary>
     </AppLayout>
+  )
+}
+
+/** The harm behind each red slice in words, since touch opens no tooltip. */
+function RedSlices({ values }: { values: PartyRosetteValue[] }) {
+  const red = values.filter(({ sentiment }) => sentiment === 'bad')
+  if (red.length === 0) return null
+  return (
+    <ul className="mt-2 flex flex-col gap-1 text-paragraph-14">
+      {red.map(({ id, name, value, href }) => (
+        <li key={id}>
+          <a href={href} className="flex items-baseline gap-2 hover:underline">
+            <span
+              aria-hidden="true"
+              className={cn(
+                'size-2.5 shrink-0 rounded-xs',
+                sentimentToOpaqueBgColor('bad'),
+              )}
+            />
+            <span>
+              <span className="font-bold">{name}</span> {lowerFirst(value)}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
   )
 }
