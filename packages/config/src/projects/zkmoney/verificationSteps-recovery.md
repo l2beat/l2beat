@@ -6,14 +6,14 @@ Desktop 0.13.0 [loads a separate Aztec 5.2.0 client](https://github.com/aztec-la
 
 [Desktop 0.1.37](https://github.com/aztec-labs-eng/zkmoney/releases/tag/v0.1.37) includes a recovery client for the v5 portals. It [serves the passkey policy locally](../zkmoneyv6/verificationSteps-recovery.md#check-a-registered-passkey). Extract the AppImage with `--appimage-extract`. Under `resources/web/generations/v5`, compare the 113 files listed in `manifest.json` with their SHA-256 digests. All matched. This bundle uses Aztec 5.2.0. Its manifest names `protocol` 12 and `inputs` `7924c2d0bd29`. The older bundle below uses protocol 11.
 
-We ran steps 2 and 4 with Desktop 0.1.33. The cited code is the same in 0.1.37.
+Steps 2 and 4 need a test script of your own. We ran them with Desktop 0.1.33. The cited code is the same in 0.1.37.
 
 1. Check the [profile settings](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/web-wallet-desktop/src/config.js#L36-L54). The client can use the bundled profile or one the holder supplies. The profile points to a separate list of deployed contracts. A replacement needs a trusted copy of that list.
 2. Call [probeAccountResiduals](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/wallet-features/src/flows/migration/probeAccountResiduals.ts#L199-L251) with a test account, a local archive URL and empty holdings. Return HTTP 403 or 503 for the [contract list](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/sdk/src/services/migration/historicDeployments.ts#L41-L49). Both stopped the scan before it read notes. HTTP 200 reached the parser.
 3. The [withdrawal screen](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/web-wallet/src/ui/withdraw/OldVersionWithdrawScreen/OldVersionWithdrawScreen.tsx#L220-L233) requires recipient clearance even when you pay gas. The [refund function](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/wallet-features/src/flows/withdraw/frozenExitRun.ts#L67-L121) sends each batch through the holder’s Ethereum wallet. This route needs neither the v6 sponsor nor a relay.
 4. Run `runFrozenExit` with one synthetic note of 120 base units and a test Ethereum wallet. Keep [batch selection](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/sdk/src/services/migration/FrozenMetadataMigrationSource.ts#L267-L316) and [nextFrozenSelfRefund](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L808-L836). Substitute test data for note discovery, proof construction and transaction submission. The builder received the wallet address and zero relay tip. One successful receipt recorded 120 refunded units. A reverted receipt recorded none.
 
-The contract checks the enclave signature and the proof. The proof checks the [holder’s signature](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L576-L625). We checked the archive, refund flow and historical Ethereum calls separately. We did not produce a new proof from a holder’s private note.
+The contract checks the enclave signature and the proof. The enclave must run the approved image. The DAI image [can be rebuilt](./verificationSteps-enclave.md), the sUSDS image could not. The proof checks the [holder’s signature](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L576-L625). We checked the archive, refund flow and historical Ethereum calls separately. We did not produce a new proof from a holder’s private note.
 
 ## Rebuild the recovery client
 
@@ -40,14 +40,14 @@ In the bundle’s `assets/refund_authorization-aWGQ3JOD.js`, find `witnessRefere
 The [desktop guide](https://docs.zk.money/docs/desktop#old-network) points to [Arweave](https://arweave.ar.io/MVo3KqBjIuJgZYSmvkZU2_atf1PRKoxQ6DOb4R0DnLI/). On 19 December 2026, arweave.ar.io, ardrive.net and arweave.net served identical checksum lists.
 
 1. Fetch `SHA256SUMS` and the seven files it lists. Check the list’s SHA-256 against `c2b2e32c67e7cfc991c7c9f755ac2820eef9260a581c692d8e1e5a0de21fd6f9`, then run `sha256sum -c SHA256SUMS`. All seven matched. These checks identify the download. Ethereum supplies the trusted roots.
-2. Check the portal addresses in `manifest.json` against the contracts below. Follow the bundle’s `README.md` to serve a local copy with `recover.sh`. Set `L1_RPC_URL` to your own Ethereum RPC. The default uses prebuilt trees. For a full replay, use `bash recover.sh --replay --dir <new-directory>`.
+2. Check the portal addresses in `manifest.json` against the contracts below. Follow the bundle’s `README.md` to serve a local copy with `recover.sh`. The download has 2.7 GB and needs about 10 GB of free disk space. To use the copy, enter the printed address in Desktop as "Old network node URL" under Endpoints. Set `L1_RPC_URL` to your own Ethereum RPC. The default uses prebuilt trees. For a full replay, use `bash recover.sh --replay --dir <new-directory>`.
 3. Point an empty Aztec 5.2.0 private execution environment (PXE) at the local service. Follow the [sync test](https://github.com/aztec-labs-eng/oxide/blob/0d7a82466053467ad0266b7f8d32c9ea6a750129/yarn-project/snapshot-service/src/snapshot_wallet.test.ts#L15-L36), replacing the fixture with the downloaded snapshot. With proving disabled, the PXE reached block 160735. At block 140331, [both token classes](./verificationSteps-token.md) matched the class derived from the bundled token artifact.
 
 ### Check the block records independently
 
 On 20 December 2026 we rebuilt all five trees from genesis using the Arweave block records. The replay used the bundled Aztec 5.2.0 service without the prebuilt world state.
 
-1. Start with an empty data directory. Extract only `archiver.tar.zst` into it. Run the bundled snapshot service’s `verify --data-dir <dir> --scratch-dir <dir> --portal <DAI> --portal <sUSDS>` without `--use-snapshot-trees`. The [replay](https://github.com/aztec-labs-eng/oxide/blob/0d7a82466053467ad0266b7f8d32c9ea6a750129/yarn-project/snapshot-service/src/snapshot_world_state.ts#L55-L103) applies each block and adds the checkpoint’s incoming messages at its first block.
+1. Start with an empty data directory. Extract only `archiver.tar.zst` into it. Run the bundled snapshot service’s `verify --data-dir <dir> --scratch-dir <dir> --l1-rpc <your Ethereum RPC> --portal <DAI> --portal <sUSDS>` without `--use-snapshot-trees`. The [replay](https://github.com/aztec-labs-eng/oxide/blob/0d7a82466053467ad0266b7f8d32c9ea6a750129/yarn-project/snapshot-service/src/snapshot_world_state.ts#L55-L103) applies each block and adds the checkpoint’s incoming messages at its first block.
 2. Check the archive, note, nullifier, public data and message trees against the block records. The service reached block 160735 and read back one private log from each of 8,271 blocks that emitted one.
 3. Compare the archive roots at the freeze and tip against Ethereum as described below. We also repeated the archive proof, sample nullifier absence proof and eight note proofs using the rebuilt trees. All matched.
 
@@ -68,6 +68,8 @@ The following checks use the block records directly. They cover every indexed pr
 These totals cover all v5 applications. The tip archive root was `0x0f1b26d4cb2429a1c22e5752c0c91e0d33f92f8d15b0cfb09d189acbef42369b`.
 
 ## Verify the state against Ethereum
+
+Use an RPC that serves old blocks. On 1 January 2027 `https://eth.drpc.org` did, PublicNode did not.
 
 1. At [Ethereum block 26,670,654](https://etherscan.io/block/26670654), read `$freezeCheckpointNumber()` and `$freezeArchive()` from the [DAI](https://etherscan.io/address/0xdf410ad448A0f7165181FBdB32f8896f4a0d9449#readContract) and [sUSDS](https://etherscan.io/address/0xD7Ae00b91ba0B8e0240B22Cd75fE447d177C260f#readContract) portals. Both give checkpoint 118925 and root `0x103a50a830507b89a1c34cafa4060a839d437f85df3c63e0e8e6b3f832c545d7`.
    Read `archiveAt(118925)` and `archiveAt(139329)` on the [v5 rollup](https://etherscan.io/address/0x91fF8bbD8Ebb07893010D50A48A1609e5EBd8E34#readContract). The first matches both portals. The second matches the rebuilt tip.

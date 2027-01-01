@@ -15,6 +15,8 @@ The test establishes that an existing passkey works across reloads with the loca
 
 ## Check independent fee options
 
+These steps need a test script of your own.
+
 [Desktop 0.1.37 checks the recipient and loads a sponsor](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L865-L892). Call `burnContext` with the release’s [screening client](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/screening/PredicateScreeningService.ts#L60-L98) and a local test response. HTTP 503 stopped the flow with `screening.unavailable`. A negative verdict produced `withdraw.addressBlocked`. A positive verdict reached sponsor selection. The [0.1.28 flow](https://github.com/aztec-labs-eng/zkmoney/blob/3fa62ef61175532564790cbecbfd73e97d9bc4e1/packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L700-L742) gave the same results. We ran both checks with 0.1.33, which holds the same code as 0.1.37 here.
 
 The [0.6.2 CLI](https://github.com/aztec-labs-eng/zkmoney-cli/releases/tag/zkmoney-cli-v0.6.2) uses [sponsorship for withdrawals](https://github.com/aztec-labs-eng/zkmoney-cli/blob/6a8db9f3c049a9e67fdb0ad1e7381c621dffa64b/cli/src/runtime/withdraw.ts#L518-L557). Its [account commands](https://github.com/aztec-labs-eng/zkmoney-cli/blob/6a8db9f3c049a9e67fdb0ad1e7381c621dffa64b/cli/src/commands/account.ts#L27-L145) create a passkey or read a CLI account. They offer no import for an existing browser passkey. The [Oxide withdrawal script](https://github.com/aztec-labs-eng/oxide/blob/65a5c8135a2941e90a3ae2666084b211bbf9c05e/yarn-project/scripts/src/ops/withdraw_initiate.ts#L32-L48) uses [test accounts](https://github.com/aztec-labs-eng/oxide/blob/65a5c8135a2941e90a3ae2666084b211bbf9c05e/yarn-project/deploy-lib/src/setup.ts#L139-L155).
@@ -29,7 +31,7 @@ This tests fee selection through dispatch. It did not spend Fee Juice, prove a n
 
 ## Identify the payout contracts
 
-Start from the Ethereum contracts below. At [block 26,663,007](https://etherscan.io/block/26663007), call `PORTAL()` and `ASSET()` on each plain payout contract. Compare with the portal address and its `UNDERLYING()`. Read the Aztec token from `L2_TOKEN()`.
+Use an RPC that serves old blocks. On 1 January 2027 `https://eth.drpc.org` did, PublicNode did not. Start from the Ethereum contracts below. At [block 26,663,007](https://etherscan.io/block/26663007), call `PORTAL()` and `ASSET()` on each plain payout contract. Compare with the portal address and its `UNDERLYING()`. Read the Aztec token from `L2_TOKEN()`.
 
 | Asset | Ethereum portal | Plain payout contract | Aztec token |
 | --- | --- | --- | --- |
@@ -44,7 +46,7 @@ Since 23 December 2026 Desktop pays out through one [MultiStepExecutor](https://
 
 1. Read the [settlement transaction](https://etherscan.io/tx/0x22ec7541e3d3d037b2fd1f688d21b87db3018c5db8c9b00510e4935d2189c253#eventlog). Decode the nested `withdraw` call beginning at selector `0x5bfb35f4` with the DAI portal ABI. Check the signed checkpoint number (61,984) and the executor above.
 2. Re-encode the tuple unchanged. Use historical `eth_call` to the portal from `0x0000000000000000000000000000000000001234`. The call succeeded at block 26,662,883 and reverted at 26,662,884 with `OxidePortal__WithdrawalAlreadyClaimed` (`0x0472644e`).
-3. Repeat steps 1 and 2 with a [settlement through the MultiStepExecutor](https://etherscan.io/tx/0xff1802a9c218cf2739d96ac853cc8b96917b56ec5c63f39426369145f405b0c0#eventlog). The call succeeded at block 26,751,497 and reverted at 26,751,498 with the same error. Five earlier payouts through it gave the same result.
+3. Repeat steps 1 and 2 with a [settlement through the MultiStepExecutor](https://etherscan.io/tx/0xff1802a9c218cf2739d96ac853cc8b96917b56ec5c63f39426369145f405b0c0#eventlog). The call succeeded at block 26,751,497 and reverted at 26,751,498 with the same error.
 4. Decode the recipient and tip amount of the first settlement from the two words of `userPayload`. The executor reads the tip recipient separately from `relayerPayload`. In the receipt, follow 9 DAI into the executor. It sent 8.8 DAI to the recipient, 0.1 to the fee beneficiary and 0.1 as a tip.
 
 ## Start a new withdrawal
@@ -62,6 +64,8 @@ This [Fee Juice deposit](https://etherscan.io/tx/0x6d00c31d32b92748ed6277250d34a
 3. The inbox aliases the fee portal to address 3. The Aztec fee token also has address 3. Compute `H(abi.encode(address(3), uint256(1), bytes32(uint256(3)), uint256(2070860440), content, secretHash, index))`. Both events give the same key, `0x00fc5d2e9e466d21cf7f1fa431af08dab3c7e6ef2d26d9255da396fcc84f93ae`.
 
 ### Select the fee payer offline
+
+This step needs a test script of your own.
 
 In the wallet’s pinned SDK, call [BaseWallet.completeFeeOptions](https://github.com/aztec-labs-eng/aztec-node/blob/d2e67c1d938f06a6476dd7d4bd01e73771923dd1/yarn-project/wallet-sdk/src/base-wallet/base_wallet.ts#L280-L301) with a test sender. Supply gas limits and price caps locally. Let a stub node return `txsLimits.gas` from `getNodeInfo`. Omitting `feePayer` selects an existing Fee Juice balance. The sender’s address selects a claim and a different address selects an external payer.
 
@@ -96,9 +100,9 @@ On 31 December 2026 we unpacked the other installers of Desktop 0.1.37 without r
 | `zkmoney-desktop-mac-x64.dmg` | `f0a96dcd308fff08203f2d715953828af0b003b0b8ebc9fc920e797ff347b25c` |
 | `zkmoney-desktop-windows-setup.exe` | `9541ac23033f4995301122a4e4bf8352a6a6b273e7875813059eae527f0a37d6` |
 
-1. Compare the 482 files of `resources/web` with the Linux AppImage of the same release. All matched.
+1. Unpack the files with 7-Zip. On Windows the app sits in `$PLUGINSDIR/app-64.7z` inside the installer. In the DMG files leave out the names that contain `:com.apple`. Compare the 482 files of `resources/web` with the Linux AppImage of the same release. All matched.
 2. Compare the launcher `app.asar`. It is identical on macOS. On Windows 14 of its 84 files differ only in line endings.
-3. Compare the runtime with [Electron 43.8.7](https://github.com/electron/electron/releases/tag/v43.8.7). The code matched. Names, icons and signature data differ. For macOS compare the apps in the DMG files with Electron's zip files.
+3. Compare the runtime with [Electron 43.8.7](https://github.com/electron/electron/releases/tag/v43.8.7). The code matched. Names, icons and signature data differ. The Windows app adds `elevate.exe`, which we did not compare. For macOS compare the apps in the DMG files with Electron's zip files.
 4. Look for a developer signature. Windows has none, and neither macOS app names a developer. Both systems [warn at the first start](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/web-wallet-desktop/README.md?plain=1#L283-L289). Compare the hash before you confirm.
 
 ## App with false contract lists
@@ -153,20 +157,20 @@ We started Desktop 0.1.37 with a saved test account, the shipped copy on and `cd
 
 ### Register an enclave
 
-[Oxide's guide](https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/enclave/index.md) covers build, start and registration. We tested only the registration.
+[Oxide's guide](https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/enclave/index.md) covers build, start and registration. Build the image with [build-enclave.sh](https://github.com/aztec-labs-eng/zkmoney-public/blob/f90b3f24ad4dbe936070c6abc38bffea047006ba/scripts/build-enclave.sh). The keccak256 hash of its PCR0 must equal `PCR0_HASH()` of the TeeRegistry. We tested only the registration:
 
 1. Fork Ethereum at block 26,703,749. Check that `isTeeRegistered(0x7A52F47737A36DAD5Eae0f93233cc72DF0064091)` on the [TeeRegistry](https://etherscan.io/address/0x8b705C3519169F29850D156574ec377B686bd9CD) returns false.
-2. Send the calls of the next seven transactions to the registry again, unchanged and from a fresh address. The [last one](https://etherscan.io/tx/0x3593acfd92bf0a722abf48abbf846fc0264f588b5ef39908f7fbe5d0c6697036) is `registerTee`.
+2. Give a fresh address ETH with `anvil_setBalance`. From it, send the calls of the next seven transactions to the registry again, unchanged. They stand in blocks 26,703,750 to 26,703,758. The [last one](https://etherscan.io/tx/0x3593acfd92bf0a722abf48abbf846fc0264f588b5ef39908f7fbe5d0c6697036) is `registerTee`.
 3. All seven succeed and use 77 million gas together. The registry then returns true.
 
-A new enclave needs its own attestation from AWS. We did not start one.
+A new enclave needs its own attestation from AWS. Register it [within an hour](https://github.com/aztec-labs-eng/oxide/blob/9d9af32af12ec82c256a04a08b7edb003a1b2a27/docs/enclave/register.md?plain=1#L9) of its start. Its signatures count once the registration is in a proven Aztec block. Then enter its address in Desktop as "Enclave URL" under Endpoints. We did not start one.
 
 ## Freeze the portals
 
 1. Fork Ethereum at block 26,751,497. Call `freeze()` on the [DAI portal](https://etherscan.io/address/0xCB99C58Fe81Ae6b2cB4835e46F7b703745879042) from a fresh address. It reverts with `OxidePortal__RollupStillCanonical`.
-2. As Aztec's governance contract, call `addRollup` on Aztec's registry, which `REGISTRY()` of the portal names. Use a contract that returns an unused version number.
+2. `REGISTRY()` of the portal names Aztec's registry. Act as its `owner()` with `anvil_impersonateAccount`, give it ETH and call `addRollup`. Use `anvil_setCode` for a contract whose `getVersion()` returns an unused number.
 3. Call `freeze()` again from the fresh address. It succeeds and records checkpoint 76,634.
-4. Send the call of [this settlement](https://etherscan.io/tx/0xff1802a9c218cf2739d96ac853cc8b96917b56ec5c63f39426369145f405b0c0) from the fresh address. The withdrawal was proven before the freeze and still pays out.
+4. Take the nested `withdraw` call of [this settlement](https://etherscan.io/tx/0xff1802a9c218cf2739d96ac853cc8b96917b56ec5c63f39426369145f405b0c0) and send it to the DAI portal from the fresh address. The withdrawal was proven before the freeze and still pays out.
 
 ## Refund v6 notes after a freeze
 
@@ -174,7 +178,7 @@ Desktop 0.1.37 refunds only deployments [on another rollup than its own](https:/
 
 We ran Oxide's own test at commit [fe1400f](https://github.com/aztec-labs-eng/oxide/tree/fe1400faafcb10529fff9c7b8abe33157b5cefb6) in a container without network. It needs the Aztec 6.0.0 toolchain and ran within 5 GB of memory.
 
-1. Build the repository. In `yarn-project/end-to-end` run `yarn test:e2e src/e2e_frozen_notes_refund.test.ts`.
+1. Build the repository as its [README](https://github.com/aztec-labs-eng/oxide/blob/fe1400faafcb10529fff9c7b8abe33157b5cefb6/README.md) says, with `./bootstrap.sh`. In `yarn-project/end-to-end` run `yarn test:e2e src/e2e_frozen_notes_refund.test.ts`.
 2. The test starts a local Aztec network, deposits, freezes the portals and refunds the notes with real refund proofs. All 16 cases passed.
 3. One account refunds with the second of its two passkeys. A repeated refund and a refund with a foreign passkey fail.
 4. Run `src/e2e_oxide_portal/frozen_withdrawals.test.ts` the same way. A withdrawal proven before the freeze pays out. One started after it fails and leaves its notes to a refund.
