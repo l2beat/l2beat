@@ -6,6 +6,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '~/components/core/Dialog'
+import { LazyImage } from '~/components/LazyImage'
 import {
   type Camera,
   fitContainCamera,
@@ -132,25 +133,33 @@ function DiagramPictures({
 }) {
   return (
     <>
-      <img
+      <LazyImage
         className={cn(
           // Inverting swaps red and green; rotating the hue puts them back.
-          'inline align-[unset] dark:hue-rotate-180 dark:invert',
+          'inline-block align-[unset] dark:hue-rotate-180 dark:invert',
           diagram.src.dark && 'dark:hidden',
           className,
         )}
         alt={diagram.caption}
-        style={style}
+        style={{ aspectRatio: aspectRatio(diagram.src.light), ...style }}
         {...diagram.src.light}
       />
       {diagram.src.dark && (
-        <img
-          className={cn('hidden align-[unset] dark:inline', className)}
+        <LazyImage
+          className={cn('hidden align-[unset] dark:inline-block', className)}
           alt={diagram.caption}
-          style={style}
+          style={{ aspectRatio: aspectRatio(diagram.src.dark), ...style }}
           {...diagram.src.dark}
         />
       )}
     </>
   )
+}
+
+/**
+ * With `inline-block`, keeps the image's space when it fails to load; from
+ * `width` and `height` alone browsers reserve it only until then.
+ */
+function aspectRatio({ width, height }: Size) {
+  return `${width} / ${height}`
 }

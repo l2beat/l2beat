@@ -1,3 +1,4 @@
+import { LazyImage } from '~/components/LazyImage'
 import { DiscoUiIcon } from '~/icons/DiscoUi'
 import { CustomLinkIcon } from '~/icons/Outlink'
 
@@ -32,7 +33,7 @@ export function DiscoUiBanner({
             </a>
           </div>
           <div className="relative w-1/2">
-            <img
+            <LazyImage
               src={images.desktop}
               alt="Disco UI Banner"
               className="absolute inset-0 h-full w-full object-cover object-top"
@@ -42,12 +43,12 @@ export function DiscoUiBanner({
       </div>
       {/* Mobile */}
       <div className="relative max-h-40 overflow-hidden rounded md:hidden">
-        <img
+        <LazyImage
           src={images.mobile}
           alt="Disco UI Banner"
-          className="size-full object-cover object-top"
-          width={423}
-          height={160}
+          className="aspect-[722/256] size-full object-cover object-top"
+          width={722}
+          height={256}
         />
         <a
           target="_blank"
