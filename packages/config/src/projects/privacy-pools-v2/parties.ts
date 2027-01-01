@@ -279,6 +279,6 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Ragequit',
-    text: 'If the app marks your deposit "Rejected", connect the wallet you deposited from. Choose Exit in the menu of that deposit, the public exit (ragequit). Do so only if you never spent from it, since the exit shows the transaction that made the note.',
+    text: 'If the app marks your deposit "Rejected", connect the wallet you deposited from. Choose Exit in the menu of that deposit, the public exit (ragequit). The exit shows the transaction that made the note. If you already spent from the deposit, that ties the spend to you.',
   },
 ]

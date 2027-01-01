@@ -206,7 +206,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pick ChangeNOW',
-    text: 'Check first whether [its terms](#detailed-description) exclude you or ask for identification. In the Ethereum wallet, enter an amount under Swap, then tap the service above the Swap button and pick ChangeNOW. Pick it again for every deposit. After an exit, tick it under Swap providers first.',
+    text: 'Check first whether [its terms](#detailed-description) exclude you or ask for identification. They also forbid hiding your IP address. In the Ethereum wallet, enter an amount under Swap, then tap the service above the Swap button and pick ChangeNOW. Pick it again for every deposit. After an exit, tick it under Swap providers first.',
   },
   {
     name: 'Deposit',
@@ -223,6 +223,6 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Exit',
-    text: 'Swap one Monero account at a time, into a new Ethereum wallet made with Create New Recovery Phrase. Tap the icon at the top right of Swap and open Swap providers. Untick ChangeNOW, then tap Trocador and turn it off there too. Pick Trocador above the Swap button. On the last screen, check the amount, the network fee and that Trocador did not pick ChangeNOW.',
+    text: 'Swap one Monero account at a time, into a new Ethereum wallet made with Create New Recovery Phrase. Tap the icon at the top right of Swap and open Swap providers. Untick ChangeNOW, since it could match both swaps. Tap Trocador, turn ChangeNOW off there too and pick Trocador above the Swap button. On the last screen, check the amount, the network fee and that Trocador did not pick ChangeNOW.',
   },
 ]

@@ -257,7 +257,7 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Ask your payee for the address under Private Receive, since a payment to a normal address is public. Pay it through Private Send in ETH on Ethereum. Keep the gas fee in ETH.',
+    text: 'Ask your payee for the address under Private Receive, since a payment to a normal address is public. Pay it through Private Send in ETH on Ethereum. If a payment shows as failed, ask your payee before you send it again. It can still arrive. Keep the gas fee in ETH.',
   },
   {
     name: 'Wait',

@@ -22,7 +22,7 @@ The app's "Verify address ownership" check asks Fluidkey's server and cannot cat
 
 The open recovery app [SARA](https://github.com/fluidkey/sara) derives your Safes and their owner keys from your sign-in wallet and PIN. It tries the numbers in a range you enter. Deploy each Safe from a separate account without a link to you. Then send the funds in [Eternal Safe](https://github.com/eternalsafe/wallet) with the owner key. Its address needs a little ETH for gas.
 
-Before you share a new address, check that SARA lists it. SARA shows numbers 0 to 99 by default. Raise the range if the address is missing, since Fluidkey can skip numbers. [Your own copy](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/fluidkey/verificationSteps-recovery.md#your-own-copy-of-sara) derives Safes offline. It takes the command line and a browser wallet that holds the phrase of your sign-in wallet. Fluidkey hosts [a ready copy](https://recovery.fluidkey.com).
+Before you share an address for a large payment, check that SARA lists it. SARA shows numbers 0 to 99 by default. Raise the range if the address is missing, since Fluidkey can skip numbers. [Your own copy](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/fluidkey/verificationSteps-recovery.md#your-own-copy-of-sara) derives Safes offline. It takes the command line and a browser wallet that holds the phrase of your sign-in wallet. Fluidkey hosts [a ready copy](https://recovery.fluidkey.com).
 
 ### Auto-earn
 

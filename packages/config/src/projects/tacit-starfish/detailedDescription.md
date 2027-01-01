@@ -40,7 +40,7 @@ Without a leader, post the payment to Ethereum yourself. Someone with a large se
 
 ### Closing the chain
 
-If a posted payment waits 30 days, or up to a year behind a full queue, anyone can close the chain for good. You then withdraw each note from the contract, in the page under Emergency exit. This takes a day and an Ethereum node that serves old logs. This exit publishes two keys that link all your payments. [Both ways ran](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-recovery.md) on a fork without Tacit's servers, the posted payment without real block proofs.
+If a posted payment waits 30 days, or up to a year behind a full queue, anyone can close the chain for good. You then withdraw each note from the contract, in the page under Emergency exit. This takes a day and an Ethereum node that serves old logs. This exit publishes two keys that link all your payments. [Both ways out ran](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-starfish/verificationSteps-recovery.md) on a fork without Tacit's servers, the posted payment without real block proofs.
 
 ### Fees
 

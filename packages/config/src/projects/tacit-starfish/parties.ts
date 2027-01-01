@@ -146,7 +146,7 @@ export const tacitStarfishParties = defineParties({
     },
     safety: {
       sentiment: 'warning',
-      text: 'The page asks public Ethereum servers how much your private balance is worth. If all of them answer too low, one payment can take most of it. The steps ask your own node instead, which takes the command line. A payment shown as refused can still land. A second try with other notes then pays twice.',
+      text: 'The page asks public Ethereum servers how much your private balance is worth. If all of them answer too low, a payment hands over far more than you entered. The steps ask your own node instead, which takes the command line. A payment shown as refused can still land. A second try with other notes then pays twice.',
       improvement: {
         to: 'good',
         text: 'Let the page check the share value itself, for example with a light client, and show the most a payment can take. Let a second try spend the same notes as the refused payment.',
@@ -258,7 +258,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Own node',
-    text: `Run an ${toolLink('ethereumNode')} against false values of your balance. It has to accept requests from both copies of the page, in Geth with \`--http\` and \`--http.corsdomain "null,http://127.0.0.1:8080"\`. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. In the preferences of its NoScript extension tick LAN under Default, again after each start of the browser.`,
+    text: `Run an ${toolLink('ethereumNode')} against false values of your balance. It has to accept requests from both copies of the page, in Geth with \`--http\` and \`--http.corsdomain "null,http://127.0.0.1:8080"\`. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. In the preferences of its NoScript extension tick LAN under Default, again after each start of the browser. Clear the setting when you are done, since any website can use it to detect your node.`,
     outside: true,
   },
   {
@@ -275,7 +275,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: `Open the saved file in ${toolLink('torBrowser')}, load your settings file and enter your 24 words with no wallet connected. Paste the payee's full Tacit V2 address. A name or short address would tell Tacit whom you pay.`,
+    text: `Open the saved file in ${toolLink('torBrowser')}, load your settings file and enter your 24 words with no wallet connected. Paste the payee's full Tacit V2 address. A name or short address would tell Tacit whom you pay. If a payment shows as refused, ask your payee before you send it again. It can still arrive.`,
   },
   {
     name: 'Wait',

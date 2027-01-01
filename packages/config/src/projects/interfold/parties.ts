@@ -272,7 +272,7 @@ export const interfoldAdvice = (v: {
   },
   {
     name: 'Compare the text',
-    text: 'In the data of the event, switch the row that starts with 6970 and the two rows below it to Text. Together they give an address that starts with ipfs://. Open the part after it at `https://gateway.pinata.cloud/ipfs/` and vote only if the text matches the page.',
+    text: "In the data of the event, switch the row that starts with 6970 and the two rows below it to Text. Together they give an address that starts with ipfs://. Open the part after it at `https://gateway.pinata.cloud/ipfs/` and vote only if the text matches the page. Interfold's server could show you swapped options.",
   },
   {
     name: 'Vote',
@@ -280,6 +280,6 @@ export const interfoldAdvice = (v: {
   },
   {
     name: 'Take FOLD back',
-    text: `Choose "Start withdrawal", which stops your voting power at once, and "Withdraw FOLD" ${v.exitDays} days later. If the app is gone, make calls 3 to 5 of [this list](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-recovery.md#lock-and-withdraw) from your wallet.`,
+    text: `Choose "Start withdrawal", which stops your voting power at once, and "Withdraw FOLD" ${v.exitDays} days later. If the app is gone, make calls 3 to 5 of [our recovery guide](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/interfold/verificationSteps-recovery.md#lock-and-withdraw) from your wallet.`,
   },
 ]

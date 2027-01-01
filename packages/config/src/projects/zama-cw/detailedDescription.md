@@ -36,7 +36,7 @@ The [operators](https://docs.zama.org/protocol/addresses/mainnet/core#operator-s
 
 ### Recovery
 
-Your wallet's key is all you need to save. Every unwrap needs the signatures of {{kmsThreshold}} of the {{kmsSignerCount}} decryption operators. [Without them](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#unwrap-without-the-operators) the deposits stay locked until governance names new ones. New operators cannot decrypt old balances.
+Your wallet's key is all you need to save. Every unwrap needs the signatures of {{kmsThreshold}} of the {{kmsSignerCount}} decryption operators. [Without them](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#unwrap-without-the-operators) the deposits stay locked until governance names new signers. Those cannot decrypt old balances and have to take your amount on trust.
 
 If Zama's relay stops, your own client can [pay the Gateway itself](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#unwrap-without-the-app). No released app offers this. The wallet that pays also signs every request. That publicly links all accounts it serves.
 

@@ -4,7 +4,7 @@ You deposit ETH, USDC or USDT and earn yield on Aave. When you send, swap or wit
 
 ### BN254 risk
 
-0xbow plans a second verifier, an enclave that checks each transaction on its own. It [tells users](https://0xbow.io/blog/pqai-update-privacy-pools-v1-deposits-frozen-v2-migration-live) who want to avoid this risk to withdraw to their own wallet until then.
+0xbow plans a second verifier, an enclave that checks each transaction on its own. It [tells users](https://0xbow.io/blog/pqai-update-privacy-pools-v1-deposits-frozen-v2-migration-live) who want to avoid the risk from BN254 to withdraw to their own wallet until then.
 
 ### Architecture
 

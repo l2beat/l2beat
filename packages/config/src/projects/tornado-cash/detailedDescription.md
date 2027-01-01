@@ -1,4 +1,4 @@
-You deposit a fixed amount of ETH or a token and later withdraw it to an address with no visible link to the deposit. Each pool takes one amount, like 0.1 ETH. Within a pool amounts reveal nothing.
+You deposit a fixed amount of ETH or a token and later withdraw it to an address with no visible link to the deposit. Each pool takes one amount, such as 0.1, 1, 10 or 100 ETH. Within a pool amounts reveal nothing.
 
 Holders of the TORN token vote on the app at tornadocash.eth and on the pools its router contract serves. Anyone with an ENS name and the minimum stake of TORN can register as a relayer.
 

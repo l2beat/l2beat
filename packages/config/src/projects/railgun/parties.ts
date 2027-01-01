@@ -239,6 +239,6 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Leave sooner',
-    text: 'To leave without the random wait, start with notes in trees 0 to 4, where the crowds are larger.',
+    text: 'If you hold notes in trees 0 to 4, you can leave without the random wait, since the crowds there are larger.',
   },
 ]

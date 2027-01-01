@@ -31,8 +31,6 @@ ChangeNOW, XOSwap and Trocador [trade ETH for XMR and back](https://github.com/l
 
 [ChangeNOW](https://changenow.io/terms-of-use/changenow-terms) bars people in the UK, India, Russia and countries under UN sanctions or crypto bans. It also bars residents and citizens of the UK and India, and residents of the others. People in the US, its residents and its citizens need an account with ChangeNOW first. Residents of the EU, the US, Canada, Japan, South Korea, Singapore, Hong Kong, the UAE and Australia must identify themselves first. That ties their name to the deposit and its Monero address.
 
-The terms also forbid hiding your IP address, which the steps on this page do.
-
 ### Recovery
 
 Save the recovery phrase of every wallet you create, also of the Ethereum wallet you swap back into.

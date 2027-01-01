@@ -6,7 +6,7 @@ Hinkal runs the wallet, the relayers that submit every payment and an enclave wi
 
 Your balance is a set of encrypted notes. Spending a note publishes its nullifier, a mark that prevents a second spend. A zero-knowledge proof shows that you own the note without revealing which one.
 
-The pool leaves two tasks to other contracts. Verifiers check each proof. The HinkalHelper decides what they check and which relayers can submit.
+The pool leaves two tasks to other contracts. Verifiers check each proof. The HinkalHelper decides what they check and which relayers can submit for you.
 
 ### Flow
 

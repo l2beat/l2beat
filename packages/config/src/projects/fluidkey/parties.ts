@@ -199,7 +199,7 @@ export const fluidkeyParties = (v: {
 export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Phone wallet',
-    text: 'Create a new wallet on your phone and never send a transaction from it. Give the phone its own IP-hiding route.',
+    text: 'Create a new wallet on your phone and never send a transaction from it, which would publish its public key. Give the phone its own IP-hiding route.',
     outside: true,
   },
   {
@@ -218,6 +218,6 @@ export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Spend',
-    text: 'Change "Using labels: All" to a single label and send to an address with no public link to you.',
+    text: `Change "Using labels: All" to a single label, since a send from several payers' Safes links them, and send to an address with no public link to you.`,
   },
 ]
