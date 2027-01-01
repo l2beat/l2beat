@@ -25,7 +25,7 @@ export const zcashNearIntentsParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'Your Ethereum payout could come from most of the 84,000 transfers above 0.2 ZEC (200 dollars) that entered shielded pools in five months. A sample points to at least 12,000 sending addresses. We count ten as one user. If you swap back a similar amount soon after, the amounts can still link both swaps.',
+      text: 'Your Ethereum payout could come from most of the 84,000 transfers above 0.2 ZEC (200 dollars) that entered shielded pools in five months. A sample points to at least 12,000 sending addresses. We count ten addresses as one user. If you swap back a similar amount soon after, the amounts can still link both swaps.',
       sources: [
         {
           title: 'Transfers and senders, counted from 29 July',
@@ -68,7 +68,7 @@ export const zcashNearIntentsParties = defineParties({
     who: "Intents Technology, Vizor's server, a block server and a private query server",
     privacy: {
       sentiment: 'bad',
-      text: 'The private query server alone can narrow your swap back to one or two candidates. It sees when your ZEC arrives and when you swap back, and recognises your wallet by the first block it still needs. The swap service also publishes each Vizor swap in its explorer, with your Ethereum address, amount and time.',
+      text: 'The private query server alone can narrow your swap back to one or two candidates. It sees when your ZEC arrives and when you swap back. Each request names the first block your wallet still needs, which identifies the wallet. The swap service also publishes each Vizor swap in its explorer, with your Ethereum address, amount and time.',
       improvement: {
         to: 'warning',
         text: "Start each session's block download and private queries at heights that at least 50 wallets share. Publish how many do.",
@@ -246,11 +246,11 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Swap in',
-    text: 'After Get started, write down the secret passphrase and birthday height under Settings and turn on Enhance swap privacy there. Swap ETH into ZEC and enter the address you pay from as refund address. Check for the One-time address label beside the ZEC payout, which hardware accounts do not get.',
+    text: 'After Get started, write down the secret passphrase and birthday height under Settings and turn on Enhance swap privacy there. Swap ETH into ZEC and enter the address you pay from as refund address. Check for the One-time address label beside the ZEC payout, which hardware accounts do not get. Then send the ETH from your other wallet to the address Vizor shows.',
   },
   {
     name: 'Hold',
-    text: 'Hold the ZEC for days. Open Vizor on other days too. Its servers then see more than the two days you swap.',
+    text: 'Hold the ZEC for days. Open Vizor on other days too. Its servers then also see you on days without a swap.',
   },
   {
     name: 'Swap back',

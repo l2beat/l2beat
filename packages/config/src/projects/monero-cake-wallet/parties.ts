@@ -29,7 +29,7 @@ export const moneroCakeWalletParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'The blockchains do not show which Monero transaction belongs to your payout. Monero carries about 32,000 a day. We count ten as one user. A similar amount returning soon after your deposit can still link both swaps.',
+      text: 'The blockchains do not show which Monero transaction belongs to your payout. Monero carries about 32,000 transactions a day. We count ten as one user. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
         {
           title: 'What the blockchains show, and transactions a day',
@@ -72,7 +72,7 @@ export const moneroCakeWalletParties = defineParties({
     who: "Swap services such as ChangeNOW, and Cake's default nodes",
     privacy: {
       sentiment: 'bad',
-      text: 'Each swap service receives your addresses and the amount. Two services can match both swaps together, and you cannot check whether one company fills both. ChangeNOW can demand identification before it pays you, and its terms require it from EU and US residents before a swap.',
+      text: 'Each swap service receives your addresses and the amount. Two services that share their data can match both swaps, and you cannot check whether one company fills both. ChangeNOW can demand identification before it pays you, and its terms require it from EU and US residents before a swap.',
       improvement: {
         to: 'warning',
         text: 'Offer two swap services that fill their own orders and have different, publicly named owners, and let users fix one for each direction. Or offer atomic swaps that at least 50 users make within 30 days with similar amounts.',
@@ -207,11 +207,11 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: `${A.commonAmounts} In the Ethereum wallet, enter an amount under Swap, then tap the service above the Swap button and pick ChangeNOW. Pick it again for every deposit, since Cake returns to the best rate. Its [terms](https://changenow.io/terms-of-use/changenow-terms) bar residents of the UK, India and Russia. Residents of the EU, the US and seven other places must identify themselves first. Swap into XMR, to a new Monero account under Select Receiver, and check the amount on the last screen before you swipe.`,
+    text: `${A.commonAmounts} In the Ethereum wallet, enter an amount under Swap, then tap the service above the Swap button and pick ChangeNOW. Pick it again for every deposit, since Cake returns to the best rate. Check first whether [its terms](#detailed-description) exclude you or ask for identification. Swap into XMR, to a new Monero account under Select Receiver, and check the amount on the last screen before you swipe.`,
   },
   {
     name: 'Wait',
-    text: 'Hold the XMR for days and send it to yourself three times. Exit at a different time of day than you deposited.',
+    text: 'Hold the XMR for days. In that time send it three times, at least 20 minutes apart, to the address under Receive of the same Monero account. Exit at a different time of day than you deposited.',
   },
   {
     name: 'Separate',
@@ -220,6 +220,6 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Exit',
-    text: 'Swap the XMR into a new Ethereum wallet made with Create New Recovery Phrase. At the top right of Swap, open Swap providers, untick ChangeNOW and turn it off under Trocador too. Pick Trocador above the Swap button. On the last screen, check the amount, the network fee and that Trocador did not pick ChangeNOW.',
+    text: 'Swap one Monero account at a time, into a new Ethereum wallet made with Create New Recovery Phrase. At the top right of Swap, open Swap providers, untick ChangeNOW and turn it off under Trocador too. Pick Trocador above the Swap button. On the last screen, check the amount, the network fee and that Trocador did not pick ChangeNOW.',
   },
 ]
