@@ -105,15 +105,29 @@ describe(DuneQueryService.name, () => {
         }),
       })
 
-      const service = createService(mockDuneClient)
-      const result = await service.query(
-        'SELECT * FROM test',
-        'large',
-        resultSchema,
-      )
+      const service = new DuneQueryService({
+        logger: mockLogger,
+        duneClient: mockDuneClient,
+      })
+      const originalSetTimeout = globalThis.setTimeout
+      const pollDelays: number[] = []
+      globalThis.setTimeout = ((callback: () => void, delay: number) => {
+        pollDelays.push(delay)
+        callback()
+      }) as unknown as typeof setTimeout
+      try {
+        const result = await service.query(
+          'SELECT * FROM test',
+          'large',
+          resultSchema,
+        )
+        expect(result).toEqual(resultRows)
+      } finally {
+        globalThis.setTimeout = originalSetTimeout
+      }
 
-      expect(result).toEqual(resultRows)
       expect(mockDuneClient.getExecutionStatus).toHaveBeenCalledTimes(3)
+      expect(pollDelays).toEqual([2000, 2000])
     })
 
     it('throws error when query fails', async () => {

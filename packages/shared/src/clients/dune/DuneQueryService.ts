@@ -25,7 +25,8 @@ export class DuneQueryService {
   constructor(private readonly $: Dependencies) {
     this.logger = $.logger.for(this)
     this.timeoutMs = $.timeoutMs ?? 2 * UnixTime.MINUTE * 1000
-    this.pollingIntervalMs = $.pollingIntervalMs ?? 1000
+    // Leave room under Dune's read limit when multiple executions are polled concurrently.
+    this.pollingIntervalMs = $.pollingIntervalMs ?? 2000
   }
 
   async query<T>(
