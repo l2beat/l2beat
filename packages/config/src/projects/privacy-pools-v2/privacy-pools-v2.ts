@@ -137,7 +137,7 @@ export const privacyPoolsV2: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger with private transfers, swaps and Aave yield, where only deposits that 0xbow approves can be spent privately.',
+      'Hold ETH and tokens in a shielded balance, pay other users privately, swap and earn with Aave. Only deposits that 0xbow approves can be spent privately.',
     detailedDescription: readProjectMarkdown(
       'privacy-pools-v2',
       'detailedDescription',

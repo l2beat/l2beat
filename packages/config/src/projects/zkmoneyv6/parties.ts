@@ -233,7 +233,7 @@ export const zkmoneyv6Parties = defineParties({
     }),
     safety: {
       sentiment: 'bad',
-      text: `Whoever can forge proofs on the insecure BN254 curve can take the pooled DAI. With a bond of ${HATCH_BOND} AZTEC they can propose Aztec blocks that contain false deposits. The enclave trusts these blocks and signs the withdrawal.`,
+      text: `Aztec's proofs rest on the insecure BN254 curve. Whoever forges one and posts a bond of ${HATCH_BOND} AZTEC can invent deposits and take the pooled DAI. The enclave trusts Aztec's blocks and signs the withdrawal.`,
       improvement: {
         to: 'warning',
         text: "Deploy a version whose enclave signs a spend only if it traces the notes to deposits on Ethereum without relying on Aztec's proofs.",
@@ -305,6 +305,6 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Release a late withdrawal',
-    text: 'After [an hour](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L106-L125) without a relayer, choose "Release it now" and pay the gas from a wallet no one can tie to you. The other choice, "Recover DAI", publishes your account.',
+    text: 'If the money has not arrived after [an hour](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L106-L125), choose "Release it now". Pay the gas from a wallet no one can tie to you. The other choice, "Recover DAI", publishes your account.',
   },
 ]

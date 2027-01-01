@@ -542,7 +542,7 @@ export const zkmoneyv6: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger on Aztec Network for DAI payments, sUSDS savings and ETH holdings, with funds escrowed on Ethereum.',
+      'Hold DAI in a private balance on Aztec, pay others by name and withdraw to any Ethereum address. Also holds ETH and sUSDS savings.',
     detailedDescription: readProjectMarkdown(
       'zkmoneyv6',
       'detailedDescription',

@@ -134,7 +134,7 @@ export const tacitPay: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger for ETH with private transfers, immutable contracts and an app stored on Ethereum.',
+      'Hold ETH in a shielded balance on Ethereum and pay other users privately. The contracts are immutable and each app version is stored on Ethereum.',
     detailedDescription: readProjectMarkdown(
       'tacit-pay',
       'detailedDescription',

@@ -258,7 +258,7 @@ export const zkmoney: BaseProject = {
   },
   display: {
     description:
-      'A shielded ledger on Aztec v5 for DAI payments and sUSDS savings, frozen since Aztec moved to v6.',
+      'A private DAI balance on Aztec v5, frozen since Aztec moved to v6. It only pays refunds to Ethereum.',
     detailedDescription: readProjectMarkdown(
       'zkmoney',
       'detailedDescription',
