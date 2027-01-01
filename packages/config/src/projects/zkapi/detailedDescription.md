@@ -38,7 +38,7 @@ If Open Anonymity refuses to close your deposit, use the escape hatch in the wit
 
 Open Anonymity can cancel the escape with a request that was already paid from the balance you claimed. The one-time number (nullifier) they share links the request to your deposit.
 
-Without the server you can [build the escape yourself](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-recovery.md) from the browser data and any Ethereum node. That takes developer tools and the command line.
+Without the server you can [withdraw with our script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-recovery.md#withdraw-with-the-script) from the browser data and any Ethereum node. That takes developer tools and the command line.
 
 ### Expiry
 
