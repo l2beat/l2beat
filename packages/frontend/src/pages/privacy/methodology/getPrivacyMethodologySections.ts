@@ -149,7 +149,7 @@ export function getPrivacyMethodologySections() {
       heading(4, 'Check'),
       'A check counts only for what it verifies itself. A security council counts if the harm needs its signatures, not if your rescue does. Your own check of what you sign earns yellow if your wallet shows the full effect. A trusted setup also needs an open ceremony and identified contributors, as our [risk framework](#trusted-setup) defines them. The weaker of two phases counts.',
       heading(4, 'Cryptography'),
-      'No known attack breaks an established elliptic curve today. Safety is green, since you can move your funds before one does. Privacy is yellow if a break would open the record of your payments or leave fewer than 1,000 users to hide you. Proofs and records on hashes alone are green.',
+      'No known attack breaks an established elliptic curve today. A future break leaves safety green, since you can move your funds before it. It makes privacy yellow if it would open the record of your payments or leave fewer than 1,000 users to hide you. Proofs and records on hashes alone are green. A trusted setup is rated by the limit Check.',
       `The BN254 curve is an exception, since the Ethereum Foundation [advises](${BN254_ADVISORY.url}) treating it as insecure. A protection that rests only on proofs over it is red.`,
       heading(4, 'Crowd'),
       'The crowd is the number of separate users who could have made the same payment of 0.1 ETH or 200 dollars. If the app hides the recipient, it is the number who could own the address. Their payment or address must look like yours in token, fee and wallet format. Fake deposits and users who took their own deposit back do not count.',
