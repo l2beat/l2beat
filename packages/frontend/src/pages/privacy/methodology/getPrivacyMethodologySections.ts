@@ -124,7 +124,7 @@ export function getPrivacyMethodologySections() {
     // A raw heading, since markdown headings render without an id to link.
     limits: joinBlocks([
       `<h2 id="${LIMITS_ANCHOR}">Limits</h2>`,
-      'Every rating starts at red. It is green if we can show that the party does not have the power, for example because your app refuses a false answer. Otherwise a limit can lift it. If several limits hold back one way to do harm, the strongest one we can verify counts. If a party can harm you in several ways, the worst colour counts. A future break has its own rule under Cryptography.',
+      'Every rating starts at red. It is green if we can show that the party does not have the power, for example because your app refuses a false answer. Otherwise a limit can lift it. If several limits hold back one way to do harm, the strongest one we can verify counts. If a party can harm you in several ways, the worst colour counts. If the facts we can verify fit two colours, we give the better one and the page names the doubt. A future break has its own rule under Cryptography.',
       table(
         ['Limit', 'Yellow', 'Green'],
         [
@@ -165,7 +165,7 @@ export function getPrivacyMethodologySections() {
       'A party outside the project counts if the contracts build in its power or the app leaves you no alternative. A token issuer that counts is a keyholder.',
       heading(4, 'Way around'),
       'Ordinary effort covers released apps and their settings, an unlinked wallet with ETH for gas, a hash check and a local Ethereum or IPFS node. Substantial effort covers other command-line use, contract calls, exported keys, your own software and a system-wide IP-hiding route.',
-      "Another app for the same contracts counts. A competing service or an exit alone does not. A role is still open to anyone if the only company it needs is a cloud provider that serves everybody. The way must not reveal what the app hides or hand your keys to a website. A way around a leak or a false value counts only if the page's steps take it every time.",
+      "Another app for the same contracts counts. A competing service or an exit alone does not. A way counts once the code shows that it works, even if no one has used it. A role is still open to anyone if the only company it needs is a cloud provider that serves everybody. The way must not reveal what the app hides or hand your keys to a website. A way around a leak or a false value counts only if the page's steps take it every time.",
       heading(4, 'Time'),
       'The time to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days it takes to leave without help, using the longest wait of the last year. An exit within a day counts as zero. We also subtract any pause of exits that can start without the same notice. A sale to someone else is no exit. A ten-day delay with a four-day withdrawal leaves six days and stays red. An exit in public counts for safety only. Notice does not protect payments you have already made if the party can read them later.',
       heading(4, 'Reach'),
