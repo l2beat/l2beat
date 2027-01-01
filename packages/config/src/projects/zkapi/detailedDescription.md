@@ -36,9 +36,9 @@ Keep the browser profile with the site data, since the app offers no export. Lea
 
 If Open Anonymity refuses to close your deposit, use the escape hatch in the withdrawal form. It works while the vault is unpaused. It needs the [list of deposits](https://github.com/ethereum/zkapi/blob/3342c95871e8422bb878ad40072687c241a68a5b/sdk/services/browserWalletRuntime.js#L848-L853) from Open Anonymity's server and [starts only after](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2a8d89f085c9cde3b4073b82804489/chat/zkapi/services/withdrawalRecovery.mjs#L58-L67) that server has settled your last chat. Anyone can finalize the escape after {{challengePeriod}} unless Open Anonymity challenges it.
 
-Open Anonymity challenges with a request that was paid from the balance you claimed. That cancels the escape. The one-time number (nullifier) they share links the request to your deposit.
+Open Anonymity can cancel the escape with a request that was already paid from the balance you claimed. The one-time number (nullifier) they share links the request to your deposit.
 
-Without the server you can [build the escape yourself](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-recovery.md) from the browser data and any Ethereum node.
+Without the server you can [build the escape yourself](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-recovery.md) from the browser data and any Ethereum node. That takes developer tools and the command line.
 
 ### Expiry
 
