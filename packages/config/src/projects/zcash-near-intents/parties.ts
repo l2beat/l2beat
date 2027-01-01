@@ -67,14 +67,14 @@ export const zcashNearIntentsParties = defineParties({
     who: "Intents Technology, Vizor's server, a block server and a private query server",
     privacy: {
       sentiment: 'bad',
-      text: 'The private query server alone can narrow your swap back to about three candidates. It sees when your ZEC arrives and recognises your wallet at each start by the first block it still needs. The swap service also publishes every Vizor swap in its explorer, with both addresses, amount and time.',
+      text: 'The private query server alone can narrow your swap back to one or two candidates. It sees when your ZEC arrives and when you swap back, and recognises your wallet by the first block it still needs. The swap service also publishes each Vizor swap in its explorer, with your Ethereum address, amount and time.',
       improvement: {
         to: 'warning',
         text: "Start each session's block download and private queries at heights that at least 50 wallets share. Publish how many do.",
       },
       sources: [
         {
-          title: 'Candidates for each server alone, December 2026',
+          title: 'Candidates for each server alone',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-network.md',
           checked: '2027-01-01',
         },

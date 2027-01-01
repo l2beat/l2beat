@@ -63,7 +63,7 @@ export const fluidkeyParties = (v: {
 
         improvement: {
           to: 'good',
-          text: "Add a local mode that derives Safes from viewing key number 1, keeps that key on the device and reads through the user's RPC. Relay its signed sends without a login and let SARA derive that key too.",
+          text: "Add a local mode that derives Safes from viewing key `node 1`, keeps it on the device and reads through the user's RPC. Relay its signed sends without a login and let SARA derive it too.",
         },
         sources: [
           {
