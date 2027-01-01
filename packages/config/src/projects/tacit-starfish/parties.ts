@@ -267,7 +267,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Page settings',
-    text: `Open the saved file in ${toolLink('torBrowser')} and replace all addresses under Ethereum endpoints in its settings with \`http://127.0.0.1:8545\`. Tick "Trust only my own node", choose Save and then "Save to file". Each time you open the page, wait for "Verified", choose "Load from file" and wait for "Verified by your node".`,
+    text: `Open the saved file in ${toolLink('torBrowser')} and replace all addresses under Ethereum endpoints in its settings with \`http://127.0.0.1:8545\`. Tick "Trust only my own node", choose Save and then "Save to file". Each time you open the page, wait for "Verified" and ten more seconds. Then choose "Load from file" and wait for "Verified by your node".`,
   },
   {
     name: 'Account',

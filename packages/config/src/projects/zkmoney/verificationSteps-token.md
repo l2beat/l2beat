@@ -2,7 +2,7 @@
 
 The Ethereum portals pin the DAI and sUSDS token addresses. Compare each token's contract class at the freeze with a fresh build from public source.
 
-1. Clone [zkmoney-public](https://github.com/aztec-labs-eng/zkmoney-public) and check out `1ac7d607e2a524aa7e6ab881a7f14c0a7a02d585`. Install its dependencies with `pnpm install --frozen-lockfile`, using pnpm `9.14.4`. Install the Aztec toolchain with `aztec-up install 5.2.0`.
+1. Clone [zkmoney-public](https://github.com/aztec-labs-eng/zkmoney-public) and check out `1ac7d607e2a524aa7e6ab881a7f14c0a7a02d585`. Install its dependencies with `pnpm install --frozen-lockfile`, using pnpm `9.14.4`. Install the Aztec toolchain with `VERSION=5.2.0 bash -i <(curl -sL https://install.aztec.network)`. Checkout and toolchain take 3.5 GB.
 2. Compile the token from the checkout root:
    ```bash
    SKIP_CONTRACTS_DIST_REBUILD=1 VERSION=5.2.0 pnpm build-contracts -c oxide_token_contract
@@ -11,7 +11,8 @@ The Ethereum portals pin the DAI and sUSDS token addresses. Compare each token's
    ```bash
    docker run --rm -e PATH=/usr/src/noir/noir-repo/target/release:/usr/local/bin:/usr/bin:/bin -v "$PWD/vendor/oxide:/src" -w /src/noir-projects/oxide_token_contract aztecprotocol/aztec:5.2.0 compile --inliner-aggressiveness 0
    ```
-3. Set `ETHEREUM_RPC_URL` to an Ethereum mainnet node and `AZTEC_NODE_URL` to the [restored v5 snapshot](./verificationSteps-recovery.md#restore-the-v5-snapshot). Read both token addresses from the portals, DAI first and sUSDS second:
+   It writes `vendor/oxide/noir-projects/oxide_token_contract/target/oxide_token_contract-OxideToken.json` as root. Put that path into step 4.
+3. Set `ETHEREUM_RPC_URL` to an Ethereum mainnet node and `AZTEC_NODE_URL` to the [restored v5 snapshot](./verificationSteps-recovery.md#restore-the-v5-snapshot), a download of 2.7 GB that needs 10 GB of disk. Read both token addresses from the portals, DAI first and sUSDS second:
    ```bash
    unset ZKMONEY_L2_TOKENS
    zkmoney_l2_tokens() {

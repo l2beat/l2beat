@@ -41,5 +41,6 @@ docker build --platform linux/amd64 -t tornado-app-rebuild .
 docker run --rm --platform linux/amd64 --entrypoint cat tornado-app-rebuild /app/ipfs_hash.txt
 ```
 
-3. Compare the printed hash with the contenthash of tornadocash.eth in its [ENS records](https://app.ens.domains/tornadocash.eth?tab=records). They must be equal.
+3. To use the built files, run `docker create --name t tornado-app-rebuild && docker cp t:/app/dist ./dist && docker rm t`.
+4. Compare the printed hash with the contenthash of tornadocash.eth in its [ENS records](https://app.ens.domains/tornadocash.eth?tab=records). They must be equal.
 

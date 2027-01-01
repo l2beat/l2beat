@@ -67,7 +67,7 @@ export const zcashNearIntentsParties = defineParties({
     who: "Intents Technology, Vizor's server, a block server and a private query server",
     privacy: {
       sentiment: 'bad',
-      text: 'The private query server alone can narrow your swap back to about two candidates. It sees when your ZEC arrives and when you swap back. Each check for new payments names the first block your wallet still needs, which can identify the wallet. The swap service also publishes each Vizor swap in its explorer, with your Ethereum address, amount and time.',
+      text: 'The private query server alone can narrow your swap back to a few candidates, often to yours alone. It sees when your ZEC arrives and when you swap back. Each check for new payments names the first block your wallet still needs, which can identify the wallet. The swap service also publishes each Vizor swap in its explorer, with your Ethereum address, amount and time.',
       improvement: {
         to: 'warning',
         text: "Start each session's block download and private queries at heights that at least 50 wallets share. Publish how many do.",
