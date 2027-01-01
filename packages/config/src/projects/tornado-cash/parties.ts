@@ -7,8 +7,7 @@ const CIRCUITS =
   'https://github.com/tornadocash/tornado-core/blob/a533ad9ffb62163a42d4fa9a09984c5dd4e5c41d/circuits/'
 const VERIFICATION =
   'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/'
-export const RECIPE =
-  'https://github.com/l2beat/l2beat/blob/84296e4193bb74a64bcb2314ce43dcff3e395767/packages/config/src/projects/tornado-cash/verificationSteps-app.md'
+export const RECIPE = VERIFICATION + 'verificationSteps-app.md'
 // The commit governance pinned on tornadocash.eth (proposal 77).
 const APP =
   'https://github.com/tornado-dao/classic-ui/blob/1d258f8ecdbe0c5240207233086a1a81c1cd499b/'

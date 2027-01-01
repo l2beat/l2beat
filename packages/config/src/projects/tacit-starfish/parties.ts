@@ -63,7 +63,7 @@ export const tacitStarfishParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'Your withdrawal hides among the 64 addresses that deposited at least 0.1 ETH at once and did not take it back. An unusual amount or a quick exit narrows the set further.',
+      text: 'A 0.1 ETH withdrawal hides among at most 64 addresses. Each deposited at least that much in one transaction and did not take it back. An unusual amount or a quick exit narrows the set further.',
       improvement: {
         to: 'good',
         text: 'Reach 1,000 depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',

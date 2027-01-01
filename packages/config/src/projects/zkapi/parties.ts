@@ -132,7 +132,7 @@ export function zkapiParties(v: { noteTtl: string }) {
       who: "One owner key and Open Anonymity's signing keys",
       privacy: {
         sentiment: 'good',
-        text: 'Open Anonymity signs your balance without seeing it. If it withholds a signature, the app refuses to exit from an older balance.',
+        text: 'Open Anonymity signs your balance without seeing it. If it withholds a signature, the app refuses an exit from the older balance, which would link your last chat to your deposit.',
         sources: [
           {
             title: 'The server signs a hidden balance',

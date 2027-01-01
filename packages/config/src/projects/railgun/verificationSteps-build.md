@@ -1,6 +1,6 @@
 # Rebuild the release
 
-On 29 December 2026 we rebuilt RailOxide 0.3.0-rc.5 for x86_64 Linux from commit `9e681516a5e4771fabf0069e7e8d81200373a90f`. We ran the command of its [release workflow](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/.github/workflows/flatpak-release.yml) in the same builder image. `cargo-sources.json` comes from the release's `RailOxide-v0.3.0-rc.5-build-provenance.tar.gz`.
+On 29 December 2026 we rebuilt RailOxide 0.3.0-rc.5 for x86_64 Linux from commit `9e681516a5e4771fabf0069e7e8d81200373a90f`. We ran the command of its [release workflow](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/.github/workflows/flatpak-release.yml#L140-L148) without `--isolate`, in the same builder image. `cargo-sources.json` comes from the release's `RailOxide-v0.3.0-rc.5-build-provenance.tar.gz`.
 
 ```sh
 # privileged container of ghcr.io/flathub-infra/flatpak-github-actions@sha256:2f06ee4d6948bf5ab39b7d6cb6d4c9e73847323ae46ddb6b57313a0dee75d4ff

@@ -333,7 +333,7 @@ export const railgun: BaseProject = {
             'Unshields only through the paymaster contract of the Kohaku library. Each unshield shows onchain that it was made with Kohaku software.',
           fix: 'Offer the public broadcasters as an unshield path, as RailOxide does.',
           source:
-            'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/plugins.ts#L342-L358',
+            'https://github.com/kassandraoftroy/kohaku-cli/blob/f5acc2be48ac21ca3720903477e706c32c57770b/src/utils/plugins.ts#L323-L358',
         },
       ],
     },

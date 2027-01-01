@@ -78,12 +78,16 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'good',
-        text: 'Your own Ethereum node answers every lookup of your addresses and balances. Public endpoints see only your shield. Broadcasters see your payments and unshields with their screening proofs, and that they come from RailOxide. RailOxide reaches every outside server through Tor.',
+        text: 'Your own Ethereum node answers every lookup of your addresses and balances. Public endpoints see only your shield. Broadcasters get your payments encrypted and your unshields in the open, and can tell that both come from RailOxide. RailOxide reaches every outside server through Tor.',
         sources: [
           {
             title: 'Requests in the recommended setup',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-network.md#requests-in-the-recommended-setup',
             checked: '2026-12-31',
+          },
+          {
+            title: 'A broadcaster can tell which app sent a request',
+            url: RAILOXIDE + 'docs/privacy-model.md?plain=1#L92',
           },
           {
             title: 'Data a broadcaster receives',

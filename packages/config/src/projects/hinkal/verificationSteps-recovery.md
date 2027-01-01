@@ -4,12 +4,14 @@ On 31 December 2026 we withdrew ETH from the pool with a recovery phrase, an RPC
 
 ## Files to save
 
-Every proof needs a proving key and a witness program. Hinkal serves both at `https://wallet-prodv12.hinkal.io/verifiers-v4/`. One pair proves a withdrawal of one token from up to two notes. More notes take more withdrawals or the larger pair.
+Every proof needs a proving key and a witness program. Hinkal serves both at `https://wallet-prodv12.hinkal.io/verifiers-v4/`. The pair `1x2x1` proves a withdrawal of one token from up to two notes. The pair `1x2x2` proves a payment, which also makes a note for your change. Both together have 82 MB. More notes take more withdrawals or the larger pair.
 
 | File | Size | SHA-256 |
 | --- | ---: | --- |
 | `mainEVMCircuit1x2x1_final-4.zkey` | 36.1 MB | `5550d8acd38164bbd58471d0347b1c94c9c763bfc598475e4e041ec91ec002e5` |
 | `mainEVMCircuit1x2x1-4.wasm` | 4.7 MB | `a117a4ffc44802f18e492bfa843908414dcbcdf0f42c506e869c246e92aba4a8` |
+| `mainEVMCircuit1x2x2_final-4.zkey` | 36.6 MB | `932a2891f099fd0123a1b03516fa1fab33ca7f8add5a5bcaf5da870f43f6b8a7` |
+| `mainEVMCircuit1x2x2-4.wasm` | 4.7 MB | `dc9af07b1b3744b98a0d3e025b9e04a85926e4713fb3f9e4c18abea8d351db26` |
 | `mainEVMCircuit1x6x1_final-4.zkey` | 80.7 MB | `83a06c1af8c6ea96773f8bcd3afeee4b210242f4254a23f05c4c8c6dab41c219` |
 | `mainEVMCircuit1x6x1-4.wasm` | 5.0 MB | `70e40d949fd9056ff5b7c244ca94b3b27a887ddc6910a4bf08ea4680752148be` |
 
