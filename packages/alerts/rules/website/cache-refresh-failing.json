@@ -1,0 +1,34 @@
+{
+  "id": "aba53ab8-882f-5549-b8b8-a3a434fb3c14",
+  "name": "[Website] [Public API] Cache refresh failing",
+  "enabled": true,
+  "tags": ["health"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// A refresh that fails keeps the old value and logs a warning: users get stale data with status 200.",
+        "FROM l2beat-website-prod*, public-api-* METADATA _index",
+        "| WHERE message.keyword == \"Cache revalidation failed\"",
+        "| EVAL deployment = CASE(_index LIKE \"public-api*\", \"public-api\", \"website\")",
+        "| STATS failures = COUNT(*), last_failure = MAX(@timestamp) BY deployment",
+        "| WHERE failures >= 5"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 15,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

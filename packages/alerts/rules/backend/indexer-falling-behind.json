@@ -1,0 +1,37 @@
+{
+  "id": "ec9cc879-9626-533f-b435-22fa7405973c",
+  "name": "[Backend] Indexer falling behind",
+  "enabled": true,
+  "tags": ["indexers"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The stuck rules need an indexer that does not move at all. This one moves, slower than its target:",
+        "// it never caught up in either half of the last 12h, and the closest it came is further away in the second.",
+        "// delay is in blocks or in seconds, by indexer. A backfill closes its delay, so it is not listed.",
+        "FROM l2beat-production-*, l2beat-tvs-production-*",
+        "| WHERE message.keyword == \"Metrics\" AND parameters.success == true",
+        "  AND NOT service.name.keyword LIKE \"UopsBackfillIndexer*\"",
+        "| STATS closest_before = MIN(parameters.delay) WHERE @timestamp < NOW() - 6 hours,",
+        "  closest_now = MIN(parameters.delay) WHERE @timestamp >= NOW() - 6 hours BY service.name.keyword",
+        "| WHERE closest_before > 0 AND closest_now > closest_before"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 12,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "50cc2296-8634-563b-80bc-ce53e187258b",
+  "name": "[Interop] Explorer comparison finds gaps or sees nothing",
+  "enabled": true,
+  "tags": ["Interop"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// Every 20 minutes the loop compares our transfers with the bridge's own explorer. A failed fetch is caught,",
+        "// so the comparison then compares nothing and still finishes.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword LIKE \"InteropCompareLoop*\" AND message.keyword == \"Compare finished\"",
+        "| STATS runs = COUNT(*), runs_with_missing = COUNT(*) WHERE parameters.missing > 0, most_missing = MAX(parameters.missing),",
+        "  runs_without_items = COUNT(*) WHERE parameters.externalItems == 0 BY service.name.keyword",
+        "| WHERE runs_with_missing >= 2 OR (runs >= 3 AND runs_without_items == runs)"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 3,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

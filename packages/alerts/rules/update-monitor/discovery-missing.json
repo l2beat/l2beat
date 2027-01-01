@@ -1,0 +1,32 @@
+{
+  "id": "2ff55911-b56a-5ece-b231-2a7ea1d39f1c",
+  "name": "[Update Monitor] Discovery missing for a project",
+  "enabled": true,
+  "tags": ["Update Monitor"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The project is skipped and its task still counts as a success, so the 95% rule does not move.",
+        "FROM l2beat-update-monitor-prod-*",
+        "| WHERE message.keyword IN (\"Previous or current discovery missing\", \"No latest discovery found. This should never happen.\")",
+        "| STATS skipped = COUNT(*), last_seen = MAX(@timestamp) BY service.name.keyword, message.keyword"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 2,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

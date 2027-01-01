@@ -1,0 +1,36 @@
+{
+  "id": "98904980-f95f-53b5-a4cf-fee5e1a8428b",
+  "name": "[Logs] Batches dropped before Elastic",
+  "enabled": true,
+  "tags": ["health"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// ElasticSearchTransport reports a batch it could not push with a log of its own, the only logs without a logger name.",
+        "// The batch is lost, and with it whatever another rule would have read. A CRITICAL one means the buffer overflowed.",
+        "// A few a day are normal (a Cloudflare error page as the message). See packages/backend-tools/src/elastic-search/ElasticSearchTransport.ts",
+        "FROM l2beat-production-*, l2beat-tvs-production-*, l2beat-update-monitor-prod-*, l2beat-website-prod*, public-api-*, tokens-backend-* METADATA _index",
+        "| WHERE service.name.keyword IS NULL AND log.level.keyword IN (\"ERROR\", \"CRITICAL\")",
+        "| EVAL deployment = CASE(_index LIKE \"l2beat-tvs-*\", \"tvs\", _index LIKE \"l2beat-update-monitor-*\", \"update-monitor\", _index LIKE \"l2beat-website*\", \"website\", _index LIKE \"public-api*\", \"public-api\", _index LIKE \"tokens-backend*\", \"tokendb\", \"backend\")",
+        "| STATS dropped = COUNT(*), overflows = COUNT(*) WHERE log.level.keyword == \"CRITICAL\", last_seen = MAX(@timestamp) BY deployment",
+        "| WHERE dropped >= 10 OR overflows >= 1"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 1,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

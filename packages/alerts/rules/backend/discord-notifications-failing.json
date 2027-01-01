@@ -1,0 +1,36 @@
+{
+  "id": "53916bb2-b3f3-5ff5-89f5-ca10cc64fbd0",
+  "name": "[Backend] Discord notifications failing",
+  "enabled": true,
+  "tags": ["health"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The notifiers catch a failed send, so the message is lost without a failed run.",
+        "// \"[Update Monitor] Notification errors\" covers UpdateNotifier, and UOPS has its own rule.",
+        "FROM l2beat-production-*",
+        "| WHERE (service.name.keyword == \"WatchNotifier\" AND message.keyword == \"Discord API error\")",
+        "  OR (service.name.keyword == \"AnomalyNotifier\" AND message.keyword == \"Failed to send Discord notification\")",
+        "  OR (service.name.keyword LIKE \"InteropNotifier*\" AND log.level.keyword == \"ERROR\")",
+        "| STATS failures = COUNT(*), last_failure = MAX(@timestamp) BY service.name.keyword",
+        "| WHERE failures >= 2"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 1,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

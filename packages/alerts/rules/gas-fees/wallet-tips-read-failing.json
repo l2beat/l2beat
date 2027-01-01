@@ -1,0 +1,34 @@
+{
+  "id": "5ad6a3ff-2cac-58e7-a49b-bcb3fc9eb8cf",
+  "name": "[Gas fees] Wallet tips read failing",
+  "enabled": true,
+  "tags": ["Gas fees"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The loop catches the failure, and after 30 minutes without a read the wallet's row is deleted from the page.",
+        "// A rate limit is logged under another message and backs off by itself.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"WalletTipsLoop\" AND message.keyword == \"Wallet tips read failed\"",
+        "| STATS failures = COUNT(*), last_failure = MAX(@timestamp) BY parameters.wallet.keyword",
+        "| WHERE failures >= 3"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 30,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

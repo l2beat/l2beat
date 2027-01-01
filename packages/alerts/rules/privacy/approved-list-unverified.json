@@ -1,0 +1,33 @@
+{
+  "id": "6acccb75-c74e-5410-a8c8-c8fe1fe3f5ca",
+  "name": "[Privacy] Approved list unavailable or unverified",
+  "enabled": true,
+  "tags": ["Privacy"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1h"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The list is stored as unavailable or as a mismatch and the indexer reports success.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword LIKE \"PrivacyApprovedListIndexer*\"",
+        "  AND message.keyword IN (\"No gateway had the privacy approved list\", \"Privacy approved list does not rebuild its posted root\")",
+        "| STATS times = COUNT(*), last_seen = MAX(@timestamp) BY service.name.keyword, message.keyword"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

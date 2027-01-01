@@ -1,0 +1,33 @@
+{
+  "id": "4d5ed29a-b3a5-50f8-9254-8d06fef1e5b8",
+  "name": "[Gas fees] Day saved incomplete",
+  "enabled": true,
+  "tags": ["Gas fees"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1h"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// Dune still lacked part of the day when the indexer gave up on it: the day stays a gap on the page.",
+        "FROM l2beat-production-*",
+        "| WHERE message.keyword IN (\"Saved incomplete mempool day\", \"Saved missing tip payers day\",",
+        "  \"Gas fees chain days left out, not whole on Dune\", \"Late gas fees chains check failed\", \"Late gas fees chains read failed\")",
+        "| STATS times = COUNT(*), last_seen = MAX(@timestamp) BY service.name.keyword, message.keyword"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

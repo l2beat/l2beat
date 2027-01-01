@@ -1,0 +1,33 @@
+{
+  "id": "1d98a22a-4ada-5a53-89f5-2722ead245fb",
+  "name": "[Backend] Task queue stopped",
+  "enabled": true,
+  "tags": ["health"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// A TaskQueue that runs out of retries stops and drops every later job until the process restarts.",
+        "// Both messages are logged as ERROR, so \"[Backend] Critical errors\" does not see them.",
+        "FROM l2beat-production-*, l2beat-tvs-production-*, l2beat-update-monitor-prod-*",
+        "| WHERE message.keyword IN (\"Stopping queue because of error\", \"[CRITICAL] Error during executeUnchecked\")",
+        "| STATS stops = COUNT(*), last_stop = MAX(@timestamp) BY service.name.keyword, message.keyword"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 1,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "a4c574d9-ca98-5b38-80bf-48166b38a2dd",
+  "name": "[TVS] Formula newly below zero",
+  "enabled": true,
+  "tags": ["TVS"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1h"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// A formula whose result is negative is stored as 0, so a wrong config reads as \"no value\".",
+        "// Listed for three days from the first time a token does it; tokens that have done it all week are known.",
+        "FROM l2beat-tvs-production-*",
+        "| WHERE service.name.keyword == \"ValueService\" AND message.keyword == \"Diff returned less than zero\"",
+        "| STATS first_seen = MIN(@timestamp), last_day = COUNT(*) WHERE @timestamp >= NOW() - 24 hours BY parameters.tokenId.keyword",
+        "| WHERE first_seen >= NOW() - 3 days AND last_day >= 3"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 7,
+    "timeWindowUnit": "d",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

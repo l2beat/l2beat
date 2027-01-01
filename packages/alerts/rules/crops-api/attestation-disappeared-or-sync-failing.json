@@ -1,0 +1,36 @@
+{
+  "id": "903976a5-eae4-5ebe-a67f-744fcaf25a33",
+  "name": "[CROPS API] Attestation disappeared or sync failing",
+  "enabled": true,
+  "tags": ["CROPS API"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// When the chain read returns no attestation the stored one is deleted and \"none\" is deployed as correct:",
+        "// expected after a revocation, otherwise suspect the RPC. The sync runs every 5 minutes, so its failures",
+        "// never reach the 10 an hour of the loop rule, and the probe compares with a stored UID that is then old.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"CropAttestationSync\"",
+        "  AND message.keyword IN (\"The attester no longer has an attestation\", \"Run failed\")",
+        "| STATS times = COUNT(*), last_seen = MAX(@timestamp) BY message.keyword",
+        "| WHERE message.keyword == \"The attester no longer has an attestation\" OR times >= 3"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 30,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

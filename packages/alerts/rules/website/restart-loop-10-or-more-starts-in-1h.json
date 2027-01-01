@@ -1,0 +1,26 @@
+{
+  "id": "00b7bb68-88ce-5b9a-9f11-83c750bbe0de",
+  "name": "[Website] Restart loop (10 or more starts in 1h)",
+  "enabled": true,
+  "tags": ["health"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "index": ["l2beat-website-prod*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 1,
+    "timeWindowUnit": "h",
+    "thresholdComparator": ">=",
+    "threshold": [10],
+    "filterKuery": "service.name.keyword : \"HTTP Server\" and message.keyword : \"Started\""
+  }
+}

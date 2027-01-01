@@ -1,0 +1,33 @@
+{
+  "id": "e20ad8a1-9043-56ca-87f6-bcd7514d8578",
+  "name": "[Staking] Stakalytics release rejected or late",
+  "enabled": true,
+  "tags": ["Staking"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1h"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The indexer keeps the last release and reports success. The page hides data older than 7 days.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"StakingCompaniesIndexer\"",
+        "  AND message.keyword IN (\"Stakalytics release rejected, keeping the last\", \"Stakalytics has not released for days\")",
+        "| STATS times = COUNT(*), last_seen = MAX(@timestamp) BY message.keyword"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 26,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

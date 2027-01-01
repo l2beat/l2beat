@@ -1,0 +1,33 @@
+{
+  "id": "0ba9e42a-dde8-56c1-8343-fc90ad03268a",
+  "name": "[Interop] Promotion check failed",
+  "enabled": true,
+  "tags": ["Interop"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "15m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The snapshot could not be fully checked. When promotion fails open it is published anyway,",
+        "// and \"[Interop] Snapshot blocked from promotion\" stays quiet.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"InteropPromotionService\" AND message.keyword IN (\"Promotion evaluation failed\", \"Promotion rule errors\")",
+        "| STATS failures = COUNT(*), last_failure = MAX(@timestamp) BY message.keyword"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 2,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

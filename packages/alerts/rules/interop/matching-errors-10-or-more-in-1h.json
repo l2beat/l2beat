@@ -1,0 +1,34 @@
+{
+  "id": "d3cd51ec-19ec-547d-bc23-c2c9f799da8b",
+  "name": "[Interop] Matching errors (10 or more in 1h)",
+  "enabled": true,
+  "tags": ["Interop"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// A plugin that throws on an event leaves it unmatched; the loop still logs \"Matching finished\",",
+        "// which is all \"[Interop] Matcher dead\" counts.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"InteropMatchingLoop\" AND message.keyword == \"Matching failed\"",
+        "| STATS errors = COUNT(*), last_error = MAX(@timestamp)",
+        "| WHERE errors >= 10"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 1,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

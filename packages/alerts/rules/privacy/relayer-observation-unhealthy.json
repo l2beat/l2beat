@@ -1,0 +1,35 @@
+{
+  "id": "5c3d0c75-125a-58ea-a38a-5d8f567f91b6",
+  "name": "[Privacy] Relayer observation unhealthy for half a day",
+  "enabled": true,
+  "tags": ["Privacy"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1h"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// \"[Privacy] No relayer sample for 26h\" is satisfied by one chain. A chain whose observation fails or is",
+        "// skipped every hour goes stale while the others are saved.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"PrivacyRelayerSampler\"",
+        "  AND message.keyword IN (\"Skipping persist for unhealthy Railgun observation\", \"Railgun observation failed\")",
+        "| STATS times = COUNT(*), last_seen = MAX(@timestamp) BY message.keyword",
+        "| WHERE times >= 12"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

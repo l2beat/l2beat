@@ -11,6 +11,7 @@ Most backend work is watched already, because the shared classes write the logs 
 - Every `Indexer` logs `Heartbeat`, `Metrics`, `Tick failed` and `Update failed`. The rules in `rules/backend/` and `rules/tvs/` named "silent", "stuck", "no heartbeats" and "failing" read those for every indexer, by logger name. Some name indexers they leave out; read the query.
 - Every `TimeLoop` logs `Run failed`, which `rules/backend/loop-runs-failing-10-or-more-in-1h.json` counts per loop.
   A loop that runs every 10 minutes or slower can never fail 10 times in an hour, so `rules/backend/slow-loop-runs-failing.json` names those. Add a new slow loop there.
+- Every `Indexer` is also checked for falling behind while it still moves (`indexer-falling-behind.json`), for failing to start (`indexer-cannot-start.json`) and for no longer sending `Heartbeat` at all (`indexer-disappeared.json`).
 - A `CRITICAL` log from the backend fires `rules/backend/critical-errors.json`, and an `ERROR` from the website or the public API fires a rule in their folders.
 
 A change needs its own rule when it can break without any of those noticing:

@@ -1,0 +1,34 @@
+{
+  "id": "f98c1ec7-9c26-5d99-9a3d-021cc7bf2327",
+  "name": "[Backend] Indexer cannot start",
+  "enabled": true,
+  "tags": ["indexers"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// An indexer whose initialize throws is never started again, and it still sends Heartbeat. One that cannot",
+        "// invalidate retries, so three in a row are needed. See packages/backend/src/tools/uif/Indexer.ts",
+        "FROM l2beat-production-*, l2beat-tvs-production-*",
+        "| WHERE message.keyword IN (\"Failed to initialize indexer\", \"Invalidate failed\")",
+        "| STATS failures = COUNT(*), last_failure = MAX(@timestamp) BY service.name.keyword, message.keyword",
+        "| WHERE message.keyword == \"Failed to initialize indexer\" OR failures >= 3"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 30,
+    "timeWindowUnit": "m",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

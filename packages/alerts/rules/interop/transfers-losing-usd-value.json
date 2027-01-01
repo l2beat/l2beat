@@ -1,0 +1,34 @@
+{
+  "id": "0d545edc-64f9-563c-82c7-a0a7e68652db",
+  "name": "[Interop] Transfers losing their USD value",
+  "enabled": true,
+  "tags": ["Interop"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// Without prices or TokenDB the loop still processes transfers and stores no value. Normally 9 in 10 get one.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"InteropFinancialsLoop\" AND message.keyword == \"Transfers processed\"",
+        "| STATS transfers = SUM(parameters.transfers), valued = SUM(parameters.transfersWithUpdatedValue)",
+        "| WHERE transfers >= 100 AND valued < 0.5 * transfers",
+        "| EVAL valued_share = ROUND(TO_DOUBLE(valued) / transfers, 2)"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 1,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

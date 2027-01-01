@@ -1,0 +1,36 @@
+{
+  "id": "857de75d-8b74-5a59-899e-6b39cad6c362",
+  "name": "[Interop] Plugin stopped producing",
+  "enabled": true,
+  "tags": ["Interop"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "1h"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// After a contract or ABI change a plugin still runs and matches nothing.",
+        "// Listed: 350 or more transfers and messages in the week before, none in the last 24h.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"InteropMatchingLoop\" AND message.keyword == \"Plugin executed\"",
+        "| EVAL produced = parameters.transfers + parameters.messages",
+        "| STATS week_before = SUM(produced) WHERE @timestamp < NOW() - 24 hours,",
+        "  last_day = SUM(produced) WHERE @timestamp >= NOW() - 24 hours BY parameters.name.keyword",
+        "| WHERE week_before >= 350 AND (last_day IS NULL OR last_day == 0)"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 8,
+    "timeWindowUnit": "d",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

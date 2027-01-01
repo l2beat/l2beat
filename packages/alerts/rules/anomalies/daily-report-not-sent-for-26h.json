@@ -1,0 +1,34 @@
+{
+  "id": "b38c1815-3dd0-5d68-bb02-17fa73863af8",
+  "name": "[Anomalies] Daily report not sent for 26h",
+  "enabled": true,
+  "tags": ["health"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "30m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The daily anomaly report goes through a queue that stops for good when a send runs out of retries.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"AnomalyNotifier\" AND message.keyword == \"Sending daily report\"",
+        "// Without BY, STATS gives one row even when nothing matched.",
+        "| STATS last_report = MAX(@timestamp)",
+        "| WHERE last_report IS NULL OR last_report < NOW() - 26 hours"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 3,
+    "timeWindowUnit": "d",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}
