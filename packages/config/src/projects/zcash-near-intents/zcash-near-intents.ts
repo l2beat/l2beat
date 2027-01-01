@@ -63,6 +63,24 @@ export const zcashNearIntents: BaseProject = {
     },
     badges: [],
   },
+  milestones: [
+    {
+      title: 'Attacker drains $3.8M from the swap contract',
+      url: 'https://primexbt.com/news/near-intents-postmortem-traces-3-8-million-exploit-to-deposit-notification-bug/',
+      date: '2026-10-01T00:00:00Z',
+      description:
+        'A bug credits refunded deposits. The service halts that day. The attacker returns the funds.',
+      type: 'incident',
+    },
+    {
+      title: "1Click moves its swaps to NEAR's private shard",
+      url: 'https://docs.near-intents.org/changelog/entries/2026-10-27-1click-confidential',
+      date: '2026-10-27T00:00:00Z',
+      description:
+        '1Click now settles its swaps there. Its public explorer still lists them.',
+      type: 'general',
+    },
+  ],
   parties: zcashNearIntentsParties,
   privacyInfo: {
     category: PRIVACY_CATEGORIES.shieldedLedger,

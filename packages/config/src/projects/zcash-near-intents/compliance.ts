@@ -12,7 +12,7 @@ const FORCE_WITHDRAW = {
 
 export const zcashNearIntentsCompliance = definePrivacyCompliance({
   description:
-    'Intents Technology Ltd. (British Virgin Islands) [screens quotes](https://docs.near-intents.org/security-compliance/risk-and-compliance) with its own AML portal, Binance AML, AMLBot and PureFi. TRM Labs adds screening for quotes that are not trial requests (dry runs). Its [terms](https://docs.near-intents.org/security-compliance/terms-of-service) let it delay, block or freeze bridged funds and collect IP and wallet addresses. Its reach ends at swaps in transit: shielded ZEC in the wallet is outside it. Market makers pass KYB, end users swap without an account.',
+    'Intents Technology Ltd. (British Virgin Islands) [screens quotes](https://docs.near-intents.org/security-compliance/risk-and-compliance) with its own AML portal, Binance AML, AMLBot and PureFi. TRM Labs adds screening for quotes that are not trial requests (dry runs). Its [terms](https://docs.near-intents.org/security-compliance/terms-of-service) let it delay, block or freeze bridged funds without a time limit and collect IP and wallet addresses. It screens [each deposit](https://docs.near-intents.org/security-compliance/withdrawals-to-exchanges) before it credits it and holds flagged funds apart. In September 2026 it [froze 503,000 dollars](https://cointelegraph.com/news/near-intents-says-it-blocked-50m-tied-to-bitget-hackers) from the Bitget hack. Its [privacy policy](https://near.com/privacy) allows it to share swap data with blockchain analytics companies. Its reach ends at swaps in transit: shielded ZEC in the wallet is outside it. Market makers pass KYB, end users swap without an account.',
   disclosure: {
     tool: {
       name: 'Vizor',

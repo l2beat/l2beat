@@ -227,7 +227,7 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   },
   {
     name: 'Chat',
-    text: `Start each chat with a harmless message, then read the Activity Timeline in the side panel. Stop if it says "Station not verified" or "Verification not available", since the provider can then log your prompts. Leave your name, addresses and other identifying details out of prompts.`,
+    text: `Start each chat with a harmless message, then read the Activity Timeline in the side panel. Stop if it says "Station not verified" or "Verification not available", since the station's OpenRouter account may then log your prompts. Leave your name, addresses and other identifying details out of prompts.`,
   },
   {
     name: 'Check',

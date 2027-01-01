@@ -8,7 +8,7 @@ Seven single-key accounts can each halt all swaps and withdrawals. Four of them 
 
 ### Private shard
 
-Since 27 October 2026 swaps [settle on a private shard](https://docs.near-intents.org/changelog/entries/2026-10-27-1click-confidential), a copy of NEAR that [a small group of validators](https://docs.near-intents.org/integration/market-makers/confidential-intents) runs. Meanwhile the tokens sit in [its treasury](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-roles.md#treasury-of-the-private-shard), an account without contract code. One key controls it, whose holder is not public.
+Since 27 October 2026 1Click's swaps [settle on NEAR's private shard](https://docs.near-intents.org/changelog/entries/2026-10-27-1click-confidential), a fork of NEAR that [a small set of validators](https://docs.near-intents.org/integration/market-makers/confidential-intents) runs. Meanwhile the tokens sit in [its treasury](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-roles.md#treasury-of-the-private-shard), an account without contract code. One key controls it, whose holder is not public.
 
 ### Ethereum bridge
 
