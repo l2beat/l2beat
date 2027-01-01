@@ -376,7 +376,7 @@ describe(renderPrivacyProjectMarkdown.name, () => {
       '- Relayers can refuse a withdrawal. [Relayer docs](https://example.com/relayers)',
     )
     expect(compliance).toInclude(
-      '**User self-disclosure:** One payment. The user can only reveal a single payment, or one withdrawal with its deposit. Available in [The app](https://example.com/app).\n\n',
+      '**User self-disclosure:** One payment. The user can reveal a single payment, or one withdrawal with its deposit, without the rest. Available in [The app](https://example.com/app).\n\n',
     )
   })
 
