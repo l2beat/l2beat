@@ -150,7 +150,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: 'The owner, a single key, can pause deposits and new withdrawals at once. An escape still completes if it started before the pause. Open Anonymity can withhold your new balance after a request and dispute an escape from the old one.',
         improvement: {
           to: 'warning',
-          text: "Deploy the concession vault from the zkAPI repository, renounce its ownership and let each deposit's API key issuer sign its balances. Change it so that an escape no longer publishes the number of an unbilled chat, and let OA Chat start one at any time.",
+          text: "Deploy the concession vault from the zkAPI repository with a pause that works once and ends within 30 days. Let each deposit's API key issuer sign its balances. Change it so that an escape no longer publishes the number of an unbilled chat, and let OA Chat start one at any time.",
         },
         sources: [
           {
@@ -207,7 +207,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         // The concession vault, which other cells ask for, checks BN254 as well.
         improvement: {
           to: 'good',
-          text: 'Give the concession vault from the zkAPI repository proofs that rest on hashes alone before it goes live. A stronger curve also counts, with a trusted setup of at least 150 contributions by publicly identified people.',
+          text: 'Give the concession vault from the zkAPI repository proofs that rest on hashes alone before it goes live. A stronger curve also counts, with an open trusted setup. At least 30 contributions by publicly identified people earn yellow, 150 green.',
         },
       },
     },

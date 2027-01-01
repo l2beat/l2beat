@@ -25,7 +25,7 @@ export function railgunParties(v: {
   const sentiment = noticeSentiment(v.upgradeDelay)
   const LONGER_NOTICE = {
     to: 'good',
-    text: 'Let every vote take effect 30 days after its call.',
+    text: 'Let every vote take effect 30 days after its call. This takes a new Voting contract, since the current one fixes 7 days.',
   } as const
   return defineParties({
     scope:
@@ -98,7 +98,7 @@ export function railgunParties(v: {
         text: "RailOxide spends a note only with a proof that one fixed screening list accepted its origin (PPoI). The contracts do not ask for it. Without the list, you withdraw from the command line with a published script and Railgun's released library.",
         improvement: {
           to: 'good',
-          text: 'Let users spend notes in RailOxide without a PPoI.',
+          text: 'Let users send and unshield without a PPoI when they submit the transaction themselves. Broadcasters can keep asking for one.',
         },
         sources: [
           {

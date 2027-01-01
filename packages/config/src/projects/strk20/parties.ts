@@ -134,10 +134,10 @@ export const strk20Parties = defineParties({
     who: "7/12, 3/4 and 2/4 multisigs, the auditor, the screener, StarkWare's sequencers",
     privacy: {
       sentiment: 'bad',
-      text: "The auditor key opens every user's viewing key and history. Starknet's blog says that Financial Privacy Inc holds it and two multisigs keep backups. The 7/12 multisig can also replace the key at once.",
+      text: "The auditor key opens every user's viewing key and history. Starknet's blog says that Financial Privacy Inc holds it in an enclave and two multisigs keep backups. The 7/12 multisig can also replace the key at once.",
       improvement: {
         to: 'warning',
-        text: 'Stop encrypting viewing keys and user addresses to the auditor and let users replace their viewing key. Let only a security council that meets Stage 1 change the pool.',
+        text: 'Stop encrypting viewing keys to the auditor. Or keep that key, without backups, only in an enclave whose code anyone can rebuild and which opens only payments made 7 days after a public notice. Let users replace their viewing key. Let only a security council that meets Stage 1 change the pool.',
       },
       sources: [
         {

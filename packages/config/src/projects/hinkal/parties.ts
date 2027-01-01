@@ -100,8 +100,8 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         sentiment: 'bad',
         text: "Hinkal's enclave holds a key that opens every note. The wallet accepts any enclave that Hinkal runs, whatever its code. The relayers learn which notes each payment spends.",
         improvement: {
-          to: 'good',
-          text: "Make proving on the device the default. Stop encrypting notes to the enclave's key and stop naming spent notes and accounts to Hinkal. Let users set their own RPC and hide their IP through a built-in network.",
+          to: 'warning',
+          text: 'Run enclave code that anyone can rebuild, with a new key made inside, and let the wallet accept only that code. Name spent notes and accounts to no other server and let users set their own RPC. Green takes proving on the device by default, without notes encrypted to the enclave, and a built-in network that hides the IP address.',
         },
         sources: [
           {

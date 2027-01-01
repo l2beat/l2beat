@@ -108,10 +108,10 @@ export const tacitPayParties = defineParties({
     who: "Tacit's relay, which the Z DAO can swap, and public RPC endpoints",
     privacy: {
       sentiment: 'warning',
-      text: 'Each request shows that it comes from a local copy, which few people run. The steps take a blocking rule in the browser and a random key from the command line.',
+      text: 'Each request shows that it comes from a local copy, which few people run. The steps take a blocking rule in the browser and a random key that you create and keep yourself.',
       improvement: {
         to: 'good',
-        text: 'Offer an account from 24 words, as tacit.wei, the app of Tacit Starfish, does. The steps then need no command line.',
+        text: 'Offer an account from 24 words, as tacit.wei, the app of Tacit Starfish, does. The steps then need no raw key.',
       },
       sources: [
         {
@@ -148,7 +148,7 @@ export const tacitPayParties = defineParties({
       text: 'After you confirm, the page accepts a relay fee up to 20% higher than shown. Your proof then fixes recipient, amount and fee.',
       improvement: {
         to: 'good',
-        text: 'Ask the user again before the page accepts a higher fee.',
+        text: 'Show the highest relay fee the page accepts before the user confirms.',
       },
       sources: [
         {

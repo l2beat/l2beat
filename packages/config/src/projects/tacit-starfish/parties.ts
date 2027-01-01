@@ -181,7 +181,7 @@ export const tacitStarfishParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'If leaders skip your payment, you can post it to Ethereum from the page. After 80 minutes anyone with 96 processor cores and a large GPU can produce the block that includes it. The 2/5 multisig can end new deposits.',
+      text: "If leaders skip your payment, you can post it to Ethereum from the page. After 80 minutes anyone with a server like Tacit's, with 96 processor cores and a large GPU, can produce the block that includes it. The 2/5 multisig can end new deposits.",
       improvement: {
         to: 'good',
         text: 'In the next chain, let users settle an overdue payment, deposit or withdrawal on Ethereum with the proof from their own device. Give no one the power to end deposits.',

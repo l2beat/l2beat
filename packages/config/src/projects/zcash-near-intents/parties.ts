@@ -139,10 +139,10 @@ export const zcashNearIntentsParties = defineParties({
         },
         {
           title:
-            'The amount sent and the amount shown come from separate fields',
+            'The app checks both amounts with the decimals from the server',
           url:
             VIZOR +
-            'lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L465-L467',
+            'lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L865-L871',
         },
         {
           title: '1Click terms, 7.7: the bridge holds funds in transit',

@@ -176,7 +176,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: `0xbow can drop your deposit from the approved list at any time. The ${multisig} multisig can pause withdrawals at once and close the public exit (ragequit) by upgrading the vault. Aave's guardian can stop you from redeeming your Aave shares for ETH.`,
         improvement: {
           to: 'warning',
-          text: 'Accept each approved list for 7 days after a newer one, let a pause stop only deposits and delay every other change by 7 days. Move deposits from Aave shares to plain ETH and reach 50 depositors there.',
+          text: 'Accept each approved list for 7 days after a newer one, let a pause stop only deposits and delay every other change by 7 days. Offer plain ETH deposits in the app next to Aave shares and reach 50 depositors there.',
         },
         sources: [
           {
@@ -191,7 +191,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: `The ${multisig} multisig can replace the vault at once and take the pooled funds. Aave voters can take the ETH behind the shares after at least 5 days.`,
         improvement: {
           to: 'warning',
-          text: `Delay every change by the ${multisig} multisig by 7 days. Move deposits from Aave shares to plain ETH and reach 50 depositors there.`,
+          text: `Delay every change by the ${multisig} multisig by 7 days. Offer plain ETH deposits in the app next to Aave shares and reach 50 depositors there.`,
         },
         sources: [
           { contract: 'PoolVault', title: 'Upgradeable by the multisig' },
@@ -253,7 +253,7 @@ export const privacyPoolsV2Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Hide your IP',
-    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile before you open the app. 0xbow's relayer refuses most Tor exits.`,
+    text: `Send all traffic through ${toolLink('nymVpn')} with the Random profile before you open the app. The relayer address that the app uses by default refuses most Tor exits.`,
     outside: true,
   },
   {

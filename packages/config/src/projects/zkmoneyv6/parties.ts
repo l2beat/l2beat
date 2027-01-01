@@ -236,7 +236,7 @@ export const zkmoneyv6Parties = defineParties({
       text: `Aztec's proofs rest on the insecure BN254 curve. Whoever forges one and posts a bond of ${HATCH_BOND} AZTEC can invent deposits and take the pooled DAI. The enclave trusts Aztec's blocks and signs the withdrawal.`,
       improvement: {
         to: 'warning',
-        text: "Deploy a version whose enclave signs a spend only if it traces the notes to deposits on Ethereum without relying on Aztec's proofs.",
+        text: "Deploy a version whose enclave traces each note to a deposit on Ethereum and refuses notes already spent, without relying on Aztec's proofs for either.",
       },
       sources: [
         BN254_ADVISORY_SOURCE,

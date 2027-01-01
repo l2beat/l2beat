@@ -17,7 +17,7 @@ const MONERO =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish a build recipe that gives the same hash as the release.',
+  text: "Publish a recipe that rebuilds the release byte for byte once Cake's signature is copied into it.",
 } as const
 const ATOMIC_SWAPS =
   'Offer atomic swaps that anyone can serve. Each must settle or refund both sides.'
@@ -74,7 +74,7 @@ export const moneroCakeWalletParties = defineParties({
       text: 'Each swap service receives your addresses and the amount. Two services can match both swaps together, and you cannot check whether one company fills both. A service such as ChangeNOW can demand identification before it pays you.',
       improvement: {
         to: 'warning',
-        text: 'Offer atomic swaps that at least 50 users make within 30 days with similar amounts.',
+        text: 'Offer two swap services that fill their own orders and have different public owners, and let users fix one for each direction. Or offer atomic swaps that at least 50 users make within 30 days with similar amounts.',
       },
       sources: [
         CHANGE_NOW,
