@@ -1,16 +1,21 @@
-# Accounts with a Fluidkey score
+# Safes with the same setup
 
-At [Base block 74,400,121](https://basescan.org/block/74400121) on 23 December 2026, 4,683 addresses had received the [score token](https://basescan.org/token/0x894c663757f6953544548EFA1aebc0846AC08bEa). On 23 November 2026 Fluidkey sent the score to about 3,800 addresses, to 2,349 of them for the first time. On other days since June 2025 it went to 2,352 addresses.
+Fluidkey deploys a Safe when it first sends funds. The setup call in that transaction shows whether auto-earn was on when the address was made. With auto-earn it calls [Safe's contract MultiSend](https://etherscan.io/address/0xa238CBeb142c10Ef7Ad8442C6D1f9E89e07e7761#code), which enables Fluidkey's Earn module. Without it, the field `to` of the setup call is zero.
 
-## Count the addresses
+| Setup | Safes on Ethereum up to [block 26,754,000](https://etherscan.io/block/26754000) |
+| --- | --- |
+| Without auto-earn | 3,303 |
+| With auto-earn | 11,940 |
 
-1. Read the `Transfer` events of `0x894c663757f6953544548EFA1aebc0846AC08bEa` from Base block 30,737,521 to 74,400,121.
-2. Keep transfers whose sender is the distributor `0x83da511603c650bf3c7ff8d02fc6423af455535f`.
-3. Drop transfers of zero.
-4. Count the distinct recipients.
+The steps on the project page leave auto-earn off. We count ten Safes as one user, which gives about 330 users without auto-earn.
+
+## Repeat the count
+
+1. List the transactions of Fluidkey's two relayers, `0x35a31744530Bf5963C83998344567965969b8f11` and `0x7997e87480F17AADbBB5FDB02546261dA4D982dA`. We read 34,327 from block 19,474,876 on and dropped the failed ones.
+2. Find each call of `createProxyWithNonce` (`0x1688f0b9`) with the Safe singleton `0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552`.
+3. Decode the field `to` of its `setup` call.
+4. Count each pair of setup call and salt once.
 
 ## Limits of the count
 
-The score [accrues on a stealth address](https://www.fluidkey.com/blog/fluidkey-score) that holds no other information, says Fluidkey. We count one such address per account. The token cannot be transferred. One person can hold several accounts. Accounts without a score are missing. Of the accounts, 2,331 got a score only on 23 November 2026. The other 2,352 remain without them.
-
-A fresh receiving Safe carries no mark that ties it to a score. Any of these accounts could own it.
+Safes that have not sent funds have no code yet and are missing. So are Safes on other networks. Safes that spend together belong to one user.

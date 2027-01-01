@@ -124,7 +124,7 @@ export const tacitPayParties = defineParties({
     },
     liveness: {
       sentiment: 'good',
-      text: `If the relay refuses, the page can send the withdrawal from another wallet of yours without a link to the deposit. For that, open the page in Tor Browser from your own IPFS node, which takes [one changed setting](${VERIFICATION}verificationSteps-app.md#limits-of-a-wallet-account).`,
+      text: `If the relay refuses, the page can send the withdrawal from another wallet of yours without a link to the deposit. For that, open the page in Tor Browser from your own IPFS node, which takes [one changed setting](${VERIFICATION}verificationSteps-app.md#limits-of-a-wallet-account). If another payment lands first, the page proves yours again, up to eight times in all.`,
       sources: [
         {
           title: "Withdrawal without Tacit's servers",
@@ -141,6 +141,10 @@ export const tacitPayParties = defineParties({
         {
           contract: 'TacitEvmPool',
           title: 'transact accepts a proof from any sender',
+        },
+        {
+          title: 'The page proves again after another payment',
+          url: PAGE + '#L2723-L2729',
         },
       ],
     },

@@ -25,13 +25,17 @@ export const fluidkeyParties = (v: {
     start: { party: 'servers', property: 'safety' },
     public: {
       privacy: {
-        sentiment: 'good',
-        text: "Fluidkey's onchain score sits at about 4,700 addresses, which we count as one account each. Any of these accounts could own a Safe that has not sent funds yet. Spending from several Safes together links them.",
+        sentiment: 'warning',
+        text: 'Once you spend from it, your Safe shows that auto-earn was off when it was made. About 3,300 Safes on Ethereum show the same, and we count ten as one user. Spending from several Safes together links them.',
+        improvement: {
+          to: 'good',
+          text: 'Give every Safe the same setup and modules, whether or not its owner uses auto-earn. Let the auto-earn module act only with a signature of the owner.',
+        },
         sources: [
           {
-            title: '4,683 addresses held the score by 23 December 2026',
+            title: 'Safes by setup, Ethereum block 26,754,000',
             url: VERIFICATION + 'verificationSteps-anonymity.md',
-            checked: '2026-12-24',
+            checked: '2027-01-01',
           },
         ],
       },
@@ -168,9 +172,9 @@ export const fluidkeyParties = (v: {
     },
     codebreaker: {
       privacy: futureBreak({
-        text: "A wallet's first transaction publishes its public key. Breaking the curve secp256k1 then opens every account with such a sign-in wallet, since a program can try all PINs. We cannot tell whether 1,000 of the 4,700 accounts would stay closed and hide you.",
+        text: "A wallet's first transaction publishes its public key. Breaking the curve secp256k1 then opens every account with such a sign-in wallet, since a program can try all PINs. We cannot tell how many other accounts would stay closed and hide you.",
         improvement:
-          'Give new accounts a random 128-bit code instead of the four-digit PIN and let SARA accept it. Mint a separate score token to accounts that use it and reach 1,000 of them.',
+          'Give new accounts a random 128-bit code instead of the four-digit PIN and let SARA accept it. Reach 1,000 such accounts with the same Safe setup and prove their number onchain.',
         sources: [
           {
             title:

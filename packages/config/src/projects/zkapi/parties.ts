@@ -133,11 +133,15 @@ export function zkapiParties(v: { noteTtl: string }) {
       who: "One owner key and Open Anonymity's signing keys",
       privacy: {
         sentiment: 'good',
-        text: 'Open Anonymity signs your balance without seeing it. If it withholds a signature, the app refuses an exit from the older balance, which would link your last chat to your deposit.',
+        text: 'Open Anonymity signs your balance without seeing it. It also sets each charge, and unusual charges could stand out in the total that your withdrawal publishes. If it withholds a signature, the app refuses an exit from the older balance, which would link your last chat to your deposit.',
         sources: [
           {
             title: 'The server signs a hidden balance',
             url: `${SRC}docs/note-bound-commitments.md`,
+          },
+          {
+            title: 'A withdrawal publishes the final balance',
+            url: `${SRC}protocol/contracts/src/libraries/Events.sol#L10`,
           },
           {
             title: 'The app starts no exit while a request is open',

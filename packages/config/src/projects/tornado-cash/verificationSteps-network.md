@@ -34,6 +34,8 @@ The app does not use PublicNode by itself. The withdrawal session therefore reac
 
 The Graph can thus test one suspect per attempt. With an own node set in the app, the deposits still come from The Graph.
 
+Another change to the answer picks out one deposit without an error for its owner. We ran it on 31 December 2026 with the files of release 1d258f8 and made-up deposits. We publish the steps once the app checks the list against the pool before it searches for your note.
+
 ## Newer deposits without The Graph
 
 On 25 December 2026 we ran the app's own event update for the 0.1 ETH pool in Chromium. Start it in the console with `$nuxt.$store.dispatch('application/updateEvents', {netId: 1, currency: 'eth', amount: '0.1', type: 'deposit'})`. The copy ships 45,317 deposits up to block 24,039,277. A provider stood in for a node on this computer.

@@ -24,13 +24,17 @@ export const zcashNearIntentsParties = defineParties({
   start: { party: 'servers', property: 'safety' },
   public: {
     privacy: {
-      sentiment: 'good',
-      text: 'Your Ethereum payout could come from most of the 84,000 transfers above 0.2 ZEC (200 dollars) that entered shielded pools in five months. A sample points to at least 12,000 sending addresses. We count ten addresses as one user. If you skip the wait and swap back a similar amount, the amounts can link both swaps.',
+      sentiment: 'warning',
+      text: 'The public explorer of NEAR Intents lists every Vizor swap with recipient, amount and time. About 390 users swapped at least 0.2 ZEC (200 dollars) into Vizor since 29 July 2026. If you skip the wait and swap back a similar amount, the amounts can link both swaps.',
+      improvement: {
+        to: 'good',
+        text: "Request swaps without Vizor's name and without a fee account of its own.",
+      },
       sources: [
         {
-          title: 'Transfers and senders, counted from 29 July',
-          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-anonymity.md',
-          checked: '2026-12-31',
+          title: 'Vizor swaps in the explorer, counted from 29 July',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-anonymity.md#vizors-swaps-in-the-public-explorer',
+          checked: '2027-01-01',
         },
         {
           title:
@@ -121,25 +125,12 @@ export const zcashNearIntentsParties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: "Vizor's server can make the wallet send 10 or 100 times the ZEC it shows. The wallet takes the number of decimals from that server. Intents Technology holds each swap until it pays you.",
+      text: "Vizor's server can make the wallet send more ZEC than it shows. Intents Technology holds each swap until it pays you.",
       improvement: {
         to: 'warning',
-        text: 'Convert ZEC amounts with the 8 decimals the app already defines.',
+        text: 'Let the app check every amount it signs without data from its server.',
       },
       sources: [
-        {
-          title: 'The amount sent uses decimals from the server',
-          url:
-            VIZOR +
-            'lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L72-L84',
-        },
-        {
-          title:
-            'The app checks both amounts with the decimals from the server',
-          url:
-            VIZOR +
-            'lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L865-L871',
-        },
         {
           title: '1Click terms, 7.7: the bridge holds funds in transit',
           url: DOCS + 'security-compliance/terms-of-service',

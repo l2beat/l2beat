@@ -79,7 +79,7 @@ export const zkmoneyv6Parties = defineParties({
     who: "Aztec Labs' services, Predicate, Alchemy, XMTP and PublicNode",
     privacy: {
       sentiment: 'warning',
-      text: "Desktop sends Aztec Labs your account's key ID every minute on the Accounts and Wallet screens, and each withdrawal address as you enter it. Timing ties the two together. The steps prevent this with two blocked servers, your own nodes and an IP-hiding route.",
+      text: "Desktop sends Aztec Labs your account's key ID every minute on the Accounts and Wallet screens, and each withdrawal address as you enter it. The steps keep the two apart with two blocked servers, your own nodes and an IP-hiding route. Aztec Labs can still tell Desktop from the website, and we could not count the users of Desktop.",
       improvement: {
         to: 'good',
         text: 'Contact the invite service and the messaging network XMTP only when the user opens those features. Send every request in the form the website uses, through a built-in IP-hiding network, with a separate connection for each deposit, note and recipient.',
@@ -89,6 +89,10 @@ export const zkmoneyv6Parties = defineParties({
           title: 'Requests of Desktop with and without both servers',
           url: RECOVERY + '#app-without-the-account-service',
           checked: '2026-12-31',
+        },
+        {
+          title: 'Desktop sends the recipient check through its own proxy',
+          url: `${ZKMONEY_REPO}packages/web-wallet-desktop/src/proxy.js#L38-L61`,
         },
       ],
     },

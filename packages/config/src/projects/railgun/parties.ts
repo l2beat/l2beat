@@ -78,23 +78,31 @@ export function railgunParties(v: {
     servers: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
-        sentiment: 'good',
-        text: 'Your own Ethereum node answers every lookup of your addresses and balances. Broadcasters get your payments encrypted and your unshields in the open. They can tell that both come from RailOxide. You still hide among the users of its format, counted under Public. RailOxide reaches every outside server through Tor.',
+        sentiment: 'warning',
+        text: 'The operator of the screening list (PPoI) can enter your deposit twice and recognise it when you next pay or unshield. The signed public list shows no such entry up to 1 January 2027. The steps send a PPoI each time, and we rate yellow because you can leave from the command line without one.',
+        improvement: {
+          to: 'good',
+          text: "Prove with a note's first entry in the list and only against the signed public copy. Hold a payment until 1,000 depositors share its note tree and its part of the list.",
+        },
         sources: [
+          {
+            title: 'RailOxide moves a note to its latest entry',
+            url: RAILGUN_RUST + 'poi/src/cache.rs#L783-L790',
+          },
+          {
+            title: 'Search of the list for repeated entries',
+            url: ANONYMITY + '#parts-of-the-screening-list',
+            checked: '2027-01-01',
+          },
           {
             title: 'Requests in the recommended setup',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-network.md#requests-in-the-recommended-setup',
             checked: '2026-12-31',
           },
           {
-            title: 'A broadcaster can tell which app sent a request',
-            url: RAILOXIDE + 'docs/privacy-model.md?plain=1#L92',
-          },
-          {
-            title: 'Data a broadcaster receives',
-            url:
-              RAILOXIDE +
-              'crates/wallet-ops/src/desktop/public_broadcaster_submit.rs#L211-L229',
+            title: 'Script that leaves without the list',
+            url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-recovery.md#withdraw-from-the-command-line',
+            checked: '2026-12-31',
           },
         ],
       },

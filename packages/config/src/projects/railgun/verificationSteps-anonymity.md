@@ -41,6 +41,20 @@ A further 860 transactions spent notes of older trees and created new ones in tr
 
 When half full, trees 0 to 4 had 3,042, 2,970, 1,845, 1,634 and 1,512 depositors of at least 0.1 WETH. These five figures still include shields that returned private notes.
 
+## Parts of the screening list
+
+RailOxide proves that a note stands in the PPoI list. The proof names one part of the list, 65,536 entries long. The broadcaster, the PPoI node and the operator of the list see it. On 31 December 2026 all deposits in note tree 5 stood in the seventh part, which told these parties no more than the tree does. The eighth part opens around 8 January 2027 and starts empty.
+
+If a note is entered twice, RailOxide uses the later place. An old deposit entered again in a new part would stand there without its crowd. We searched the signed copy that RailOxide loads from IPFS:
+
+1. Open the manifest at `/ipns/k51qzi5uqu5dkrtrukbpsi4pbdfphcrceqgujgft1fxaa4lfgrdp46f4mk7qdq`. For Ethereum and the list key that starts with `0xefc6`, load the catalog, its chunks and the current tail. Compare each file with its SHA-256.
+2. Skip the header of each file and read records of 97 bytes. The first 32 bytes name the note.
+3. Look for names that occur twice.
+
+On 1 January 2027 the copy held 451,041 entries. One name occurs twice, as entry 0 and entry 11,640, both in the first part. On 31 December every shield in the parts four to seven matched a `Shield` event of the pool.
+
+The PPoI node could give a single request another answer than this copy.
+
 ## Reproduce the count
 
 1. Read `Shield` events (topic `0x3a5b9dc26075a3801a6ddccf95fec485bb7500a91b44cec1add984c21ee6db3b`) and `Unshield` events of the [pool](https://etherscan.io/address/0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9#code) up to the pinned block. Drop zero amounts. Earlier event formats, used until block 16,788,910, are not counted.

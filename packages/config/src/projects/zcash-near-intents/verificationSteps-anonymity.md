@@ -2,7 +2,7 @@
 
 ## On the blockchains
 
-The blockchains do not show which app made a swap. Your swap back could come from anyone who moved ZEC into the shielded pools.
+The blockchains do not show which app made a swap. From the blockchains alone, your swap back could come from anyone who moved ZEC into the shielded pools.
 
 The count starts on 29 July 2026. On 31 December 2026, 0.2 ZEC cost about 200 dollars.
 

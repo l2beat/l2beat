@@ -14,7 +14,7 @@ const RELEASE = {
 
 const CROWD = {
   to: 'good',
-  text: 'Send each account one public token at a separate address and reach 1,000 of them, as Fluidkey did with its score. Or reach 1,000 separate users in our count of fee payers.',
+  text: 'Send each account one public token at a separate address and reach 1,000 of them. Or reach 1,000 separate users in our count of fee payers.',
 } as const
 
 const FEE_PAYERS = {

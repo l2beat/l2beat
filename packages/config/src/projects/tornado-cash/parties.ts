@@ -56,15 +56,15 @@ export function tornadoCashParties(governanceDelay: number) {
     servers: {
       who: 'Registered relayers, The Graph and the listed RPC endpoints',
       privacy: {
-        sentiment: 'warning',
-        text: 'The indexing service The Graph can test whether a certain deposit is yours. It serves all deposits since December 2025 and can leave that one out. If it is yours, the app shows you an error before you withdraw.',
+        sentiment: 'bad',
+        text: 'The indexing service The Graph can test whether the note you withdraw is a certain deposit made since December 2025. The app can go through the test without showing you an error.',
         improvement: {
           to: 'good',
           text: "Read the deposits from the user's own Ethereum node when one is set. End that search at the newest block, since nodes reject requests beyond it.",
         },
         sources: [
           {
-            title: 'Test with a missing deposit',
+            title: 'Tests with a changed list of deposits',
             url: VERIFICATION + 'verificationSteps-network.md#missing-deposit',
             checked: '2026-12-31',
           },
