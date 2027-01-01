@@ -814,7 +814,7 @@ export function EXIT_WINDOW_STARKNET(upgradeDelay: number): ExitWindowRisk {
     upgradeDelay,
     scReactionTime,
   )
-  const description = `Non-emergency upgrades are initiated on L1 and go through a ${formatSeconds(upgradeDelay)} delay. In case users are censored, the Security Council minority can be alerted to enforce censorship resistance by submitting a new state root. This process is assumed to take ${formatSeconds(scReactionTime)}, leaving users ${regularExitWindow} to exit.`
+  const description = `Non-emergency upgrades are initiated on L1 and go through a ${formatSeconds(upgradeDelay)} delay. If users are censored, the Security Council minority can choose to submit a new state root. Users cannot force this and no deadline applies. We assume that it takes ${formatSeconds(scReactionTime)}, leaving users ${regularExitWindow} to exit.`
   return {
     ...withRegularExitWindow(emergency, regular, description),
   }
