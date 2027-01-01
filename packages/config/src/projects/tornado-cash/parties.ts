@@ -26,10 +26,10 @@ export function tornadoCashParties(governanceDelay: number) {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'About 26,000 addresses could have made the same 0.1 ETH withdrawal. Pools for tokens have far smaller crowds.',
+        text: 'More than 1,000 users could have made the same 0.1 ETH withdrawal. Pools for tokens have far smaller crowds.',
         sources: [
           {
-            title: 'Depositors per pool to block 26,752,000',
+            title: 'Depositors per pool',
             checked: '2026-12-31',
             url: VERIFICATION + 'verificationSteps-anonymity.md',
           },
@@ -162,7 +162,7 @@ export function tornadoCashParties(governanceDelay: number) {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'Whoever breaks Baby Jubjub, the curve behind the deposits, can rule out most deposits as the source of a withdrawal. At least 3,800 of the 26,000 depositing addresses remain. A note backup stored onchain opens completely.',
+        text: 'Whoever breaks Baby Jubjub, the curve behind the deposits, can rule out most deposits as the source of a withdrawal. More than 1,000 depositing addresses remain. A note backup stored onchain opens completely.',
         sources: [
           {
             title: 'Share of deposits that still fit',

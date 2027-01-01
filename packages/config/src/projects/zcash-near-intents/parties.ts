@@ -25,14 +25,14 @@ export const zcashNearIntentsParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'The public explorer of NEAR Intents lists every Vizor swap with recipient, amount and time. About 390 users swapped at least 0.2 ZEC (200 dollars) into Vizor since 29 July 2026. If you skip the wait and swap back a similar amount, the amounts can link both swaps.',
+      text: 'The public explorer of NEAR Intents lists every Vizor swap with recipient, amount and time. Between 50 and 1,000 users have swapped at least 0.2 ZEC into Vizor. If you skip the wait and swap back a similar amount, the amounts can link both swaps.',
       improvement: {
         to: 'good',
         text: "Request swaps without Vizor's name and without a fee account of its own.",
       },
       sources: [
         {
-          title: 'Vizor swaps in the explorer, counted from 29 July',
+          title: 'Vizor swaps in the explorer',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-anonymity.md#vizors-swaps-in-the-public-explorer',
           checked: '2027-01-01',
         },

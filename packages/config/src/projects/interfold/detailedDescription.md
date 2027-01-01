@@ -27,8 +27,6 @@ Interfold governance votes count locked FOLD, FOLD bonded by ciphernode operator
 
 Token weights are public. If your weight exceeds an option's total, everyone sees that you did not put all of it there.
 
-The last private vote ended on 21 October 2026.
-
 ### App
 
 By default the app counts a random 99 to 100% of your voting power. A local build removes the trust in Interfold's hosted copy. The repository ships the app's settings only for the testnet Sepolia. A mainnet build needs the settings from the hosted app's code.

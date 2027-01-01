@@ -28,14 +28,14 @@ export function privacyBoostParties(v: {
     public: {
       privacy: {
         sentiment: 'bad',
-        text: 'Only 13 addresses had deposited 0.1 WETH or more in one transfer and not taken it back. Your withdrawal hides among them.',
+        text: 'Fewer than 50 users could have made the same 0.1 WETH withdrawal.',
         improvement: {
           to: 'warning',
           text: 'Reach 50 depositors of at least 0.1 WETH. Deposits that return to their own address do not count.',
         },
         sources: [
           {
-            title: 'Count of depositors at Base block 77,424,121',
+            title: 'Count of depositors',
             url: ANONYMITY,
             checked: '2026-12-31',
           },

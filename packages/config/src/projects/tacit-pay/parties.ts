@@ -59,14 +59,14 @@ export const tacitPayParties = defineParties({
   public: {
     privacy: {
       sentiment: 'bad',
-      text: 'About 10 users (12 addresses) could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of tacit.finance.',
+      text: 'Fewer than 50 users could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of tacit.finance.',
       improvement: {
         to: 'warning',
         text: 'Let tacit.finance fill every unused output with a note of zero value, as anon.wei does. Reach 50 users with at least 0.1 ETH. Deposits that return to their own address do not count.',
       },
       sources: [
         {
-          title: 'Depositors by pattern to block 26,746,549',
+          title: 'Depositors by pattern',
           checked: '2026-12-31',
           url: VERIFICATION + 'verificationSteps-anonymity.md',
         },
@@ -189,7 +189,7 @@ export const tacitPayParties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from a random key stays closed, but at most 12 depositing addresses would remain to hide you.',
+      text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from a random key stays closed, but fewer than 50 users would remain to hide you.',
       improvement:
         'Open new accounts only from a random key. Reach 1,000 depositors with such accounts.',
       sources: [
@@ -202,7 +202,7 @@ export const tacitPayParties = defineParties({
           url: PAGE + '#L4447-L4451',
         },
         {
-          title: 'Depositors by pattern to block 26,746,549',
+          title: 'Depositors by pattern',
           checked: '2026-12-31',
           url: VERIFICATION + 'verificationSteps-anonymity.md',
         },

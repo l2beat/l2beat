@@ -36,7 +36,7 @@ Without the server you can [withdraw with our script](https://github.com/l2beat/
 
 ### Expiry
 
-After the expiry anyone can send the whole deposit to the treasury. Only a pending escape prevents it. On 1 December 2026 the [treasury's own address](https://etherscan.io/address/0x7665Af7d8C08733A22d0ac370EE8c5e2E21379BB) did this to 75 deposits worth 0.7 ETH. An escape still works after the expiry if no one has done it yet.
+After the expiry anyone can send the whole deposit to the treasury. Only a pending escape prevents it. The [treasury's own address](https://etherscan.io/address/0x7665Af7d8C08733A22d0ac370EE8c5e2E21379BB) has done this to dozens of deposits. An escape still works after the expiry if no one has done it yet.
 
 ### Fees
 

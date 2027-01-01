@@ -26,14 +26,14 @@ export const fluidkeyParties = (v: {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'Once you spend from it, your Safe shows that auto-earn was off when it was made. About 3,300 Safes on Ethereum show the same, and we count ten as one user. Spending from several Safes together links them.',
+        text: 'Once you spend from it, your Safe shows that auto-earn was off when it was made. Between 50 and 1,000 users share that mark, if we count ten Safes as one user. Spending from several Safes together links them.',
         improvement: {
           to: 'good',
           text: 'Give every Safe the same setup and modules, whether or not its owner uses auto-earn. Let the auto-earn module act only with a signature of the owner.',
         },
         sources: [
           {
-            title: 'Safes by setup, Ethereum block 26,754,000',
+            title: 'Safes by setup',
             url: VERIFICATION + 'verificationSteps-anonymity.md',
             checked: '2027-01-01',
           },

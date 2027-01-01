@@ -34,7 +34,7 @@ export function railgunParties(v: {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'Each unshield names the note tree it spends from. In tree 5, opened on 9 December 2026, about 580 addresses have shielded at least 0.1 ETH and not taken it back. About 295 of them used the format that RailOxide shares with Railway. Earlier trees have 2,300 to 6,000.',
+        text: 'Each unshield names the note tree it spends from. A growing tree may hold fewer than 1,000 addresses that shielded at least 0.1 ETH in the format RailOxide shares with Railway. Full trees hold more than 1,000 across all formats.',
         improvement: {
           to: 'good',
           text: 'Let RailOxide hold an unshield from a growing note tree until 1,000 addresses have shielded that amount in its format and not taken it back. Let it move your notes from a full tree with fewer than 1,000 of them into a growing one.',
@@ -79,7 +79,7 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'warning',
-        text: 'The operator of the screening list (PPoI) can enter your deposit twice and recognise it when you next pay or unshield. The signed public list shows no such entry up to 1 January 2027. The steps send a PPoI each time, and we rate yellow because you can leave from the command line without one.',
+        text: 'The operator of the screening list (PPoI) can enter your deposit twice and recognise it when you next pay or unshield. We searched the signed public list and found no deposit singled out this way. The steps send a PPoI each time, and we rate yellow because you can leave from the command line without one.',
         improvement: {
           to: 'good',
           text: "Prove with a note's first entry in the list and only against the signed public copy. Hold a payment until 1,000 depositors share its note tree and its part of the list.",
@@ -232,7 +232,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Note tree',
-    text: 'The unshield form names your note tree and counts its deposits that are large enough for the exit. In tree 5, wait if it shows fewer than 100, since each new deposit adds to your crowd.',
+    text: 'The unshield form names your note tree and counts its deposits that are large enough for the exit. In a growing tree, wait if it shows fewer than 100, since each new deposit adds to your crowd.',
   },
   {
     name: 'Pay',

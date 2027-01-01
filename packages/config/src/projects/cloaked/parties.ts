@@ -18,7 +18,7 @@ const CROWD = {
 } as const
 
 const FEE_PAYERS = {
-  title: '7,075 fee payers and the payments that join them',
+  title: 'Fee payers and the payments that join them',
   url: VERIFICATION + 'verificationSteps-anonymity.md',
   checked: '2026-12-31',
 }
@@ -36,7 +36,7 @@ export const cloakedParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: "About 7,000 addresses have paid Cloaked's fee on five chains. We count ten as one user, since each payment uses a new address. Any of these roughly 700 users could own your address.",
+      text: "Between 50 and 1,000 users have paid Cloaked's fee. Your address could belong to any of them. We count ten addresses as one user, since each payment uses a new address.",
       improvement: CROWD,
       sources: [FEE_PAYERS],
     },

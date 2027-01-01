@@ -59,14 +59,14 @@ export function privacyPoolsV2Parties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'warning',
-        text: 'About 223 users have deposited at least 0.1 ETH and not taken it back. The count can include some of the 16 deposits 0xbow declined and the 4 it has not decided. These give no cover.',
+        text: 'Between 50 and 1,000 users could have made the same 0.1 ETH withdrawal. Deposits that 0xbow declined or has not decided give no cover.',
         improvement: {
           to: 'good',
           text: 'Reach 1,000 approved depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',
         },
         sources: [
           {
-            title: 'Depositors by asset to block 26,751,900',
+            title: 'Depositors by asset',
             checked: '2026-12-31',
             url: VERIFICATION + 'verificationSteps-anonymity.md',
           },
@@ -100,7 +100,7 @@ export function privacyPoolsV2Parties(multisig: string) {
       who: "0xbow's relayer and data feeds, public RPC endpoints",
       privacy: {
         sentiment: 'bad',
-        text: 'Each request shows 0xbow which release you run from a local copy. By 1 January 2027 GitHub counted about 50 downloads of the bundle across all releases, some of them ours. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
+        text: 'Each request shows 0xbow which release you run from a local copy. Fewer than 50 people are likely to run the same one. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
         improvement: {
           to: 'warning',
           text: 'Let privacypools.com and the bundle send the same requests from a sandboxed frame, so that no server can tell the bundle from the website.',

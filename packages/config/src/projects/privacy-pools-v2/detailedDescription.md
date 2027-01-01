@@ -18,7 +18,7 @@ Each deposit gets a label, a private ID that every note made from those funds in
 
 1. **Register**: Two transactions add your account and your public viewing key to the Keystore.
 2. **Deposit**: A router contract supplies your assets to Aave and deposits the shares. Your address and the amount are public.
-3. **Approval**: 0xbow [says](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/config/landing-content.tsx#L45) this often takes an hour. The longest wait we measured was [nine days](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#approval-times).
+3. **Approval**: 0xbow [says](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/config/landing-content.tsx#L45) this often takes an hour. It can take [more than a week](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#approval-times).
 4. **Send**: Your proof spends notes and returns change. The payee gets one encrypted note per label. The relayer's fee is public and shows the asset.
 5. **Withdraw**: The relayer submits your proof. The router redeems the shares and pays your chosen address, minus the fee. A withdrawal reveals asset and amount.
 

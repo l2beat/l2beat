@@ -24,14 +24,14 @@ export const strk20Parties = defineParties({
   public: {
     privacy: {
       sentiment: 'bad',
-      text: 'Only 5 addresses could have made the same withdrawal of 3,000 STRK, worth about 220 dollars. The paymaster adds a public mark that shows which app sent the payment. Without the mark 102 addresses would fit.',
+      text: 'Fewer than 50 users could have made the same withdrawal of STRK worth 200 dollars. The paymaster adds a public mark that shows which app sent the payment. Without the mark more than 50 would fit.',
       improvement: {
         to: 'warning',
         text: 'Let AVNU give the payments of every wallet the same paymaster mark.',
       },
       sources: [
         {
-          title: 'Count of depositors at Starknet block 20,339,145',
+          title: 'Count of depositors',
           url: ANONYMITY,
           checked: '2026-12-31',
         },

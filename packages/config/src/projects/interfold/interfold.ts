@@ -100,7 +100,7 @@ export const interfold: BaseProject = {
   addedAt: UnixTime.fromDate(new Date('2026-10-19')),
   discoveryInfo: getDiscoveryInfo([discovery]),
   statuses: {
-    yellowWarning: `${BN254_ADVISORY} Interfold checks ballots and results with proofs on BN254. Whoever breaks the curve can forge ballots in your name and the result of a vote. The votes so far had ballots for 37 to 53 addresses, which limits how well a ballot hides.`,
+    yellowWarning: `${BN254_ADVISORY} Interfold checks ballots and results with proofs on BN254. Whoever breaks the curve can forge ballots in your name and the result of a vote. Past votes had ballots for few addresses. A small vote hides your ballot poorly.`,
     redWarning: undefined,
     emergencyWarning: undefined,
     reviewStatus: undefined,

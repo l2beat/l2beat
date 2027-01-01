@@ -35,15 +35,14 @@ export const zkmoneyv6Parties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'At least 84 users could have made the same 200 DAI withdrawal.',
+      text: 'Between 50 and 1,000 users could have made the same 200 DAI withdrawal.',
       improvement: {
         to: 'good',
         text: 'Reach 1,000 depositors of at least 200 DAI. Deposits that return to their own address do not count.',
       },
       sources: [
         {
-          title:
-            '92 depositing addresses of at least 200 DAI, joined to 84 users, block 26,746,549',
+          title: 'Depositing addresses of at least 200 DAI, joined to users',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-anonymity.md',
           checked: '2026-12-31',
         },

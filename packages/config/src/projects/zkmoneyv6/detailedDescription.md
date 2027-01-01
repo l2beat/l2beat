@@ -20,7 +20,7 @@ A third portal holds steakUSDC, shares of Steakhouse's Prime USDC vault on the l
 
 ### ETH
 
-The app only deposits and withdraws ETH, while payments use DAI. By 31 December 2026 the portal for ETH had taken only 33 deposits for a withdrawal to hide among.
+The app only deposits and withdraws ETH, while payments use DAI. The portal for ETH has taken few deposits for a withdrawal to hide among.
 
 ### Names
 

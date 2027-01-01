@@ -22,7 +22,7 @@ NEAR Intents [warns](https://docs.near-intents.org/integration/distribution-chan
 
 ### Swap back with Zodl
 
-Swapping back from Zodl, another Zcash wallet, hides you among [about 3,000 users](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-anonymity.md#zodls-swaps-in-the-public-explorer) instead of 390. Only one server, Intents Technology's, then handles both swaps. We have not tried it with funds.
+Swapping back from Zodl, another Zcash wallet, hides you among [more than 1,000 users](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-anonymity.md#zodls-swaps-in-the-public-explorer), a larger crowd than Vizor's. Only one server, Intents Technology's, then handles both swaps. We have not tried it with funds.
 
 Open Zodl for Android in airplane mode, create a wallet and save Tor Protection as enabled under Advanced Settings. Go online, send your ZEC from Vizor to the Zcash Shielded Address and wait for days. Swap back under Swap.
 

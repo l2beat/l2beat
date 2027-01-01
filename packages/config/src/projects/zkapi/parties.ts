@@ -65,14 +65,14 @@ export function zkapiParties(v: { noteTtl: string }) {
       who: 'Open Anonymity, OpenRouter and the model provider',
       privacy: {
         sentiment: 'bad',
-        text: 'Open Anonymity supplies the list of deposits for each proof. If it cuts the list to one deposit, a request that succeeds names its payer. At most eight active deposits could have paid on 31 December 2026.',
+        text: 'Open Anonymity supplies the list of deposits for each proof. If it cuts the list to one deposit, a request that succeeds names its payer. Without such a cut, fewer than 50 active deposits could have paid.',
         improvement: {
           to: 'warning',
           text: 'Let OA Chat check the list of deposits against the vault before each request and accept only one charge per price tier, fixed in ETH. Reach 50 separate depositors per issuer with enough credit for the same tier.',
         },
         sources: [
           {
-            title: 'Active deposits at Ethereum block 26,751,900',
+            title: 'Active deposits',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-anonymity.md',
             checked: '2026-12-31',
           },

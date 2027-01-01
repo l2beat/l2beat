@@ -7,7 +7,7 @@ No contract of Starfish can be paused or upgraded. The Tacit Operations Multisig
 
 The multisig cannot move ETH, DAI or wstETH, change a withdrawal or interfere with a closed chain.
 
-A call of the multisig runs {{opsApproval}}. The owners can change the owners, the threshold and the delay the same way. They are the Z DAO (a token vote), the accounts behind z0r0z.eth and deployer.nani.eth, and two unnamed addresses. z0r0z.eth held 18% of the Z DAO's votes on 31 December 2026, enough to pass a proposal unless others outvote it. Whoever controls z0r0z.eth can then supply both signatures that the multisig needs.
+A call of the multisig runs {{opsApproval}}. The owners can change the owners, the threshold and the delay the same way. They are the Z DAO (a token vote), the accounts behind z0r0z.eth and deployer.nani.eth, and two unnamed addresses. z0r0z.eth holds enough of the Z DAO's votes to pass a proposal unless others outvote it. Whoever controls z0r0z.eth can then supply both signatures that the multisig needs.
 
 ### Apps
 

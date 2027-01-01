@@ -37,10 +37,10 @@ export function privacyPoolsParties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'About 1,370 users with an approved deposit could have made the same 0.1 ETH withdrawal. They hold about 1,440 addresses. At 1 ETH about 460 addresses remain.',
+        text: 'More than 1,000 users with an approved deposit could have made the same 0.1 ETH withdrawal. At 1 ETH fewer than 1,000 remain.',
         sources: [
           {
-            title: 'Depositors by amount to block 26,751,900',
+            title: 'Depositors by amount',
             checked: '2026-12-31',
             url: VERIFICATION + 'verificationSteps-anonymity.md',
           },
@@ -194,7 +194,7 @@ export function privacyPoolsParties(multisig: string) {
     },
     codebreaker: {
       privacy: futureBreak({
-        text: 'Breaking secp256k1, the curve of Ethereum wallets, opens accounts that the website derived from a wallet signature. Up to 750 of the 1,440 depositing addresses may have such an account and would no longer hide you.',
+        text: 'Breaking secp256k1, the curve of Ethereum wallets, opens accounts that the website derived from a wallet signature. After that, fewer than 1,000 depositing addresses may remain to hide you.',
         improvement:
           'Let holders move their deposits to a version that draws account keys at random and puts nothing on Ethereum that a broken curve opens. Reach 1,000 depositors there.',
         sources: [
@@ -250,7 +250,7 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Check the crowd',
-    text: 'In the private account choose Send and enter a common amount such as 0.1 ETH. Lower it if Ambire shows that fewer than 50 deposits cover you. Send nothing at zero, since the list may then hold only your deposit. Without new deposits the count for 0.1 ETH [falls below 50](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-anonymity.md#the-count-in-ambire) by 20 February 2027.',
+    text: 'In the private account choose Send and enter a common amount such as 0.1 ETH. Lower it if Ambire shows that fewer than 50 deposits cover you. Send nothing at zero, since the list may then hold only your deposit. Withdraw soon, since new deposits have ended and Ambire [counts only the last 90 days](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-anonymity.md#the-count-in-ambire).',
   },
   {
     name: 'Withdraw',

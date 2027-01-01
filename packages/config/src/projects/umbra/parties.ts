@@ -24,10 +24,10 @@ export const umbraParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'If you withdraw to a fresh address, your payment could belong to any of about 12,000 registered accounts. A 2023 study traced 48.5% of withdrawals. Nearly all of those went to a registered address.',
+      text: 'If you withdraw to a fresh address, your payment could belong to any of more than 1,000 registered accounts. A 2023 study traced almost half of the withdrawals on Ethereum. Nearly all of those went to a registered address.',
       sources: [
         {
-          title: '12,055 accounts registered by 31 December 2026',
+          title: 'Registered accounts',
           url: VERIFICATION + 'verificationSteps-anonymity.md',
           checked: '2026-12-31',
         },
