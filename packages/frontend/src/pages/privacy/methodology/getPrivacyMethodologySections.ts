@@ -127,7 +127,7 @@ export function getPrivacyMethodologySections() {
           ],
           [
             '**Reach**: The party gets only a part.',
-            'One lost payment or clues that only narrow down a hidden amount or vote. A single pause of at most 30 days or a stop of new deposits while you can still leave.',
+            'One lost payment or clues that only narrow down a hidden amount or vote. A single pause of at most 30 days or a stop of new deposits while everything else goes on.',
             'Not enough for green.',
           ],
           [
@@ -174,7 +174,7 @@ export function getPrivacyMethodologySections() {
       heading(4, 'Crowd'),
       'The crowd is the number of separate users who could have made the same payment of 0.1 ETH or 200 dollars. If the app hides the recipient, it is the number who could own the address. Their payment or address must look like yours in token, fee and wallet format. Fake deposits and users who took their own deposit back do not count.',
       'An address counts as one user unless the chain ties several together. If the chain shows only payments or one-time addresses, every ten count as one user.',
-      'A small crowd counts once, under Public. If only a server sees the payment, the crowd counts under Servers. A party that picks your crowd is red, since it can shrink it to you alone.',
+      'A small crowd counts once, under Public. A smaller one that only a server can see counts under Servers. A party that picks your crowd is red, since it can shrink it to you alone.',
     ]),
     // A raw heading, since markdown headings render without an id to link.
     ipHidingRoutes: joinBlocks([
