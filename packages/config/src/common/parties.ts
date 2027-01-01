@@ -40,7 +40,7 @@ export const PARTIES: Record<PartyId, { label: string; description: string }> =
   }
 
 /** For apps where no one can forge anything. Name the contract behind it. */
-export function noProofs(source: PartySource): PartyCell {
+export function noProofs(source: PartySource): PartyCell<'good'> {
   return {
     sentiment: 'good',
     text: 'Your funds do not depend on zero-knowledge proofs or a trusted setup. No known attack breaks the keys of your wallet today.',
@@ -56,7 +56,7 @@ export function noProofs(source: PartySource): PartyCell {
 export function curvePower(
   text: string,
   { immutable = false } = {},
-): PartyCell {
+): PartyCell<'bad'> {
   return {
     sentiment: 'bad',
     text,

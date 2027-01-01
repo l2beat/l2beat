@@ -14,6 +14,7 @@ const parties = defineParties({
   scope: 'Deposit and withdraw ETH on Ethereum.',
   public: { privacy: low },
   app: {
+    who: 'App',
     privacy: low,
     safety: {
       sentiment: 'bad',
@@ -22,6 +23,7 @@ const parties = defineParties({
     },
   },
   servers: {
+    who: 'Server',
     privacy: {
       sentiment: 'bad',
       text: 'The server reads your notes.',
@@ -34,7 +36,7 @@ const parties = defineParties({
     },
     safety: low,
   },
-  keyholders: { privacy: low, liveness: low, safety: low },
+  keyholders: { who: 'Multisig', privacy: low, liveness: low, safety: low },
   codebreaker: { privacy: low, safety: low },
 })
 

@@ -1,5 +1,4 @@
 import type { PrivacyField } from '@l2beat/config'
-import { assert } from '@l2beat/shared-pure'
 import groupBy from 'lodash/groupBy'
 import { ANONYMITY_SET_TOOLTIPS } from '~/server/features/privacy/anonymity-set/anonymitySetTooltips'
 import type { PrivacyAnonymitySetType } from '~/server/features/privacy/anonymity-set/getPrivacyAnonymitySetSeries'
@@ -82,14 +81,6 @@ export function getPrivacySummaryGroups(
       ? id
       : entry.promise.protects
   })
-  const unsupported = Object.keys(byField).filter(
-    (field) => !GROUPS.some((group) => group.field === field),
-  )
-  assert(
-    unsupported.length === 0,
-    `No privacy summary table for protocols protecting ${unsupported.join(', ')}`,
-  )
-
   return GROUPS.flatMap((group) => {
     const groupEntries = byField[group.field]
     if (!groupEntries) {

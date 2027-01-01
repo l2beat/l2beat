@@ -1629,7 +1629,7 @@ export type PartyId =
 export type PartyProperty = 'privacy' | 'liveness' | 'safety'
 
 /**
- * neutral: the app has no privacy promise or there is no trusted setup.
+ * neutral: the app has no privacy promise.
  * UnderReview: we have not read enough to rate the cell. Never shown as good.
  */
 export type PartySentiment =
@@ -1675,10 +1675,10 @@ type Visibility =
 export type PartiesConfig = Visibility & {
   /** One outcome, from entry through recovery, on the assessed deployment. */
   scope: string
-  app: { who?: string; safety: AssessedPower }
-  servers: { who?: string; liveness: AssessedPower; safety: AssessedPower }
-  keyholders: { who?: string; liveness: AssessedPower; safety: AssessedPower }
-  codebreaker: { safety: PartyCell }
+  app: { who: string; safety: AssessedPower }
+  servers: { who: string; liveness: AssessedPower; safety: AssessedPower }
+  keyholders: { who: string; liveness: AssessedPower; safety: AssessedPower }
+  codebreaker: { safety: AssessedPower }
 }
 
 export interface PartySlice {
@@ -1724,8 +1724,6 @@ export type PartySource =
       section:
         | 'reference-app'
         | 'privacy-approved-list'
-        | 'permissions'
-        | 'verifiers'
         | 'trusted-setups'
         | 'upgrades-and-governance'
       title?: string
@@ -1837,12 +1835,7 @@ export interface ProjectPrivacyCompliance {
 
 // #endregion
 
-export type PrivacyField =
-  | 'sender'
-  | 'recipient'
-  | 'amount'
-  | 'asset'
-  | 'linkage'
+export type PrivacyField = 'recipient' | 'amount' | 'linkage'
 
 export interface PrivacyPromise {
   /** Compare projects that promise to protect the same field. */
