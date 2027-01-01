@@ -108,7 +108,7 @@ export const tacitPayParties = defineParties({
     who: "Tacit's relay, which the Z DAO can swap, and public RPC endpoints",
     privacy: {
       sentiment: 'warning',
-      text: 'Each request shows that it comes from a local copy, which few people run. The steps keep your deposit away from the servers that later see your withdrawal. They take a blocking rule in the browser and a random key from the command line.',
+      text: 'Each request shows that it comes from a local copy, which few people run. The steps take a blocking rule in the browser and a random key from the command line.',
       improvement: {
         to: 'good',
         text: 'Offer an account from 24 words, as tacit.wei, the app of Tacit Starfish, does. The steps then need no command line.',
