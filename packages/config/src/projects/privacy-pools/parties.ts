@@ -194,7 +194,7 @@ export function privacyPoolsParties(multisig: string) {
     },
     codebreaker: {
       privacy: futureBreak({
-        text: 'Breaking secp256k1, the curve of Ethereum wallets, opens accounts that the website derived from a wallet signature. Up to 740 of the 1,440 depositors may have such an account and would no longer hide you.',
+        text: 'Breaking secp256k1, the curve of Ethereum wallets, opens accounts that the website derived from a wallet signature. Up to 750 of the 1,440 depositing addresses may have such an account and would no longer hide you.',
         improvement:
           'Let holders move their deposits to a version that draws account keys at random and puts nothing on Ethereum that a broken curve opens. Reach 1,000 depositors there.',
         sources: [
@@ -220,7 +220,7 @@ export function privacyPoolsParties(multisig: string) {
         text: 'The proofs rest on the BN254 curve, which counts as insecure. Whoever breaks it can forge withdrawals and empty the pools.',
         improvement: {
           to: 'good',
-          text: 'Let holders move their deposits to a version whose proofs avoid BN254 and need no trusted setup.',
+          text: 'Let holders move their deposits to a version whose proofs avoid BN254 and need no trusted setup, or one that our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates green.',
         },
         sources: [BN254_ADVISORY_SOURCE, { section: 'trusted-setups' }],
       },

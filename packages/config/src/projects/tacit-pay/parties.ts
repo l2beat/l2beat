@@ -62,7 +62,7 @@ export const tacitPayParties = defineParties({
       text: 'About 10 users (12 addresses) could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of tacit.finance.',
       improvement: {
         to: 'warning',
-        text: 'Let tacit.finance fill every unused output with a note of zero value, as anon.wei does. Reach 50 users with at least 0.1 ETH.',
+        text: 'Let tacit.finance fill every unused output with a note of zero value, as anon.wei does. Reach 50 users with at least 0.1 ETH. Deposits that return to their own address do not count.',
       },
       sources: [
         {
@@ -109,7 +109,7 @@ export const tacitPayParties = defineParties({
     who: "Tacit's relay, which the Z DAO can swap, and public RPC endpoints",
     privacy: {
       sentiment: 'warning',
-      text: 'Each request shows that it comes from a local copy, which few people run. The steps keep deposit and withdrawal at different servers. That takes a blocking rule in the browser and a raw 64-character key from the command line.',
+      text: 'Each request shows that it comes from a local copy, which few people run. Together, the servers of your deposit and of your withdrawal could match the two. The steps keep them apart, which takes a raw 64-character key from the command line.',
       improvement: {
         to: 'good',
         text: 'Offer an account from 24 words, as tacit.wei does. Let anon.wei and tacit.finance send the same requests to the same servers from a sandboxed frame, so that no server can tell a saved copy from the website.',
@@ -185,7 +185,7 @@ export const tacitPayParties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from a random key stays closed, but only about 12 depositors would remain to hide you.',
+      text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from a random key stays closed, but at most 12 depositing addresses would remain to hide you.',
       improvement:
         'Open new accounts only from a random key. Reach 1,000 depositors with such accounts.',
       sources: [

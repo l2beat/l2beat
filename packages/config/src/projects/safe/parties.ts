@@ -54,7 +54,7 @@ export const safeParties = defineParties({
       text: "When an owner signs a proposed transaction, Safe Labs' gateway supplies every field and the summary they read. A substituted call can give away the Safe if enough owners sign it.",
       improvement: {
         to: 'good',
-        text: "Read owners, tokens and decimals through the user's RPC and decode every signed field in the app. Refuse a proposal without a valid signature of another owner.",
+        text: "Read owners, nonce, tokens and decimals through the user's RPC and decode every signed field in the app. Refuse a proposal without a valid signature of another owner.",
       },
       sources: [
         {

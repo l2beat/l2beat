@@ -188,7 +188,7 @@ export function zamaCwParties(v: {
         text: `Either governance multisig can upgrade the tokens at once and take the deposits. Any ${v.kmsThreshold} of the ${v.kmsSignerCount} decryption operators can sign a false payout. Any ${v.coprocessorThreshold} of the ${v.coprocessorSignerCount} coprocessors can falsify balances.`,
         improvement: {
           to: 'warning',
-          text: 'Let only a security council of at least 8 named members, 75% of whom must sign, change contracts and signers. Accept only operators and coprocessors whose signing keys were made inside an enclave whose code anyone can rebuild.',
+          text: "Let only a security council of at least 8 named members, 75% of whom must sign, change contracts and signers. Accept only operators and coprocessors whose signing keys were made inside an enclave whose code anyone can rebuild. Default to WETH, since Circle can replace USDC's code at once.",
         },
         sources: [
           {
@@ -256,7 +256,7 @@ export const zamaCwAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: "Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Enter the recipient's address instead of an ENS name. If a payment shows as failed, look it up in your wallet and do not send it again once it is confirmed there. Check that your balance fell by the amount, since a transfer above your balance sends nothing and still succeeds. Skip swaps, since the app [sends Zama the amount in clear text](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#amount-of-a-swap) for a reference price.",
+    text: "Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Enter the recipient's address instead of an ENS name. If a payment shows as failed, send it again only if your wallet shows that it failed too. Check that your balance fell by the amount, since a transfer above your balance sends nothing and still succeeds. Skip swaps, since the app [sends Zama the amount in clear text](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#amount-of-a-swap) for a reference price.",
   },
   {
     name: 'Unwrap',

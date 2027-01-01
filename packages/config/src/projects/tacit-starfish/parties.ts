@@ -64,7 +64,7 @@ export const tacitStarfishParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 70 users (69 addresses) could have made the same 0.1 ETH withdrawal. An unusual amount or a quick exit narrows the set further.',
+      text: 'About 67 users (69 addresses) could have made the same 0.1 ETH withdrawal. An unusual amount or a quick exit narrows the set further.',
       improvement: {
         to: 'good',
         text: 'Reach 1,000 depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',
@@ -208,7 +208,7 @@ export const tacitStarfishParties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from 24 words stays closed, but at most 41 of the 69 depositors would remain to hide you.',
+      text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from 24 words stays closed, but at most 41 of the 69 depositing addresses would remain to hide you.',
       improvement:
         'Open new accounts only from 24 words. Reach 1,000 depositors with such accounts.',
       sources: [
