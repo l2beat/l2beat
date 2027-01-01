@@ -33,4 +33,4 @@ The contracts accept a forced withdrawal of up to {{maxForcedInputs}} notes with
 
 ### Fees
 
-Every withdrawal pays {{withdrawFee}} to the treasury. The fee for sweeping a portal deposit is {{portalSweepFee}}. Direct deposits are free.
+Sunnyside Labs [sets the fees](https://docs.privacyboost.io/sdk/concepts/fees) on private payments and withdrawals for each app and wallet. They come on top of the amount. A forced withdrawal pays {{withdrawFee}} to the treasury instead. The fee for sweeping a portal deposit is {{portalSweepFee}}. Direct deposits are free.

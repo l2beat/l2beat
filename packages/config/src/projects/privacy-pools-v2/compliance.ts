@@ -3,7 +3,7 @@ import { REFERENCE_APP } from './parties'
 
 export const privacyPoolsV2Compliance = definePrivacyCompliance({
   description:
-    "The ASP screens each depositor before approving the deposit, under 0xbow's own due diligence, and may reject it. The ASP can also drop an approval later. Notes from a rejected or dropped deposit can leave only by ragequit, a public withdrawal to their owner.",
+    "The ASP screens each depositor before approving the deposit, under 0xbow's own due diligence, and may reject it. The ASP can also drop an approval later. 0xbow's [terms](https://github.com/0xbow-io/privacy-pools-website-v2/tree/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/config/legal) say that this reveals the user's transaction data to the public, analytics firms and authorities. Notes from a rejected or dropped deposit can leave only by ragequit, a public withdrawal to their owner.",
   disclosure: {
     tool: { name: REFERENCE_APP.name, url: REFERENCE_APP.url },
     level: 1,

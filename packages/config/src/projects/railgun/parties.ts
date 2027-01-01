@@ -218,7 +218,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'Pay in ETH on Ethereum. Skip swaps through NEAR Intents, where the operator 1Click holds your funds until delivery.',
+    text: 'Pay in ETH on Ethereum. Skip swaps through NEAR Intents. Its operator, Intents Technology, can block a swap while it holds your funds.',
   },
   {
     name: 'Amounts',

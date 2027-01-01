@@ -19,7 +19,7 @@ Gateways like eth.limo also serve the app. A gateway can change the page and see
 
 ### Network
 
-You can withdraw through a listed relayer without connecting a wallet. The app's lists end on 18 December 2025. Newer deposits, the relayer list and statistics come from The Graph, an indexing service, even with your own RPC endpoint.
+You can withdraw through a listed relayer without connecting a wallet. The app's lists end on 18 December 2025. Newer deposits, the relayer list and statistics come from The Graph, an indexing service, even with your own RPC endpoint. The Graph Foundation [runs its gateway](https://thegraph.com/blog/subgraph-studio-traffic-to-network/), and independent operators answer the queries.
 
 ### Recovery
 
