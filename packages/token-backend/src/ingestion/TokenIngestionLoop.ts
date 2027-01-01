@@ -138,10 +138,10 @@ export class TokenIngestionLoop {
     const reprocessedAddresses = new Set<string>()
     let processed = 0
 
-    // Keep this refresh immediately before planning. The enqueue step above
+    // Keep this read immediately before planning. The enqueue step above
     // may have just discovered addresses from new transfers, and the drain must
     // plan against a transfer index fresh enough to include that evidence.
-    const transferIndex = await this.processor.refreshInteropTransferIndex()
+    let { index, isFullRead } = await this.processor.loadDrainIndex()
 
     while (entry && processed < this.maxProcessedPerRun) {
       const addressKey = queueAddressKey(entry)
@@ -150,8 +150,19 @@ export class TokenIngestionLoop {
       }
       seenAddresses.add(addressKey)
 
+      const settled = isFullRead
+        ? undefined
+        : await this.processor.planIfSettled(entry, index)
+      // Outside the try block: when the transfer database is unavailable the
+      // entry must stay pending instead of being marked as an error.
+      if (!settled && !isFullRead) {
+        index = await this.processor.refreshInteropTransferIndex()
+        isFullRead = true
+      }
+
       try {
-        const trace = await this.processor.process(entry, transferIndex)
+        if (settled) await this.processor.apply(entry, settled)
+        const trace = settled ?? (await this.processor.process(entry, index))
         outcomeCounts[trace.outcome.kind] += 1
       } catch (error) {
         this.logger.error('Token ingestion entry processing failed', error, {
@@ -179,6 +190,7 @@ export class TokenIngestionLoop {
       limitReached,
       outcomeCounts,
       reprocessedAddressesCount: reprocessedAddresses.size,
+      isFullRead,
       durationMs: Date.now() - startedAt,
     })
   }
@@ -189,6 +201,7 @@ export class TokenIngestionLoop {
     limitReached: boolean
     outcomeCounts: OutcomeCounts
     reprocessedAddressesCount: number
+    isFullRead: boolean
     durationMs: number
   }) {
     const parameters = {
@@ -198,6 +211,7 @@ export class TokenIngestionLoop {
       limitReached: summary.limitReached,
       outcomes: summary.outcomeCounts,
       reprocessedAddressesCount: summary.reprocessedAddressesCount,
+      readAllTransfers: summary.isFullRead,
       durationMs: summary.durationMs,
     }
 

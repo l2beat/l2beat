@@ -37,8 +37,8 @@ import type {
   IngestionStep,
   IngestionTrace,
 } from './IngestionTrace'
+import { TransferRouteReader } from './TransferRouteReader'
 import {
-  buildInteropTransferIndex,
   getTokenKey,
   type InteropTransferIndex,
   type InteropTransferMatch,
@@ -112,48 +112,61 @@ export class TokenIngestionProcessor {
     | Promise<Map<string, CoinListPlatformEntry>>
     | undefined
   private interopTransferIndex:
-    | { index: InteropTransferIndex; refreshedAtMs: number }
+    | { index: InteropTransferIndex; readAtMs: number }
     | undefined
-  private interopTransferIndexRefresh: Promise<InteropTransferIndex> | undefined
+  private interopTransferIndexRead: Promise<InteropTransferIndex> | undefined
+  private readonly routeReader: TransferRouteReader
 
-  constructor(private readonly deps: TokenIngestionProcessorDeps) {}
+  constructor(private readonly deps: TokenIngestionProcessorDeps) {
+    this.routeReader = new TransferRouteReader(deps.db, () => this.nowMs())
+  }
 
   getInteropTransferIndex(): Promise<InteropTransferIndex> {
     const cached = this.interopTransferIndex
     if (
       cached &&
-      this.nowMs() - cached.refreshedAtMs < INTEROP_TRANSFER_INDEX_MAX_AGE_MS
+      this.nowMs() - cached.readAtMs < INTEROP_TRANSFER_INDEX_MAX_AGE_MS
     ) {
       return Promise.resolve(cached.index)
     }
     return (
-      this.interopTransferIndexRefresh ?? this.refreshInteropTransferIndex()
+      this.interopTransferIndexRead ??
+      this.loadDrainIndex().then(({ index }) => index)
     )
   }
 
   // Always starts a new read: the ingestion loop needs routes that include
   // transfers enqueued just before. Readers of the cache join it meanwhile.
-  async refreshInteropTransferIndex(): Promise<InteropTransferIndex> {
-    const refresh = this.loadInteropTransferIndex()
-    this.interopTransferIndexRefresh = refresh
-    try {
-      return await refresh
-    } finally {
-      if (this.interopTransferIndexRefresh === refresh) {
-        this.interopTransferIndexRefresh = undefined
-      }
-    }
+  async loadDrainIndex(): Promise<{
+    index: InteropTransferIndex
+    isFullRead: boolean
+  }> {
+    const read = this.routeReader.read()
+    await this.shareIndexRead(read.then(({ index }) => index))
+    return read
   }
 
-  private async loadInteropTransferIndex(): Promise<InteropTransferIndex> {
-    const refreshedAtMs = this.nowMs()
-    const routes = await this.deps.db.interopTransfer.getTokenRoutes()
-    const index = buildInteropTransferIndex(routes)
-    const cached = this.interopTransferIndex
-    if (!cached || cached.refreshedAtMs <= refreshedAtMs) {
-      this.interopTransferIndex = { index, refreshedAtMs }
+  refreshInteropTransferIndex(): Promise<InteropTransferIndex> {
+    return this.shareIndexRead(this.routeReader.readFully())
+  }
+
+  private async shareIndexRead(
+    read: Promise<InteropTransferIndex>,
+  ): Promise<InteropTransferIndex> {
+    const readAtMs = this.nowMs()
+    this.interopTransferIndexRead = read
+    try {
+      const index = await read
+      const cached = this.interopTransferIndex
+      if (!cached || cached.readAtMs <= readAtMs) {
+        this.interopTransferIndex = { index, readAtMs }
+      }
+      return index
+    } finally {
+      if (this.interopTransferIndexRead === read) {
+        this.interopTransferIndexRead = undefined
+      }
     }
-    return index
   }
 
   private nowMs() {
@@ -168,6 +181,27 @@ export class TokenIngestionProcessor {
     const trace = await this.fetch(planned)
     await this.apply(entry, trace)
     return trace
+  }
+
+  /**
+   * Plans against an index that may still have routes of transfers deleted
+   * seconds ago. Returns the plan only when removing such routes could not
+   * change it: with less transfer evidence a noop stays a noop and a skip
+   * stays a skip. Any other plan, or a failure to plan, has to be repeated on
+   * a full read.
+   */
+  async planIfSettled(
+    entry: TokenIngestionQueueRecord,
+    transferIndex: InteropTransferIndex,
+  ): Promise<IngestionTrace | undefined> {
+    try {
+      const trace = await this.plan(entry, transferIndex)
+      const { kind } = trace.outcome
+      return kind === 'noop' || kind === 'skip' ? trace : undefined
+    } catch {
+      // Repeating the plan reports the error if it is not caused by the index.
+      return undefined
+    }
   }
 
   async plan(

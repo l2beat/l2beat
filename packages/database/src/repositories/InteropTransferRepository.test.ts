@@ -181,6 +181,7 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           srcWasBurned: false,
           dstWasMinted: false,
           transferCount: 4,
+          latestSerialId: expect.a(String),
           sampleTransferId: 'transfer2',
           sampleSrcTxHash: '0xtransfer2src',
           sampleDstTxHash: '0xtransfer2dst',
@@ -195,6 +196,7 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           srcWasBurned: false,
           dstWasMinted: false,
           transferCount: 1,
+          latestSerialId: expect.a(String),
           sampleTransferId: 'transfer4',
           sampleSrcTxHash: '0xtransfer4src',
           sampleDstTxHash: '0xtransfer4dst',
@@ -209,6 +211,7 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           srcWasBurned: true,
           dstWasMinted: true,
           transferCount: 1,
+          latestSerialId: expect.a(String),
           sampleTransferId: 'transfer3',
           sampleSrcTxHash: '0xtransfer3src',
           sampleDstTxHash: '0xtransfer3dst',
@@ -251,11 +254,82 @@ describeDatabase(InteropTransferRepository.name, (db) => {
           srcWasBurned: false,
           dstWasMinted: false,
           transferCount: 2,
+          latestSerialId: expect.a(String),
           sampleTransferId: 'transfer1',
           sampleSrcTxHash: '0xtransfer1src',
           sampleDstTxHash: undefined,
         },
       ])
+    })
+
+    // Why: token ingestion adds the routes of new transfers to those it already
+    // has, so it must not read a transfer twice, and must know how far it read.
+    it('aggregates only transfers after the given serial id', async () => {
+      const ids: (string | undefined)[] = []
+      for (const id of ['transfer1', 'transfer2', 'transfer3']) {
+        await repository.insertMany([
+          transfer('plugin1', id, 'type', UnixTime(100)),
+        ])
+        ids.push((await repository.getReadMark()).settledSerialId)
+      }
+
+      const routes = await repository.getTokenRoutes(ids[0])
+
+      expect(routes.map((r) => r.latestSerialId)).toEqualUnsorted([
+        ids[1] as string,
+        ids[2] as string,
+      ])
+    })
+  })
+
+  describe(InteropTransferRepository.prototype.getReadMark.name, () => {
+    // Why: a transfer that commits after higher serial ids were read would
+    // never be read, and token ingestion would miss its evidence.
+    // How: one connection holds its insert open while another commits one with a
+    // higher serial id.
+    it('has no settled id until an open insert with a lower id commits', async () => {
+      const inserted = gate()
+      const commit = gate()
+      const slow = db.transaction(async () => {
+        await repository.insertMany([
+          transfer('plugin1', 'slow', 'type', UnixTime(100)),
+        ])
+        inserted.open()
+        await commit.opened
+      })
+      await inserted.opened
+      await repository.insertMany([
+        transfer('plugin1', 'fast', 'type', UnixTime(100)),
+      ])
+
+      const during = await repository.getReadMark()
+      commit.open()
+      await slow
+      const after = await repository.getReadMark()
+
+      expect(during.settledSerialId).toEqual(undefined)
+      expect(after.settledSerialId).not.toEqual(undefined)
+    })
+
+    // Why: routes read earlier are only reused while nothing was deleted.
+    it('counts deleted transfers', async function () {
+      this.timeout(30_000)
+      await repository.insertMany([
+        transfer('plugin1', 'transfer1', 'type', UnixTime(100)),
+      ])
+      const before = await repository.getReadMark()
+      await repository.deleteForPlugin('plugin1')
+
+      // Postgres publishes the count up to 10 seconds after the deletion.
+      let after = await repository.getReadMark()
+      while (after.deletedCount === before.deletedCount) {
+        await new Promise((resolve) => setTimeout(resolve, 100))
+        after = await repository.getReadMark()
+      }
+
+      expect(Number(after.deletedCount)).toBeGreaterThan(
+        Number(before.deletedCount),
+      )
     })
   })
 
@@ -2559,4 +2633,12 @@ function transfer(
     dstValueUsd: 2000.0,
     isProcessed: false,
   }
+}
+
+function gate() {
+  let open = () => {}
+  const opened = new Promise<void>((resolve) => {
+    open = resolve
+  })
+  return { opened, open }
 }
