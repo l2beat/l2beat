@@ -161,7 +161,7 @@ export const cloakedParties = defineParties({
     privacy: futureBreak({
       text: 'Breaking the curve secp256k1 opens accounts made with a known email address or with a wallet that has sent a transaction. Passkey accounts like yours stay closed. By our count under Public, fewer than 1,000 of them remain to hide you.',
       improvement:
-        'Let each account with a passkey or random keys claim one public token at a separate address. Reach 1,000 claims.',
+        'Send each account with a passkey or random keys one public token at a separate address. Reach 1,000 of them.',
       sources: [
         FEE_PAYERS,
         {
@@ -208,7 +208,7 @@ export const cloakedAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Check',
-    text: 'If a send shows as failed, look on a block explorer for a payment from its sending address to the recipient, internal transactions included. If there is one, do not send again. Otherwise send again from that address only. Before you confirm, check in the signing details that this empties the address, which stops the first send.',
+    text: 'If a send shows as failed, look on a block explorer for a payment from its sending address to the recipient, internal transactions included. If there is one, do not send again. Otherwise send again from that address only. Before you confirm, check in the signing details that this empties the address, which stops the first send. If it does not, do not confirm. Receive nothing at this address again.',
     outside: true,
   },
 ]

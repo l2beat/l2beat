@@ -158,7 +158,7 @@ export const strk20Parties = defineParties({
       text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 and the 2/4 multisig can each stop all withdrawals at once, for example by an unlimited fee.",
       improvement: {
         to: 'warning',
-        text: 'Let users force transactions, keep their proofs valid until forcing ends and let anyone post proven Starknet blocks to Ethereum. Let only a security council that meets Stage 1 change the pool or any of its settings.',
+        text: 'Let users force transactions, keep their proofs valid until forcing ends and let anyone post proven Starknet blocks to Ethereum. Let only a security council that meets Stage 1 change the pool, any of its settings or the STRK token.',
       },
       sources: [
         {
