@@ -261,7 +261,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Own node',
-    text: `Run an ${toolLink('ethereumNode')} that accepts requests from both copies of the page, in Geth with \`--http --http.corsdomain "null,http://127.0.0.1:8080"\`. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. In the preferences of its NoScript extension tick LAN under Default, again after each start of the browser.`,
+    text: `Run an ${toolLink('ethereumNode')} that accepts requests from both copies of the page, in Geth with \`--http\` and \`--http.corsdomain "null,http://127.0.0.1:8080"\`. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. In the preferences of its NoScript extension tick LAN under Default, again after each start of the browser.`,
     outside: true,
   },
   {

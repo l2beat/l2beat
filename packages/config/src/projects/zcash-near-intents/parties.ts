@@ -23,13 +23,22 @@ export const zcashNearIntentsParties = defineParties({
     'Swap an Ethereum asset for shielded ZEC and back to a fresh Ethereum address. Use a Vizor software account on Linux with Enhance swap privacy enabled.',
   public: {
     privacy: {
-      sentiment: 'good',
-      text: 'Your Ethereum payout could come from most of the 84,000 transfers above 0.2 ZEC (200 dollars) that entered shielded pools in five months. A sample points to at least 12,000 sending addresses, and ten count as one user. If you swap back a similar amount soon after, the amounts can still link both swaps.',
+      sentiment: 'warning',
+      text: "Anyone can read your swaps with both addresses, amount and time in the swap service's public explorer, which marks those made with Vizor. Since 29 July 590 addresses have swapped at least 0.2 ZEC (200 dollars) into Zcash with Vizor. If you swap back a similar amount soon after, the amounts can still link both swaps.",
+      improvement: {
+        to: 'good',
+        text: "Make swaps look like those of other apps in the swap service's explorer, without Vizor's name and fee account.",
+      },
       sources: [
         {
-          title: 'Transfers and senders, counted from 29 July',
+          title: "Vizor's swaps in the public explorer",
+          url: 'https://explorer.near-intents.org/?referral=vizor',
+          checked: '2027-01-01',
+        },
+        {
+          title: 'Senders since 29 July',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-anonymity.md',
-          checked: '2026-12-31',
+          checked: '2027-01-01',
         },
         {
           title:
@@ -67,12 +76,17 @@ export const zcashNearIntentsParties = defineParties({
     who: "Intents Technology, Vizor's server, a block server and a private query server",
     privacy: {
       sentiment: 'bad',
-      text: 'The servers behind Vizor can together match your swap into ZEC with your swap back. The private query server sees you prepare the first, while the block server receives the payment for the second. Both see which block your wallet read last.',
+      text: 'The private query server alone can narrow your swap back to about three candidates. It sees when your ZEC arrives and recognises your wallet at each start by the first block it still needs. The block server can do the same with your swap into ZEC, and together they can match both.',
       improvement: {
         to: 'warning',
-        text: "Start every wallet's block download and swap payment checks at the same weekly height and send a fixed number of private queries at fixed times. Reach 50 wallets that sync each week and publish how many do.",
+        text: "Start each session's block download and private queries at heights that at least 50 wallets share. Publish how many do.",
       },
       sources: [
+        {
+          title: 'Candidates for each server alone, December 2026',
+          url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-network.md',
+          checked: '2027-01-01',
+        },
         {
           title: 'A payout address waits for a private lookup of its history',
           url: VIZOR + 'rust/src/api/one_time_ivk.rs#L175-L178',
