@@ -32,7 +32,9 @@ The app contacts each service directly. One service that handles both swaps can 
 
 ### Recovery
 
-Save both recovery phrases. Cake gives a new Monero wallet 16 words, which [Feather](https://github.com/feather-wallet/feather/blob/ec3ae00e/src/wizard/PageWalletRestoreSeed.cpp#L95-L110) restores. Monero's own wallet needs the 25 words and the restore height that Cake shows on its [Legacy tab](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/lib/view_model/wallet_keys_view_model.dart#L90-L103). Accounts that received XMR come back without their names. The words of the Ethereum wallet work in every wallet that uses the [standard path](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/cw_evm/lib/evm_chain_wallet_service.dart#L112-L113).
+Save the recovery phrase of every wallet you create, also of the Ethereum wallet you swap back into.
+
+With Create New Recovery Phrase, a new Monero wallet gets 16 words, which [Feather](https://github.com/feather-wallet/feather/blob/ec3ae00e/src/wizard/PageWalletRestoreSeed.cpp#L95-L110) accepts. Monero's own wallet needs the 25 words and the restore height that Cake shows on its [Legacy tab](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/lib/view_model/wallet_keys_view_model.dart#L90-L103). Accounts that received XMR [come back](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/monero-cake-wallet/verificationSteps-recovery.md) without their names. The Ethereum words work in every wallet that uses the [standard path](https://github.com/cake-tech/cake_wallet/blob/4d7e5174139b25f47b0b2f2c86e8078b867e6c32/cw_evm/lib/evm_chain_wallet_service.dart#L112-L113).
 
 ### Fees
 

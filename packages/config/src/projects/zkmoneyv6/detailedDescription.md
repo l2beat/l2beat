@@ -54,9 +54,9 @@ Balances of the frozen v5 deployment move here through refunds. The wallet direc
 
 ### Recovery
 
-If Aztec Labs disappears, your passkey still works in Desktop, but [the app no longer shows or sends your balance](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#app-without-the-contract-list). You then need your own Aztec and Ethereum nodes, a saved contract list, an enclave on an AWS account and your own client. We [tested these parts one by one](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#withdraw-without-aztec-labs), never together.
+If Aztec Labs disappears, Desktop [no longer shows or sends your balance](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#app-without-the-contract-list). Your passkey can still sign. You then need your own Aztec and Ethereum nodes, a saved contract list, an enclave on an AWS account and your own client. We [replayed](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#withdraw-without-aztec-labs) an enclave registration and past payouts and simulated the fee. We started no enclave and ran no whole withdrawal.
 
-After a [freeze of the portals](#upgrades-and-governance) you need your own client and [a snapshot of the old network](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#refund-v6-notes-after-a-freeze). A refund publishes recipient and amount on Ethereum.
+After a [freeze of the portals](#upgrades-and-governance) you need your own client and an archive node of the old network or [a snapshot](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#refund-v6-notes-after-a-freeze) of it. A refund publishes recipient and amount on Ethereum.
 
 ### Late withdrawals
 

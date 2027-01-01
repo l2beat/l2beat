@@ -41,7 +41,7 @@ The settings accept your own Starknet node, discovery service, [prover](https://
 
 Save the recovery phrase. If Starknet Holdings stops, a withdrawal takes your own prover, a discovery service and your own wallet software. We [ran the prover and the discovery service](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md), and no whole withdrawal this way.
 
-If StarkWare's sequencers stop or leave you out, [no call on Ethereum](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-recovery.md#paths-on-ethereum) gets your funds out.
+If StarkWare's sequencers stop or leave you out, [no call of yours on Ethereum](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-recovery.md#paths-on-ethereum) gets your funds out.
 
 ### Fees
 

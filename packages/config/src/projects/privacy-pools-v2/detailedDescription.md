@@ -54,7 +54,7 @@ Each share gains value as yield accrues. Losses in the Aave reserve also affect 
 
 ### Recovery
 
-Save your notes after each deposit, the account key and the phrase of the wallet you deposited from.
+Keep the downloaded release, your account key and the phrase of the wallet you deposited from. Save your notes again after each deposit.
 
 Without 0xbow's servers a new browser needs your notes backup and an RPC endpoint that serves old logs. Both free endpoints we tried refused requests. [A script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#public-exit-without-0xbow) does the same with the wallet's private key in place of the backup.
 

@@ -19,7 +19,7 @@ Use an Ethereum archive node. The portal has taken no deposit since it froze on 
 | Without returned deposits | 53 |
 | With merged funders | 49 |
 
-The true number can be up to three higher. [One of the 49](https://etherscan.io/address/0xa02fe00c9660bdc3363efbebb98c4d8deafd9f64) looks like an exchange and paid more than 1,180 DAI into each of two deposit addresses, perhaps for two customers. Depositors who bridged from Base and Optimism add at least two.
+The true number is at least two higher, since depositors who bridged from Base and Optimism are missing. [One of the 49](https://etherscan.io/address/0xa02fe00c9660bdc3363efbebb98c4d8deafd9f64) looks like an exchange and paid more than 1,180 DAI into each of two deposit addresses, perhaps for two customers. That would add one more.
 
 The chain does not show which of them have left through private withdrawals. At the same block the portal held 7,495 DAI, enough for 37 refunds of 200 DAI. A further visible refund can lower the count. People who got DAI inside zk.money are not counted.
 

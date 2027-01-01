@@ -231,10 +231,10 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   },
   {
     name: 'Check',
-    text: `Before you withdraw, choose New Chat, which bills your last chat. If the ETH amount under Balance details has not fallen, chat again and repeat this. Otherwise the withdrawal [carries the number of your last chat](${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L416-L418) and ties it to your deposit.`,
+    text: `Before you withdraw, choose New Chat, which bills your last chat. If the ETH amount under Balance details has not fallen, chat again and repeat this. A withdrawal before that bill [carries the number of your last chat](${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L416-L418) and ties it to your deposit.`,
   },
   {
     name: 'Withdraw',
-    text: `Withdraw before the deposit expires, about ${v.noteTtl} after you made it, even if the last chat is still unbilled. After that you can lose all of it.`,
+    text: `Withdraw before the deposit expires, about ${v.noteTtl} after you made it. After that you can lose all of it. If the app refuses because a chat is still unbilled, [build the withdrawal yourself](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-recovery.md) before then.`,
   },
 ]

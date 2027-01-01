@@ -40,7 +40,7 @@ The proofs that come with encrypted amounts rest on a trusted setup. Up to {{kms
 
 ### Recovery
 
-Your wallet's key is all you need to save. Every unwrap needs the signatures of {{kmsThreshold}} of the {{kmsSignerCount}} decryption operators. [Without them](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#unwrap-without-the-operators) the deposits stay locked until governance names new ones.
+Your wallet's key is all you need to save. Every unwrap needs the signatures of {{kmsThreshold}} of the {{kmsSignerCount}} decryption operators. [Without them](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#unwrap-without-the-operators) the deposits stay locked until governance names new ones. New operators cannot decrypt old balances.
 
 If Zama's relay stops, your own client can pay the Gateway itself. [One address](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zama-cw/verificationSteps-recovery.md#check-a-caller-paid-withdrawal) paid the Gateway itself and unwrapped 10 USDC. No released app offers this. The wallet that pays also signs every request. That publicly links all accounts it serves.
 

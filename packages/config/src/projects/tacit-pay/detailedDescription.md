@@ -37,7 +37,7 @@ Under Endpoints you can set your own node and another relay or none. A wallet th
 
 ### Recovery
 
-Save your key and two [proving files](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-recovery.md#sources-of-the-proving-key) (33 MB), since no withdrawal works without them. They cannot be made again. The page is stored on Ethereum.
+Save your account key, or the phrase of the wallet you sign in with, and two [proving files](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-recovery.md#sources-of-the-proving-key) (33 MB). No withdrawal works without them. The larger one, the proving key, cannot be made again. The page is stored on Ethereum.
 
 Any account can submit your proof. If another transaction lands first, the proof expires and the page makes a new one. You can sweep your own deposit addresses without a fee. [In a test without Tacit's servers](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-recovery.md) the page rebuilt a balance and withdrew it from another wallet.
 

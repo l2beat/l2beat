@@ -305,6 +305,6 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Release a late withdrawal',
-    text: 'If the money has not arrived after [an hour](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L106-L125), choose "Release it now". Pay the gas from a wallet no one can tie to you. The other choice, "Recover DAI", publishes your account.',
+    text: '"Release it now" appears once a proven withdrawal has waited [an hour](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L106-L125) for a relayer. Pay the gas from a wallet no one can tie to you. The other choice, "Recover DAI", publishes your account.',
   },
 ]

@@ -12,6 +12,8 @@ Desktop's recovery client pays your balance to an Ethereum address. The portal p
 
 The portal charges nothing. The relayer deducts [0.1 DAI](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/core/src/constants/index.ts#L542) from each refund. If you [send the refund from your own wallet](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#direct-refund-route), you pay the gas and that wallet becomes public. [One refund](https://etherscan.io/tx/0x06aa0bd57b2a4386c9f19ff9e34ca4959e3b934f522e5df79d78db0b1b856236) used 2.6 million gas. Desktop [calculates the cost it shows](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L857-L877) with about 1 million. We tested this route with a simulated wallet and did not refund a holder's note.
 
+Without Aztec Labs you need your passkey, the v5 archive, a saved contract list and a client of your own. We ran no whole refund this way.
+
 ### The v5 archive
 
 By default Aztec Labs' archive node answers your note lookups. You can [restore the v5 snapshot](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#restore-the-v5-snapshot) from Arweave and serve it on your computer instead. The change starts a fresh scan for the notes you held at the freeze.

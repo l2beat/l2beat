@@ -28,7 +28,7 @@ Vizor gives each swap [two hours](https://github.com/chainapsis/vizor-wallet/blo
 
 Save the secret passphrase of 24 words and the [birthday height](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/src/features/settings/screens/settings_seed_phrase_screen.dart#L1247) shown with it. Other Zcash wallets, such as [Zkool](https://github.com/hhanh00/zkool2/blob/7cb233f6/README.md?plain=1#L13), restore your normal address from them.
 
-Swap payouts go to one-time addresses, which those wallets do not find. Vizor finds them only through a [private query server](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/docs/near-swap-receiving.md?plain=1#L50) of Valar Group or Zcash Labs. If both stop, someone has to run the [public code](https://github.com/valargroup/wallet-pir) and you enter that server as Custom.
+Swap payouts go to one-time addresses, which those wallets do not find. Vizor finds them only through a [private query server](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/docs/near-swap-receiving.md?plain=1#L50) of Valar Group or Zcash Labs. If both stop, someone has to run the [public code](https://github.com/valargroup/wallet-pir) and you enter that server as Custom. After a restore, turn on Enhance swap privacy or run Check swap history, or such payouts [can stay missing](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/docs/near-swap-receiving.md?plain=1#L28).
 
 ### Network
 
