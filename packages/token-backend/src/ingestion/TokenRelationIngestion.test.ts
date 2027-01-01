@@ -527,17 +527,23 @@ describe(TokenRelationIngestion.name, () => {
     })
   })
 
-  it('does not advance the cursor when there are no new transfers', async () => {
+  it('does not advance the cursor when there are no new transfers, and logs that it ran', async () => {
     const set = mockFn().resolvesTo(undefined)
+    const forLogger = mockObject<Logger>({ info: mockFn().returns(undefined) })
 
     const ingestion = createIngestion({
       getAfterSerialId: mockFn().resolvesTo(emptyBatch()),
       set,
+      logger: mockObject<Logger>({ for: mockFn().returns(forLogger) }),
     })
 
     await ingestion.runOnce()
 
     expect(set).toHaveBeenCalledTimes(0)
+    // rules/tokendb/no-relation-ingestion-run-for-15m.json counts this message
+    expect(forLogger.info).toHaveBeenOnlyCalledWith(
+      'No new interop transfers to scan',
+    )
   })
 })
 
@@ -550,6 +556,7 @@ function createIngestion(opts: {
   historyInsert?: ReturnType<typeof mockFn>
   set?: ReturnType<typeof mockFn>
   transaction?: ReturnType<typeof mockFn>
+  logger?: Logger
 }) {
   const db = mockObject<Database>({
     interopTransfer: mockObject<Database['interopTransfer']>({
@@ -576,7 +583,7 @@ function createIngestion(opts: {
     }),
   })
 
-  return new TokenRelationIngestion(db, tokenDb, Logger.SILENT)
+  return new TokenRelationIngestion(db, tokenDb, opts.logger ?? Logger.SILENT)
 }
 
 function emptyBatch() {

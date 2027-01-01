@@ -14,10 +14,10 @@
   "params": {
     "searchConfiguration": {
       "query": {
-        "query": "parameters.error.keyword : \"Response timeout\"\n",
+        "query": "service.name.keyword : \"ErrorHandler\" and error.message.keyword : \"Response timeout\"",
         "language": "kuery"
       },
-      "index": "5a26f8e1-4d53-4461-98da-1662344a9b3e"
+      "index": "055dfd6d-1826-44ff-9b5f-c41b3e44ecac"
     },
     "timeField": "@timestamp",
     "searchType": "searchSource",

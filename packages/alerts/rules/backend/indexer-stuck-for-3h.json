@@ -15,9 +15,11 @@
         "FROM l2beat-production-*",
         "| WHERE message.keyword == \"Metrics\"",
         "  // Dune day waiters stay still for up to 4 days by design (gas-fees/days.ts settlesAt); the daily 30h rule covers them",
-        "  AND service.name.keyword NOT IN (\"GasFeesTipPayersIndexer\", \"GasFeesMempoolIndexer\")",
-        "| STATS min_current = MIN(parameters.current), max_current = MAX(parameters.current), min_delay = MIN(parameters.delay), logs = COUNT(*) BY service.name.keyword",
-        "| WHERE min_current == max_current AND min_delay > 0 AND logs >= 2"
+        "  AND service.name.keyword NOT IN (\"GasFeesDailyIndexer\", \"GasFeesTipPayersIndexer\", \"GasFeesMempoolIndexer\")",
+        "| STATS min_current = MIN(parameters.current), max_current = MAX(parameters.current), min_delay = MIN(parameters.delay), logs = COUNT(*), first_log = MIN(@timestamp), last_log = MAX(@timestamp) BY service.name.keyword",
+        "// Two failed updates a minute apart are not stuck: the height has to stay unchanged across logs at least 90 minutes apart.",
+        "// Not the whole 3 hours, as a stuck indexer retries as rarely as once an hour (Indexer.getInfiniteRetryStrategy).",
+        "| WHERE min_current == max_current AND min_delay > 0 AND logs >= 2 AND DATE_DIFF(\"minute\", first_log, last_log) >= 90"
       ]
     },
     "timeField": "@timestamp",

@@ -21,6 +21,6 @@
     "threshold": [1],
     "index": ["tokens-backend-*"],
     "timeField": "@timestamp",
-    "filterKuery": "service.name : \"TokenIngestionLoop\" and message.keyword : \"Token ingestion queue drain finished\""
+    "filterKuery": "service.name : \"TokenIngestionLoop\" and message.keyword : (\"Token ingestion queue drain finished\" or \"Token ingestion queue drain stopped at processing limit\")"
   }
 }

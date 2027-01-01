@@ -17,9 +17,14 @@
         "// Switched off on purpose (!privacy.liveFlows in FEATURES)? Disable this rule.",
         "FROM l2beat-production-*",
         "| WHERE service.name.keyword LIKE \"LivePrivacyFlowsLoop*\" AND message.keyword == \"Stored live flows\"",
-        "| EVAL chain = CASE(service.name.keyword LIKE \"*:base\", \"base\", \"ethereum\")",
-        "| STATS last_stored = MAX(@timestamp) BY chain",
-        "| WHERE last_stored < NOW() - 3 minutes"
+        "// No BY: grouped by chain, a chain that stored nothing in the whole window has no row, and the outage would stop matching after 24 h.",
+        "| STATS last_ethereum = MAX(@timestamp) WHERE service.name.keyword NOT LIKE \"*:base\", last_base = MAX(@timestamp) WHERE service.name.keyword LIKE \"*:base\"",
+        "| EVAL chain = [\"ethereum\", \"base\"]",
+        "| MV_EXPAND chain",
+        "| EVAL last_stored = CASE(chain == \"base\", last_base, last_ethereum)",
+        "| KEEP chain, last_stored",
+        "// No log at all is an outage on Ethereum, whose loop always runs. Base's loop may not be deployed, so Base counts only once it has stored in the window.",
+        "| WHERE last_stored < NOW() - 3 minutes OR (chain == \"ethereum\" AND last_stored IS NULL)"
       ]
     },
     "timeField": "@timestamp",

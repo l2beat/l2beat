@@ -21,7 +21,7 @@
     },
     "timeField": "@timestamp",
     "searchType": "searchSource",
-    "timeWindowSize": 3,
+    "timeWindowSize": 4,
     "timeWindowUnit": "h",
     "threshold": [3],
     "thresholdComparator": ">",
