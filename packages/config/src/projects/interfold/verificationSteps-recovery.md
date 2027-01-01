@@ -11,12 +11,12 @@ On 31 December 2026 we withdrew locked FOLD on a local fork of Ethereum from [bl
 
 ## Lock and withdraw
 
-Start the fork with `anvil --fork-url <RPC> --fork-block-number 26751900`. Impersonate a FOLD holder and send 1,000 FOLD to a fresh address. Make every call below from that address.
+The fork needs an RPC that serves old state, such as `https://gateway.tenderly.co/public/mainnet`. Start it with `anvil --fork-url <RPC> --fork-block-number 26751900`. Give a fresh address ETH with `cast rpc anvil_setBalance`. Send it 1,000 FOLD from a holder with `cast rpc anvil_impersonateAccount <holder>` and `cast send --unlocked --from <holder>`. Amounts have 18 decimals. Make every call below from that address.
 
 1. Call `approve(VotingEscrow, amount)` on FOLD and `createLock(amount)` on VotingEscrow. `lastLockId()` returns the number of the lock.
-2. Call `delegate(yourAddress)` on EscrowVotesAdapter. This activates the voting power.
+2. Call `delegate(yourAddress)` on EscrowVotesAdapter. This activates the voting power. The withdrawal works without it.
 3. Call `approve(VotingEscrow, lockId)` on VotingEscrowLockNFT. Without it the next call fails.
-4. Call `beginWithdrawal(lockId)` on VotingEscrow. An immediate `withdraw(lockId)` fails with `CannotExit()`.
+4. Call `beginWithdrawal(lockId)` on VotingEscrow. In a script, mine a block first with `cast rpc evm_mine`. An immediate `withdraw(lockId)` fails with `CannotExit()`.
 5. Move the time by 30 days with `evm_increaseTime`. Call `withdraw(lockId)` on VotingEscrow.
 
 The address holds 1,000 FOLD again.
@@ -27,7 +27,7 @@ VotingEscrow held 131 locks at this block. 39 of them had already requested the 
 
 ## Pauses
 
-Neither contract was paused at this block. We paused each one as VotingEscrowGovCore, the contract that holds the permission.
+VotingEscrow and EscrowVotesAdapter were not paused at this block. We paused each one as [VotingEscrowGovCore](https://etherscan.io/address/0x9e9617418DFb9E4daD00E2D1e8f21e214901989B), the contract that holds the permission.
 
 | Paused contract | `beginWithdrawal` | `withdraw` |
 | --- | --- | --- |

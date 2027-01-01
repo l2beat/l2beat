@@ -16,19 +16,21 @@ On 31 December 2026 we withdrew from the live pool on a local fork of Ethereum a
 
 The script withdraws WETH as ETH. For another token add `TOKEN=<token address>`. It takes account zero of the phrase. For another account add `INDEX=<number>` and use a new folder.
 
+To rehearse, fork Ethereum with `anvil --fork-url <RPC with old state> --fork-block-number 26752294`. Give an account ETH with `cast rpc anvil_setBalance`. Shield to your phrase with the second script below: `RPC=http://127.0.0.1:8545 KEY=<key of that account> node shield.cjs`.
+
 | Check on the fork | Result |
 | --- | --- |
 | Shield 1 ETH and 0.5 ETH to a new phrase | 1.49625 WETH credited after the fee |
-| Read all pool events since block 14,737,691 and build six trees | about nine minutes, 5 GB of memory |
+| Read all pool events since block 14,737,691 and build six trees | about nine minutes with our node, 43 minutes through a public RPC, 5 GB of memory |
 | Compare the root of every tree with the contract | equal |
 | Withdraw both notes with one proof to a fresh address | 1.492509375 ETH arrives, 560,812 gas |
 | Withdraw 249.375 USDC | 248.751563 USDC arrives |
 | Run again after the withdrawal | balance zero |
 | Hosts the script contacted, all others blocked | the local RPC |
 
-The proving files were in the folder `files` before the run. Without them the script fetches them, as a later run did, from [IPFS](https://gateway.pinata.cloud/ipfs/QmUsmnK4PFc7zDp2cmC4wBZxYLjNyRgWfs5GNcJJ2uLcpU/circuits/01x01/vkey.json). Set `IPFS` to use another gateway or your own node. On 31 December 2026 five IPFS nodes offered them. [ETHBEAT hosts a copy](https://trusted-setup-hosting.ethbeat.org/privacy/railgun/trusted_setup_railgun.zip) of the proving keys.
+The proving files were in the folder `files` before the run. Without them the script fetches them, as a later run did, from [IPFS](https://gateway.pinata.cloud/ipfs/QmUsmnK4PFc7zDp2cmC4wBZxYLjNyRgWfs5GNcJJ2uLcpU/circuits/01x01/vkey.json). Set `IPFS` to use another gateway or your own node. On 31 December 2026 five IPFS nodes offered them. [ETHBEAT hosts a copy](https://trusted-setup-hosting.ethbeat.org/privacy/railgun/trusted_setup_railgun.zip) of all proving files (2.2 GB). Copy its folders `trusted-setup/circuits` and `trusted-setup/prover` into `files`.
 
-A public RPC sees that you read the whole pool and which transaction you submit. Many refuse old logs. For one with a limit, set `STEP` to the number of blocks it allows. We did not run the script against a public RPC.
+A public RPC sees that you read the whole pool and which transaction you submit. Many refuse old logs. For one with a limit, set `STEP` to the number of blocks it allows. On 1 January 2027 a second run went through a fork of `https://gateway.tenderly.co/public/mainnet` with `STEP=1500`. PublicNode refused old logs.
 
 The library's own reader fails on the oldest event format, used until November 2022. The script reads these events itself. We did not withdraw a note from that time.
 
@@ -189,9 +191,39 @@ main().then(() => process.exit(0), (e) => { console.error(e); process.exit(1) })
 
 </details>
 
+<details>
+<summary>shield.cjs</summary>
+
+```js
+// Shields 1 ETH and 0.5 ETH to a phrase, for a rehearsal on a fork. Also 250 USDC if the account holds some.
+const { ethers } = require('ethers'); const E = require('@railgun-community/engine')
+const { RPC, PHRASE, KEY } = process.env
+const POOL='0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9', WETH='0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2', USDC='0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48'
+;(async()=>{
+ const engine = await E.RailgunEngine.initForWallet('shield', require('leveldown')(__dirname+'/db-shield'), {}, async()=>({}), async()=>[], async()=>true, async()=>({}), undefined)
+ const w = await engine.createWalletFromMnemonic(ethers.hexlify(ethers.randomBytes(32)).slice(2), PHRASE, 0)
+ console.log('address', w.getAddress())
+ const p = new ethers.JsonRpcProvider(RPC), s = new ethers.NonceManager(new ethers.Wallet(KEY, p))
+ const pool = new ethers.Contract(POOL, E.ABIRailgunSmartWallet, s)
+ const erc = (a)=>new ethers.Contract(a, ['function approve(address,uint256) returns (bool)','function deposit() payable','function balanceOf(address) view returns (uint256)'], s)
+ const shield = async (t, v) => {
+  await (await erc(t).approve(POOL, v)).wait()
+  const note = new E.ShieldNoteERC20(w.masterPublicKey, ethers.hexlify(ethers.randomBytes(16)).slice(2), v, t)
+  const req = await note.serialize(ethers.randomBytes(32), w.getViewingKeyPair().pubkey)
+  const r = await (await pool.shield([req])).wait(); console.log('shield', t, v, 'status', r.status, 'block', r.blockNumber)
+ }
+ await (await erc(WETH).deposit({ value: ethers.parseEther('1.5') })).wait()
+ await shield(WETH, ethers.parseEther('1')); await shield(WETH, ethers.parseEther('0.5'))
+ if (await erc(USDC).balanceOf(s.signer.address)) await shield(USDC, 250000000n)
+ process.exit(0)
+})().catch(e=>{console.error(e);process.exit(1)})
+```
+
+</details>
+
 ## Pay privately without the list
 
-This earlier replay covers a private payment and the withdrawal by its recipient. It uses a separate implementation of the wallet's note format.
+This earlier replay covers a private payment and the withdrawal by its recipient. It uses a separate implementation of the wallet's note format and needs code of your own. On 1 January 2027 a second run with @railgun-community/engine 9.9.1 gave the same result.
 
 ### Pin the inputs
 
@@ -199,7 +231,7 @@ Read Ethereum at [block 26,659,359](https://etherscan.io/block/26659359) on 18 D
 
 1. Read the [proxy](https://etherscan.io/address/0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9#readProxyContract) implementation slot, fees and `getVerificationKey(1,1)`. Check that the slot points to [RailgunSmartWallet](https://etherscan.io/address/0xD662C4B1F22AcEb0BEaCdf3A493De6f478686A0C#code).
 2. Copy the implementation’s runtime code to the proxy address on an empty Anvil chain, ID 31337. Copy [WETH](https://etherscan.io/address/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2#code) and the linked [two-input](https://etherscan.io/address/0xF5fE83643dd42d408c19B938866fA441C6c52563#code) and [three-input](https://etherscan.io/address/0xafd3fC0396f793B35e433BBE0E1160329BF0ABD3#code) hash libraries to their Ethereum addresses.
-3. Call `initializeRailgunLogic` on the local contract with test owner and treasury accounts. Set both fees to the observed 25 basis points, the NFT fee to zero and the verification key to the one read above.
+3. Call `initializeRailgunLogic(treasury, 25, 25, 0, owner)` on the local contract with two test accounts. The fees are the 25 basis points observed above. Then call `setVerificationKey(1, 1, key)` as owner with the key read above.
 4. Fetch the [01x01 proving files](https://github.com/triamazikamno/railgun-rust/blob/567b148795ae95d5ca4adf9fce755a17bf1eb816/crates/railgun-wallet/resources/metadata/artifact-cids.json). After Brotli decompression, compare each SHA-256 digest with the [wallet’s hashes](https://github.com/triamazikamno/railgun-rust/blob/567b148795ae95d5ca4adf9fce755a17bf1eb816/crates/railgun-wallet/resources/metadata/artifact-v2-hashes.json).
 
 ### Recover and spend each note
