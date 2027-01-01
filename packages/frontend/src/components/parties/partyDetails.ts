@@ -105,19 +105,21 @@ export function getPartyImprovements(
     }))
     const isNext = ({ powers }: PartyChange) =>
       powers.some(({ from }) => from === sentiment)
+    const next = changes.filter(isNext)
     return [
       {
         id,
         label,
         from: sentiment,
         to: getWorst(
-          cells.map((cell) =>
-            cell.sentiment === sentiment
-              ? (cell.improvement?.to ?? cell.sentiment)
-              : cell.sentiment,
+          cells.map(
+            ({ property, sentiment }) =>
+              next
+                .flatMap((change) => change.powers)
+                .find((power) => power.property === property)?.to ?? sentiment,
           ),
         ),
-        next: changes.filter(isNext),
+        next,
         later: changes.filter((change) => !isNext(change)),
       },
     ]

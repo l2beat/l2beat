@@ -87,6 +87,22 @@ describe(PartiesSection.name, () => {
     expect(servers?.later).toEqual([])
   })
 
+  it('moves a slice by everything that one change improves', () => {
+    const text = 'Move the notes to the device.'
+    const improvement = { to: 'good', text } as const
+    const [app] = getPartyImprovements({
+      ...parties,
+      slices: parties.slices.slice(1, 2).map((slice) => ({
+        ...slice,
+        cells: [
+          { ...low, property: 'privacy', sentiment: 'bad', improvement },
+          { ...low, property: 'safety', sentiment: 'warning', improvement },
+        ],
+      })),
+    })
+    expect([app?.from, app?.to]).toEqual(['bad', 'good'])
+  })
+
   it('lists each change once with every power it improves', () => {
     const html = renderSection()
     expect(html).toInclude(
