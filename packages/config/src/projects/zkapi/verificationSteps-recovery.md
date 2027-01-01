@@ -6,8 +6,8 @@ On 31 December 2026 we withdrew zkAPI deposits on local forks of Ethereum from b
 
 The deposit stays in the browser profile under the name `chat.openanonymity.ai`. While OA Chat's page loads, go straight to step 3. Steps 1 and 2 replace the page if that server is gone.
 
-1. Copy the browser profile. Serve a blank page over HTTPS on port 8443 of your computer: `openssl req -x509 -newkey rsa:2048 -nodes -keyout k.pem -out c.pem -days 1 -subj /CN=localhost`, then `openssl s_server -accept 8443 -key k.pem -cert c.pem -www`.
-2. Start Chromium with `--user-data-dir=<copy> --host-resolver-rules="MAP chat.openanonymity.ai 127.0.0.1:8443" --ignore-certificate-errors`. Open `https://chat.openanonymity.ai`.
+1. Close the browser and copy its user data folder. That is the parent of the "Profile Path" shown at `chrome://version`. Serve a blank page over HTTPS on port 8443 of your computer: `openssl req -x509 -newkey rsa:2048 -nodes -keyout k.pem -out c.pem -days 1 -subj /CN=localhost`, then `openssl s_server -accept 8443 -key k.pem -cert c.pem -www`.
+2. Start Chromium with `--user-data-dir=<copy> --host-resolver-rules="MAP chat.openanonymity.ai 127.0.0.1:8443" --ignore-certificate-errors`. If the profile path does not end in `Default`, add `--profile-directory=` with its last part. Open `https://chat.openanonymity.ai`.
 3. Open the console of the developer tools and run the lines below. Save the line from `{` to `}` as `state.json`. It holds deposit number, deposit secret, balance and the last signature. Keep it private, since the secret spends the deposit.
 
 ```js
@@ -27,7 +27,7 @@ The address you funded matters only for ETH left on it. Its key lies encrypted i
 
 ### Deposits made at openzk.app
 
-The app openzk.app uses the same vault and SDK. It did not load on 31 December 2026 and 1 January 2027. Its deposits lie under the name `https://openzk.app`.
+On 29 December 2026 the configuration of openzk.app named the same vault. It uses the same SDK. It did not load on 31 December 2026 and 1 January 2027. Its deposits lie under the name `https://openzk.app`.
 
 1. Open `https://openzk.app` in the browser you deposited with. The console of the developer tools also works on Cloudflare's error page.
 2. Run `await indexedDB.databases()`. The SDK's default name is `zkapi-browser-wallet-v1`.
@@ -188,7 +188,7 @@ process.exit(0)
 | Owner pauses before the escape starts | The escape fails |
 | Owner pauses after the escape starts | The escape pays out |
 
-With an open request the escape claims the balance from before that request. Open Anonymity can dispute it for 24 hours while its challenger runs. After a dispute the deposit is active again, but this state no longer works. Without a newer state it goes to the treasury after its expiry. The withdrawal also ties the unbilled chat to your deposit.
+With an open request the escape claims the balance from before that request. Open Anonymity can dispute it for 24 hours while its challenger runs. After a dispute the deposit is active again, but this state no longer works. Without a newer state anyone can send it to the treasury after its expiry. The withdrawal also ties the unbilled chat to your deposit.
 
 We did not test a balance that Open Anonymity signed after a chat. A fork cannot produce its signature.
 
