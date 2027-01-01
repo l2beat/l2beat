@@ -1,5 +1,199 @@
 # Recovery without a relayer
 
+## Withdraw with your phrase
+
+The script below takes ETH out of the ETH pool on Ethereum. It needs your recovery phrase and an Ethereum node. The approved list comes from an IPFS gateway, and the script checks it against Ethereum. It opens deposits made in Ambire and on the website, before and after the site's new keys of 19 March 2026. Other tokens and chains are not covered.
+
+Your node sees your IP address, the amount and the receiving account, already in the dry run. It does not learn which deposit is yours, because the script reads the whole pool. The gateway sees your IP address. The commands need a terminal on Linux or macOS. On Windows use WSL.
+
+1. Have your recovery phrase ready. If you used a wallet or a passkey on the website, download the phrase from its menu while the page is online. The phrase of an Ambire account opens the whole wallet.
+2. Install [Node.js](https://nodejs.org) 24. In an empty folder run
+   `npm i --prefix . --before=2026-12-31 --ignore-scripts @fatsolutions/privacy-pools-core-circuits@1.0.5 snarkjs@0.7.5 ethers@6.14.3 poseidon-lite@0.3.0 @zk-kit/lean-imt@2.2.4`.
+   Leave the versions as they are, also if npm suggests `npm audit fix`.
+3. Save the script there as `exit.mjs`.
+4. Run `read -rs PHRASE; export PHRASE`, type the phrase and press Enter. Nothing shows while you type.
+5. Run `RPC=https://public-eth.nownodes.io STEP=200000 node exit.mjs`. After about two minutes it lists your deposits. Your own node works too if it keeps old logs.
+6. Make a new account and send it 0.002 ETH for gas. The withdrawal goes to it. Whoever funds the account can link it to you. Run `read -rs GAS_KEY; export GAS_KEY` and enter its private key.
+7. Repeat step 5 with `AMOUNT=0.1` in front. The script makes the proof and shows the gas cost. It also counts how many earlier withdrawals had exactly this amount. Take one that many others took, such as 0.1 or 1.
+8. Check the amount. Repeat with `SEND=1` in front as well. Once it prints "sent", look the transaction up before you run anything again.
+
+Use a new account for each withdrawal and leave days between them. Two withdrawals that add up to your deposit point to it. Without `AMOUNT` the script takes all that is left of one deposit, an amount that few others have.
+
+- **Several deposits**: `DEPOSIT=<number>` picks one from the list.
+- **SHARES ITS KEY**: Two deposits have the same key. Only one of them can leave, and the other is then lost. Pick the most valuable with `DEPOSIT`.
+- **Not approved**: `RAGEQUIT=1` with the private key of the depositing address as `GAS_KEY` takes the deposit back in public. Everyone sees which deposit it was.
+- **No list**: `LIST=<file>` reads the approved list from a file. Only the latest one works.
+
+To rehearse with your real deposits, install [Foundry](https://getfoundry.sh) and run `anvil --fork-url <your node>`. Give the new account ETH with `cast rpc anvil_setBalance <address> 0x56BC75E2D63100000` and use `RPC=http://127.0.0.1:8545`.
+
+<details>
+<summary>exit.mjs</summary>
+
+```js
+// Takes ETH out of Privacy Pools v1 with the recovery phrase, an Ethereum RPC and the public list of approved deposits.
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { setTimeout as sleep } from 'node:timers/promises'
+import { LeanIMT } from '@zk-kit/lean-imt'
+import { ethers, formatEther as eth } from 'ethers'
+import { poseidon1, poseidon2, poseidon3 } from 'poseidon-lite'
+import * as snarkjs from 'snarkjs'
+
+const { PHRASE, RPC, GAS_KEY, AMOUNT, DEPOSIT, RAGEQUIT, SEND, LIST, STEP = '10000', GATEWAY = 'https://ipfs.filebase.io/ipfs/ https://gateway.pinata.cloud/ipfs/ https://ipfs.orbitor.dev/ipfs/' } = process.env
+const [POOL, START] = ['0xF241d57C6DebAe225c0F2e6eA1529373C9A9C9fB', 22153707] // the ETH pool on Ethereum and its first block
+const ENTRYPOINT = '0x6818809EefCe719E480a7526D76bD3e561526b46'
+const SCOPE = 4916574638117198869413701114161172350986437430914933850166949084132905299523n // the pool's identifier
+const FIELD = 21888242871839275222246405745257275088548364400416034343698204186575808495617n
+const FILES = new URL('./node_modules/@fatsolutions/privacy-pools-core-circuits/artifacts/', import.meta.url)
+const SHA256 = { // as in 0xbow's SDK 1.5.0
+  'withdraw.wasm': '36cda22791def3d520a55c0fc808369cd5849532a75fab65686e666ed3d55c10', 'withdraw.zkey': '2a893b42174c813566e5c40c715a8b90cd49fc4ecf384e3a6024158c3d6de677',
+  'commitment.wasm': '254d2130607182fd6fd1aee67971526b13cfe178c88e360da96dce92663828d8', 'commitment.zkey': '494ae92d64098fda2a5649690ddc5821fcd7449ca5fe8ef99ee7447544d7e1f3',
+}
+const stop = (why) => { console.log(why); process.exit(1) }
+process.on('uncaughtException', (error) => stop(`Stopped: ${error.shortMessage ?? error.message}. ${error.error?.message ?? ''}`)) // no keys in error messages
+const phrase = (PHRASE ?? '').replace(/[,\s]+/g, ' ').trim()
+if (!RPC || !ethers.Mnemonic.isValidMnemonic(phrase)) stop('Set RPC and PHRASE. If both are set, a word of the phrase is wrong, missing or in the wrong place.')
+const wanted = AMOUNT ? ethers.parseEther(Number(AMOUNT) > 0 ? AMOUNT : stop('AMOUNT must be a number above zero, like 0.1.')) : 0n
+const rpc = new ethers.JsonRpcProvider(RPC, 1, { staticNetwork: true })
+const payer = GAS_KEY && (/^(0x)?[0-9a-f]{64}$/i.test(GAS_KEY.trim()) ? new ethers.Wallet(GAS_KEY.trim(), rpc) : stop('GAS_KEY is not a private key.'))
+const entrypoint = new ethers.Contract(ENTRYPOINT, ['function latestRoot() view returns (uint256)'], rpc)
+const pool = new ethers.Contract(POOL, [
+  'event Deposited(address indexed depositor, uint256 commitment, uint256 label, uint256 value, uint256 precommitment)',
+  'event Withdrawn(address indexed processooor, uint256 value, uint256 spentNullifier, uint256 newCommitment)',
+  'event Ragequit(address indexed ragequitter, uint256 commitment, uint256 label, uint256 value)',
+  'event LeafInserted(uint256 index, uint256 leaf, uint256 root)',
+  'event RootUpdated(uint256 root, string cid, uint256 timestamp)', // the Entrypoint emits this one
+  'function currentRoot() view returns (uint256)',
+  'function withdraw(tuple(address processooor, bytes data) withdrawal, tuple(uint256[2] pA, uint256[2][2] pB, uint256[2] pC, uint256[8] pubSignals) proof)',
+  'function ragequit(tuple(uint256[2] pA, uint256[2][2] pB, uint256[2] pC, uint256[4] pubSignals) proof)',
+], payer || rpc)
+// Reads the whole history of the pool, so the RPC does not learn which deposit is yours.
+const last = await rpc.getBlockNumber()
+const events = { Deposited: [], Withdrawn: [], Ragequit: [], LeafInserted: [], RootUpdated: [] }
+const read = (range, tries = 5) => rpc.getLogs(range).catch((error) => (tries ? sleep(3000).then(() => read(range, tries - 1)) : stop(`\nThe RPC refuses: ${error.error?.message ?? error.shortMessage}. Try a smaller STEP or another RPC.`)))
+for (let fromBlock = START; fromBlock <= last; fromBlock += Number(STEP)) {
+  const toBlock = Math.min(fromBlock + Number(STEP) - 1, last)
+  process.stderr.write(`\rReading the history of the pool: ${Math.round(((toBlock - START) / (last - START)) * 100)} %${toBlock === last ? '\n' : ''}`)
+  for (const log of await read({ address: [POOL, ENTRYPOINT], topics: [Object.keys(events).map((name) => pool.interface.getEvent(name).topicHash)], fromBlock, toBlock })) {
+    const { name, args } = pool.interface.parseLog(log)
+    events[name].push({ ...args.toObject(), block: log.blockNumber })
+  }
+}
+const newTree = (leaves) => new LeanIMT((a, b) => poseidon2([a, b]), leaves)
+const state = newTree(events.LeafInserted.map(({ leaf }) => leaf))
+if (state.root !== (await pool.currentRoot({ blockTag: last }))) stop('The events do not match the pool. Run again, or use another RPC.')
+
+// Ethereum holds the root and the IPFS identifier of the approved list. The list itself comes from a file or a gateway.
+let approved
+const { cid } = events.RootUpdated.at(-1)
+for (const source of LIST ? [LIST] : GATEWAY.split(' ').map((gateway) => gateway + cid)) {
+  try {
+    const text = LIST ? readFileSync(LIST, 'utf8') : await (await fetch(source, { signal: AbortSignal.timeout(60_000) })).text()
+    const tree = newTree(JSON.parse(text)[0].map(BigInt))
+    if (tree.root !== (await entrypoint.latestRoot())) throw new Error('not the latest list')
+    approved = tree
+    break
+  } catch (error) { console.log(`No approved list from ${source}: ${error.message.slice(0, 60)}`) }
+}
+if (!approved) console.log('A private exit needs the list. Try later, another GATEWAY or a LIST file.')
+
+// Each kind of account turns the phrase into a nullifier and a secret per note.
+// Part 0 is the deposit, part 1 is what its first withdrawal left in the pool, and so on.
+const wallet = (path) => ethers.HDNodeWallet.fromPhrase(phrase, '', path)
+const keys = [0, 1].map((account) => BigInt(wallet(`m/44'/60'/${account}'/0/0`).privateKey))
+const website = (masters) => (number, part, label) => masters.map((key) => poseidon3(part ? [key, label, part - 1] : [key, SCOPE, number]))
+const recent = website(keys.map((key) => poseidon1([key])))
+const old = website(keys.map((key) => poseidon1([BigInt(Number(key))]))) // keys of the website until 19 March 2026
+const signer = wallet("m/28784'/1'/0'").signingKey
+const domain = { name: 'PrivacyPools Keychain', version: '1', chainId: 1, verifyingContract: ENTRYPOINT, salt: ethers.id('privacypools') }
+const types = { PrivacyPoolNote: [{ name: 'depositIndex', type: 'uint64' }, { name: 'secretIndex', type: 'uint64' }] }
+const ambire = (depositIndex, secretIndex) => {
+  const { r, s } = signer.sign(ethers.TypedDataEncoder.hash(domain, types, { depositIndex, secretIndex }))
+  return ['nullifier', 'salt'].map((tag) => BigInt(ethers.dataSlice(ethers.keccak256(ethers.concat([ethers.toUtf8Bytes(tag), r, s])), 0, 31)))
+}
+
+// Finds the deposits of the phrase and follows each through its withdrawals.
+const spent = new Map(events.Withdrawn.map((withdrawal) => [withdrawal.spentNullifier, withdrawal]))
+const exited = new Set(events.Ragequit.map(({ label }) => label))
+const mine = []
+for (const [name, kind] of Object.entries({ 'website since 19 March 2026': recent, 'website before 19 March 2026': old, Ambire: ambire })) {
+  for (let number = 0, missed = 0; missed < 50; number++, missed++) {
+    const precommitment = poseidon2(kind(number, 0))
+    const twins = events.Deposited.filter((other) => other.precommitment === precommitment) // They share one key, so only one can leave.
+    for (const deposit of twins) {
+      missed = -1
+      const secretsOf = (note) => note.kind(number, note.part, deposit.label)
+      let [note, left, parts] = [{ kind, part: 0 }, deposit.value, 0]
+      for (let used; note && (used = spent.get(poseidon1([secretsOf(note)[0]]))); ) {
+        left -= used.value
+        parts++
+        // A withdrawal can move a deposit to another kind, so each kind is tried.
+        const options = [recent, old, ambire].flatMap((kind) => Array.from({ length: parts }, (_, i) => ({ kind, part: i + 1 })))
+        note = options.find((option) => poseidon3([left, deposit.label, poseidon2(secretsOf(option))]) === used.newCommitment)
+      }
+      if (exited.has(deposit.label) || (twins.length > 1 && (!note || (!parts && twins.some(({ label }) => exited.has(label)))))) left = 0n
+      const twin = twins.length > 1 && !parts && left > 0n
+      // The rest of a withdrawal gets the next secrets. An old deposit moves to the recent kind, as on the website.
+      const next = note && secretsOf(note.kind === old ? { kind: recent, part: 1 } : { ...note, part: note.part + 1 })
+      const status = left === 0n ? 'empty' : !note ? 'spent with other keys' : !approved ? 'approval unknown' : approved.has(deposit.label) ? 'approved' : 'NOT approved'
+      mine.push({ ...deposit, left, parts, status, twin, secrets: note && secretsOf(note), next })
+      console.log(`${mine.length}. ${eth(deposit.value)} ETH from ${deposit.depositor} in block ${deposit.block} (${name}): ${eth(left)} ETH left, ${status}${twin ? ', SHARES ITS KEY' : ''}`)
+    }
+  }
+}
+if (!DEPOSIT && mine.some(({ twin }) => twin)) stop('Of the deposits that share a key only one can leave. The first you touch makes the others worthless. Choose the most valuable with DEPOSIT.')
+if (!mine.length || !payer) stop(mine.length ? 'Add GAS_KEY to withdraw.' : 'This phrase has no deposit in the ETH pool.')
+const usable = mine.filter((note, i) => note.left > 0n && note.secrets && (!DEPOSIT || i + 1 === Number(DEPOSIT)))
+async function prove(circuit, input) {
+  const [wasm, zkey] = [`${circuit}.wasm`, `${circuit}.zkey`].map((file) => {
+    const bytes = readFileSync(new URL(file, FILES))
+    return createHash('sha256').update(bytes).digest('hex') === SHA256[file] ? bytes : stop(`${file} is not the file of Privacy Pools.`)
+  })
+  const { proof, publicSignals } = await snarkjs.groth16.fullProve(input, wasm, zkey)
+  return JSON.parse(`[${await snarkjs.groth16.exportSolidityCallData(proof, publicSignals)}]`)
+}
+async function submit(method, ...args) {
+  const gasLimit = ((await pool[method].estimateGas(...args)) * 3n) / 2n // Runs the whole call, so a wrong proof fails here. Half more, as others can add to the tree first.
+  const [{ maxFeePerGas }, balance] = await Promise.all([rpc.getFeeData(), rpc.getBalance(payer.address)])
+  const cost = gasLimit * maxFeePerGas
+  console.log(`${method} passes. Gas costs at most ${eth(cost)} ETH, ${payer.address} holds ${eth(balance)} ETH.`)
+  if (SEND !== '1' || balance < cost) stop(`Nothing sent. ${balance < cost ? 'This account needs more ETH for gas.' : 'Repeat with SEND=1.'}`)
+  const sent = await pool[method](...args, { gasLimit })
+  console.log(`sent ${sent.hash}. Look it up before you repeat this command, which would take out more.`)
+  console.log(`status ${(await sent.wait()).status}. The ETH is now at ${payer.address}.`)
+}
+if (RAGEQUIT === '1') {
+  console.log('Public exit. Only the depositing address can send it, and everyone sees which deposit the money came from.')
+  const note = usable.find(({ depositor }) => depositor === payer.address) ?? stop(`${payer.address}, the address of GAS_KEY, made no deposit here that still holds ETH.`)
+  if (note.parts) console.log('It also shows that the last withdrawal from this deposit was yours.')
+  await submit('ragequit', await prove('commitment', { value: note.left, label: note.label, nullifier: note.secrets[0], secret: note.secrets[1] }))
+} else {
+  if (events.Deposited.some(({ depositor }) => depositor === payer.address)) stop('GAS_KEY belongs to a depositing address. Use a fresh account, or RAGEQUIT=1 for a public exit.')
+  if (events.Withdrawn.some(({ processooor }) => processooor === payer.address)) console.log('Warning: this account took a withdrawal before. Everyone sees that both belong together.')
+  const note = usable.find(({ status, left }) => status === 'approved' && left >= wanted) ?? stop('No approved deposit holds this amount.')
+  const amount = wanted || note.left
+  const crowd = events.Deposited.filter(({ label, value }) => value >= amount && approved.has(label) && !exited.has(label)).length
+  console.log(`Private exit of ${eth(amount)} ETH from deposit ${mine.indexOf(note) + 1}. You hide among at most ${crowd} deposits. ${events.Withdrawn.filter(({ value }) => value === amount).length} earlier withdrawals had exactly this amount.`)
+  const withdrawal = [payer.address, '0x'] // the pool pays the account that sends the proof
+  const context = BigInt(ethers.keccak256(ethers.AbiCoder.defaultAbiCoder().encode(['tuple(address, bytes)', 'uint256'], [withdrawal, SCOPE]))) % FIELD
+  const inState = state.generateProof(state.indexOf(poseidon3([note.left, note.label, poseidon2(note.secrets)])))
+  const inList = approved.generateProof(approved.indexOf(note.label))
+  const pad = ({ siblings }) => Array.from({ length: 32 }, (_, i) => siblings[i] ?? 0n)
+  await submit('withdraw', withdrawal, await prove('withdraw', {
+    withdrawnValue: amount, context, label: note.label, existingValue: note.left, existingNullifier: note.secrets[0], existingSecret: note.secrets[1],
+    newNullifier: note.next[0], newSecret: note.next[1], stateRoot: state.root, stateTreeDepth: 32, stateIndex: inState.index, stateSiblings: pad(inState),
+    ASPRoot: approved.root, ASPTreeDepth: 32, ASPIndex: inList.index, ASPSiblings: pad(inList),
+  }))
+}
+process.exit(0)
+```
+
+</details>
+
+On 1 January 2027 we tested the script on a fork from block 26,755,958 with new deposits in the pool. Website keys from before and after 19 March and Ambire keys each withdrew a part. The website's own code found the same rest. A public exit and a pair of deposits with one key worked as described. The script asked no server of 0xbow. Only the list on public gateways and the history at the public node were tested against the live network.
+
+## What the proofs of this page cover
+
 These checks cover an approved ETH deposit in Privacy Pools v1. Ambire 7.3.2 [selects the signature scheme and 0xbow’s list service](https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/src/controllers/privacyPools/protocolRegistry.ts#L94-L115). Its [history reader](https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/src/libs/privacyPools/dataService.ts#L45-L85) can fall back to Ethereum logs.
 
 ## Both trees on Ethereum
