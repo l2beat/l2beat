@@ -37,7 +37,7 @@ A reader of the explorer knows that a swap back came from Vizor. Anyone who hold
 
 The same explorer lists [Zodl's swaps](https://explorer.near-intents.org/?referral=zodl). On 1 January 2027 we read all 53,855 completed ones from 29 July to 31 December 2026.
 
-1. Keep swaps into ZEC of at least 0.2. There were 9,736.
+1. Keep swaps into ZEC of at least 0.2 that name a sender. There were 9,736.
 2. Count the distinct senders. There were 4,646. Leave out the 428 that got at least 90% back at the same address, which leaves 4,218.
 3. Count ten Bitcoin, Litecoin, Dogecoin or Dash addresses as one user. There were 1,271. About 3,070 users remain.
 

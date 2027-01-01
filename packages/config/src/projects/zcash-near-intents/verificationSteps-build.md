@@ -35,12 +35,13 @@ The nine second copies of app libraries in `usr/lib` are identical too. We did n
 
 ## Rebuild Zodl's wallet library
 
-Zodl 3.25.1 for Android takes one part prebuilt, the library `libzcashwalletsdk.so` with the keys and the sync. On 1 January 2027 we built it from [zodl-android-wallet-sdk v9.2.0](https://github.com/zodl-inc/zodl-android-wallet-sdk/tree/b369c6c8acf58e8d7bc9f90f0cb6dced6b72aa77), commit `b369c6c8acf58e8d7bc9f90f0cb6dced6b72aa77`. Upstream starts cargo through Gradle. We made the same call without Gradle:
+Zodl 3.25.1 for Android takes the library `libzcashwalletsdk.so`, with the keys and the sync, prebuilt. On 1 January 2027 we built it from [zodl-android-wallet-sdk v9.2.0](https://github.com/zodl-inc/zodl-android-wallet-sdk/tree/b369c6c8acf58e8d7bc9f90f0cb6dced6b72aa77), commit `b369c6c8acf58e8d7bc9f90f0cb6dced6b72aa77`. Upstream starts cargo through Gradle. We made the same call without Gradle:
 
 ```sh
 # in rust:1.99.1-bookworm@sha256:e6f2cff35d0f309acf8433b4f05878ed77092602c5065cc81801177da0bb3a9c
 # with CARGO_HOME=/home/runner/.cargo, since the library holds that path
 # NDK: android-ndk-r27-linux.zip from Google, unpacked. WRAPPER: linker-wrapper.sh and .py from rust-android-gradle 0.9.6
+export ANDROID_NDK=$NDK ANDROID_NDK_HOME=$NDK ANDROID_NDK_ROOT=$NDK; chmod +x $WRAPPER/linker-wrapper.sh
 git clone https://github.com/zodl-inc/zodl-android-wallet-sdk && cd zodl-android-wallet-sdk
 git checkout b369c6c8acf58e8d7bc9f90f0cb6dced6b72aa77 && cd backend-lib
 rustup target add aarch64-linux-android && cargo fetch --locked
@@ -53,7 +54,7 @@ env CARGO_NDK_MAJOR_VERSION=27 CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$WRAPPE
 $B/llvm-strip --strip-unneeded -o libzcashwalletsdk.so target/$T/release/libzcashwalletsdk.so
 ```
 
-For armv7 use the target `armv7-linux-androideabi` and the compiler `armv7a-linux-androideabi27-clang`. Both libraries equal those in the released APK:
+For armv7 use the target `armv7-linux-androideabi`, the compiler `armv7a-linux-androideabi27-clang` and the variable `CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER`. Both libraries equal those in the released APK:
 
 | File | SHA-256 |
 | --- | --- |
@@ -61,7 +62,7 @@ For armv7 use the target `armv7-linux-androideabi` and the compiler `armv7a-linu
 | `lib/arm64-v8a/libzcashwalletsdk.so`, released and rebuilt | `b27b35b5aa98d68fb1675b227a5211d8f119c823c0ab879a67a27b75240d95a8` |
 | `lib/armeabi-v7a/libzcashwalletsdk.so`, released and rebuilt | `5d6be157ce009f147d92fe2755b4b071eedb442a3a0f89c7c6aceae669f9340c` |
 
-[F-Droid](https://f-droid.org/packages/co.electriccoin.zcash.foss/) builds each release again and publishes it only if it equals the file on GitHub. On 1 January 2027 its newest was 3.25.0. Its file equals GitHub's, SHA-256 `765eea98b473e5fc791820aeef7f442f0f89e567a26eefa7b7f3e534bbad41a7`, and holds the same `libzcashwalletsdk.so`. We did not rebuild the rest of 3.25.1. Two more libraries come prebuilt: Keystone's `libur_registry_ffi.so`, for hardware wallets, and the camera's barcode reader.
+[F-Droid](https://f-droid.org/packages/co.electriccoin.zcash.foss/) rebuilds releases and publishes one only if it equals the file on GitHub. On 1 January 2027 its newest was 3.25.0. Its file equals GitHub's, SHA-256 `765eea98b473e5fc791820aeef7f442f0f89e567a26eefa7b7f3e534bbad41a7`, and holds the same `libzcashwalletsdk.so`. We did not rebuild the rest of 3.25.1. Five more libraries come prebuilt: Keystone's `libur_registry_ffi.so`, for hardware wallets, the camera's barcode reader and three from AndroidX.
 
 ## The contracts on NEAR
 

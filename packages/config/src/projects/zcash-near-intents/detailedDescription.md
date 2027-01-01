@@ -22,11 +22,11 @@ NEAR Intents [warns](https://docs.near-intents.org/integration/distribution-chan
 
 ### Swap back with Zodl
 
-Swapping back from Zodl, another Zcash wallet, hides you among [about 3,000 users](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-anonymity.md#zodls-swaps-in-the-public-explorer) instead of 390. Only Intents Technology then handles both swaps.
+Swapping back from Zodl, another Zcash wallet, hides you among [about 3,000 users](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zcash-near-intents/verificationSteps-anonymity.md#zodls-swaps-in-the-public-explorer) instead of 390. Only one server, Intents Technology's, then handles both swaps. We have not tried it with funds.
 
-Open Zodl for Android in airplane mode, create a wallet and enable Tor Protection under Advanced Settings. Then go online, send your ZEC from Vizor to the Zcash Shielded Address and wait for days. Swap back under Swap.
+Open Zodl for Android in airplane mode, create a wallet and save Tor Protection as enabled under Advanced Settings. Go online, send your ZEC from Vizor to the Zcash Shielded Address and wait for days. Swap back under Swap.
 
-The ratings leave this route out. The bridge can publish a refund address of your Zodl wallet. Breaking the curve Pallas would show what that wallet received.
+The ratings leave this route out. Zodl's server can make the wallet send more ZEC than it shows. The bridge can publish a refund address of your Zodl wallet. Breaking the curve Pallas then shows what that wallet received.
 
 ### Swap addresses
 
