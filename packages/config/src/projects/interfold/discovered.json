@@ -4447,11 +4447,11 @@
         },
         "randomnessProvider": {
           "severity": "HIGH",
-          "description": "Contract that supplies the asynchronous sortition entropy for committee selection. Automatically reset to zero, which disables new E3 requests, if a randomness request expires without a usable response (circuit breaker). Replacing it requires paused requests, no outstanding committees, and that the new provider names this registry as its only requester.",
+          "description": "Contract that supplies the asynchronous sortition entropy for committee selection. If a randomness request expires without a usable response, only a warning flag is set and new E3 requests stay possible. Replacing it requires paused requests, no outstanding committees, and that the new provider names this registry as its only requester.",
           "type": "CODE_CHANGE"
         },
         "randomnessDegraded": {
-          "description": "Whether the randomness circuit breaker has tripped, which blocks new E3 requests until governance resets the provider.",
+          "description": "Whether a randomness request has expired without a usable response. The flag is a warning and stops nothing.",
           "type": "RISK_PARAMETER"
         },
         "randomnessRequestTimeout": {

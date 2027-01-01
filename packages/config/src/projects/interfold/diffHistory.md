@@ -1,3 +1,34 @@
+Generated with discovered.json: 0x8a0b71469aaece955c573766c1f8f77695756544
+
+# Diff at Fri, 01 Jan 2027 09:21:16 GMT:
+
+- id: 5fc7b73b
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@cdd6c12618b917a9ba52d5bc9bc8bffafabf6d26 block: 1798555585
+- current timestamp: 1798555585
+
+## Description
+
+No onchain change. A late random number sets a warning flag and does not stop new votes.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1798555585 (main branch discovery), not current.
+
+```diff
+    contract CiphernodeRegistry (eth:0xC927A5B2d8F68697bC28C0670df05178c93df2d7) [interfold/CiphernodeRegistry] {
+    +++ description: Registry of ciphernodes and E3 committees. It performs ticket-weighted committee selection (admitting at most one operator key per bond owner, and only when the BondingRegistry counts at least as many distinct active bond owners as the committee size), records DKG (distributed key generation) proof anchors and the committee public key (to which cyphertexts can be encrypted), and tracks committee viability. Sortition entropy is supplied asynchronously by a governance-set randomness provider.
+      fieldMeta.randomnessProvider.description:
+-        "Contract that supplies the asynchronous sortition entropy for committee selection. Automatically reset to zero, which disables new E3 requests, if a randomness request expires without a usable response (circuit breaker). Replacing it requires paused requests, no outstanding committees, and that the new provider names this registry as its only requester."
++        "Contract that supplies the asynchronous sortition entropy for committee selection. If a randomness request expires without a usable response, only a warning flag is set and new E3 requests stay possible. Replacing it requires paused requests, no outstanding committees, and that the new provider names this registry as its only requester."
+      fieldMeta.randomnessDegraded.description:
+-        "Whether the randomness circuit breaker has tripped, which blocks new E3 requests until governance resets the provider."
++        "Whether a randomness request has expired without a usable response. The flag is a warning and stops nothing."
+    }
+```
+
 Generated with discovered.json: 0x5c13cbd92b75fbd68ecf47a5fa11342a22d9ef47
 
 # Diff at Tue, 22 Dec 2026 08:14:25 GMT:
