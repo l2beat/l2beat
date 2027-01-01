@@ -4,6 +4,7 @@ import compact from 'lodash/compact'
 import {
   getPartyHolder,
   getPartyImprovements,
+  getPartyStep,
   IMPROVEMENTS,
   PARTY_PROPERTIES,
   PARTY_RATING_LINK,
@@ -186,8 +187,11 @@ export function renderParties(
 }
 
 function renderImprovements(parties: ProjectParties) {
-  const changes = getPartyImprovements(parties).flatMap((role) =>
-    [...role.next, ...role.later].map(({ powers, text, start }) => {
+  const changes = getPartyImprovements(parties).flatMap((role) => [
+    ...(role.from === role.to
+      ? []
+      : [`**${role.label}:** ${getPartyStep(role)}`]),
+    ...[...role.next, ...role.later].map(({ powers, text, start }) => {
       const colours = powers.map(
         ({ property, from, to }) =>
           `${PARTY_PROPERTIES[property]} (${from} to ${to})`,
@@ -195,7 +199,7 @@ function renderImprovements(parties: ProjectParties) {
       const change = `**${role.label}** ${colours.join(', ')}: ${text}`
       return start ? `${IMPROVEMENTS.start}: ${change}` : change
     }),
-  )
+  ])
   if (changes.length === 0) return ''
   return joinBlocks([
     `**${IMPROVEMENTS.title}**`,

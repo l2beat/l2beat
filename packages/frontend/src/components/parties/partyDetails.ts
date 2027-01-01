@@ -141,6 +141,17 @@ function getMilestones(parties: ProjectParties): PartyMilestone[] {
   })
 }
 
+/** Says whether one change moves the slice or all under `next` are needed. */
+export function getPartyStep({
+  to,
+  next,
+}: Pick<PartyMilestone, 'to' | 'next'>): string {
+  const colour = to === 'good' ? 'green' : 'yellow'
+  return next.length === 1
+    ? `This change turns the slice ${colour}.`
+    : `Together these changes turn the slice ${colour}.`
+}
+
 const WORST_FIRST: PartySentiment[] = [
   'bad',
   'warning',
