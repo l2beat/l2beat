@@ -104,11 +104,6 @@ export function privacyBoostParties(v: {
             checked: '2026-12-31',
           },
           {
-            title: 'A forced withdrawal publishes account and notes',
-            url:
-              PROTOCOL + 'contracts/src/interfaces/IPrivacyBoost.sol#L582-L591',
-          },
-          {
             title: 'Forced withdrawal on a fork with a saved proving key',
             url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-recovery.md',
             checked: '2026-12-31',

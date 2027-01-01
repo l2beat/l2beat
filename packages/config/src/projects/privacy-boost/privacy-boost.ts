@@ -78,6 +78,10 @@ const auditorCount = discovery.getContractValue<string[]>(
   'AuditGateway',
   'getAllAuditors',
 ).length
+assert(
+  auditorCount === 0,
+  'The Keyholders cell says that no auditor is appointed',
+)
 // The pool's publicGiftExit verifies with the single-gift key (param 1),
 // relay-settled gift epochs with the padded three-slot key (param 3).
 const giftKeys = discovery.getContractValue<number[]>(
