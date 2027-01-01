@@ -173,6 +173,12 @@ export function getPrivacyMethodologySections() {
         "Its client's source and node list are public.",
       ]),
       'We call a route decentralised if no two operators or hosting companies together control both ends of more than 10% of connections.',
+      // A raw heading, since markdown headings render without an id to link.
+      `<h3 id="${PRIVACY_ROUTES_ANCHOR}">Routes</h3>`,
+      'These routes pass the checks above, including decentralisation.',
+      toolList('route'),
+      heading(2, 'Tools'),
+      toolList('tool'),
     ]),
 
     // A raw heading, since markdown headings render without an id to link.
@@ -182,6 +188,7 @@ export function getPrivacyMethodologySections() {
       bulletList([
         '**Fresh address**: Exit to an address with no history and no public link to you. Use a new one for every exit. Keep it in a separate wallet app with its own seed.',
         '**Relayers**: Let a relayer submit the exit. The receiving address needs no gas from a wallet you own.',
+        `**IP address**: Use [Tor Browser](#${PRIVACY_TOOLS.torBrowser.anchor}) for a website and a [route](#${PRIVACY_ROUTES_ANCHOR}) that covers all traffic for a native app.`,
         '**Timing**: Wait a random time before you withdraw.',
         '**Sessions**: Start a new session for each step. It forgets your settings, so enter your own node and other endpoints again. In Tor Browser, use New Identity. With a system-wide route, reconnect for a different exit and open a new private browsing session.',
         '**Wallet in Tor Browser**: Keep only the account you need for this step. If you use WalletConnect, the phone needs its own IP-hiding route.',
@@ -189,12 +196,6 @@ export function getPrivacyMethodologySections() {
         '**Own node**: Use an IP-hiding route for submissions or run the node behind one.',
         `**App delivery**: A public IPFS gateway can substitute other code. With [IPFS Desktop](#${PRIVACY_TOOLS.ipfsDesktop.anchor}), open http://localhost:8080/ipfs/ followed by the hash. To compare the hash of a download, run \`sha256sum\` on Linux, \`shasum -a 256\` on macOS or \`certutil -hashfile <file> SHA256\` on Windows.`,
       ]),
-      // A raw heading, since markdown headings render without an id to link.
-      `<h3 id="${PRIVACY_ROUTES_ANCHOR}">Routes</h3>`,
-      `These routes pass our [checks](#${PRIVACY_IP_HIDING_ROUTES_ANCHOR}), including decentralisation. Use Tor Browser for a website and a route that covers all traffic for a native app.`,
-      toolList('route'),
-      heading(3, 'Tools'),
-      toolList('tool'),
     ]),
 
     referenceApp: joinBlocks([
