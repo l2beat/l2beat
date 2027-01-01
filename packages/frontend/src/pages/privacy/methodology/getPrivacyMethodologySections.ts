@@ -49,7 +49,7 @@ const PARTY_EXAMPLES: Record<PartyId, { red: string; green: string }> = {
     green: 'Your own node and wallet can do the same.',
   },
   keyholders: {
-    red: 'A multisig can replace the contract that holds your funds without delay.',
+    red: "The team's multisig can replace the contract that holds your funds without delay.",
     green: 'No key can change the contracts.',
   },
   codebreaker: {
@@ -75,7 +75,7 @@ export function getPrivacyMethodologySections() {
   return {
     intro: joinBlocks([
       'The Sovereignty rosette shows who can expose you, stop you or take your funds. It rates five parties around an app.',
-      'Pick a party in the example pool below and change the design choice its rating depends on. Under Public, the verdict shows how often a withdrawal fits only one or two deposits.',
+      'Pick a party in the example pool below and change the design choice its rating depends on. Under Public, the verdict shows how often a withdrawal fits only one or two deposits. Project pages count users instead.',
     ]),
     ratings: joinBlocks([
       heading(2, 'Ratings'),
@@ -242,7 +242,7 @@ export function getPrivacyMethodologySections() {
         '**30D vol.**: Deposits over the last 30 days.',
       ]),
       '<h3 id="trusted-setup">Trusted setup</h3>',
-      `A compromised ceremony can let someone forge proofs. Each project page lists its ceremonies and links to the evidence. We use the ${TRUSTED_SETUP_FRAMEWORK_LINK}. A dash means the project uses no relevant trusted setup.`,
+      `A compromised ceremony can let someone forge proofs. Each project page lists its ceremonies and links to the evidence. We use the ${TRUSTED_SETUP_FRAMEWORK_LINK}.`,
     ]),
   }
 }

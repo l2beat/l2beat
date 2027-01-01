@@ -5,7 +5,7 @@ const STEALTH =
 
 export const cloakedCompliance = definePrivacyCompliance({
   description:
-    "Cloaked uses the user's IP address for sanctions and geographic checks and can refuse quotes or relays, for example for tokenized stocks. Its [terms](https://clkd.xyz/docs/terms) let it refuse to relay any transaction and suspend an account. Incoming payments land at addresses that check nothing. A refused user moves their funds with the open recovery tool, outside the app. Its server also refuses users from restricted regions by IP address.",
+    "Cloaked uses the user's IP address for sanctions and geographic checks and can refuse quotes or relays, for example for tokenized stocks. Its [terms](https://clkd.xyz/docs/terms) let it refuse to relay a transaction it believes breaks the law or the terms, and suspend an account it suspects of fraud. Incoming payments land at addresses that check nothing. A refused user moves their funds with the open recovery tool, outside the app. Its server also refuses users from restricted regions by IP address.",
   privacy: [
     {
       rung: 3,
@@ -23,7 +23,7 @@ export const cloakedCompliance = definePrivacyCompliance({
       holders: [{ role: 'relayer', entity: 'Cloaked' }],
       text: 'Cloaked can refuse to relay a send, but the open recovery tool exports the keys that move the funds.',
       source: {
-        title: 'Terms: Cloaked may refuse to relay any transaction',
+        title: 'Terms, section 9: refusal to relay',
         url: 'https://clkd.xyz/docs/terms',
         checked: '2026-12-01',
       },
