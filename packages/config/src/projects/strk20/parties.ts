@@ -245,7 +245,7 @@ export const strk20Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Create an account',
-    text: 'Create a new account in Bramble and write down its recovery phrase. Under Settings, Network, Advanced endpoints, open Product analytics and untick "Share pseudonymous gateway usage", which marks all your requests with one ID. Send STRK to the account. The first Shield deploys it and asks you to confirm "Activate private balances".',
+    text: 'Create a new account in Bramble and write down its recovery phrase. Under Settings, Network, Advanced endpoints, open Product analytics and untick "Share pseudonymous gateway usage", which marks all your requests to its gateway with one ID. Send STRK to the account. The first Shield deploys it and asks you to confirm "Activate private balances".',
   },
   {
     name: 'Deposit',

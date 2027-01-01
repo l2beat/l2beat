@@ -24,7 +24,7 @@ Vault deposits are batched. You join the open batch with an encrypted amount. Af
 
 ### Swaps
 
-A swap is a sealed-bid auction on ConfidentialSwap. It locks your tokens in the swap contract's escrow until it settles or you reclaim them. Only one market maker is approved today. The winner sees the real order.
+A swap is a sealed-bid auction on ConfidentialSwap. It locks your tokens in the swap contract's escrow until it settles or you reclaim them. Only one market maker is approved today. The winner sees your order.
 
 ### Decryption operators
 

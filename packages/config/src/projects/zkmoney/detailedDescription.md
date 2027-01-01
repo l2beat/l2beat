@@ -1,6 +1,6 @@
 zk.money on version 5 of the privacy rollup Aztec let you pay privately in DAI and hold savings in sUSDS, Sky's savings token. Payments hid who paid whom and how much. The portals, the two Ethereum contracts that hold the funds, froze when Aztec switched to v6. You recover a balance through a refund.
 
-In August 2026 Aztec [disclosed a flaw](https://aztec.network/blog/alpha-v5-proving-system-vulnerability) in the proofs of v5. It cannot tell whether anyone used it. A note forged before the freeze counts like a real one and can take a refund.
+In August 2026 Aztec [disclosed a flaw](https://aztec.network/blog/alpha-v5-proving-system-vulnerability) in the proofs of v5. It cannot tell whether anyone used it.
 
 A refund needs a proof of your notes, your passkey's signature and the signature of a registered enclave, an isolated program on AWS Nitro. Recipient and amount become public on Ethereum.
 
@@ -14,7 +14,7 @@ The portal pays the notes that were unspent at the freeze, without a deadline. O
 
 The relayer deducts [0.1 DAI](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/core/src/constants/index.ts#L542) from each refund. If you [send the refund from your own wallet](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#direct-refund-route), you pay the gas and that wallet becomes public. We tested this route with a simulated wallet and did not refund a holder's note.
 
-Without Aztec Labs you need your passkey, the v5 archive, the [contract list](https://d1ylrbyes5g693.cloudfront.net/prod.v4.json) and a client of your own. Save the archive and the list while their servers run. We ran no whole refund this way.
+Without Aztec Labs you need your passkey, the v5 archive, the [contract list](https://d1ylrbyes5g693.cloudfront.net/prod.v4.json) and a client of your own. Save the archive and the list now. We ran no whole refund this way.
 
 ### The v5 archive
 

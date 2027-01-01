@@ -22,7 +22,7 @@ The [browser frontend](https://github.com/OpenAnonymity/oa-chat/blob/d2aefeee1d2
 
 ### Verifier enclave
 
-The mainnet verifier is `verifier-production-20260917.openanonymity.ai`, pinned in the hosted app's [browser config](https://chat.openanonymity.ai/zkapi/browser-config.json). It runs in an Azure confidential container on AMD SEV-SNP and serves a hardware attestation. A station whose settings it cannot read stays approved for up to seven days. Its source, [OpenAnonymity/oa-verifier](https://github.com/OpenAnonymity/oa-verifier), is pinned to commit `a2916c6` by the [production rollout](https://github.com/OpenAnonymity/oa-verifier/blob/dccb1310c465e6494daa8f39dd020ce76385ff6c/deploy/production/rollout.py#L27-L29), which names image `sha256:5f84efe3…`, signed on 2026-10-26.
+The mainnet verifier is `verifier-production-20260917.openanonymity.ai`, pinned in the hosted app's [browser config](https://chat.openanonymity.ai/zkapi/browser-config.json). It runs in an Azure confidential container on AMD SEV-SNP and serves a hardware attestation. Its source, [OpenAnonymity/oa-verifier](https://github.com/OpenAnonymity/oa-verifier), is pinned to commit `a2916c6` by the [production rollout](https://github.com/OpenAnonymity/oa-verifier/blob/dccb1310c465e6494daa8f39dd020ce76385ff6c/deploy/production/rollout.py#L27-L29), which names image `sha256:5f84efe3…`, signed on 2026-10-26. A station whose settings it cannot read stays approved for up to seven days.
 
 ```bash
 curl -sS "https://verifier-production-20260917.openanonymity.ai/attestation?nonce=$(date +%s)" > attestation.json

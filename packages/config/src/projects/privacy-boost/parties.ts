@@ -233,7 +233,7 @@ export const privacyBoostAdvice = (v: {
 }): PrivacyAdviceStep[] => [
   {
     name: 'Deposit',
-    text: 'Open the [personal wallet](https://app.privacyboost.io/personal). Write down the recovery phrase it creates and save the [proving key](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-recovery.md), since no exit without the relay works without it. Choose Shield and enter a common amount of WETH such as 0.1.',
+    text: 'Open the [personal wallet](https://app.privacyboost.io/personal). Write down the recovery phrase it creates and save the [proving key](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-boost/verificationSteps-recovery.md), since a withdrawal without the relay needs it. Choose Shield and enter a common amount of WETH such as 0.1.',
   },
   {
     name: 'Check the contract',

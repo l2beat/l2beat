@@ -188,7 +188,7 @@ export const zkmoneyParties = defineParties({
     }),
     safety: {
       sentiment: 'warning',
-      text: "The proofs rest on the insecure BN254 curve. A forged refund still needs a registered enclave, whose code anyone can rebuild. It pays only notes in Aztec's record frozen in October 2026, including any forged before.",
+      text: "The proofs rest on the insecure BN254 curve. A forged refund still needs a registered enclave, whose code anyone can rebuild. It signs only for notes in Aztec's record, which froze in October 2026.",
       sources: [
         BN254_ADVISORY_SOURCE,
         { section: 'trusted-setups' },
