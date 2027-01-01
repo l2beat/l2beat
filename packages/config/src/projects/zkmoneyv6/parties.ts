@@ -266,7 +266,7 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Fix the contracts',
-    text: 'Start Desktop. Before you create an account, open Endpoint Settings from the tray icon, on macOS from the Dock menu. Without a tray icon, start Desktop with `--settings`. Turn on "Use the shipped copy, whatever the live service says". Otherwise Aztec Labs can name a false portal and make the app encrypt your payments to its own key.',
+    text: 'Before you create an account, open Endpoint Settings from the tray icon, on macOS from the Dock menu. Without a tray icon, close Desktop and start it again with `--settings`. Turn on "Use the shipped copy, whatever the live service says". Otherwise Aztec Labs can name a false portal and make the app encrypt your payments to its own key.',
   },
   {
     name: 'Use your nodes',
@@ -279,7 +279,7 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Register',
-    text: 'Send the first deposit from a wallet without a public link to you. It registers the name. The app can then pay your gas on Aztec. When it asks "Help improve zk.money", choose "No thanks".',
+    text: 'Send the first deposit from a wallet without a public link to you. It registers the name and lets the app pay your gas on Aztec. When it asks "Help improve zk.money", choose "No thanks".',
   },
   {
     name: 'Block two servers',

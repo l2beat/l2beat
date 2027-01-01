@@ -44,4 +44,4 @@ On 30 November 2026 we rebuilt the contracts from the commit, build image and co
 | `zcash-client.bridge.near` | btc-light-client-contract `6ac0e21` | `6kwZQAJ2…` |
 | `zec.omft.near` | btc-bridge `e5666ea` | `2akS4vNt…` |
 
-The connector changed in December, and we rebuilt the new version on 21 December 2026. `eth.omft.near` and the USDC and USDT tokens publish no build data. Commit `e67ff50d` of near/intents gives their code with Rust 1.85.0 and cargo-near 0.14.1.
+The connector changed in December, and we rebuilt the new version on 21 December 2026. `eth.omft.near` and the USDC and USDT tokens publish no build data. Commit [`e67ff50`](https://github.com/near/intents/commit/e67ff50d1068f30163b8c96a6ad3efb1975dbe50) of near/intents gives their code with Rust 1.85.0 and cargo-near 0.14.1. The code hash is `CFCLCkzf…` for `eth.omft.near` and `2VUeqHTx…` for both other tokens.

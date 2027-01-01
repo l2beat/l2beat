@@ -51,4 +51,4 @@ The dates assume 12 seconds per block and no new deposits. Each deposit leaves t
 
 0.1 ETH is the most frequent exact withdrawal amount since launch. It accounted for 1,365 of 7,955 nonzero withdrawals up to the pinned block. Another 1,077 reached at least 1 ETH. Only nine reached 20 ETH.
 
-Up to the same block the ETH pool had 8,322 withdrawals. 84 of them went through the paymaster of the Kohaku library, [`0xe06CB96C…1308`](https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/src/consts/privacyPools.ts#L82-L93). Count the pool's `Withdrawn` events and compare the sender of each transaction's call.
+Up to the same block the ETH pool had 8,322 withdrawals. 84 of them went through the paymaster of the Kohaku library, [`0xe06CB96C…1308`](https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/src/consts/privacyPools.ts#L82-L93). Count the pool's `Withdrawn` events. In these 84, `_processooor` is the library's adapter for the ETH pool, `0x521F578Ac6E894939364Dc27c7e6978Ecf7b7926`.

@@ -119,7 +119,7 @@ export function zamaCwParties(v: {
       },
       safety: {
         sentiment: 'good',
-        text: "Zama's relay cannot swap in another amount, since the app checks the identifier of each encrypted amount. Zama's server could name a false payee for an ENS name or report a sent payment as failed. The steps avoid both.",
+        text: "Zama's relay cannot swap in another amount, since the app checks the identifier of each encrypted amount. Zama's server could name a false payee for an ENS name or report a sent payment as failed. You enter an address and check a failed payment in your wallet, which avoids both.",
         sources: [
           {
             title:

@@ -28,7 +28,7 @@ export const moneroCakeWalletParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'The blockchains do not show which Monero transaction belongs to your payout. Monero carries about 30,000 transactions a day. We count ten as one user. A similar amount returning soon after your deposit can still link both swaps.',
+      text: 'The blockchains do not show which Monero transaction belongs to your payout. Monero carries about 30,000 transactions a day. We count ten as one user. If you skip the wait, a similar amount returning soon after your deposit can link both swaps.',
       sources: [
         {
           title: 'What the blockchains show, and transactions a day',
@@ -205,8 +205,12 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
     text: 'Create an Ethereum wallet and a Monero wallet in Cake and write down the recovery phrase of each. Then open the Monero wallet and choose Add Account under Settings, Monero Settings, Accounts, once for each swap.',
   },
   {
+    name: 'Pick ChangeNOW',
+    text: 'Check first whether [its terms](#detailed-description) exclude you or ask for identification. In the Ethereum wallet, enter an amount under Swap, then tap the service above the Swap button and pick ChangeNOW. Pick it again for every deposit. After an exit, tick it under Swap providers first.',
+  },
+  {
     name: 'Deposit',
-    text: `${A.commonAmounts} In the Ethereum wallet, enter an amount under Swap, then tap the service above the Swap button and pick ChangeNOW. Pick it again for every deposit. After an exit, tick it under Swap providers first. Check first whether [its terms](#detailed-description) exclude you or ask for identification. Swap into XMR, to a new Monero account under Select Receiver, and check the amount on the last screen before you swipe.`,
+    text: `${A.commonAmounts} Swap into XMR, to a new Monero account under Select Receiver. Check the amount on the last screen before you swipe.`,
   },
   {
     name: 'Wait',

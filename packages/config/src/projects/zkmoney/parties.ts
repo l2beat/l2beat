@@ -15,7 +15,7 @@ export const zkmoneyParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 50 users could have made the same 200 DAI refund. Each further refund can lower that. A refund pays out your whole balance. Without private payments before it, the amount can match your deposit alone.',
+      text: 'About 50 users (49 to 52) could have made the same 200 DAI refund. Each further refund can lower that. A refund pays out your whole balance. Without private payments before it, the amount can match your deposit alone.',
       sources: [
         {
           title:
@@ -225,10 +225,10 @@ export const zkmoneyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Choose the exit',
-    text: `Log in with your passkey. Choose "Withdraw instead", then "Publicly, pay with your wallet" and "Continue". The choice "Privately, pay with zk.money" first [moves your name to v6](${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/zkMoneyExit.ts#L1-L5). The refund follows within minutes, and that timing ties the payout address to the name.`,
+    text: `Log in with your passkey. If it asks "Help improve zk.money", choose "No thanks". Choose "Withdraw instead", then "Publicly, pay with your wallet" and "Continue". The choice "Privately, pay with zk.money" first [moves your name to v6](${ZKMONEY_REPO}packages/wallet-features/src/flows/withdraw/zkMoneyExit.ts#L1-L5). The refund follows within minutes, and that timing ties the payout address to the name.`,
   },
   {
     name: 'Refund',
-    text: `Paste the address of a new wallet that holds 0.005 ETH for gas from a source without a link to you. Tick "I checked this address", choose "Continue" and then "Confirm with passkey". Desktop opens a page in your usual browser. Choose "Open wallet & send" there. If the app says "Couldn't verify this address", reconnect the IP-hiding route to get another IP address.`,
+    text: `Paste the address of a new wallet that holds 0.005 ETH for gas from a source without a link to you. Tick "I checked this address", choose "Continue" and then "Confirm with passkey". Desktop opens a page in your usual browser, which needs the extension of that wallet. Choose "Open wallet & send" there. If the app says "Couldn't verify this address", reconnect the IP-hiding route to get another IP address.`,
   },
 ]

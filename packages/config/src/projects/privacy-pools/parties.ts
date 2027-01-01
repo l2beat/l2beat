@@ -36,7 +36,7 @@ export function privacyPoolsParties(multisig: string) {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'About 1,440 addresses with an approved deposit could have made the same 0.1 ETH withdrawal, or 1,370 users by shared funding. At 1 ETH about 460 addresses remain. No new deposits join them.',
+        text: 'About 1,370 users with an approved deposit could have made the same 0.1 ETH withdrawal. They hold about 1,440 addresses, which we joined by shared funding. At 1 ETH about 460 addresses remain. No new deposits join them.',
         sources: [
           {
             title: 'Depositors by amount to block 26,751,900',
@@ -253,7 +253,7 @@ export const privacyPoolsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: `Leave 0xBow selected under "Send settings", the gear in Send. It uses a relayer. ${A.freshAddress} Withdraw the rest the same way on another day.`,
+    text: `Open the gear in Send and leave 0xBow selected under "Send through". It uses a relayer. ${A.freshAddress} Withdraw the rest the same way on another day.`,
   },
   {
     name: 'Ragequit',

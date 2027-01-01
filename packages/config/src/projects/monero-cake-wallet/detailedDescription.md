@@ -32,7 +32,7 @@ The app contacts each service directly. One service that handles both swaps can 
 
 ### ChangeNOW's terms
 
-[ChangeNOW](https://changenow.io/terms-of-use/changenow-terms) bars anyone in the UK, India, Russia and countries under UN sanctions or crypto bans, their residents, and UK and Indian citizens. Residents of the EU, the US, Canada, Japan, South Korea, Singapore, Hong Kong, the UAE and Australia must identify themselves first. That ties their name to the deposit and its Monero address.
+[ChangeNOW](https://changenow.io/terms-of-use/changenow-terms) bars people in the UK, India, Russia and countries under UN sanctions or crypto bans. It also bars their residents and citizens. Residents of the EU, the US, Canada, Japan, South Korea, Singapore, Hong Kong, the UAE and Australia must identify themselves first. That ties their name to the deposit and its Monero address.
 
 The terms also forbid hiding your IP address, which the steps on this page do. In limited cases ChangeNOW uses other exchange services to complete an order.
 

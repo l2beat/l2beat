@@ -24,7 +24,7 @@ export const zcashNearIntentsParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'Your Ethereum payout could come from most of the 84,000 transfers above 0.2 ZEC (200 dollars) that entered shielded pools in five months. A sample points to at least 12,000 sending addresses. We count ten addresses as one user. If you swap back a similar amount soon after, the amounts can still link both swaps.',
+      text: 'Your Ethereum payout could come from most of the 84,000 transfers above 0.2 ZEC (200 dollars) that entered shielded pools in five months. A sample points to at least 12,000 sending addresses. We count ten addresses as one user. If you skip the wait and swap back a similar amount, the amounts can link both swaps.',
       sources: [
         {
           title: 'Transfers and senders, counted from 29 July',
@@ -171,11 +171,11 @@ export const zcashNearIntentsParties = defineParties({
     },
     liveness: {
       sentiment: 'bad',
-      text: "Any of seven single keys can halt all swaps at once, as can the validators of NEAR's private shard. Two keys can each lock any account in the swap contract, through which your funds pass. Only a 3/5 multisig can undo a halt or lock there.",
+      text: "Any of seven single keys can halt all swaps at once, as can the validators of NEAR's private shard. Two keys can each lock any account in the swap contract until a 3/5 multisig opens it again. Between swaps you can still spend your ZEC.",
       // Yellow at best: Zcash's miners, a role open to anyone, can still skip a transaction.
       improvement: {
         to: 'warning',
-        text: ATOMIC_SETTLEMENT.text,
+        text: `${ATOMIC_SETTLEMENT.text} Miners can then still leave out your transactions, which keeps this yellow.`,
       },
       sources: [
         {
@@ -244,8 +244,12 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
     text: `On the first screen open the gear and turn on Use Tor and Private queries. Enter a Custom endpoint that neither Valar Group nor Zcash Labs runs, such as \`zec.rocks:443\`, and choose Update endpoint. If you restore a wallet or pause for about seven months, add a system-wide ${adviceLink('IP-hiding route', 'routes')}, since Vizor downloads that many blocks outside Tor.`,
   },
   {
+    name: 'Back up',
+    text: 'After Get started, open Secret passphrase under Settings and write down the words and the Birthday block height. Turn on Enhance swap privacy there too.',
+  },
+  {
     name: 'Swap in',
-    text: 'After Get started, open Secret passphrase under Settings and write down the words and the Birthday block height. Turn on Enhance swap privacy there too. Swap ETH into ZEC and enter the address you pay from as refund address. Check for the One-time address label beside the ZEC payout, which hardware accounts do not get. Then send the ETH from your other wallet to the address Vizor shows.',
+    text: 'Swap ETH into ZEC and enter the address you pay from as refund address. Check for the One-time address label beside the ZEC payout, which hardware accounts do not get. Then send the ETH from your other wallet to the address Vizor shows.',
   },
   {
     name: 'Hold',
