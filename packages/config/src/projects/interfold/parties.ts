@@ -20,7 +20,7 @@ export function interfoldParties(v: {
   safeA: string
   exitDays: number
 }) {
-  const delay = `Delay every multisig change by ${v.exitDays + 7} days, 7 more than a withdrawal takes`
+  const exitDelay = v.exitDays + 7
   return defineParties({
     scope:
       'Lock FOLD on Ethereum, cast a secret ballot in an Interfold governance vote and withdraw the FOLD.',
@@ -153,7 +153,7 @@ export function interfoldParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Accept only ciphernodes that prove they run an enclave whose code anyone can rebuild. Delay every multisig change by 7 days and publish a build recipe for the program that adds up the ballots.',
+          text: 'Accept only ciphernodes that prove they run an enclave whose code anyone can rebuild. Delay every change by 7 days, votes included, and publish a build recipe for the program that adds up the ballots.',
         },
         sources: [
           {
@@ -173,11 +173,11 @@ export function interfoldParties(v: {
       liveness: {
         sentiment: 'bad',
         verdict: 'lock funds',
-        text: "Every ballot needs a signature from Interfold's server, even one you submit from your own wallet. Either Interfold multisig can also stop new votes and lock your FOLD by a pause or upgrade of the escrow.",
+        text: "Every ballot needs a signature from Interfold's server, even one you submit from your own wallet. Either Interfold multisig can also stop new votes and lock your FOLD by a pause or upgrade of the escrow. Each vote also needs a random number from Chainlink and Avail's bridge.",
 
         improvement: {
           to: 'warning',
-          text: `Accept each ballot with a proof that Avail stores it, without Interfold's signature. ${delay}, and allow a single 30-day pause that leaves withdrawals open.`,
+          text: `Accept each ballot with a proof that Avail or Ethereum stores it, and draw committees without Chainlink if it stays silent. Delay changes behind a withdrawal by ${exitDelay} days, others by 7, and allow one 30-day pause that leaves withdrawals open.`,
         },
         sources: [
           {
@@ -200,7 +200,7 @@ export function interfoldParties(v: {
 
         improvement: {
           to: 'warning',
-          text: `${delay}. Let no pause stop a withdrawal.`,
+          text: `Delay every change to the contracts behind a withdrawal by ${exitDelay} days, 7 more than it takes, and every other change by 7, votes included. Let no pause stop a withdrawal.`,
         },
         sources: [
           { contract: 'VotingEscrowExitQueue' },
@@ -245,7 +245,7 @@ export function interfoldParties(v: {
         // leaves forged ballots, one that checks signatures tells votes from masks.
         improvement: {
           to: 'good',
-          text: 'Prove keys, ballots, totals and decryptions with a system that rests on hashes alone.',
+          text: 'Prove keys, ballots, totals and decryptions without BN254 and without a trusted setup.',
         },
         sources: [
           BN254_ADVISORY_SOURCE,
