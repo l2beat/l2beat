@@ -12,12 +12,12 @@ We used the released SDK, Ethereum logs and a custom swap contract to complete p
 
 The [website](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/services/sdk-setup.ts#L489-L528) uses an HTTP provider. Its [provider list](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/services/sdk-setup.ts#L675-L686) does not select the SDK’s optional IPFS reader.
 
-In [SDK 1.2.0](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/vendor/privacy-pools-v2-sdk-1.2.0.tgz), inspect `verifyBytesAgainstCID`, `IpfsASPDataProvider.getLeaves` and `IPFSLeavesPayloadSchema` in `package/dist/index.cjs`.
+In [SDK 1.2.0](https://github.com/0xbow-io/privacy-pools-website-v2/raw/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/vendor/privacy-pools-v2-sdk-1.2.0.tgz), inspect `verifyBytesAgainstCID`, `IpfsASPDataProvider.getLeaves` and `IPFSLeavesPayloadSchema` in `package/dist/index.cjs`.
 
 - The reader compares the SHA-256 hash of the file bytes with the digest of the UnixFS root node. Those differ for this file.
 - The schema expects an object with a `leaves` array. The published file is an array of tree levels.
 
-Extract the archive and install its dependencies with `npm install --ignore-scripts` inside `package`. Put `list.json` and this script beside `index.cjs` in `package/dist`. Run `node check.mjs`. The first check reproduces the reader error. The remaining checks supply the first row directly, verify membership against the pinned root and reject an incomplete list.
+Extract the archive and install its dependencies with `npm install --ignore-scripts` inside `package`. Put `list.json` and this script beside `index.cjs` in `package/dist`. Run `node check.mjs`. It prints nothing if every check passes. The first check reproduces the reader error. The remaining checks supply the first row directly, verify membership against the pinned root and reject an incomplete list.
 
 ```js
 import assert from 'node:assert/strict'
@@ -83,8 +83,8 @@ Use the [release artifacts](https://github.com/0xbow-io/privacy-pools-website-v2
 
 1. Create two account keys using the [wallet signature](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/services/sdk-setup.ts#L222-L271). For each account, call `Keystore.setAuthPolicy` then `setViewingKey`. Read back both keys through `viewingKeys`. Extend the rebuilt trees after each transaction.
 2. Call `PPRouterETH.depositExactSharesNative` with 0.2 ETH, a fresh label and empty ASP data. Request 0.1 ppETH and let the router refund the excess ETH. Recover the note from the vault’s `Note` event in a fresh SDK instance. Check its commitment timestamp and confirm `spentNullifiers` is zero for its nullifier.
-3. Prepare a payment of 0.06 ppETH to the second account with 0.04 ppETH change. Use the recipient’s onchain viewing key. Set a separate transaction sender as processor, with empty data and zero public withdrawal. Use a test approval tree containing a dummy leaf followed by the deposit label hash.
-4. The unmodified vault rejected this proof with `PoolVault_InvalidASPRoot`. On the fork only, replace the registry with a stub returning the test root. Set it with `anvil_setCode`. Keep the vault, verifiers, routers and Aave contracts unchanged.
+3. Prepare a payment of 0.06 ppETH to the second account with 0.04 ppETH change. Use the recipient’s onchain viewing key. Set a separate transaction sender as processor, with zero public withdrawal. The data stays empty unless you use `prepareTransfer`, which fills it. Use a test approval tree containing a dummy leaf followed by the deposit label hash.
+4. The unmodified vault rejected this proof with `PoolVault_InvalidASPRoot`. On the fork only, replace the registry with a stub that returns the test root. Set it with `anvil_setCode` before you prove, since the SDK compares its list with the onchain root. Restore the original code for the rejection. Keep the vault, verifiers, routers and Aave contracts unchanged.
 5. Submit the same proof to `PoolVault.transact`. The vault’s ppETH balance stayed constant. The input nullifier was marked spent. Repeating the call failed with `PoolVault_CommitmentAlreadyUsed`. Restore each account separately from its account key and the receipt. Check both output amounts.
 6. Redeem the recipient’s entire note through `withdrawToUnderlying` with a zero-value change note. Name the ETH router as processor and encode a fresh payout address, zero fee recipient, zero fee and zero gas funding. Use a separate submitter. The vault lost exactly 0.06 ppETH. The address gained 60,180,341,851,000,232 wei, matching `WithdrawnToUnderlying`. The payout varies with Aave yield.
 
@@ -130,7 +130,7 @@ Start each direction on a fresh copy of the same fork. Use the account setup and
 | Sender’s change from the payment | 38 ppUSDC | 0.03 ppETH |
 | Recipient’s payout | 80.719422 USDC | 0.050150285755863605 ETH |
 
-For ETH input, the test contract swapped the ETH it received from the router and called [PPRouterUSDC.depositExactShares](https://etherscan.io/address/0xe76E793d776c1e207aD7a7fa7C57d27420d85110#code). For USDC input, first buy test USDC on the fork with 0.12 ETH and approve the USDC router. The test contract called the USDC router to redeem, swapped into WETH and called [PPRouterETH.depositExactShares](https://etherscan.io/address/0x77613D670BB9fD48A9898D0eac8ebf21B566F960#code). Each swap and new deposit settled in one transaction.
+For ETH input, the test contract swapped the ETH it received from the router and called [PPRouterUSDC.depositExactShares](https://etherscan.io/address/0xe76E793d776c1e207aD7a7fa7C57d27420d85110#code). For USDC input, first buy test USDC on the fork with 0.12 ETH and approve the USDC router. The test contract called the USDC router to redeem, swapped into WETH and called [PPRouterETH.depositExactShares](https://etherscan.io/address/0x77613D670BB9fD48A9898D0eac8ebf21B566F960#code). Each swap and new deposit settled in one transaction. With the SDK, set `nativeMode: false` on the ETH router for USDC input. It then builds `depositExactShares`.
 
 ### Result
 
@@ -155,7 +155,7 @@ The registry posted 1,361 roots from 3 September 2026 to 1 January 2027, about 2
 
 ## Public exit without 0xbow
 
-On 31 December 2026 we made fresh deposits of 1 ETH on forks of Ethereum and took them out in public. The forks kept chain ID 1 and all contracts unchanged. The [release bundle v1.11.0](https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.11.0) ran in Chromium with a test wallet at block 26,752,900, the script below at block 26,752,263. Every host of 0xbow was unreachable during the exits. For the deposits we answered two requests ourselves, the ASP's public key and the relayer's asset list.
+On 31 December 2026 we made fresh deposits of 1 ETH on forks of Ethereum and took them out in public. The forks kept chain ID 1 and all contracts unchanged. The [release bundle v1.11.0](https://github.com/0xbow-io/privacy-pools-website-v2/releases/tag/v1.11.0) ran in Chromium with a test wallet at block 26,752,900, the script below at block 26,752,263. Every host of 0xbow was unreachable during the exits. For the deposits we answered two requests ourselves: the ASP's public key at `https://api-v2.0xbow.io/public-key` and the relayer's asset list at `https://v2.fastrelay.xyz/v1/details`.
 
 ### With the release bundle
 
@@ -175,7 +175,7 @@ The exit pays yield shares. The app then asks for three more transactions: appro
 
 ### With the SDK
 
-The wallet's key is enough. Extract [SDK 1.2.0](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/vendor/privacy-pools-v2-sdk-1.2.0.tgz) and run `npm install --ignore-scripts` inside `package`. Put this script into `package/dist`. Set `RPC` to the fork, `KEY` to the private key of the depositor and `ARTIFACTS` to `site/artifacts` of the bundle. Run `node ragequit.mjs`.
+You need the key of the depositing wallet, whose account was registered before the deposit. Extract [SDK 1.2.0](https://github.com/0xbow-io/privacy-pools-website-v2/raw/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/vendor/privacy-pools-v2-sdk-1.2.0.tgz) and run `npm install --ignore-scripts` inside `package`. Put this script into `package/dist`. Set `RPC` to the fork, `KEY` to the private key of the depositor and `ARTIFACTS` to `site/artifacts` of the bundle. The folder `public/artifacts` of the [repository](https://github.com/0xbow-io/privacy-pools-website-v2/tree/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/public/artifacts) holds the same files, of which the exit needs only `ragequit` (9.2 MB, Git LFS). Run `node ragequit.mjs` once per note, until it prints `open ETH notes 0`. Free endpoints can refuse the log search. Then run it again. The script covers only ETH. For other tokens use the [release bundle](#with-the-release-bundle).
 
 ```js
 import { createPublicClient, createWalletClient, erc20Abi, http, keccak256, pad, parseAbi, toBytes, toHex, zeroAddress } from 'viem'
@@ -259,8 +259,8 @@ It found all notes in 5 seconds and finished in under 30. An exit of 0.996622054
 On the fork at block 26,752,263 we withdrew 0.1 ppETH of a deposit to a fresh address. The registry, the vault, the verifiers and the routers stayed unchanged.
 
 1. Read `latestIPFSCID()` of the ASPRegistry and fetch the file. The list `bafybeifawsklhlmhllm5qdb2pfzldseggxfpq52c3hltbl2hankmwpmzxm` has 13,385 entries. Its root equals `latestASPRoot()`.
-2. Append the hash of the deposit's label. Post the new root with `updateASPRoot` as the address that posted the last one. This stands for 0xbow's last approval.
-3. Create the session as above, now with the extended list in `getLeaves` and with the ETH router as `withYieldDeployment`. Mark the note `ACTIVE`.
+2. Append `Poseidon(label)` of the deposit. Call `updateASPRoot(root, cid)` as the address that posted the last one (`anvil_impersonateAccount`). This stands for 0xbow's last approval.
+3. Create the session as above, with the ETH router as `withYieldDeployment`. Run `discoverNotes` while `getLeaves` still throws, or the SDK scans from block zero. Then return the extended list there and call `notes.updateNoteStatus(commitment, 'ACTIVE')`.
 4. Call `session.yield.withdraw.prepareYieldWithdraw` with the fresh address as recipient. Send the result from a third address.
 
 The fresh address received 0.100338999816547103 ETH. The transaction's logs do not name the depositor.
