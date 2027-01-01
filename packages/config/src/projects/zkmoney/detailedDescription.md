@@ -6,11 +6,13 @@ A refund needs a proof of your notes, your passkey's signature and the signature
 
 The desktop app (Desktop) can also move your balance to [zk.money on Aztec v6](/privacy/projects/zkmoneyv6). The upgrade is the more private way out. The ratings and steps below cover the refund. The upgrade is free and names no receiving address. Ethereum shows [the amount](https://docs.zk.money/docs/privacy) minutes after your name moves to v6. Anyone can then tie it to the name. A later withdrawal in a common amount hides among the users of v6.
 
-### Recovering funds
+### Recovery
 
 Desktop's recovery client pays your balance to an Ethereum address. The portal pays the notes that were unspent at the freeze, without a deadline. One refund pays at most {{transactionAmountCap}}. Desktop sends a larger balance in several.
 
 The portal charges nothing. The relayer deducts [0.1 DAI](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/core/src/constants/index.ts#L542) from each refund. If you [send the refund from your own wallet](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-recovery.md#direct-refund-route), you pay the gas and that wallet becomes public. [One refund](https://etherscan.io/tx/0x06aa0bd57b2a4386c9f19ff9e34ca4959e3b934f522e5df79d78db0b1b856236) used 2.6 million gas. Desktop [calculates the cost it shows](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/sdk/src/services/migration/FrozenRefundMigrationRuntime.ts#L857-L877) with about 1 million. We tested this route with a simulated wallet and did not refund a holder's note.
+
+Without Aztec Labs you need your passkey, the v5 archive, a saved contract list and a client of your own. We ran no whole refund this way.
 
 ### The v5 archive
 
@@ -18,7 +20,7 @@ By default Aztec Labs' archive node answers your note lookups. You can [restore 
 
 ### Enclave images
 
-Each portal accepts one enclave image. The DAI image is published and [rebuilds from public source](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-enclave.md). The sUSDS image is unpublished. The commit that Aztec Labs names for it [builds a different one](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-enclave.md#susds-image). sUSDS holders depend on Aztec Labs' registered signers. [Oxide's guide](https://oxide.aztec-labs.com/enclave/) explains how to run an enclave. On v5 you register it at the portal instead of a registry.
+Each portal accepts one enclave image. The DAI image is published and [rebuilds from public source](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-enclave.md). The sUSDS image is unpublished. The source version that Aztec Labs names for it [builds a different image](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoney/verificationSteps-enclave.md#susds-image). sUSDS holders depend on Aztec Labs' registered signers. [Oxide's guide](https://oxide.aztec-labs.com/enclave/) explains how to run an enclave. On v5 you register it at the portal instead of a registry.
 
 ### Public records
 

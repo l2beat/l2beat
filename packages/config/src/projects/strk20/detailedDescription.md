@@ -35,7 +35,13 @@ Bramble is an open-source browser extension from Starknet Holdings. Each GitHub 
 
 By default Bramble sends your viewing key to Starknet Holdings' gateway. The discovery service of StarkWare, the developer of Starknet, gets it from there to find your notes. The gateway submits private transactions through the paymaster of the exchange AVNU. Starknet Holdings' explorer Starkscan supplies activity, NFTs and staking.
 
-The settings accept your own Starknet node, discovery service, [prover](https://github.com/starkware-libs/sequencer/tree/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/starknet_transaction_prover) and paymaster. StarkWare [recommends](https://github.com/starkware-libs/sequencer/blob/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/starknet_transaction_prover/README.md?plain=1#L498-L508) 96 GB of memory for the prover. Ours proved a public transaction on [a PC with 24 GB](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md). A proof took about 20 seconds. Bramble waits 30. It still uses the gateway when your node fails and asks it to sponsor each deposit to your own balance.
+The settings accept your own Starknet node, discovery service, [prover](https://github.com/starkware-libs/sequencer/tree/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/starknet_transaction_prover) and paymaster. StarkWare [recommends](https://github.com/starkware-libs/sequencer/blob/2601eb9e4b122e9263332a0bdc236e83cd2df91d/crates/starknet_transaction_prover/README.md?plain=1#L498-L508) 96 GB of memory for the prover. Ours proved a public transaction on [a PC with 24 GB](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md). A proof took about 20 seconds. Bramble waits 30. It still uses the gateway when your node fails. It also asks the gateway to sponsor each deposit to your own balance.
+
+### Recovery
+
+Save the recovery phrase. If Starknet Holdings stops, a withdrawal takes your own prover, a discovery service and your own wallet software. We [ran the prover and the discovery service](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-prover.md), and no whole withdrawal this way.
+
+If StarkWare's sequencers stop or leave you out, [no call of yours on Ethereum](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-recovery.md#paths-on-ethereum) gets your funds out.
 
 ### Fees
 

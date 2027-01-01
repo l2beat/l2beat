@@ -757,6 +757,7 @@
           ]
         ],
         "owner": "eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC",
+        "ownerExecutionDelay": 604800,
         "verificationKeyDelegates": [
           "eth:0x9086aFC6FC88667d4031Cabd556AfDD0E3903B46",
           "eth:0x64DA0892E8E24fECa6Eb5E3D8cbf2D9b6Fbe7598"
@@ -767,6 +768,9 @@
           "severity": "MEDIUM",
           "description": "Current controller of the Delegator. The owner bypasses the permission bitmap and can call any target through this contract.",
           "type": "PERMISSION"
+        },
+        "ownerExecutionDelay": {
+          "description": "Seconds from the call of a vote until the owner, the Voting contract, can execute it through this contract."
         },
         "$delegatedPermissionsRaw": {
           "description": "Internal raw delegated permission map keyed by caller, reconstructed from GrantPermission and RevokePermission events before filtering out callers with no remaining permissions.",
@@ -1859,7 +1863,7 @@
     ]
   },
   "usedTemplates": {
-    "railgun/Delegator": "0x2c91127a011a17bb979524982176ee5000361a4ba132b3453175c60717c3a150",
+    "railgun/Delegator": "0xe29bc4ce4af2749b1cea173d5816a7b95096e035b9691006b15c4199dd927ec1",
     "railgun/GovernorRewards": "0x57affc64455412dccc40619b5fe609e68f9e5cc7e9e974ee0eb337aceb11a2a5",
     "railgun/IntervalPayouts": "0x09fe161481fbf0d6537d95f2fea87b62f20bcf765449ab946ee2af02f60ec1c1",
     "railgun/ProxyAdmin": "0x7d24ef68050bed263f4cfd0471631d16b2f33814fbbd4e9aadf666c81bbf0c2d",
@@ -1874,7 +1878,7 @@
     "railgun/Voting": "0xd951bd25dff168ea3b0715944af749b4109a1b0268357a269c84246ccd3b7c29"
   },
   "usedBlockNumbers": { "ethereum": 26736665 },
-  "permissionsConfigHash": "0xebf00396320748500e3d18a5b850424e18d6efe0924d736e9512cc8b9f03ef18",
+  "permissionsConfigHash": "0x27c8d29542864c9c0be22e9800b23b48023e49c8476c62f5aa2a4bd1ccbafde7",
   "permissions": {
     "eth:0x29905A43aA3865D0D7F2743dDE63754B4aa9CA11": {
       "directlyReceivedPermissions": [
@@ -2133,7 +2137,10 @@
           "description": "switch the VKeySetter into COMMITTING so its owner can push stored verification keys to the verifier.",
           "role": ".delegator",
           "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2142,7 +2149,10 @@
           "description": "switch the VKeySetter into COMMITTING so its owner can push stored verification keys to the verifier.",
           "role": ".delegator",
           "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2151,7 +2161,10 @@
           "description": "add or remove allowed reward safety vectors.",
           "role": ".owner",
           "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2160,7 +2173,10 @@
           "description": "add or remove reward tokens from the distribution set.",
           "role": ".owner",
           "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2169,7 +2185,10 @@
           "description": "change the per-interval reward rate.",
           "role": ".owner",
           "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2179,7 +2198,10 @@
           "role": ".$admin",
           "via": [
             { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2188,7 +2210,10 @@
           "description": "pause, unpause, transfer proxy ownership, or upgrade the legacy Sweeper implementation.",
           "role": ".$admin",
           "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2203,7 +2228,10 @@
           "description": "mint additional RAIL up to the hard cap and transfer token ownership.",
           "role": ".owner",
           "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2212,7 +2240,10 @@
           "description": "grant or revoke treasury roles, including who can move ETH and ERC20s out of the treasury.",
           "role": ".defaultAdminRoleMembers",
           "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2222,7 +2253,10 @@
           "role": ".$admin",
           "via": [
             { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2233,7 +2267,10 @@
           "via": [
             { "address": "eth:0xA02782CE1bF85f56f8cC7C0E66e61299Ac75c86f" },
             { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2243,7 +2280,10 @@
           "role": ".transferRoleMembers",
           "via": [
             { "address": "eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2252,7 +2292,10 @@
           "description": "transfer ETH or ERC20s out of the treasury.",
           "role": ".transferRoleMembers",
           "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2261,7 +2304,10 @@
           "description": "add or remove allowed SNARK safety vectors.",
           "role": ".owner",
           "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2270,7 +2316,10 @@
           "description": "add or remove tokens from the shielding blocklist.",
           "role": ".owner",
           "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2279,7 +2328,10 @@
           "description": "change the shield, unshield, and NFT fee schedule.",
           "role": ".owner",
           "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2288,7 +2340,10 @@
           "description": "change the treasury that receives protocol fees.",
           "role": ".owner",
           "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2298,7 +2353,10 @@
           "role": ".$admin",
           "via": [
             { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2307,7 +2365,10 @@
           "role": "admin",
           "via": [
             { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2315,7 +2376,10 @@
           "from": "eth:0xa353bC0454931Ac46fd90c8EF27f908Ab9E34686",
           "role": "admin",
           "via": [
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2324,7 +2388,10 @@
           "role": "admin",
           "via": [
             { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         },
         {
@@ -2333,7 +2400,10 @@
           "role": "admin",
           "via": [
             { "address": "eth:0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8" },
-            { "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B" }
+            {
+              "address": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+              "delay": 604800
+            }
           ]
         }
       ],
@@ -2341,6 +2411,7 @@
         {
           "permission": "act",
           "from": "eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+          "delay": 604800,
           "role": ".owner"
         }
       ]

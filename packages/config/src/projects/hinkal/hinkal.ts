@@ -265,7 +265,7 @@ export const hinkal: BaseProject = {
     tokens: [],
     anonymitySet: { type: 'too-small' },
     software:
-      "The pool contract and the circuits are public. Every verifier in use rebuilds from the circuits and the proving keys on Hinkal's server. The apps and the enclave are closed.",
+      "The pool contract and the circuits are public. Every verifier in use rebuilds from the circuits and the proving keys on Hinkal's server. The wallets and the enclave they use are closed. Hinkal publishes the source of its [separate API enclave](https://github.com/Hinkal-Protocol/Hinkal-API-Enclave).",
     attributes: [
       PRIVACY_ATTRIBUTES.zk,
       PRIVACY_ATTRIBUTES.tee,

@@ -13,4 +13,4 @@ export const BN254_ADVISORY_SOURCE = {
 }
 
 /** Opens every warning about BN254. Markdown, for banners and tooltips. */
-export const BN254_ADVISORY = `The Ethereum Foundation [advises](${BN254_ADVISORY_URL}) treating the BN254 curve as insecure, including against non-quantum attackers.`
+export const BN254_ADVISORY = `The Ethereum Foundation [advises](${BN254_ADVISORY_URL}) treating the BN254 curve as insecure, including against non-quantum attackers. The advisory does not say whether anyone can break it today.`

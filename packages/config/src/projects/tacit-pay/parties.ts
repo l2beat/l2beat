@@ -108,10 +108,10 @@ export const tacitPayParties = defineParties({
     who: "Tacit's relay, which the Z DAO can swap, and public RPC endpoints",
     privacy: {
       sentiment: 'warning',
-      text: 'Each request shows that it comes from a local copy, which few people run. The steps take a blocking rule in the browser and a random key from the command line.',
+      text: 'Each request shows that it comes from a local copy, which few people run. The steps take a blocking rule in the browser and a raw 64-character key, made for example on the command line.',
       improvement: {
         to: 'good',
-        text: 'Offer an account from 24 words, as tacit.wei, the app of Tacit Starfish, does. The steps then need no command line.',
+        text: 'Offer an account from 24 words, as tacit.wei, the app of Tacit Starfish, does. The steps then need no raw key.',
       },
       sources: [
         {
@@ -148,7 +148,7 @@ export const tacitPayParties = defineParties({
       text: 'After you confirm, the page accepts a relay fee up to 20% higher than shown. Your proof then fixes recipient, amount and fee.',
       improvement: {
         to: 'good',
-        text: 'Ask the user again before the page accepts a higher fee.',
+        text: 'Show the highest relay fee the page accepts before the user confirms.',
       },
       sources: [
         {
@@ -218,7 +218,7 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Account key',
-    text: 'Make a random key of 64 characters from 0-9 and a-f, for example with `openssl rand -hex 32`. If you lose it, the funds are lost.',
+    text: 'Make a random key of 64 characters from 0-9 and a-f, for example with `openssl rand -hex 32`. If you lose it, the funds are lost. Save it together with the two [proving files](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-recovery.md#sources-of-the-proving-key), which every withdrawal needs.',
     outside: true,
   },
   {
@@ -232,7 +232,7 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Endpoints',
-    text: `Open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` in Firefox and choose Endpoints at the bottom. Enter \`https://${DEPOSIT_NODE}\` as your own node and \`none\` as Ethereum relay. Enter \`https://${DEPOSIT_MIRROR}/ipfs/${KEY_CID}/\` as another mirror and save.`,
+    text: `Open \`http://127.0.0.1:8080/ipfs/${PAGE_CID}\` in Firefox and choose Endpoints at the bottom. Enter \`https://${DEPOSIT_NODE}\` in the field for your own node and \`none\` as Ethereum relay. Enter \`https://${DEPOSIT_MIRROR}/ipfs/${KEY_CID}/\` as another mirror and save.`,
   },
   {
     name: 'Shield',

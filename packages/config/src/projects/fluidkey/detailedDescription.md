@@ -22,9 +22,9 @@ Noah handles bank transfers. [Sumsub or Noah](https://docs.fluidkey.com/guides/h
 
 ### Recovery
 
-The open recovery app [SARA](https://github.com/fluidkey/sara) derives your Safes and their owner keys from your sign-in wallet and PIN. It tries the numbers in a range you enter. Deploy each Safe from a separate account without a link to you. [Eternal Safe](https://github.com/eternalsafe/wallet) then sends the funds with the owner key, which needs a little ETH for gas.
+The open recovery app [SARA](https://github.com/fluidkey/sara) derives your Safes and their owner keys from your sign-in wallet and PIN. It tries the numbers in a range you enter. Deploy each Safe from a separate account without a link to you. Then send the funds in [Eternal Safe](https://github.com/eternalsafe/wallet) with the owner key. Its address needs a little ETH for gas.
 
-Before you share a new address, check that SARA lists it. Raise the range if you have more than 100 Safes. [Your own copy](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/fluidkey/verificationSteps-recovery.md#your-own-copy-of-sara) takes the command line and derives Safes offline, with the phrase of your sign-in wallet in a browser wallet. Fluidkey hosts [a ready copy](https://recovery.fluidkey.com).
+Before you share a new address, check that SARA lists it. Raise the range if you have more than 100 Safes. [Your own copy](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/fluidkey/verificationSteps-recovery.md#your-own-copy-of-sara) derives Safes offline. It takes the command line and a browser wallet that holds the phrase of your sign-in wallet. Fluidkey hosts [a ready copy](https://recovery.fluidkey.com).
 
 ### Auto-earn
 

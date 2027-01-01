@@ -25,9 +25,13 @@ Your recovery phrase derives your public accounts and one private account. The p
 
 ### Swaps and public accounts
 
-A swap hands shielded funds to a contract registered on the pool, which returns the result as new notes. Tokens and amounts are public. A faulty contract can lose only what that transaction sent it. Swaps use the exchange aggregator LI.FI. Bridges use the swap network NEAR Intents, whose quote names a deposit address that the wallet does not check.
+A swap hands shielded funds to a contract registered on the pool, which returns the result as new notes. Tokens and amounts are public. A faulty contract can lose only what that transaction sent it. Swaps use the exchange aggregator LI.FI. Bridges use the swap network NEAR Intents. It names the address to pay, which the wallet does not check.
 
-Your public accounts connect to dapps. They delegate control to the HinkalWallet contract, which takes orders from an upgradeable contract, the Emporium. An Emporium upgrade can move everything these accounts hold.
+Your public accounts connect to dapps. They delegate control to the HinkalWallet contract. It takes orders from the Emporium, a contract that Hinkal's multisig can upgrade. An Emporium upgrade can move everything these accounts hold.
+
+### Recovery
+
+If Hinkal's servers stop, you need your recovery phrase, two [files saved beforehand](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#files-to-save), an RPC endpoint and your own script. We [withdrew this way](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#result) on a fork of Ethereum. We found no second copy of the larger file, the proving key, and no one can rebuild it. The address that submits the withdrawal pays the gas and is public next to the recipient.
 
 ### Fees
 

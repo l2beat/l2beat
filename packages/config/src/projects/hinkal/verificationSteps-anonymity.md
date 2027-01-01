@@ -1,14 +1,14 @@
 # Crowd at 0.1 ETH
 
-At [Ethereum block 26,751,900](https://etherscan.io/block/26751900), 31 December 2026, 73 addresses had deposited at least 0.1 ETH at once and not taken it back.
+At [Ethereum block 26,751,900](https://etherscan.io/block/26751900), 31 December 2026, 71 addresses had deposited at least 0.1 ETH at once and not taken it back. We join depositors whose first ETH came from another depositor or from the same personal wallet. Such a wallet has no code and at most 5,000 transactions. This leaves 60.
 
 | Token | Amount | Addresses with one such deposit | Of those, in the last 90 days | Without addresses that got 90% back |
 | --- | --- | ---: | ---: | ---: |
-| ETH | 0.1 | 82 | 47 | 73 |
+| ETH | 0.1 | 81 | 46 | 71 |
 | USDT | 200 | 94 | 60 | 88 |
 | USDC | 200 | 77 | 27 | 49 |
 
-One person can control several addresses.
+One person can still control several addresses. The rows for USDT and USDC are not joined.
 
 ## Reproduce the count
 

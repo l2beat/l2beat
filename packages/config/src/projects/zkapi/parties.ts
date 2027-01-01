@@ -150,7 +150,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         text: 'The owner, a single key, can pause deposits and new withdrawals at once. An escape still completes if it started before the pause. Open Anonymity can withhold your new balance after a request and dispute an escape from the old one.',
         improvement: {
           to: 'warning',
-          text: "Deploy the concession vault from the zkAPI repository, renounce its ownership and let each deposit's API key issuer sign its balances. Change it so that an escape no longer publishes the number of an unbilled chat, and let OA Chat start one at any time.",
+          text: "Deploy the concession vault from the zkAPI repository with a pause that works once and ends within 30 days. Let each deposit's API key issuer sign its balances. Change it so that an escape no longer publishes the number of an unbilled chat, and let OA Chat start one at any time.",
         },
         sources: [
           {
@@ -207,7 +207,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         // The concession vault, which other cells ask for, checks BN254 as well.
         improvement: {
           to: 'good',
-          text: 'Give the concession vault from the zkAPI repository proofs that rest on hashes alone before it goes live. A stronger curve also counts, with a trusted setup of at least 150 contributions by publicly identified people.',
+          text: 'Give the concession vault from the zkAPI repository proofs that rest on hashes alone before it goes live. A stronger curve also counts, as far as our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates its setup yellow or green.',
         },
       },
     },
@@ -217,7 +217,7 @@ export function zkapiParties(v: { noteTtl: string }) {
 export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   {
     name: 'Set up',
-    text: `${A.ipHidingRoute('a regular browser')} Avoid ${toolLink('torBrowser')} and private windows, which delete your deposit secret when they close.`,
+    text: `${A.ipHidingRoute('a regular browser')} Avoid ${toolLink('torBrowser')} and private windows, which delete your deposit secret when they close. Keep the site data until you have withdrawn, since it holds the only copy of your deposit secret.`,
 
     outside: true,
   },
@@ -231,10 +231,10 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   },
   {
     name: 'Check',
-    text: `Before you withdraw, choose New Chat, which bills your last chat. If the ETH amount under Balance details has not fallen, chat again and repeat this. Without that bill the withdrawal [carries the number of your last chat](${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L416-L418) and ties it to your deposit.`,
+    text: `Before you withdraw, choose New Chat, which bills your last chat. If the ETH amount under Balance details has not fallen, chat again and repeat this. A withdrawal before that bill [carries the number of your last chat](${SRC}protocol/rust/crates/zkapi-browser/src/lib.rs#L416-L418) and ties it to your deposit.`,
   },
   {
     name: 'Withdraw',
-    text: `Withdraw before the deposit expires, about ${v.noteTtl} after you made it. After that you can lose all of it.`,
+    text: `Withdraw before the deposit expires, about ${v.noteTtl} after you made it. After that you can lose all of it. If the app refuses because a chat is still unbilled, [build the withdrawal yourself](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-recovery.md) before then.`,
   },
 ]

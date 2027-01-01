@@ -8,7 +8,7 @@ A withdrawal is a message from Aztec. Once it is proven and signed, anyone can s
 
 ### Flow
 
-1. **Deposit**: You send DAI, USDC or USDT to a deposit address (SIPA). Anyone can then sweep the funds into the portal, which holds DAI. Sender and amount are public. Reusing the address links deposits. Aztec credits you with private notes.
+1. **Deposit**: You send DAI, USDC or USDT to a deposit address (SIPA). Anyone can then move (sweep) the funds into the portal, the contract that holds the pooled DAI. Sender and amount are public. Reusing the address links deposits. Aztec credits you with private notes.
 2. **Pay**: The wallet reads your contact's Aztec address from the name registry and sends a private transfer. The public sees encrypted notes and the hashes that mark notes as spent (nullifiers). Your contact sees who paid.
 3. **Withdraw**: You burn private notes on Aztec. A relayer submits the proven withdrawal on Ethereum, where recipient and amount are public. The same transaction can [pay USDC, USDT or ETH](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/wallet-features/src/flows/withdraw/withdrawGateway.ts#L758-L793) instead and add ETH for gas.
 
@@ -52,11 +52,15 @@ For ENS lookups, the resolver operator derives each deposit address from a secre
 
 Balances of the frozen v5 deployment move here through refunds. The wallet directs refunds of v5 notes and unclaimed deposits to a migration contract. It deposits each refund into the v6 portal for the same account. You can instead withdraw v5 balances to Ethereum.
 
+### Recovery
+
+If Aztec Labs disappears, Desktop [no longer shows or sends your balance](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#app-without-the-contract-list). Your passkey can still sign. You then need your own Aztec and Ethereum nodes, a saved contract list, an enclave on an AWS account and your own client. We [replayed](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#withdraw-without-aztec-labs) an enclave registration and past payouts and simulated the fee. We started no enclave and ran no whole withdrawal.
+
+After a [freeze of the portals](#upgrades-and-governance) you need your own client and an archive node of the old network or [a snapshot](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkmoneyv6/verificationSteps-recovery.md#refund-v6-notes-after-a-freeze) of it. A refund publishes recipient and amount on Ethereum.
+
 ### Late withdrawals
 
 You can [recover the funds](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/front-core/src/core/services/bridge/withdrawalPhases.ts#L180-L196) of a late withdrawal that converts DAI or adds ETH, of a stuck savings move and of a failed transfer through Across. A recovery publishes the amount together with the Ethereum account that owns your name.
-
-After a [freeze of the portals](#upgrades-and-governance), a refund publishes recipient and amount on Ethereum.
 
 ### Fees
 

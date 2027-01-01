@@ -25,7 +25,7 @@ export function railgunParties(v: {
   const sentiment = noticeSentiment(v.upgradeDelay)
   const LONGER_NOTICE = {
     to: 'good',
-    text: 'Let every vote take effect 30 days after its call.',
+    text: 'Let every vote take effect 30 days after its call. This takes a new Voting contract, since the current one fixes 7 days.',
   } as const
   return defineParties({
     scope:
@@ -36,7 +36,7 @@ export function railgunParties(v: {
         text: 'Each unshield names the note tree it spends from. In tree 5, opened on 9 December 2026, about 630 addresses have shielded at least 0.1 ETH, 300 of them in the format that RailOxide shares with Railway. Earlier trees have 2,500 to 6,400.',
         improvement: {
           to: 'good',
-          text: 'Let RailOxide hold an unshield from a growing note tree until 1,000 addresses have shielded that amount in its format. Let it move notes out of full trees with fewer depositors.',
+          text: 'Let RailOxide hold an unshield from a growing note tree until 1,000 addresses have shielded that amount in its format. Let it move your notes from a full tree with fewer depositors into a growing one.',
         },
         sources: [
           {
@@ -78,7 +78,7 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'good',
-        text: 'Your own Ethereum node answers every lookup of your addresses and balances. Public endpoints see only your shield, broadcasters only your payments and unshields with their screening proofs. RailOxide reaches every outside server through Tor.',
+        text: 'Your own Ethereum node answers every lookup of your addresses and balances. Public endpoints see only your shield. Broadcasters see only your payments and unshields with their screening proofs. RailOxide reaches every outside server through Tor.',
         sources: [
           {
             title: 'Requests in the recommended setup',
@@ -98,7 +98,7 @@ export function railgunParties(v: {
         text: "RailOxide spends a note only with a proof that one fixed screening list accepted its origin (PPoI). The contracts do not ask for it. Without the list, you withdraw from the command line with a published script and Railgun's released library.",
         improvement: {
           to: 'good',
-          text: 'Let users spend notes in RailOxide without a PPoI.',
+          text: 'Let users send and unshield without a PPoI when they submit the transaction themselves. Broadcasters can keep asking for one.',
         },
         sources: [
           {
@@ -159,7 +159,7 @@ export function railgunParties(v: {
           }
         : {
             sentiment,
-            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. If the vote installs new verification keys, a single account can swap them unnoticed until then. You can unshield before that.`,
+            text: `RAIL voters can replace the pool's code and take the pooled funds ${notice} after calling a vote. If the vote installs new verification keys, one account can swap them unnoticed until the vote takes effect. You can unshield before that.`,
             improvement: LONGER_NOTICE,
             sources: [{ section: 'upgrades-and-governance' }],
           },

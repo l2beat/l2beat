@@ -35,7 +35,9 @@ The app reads the chain through public RPC endpoints and gets the pool's history
 
 Under Endpoints you can set your own node and another relay or none. A wallet that uses your node also sends the shield through it. The node's peers then see its IP address.
 
-### Exits
+### Recovery
+
+Save your account key, or the phrase of the wallet you sign in with, and two [proving files](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-recovery.md#sources-of-the-proving-key) (33 MB). No withdrawal works without them. The larger one, the proving key, cannot be made again. The page is stored on Ethereum.
 
 Any account can submit your proof. If another transaction lands first, the proof expires and the page makes a new one. You can sweep your own deposit addresses without a fee. [In a test without Tacit's servers](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-recovery.md) the page rebuilt a balance and withdrew it from another wallet.
 
@@ -45,6 +47,6 @@ The contracts take no fee. The relay charges gas plus a margin, which the page c
 
 ### Anonymity set
 
-A transaction has two slots for new notes (outputs). anon.wei fills an unused slot with a note of zero value. Wallets such as tacit.finance leave it empty, which anyone can see onchain. A withdrawal from anon.wei hides only among deposits of the same kind and sweeps, which look the same in every wallet.
+A transaction has two slots for new notes (outputs). anon.wei fills an unused slot with a note of zero value. Wallets such as tacit.finance leave it empty, which anyone can see onchain. A withdrawal from anon.wei hides only among deposits that fill the slot too and among sweeps, which look the same in every wallet.
 
 The chart shows more accounts than the rating counts. It includes depositors from every wallet and those who later withdrew to themselves. When a deposit address is swept, it counts the account that sent the sweep, usually the relay.

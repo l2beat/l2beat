@@ -17,7 +17,7 @@ const MONERO =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish a build recipe that gives the same hash as the release.',
+  text: "Publish a recipe that rebuilds the release byte for byte once Cake's signature is copied into it.",
 } as const
 const ATOMIC_SWAPS =
   'Offer atomic swaps that anyone can serve. Each must settle or refund both sides.'
@@ -28,7 +28,7 @@ export const moneroCakeWalletParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'The blockchains do not show which Monero transaction belongs to your payout. Monero carries about 32,000 a day, and ten count as one user. A similar amount returning soon after your deposit can still link both swaps.',
+      text: 'The blockchains do not show which Monero transaction belongs to your payout. Monero carries about 32,000 a day. We count ten as one user. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
         {
           title: 'What the blockchains show, and transactions a day',
@@ -74,7 +74,7 @@ export const moneroCakeWalletParties = defineParties({
       text: 'Each swap service receives your addresses and the amount. Two services can match both swaps together, and you cannot check whether one company fills both. A service such as ChangeNOW can demand identification before it pays you.',
       improvement: {
         to: 'warning',
-        text: 'Offer atomic swaps that at least 50 users make within 30 days with similar amounts.',
+        text: 'Offer two swap services that fill their own orders and have different, publicly named owners, and let users fix one for each direction. Or offer atomic swaps that at least 50 users make within 30 days with similar amounts.',
       },
       sources: [
         CHANGE_NOW,
@@ -219,6 +219,6 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Exit',
-    text: 'Swap the XMR into a new Ethereum wallet made with Create New Recovery Phrase. At the top right of Swap, open Swap providers, untick ChangeNOW and turn it off under Trocador too. Pick Trocador above the Swap button. Check its exchange, the amount and the network fee on the last screen.',
+    text: 'Swap the XMR into a new Ethereum wallet made with Create New Recovery Phrase. At the top right of Swap, open Swap providers, untick ChangeNOW and turn it off under Trocador too. Pick Trocador above the Swap button. On the last screen, check the amount, the network fee and that Trocador did not pick ChangeNOW.',
   },
 ]

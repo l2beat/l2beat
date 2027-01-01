@@ -8,7 +8,7 @@ Because of the BN254 warning 0xbow ended deposits into [Privacy Pools v1](/priva
 
 ### Architecture
 
-A note is a private record of value in one asset, owned by an Ethereum address. The PoolVault holds all assets, the tree of note hashes (state tree) and the marks of spent notes (nullifiers). For each account the Keystore records a public viewing key, a hash of the key behind its nullifiers and the policy that authorizes its spends. The ASPRegistry holds the root of the approved list. Assets enter as yield shares, ppETH, ppUSDC and ppUSDT, which wrap Aave v3 deposits.
+A note is a private record of value in one asset, owned by an Ethereum address. The PoolVault holds all assets, the tree of note hashes (state tree) and the marks of spent notes (nullifiers). For each account the Keystore records a public viewing key, a hash of the key behind its nullifiers and the rule for who may spend. The ASPRegistry holds the root of the approved list. Assets enter as yield shares, ppETH, ppUSDC and ppUSDT, which wrap Aave v3 deposits.
 
 ### Labels
 
@@ -44,7 +44,7 @@ The app still shows a notice that deposits into Aave pools are paused. They have
 
 The app reads the chain from public endpoints, on Ethereum from PublicNode. You can set your own. It downloads the pool's full event history and the approved list from 0xbow.
 
-With [Nym](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/config/tor.ts#L130-L140) turned on, these requests leave through a mixnet and no longer show that they come from the downloaded app. At each load a version check still goes directly to PublicNode and a lookup to Nym's node directory. The first load also downloads Nym's client from the file host jsDelivr. When Nym updates its client, the option stops until the next release. Each new browser profile starts without the option and contacts 0xbow directly. NymVPN hides your IP address from the first request.
+With [Nym](https://github.com/0xbow-io/privacy-pools-website-v2/blob/ca2ebac2db9ccd799d7cc858e9488decbcbc71a5/config/tor.ts#L130-L140) turned on, these requests leave through a mixnet and no longer show that they come from the downloaded app. How many others use that option is not known. At each load the app still contacts PublicNode directly for a version check and Nym's node directory for a lookup. The first load also downloads Nym's client from the file host jsDelivr. When Nym updates its client, the option stops until the next release. Each new browser profile starts without the option and contacts 0xbow directly. NymVPN hides your IP address from the first request.
 
 ### Swaps and yield
 
@@ -52,13 +52,17 @@ A swap into another pool asset withdraws, trades and deposits again in one trans
 
 Each share gains value as yield accrues. Losses in the Aave reserve also affect the shares. The vault also accepts plain ETH, which the app no longer offers for deposits.
 
-### Exits
+### Recovery
 
-The public exit (**ragequit**) pays out a note's full value in shares without approval, even during a pause. The app then turns the shares into ETH. Everyone sees your address, the amount, the label and the transaction that made the note. A full state tree or an upgrade of the vault can close this exit.
+Keep the downloaded release, your account key and the phrase of the wallet you deposited from. Save your notes again after each deposit.
 
 Without 0xbow's servers a new browser needs your notes backup and an RPC endpoint that serves old logs. Both free endpoints we tried refused requests. [A script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#public-exit-without-0xbow) does the same with the wallet's private key in place of the backup.
 
 For a **direct withdrawal** without the relayer, anyone can submit your proof, which fixes the recipient. This takes [0xbow's SDK](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools-v2/verificationSteps-recovery.md#private-withdrawal-without-0xbow) and the last approved list.
+
+### Ragequit
+
+The public exit (**ragequit**) pays out a note's full value in shares without approval, even during a pause. The app then turns the shares into ETH. Everyone sees your address, the amount, the label and the transaction that made the note. A full state tree or an upgrade of the vault can close this exit.
 
 ### Fees
 

@@ -78,6 +78,10 @@ const auditorCount = discovery.getContractValue<string[]>(
   'AuditGateway',
   'getAllAuditors',
 ).length
+assert(
+  auditorCount === 0,
+  'The Keyholders cell says that no auditor is appointed',
+)
 // The pool's publicGiftExit verifies with the single-gift key (param 1),
 // relay-settled gift epochs with the padded three-slot key (param 3).
 const giftKeys = discovery.getContractValue<number[]>(
@@ -227,7 +231,7 @@ export const privacyBoost: BaseProject = {
         maxForcedInputs: String(maxForcedInputs),
         giftRoutes: publicGiftExitLive
           ? 'Both work through the relay or a public gift exit.'
-          : 'Both need the relay. The contracts can also pay a gift to a public address without it. This does not work today, because the verifier lacks the verification key.',
+          : 'Both need the relay. The contracts also have a way to pay a gift to a public address without it. It does not work today, because the verifier lacks the key for it.',
       },
     ),
     links: {

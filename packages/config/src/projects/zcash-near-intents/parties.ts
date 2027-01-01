@@ -24,7 +24,7 @@ export const zcashNearIntentsParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'Your Ethereum payout could come from most of the 84,000 transfers above 0.2 ZEC (200 dollars) that entered shielded pools in five months. A sample points to at least 12,000 sending addresses, and ten count as one user. If you swap back a similar amount soon after, the amounts can still link both swaps.',
+      text: 'Your Ethereum payout could come from most of the 84,000 transfers above 0.2 ZEC (200 dollars) that entered shielded pools in five months. A sample points to at least 12,000 sending addresses. We count ten as one user. If you swap back a similar amount soon after, the amounts can still link both swaps.',
       sources: [
         {
           title: 'Transfers and senders, counted from 29 July',
@@ -139,10 +139,10 @@ export const zcashNearIntentsParties = defineParties({
         },
         {
           title:
-            'The amount sent and the amount shown come from separate fields',
+            'The app checks both amounts with the decimals from the server',
           url:
             VIZOR +
-            'lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L465-L467',
+            'lib/src/features/swap/integrations/near_intents/near_intents_one_click_swap_adapter.dart#L865-L871',
         },
         {
           title: '1Click terms, 7.7: the bridge holds funds in transit',
@@ -245,7 +245,7 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Swap in',
-    text: 'After Get started, write down the secret passphrase under Settings and turn on Enhance swap privacy there. Swap ETH into ZEC and enter the address you pay from as refund address. Check for the One-time address label beside the ZEC payout, which hardware accounts do not get.',
+    text: 'After Get started, write down the secret passphrase and birthday height under Settings and turn on Enhance swap privacy there. Swap ETH into ZEC and enter the address you pay from as refund address. Check for the One-time address label beside the ZEC payout, which hardware accounts do not get.',
   },
   {
     name: 'Hold',
@@ -253,6 +253,6 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Swap back',
-    text: `Swap back only a part of your ZEC or several payouts together, since a similar amount can link both swaps. ${A.freshAddress} Check that the recipient field shows it.`,
+    text: `Swap back only a part of your ZEC, or combine the ZEC of several swaps, since a similar amount can link both swaps. ${A.freshAddress} Check that the recipient field shows it.`,
   },
 ]
