@@ -2,7 +2,7 @@ You move tokens into one pool contract on Ethereum and hold them as private note
 
 ### Architecture
 
-Your balance is a set of encrypted notes. Their hashes sit in public trees shared by all tokens. A new tree starts after 65,536 notes. Spending a note publishes the number of its tree and a mark that prevents a second spend, the nullifier. What remains of the note returns as a new note in the newest tree. A zero-knowledge proof shows that you own the spent note without revealing which one it is.
+Your balance is a set of encrypted notes. Their hashes sit in public trees. A new tree starts after 65,536 notes. Spending a note publishes the number of its tree and a mark that prevents a second spend, the nullifier. What remains of the note returns as a new note in the newest tree. A zero-knowledge proof shows that you own the spent note without revealing which one it is.
 
 ### Flow
 
@@ -25,14 +25,14 @@ Without a broadcaster, your own public account can submit. On Ethereum that acco
 
 ### Swaps
 
-RailOxide swaps through [CoW Protocol](https://docs.cow.fi/). Each swap uses a fresh account by default. The account signs an order that contains the unshield. When the order fills, it unshields, trades and shields the proceeds, or CoW pays them to an address you name. The cross-chain services [Across and NEAR Intents](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/crates/wallet-ops/src/bridge/mod.rs#L1-L11) can deliver them on another chain.
+RailOxide swaps through [CoW Protocol](https://docs.cow.fi/). Each swap uses a fresh account by default. The account signs an order that contains the unshield. When the order fills, it unshields, trades and shields the proceeds, or CoW pays them to an address you name. The cross-chain services [Across and NEAR Intents](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/crates/wallet-ops/src/bridge/mod.rs#L1-L11) can deliver them on another chain. Skip swaps through NEAR Intents. Intents Technology, which runs its swap service 1Click, can [freeze a swap](https://docs.near-intents.org/security-compliance/terms-of-service) while it holds your funds.
 
 An order publishes the nullifiers of its notes before it fills. If it never fills, a later spend of those notes is linked to it.
 
 ### Recovery
 
-Save the recovery phrase. If RailOxide or its screening list disappears, [a script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-recovery.md#withdraw-from-the-command-line) with Railgun's released library rebuilds your notes from the recovery phrase and Ethereum's logs. It then withdraws them. The account that submits the transaction is public. Gas paid from the wallet that shielded can link it to the unshield.
+If RailOxide or its screening list disappears, [a script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/railgun/verificationSteps-recovery.md#withdraw-from-the-command-line) with Railgun's released library rebuilds your notes from the recovery phrase and Ethereum's logs. It then withdraws them. The account that submits the transaction is public. Gas paid from the wallet that shielded can link it to the unshield.
 
 ### Fees
 
-The pool charges {{shieldFee}} on shields and {{unshieldFee}} on unshields, paid to the Railgun treasury. Broadcasters set their own fee.
+The pool charges {{shieldFee}} on shields and {{unshieldFee}} on unshields, paid to the Railgun treasury.

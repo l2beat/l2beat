@@ -78,7 +78,7 @@ export function railgunParties(v: {
       who: 'Broadcasters, the PPoI list service and public RPC providers',
       privacy: {
         sentiment: 'good',
-        text: 'Your own Ethereum node answers every lookup of your addresses and balances. Public endpoints see only your shield. Broadcasters get your payments encrypted and your unshields in the open. They can tell that both come from RailOxide. You still hide among the users of its format, counted under Public. RailOxide reaches every outside server through Tor.',
+        text: 'Your own Ethereum node answers every lookup of your addresses and balances. Broadcasters get your payments encrypted and your unshields in the open. They can tell that both come from RailOxide. You still hide among the users of its format, counted under Public. RailOxide reaches every outside server through Tor.',
         sources: [
           {
             title: 'Requests in the recommended setup',
@@ -99,7 +99,7 @@ export function railgunParties(v: {
       },
       liveness: {
         sentiment: 'warning',
-        text: "RailOxide spends a note only with a proof that one fixed screening list accepted its origin (PPoI). The contracts do not ask for it. Without the list, you can pay and withdraw from the command line with Railgun's released library. We publish a script for the withdrawal.",
+        text: "RailOxide spends a note only with a proof that one fixed screening list accepted its origin (PPoI). The contracts do not ask for it. Without the list, you can pay and withdraw from the command line with Railgun's released library.",
         improvement: {
           to: 'good',
           text: 'Let users send and unshield without a PPoI when they submit the transaction themselves. Broadcasters can keep asking for one.',
@@ -200,7 +200,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Set up',
-    text: `At the first start, tick "I understand the risks". On the page Connection choose "Edit in Settings…", switch on "Mimic Railway by default" and save. Your shields then look like those of the Railway wallet.`,
+    text: `At the first start, tick "I understand the risks". On the page Connection choose "Edit in Settings…", switch on "Mimic Railway by default" and save.`,
     outside: true,
   },
   {
@@ -210,7 +210,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Shield',
-    text: 'Set a vault password, choose "Generate new wallet" and write down the recovery phrase. If you already use Railgun, choose "Import recovery phrase" instead. Then shield ETH.',
+    text: 'Set a vault password, choose "Generate new wallet" and write down the recovery phrase. Then shield ETH.',
   },
   {
     name: 'Watch',
@@ -223,15 +223,15 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Note tree',
-    text: 'The unshield form names your note tree and counts its deposits that are large enough for the exit. It counts deposits, which are more than users. In tree 5, wait if it shows fewer than 100, since each new deposit adds to your crowd. Trees 0 to 4 are full and gain no more.',
+    text: 'The unshield form names your note tree and counts its deposits that are large enough for the exit. In tree 5, wait if it shows fewer than 100, since each new deposit adds to your crowd.',
   },
   {
     name: 'Pay',
-    text: 'Pay in ETH on Ethereum. Skip swaps through NEAR Intents. Intents Technology, which runs its swap service 1Click, can [freeze a swap](https://docs.near-intents.org/security-compliance/terms-of-service) while it holds your funds.',
+    text: 'Pay in ETH on Ethereum.',
   },
   {
     name: 'Amounts',
-    text: `${A.commonAmounts} The form warns you if an amount comes close to one of your deposits. What remains of a spent note moves to the newest tree.`,
+    text: A.commonAmounts,
   },
   {
     name: 'Unshield',
@@ -239,6 +239,6 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Leave sooner',
-    text: 'To leave without the random wait, start with notes in trees 0 to 4, where the crowds are larger. Users who left to a fresh address still count there. Users who went back to their shielding address drop out.',
+    text: 'To leave without the random wait, start with notes in trees 0 to 4, where the crowds are larger.',
   },
 ]
