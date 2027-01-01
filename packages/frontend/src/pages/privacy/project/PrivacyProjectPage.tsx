@@ -128,26 +128,9 @@ export function PrivacyProjectPage({
                       className="scroll-mt-[100vh] border-divider max-md:rounded-none max-md:border-b max-md:pt-0"
                     >
                       <div className="flex">
-                        <div className="flex w-full min-w-0 flex-col">
-                          <PrivacyProjectStats
-                            totalValueLockedUsd={
-                              entry.summary.totalValueLockedUsd
-                            }
-                            totalValueLockedChange7d={
-                              entry.summary.totalValueLockedChange7d
-                            }
-                            hasTvl={entry.hasTvl}
-                            assetsCount={entry.assetsCount}
-                            bucketsCount={entry.bucketCount}
-                            deposits={entry.summary.deposits}
-                            anonymitySet={entry.summary.anonymitySet}
-                            anonymitySetType={entry.summary.anonymitySetType}
-                            relayerStat={entry.summary.relayerStat}
-                          />
-
-                          <HorizontalSeparator className="max-md:-order-1 max-md:my-2 md:mt-4" />
-                          {/* Phones show who can do harm before the numbers. */}
-                          <div className="max-md:-order-2 flex items-start gap-4 max-md:mt-4 max-md:mb-2 md:mt-4">
+                        <div className="w-full min-w-0">
+                          {/* Who can do harm comes before the numbers. */}
+                          <div className="flex items-start gap-4">
                             <div className="xl:hidden">
                               <PartiesCell
                                 projectName={entry.name}
@@ -167,11 +150,12 @@ export function PrivacyProjectPage({
                               <p className="mt-1 text-paragraph-14">
                                 {entry.promise}
                               </p>
-                              {!entry.isUnderReview && (
-                                <RedSlices values={entry.sovereignty} />
-                              )}
+                              <RedSlices
+                                values={entry.sovereignty}
+                                isUnderReview={entry.isUnderReview}
+                              />
                               {entry.sections.some(
-                                ({ props }) => props.id === ADVICE.sectionId,
+                                ({ type }) => type === 'PrivacyAdviceSection',
                               ) && (
                                 <CustomLink
                                   href={`#${ADVICE.sectionId}`}
@@ -182,6 +166,23 @@ export function PrivacyProjectPage({
                               )}
                             </div>
                           </div>
+
+                          <HorizontalSeparator className="max-md:my-2 md:my-4" />
+                          <PrivacyProjectStats
+                            totalValueLockedUsd={
+                              entry.summary.totalValueLockedUsd
+                            }
+                            totalValueLockedChange7d={
+                              entry.summary.totalValueLockedChange7d
+                            }
+                            hasTvl={entry.hasTvl}
+                            assetsCount={entry.assetsCount}
+                            bucketsCount={entry.bucketCount}
+                            deposits={entry.summary.deposits}
+                            anonymitySet={entry.summary.anonymitySet}
+                            anonymitySetType={entry.summary.anonymitySetType}
+                            relayerStat={entry.summary.relayerStat}
+                          />
 
                           <HorizontalSeparator className="max-md:my-2 md:mt-4" />
                           <div
@@ -290,10 +291,16 @@ export function PrivacyProjectPage({
   )
 }
 
-/** The harm behind each red slice in words, since touch opens no tooltip. */
-function RedSlices({ values }: { values: PartyRosetteValue[] }) {
+/** Each red slice in words. The rosette explains its colours only on hover. */
+export function RedSlices({
+  values,
+  isUnderReview,
+}: {
+  values: PartyRosetteValue[]
+  isUnderReview: boolean
+}) {
   const red = values.filter(({ sentiment }) => sentiment === 'bad')
-  if (red.length === 0) return null
+  if (isUnderReview || red.length === 0) return null
   return (
     <ul className="mt-2 flex flex-col gap-1 text-paragraph-14">
       {red.map(({ id, name, value, href }) => (
