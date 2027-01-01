@@ -2,7 +2,7 @@ import { definePrivacyCompliance } from '../../common/privacyCompliance'
 
 export const moneroCakeWalletCompliance = definePrivacyCompliance({
   description:
-    'Monero itself has no screening, and Cake Wallet holds no keys or lists. The swap services Cake Wallet uses to exchange XMR can freeze a deposit automatically and hold it for identity and compliance checks, as [ChangeNOW documents](https://changenow.io/faq/kyc-aml).',
+    'Monero itself has no screening, and Cake Wallet holds no keys or lists. The swap services Cake Wallet uses to exchange XMR can freeze a deposit automatically and hold it for identity and compliance checks, as [ChangeNOW documents](https://changenow.io/faq).',
   disclosure: {
     tool: { name: 'Cake Wallet', url: 'https://cakewallet.com' },
     level: 1,
@@ -26,7 +26,7 @@ export const moneroCakeWalletCompliance = definePrivacyCompliance({
       text: "A swap service on Cake's path, such as ChangeNOW, can hold the funds in a swap, never XMR in the wallet.",
       source: {
         title: 'ChangeNOW: automated AML holds, KYC through SumSub',
-        url: 'https://changenow.io/faq/kyc-aml',
+        url: 'https://changenow.io/faq',
         checked: '2026-12-31',
       },
     },

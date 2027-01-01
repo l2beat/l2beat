@@ -155,10 +155,10 @@ export const strk20Parties = defineParties({
     liveness: {
       sentiment: 'bad',
       verdict: 'lock funds',
-      text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 multisig can halt the pool at once with an upgrade.",
+      text: "StarkWare's sequencers can leave out your withdrawal and Starknet offers no way to force it. The screener can refuse your deposit. The 7/12 and the 2/4 multisig can each stop all withdrawals at once, for example by an unlimited fee.",
       improvement: {
         to: 'warning',
-        text: 'Let users force transactions, keep their proofs valid until forcing ends and let anyone post proven Starknet blocks to Ethereum. Let only a security council that meets Stage 1 change the pool.',
+        text: 'Let users force transactions, keep their proofs valid until forcing ends and let anyone post proven Starknet blocks to Ethereum. Let only a security council that meets Stage 1 change the pool and its fee.',
       },
       sources: [
         {
@@ -170,6 +170,10 @@ export const strk20Parties = defineParties({
         {
           title: "Each deposit needs the screener's fresh signature",
           url: SNP + 'packages/privacy/src/privacy.cairo#L858-L943',
+        },
+        {
+          title: 'The fee has no upper limit',
+          url: SNP + 'packages/privacy/src/privacy.cairo#L1161-L1168',
         },
         { section: 'upgrades-and-governance' },
       ],

@@ -119,12 +119,17 @@ export function zamaCwParties(v: {
       },
       safety: {
         sentiment: 'good',
-        text: "Zama's relay cannot change the amount. The app computes the identifier of each encrypted amount itself and rejects a different one. The steps use the recipient's address, because Zama's server could answer an ENS name with a false one.",
+        text: "Zama's relay cannot change the amount, since the app rejects an encrypted amount with another identifier. Zama's server could name a false payee for an ENS name or report a sent payment as failed. The steps avoid both.",
         sources: [
           {
             title:
               'The bundled SDK checks each returned handle against the local ciphertext',
             url: HOSTED_CLIENT,
+          },
+          {
+            title:
+              'The app believes the first receipt, from its own endpoint or the wallet',
+            url: 'https://github.com/zama-ai/sdk/blob/08b97711e611cc7d555b2fdb1cdeff80e5b90164/packages/react-sdk/src/wagmi/wagmi-provider.ts#L111-L138',
           },
           {
             title: "ENS lookups go to Zama's server",
@@ -246,7 +251,7 @@ export const zamaCwAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: "Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Enter the recipient's address instead of an ENS name. Skip swaps, since the app sends Zama the amount in clear text to get a quote.",
+    text: "Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Enter the recipient's address instead of an ENS name. If a payment shows as failed, look it up in your wallet and do not send it again once it is confirmed there. Skip swaps, since the app sends Zama the amount in clear text to get a quote.",
   },
   {
     name: 'Unwrap',
