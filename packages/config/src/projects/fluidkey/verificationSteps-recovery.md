@@ -26,7 +26,7 @@ python3 -m http.server 3789 --bind 127.0.0.1 -d build
 ```
 
 2. Open `http://127.0.0.1:3789`. Connect the sign-in wallet as a browser wallet. A QR code for a phone wallet needs a WalletConnect project ID, which the source leaves empty.
-3. Enter your PIN and choose "Generate Stealth Keys", then "Recover Stealth Accounts". Leave the auto-earn profile on "Disabled".
+3. Enter your PIN and choose "Generate Stealth Keys", then "Recover Stealth Accounts". Leave the auto-earn profile on "Disabled" if you never used auto-earn. Otherwise choose the profile you had when the Safe was created, since each profile gives other addresses.
 4. Compare the list with the address in the Fluidkey app. Numbers 1 and 2 matched the two addresses the app had handed out for our test account on 11 November 2026.
 
 The list also shows the owner key of each Safe.
@@ -41,8 +41,13 @@ On 31 December 2026 we moved ETH out of a Safe with our own copy of SARA and [Et
 2. Note the Safe and its "Signer Key". Import that key into your browser wallet.
 3. Switch the wallet to an account with ETH for gas and no link to you. Choose "Deploy" next to the Safe. The deployment used 258,568 gas.
 4. Send a little ETH for gas to the owner address of the Safe.
-5. Load Eternal Safe from your own IPFS node by its identifier `bafybeie35n6rokcysg6e7vfwhebxgrbrdmnnla4qjvqby7vn3yups3ldqa`. Open `/balances/?safe=eth:<Safe address>` and enter an RPC.
-6. Connect the owner account. Choose "New transaction" and "Send tokens". Enter a recipient and an amount, then "Execute".
+5. Load Eternal Safe from your own IPFS node. Install [Kubo](https://docs.ipfs.tech/install/command-line/), then run `ipfs init` once and `ipfs daemon`. Open the address below and reload the page once. Enter an RPC, choose "Save" and open the address again.
+
+```
+http://bafybeie35n6rokcysg6e7vfwhebxgrbrdmnnla4qjvqby7vn3yups3ldqa.ipfs.localhost:8080/balances/?safe=eth:<Safe address>
+```
+
+6. Close the message about the transaction history. Choose "Connect wallet", "Detected Wallet" and the owner account. Choose "New transaction" and "Send tokens". Enter a recipient and an amount, then "Execute". For a token, first choose "Add Token" and enter its address.
 
 The Safe held 0.5 ETH. A first payment of 0.2 ETH went out by script, a second one through Eternal Safe. Both recipients received the full amount. A test script stood in for the browser wallet, and the fork answered in place of `eth.merkle.io`.
 
@@ -50,7 +55,7 @@ The chain shows who pays the gas in steps 3 and 4. An account that pays for two 
 
 ### Deploy without the button
 
-SARA sends step 3 through the public RPC `eth.merkle.io`, which you cannot change. On 31 December 2026 it refused two of our three test requests. In that case deploy with [Foundry](https://getfoundry.sh). `OWNER` is the "Signer Address" of the Safe.
+SARA sends step 3 through the public RPC `eth.merkle.io`, which you cannot change. On 31 December 2026 it refused two of our three test requests, on 1 January 2027 all three. In that case deploy with [Foundry](https://getfoundry.sh). `OWNER` is the "Signer Address" of the Safe.
 
 ```sh
 ZERO=0x0000000000000000000000000000000000000000
@@ -58,11 +63,11 @@ INIT=$(cast calldata 'setup(address[],uint256,address,bytes,address,address,uint
 cast send 0xa6B71E26C5e0845f74c812102Ca7114b6a896AB2 'createProxyWithNonce(address,bytes,uint256)' 0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552 $INIT 0 --interactive --rpc-url <RPC>
 ```
 
-On the fork this call gives the same Safe address as SARA.
+On the fork this call gives the same Safe address as SARA. It fits only Safes of the profile "Disabled".
 
 ### Tokens
 
-On 24 December 2026 the undeployed Safe at number 3 received 200 USDC on a fork from block 26,702,487. An unrelated account deployed it with the [call that SARA makes](https://github.com/fluidkey/sara/blob/749396ac6bd4f0415a7d2dd2de83a8632d759b3d/src/hooks/useDeployStealthSafe.ts#L73-L160). A script signed the transfer with the owner key. The recipient received all 200 USDC.
+On 24 December 2026 the undeployed Safe at number 3 received 200 USDC on a fork from block 26,702,487. An unrelated account deployed it with the [call that SARA makes](https://github.com/fluidkey/sara/blob/749396ac6bd4f0415a7d2dd2de83a8632d759b3d/src/hooks/useDeployStealthSafe.ts#L73-L160). A script signed the transfer with the owner key. The recipient received all 200 USDC. On 1 January 2027 we sent 200 USDC from a Safe through Eternal Safe.
 
 ## Data sent and signed
 
@@ -91,7 +96,7 @@ A wallet's first transaction publishes its public key. Whoever breaks secp256k1 
 Fluidkey's server assigns the number of each Safe. The app has no check of its own that would reveal a distant one.
 
 1. Install `@fluidkey/stealth-account-kit` 1.1.3.
-2. Derive a Safe owner with `generateEphemeralPrivateKey` and `generateStealthAddresses` at number 288,230,376,151,724,089. It returns a valid address. The library refuses numbers from 2^59 - 1 on.
+2. Derive a Safe owner with `generateEphemeralPrivateKey` and `generateStealthAddresses` at number 288,230,376,151,724,089. It returns a valid address. The library refuses numbers from 2^59 on.
 3. SARA [counts through the range you enter](https://github.com/fluidkey/sara/blob/749396ac6bd4f0415a7d2dd2de83a8632d759b3d/src/components/RecoverAddressesJourneyStep.tsx#L179-L186), one number at a time.
 
 Searching all numbers takes millions of years at the speed of the library. Funds at a distant number stay out of reach unless Fluidkey names it. We saw no such number in use.

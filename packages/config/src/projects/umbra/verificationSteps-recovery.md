@@ -1,10 +1,10 @@
 # Withdrawal without ScopeLift
 
-On 24 December 2026 we paid and withdrew ETH in the [hosted app](https://app.umbra.cash) at commit [8def54a](https://github.com/ScopeLift/umbra-protocol/tree/8def54a0df702f9b45ca7c33b4a38cef934ed95e). The wallets were disposable. Their RPC was a local fork of Ethereum from block 26,702,777.
+On 24 December 2026 we paid and withdrew ETH in the [hosted app](https://app.umbra.cash) at commit [8def54a](https://github.com/ScopeLift/umbra-protocol/tree/8def54a0df702f9b45ca7c33b4a38cef934ed95e). The wallets were disposable. Their RPC was a local fork of Ethereum from block 26,702,777. Such a fork needs an RPC that serves old state and long log ranges.
 
 ## Withdraw in the app
 
-The app's indexer does not know payments on a fork. Block `app.umbra.cash/api/ponder` first. The app then reads the payments from your wallet's RPC.
+The app's indexer does not know payments on a fork. Block `app.umbra.cash/api/ponder` in the browser's developer tools first. The app then reads the payments from your wallet's RPC.
 
 The stealth address signed a plain ETH transfer. The wallet's RPC broadcast it. The gas came out of the payment. The rest arrived at the destination. No relayer took part.
 
@@ -36,7 +36,7 @@ npm install viem@2.45.1 @noble/curves@1.9.1
 SIG=$(cast wallet sign --interactive $'Sign this message to access your Umbra account.\n\nOnly sign this message for a trusted client!')
 ```
 
-3. Scan all payments since the contract was deployed. The script prints the address, ETH balance and private key of each payment to you.
+3. Scan all payments since the contract was deployed. The script prints the address, ETH balance and private key of each payment to you. It also names tokens that still wait in the Umbra contract.
 
 ```sh
 node scan.mjs $SIG https://public-eth.nownodes.io
@@ -47,6 +47,14 @@ node scan.mjs $SIG https://public-eth.nownodes.io
 ```sh
 cast send <fresh address> --value 0.399ether --interactive --rpc-url https://public-eth.nownodes.io
 ```
+
+5. Tokens wait in the Umbra contract. Send a little ETH for gas to the payment's address from an account with no link to you. Then withdraw with the payment's key.
+
+```sh
+cast send 0xFb2dc580Eed955B528407b4d36FfaFe3da685401 'withdrawToken(address,address)' <fresh address> <token> --interactive --rpc-url https://public-eth.nownodes.io
+```
+
+This is `scan.mjs`:
 
 ```js
 import { secp256k1 } from '@noble/curves/secp256k1'
@@ -75,6 +83,9 @@ for (let from = BigInt(firstBlock); from <= end; from += BigInt(range)) {
     } catch { continue } // not a valid point or key, so not yours
     const balance = await client.getBalance({ address: args.receiver })
     console.log(args.receiver, formatEther(balance), 'ETH', key)
+    if (/^0xe{40}$/i.test(args.token)) continue // a payment in ETH
+    const units = await client.readContract({ address: '0xFb2dc580Eed955B528407b4d36FfaFe3da685401', abi: [parseAbiItem('function tokenPayments(address, address) view returns (uint256)')], functionName: 'tokenPayments', args: [args.receiver, args.token] })
+    console.log('  waiting in the Umbra contract:', units, 'units of token', args.token)
   }
   await new Promise((r) => setTimeout(r, 500)) // free endpoints limit the rate
 }
@@ -85,7 +96,7 @@ The first 32 bytes of the signature give the spending key, the next 32 the viewi
 
 ### Result
 
-On 31 December 2026 we registered a new wallet on a local fork from block 26,752,296. ScopeLift's released library [umbra-js 0.2.2](https://www.npmjs.com/package/@umbracash/umbra-js/v/0.2.2) created two payments, one of them to a stranger. The script found our 0.4 ETH and rejected the other. The payment's address sent 0.399 ETH to a fresh address and paid its own gas.
+On 31 December 2026 we registered a new wallet on a local fork from block 26,752,296. ScopeLift's released library [umbra-js 0.2.2](https://www.npmjs.com/package/@umbracash/umbra-js/v/0.2.2) created two payments, one of them to a stranger. The script found our 0.4 ETH and rejected the other. The payment's address sent 0.399 ETH to a fresh address and paid its own gas. On 1 January 2027 we repeated all steps on a new fork. A payment of 200 USDC arrived in full at a fresh address with step 5.
 
 On 24 December 2026 the same calculation found three payments made in the hosted app. For one of them it gave the same address as the key shown in advanced mode.
 

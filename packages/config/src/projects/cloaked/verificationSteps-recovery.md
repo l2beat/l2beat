@@ -32,7 +32,7 @@ On 1 January 2027 it returned the zero address.
 
 The tool has no release, tag or package. Cloaked hosts a ready copy at [recovery.clkd.xyz](https://recovery.clkd.xyz) and at its older domain staycloaked.xyz. We found no other. On 31 December 2026 we built the tool from source and ran it with every outside request blocked.
 
-1. Install [Node.js](https://nodejs.org) 24 and [Foundry](https://getfoundry.sh). Build commit 8637d8d. This needs GitHub, the npm registry and Google Fonts. pnpm 12 stops with an error.
+1. Install [Node.js](https://nodejs.org) 24 and [Foundry](https://getfoundry.sh). Build commit 8637d8d. This needs GitHub, the npm registry, Google Fonts and 1.6 GB of disk space. pnpm 12 stops with an error.
 
 ```sh
 git clone https://github.com/cloakedxyz/clkd-recovery && cd clkd-recovery
@@ -42,7 +42,7 @@ npx pnpm@10 build
 npx next start -H 127.0.0.1
 ```
 
-2. Disconnect from the internet. Open `http://127.0.0.1:3000` and choose Passkey. Select the backup file and enter its password.
+2. Disconnect from the internet. Open `http://127.0.0.1:3000` and choose Passkey. Select the backup file and enter its password. If you signed up with a wallet and a PIN, choose Wallet + PIN instead, connect that wallet, enter the PIN and sign. The tool then lists 500 addresses.
 3. Choose "Derive 500 More" to list addresses you created after the backup. Choose "Export JSON". The file holds the private keys of all listed addresses.
 4. The tool shows no balances. Reconnect and look them up in the folder of the exported file.
 
@@ -51,15 +51,23 @@ node -e 'for (const k of JSON.parse(fs.readFileSync("cloaked-recovery-backup.jso
 while read n a; do echo "$n $a $(cast balance --ether $a --rpc-url https://ethereum-rpc.publicnode.com < /dev/null)"; done
 ```
 
+This finds only ETH. For a token use `cast erc20 balance <token> $a` in place of `cast balance --ether $a`.
+
 5. Send the ETH from each funded address. Enter its private key when asked. Leave a little ETH for gas. A wallet that imports private keys works too.
 
 ```sh
 cast send <recipient> --value 0.499ether --interactive --rpc-url https://ethereum-rpc.publicnode.com
 ```
 
-We used the repository's [test backup](https://github.com/cloakedxyz/clkd-recovery/blob/8637d8d6a138983f33d19c151cb93c81b707ea8b/src/lib/fixtures/README.md), which records 42 as its last number. The tool derived numbers 0 to 42 in 3 seconds and numbers up to 542 in 3 more.
+A token needs a little ETH for gas at the same address. The amount is in the token's smallest unit, 1000000 for 1 USDC.
 
-On a fork from block 26,752,296 we gave number 100 a balance of 0.5 ETH and number 101 one of 0.3 ETH. We also gave number 101 the delegate contract that Cloaked installs with the first send. Both sent their ETH with the exported key and paid their own gas.
+```sh
+cast send <token> 'transfer(address,uint256)' <recipient> <amount> --interactive --rpc-url https://ethereum-rpc.publicnode.com
+```
+
+We used the repository's [test backup](https://github.com/cloakedxyz/clkd-recovery/blob/8637d8d6a138983f33d19c151cb93c81b707ea8b/src/lib/fixtures/README.md), which records 42 as its last number. It is the file `recovery-kit-v1-passkey.json` with the password `correct-horse-battery-staple`. The tool derived numbers 0 to 42 in 3 seconds and numbers up to 542 in 3 more.
+
+On a fork from block 26,752,296 we gave number 100 a balance of 0.5 ETH and number 101 one of 0.3 ETH. We also gave number 101 the delegate contract that Cloaked installs with the first send. Both sent their ETH with the exported key and paid their own gas. On 1 January 2027 we repeated this without any network. The token command moved 200 USDC from number 5.
 
 The endpoint sees your IP address and all addresses you look up. Use an [IP-hiding route](https://ethbeat.org/publications/privacy-methodology#routes). Send each balance to a separate address to keep them unlinked onchain.
 
