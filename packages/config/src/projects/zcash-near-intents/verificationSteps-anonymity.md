@@ -1,17 +1,8 @@
 # Users who could have made the same swap
 
-## Vizor's swaps in the public explorer
+## On the blockchains
 
-Intents Technology runs the swap service 1Click. Its [explorer](https://explorer.near-intents.org/?referral=vizor) lists each swap with both addresses, amount and time. It also shows the name of the app and the account that receives the app's fee. On 1 January 2027 we read all 8,728 completed swaps made with Vizor between 24 July and 31 December 2026.
-
-1. Keep swaps into ZEC of at least 0.2 ZEC since 29 July, the day after the shielded pool Ironwood opened. Vizor swaps back only from this pool. There were 1,418.
-2. Count the distinct senders (`quoteTransactions[0].sender`). There were 590, of which 191 sent from Ethereum. The four busiest made 261 of the swaps.
-
-Anyone who holds ZEC in Vizor can make the swap back, whatever they paid with. We therefore count senders from all chains. People who sent ZEC to Vizor from elsewhere add cover that nobody can count.
-
-## The pool without the mark
-
-If Vizor's swaps carried no mark, your swap back could come from anyone who moved ZEC into the shielded pools.
+The blockchains do not show which app made a swap. Your swap back could come from anyone who moved ZEC into the shielded pools.
 
 The count starts on 29 July 2026. On 31 December 2026, 0.2 ZEC cost about 200 dollars.
 
@@ -31,3 +22,12 @@ This [Blockchair query](https://api.blockchair.com/zcash/transactions?a=count()&
 One person can control several addresses. The formula treats all addresses that a sample can miss as equally busy, which keeps the result low. In our sample 21 addresses appear after three or more moments and paid half of the transfers. One of them is the NEAR bridge. Several shield block rewards for mining pools.
 
 We read 40 random transactions of the sample in full. Of these, 36 paid into Ironwood and 4 into the older pool Sapling.
+
+## Vizor's swaps in the public explorer
+
+Intents Technology runs the swap service 1Click. Its [explorer](https://explorer.near-intents.org/?referral=vizor) lists each swap with both addresses, amount and time. It also shows the name of the app and the account that receives the app's fee. On 1 January 2027 we read all 8,728 completed swaps made with Vizor between 24 July and 31 December 2026.
+
+1. Keep swaps into ZEC of at least 0.2 ZEC since 29 July, the day after the shielded pool Ironwood opened. Vizor swaps back only from this pool. There were 1,418.
+2. Count the distinct senders (`quoteTransactions[0].sender`). There were 590, of which 191 sent from Ethereum. The four busiest made 261 of the swaps.
+
+A reader of the explorer knows that a swap back came from Vizor. Anyone who holds ZEC in Vizor can make it, whatever they paid with. We therefore count senders from all chains. People who sent ZEC to Vizor from elsewhere add cover that nobody can count.

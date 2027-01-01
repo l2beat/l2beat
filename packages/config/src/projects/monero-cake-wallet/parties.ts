@@ -29,14 +29,10 @@ export const moneroCakeWalletParties = defineParties({
   public: {
     privacy: {
       sentiment: 'good',
-      text: 'After three transfers to yourself, each with 16 possible sources, your payout could come from tens of thousands of transactions. Ten count as one user. A similar amount returning soon after your deposit can still link both swaps.',
+      text: 'The blockchains do not show which Monero transaction belongs to your payout. Monero carries about 32,000 a day, and ten count as one user. A similar amount returning soon after your deposit can still link both swaps.',
       sources: [
         {
-          title: 'Nodes require 15 decoys beside each real output',
-          url: MONERO + 'src/cryptonote_core/blockchain.cpp#L3268',
-        },
-        {
-          title: 'Transactions a day, sampled over 30 days',
+          title: 'What the blockchains show, and transactions a day',
           url: 'https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/monero-cake-wallet/verificationSteps-anonymity.md',
           checked: '2026-12-24',
         },
