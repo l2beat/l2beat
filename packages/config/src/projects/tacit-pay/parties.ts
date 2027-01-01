@@ -58,10 +58,10 @@ export const tacitPayParties = defineParties({
   public: {
     privacy: {
       sentiment: 'bad',
-      text: 'Only 12 addresses could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of tacit.finance. With one format for all wallets there would be 56.',
+      text: 'About 10 users (12 addresses) could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of tacit.finance. With one format for all wallets there would be about 46 users.',
       improvement: {
         to: 'warning',
-        text: 'Let tacit.finance fill every unused output with a note of zero value, as anon.wei does.',
+        text: 'Let tacit.finance fill every unused output with a note of zero value, as anon.wei does. Reach 50 users with at least 0.1 ETH.',
       },
       sources: [
         {
@@ -184,7 +184,7 @@ export const tacitPayParties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from a random key stays closed, but at most 12 depositors would remain to hide you.',
+      text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from a random key stays closed, but only about 12 depositors would remain to hide you.',
       improvement:
         'Open new accounts only from a random key. Green takes 1,000 depositors with such accounts.',
       sources: [

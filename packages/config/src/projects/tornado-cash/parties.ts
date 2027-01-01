@@ -161,7 +161,7 @@ export function tornadoCashParties(governanceDelay: number) {
     codebreaker: {
       privacy: {
         sentiment: 'good',
-        text: 'Whoever breaks Baby Jubjub, the curve behind the deposits, can rule out most deposits as the source of a withdrawal. About 3,800 of the 26,000 depositing addresses remain. A note backup stored onchain opens completely.',
+        text: 'Whoever breaks Baby Jubjub, the curve behind the deposits, can rule out most deposits as the source of a withdrawal. At least 3,800 of the 26,000 depositing addresses remain. A note backup stored onchain opens completely.',
         sources: [
           {
             title: 'Share of deposits that still fit',

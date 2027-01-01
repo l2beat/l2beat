@@ -17,7 +17,7 @@ A withdrawal spends one note and leaves change under the same deposit label. A l
 1. Read the [ETH pool's](https://etherscan.io/address/0xF241d57C6DebAe225c0F2e6eA1529373C9A9C9fB#code) `Deposited`, `Withdrawn` and `Ragequit` events from block 22,153,713 to the pinned block. Read `WithdrawalRelayed` from the [Entrypoint](https://etherscan.io/address/0x6818809EefCe719E480a7526D76bD3e561526b46#code).
 2. Count distinct `_depositor` addresses with one deposit of at least the row's amount. The 90-day column starts at block 26,106,281.
 3. For each address sum its deposits. Sum what came back through a ragequit, a relayed withdrawal to it or a direct withdrawal. Leave out an address that got back at least 90%.
-4. Take the IPFS identifier from the last `RootUpdated` event, `bafybeibs2ii6kcf763ab3x2alxvqru5c4nix3fv2chmikg2hsjqt2y7qw4` in block 26,751,798. The file lists 7,554 labels for all pools. For the last column keep deposits whose `_label` is in the file and has no ragequit.
+4. Take the IPFS identifier from the last `RootUpdated` event, `bafybeibs2ii6kcf763ab3x2alxvqru5c4nix3fv2chmikg2hsjqt2y7qw4` in block 26,751,798. The first array of the file lists 7,554 labels for all pools. The other arrays are tree hashes. For the last column keep deposits whose `_label` is in the file and has no ragequit.
 
 The counts are upper bounds. A deposit may already be spent, which the pool hides. One person can use several addresses. We join depositors whose first ETH came from another depositor or from the same personal wallet. Such a wallet has no code and at most 5,000 transactions. This leaves 1,371 of the 1,439.
 
@@ -27,7 +27,7 @@ Ambire [added the pools](https://github.com/AmbireTech/extension/releases/tag/v7
 
 The website can derive a recovery phrase from [a wallet signature](https://github.com/0xbow-io/privacy-pools-website/blob/4ffb99bf822142c1b49d99eb992e87294ba6fa06/src/utils/walletSeed.ts#L35-L78). Whoever computes the wallet's private key can repeat the signature and open the account. The [first version](https://github.com/0xbow-io/privacy-pools-website/commit/7dfc88f195a172850d2281cca2aef0a2fd43953c) dates from 12 September 2025. Before that day the website generated every phrase at random.
 
-Take the 1,439 addresses from the table. Compare the blocks of their deposits of at least 0.1 ETH with block 23,343,259, the first of that day.
+Take the 1,439 addresses from the table. Compare the blocks of their deposits of at least 0.1 ETH with block 23,343,260, the first of that day.
 
 | Approved deposit of at least 0.1 ETH | Addresses |
 | --- | ---: |

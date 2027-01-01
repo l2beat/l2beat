@@ -15,7 +15,7 @@ The pool opened on 27 September 2026. All but 10 of its 1,247 deposits fall with
 
 A transaction can create two notes. [anon.wei fills an unused output](https://github.com/ERC8244/dapps/blob/bf39cc0b4d8c5eabdcd76f8b0672ec97b645a986/tacit-pay/dapp/page.html#L2685-L2691) with a note of zero value. [tacit.finance](https://github.com/src-company/tacit/blob/389dd680cf18541eca1c0de922368fde2f5596f5/dapp/evm-pool-wallet.js#L934) leaves it empty, which anyone can see onchain. tacit.wei also fills both outputs and is part of the count.
 
-Sweeps of deposit addresses use one output in every wallet. They count as well, because the account behind them could withdraw with anon.wei.
+Sweeps of deposit addresses use one output in every wallet. They count as well, because the account behind them could withdraw with anon.wei. We assume that a tacit.finance user also withdraws with tacit.finance.
 
 ## Count the addresses
 
@@ -26,4 +26,4 @@ Sweeps of deposit addresses use one output in every wallet. They count as well, 
 5. Count distinct depositors with one deposit of at least the row's amount.
 6. For each address sum its deposits. Sum the withdrawals to it or to a contract it called in the same transaction. Leave out an address that got back at least 90%.
 
-The counts are upper bounds. One person can use several addresses. Amounts and timing can narrow the set for a single withdrawal.
+The counts are estimates. One person can use several addresses. We join depositors whose first ETH came from another depositor or from the same personal wallet. This turns the 56 addresses into 46 users and the 12 into 10. Some depositors are missing: four users who combine smaller deposits, people paid inside the pool and the accounts behind seven sweeps of at least 0.1 ETH. Those sweeps were paid from Tornado Cash or another pool named in step 4. Amounts and timing can narrow the set for a single withdrawal.

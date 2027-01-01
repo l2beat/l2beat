@@ -33,7 +33,7 @@ A deposit is a [Pedersen hash](https://github.com/tornadocash/circomlib/blob/c37
 
 The rest must be the hash of some 248-bit secret. The curve group has r ≈ 2.74 × 10⁷⁵ elements, and the 2²⁴⁸ secrets cover 1 − e^(−2²⁴⁸/r) ≈ 15.2% of them. An unrelated deposit therefore still fits a withdrawal with a chance of 15.2%.
 
-A note backup in an [`EncryptedNote`](https://etherscan.io/address/0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b#code) event opens as well. Its deposit then covers no one else. The table counts addresses with at least one deposit whose event carries no backup. 3,334 of the 81,163 deposits in the 0.1 ETH pool have one.
+A note backup in an [`EncryptedNote`](https://etherscan.io/address/0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b#code) event opens as well. Read the event from this router and its predecessors `0x722122dF12D4e14e13Ac3b6895a86e84145b6967` and `0x905b63Fff465B9fFBF41DeA908CEb12478ec7601`. Skip notes of one byte. Its deposit then covers no one else. The table counts addresses with at least one deposit whose event carries no backup. 3,334 of the 81,163 deposits in the 0.1 ETH pool have one.
 
 | Pool | Addresses | With a deposit not backed up | Expected to still fit |
 | --- | ---: | ---: | ---: |
@@ -42,4 +42,4 @@ A note backup in an [`EncryptedNote`](https://etherscan.io/address/0xd90e2f925DA
 | 10 ETH | 24,069 | 22,670 | 3,454 |
 | 100 ETH | 9,865 | 9,524 | 1,451 |
 
-The figure counts one deposit per address. Addresses with several deposits fit more often. Comparing several withdrawals of one user can narrow the set further.
+The figure counts one deposit per address. Addresses with several deposits fit more often. Counting every deposit of an address, about 7,960 addresses fit in the 0.1 ETH pool. Comparing several withdrawals of one user can narrow the set further.
