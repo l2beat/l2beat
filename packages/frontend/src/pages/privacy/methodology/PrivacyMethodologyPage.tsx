@@ -32,11 +32,12 @@ export function PrivacyMethodologyPage({
       <Section>{sections.advice}</Section>
       <Section>{sections.limits}</Section>
       <CrowdFigure />
-      <Section>{sections.ipHidingRoutes}</Section>
       <Section>{sections.referenceApp}</Section>
       <Section>{sections.categories}</Section>
       <CategoryMachinesFigure data={figures} />
       <Section>{sections.columns}</Section>
+      {/* Reference for the steps of project pages. */}
+      <Section>{sections.ipHidingRoutes}</Section>
     </PublicationLayout>
   )
 }
