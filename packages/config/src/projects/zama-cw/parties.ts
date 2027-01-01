@@ -249,6 +249,10 @@ export const zamaCwAdvice: PrivacyAdviceStep[] = [
     text: 'Reject the prompt "Help us improve the app". It shares how you use the app with Google Analytics and Sentry.',
   },
   {
+    name: 'Wrap',
+    text: 'If you hold no cUSDC yet, wrap a round amount well above your first payment. Everyone sees that amount and your address.',
+  },
+  {
     name: 'Pay',
     text: "Send and receive cUSDC directly to avoid public wrap and unwrap amounts. Enter the recipient's address instead of an ENS name. If a payment shows as failed, look it up in your wallet and do not send it again once it is confirmed there. Skip swaps, since the app sends Zama the amount in clear text to get a quote.",
   },
