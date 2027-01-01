@@ -297,7 +297,6 @@ function DesignControl({
   )
 }
 
-/** Why a verdict is worse than its own setting would make it. */
 function Choice({
   name,
   label,

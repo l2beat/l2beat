@@ -93,7 +93,6 @@ export type SectionId =
   | 'sovereignty'
   | 'stay-private'
   | 'compliance'
-  | 'exit-window'
   | 'external-dependencies'
   | 'defi-tokens'
   | 'liquid-staking'

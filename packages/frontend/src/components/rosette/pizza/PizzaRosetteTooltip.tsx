@@ -1,8 +1,4 @@
-import { Fragment } from 'react'
-import {
-  TooltipHtmlCopyOnly,
-  TooltipVisualOnly,
-} from '../../core/tooltip/Tooltip'
+import { TooltipVisualOnly } from '../../core/tooltip/Tooltip'
 import { RiskAnalysisUnderReview } from '../RiskAnalysisUnderReview'
 import { RiskValue } from '../RiskValue'
 import type { RosetteValue } from '../types'
@@ -11,12 +7,10 @@ import { PizzaRosetteWithLabels } from './PizzaRosetteWithLabels'
 export function PizzaRosetteTooltip({
   values,
   isUnderReview,
-  includeDescriptionsInHtml,
   title = 'Risk analysis',
 }: {
   values: RosetteValue[]
   isUnderReview?: boolean
-  includeDescriptionsInHtml?: boolean
   title?: string
 }) {
   if (isUnderReview) {
@@ -32,15 +26,7 @@ export function PizzaRosetteTooltip({
         </TooltipVisualOnly>
         <div className="flex flex-col gap-2.5">
           {values.map((value) => (
-            <Fragment key={value.name}>
-              <RiskValue {...value} />
-              {includeDescriptionsInHtml &&
-                value.sentiment !== 'UnderReview' && (
-                  <TooltipHtmlCopyOnly>
-                    <p>{value.description}</p>
-                  </TooltipHtmlCopyOnly>
-                )}
-            </Fragment>
+            <RiskValue key={value.name} {...value} />
           ))}
         </div>
       </div>

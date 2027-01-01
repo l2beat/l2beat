@@ -2,7 +2,7 @@ import type { PrivacyAdviceStep } from '@l2beat/config'
 import upperFirst from 'lodash/upperFirst'
 import { CustomLink } from '~/components/link/CustomLink'
 import { Markdown } from '~/components/markdown/Markdown'
-import { ADVICE, getAdviceStepId } from '~/pages/privacy/adviceUi'
+import { ADVICE } from '~/pages/privacy/adviceUi'
 import { PRIVACY_CHIP_CLASS_NAME } from '~/pages/privacy/privacyChips'
 import { cn } from '~/utils/cn'
 import { ProjectSection } from '../ProjectSection'
@@ -31,11 +31,7 @@ export function PrivacyAdviceSection({
       </div>
       <ol className="mt-6 flex flex-col">
         {steps.map((step, i) => (
-          <li
-            key={step.name}
-            id={getAdviceStepId(i)}
-            className="group flex scroll-mt-section-nav-card gap-3"
-          >
+          <li key={step.name} className="group flex gap-3">
             {/* The number, with a rail down to the next step. */}
             <div className="flex flex-col items-center">
               <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-surface-tertiary font-bold text-label-12">

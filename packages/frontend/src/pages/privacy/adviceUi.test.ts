@@ -1,11 +1,7 @@
 import { expect } from 'earl'
-import { formatWait, getAdviceStepId } from './adviceUi'
+import { formatWait } from './adviceUi'
 
 describe('adviceUi', () => {
-  it('numbers step anchors from one, like the list', () => {
-    expect(getAdviceStepId(0)).toEqual('stay-private-1')
-  })
-
   describe(formatWait.name, () => {
     it('shows days and hours, and drops what is zero', () => {
       expect(formatWait(15 * 1440 + 11 * 60 + 59)).toEqual('15 days 11 hours')
