@@ -258,7 +258,7 @@ export const TRACKER_ITEMS: TrackerItem[] = [
     oneLiner:
       'Lets validators and builders commit post-quantum keys before BLS breaks.',
     summary:
-      'Adds execution-layer predeploy contracts and EIP-7685 requests so validator and builder withdrawal addresses can register a leanXMSS public key with proof of possession before consensus moves off BLS in Izar (EIP-8558, building on EIP-8530). 0x01 and 0x02 validators without a finalized PQ registration before Izar exit by the fork and become withdrawable no sooner than 2,048 epochs (~9 days, cut from 16,384 epochs in consensus-specs v1.7.5) after it, with later scheduled withdrawal dates preserved. Slashed validators and those already withdrawable before the fork are exempt. Starting in Heze (EIP-8365), deposits creating new 0x00 validators, including pending pre-fork deposits, are skipped and the deposited ETH is permanently lost, while existing 0x00 validators keep validating and receiving top-ups until Izar. Existing 0x00 validators must upgrade credentials before Izar: under current specs, they cannot register, cannot change credentials after Izar, and have their balances locked in state. Open draft consensus-specs#6150 proposes preserving credential updates in Izar.',
+      'Adds execution-layer predeploy contracts and EIP-7685 requests so validator and builder withdrawal addresses can register a leanXMSS public key with proof of possession before consensus moves off BLS in Izar (EIP-8558, building on EIP-8530). 0x01 and 0x02 validators without a finalized PQ registration before Izar exit by the fork and become withdrawable 2,048 epochs (~9 days, cut from 16,384 epochs in consensus-specs v1.7.5) after it. While v1.7.5 preserved later scheduled withdrawal dates, consensus-specs#6145 merged December 31 to apply that same 2,048-epoch delay to all non-exempt exited legacy validators. Slashed validators and those already withdrawable before the fork are exempt. Starting in Heze (EIP-8365), deposits creating new 0x00 validators are skipped and the deposited ETH is permanently lost, while existing 0x00 validators keep validating and receiving top-ups until Izar. EIP-8365 and the December 31 EF notice warn that pending pre-fork 0x00 deposits are also lost, though consensus-specs#6107 in v1.7.5 exempts deposits processed in a slot before Heze. Existing 0x00 validators must upgrade credentials before Izar: under current specs, they cannot register, cannot change credentials after Izar, and have their balances locked in state. Open draft consensus-specs#6150 proposes preserving credential updates in Izar.',
     latest:
       'At ACDE #252 on December 29, core developers split EIP-8483 out of Bogotá into Heze’s small EL companion, tentatively around January 27, so Heze can begin processing queued registrations right after Glamsterdam. Registration and verifier contracts can be deployed earlier, planned for January 7, letting stakers queue requests before Glamsterdam activates. The acceleration followed Vitalik noting internal AI cryptanalysis pointing to weakened elliptic curves and worse impact on pairing curves like BLS, while emphasizing no feasible attack on Ethereum’s curves has been built yet. Separately, all eight consensus clients have listed releases (including Silver’s alpha) for the January 7 EIP-8560 attester-slashing pause soft fork, tracked live by ethPandaOps. On December 30 and 31, tests-heze-devnet@v4.1.0 (noting Heze remains a placeholder EL fork name) and the heze-devnet-0 spec were published. The planned heze-devnet-0, not yet launched, targets 46,000 queued registrations draining at activation. EIP-8483 clarified duplicate keys, exiting validators, and consolidations (PR #13073, PR #13079, PR #13082), and the EF published a December 31 warning on 0x00 validators. Open PR execution-specs#4277 splits Heze from Bogotá, while the ACDT #109 CL breakout leaned toward dropping late registrations (closed consensus-specs#6104) and debated the pre-Izar cutoff (EIP-8588). leanXMSS has three staggered audits starting between December 23 and January 4.',
     sources: [
@@ -303,8 +303,16 @@ export const TRACKER_ITEMS: TrackerItem[] = [
         href: 'https://github.com/ethereum/consensus-specs/pull/6104',
       },
       {
+        label: 'consensus-specs#6107',
+        href: 'https://github.com/ethereum/consensus-specs/pull/6107',
+      },
+      {
         label: 'consensus-specs#6138',
         href: 'https://github.com/ethereum/consensus-specs/pull/6138',
+      },
+      {
+        label: 'consensus-specs#6145',
+        href: 'https://github.com/ethereum/consensus-specs/pull/6145',
       },
       {
         label: 'consensus-specs#6150',
@@ -484,7 +492,7 @@ export const DECISIONS_DUE: DatedEvent[] = [
     date: '2027-01',
     title: 'Heze (CL + EIP-8483 EL companion)',
     description:
-      'Tentatively targeted around January 27, 2027 on mainnet, with Justin Traglia planning to propose Sepolia for January 12 at ACDT #110 on January 4. Core developers split EIP-8483 validator pre-registration out of Bogotá into Heze’s small EL companion so Heze can start processing queued registrations immediately after Glamsterdam. Registration contracts are planned to deploy earlier, around January 7. Heze also activates EIP-8365 so deposits creating new 0x00 validators, including pending pre-fork deposits, are skipped and the ETH is permanently lost, while existing 0x00 validators can still receive top-ups until Izar. The planned heze-devnet-0 (not yet launched) and tests-heze-devnet@v4.1.0 target the fork.',
+      'Tentatively targeted around January 27, 2027 on mainnet, with Justin Traglia planning to propose Sepolia for January 12 at ACDT #110 on January 4. Core developers split EIP-8483 validator pre-registration out of Bogotá into Heze’s small EL companion so Heze can start processing queued registrations immediately after Glamsterdam. Registration contracts are planned to deploy earlier, around January 7. Heze also activates EIP-8365 so deposits creating new 0x00 validators are skipped and the ETH is permanently lost, while existing 0x00 validators can still receive top-ups until Izar. EIP-8365 and the EF notice warn pending pre-fork deposits are lost too, though consensus-specs#6107 in v1.7.5 exempts deposits from pre-Heze slots. The planned heze-devnet-0 (not yet launched) and tests-heze-devnet@v4.1.0 target the fork.',
     sources: [
       call('acde', 252, '00:16:45'),
       call('acde', 252, '00:21:27'),
@@ -493,6 +501,10 @@ export const DECISIONS_DUE: DatedEvent[] = [
       DISALLOW_0X00_POST,
       eip(8365),
       eip(8483),
+      {
+        label: 'consensus-specs#6107',
+        href: 'https://github.com/ethereum/consensus-specs/pull/6107',
+      },
       {
         label: 'heze-devnet-0 spec',
         href: 'https://notes.ethereum.org/@ethpandaops/heze-devnet-0',
