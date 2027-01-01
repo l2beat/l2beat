@@ -22,7 +22,7 @@ export function zkapiParties(v: { noteTtl: string }) {
     public: {
       privacy: {
         sentiment: 'good',
-        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend.',
+        text: 'Your requests stay offchain. A withdrawal shows your deposit and its total spend, but not which requests it paid for.',
         sources: [
           {
             title: 'All events of the vault',
