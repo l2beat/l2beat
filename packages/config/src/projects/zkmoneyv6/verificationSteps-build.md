@@ -22,7 +22,7 @@ export DESKTOP_PAGE_HOSTNAME=wallet.zk.money
 SKIP_MONOREPO_BUILD=1 REQUIRE_SOURCE_GENERATIONS=true ./packages/web-wallet-desktop/scripts/build-web.sh
 ```
 
-The build loads the newest network profile. We gave it profile 0.38.0 instead. The result is in `packages/web-wallet-desktop/web`. All 482 files in the AppImage's `resources/web` are identical, 114 of them from the v5 client.
+The build loads the newest network profile, on 1 January 2027 still 0.38.0. A later profile gives other files. The result is in `packages/web-wallet-desktop/web`. All 482 files in the AppImage's `resources/web` are identical, 114 of them from the v5 client.
 
 The AppImage has this SHA-256:
 

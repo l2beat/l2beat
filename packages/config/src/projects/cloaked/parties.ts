@@ -159,10 +159,11 @@ export const cloakedParties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking the curve secp256k1 opens accounts made with a known email address or with a wallet that has sent a transaction. Passkey accounts like yours stay closed. Fewer than 1,000 of them remain to hide you.',
+      text: 'Breaking the curve secp256k1 opens accounts made with a known email address or with a wallet that has sent a transaction. Passkey accounts like yours stay closed. By our count under Public, fewer than 1,000 of them remain to hide you.',
       improvement:
         'Let each account with a passkey or random keys claim one public token at a separate address. Reach 1,000 claims.',
       sources: [
+        FEE_PAYERS,
         {
           title:
             'A wallet signature and four digits give all keys of an account',

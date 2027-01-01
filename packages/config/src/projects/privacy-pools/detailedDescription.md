@@ -34,7 +34,7 @@ Most ETH deposits are older than Ambire's support, which began on 1 December 202
 
 ### Exits
 
-If the relayers refuse, turn ["ERC-4337 smart account features"](https://github.com/AmbireTech/extension/blob/0dad3307d6e839bb04964b501e773e55bf723f4e/src/web/modules/privacy-pools/components/PrivacyPoolsBroadcasterBottomSheet/PrivacyPoolsBroadcasterBottomSheet.tsx#L206-L214) back on under Settings > Privacy. Then choose "Kohaku" in the Send settings. The company Pimlico then submits the withdrawal, which carries [a mark onchain](https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/src/consts/privacyPools.ts#L82-L93) that fewer withdrawals share.
+If the relayers refuse, turn ["ERC-4337 smart account features"](https://github.com/AmbireTech/extension/blob/0dad3307d6e839bb04964b501e773e55bf723f4e/src/web/modules/privacy-pools/components/PrivacyPoolsBroadcasterBottomSheet/PrivacyPoolsBroadcasterBottomSheet.tsx#L206-L214) back on under Settings > Privacy. Then open the gear in Send and choose "Kohaku" under "Send through". The company Pimlico then submits the withdrawal, which carries [a mark onchain](https://github.com/AmbireTech/ambire-common/blob/29b6a016d9ade4d503ac671edd00fb418905084d/src/consts/privacyPools.ts#L82-L93) that fewer withdrawals share.
 
 A **direct withdrawal** needs no relayer. You can [rebuild an approved note](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/privacy-pools/verificationSteps-recovery.md) from your recovery phrase and Ethereum logs. The proof also needs the approved list, whose IPFS address the Entrypoint publishes. The pool pays the address that submits the proof. Gas for that address must not come from your depositing wallet. Ambire does not offer this route.
 

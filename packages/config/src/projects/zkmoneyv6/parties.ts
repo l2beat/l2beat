@@ -266,7 +266,7 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Fix the contracts',
-    text: 'Before you create an account, open Endpoint Settings from the tray icon, on macOS from the Dock menu. Without a tray icon, close Desktop and start it again with `--settings`. Turn on "Use the shipped copy, whatever the live service says". Otherwise Aztec Labs can name a false portal and make the app encrypt your payments to its own key.',
+    text: 'Start Desktop. Before you create an account, open Endpoint Settings from the tray icon, on macOS from the Dock menu. Without a tray icon, close Desktop and start it again with `--settings`. Turn on "Use the shipped copy, whatever the live service says". Otherwise Aztec Labs can name a false portal and make the app encrypt your payments to its own key.',
   },
   {
     name: 'Use your nodes',

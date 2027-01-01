@@ -20,7 +20,7 @@ Passkeys are tied to auth.zk.money. The desktop app (Desktop) serves that site's
 
 ### App
 
-Desktop lets you replace the Ethereum endpoint (Alchemy by default), the Aztec nodes and the enclave. Aztec Labs runs three more services. You can replace its [contract list](https://cdn.zk.money/manifest/v6/v6-prod/releases.json) only by entering another Configuration URL. The account service signs each name claim. The screening server passes each withdrawal address to the company [Predicate](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/docs/content/address-screening.md?plain=1#L3-L18), which checks it against a sanctions policy.
+Desktop lets you replace the Ethereum endpoint (Alchemy by default), the Aztec nodes and the enclave. Aztec Labs runs three more services. Its [contract list](https://cdn.zk.money/manifest/v6/v6-prod/releases.json) loads even with the shipped copy on. To replace it, turn that copy off and enter another Configuration URL. The account service signs each name claim. The screening server passes each withdrawal address to the company [Predicate](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/docs/content/address-screening.md?plain=1#L3-L18), which checks it against a sanctions policy.
 
 The messaging network XMTP carries requests between contacts and receives an identifier of your account (key ID). Its operator [shuts the network down](https://blog.xmtp.org/self-hosted-xmtp/) on 1 February 2027.
 
