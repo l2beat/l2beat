@@ -17,7 +17,7 @@ Use an Ethereum archive node and stop at [block 26,746,549](https://etherscan.io
 
 The last two columns include returned deposits. The chain launched on 16 December 2026, which makes the count of the last 90 days the same.
 
-The figures count addresses, not people. Joining depositors whose first ETH came from the same personal wallet, one without code and with at most 5,000 transactions, or from another depositor leaves 62 of the 64 for ETH. Amounts and timing can narrow the set for an individual withdrawal.
+The figures count addresses, not people. We join depositors whose first ETH came from another depositor or from the same personal wallet. Such a wallet has no code and at most 5,000 transactions. This leaves 62 of the 64 for ETH. Amounts and timing can narrow the set for an individual withdrawal.
 
 ## After a break of elliptic curves
 
