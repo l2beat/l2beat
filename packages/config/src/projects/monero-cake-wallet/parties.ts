@@ -71,7 +71,7 @@ export const moneroCakeWalletParties = defineParties({
     who: "Swap services such as ChangeNOW, and Cake's default nodes",
     privacy: {
       sentiment: 'bad',
-      text: 'Each swap service receives your addresses and the amount. Two services that share their data can match both swaps, and you cannot check whether one company fills both. ChangeNOW can demand identification before it pays you, and its terms require it from EU and US residents before a swap.',
+      text: 'Each swap service receives your addresses and the amount. Two services that share their data can match both swaps, and you cannot check whether one company fills both. ChangeNOW can demand identification before it pays you.',
       improvement: {
         to: 'warning',
         text: 'Offer two swap services that fill their own orders and have different, publicly named owners, and let users fix one for each direction. Or offer atomic swaps that at least 50 users make within 30 days with similar amounts.',
@@ -144,7 +144,7 @@ export const moneroCakeWalletParties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Miners can leave out your transactions. Anyone can mine and include them. No key can pause Monero.',
+      text: 'Miners can leave out your transactions. Anyone can mine and include them.',
       improvement: {
         to: 'good',
         text: "Monero's developers can add a consensus rule that forces miners to include waiting transactions.",
@@ -196,7 +196,7 @@ export const moneroCakeWalletParties = defineParties({
 export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   {
     name: 'Set up',
-    text: `Check the arm64-v8a APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) against the hash under [Reference app](#reference-app) and install it. The ratings do not cover the Google Play build, which updates itself, or the App Store build, which has no hash to check. ${A.ipHidingRoute('Cake')}`,
+    text: `Check the arm64-v8a APK of the [6.7.0 release](https://github.com/cake-tech/cake_wallet/releases/tag/v6.7.0) against the hash under [Reference app](#reference-app) and install it. The ratings do not cover the Google Play build or the App Store build. ${A.ipHidingRoute('Cake')}`,
 
     outside: true,
   },
