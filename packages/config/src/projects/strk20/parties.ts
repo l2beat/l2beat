@@ -23,7 +23,7 @@ export const strk20Parties = defineParties({
   public: {
     privacy: {
       sentiment: 'bad',
-      text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, worth about 370 dollars. The paymaster adds a public mark that shows which app sent the payment.',
+      text: 'Only 4 addresses could have made the same withdrawal of 5,000 STRK, worth about 370 dollars. The paymaster adds a public mark that shows which app sent the payment. Without the mark 77 depositors would fit.',
       improvement: {
         to: 'warning',
         text: 'Let AVNU give the payments of every wallet the same paymaster mark.',

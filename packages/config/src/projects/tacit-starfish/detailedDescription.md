@@ -22,7 +22,7 @@ Whoever locks TAC gets a seat. Seat holders take turns as leader.
 
 Whoever has the words controls the funds.
 
-An account can also come from a wallet signature over a fixed message. Any site can request the same signature.
+An account can also come from a wallet signature over a fixed message. Any site can request the same signature and control the account with it.
 
 ### App
 

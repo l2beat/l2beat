@@ -253,7 +253,7 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Shield',
-    text: 'Shield ETH on Ethereum. Continue only if the gas fee is in ETH too, since Hinkal can [inflate a fee](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-fee.md) in another token. A click on the icon beside Gas fee changes the token.',
+    text: 'Shield ETH on Ethereum. Continue only if the gas fee is in ETH too, since Hinkal can [inflate a fee](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-fee.md) in another token. A click on the icon beside Gas fee changes the token. Leave little in the public accounts, which the multisig can empty.',
   },
   {
     name: 'Pay',

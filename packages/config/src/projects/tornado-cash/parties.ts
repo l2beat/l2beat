@@ -209,7 +209,7 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
     },
     {
       name: 'More notes',
-      text: `Send each note to its own fresh address. Choose New Identity in ${toolLink('torBrowser')} and leave a few hours before the next one.`,
+      text: `Send each note to its own fresh address. Choose New Identity in ${toolLink('torBrowser')} and leave a few hours before the next one. Ten withdrawals in a row point to an address that made ten deposits.`,
     },
     {
       name: 'New deposit',
