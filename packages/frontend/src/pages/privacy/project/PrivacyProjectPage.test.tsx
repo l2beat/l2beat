@@ -20,7 +20,7 @@ describe(RedSlices.name, () => {
   it('names only the red slices and links each to its ratings', () => {
     const html = render(values)
     expect(html.match(/href="[^"]+"/g)).toEqual(['href="#sovereignty-app"'])
-    expect(html.replace(/<[^>]+>/g, '')).toEqual('app can harm as app')
+    expect(html.split(/<[^>]+>/).join('')).toEqual('app can harm as app')
   })
 
   it('renders nothing without a red slice or during a review', () => {
