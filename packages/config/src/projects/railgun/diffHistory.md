@@ -1,3 +1,85 @@
+Generated with discovered.json: 0x9a38efd9663db406de3b24b16904397614bc96e6
+
+# Diff at Fri, 01 Jan 2027 01:58:07 GMT:
+
+- id: 9d33f797
+- author: sekuba (<29250140+sekuba@users.noreply.github.com>)
+- comparing to: main@cdd6c12618b917a9ba52d5bc9bc8bffafabf6d26 block: 1798555663
+- current timestamp: 1798555663
+
+## Description
+
+RAIL voters hold their permissions with the 7 days that pass between the call of a vote and its execution.
+
+## Config/verification related changes
+
+Following changes come from updates made to the config file,
+or/and contracts becoming verified, not from differences found during
+discovery. Values are for block 1798555663 (main branch discovery), not current.
+
+```diff
+    contract Delegator (eth:0xB6d513f6222Ee92Fff975E901bd792E2513fB53B) [railgun/Delegator] {
+    +++ description: Permission router proxy owned by Railgun governance.
++++ description: Seconds from the call of a vote until the owner, the Voting contract, can execute it through this contract.
+      values.ownerExecutionDelay:
++        604800
+      fieldMeta.ownerExecutionDelay:
++        {"description":"Seconds from the call of a vote until the owner, the Voting contract, can execute it through this contract."}
+    }
+```
+
+```diff
+    contract Voting (eth:0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC) [railgun/Voting] {
+    +++ description: Token-weighted Railgun governance contract. Proposals must be sponsored, voted through quorum, and then executed through the Delegator.
+      receivedPermissions.0.via.0.delay:
++        604800
+      receivedPermissions.1.via.0.delay:
++        604800
+      receivedPermissions.2.via.0.delay:
++        604800
+      receivedPermissions.3.via.0.delay:
++        604800
+      receivedPermissions.4.via.0.delay:
++        604800
+      receivedPermissions.5.via.1.delay:
++        604800
+      receivedPermissions.6.via.0.delay:
++        604800
+      receivedPermissions.8.via.0.delay:
++        604800
+      receivedPermissions.9.via.0.delay:
++        604800
+      receivedPermissions.10.via.1.delay:
++        604800
+      receivedPermissions.11.via.2.delay:
++        604800
+      receivedPermissions.12.via.1.delay:
++        604800
+      receivedPermissions.13.via.0.delay:
++        604800
+      receivedPermissions.14.via.0.delay:
++        604800
+      receivedPermissions.15.via.0.delay:
++        604800
+      receivedPermissions.16.via.0.delay:
++        604800
+      receivedPermissions.17.via.0.delay:
++        604800
+      receivedPermissions.18.via.1.delay:
++        604800
+      receivedPermissions.19.via.1.delay:
++        604800
+      receivedPermissions.20.via.0.delay:
++        604800
+      receivedPermissions.21.via.1.delay:
++        604800
+      receivedPermissions.22.via.1.delay:
++        604800
+      directlyReceivedPermissions.0.delay:
++        604800
+    }
+```
+
 Generated with discovered.json: 0x31bf333f6e70cf30148a8e4ba55fd068da7eccc5
 
 # Diff at Tue, 15 Dec 2026 09:23:03 GMT:
