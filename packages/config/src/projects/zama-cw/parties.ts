@@ -147,7 +147,7 @@ export function zamaCwParties(v: {
         text: `Any ${v.kmsKeyThreshold} of the ${v.kmsSignerCount} decryption operators can decrypt every amount. Either governance multisig can also at once appoint an observer of all amounts.`,
         improvement: {
           to: 'warning',
-          text: 'Accept only operators and coprocessors that prove they run an enclave whose code anyone can rebuild, with a new key made inside. Let only a security council of at least 8 named members, 75% of whom must sign, change contracts, signers and observers.',
+          text: 'Accept only operators and coprocessors that prove they run an enclave whose code anyone can rebuild, with new key shares that never leave such enclaves. Let only a security council of at least 8 named members, 75% of whom must sign, change contracts, signers and observers.',
         },
         sources: [
           {
@@ -167,7 +167,7 @@ export function zamaCwParties(v: {
         text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Transfers need ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors. Unwraps need them and ${v.kmsThreshold} of ${v.kmsSignerCount} decryption operators. Circle can stop a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
-          text: 'Let anyone with the enclave image join as coprocessor or decryption operator and receive a key share without approval. Allow a single 30-day pause, default to WETH and let only a security council of at least 8 named members, 75% of whom must sign, change contracts or remove signers.',
+          text: 'Let anyone who runs the enclave image join without approval, as coprocessor or as decryption operator whose enclave gets a key share. Allow a single 30-day pause, default to WETH and let only a security council of at least 8 named members, 75% of whom must sign, change contracts or remove signers.',
         },
         sources: [
           {
