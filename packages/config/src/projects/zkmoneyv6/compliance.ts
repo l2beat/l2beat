@@ -5,7 +5,7 @@ const ZKMONEY_REPO =
   'https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/'
 export const zkMoneyV6Compliance = definePrivacyCompliance({
   description:
-    'The reference wallet screens a wallet you connect to deposit and each withdrawal recipient through Predicate, via zk.money. It stops when screening fails. The relayer screens token movements against OFAC and optionally Predicate. The contracts screen no one.\n\nIf the relayer refuses, you can [finish the withdrawal yourself](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/docs/content/trust.md?plain=1#L16). If the wallet refuses, you need a client of your own.',
+    "The reference wallet screens a wallet you connect to deposit and each withdrawal recipient through Predicate, via zk.money. It stops when screening fails. zk.money's servers also [refuse IP addresses](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/iac/modules/lib/geo-policy/main.tf) from the UK, New York, Cuba, Iran, North Korea and six regions of Ukraine. The relayer screens token movements against OFAC and optionally Predicate. The contracts screen no one.\n\nIf the relayer refuses, you can [finish the withdrawal yourself](https://github.com/aztec-labs-eng/zkmoney/blob/68246549410ec9b3a631207c8a2efc1176776363/packages/docs/content/trust.md?plain=1#L16). If the wallet refuses, you need a client of your own.",
   privacy: [],
   funds: [
     {
