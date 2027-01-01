@@ -262,7 +262,7 @@
   --breakpoint-\*: initial;
   --breakpoint-xs: 400px;
   --breakpoint-sm: 550px;
-  --breakpoint-md: 768px;
+  --breakpoint-md: 640px;
   --breakpoint-lg: 1200px;
   --breakpoint-xl: 1440px;
   --breakpoint-2xl: 1920px;

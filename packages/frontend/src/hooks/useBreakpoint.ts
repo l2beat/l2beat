@@ -5,7 +5,7 @@ export type Breakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
 // Ascending, so the last threshold the width clears wins.
 const MIN_WIDTHS: [Breakpoint, number][] = [
   ['sm', 550],
-  ['md', 768],
+  ['md', 640],
   ['lg', 1200],
   ['xl', 1440],
   ['2xl', 1920],
