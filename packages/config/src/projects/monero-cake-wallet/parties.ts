@@ -206,7 +206,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: `${A.commonAmounts} In the Ethereum wallet, enter an amount under Swap, then tap the service above the Swap button and pick ChangeNOW. Pick it again for every deposit, since Cake returns to the best rate. Its [terms](https://changenow.io/terms-of-use/changenow-terms) require residents of the EU, the US and seven other places to identify themselves first. Swap into XMR, to a new Monero account under Select Receiver, and check the amount on the last screen before you swipe.`,
+    text: `${A.commonAmounts} In the Ethereum wallet, enter an amount under Swap, then tap the service above the Swap button and pick ChangeNOW. Pick it again for every deposit, since Cake returns to the best rate. Its [terms](https://changenow.io/terms-of-use/changenow-terms) bar residents of the UK, India and Russia. Residents of the EU, the US and seven other places must identify themselves first. Swap into XMR, to a new Monero account under Select Receiver, and check the amount on the last screen before you swipe.`,
   },
   {
     name: 'Wait',

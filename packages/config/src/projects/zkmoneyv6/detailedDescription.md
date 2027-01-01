@@ -42,7 +42,7 @@ ETH sent to a deposit address is wrapped and escrowed in a WETH portal with its 
 
 ### Names
 
-A registered name publishes your Aztec address and keys on Ethereum. ENS-compatible wallets resolve it to a deposit address through a resolver operator. The only operator today is Aztec Labs. It can link deposits to your name. zk.money's [terms](https://docs.zk.money/terms) name Obsidion Labs Limited as the company behind the app and let it revoke any name.
+A registered name publishes your Aztec address and keys on Ethereum. ENS-compatible wallets resolve it to a deposit address through a resolver operator. The only operator today is Aztec Labs. It can link deposits to your name. zk.money's [terms](https://docs.zk.money/terms) come from another company, Obsidion Labs Limited, and let it revoke any name.
 
 ### Resolver
 

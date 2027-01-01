@@ -73,11 +73,11 @@ export const zcashNearIntents: BaseProject = {
       type: 'incident',
     },
     {
-      title: "Swaps move to NEAR's private shard",
+      title: "1Click moves its swaps to NEAR's private shard",
       url: 'https://docs.near-intents.org/changelog/entries/2026-10-27-1click-confidential',
       date: '2026-10-27T00:00:00Z',
       description:
-        'A small group of approved validators now settles every swap.',
+        '1Click now settles its swaps there. Its public explorer still lists them.',
       type: 'general',
     },
   ],

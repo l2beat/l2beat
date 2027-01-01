@@ -20,7 +20,7 @@ Before every transaction, the app sends your address to Zama, which has the anal
 
 ### Yield vaults
 
-Vault deposits are batched. You join the open batch with an encrypted amount. After about {{minBatchAgeHours}} hours the batch total is unwrapped publicly and deposited into the vault, on Morpho or a platform like [Plume, NUVA or Yuzu](https://www.zama.org/post/confidential-yield-is-now-available-for-plume-nuva-and-yuzu). The vault shares are then wrapped. Plume may screen deposits, and its assets [can be frozen or seized](https://www.zama.org/legal/zama-app-terms). Each depositor claims an encrypted share. The app also joins other vaults' batches with encrypted zero amounts as decoys to hide which vault you joined.
+Vault deposits are batched. You join the open batch with an encrypted amount. After about {{minBatchAgeHours}} hours the batch total is unwrapped publicly and deposited into the vault, on Morpho or a platform like [Plume, NUVA or Yuzu](https://www.zama.org/post/confidential-yield-is-now-available-for-plume-nuva-and-yuzu). The vault shares are then wrapped. Each depositor claims an encrypted share. Plume [checks your address](https://www.zama.org/legal/zama-app-privacy-notice) before it accepts a deposit, and its vault tokens [can be frozen or seized](https://www.zama.org/legal/zama-app-terms). The app also joins other vaults' batches with encrypted zero amounts as decoys to hide which vault you joined.
 
 ### Swaps
 
