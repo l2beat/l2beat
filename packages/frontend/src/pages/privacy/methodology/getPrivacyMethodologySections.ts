@@ -124,7 +124,7 @@ export function getPrivacyMethodologySections() {
         ],
       ),
       'A **way around** takes ordinary effort with released apps and their settings, an unlinked wallet with ETH for gas, a hash check or a local Ethereum or IPFS node. It takes substantial effort with other use of the command line, contract calls, exported keys, your own software or a system-wide IP-hiding route. Another app for the same contracts counts, a competing service does not. The way must not reveal what the app hides or hand your keys to a website.',
-      'A leak or a false value does its damage before you can react. A way around them counts only if the steps on the page take it and leave no case open.',
+      'A leak or a false value does its damage before you can react. A way around counts only if the steps always take it. Reach can still limit the damage.',
       'The **time** to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days it takes to leave without help. A ten-day delay with a four-day withdrawal leaves six days and stays red. An exit in public saves your funds and gives up your privacy. It counts for safety only.',
       `Cryptography has a time limit as well. No known attack breaks an established elliptic curve today. You can still move your funds before one does, which is green. The record of your payments stays public, which is yellow. The BN254 curve is an exception: the Ethereum Foundation [advises](${BN254_ADVISORY.url}) treating it as insecure. A protection that rests only on proofs over it is red.`,
       'A loss has a **reach** of one payment if it stays within the amount you confirmed and you would notice it before the next. A leak, a change you cannot see, an open token approval or a website that can ask you for any signature has no such limit. A clue about who paid must leave at least 50 candidates.',
@@ -134,7 +134,7 @@ export function getPrivacyMethodologySections() {
       bulletList([
         'Each page names one action, network and asset. We follow it from a released app to settlement. A feature is out of scope if you get the same result without it.',
         `You follow the [steps](#${PRIVACY_ADVICE_ANCHOR}) on the page with the [reference app](#${PRIVACY_REFERENCE_APP_ANCHOR}). Your device, your browser and any separate wallet work as they should.`,
-        'Providers you can choose from count as one party. If an app offers two relayers, we ask what happens when both refuse. Where the steps separate companies with different known owners, we count what each learns alone. The page then says what they could learn together.',
+        'Providers you can choose from count as one party. If an app offers two relayers, we ask what happens when both refuse. Companies that the steps separate count alone if their owners are known and different, otherwise as one. The page then says what they could learn together.',
         'A party outside the project, like the issuer of a token, counts if the contracts build in its power or the app leaves you no alternative.',
         'Ethereum works: it includes your transactions and its signatures hold today. A known flaw that is still live counts. Undiscovered software bugs do not.',
       ]),
@@ -153,7 +153,7 @@ export function getPrivacyMethodologySections() {
           PARTY_EXAMPLES[id].green,
         ]),
       ),
-      'One company can be several parties. We sort each power by its source. Changing your code falls under App, refusing to serve you under Servers and withholding a signature the protocol requires under Keyholders. We combine what one operator learns in different roles.',
+      'One company can be several parties. We sort each power by its source. Changing your code falls under App, refusing service or publishing what it receives under Servers. Withholding a signature or picking your crowd falls under Keyholders if the contracts enforce it. We combine what one operator learns in different roles.',
       heading(3, 'Building for green'),
       'A few design choices cause most red ratings. These changes come up most often on project pages.',
       table(
