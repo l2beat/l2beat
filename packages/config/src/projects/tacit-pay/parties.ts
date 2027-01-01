@@ -58,7 +58,7 @@ export const tacitPayParties = defineParties({
   public: {
     privacy: {
       sentiment: 'bad',
-      text: 'About 10 users (12 addresses) could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of tacit.finance. With one format for all wallets there would be about 46 users.',
+      text: 'About 10 users (12 addresses) could have made the same 0.1 ETH withdrawal. Transactions from anon.wei look different onchain from those of tacit.finance.',
       improvement: {
         to: 'warning',
         text: 'Let tacit.finance fill every unused output with a note of zero value, as anon.wei does. Reach 50 users with at least 0.1 ETH.',
@@ -218,7 +218,7 @@ export const tacitPayAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Account key',
-    text: 'Make a random key of 64 characters from 0-9 and a-f, for example with `openssl rand -hex 32`. If you lose it, the funds are lost. Save it together with the two [proving files](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-recovery.md#sources-of-the-proving-key), which every withdrawal needs.',
+    text: 'Make a random key of 64 characters from 0-9 and a-f, for example with `openssl rand -hex 32`. If you lose it, the funds are lost. Save it together with the two [proving files](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tacit-pay/verificationSteps-recovery.md#sources-of-the-proving-key).',
     outside: true,
   },
   {

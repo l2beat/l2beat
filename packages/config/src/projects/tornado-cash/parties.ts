@@ -196,7 +196,7 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
     },
     {
       name: 'Connect Tor',
-      text: `In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`localhost:8080, .localhost:8080\`. This lets it read your local copy, while everything else goes through Tor. Clear the setting after your last withdrawal, since any website can use it to detect your IPFS node.`,
+      text: `In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`localhost:8080, .localhost:8080\`. Clear the setting after your last withdrawal, since any website can use it to detect your IPFS node.`,
       outside: true,
     },
     {
@@ -205,11 +205,11 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
     },
     {
       name: 'Switch relayer',
-      text: `If the relayer picked by the app refuses, open the settings icon above the note, pick another and save. Clear the note field and paste the note again, since the app updates the fee only then. If all listed relayers refuse, withdraw with [Tornado CLI](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-recovery.md#with-tornado-cli-and-an-ethereum-node) and your own ${toolLink('ethereumNode')}, since the tool shows any other node your IP address. The receiving address then pays the gas, which must come from a source without a link to you.`,
+      text: `If the relayer picked by the app refuses, open the settings icon above the note, pick another and save. Clear the note field and paste the note again. If all listed relayers refuse, withdraw with [Tornado CLI](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/tornado-cash/verificationSteps-recovery.md#with-tornado-cli-and-an-ethereum-node) and your own ${toolLink('ethereumNode')}, since the tool shows any other node your IP address. The receiving address then pays the gas, which must come from a source without a link to you.`,
     },
     {
       name: 'More notes',
-      text: `Send each note to its own fresh address. Choose New Identity in ${toolLink('torBrowser')} and leave a few hours before the next one. Ten withdrawals in a row point to an address that made ten deposits.`,
+      text: `Send each note to its own fresh address. Choose New Identity in ${toolLink('torBrowser')} and leave a few hours before the next one.`,
     },
     {
       name: 'New deposit',
@@ -223,7 +223,7 @@ export function tornadoCashAdvice(appCid: string): PrivacyAdviceStep[] {
     },
     {
       name: 'Deposit',
-      text: 'Connect a wallet extension and choose an ETH pool, since token pools have far fewer depositors. Save the note yourself. If the app offers an onchain backup of the note, untick it. After the wait, start again at Connect Tor.',
+      text: 'Connect a wallet extension and choose an ETH pool. Save the note yourself. If the app offers an onchain backup of the note, untick it. After the wait, start again at Connect Tor.',
     },
     {
       name: 'Wait',

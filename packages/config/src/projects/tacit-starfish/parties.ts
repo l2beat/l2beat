@@ -63,7 +63,7 @@ export const tacitStarfishParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 70 users (69 addresses) could have made the same 0.1 ETH withdrawal. Each deposited at least that much in one transaction and did not take it back. An unusual amount or a quick exit narrows the set further.',
+      text: 'About 70 users (69 addresses) could have made the same 0.1 ETH withdrawal. An unusual amount or a quick exit narrows the set further.',
       improvement: {
         to: 'good',
         text: 'Reach 1,000 depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',
@@ -99,7 +99,7 @@ export const tacitStarfishParties = defineParties({
     who: "Tacit's leader and forwarders, and the Ethereum endpoints the page lists",
     privacy: {
       sentiment: 'bad',
-      text: 'Few people use a local copy of the page. Tacit can match your withdrawal to one of the few deposits made from such copies. Its forwarders see which copy sends a request. Its leader reads the content. Your notes stay on your device.',
+      text: 'Few people use a local copy of the page. Tacit can match your withdrawal to one of the few deposits made from such copies. Its forwarders see which copy sends a request. Its leader reads the content.',
       improvement: {
         to: 'good',
         text: 'Let tacit.wei and tacit.finance send the same requests from a sandboxed frame. Every app and copy then shows Tacit the same Origin header.',
@@ -119,10 +119,6 @@ export const tacitStarfishParties = defineParties({
             VERIFICATION +
             'verificationSteps-network.md#two-copies-of-one-file',
           checked: '2026-12-31',
-        },
-        {
-          title: 'The wallet scans every block in the browser',
-          url: WALLET + 'starfish-v2-wallet.js#L1855-L1888',
         },
       ],
     },
@@ -262,7 +258,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Own node',
-    text: `Run an ${toolLink('ethereumNode')} against false values of your balance. It has to accept requests from both copies of the page, in Geth with \`--http\` and \`--http.corsdomain "null,http://127.0.0.1:8080"\`. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. In the preferences of its NoScript extension tick LAN under Default, again after each start of the browser.`,
+    text: `Run an ${toolLink('ethereumNode')}. It has to accept requests from both copies of the page, in Geth with \`--http\` and \`--http.corsdomain "null,http://127.0.0.1:8080"\`. In ${toolLink('torBrowser')} open \`about:config\` and set \`network.proxy.no_proxies_on\` to \`127.0.0.1:8545\`. In the preferences of its NoScript extension tick LAN under Default, again after each start of the browser.`,
     outside: true,
   },
   {
@@ -275,7 +271,7 @@ export const tacitStarfishAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Deposit',
-    text: 'On the same page enter the ETH you plan to use and a little more for fees. Choose Deposit and pick your wallet in the window that opens.',
+    text: 'On the same page enter the ETH you plan to use and a little more for fees. Choose Deposit and pick your wallet.',
   },
   {
     name: 'Pay',
