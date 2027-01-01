@@ -111,7 +111,7 @@ export const tacitPayParties = defineParties({
       text: 'Each request shows that it comes from a local copy, which few people run. The steps keep deposit and withdrawal at different servers. That takes a blocking rule in the browser and a raw 64-character key from the command line.',
       improvement: {
         to: 'good',
-        text: 'Offer an account from 24 words, as tacit.wei, the app of Tacit Starfish, does. Send requests from a sandboxed frame, so that the website and every copy show the same Origin header.',
+        text: 'Offer an account from 24 words, as Tacit Starfish does. Let anon.wei and tacit.finance send the same requests from a sandboxed frame, so that every copy shows the same Origin header.',
       },
       sources: [
         {
@@ -186,7 +186,7 @@ export const tacitPayParties = defineParties({
     privacy: futureBreak({
       text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from a random key stays closed, but only about 12 depositors would remain to hide you.',
       improvement:
-        'Open new accounts only from a random key. Green takes 1,000 depositors with such accounts.',
+        'Open new accounts only from a random key. Reach 1,000 depositors with such accounts.',
       sources: [
         {
           title: 'The key is a hash of one wallet signature',

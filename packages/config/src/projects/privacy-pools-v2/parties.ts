@@ -61,7 +61,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: 'About 230 addresses have deposited at least 0.1 ETH and not taken it back. The count can include some of the 16 deposits 0xbow declined and the 4 it has not decided. These give no cover.',
         improvement: {
           to: 'good',
-          text: 'Reach 1,000 approved depositors of at least 0.1 ETH.',
+          text: 'Reach 1,000 approved depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',
         },
         sources: [
           {
@@ -102,7 +102,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: 'Each request shows 0xbow which release you run from a local copy. By 1 January 2027 GitHub counted about 50 downloads of the bundle across all releases, some of them ours. 0xbow can match your deposit session to your withdrawal session, even with a hidden IP address.',
         improvement: {
           to: 'warning',
-          text: 'Let privacypools.com and the bundle send the same requests from a sandboxed frame. Every copy then shows 0xbow the same Origin header. Green takes the built-in Nym client, shipped with the app and on by default in both.',
+          text: 'Let privacypools.com and the bundle send the same requests from a sandboxed frame, so that every copy shows 0xbow the same Origin header.',
         },
         sources: [
           {
@@ -159,7 +159,7 @@ export function privacyPoolsV2Parties(multisig: string) {
 
         improvement: {
           to: 'warning',
-          text: `Let the app refuse an approved list that drops more than 10 entries of the list shipped with its release. Accept each approved list for 7 days after a newer one. Let a pause stop only deposits. Delay every other change by the ${multisig} multisig by 7 days.`,
+          text: 'Let each release ship the approved list and refuse one that drops more than 10 of its entries. Accept each approved list for 7 days after a newer one, pause only deposits and delay every other change by 7 days.',
         },
         sources: [
           {
@@ -176,7 +176,7 @@ export function privacyPoolsV2Parties(multisig: string) {
         text: `0xbow can drop your deposit from the approved list at any time. The ${multisig} multisig can pause withdrawals at once and close the public exit (ragequit) by upgrading the vault. Aave's guardian can stop you from redeeming your Aave shares for ETH.`,
         improvement: {
           to: 'warning',
-          text: 'Accept each approved list for 7 days after a newer one, let a pause stop only deposits and delay every other change by 7 days. Offer plain ETH deposits in the app next to Aave shares and reach 50 depositors there.',
+          text: 'Accept each approved list for 7 days after a newer one, pause only deposits and delay every other change by 7 days. Offer plain ETH deposits in the app next to Aave shares and reach 50 depositors there.',
         },
         sources: [
           {

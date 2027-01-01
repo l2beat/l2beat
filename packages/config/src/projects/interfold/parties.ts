@@ -20,7 +20,7 @@ export function interfoldParties(v: {
   safeA: string
   exitDays: number
 }) {
-  const upgradeDelay = `Delay every change to the contracts a FOLD withdrawal runs through by ${v.exitDays + 7} days, 7 more than leaving takes.`
+  const delay = `Delay every multisig change by ${v.exitDays + 7} days, 7 more than a withdrawal takes`
   return defineParties({
     scope:
       'Lock FOLD on Ethereum, cast a secret ballot in an Interfold governance vote and withdraw the FOLD.',
@@ -153,7 +153,7 @@ export function interfoldParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Accept only ciphernodes that prove they run an enclave image users can rebuild. Publish a build recipe for the program that adds up the ballots. Delay every multisig change by 7 days.',
+          text: 'Accept only ciphernodes that prove they run an enclave whose code anyone can rebuild. Delay every multisig change by 7 days and publish a build recipe for the program that adds up the ballots.',
         },
         sources: [
           {
@@ -177,7 +177,7 @@ export function interfoldParties(v: {
 
         improvement: {
           to: 'warning',
-          text: `Accept each ballot with a proof that Avail stores it, without Interfold's signature. Let a pause work once, end within 30 days and never stop a withdrawal of FOLD. ${upgradeDelay} Delay other changes by 7 days.`,
+          text: `Accept each ballot with a proof that Avail stores it, without Interfold's signature. ${delay}, and allow a single 30-day pause that leaves withdrawals open.`,
         },
         sources: [
           {
@@ -200,7 +200,7 @@ export function interfoldParties(v: {
 
         improvement: {
           to: 'warning',
-          text: `Let no pause stop a withdrawal of FOLD. ${upgradeDelay} Delay every other multisig change by 7 days.`,
+          text: `${delay}. Let no pause stop a withdrawal.`,
         },
         sources: [
           { contract: 'VotingEscrowExitQueue' },

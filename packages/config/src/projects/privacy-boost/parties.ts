@@ -9,7 +9,7 @@ const ANONYMITY =
 
 const RELEASE = {
   to: 'good',
-  text: 'Publish the source with a build recipe that gives the same hash. Put each release on IPFS, including the vault page that holds your keys.',
+  text: 'Publish the source. Put each release, vault page included, on IPFS with a build recipe that gives the same hash.',
 } as const
 
 /**
@@ -63,7 +63,7 @@ export function privacyBoostParties(v: {
         text: "Sunnyside Labs' server holds one of your keys, the nullifying key, and recognises every note you spend. It also learns the recipient of each private payment. Alchemy sees your wallet and account each time you connect.",
         improvement: {
           to: 'warning',
-          text: "Keep the nullifying key inside an enclave whose code anyone can rebuild. Let the app check the enclave's hardware attestation before it encrypts sign-in and recipients to it. Let users set their own RPC.",
+          text: "Keep the nullifying key inside an enclave whose code anyone can rebuild. Let the app check the enclave's attestation before it encrypts sign-in and recipients to it, and let users set their own RPC.",
         },
         sources: [
           {
@@ -139,7 +139,7 @@ export function privacyBoostParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Publish enclave code that anyone can rebuild, prove that it runs and create a new key inside it. Delay every admin multisig change by 7 days. Let new enclave versions and auditors read only payments made 7 days after their announcement.',
+          text: 'Let the app encrypt only to a new key made inside an enclave whose code anyone can rebuild. Delay every admin multisig change and new enclave version by 7 days, and keep past payments closed to new auditors and versions.',
         },
         sources: [
           {
@@ -182,7 +182,7 @@ export function privacyBoostParties(v: {
 
         improvement: {
           to: 'warning',
-          text: 'Release a tool that builds the proof for a forced withdrawal. Delay every change by the admin multisig by 14 days, twice the wait of a forced withdrawal.',
+          text: 'Release a tool that builds the proof for a forced withdrawal. Delay every change by the admin multisig by 14 days, 7 more than a forced withdrawal takes.',
         },
         sources: [
           {
