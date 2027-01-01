@@ -28,14 +28,15 @@ export function PrivacyMethodologyPage({
       <PoolLensFigure data={figures} />
       <Section>{sections.parties}</Section>
       <Section>{sections.ratings}</Section>
+      {/* What project steps link, before the rules that only raters need. */}
+      <Section>{sections.advice}</Section>
+      <Section>{sections.limits}</Section>
       <CrowdFigure />
+      <Section>{sections.ipHidingRoutes}</Section>
       <Section>{sections.referenceApp}</Section>
       <Section>{sections.categories}</Section>
       <CategoryMachinesFigure data={figures} />
       <Section>{sections.columns}</Section>
-      {/* Not part of the framework: what project steps link. */}
-      <Section>{sections.ipHidingRoutes}</Section>
-      <Section>{sections.advice}</Section>
     </PublicationLayout>
   )
 }
