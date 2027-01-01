@@ -17,6 +17,36 @@ const CONFIG_HASH = 'current'
 const GENESIS = UnixTime.now() - UnixTime.HOUR
 
 describe(HeadFollower.name, () => {
+  // The alert on stale live activity counts these lines. The chain grows
+  // between runs, so the second run stores too, inside the minute that
+  // one line covers.
+  it('logs that it stored blocks once per period, not once per run', async () => {
+    const stored: unknown[] = []
+    const logger = new Logger({
+      level: 'INFO',
+      transports: [
+        {
+          log: (entry) => {
+            if (entry.message === 'Stored live activity blocks') {
+              stored.push(entry.parameters)
+            }
+          },
+          flush() {},
+        },
+      ],
+    })
+    const chain = new FakeChain(100)
+    const head = follower(chain, new FakeStore([chain.block(99)]), 100, logger)
+
+    await head.run()
+    chain.latest = 101
+    await head.run()
+
+    expect(stored).toEqual([
+      expect.subset({ blocks: 1, head: 100, delaySeconds: expect.a(Number) }),
+    ])
+  })
+
   describe(HeadFollower.prototype.initialize.name, () => {
     it('deletes the stored blocks counted under another config', async () => {
       const chain = new FakeChain(100)
@@ -262,7 +292,12 @@ describe(HeadFollower.name, () => {
   })
 })
 
-function follower(chain: FakeChain, store: FakeStore, batchSize = 100) {
+function follower(
+  chain: FakeChain,
+  store: FakeStore,
+  batchSize = 100,
+  logger = Logger.SILENT,
+) {
   return new HeadFollower(
     {
       projectId: PROJECT,
@@ -271,7 +306,7 @@ function follower(chain: FakeChain, store: FakeStore, batchSize = 100) {
       fetcher: chain,
       db: store.db,
     },
-    Logger.SILENT,
+    logger,
   )
 }
 

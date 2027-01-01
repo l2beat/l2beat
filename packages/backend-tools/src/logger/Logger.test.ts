@@ -8,6 +8,29 @@ class TestTransport implements LoggerTransport {
 }
 
 describe(Logger.name, () => {
+  // A process about to exit waits on this, so it has to cover a transport
+  // that sends over the network and survive one that fails.
+  it('flush waits for every transport and never rejects', async () => {
+    let sent = false
+    const slow: LoggerTransport = {
+      log() {},
+      flush: async () => {
+        await new Promise((resolve) => setTimeout(resolve, 5))
+        sent = true
+      },
+    }
+    const broken: LoggerTransport = {
+      log() {},
+      flush() {
+        throw new Error('boom')
+      },
+    }
+
+    await new Logger({ transports: [broken, slow] }).flush()
+
+    expect(sent).toEqual(true)
+  })
+
   it('calls all transports', () => {
     const transport1 = new TestTransport()
     const transport2 = new TestTransport()

@@ -1,0 +1,37 @@
+{
+  "id": "973dc6ef-4cc9-5131-969b-4c5610e8a90e",
+  "name": "[Backend] Live activity stale for a project",
+  "enabled": true,
+  "tags": ["activity"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// One project stopped storing live blocks for 30 minutes while others go on: its RPC, or a chain that halted.",
+        "// A project taken out of live activity on purpose is listed for a day and then drops out.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword LIKE \"HeadFollower*\" AND message.keyword == \"Stored live activity blocks\"",
+        "| STATS last_stored = MAX(@timestamp) BY service.name.keyword",
+        "// When every project is quiet, \"[Backend] Live activity outage\" fires and this one would list them all.",
+        "| INLINE STATS newest = MAX(last_stored)",
+        "| WHERE newest >= NOW() - 10 minutes AND last_stored < NOW() - 30 minutes",
+        "| KEEP service.name.keyword, last_stored"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "row",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}

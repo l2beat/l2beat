@@ -13,7 +13,7 @@
     "esqlQuery": {
       "esql": [
         "// The matcher keeps unmatched events in memory, up to INTEROP_EVENT_CAP (500,000). At the cap it drops",
-        "// the event closest to expiry without a log, and that transfer is never matched.",
+        "// the event closest to expiry, and that transfer is never matched: unmatched-events-dropped.json fires then.",
         "FROM l2beat-production-*",
         "| WHERE service.name.keyword == \"InteropMatchingLoop\" AND message.keyword == \"Matching finished\"",
         "| STATS events = MAX(parameters.events)",

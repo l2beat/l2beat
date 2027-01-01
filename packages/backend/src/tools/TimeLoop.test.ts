@@ -9,8 +9,12 @@ class TestTimeLoop extends TimeLoop {
   private fn: () => Promise<string>
   protected logger: Logger
 
-  constructor(fn: () => Promise<string>, logger: Logger) {
-    super({ intervalMs: 1 })
+  constructor(
+    fn: () => Promise<string>,
+    logger: Logger,
+    stuckAfterMs?: number,
+  ) {
+    super({ intervalMs: 1, stuckAfterMs })
     this.fn = fn
     this.logger = logger
   }
@@ -88,6 +92,36 @@ describe(TimeLoop.name, () => {
       await timeLoop.loopBody()
 
       expect(errorFn).toHaveBeenCalledWith('Run failed', error)
+    })
+  })
+
+  // The run never returns, as a hung RPC call would leave it. Later ticks
+  // are called by hand, at times on both sides of the 20 ms threshold.
+  describe('a run that never returns', () => {
+    it('is reported once it lasts too long, and again while it goes on', async () => {
+      const warn = mockFn().returns(undefined)
+      const logger = mockObject<Logger>({
+        warn,
+        debug: mockFn().returns(undefined),
+      })
+      const timeLoop = new TestTimeLoop(() => new Promise(() => {}), logger, 20)
+
+      void timeLoop.loopBody()
+      await timeLoop.loopBody()
+      expect(warn).not.toHaveBeenCalled()
+
+      await wait(30)
+      await timeLoop.loopBody()
+      await timeLoop.loopBody()
+      expect(warn).toHaveBeenCalledTimes(1)
+      expect(warn).toHaveBeenCalledWith('Run still going', {
+        durationMs: expect.a(Number),
+        intervalMs: 1,
+      })
+
+      await wait(30)
+      await timeLoop.loopBody()
+      expect(warn).toHaveBeenCalledTimes(2)
     })
   })
 

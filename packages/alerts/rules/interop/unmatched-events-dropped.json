@@ -1,0 +1,26 @@
+{
+  "id": "1f3d3bdb-8ddd-5c02-98f2-82d53d709dfa",
+  "name": "[Interop] Unmatched events dropped at the cap",
+  "enabled": true,
+  "tags": ["Interop"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "index": ["l2beat-production-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 15,
+    "timeWindowUnit": "m",
+    "thresholdComparator": ">",
+    "threshold": [0],
+    "filterKuery": "service.name.keyword : \"InteropMatchingLoop\" and message.keyword : \"Unmatched events dropped at the cap\""
+  }
+}

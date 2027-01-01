@@ -1,10 +1,12 @@
 import {
   ConsoleTransport,
   type Env,
+  flushLogs,
   getEnv,
   Logger,
   type LoggerOptions,
   type LoggerTransport,
+  logCrashesBeforeExit,
   MetricsAggregator,
 } from '@l2beat/backend-tools'
 import {
@@ -24,6 +26,7 @@ async function main() {
   const env = getEnv()
 
   const logger = createLogger(env)
+  logCrashesBeforeExit(logger)
 
   try {
     await withRpcMetricsContext({ coreFeature: 'uncategorized' }, async () => {
@@ -34,8 +37,8 @@ async function main() {
   } catch (e) {
     logger.critical('Failed to start the application', e)
 
-    // flush logs and wait for the error to be reported
-    logger.flush()
+    // the process exits right after, and an unsent line would be lost
+    await flushLogs(logger, 3_000)
 
     throw e
   }

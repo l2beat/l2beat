@@ -1,0 +1,26 @@
+{
+  "id": "6ae59bea-0c33-54e7-966c-c469878980da",
+  "name": "[TokenDB] Entry pending for over 1h",
+  "enabled": true,
+  "tags": [],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "index": ["tokens-backend-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 15,
+    "timeWindowUnit": "m",
+    "thresholdComparator": ">=",
+    "threshold": [3],
+    "filterKuery": "service.name.keyword : \"TokenIngestionLoop\" and message.keyword : \"Token ingestion entry pending for too long\""
+  }
+}

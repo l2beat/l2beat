@@ -69,5 +69,7 @@ export class LiveTipsLoop extends TimeLoop {
       updatedAt: UnixTime.now(),
     })
     this.lastHead = head
+    // A Kibana rule watches for these to stop.
+    this.logger.info('Stored live tips', { head })
   }
 }

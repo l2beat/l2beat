@@ -1,0 +1,39 @@
+{
+  "id": "ec6cfe91-46e6-5925-a0f9-776aa2326d98",
+  "name": "[Gas fees] Live tips outage",
+  "enabled": true,
+  "tags": ["Gas fees"],
+  "rule_type_id": ".es-query",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "5m"
+  },
+  "alert_delay": {
+    "active": 3
+  },
+  "params": {
+    "searchType": "esqlQuery",
+    "esqlQuery": {
+      "esql": [
+        "// The live card on the gas fees page shows our tip estimate at the newest block. LiveTipsLoop stores one for every",
+        "// new Ethereum block, about every 12 s, and nothing for 5 minutes means the card shows old tips.",
+        "// Look for \"Run failed\" from LiveTipsLoop. The rule waits for 3 runs in a row, to stay quiet through a deploy.",
+        "FROM l2beat-production-*",
+        "| WHERE service.name.keyword == \"LiveTipsLoop\" AND message.keyword == \"Stored live tips\"",
+        "// Without BY, STATS gives one row even when nothing matched, so an outage longer than the window still fires.",
+        "| STATS last_stored = MAX(@timestamp)",
+        "| WHERE last_stored IS NULL OR last_stored < NOW() - 5 minutes"
+      ]
+    },
+    "timeField": "@timestamp",
+    "timeWindowSize": 24,
+    "timeWindowUnit": "h",
+    "threshold": [0],
+    "thresholdComparator": ">",
+    "size": 100,
+    "groupBy": "all",
+    "aggType": "count",
+    "termSize": 5,
+    "excludeHitsFromPreviousRun": false
+  }
+}
