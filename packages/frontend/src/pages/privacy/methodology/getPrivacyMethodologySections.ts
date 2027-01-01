@@ -165,7 +165,7 @@ export function getPrivacyMethodologySections() {
       heading(4, 'Time'),
       'The time to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days it takes to leave without help, using the longest wait of the last year. A ten-day delay with a four-day withdrawal leaves six days and stays red. An exit in public counts for safety only.',
       heading(4, 'Reach'),
-      'One lost payment is yellow if it costs at most the payment you confirmed and you would notice it before the next. A leak, a change you cannot see, an open token approval or a website that can ask for any signature has no such limit. A clue about who paid is rated by the crowd that remains.',
+      'One lost payment or one tested guess about you is yellow if you would notice it before the next. The loss may not exceed the payment you are making. A leak, a change you cannot see, an open token approval or a website that can ask for any signature has no such limit. A clue about who paid is rated by the crowd that remains.',
       heading(4, 'Check'),
       'A check counts only for what it verifies itself. Your own check of what you sign earns yellow if your wallet shows the full effect. A trusted setup also needs an open ceremony and identified contributors, as our [risk framework](#trusted-setup) defines them. The weaker of two phases counts.',
       heading(4, 'Cryptography'),
