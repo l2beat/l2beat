@@ -12,7 +12,7 @@
     "searchType": "esqlQuery",
     "esqlQuery": {
       "esql": [
-        "FROM public-api-* | WHERE log.level == \"ERROR\" AND message != \"Error processing request\" AND NOT (message LIKE \"<!DOCTYPE*\" OR message LIKE \"{*cloudflare*\" OR message IN (\"Request timed out\", \"Failed to push some logs to Elastic Search node\")) | STATS events = COUNT(*), last_seen = MAX(@timestamp) BY what = LEFT(message, 100)"
+        "FROM public-api-* | WHERE log.level IN (\"ERROR\", \"CRITICAL\") AND message != \"Error processing request\" AND NOT (message LIKE \"<!DOCTYPE*\" OR message LIKE \"{*cloudflare*\" OR message IN (\"Request timed out\", \"Failed to push some logs to Elastic Search node\")) | STATS events = COUNT(*), last_seen = MAX(@timestamp) BY what = LEFT(message, 100)"
       ]
     },
     "timeField": "@timestamp",

@@ -1,0 +1,26 @@
+{
+  "id": "9ee17b39-fc69-4546-8719-7b24b4ec7588",
+  "name": "[Update Monitor] Critical errors",
+  "enabled": true,
+  "tags": ["health"],
+  "rule_type_id": ".index-threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "alert_delay": {
+    "active": 1
+  },
+  "params": {
+    "index": ["l2beat-update-monitor-prod-*"],
+    "timeField": "@timestamp",
+    "aggType": "count",
+    "groupBy": "all",
+    "termSize": 5,
+    "timeWindowSize": 10,
+    "timeWindowUnit": "m",
+    "thresholdComparator": ">",
+    "threshold": [0],
+    "filterKuery": "log.level.keyword : \"CRITICAL\""
+  }
+}

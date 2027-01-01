@@ -12,12 +12,14 @@
     "searchType": "esqlQuery",
     "esqlQuery": {
       "esql": [
-        "FROM l2beat-production-*",
+        "// The backend image runs as three deployments, each with its own index.",
+        "FROM l2beat-production-*, l2beat-tvs-production-*, l2beat-update-monitor-prod-* METADATA _index",
         "| WHERE service.name.keyword == \"Application\" AND message.keyword IN (\"Starting\", \"Started\")",
-        "// Application.start logs Started after every module's start has returned.",
-        "| EVAL start_ts = CASE(message.keyword == \"Starting\", @timestamp, NULL),",
+        "| EVAL deployment = CASE(_index LIKE \"l2beat-tvs-*\", \"tvs\", _index LIKE \"l2beat-update-monitor-*\", \"update-monitor\", \"backend\"),",
+        "  // Application.start logs Started after every module's start has returned.",
+        "  start_ts = CASE(message.keyword == \"Starting\", @timestamp, NULL),",
         "  started_ts = CASE(message.keyword == \"Started\", @timestamp, NULL)",
-        "| STATS last_start = MAX(start_ts), last_started = MAX(started_ts)",
+        "| STATS last_start = MAX(start_ts), last_started = MAX(started_ts) BY deployment",
         "| WHERE last_start < NOW() - 30 minutes",
         "  AND (last_started IS NULL OR last_started < last_start)"
       ]

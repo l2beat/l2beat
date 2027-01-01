@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'fs'
+import { existsSync, readdirSync, readFileSync } from 'fs'
 import { join } from 'path'
 import { REPO_ROOT } from './ruleFiles'
 
@@ -65,6 +65,8 @@ function getFolders(): Map<string, string> {
   folders ??= new Map(
     readdirSync(join(REPO_ROOT, 'packages'), { withFileTypes: true })
       .filter((x) => x.isDirectory())
+      // A package removed from the repo can leave its ignored files behind
+      .filter((x) => existsSync(packageJsonPath(x.name)))
       .map((x) => [readPackageJson(x.name).name ?? x.name, x.name]),
   )
   return folders
@@ -74,7 +76,9 @@ function readPackageJson(folder: string): {
   name?: string
   dependencies?: Record<string, string>
 } {
-  return JSON.parse(
-    readFileSync(join(REPO_ROOT, 'packages', folder, 'package.json'), 'utf8'),
-  )
+  return JSON.parse(readFileSync(packageJsonPath(folder), 'utf8'))
+}
+
+function packageJsonPath(folder: string): string {
+  return join(REPO_ROOT, 'packages', folder, 'package.json')
 }

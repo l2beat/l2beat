@@ -21,7 +21,7 @@
     "timeWindowUnit": "h",
     "thresholdComparator": ">=",
     "threshold": [1],
-    "filterKuery": "log.level.keyword : \"ERROR\"",
+    "filterKuery": "log.level.keyword : (\"ERROR\" or \"CRITICAL\")",
     "termField": "service.name.keyword"
   }
 }
