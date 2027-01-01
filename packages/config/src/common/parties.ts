@@ -63,7 +63,7 @@ export function curvePower(
     improvement: immutable
       ? {
           to: 'good',
-          text: 'Deploy a new version, next to the old one in the app, where every proof avoids BN254 or comes with a second proof that does. The proof without BN254 must need no trusted setup, or one that our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates green.',
+          text: 'Deploy a new version, next to the old one in the app, where every proof avoids BN254 or counts only with a second proof that does. The proof without BN254 must need no trusted setup, or one that our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates green.',
         }
       : {
           to: 'warning',

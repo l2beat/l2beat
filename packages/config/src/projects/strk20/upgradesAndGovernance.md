@@ -6,4 +6,4 @@ A 2/4 multisig can upgrade both contracts after one day.
 
 Either upgrading multisig can at any time set the fee, its recipient, the lifetime of a proof and which DeFi helper contracts need screening.
 
-Starknet itself can change too. Its [security council](https://ethbeat.org/layer2s/projects/starknet#permissions) can replace Starknet's core contract on Ethereum at once, a multisig of StarkWare after 8 days.
+Starknet itself can change too. Another multisig, the 9/12 [security council on Ethereum](https://ethbeat.org/layer2s/projects/starknet#permissions), can replace Starknet's core contract at once. A 2/6 multisig of StarkWare can do so after 8 days.

@@ -131,7 +131,7 @@ export const strk20Parties = defineParties({
     },
   },
   keyholders: {
-    who: "7/12, 3/4 and 2/4 multisigs, the auditor, the screener, StarkWare's sequencers, Starknet's council",
+    who: "7/12, 3/4 and 2/4 multisigs, the auditor, the screener, StarkWare's sequencers, Starknet's 9/12 council on Ethereum",
     privacy: {
       sentiment: 'bad',
       text: "The auditor key opens every user's viewing key and history. Starknet's blog says that Financial Privacy Inc holds it in an enclave and two multisigs keep backups.",
@@ -180,10 +180,10 @@ export const strk20Parties = defineParties({
     },
     safety: {
       sentiment: 'bad',
-      text: "StarkWare's sequencers can accept a false payment proof and take the pooled funds, since Ethereum does not check it. Two multisigs can take them by upgrading the pool, the 7/12 at once and the 2/4 after one day. Starknet's council can take them at once by changing the chain.",
+      text: "StarkWare's sequencers can accept a false payment proof and take the pooled funds, since Ethereum does not check it. Two multisigs can take them by upgrading the pool, the 7/12 at once and the 2/4 after one day. A third, Starknet's 9/12 council on Ethereum, can take them at once by changing the chain.",
       improvement: {
         to: 'warning',
-        text: "Let the proof of Starknet that Ethereum checks also cover the proof of each payment. Let only a security council that meets Stage 1 upgrade the pool, the STRK bridge on Ethereum, Starknet's core contract and its proof verifier.",
+        text: "Let the proof of Starknet that Ethereum checks also cover the proof of each payment. Let only a security council that meets Stage 1 change the pool, the STRK bridge on Ethereum, Starknet's core contract and its proof verifier.",
       },
       sources: [
         {
