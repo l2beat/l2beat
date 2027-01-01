@@ -571,7 +571,7 @@ export const tacitStarfish: ScalingProject = {
       url: 'https://etherscan.io/tx/0x6f66c60131d02912003b3e0e7e5dc1aa5fced4fac25ecf10710c56a71e13ea1e',
       date: '2026-12-23T00:00:00Z',
       description:
-        'The tacit.wei page becomes contract code that no one can change.',
+        'Version 3 of the tacit.wei page brings the Starfish wallet. No one can change its contract code.',
       type: 'general',
     },
     {
