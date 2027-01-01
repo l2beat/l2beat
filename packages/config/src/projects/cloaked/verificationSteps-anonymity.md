@@ -36,7 +36,7 @@ Cloaked gives an account a new address for each payment. One account can own man
 
 Of the 1,906 groups, 610 got their first funds from a wallet of modest use. We count them as separate users. For the other 1,296 the source is an exchange, a bridge, a pool, another contract or unknown. The chain does not show how many users stand behind them.
 
-The [methodology](https://ethbeat.org/privacy/methodology) counts ten addresses as one user where each payment uses a new one. That gives about 700, between 610 and 1,906.
+The [methodology](https://ethbeat.org/publications/privacy-methodology) counts ten addresses as one user where each payment uses a new one. That gives about 700, between 610 and 1,906.
 
 ## Limits of the count
 
