@@ -258,6 +258,6 @@ export const strk20Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Withdraw',
-    text: 'Split your total into common amounts such as 5,000 STRK. In Send, enter a fresh address and turn on Private beside From only, since Unshield pays the account you deposited from. Spend from each address with a separate wallet.',
+    text: 'Split your total into [round amounts](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/strk20/verificationSteps-anonymity.md#round-amounts-of-withdrawals) such as 500 STRK. In Send, enter a fresh address and turn on Private beside From only, since Unshield pays the account you deposited from. Spend from each address with a separate wallet.',
   },
 ]

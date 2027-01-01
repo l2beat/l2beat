@@ -31,3 +31,17 @@ The table covers the 77 addresses per token that did not take their deposit back
 3. Read the [events](https://github.com/starkware-libs/starknet-privacy/blob/fcc7c90f544ceb08621c32616bde29f1fdcbeb54/packages/privacy/src/events.cairo#L17-L40). The address is `keys[1]` and the token `keys[2]`. The amount is `data[0]` for deposits and `data[3]` for withdrawals. Drop zero amounts.
 4. Count distinct addresses with one deposit of at least the amount. For recent activity, keep deposits from block 15,753,989 onward.
 5. Sum deposits and withdrawals per address and token. Drop addresses where `10 × withdrawn ≥ 9 × deposited`.
+
+## Round amounts of withdrawals
+
+We read the pool's `Withdrawal` events in blocks 15,753,989 to 20,339,145, from 2 October to 30 December 2026. We kept recipients that are account contracts or were not deployed at the last block. That drops the relay, helper contracts and shadow accounts. We also dropped zero amounts and STRK withdrawals equal to the pool fee. This leaves 975 STRK withdrawals. Round means at most two significant digits.
+
+| Amount | Withdrawals | Receiving addresses |
+| --- | --- | --- |
+| 100 STRK | 20 | 16 |
+| 200 STRK | 7 | 7 |
+| 500 STRK | 8 | 8 |
+| 1,000 STRK | 4 | 4 |
+| 5,000 STRK | 1 | 1 |
+
+No larger round amount is common. At 0.07 dollars for a STRK, 500 STRK keep the number of withdrawals small, and 205 depositors could cover each one.

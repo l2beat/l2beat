@@ -29,7 +29,7 @@ On Ethereum alone the count was 2,631 addresses on 29 October 2026. Payers on Ro
 
 Cloaked gives an account a new address for each payment. One account can own many of the 7,075. On 31 December 2026 we joined the addresses that share an owner.
 
-1. Decode the `execute` calls of the [Orchestrator](https://etherscan.io/address/0x36A7Cd5b1F475122A2b52580FC8e170A2Cd312eF) in the 4,991 fee-paying transactions. Each holds one or more signed payments.
+1. Decode the `execute` calls of the [Orchestrator](https://etherscan.io/address/0x36A7Cd5b1F475122A2b52580FC8e170A2Cd312eF) contract. 4,869 of the 6,855 fee-paying transactions call it. Each holds one or more signed payments.
 2. Join addresses that pay together in one transaction. Join an address with the recipient of its last transfer when it makes several. Cloaked puts the change there. This leaves 2,377 groups.
 3. For one address of each group, look up who sent the first ETH or tokens. The explorer answered for 2,354 groups.
 4. Join groups with the same funder, unless it is a contract or has sent more than 5,000 transactions. This leaves 1,906 groups.
