@@ -201,7 +201,7 @@ export const cloakedAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Receive',
-    text: 'Create a fresh address for each payment and click its shield icon. Share it only if "Address matched your keys on this device" appears, since Cloaked could return an address that is not yours, and its number is close to your last one. Avoid names and payment links, since Cloaked chooses the address behind them.',
+    text: 'Create a fresh address for each payment and click its shield icon. Share it only if "Address matched your keys on this device" appears and its number is close to your last one. Otherwise Cloaked could hand out an address that is not yours or that you cannot recover. Avoid names and payment links, since Cloaked chooses the address behind them.',
   },
   {
     name: 'Spend',

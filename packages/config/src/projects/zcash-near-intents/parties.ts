@@ -248,6 +248,6 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Swap back',
-    text: `Swap back only a part of your ZEC, or combine the ZEC of several swaps, since a similar amount can link both. ${A.freshAddress} Check that the recipient field shows it.`,
+    text: `Swap back only a part of your ZEC, or combine the ZEC of several swaps, since a similar amount can link the swap in and the swap back. ${A.freshAddress} Check that the recipient field shows it.`,
   },
 ]

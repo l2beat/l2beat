@@ -46,7 +46,7 @@ Bramble [requires a paymaster for transfers and withdrawals](https://github.com/
 
 ## The discovery service behind the gateway
 
-Bramble does not name the company that runs the discovery service behind its gateway. On 27 October 2026 we asked the gateway and StarkWare's public service for their status in the same second. Both returned the same block, the same hash and the same delay. We infer that the gateway passes requests on to StarkWare. Each request also carries the same [random ID](https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/docs/OPERATIONS.md?plain=1#L97-L110), unless you turn off Product analytics.
+Bramble does not name the company that runs the discovery service behind its gateway. On 27 October 2026 we asked the gateway and StarkWare's public service for their status in the same second. Both returned the same block, the same hash and the same delay. We infer that the gateway passes requests on to StarkWare. Each request from Bramble to the gateway carries the same [random ID](https://github.com/starknet-innovation/bramble/blob/829adb3ddbf090b158e4ce653a135eac1f6cedf2/docs/OPERATIONS.md?plain=1#L97-L110), unless you turn off Product analytics.
 
 ```
 curl -s https://wallet.nodes.starknet.org/api/strk20/discovery/health

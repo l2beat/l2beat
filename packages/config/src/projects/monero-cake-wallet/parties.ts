@@ -219,7 +219,7 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Separate',
-    text: 'Open the Monero wallet, tap the pencil beside the Ethereum wallet you deposited from and choose Delete. Otherwise the servers that read Ethereum see both of your addresses. Its recovery phrase restores it later. Swipe Cake out of the recent apps and reconnect the IP-hiding route until your IP address changes.',
+    text: "Open the Monero wallet, tap the pencil beside the Ethereum wallet you deposited from and choose Delete. Its recovery phrase restores it later. Otherwise Cake's Ethereum servers see both of your addresses. Swipe Cake out of the recent apps and reconnect the IP-hiding route until your IP address changes.",
     outside: true,
   },
   {
