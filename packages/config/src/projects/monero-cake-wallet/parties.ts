@@ -214,11 +214,11 @@ export const moneroCakeWalletAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Wait',
-    text: 'Hold the XMR for days. In that time send it three times, at least 20 minutes apart, to the address under Receive of the same Monero account. Exit at a different time of day than you deposited.',
+    text: 'Hold the XMR for days. In that time send it three times, at least 20 minutes apart, to the address under Receive of the same Monero account. Each transfer adds decoys between your two swaps. Exit at a different time of day than you deposited.',
   },
   {
     name: 'Separate',
-    text: 'Open the Monero wallet, tap the pencil beside the Ethereum wallet you deposited from and choose Delete. Its recovery phrase restores it later. Swipe Cake out of the recent apps and reconnect the IP-hiding route until your IP address changes.',
+    text: 'Open the Monero wallet, tap the pencil beside the Ethereum wallet you deposited from and choose Delete. Otherwise the servers that read Ethereum see both of your addresses. Its recovery phrase restores it later. Swipe Cake out of the recent apps and reconnect the IP-hiding route until your IP address changes.',
     outside: true,
   },
   {

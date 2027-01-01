@@ -214,7 +214,7 @@ export const fluidkeyAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Receive',
-    text: 'Choose "Refresh one-time address" for each payment. Share the address itself, since Fluidkey can redirect a name. Once a payment arrives, open it in the activity list and add its payer under "Select Labels".',
+    text: 'Choose "Refresh one-time address" for each payment. Share the address itself, since Fluidkey can redirect a name. For a large payment, first check the address with SARA as described under Recovery. Once a payment arrives, open it in the activity list and add its payer under "Select Labels".',
   },
   {
     name: 'Spend',

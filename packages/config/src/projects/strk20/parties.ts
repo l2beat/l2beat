@@ -62,7 +62,7 @@ export const strk20Parties = defineParties({
     who: "Starknet Holdings' gateway, the discovery service behind it and AVNU's paymaster",
     privacy: {
       sentiment: 'bad',
-      text: "Starknet Holdings' gateway receives your viewing key, which opens your whole history. Payments and withdrawals can avoid that with your own discovery service and prover. Deposits cannot.",
+      text: "Starknet Holdings' gateway receives your viewing key, which opens your whole history. Your own discovery service and prover avoid that for payments and withdrawals. Every deposit still sends it.",
       improvement: {
         to: 'warning',
         text: 'Let wallets ask the screener for its signature directly. It covers only the address and the time.',
@@ -245,7 +245,7 @@ export const strk20Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Create an account',
-    text: 'Create a new account in Bramble and write down its recovery phrase. Under Settings, Network, Advanced endpoints, open Product analytics and untick "Share pseudonymous gateway usage". Send STRK to the account. The first Shield deploys it and asks you to confirm "Activate private balances".',
+    text: 'Create a new account in Bramble and write down its recovery phrase. Under Settings, Network, Advanced endpoints, open Product analytics and untick "Share pseudonymous gateway usage", which marks all your requests with one ID. Send STRK to the account. The first Shield deploys it and asks you to confirm "Activate private balances".',
   },
   {
     name: 'Deposit',
@@ -253,7 +253,7 @@ export const strk20Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Pay',
-    text: 'In Send, pick the contact first. On the next page turn on Private beside both From and To, since both start off. Your first payment to a contact names them, although the page "Review send" calls the recipient confidential.',
+    text: 'In Send, pick the contact first. On the next page turn on Private beside both From and To, since both start off. A side you leave off is public. Your first payment to a contact names them, although the page "Review send" calls the recipient confidential.',
   },
   {
     name: 'Wait',

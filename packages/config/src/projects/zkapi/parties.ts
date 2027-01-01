@@ -235,6 +235,6 @@ export const zkApiAdvice = (v: { noteTtl: string }): PrivacyAdviceStep[] => [
   },
   {
     name: 'Withdraw',
-    text: `Withdraw before the deposit expires, about ${v.noteTtl} after you made it. After that you can lose all of it. If the app refuses because a chat is still unbilled, [withdraw with our script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-recovery.md#withdraw-with-the-script) before then. It ties that chat to your deposit.`,
+    text: `Withdraw before the deposit expires, about ${v.noteTtl} after you made it. After that you can lose all of it. If the app refuses because a chat is still unbilled, [withdraw with our script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/zkapi/verificationSteps-recovery.md#withdraw-with-the-script) before then. It ties that chat to your deposit, and Open Anonymity can dispute it for 24 hours.`,
   },
 ]

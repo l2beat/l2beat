@@ -200,7 +200,7 @@ export const railgunAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Set up',
-    text: `At the first start, tick "I understand the risks". On the page Connection choose "Edit in Settings…", switch on "Mimic Railway by default" and save.`,
+    text: `At the first start, tick "I understand the risks". On the page Connection choose "Edit in Settings…", switch on "Mimic Railway by default" and save. Your shields then look like those of the Railway wallet.`,
     outside: true,
   },
   {

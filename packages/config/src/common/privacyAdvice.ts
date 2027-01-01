@@ -40,7 +40,7 @@ export const ADVICE_SNIPPETS = {
   commonAmounts:
     'Split your total into common amounts such as 0.1 ETH or 200 dollars.',
   /** Set `randomWait` on its step, so the page draws the time. */
-  wait: 'Draw a random time and withdraw then. If few others have used the pool by then, draw again.',
+  wait: 'Draw a random time and withdraw then, since a quick exit points to your deposit. If few others have used the pool by then, draw again.',
   freshAddress:
     'Use a fresh address each time and spend from it with a separate wallet.',
   /** Hosted web apps that work in Tor Browser. */

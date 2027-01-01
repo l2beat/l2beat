@@ -231,7 +231,7 @@ export const zcashNearIntentsAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Set up',
-    text: `On the first screen open the gear and turn on Use Tor and Private queries. Enter a Custom endpoint that neither Valar Group nor Zcash Labs runs, such as \`zec.rocks:443\`, and choose Update endpoint. If you restore a wallet or pause for about seven months, add a system-wide ${adviceLink('IP-hiding route', 'routes')}, since Vizor [downloads that many blocks outside Tor](${VIZOR}rust/src/wallet/sync_engine/mod.rs#L688-L700).`,
+    text: `On the first screen open the gear and turn on Use Tor and Private queries. Enter a Custom endpoint that neither Valar Group nor Zcash Labs runs, such as \`zec.rocks:443\`, and choose Update endpoint. One of the two answers your private queries. If you restore a wallet or pause for about seven months, add a system-wide ${adviceLink('IP-hiding route', 'routes')}, since Vizor [downloads that many blocks outside Tor](${VIZOR}rust/src/wallet/sync_engine/mod.rs#L688-L700).`,
   },
   {
     name: 'Back up',

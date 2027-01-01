@@ -93,7 +93,7 @@ export const zkmoneyv6Parties = defineParties({
     },
     liveness: {
       sentiment: 'warning',
-      text: 'Aztec Labs can stop withdrawals in Desktop, which waits for its server and the screening company Predicate to clear each recipient. Without them you need your own nodes, a trusted list of the contract addresses and a client that pays fees directly.',
+      text: 'Aztec Labs can stop withdrawals in Desktop, which waits for its server and the screening company Predicate to clear each recipient. Without them you need your own nodes and enclave, a trusted list of the contract addresses and a client that pays fees directly.',
       improvement: {
         to: 'good',
         text: 'Let Desktop pay fees without a sponsor and without naming the account, ship its contract list and run without an outside Aztec node. Let users withdraw when the recipient check refuses or does not answer.',
@@ -289,7 +289,7 @@ export const zkMoneyV6Advice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Block two servers',
-    text: 'Once the name is registered, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file (`/etc/hosts`, on Windows `C:\\Windows\\System32\\drivers\\etc\\hosts`) as administrator and restart Desktop. Invites, payment requests and contacts by QR code or link stop working.',
+    text: 'Two servers receive an identifier of your account (key ID). Once the name is registered, add `0.0.0.0 account.zk.money` and `0.0.0.0 api.production.xmtp.network` to the hosts file (`/etc/hosts`, on Windows `C:\\Windows\\System32\\drivers\\etc\\hosts`) as administrator and restart Desktop. Invites, payment requests and contacts by QR code or link stop working.',
     outside: true,
   },
   {

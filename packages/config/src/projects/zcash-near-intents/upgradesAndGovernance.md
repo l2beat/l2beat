@@ -16,6 +16,6 @@ Intents Technology [operates this bridge](https://docs.near-intents.org/security
 
 ### Zcash connector
 
-`rainbowbridge.sputnik-dao.near`, a 3/5 multisig, can at once replace the code of the connector `zcash-connector.bridge.near` and of its light client and set the bridge fees. The NEAR MPC network `v1.signer` (11/16, see the [MPC operators page](https://mpc.nearone.org)) signs every ZEC payout. `bridge-ops.near` and `pm.bridge.near` can each pause the connector until this multisig resumes it.
+`rainbowbridge.sputnik-dao.near`, a 3/5 multisig, can at once replace the code of the connector `zcash-connector.bridge.near` and of its light client and set the bridge fees. The NEAR MPC network `v1.signer` (11/16, see the [MPC operators page](https://mpc.nearone.org)) signs every ZEC payout. `bridge-ops.near` and `pm.bridge.near`, one of the seven accounts above, can each pause the connector until this multisig resumes it.
 
 If a deposit is never credited, anyone can request a refund and execute it two days later. During the wait the multisig or `omni-relayer.bridge.near` can reject it. Without a refund address in the deposit message the wait is 100 years, unless the multisig shortens it. Vizor gives Intents Technology [a refund address with each quote](https://github.com/chainapsis/vizor-wallet/blob/03a421f10eba0b2a4288ded9142af177d4c65452/lib/src/features/swap/domain/swap_address_plan.dart#L38-L58).
