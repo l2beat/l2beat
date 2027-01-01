@@ -30,12 +30,12 @@ export const PARTIES: Record<PartyId, { label: string; description: string }> =
     keyholders: {
       label: 'Keyholders',
       description:
-        'whoever the protocol lets act, such as multisigs, voters, signers and sequencers.',
+        'whoever the protocol or its chain lets act, such as multisigs, voters, signers, sequencers and miners.',
     },
     codebreaker: {
       label: 'Codebreaker',
       description:
-        'whoever breaks the cryptography or kept the secret of its trusted setup.',
+        'whoever breaks the cryptography, uses a flaw in the proof check or kept the secret of the trusted setup.',
     },
   }
 
