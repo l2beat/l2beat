@@ -31,7 +31,7 @@ Your public accounts connect to dapps. They delegate control to the HinkalWallet
 
 ### Recovery
 
-If Hinkal's servers stop, you need your recovery phrase, two [files saved beforehand](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#files-to-save), an RPC endpoint and your own script. We [withdrew this way](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#result) on a fork of Ethereum. We found no second copy of the larger file, the proving key, and no one can rebuild it. The address that submits the withdrawal pays the gas and is public next to the recipient.
+If Hinkal's servers stop, you need your recovery phrase, two [files saved beforehand](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#files-to-save), an RPC endpoint and [our script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#withdraw). We [withdrew this way](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#result) on a fork of Ethereum. We found no second copy of the larger file, the proving key, and no one can rebuild it. The address that submits the withdrawal pays the gas and is public next to the recipient.
 
 ### Fees
 

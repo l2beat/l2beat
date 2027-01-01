@@ -124,7 +124,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
       },
       liveness: {
         sentiment: 'bad',
-        text: "Payments need proving files that only Hinkal's server provides. The extension submits only through Hinkal's relayers. With the files from the step Back up, your own script can still withdraw. A private payment with change takes two more files.",
+        text: "Payments need proving files that only Hinkal's server provides. The extension submits only through Hinkal's relayers. With the files from the step Back up, our script can still withdraw. It makes no private payments.",
         improvement: {
           to: 'warning',
           text: "Publish the proving files for payments and withdrawals in one token (82 MB) outside Hinkal's servers. Green takes an app that ships them and syncs and submits through any RPC.",
@@ -249,7 +249,7 @@ export const hinkalAdvice: PrivacyAdviceStep[] = [
   },
   {
     name: 'Back up',
-    text: "Save the two [files for a withdrawal](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#files-to-save) (41 MB) from Hinkal's server. With them, your phrase and a script of your own you can withdraw if that server stops.",
+    text: "Save the two [files for a withdrawal](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#files-to-save) (41 MB) from Hinkal's server. With them, your phrase and [our script](https://github.com/l2beat/l2beat/blob/main/packages/config/src/projects/hinkal/verificationSteps-recovery.md#withdraw) you can withdraw if that server stops.",
   },
   {
     name: 'Shield',
