@@ -94,7 +94,7 @@ export function getPrivacyMethodologySections() {
       bulletList([
         '**Privacy**: It exposes what the app promises to hide.',
         '**Liveness**: It stops the rated action or locks your funds.',
-        '**Safety**: It takes your funds, hands them to others or acts in your name.',
+        '**Safety**: It takes or destroys your funds, decides who gets them or acts in your name.',
       ]),
       'Each of these powers gets a colour.',
       bulletList([
@@ -163,7 +163,7 @@ export function getPrivacyMethodologySections() {
       'Ordinary effort covers released apps and their settings, an unlinked wallet with ETH for gas, a hash check and a local Ethereum or IPFS node. Substantial effort covers other command-line use, contract calls, exported keys, your own software and a system-wide IP-hiding route.',
       "Another app for the same contracts counts. A competing service or an exit alone does not. The way must not reveal what the app hides or hand your keys to a website. A way around a leak or a false value counts only if the page's steps take it every time. Reach can still limit the damage.",
       heading(4, 'Time'),
-      'The time to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days it takes to leave without help, using the longest wait of the last year. A ten-day delay with a four-day withdrawal leaves six days and stays red. An exit in public counts for safety only.',
+      'The time to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days it takes to leave without help, using the longest wait of the last year. A sale to someone else is no exit. A ten-day delay with a four-day withdrawal leaves six days and stays red. An exit in public counts for safety only.',
       heading(4, 'Reach'),
       'One lost payment or one tested guess about you is yellow if you would notice it before the next. The loss may not exceed the payment you are making. A leak, a change you cannot see, an open token approval or a website that can ask for any signature has no such limit. A clue about who paid is rated by the crowd that remains.',
       heading(4, 'Check'),
