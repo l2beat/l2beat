@@ -82,7 +82,7 @@ The app shows a new address before you click. The check runs only on request.
 
 ## Fields the vault signs
 
-We read the signing vault v24, whose hash stands in the next section. We did not submit a funded send.
+We read the signing vault v24, whose hash stands under [Highest address number](#highest-address-number). We did not submit a funded send.
 
 The code for sends decodes each transfer that the server prepares. It compares recipient and amount with what you entered. It derives the funding and change addresses again from your keys and fixes the delegate contract. The server resolves names, and the review shows the resulting address.
 
@@ -94,11 +94,11 @@ When you create a passkey account, the vault posts the viewing key and both publ
 
 ## A failed send
 
-Cloaked can hold a signed send back and submit it later, as the section above shows. That send fails once its sending address is empty. We tested this on a fork. We did not run the steps below in the app.
+Cloaked can hold a signed send back and submit it later, as the section above shows. That send fails once the ETH or token it pays out is gone from the sending address. We tested this on a fork with ETH, also with another sequence number. For tokens we infer it, since a token contract refuses a transfer without balance. We did not run the steps below in the app.
 
 1. Look up the sending address on a block explorer. Check its ETH, internal and token transfers for this payment. An older payment to the same recipient does not count. If you find it, stop here.
-2. In the app, send the whole balance of that address to a new address of yours. Check in the signing details that amount and fee add up to the balance and that nothing comes back as change. Anyone can see that the two addresses belong together.
-3. If the app refuses or this send fails too, export the private key of the address with the [recovery tool](#your-own-copy-of-the-tool) and import it into another wallet. Move the whole balance from there. A token needs ETH for gas at the old address. Take it from a source with no link to you.
+2. In the app, create a new address and check it as the step Receive says. Paste it as the recipient and send it everything the old address holds of the ETH or token you were paying with. Check in the signing details that amount and fee add up to the balance and that nothing comes back as change. Anyone can see that the two addresses belong together.
+3. If the details do not add up, cancel. In that case, or if the app refuses or this send fails or hangs, export the private key of the old address with the [recovery tool](#your-own-copy-of-the-tool) and import it into another wallet. Move the whole balance from there to the new address. A token needs ETH for gas at the old address. Take it from a source with no link to you.
 4. Wait until the move is confirmed. Look for the first payment once more, then pay from the new address.
 5. Receive nothing at the old address again.
 
