@@ -15,10 +15,11 @@ export const zkmoneyParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 50 users could have made the same 200 DAI refund, and each further refund can lower that. A refund pays out your whole balance. Without private payments before it, the amount can match your deposit alone.',
+      text: 'About 50 users could have made the same 200 DAI refund. Each further refund can lower that. A refund pays out your whole balance. Without private payments before it, the amount can match your deposit alone.',
       sources: [
         {
-          title: 'Depositors with at least 200 DAI left, block 26,754,032',
+          title:
+            'Depositors of at least 200 DAI without visible refunds, block 26,754,032',
           url: `${VERIFICATION}verificationSteps-anonymity.md`,
           checked: '2027-01-01',
         },
