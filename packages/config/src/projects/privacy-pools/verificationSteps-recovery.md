@@ -4,27 +4,27 @@
 
 The script below takes ETH out of the ETH pool on Ethereum. It needs your recovery phrase and an Ethereum node. The approved list comes from an IPFS gateway, and the script checks it against Ethereum. It opens deposits made in Ambire and on the website, before and after the site's new keys of 19 March 2026. Other tokens and chains are not covered.
 
-Your node sees your IP address, the amount and the receiving account, already in the dry run. It does not learn which deposit is yours, because the script reads the whole pool. The gateway sees your IP address. The commands need a terminal on Linux or macOS. On Windows use WSL.
+Your node sees your IP address, the amount and the receiving account, already in the dry run. The script reads the whole pool, which keeps your deposit from your node. An amount that only one deposit fits still gives it away. The gateway sees your IP address. The commands need a terminal on Linux or macOS. On Windows use WSL.
 
-1. Have your recovery phrase ready. If you used a wallet or a passkey on the website, download the phrase from its menu while the page is online. The phrase of an Ambire account opens the whole wallet.
-2. Install [Node.js](https://nodejs.org) 24. In an empty folder run
+1. Have your recovery phrase ready. If you used a wallet or a passkey on the website, download the phrase from its menu while the page is online. Without the phrase this guide cannot help. The phrase of an Ambire account opens the whole wallet.
+2. Install [Node.js](https://nodejs.org) 24 or 26. In an empty folder run
    `npm i --prefix . --before=2026-12-31 --ignore-scripts @fatsolutions/privacy-pools-core-circuits@1.0.5 snarkjs@0.7.5 ethers@6.14.3 poseidon-lite@0.3.0 @zk-kit/lean-imt@2.2.4`.
    Leave the versions as they are, also if npm suggests `npm audit fix`.
-3. Save the script there as `exit.mjs`.
-4. Run `read -rs PHRASE; export PHRASE`, type the phrase and press Enter. Nothing shows while you type.
-5. Run `RPC=https://public-eth.nownodes.io STEP=200000 node exit.mjs`. After about two minutes it lists your deposits. Your own node works too if it keeps old logs.
-6. Make a new account and send it 0.002 ETH for gas. The withdrawal goes to it. Whoever funds the account can link it to you. Run `read -rs GAS_KEY; export GAS_KEY` and enter its private key.
-7. Repeat step 5 with `AMOUNT=0.1` in front. The script makes the proof and shows the gas cost. It also counts how many earlier withdrawals had exactly this amount. Take one that many others took, such as 0.1 or 1.
-8. Check the amount. Repeat with `SEND=1` in front as well. Once it prints "sent", look the transaction up before you run anything again.
+3. Save the script from the end of this section there as `exit.mjs`. In a terminal, run `cat > exit.mjs`, paste it, press Enter and then Ctrl+D.
+4. Run `read -rs PHRASE; export PHRASE` and press Enter. Then type or paste only the line with the 12 or 24 words and press Enter again. Nothing shows.
+5. Run `RPC=https://public-eth.nownodes.io STEP=200000 node exit.mjs`. After about three minutes it lists your deposits. The counter can stand still for a while. This free endpoint refuses after many requests. `RPC=https://mainnet.gateway.tenderly.co STEP=1000` then took seven minutes in our test. Your own node works too if it keeps old logs.
+6. Make a new account: `node -e "const w=require('ethers').Wallet.createRandom();console.log(w.address,w.privateKey)"` prints its address and private key. Save both, since the withdrawal goes there. Send it 0.002 ETH for gas, and not from the wallet that made the deposit, since everyone sees who paid. Run `read -rs GAS_KEY; export GAS_KEY` and enter the private key.
+7. Repeat step 5 with `AMOUNT=0.1` in front. The script makes the proof and shows the gas cost. It also counts how many earlier withdrawals had exactly this amount. Take one that many others took. Up to 1 January 2027 that was 0.1 ETH (1,377 times), 0.01 (536), 1 (386), 0.2 (216), 0.05 (208), 0.5 (172) and 2 (119).
+8. Check the amount, and that the address is your new account. Repeat with `SEND=1` in front as well. Once it prints "status 1", the ETH is there. To see what is left, run step 5 with `GAS_KEY=` in front, which leaves the key out. With the key, your node sees the whole rest and your new account.
 
 Use a new account for each withdrawal and leave days between them. Two withdrawals that add up to your deposit point to it. Without `AMOUNT` the script takes all that is left of one deposit, an amount that few others have.
 
 - **Several deposits**: `DEPOSIT=<number>` picks one from the list.
 - **SHARES ITS KEY**: Two deposits have the same key. Only one of them can leave, and the other is then lost. Pick the most valuable with `DEPOSIT`.
-- **Not approved**: `RAGEQUIT=1` with the private key of the depositing address as `GAS_KEY` takes the deposit back in public. Everyone sees which deposit it was.
-- **No list**: `LIST=<file>` reads the approved list from a file. Only the latest one works.
+- **Not approved**: `DEPOSIT=<number> RAGEQUIT=1` with the private key of the depositing address as `GAS_KEY` takes that deposit back in public. Everyone sees which deposit it was.
+- **No list**: Try another gateway with `GATEWAY=https://<host>/ipfs/`, with the slash at the end. `LIST=<file>` reads the list from a file. Only the latest one works.
 
-To rehearse with your real deposits, install [Foundry](https://getfoundry.sh) and run `anvil --fork-url <your node>`. Give the new account ETH with `cast rpc anvil_setBalance <address> 0x56BC75E2D63100000` and use `RPC=http://127.0.0.1:8545`.
+To rehearse with your real deposits, install [Foundry](https://getfoundry.sh) and run `anvil --fork-url <your node>`. Give the new account ETH with `cast rpc anvil_setBalance <address> 0x56BC75E2D63100000` and use `RPC=http://127.0.0.1:8545`. `SEND=1` then stays on your computer. Check `RPC` before each run.
 
 <details>
 <summary>exit.mjs</summary>
@@ -164,12 +164,15 @@ async function submit(method, ...args) {
 }
 if (RAGEQUIT === '1') {
   console.log('Public exit. Only the depositing address can send it, and everyone sees which deposit the money came from.')
-  const note = usable.find(({ depositor }) => depositor === payer.address) ?? stop(`${payer.address}, the address of GAS_KEY, made no deposit here that still holds ETH.`)
+  const own = usable.filter(({ depositor }) => depositor === payer.address)
+  if (own.length > 1) stop('This address made several deposits. Choose one with DEPOSIT.')
+  const note = own[0] ?? stop(`${payer.address}, the address of GAS_KEY, made no deposit here that still holds ETH.`)
+  console.log(`Public exit of ${eth(note.left)} ETH from deposit ${mine.indexOf(note) + 1}, ${note.status}.`)
   if (note.parts) console.log('It also shows that the last withdrawal from this deposit was yours.')
   await submit('ragequit', await prove('commitment', { value: note.left, label: note.label, nullifier: note.secrets[0], secret: note.secrets[1] }))
 } else {
   if (events.Deposited.some(({ depositor }) => depositor === payer.address)) stop('GAS_KEY belongs to a depositing address. Use a fresh account, or RAGEQUIT=1 for a public exit.')
-  if (events.Withdrawn.some(({ processooor }) => processooor === payer.address)) console.log('Warning: this account took a withdrawal before. Everyone sees that both belong together.')
+  if (events.Withdrawn.some(({ processooor }) => processooor === payer.address)) stop('This account took a withdrawal before. Use a new one, or everyone sees that both belong together.')
   const note = usable.find(({ status, left }) => status === 'approved' && left >= wanted) ?? stop('No approved deposit holds this amount.')
   const amount = wanted || note.left
   const crowd = events.Deposited.filter(({ label, value }) => value >= amount && approved.has(label) && !exited.has(label)).length
@@ -190,7 +193,7 @@ process.exit(0)
 
 </details>
 
-On 1 January 2027 we tested the script on a fork from block 26,755,958 with new deposits in the pool. Website keys from before and after 19 March and Ambire keys each withdrew a part. The website's own code found the same rest. A public exit and a pair of deposits with one key worked as described. The script asked no server of 0xbow. Only the list on public gateways and the history at the public node were tested against the live network.
+On 1 January 2027 we tested the script on a fork from block 26,755,958 with new deposits in the pool. Website keys from before and after 19 March and Ambire keys each withdrew a part. The website's own code found the same rest. A public exit and a pair of deposits with one key worked as described. A second person followed this page from the first step. The script asked no server of 0xbow. Only the list on public gateways and the history at the public node were tested against the live network.
 
 ## What the proofs of this page cover
 
