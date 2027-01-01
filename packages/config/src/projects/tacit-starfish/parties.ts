@@ -103,7 +103,7 @@ export const tacitStarfishParties = defineParties({
       text: 'Few people use a local copy of the page. Tacit can match your withdrawal to one of the few deposits made from such copies. Its forwarders see which copy sends a request. Its leader reads the content.',
       improvement: {
         to: 'good',
-        text: 'Let tacit.wei and tacit.finance send the same requests from a sandboxed frame. Every app and copy then shows Tacit the same Origin header.',
+        text: 'Let tacit.wei and tacit.finance send the same requests from a sandboxed frame, so that every copy shows Tacit the same Origin header.',
       },
       sources: [
         {
@@ -150,7 +150,7 @@ export const tacitStarfishParties = defineParties({
       text: 'The page asks public Ethereum servers how much your private balance is worth. If all of them answer too low, a payment hands over far more than you entered. The steps ask your own node instead, which takes the command line. A payment shown as refused can still land. A second try with other notes then pays twice.',
       improvement: {
         to: 'good',
-        text: 'Let the page check the share value itself, for example with a light client, and show the most a payment can take. Let a second try spend the same notes as the refused payment.',
+        text: 'Let the page check the share value itself, for example with a light client, and show the most a payment can take. Let a second try spend the same notes as the first.',
       },
       sources: [
         {
@@ -210,7 +210,7 @@ export const tacitStarfishParties = defineParties({
     privacy: futureBreak({
       text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from 24 words stays closed, but at most 41 of the 69 depositors would remain to hide you.',
       improvement:
-        'Open new accounts only from 24 words. Green takes 1,000 depositors with such accounts.',
+        'Open new accounts only from 24 words. Reach 1,000 depositors with such accounts.',
       sources: [
         {
           title: 'The key is a hash of one wallet signature',

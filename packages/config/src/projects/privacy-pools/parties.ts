@@ -100,7 +100,7 @@ export function privacyPoolsParties(multisig: string) {
 
         improvement: {
           to: 'warning',
-          text: 'Post the final approved list on Ethereum. Green takes a copy of it in Ambire and withdrawals from a wallet the user picks.',
+          text: 'Post the final approved list on Ethereum.',
         },
         sources: [
           {

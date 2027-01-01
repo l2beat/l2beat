@@ -138,7 +138,7 @@ export const strk20Parties = defineParties({
       text: "The auditor key opens every user's viewing key and history. Starknet's blog says that Financial Privacy Inc holds it in an enclave and two multisigs keep backups.",
       improvement: {
         to: 'warning',
-        text: 'Stop encrypting viewing keys and user addresses to the auditor. Or encrypt both to a new key made inside an enclave whose code anyone can rebuild, without backups. Let it open only payments made at least 7 days after a public notice. Let users replace their viewing key. Let only a security council of at least 8 named members, 75% of whom must sign, change the pool.',
+        text: 'Encrypt viewing keys and user addresses to no auditor, or only to a new key made inside an enclave whose code anyone can rebuild, which opens payments made 7 days after a public notice. Let users replace their viewing key. Let only a security council of at least 8 named members, 75% of whom must sign, change the pool.',
       },
       sources: [
         {

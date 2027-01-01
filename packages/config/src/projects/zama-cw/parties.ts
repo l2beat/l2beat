@@ -147,7 +147,7 @@ export function zamaCwParties(v: {
         text: `Any ${v.kmsKeyThreshold} of the ${v.kmsSignerCount} decryption operators can decrypt every amount. Either governance multisig can also at once appoint an observer of all amounts.`,
         improvement: {
           to: 'warning',
-          text: 'Accept only coprocessors and decryption operators that prove they run an enclave image users can rebuild, and create a new key inside it. Let only a security council of at least 8 named members, 75% of whom must sign, change the contracts, signers and observers.',
+          text: 'Accept only operators and coprocessors that prove they run an enclave whose code anyone can rebuild, with a new key made inside. Let only a security council of at least 8 named members, 75% of whom must sign, change contracts, signers and observers.',
         },
         sources: [
           {
@@ -167,7 +167,7 @@ export function zamaCwParties(v: {
         text: `Any one of ${v.pauserCount} pausers can halt all tokens at once. Transfers need ${v.coprocessorThreshold} of ${v.coprocessorSignerCount} coprocessors. Unwraps need them and ${v.kmsThreshold} of ${v.kmsSignerCount} decryption operators. Circle can stop a payout after your cUSDC is burned.`,
         improvement: {
           to: 'warning',
-          text: 'Let anyone who runs the enclave image join as coprocessor, or as decryption operator whose enclave gets a key share from the others. Allow one pause of 30 days. Let only a security council of at least 8 named members, 75% of whom must sign, change the contracts and signers. Default to WETH, which no issuer can freeze.',
+          text: 'Let anyone with the enclave image join as coprocessor or decryption operator without approval, allow a single 30-day pause and default to WETH. Let only a security council of at least 8 named members, 75% of whom must sign, change contracts and signers.',
         },
         sources: [
           {
@@ -188,7 +188,7 @@ export function zamaCwParties(v: {
         text: `Either governance multisig can upgrade the tokens at once and take the deposits. Any ${v.kmsThreshold} of the ${v.kmsSignerCount} decryption operators can sign a false payout. Any ${v.coprocessorThreshold} of the ${v.coprocessorSignerCount} coprocessors can falsify balances.`,
         improvement: {
           to: 'warning',
-          text: 'Let only a security council of at least 8 named members, 75% of whom must sign, change the contracts and signers. Accept only coprocessors and decryption operators that prove they run an enclave image users can rebuild.',
+          text: 'Let only a security council of at least 8 named members, 75% of whom must sign, change contracts and signers. Accept only operators and coprocessors that prove they run an enclave whose code anyone can rebuild.',
         },
         sources: [
           {
@@ -230,7 +230,7 @@ export function zamaCwParties(v: {
         text: 'At most 13 operators ran the trusted setup of the proofs behind encrypted amounts. Whoever holds all their secrets could unwrap more cUSDC than they own and drain the USDC. We simulated this with public code, not with the deployed coprocessors.',
         improvement: {
           to: 'warning',
-          text: "Repeat the setup as an announced, open ceremony with at least 30 contributions by publicly identified people. Publish the client's source and every contribution. Green takes 150.",
+          text: "Repeat the setup as an announced, open ceremony with at least 30 contributions by publicly identified people. Publish the client's source and every contribution.",
         },
         sources: [
           { section: 'trusted-setups' },

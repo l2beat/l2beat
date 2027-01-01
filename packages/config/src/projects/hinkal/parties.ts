@@ -102,7 +102,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: "Hinkal's enclave holds a key that opens every note. The wallet accepts any enclave that Hinkal runs, whatever its code. The relayers learn which notes each payment spends.",
         improvement: {
           to: 'warning',
-          text: 'Run enclave code that anyone can rebuild, with a new key made inside, and let the wallet accept only that code. Name spent notes and accounts to no other server and let users set their own RPC. Green takes proving on the device by default, without notes encrypted to the enclave, and a built-in network that hides the IP address.',
+          text: 'Let the wallet encrypt only to a new key made inside an enclave whose code anyone can rebuild. Name spent notes and accounts to no other server and let users set their own RPC.',
         },
         sources: [
           {
@@ -128,7 +128,7 @@ export function hinkalParties(v: { upgradeDelay: string; multisig: string }) {
         text: "Payments need proving files that only Hinkal's server provides. The extension submits only through Hinkal's relayers. With the files from the step Back up, our script can still withdraw.",
         improvement: {
           to: 'warning',
-          text: "Publish the proving files for payments and withdrawals in one token (82 MB) outside Hinkal's servers. Green takes an app that ships them and syncs and submits through any RPC.",
+          text: "Publish the proving files for payments and withdrawals in one token (82 MB) outside Hinkal's servers.",
         },
         sources: [
           {

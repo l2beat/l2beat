@@ -73,7 +73,7 @@ export const umbraParties = defineParties({
       text: "ScopeLift's servers see your registered address and the address you withdraw to in one session. The chain shows which payment went there. ScopeLift then knows that it is yours.",
       improvement: {
         to: 'good',
-        text: "Send every read and broadcast through an RPC the user sets, as the app already scans when the indexer fails. Download all announcements without naming the registered address. Drop Reown's address lookup and the Gitcoin check that sends ScopeLift the withdrawal address.",
+        text: 'Send every read and broadcast through an RPC the user sets and download all announcements without naming the registered address. Drop the Gitcoin check of the withdrawal address and stop sending Reown the wallet address.',
       },
       sources: [
         {

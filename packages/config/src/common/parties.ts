@@ -63,11 +63,11 @@ export function curvePower(
     improvement: immutable
       ? {
           to: 'good',
-          text: 'Deploy a new version with a second independent proof without BN254, or with proofs on hashes alone. Offer it in the app next to the old one. A stronger curve also counts if our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates its setup green.',
+          text: 'Deploy a new version whose proofs avoid BN254 and need no trusted setup, or one that our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates green. Offer it in the app next to the old one.',
         }
       : {
           to: 'warning',
-          text: 'Check every step that creates or spends funds in the pool a second time without BN254, for example in an enclave whose code anyone can rebuild and run. Green takes a second independent proof without BN254, or proofs on hashes alone. A stronger curve also counts, as far as our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates its setup yellow or green.',
+          text: 'Check every step that creates or spends funds in the pool a second time without BN254, in an enclave whose code anyone can rebuild and run.',
         },
     sources: [BN254_ADVISORY_SOURCE, { section: 'trusted-setups' }],
   }
