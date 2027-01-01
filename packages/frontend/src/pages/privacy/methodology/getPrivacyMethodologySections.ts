@@ -108,7 +108,7 @@ export function getPrivacyMethodologySections() {
         '**Stop you**: The party can stop the action. Your funds can still leave, if only in public.',
         '**Lock funds**: The party can stop the action and close every way out.',
         '**Question mark**: The evidence for green is incomplete.',
-        '**Dash**: The app promises no privacy.',
+        '**Dash**: This power does not apply.',
       ]),
       heading(3, 'Limits'),
       'Every power starts red. It is green if we can show that the party does not have it. Otherwise the strongest limit we can verify sets its colour. If a party can do the same harm in several ways, the worst one counts.',
