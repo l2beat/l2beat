@@ -29,12 +29,12 @@ export function PrivacyMethodologyPage({
       <Section>{sections.parties}</Section>
       <Section>{sections.ratings}</Section>
       <CrowdFigure />
-      <Section>{sections.ipHidingRoutes}</Section>
       <Section>{sections.referenceApp}</Section>
       <Section>{sections.categories}</Section>
       <CategoryMachinesFigure data={figures} />
       <Section>{sections.columns}</Section>
-      {/* Not part of the framework: the habits project steps link. */}
+      {/* Not part of the framework: what project steps link. */}
+      <Section>{sections.ipHidingRoutes}</Section>
       <Section>{sections.advice}</Section>
     </PublicationLayout>
   )
