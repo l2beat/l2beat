@@ -123,9 +123,6 @@ export const payy: ScalingProject = {
   riskView: {
     stateValidation: {
       ...RISK_VIEW.STATE_ZKP_SN,
-      description:
-        'The verifier accepted a false proof in September 2026 and is still in use.',
-      sentiment: 'bad',
       executionDelay: 0, // state root immediately finalized when proven
     },
     dataAvailability: RISK_VIEW.DATA_EXTERNAL,
