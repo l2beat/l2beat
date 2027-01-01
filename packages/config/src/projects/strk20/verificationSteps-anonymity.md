@@ -9,7 +9,7 @@
 | ETH | 0.1 | 45 | 14 | 39 |
 | strkBTC | 0.0025 | 42 | 3 | 35 |
 
-For any amount, 2,718 addresses had deposited STRK and 1,069 USDC. One person can control several addresses.
+At 3,000 STRK, about 220 dollars, 102 addresses remain without returned deposits. Of these, 5 deposited without the relay. For any amount, 2,718 addresses had deposited STRK and 1,069 USDC. One person can control several addresses.
 
 ## The relay's mark
 
@@ -34,7 +34,7 @@ The table covers the 77 addresses per token that did not take their deposit back
 
 ## Round amounts of withdrawals
 
-We read the pool's `Withdrawal` events in blocks 15,753,989 to 20,339,145, from 2 October to 30 December 2026. We kept recipients that are account contracts or were not deployed at the last block. That drops the relay, helper contracts and shadow accounts. We also dropped zero amounts and STRK withdrawals equal to the pool fee. This leaves 975 STRK withdrawals. Round means at most two significant digits.
+We read the pool's `Withdrawal` events in blocks 15,753,989 to 20,339,145, from 2 October to 30 December 2026. We kept recipients that are account contracts or were not deployed at the last block. That drops the relay, helper contracts and shadow accounts. We also dropped zero amounts and STRK withdrawals equal to the pool fee, 2.5 STRK before block 17,485,869 and 4.5 STRK after it. This leaves 975 STRK withdrawals. Round means at most two significant digits.
 
 | Amount | Withdrawals | Receiving addresses |
 | --- | --- | --- |

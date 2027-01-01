@@ -11,6 +11,6 @@ At [Base block 74,400,121](https://basescan.org/block/74400121) on 23 December 2
 
 ## Limits of the count
 
-The score [accrues on a stealth address](https://www.fluidkey.com/blog/fluidkey-score) that holds no other information, says Fluidkey. We count one such address per account. The token cannot be transferred. One person can hold several accounts. Accounts without a score are missing. Even without the addresses of 23 November more than 1,000 remain.
+The score [accrues on a stealth address](https://www.fluidkey.com/blog/fluidkey-score) that holds no other information, says Fluidkey. We count one such address per account. The token cannot be transferred. One person can hold several accounts. Accounts without a score are missing. Of the accounts, 2,331 got a score only on 23 November 2026. The other 2,352 remain without them.
 
 A fresh receiving Safe carries no mark that ties it to a score. Any of these accounts could own it.

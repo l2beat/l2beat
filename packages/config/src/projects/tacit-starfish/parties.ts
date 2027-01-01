@@ -63,7 +63,7 @@ export const tacitStarfishParties = defineParties({
   public: {
     privacy: {
       sentiment: 'warning',
-      text: 'About 60 users (64 addresses) could have made the same 0.1 ETH withdrawal. Each deposited at least that much in one transaction and did not take it back. An unusual amount or a quick exit narrows the set further.',
+      text: 'About 70 users (69 addresses) could have made the same 0.1 ETH withdrawal. Each deposited at least that much in one transaction and did not take it back. An unusual amount or a quick exit narrows the set further.',
       improvement: {
         to: 'good',
         text: 'Reach 1,000 depositors of at least 0.1 ETH. Deposits that return to their own address do not count.',
@@ -71,9 +71,9 @@ export const tacitStarfishParties = defineParties({
       sources: [
         {
           title:
-            '64 depositors of at least 0.1 ETH, returned deposits left out',
+            '69 depositors of at least 0.1 ETH, returned deposits left out',
           url: VERIFICATION + 'verificationSteps-anonymity.md',
-          checked: '2026-12-31',
+          checked: '2027-01-01',
         },
         {
           contract: 'TacitBlocksV2',
@@ -211,7 +211,7 @@ export const tacitStarfishParties = defineParties({
   },
   codebreaker: {
     privacy: futureBreak({
-      text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from 24 words stays closed, but at most 36 of the 64 depositors would remain to hide you.',
+      text: 'Breaking the curve secp256k1 opens accounts made from a wallet signature. Your account from 24 words stays closed, but at most 41 of the 69 depositors would remain to hide you.',
       improvement:
         'Open new accounts only from 24 words. Green takes 1,000 depositors with such accounts.',
       sources: [
