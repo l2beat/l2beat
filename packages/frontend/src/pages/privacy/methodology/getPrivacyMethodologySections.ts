@@ -30,7 +30,7 @@ import {
 /** A typical red rating per party and the change that project pages ask for most. */
 const PARTY_EXAMPLES: Record<PartyId, { red: string; better: string }> = {
   public: {
-    red: 'Fewer than 50 users could have made your withdrawal.',
+    red: 'Fewer than 50 users could have made the same payment.',
     better:
       'Give all transactions the same format, whichever wallet sends them. Suggest common amounts.',
   },
@@ -116,7 +116,7 @@ export function getPrivacyMethodologySections() {
           ],
           [
             '**Reach**: The party gets only a part.',
-            'One lost payment. Clues that only narrow down a hidden amount or vote. A single pause of at most 30 days. A stop of new deposits or incoming payments while everything else goes on.',
+            'One lost payment. Clues that only narrow down a hidden amount. A single pause of at most 30 days. A stop of new deposits or incoming payments while everything else goes on.',
             'Never.',
           ],
           [
@@ -143,7 +143,7 @@ export function getPrivacyMethodologySections() {
       'Ordinary effort covers released apps and their settings, an unlinked wallet with ETH for gas, a hash check and a local Ethereum or IPFS node. Substantial effort covers other command-line use, contract calls, exported keys, your own software and a system-wide IP-hiding route.',
       "Another app for the same contracts counts. A competing service or an exit alone does not. A role stays open to anyone if the only company in between is a cloud provider that serves everybody. The way must not reveal what the app hides or hand your keys to a website. A way around a leak or a false value counts only if the page's steps take it every time.",
       heading(4, 'Time'),
-      'The time to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days it takes to leave without help, using the longest wait of the last year. An exit within a day counts as zero. We also subtract any pause that can start without the same notice. A sale to someone else is no exit. A ten-day delay with a four-day withdrawal leaves six days and stays red. An exit in public counts for safety only.',
+      'The time to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days it takes to leave without help, using the longest wait of the last year. An exit within a day counts as zero. We also subtract any pause that can start without the same notice. A sale to someone else is no exit. A ten-day delay with a four-day withdrawal leaves six days and stays red. An exit in public counts for safety only. Notice does not protect past payments from a party that can read them later.',
       heading(4, 'Reach'),
       'One lost payment or one tested guess about you is yellow if you would notice it before the next. The loss may not exceed the payment you are making. Your whole balance is more than one payment. A leak, a change you cannot see, an open token approval or a website that can ask for any signature has no such limit. A clue about who paid is rated by the crowd that remains.',
       heading(4, 'Check'),
@@ -154,7 +154,7 @@ export function getPrivacyMethodologySections() {
       heading(4, 'Crowd'),
       'The crowd is the number of separate users who could have made the same payment of 0.1 ETH or 200 dollars. If the app hides the recipient, it is the number who could own the address. Their payment or address must look like yours in token, fee and wallet format. Fake deposits and users who took at least 90% of their deposit back do not count. If the chain splits a pool, we count the part that a new deposit joins. In a vote, the crowd is every voter whose choice the result leaves open.',
       'An address counts as one user unless the chain ties several together, for example by the personal wallet that first funded them. If the chain shows only payments or one-time addresses, every ten count as one user.',
-      'A small crowd counts once: under Servers if only a server can see it, otherwise under Public. A party that picks your crowd is red, since it can shrink it to you alone.',
+      'A small crowd counts once: under Servers if only a server can see it, otherwise under Public. If a party picks your crowd, we count one user, since it can shrink it to you alone. A future break is counted apart.',
     ]),
     // A raw heading, since markdown headings render without an id to link.
     ipHidingRoutes: joinBlocks([
