@@ -146,7 +146,7 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Validation gas cap',
     status: 'Kept at 100,000 for now',
-    body: 'In our benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting both above the 100,000-gas public mempool cap. By contrast, `ethereum/lean-sphincs` `v0.3` includes a standalone 160-bit Geas assembly verifier at ~80.8k warm gas on Prague (`80,783` to `80,861` measured), fitting under the cap even without a precompile. Frame data costs are excluded from `MAX_VERIFY_GAS` and optional EIP-7997 deploy frames share the same cap, while Nethermind’s proposal to raise it to 300,000 gas (PR #12644) stays open pending `hegota-devnet-1` benchmarks.',
+    body: 'In our benchmarks, a FIPS-aligned SLH-DSA-SHA2-128-24 contract verifier takes ~146,000 execution gas and a [Tornado Cash](/privacy/projects/tornado-cash) Groth16 verifyProof call takes ~241,000 gas, putting both above the 100,000-gas public mempool cap. By contrast, `ethereum/lean-sphincs` prerelease `v0.3` includes a standalone 160-bit Geas assembly verifier at ~80.8k warm gas on Prague (`80,783` to `80,861` measured), fitting under the cap even without a precompile. Frame data costs are excluded from `MAX_VERIFY_GAS` and optional EIP-7997 deploy frames share the same cap, while Nethermind’s proposal to raise it to 300,000 gas (PR #12644) stays open pending `hegota-devnet-1` benchmarks.',
     sources: [
       pr(12644),
       pr(12617),
@@ -162,8 +162,12 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Default account details and open spec tweaks',
     status: 'Open PRs',
-    body: 'EIP-8141 merged delegating an EOA to `DEFAULT_ACCOUNT` (`0x8141`) with a post-quantum key in state for one-transaction migration. Open follow-ups explore moving default-account keys into the Minimal Ethereum Keystore (EIP-8571, PR #13025, PR #13031, PR #13003, PR #12993), Category Labs’ drafts for codeless EOAs (EIP-8585) and keyed-account app code (EIP-8586) deferred to the January 5 PQ-EL breakout, replacing frame state gas with reservoir gas in `hegota-devnet-2` (PR #12981, decided at ACDT #109), making transient storage transaction-scoped across frames (PR #13054), and restricting `APPROVE` to `VERIFY` frames (PR #12907).',
+    body: 'EIP-8141 merged delegating an EOA to `DEFAULT_ACCOUNT` (`0x8141`) with a post-quantum key in state for one-transaction migration. Keystore Breakout #1 on December 30 leaned toward a shared Keystore (EIP-8571, PR #13025, PR #13031, PR #13003, PR #12993) without in-place mutation or `setDelegate`, preferring ERC-7562 mempool rules while EIP vs ERC status remains open. Other open drafts cover Category Labs’ drafts for codeless EOAs (EIP-8585) and keyed-account app code (EIP-8586) deferred to the January 5 PQ-EL breakout, claiming 32-byte Keccak-256 key hashes for leanSPHINCS (PR #13074), proposer-independent deploy gas (PR #13035), replacing frame state gas with reservoir gas in `hegota-devnet-2` (PR #12981, decided at ACDT #109), transaction-scoped transient storage (PR #13054), and restricting `APPROVE` to `VERIFY` frames (PR #12907).',
     sources: [
+      {
+        label: 'Keystore Breakout #1 (Dec 30)',
+        href: 'https://forkcast.org/calls/one-off-2361/001',
+      },
       eip(8571),
       eip(8585),
       eip(8586),
@@ -172,6 +176,8 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
       pr(13003),
       pr(13025),
       pr(13031),
+      pr(13035),
+      pr(13074),
       pr(12981),
       pr(13054),
       pr(12907),
@@ -186,11 +192,12 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Final leanSPHINCS parameters',
     status: '160-bit merged Dec 21, under audit',
-    body: 'PR #12932 merged 160-bit `LEANSPHINCS_VERIFIER` into EIP-8141, now live on `hegota-devnet-1` with `6,772`-byte signatures, `40`-byte keys and messages, and `23,500` verification gas. This matches `ethereum/lean-sphincs` `v0.3`, which specifies 130,687 standard or 33,981,680 automated signing requests, adaptive variable-width QRPM proofs (PR #165), and a ~80.8k warm-gas Geas EVM verifier on Prague. Standalone EIPs for leanSPHINCS and its protocol verifier remain open (PR #13011, PR #13013), and the scheme remains under audit.',
+    body: 'PR #12932 merged 160-bit `LEANSPHINCS_VERIFIER` into EIP-8141, now live on `hegota-devnet-1` with `6,772`-byte signatures, `40`-byte keys and messages, and `23,500` verification gas. This matches `ethereum/lean-sphincs` prerelease `v0.3`, which specifies 130,687 standard or 33,981,680 automated signing requests, adaptive variable-width QRPM proofs (PR #165), and a ~80.8k warm-gas Geas EVM verifier on Prague. Open PR #13074 proposes claiming the 32-byte Keccak-256 hash of a leanSPHINCS public key instead of the raw 40-byte key, standalone EIPs remain open (PR #13011, PR #13013), and the scheme remains under audit.',
     sources: [
       pr(12932),
       pr(13011),
       pr(13013),
+      pr(13074),
       call('acdt', 107, '00:21:56'),
       {
         label: 'ethereum/lean-sphincs v0.3',
@@ -201,13 +208,14 @@ export const OPEN_QUESTIONS: OpenQuestion[] = [
   {
     title: 'Claims signed by retired keys',
     status: 'SECP256K1_VERIFIER still unaffected',
-    body: 'Even after an account retires its key via EIP-7851, `SECP256K1_VERIFIER` proof-frame claims still verify for its address because `HASCLAIM` ignores account code. Contracts trusting `SECP256K1_VERIFIER`, including paymasters, can continue accepting the retired key, so users must withdraw from affected contracts before migrating. `ecRecover` is covered separately by EIP-8151 (scheduled for Bogotá) and the `VOUCH` opcode (EIP-8565), now running on `hegota-devnet-1`.',
+    body: 'Even after an account retires its key via EIP-7851, `SECP256K1_VERIFIER` proof-frame claims still verify for its address because `HASCLAIM` ignores account code. Contracts trusting `SECP256K1_VERIFIER`, including paymasters, can continue accepting the retired key, so users must withdraw from affected contracts before migrating. `ecRecover` is covered separately by EIP-8151 (scheduled for Bogotá) and the `VOUCH` opcode (EIP-8565), now running on `hegota-devnet-1`. On December 31, PR #13078 dropped obsolete mempool signer tracking from EIP-8151.',
     sources: [
       eip8141('accounts after set-delegate', 'accounts-after-set-delegate'),
       call('acdt', 108, '00:44:43'),
       eip(7851),
       eip(8151),
       eip(8565),
+      pr(13078),
     ],
   },
   {

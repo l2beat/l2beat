@@ -3,6 +3,7 @@ import { cn } from '~/utils/cn'
 import { ARTICLE_SECTIONS } from '../content/prose'
 import {
   DECISIONS_DUE,
+  IN_ACTIVE_SCOPE,
   ROADMAP_LEAD,
   TRACKER_ITEMS,
   type TrackerItem,
@@ -42,8 +43,6 @@ export const TRACKER_STATUS: Record<
 // of the row.
 const ROW_COLUMNS =
   'grid-cols-[minmax(0,1fr)_minmax(0,8.5rem)] md:grid-cols-[180px_160px_1fr]'
-
-const IN_ACTIVE_SCOPE: TrackerStatus[] = ['scheduled', 'considered', 'draft']
 
 export function RoadmapSection() {
   return (
