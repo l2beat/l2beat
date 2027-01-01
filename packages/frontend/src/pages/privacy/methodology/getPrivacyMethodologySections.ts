@@ -107,11 +107,11 @@ export function getPrivacyMethodologySections() {
       bulletList([
         '**Stop you**: The party can stop the action. Your funds can still leave, if only in public.',
         '**Lock funds**: The party can stop the action and close every way out.',
-        '**Question mark**: The evidence for green is incomplete.',
+        '**Question mark**: We have not rated this power yet.',
         '**Dash**: This power does not apply.',
       ]),
       heading(3, 'Limits'),
-      'Every power starts red. It is green if we can show that the party does not have it. Otherwise the strongest limit we can verify sets its colour. If a party can do the same harm in several ways, the worst one counts.',
+      'Every rating starts at red. It is green if we can show that the party does not have the power, for example because your app refuses a false answer. Otherwise the strongest limit we can verify sets its colour. If a party can do the same harm in several ways, the worst one counts.',
       table(
         ['Limit', 'Yellow', 'Green'],
         [
@@ -161,7 +161,7 @@ export function getPrivacyMethodologySections() {
       'A party outside the project, such as a token issuer, counts if the contracts build in its power or the app leaves you no alternative.',
       heading(4, 'Way around'),
       'Ordinary effort covers released apps and their settings, an unlinked wallet with ETH for gas, a hash check and a local Ethereum or IPFS node. Substantial effort covers other command-line use, contract calls, exported keys, your own software and a system-wide IP-hiding route.',
-      "Another app for the same contracts counts. A competing service does not. The way must not reveal what the app hides or hand your keys to a website. A way around a leak or a false value counts only if the page's steps take it every time. Reach can still limit the damage.",
+      "Another app for the same contracts counts. A competing service or an exit alone does not. The way must not reveal what the app hides or hand your keys to a website. A way around a leak or a false value counts only if the page's steps take it every time. Reach can still limit the damage.",
       heading(4, 'Time'),
       'The time to leave runs from the start of a vote or timelock until the change takes effect. We subtract the days it takes to leave without help, using the longest wait of the last year. A ten-day delay with a four-day withdrawal leaves six days and stays red. An exit in public counts for safety only.',
       heading(4, 'Reach'),
