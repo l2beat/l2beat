@@ -17,7 +17,7 @@ Your recovery phrase derives a spending key and a viewing key. You can share the
 
 ### App
 
-RailOxide is a desktop wallet with built-in Tor. On public endpoints, each read that names one of your addresses gets its own Tor circuit.
+RailOxide is a desktop wallet with built-in Tor. On public endpoints, each read that names one of your addresses takes its own route through Tor.
 
 A Private Proof of Innocence (PPoI) shows that your notes descend only from shields a screening list has accepted. RailOxide adds such a proof to every spend and builds it from a local copy of the list.
 
@@ -25,7 +25,7 @@ Without a broadcaster, your own public account can submit. On Ethereum that acco
 
 ### Swaps
 
-RailOxide swaps through [CoW Protocol](https://docs.cow.fi/). Each swap uses a fresh account by default. The account signs an order that contains the unshield. At settlement the order unshields, trades and shields the proceeds, or CoW pays them to an address you name. The cross-chain services [Across and NEAR Intents](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/crates/wallet-ops/src/bridge/mod.rs#L1-L11) can deliver them on another chain.
+RailOxide swaps through [CoW Protocol](https://docs.cow.fi/). Each swap uses a fresh account by default. The account signs an order that contains the unshield. When the order fills, it unshields, trades and shields the proceeds, or CoW pays them to an address you name. The cross-chain services [Across and NEAR Intents](https://github.com/triamazikamno/railoxide/blob/9e681516a5e4771fabf0069e7e8d81200373a90f/crates/wallet-ops/src/bridge/mod.rs#L1-L11) can deliver them on another chain.
 
 An order publishes the nullifiers of its notes before it fills. If it never fills, a later spend of those notes is linked to it.
 

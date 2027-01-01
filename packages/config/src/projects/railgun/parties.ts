@@ -119,18 +119,11 @@ export function railgunParties(v: {
       },
       safety: {
         sentiment: 'good',
-        text: 'Your proof fixes recipient, amount and fee. RailOxide refuses a fee above the maximum you approve. While the payment form stays open, a second try spends the same notes or warns you first.',
+        text: 'Your proof fixes recipient, amount and fee. RailOxide refuses a fee above the maximum you approve.',
         sources: [
           {
             contract: 'RailgunSmartWallet',
             title: 'The proof binds outputs and transaction data',
-          },
-          {
-            title:
-              'A retry with different notes is refused or needs your consent',
-            url:
-              RAILOXIDE +
-              'bins/wallet/src/root/private_action/generation.rs#L181-L240',
           },
           {
             title: 'The review shows the maximum fee',
