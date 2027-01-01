@@ -92,6 +92,16 @@ We replayed a second send from the same address on a fork. With the same sequenc
 
 When you create a passkey account, the vault posts the viewing key and both public keys to `/accounts`.
 
+## A failed send
+
+Cloaked can hold a signed send back and submit it later, as the section above shows. That send fails once its sending address is empty. We tested this on a fork. We did not run the steps below in the app.
+
+1. Look up the sending address on a block explorer. Check its ETH, internal and token transfers for this payment. An older payment to the same recipient does not count. If you find it, stop here.
+2. In the app, send the whole balance of that address to a new address of yours. Check in the signing details that amount and fee add up to the balance and that nothing comes back as change. Anyone can see that the two addresses belong together.
+3. If the app refuses or this send fails too, export the private key of the address with the [recovery tool](#your-own-copy-of-the-tool) and import it into another wallet. Move the whole balance from there. A token needs ETH for gas at the old address. Take it from a source with no link to you.
+4. Wait until the move is confirmed. Look for the first payment once more, then pay from the new address.
+5. Receive nothing at the old address again.
+
 ## Highest address number
 
 Cloaked's server assigns the number of each address. The [signing vault](https://auth.clkd.xyz/v24/vault.html) v24 (sha256 `a677fbdf7b936d0f28b7a787894fdfc84075edbe4063aa615121c42be423fb22`) derives the address from your keys and that number. It accepts every number below 2^59 − 1.

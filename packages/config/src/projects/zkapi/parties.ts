@@ -208,7 +208,7 @@ export function zkapiParties(v: { noteTtl: string }) {
         // The concession vault, which other cells ask for, checks BN254 as well.
         improvement: {
           to: 'good',
-          text: 'Move OA Chat to the concession vault from the zkAPI repository, once every proof there avoids BN254 or comes with a second proof that does. The proof without BN254 must need no trusted setup, or one that our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates green.',
+          text: 'Move OA Chat to the concession vault from the zkAPI repository, once every proof there avoids BN254 or counts only with a second proof that does. The proof without BN254 must need no trusted setup, or one that our [framework for trusted setups](/publications/privacy-methodology#trusted-setup) rates green.',
         },
       },
     },
