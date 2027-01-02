@@ -7,7 +7,10 @@ import type { InteropChainWithIcon } from '~/pages/interop/components/chain-sele
 import { MAX_SELECTED_CHAINS } from '~/pages/interop/components/flows/consts'
 import type { InteropSelection } from '~/pages/interop/utils/types'
 import type { InteropProtocolDashboardData } from '~/server/features/layer2s/interop/getInteropProtocolData'
-import { get7dTvsBreakdown } from '~/server/features/layer2s/tvs/get7dTvsBreakdown'
+import {
+  EMPTY_TVS_BREAKDOWN,
+  get7dTvsBreakdown,
+} from '~/server/features/layer2s/tvs/get7dTvsBreakdown'
 import { getUpdatesSection } from '~/server/features/projects/discovery-updates/getUpdatesSection'
 import { countRecentDiscoveryUpdates } from '~/server/features/projects/recent-changes/discoveryUpdates'
 import { getProjectsChangeReport } from '~/server/features/projects-change-report/getProjectsChangeReport'
@@ -165,6 +168,8 @@ export async function getInteropProtocolEntry(
   }
 
   if (project.interopConfig.permissions || project.interopConfig.contracts) {
+    const hasProgramHashes =
+      (project.interopConfig.contracts?.programHashes?.length ?? 0) > 0
     const [
       contractUtils,
       projectsChangeReport,
@@ -174,9 +179,11 @@ export async function getInteropProtocolEntry(
     ] = await Promise.all([
       getContractUtils(),
       getProjectsChangeReport(),
-      ps.getProjects({ select: ['zkCatalogInfo'] }),
-      ps.getProjects({ select: ['contracts'] }),
-      get7dTvsBreakdown({ type: 'layer2' }),
+      hasProgramHashes ? ps.getProjects({ select: ['zkCatalogInfo'] }) : [],
+      hasProgramHashes ? ps.getProjects({ select: ['contracts'] }) : [],
+      hasProgramHashes
+        ? get7dTvsBreakdown({ type: 'layer2' })
+        : EMPTY_TVS_BREAKDOWN,
     ])
 
     const permissionsSection = getPermissionsSection(
