@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { renderToStaticMarkup, renderToString } from 'react-dom/server'
 import { getClientGlossaryTerms } from '~/server/features/glossary/getClientGlossaryTerms'
 import { getGlossaryTerms } from '~/server/features/glossary/getGlossaryTerms'
+import { loadDeferredModules } from '~/utils/deferredModule'
 import { linkGlossaryTerms } from '~/utils/markdown/glossaryPlugin'
 import { getPageElement } from '../pages/getPageElement'
 import { Head } from './head/Head'
@@ -17,7 +18,8 @@ export async function render(
     data.ssr,
     linkGlossaryTerms(glossaryTerms, (termId) => linkedTermIds.add(termId)),
   )
-  // Set after the await: concurrent requests would otherwise overwrite it
+  await loadDeferredModules()
+  // Set after the awaits: concurrent requests would otherwise overwrite it
   // before this synchronous render reads it.
   globalThis.__FIX_SSR_URL__ = url
   const html = renderToString(pageElement)

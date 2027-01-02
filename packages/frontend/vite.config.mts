@@ -28,9 +28,10 @@ export default defineConfig(({ command }) => {
       manifest: true,
       rolldownOptions: {
         output: {
-          // A threshold of 8 kB of source cut a project page from 166 chunks
-          // to 50 and added at most 14 kB gzipped to any page measured
-          codeSplitting: { groups: [smallSharedChunks(8_000)] },
+          // A threshold of 20 kB of source cut a project page from 166 chunks
+          // to 50, with 21 of them loaded before hydration. At 8 kB it has
+          // 74, as code deferred past hydration shares pieces with the page
+          codeSplitting: { groups: [smallSharedChunks(20_000)] },
         },
       },
     },

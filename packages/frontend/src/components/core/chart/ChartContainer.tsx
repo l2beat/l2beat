@@ -1,5 +1,5 @@
 import type { Milestone } from '@l2beat/config'
-import type * as React from 'react'
+import * as React from 'react'
 import { Logo } from '~/components/Logo'
 import { useIsNearViewport } from '~/hooks/useIsNearViewport'
 import { cn } from '~/utils/cn'
@@ -11,6 +11,7 @@ import {
   type ChartProject,
   isSeriesSelected,
 } from './ChartContext'
+import { SetDrawingPendingContext } from './ChartDrawingPending'
 import { ChartLegend } from './ChartLegend'
 import { useLegendHint } from './ChartLegendOnboardingContext'
 import { ChartLoader } from './ChartLoader'
@@ -69,6 +70,9 @@ export function ChartContainer<T extends { timestamp: number }>({
   // is about to be seen.
   const [ref, shouldMountChart] = useIsNearViewport()
 
+  const [isDrawingPending, setDrawingPending] = React.useState(false)
+  const showsLoader = !!isLoading || isDrawingPending
+
   const metaKeys = Object.keys(meta)
   // A chart without series has nothing to draw, e.g. the data-posted chart
   // while nothing was posted in the range.
@@ -117,7 +121,9 @@ export function ChartContainer<T extends { timestamp: number }>({
                 ],
               )}
             >
-              {shouldMountChart ? children : null}
+              <SetDrawingPendingContext value={setDrawingPending}>
+                {shouldMountChart ? children : null}
+              </SetDrawingPendingContext>
             </div>
             {legend &&
               shouldMountChart &&
@@ -129,9 +135,9 @@ export function ChartContainer<T extends { timestamp: number }>({
               )}
           </div>
         </ChartSettledSize>
-        {(!!isLoading || !shouldMountChart) && (
+        {(showsLoader || !shouldMountChart) && (
           <ChartLoader
-            animated={shouldMountChart && !!isLoading}
+            animated={shouldMountChart && showsLoader}
             className={cn(
               'absolute inset-x-0 m-auto select-none opacity-40',
               '-translate-y-1/2 top-[calc(50%-5px)] group-has-[.chart-legend]:top-[calc(50%-18px)]',

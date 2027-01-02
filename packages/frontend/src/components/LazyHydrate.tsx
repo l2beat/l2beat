@@ -7,6 +7,8 @@ interface Props {
   children: ReactNode
   /** Hydrate immediately, for content that must run effects on load. */
   eager?: boolean
+  /** False until the code of the children is in. */
+  ready?: boolean
   className?: string
 }
 
@@ -43,7 +45,12 @@ const KEEP_SERVER_MARKUP = { __html: '' }
  * not hydrated yet as soon as any context above it changes. That would drop
  * the server markup or force every section to hydrate at once.
  */
-export function LazyHydrate({ children, eager = false, className }: Props) {
+export function LazyHydrate({
+  children,
+  eager = false,
+  ready = true,
+  className,
+}: Props) {
   const [nearViewportRef, isNear] = useIsNearViewport({
     onNear: holdForMount,
   })
@@ -60,7 +67,8 @@ export function LazyHydrate({ children, eager = false, className }: Props) {
     (element: HTMLDivElement | null) => {
       // Attached anew once the section has mounted, see `holdForMount`
       if (element?.style.height) releaseOnceSettled(element)
-      const stopObserving = nearViewportRef(element)
+      // Coming near holds the height for the mount that follows at once
+      const stopObserving = ready ? nearViewportRef(element) : undefined
       if (!element) return stopObserving
       const stopSkipping = skipWhileOffscreen(element)
       return () => {
@@ -68,10 +76,10 @@ export function LazyHydrate({ children, eager = false, className }: Props) {
         stopSkipping()
       }
     },
-    [nearViewportRef],
+    [nearViewportRef, ready],
   )
 
-  if (isServer || eager || isNear) {
+  if (isServer || (ready && (eager || isNear))) {
     return (
       <div ref={ref} className={wrapperClassName}>
         {children}
