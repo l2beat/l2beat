@@ -1,6 +1,7 @@
 import type { InMemoryCache, KnownInteropBridgeType } from '@l2beat/shared-pure'
 import type { Request } from 'express'
 import { getAppLayoutProps } from '~/common/getAppLayoutProps'
+import type { ProtocolDisplayable } from '~/server/features/layer2s/interop/types'
 import { getInteropChains } from '~/server/features/layer2s/interop/utils/getInteropChains'
 import { ps } from '~/server/projects'
 import { getMetadata } from '~/ssr/head/getMetadata'
@@ -114,6 +115,8 @@ async function getCachedData(
 
   return {
     queryState: helpers.dehydrate(),
-    protocols: protocols.map(withProjectIcon),
+    protocols: protocols.map(
+      ({ slug, name }): ProtocolDisplayable => withProjectIcon({ slug, name }),
+    ),
   }
 }
