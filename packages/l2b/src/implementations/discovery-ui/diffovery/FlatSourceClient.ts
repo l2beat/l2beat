@@ -9,6 +9,7 @@ import {
   getChainFullName,
   getDiscoveryPaths,
   type IProvider,
+  REUSABLE_CACHE_INVOCATIONS,
   SQLiteCache,
 } from '@l2beat/discovery'
 import { HttpClient } from '@l2beat/shared'
@@ -24,21 +25,75 @@ export type FlatSource =
 export class FlatSourceClient {
   private cache = new Map<string, FlatSource>()
   private sourceProviders = new Map<string, Promise<IProvider>>()
-  private httpClient = new HttpClient()
-  private allProviders: AllProviders
+  private lookupsInFlight = 0
 
-  constructor() {
-    const paths = getDiscoveryPaths()
-    const cache = new SQLiteCache(paths.cache)
-    this.allProviders = new AllProviders(
+  constructor(
+    private readonly discoveryCache = new SQLiteCache(
+      getDiscoveryPaths().cache,
+    ),
+    private readonly allProviders = new AllProviders(
       getChainConfigs(),
-      this.httpClient,
-      cache,
+      new HttpClient(),
+      discoveryCache,
       Logger.SILENT,
+    ),
+  ) {}
+
+  // Background work shares the explorers' rate limiters with visitors, so it
+  // has to stand aside while one is waiting.
+  get isServingVisitors(): boolean {
+    return this.lookupsInFlight > 0
+  }
+
+  getFlat(address: ChainSpecificAddress): Promise<FlatSource> {
+    return this.asVisitor(() => this.fetchFlat(address))
+  }
+
+  // For addresses discovery already knows are contracts. Skipping the bytecode
+  // check leaves only getSource, which the persistent cache answers.
+  getContractFlat(address: ChainSpecificAddress): Promise<FlatSource> {
+    return this.asVisitor(async () =>
+      toFlatSource(await this.fetchSource(address)),
     )
   }
 
-  async getFlat(address: ChainSpecificAddress): Promise<FlatSource> {
+  // Unlike getContractFlat, never asks a preferred explorer whether it has
+  // verified the contract since, so it needs no network.
+  async getCachedContractFlat(
+    address: ChainSpecificAddress,
+  ): Promise<FlatSource | undefined> {
+    const cached = await this.discoveryCache.get(sourceCacheKey(address))
+    return cached === undefined
+      ? undefined
+      : toFlatSource(JSON.parse(cached) as ContractSource)
+  }
+
+  async findUncachedSources(
+    addresses: ChainSpecificAddress[],
+  ): Promise<ChainSpecificAddress[]> {
+    const missing = new Set(
+      await this.discoveryCache.findMissingKeys(addresses.map(sourceCacheKey)),
+    )
+    return addresses.filter((a) => missing.has(sourceCacheKey(a)))
+  }
+
+  async fetchSource(address: ChainSpecificAddress): Promise<ContractSource> {
+    const provider = await this.getSourceProvider(
+      ChainSpecificAddress.chain(address),
+    )
+    return provider.getSource(address)
+  }
+
+  private async asVisitor<T>(lookup: () => Promise<T>): Promise<T> {
+    this.lookupsInFlight++
+    try {
+      return await lookup()
+    } finally {
+      this.lookupsInFlight--
+    }
+  }
+
+  private async fetchFlat(address: ChainSpecificAddress): Promise<FlatSource> {
     const cacheKey = address.toString()
     const cached = this.cache.get(cacheKey)
     if (cached !== undefined) {
@@ -65,15 +120,6 @@ export class FlatSourceClient {
     return result
   }
 
-  // For addresses discovery already knows are contracts. Skipping the bytecode
-  // check leaves only getSource, which the persistent cache answers.
-  async getContractFlat(address: ChainSpecificAddress): Promise<FlatSource> {
-    const provider = await this.getSourceProvider(
-      ChainSpecificAddress.chain(address),
-    )
-    return toFlatSource(await provider.getSource(address))
-  }
-
   // A source does not depend on the block, so one provider serves every call.
   private getSourceProvider(shortChain: string): Promise<IProvider> {
     const cached = this.sourceProviders.get(shortChain)
@@ -91,6 +137,13 @@ export class FlatSourceClient {
     const blockNumber = await this.allProviders.getLatestBlockNumber(chain)
     return this.allProviders.getByBlockNumber(chain, blockNumber)
   }
+}
+
+// The key getSource stores a verified source under.
+function sourceCacheKey(address: ChainSpecificAddress): string {
+  const chain = getChainFullName(ChainSpecificAddress.chain(address))
+  const rawAddress = ChainSpecificAddress.address(address)
+  return `${chain}.${REUSABLE_CACHE_INVOCATIONS.getSource}.${rawAddress}`
 }
 
 function toFlatSource(source: ContractSource): FlatSource {

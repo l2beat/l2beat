@@ -1,5 +1,6 @@
 import type { ConfigReader, EntryParameters } from '@l2beat/discovery'
 import { assert, type ChainSpecificAddress } from '@l2beat/shared-pure'
+import { setImmediate } from 'timers/promises'
 import { compareFiles } from '../../discovery/getCodePaths'
 import { FlatWorkspace, projectEntries } from '../../xref/FlatWorkspace'
 import type { FlatSourceClient } from '../diffovery/FlatSourceClient'
@@ -56,10 +57,7 @@ export class RemoteWorkspaces {
     }).filter((e) => reachable.has(e.address))
 
     const addresses = [...new Set(addressOfPath.values())]
-    const sources = await Promise.all(
-      addresses.map((a) => this.flatSourceClient.getContractFlat(a)),
-    )
-    const texts = new Map(addresses.map((a, i) => [a, sources[i]?.flat]))
+    const texts = await this.fetchTexts(addresses)
 
     return new FlatWorkspace(entries, (path) => {
       const address = addressOfPath.get(path)
@@ -68,6 +66,29 @@ export class RemoteWorkspaces {
       assert(text !== undefined, 'Source not fetched')
       return text
     })
+  }
+
+  private async fetchTexts(
+    addresses: ChainSpecificAddress[],
+  ): Promise<Map<ChainSpecificAddress, string>> {
+    const texts = new Map<ChainSpecificAddress, string>()
+    for (const address of addresses) {
+      const cached = await this.flatSourceClient.getCachedContractFlat(address)
+      if (cached !== undefined) {
+        texts.set(address, cached.flat)
+        // Flattening is synchronous, so let other requests in between.
+        await setImmediate()
+      }
+    }
+    await Promise.all(
+      addresses
+        .filter((address) => !texts.has(address))
+        .map(async (address) => {
+          const source = await this.flatSourceClient.getContractFlat(address)
+          texts.set(address, source.flat)
+        }),
+    )
+    return texts
   }
 }
 

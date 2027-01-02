@@ -34,6 +34,7 @@ jobs:
       dockerfile: packages/l2b/Dockerfile.disco-ui
       extra_build_args: |
         VITE_OPENPANEL_CLIENT_ID=${{ vars.DISCOUI_OPENPANEL_CLIENT_ID }}
+        FILL_SOURCE_CACHE=true
     secrets:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ vars.TURBO_TEAM }}
