@@ -49,6 +49,60 @@ describeDatabase(InteropPluginSyncedRangeRepository.name, (db) => {
     })
   })
 
+  describe(InteropPluginSyncedRangeRepository.prototype.extendMany.name, () => {
+    const extension = {
+      chain: 'ethereum',
+      afterBlock: 10n,
+      toBlock: 20n,
+      toTimestamp: UnixTime(2000),
+    }
+
+    // Why: blocks are claimed as synced only if the stored range reaches the
+    // first of them. How: one row per position of its end around 10..20.
+    it('extends only ranges that end within the given blocks', async () => {
+      const ends = { gap: 9n, start: 10n, inside: 15n, end: 20n, further: 21n }
+      const rows = Object.entries(ends).map(([pluginName, toBlock]) =>
+        range({ pluginName, chain: 'ethereum', toBlock }),
+      )
+      for (const row of rows) {
+        await repository.upsert(row)
+      }
+
+      const extended = await repository.extendMany(
+        rows.map(({ pluginName }) => ({ pluginName, ...extension })),
+      )
+
+      const names = ['start', 'inside', 'end']
+      expect(extended).toEqualUnsorted(
+        names.map((pluginName) => ({ pluginName, chain: 'ethereum' })),
+      )
+      expect(await repository.getAll()).toEqualUnsorted(
+        rows.map((row) =>
+          names.includes(row.pluginName)
+            ? { ...row, toBlock: 20n, toTimestamp: UnixTime(2000) }
+            : row,
+        ),
+      )
+    })
+
+    // Why: a wipe deletes ranges, and a late extension must not bring them back.
+    it('does not create ranges or touch other chains', async () => {
+      const other = range({ pluginName: 'a', chain: 'arbitrum', toBlock: 10n })
+      await repository.upsert(other)
+
+      const extended = await repository.extendMany([
+        { pluginName: 'a', ...extension },
+      ])
+
+      expect(extended).toEqual([])
+      expect(await repository.getAll()).toEqual([other])
+    })
+
+    it('does nothing for an empty list', async () => {
+      expect(await repository.extendMany([])).toEqual([])
+    })
+  })
+
   describe(
     InteropPluginSyncedRangeRepository.prototype.deleteByPluginName.name,
     () => {

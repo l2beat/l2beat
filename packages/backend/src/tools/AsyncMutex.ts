@@ -38,7 +38,9 @@ export class AsyncMutex {
     return () => this.release()
   }
 
-  private async acquire(): Promise<() => void> {
+  // For holding several mutexes at once. Prefer `runExclusive`, which cannot
+  // forget to release.
+  async acquire(): Promise<() => void> {
     const release = this.tryAcquire()
     if (release) {
       return release

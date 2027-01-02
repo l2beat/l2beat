@@ -33,4 +33,6 @@ export interface ModuleDependencies {
 export interface BlockProcessor {
   chain: string
   processBlock(block: Block, logs: Log[]): Promise<void>
+  /** Called after the last block of a batch, before its height is saved. */
+  onBatchProcessed?(): Promise<void>
 }

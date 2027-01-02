@@ -17,8 +17,13 @@ import type { BlockProcessor } from '../../../types'
 import type { PluginCluster } from '../../plugins'
 import { isPluginResyncable } from '../../plugins/types'
 import type { InteropEventStore } from '../capture/InteropEventStore'
+import { FollowingState } from './FollowingState'
 import { InteropDataCleaner } from './InteropDataCleaner'
 import { InteropEventSyncer } from './InteropEventSyncer'
+
+// Keeps stored ranges fresh for their readers while a slow batch runs. Fewer
+// than one batch in a thousand takes this long, so it adds next to no writes.
+const MAX_UNSAVED_MS = 2_000
 
 export type BlockProcessingStat = {
   cluster: string
@@ -324,10 +329,9 @@ export class InteropSyncersManager {
 
   async processNewestBlock(chain: LongChainName, block: Block, logs: Log[]) {
     const results = await Promise.allSettled(
-      Array.from(this.syncers.values())
-        .map((syncersByChain) => syncersByChain.get(chain))
-        .filter((syncer): syncer is InteropEventSyncer => syncer !== undefined)
-        .map((syncer) => syncer.processNewestBlock(block, logs)),
+      this.getSyncersForChain(chain).map((syncer) =>
+        syncer.processNewestBlock(block, logs),
+      ),
     )
 
     const rejected = results.find((result) => result.status === 'rejected')
@@ -336,11 +340,81 @@ export class InteropSyncersManager {
     }
   }
 
+  /**
+   * Stores, in one statement, the ranges that advanced over blocks with nothing
+   * to save. It holds the syncers' locks, because a late save could extend a
+   * range that a resync is rebuilding, and the resync would skip those blocks.
+   */
+  async saveUnsavedRanges(chain: LongChainName) {
+    // A syncer that is catching up can hold its lock for minutes.
+    const following = this.getSyncersForChain(chain).filter(
+      (syncer) => syncer.state instanceof FollowingState,
+    )
+    const releases = await Promise.all(
+      following.map((syncer) => syncer.exclusiveExecutionMutex.acquire()),
+    )
+    try {
+      await this.extendStoredRanges(chain, following)
+    } finally {
+      for (const release of releases) release()
+    }
+  }
+
+  private async extendStoredRanges(
+    chain: LongChainName,
+    syncers: InteropEventSyncer[],
+  ) {
+    const unsaved = syncers.flatMap(({ state, cluster }) => {
+      if (!(state instanceof FollowingState)) {
+        return []
+      }
+      const range = state.getUnsavedRange()
+      return range ? [{ state, pluginName: cluster.name, range }] : []
+    })
+    if (unsaved.length === 0) {
+      return
+    }
+
+    const extended = await this.db.interopPluginSyncedRange.extendMany(
+      unsaved.map(({ pluginName, range }) => ({ pluginName, chain, ...range })),
+    )
+    const extendedNames = new Set(extended.map((r) => r.pluginName))
+    for (const { state, pluginName, range } of unsaved) {
+      if (extendedNames.has(pluginName)) {
+        state.markSaved(range)
+      } else {
+        this.logger.warn('Stored synced range changed, reading it again', {
+          pluginName,
+          chain,
+        })
+        state.forgetSyncedRange()
+      }
+    }
+  }
+
+  private getSyncersForChain(chain: LongChainName): InteropEventSyncer[] {
+    return Array.from(this.syncers.values())
+      .map((syncersByChain) => syncersByChain.get(chain))
+      .filter((syncer): syncer is InteropEventSyncer => syncer !== undefined)
+  }
+
   getBlockProcessor(chain: LongChainName): BlockProcessor {
+    let unsavedSince: number | undefined
+    const saveRanges = async () => {
+      unsavedSince = undefined
+      await this.saveUnsavedRanges(chain)
+    }
+
     return {
       chain,
-      processBlock: (block, logs) =>
-        this.processNewestBlock(chain, block, logs),
+      processBlock: async (block, logs) => {
+        unsavedSince ??= Date.now()
+        await this.processNewestBlock(chain, block, logs)
+        if (Date.now() - unsavedSince >= MAX_UNSAVED_MS) {
+          await saveRanges()
+        }
+      },
+      onBatchProcessed: saveRanges,
     }
   }
 

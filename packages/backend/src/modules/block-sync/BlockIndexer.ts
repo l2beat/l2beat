@@ -182,6 +182,7 @@ export class BlockIndexer extends ManagedChildIndexer {
       processedLogs += logs.length
       lastProcessedBlock = block
     }
+    await this.notifyBatchProcessed()
     const processingDuration = Date.now() - processingStart
     this.logger.info('Processed blocks', {
       chain: this.$.source,
@@ -202,6 +203,23 @@ export class BlockIndexer extends ManagedChildIndexer {
 
   override async invalidate(targetHeight: number): Promise<number> {
     return await Promise.resolve(targetHeight)
+  }
+
+  /**
+   * A failure is only logged, like one in `processBlock`: retrying the batch
+   * would hand its blocks again to processors that already handled them.
+   */
+  private async notifyBatchProcessed() {
+    for (const processor of this.$.blockProcessors) {
+      try {
+        await processor.onBatchProcessed?.()
+      } catch (error) {
+        this.logger.error('Processor failed to finish batch', {
+          processor: processor.constructor.name,
+          error,
+        })
+      }
+    }
   }
 
   /**

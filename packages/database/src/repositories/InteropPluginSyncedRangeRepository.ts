@@ -1,5 +1,5 @@
 import type { UnixTime } from '@l2beat/shared-pure'
-import type { Insertable, Selectable, Updateable } from 'kysely'
+import { type Insertable, type Selectable, sql, type Updateable } from 'kysely'
 import isNil from 'lodash/isNil'
 import { BaseRepository } from '../BaseRepository'
 import type { InteropPluginSyncedRange } from '../kysely/generated/types'
@@ -21,6 +21,15 @@ export type InteropPluginSyncedRangeUpdateable = Omit<
   Updateable<InteropPluginSyncedRangeRecord>,
   'pluginName' | 'chain'
 >
+
+/** Says that the blocks after `afterBlock`, up to `toBlock`, are synced too. */
+export interface InteropPluginSyncedRangeExtension {
+  pluginName: string
+  chain: string
+  afterBlock: bigint
+  toBlock: bigint
+  toTimestamp: UnixTime
+}
 
 export function toRecord(
   row: Selectable<InteropPluginSyncedRange>,
@@ -73,6 +82,49 @@ export class InteropPluginSyncedRangeRepository extends BaseRepository {
           toTimestamp: eb.ref('excluded.toTimestamp'),
         })),
       )
+      .execute()
+  }
+
+  /**
+   * Extends only stored ranges that end within `afterBlock..toBlock`, so a late
+   * or repeated call can neither leave a gap, shorten a range nor recreate a
+   * deleted one. Returns the ranges that were extended.
+   */
+  async extendMany(
+    extensions: InteropPluginSyncedRangeExtension[],
+  ): Promise<{ pluginName: string; chain: string }[]> {
+    if (extensions.length === 0) {
+      return []
+    }
+
+    const v = sql<{
+      pluginName: string
+      chain: string
+      afterBlock: string
+      toBlock: string
+      toTimestamp: Date
+    }>`unnest(
+      ${extensions.map((e) => e.pluginName)}::varchar[],
+      ${extensions.map((e) => e.chain)}::varchar[],
+      ${extensions.map((e) => e.afterBlock.toString())}::bigint[],
+      ${extensions.map((e) => e.toBlock.toString())}::bigint[],
+      ${extensions.map((e) => fromTimestamp(e.toTimestamp))}::timestamp[]
+    )`.as<'v'>(
+      sql`v("pluginName", "chain", "afterBlock", "toBlock", "toTimestamp")`,
+    )
+
+    return await this.db
+      .updateTable('InteropPluginSyncedRange as r')
+      .from(v)
+      .set((eb) => ({
+        toBlock: eb.ref('v.toBlock'),
+        toTimestamp: eb.ref('v.toTimestamp'),
+      }))
+      .whereRef('r.pluginName', '=', 'v.pluginName')
+      .whereRef('r.chain', '=', 'v.chain')
+      .whereRef('r.toBlock', '>=', 'v.afterBlock')
+      .whereRef('r.toBlock', '<=', 'v.toBlock')
+      .returning(['r.pluginName', 'r.chain'])
       .execute()
   }
 
