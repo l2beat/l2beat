@@ -64,7 +64,6 @@ export async function getInteropProtocolData(
     [interopProject],
     undefined,
     snapshotTimestamp,
-    params,
   )
   const [projectEntry] = entries.entries
 
@@ -148,7 +147,6 @@ async function getMockInteropProtocolData(
     [interopProject],
     undefined,
     snapshotTimestamp,
-    params,
   )
   const flows = getFlows(records, params)
 

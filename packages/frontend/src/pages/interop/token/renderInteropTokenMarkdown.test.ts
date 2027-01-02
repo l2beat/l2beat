@@ -337,7 +337,6 @@ const TOKEN_DATA: InteropTokenDashboardData = {
     minTransferValueUsd: undefined,
     maxTransferValueUsd: undefined,
     netMintedValue: undefined,
-    flows: [],
   },
   // Ids as the data carries them; the markdown names them as configured.
   flows: [

@@ -25,8 +25,8 @@ import {
 } from './utils/getAverageDuration'
 import { getInteropChains } from './utils/getInteropChains'
 import { getRelevantBridgeTypes } from './utils/getRelevantBridgeTypes'
+import { getTopItemsPage } from './utils/getTopItemsPage'
 import { getTopProtocolDisplay } from './utils/getTopProtocolDisplay'
-import { sortInteropTopItems } from './utils/sortInteropTopItems'
 import { transferTouchesChain } from './utils/transferTouchesChain'
 
 type TokensPairInteropData = CommonInteropData & {
@@ -34,27 +34,18 @@ type TokensPairInteropData = CommonInteropData & {
   protocols: Map<string, number>
 }
 
-const PAGE_SIZE = 100
 const interopTokensPairsCache = new FrontendInMemoryCache(
   'getInteropTokensPairsInfinite',
 )
 
 export async function getInteropTokensPairsInfinite({
   cursor,
-  limit = PAGE_SIZE,
+  limit,
   sort,
   ...params
 }: InteropTopItemsInfiniteParams): Promise<InteropTokensPairsResponse> {
-  const pairs = sortInteropTopItems(
-    await getCachedInteropTokensPairs(params),
-    sort,
-  )
-  const startIndex = cursor ?? 0
-  const items = pairs.slice(startIndex, startIndex + limit)
-  const nextCursor =
-    startIndex + limit < pairs.length ? startIndex + limit : undefined
-
-  return { items, nextCursor }
+  const pairs = await getCachedInteropTokensPairs(params)
+  return getTopItemsPage(pairs, { cursor, limit, sort })
 }
 
 async function getCachedInteropTokensPairs(params: InteropTopItemsParams) {

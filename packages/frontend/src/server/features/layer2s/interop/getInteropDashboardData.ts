@@ -6,15 +6,17 @@ import type {
   InteropDashboardParams,
   ProtocolDisplayable,
   ProtocolEntry,
-  TokenData,
+  TokenDataWithoutFlows,
+  TopTokenData,
 } from './types'
 import { buildTokensDetailsMap } from './utils/buildTokensDetailsMap'
+import { getTopTokensWithoutFlows } from './utils/busiestFlows'
 import { getFlows } from './utils/getFlows'
 import { getInteropChains } from './utils/getInteropChains'
 import { getLatestAggregatedInteropTransferWithTokens } from './utils/getLatestAggregatedInteropTransferWithTokens'
 import { getProtocolEntries } from './utils/getProtocolEntries'
 import { getSummaryTokensData } from './utils/getSummaryTokensData'
-import { getTopItems, type TopItems } from './utils/getTopItems'
+import type { TopItems } from './utils/getTopItems'
 import {
   getTopProtocols,
   type InteropProtocolData,
@@ -43,7 +45,7 @@ export type InteropDashboardData = {
   topProtocols: InteropProtocolData[]
   topToken: InteropTopTokenData | undefined
   tokenCount: number
-  topTokens: TopItems<TokenData>
+  topTokens: TopItems<TokenDataWithoutFlows>
   transferSizeChartData: TransferSizeDataPoint[] | undefined
   entries: ProtocolEntry[]
   zeroTransferProtocols: ProtocolDisplayable[]
@@ -112,7 +114,7 @@ export async function getInteropDashboardData(
       subgroupProjects,
     }),
     tokenCount: summaryTokens.length,
-    topTokens: getTopItems(summaryTokens, 5),
+    topTokens: getTopTokensWithoutFlows(summaryTokens, 5),
     transferSizeChartData: getTransferSizeChartData(records, interopProjects),
     ...getProtocolEntries(
       records,
@@ -120,7 +122,6 @@ export async function getInteropDashboardData(
       interopProjects,
       params.type,
       snapshotTimestamp,
-      params,
     ),
   }
 }
@@ -162,7 +163,7 @@ async function getMockInteropDashboardData(): Promise<InteropDashboardData> {
       transfers: { value: 5000 - i * 800, share: 20 - i * 3 },
     }))
 
-  const mockTokens: TokenData[] = [
+  const mockTokens: TopTokenData[] = [
     {
       id: 'eth001',
       symbol: 'ETH',
@@ -332,7 +333,7 @@ async function getMockInteropDashboardData(): Promise<InteropDashboardData> {
     topProtocols,
     topToken,
     tokenCount: mockTokens.length,
-    topTokens: getTopItems(mockTokens, 5),
+    topTokens: getTopTokensWithoutFlows(mockTokens, 5),
     transferSizeChartData,
     entries,
     zeroTransferProtocols: [

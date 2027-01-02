@@ -6,7 +6,7 @@ import type { InteropProtocolEntry } from '~/server/features/layer2s/interop/pro
 import type {
   ChainData,
   ProtocolEntry,
-  TokenData,
+  TopTokenData,
 } from '~/server/features/layer2s/interop/types'
 import {
   type InteropProtocolPageContent,
@@ -293,7 +293,7 @@ function chain(
   }
 }
 
-function token(symbol: string, volume: number): TokenData {
+function token(symbol: string, volume: number): TopTokenData {
   return {
     id: `${symbol.toLowerCase()}-id`,
     symbol,
@@ -317,7 +317,6 @@ function bridgeType(volume: number) {
     transferCount: 1,
     averageValue: null,
     tokens: { items: [], remainingCount: 0 },
-    flows: [],
   }
 }
 

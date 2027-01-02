@@ -6,7 +6,7 @@ import { manifest } from '~/utils/Manifest'
 import type {
   InteropProtocolsByVolumeParams,
   ProtocolEntry,
-  TokenData,
+  TopTokenData,
 } from './types'
 import { buildTokensDetailsMapForRecords } from './utils/buildTokensDetailsMap'
 import { getInteropChains } from './utils/getInteropChains'
@@ -48,7 +48,6 @@ export async function getInteropProtocolsByVolume(
     interopProjects,
     undefined,
     undefined,
-    { from: params.chains, to: params.chains },
   ).entries
 }
 
@@ -57,7 +56,7 @@ function getMockInteropProtocolsByVolume({
 }: InteropProtocolsByVolumeParams): ProtocolEntry[] {
   const chainIds =
     chains.length > 0 ? chains : getInteropChains().map((chain) => chain.id)
-  const mockProtocolTokens: TokenData[] = [
+  const mockProtocolTokens: TopTokenData[] = [
     {
       id: 'eth',
       symbol: 'ETH',

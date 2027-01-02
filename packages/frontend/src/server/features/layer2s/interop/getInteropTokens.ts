@@ -19,25 +19,19 @@ import { getDurationSplit } from './utils/getAverageDuration'
 import { getLatestAggregatedInteropTransferWithTokens } from './utils/getLatestAggregatedInteropTransferWithTokens'
 import { getRelevantBridgeTypes } from './utils/getRelevantBridgeTypes'
 import { getTokensData } from './utils/getTokensData'
-import { sortInteropTopItems } from './utils/sortInteropTopItems'
+import { getTopItemsPage } from './utils/getTopItemsPage'
 
 const logger = getLogger().for('getInteropTokens')
-const PAGE_SIZE = 100
 const interopTokensCache = new FrontendInMemoryCache('getInteropTokensInfinite')
 
 export async function getInteropTokensInfinite({
   cursor,
-  limit = PAGE_SIZE,
+  limit,
   sort,
   ...params
 }: InteropTopItemsInfiniteParams): Promise<InteropTokensResponse> {
-  const tokens = sortInteropTopItems(await getCachedInteropTokens(params), sort)
-  const startIndex = cursor ?? 0
-  const items = tokens.slice(startIndex, startIndex + limit)
-  const nextCursor =
-    startIndex + limit < tokens.length ? startIndex + limit : undefined
-
-  return { items, nextCursor }
+  const tokens = await getCachedInteropTokens(params)
+  return getTopItemsPage(tokens, { cursor, limit, sort })
 }
 
 async function getCachedInteropTokens(params: InteropTopItemsParams) {

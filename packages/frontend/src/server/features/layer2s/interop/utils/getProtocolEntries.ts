@@ -8,15 +8,14 @@ import { manifest } from '~/utils/Manifest'
 import { INTEROP_PAIR_SEPARATOR } from '../consts'
 import type {
   ByBridgeTypeData,
-  InteropSelectionInput,
   InteropTransferWithTokens,
   ProtocolDisplayable,
   ProtocolEntry,
 } from '../types'
 import type { TokensDetailsMap } from './buildTokensDetailsMap'
+import { getTopTokens, getTopTokensWithoutFlows } from './busiestFlows'
 import { getAverageDuration, getDurationSplit } from './getAverageDuration'
 import { getChainsData } from './getChainsData'
-import { flowsMapToSorted } from './getFlows'
 import { getInteropChains } from './getInteropChains'
 import { getNetMintedValueUsd } from './getNetMintedValueUsd'
 import {
@@ -37,7 +36,6 @@ export function getProtocolEntries(
   interopProjects: Project<'interopConfig'>[],
   type: KnownInteropBridgeType | undefined,
   snapshotTimestamp: UnixTime | undefined,
-  selection: InteropSelectionInput,
   topItemsLimit = DEFAULT_TOP_ITEMS_LIMIT,
 ): {
   entries: ProtocolEntry[]
@@ -68,7 +66,6 @@ export function getProtocolEntries(
       protocolsDataByBridgeTypeMap,
       tokensDetailsMap,
       logger,
-      selection,
     )
     const topRoute = byBridgeData
       ? getTopRoute(byBridgeData, chainsById)
@@ -135,7 +132,7 @@ export function getProtocolEntries(
         : undefined,
       volume: data.volume,
       byBridgeType,
-      tokens: getTopItems(tokens, topItemsLimit),
+      tokens: getTopTokens(tokens, topItemsLimit),
       chains: getTopItems(chains, topItemsLimit),
       transferCount: data.transferCount,
       averageValue:
@@ -166,7 +163,6 @@ function getByBridgeTypeData(
   protocolsDataByBridgeTypeMap: Map<string, ProtocolDataByBridgeType>,
   tokensDetailsMap: TokensDetailsMap,
   logger: Logger,
-  selection: InteropSelectionInput,
 ): ByBridgeTypeData | undefined {
   const data = protocolsDataByBridgeTypeMap.get(project.id)
   if (!data) return undefined
@@ -181,7 +177,7 @@ function getByBridgeTypeData(
               ? data.lockAndMint.volume /
                 data.lockAndMint.identifiedTransferCount
               : null,
-          tokens: getTopItems(
+          tokens: getTopTokensWithoutFlows(
             getTokensData({
               tokens: data.lockAndMint.tokens,
               tokensDetailsMap,
@@ -194,7 +190,6 @@ function getByBridgeTypeData(
             }),
             DEFAULT_TOP_ITEMS_LIMIT,
           ),
-          flows: flowsMapToSorted(data.lockAndMint.flows, selection),
           netMintedValue: getNetMintedValueUsd(data.lockAndMint),
         }
       : undefined,
@@ -206,7 +201,7 @@ function getByBridgeTypeData(
             data.nonMinting.identifiedTransferCount > 0
               ? data.nonMinting.volume / data.nonMinting.identifiedTransferCount
               : null,
-          tokens: getTopItems(
+          tokens: getTopTokensWithoutFlows(
             getTokensData({
               tokens: data.nonMinting.tokens,
               tokensDetailsMap,
@@ -219,7 +214,6 @@ function getByBridgeTypeData(
             }),
             DEFAULT_TOP_ITEMS_LIMIT,
           ),
-          flows: flowsMapToSorted(data.nonMinting.flows, selection),
           averageValueInFlight: data.nonMinting.averageValueInFlight,
         }
       : undefined,
@@ -232,7 +226,7 @@ function getByBridgeTypeData(
               ? data.burnAndMint.volume /
                 data.burnAndMint.identifiedTransferCount
               : null,
-          tokens: getTopItems(
+          tokens: getTopTokensWithoutFlows(
             getTokensData({
               tokens: data.burnAndMint.tokens,
               tokensDetailsMap,
@@ -245,7 +239,6 @@ function getByBridgeTypeData(
             }),
             DEFAULT_TOP_ITEMS_LIMIT,
           ),
-          flows: flowsMapToSorted(data.burnAndMint.flows, selection),
         }
       : undefined,
     unknown: data.unknown
@@ -256,7 +249,7 @@ function getByBridgeTypeData(
             data.unknown.identifiedTransferCount > 0
               ? data.unknown.volume / data.unknown.identifiedTransferCount
               : null,
-          tokens: getTopItems(
+          tokens: getTopTokensWithoutFlows(
             getTokensData({
               tokens: data.unknown.tokens,
               tokensDetailsMap,
@@ -269,7 +262,6 @@ function getByBridgeTypeData(
             }),
             DEFAULT_TOP_ITEMS_LIMIT,
           ),
-          flows: flowsMapToSorted(data.unknown.flows, selection),
         }
       : undefined,
   }

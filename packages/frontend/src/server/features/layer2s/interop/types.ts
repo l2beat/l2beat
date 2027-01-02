@@ -7,7 +7,6 @@ import type {
 import { KnownInteropBridgeType, ProjectId } from '@l2beat/shared-pure'
 import { v } from '@l2beat/validate'
 import type { FilterableEntry } from '~/components/table/filters/filterableValue'
-import type { InteropFlowData } from './utils/getFlows'
 import type { TopItems } from './utils/getTopItems'
 
 export type ProtocolEntry = {
@@ -27,7 +26,7 @@ export type ProtocolEntry = {
       }
     | undefined
   volume: number
-  tokens: TopItems<TokenData>
+  tokens: TopItems<TopTokenData>
   chains: TopItems<ChainData>
   transferCount: number
   averageValue: number | null
@@ -77,8 +76,7 @@ type BridgeTypeCommonData = {
   volume: number
   transferCount: number
   averageValue: number | null
-  tokens: TopItems<TokenData>
-  flows: InteropFlowData[]
+  tokens: TopItems<TokenDataWithoutFlows>
 }
 
 export type LockAndMintProtocolData = BridgeTypeCommonData & {
@@ -342,6 +340,16 @@ export type TokenData = {
   maxTransferValueUsd: number | undefined
   netMintedValue: number | undefined
   flows: TokenFlowData[]
+}
+
+export type TokenDataWithoutFlows = Omit<TokenData, 'flows'>
+
+/**
+ * A token in a short "top tokens" list. Busy tokens have hundreds of flows and
+ * readers want at most the busiest one, so only that one is sent.
+ */
+export type TopTokenData = TokenDataWithoutFlows & {
+  flows: [] | [TokenFlowData]
 }
 
 export type InteropTokensResponse = {
