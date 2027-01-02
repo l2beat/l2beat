@@ -49,6 +49,33 @@
       visibility: hidden;
     }
   }
+
+  /*
+    Stands in for `position: sticky` while the page scrolls, see
+    `holdPinnedCells`. Not `static`, which thickens the row separators.
+    Paper does not scroll, so print keeps the cells sticky.
+  */
+  @media screen {
+    [data-sticky-table-ready][data-sticky-table-held]
+      > &
+      > table
+      > tbody
+      > tr
+      > [data-pinned] {
+      position: relative !important;
+      left: auto !important;
+      animation: sticky-table-pinned-cell linear both;
+      animation-timeline: --table-scroll-timeline;
+
+      /* Listed first by the same name, a highlight under way carries on. */
+      &.animate-row-highlight-no-opacity {
+        animation:
+          var(--animate-row-highlight-no-opacity),
+          sticky-table-pinned-cell linear both;
+        animation-timeline: auto, --table-scroll-timeline;
+      }
+    }
+  }
 }
 
 /*
@@ -103,6 +130,12 @@
 
   & th:not([data-pinned]) {
     visibility: hidden;
+  }
+}
+
+@keyframes sticky-table-pinned-cell {
+  to {
+    transform: translateX(var(--sticky-table-max-scroll, 0px));
   }
 }
 

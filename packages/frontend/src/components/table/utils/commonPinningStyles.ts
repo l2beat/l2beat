@@ -91,19 +91,16 @@ function getStickyStyles(lastPinned: 'left' | 'right' | undefined) {
  */
 export const NOT_A_FOOTER_PROPS = { 'data-x-lv-consent-pad': 'not-a-footer' }
 
-/** Marks pinned header cells, for the sticky header copy to tell them apart. */
+/**
+ * Marks cells pinned to the left, for the sticky header copy to tell them apart
+ * and for `holdPinnedCells`.
+ */
 export const PINNED_CELL_ATTRIBUTE = 'data-pinned'
 
 export function getPinnedCellProps<T>(column: Column<T>) {
   return {
     style: getCommonPinningStyles(column),
     ...(column.getIsPinned() && NOT_A_FOOTER_PROPS),
-  }
-}
-
-export function getPinnedHeaderCellProps<T>(column: Column<T>) {
-  return {
-    ...getPinnedCellProps(column),
-    [PINNED_CELL_ATTRIBUTE]: column.getIsPinned() ? '' : undefined,
+    [PINNED_CELL_ATTRIBUTE]: column.getIsPinned() === 'left' ? '' : undefined,
   }
 }
