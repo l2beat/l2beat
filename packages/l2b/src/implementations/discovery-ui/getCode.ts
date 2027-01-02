@@ -6,7 +6,11 @@ import {
 } from '@l2beat/discovery'
 import type { ChainSpecificAddress } from '@l2beat/shared-pure'
 import { existsSync, readFileSync } from 'fs'
-import { compareFiles, getCodePaths } from '../discovery/getCodePaths'
+import {
+  compareFiles,
+  getCodePaths,
+  getCodePathsFromDiscoveries,
+} from '../discovery/getCodePaths'
 import type { FlatSourceClient } from './diffovery/FlatSourceClient'
 import { splitSolidityDeclarations } from './solidityDeclarations'
 
@@ -177,18 +181,19 @@ export function getAllCode(
   const result: Record<string, FlatCode> = {}
   const discoveries = configReader.readDiscoveryWithReferences(project)
 
-  // Get all unique addresses across all chains
-  const allAddresses = discoveries.flatMap((discovery) =>
-    discovery.entries
-      .filter((e) => e.type === 'Contract')
-      .map((entry) => entry.address),
+  const allAddresses = new Set(
+    discoveries.flatMap((discovery) =>
+      discovery.entries
+        .filter((e) => e.type === 'Contract')
+        .map((entry) => entry.address),
+    ),
   )
 
   for (const fullAddress of allAddresses) {
     try {
-      const { entryName, codePaths } = getCodePaths(
+      const { entryName, codePaths } = getCodePathsFromDiscoveries(
         configReader,
-        project,
+        discoveries,
         fullAddress,
       )
 
