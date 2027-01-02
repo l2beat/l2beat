@@ -7,6 +7,7 @@ import {
   useState,
 } from 'react'
 import { overflowsVertically } from '~/components/ScrollWithGradient'
+import { useHoldPageWhileScrubbing } from './useHoldPageWhileScrubbing'
 
 export const TOOLTIP_OFFSET = 16
 /** The least room left between a tooltip and the window's edge. */
@@ -69,6 +70,7 @@ export function useChartTooltip({
   const tooltipRef = useRef<HTMLDivElement>(null)
   const placeRef = useRef(place)
   const onSelectRef = useRef(onSelect)
+  useHoldPageWhileScrubbing(rootRef)
   // Committed renders only; pointer events read them between renders.
   useLayoutEffect(() => {
     placeRef.current = place

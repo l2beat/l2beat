@@ -1,5 +1,6 @@
 import { GAS_FEES_TIP_BAND_NAMES } from '@l2beat/shared-pure'
 import { useRef, useState } from 'react'
+import { useHoldPageWhileScrubbing } from '~/components/core/chart/useHoldPageWhileScrubbing'
 import { useResizeObserver } from '~/hooks/useResizeObserver'
 import {
   type PriceOfSpeed,
@@ -24,6 +25,7 @@ const FAST_LABEL_WIDTH = 140
 export function SpeedPlot({ speed }: { speed: PriceOfSpeed }) {
   const ref = useRef<HTMLDivElement>(null)
   const { width = 0 } = useResizeObserver({ ref })
+  useHoldPageWhileScrubbing(ref)
   const [hovered, setHovered] = useState<SpeedDot>()
   const { line, roundTips, fastTip, dots } = speed
   const sure = `${Math.round(speed.sureShare * 100)}%`

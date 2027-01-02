@@ -18,6 +18,7 @@ import { ChartContainer } from '~/components/core/chart/ChartContainer'
 import type { ChartMeta } from '~/components/core/chart/ChartContext'
 import { ChartSceneStore } from '~/components/core/chart/ChartHoverOverlay'
 import { AREA_FILL_OPACITY } from '~/components/core/chart/tint'
+import { useHoldPageWhileScrubbing } from '~/components/core/chart/useHoldPageWhileScrubbing'
 import type { HomeSparklineSeries } from '~/server/features/home/homeSeries'
 import { cn } from '~/utils/cn'
 import { HOME_CHART_HEIGHT_CLASS } from '../../homeStyles'
@@ -157,6 +158,8 @@ function ScrubArea({
   sceneRef: ChartSceneStore
 }) {
   const id = useId()
+  const ref = useRef<HTMLDivElement>(null)
+  useHoldPageWhileScrubbing(ref)
   const [active, setActive] = useState<number>()
   // Asked per gesture, not of the device: a tablet can have a trackpad too.
   // A pen covers the chart like a finger does.
@@ -213,14 +216,15 @@ function ScrubArea({
 
   return (
     <div
+      ref={ref}
       // As on the other charts: the arrow keys walk the points.
       role="application"
       tabIndex={0}
       aria-label={`${label}: arrow keys show values`}
       className={cn(
         'absolute inset-0 rounded-sm',
-        // A sideways drag scrubs the chart, an upright one scrolls the page;
-        // a long press would select the labels.
+        // A sideways drag scrubs the chart, a quick upright one scrolls the
+        // page; a long press would select the labels.
         'touch-pan-y touch-pinch-zoom select-none [-webkit-touch-callout:none]',
         // ChartContainer hides chart outlines; a sparkline shows its own on
         // keyboard focus.

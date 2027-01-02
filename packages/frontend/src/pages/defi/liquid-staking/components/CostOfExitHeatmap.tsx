@@ -204,6 +204,7 @@ function HeatmapPlot({
         <div className="flex min-h-full" style={{ gap: LABEL_GAP }}>
           <div
             ref={labelsRef}
+            data-chart-row-labels
             className="flex min-w-0 max-w-[40%] shrink-0 flex-col"
             style={{ gap: ROW_GAP }}
           >
