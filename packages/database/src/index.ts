@@ -242,6 +242,7 @@ export {
   normalizeTokenRelation,
 } from './repositories/TokenRelationRepository'
 export type {
+  SummedByProjectRow,
   SummedByTimestampTokenValuePerProjectRecord,
   SummedByTimestampTokenValueRecord,
   TokenValueRecord,

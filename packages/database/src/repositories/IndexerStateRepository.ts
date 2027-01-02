@@ -1,5 +1,5 @@
 import { UnixTime } from '@l2beat/shared-pure'
-import type { Insertable, Selectable } from 'kysely'
+import { type Insertable, type Selectable, sql } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type { IndexerState } from '../kysely/generated/types'
 
@@ -98,6 +98,41 @@ export class IndexerStateRepository extends BaseRepository {
       .where('indexerId', '=', indexerId)
       .executeTakeFirst()
     return Number(result.numUpdatedRows)
+  }
+
+  /** Changes the version (see getVersion) and nothing else. */
+  async touch(indexerId: string): Promise<number> {
+    const result = await this.db
+      .updateTable('IndexerState')
+      .set((eb) => ({ safeHeight: eb.ref('safeHeight') }))
+      .where('indexerId', '=', indexerId)
+      .executeTakeFirst()
+    return Number(result.numUpdatedRows)
+  }
+
+  /**
+   * Changes whenever a transaction that wrote the state of any indexer with
+   * the prefix commits, also when it wrote the values it already had: Postgres
+   * stamps every row version with the id of the transaction that wrote it
+   * (xmin).
+   *
+   * Hashed with the indexer's id, because a transaction that commits after a
+   * newer one lowers xmin: max(xmin) or sum(xmin) could end up at a value they
+   * had before. Undefined without records.
+   */
+  async getVersion(indexerIdPrefix: string): Promise<string | undefined> {
+    const row = await this.db
+      .selectFrom('IndexerState')
+      .select(
+        sql<
+          string | null
+        >`sum(hashtextextended("indexerId" || ':' || xmin::text, 0))`.as(
+          'version',
+        ),
+      )
+      .where(sql<boolean>`starts_with("indexerId", ${indexerIdPrefix})`)
+      .executeTakeFirstOrThrow()
+    return row.version ?? undefined
   }
 
   async getAll(): Promise<IndexerStateRecord[]> {

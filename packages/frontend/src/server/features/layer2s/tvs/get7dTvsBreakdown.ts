@@ -12,6 +12,7 @@ import { optionToRange } from '~/utils/range/range'
 import type { SyncState } from '../../utils/syncState'
 import { getAdditionalTrustAssumptionsPercentage } from './utils/getAdditionalTrustAssumptionsPercentage'
 import { getLatestTvsTimestamp } from './utils/getLatestTvsTimestamp'
+import { getSevenDayTvsRows } from './utils/getSevenDayTvsRows'
 import { getTvsProjects } from './utils/getTvsProjects'
 import { getTvsTargetTimestamp } from './utils/getTvsTargetTimestamp'
 
@@ -95,13 +96,14 @@ export async function get7dTvsBreakdown(
   const expected = params.customTarget ?? getTvsTargetTimestamp()
 
   const [values, syncMetadataRecords] = await Promise.all([
-    db.tvsTokenValue.getSummedByProjectAtLatestAndSevenDaysBefore(
+    getSevenDayTvsRows(
       tvsProjects.map((p) => p.projectId),
       [from, to],
       {
         excludeAssociatedTokens: params.excludeAssociatedTokens ?? false,
         excludeRwaRestrictedTokens: params.excludeRwaRestrictedTokens ?? true,
       },
+      params.customTarget !== undefined,
     ),
     db.syncMetadata.getByFeature('tvs'),
   ])

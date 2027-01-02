@@ -1,5 +1,5 @@
 import type { TokenCategory } from '@l2beat/shared-pure'
-import type { Insertable, Selectable } from 'kysely'
+import { type Insertable, type Selectable, sql } from 'kysely'
 import { BaseRepository } from '../BaseRepository'
 import type { TokenMetadata } from '../kysely/generated/types'
 
@@ -45,6 +45,19 @@ export class TokenMetadataRepository extends BaseRepository {
   async getAll(): Promise<TokenMetadataRecord[]> {
     const rows = await this.db.selectFrom('TokenMetadata').selectAll().execute()
     return rows.map(toRecord)
+  }
+
+  /**
+   * Changes whenever the backend replaces the records, which it does as a
+   * whole and in one transaction, so any row carries that transaction's id.
+   */
+  async getVersion(): Promise<string | undefined> {
+    const row = await this.db
+      .selectFrom('TokenMetadata')
+      .select(sql<string>`xmin::text`.as('version'))
+      .limit(1)
+      .executeTakeFirst()
+    return row?.version
   }
 
   async deleteAll(): Promise<number> {

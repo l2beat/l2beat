@@ -3,7 +3,7 @@ import type { TvsToken } from '@l2beat/config'
 import type { Database, TokenValueRecord } from '@l2beat/database'
 import { EthereumAddress, TokenId, UnixTime } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
-import { mockDatabase } from '../../../test/database'
+import { describeDatabase, mockDatabase } from '../../../test/database'
 import type { IndexerService } from '../../../tools/uif/IndexerService'
 import { _TEST_ONLY_resetUniqueIds } from '../../../tools/uif/ids'
 import type { Configuration } from '../../../tools/uif/multi/types'
@@ -13,6 +13,10 @@ import type { SyncOptimizer } from '../tools/SyncOptimizer'
 import { TokenValueIndexer } from './TokenValueIndexer'
 
 describe(TokenValueIndexer.name, () => {
+  const indexerState = mockObject<Database['indexerState']>({
+    touch: mockFn().resolvesTo(1),
+  })
+
   describe(TokenValueIndexer.prototype.multiUpdate.name, () => {
     it('calculates token values, saves them to DB and updates sync metadata', async () => {
       const from = 100
@@ -62,6 +66,7 @@ describe(TokenValueIndexer.name, () => {
               upsertMany: mockFn().resolvesTo(0),
             }),
             syncMetadata: syncMetadataRepository,
+            indexerState,
           }),
           syncOptimizer,
           dbStorage,
@@ -145,6 +150,7 @@ describe(TokenValueIndexer.name, () => {
             syncMetadata: mockObject<Database['syncMetadata']>({
               updateSyncedUntil: mockFn().resolvesTo(undefined),
             }),
+            indexerState,
           }),
           syncOptimizer: mockObject<SyncOptimizer>({
             getTimestampsToSync: mockFn().returnsOnce([timestamp]),
@@ -292,6 +298,76 @@ describe(TokenValueIndexer.name, () => {
         UnixTime(removalConfigs[1].range[1]),
       )
     })
+  })
+
+  // Why: the website keeps TVS sums while the version is the same, so a write
+  // that leaves it alone keeps wrong numbers on the pages.
+  describeDatabase('version of the TVS data', (db) => {
+    const token = createMockToken('project-token')
+    const PREFIX = 'tvs_token_value::'
+    const ID = 'a'.repeat(12)
+    const NO_CHANGES = {
+      toAdd: [],
+      toUpdate: [],
+      toDelete: [],
+      toTrimData: [],
+      toWipeData: [],
+    }
+    const createIndexer = () =>
+      new TokenValueIndexer(
+        {
+          configurations: [config(token)],
+          db,
+          syncOptimizer: mockObject<SyncOptimizer>({
+            getTimestampsToSync: () => [UnixTime(200)],
+          }),
+          dbStorage: mockObject<DBStorage>({
+            preloadPrices: async () => {},
+            preloadAmounts: async () => {},
+          }),
+          valueService: mockObject<ValueService>({ calculate: async () => [] }),
+          project: 'project',
+          storeEscrowValues: false,
+          maxTimestampsToProcessAtOnce: 10,
+          parents: [],
+          indexerService: mockObject<IndexerService>({
+            upsertConfigurations: async () => {},
+            deleteConfigurations: async () => {},
+          }),
+        },
+        Logger.SILENT,
+      )
+    const writes: Record<string, (i: TokenValueIndexer) => Promise<unknown>> = {
+      save: async (i) => (await i.multiUpdate(100, 200, [config(token)]))(),
+      wipe: (i) =>
+        i.updateSavedConfigurations({
+          ...NO_CHANGES,
+          toDelete: [ID],
+          toWipeData: [{ id: ID }],
+        }),
+      trim: (i) =>
+        i.updateSavedConfigurations({
+          ...NO_CHANGES,
+          toUpdate: [{ ...config(token), currentHeight: 200 }],
+          toTrimData: [{ id: ID, range: [100, 200] }],
+        }),
+    }
+
+    beforeEach(async () => {
+      await db.indexerState.upsert({
+        indexerId: 'tvs_token_value::project',
+        safeHeight: 100,
+      })
+    })
+    afterEach(() => db.indexerState.deleteAll())
+
+    for (const [name, write] of Object.entries(writes)) {
+      it(`changes with a ${name}`, async () => {
+        const before = await db.indexerState.getVersion(PREFIX)
+        await write(createIndexer())
+        expect(await db.indexerState.getVersion(PREFIX)).not.toEqual(before)
+      })
+    }
   })
 
   describe(TokenValueIndexer.idToConfigurationId.name, () => {
