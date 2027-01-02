@@ -74,7 +74,7 @@ export class BlockIndexer extends ManagedChildIndexer {
 
     const start = Date.now()
 
-    this.logger.info('Fetching blocks and logs', {
+    this.logger.debug('Fetching blocks and logs', {
       blocks: to - adjustedFrom,
       from: adjustedFrom,
       to: adjustedTo,
