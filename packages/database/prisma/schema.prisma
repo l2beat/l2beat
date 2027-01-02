@@ -491,6 +491,18 @@ model EthereumStakingCompaniesDaily {
   companies      Json
 }
 
+/// The stake of the organisations in EthereumStakingCompaniesDaily over time, from the same Stakalytics release (pintail.xyz/staking, CC BY 4.0). One row per frame: the epoch Stakalytics reads the chain at each day, 12:00:23 UTC, up to the one the release runs to. Each release recomputes every frame with its latest attributions, so the rows are replaced together and all come from one release.
+model EthereumStakingCompaniesHistory {
+  /// When the frame's epoch starts.
+  timestamp DateTime @id @db.Timestamp(6)
+  /// The beacon epoch of the frame. The latest one is the epoch the release runs to.
+  epoch     Int
+  /// Effective balance of every active validator at the frame, in ETH.
+  totalEth  Float
+  /// { [organisation id]: ETH } for the organisations with at least 0.1% of totalEth at the latest frame: the effective balance of the validators attributed to each at this frame, from contracts, recorded evidence or a heuristic. An organisation without stake at the frame is left out.
+  companies Json
+}
+
 /// ETH in existence as each UTC day starts, computed: ultrasound.money's supply on the first day (SUPPLY_ANCHOR in EthereumSupplyIndexer), plus issuance and less burn since. A row also keeps the previous day's flows.
 model EthereumSupplyDaily {
   /// Start of the day.
