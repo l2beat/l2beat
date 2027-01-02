@@ -23,8 +23,8 @@ const LATIN_EXT =
  * half as tall as a digit. Roboto's own is as tall as an x, so it is scaled up
  * to match the digits and capitals around it.
  *
- * It needs a face per weight, though one variable file holds them all: Chrome
- * ignores a '100 900' face next to a latin one for the exact weight.
+ * Both faces must declare the same weights: Chrome ignores this one if the
+ * latin face matches the wanted weight more closely.
  *
  * File: https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&text=∞
  */
@@ -42,45 +42,15 @@ function withInfinity(latin: FontSource): FontSource[] {
 
 export const fonts: FontInfo[] = [
   {
+    // Variable font: one file holds every weight.
+    // File: the latin one in
+    // https://fonts.googleapis.com/css2?family=Roboto:wght@100..900
     name: 'Roboto',
-    src: [
-      {
-        path: '/fonts/roboto/roboto-v48-latin-100.woff2',
-        weight: '100',
-      },
-      {
-        path: '/fonts/roboto/roboto-v48-latin-200.woff2',
-        weight: '200',
-      },
-      {
-        path: '/fonts/roboto/roboto-v48-latin-300.woff2',
-        weight: '300',
-      },
-      {
-        path: '/fonts/roboto/roboto-v48-latin-400.woff2',
-        weight: '400',
-        preload: true,
-      },
-      {
-        path: '/fonts/roboto/roboto-v48-latin-500.woff2',
-        weight: '500',
-        preload: true,
-      },
-      {
-        path: '/fonts/roboto/roboto-v48-latin-600.woff2',
-        weight: '600',
-        preload: true,
-      },
-      {
-        path: '/fonts/roboto/roboto-v48-latin-700.woff2',
-        weight: '700',
-        preload: true,
-      },
-      {
-        path: '/fonts/roboto/roboto-v48-latin-900.woff2',
-        weight: '900',
-      },
-    ].flatMap(withInfinity),
+    src: withInfinity({
+      path: '/fonts/roboto/roboto-v51-latin.woff2',
+      weight: '100 900',
+      preload: true,
+    }),
   },
   {
     // Variable font: one file holds every weight and optical size, so titles
