@@ -15,6 +15,7 @@ import { HARDCODED } from '../../discovery/values/hardcoded'
 import type { BaseProject } from '../../types'
 import { readProjectMarkdown } from '../../utils/readMarkdown'
 import { readStakeDistribution } from '../../utils/readStakeDistribution'
+import { MIN_TIMESTAMP_FOR_TVL } from './minTimestampForTvl'
 import stakeDistributionJson from './stake-distribution.json'
 
 const stakeDistribution = readStakeDistribution(stakeDistributionJson, {
@@ -28,11 +29,6 @@ const ethereumFinalitySeconds =
   ethereumBlockTimeSeconds * 2 * HARDCODED.ETHEREUM.SLOTS_PER_EPOCH
 const ethereumEpochSeconds =
   HARDCODED.ETHEREUM.SLOTS_PER_EPOCH * ethereumBlockTimeSeconds
-
-// Deployment of the first L2
-export const MIN_TIMESTAMP_FOR_TVL = UnixTime.fromDate(
-  new Date('2019-11-14T00:00:00Z'),
-)
 
 export const ethereum: BaseProject = {
   id: ProjectId('ethereum'),

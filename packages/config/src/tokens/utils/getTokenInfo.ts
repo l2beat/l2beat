@@ -10,7 +10,7 @@ import {
   UnixTime,
 } from '@l2beat/shared-pure'
 import { utils } from 'ethers'
-import { MIN_TIMESTAMP_FOR_TVL } from '../../projects/ethereum/ethereum'
+import { MIN_TIMESTAMP_FOR_TVL } from '../../projects/ethereum/minTimestampForTvl'
 import type { GeneratedToken } from '../types'
 import {
   findCreationBlock,

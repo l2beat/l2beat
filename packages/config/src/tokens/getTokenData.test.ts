@@ -1,7 +1,14 @@
-import { assert, ChainId } from '@l2beat/shared-pure'
+import {
+  assert,
+  ChainConverter,
+  ChainId,
+  EthereumAddress,
+} from '@l2beat/shared-pure'
+import { expect } from 'earl'
 import isEqual from 'lodash/isEqual'
 import { join } from 'path'
 import { chains } from '../processing/chains'
+import { createTokenWriter } from './getTokenData'
 import type { GeneratedToken } from './types'
 import { readGeneratedFile, readTokensFile } from './utils/fsIntegration'
 import { ScriptLogger } from './utils/ScriptLogger'
@@ -13,6 +20,48 @@ describe('tokens script', () => {
   const logger = ScriptLogger.SILENT
   const tokensFile = readTokensFile(SOURCE_FILE_PATH, logger)
   const generatedFile = readGeneratedFile(OUTPUT_FILE_PATH, logger)
+
+  it('normalizes once and checkpoints every change before the next fetch', () => {
+    const first = {
+      ...generatedFile.tokens[0],
+      name: 'First',
+      address: EthereumAddress.ZERO,
+      excludeFromTotal: undefined,
+    }
+    const last = {
+      ...first,
+      address: EthereumAddress('0x0000000000000000000000000000000000000001'),
+      name: 'Last',
+    }
+    const added = {
+      ...first,
+      address: EthereumAddress('0x0000000000000000000000000000000000000002'),
+      name: 'Added',
+    }
+    const snapshots: string[] = []
+    const save = createTokenWriter(
+      [last, first],
+      new ChainConverter(chains),
+      (tokens) => snapshots.push(JSON.stringify(tokens)),
+    )
+
+    save(first)
+    save({ ...last, bridgedUsing: undefined })
+    expect(snapshots).toEqual([JSON.stringify([first, last])])
+
+    const changed = { ...last, excludeFromTotal: true as const }
+    save(changed)
+    save(added)
+    save({ ...added })
+    save({ ...changed, excludeFromTotal: undefined })
+
+    expect(snapshots).toEqual([
+      JSON.stringify([first, last]),
+      JSON.stringify([first, changed]),
+      JSON.stringify([added, first, changed]),
+      JSON.stringify([added, first, last]),
+    ])
+  })
 
   it('every source has corresponding output entry', () => {
     for (const [chain, tokens] of Object.entries(tokensFile)) {
