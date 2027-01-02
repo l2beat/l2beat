@@ -1,51 +1,115 @@
 name: Migrate DB
+
 on:
   workflow_dispatch:
     inputs:
-      perform_db_dump:
-        description: Perform database dump before migration (currently unsupported)
-        type: boolean
-        default: false
-        required: false
+      operation:
+        description: Operation to run on main
+        type: choice
+        required: true
+        default: migrate
+        options:
+          - check-connectivity
+          - migrate
   push:
     paths:
       - packages/database/prisma/migrations/**
     branches:
       - main
 
+permissions:
+  contents: read
+
+# Keep staging and production on the same revision throughout a rollout.
+concurrency:
+  group: db-${{ github.ref }}-${{ inputs.operation || 'migrate' }}
+  queue: max
+
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20 # DB backup can take some time
+  check-connectivity:
+    if: github.repository == 'l2beat/l2beat' && github.ref == 'refs/heads/main' && inputs.operation == 'check-connectivity'
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [db-staging, db-production]
+    environment: ${{ matrix.target }}
+    runs-on: [self-hosted, "${{ matrix.target }}"]
+    timeout-minutes: 20
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v6
-      - name: Set up pnpm and install dependencies
-        uses: ./.github/actions/setup-pnpm
-      - name: Apply migrations to STAGING
-        run: |
-          cd packages/database
-          pnpm prisma migrate deploy
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-pnpm
+      - name: Verify database login and run SELECT 1
+        working-directory: packages/database
+        shell: bash
         env:
-          PRISMA_DB_URL: ${{ secrets.STAGING_DATABASE_URL }}
-      - name: Apply migrations to PRODUCTION
+          PRISMA_DB_URL: ${{ secrets.PRISMA_DB_URL }}
         run: |
-          cd packages/database
-          pnpm prisma migrate deploy
+          if [[ -z "$PRISMA_DB_URL" ]]; then
+            echo "::error::Set the PRISMA_DB_URL secret in this GitHub environment."
+            exit 1
+          fi
+          # Prisma errors can include the database host and username in public logs.
+          if ! output=$(timeout 60 pnpm prisma db execute --schema prisma/schema.prisma --stdin <<< 'SELECT 1;' 2>&1); then
+            if [[ "$output" =~ P[0-9]{4} ]]; then
+              echo "::error::Database check failed with Prisma error ${BASH_REMATCH[0]}."
+            else
+              echo "::error::Database check failed or timed out."
+            fi
+            exit 1
+          fi
+          echo "Database login and SELECT 1 succeeded."
+
+  migrate-staging:
+    if: github.repository == 'l2beat/l2beat' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.operation == 'migrate')
+    environment: db-staging
+    runs-on: [self-hosted, db-staging]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-pnpm
+      - name: Apply migrations to staging
+        working-directory: packages/database
         env:
-          PRISMA_DB_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
-      - name: Notify discord in case of failure
-        if: ${{ failure() }}
+          PRISMA_DB_URL: ${{ secrets.PRISMA_DB_URL }}
+        run: pnpm prisma migrate deploy
+
+  migrate-production:
+    needs: migrate-staging
+    environment: db-production
+    runs-on: [self-hosted, db-production]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-pnpm
+      - name: Apply migrations to production
+        working-directory: packages/database
+        env:
+          PRISMA_DB_URL: ${{ secrets.PRISMA_DB_URL }}
+        run: pnpm prisma migrate deploy
+
+  notify-failure:
+    needs: [migrate-staging, migrate-production]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Notify Discord
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_NOTIFICATION_WEBHOOK }}
         run: |
-          curl -sS \
+          curl -fsS \
             -H "Content-Type: application/json" \
-            -d "{\"content\": \"DB Migration workflow failure at $GITHUB_REF_NAME! Defails: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}" \
-            "${DISCORD_WEBHOOK_URL}"
-      - name: Notify devs in case of failure
+            -d "{\"content\": \"DB migration failed on $GITHUB_REF_NAME. Details: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID\"}" \
+            "$DISCORD_WEBHOOK_URL"
+      - name: Notify developers
+        if: ${{ !cancelled() }}
         uses: dawidd6/action-send-mail@v17
-        if: ${{ failure() }}
         with:
           username: ${{ secrets.MAIL_USERNAME }}
           password: ${{ secrets.MAIL_PASSWORD }}
@@ -53,5 +117,5 @@ jobs:
           from: ${{ secrets.MAIL_SENDER }}
           server_address: ${{ secrets.MAIL_SERVER }}
           server_port: 465
-          body: "DB Migration workflow failure at ${{ github.ref_name }}! Defails: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          subject: "[Action Required] Database migration failed in github workflows"
+          body: "DB migration failed on ${{ github.ref_name }}. Details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          subject: "[Action Required] Database migration failed in GitHub Actions"

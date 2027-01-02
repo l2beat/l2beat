@@ -19,8 +19,10 @@ runs:
         mkdir -p "$dir"
         curl -fsSL --retry 3 -o "$dir/$asset" \
           "https://github.com/pnpm/pnpm/releases/download/v$version/$asset"
-        digest=$(gh api "repos/pnpm/pnpm/releases/tags/v$version" \
-          --jq ".assets[] | select(.name == \"$asset\") | .digest")
+        # The self-hosted migration runners have curl and jq but no GitHub CLI.
+        digest=$(curl -fsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" \
+          "https://api.github.com/repos/pnpm/pnpm/releases/tags/v$version" |
+          jq -er --arg asset "$asset" '.assets[] | select(.name == $asset) | .digest')
         echo "${digest#sha256:}  $dir/$asset" | sha256sum --check --quiet
         tar -xzf "$dir/$asset" -C "$dir"
         echo "$dir" >> "$GITHUB_PATH"
