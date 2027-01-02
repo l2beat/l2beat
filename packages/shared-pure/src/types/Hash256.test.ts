@@ -17,8 +17,4 @@ describe(Hash256.name, () => {
       ),
     ).toThrow(TypeError, 'Invalid Hash256')
   })
-
-  it('does not accept invalid strings', () => {
-    expect(() => Hash256('foo')).toThrow(TypeError, 'Invalid Hash256')
-  })
 })

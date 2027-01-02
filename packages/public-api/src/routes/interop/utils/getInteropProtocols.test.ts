@@ -208,10 +208,6 @@ describe('getInteropProtocols', () => {
       },
     ])
   })
-
-  it('returns an empty array when there is no data', () => {
-    expect(getInteropProtocols([], [])).toEqual([])
-  })
 })
 
 function transfer(

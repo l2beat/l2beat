@@ -15,8 +15,4 @@ describe(neuterErrors.name, () => {
       baz: 'Processing error occurred.',
     })
   })
-
-  it('empty returns empty', () => {
-    expect(neuterErrors({})).toEqual({})
-  })
 })

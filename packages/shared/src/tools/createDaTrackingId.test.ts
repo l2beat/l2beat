@@ -102,15 +102,15 @@ describe(createDaTrackingId.name, () => {
   })
 
   it('since and until ranges are not part of the identity', () => {
-    // The input type has no since/until fields at all - this test documents
-    // that ranges can change freely without re-keying indexed data.
     const config = {
       type: 'ethereum' as const,
       daLayer: 'ethereum',
       inbox: '0x2e5110cF18678Ec99818bFAa849B8C881744b776',
     }
+    // Callers pass whole project configs, which carry these fields
+    const ranges = { sinceTimestamp: 1, untilTimestamp: 2 }
     expect(createDaTrackingId(config)).toEqual(
-      createDaTrackingId({ ...config }),
+      createDaTrackingId({ ...config, ...ranges }),
     )
   })
 })

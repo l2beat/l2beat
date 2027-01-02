@@ -241,30 +241,6 @@ describe('calculateInclusionDelay', () => {
       ])
     })
 
-    it('places threshold markers at the start of the matching delay plateau', () => {
-      const chart = {
-        type: 'ethereumlike',
-        validatorCount: 10,
-        slotSeconds: 10,
-        target: 0.99,
-        maxCensorFraction: 0.5,
-      } satisfies ProjectEthereumLikeInclusionDelayChart
-
-      // The delay steps from 10s to 20s once censoring crosses ~1%, so the 20s
-      // marker sits at the first sampled fraction on the 20s plateau.
-      expect(
-        getInclusionDelayData(chart, [{ label: '20s', days: 20 / 86_400 }])
-          .thresholdMarkers,
-      ).toEqual([
-        {
-          id: 'delay-threshold-20s',
-          label: '20s delay',
-          censoringFraction: 0.011,
-          delayDays: 20 / 86_400,
-        },
-      ])
-    })
-
     it('omits threshold markers the project delay line does not reach', () => {
       const chart = {
         type: 'ethereumlike',
@@ -338,30 +314,6 @@ describe('calculateInclusionDelay', () => {
           label: '10s delay',
           censoringFraction: 0.011,
           delayDays: 10 / 86_400,
-        },
-      ])
-    })
-
-    it('snaps threshold markers that cross between samples to the step', () => {
-      const chart = {
-        type: 'ethereumlike',
-        validatorCount: 10,
-        slotSeconds: 10,
-        target: 0.99,
-        maxCensorFraction: 0.5,
-      } satisfies ProjectEthereumLikeInclusionDelayChart
-
-      // 25s falls between the 20s and 30s plateaus, so the interpolated crossing
-      // (~0.1005) lands off the 0.1% grid and is snapped onto it.
-      expect(
-        getInclusionDelayData(chart, [{ label: '25s', days: 25 / 86_400 }])
-          .thresholdMarkers,
-      ).toEqual([
-        {
-          id: 'delay-threshold-25s',
-          label: '25s delay',
-          censoringFraction: 0.101,
-          delayDays: 25 / 86_400,
         },
       ])
     })

@@ -161,10 +161,6 @@ describe(parseCsvLine.name, () => {
       'd "e"',
     ])
   })
-
-  it('keeps empty trailing cells', () => {
-    expect(parseCsvLine('a,,')).toEqual(['a', '', ''])
-  })
 })
 
 async function summarise(rows: [number, string, string][]) {

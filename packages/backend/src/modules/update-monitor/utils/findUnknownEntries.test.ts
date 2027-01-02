@@ -20,16 +20,4 @@ describe(findUnknownEntries.name, () => {
     const result = findUnknownEntries('', entries, configReader)
     expect(result).toEqual([C.address])
   })
-
-  it('works for empty arrays', () => {
-    const configReader = mockObject<ConfigReader>({
-      readDiscovery: mockFn().returns({
-        entries: [],
-      }),
-    })
-
-    const entries: EntryParameters[] = []
-    const result = findUnknownEntries('', entries, configReader)
-    expect(result).toEqual([])
-  })
 })

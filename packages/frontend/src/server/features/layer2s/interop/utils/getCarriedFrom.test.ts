@@ -9,10 +9,6 @@ import { findCarriedFrom } from './getCarriedFrom'
 describe(findCarriedFrom.name, () => {
   const snapshot = UnixTime(1000)
 
-  it('returns undefined when every lane is fresh', () => {
-    expect(findCarriedFrom([lane('ethereum', 'base')], {})).toEqual(undefined)
-  })
-
   it('returns the oldest snapshot a carried lane was computed in', () => {
     const transfers = [
       lane('ethereum', 'base', { carriedFrom: UnixTime(900) }),

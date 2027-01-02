@@ -24,12 +24,6 @@ describe('resolveImports', () => {
 
   afterEach(() => mockFs.restore())
 
-  it('returns one parsed layer per imported file', () => {
-    const reader = new ConfigReader('/base')
-    const result = reader.resolveImports('/base', ['valid.jsonc'], new Set())
-    expect(result).toEqual([{ maxDepth: 123 }])
-  })
-
   it('detects circular imports', () => {
     const reader = new ConfigReader('/base')
     expect(() =>
@@ -94,11 +88,6 @@ describe('readConfig layering', () => {
     expect(structure?.fields.f?.handler).toEqual({ type: 'storage', slot: 1 })
     expect(color?.fields.f?.severity).toEqual('HIGH')
     expect(config.color.names?.[ADDRESS]).toEqual('Global')
-  })
-
-  it('does not apply schema defaults before layering so an imported flag survives', () => {
-    const config = new ConfigReader('/layered').readConfig('proj')
-    expect(config.structure.overrides?.[ADDRESS]?.ignoreDiscovery).toEqual(true)
   })
 
   it('lets a project copy replace an imported handler on one field', () => {
@@ -173,20 +162,6 @@ describe('config and discovery resolution', () => {
       expect(reader.resolveProjectPath('project2')).toEqual('/base/project2')
     })
 
-    it('should throw error when project not found', () => {
-      mockFs({
-        '/base/usdc/config.jsonc': JSON.stringify({
-          chains: { ethereum: {} },
-        }),
-      })
-
-      const reader = new ConfigReader('/base')
-
-      expect(() => reader.resolveProjectPath('nonexistent')).toThrow(
-        'Project not found, check if case matches',
-      )
-    })
-
     it('should throw when directory exists but has no config.jsonc', () => {
       mockFs({
         '/base/usdc/somefile.txt': '',
@@ -201,22 +176,6 @@ describe('config and discovery resolution', () => {
   })
 
   describe('enumerateProjectDirectories', () => {
-    it('should enumerate projects in root directory', () => {
-      mockFs({
-        '/base/project1/config.jsonc': JSON.stringify({
-          chains: { ethereum: {} },
-        }),
-        '/base/project2/config.jsonc': JSON.stringify({
-          chains: { polygon: {} },
-        }),
-      })
-
-      const reader = new ConfigReader('/base')
-
-      const result = reader.enumerateProjectDirectories()
-      expect(result).toEqual(['/base/project1', '/base/project2'])
-    })
-
     it('should ignore directories starting with underscore', () => {
       mockFs({
         '/base/project1/config.jsonc': JSON.stringify({

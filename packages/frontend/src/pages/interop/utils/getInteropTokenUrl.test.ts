@@ -57,11 +57,11 @@ describe(getInteropTokenUrl.name, () => {
   it('folds accented characters down to ASCII', () => {
     const result = getInteropTokenUrl({
       id: 'usdt01',
-      issuer: 'Tether.to',
+      issuer: 'Société',
       symbol: 'USD₮ 0',
     })
 
-    expect(result).toEqual('/tokens/usdt01/tether-to/usd-0')
+    expect(result).toEqual('/tokens/usdt01/societe/usd-0')
   })
 
   it('falls back to the id alone when no segment survives slugification', () => {

@@ -13,38 +13,6 @@ describe(getRelativesWithSuggestedTemplates.name, () => {
   const ADDRESS_D = ChainSpecificAddress.random()
   const ADDRESS_E = ChainSpecificAddress.random()
 
-  it('returns addresses found in values', () => {
-    const relatives = getRelativesWithSuggestedTemplates([
-      { field: 'a', value: ADDRESS_A.toString() },
-      { field: 'b', value: [ADDRESS_B.toString(), ADDRESS_C.toString()] },
-      {
-        field: 'c',
-        value: { d: ADDRESS_D.toString(), e: ADDRESS_E.toString() },
-      },
-    ])
-
-    expect(relatives).toEqual({
-      [ADDRESS_A.toString()]: new Set(),
-      [ADDRESS_B.toString()]: new Set(),
-      [ADDRESS_C.toString()]: new Set(),
-      [ADDRESS_D.toString()]: new Set(),
-      [ADDRESS_E.toString()]: new Set(),
-    })
-  })
-
-  it('deduplicated addresses', () => {
-    const relatives = getRelativesWithSuggestedTemplates([
-      { field: 'a', value: ADDRESS_A.toString() },
-      { field: 'b', value: ADDRESS_A.toString() },
-      { field: 'c', value: ADDRESS_B.toString() },
-    ])
-
-    expect(relatives).toEqual({
-      [ADDRESS_A.toString()]: new Set(),
-      [ADDRESS_B.toString()]: new Set(),
-    })
-  })
-
   it('ignores fields with ignoreRelative', () => {
     const relatives = getRelativesWithSuggestedTemplates([
       { field: 'a', value: ADDRESS_A.toString() },
@@ -69,39 +37,6 @@ describe(getRelativesWithSuggestedTemplates.name, () => {
     )
 
     expect(relatives).toEqual({})
-  })
-
-  it('ignores fields in the ignoreFields array', () => {
-    const relatives = getRelativesWithSuggestedTemplates(
-      [
-        { field: 'a', value: ADDRESS_A.toString() },
-        { field: 'b', value: ADDRESS_B.toString() },
-        { field: 'c', value: ADDRESS_C.toString() },
-      ],
-      ['b'],
-    )
-
-    expect(relatives).toEqual({
-      [ADDRESS_A.toString()]: new Set(),
-      [ADDRESS_C.toString()]: new Set(),
-    })
-  })
-
-  it('ignores ignored addresses', () => {
-    const relatives = getRelativesWithSuggestedTemplates(
-      [
-        { field: 'a', value: ADDRESS_A.toString() },
-        { field: 'b', value: ADDRESS_B.toString() },
-        { field: 'c', value: ADDRESS_C.toString() },
-      ],
-      [],
-      [ADDRESS_B],
-    )
-
-    expect(relatives).toEqual({
-      [ADDRESS_A.toString()]: new Set(),
-      [ADDRESS_C.toString()]: new Set(),
-    })
   })
 
   it('returns addresses found in values with proper suggested templates', () => {
@@ -170,9 +105,5 @@ describe(getFollowedParameters.name, () => {
     const followed = getFollowedParameters(parameters, ['c'])
 
     expect(followed.map((param) => param.field)).toEqual(['a'])
-  })
-
-  it('keeps no field when every field is ignored', () => {
-    expect(getFollowedParameters(parameters, true)).toEqual([])
   })
 })

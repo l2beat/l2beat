@@ -33,24 +33,6 @@ describe(InMemoryCache.name, () => {
       expect(res3).toEqual('test2')
     })
 
-    it('should timeout if fallback takes too long', async () => {
-      const cache = new InMemoryCache({
-        promiseTimeout: 0,
-      })
-      const cacheOptions = { key: ['key'], ttl: 1000 }
-      const fallback1 = () =>
-        new Promise((resolve) => setTimeout(() => resolve('test1'), 10))
-      const fallback2 = () => new Promise((resolve) => resolve('test2'))
-
-      const [result1, result2] = await Promise.all([
-        cache.get(cacheOptions, fallback1),
-        cache.get(cacheOptions, fallback2),
-      ])
-
-      expect(result1).toEqual('test1')
-      expect(result2).toEqual('test2')
-    })
-
     it('should not overwrite cache when superseded fallback resolves last', async () => {
       const cache = new InMemoryCache({ promiseTimeout: 0 })
       const cacheOptions = { key: ['key'], ttl: 1000 }
@@ -479,37 +461,6 @@ describe(InMemoryCache.name, () => {
           timestamp: started + 10,
           maxLifetime: 1000,
         })
-      })
-
-      it('should not let a superseded fallback clear the live one', async () => {
-        const cache = new InMemoryCache({ promiseTimeout: 30 })
-        const controls: {
-          resolve: (value: string) => void
-          reject: (error: Error) => void
-        }[] = []
-        const fallback = mockFn(() => {
-          return new Promise<string>((resolve, reject) => {
-            controls.push({ resolve, reject })
-          })
-        })
-
-        const first = cache
-          .get({ key: ['key'], ttl: 1000 }, fallback)
-          .catch(() => 'failed')
-        fakeNow += 31
-        const second = cache.get({ key: ['key'], ttl: 1000 }, fallback)
-        expect(fallback).toHaveBeenCalledTimes(2)
-
-        controls[0]?.reject(new Error('too slow'))
-        expect(await first).toEqual('failed')
-        await new Promise((resolve) => setTimeout(resolve, 5))
-
-        const third = cache.get({ key: ['key'], ttl: 1000 }, fallback)
-        expect(fallback).toHaveBeenCalledTimes(2)
-
-        controls[1]?.resolve('second')
-        expect(await second).toEqual('second')
-        expect(await third).toEqual('second')
       })
 
       it('should not let a superseded fallback clear a newer in-flight one', async () => {

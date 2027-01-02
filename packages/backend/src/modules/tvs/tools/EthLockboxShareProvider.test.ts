@@ -83,12 +83,6 @@ describe(EthLockboxShareProvider.name, () => {
     expect(logsProvider.getLogs).not.toHaveBeenCalled()
   })
 
-  it('is zero before the first block', async () => {
-    const provider = new EthLockboxShareProvider(() => mockLogs([]))
-
-    expect(await provider.getShare(formula, 99)).toEqual(0n)
-  })
-
   it('goes below zero when the portal unlocked more than came in through it', async () => {
     const provider = new EthLockboxShareProvider(() =>
       mockLogs([

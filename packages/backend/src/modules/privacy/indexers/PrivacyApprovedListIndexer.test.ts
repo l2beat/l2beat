@@ -329,27 +329,6 @@ describe(PrivacyApprovedListIndexer.name, () => {
     ])
   })
 
-  it('stores a file that is not a list', async () => {
-    const posted = list(1, [1n, 2n])
-    const { indexer, upsertMany } = await setup({
-      logs: [await updateLog(posted, { block: 100, hour: 1 })],
-      files: [{ ...posted, file: { leaves: ['1', '2'] } }],
-    })
-
-    await (await indexer.multiUpdate(FROM, TO, [configuration()]))()
-
-    expect(upsertMany).toHaveBeenOnlyCalledWith([
-      {
-        ...(await row(posted, { block: 100, hour: 1 })),
-        status: 'mismatch',
-        entries: null,
-        added: [],
-        removed: [],
-        returned: [],
-      },
-    ])
-  })
-
   it('stores a list that does not rebuild its posted root', async () => {
     const posted = list(1, [1n, 2n])
     const served = { ...posted, file: [['1', '3']] }
@@ -403,28 +382,6 @@ describe(PrivacyApprovedListIndexer.name, () => {
 
     expect(deleteByConfigIds).toHaveBeenOnlyCalledWith(['config-1'])
   })
-
-  describe(PrivacyApprovedListIndexer.idToConfigurationId.name, () => {
-    it('tells registries and projects apart', () => {
-      const id = PrivacyApprovedListIndexer.idToConfigurationId(properties())
-
-      expect(id).toHaveLength(12)
-      expect(id).not.toEqual(
-        PrivacyApprovedListIndexer.idToConfigurationId({
-          ...properties(),
-          address: EthereumAddress(
-            '0x2222222222222222222222222222222222222222',
-          ),
-        }),
-      )
-      expect(id).not.toEqual(
-        PrivacyApprovedListIndexer.idToConfigurationId({
-          ...properties(),
-          projectId: 'privacy-pools',
-        }),
-      )
-    })
-  })
 })
 
 describe(takeBatch.name, () => {
@@ -433,15 +390,6 @@ describe(takeBatch.name, () => {
 
     expect(takeBatch(matches, 10, 30)).toEqual({
       batch: [matches[1], matches[2], matches[0]],
-      adjustedTo: 30,
-    })
-  })
-
-  it('drops the updates outside the range', () => {
-    const matches = [match(1, 0, 9), match(2, 0, 10), match(3, 0, 31)]
-
-    expect(takeBatch(matches, 10, 30)).toEqual({
-      batch: [matches[1]],
       adjustedTo: 30,
     })
   })

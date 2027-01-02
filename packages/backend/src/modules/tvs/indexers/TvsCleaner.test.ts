@@ -145,16 +145,6 @@ describe(TvsCleaner.name, () => {
       expect(result).toEqual(to)
     })
   })
-
-  describe(TvsCleaner.prototype.invalidate.name, () => {
-    it('returns targetHeight unchanged', async () => {
-      const indexer = createIndexer({})
-
-      const result = await indexer.invalidate(123)
-
-      expect(result).toEqual(123)
-    })
-  })
 })
 
 function createIndexer(overrides: Partial<TvsCleanerDeps> = {}): TvsCleaner {

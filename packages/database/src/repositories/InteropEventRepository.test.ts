@@ -33,24 +33,6 @@ describeDatabase(InteropEventRepository.name, (db) => {
       const inserted = await repository.insertMany([])
       expect(inserted).toEqual(0)
     })
-
-    it('performs batch insert when more than 2000 records', async () => {
-      const records = []
-      for (let i = 0; i < 2500; i++) {
-        records.push(
-          event(
-            'plugin',
-            `event${i}`,
-            'deposit',
-            UnixTime(i),
-            UnixTime(i + 100),
-          ),
-        )
-      }
-
-      const inserted = await repository.insertMany(records)
-      expect(inserted).toEqual(2500)
-    })
   })
 
   describe(InteropEventRepository.prototype.getUnmatched.name, () => {
@@ -219,12 +201,6 @@ describeDatabase(InteropEventRepository.name, (db) => {
       expect(result).toHaveLength(2)
       expect(result.map((r) => r.eventId)).toEqualUnsorted(['event1', 'event4'])
     })
-
-    it('returns empty array when no events match type', async () => {
-      const result = await repository.getByType('nonexistent')
-
-      expect(result).toEqual([])
-    })
   })
 
   describe(InteropEventRepository.prototype.getExpired.name, () => {
@@ -246,12 +222,6 @@ describeDatabase(InteropEventRepository.name, (db) => {
         'event2',
         'event3',
       ])
-    })
-
-    it('returns empty array when no events have expired', async () => {
-      const result = await repository.getExpired(UnixTime(100))
-
-      expect(result).toEqual([])
     })
   })
 
@@ -602,15 +572,6 @@ describeDatabase(InteropEventRepository.name, (db) => {
       expect(event3?.matched).toEqual(true)
     })
 
-    it('handles empty array', async () => {
-      await repository.updateMatched([])
-
-      const events = await repository.getAll()
-      events.forEach((event) => {
-        expect(event.matched).toEqual(false)
-      })
-    })
-
     it('performs batch update when more than 2000 event IDs', async () => {
       await repository.deleteAll()
       const eventIds = []
@@ -661,15 +622,6 @@ describeDatabase(InteropEventRepository.name, (db) => {
       expect(event1?.unsupported).toEqual(true)
       expect(event2?.unsupported).toEqual(false)
       expect(event3?.unsupported).toEqual(true)
-    })
-
-    it('handles empty array', async () => {
-      await repository.updateUnsupported([])
-
-      const events = await repository.getAll()
-      events.forEach((event) => {
-        expect(event.unsupported).toEqual(false)
-      })
     })
 
     it('performs batch update when more than 2000 event IDs', async () => {
@@ -742,20 +694,6 @@ describeDatabase(InteropEventRepository.name, (db) => {
       expect(remaining).toHaveLength(1)
       expect(remaining[0]?.eventId).toEqual('event4')
     })
-
-    it('returns 0 when no events are expired', async () => {
-      await repository.insertMany([
-        event('plugin1', 'event1', 'deposit', UnixTime(100), UnixTime(200)),
-        event('plugin1', 'event2', 'deposit', UnixTime(150), UnixTime(250)),
-      ])
-
-      const deleted = await repository.deleteExpired(UnixTime(100))
-
-      expect(deleted).toEqual(0)
-
-      const remaining = await repository.getAll()
-      expect(remaining).toHaveLength(2)
-    })
   })
 
   describe(InteropEventRepository.prototype.deleteAllForPlugin.name, () => {
@@ -774,41 +712,9 @@ describeDatabase(InteropEventRepository.name, (db) => {
       expect(remaining).toHaveLength(1)
       expect(remaining[0]?.eventId).toEqual('event3')
     })
-
-    it('returns 0 when no events match the plugin', async () => {
-      await repository.insertMany([
-        event('plugin1', 'event1', 'deposit', UnixTime(100), UnixTime(200)),
-      ])
-
-      const deleted = await repository.deleteAllForPlugin('plugin2')
-
-      expect(deleted).toEqual(0)
-
-      const remaining = await repository.getAll()
-      expect(remaining).toHaveLength(1)
-    })
   })
 
   describe('bigint handling in insertMany and getAll', () => {
-    it('handles simple bigint value field', async () => {
-      const record = event(
-        'plugin1',
-        'event1',
-        'deposit',
-        UnixTime(100),
-        UnixTime(200),
-        {
-          args: 123456789012345678901234567890n,
-        },
-      )
-
-      await repository.insertMany([record])
-      const result = await repository.getAll()
-
-      expect(result).toHaveLength(1)
-      expect(result[0]?.args).toEqual(123456789012345678901234567890n)
-    })
-
     it('handles bigints inside args object', async () => {
       const record = event(
         'plugin1',

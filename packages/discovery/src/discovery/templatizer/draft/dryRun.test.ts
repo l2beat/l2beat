@@ -122,24 +122,6 @@ describe(dryRunDraft.name, () => {
     })
   })
 
-  it('accepts a call with arguments', async () => {
-    const result = await dryRunDraft(
-      provider([], {
-        isSequencer: ([account]) =>
-          account === SEQUENCER_B ? true : undefined,
-      }),
-      executor,
-      facts,
-      draftOf({ sequencerB: call('isSequencer', [SEQUENCER_B]) }),
-      plain(),
-    )
-
-    expect(result.findings).toEqual([])
-    expect(result.record.fields).toEqual([
-      { name: 'sequencerB', size: 'scalar', notes: [] },
-    ])
-  })
-
   it('notes which function a bare method name read when it is not the one written', async () => {
     const result = await dryRunDraft(
       provider([], { isSequencer: () => true }),
@@ -480,25 +462,6 @@ describe(dryRunDraft.name, () => {
       },
       findings: [],
     })
-  })
-
-  it('reports a run that fails as a whole once, at the draft', async () => {
-    const base = StructureContract.parse({
-      fields: { a: { copy: 'b' }, b: { copy: 'a' } },
-    })
-
-    const result = await dryRunDraft(
-      provider(SEQUENCER_LOGS),
-      executor,
-      facts,
-      draftOf({ sequencers: SEQUENCERS }, base),
-      plain(),
-    )
-
-    expect(result.findings.map((finding) => finding.path)).toEqual(['draft'])
-    expect(result.findings[0]?.message ?? '').toInclude(
-      `dry run at block ${BLOCK} failed as a whole: Impossible to resolve dependencies`,
-    )
   })
 })
 

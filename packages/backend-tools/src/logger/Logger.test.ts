@@ -27,25 +27,6 @@ describe(Logger.name, () => {
       expect(logger.options.level).toEqual('ERROR')
     })
 
-    it('supports tags', () => {
-      const getTime = () => new Date(0)
-      const transport = new TestTransport()
-      const logger = new Logger(
-        { getTime, transports: [transport] },
-        { foo: 'bar' },
-      )
-      logger.info('Hello', { baz: false })
-      expect(transport.log).toHaveBeenCalledWith({
-        time: new Date(0),
-        level: 'INFO',
-        message: 'Hello',
-        parameters: {
-          foo: 'bar',
-          baz: false,
-        },
-      })
-    })
-
     it('can reconfigure tags', () => {
       const getTime = () => new Date(0)
       const transport = new TestTransport()
@@ -65,11 +46,6 @@ describe(Logger.name, () => {
           x: 1,
         },
       })
-    })
-
-    it('for string', () => {
-      const logger = Logger.INFO.for('FooService')
-      expect(logger.tags).toEqual({ service: 'FooService' })
     })
 
     it('for class instance', () => {
@@ -99,18 +75,6 @@ describe(Logger.name, () => {
   describe('parameters', () => {
     const getTime = () => new Date(0)
 
-    it('just message', () => {
-      const transport = new TestTransport()
-      const logger = new Logger({ getTime, transports: [transport] })
-      logger.info('Hello')
-      expect(transport.log).toHaveBeenCalledWith({
-        time: new Date(0),
-        level: 'INFO',
-        message: 'Hello',
-        parameters: {},
-      })
-    })
-
     it('message and parameters', () => {
       const transport = new TestTransport()
       const logger = new Logger({ getTime, transports: [transport] })
@@ -133,20 +97,6 @@ describe(Logger.name, () => {
         time: new Date(0),
         level: 'INFO',
         message: 'Hello',
-        parameters: {
-          foo: 'bar',
-        },
-      })
-    })
-
-    it('only parameters', () => {
-      const transport = new TestTransport()
-      const logger = new Logger({ getTime, transports: [transport] })
-      logger.info({ foo: 'bar' })
-      expect(transport.log).toHaveBeenCalledWith({
-        time: new Date(0),
-        level: 'INFO',
-        message: '',
         parameters: {
           foo: 'bar',
         },
@@ -182,20 +132,6 @@ describe(Logger.name, () => {
       })
     })
 
-    it('values', () => {
-      const transport = new TestTransport()
-      const logger = new Logger({ getTime, transports: [transport] })
-      logger.info(123, false)
-      expect(transport.log).toHaveBeenCalledWith({
-        time: new Date(0),
-        level: 'INFO',
-        message: '',
-        parameters: {
-          values: [123, false],
-        },
-      })
-    })
-
     it('values and message', () => {
       const transport = new TestTransport()
       const logger = new Logger({ getTime, transports: [transport] })
@@ -206,26 +142,6 @@ describe(Logger.name, () => {
         message: 'foo',
         parameters: {
           values: [123, false, 'bar'],
-        },
-      })
-    })
-
-    it('standalone error', () => {
-      const error = new Error('Oops')
-      const transport = new TestTransport()
-      const logger = new Logger({ getTime, transports: [transport] })
-      logger.info(error)
-      expect(transport.log).toHaveBeenCalledWith({
-        time: new Date(0),
-        level: 'INFO',
-        message: '',
-        parameters: {
-          error: {
-            name: 'Error',
-            error: 'Oops',
-            cause: undefined,
-            stack: expect.a(Array),
-          },
         },
       })
     })

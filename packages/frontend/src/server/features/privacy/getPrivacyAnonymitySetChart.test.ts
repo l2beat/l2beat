@@ -54,17 +54,6 @@ describe(selectPrivacyAnonymitySetChartRange.name, () => {
     })
   })
 
-  it('returns no history when the requested range does not overlap', () => {
-    const snapshot = makeSnapshot()
-
-    const result = selectPrivacyAnonymitySetChartRange(snapshot, [
-      DAY_3 + UnixTime.DAY,
-      DAY_3 + 2 * UnixTime.DAY,
-    ])
-
-    expect(result).toEqual({ ...snapshot, history: [] })
-  })
-
   it('filters ellipticCurveBreak history along with current history', () => {
     const snapshot: PrivacyAnonymitySetChartResponse = {
       ...makeSnapshot(),

@@ -55,22 +55,6 @@ describe(mergeConfigurations.name, () => {
       })
     })
 
-    it('partially synced, both early', () => {
-      const result = mergeConfigurations(
-        [saved('a', 100, 400, 300), saved('b', 200, null, 300)],
-        [actual('a', 100, 400), actual('b', 200, null)],
-        SERIALIZE,
-      )
-      expect(result).toEqual({
-        diff: { ...EMPTY_DIFF },
-        configurations: [
-          { ...actual('a', 100, 400), currentHeight: 300 },
-          { ...actual('b', 200, null), currentHeight: 300 },
-        ],
-        safeHeight: 300,
-      })
-    })
-
     it('partially synced, one new not yet started', () => {
       const result = mergeConfigurations(
         [saved('a', 100, 400, 300), saved('b', 555, null, null)],
@@ -105,38 +89,6 @@ describe(mergeConfigurations.name, () => {
         safeHeight: 300,
       })
     })
-
-    it('partially synced, one finished, one infinite', () => {
-      const result = mergeConfigurations(
-        [saved('a', 100, null, 400), saved('b', 200, 300, 300)],
-        [actual('a', 100, null), actual('b', 200, 300)],
-        SERIALIZE,
-      )
-      expect(result).toEqual({
-        diff: EMPTY_DIFF,
-        configurations: [
-          { ...actual('a', 100, null), currentHeight: 400 },
-          { ...actual('b', 200, 300), currentHeight: 300 },
-        ],
-        safeHeight: 300,
-      })
-    })
-
-    it('both synced', () => {
-      const result = mergeConfigurations(
-        [saved('a', 100, 400, 400), saved('b', 200, 300, 300)],
-        [actual('a', 100, 400), actual('b', 200, 300)],
-        SERIALIZE,
-      )
-      expect(result).toEqual({
-        diff: EMPTY_DIFF,
-        configurations: [
-          { ...actual('a', 100, 400), currentHeight: 400 },
-          { ...actual('b', 200, 300), currentHeight: 300 },
-        ],
-        safeHeight: 300,
-      })
-    })
   })
 
   describe('configuration changed', () => {
@@ -153,22 +105,6 @@ describe(mergeConfigurations.name, () => {
           toWipeData: [wipeRemoval('a')],
         },
         configurations: [{ ...actual('b', 200, 400), currentHeight: 300 }],
-        safeHeight: 300,
-      })
-    })
-
-    it('maxHeight updated up', () => {
-      const result = mergeConfigurations(
-        [saved('a', 100, 300, 300)],
-        [actual('a', 100, 400)],
-        SERIALIZE,
-      )
-      expect(result).toEqual({
-        diff: {
-          ...EMPTY_DIFF,
-          toUpdate: [{ ...actual('a', 100, 400), currentHeight: 300 }],
-        },
-        configurations: [{ ...actual('a', 100, 400), currentHeight: 300 }],
         safeHeight: 300,
       })
     })

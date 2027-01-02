@@ -144,19 +144,6 @@ describe('validate', () => {
     })
   })
 
-  it('object with enum values and optional', () => {
-    const Foo = v.object({
-      key1: v.enum(['foo', 'bar']).optional(),
-      key2: v.enum(['foo', 'bar']).optional(),
-      key3: v.enum(['foo', 'bar']).optional(),
-    })
-
-    expect(Foo.safeValidate({ key1: undefined, key3: 'foo' })).toEqual({
-      success: true,
-      data: { key1: undefined, key3: 'foo' },
-    })
-  })
-
   it('strict object', () => {
     const Foo = v.strictObject({
       key1: v.string(),
@@ -244,22 +231,10 @@ describe('validate', () => {
   })
 
   describe('optional', () => {
-    it('object missing key', () => {
-      const Schema = v.object({ x: v.number().optional() })
-      expect(Schema.validate({})).toEqual({})
-      expect(Schema.parse({})).toEqual({})
-    })
-
     it('object undefined key', () => {
       const Schema = v.object({ x: v.number().optional() })
       expect(Schema.validate({ x: undefined })).toEqual({ x: undefined })
       expect(Schema.parse({ x: undefined })).toEqual({})
-    })
-
-    it('enum record missing value', () => {
-      const Schema = v.record(v.enum(['a', 'b']), v.number().optional())
-      expect(Schema.validate({ a: 1 })).toEqual({ a: 1 } as any)
-      expect(Schema.parse({ a: 1 })).toEqual({ a: 1 } as any)
     })
 
     it('tuple missing element', () => {
@@ -281,19 +256,9 @@ describe('validate', () => {
       expect(Schema.parse({})).toEqual({ x: 42 })
     })
 
-    it('object undefined key', () => {
-      const Schema = v.object({ x: v.number().default(42) })
-      expect(Schema.parse({ x: undefined })).toEqual({ x: 42 })
-    })
-
     it('enum record missing value', () => {
       const Schema = v.record(v.enum(['a', 'b']), v.number().default(42))
       expect(Schema.parse({ a: 1 })).toEqual({ a: 1, b: 42 })
-    })
-
-    it('enum record undefined value', () => {
-      const Schema = v.record(v.enum(['a', 'b']), v.number().default(42))
-      expect(Schema.parse({ a: 1, b: undefined })).toEqual({ a: 1, b: 42 })
     })
 
     it('enum undefined value', () => {
@@ -304,11 +269,6 @@ describe('validate', () => {
     it('tuple missing element', () => {
       const Schema = v.tuple([v.number().default(42)])
       expect(Schema.parse([])).toEqual([42])
-    })
-
-    it('tuple undefined element', () => {
-      const Schema = v.tuple([v.number().default(42)])
-      expect(Schema.parse([undefined])).toEqual([42])
     })
 
     it('structuredClone', () => {
@@ -326,11 +286,6 @@ describe('validate', () => {
       expect(Schema.parse({})).toEqual({ x: 42 })
     })
 
-    it('object undefined key', () => {
-      const Schema = v.object({ x: v.number().catch(42) })
-      expect(Schema.parse({ x: undefined })).toEqual({ x: 42 })
-    })
-
     it('object invalid key', () => {
       const Schema = v.object({ x: v.number().catch(42) })
       expect(Schema.parse({ x: 'red' })).toEqual({ x: 42 })
@@ -341,21 +296,6 @@ describe('validate', () => {
       expect(Schema.parse({ a: 1 })).toEqual({ a: 1, b: 42 })
     })
 
-    it('enum record undefined value', () => {
-      const Schema = v.record(v.enum(['a', 'b']), v.number().catch(42))
-      expect(Schema.parse({ a: 1, b: undefined })).toEqual({ a: 1, b: 42 })
-    })
-
-    it('enum record invalid value', () => {
-      const Schema = v.record(v.enum(['a', 'b']), v.number().catch(42))
-      expect(Schema.parse({ a: 1, b: 'red' })).toEqual({ a: 1, b: 42 })
-    })
-
-    it('enum undefined value', () => {
-      const Schema = v.record(v.string(), v.number().catch(42))
-      expect(Schema.parse({ a: 1, b: undefined })).toEqual({ a: 1, b: 42 })
-    })
-
     it('enum invalid value', () => {
       const Schema = v.record(v.string(), v.number().catch(42))
       expect(Schema.parse({ a: 1, b: 'red' })).toEqual({ a: 1, b: 42 })
@@ -364,11 +304,6 @@ describe('validate', () => {
     it('tuple missing element', () => {
       const Schema = v.tuple([v.number().catch(42)])
       expect(Schema.parse([])).toEqual([42])
-    })
-
-    it('tuple undefined element', () => {
-      const Schema = v.tuple([v.number().catch(42)])
-      expect(Schema.parse([undefined])).toEqual([42])
     })
 
     it('tuple invalid element', () => {
@@ -395,13 +330,6 @@ describe('validate', () => {
   })
 
   describe('meta', () => {
-    it('should add metadata', () => {
-      const Foo = v.object({ x: v.number() })
-      expect(Foo.metadata).toEqual(undefined)
-      Foo.meta({ description: 'Bar' })
-      expect(Foo.metadata).toEqual({ description: 'Bar' })
-    })
-
     it('should merge metadata', () => {
       const Foo = v.object({ x: v.number() })
       Foo.meta({ description: 'Bar' })

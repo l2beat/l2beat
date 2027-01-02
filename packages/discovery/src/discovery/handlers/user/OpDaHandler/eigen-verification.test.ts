@@ -69,13 +69,14 @@ describe(checkForEigenDA.name, () => {
       {
         hash: Hash256.random(),
         to: EthereumAddress.random(),
-        input: '0x010100', // missing commitment
+        input: '0x010100deadbeef', // not a commitment of any version
       },
     ]
 
     const provider = getProvider()
 
-    expect(checkForEigenDA(provider, invalidTransactions)).not.toBeRejected()
+    const isUsingEigenDA = await checkForEigenDA(provider, invalidTransactions)
+    expect(isUsingEigenDA).toEqual(false)
   })
 
   it('should return v1 for v1 commitments', async () => {

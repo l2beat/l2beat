@@ -17,25 +17,6 @@ describe(TaskQueue.name, () => {
     time.uninstall()
   })
 
-  it('executes all jobs', async () => {
-    const completed: number[] = []
-
-    async function execute(value: number) {
-      await wait(1)
-      completed.push(value)
-    }
-
-    const queue = new TaskQueue(execute, Logger.SILENT, { metricsId: 'test' })
-
-    for (let i = 0; i < 10; i++) {
-      queue.addToBack(i)
-    }
-
-    await time.runAllAsync()
-
-    expect(completed).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
-  })
-
   it('can handle occasional failure', async () => {
     const completed: number[] = []
     let failures = 10

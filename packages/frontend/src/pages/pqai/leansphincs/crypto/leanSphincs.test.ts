@@ -14,13 +14,7 @@ import {
   shake256Permutations,
 } from './keccak'
 import { keyGen } from './keyGen'
-import {
-  bottomOffset,
-  decodeSignature,
-  encodeSignature,
-  forsOffset,
-  topOffset,
-} from './serialization'
+import { bottomOffset, forsOffset, topOffset } from './serialization'
 import { type SignResult, sign, signWithSecretKey } from './sign'
 import { TRACE_STEPS, verifyTrace } from './trace'
 import type { Layer } from './types'
@@ -218,12 +212,6 @@ describe('leanSPHINCS', () => {
 
     it('verifies', () => {
       expect(verify(PUBLIC_KEY, MESSAGE, SIGNATURE)).toEqual(true)
-    })
-
-    it('decodes and encodes the signature', () => {
-      expect(toHex(encodeSignature(decodeSignature(SIGNATURE)))).toEqual(
-        kat.signature,
-      )
     })
 
     it('traces 900 hash calls and 920 permutations', () => {

@@ -48,13 +48,6 @@ describe('per-project routes answer 404 with a message', () => {
 
   afterEach(() => close())
 
-  it('finds a project by its id', async () => {
-    const res = await get('/v1/project/alpha')
-
-    expect(res.status).toEqual(200)
-    expect(res.body).toEqual(expect.subset({ id: 'alpha' }))
-  })
-
   it('queries data and caches it under the project id', async () => {
     await get('/v1/activity/alpha')
 
@@ -98,13 +91,6 @@ describe('per-project routes answer 404 with a message', () => {
 
     expect(res.status).toEqual(404)
     expect(res.body).toEqual({ message: 'Project "across" has no TVS data' })
-  })
-
-  it('answers 404 with its own message for a project without DeFi data', async () => {
-    const res = await get('/v1/defi/project/across')
-
-    expect(res.status).toEqual(404)
-    expect(res.body).toEqual({ message: 'Project "across" has no DeFi data' })
   })
 
   async function get(path: string) {

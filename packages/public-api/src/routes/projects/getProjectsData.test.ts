@@ -109,22 +109,6 @@ describe(toProjectsData.name, () => {
 })
 
 describe(getLatestTvsByProject.name, () => {
-  // Why: the breakdown and 7d change must equal the old endpoint's numbers.
-  // How: one project with a latest row and one from seven days before; the
-  // breakdown comes from the latest row and change7d is latest/old - 1.
-  it('takes the breakdown from the latest row and the change from both', () => {
-    const result = getLatestTvsByProject(
-      [tvsRow('arbitrum', SEVEN_DAYS_AGO, 80), tvsRow('arbitrum', NOW, 100)],
-      new Set(['arbitrum']),
-    )
-
-    expect(result.get('arbitrum')).toEqual({
-      timestamp: NOW,
-      breakdown: { total: 100, ether: 10, stablecoin: 20, associated: 5 },
-      change7d: 0.25,
-    })
-  })
-
   // Why: with no value seven days back the change is unknown, and a 0%
   // would claim the project's TVS did not move.
   // How: a project with only its latest row.

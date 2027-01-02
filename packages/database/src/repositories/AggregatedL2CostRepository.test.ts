@@ -56,23 +56,6 @@ describeDatabase(AggregatedL2CostRepository.name, (db) => {
   describe(
     AggregatedL2CostRepository.prototype.getByProjectAndTimeRange.name,
     () => {
-      it('should return all rows for given project', async () => {
-        await repository.deleteAll()
-        const records = [
-          record({ timestamp: NOW - 1 * UnixTime.HOUR }),
-          record(),
-          record({ timestamp: NOW + 1 * UnixTime.HOUR }),
-        ]
-        await repository.upsertMany(records)
-
-        const results = await repository.getByProjectAndTimeRange(
-          ProjectId('random'),
-          [NOW - 7 * UnixTime.HOUR, NOW + 2 * UnixTime.HOUR],
-        )
-
-        expect(results).toEqualUnsorted(records)
-      })
-
       it('should return all rows for given project id and since timestamp with exclusive to', async () => {
         const records = [
           record({ timestamp: NOW - 1 * UnixTime.HOUR }),

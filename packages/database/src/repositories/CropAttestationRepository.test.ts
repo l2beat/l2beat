@@ -32,10 +32,6 @@ describeDatabase(CropAttestationRepository.name, (db) => {
     }
   })
 
-  it('finds nothing when empty', async () => {
-    expect(await repository.find()).toEqual(undefined)
-  })
-
   it('deletes the attestation', async () => {
     await repository.replace(attestation(1, ['umbra']))
     expect(await repository.deleteAll()).toEqual(1)

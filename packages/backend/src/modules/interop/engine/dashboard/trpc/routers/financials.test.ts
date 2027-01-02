@@ -40,7 +40,9 @@ describe(createFinancialsRouter.name, () => {
     it('rejects an inverted time range', async () => {
       const caller = createCaller(mockObject<Database>({}))
 
-      await expect(caller.transfers({ from: 200, to: 100 })).toBeRejected()
+      await expect(caller.transfers({ from: 200, to: 100 })).toBeRejectedWith(
+        'from must not be after to',
+      )
     })
 
     it('queries transfers and stats with a normalized filter', async () => {

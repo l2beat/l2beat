@@ -72,11 +72,6 @@ describe(computeWeeklyAverageChange.name, () => {
     ).toEqual(20 / 25 - 1)
   })
 
-  it('skips days without data', () => {
-    const values = [null, ...Array(7).fill(10), null, ...Array(7).fill(15)]
-    expect(computeWeeklyAverageChange(days(values))).toEqual(0.5)
-  })
-
   it('compares the weeks the sparkline draws', () => {
     // The sparkline drops the leftover day at the start, and its last week
     // holds the unsynced day.

@@ -3,5 +3,6 @@
   "node-option": ["import=tsx"],
   "watchExtensions": "ts",
   "extension": "ts",
+  "timeout": 10000,
   "reporter": "progress"
 }

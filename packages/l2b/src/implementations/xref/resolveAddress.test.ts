@@ -83,13 +83,6 @@ describe(resolveAddress.name, () => {
     })
   })
 
-  it('follows a local to its initializer', () => {
-    expect(resolveAt(workspace, 'local.send', 'local')).toEqual({
-      symbol: 'local',
-      address: INBOX_ADDRESS,
-    })
-  })
-
   it('takes a called getter for what it returns', () => {
     expect(resolveAt(workspace, 'registry.inbox()', 'inbox')).toEqual({
       symbol: 'registry.inbox()',

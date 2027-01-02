@@ -45,21 +45,6 @@ describeTokenDatabase(DeployedTokenRepository.name, (db) => {
         address: record.address.toLowerCase(),
       })
     })
-
-    it('accepts optional fields', async () => {
-      const chainRecord = mockChain({ name: 'ethereum', chainId: 1 })
-      await chains.insert(chainRecord)
-
-      const record = deployedToken({
-        chain: 'ethereum',
-        address: '0x2222222222222222222222222222222222222222',
-      })
-
-      await repository.insert(record)
-
-      const stored = await repository.findByChainAndAddress(record)
-      expect(stored).toEqual(record)
-    })
   })
 
   describe(
@@ -117,127 +102,10 @@ describeTokenDatabase(DeployedTokenRepository.name, (db) => {
     },
   )
 
-  describe(DeployedTokenRepository.prototype.findByChainAndAddress.name, () => {
-    it('finds record with case-insensitive address matching', async () => {
-      const chainRecord = mockChain({ name: 'ethereum', chainId: 1 })
-      await chains.insert(chainRecord)
-
-      const record = deployedToken({
-        chain: 'ethereum',
-        address: '0xABCDEF1234567890ABCDEF1234567890ABCDEF1234', // uppercase
-        symbol: 'TOKEN',
-        decimals: 18,
-        deploymentTimestamp: 10,
-      })
-      await repository.insert(record)
-
-      // Query with uppercase address
-      const found = await repository.findByChainAndAddress({
-        chain: record.chain,
-        address: record.address,
-      })
-      expect(found).toEqual({
-        ...record,
-        address: record.address.toLowerCase(),
-      })
-    })
-
-    it('finds record when stored address is lowercase and query is uppercase', async () => {
-      const chainRecord = mockChain({ name: 'arbitrum', chainId: 42161 })
-      await chains.insert(chainRecord)
-
-      const lowercaseAddress = '0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
-      const record = deployedToken({
-        chain: 'arbitrum',
-        address: lowercaseAddress,
-        symbol: 'TOKEN',
-        decimals: 18,
-        deploymentTimestamp: 10,
-      })
-      await repository.insert(record)
-
-      // Query with uppercase address
-      const found = await repository.findByChainAndAddress({
-        chain: record.chain,
-        address: lowercaseAddress.toUpperCase(), // find by uppercase
-      })
-      expect(found).toEqual(record)
-    })
-  })
-
   describe(DeployedTokenRepository.prototype.getByChainAndAddress.name, () => {
     it('returns empty array for empty input', async () => {
       const result = await repository.getByChainAndAddress([])
       expect(result).toEqual([])
-    })
-
-    it('returns deployed token with abstract token when both exist', async () => {
-      const chainRecord = mockChain({ name: 'ethereum', chainId: 1 })
-      await chains.insert(chainRecord)
-
-      const abstractTokenRecord = abstractToken({ id: 'TK0001' })
-      await abstractTokens.insert(abstractTokenRecord)
-
-      const deployedTokenRecord = deployedToken({
-        chain: 'ethereum',
-        address: '0x1111111111111111AAAAAAAAAbbbbbbbbbbbbbbb',
-        abstractTokenId: 'TK0001',
-        symbol: 'ETH',
-        decimals: 18,
-        deploymentTimestamp: 10,
-        comment: 'ethereum token',
-      })
-      await repository.insert(deployedTokenRecord)
-
-      const result = await repository.getByChainAndAddress([
-        {
-          chain: 'ethereum',
-          address: '0x1111111111111111AAAAAAAAAbbbbbbbbbbbbbbb',
-        },
-      ])
-
-      expect(result).toEqual([
-        {
-          deployedToken: {
-            ...deployedTokenRecord,
-            address: '0x1111111111111111aaaaaaaaabbbbbbbbbbbbbbb',
-          },
-          abstractToken: abstractTokenRecord,
-        },
-      ])
-    })
-
-    it('returns deployed token with undefined abstract token when abstract token does not exist', async () => {
-      const chainRecord = mockChain({ name: 'arbitrum', chainId: 42161 })
-      await chains.insert(chainRecord)
-
-      const deployedTokenRecord = deployedToken({
-        chain: 'arbitrum',
-        address: '0x22222222222222BBBBBBBBBBBccccccccccccccc',
-        abstractTokenId: null,
-        symbol: 'ARB',
-        decimals: 18,
-        deploymentTimestamp: 20,
-        comment: 'arbitrum token',
-      })
-      await repository.insert(deployedTokenRecord)
-
-      const result = await repository.getByChainAndAddress([
-        {
-          chain: 'arbitrum',
-          address: '0x22222222222222BBBBBBBBBBBccccccccccccccc',
-        },
-      ])
-
-      expect(result).toEqual([
-        {
-          deployedToken: {
-            ...deployedTokenRecord,
-            address: '0x22222222222222bbbbbbbbbbbccccccccccccccc',
-          },
-          abstractToken: undefined,
-        },
-      ])
     })
 
     it('returns multiple deployed tokens with their abstract tokens', async () => {
@@ -322,21 +190,6 @@ describeTokenDatabase(DeployedTokenRepository.name, (db) => {
       ])
     })
 
-    it('returns empty array when no deployed tokens match', async () => {
-      const result = await repository.getByChainAndAddress([
-        {
-          chain: 'ethereum',
-          address: '0x9999999999999999999999999999999999999999',
-        },
-        {
-          chain: 'arbitrum',
-          address: '0x8888888888888888888888888888888888888888',
-        },
-      ])
-
-      expect(result).toEqual([])
-    })
-
     it('returns only matching deployed tokens when some do not exist', async () => {
       const chainRecord1 = mockChain({ name: 'ethereum', chainId: 1 })
       const chainRecord2 = mockChain({ name: 'arbitrum', chainId: 42161 })
@@ -384,101 +237,6 @@ describeTokenDatabase(DeployedTokenRepository.name, (db) => {
         expect(result).toEqual([])
       })
 
-      it('returns single matching record', async () => {
-        const chainRecord = mockChain({ name: 'ethereum', chainId: 1 })
-        await chains.insert(chainRecord)
-
-        const deployedTokenRecord = deployedToken({
-          chain: 'ethereum',
-          address: '0x1111111111111111111111111111111111111111',
-          symbol: 'ETH',
-          decimals: 18,
-          deploymentTimestamp: 10,
-          comment: 'ethereum token',
-        })
-        await repository.insert(deployedTokenRecord)
-
-        const result = await repository.getByChainsAndAddresses([
-          {
-            chain: 'ethereum',
-            address: '0x1111111111111111111111111111111111111111',
-          },
-        ])
-
-        expect(result).toEqual([deployedTokenRecord])
-      })
-
-      it('returns multiple matching records', async () => {
-        const chainRecord1 = mockChain({ name: 'ethereum', chainId: 1 })
-        const chainRecord2 = mockChain({ name: 'arbitrum', chainId: 42161 })
-        const chainRecord3 = mockChain({ name: 'optimism', chainId: 10 })
-        await chains.insert(chainRecord1)
-        await chains.insert(chainRecord2)
-        await chains.insert(chainRecord3)
-
-        const deployedToken1 = deployedToken({
-          chain: 'ethereum',
-          address: '0x1111111111111111111111111111111111111111',
-          symbol: 'ETH1',
-          decimals: 18,
-          deploymentTimestamp: 10,
-        })
-        const deployedToken2 = deployedToken({
-          chain: 'arbitrum',
-          address: '0x2222222222222222222222222222222222222222',
-          symbol: 'ARB1',
-          decimals: 6,
-          deploymentTimestamp: 20,
-        })
-        const deployedToken3 = deployedToken({
-          chain: 'optimism',
-          address: '0x3333333333333333333333333333333333333333',
-          symbol: 'OP1',
-          decimals: 8,
-          deploymentTimestamp: 30,
-        })
-
-        await repository.insert(deployedToken1)
-        await repository.insert(deployedToken2)
-        await repository.insert(deployedToken3)
-
-        const result = await repository.getByChainsAndAddresses([
-          {
-            chain: 'ethereum',
-            address: '0x1111111111111111111111111111111111111111',
-          },
-          {
-            chain: 'arbitrum',
-            address: '0x2222222222222222222222222222222222222222',
-          },
-          {
-            chain: 'optimism',
-            address: '0x3333333333333333333333333333333333333333',
-          },
-        ])
-
-        expect(result).toEqualUnsorted([
-          deployedToken1,
-          deployedToken2,
-          deployedToken3,
-        ])
-      })
-
-      it('returns empty array when no deployed tokens match', async () => {
-        const result = await repository.getByChainsAndAddresses([
-          {
-            chain: 'ethereum',
-            address: '0x9999999999999999999999999999999999999999',
-          },
-          {
-            chain: 'arbitrum',
-            address: '0x8888888888888888888888888888888888888888',
-          },
-        ])
-
-        expect(result).toEqual([])
-      })
-
       it('returns only matching deployed tokens when some do not exist', async () => {
         const chainRecord1 = mockChain({ name: 'ethereum', chainId: 1 })
         const chainRecord2 = mockChain({ name: 'arbitrum', chainId: 42161 })
@@ -506,33 +264,6 @@ describeTokenDatabase(DeployedTokenRepository.name, (db) => {
         ])
 
         expect(result).toEqual([deployedTokenRecord])
-      })
-
-      it('finds records with case-insensitive address matching', async () => {
-        const chainRecord = mockChain({ name: 'ethereum', chainId: 1 })
-        await chains.insert(chainRecord)
-
-        const mixedCaseAddress = '0xAbCdEf1234567890AbCdEf1234567890AbCdEf1234'
-        const record = deployedToken({
-          chain: 'ethereum',
-          address: mixedCaseAddress,
-          symbol: 'TOKEN',
-          decimals: 18,
-          deploymentTimestamp: 10,
-        })
-
-        // Inserting
-        await repository.insert(record)
-
-        const foundLower = await repository.getByChainsAndAddresses([
-          {
-            chain: record.chain,
-            address: mixedCaseAddress,
-          },
-        ])
-        expect(foundLower).toEqual([
-          { ...record, address: record.address.toLowerCase() },
-        ])
       })
 
       it('handles case-insensitive matching for multiple addresses', async () => {

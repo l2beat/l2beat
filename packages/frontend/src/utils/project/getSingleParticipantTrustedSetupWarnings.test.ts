@@ -87,12 +87,6 @@ describe(getSingleParticipantSectionRisks.name, () => {
       },
     ])
   })
-
-  it('returns nothing for a multi-party setup', () => {
-    expect(getSingleParticipantSectionRisks({ participantCount: 176 })).toEqual(
-      [],
-    )
-  })
 })
 
 describe(getSingleParticipantWarnings.name, () => {

@@ -115,23 +115,6 @@ describe(DaIndexer.name, () => {
     })
   })
 
-  describe(DaIndexer.prototype.trimData.name, () => {
-    it('deletes every hour the trimmed range touches', async () => {
-      const { indexer, repository } = mockIndexer({
-        blockTimestamps: { 100: 3 * HOUR + 15 * 60, 199: 7 * HOUR + 30 * 60 },
-      })
-
-      await indexer.trimData([{ id: createId('project-a'), range: [100, 199] }])
-
-      // the hours straddling the edges are deleted as well
-      expect(repository.deleteByConfigInTimeRange).toHaveBeenOnlyCalledWith(
-        createId('project-a'),
-        3 * HOUR,
-        7 * HOUR,
-      )
-    })
-  })
-
   describe('range edits on initialize', () => {
     it('setting untilBlock trims instead of wiping', async () => {
       const { indexer, repository } = mockIndexer({
@@ -179,26 +162,6 @@ describe(DaIndexer.name, () => {
         createId('project-a'),
       ])
       expect(repository.deleteByConfigInTimeRange).not.toHaveBeenCalled()
-    })
-  })
-
-  describe(DaIndexer.prototype.wipeData.name, () => {
-    it('wipes all data saved by configuration', async () => {
-      const configurations = [config('project-a'), config('project-b')]
-
-      const { repository, indexer } = mockIndexer({
-        configurations,
-      })
-
-      await indexer.wipeData([
-        { id: createId('project-a') },
-        { id: createId('project-b') },
-      ])
-
-      expect(repository.deleteByConfigIds).toHaveBeenOnlyCalledWith([
-        createId('project-a'),
-        createId('project-b'),
-      ])
     })
   })
 

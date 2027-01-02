@@ -1,7 +1,8 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { expect, test } from 'playwright/test'
+import { expect } from 'playwright/test'
 import { lowerOf } from '../blobs-perf/blobsPage'
+import { test } from '../webkit'
 
 /**
  * Ratchet for Safari animating /blobs as a block lands. A number counting up
@@ -18,8 +19,6 @@ import { lowerOf } from '../blobs-perf/blobsPage'
  * Lower a ceiling by running with UPDATE_CEILINGS=1, which rewrites
  * layerCeilings.json from the current run plus the margin below.
  */
-test.use({ browserName: 'webkit' })
-
 const CEILINGS_FILE = join(__dirname, 'layerCeilings.json')
 
 // a block landing adds rows to the posters table, and each row a few layers

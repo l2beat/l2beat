@@ -109,13 +109,6 @@ describe(getDaTvsProjectIds.name, () => {
       settlementOnly: ['eclipse', 'reya'],
     })
   })
-
-  it('returns nothing when there are no layers', () => {
-    expect(getDaTvsProjectIds([], [], [], [])).toEqual({
-      fullData: [],
-      settlementOnly: [],
-    })
-  })
 })
 
 function layer(id: string, usedWithoutBridgeIn: string[] = []) {

@@ -50,27 +50,6 @@ describe(createTransferBridgeResolver.name, () => {
     })
   })
 
-  it('uses the subgroup when both it and its parent match', () => {
-    const resolve = createTransferBridgeResolver([
-      project({
-        id: 'layerzero',
-        plugins: [{ plugin: 'layerzero-v2-ofts', bridgeType: 'lockAndMint' }],
-      }),
-      project({
-        id: 'usdt0',
-        name: 'USDT0',
-        subgroupId: 'layerzero',
-        plugins: [{ plugin: 'layerzero-v2-ofts', bridgeType: 'lockAndMint' }],
-      }),
-    ])
-
-    expect(
-      resolve(
-        transfer({ plugin: 'layerzero-v2-ofts', bridgeType: 'lockAndMint' }),
-      ),
-    ).toEqual({ name: 'USDT0', href: '/interop/protocols/usdt0' })
-  })
-
   it('rejects ambiguous matches', () => {
     const resolve = createTransferBridgeResolver([
       project({

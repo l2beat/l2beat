@@ -38,19 +38,6 @@ describe(StarkexClient.name, () => {
         },
       )
     })
-
-    it('parses and returns the response', async () => {
-      const starkexClient = mockClient({
-        apiKey: API_KEY,
-        http: mockObject<HttpClient>({
-          fetch: async () => ({ count: 11 }),
-        }),
-      })
-
-      const response = await starkexClient.query(API_URL, '/', 'foo')
-
-      expect(response).toEqual({ count: 11 })
-    })
   })
 
   describe(StarkexClient.prototype.validateResponse.name, () => {

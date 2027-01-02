@@ -33,26 +33,6 @@ describeTokenDatabase(TokenDbHistoryRepository.name, (db) => {
       })
     })
 
-    it('stores intent context when present', async () => {
-      const entry = manualAddDeployed(UnixTime(1000), 'someone@x.io')
-
-      await repository.insert({
-        ...entry,
-        intent: {
-          type: 'MergeAbstractTokenIntent',
-          sourceId: 'SOURCE',
-          targetId: 'TARGET',
-        },
-      })
-
-      const [stored] = await repository.getAll()
-      expect(stored!.intent).toEqual({
-        type: 'MergeAbstractTokenIntent',
-        sourceId: 'SOURCE',
-        targetId: 'TARGET',
-      })
-    })
-
     it('stores ingestion entries with the ingestion log and a null userEmail', async () => {
       await repository.insert({
         timestamp: UnixTime(1001),

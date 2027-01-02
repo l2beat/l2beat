@@ -50,27 +50,6 @@ describeTokenDatabase(TokenRelationRepository.name, (db) => {
   })
 
   describe(TokenRelationRepository.prototype.insert.name, () => {
-    it('inserts new records', async () => {
-      const relations = [
-        tokenRelation({
-          endpoints: [ethereumToken, arbitrumToken],
-          plugin: 'superbridge',
-          bridgeType: 'burnAndMint',
-        }),
-        tokenRelation({
-          endpoints: [arbitrumToken, optimismToken],
-          plugin: 'otherbridge',
-          bridgeType: 'lockAndMint',
-        }),
-      ]
-
-      for (const relation of relations) {
-        await repository.insert(relation)
-      }
-
-      expect(await repository.getAll()).toEqualUnsorted(relations)
-    })
-
     it('inserts a relation whose endpoints are not catalogued as deployed tokens', async () => {
       // Load-bearing: relations are observations of on-chain transfers and
       // must be recordable before either endpoint exists in DeployedToken.

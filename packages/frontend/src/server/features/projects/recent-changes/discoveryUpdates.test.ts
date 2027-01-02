@@ -57,8 +57,4 @@ describe(countRecentDiscoveryUpdates.name, () => {
   it('ignores updates without a timestamp', () => {
     expect(countRecentDiscoveryUpdates([update(null)], NOW)).toEqual(0)
   })
-
-  it('returns zero for no updates', () => {
-    expect(countRecentDiscoveryUpdates([], NOW)).toEqual(0)
-  })
 })

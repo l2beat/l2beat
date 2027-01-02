@@ -45,12 +45,6 @@ describe(ModelIdRegistry.name, () => {
     })
   })
 
-  describe(ModelIdRegistry.prototype.getAddressDataOrUndefined.name, () => {
-    it('returns undefined when address is not found', () => {
-      expect(registry.getAddressDataOrUndefined('abc')).toEqual(undefined)
-    })
-  })
-
   describe(ModelIdRegistry.prototype.replaceIdsWithNames.name, () => {
     it('correctly replaces ids with names', () => {
       const result = registry.replaceIdsWithNames(

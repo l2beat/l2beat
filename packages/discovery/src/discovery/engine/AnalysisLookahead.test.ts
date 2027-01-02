@@ -160,7 +160,10 @@ describe(AnalysisLookahead.name, () => {
     const graph = fakeAnalyzer({})
     const lookahead = new AnalysisLookahead(config(), graph.analyze)
 
-    lookahead.followAhead({ ...EMPTY_ANALYZED_EOA, address: A }, 1)
+    lookahead.followAhead(
+      { ...EMPTY_ANALYZED_EOA, address: A, relatives: { [B]: new Set() } },
+      1,
+    )
     await graph.settled()
 
     expect(graph.asked).toEqual([])

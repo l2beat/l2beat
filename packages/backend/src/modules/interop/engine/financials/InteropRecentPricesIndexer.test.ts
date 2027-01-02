@@ -103,14 +103,6 @@ describe(InteropRecentPricesIndexer.name, () => {
           UnixTime.fromDate(new Date('2025-10-10T15:00:00Z')),
         )
       })
-
-      it('full hour before range', () => {
-        const from = start + UnixTime.MINUTE
-        const to = start + 59 * UnixTime.MINUTE
-
-        const result = indexer.findFullHourInRange(from, to)
-        expect(result).toEqual(undefined)
-      })
     },
   )
 

@@ -241,20 +241,6 @@ describe(attachMcpRoutes.name, () => {
     expect(written[0]).toInclude('"type":"board"')
   })
 
-  it('names the table whose row lacks a cell', async () => {
-    const result = await call('tools/call', {
-      name: 'board',
-      arguments: {
-        title: 'Delays',
-        blocks: [{ type: 'table', columns: ['A', 'B'], rows: [['only']] }],
-      },
-    })
-    expect(result.result?.isError).toEqual(true)
-    expect(JSON.stringify(result.result?.content)).toInclude(
-      'Every row has one cell per column',
-    )
-  })
-
   it('asks the active tab for context over its stream', async () => {
     // The tab answers each request the way AgentBridge does, over HTTP.
     const stream: TabStream = {

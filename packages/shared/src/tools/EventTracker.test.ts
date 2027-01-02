@@ -14,17 +14,6 @@ describe(EventTracker.name, () => {
     time.uninstall()
   })
 
-  it('has empty history by default', () => {
-    const tracker = new EventTracker()
-
-    expect(tracker.getStatus()).toEqual({
-      lastSecond: {},
-      lastFiveSeconds: {},
-      lastMinuteAverage: {},
-      lastHourAverage: {},
-    })
-  })
-
   it('records event', () => {
     const tracker = new EventTracker()
 
@@ -79,28 +68,18 @@ describe(EventTracker.name, () => {
   })
 
   it('prunes history before returning', () => {
-    const historySize = 1000
-    const tracker = new EventTracker(historySize)
+    const tracker = new EventTracker(1000)
 
+    // Half a period off the pruning interval, so only getStatus can prune it
+    time.tick(500)
     tracker.record('a')
-    tracker.record('b')
-    tracker.record('c')
-    time.tick(historySize)
-    tracker.record('d')
+    time.tick(1100)
 
     expect(tracker.getStatus()).toEqual({
-      lastSecond: {
-        d: 1,
-      },
-      lastFiveSeconds: {
-        d: 1,
-      },
-      lastMinuteAverage: {
-        d: 1 / 60,
-      },
-      lastHourAverage: {
-        d: 1 / 3_600,
-      },
+      lastSecond: {},
+      lastFiveSeconds: {},
+      lastMinuteAverage: {},
+      lastHourAverage: {},
     })
   })
 

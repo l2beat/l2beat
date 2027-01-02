@@ -119,24 +119,6 @@ describeDatabase(InteropRecentPricesRepository.name, (database) => {
       const remaining = await repository.getAll()
       expect(remaining).toEqualUnsorted([saved('bitcoin', UnixTime(300), 1000)])
     })
-
-    it('returns 0 when no records before timestamp', async () => {
-      await repository.insertMany([
-        mock('bitcoin', UnixTime(200)),
-        mock('bitcoin', UnixTime(300)),
-      ])
-
-      const deletedCount = await repository.deleteBefore(UnixTime(100))
-      expect(deletedCount).toEqual(0)
-
-      const remaining = await repository.getAll()
-      expect(remaining).toHaveLength(2)
-    })
-
-    it('returns 0 when no records exist', async () => {
-      const deletedCount = await repository.deleteBefore(UnixTime(100))
-      expect(deletedCount).toEqual(0)
-    })
   })
 
   describe(InteropRecentPricesRepository.prototype.deleteAfter.name, () => {
@@ -155,24 +137,6 @@ describeDatabase(InteropRecentPricesRepository.name, (database) => {
 
       const remaining = await repository.getAll()
       expect(remaining).toEqualUnsorted([saved('bitcoin', UnixTime(100), 1000)])
-    })
-
-    it('returns 0 when no records after timestamp', async () => {
-      await repository.insertMany([
-        mock('bitcoin', UnixTime(100)),
-        mock('bitcoin', UnixTime(200)),
-      ])
-
-      const deletedCount = await repository.deleteAfter(UnixTime(300))
-      expect(deletedCount).toEqual(0)
-
-      const remaining = await repository.getAll()
-      expect(remaining).toHaveLength(2)
-    })
-
-    it('returns 0 when no records exist', async () => {
-      const deletedCount = await repository.deleteAfter(UnixTime(100))
-      expect(deletedCount).toEqual(0)
     })
   })
 

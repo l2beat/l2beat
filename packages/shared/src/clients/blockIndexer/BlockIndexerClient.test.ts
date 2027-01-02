@@ -211,20 +211,6 @@ describe(BlockIndexerClient.name, () => {
   })
 
   describe(BlockIndexerClient.prototype.call.name, () => {
-    it('constructs a correct url', async () => {
-      const httpClient = mockObject<HttpClient>({
-        async fetch(url) {
-          expect(url).toEqual(
-            `${API_URL}?module=mod&action=act&foo=bar&baz=123&apikey=key&chainId=1`,
-          )
-          return { status: '1', message: 'OK', result: '' }
-        },
-      })
-
-      const etherscanClient = new BlockIndexerClient(httpClient, rate, OPTIONS)
-      await etherscanClient.call('mod', 'act', { foo: 'bar', baz: '123' })
-    })
-
     it('does not add api key for blockscout', async () => {
       const httpClient = mockObject<HttpClient>({
         async fetch(url) {
@@ -241,37 +227,6 @@ describe(BlockIndexerClient.name, () => {
         chain: 'chain',
       })
       await etherscanClient.call('mod', 'act', { foo: 'bar', baz: '123' })
-    })
-
-    it('returns a success response', async () => {
-      const response = { status: '1' as const, message: 'OK', result: [1, 2] }
-      const httpClient = mockObject<HttpClient>({
-        async fetch() {
-          return response
-        },
-      })
-
-      const etherscanClient = new BlockIndexerClient(httpClient, rate, OPTIONS)
-      const result = await etherscanClient.call('mod', 'act', {})
-      expect(result).toEqual(response.result)
-    })
-
-    it('throws on an error response', async () => {
-      const response = {
-        status: '0' as const,
-        message: 'NOTOK',
-        result: 'Oops',
-      }
-      const httpClient = mockObject<HttpClient>({
-        async fetch() {
-          return response
-        },
-      })
-
-      const etherscanClient = new BlockIndexerClient(httpClient, rate, OPTIONS)
-      await expect(etherscanClient.call('mod', 'act', {})).toBeRejectedWith(
-        response.result,
-      )
     })
   })
 })

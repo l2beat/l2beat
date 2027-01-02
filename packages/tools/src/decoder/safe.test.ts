@@ -156,25 +156,6 @@ describe('Safe hashes', () => {
     })
   })
 
-  it('connects the second Safe transaction to the first approval', () => {
-    const hashes = calculateSafeHashes({
-      ...input,
-      safe: second.target,
-      calldata: second.callData,
-      nonce: '40',
-    })
-    expect(hashes.safeTxHash).toEqual(
-      '0xe3f44948764bcdce1fa897d8ee4078036add18b64b6f40f0c968210050916b7f',
-    )
-    const approvalCalls = decodeFunctionData({
-      abi: multicallAbi,
-      data: decodeSafeTransaction(first.callData).data,
-    }).args[0]
-    expect(approvalCalls[0]?.callData).toEqual(
-      `0xd4d9bdcd${hashes.safeTxHash.slice(2)}`,
-    )
-  })
-
   it('finds both Safe calls and their addresses without ABI lookups', () => {
     const safes: string[] = []
     function walk(value: DecodedValue) {

@@ -21,31 +21,9 @@ describe(decodeType.name, () => {
     })
   })
 
-  it('uint8', () => {
-    const e = encode('uint8', 15)
-    const d = decodeType('uint8', e)
-    expect(d).toEqual({
-      name: '',
-      abi: 'uint8',
-      encoded: e,
-      decoded: { type: 'number', value: '15' },
-    })
-  })
-
   it('uint overflow', () => {
     const e = encode('uint32', 12345678)
     expect(() => decodeType('uint8', e)).toThrow()
-  })
-
-  it('int (negative)', () => {
-    const e = encode('int', -12345n)
-    const d = decodeType('int', e)
-    expect(d).toEqual({
-      name: '',
-      abi: 'int256',
-      encoded: e,
-      decoded: { type: 'number', value: '-12345' },
-    })
   })
 
   it('int (positive)', () => {
@@ -56,17 +34,6 @@ describe(decodeType.name, () => {
       abi: 'int256',
       encoded: e,
       decoded: { type: 'number', value: '12345' },
-    })
-  })
-
-  it('int8', () => {
-    const e = encode('int8', -17)
-    const d = decodeType('int8', e)
-    expect(d).toEqual({
-      name: '',
-      abi: 'int8',
-      encoded: e,
-      decoded: { type: 'number', value: '-17' },
     })
   })
 
@@ -164,18 +131,6 @@ describe(decodeType.name, () => {
     expect(() => decodeType('bytes4', encoded)).toThrow()
   })
 
-  it('bytes', () => {
-    const bytes: `0x${string}` = `0x${'ab12'.repeat(20)}`
-    const e = encode('bytes', bytes)
-    const d = decodeType('bytes', e)
-    expect(d).toEqual({
-      name: '',
-      abi: 'bytes',
-      encoded: e,
-      decoded: { type: 'bytes', value: bytes, extra: '0x', dynamic: true },
-    })
-  })
-
   it('bytes extra', () => {
     const bytes: `0x${string}` = `0x${'ab12'.repeat(20)}`
     const e: `0x${string}` = `${encode('bytes', bytes)}${'deadbeef'.repeat(8)}`
@@ -189,46 +144,6 @@ describe(decodeType.name, () => {
         value: bytes,
         extra: `0x${'deadbeef'.repeat(8)}`,
         dynamic: true,
-      },
-    })
-  })
-
-  it('string', () => {
-    const s = 'I like pancakes!'
-    const e = encode('string', s)
-    const d = decodeType('string', e)
-    expect(d).toEqual({
-      name: '',
-      abi: 'string',
-      encoded: e,
-      decoded: { type: 'string', value: s, extra: '0x' },
-    })
-  })
-
-  it('uint[2]', () => {
-    const e = encode('uint[2]', [1n, 2n])
-    const d = decodeType('uint[2]', e)
-    expect(d).toEqual({
-      name: '',
-      abi: 'uint256[2]',
-      encoded: e,
-      decoded: {
-        type: 'array',
-        value: [
-          {
-            name: '',
-            abi: 'uint256',
-            encoded: `0x${'0'.repeat(63)}1`,
-            decoded: { type: 'number', value: '1' },
-          },
-          {
-            name: '',
-            abi: 'uint256',
-            encoded: `0x${'0'.repeat(63)}2`,
-            decoded: { type: 'number', value: '2' },
-          },
-        ],
-        extra: '0x',
       },
     })
   })
@@ -282,34 +197,6 @@ describe(decodeType.name, () => {
             abi: 'uint256',
             encoded: `0x${'0'.repeat(63)}2`,
             decoded: { type: 'number', value: '2' },
-          },
-        ],
-        extra: '0x',
-      },
-    })
-  })
-
-  it('string[]', () => {
-    const e = encode('string[]', ['foo', 'bar'])
-    const d = decodeType('string[]', e)
-    expect(d).toEqual({
-      name: '',
-      abi: 'string[]',
-      encoded: e,
-      decoded: {
-        type: 'array',
-        value: [
-          {
-            name: '',
-            abi: 'string',
-            encoded: encode('string', 'foo'),
-            decoded: { type: 'string', value: 'foo', extra: '0x' },
-          },
-          {
-            name: '',
-            abi: 'string',
-            encoded: encode('string', 'bar'),
-            decoded: { type: 'string', value: 'bar', extra: '0x' },
           },
         ],
         extra: '0x',

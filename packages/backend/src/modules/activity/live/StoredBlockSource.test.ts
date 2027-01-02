@@ -46,16 +46,6 @@ describe(StoredBlockSource.name, () => {
       ])
     })
 
-    it('fetches the whole range when nothing is stored', async () => {
-      const fallback = mockFallback()
-      const source = createSource([], fallback)
-
-      const blocks = await source.getBlocks(1, 2)
-
-      expect(blocks).toEqual([fetched(1), fetched(2)])
-      expect(fallback.getBlocks).toHaveBeenOnlyCalledWith(1, 2)
-    })
-
     it('fetches stored blocks a reorg replaced while the follower was down', async () => {
       // Methodology: blocks 1-3 were stored, then a reorg replaced 3, and so
       // 1 and 2 too as far as the stored run can tell

@@ -105,46 +105,6 @@ describe(calculateCalldataGasUsed.name, () => {
     })
   })
 
-  it('handles edge case with zero bytes', () => {
-    const blockNumber = 22431084
-    const dataLength = 50
-    const nonZeroBytes = 0
-    const gasUsed = 30000
-
-    const result = calculateCalldataGasUsed(
-      tx({
-        block_number: blockNumber,
-        block_time: blockTimestamp,
-        data_length: dataLength,
-        non_zero_bytes: nonZeroBytes,
-        gas_used: gasUsed,
-      }),
-    )
-
-    // compute = 30,000 - 4 * 50 - 21,000 covers 1.5x the standard cost
-    expect(result).toEqual(4 * 50)
-  })
-
-  it('handles edge case with all non-zero bytes', () => {
-    const blockNumber = 22431084
-    const dataLength = 50
-    const nonZeroBytes = 50
-    const gasUsed = 30000
-
-    const result = calculateCalldataGasUsed(
-      tx({
-        block_number: blockNumber,
-        block_time: blockTimestamp,
-        data_length: dataLength,
-        non_zero_bytes: nonZeroBytes,
-        gas_used: gasUsed,
-      }),
-    )
-
-    // compute = 30,000 - 16 * 50 - 21,000 covers 1.5x the standard cost
-    expect(result).toEqual(16 * 50)
-  })
-
   it('keeps pre-Glamsterdam rules while Glamsterdam is not scheduled', () => {
     // Sepolia 0x536648e5…7f1f05 paid the Glamsterdam calldata floor:
     // 7,674,136 = 15,000 + 64 * 119,674

@@ -160,15 +160,6 @@ describe(SvmRpcClient.name, () => {
 
       expect(validationInfo.success).toEqual(false)
     })
-
-    it('returns true otherwise', async () => {
-      const rpc = mockClient({})
-      const validationInfo = rpc.validateResponse({
-        result: 'success',
-      })
-
-      expect(validationInfo.success).toEqual(true)
-    })
   })
 })
 

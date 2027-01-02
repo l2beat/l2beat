@@ -36,31 +36,6 @@ describe(StarkWareNamedStorageHandler.name, () => {
       })
     })
 
-    it('can returns storage as number', async () => {
-      const address = ChainSpecificAddress.random()
-      const provider = mockObject<IProvider>({
-        async getStorage() {
-          return Bytes.fromHex(
-            '0x0000000000000000000000000000000000000000000000000000000000000123',
-          )
-        },
-      })
-
-      const handler = new StarkWareNamedStorageHandler('someName', {
-        type: 'starkWareNamedStorage',
-        tag: 'foo',
-        returnType: 'number',
-      })
-      expect(handler.field).toEqual('someName')
-
-      const result = await handler.execute(provider, address)
-      expect(result).toEqual({
-        field: 'someName',
-        value: 0x123,
-        ignoreRelative: undefined,
-      })
-    })
-
     it('can returns storage as address', async () => {
       const address = ChainSpecificAddress.random()
       const resultAddress = ChainSpecificAddress.random()

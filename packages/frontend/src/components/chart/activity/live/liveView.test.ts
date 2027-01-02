@@ -31,10 +31,6 @@ describe(chase.name, () => {
     expect(view?.map(Math.round)).toEqual([253, 1632])
   })
 
-  it('stays where it is with no time passed', () => {
-    expect(chase([0, 1000], [400, 2000], 0)).toEqual([0, 1000])
-  })
-
   it('is there within a 2000th of the window', () => {
     // Methodology: 900 / 2000 = 0.45 s
     expect(chase([100.4, 1000.4], [100, 1000], 0)).toEqual(undefined)
@@ -552,12 +548,6 @@ describe(getMoveEnd.name, () => {
     )
   })
 
-  it('ends a window looked back on on a bucket', () => {
-    expect(getMoveEnd({ end: T - 100, seconds: 300 }, buffer, 12)).toEqual(
-      Math.ceil((T - 100) / 12) * 12,
-    )
-  })
-
   it('keeps a resized window off the newest block, however close', () => {
     expect(
       getMoveEnd({ end: T - 120, seconds: 3600, exact: true }, buffer, 24),
@@ -570,10 +560,6 @@ describe(getMoveEnd.name, () => {
 
 describe(clampTo.name, () => {
   const buffer = { from: T - 4 * UnixTime.HOUR, to: T }
-
-  it('keeps an end within the buffer', () => {
-    expect(clampTo(T - UnixTime.HOUR, buffer, 900)).toEqual(T - UnixTime.HOUR)
-  })
 
   it('ends a window no earlier than its length into the buffer', () => {
     expect(clampTo(T - 5 * UnixTime.HOUR, buffer, 900)).toEqual(

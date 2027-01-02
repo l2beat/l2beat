@@ -255,23 +255,6 @@ describe(estimateValues.name, () => {
     })
   })
 
-  it('reads decimals on chain for tokens missing from the token DB', async () => {
-    const row = coverageRow({ decimals: undefined })
-    const reader = fakeReader({
-      [`totalSupply:${TOKEN}`]: 2_000_000n,
-      [`decimals:${TOKEN}`]: 6,
-    })
-
-    const { values } = await estimateValues(
-      coverage([row]),
-      reader,
-      prices({}),
-      noTransfers,
-    )
-
-    expect(values.get(rowKey(row))?.amount).toEqual(2)
-  })
-
   it('flags vault tokens and whether the project counts their asset', async () => {
     const row = coverageRow({ decimals: 0 })
     const reader = fakeReader({

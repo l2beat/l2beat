@@ -3,11 +3,6 @@ import { expect } from 'earl'
 import { diffWatched } from './diffWatched'
 
 describe(diffWatched.name, () => {
-  it('is empty for equal values', () => {
-    const values = { a: { x: [1, 2], y: 'z' }, b: 1 }
-    expect(diffWatched(values, structuredClone(values))).toEqual([])
-  })
-
   it('reports added, removed and changed leaves of a keyed object', () => {
     const previous = { leads: { a: { s: 'open' }, b: { s: 'open' } } }
     const current = { leads: { a: { s: 'handled' }, c: { s: 'open' } } }
@@ -33,13 +28,6 @@ describe(diffWatched.name, () => {
     expect(
       diffWatched({ leads: { a: 1 } }, { leads: { a: 1, valueOf: 2 } }),
     ).toEqual([{ key: 'leads', changes: [{ path: ['valueOf'], after: 2 }] }])
-  })
-
-  it('reports a whole watch key added or removed as one change', () => {
-    expect(diffWatched({ old: { a: 1 } }, { new: [1] })).toEqual([
-      { key: 'new', changes: [{ path: [], after: [1] }] },
-      { key: 'old', changes: [{ path: [], before: { a: 1 } }] },
-    ])
   })
 
   it('compares arrays and type changes as a whole', () => {

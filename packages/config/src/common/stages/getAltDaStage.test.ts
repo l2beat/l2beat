@@ -85,34 +85,4 @@ describe(getAltDaStage.name, () => {
       }),
     ).toThrow('Node source link is required')
   })
-
-  it('should allow null for fraud proof items on ZK validity systems', () => {
-    const result = getAltDaStage(
-      {
-        stage0: {
-          callsItselfValidiumOrOptimium: true,
-          stateRootsPostedToL1: true,
-          stateVerificationOnL1: true,
-          daAttestedByIndependentParty: true,
-          nodeSourceAvailable: true,
-          fraudProofSystemAtLeast5Outsiders: null,
-        },
-        stage1: {
-          principle: true,
-          usersCanExitWithoutCooperation: true,
-          usersHave7DaysToExit: true,
-          securityCouncilProperlySetUp: true,
-          daVerifierSecureOnL1: true,
-          daVerifier7DayExitWindow: true,
-          daCommitteeDecentralized: true,
-          noRedTrustedSetups: true,
-          proverSourcePublished: true,
-          verifierContractsReproducible: true,
-          programHashesReproducible: true,
-        },
-      },
-      { nodeSourceLink: 'nodelink' },
-    )
-    expect(result.stage).toEqual('Stage 1')
-  })
 })

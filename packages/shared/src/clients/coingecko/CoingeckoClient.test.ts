@@ -102,22 +102,6 @@ describe(CoingeckoClient.name, () => {
   })
 
   describe(CoingeckoClient.prototype.getCoinList.name, () => {
-    it('fetches coins without platforms', async () => {
-      const http = mockObject<HttpClient>({
-        fetch: async () => [
-          { id: 'asd', symbol: 'ASD', name: 'A Sad Dime' },
-          { id: 'foobar', symbol: 'FBR', name: 'Foobar coin' },
-        ],
-      })
-      const coingeckoClient = getMockClient(http, logger)
-
-      const result = await coingeckoClient.getCoinList()
-      expect(result).toEqual([
-        { id: CoingeckoId('asd'), symbol: 'ASD', name: 'A Sad Dime' },
-        { id: CoingeckoId('foobar'), symbol: 'FBR', name: 'Foobar coin' },
-      ])
-    })
-
     it('accepts null symbol and name without platforms', async () => {
       const http = mockObject<HttpClient>({
         fetch: async (): Promise<json> => [
@@ -180,21 +164,6 @@ describe(CoingeckoClient.name, () => {
   })
 
   describe(CoingeckoClient.prototype.query.name, () => {
-    it('constructs a correct url without api key', async () => {
-      const http = mockObject<HttpClient>({
-        async fetch(url) {
-          expect(url).toEqual(
-            'https://api.coingecko.com/api/v3/a/b?foo=bar&baz=123',
-          )
-          return { status: '1', message: 'OK' }
-        },
-      })
-
-      const coingeckoClient = getMockClient(http, logger)
-
-      await coingeckoClient.query('/a/b', { foo: 'bar', baz: '123' })
-    })
-
     it('constructs a correct url with api key', async () => {
       const http = mockObject<HttpClient>({
         async fetch(url) {

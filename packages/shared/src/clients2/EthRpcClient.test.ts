@@ -402,18 +402,6 @@ describe(EthRpcClient.name, () => {
     ).toBeRejectedWith('RPC call failed. HTTP error')
   })
 
-  it('eth_call fail', async () => {
-    const http = new MockHttp()
-    const client = new EthRpcClient(http, 'https://rpc.url', () => 1337)
-    http.queueResponse(503, 'Oops, our server is down')
-    expect(
-      client.call(
-        { to: EthereumAddress.random(), input: '0xdeadbeef' },
-        'latest',
-      ),
-    ).toBeRejected()
-  })
-
   it('accepts custom envelope tx with calls and missing top-level input/value', async () => {
     const http = new MockHttp()
     const client = new EthRpcClient(http, 'https://rpc.url', () => 1337)

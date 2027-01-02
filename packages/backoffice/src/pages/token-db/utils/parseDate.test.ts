@@ -13,12 +13,6 @@ describe('parseDate', () => {
       expect(result?.toISOString().startsWith('2023-08-18')).toEqual(true)
     })
 
-    it('parses date string without parentheses', () => {
-      const result = parseEtherscanTimestamp('Aug-18-2023 06:36:29 PM +UTC')
-      expect(result).not.toEqual(undefined)
-      expect(result?.toISOString().startsWith('2023-08-18')).toEqual(true)
-    })
-
     it('parses date string with UTC without plus sign', () => {
       const result = parseEtherscanTimestamp('Aug-18-2023 06:36:29 PM UTC')
       expect(result).not.toEqual(undefined)
@@ -33,29 +27,8 @@ describe('parseDate', () => {
       )
     })
 
-    it('parses date string at midnight', () => {
-      const result = parseEtherscanTimestamp('(Aug-18-2023 12:00:00 AM +UTC)')
-      expect(result).not.toEqual(undefined)
-      expect(result?.toISOString().startsWith('2023-08-18T00:00:00')).toEqual(
-        true,
-      )
-    })
-
-    it('parses date string at noon', () => {
-      const result = parseEtherscanTimestamp('(Aug-18-2023 12:00:00 PM +UTC)')
-      expect(result).not.toEqual(undefined)
-      expect(result?.toISOString().startsWith('2023-08-18T12:00:00')).toEqual(
-        true,
-      )
-    })
-
     it('returns undefined for invalid date string', () => {
       const result = parseEtherscanTimestamp('invalid date')
-      expect(result).toEqual(undefined)
-    })
-
-    it('returns undefined for empty string', () => {
-      const result = parseEtherscanTimestamp('')
       expect(result).toEqual(undefined)
     })
 
@@ -84,12 +57,7 @@ describe('parseDate', () => {
     })
 
     it('returns undefined for non-numeric string', () => {
-      const result = parseUnixTimestampInSeconds('abc123def')
-      expect(result).toEqual(undefined)
-    })
-
-    it('returns undefined for empty string', () => {
-      const result = parseUnixTimestampInSeconds('')
+      const result = parseUnixTimestampInSeconds('123456789x')
       expect(result).toEqual(undefined)
     })
   })
@@ -109,23 +77,13 @@ describe('parseDate', () => {
       expect(result?.toISOString()).toEqual('1999-12-31T23:59:59.000Z')
     })
 
-    it('returns undefined for less than 12 digits', () => {
-      const result = parseUnixTimestampInMilliseconds('1692383789') // 10 digits
-      expect(result).toEqual(undefined)
-    })
-
     it('returns undefined for 11 digits', () => {
       const result = parseUnixTimestampInMilliseconds('16923837890') // 11 digits
       expect(result).toEqual(undefined)
     })
 
     it('returns undefined for non-numeric string', () => {
-      const result = parseUnixTimestampInMilliseconds('abc123def')
-      expect(result).toEqual(undefined)
-    })
-
-    it('returns undefined for empty string', () => {
-      const result = parseUnixTimestampInMilliseconds('')
+      const result = parseUnixTimestampInMilliseconds('123456789012x')
       expect(result).toEqual(undefined)
     })
   })

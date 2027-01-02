@@ -62,8 +62,10 @@ describe(AgentTabs.name, () => {
     const tabs = new AgentTabs()
     tabs.connect('a', stream())
     tabs.connect('b', stream())
-    tabs.report('a', at('linea', 1_000))
     tabs.report('b', at('arbitrum', 2_000))
+    tabs.report('a', at('linea', 1_000))
+    tabs.connect('b', stream())
+    tabs.connect('a', stream())
     expect(tabs.active()).toEqual({ id: 'b', project: 'arbitrum' })
   })
 

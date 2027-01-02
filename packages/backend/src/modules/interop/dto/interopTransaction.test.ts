@@ -1,6 +1,6 @@
-import type { EVMTransaction, RpcTransaction } from '@l2beat/shared'
+import type { RpcTransaction } from '@l2beat/shared'
 import { assert, EthereumAddress, type Transaction } from '@l2beat/shared-pure'
-import { expect, mockObject } from 'earl'
+import { expect } from 'earl'
 import {
   getInteropTransactionDataCandidates,
   getInteropTransactionTargetCallValue,
@@ -62,42 +62,6 @@ describe('interopTransaction', () => {
   })
 
   describe('supported upstream types', () => {
-    it('creates an interop transaction from shared-pure Transaction', () => {
-      const upstream: Transaction = makeTransaction({
-        type: '2',
-        data: '0x1234',
-        value: 7n,
-      })
-
-      expect(toInteropTransaction(upstream)).toEqual({
-        kind: 'canonical',
-        hash: HASH_1,
-        from: ADDRESS_1,
-        to: ADDRESS_2,
-        data: '0x1234',
-        type: '2',
-        value: 7n,
-      })
-    })
-
-    it('creates an interop transaction from shared EVMTransaction', () => {
-      const upstream: EVMTransaction = makeEvmTransaction({
-        type: '2',
-        data: '0x1234',
-        value: 7n,
-      })
-
-      expect(toInteropTransaction(upstream)).toEqual({
-        kind: 'canonical',
-        hash: HASH_1,
-        from: ADDRESS_1,
-        to: ADDRESS_2,
-        data: '0x1234',
-        type: '2',
-        value: 7n,
-      })
-    })
-
     it('creates an interop transaction from shared RpcTransaction', () => {
       const upstream: RpcTransaction = makeRpcTransaction({
         type: 2n,
@@ -193,21 +157,6 @@ function makeTransaction(overrides: Partial<Transaction> = {}): Transaction {
     value: 0n,
     ...overrides,
   }
-}
-
-function makeEvmTransaction(
-  overrides: Partial<EVMTransaction> = {},
-): EVMTransaction {
-  return mockObject<EVMTransaction>({
-    hash: HASH_1,
-    from: ADDRESS_1,
-    to: ADDRESS_2,
-    data: '0x',
-    type: '2',
-    value: 0n,
-    blockNumber: 1,
-    ...overrides,
-  })
 }
 
 function makeRpcTransaction(

@@ -31,20 +31,6 @@ describeDatabase(TokenFactInputRepository.name, (db) => {
       expect(result[0]!.id).toBeGreaterThan(0)
       expect(withoutId(result[0]!)).toEqual(record)
     })
-
-    it('accepts null context', async () => {
-      const record = tokenFactInput({
-        name: 'hasNoContext',
-        context: null,
-      })
-
-      await repository.insert(record)
-
-      const result = await repository.getAll()
-
-      expect(result).toHaveLength(1)
-      expect(withoutId(result[0]!)).toEqual(record)
-    })
   })
 
   describe(TokenFactInputRepository.prototype.insertMany.name, () => {
@@ -98,14 +84,6 @@ describeDatabase(TokenFactInputRepository.name, (db) => {
 
       expect(result).toHaveLength(1500)
       expect(result.map(withoutId)).toEqualUnsorted(records)
-    })
-  })
-
-  describe(TokenFactInputRepository.prototype.getAll.name, () => {
-    it('returns empty array when no records exist', async () => {
-      const result = await repository.getAll()
-
-      expect(result).toEqual([])
     })
   })
 

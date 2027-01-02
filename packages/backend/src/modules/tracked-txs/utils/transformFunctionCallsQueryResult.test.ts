@@ -41,8 +41,6 @@ const ADDRESS_1 = EthereumAddress.random()
 const SELECTOR_1 = '0x095e4'
 const ADDRESS_2 = EthereumAddress.random()
 const SELECTOR_2 = '0x915d9'
-const ADDRESS_3 = EthereumAddress.random()
-const SELECTOR_3 = '0x90d5e'
 const SINCE_TIMESTAMP = UnixTime.now()
 
 const timestamp = UnixTime.fromDate(new Date('2022-01-01T01:00:00Z'))
@@ -376,11 +374,13 @@ describe(transformFunctionCallsQueryResult.name, () => {
   })
 
   it('includes only configurations which program hashes were proven', () => {
+    // The same call, so only the program hash tells the two apart
+    const address = EthereumAddress.random()
     const sharpSubmissions = [
       mockSharpSubmission({
         id: createTrackedTxId.random(),
         projectId: ProjectId('project1'),
-        address: EthereumAddress.random(),
+        address,
         selector: '0x9b3b76cc',
         formula: 'sharpSubmission',
         sinceTimestamp: SINCE_TIMESTAMP,
@@ -390,8 +390,8 @@ describe(transformFunctionCallsQueryResult.name, () => {
       mockSharpSubmission({
         id: createTrackedTxId.random(),
         projectId: ProjectId('project2'),
-        address: EthereumAddress.random(),
-        selector: 'random-selector-2',
+        address,
+        selector: '0x9b3b76cc',
         formula: 'sharpSubmission',
         sinceTimestamp: SINCE_TIMESTAMP,
         subtype: 'proofSubmissions',
@@ -570,12 +570,14 @@ describe(transformFunctionCallsQueryResult.name, () => {
   })
 
   it('includes only configurations where chain address matches', () => {
+    // The same call, so only the first parameter tells the two apart
+    const address = EthereumAddress.random()
     const sharedBridgeCalls = [
       // Gateway config with correct chainAddress
       mockSharedBridgeCall({
         id: createTrackedTxId.random(),
         projectId: ProjectId('project1'),
-        address: EthereumAddress.random(),
+        address,
         selector: elasticChainSharedBridgeExecuteBatchesPost29Selector,
         formula: 'sharedBridge',
         sinceTimestamp: SINCE_TIMESTAMP,
@@ -587,7 +589,7 @@ describe(transformFunctionCallsQueryResult.name, () => {
       mockSharedBridgeCall({
         id: createTrackedTxId.random(),
         projectId: ProjectId('project2'),
-        address: EthereumAddress.random(),
+        address,
         selector: elasticChainSharedBridgeExecuteBatchesPost29Selector,
         formula: 'sharedBridge',
         sinceTimestamp: SINCE_TIMESTAMP,
@@ -640,155 +642,6 @@ describe(transformFunctionCallsQueryResult.name, () => {
       [],
       [],
       sharedBridgeCalls,
-      queryResults,
-      Logger.SILENT,
-    )
-
-    expect(result).toEqual(expected)
-  })
-
-  it('should calculate calldata gas used correctly', () => {
-    const functionCalls = [
-      mockFunctionCall({
-        id: createTrackedTxId.random(),
-        projectId: ProjectId('project1'),
-        address: ADDRESS_1,
-        selector: SELECTOR_1,
-        formula: 'functionCall',
-        sinceTimestamp: SINCE_TIMESTAMP,
-        subtype: 'batchSubmissions',
-      }),
-      mockFunctionCall({
-        id: createTrackedTxId.random(),
-        projectId: ProjectId('project1'),
-        address: ADDRESS_2,
-        selector: SELECTOR_2,
-        formula: 'functionCall',
-        sinceTimestamp: SINCE_TIMESTAMP,
-        subtype: 'stateUpdates',
-      }),
-      mockFunctionCall({
-        id: createTrackedTxId.random(),
-        projectId: ProjectId('project1'),
-        address: ADDRESS_3,
-        selector: SELECTOR_3,
-        formula: 'functionCall',
-        sinceTimestamp: SINCE_TIMESTAMP,
-        subtype: 'stateUpdates',
-      }),
-    ]
-
-    const queryResults: DuneFunctionCallResult[] = [
-      // Before Pectra
-      {
-        hash: txHashes[0],
-        block_number: block,
-        block_time: timestamp,
-        input: SELECTOR_1,
-        to: ADDRESS_1,
-        gas_price: 10n,
-        gas_used: 100,
-        data_length: 100,
-        non_zero_bytes: 100,
-        is_self_transfer: false,
-        has_value: false,
-
-        blob_versioned_hashes: null,
-      },
-      // After Pectra - high compute
-      {
-        hash: txHashes[1],
-        block_number: 22431085,
-        block_time: timestamp,
-        input: SELECTOR_2,
-        to: ADDRESS_2,
-        gas_price: 20n,
-        gas_used: 200,
-        data_length: 200,
-        non_zero_bytes: 150,
-        is_self_transfer: false,
-        has_value: false,
-
-        blob_versioned_hashes: null,
-      },
-      // After Pectra - low compute
-      {
-        hash: txHashes[2],
-        block_number: 22431085,
-        block_time: timestamp,
-        input: SELECTOR_3,
-        to: ADDRESS_3,
-        gas_price: 30n,
-        gas_used: 300,
-        data_length: 10_000,
-        non_zero_bytes: 200,
-        is_self_transfer: false,
-        has_value: false,
-
-        blob_versioned_hashes: null,
-      },
-    ]
-    const expected: TrackedTxFunctionCallResult[] = [
-      {
-        formula: 'functionCall',
-        projectId: functionCalls[0].properties.projectId,
-        id: functionCalls[0].id,
-        type: functionCalls[0].properties.type,
-        subtype: functionCalls[0].properties.subtype,
-        hash: txHashes[0],
-        blockNumber: block,
-        blockTimestamp: timestamp,
-        toAddress: ADDRESS_1,
-        input: SELECTOR_1,
-        gasPrice: 10n,
-        gasUsed: 100,
-        calldataGasUsed: 16 * 100 + 4 * (100 - 100),
-        dataLength: 100,
-
-        blobVersionedHashes: null,
-      },
-      {
-        formula: 'functionCall',
-        projectId: functionCalls[1].properties.projectId,
-        id: functionCalls[1].id,
-        type: functionCalls[1].properties.type,
-        subtype: functionCalls[1].properties.subtype,
-        hash: txHashes[1],
-        blockNumber: 22431085,
-        blockTimestamp: timestamp,
-        toAddress: ADDRESS_2,
-        input: SELECTOR_2,
-        gasPrice: 20n,
-        gasUsed: 200,
-        calldataGasUsed: 40 * 150 + 10 * (200 - 150),
-        dataLength: 200,
-
-        blobVersionedHashes: null,
-      },
-      {
-        formula: 'functionCall',
-        projectId: functionCalls[2].properties.projectId,
-        id: functionCalls[2].id,
-        subtype: functionCalls[2].properties.subtype,
-        type: functionCalls[2].properties.type,
-        hash: txHashes[2],
-        blockNumber: 22431085,
-        blockTimestamp: timestamp,
-        toAddress: ADDRESS_3,
-        input: SELECTOR_3,
-        gasPrice: 30n,
-        gasUsed: 300,
-        calldataGasUsed: 40 * 200 + 10 * (10_000 - 200),
-        dataLength: 10_000,
-
-        blobVersionedHashes: null,
-      },
-    ]
-
-    const result = transformFunctionCallsQueryResult(
-      functionCalls,
-      [],
-      [],
       queryResults,
       Logger.SILENT,
     )

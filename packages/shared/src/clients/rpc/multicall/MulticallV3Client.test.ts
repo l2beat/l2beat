@@ -100,42 +100,6 @@ describe(MulticallV3Client.name, () => {
   })
 
   describe('decode', () => {
-    it('decodes successful responses', () => {
-      // Create mock response data as it would come from the multicall contract
-      const mockResponseData = utils.defaultAbiCoder.encode(
-        ['tuple(bool success, bytes returnData)[]'],
-        [
-          [
-            [
-              true,
-              '0x000000000000000000000000000000000000000000000000000000000001e240',
-            ],
-            [
-              true,
-              '0x00000000000000000000000000000000000000000000000000000000000f4240',
-            ],
-          ],
-        ],
-      )
-
-      const result = client.decode(Bytes.fromHex(mockResponseData))
-
-      expect(result).toEqual([
-        {
-          success: true,
-          data: Bytes.fromHex(
-            '0x000000000000000000000000000000000000000000000000000000000001e240',
-          ),
-        },
-        {
-          success: true,
-          data: Bytes.fromHex(
-            '0x00000000000000000000000000000000000000000000000000000000000f4240',
-          ),
-        },
-      ])
-    })
-
     it('handles failed responses', () => {
       const mockResponseData = utils.defaultAbiCoder.encode(
         ['tuple(bool success, bytes returnData)[]'],

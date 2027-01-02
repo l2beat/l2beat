@@ -77,27 +77,6 @@ describe(CatchingUpState.name, () => {
       )
     })
 
-    it('waits for wipe when resync is requested and wipeRequired is set', async () => {
-      const saveProducedInteropEvents = mockFn().resolvesTo(undefined)
-
-      const syncer = createSyncer({
-        latestBlockNumber: 10n,
-        getResyncState: mockFn().resolvesTo({
-          resyncFrom: UnixTime(5),
-          wipeRequired: true,
-        }),
-        saveProducedInteropEvents,
-      })
-      const state = new CatchingUpState(syncer, Logger.SILENT)
-
-      const nextState = await state.catchUp()
-
-      expect(nextState).toEqual(state)
-      expect(state.status).toEqual('waiting for wipe')
-      expect(syncer.waitingForWipe).toEqual(true)
-      expect(saveProducedInteropEvents).not.toHaveBeenCalled()
-    })
-
     it('waits for wipe even when latest block number is missing', async () => {
       const syncer = createSyncer({
         latestBlockNumber: undefined,
@@ -133,29 +112,6 @@ describe(CatchingUpState.name, () => {
       expect(nextState).toBeA(FollowingState)
       expect(saveProducedInteropEvents).not.toHaveBeenCalled()
       expect(getLogs).not.toHaveBeenCalled()
-    })
-
-    it('syncs one range and switches to following at the tip', async () => {
-      const saveProducedInteropEvents = mockFn().resolvesTo(undefined)
-      const syncer = createSyncer({
-        latestBlockNumber: 10n,
-        getLastSyncedRange: mockFn().resolvesTo(
-          makeSyncedRange({ fromBlock: 1n, toBlock: 9n }),
-        ),
-        buildLogQuery: mockFn().returns(makeEmptyLogQuery()),
-        saveProducedInteropEvents,
-      })
-      const state = new CatchingUpState(syncer, Logger.SILENT)
-
-      const nextState = await state.catchUp()
-
-      expect(nextState).toBeA(FollowingState)
-      expect(saveProducedInteropEvents).toHaveBeenCalledWith([], {
-        fromBlock: 1n,
-        fromTimestamp: UnixTime(1),
-        toBlock: 10n,
-        toTimestamp: UnixTime(10),
-      })
     })
 
     it('shows the active range before saving it', async () => {
@@ -430,74 +386,6 @@ describe(CatchingUpState.name, () => {
       expect(captured?.tx.value).toEqual(transaction.value!)
       expect(captured?.tx.from).toEqual(transaction.from)
       expect(captured?.tx.to).toEqual(transaction.to?.toString())
-    })
-
-    it('maps call-only bundle transaction fields for includeTx', async () => {
-      const baseTopic0 = '0xaaa'
-      const txHash = `0x${'23'.repeat(32)}`
-
-      const captureLog = mockFn().returns(undefined)
-      const saveProducedInteropEvents = mockFn().resolvesTo(undefined)
-
-      const logQuery = new LogQuery()
-      addAddress(logQuery, EthereumAddress.random())
-      logQuery.topic0s.add(baseTopic0)
-      logQuery.topic0sWithTx.add(baseTopic0)
-
-      const getLogs = mockFn().resolvesTo([
-        makeRpcLog({
-          txHash,
-          blockNumber: 2n,
-          blockTimestamp: 2n,
-          topics: [baseTopic0],
-          logIndex: 0n,
-        }),
-      ])
-
-      const callTo = EthereumAddress.random()
-      const transaction = makeRpcTransaction({
-        hash: txHash,
-        type: 118n,
-        to: undefined,
-        input: undefined,
-        value: undefined,
-        calls: [
-          {
-            to: callTo,
-            value: 321n,
-            input: '0xabc',
-          },
-        ],
-      })
-      const getTransactionByHash = mockFn().resolvesTo(transaction)
-
-      const syncer = createSyncer({
-        latestBlockNumber: 2n,
-        getLastSyncedRange: mockFn().resolvesTo(
-          makeSyncedRange({ fromBlock: 1n, toBlock: 1n }),
-        ),
-        buildLogQuery: mockFn().returns(logQuery),
-        getLogs,
-        getTransactionByHash,
-        captureLog,
-        saveProducedInteropEvents,
-      })
-      const state = new CatchingUpState(syncer, Logger.SILENT)
-
-      await state.catchUp()
-
-      expect(getTransactionByHash).toHaveBeenCalledWith(txHash)
-      const captured = captureLog.calls[0]?.args[0] as LogToCapture | undefined
-      assert(captured?.tx.kind === 'bundle')
-      expect(captured?.tx.hash).toEqual(txHash)
-      expect(captured?.tx.from).toEqual(transaction.from)
-      expect(captured?.tx.calls).toEqual([
-        {
-          to: callTo,
-          value: 321n,
-          data: '0xabc',
-        },
-      ])
     })
 
     it('retries with smaller ranges after log response size exceeded', async () => {

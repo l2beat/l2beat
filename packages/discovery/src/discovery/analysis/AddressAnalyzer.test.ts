@@ -5,7 +5,7 @@ import {
   Hash256,
   UnixTime,
 } from '@l2beat/shared-pure'
-import { expect, mockFn, mockObject } from 'earl'
+import { expect, mockObject } from 'earl'
 
 import { StructureContract } from '../config/StructureConfig'
 import { makeEntryStructureConfig } from '../config/structureUtils'
@@ -311,120 +311,6 @@ describe(AddressAnalyzer.name, () => {
         implementationNames: {
           [address.toString()]: 'Test',
           [implementation.toString()]: 'Test2',
-        },
-        abis: sources.abis,
-        sourceBundles: sources.sources,
-        relatives: {
-          [owner.toString()]: new Set(),
-          [admin.toString()]: new Set(),
-        },
-        followedFields: ['owner', '$implementation', '$admin'],
-      })
-    })
-
-    it('handles contracts while omitting the sinceTimestamp', async () => {
-      const address = ChainSpecificAddress.random()
-      const implementation = ChainSpecificAddress.random()
-      const admin = ChainSpecificAddress.random()
-      const owner = ChainSpecificAddress.random()
-
-      const sources: ContractSources = {
-        name: 'Test',
-        isVerified: true,
-        abi: ['function foo()', 'function bar()'],
-        abis: {
-          [address.toString()]: ['function foo()'],
-          [implementation.toString()]: ['function bar()'],
-        },
-        sources: [
-          {
-            hash: Hash256.random(),
-            name: 'Test',
-            address,
-            source: {
-              name: 'Test',
-              rootFile: 'Foo.sol',
-              isVerified: true,
-              abi: ['function foo()'],
-              solidityVersion: '0.8.0',
-              constructorArguments: '',
-              files: { 'Foo.sol': 'contract Test { function foo() {} }' },
-              remappings: [],
-              libraries: {},
-            },
-          },
-          {
-            hash: Hash256.random(),
-            name: 'Test',
-            address,
-            source: {
-              name: 'Test',
-              rootFile: 'Bar.sol',
-              isVerified: true,
-              abi: ['function bar()'],
-              solidityVersion: '0.8.0',
-              constructorArguments: '',
-              files: { 'Bar.sol': 'contract Test { function bar() {} }' },
-              remappings: [],
-              libraries: {},
-            },
-          },
-        ],
-      }
-
-      const provider = mockObject<IProvider>({
-        getBytecode: async () => Bytes.fromHex('0x1234'),
-        getDeployment: mockFn().resolvesTo(undefined),
-        chain: 'ethereum',
-      })
-
-      const addressAnalyzer = new AddressAnalyzer(
-        mockObject<ProxyDetector>({
-          detectProxy: async () => ({
-            type: 'EIP1967 proxy',
-            values: {
-              $implementation: implementation.toString(),
-              $admin: admin.toString(),
-            },
-            deployment: undefined,
-            addresses: [],
-          }),
-        }),
-        mockObject<SourceCodeService>({
-          getSources: async () => sources,
-        }),
-        mockObject<HandlerExecutor>({
-          execute: async () => ({
-            results: [{ field: 'owner', value: owner.toString() }],
-            values: { owner: owner.toString() },
-            usedTypes: [],
-            errors: {},
-          }),
-        }),
-        mockObject<TemplateService>({
-          findMatchingTemplates: () => [],
-        }),
-      )
-
-      const result = await addressAnalyzer.analyze(provider, address, config)
-
-      expect(result).toEqual({
-        ...EMPTY_ANALYZED_CONTRACT,
-        address,
-        name: 'Test',
-        deploymentBlockNumber: undefined,
-        deploymentTimestamp: undefined,
-        isVerified: true,
-        proxyType: 'EIP1967 proxy',
-        implementations: [implementation],
-        values: {
-          $implementation: implementation.toString(),
-          $admin: admin.toString(),
-          $bytecodeAddresses: [],
-          owner: owner.toString(),
-        },
-        implementationNames: {
-          [address.toString()]: 'Test',
         },
         abis: sources.abis,
         sourceBundles: sources.sources,

@@ -3,7 +3,6 @@ import { expect } from 'earl'
 import type { Milestone, ProjectDiscoveryUpdate } from '../types'
 import {
   getPostQuantumMilestones,
-  getPostQuantumUpdateId,
   markPostQuantumUpdates,
 } from './postQuantumMilestones'
 
@@ -17,16 +16,6 @@ describe(getPostQuantumMilestones.name, () => {
         interopConfig: { milestones: [interop] },
       }),
     ).toEqual([marked, interop])
-  })
-})
-
-describe(getPostQuantumUpdateId.name, () => {
-  it('is set only for a milestone that names an update', () => {
-    expect(getPostQuantumUpdateId(milestone('A', { updateId: 'u1' }))).toEqual(
-      'u1',
-    )
-    expect(getPostQuantumUpdateId(milestone('B', true))).toEqual(undefined)
-    expect(getPostQuantumUpdateId(milestone('C'))).toEqual(undefined)
   })
 })
 

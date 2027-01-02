@@ -69,10 +69,10 @@ describe(getScaledParticleCounts.name, () => {
   })
 
   it('honors caps when the closed-form result lands at a step boundary', () => {
-    // maxBase=600 → minByMax = 600*50/60 = 500, dpp = 500, scale = 0.1.
-    // 0.1 is not exact in floating point, so 600*0.1 can land just above 60.
-    // The re-check should bump to the next allowed value if so.
-    const result = getScaledParticleCounts([600])
+    // maxBase=4500 → minByMax = 4500*50/60 = 3750, dpp = 3750, and in floating
+    // point 4500*(50/3750) lands just above 60. The re-check should bump to
+    // the next allowed value.
+    const result = getScaledParticleCounts([4500])
     expect(Math.max(...result.counts) <= 60).toEqual(true)
   })
 

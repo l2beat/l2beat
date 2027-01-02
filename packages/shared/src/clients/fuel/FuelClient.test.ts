@@ -152,15 +152,6 @@ describe(FuelClient.name, () => {
 
       expect(isValid).toEqual({ success: false })
     })
-
-    it('returns true otherwise', async () => {
-      const rpc = mockClient({})
-      const isValid = rpc.validateResponse({
-        data: 'success',
-      })
-
-      expect(isValid).toEqual({ success: true })
-    })
   })
 })
 

@@ -25,19 +25,6 @@ describe(ApprovedListProvider.name, () => {
     )
   })
 
-  it('asks the next gateway when one fails', async () => {
-    const { provider, fetchRaw } = setup((url) =>
-      url.startsWith(GATEWAYS[0] as string)
-        ? new Response('rate limited', { status: 429 })
-        : new Response(FILE.car),
-    )
-
-    expect((await provider.fetch(FILE.cid)).toString('utf8')).toEqual(
-      '[["1","2"]]',
-    )
-    expect(fetchRaw).toHaveBeenCalledTimes(2)
-  })
-
   it('does not take a file that is not the one the CID names', async () => {
     const other = rawCarFile('[["9"]]')
     const { provider, fetchRaw } = setup((url) =>

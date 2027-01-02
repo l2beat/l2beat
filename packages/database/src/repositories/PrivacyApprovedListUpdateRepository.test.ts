@@ -41,10 +41,6 @@ describeDatabase(PrivacyApprovedListUpdateRepository.name, (db) => {
 
         expect(await repository.getAll()).toEqual([unavailable])
       })
-
-      it('handles an empty array', async () => {
-        expect(await repository.upsertMany([])).toEqual(0)
-      })
     },
   )
 

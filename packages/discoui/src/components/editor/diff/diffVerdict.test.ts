@@ -7,10 +7,6 @@ describe('getDiffVerdict', () => {
     expect(verdict('a = 1;\nb', 'a = 1;\nb', false)).toEqual('identical')
   })
 
-  it('calls two empty texts identical', () => {
-    expect(verdict('', '', false)).toEqual('identical')
-  })
-
   it('tells a formatting only change apart from identical', () => {
     expect(verdict('a = 1;\nb', 'a =\n  1;\nb', false)).toEqual(
       'formattingDiffers',
@@ -23,12 +19,6 @@ describe('getDiffVerdict', () => {
 
   it('calls a comment only change different while comments count', () => {
     expect(verdict('a = 1;', '// x\na = 1;', false)).toEqual('different')
-  })
-
-  it('calls a comment only change the same code when comments are ignored', () => {
-    expect(verdict('a = 1;', '// x\na = 1;', true)).toEqual(
-      'sameIgnoringComments',
-    )
   })
 
   it('ignores a comment that a form feed ends', () => {

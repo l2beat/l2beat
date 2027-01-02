@@ -33,8 +33,7 @@ describe('model process cleanup', () => {
       const exited = once(parent, 'exit')
       let childPid: number | undefined
       try {
-        await waitForExpect(() => expect(fs.existsSync(pidFile)).toEqual(true))
-        childPid = Number(fs.readFileSync(pidFile, 'utf8'))
+        childPid = await readPid(pidFile)
         parent.kill(signal)
         const [code, exitSignal] = await exited
         expect(code).toEqual(null)
@@ -56,6 +55,17 @@ describe('model process cleanup', () => {
     })
   }
 })
+
+/**
+ * The file exists for a moment before the pid is in it. Reading it then gives
+ * pid 0, and killing group 0 kills the test runner itself (exit code 137).
+ */
+async function readPid(pidFile: string): Promise<number> {
+  await waitForExpect(() =>
+    expect(fs.readFileSync(pidFile, 'utf8')).toMatchRegex(/^\d+$/),
+  )
+  return Number(fs.readFileSync(pidFile, 'utf8'))
+}
 
 function isRunning(pid: number): boolean {
   try {

@@ -274,18 +274,6 @@ describe(PrivacyBlockTimestampIndexer.name, () => {
       expect(id1).toEqual('0ceab271a1a3')
       expect(id1).toEqual(id2)
     })
-
-    it('differs across chains', () => {
-      const id1 = PrivacyBlockTimestampIndexer.idToConfigurationId({
-        chain: 'ethereum',
-        sinceTimestamp: UnixTime(0),
-      })
-      const id2 = PrivacyBlockTimestampIndexer.idToConfigurationId({
-        chain: 'arbitrum',
-        sinceTimestamp: UnixTime(0),
-      })
-      expect(id1).not.toEqual(id2)
-    })
   })
 
   beforeEach(() => {

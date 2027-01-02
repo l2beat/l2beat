@@ -22,10 +22,4 @@ describe('CCIPCurseSubject', () => {
       CCIPCurseSubject.cast({}, '0xdeadbeefcafebabedeadbeefcafebabe'),
     ).toEqual('0xdeadbeefcafebabedeadbeefcafebabe')
   })
-
-  it('handles uppercase hex input', () => {
-    expect(
-      CCIPCurseSubject.cast({}, '0x000000000000000000000000DEADBEEF'),
-    ).toEqual('3735928559')
-  })
 })

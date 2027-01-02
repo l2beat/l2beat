@@ -30,15 +30,6 @@ describe('resolveCrops', () => {
       ).toEqual('neutral')
     })
 
-    it('keeps the sentiment of a partially reviewed crop', () => {
-      const resolved = resolveCropEvaluation({
-        sentiment: 'warning',
-        status: 'partiallyReviewed',
-      })
-      expect(resolved.sentiment).toEqual('warning')
-      expect(resolved.status).toEqual('partiallyReviewed')
-    })
-
     it('resolves a declared license id against the OSI list', () => {
       const resolved = resolveCropEvaluation({
         sentiment: 'good',

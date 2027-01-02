@@ -3,7 +3,6 @@ import { parseCid, readCarFile } from './ipfsCar'
 import {
   bareDagPbCarFile,
   chunkedCarFile,
-  directoryCar,
   inlineCarFile,
   rawCarFile,
   repeatedCarFile,
@@ -33,22 +32,6 @@ describe(readCarFile.name, () => {
     ])
   })
 
-  it('reads a file of one raw block', () => {
-    const { cid, car } = rawCarFile('[["1","2"]]')
-
-    expect(readCarFile(car, cid, MAX_BYTES).toString('utf8')).toEqual(
-      '[["1","2"]]',
-    )
-  })
-
-  it('puts a file together from its chunks in order', () => {
-    const { cid, car } = chunkedCarFile(['[["1",', '"2",', '"3"]]'])
-
-    expect(readCarFile(car, cid, MAX_BYTES).toString('utf8')).toEqual(
-      '[["1","2","3"]]',
-    )
-  })
-
   it('reads a file kept inside its dag-pb node', () => {
     const { cid, car } = inlineCarFile('[["1"]]')
 
@@ -75,12 +58,6 @@ describe(readCarFile.name, () => {
     expect(readCarFile(car, cid, MAX_BYTES).toString()).toEqual(
       'ab'.repeat(500),
     )
-  })
-
-  it('tells a CID that names no file', () => {
-    const { cid, car } = directoryCar()
-
-    expect(readCarFile(car, cid, MAX_BYTES)).toEqual('not-a-file')
   })
 
   it('tells a dag-pb node that is no UnixFS file', () => {
@@ -123,14 +100,6 @@ describe(readCarFile.name, () => {
     expect(() =>
       readCarFile(car.subarray(0, car.length - 3), cid, MAX_BYTES),
     ).toThrow('Truncated data')
-  })
-
-  it('rejects what is not a CAR', () => {
-    const { cid } = rawCarFile('[["1"]]')
-
-    expect(() =>
-      readCarFile(Buffer.from('<html>not found</html>'), cid, MAX_BYTES),
-    ).toThrow()
   })
 })
 

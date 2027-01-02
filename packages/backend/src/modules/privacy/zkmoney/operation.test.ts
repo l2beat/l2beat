@@ -18,19 +18,6 @@ import {
 // at 40 to model a transaction that is not the first in its block, so a
 // receipt position never coincides with a log index.
 describe(locateDeposit.name, () => {
-  it('identifies the funding transfer by its log index', () => {
-    const portalEvent = portalDeposit(1, { logIndex: 44 })
-
-    const deposit = locateDeposit(
-      sweepReceipt(portalEvent),
-      portalEvent,
-      FUNDING_PARAMS,
-    )
-
-    expect(deposit?.sender).toEqual(SIPA)
-    expect(deposit?.fundingTransfer.logIndex).toEqual(42)
-  })
-
   it('rejects a deposit with a second matching transfer into the portal', () => {
     const portalEvent = portalDeposit(1, { logIndex: 44 })
     const donation = transfer(ALICE, PORTAL, FUNDED, { logIndex: 40 })

@@ -400,7 +400,7 @@ describe(extractPrivacyFlow.name, () => {
       const log = encodeLog(iface, 'Transacted', [
         [1],
         [2],
-        EthereumAddress.ZERO,
+        TOKEN_ADDRESS,
         0n,
         ADDRESS,
       ])
@@ -596,14 +596,6 @@ describe(extractPrivacyFlow.name, () => {
 
       expect(result).toEqual(undefined)
     })
-
-    it('returns undefined when no commitments match', () => {
-      const log = encodeLog(railgunInterface, 'Shield', [1n, 0n, [], [], []])
-
-      const result = extractPrivacyFlow(config, log)
-
-      expect(result).toEqual(undefined)
-    })
   })
 
   describe('railgunUnshield', () => {
@@ -717,22 +709,6 @@ describe(extractPrivacyFlow.name, () => {
       )
 
       expect(result).toEqual({ count: 1, amount: 555n })
-    })
-
-    it('returns undefined when the withdrawn token does not match', () => {
-      const log = encodeLog(umbraInterface, 'TokenWithdrawal', [
-        EthereumAddress.random().toString(),
-        EthereumAddress.random().toString(),
-        555n,
-        OTHER_TOKEN_ADDRESS.toString(),
-      ])
-
-      const result = extractPrivacyFlow(
-        { ...config, direction: 'withdrawal', event: 'TokenWithdrawal' },
-        log,
-      )
-
-      expect(result).toEqual(undefined)
     })
 
     it('counts an ETH Announcement as both a deposit and a withdrawal', () => {

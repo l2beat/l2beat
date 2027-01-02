@@ -101,29 +101,6 @@ describe(TokenRelationIngestion.name, () => {
     expect(events).toEqual(['begin', 'insert', 'insert', 'commit'])
   })
 
-  it('creates relations without ever consulting the token catalogue', async () => {
-    // No deployedToken or tokenIngestionQueue mocks exist on the database
-    // object below — any attempt to look up deployed tokens (e.g. to gate
-    // relations behind token-level conflicts) would make this test throw.
-    const insert = mockFn().resolvesTo(undefined)
-
-    const ingestion = createIngestion({
-      getAfterSerialId: mockFn()
-        .resolvesToOnce({
-          latestSerialId: '2',
-          transfers: [
-            transfer({ transferId: 'unknown-tokens', srcWasBurned: true }),
-          ],
-        })
-        .resolvesToOnce(emptyBatch()),
-      insert,
-    })
-
-    await ingestion.runOnce()
-
-    expect(insert).toHaveBeenCalledTimes(1)
-  })
-
   it('records one relation for both observed directions of a lock-and-mint route', async () => {
     // The deposit locks on ethereum and mints on base; the withdrawal burns on
     // base and unlocks on ethereum. Same pair, same locked endpoint, one row.

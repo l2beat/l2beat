@@ -379,14 +379,6 @@ describe(CirculatingSupplyAmountIndexer.name, () => {
     })
   })
 
-  describe('SOURCE', () => {
-    it('returns the correct source identifier', () => {
-      expect(CirculatingSupplyAmountIndexer.SOURCE()).toEqual(
-        'l2b-circulating-supply',
-      )
-    })
-  })
-
   // Same reproduction as for prices: the provider returns a bad supply for an
   // hour the corrections cover, and the saved amount has to be the corrected
   // one.

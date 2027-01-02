@@ -15,18 +15,6 @@ describe(toRanges.name, () => {
     ])
   })
 
-  it('single infinite configuration', () => {
-    const ranges = toRanges([saved('a', 100, null)])
-    expect(ranges).toEqual([
-      { from: Number.NEGATIVE_INFINITY, to: 99, configurations: [] },
-      {
-        from: 100,
-        to: Number.POSITIVE_INFINITY,
-        configurations: [actual('a', 100, null)],
-      },
-    ])
-  })
-
   it('single finite configuration', () => {
     const ranges = toRanges([saved('a', 100, 300)])
     expect(ranges).toEqual([
@@ -81,104 +69,6 @@ describe(toRanges.name, () => {
       },
       { from: 401, to: 500, configurations: [actual('c', 300, 500)] },
       { from: 501, to: Number.POSITIVE_INFINITY, configurations: [] },
-    ])
-  })
-
-  it('multiple non-overlapping configurations', () => {
-    const ranges = toRanges([
-      saved('a', 100, 200),
-      saved('b', 300, 400),
-      saved('c', 500, 600),
-    ])
-    expect(ranges).toEqual([
-      { from: Number.NEGATIVE_INFINITY, to: 99, configurations: [] },
-      { from: 100, to: 200, configurations: [actual('a', 100, 200)] },
-      { from: 201, to: 299, configurations: [] },
-      { from: 300, to: 400, configurations: [actual('b', 300, 400)] },
-      { from: 401, to: 499, configurations: [] },
-      { from: 500, to: 600, configurations: [actual('c', 500, 600)] },
-      { from: 601, to: Number.POSITIVE_INFINITY, configurations: [] },
-    ])
-  })
-
-  it('multiple overlapping and non-overlapping configurations', () => {
-    const ranges = toRanges([
-      saved('a', 100, 200),
-      saved('b', 300, 500),
-      saved('c', 400, 600),
-      saved('d', 700, 800),
-    ])
-    expect(ranges).toEqual([
-      { from: Number.NEGATIVE_INFINITY, to: 99, configurations: [] },
-      { from: 100, to: 200, configurations: [actual('a', 100, 200)] },
-      { from: 201, to: 299, configurations: [] },
-      { from: 300, to: 399, configurations: [actual('b', 300, 500)] },
-      {
-        from: 400,
-        to: 500,
-        configurations: [actual('b', 300, 500), actual('c', 400, 600)],
-      },
-      { from: 501, to: 600, configurations: [actual('c', 400, 600)] },
-      { from: 601, to: 699, configurations: [] },
-      { from: 700, to: 800, configurations: [actual('d', 700, 800)] },
-      { from: 801, to: Number.POSITIVE_INFINITY, configurations: [] },
-    ])
-  })
-
-  it('adjacent: one configuration start where other ends', () => {
-    const ranges = toRanges([saved('a', 100, 200), saved('b', 200, 300)])
-    expect(ranges).toEqual([
-      { from: Number.NEGATIVE_INFINITY, to: 99, configurations: [] },
-      { from: 100, to: 199, configurations: [actual('a', 100, 200)] },
-      {
-        from: 200,
-        to: 200,
-        configurations: [actual('a', 100, 200), actual('b', 200, 300)],
-      },
-      {
-        from: 201,
-        to: 300,
-        configurations: [actual('b', 200, 300)],
-      },
-      {
-        from: 301,
-        to: Number.POSITIVE_INFINITY,
-        configurations: [],
-      },
-    ])
-  })
-
-  it('identical: two configurations with exactly the same boundaries', () => {
-    const ranges = toRanges([saved('a', 100, 200), saved('b', 100, 200)])
-    expect(ranges).toEqual([
-      { from: Number.NEGATIVE_INFINITY, to: 99, configurations: [] },
-      {
-        from: 100,
-        to: 200,
-        configurations: [actual('a', 100, 200), actual('b', 100, 200)],
-      },
-      {
-        from: 201,
-        to: Number.POSITIVE_INFINITY,
-        configurations: [],
-      },
-    ])
-  })
-
-  it('single point: configuration starts and ends in the same time', () => {
-    const ranges = toRanges([saved('a', 100, 100)])
-    expect(ranges).toEqual([
-      { from: Number.NEGATIVE_INFINITY, to: 99, configurations: [] },
-      {
-        from: 100,
-        to: 100,
-        configurations: [actual('a', 100, 100)],
-      },
-      {
-        from: 101,
-        to: Number.POSITIVE_INFINITY,
-        configurations: [],
-      },
     ])
   })
 

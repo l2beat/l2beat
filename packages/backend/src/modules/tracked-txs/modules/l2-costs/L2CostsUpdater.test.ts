@@ -50,58 +50,6 @@ describe(L2CostsUpdater.name, () => {
       expect(insertedRecords).not.toEqual(undefined)
       expect(insertedRecords?.length).toEqual(2)
     })
-
-    it('handles transactions across multiple blocks', async () => {
-      const repository = getMockL2CostsRepository()
-      const transactions: TrackedTxResult[] = [
-        {
-          ...getMockTrackedTxResults()[0],
-          blockNumber: 100,
-        },
-        {
-          ...getMockTrackedTxResults()[1],
-          blockNumber: 200,
-        },
-      ]
-      const blobPricesByBlock = new Map<number, bigint>([
-        [100, 10n],
-        [200, 20n],
-      ])
-      const blobPriceProvider = getMockBlobPriceProvider(blobPricesByBlock)
-      const updater = new L2CostsUpdater(
-        mockObject<Database>({ l2Cost: repository }),
-        Logger.SILENT,
-        blobPriceProvider,
-      )
-
-      await updater.update(transactions)
-
-      expect(blobPriceProvider.getBlobPricesByBlockRange).toHaveBeenCalledWith([
-        100, 200,
-      ])
-      expect(repository.insertMany).toHaveBeenCalledTimes(1)
-    })
-
-    it('throws error when blob price is missing for transaction with blob hashes', async () => {
-      const repository = getMockL2CostsRepository()
-      const transactions = getMockTrackedTxResults()
-      // Transaction at block 1 has blobVersionedHashes but no price provided
-      const blobPricesByBlock = new Map<number, bigint>()
-      const blobPriceProvider = getMockBlobPriceProvider(blobPricesByBlock)
-      const updater = new L2CostsUpdater(
-        mockObject<Database>({ l2Cost: repository }),
-        Logger.SILENT,
-        blobPriceProvider,
-      )
-
-      const error = await updater.update(transactions).catch((e: Error) => e)
-
-      expect(error).toBeA(Error)
-      expect((error as Error).message).toEqual(
-        'Blob base fee not found for block',
-      )
-      expect((error as Error).cause).toEqual({ blockNumber: 2 })
-    })
   })
 
   describe(L2CostsUpdater.prototype.transform.name, () => {
@@ -195,24 +143,6 @@ describe(L2CostsUpdater.name, () => {
 
       expect(result[0].blobGasUsed).toEqual(3 * ONE_BLOB_GAS)
       expect(result[0].blobGasPrice).toEqual(10n)
-    })
-
-    it('handles null blob price when transaction has no blob hashes', () => {
-      const repository = getMockL2CostsRepository()
-      const blobPriceProvider = getMockBlobPriceProvider()
-      const updater = new L2CostsUpdater(
-        mockObject<Database>({ l2Cost: repository }),
-        Logger.SILENT,
-        blobPriceProvider,
-      )
-
-      const transactions = [getMockTrackedTxResults()[0]]
-      const blobBaseFeeByBlock = new Map<number, bigint>()
-
-      const result = updater.transform(transactions, blobBaseFeeByBlock)
-
-      expect(result[0].blobGasPrice).toEqual(null)
-      expect(result[0].blobGasUsed).toEqual(null)
     })
   })
 

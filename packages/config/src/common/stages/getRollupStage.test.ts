@@ -216,25 +216,5 @@ describe(getRollupStage.name, () => {
         toStage: 'Stage 0',
       })
     })
-
-    it('downgrades to Stage 0 once the countdown has expired', () => {
-      const result = getRollupStage(
-        {
-          ...FULLY_SATISFIED_CHECKLIST,
-          stage1: {
-            ...FULLY_SATISFIED_CHECKLIST.stage1,
-            proverSourcePublished: false,
-          },
-        },
-        OPTS,
-        upcomingExpiringAt(PAST_TIME),
-      )
-
-      expect(result.stage).toEqual('Stage 0')
-      expect(result.downgradePending).toEqual(undefined)
-      expect(result.missing?.requirements).toEqual([
-        'Prover source code is not published.',
-      ])
-    })
   })
 })

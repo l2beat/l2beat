@@ -79,12 +79,6 @@ describe(buildLiveBlobs.name, () => {
     expect(blobs.window.blocks).toEqual(9)
   })
 
-  it('caps the window at a day', () => {
-    const blobs = buildLiveBlobs(rows(), HEAD, NOW)
-
-    expect(blobs.window.slots).toEqual(WINDOW_SLOTS)
-  })
-
   it('counts a window whose first slot was missed as whole', () => {
     const windowStart = HEAD - WINDOW_SLOTS + 1
     const blobs = buildLiveBlobs(

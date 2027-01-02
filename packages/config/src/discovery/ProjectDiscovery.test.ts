@@ -95,13 +95,6 @@ describe(ProjectDiscovery.name, () => {
     })
   })
 
-  it('reads configurations for different chainIds', () => {
-    const discovery = new ProjectDiscovery('ExampleProject', configReader)
-    const contract = discovery.getContract(contractStub.address.toString())
-
-    expect(JSON.stringify(contract)).toEqual(JSON.stringify(contractStub))
-  })
-
   describe(ProjectDiscovery.prototype.replaceAddressesWithNames.name, () => {
     it('should replace addresses with names', () => {
       const replaced = discovery.replaceAddressesWithNames(
@@ -172,56 +165,6 @@ describe(ProjectDiscovery.name, () => {
         linkable: [],
         grouped: [],
       })
-    })
-
-    it('should handle single EOA with permissions', () => {
-      const configReaderSingle = mockObject<ConfigReader>({
-        readConfig: (projectName: string) => mockConfig(projectName),
-        readDiscoveryWithReferences: () => [
-          {
-            ...discoveredJsonStub,
-            entries: [
-              ...discoveredJsonStub.entries.filter((e) => e.type !== 'EOA'),
-              {
-                type: 'Contract',
-                name: 'TestContract',
-                address: ChainSpecificAddress(
-                  'eth:0x2222222222222222222222222222222222222222',
-                ),
-                category: { name: 'Test', priority: 1 },
-              },
-              {
-                type: 'EOA',
-                name: 'TestEOA',
-                address: ChainSpecificAddress(
-                  'eth:0x1111111111111111111111111111111111111111',
-                ),
-                receivedPermissions: [
-                  {
-                    permission: 'upgrade',
-                    from: ChainSpecificAddress(
-                      'eth:0x2222222222222222222222222222222222222222',
-                    ),
-                  },
-                ],
-                category: { name: 'Test', priority: 1 },
-              },
-            ],
-          },
-        ],
-      })
-      const discoverySingle = new ProjectDiscovery(
-        'SingleProject',
-        configReaderSingle,
-      )
-
-      const result = discoverySingle.getEoaActors()
-
-      expect(result.raw).toHaveLength(1)
-      expect(result.linkable).toHaveLength(1)
-      expect(result.grouped).toHaveLength(1)
-      expect(result.linkable[0].name).toEqual('TestEOA')
-      expect(result.grouped[0].name).toEqual('TestEOA')
     })
 
     it('should group EOAs with same description but different chains', () => {

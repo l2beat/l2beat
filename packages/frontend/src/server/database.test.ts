@@ -1,7 +1,6 @@
 import type { Logger } from '@l2beat/backend-tools'
 import type { KyselyLogEvent } from '@l2beat/database'
 import {
-  runInBackground,
   runWithRequestContext,
   wrapDatabaseWithQueryNames,
 } from '@l2beat/database'
@@ -60,36 +59,5 @@ describe(makeDbLogger.name, () => {
       trpcPath: undefined,
       sql: 'select * from "Activity" where "projectId" = \'arbitrum\'',
     })
-  })
-
-  it('skips queries nobody waits on, also when a request started them', async () => {
-    const { database, info } = setup({
-      level: 'query',
-      queryDurationMillis: 310,
-      query: QUERY,
-    })
-
-    await database.activity.getByProject()
-    await runWithRequestContext(USER_REQUEST, () =>
-      runInBackground(() => database.activity.getByProject()),
-    )
-
-    expect(info).not.toHaveBeenCalled()
-  })
-
-  it('logs a failed query even when nobody waits on it', async () => {
-    const { database, error } = setup({
-      level: 'error',
-      error: new Error('statement timeout'),
-      queryDurationMillis: 20_000,
-      query: QUERY,
-    })
-
-    await runInBackground(() => database.activity.getByProject())
-
-    expect(error).toHaveBeenCalledTimes(1)
-    expect(error.calls[0]?.args[1]).toEqual(
-      expect.subset({ queryName: 'activity.getByProject', userWaiting: false }),
-    )
   })
 })

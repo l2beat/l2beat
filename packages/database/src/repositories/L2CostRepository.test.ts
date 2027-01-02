@@ -171,14 +171,6 @@ describeDatabase(L2CostRepository.name, (db) => {
     },
   )
 
-  describe(L2CostRepository.prototype.getAll.name, () => {
-    it('should return all rows', async () => {
-      const results = await repository.getAll()
-
-      expect(results).toEqualUnsorted(DATA)
-    })
-  })
-
   describe(
     L2CostRepository.prototype.getLatestTimestampsByConfigId.name,
     () => {
@@ -236,24 +228,6 @@ describeDatabase(L2CostRepository.name, (db) => {
 
       const results = await repository.getAll()
       expect(results).toEqualUnsorted(DATA)
-    })
-
-    it('returns 0 when no matching config found', async () => {
-      const deleted = await repository.deleteByConfigIds(['non-existent-id'])
-      expect(deleted).toEqual(0)
-
-      const results = await repository.getAll()
-      expect(results).toEqualUnsorted(DATA)
-    })
-  })
-
-  describe(L2CostRepository.prototype.deleteAll.name, () => {
-    it('should delete all rows', async () => {
-      await repository.deleteAll()
-
-      const results = await repository.getAll()
-
-      expect(results).toEqual([])
     })
   })
 

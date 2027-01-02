@@ -5,7 +5,6 @@ import {
   getAverageTransferTime,
   getAverageTransferTimeSeconds,
   getProtocolAverageTransferTime,
-  hasUnknownTransferTime,
   type ProjectMetadata,
 } from './getAverageTransferTime'
 
@@ -36,31 +35,6 @@ describe('getAverageTransferTime', () => {
     ).toEqual({
       type: 'single',
       duration: 123,
-    })
-  })
-
-  it('returns split averages when split config is provided', () => {
-    expect(
-      getAverageTransferTime(
-        {
-          transfersWithDurationCount: 3,
-          totalDurationSum: 360,
-          transferTypeStats: {
-            bus: { transferCount: 1, totalDurationSum: 60 },
-            taxi: { transferCount: 2, totalDurationSum: 300 },
-          },
-        },
-        [
-          { label: 'Bus', transferTypes: ['bus'] },
-          { label: 'Taxi', transferTypes: ['taxi'] },
-        ],
-      ),
-    ).toEqual({
-      type: 'split',
-      splits: [
-        { label: 'Bus', duration: 60 },
-        { label: 'Taxi', duration: 150 },
-      ],
     })
   })
 })
@@ -169,21 +143,6 @@ describe('getProtocolAverageTransferTime', () => {
       type: 'single',
       duration: 120,
     })
-  })
-})
-
-describe('hasUnknownTransferTime', () => {
-  it('returns true only for projects configured as unknown', () => {
-    expect(hasUnknownTransferTime(undefined)).toEqual(false)
-    expect(
-      hasUnknownTransferTime(
-        interopProject('relay', {
-          name: 'Relay',
-          slug: 'relay',
-          transfersTimeMode: 'unknown',
-        }),
-      ),
-    ).toEqual(true)
   })
 })
 

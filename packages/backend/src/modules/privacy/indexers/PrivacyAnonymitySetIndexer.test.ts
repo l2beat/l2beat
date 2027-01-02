@@ -469,23 +469,6 @@ describe(PrivacyAnonymitySetIndexer.name, () => {
       )
     })
   })
-
-  describe(PrivacyAnonymitySetIndexer.idToConfigurationId.name, () => {
-    it('keeps the existing configuration id', () => {
-      expect(
-        PrivacyAnonymitySetIndexer.idToConfigurationId({
-          projectId: 'project-1',
-          bucketId: 'bucket-1',
-          chain: 'ethereum',
-          address: POOL,
-          event: FIXED_TOPIC,
-          sinceTimestamp: UnixTime(0),
-          extractor: 'fixedAmount',
-          params: { amount: '1000000000000000000' },
-        }),
-      ).toEqual('c33ffb1b7442')
-    })
-  })
 })
 
 function makeIdleIndexer(

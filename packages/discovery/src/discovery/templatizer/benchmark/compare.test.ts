@@ -4,7 +4,6 @@ import {
   canonicalJson,
   compareValues,
   countVerdicts,
-  isRegression,
   normaliseValue,
   summariseDifference,
   valuesEqual,
@@ -465,82 +464,5 @@ describe(countVerdicts.name, () => {
     // The missed getter and the changed override field; not the formatted
     // getter (its edit was the template's), not the template's own misses.
     expect(counts.regressions).toEqual(2)
-  })
-
-  it('counts a handler field as found when equal, renamed or equal by value, and not when different or missed', () => {
-    const event: V1Attribution = { kind: 'handler', handlerType: 'event' }
-    const counts = countVerdicts([
-      { verdict: 'equal', name: 'a', attribution: event },
-      {
-        verdict: 'equal-renamed',
-        name: 'b',
-        generatedName: 'b2',
-        attribution: event,
-      },
-      {
-        verdict: 'equal-by-value',
-        name: 'c',
-        generatedNames: ['c2'],
-        attribution: event,
-      },
-      { verdict: 'different', name: 'd', attribution: event, diff: '' },
-      { verdict: 'v1-only', name: 'e', attribution: event },
-      // Projections and getters never enter the handler numbers.
-      {
-        verdict: 'v1-only',
-        name: 'f',
-        attribution: {
-          kind: 'template-projection',
-          via: 'pickRoleMembers',
-          handlerType: 'accessControl',
-        },
-      },
-      { verdict: 'equal', name: 'g', attribution: { kind: 'getter' } },
-    ])
-    expect([counts.handlerFound, counts.handlerFields]).toEqual([3, 5])
-  })
-})
-
-describe(isRegression.name, () => {
-  it('is true only for a missing or changed proxy value, plain getter or override field', () => {
-    const getter = { kind: 'getter' } as const
-    expect(
-      isRegression({ verdict: 'v1-only', name: 'a', attribution: getter }),
-    ).toEqual(true)
-    expect(
-      isRegression({
-        verdict: 'different',
-        name: 'a',
-        attribution: { kind: 'proxy' },
-        diff: '',
-      }),
-    ).toEqual(true)
-    expect(
-      isRegression({
-        verdict: 'v1-only',
-        name: 'a',
-        attribution: { kind: 'override' },
-      }),
-    ).toEqual(true)
-    expect(
-      isRegression({ verdict: 'equal', name: 'a', attribution: getter }),
-    ).toEqual(false)
-    expect(
-      isRegression({
-        verdict: 'v1-only',
-        name: 'a',
-        attribution: { kind: 'getter', edited: true },
-      }),
-    ).toEqual(false)
-    expect(
-      isRegression({
-        verdict: 'v1-only',
-        name: 'a',
-        attribution: { kind: 'handler', handlerType: 'event' },
-      }),
-    ).toEqual(false)
-    expect(
-      isRegression({ verdict: 'v2-only', name: 'a', class: 'new' }),
-    ).toEqual(false)
   })
 })

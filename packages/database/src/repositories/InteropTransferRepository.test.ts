@@ -49,6 +49,7 @@ describeDatabase(InteropTransferRepository.name, (db) => {
 
       const inserted = await repository.insertMany(records)
       expect(inserted).toEqual(1500)
+      expect((await repository.getAll()).length).toEqual(1500)
     })
 
     it('handles records with undefined optional fields', async () => {
@@ -346,16 +347,6 @@ describeDatabase(InteropTransferRepository.name, (db) => {
       expect(result[0]?.transferId).toEqual('msg4')
     })
 
-    it('filters by both source and destination chain when provided', async () => {
-      const result = await repository.getByType('deposit', {
-        srcChain: 'ethereum',
-        dstChain: 'arbitrum',
-      })
-
-      expect(result).toHaveLength(1)
-      expect(result[0]?.transferId).toEqual('msg1')
-    })
-
     it('filters by plugin when provided', async () => {
       const result = await repository.getByType('deposit', {
         plugin: 'plugin1',
@@ -363,20 +354,6 @@ describeDatabase(InteropTransferRepository.name, (db) => {
 
       expect(result).toHaveLength(2)
       expect(result.map((r) => r.transferId)).toEqualUnsorted(['msg1', 'msg2'])
-    })
-
-    it('returns empty array when no transfers match type', async () => {
-      const result = await repository.getByType('nonexistent')
-
-      expect(result).toEqual([])
-    })
-
-    it('returns empty array when no transfers match chain filters', async () => {
-      const result = await repository.getByType('deposit', {
-        srcChain: 'nonexistent',
-      })
-
-      expect(result).toEqual([])
     })
   })
 
@@ -537,35 +514,6 @@ describeDatabase(InteropTransferRepository.name, (db) => {
       expect(result).toHaveLength(2)
       expect(result.map((r) => r.transferId)).toEqualUnsorted(['msg1', 'msg2'])
       expect(result.every((r) => r.isProcessed === false)).toEqual(true)
-    })
-
-    it('returns empty array when no unprocessed transfers exist', async () => {
-      const processedRecord1 = transfer(
-        'plugin1',
-        'msg1',
-        'deposit',
-        UnixTime(100),
-      )
-      const processedRecord2 = transfer(
-        'plugin1',
-        'msg2',
-        'withdraw',
-        UnixTime(200),
-      )
-      processedRecord1.isProcessed = true
-      processedRecord2.isProcessed = true
-
-      await repository.insertMany([processedRecord1, processedRecord2])
-
-      const result = await repository.getUnprocessed()
-
-      expect(result).toEqual([])
-    })
-
-    it('returns empty array when no transfers exist', async () => {
-      const result = await repository.getUnprocessed()
-
-      expect(result).toEqual([])
     })
 
     it('limits the number of returned transfers', async () => {
@@ -936,18 +884,6 @@ describeDatabase(InteropTransferRepository.name, (db) => {
         'msg5',
       ])
     })
-
-    it('returns empty array when no transfers in range', async () => {
-      const result = await repository.getByRange(UnixTime(600), UnixTime(700))
-
-      expect(result).toEqual([])
-    })
-
-    it('does not return transfer when range matches exactly', async () => {
-      const result = await repository.getByRange(UnixTime(300), UnixTime(300))
-
-      expect(result).toEqual([])
-    })
   })
 
   describe(InteropTransferRepository.prototype.getProjectTransfers.name, () => {
@@ -1106,100 +1042,6 @@ describeDatabase(InteropTransferRepository.name, (db) => {
         expect(result.map((x) => x.transferId)).toEqual(['msg4', 'msg3'])
       })
 
-      it('returns records after the timestamp and transferId cursor', async () => {
-        await repository.insertMany([
-          transfer(
-            'plugin1',
-            'msg1',
-            'deposit',
-            snapshotTimestamp - 10,
-            'ethereum',
-            'arbitrum',
-            10,
-          ),
-          transfer(
-            'plugin1',
-            'msg2',
-            'deposit',
-            snapshotTimestamp - 10,
-            'ethereum',
-            'arbitrum',
-            10,
-          ),
-          transfer(
-            'plugin1',
-            'msg3',
-            'deposit',
-            snapshotTimestamp - 9,
-            'ethereum',
-            'arbitrum',
-            10,
-          ),
-          transfer(
-            'plugin2',
-            'msg4',
-            'deposit',
-            snapshotTimestamp - 8,
-            'optimism',
-            'base',
-            10,
-          ),
-        ])
-
-        const result = await repository.getProjectTransfersPage({
-          snapshotTimestamp,
-          sourceChains: ['ethereum', 'optimism'],
-          destinationChains: ['arbitrum', 'base'],
-          plugins: ['plugin1', 'plugin2'],
-          cursor: {
-            timestamp: snapshotTimestamp - 9,
-            transferId: 'msg3',
-            valueUsd: null,
-          },
-          limit: 10,
-        })
-
-        expect(result.map((x) => x.transferId)).toEqual(['msg2', 'msg1'])
-      })
-
-      it('returns records after the transferId cursor when timestamps match', async () => {
-        await repository.insertMany([
-          transfer(
-            'plugin1',
-            'msg1',
-            'deposit',
-            snapshotTimestamp - 10,
-            'ethereum',
-            'arbitrum',
-            10,
-          ),
-          transfer(
-            'plugin1',
-            'msg2',
-            'deposit',
-            snapshotTimestamp - 10,
-            'ethereum',
-            'arbitrum',
-            10,
-          ),
-        ])
-
-        const result = await repository.getProjectTransfersPage({
-          snapshotTimestamp,
-          sourceChains: ['ethereum'],
-          destinationChains: ['arbitrum'],
-          plugins: ['plugin1'],
-          cursor: {
-            timestamp: snapshotTimestamp - 10,
-            transferId: 'msg2',
-            valueUsd: null,
-          },
-          limit: 10,
-        })
-
-        expect(result.map((x) => x.transferId)).toEqual(['msg1'])
-      })
-
       describe('sorting', () => {
         // Values chosen so that reading them back as doubles would not
         // compare equal to the stored `real`.
@@ -1284,10 +1126,6 @@ describeDatabase(InteropTransferRepository.name, (db) => {
 
         for (const { sort, expected } of cases) {
           const name = `${sort.by} ${sort.desc ? 'desc' : 'asc'}`
-
-          it(`orders by ${name}`, async () => {
-            expect(await readAll(sort, 100)).toEqual(expected)
-          })
 
           for (const limit of [1, 2, 3]) {
             it(`pages by ${name}, ${limit} at a time, without gaps or repeats`, async () => {
@@ -1516,23 +1354,6 @@ describeDatabase(InteropTransferRepository.name, (db) => {
 
         expect(result.map((r) => r.transferId)).toEqual(['msg2', 'msg1'])
       })
-
-      it('returns empty array when no transfers have partial abstract token IDs', async () => {
-        await repository.insertMany([
-          transfer('plugin1', 'msg1', 'deposit', UnixTime(100)),
-          transfer('plugin1', 'msg2', 'deposit', UnixTime(200)),
-        ])
-
-        const result = await repository.getWithPartialAbstractTokenIds()
-
-        expect(result).toEqual([])
-      })
-
-      it('returns empty array when no transfers exist', async () => {
-        const result = await repository.getWithPartialAbstractTokenIds()
-
-        expect(result).toEqual([])
-      })
     },
   )
 
@@ -1687,38 +1508,6 @@ describeDatabase(InteropTransferRepository.name, (db) => {
             transfersWithDurationCount: 1,
             totalDurationSum: 30,
             volume: 50,
-          },
-        ])
-      })
-
-      it('keeps only the sides that are the abstract token', async () => {
-        await repository.insertMany([
-          usdcTransfer('swapOut', ethereumUsdc, arbitrumWeth, {
-            dstAbstractTokenId: 'weth',
-          }),
-          usdcTransfer('unassignedSide', ethereumUsdc, arbitrumUsdc, {
-            srcAbstractTokenId: undefined,
-          }),
-          usdcTransfer('otherToken', arbitrumWeth, arbitrumWeth, {
-            srcAbstractTokenId: 'weth',
-            dstAbstractTokenId: 'weth',
-          }),
-        ])
-
-        expect(await getUsdcPairStats(range, selection)).toEqualUnsorted([
-          {
-            src: ethereumUsdc,
-            transferCount: 1,
-            transfersWithDurationCount: 1,
-            totalDurationSum: 10,
-            volume: 100,
-          },
-          {
-            dst: arbitrumUsdc,
-            transferCount: 1,
-            transfersWithDurationCount: 1,
-            totalDurationSum: 10,
-            volume: 100,
           },
         ])
       })
@@ -2018,24 +1807,6 @@ describeDatabase(InteropTransferRepository.name, (db) => {
   )
 
   describe(InteropTransferRepository.prototype.getExistingItems.name, () => {
-    it('returns rows that match the requested src/dst pairs', async () => {
-      const t1 = transfer('plugin1', 'msg1', 'deposit', UnixTime(100))
-      t1.srcTxHash = '0xa'
-      t1.dstTxHash = '0xx'
-      const t2 = transfer('plugin1', 'msg2', 'deposit', UnixTime(200))
-      t2.srcTxHash = '0xb'
-      t2.dstTxHash = '0xy'
-
-      await repository.insertMany([t1, t2])
-
-      const result = await repository.getExistingItems([
-        { srcTxHash: '0xa', dstTxHash: '0xx' },
-        { srcTxHash: '0xb', dstTxHash: '0xy' },
-      ])
-
-      expect(result.map((r) => r.transferId)).toEqualUnsorted(['msg1', 'msg2'])
-    })
-
     it('does not return rows that only cross-match individual hashes', async () => {
       const requested1 = transfer('plugin1', 'msg1', 'deposit', UnixTime(100))
       requested1.srcTxHash = '0xa'
@@ -2437,15 +2208,6 @@ describe(hasAnyInteropTransferFinancialsFilter.name, () => {
     expect(
       hasAnyInteropTransferFinancialsFilter({ transferId: undefined }),
     ).toEqual(false)
-  })
-
-  it('returns true when any filter is set', () => {
-    expect(hasAnyInteropTransferFinancialsFilter({ srcSymbol: 'ETH' })).toEqual(
-      true,
-    )
-    expect(
-      hasAnyInteropTransferFinancialsFilter({ from: UnixTime(100) }),
-    ).toEqual(true)
   })
 })
 

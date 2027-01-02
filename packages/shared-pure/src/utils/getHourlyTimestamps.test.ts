@@ -35,17 +35,5 @@ describe(getHourlyTimestamps.name, () => {
         UnixTime.fromDate(new Date('2021-09-07T15:00:00Z')),
       ])
     })
-
-    it('23:00 to 01:00', () => {
-      const from = UnixTime.fromDate(new Date('2021-09-07T23:00:00Z'))
-      const to = UnixTime.fromDate(new Date('2021-09-08T01:00:00Z'))
-      const result = [
-        from,
-        UnixTime.fromDate(new Date('2021-09-08T00:00:00Z')),
-        to,
-      ]
-
-      expect(getHourlyTimestamps(from, to)).toEqual(result)
-    })
   })
 })

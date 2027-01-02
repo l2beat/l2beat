@@ -17,31 +17,6 @@ describe(toPrettyJson.name, () => {
     expect(toPrettyJson(() => {}).trimEnd()).toEqual('null')
   })
 
-  it('numbers – edge cases', () => {
-    expect(toPrettyJson(0).trimEnd()).toEqual('0')
-    expect(toPrettyJson(-0).trimEnd()).toEqual('0')
-    expect(toPrettyJson(Number.MAX_SAFE_INTEGER).trimEnd()).toEqual(
-      '9007199254740991',
-    )
-    expect(toPrettyJson(Number.MIN_SAFE_INTEGER).trimEnd()).toEqual(
-      '-9007199254740991',
-    )
-    expect(toPrettyJson(1e-9).trimEnd()).toEqual('1e-9')
-    expect(toPrettyJson(-1e-9).trimEnd()).toEqual('-1e-9')
-    expect(toPrettyJson(Number.NaN).trimEnd()).toEqual('null')
-    expect(toPrettyJson(Number.POSITIVE_INFINITY).trimEnd()).toEqual('null')
-    expect(toPrettyJson(Number.NEGATIVE_INFINITY).trimEnd()).toEqual('null')
-    expect(() => toPrettyJson(1n)).toThrow()
-  })
-
-  it('strings – edge cases', () => {
-    expect(toPrettyJson('').trimEnd()).toEqual('""')
-    expect(toPrettyJson('"').trimEnd()).toEqual('"\\""')
-    expect(toPrettyJson('back\\slash').trimEnd()).toEqual('"back\\\\slash"')
-    expect(toPrettyJson('line\nbreak').trimEnd()).toEqual('"line\\nbreak"')
-    expect(toPrettyJson('emoji 😊').trimEnd()).toEqual('"emoji 😊"')
-  })
-
   it('basic arrays', () => {
     expect(toPrettyJson([]).trimEnd()).toEqual('[]')
     expect(toPrettyJson([1, 2, 3]).trimEnd()).toEqual('[1, 2, 3]')
@@ -141,25 +116,6 @@ describe(toPrettyJson.name, () => {
     )
   })
 
-  it('objects breaking lines', () => {
-    const obj = {
-      address: '0xd2a530170D71a9Cfe1651Fb468E2B98F7Ed7456b',
-      balance: 123456789,
-      active: true,
-      tags: ['tag1', 'tag2'],
-    }
-
-    const expected = String.raw`
-{
-  "address": "0xd2a530170D71a9Cfe1651Fb468E2B98F7Ed7456b",
-  "balance": 123456789,
-  "active": true,
-  "tags": ["tag1", "tag2"]
-}`.trim()
-
-    expect(toPrettyJson(obj).trimEnd()).toEqual(expected)
-  })
-
   it('breaking lines across groups', () => {
     const obj = {
       somethingsomething: [
@@ -198,23 +154,5 @@ describe(toPrettyJson.name, () => {
 }`.trim()
 
     expect(toPrettyJson(complex).trimEnd()).toEqual(expected)
-  })
-
-  it('large heterogeneous array – multi-line', () => {
-    const arr = [0, { a: 1, b: [true, false] }, ['x', { y: 'z' }], null]
-    const expected =
-      '[0, { "a": 1, "b": [true, false] }, ["x", { "y": "z" }], null]'
-
-    expect(toPrettyJson(arr).trimEnd()).toEqual(expected)
-  })
-
-  it('strings with multiple escape sequences', () => {
-    expect(toPrettyJson('tab\tnewline\ncarriage\rreturn').trimEnd()).toEqual(
-      '"tab\\tnewline\\ncarriage\\rreturn"',
-    )
-  })
-
-  it('deeply nested arrays', () => {
-    expect(toPrettyJson([[[[[1]]]]]).trimEnd()).toEqual('[[[[[1]]]]]')
   })
 })

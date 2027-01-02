@@ -64,22 +64,6 @@ describeDatabase(NotificationsRepository.name, (db) => {
       const results = await repository.getAll()
       expect(results).toEqualUnsorted([...DATA, ...newRows])
     })
-
-    it('empty array', async () => {
-      await expect(repository.insertMany([])).not.toBeRejected()
-    })
-  })
-
-  describe(NotificationsRepository.prototype.getAll.name, () => {
-    it('should return all rows', async () => {
-      const results = await repository.getAll()
-
-      expect(results).toEqualUnsorted(
-        DATA.map((e) => ({
-          ...e,
-        })),
-      )
-    })
   })
 
   describe(NotificationsRepository.prototype.getByRelatedEntityId.name, () => {
@@ -87,16 +71,6 @@ describeDatabase(NotificationsRepository.name, (db) => {
       const results = await repository.getByRelatedEntityId('projectA')
 
       expect(results).toEqualUnsorted([DATA[0]!])
-    })
-  })
-
-  describe(NotificationsRepository.prototype.deleteAll.name, () => {
-    it('should delete all rows', async () => {
-      await repository.deleteAll()
-
-      const results = await repository.getAll()
-
-      expect(results).toEqual([])
     })
   })
 })

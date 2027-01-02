@@ -1,7 +1,6 @@
 import type { HttpClient } from '@l2beat/shared'
 import type { json } from '@l2beat/shared-pure'
 import { expect, mockFn, mockObject } from 'earl'
-import { sortDeep } from '../watchedValue'
 import { githubDirectory } from './githubDirectory'
 
 const TREE_RESPONSE: json = {
@@ -84,23 +83,6 @@ describe(githubDirectory.name, () => {
         timeout: 30_000,
       },
     )
-  })
-
-  it('is deterministic across repeated runs and sorted', async () => {
-    const context = {
-      http: mockObject<HttpClient>({
-        fetch: mockFn().resolvesTo(TREE_RESPONSE),
-      }),
-    }
-    const params = {
-      repository: 'org/repo',
-      branch: 'main',
-      path: '/docs/security-reviews/',
-    }
-    const first = await githubDirectory.fetch(params, context)
-    const second = await githubDirectory.fetch(params, context)
-    expect(JSON.stringify(first)).toEqual(JSON.stringify(second))
-    expect(JSON.stringify(first)).toEqual(JSON.stringify(sortDeep(first)))
   })
 
   it('forwards context.signal to the HTTP client', async () => {

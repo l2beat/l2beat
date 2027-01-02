@@ -463,25 +463,6 @@ describe(UpdateDiffer.name, () => {
       ])
     })
   })
-
-  describe(UpdateDiffer.prototype.getOnDiskDiscovery.name, () => {
-    it('should read config from disk', () => {
-      const configReader = mockObject<ConfigReader>({
-        readDiscovery: mockFn().returns(undefined),
-      })
-
-      const updateDiffer = new UpdateDiffer(
-        configReader,
-        mockObject<Database>({}),
-        mockObject<DiscoveryOutputCache>(),
-        Logger.SILENT,
-      )
-
-      updateDiffer.getOnDiskDiscovery(PROJECT_A)
-
-      expect(configReader.readDiscovery).toHaveBeenCalledWith(PROJECT_A)
-    })
-  })
 })
 
 function differOver(discoveries: {

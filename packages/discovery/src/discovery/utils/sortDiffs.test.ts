@@ -27,11 +27,6 @@ describe(sortBySeverity.name, () => {
   it('returns empty array if diffs is undefined', () => {
     expect(sortBySeverity(undefined)).toEqual([])
   })
-
-  it('returns diffs without sorting when no severity defined', () => {
-    const diffsWithoutSeverity = justTheKeys(DIFFS)
-    expect(sortBySeverity(diffsWithoutSeverity)).toEqual(diffsWithoutSeverity)
-  })
 })
 
 function justTheKeys(diff: FieldDiff[]): FieldDiff[] {

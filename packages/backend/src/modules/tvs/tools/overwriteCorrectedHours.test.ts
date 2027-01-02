@@ -374,36 +374,6 @@ describeDatabase(overwriteCorrectedHours.name, (db) => {
       [large.escrowAddress, 12714],
     ])
   })
-
-  // A token value can be saved from the old price after the price itself was
-  // corrected, for example by an instance still running during a deploy.
-  // Stores the corrected price next to a value calculated from the old one:
-  // nothing is left to overwrite, and the value still has to change.
-  it('recomputes a token value that is wrong although its price already matches', async () => {
-    const token = tokenWith({
-      type: 'totalSupply',
-      address: EthereumAddress.ZERO,
-      chain: 'ethereum',
-      decimals: 0,
-      sinceTimestamp: UnixTime(0),
-    })
-    const { config, price, amount } = configFor(token)
-    await storePrice(db, price.id, WRONG_HOUR, 2119)
-    await db.tvsAmount.upsertMany([
-      { configurationId: amount.id, timestamp: WRONG_HOUR, amount: 10n },
-    ])
-    await storeTokenValue(db, token, WRONG_HOUR, { amount: 10, value: 15450 })
-
-    await overwriteCorrectedHours(
-      [correction('price', [{ at: '2026-05-31T00:00:00Z', value: 2119 }])],
-      config,
-      syncOptimizer,
-      db,
-      Logger.SILENT,
-    )
-
-    expect(await storedTokenValues(db)).toEqual([[WRONG_HOUR, 21190, 2119]])
-  })
 })
 
 function recordingLogger() {

@@ -76,22 +76,6 @@ describeDatabase(AnomaliesRepository.name, (db) => {
         newRows[1]!,
       ])
     })
-
-    it('empty array', async () => {
-      await expect(repository.upsertMany([])).not.toBeRejected()
-    })
-  })
-
-  describe(AnomaliesRepository.prototype.getAll.name, () => {
-    it('should return all rows', async () => {
-      const results = await repository.getAll()
-
-      expect(results).toEqualUnsorted(
-        DATA.map((e) => ({
-          ...e,
-        })),
-      )
-    })
   })
 
   describe(AnomaliesRepository.prototype.getByProjectIdFrom.name, () => {

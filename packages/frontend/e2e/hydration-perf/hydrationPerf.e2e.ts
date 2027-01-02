@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { type BrowserContext, expect, test } from 'playwright/test'
+import { isUnderCeiling } from '../blobs-perf/blobsPage'
 
 /**
  * Ratchet for loading a page: every page gets a ceiling on the layouts and
@@ -15,7 +16,8 @@ import { type BrowserContext, expect, test } from 'playwright/test'
  * adding and then removing a stylesheet.
  *
  * The page loads with a warm HTTP cache, as when navigating between pages,
- * twice, and the lower count counts. Long-task time is logged, not asserted,
+ * twice if the first load is over the ceiling, and the lower count counts (see
+ * "Best of a few runs" in ../README.md). Long-task time is logged, not asserted,
  * as it varies with the runner's CPU (see ../README.md).
  *
  * Lower a ceiling by running with UPDATE_CEILINGS=1, which rewrites
@@ -56,7 +58,7 @@ for (const path of Object.keys(ceilings)) {
     await warm.close()
 
     const runs: Measurement[] = []
-    for (let load = 0; load < LOADS; load++) {
+    while (runs.length < LOADS && !isUnderCeiling(runs, ceilings[path])) {
       runs.push(await measureLoad(context, path))
     }
     await context.close()

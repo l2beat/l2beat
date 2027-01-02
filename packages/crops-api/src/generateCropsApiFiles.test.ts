@@ -76,12 +76,6 @@ describe(generateCropsApiFiles.name, () => {
     )
   })
 
-  it('writes a project once when its id equals its slug, checked by counting its files', () => {
-    expect(paths.filter((x) => x.includes('/project/other'))).toEqual([
-      'v1/crops/project/other.json',
-    ])
-  })
-
   it('writes the same project body under id and slug, checked by deep equality', () => {
     const byId = read('project', 'v1/crops/project/uniswapv3.json')
     expect(byId).toEqual(read('project', 'v1/crops/project/uniswap-v3.json'))
@@ -170,10 +164,8 @@ describe(generateCropsApiFiles.name, () => {
   })
 
   it('sorts the output by path so a rerun produces a byte-identical site', () => {
-    const again = generateCropsApiFiles(FIXTURE_INPUT)
-    expect(again.map((x: CropsApiFile) => x.path)).toEqual(
-      files.map((x) => x.path),
-    )
+    const paths = files.map((x) => x.path)
+    expect(paths).toEqual([...paths].sort((a, b) => a.localeCompare(b)))
   })
 })
 

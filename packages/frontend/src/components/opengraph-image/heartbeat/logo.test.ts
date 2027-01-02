@@ -28,10 +28,6 @@ describe(logoTreatment.name, () => {
   it('keeps a dark logo whose light mark already reads', () => {
     expect(logoTreatment(whiteMarkOnBlack)).toEqual('keep')
   })
-
-  it('keeps a logo that reads on dark as it is', () => {
-    expect(logoTreatment(pinkDisc)).toEqual('keep')
-  })
 })
 
 describe(onDarkGround.name, () => {

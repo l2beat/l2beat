@@ -6,7 +6,6 @@ import type { IProvider } from '../../provider/IProvider'
 import {
   ConstructorArgsHandler,
   decodeConstructorArgs,
-  serializeResult,
 } from './ConstructorArgsHandler'
 
 const sampleTxData =
@@ -171,22 +170,6 @@ describe(decodeConstructorArgs.name, () => {
         '0x8f3310cc6951AC11F2B125fC8AC2dfA133A9498c',
       ],
       ethers.BigNumber.from(3),
-    ])
-  })
-})
-
-describe('serializeResult', () => {
-  it('should serialize a result', () => {
-    const results: ethers.utils.Result = [
-      ['0x696cC7615A50CF12d1d1B38bF18A5606e9708296'],
-      ethers.BigNumber.from(3),
-    ]
-
-    const serialized = serializeResult(results)
-
-    expect(serialized).toEqual([
-      ['0x696cC7615A50CF12d1d1B38bF18A5606e9708296'],
-      '3',
     ])
   })
 })

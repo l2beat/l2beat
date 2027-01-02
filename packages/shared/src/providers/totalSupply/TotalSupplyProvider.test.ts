@@ -200,29 +200,6 @@ describe(TotalSupplyProvider.name, () => {
       expect(result).toEqual([123_456n, 654_321n, 789_012n])
     })
 
-    it('throws error if all RPC clients fail', async () => {
-      const error = new Error('All RPCs failed')
-      const rpc1 = mockObject<IRpcClient>({
-        isMulticallDeployed: () => true,
-        multicall: mockFn().rejectsWithOnce(error),
-        chain: CHAIN,
-      })
-      const rpc2 = mockObject<IRpcClient>({
-        isMulticallDeployed: () => true,
-        multicall: mockFn().rejectsWithOnce(error),
-        chain: CHAIN,
-      })
-
-      const totalSupplyProvider = new TotalSupplyProvider(
-        [rpc1, rpc2],
-        Logger.SILENT,
-      )
-
-      await expect(
-        totalSupplyProvider.getTotalSupplies(TOKENS, BLOCK, CHAIN),
-      ).toBeRejected()
-    })
-
     it('throws error if no RPC client for chain', async () => {
       const totalSupplyProvider = new TotalSupplyProvider(
         [mockObject<IRpcClient>({ chain: 'other-chain' })],

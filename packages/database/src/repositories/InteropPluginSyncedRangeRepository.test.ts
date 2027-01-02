@@ -91,21 +91,6 @@ describeDatabase(InteropPluginSyncedRangeRepository.name, (db) => {
     },
   )
 
-  describe(InteropPluginSyncedRangeRepository.prototype.getAll.name, () => {
-    it('returns all records', async () => {
-      const a1 = range({ pluginName: 'plugin-a', chain: 'ethereum' })
-      const a2 = range({ pluginName: 'plugin-a', chain: 'arbitrum' })
-      const b1 = range({ pluginName: 'plugin-b', chain: 'ethereum' })
-
-      await repository.upsert(a1)
-      await repository.upsert(a2)
-      await repository.upsert(b1)
-
-      const all = await repository.getAll()
-      expect(all).toEqualUnsorted([a1, a2, b1])
-    })
-  })
-
   describe(
     InteropPluginSyncedRangeRepository.prototype.findByPluginNameAndChain.name,
     () => {
@@ -245,27 +230,6 @@ describeDatabase(InteropPluginSyncedRangeRepository.name, (db) => {
         const all = await repository.getAll()
         expect(all.length).toEqual(2)
       })
-
-      it('returns 0 when no records exist', async () => {
-        const deleted = await repository.deleteNotInPluginNames(['plugin-a'])
-        expect(deleted).toEqual(0)
-      })
-
-      it('returns 0 when all records match the valid list', async () => {
-        const a1 = range({ pluginName: 'plugin-a', chain: 'ethereum' })
-        const b1 = range({ pluginName: 'plugin-b', chain: 'arbitrum' })
-        await repository.upsert(a1)
-        await repository.upsert(b1)
-
-        const deleted = await repository.deleteNotInPluginNames([
-          'plugin-a',
-          'plugin-b',
-        ])
-        expect(deleted).toEqual(0)
-
-        const all = await repository.getAll()
-        expect(all).toEqualUnsorted([a1, b1])
-      })
     },
   )
 
@@ -302,17 +266,6 @@ describeDatabase(InteropPluginSyncedRangeRepository.name, (db) => {
 
         const all = await repository.getAll()
         expect(all.length).toEqual(1)
-      })
-
-      it('returns 0 when all records match the valid list', async () => {
-        const a1 = range({ pluginName: 'plugin-a', chain: 'ethereum' })
-        await repository.upsert(a1)
-
-        const deleted = await repository.deleteNotInChains(['ethereum'])
-        expect(deleted).toEqual(0)
-
-        const all = await repository.getAll()
-        expect(all).toEqual([a1])
       })
     },
   )

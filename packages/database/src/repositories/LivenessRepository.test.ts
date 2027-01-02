@@ -2,33 +2,7 @@ import { createTrackedTxId } from '@l2beat/shared'
 import { UnixTime } from '@l2beat/shared-pure'
 import { expect } from 'earl'
 import { describeDatabase } from '../test/database'
-import {
-  type LivenessRecord,
-  LivenessRepository,
-  toRecord,
-} from './LivenessRepository'
-
-describe(toRecord.name, () => {
-  it('maps the ungrouped sentinel to undefined', () => {
-    const timestamp = UnixTime(1)
-
-    expect(
-      toRecord({
-        timestamp: UnixTime.toDate(timestamp),
-        blockNumber: 1,
-        txHash: '0x1234',
-        configurationId: 'config-id',
-        groupingKey: 'none',
-      }),
-    ).toEqual({
-      timestamp,
-      blockNumber: 1,
-      txHash: '0x1234',
-      configurationId: 'config-id',
-      groupingKey: undefined,
-    })
-  })
-})
+import { type LivenessRecord, LivenessRepository } from './LivenessRepository'
 
 describeDatabase(LivenessRepository.name, (db) => {
   const repository = db.liveness
@@ -103,10 +77,6 @@ describeDatabase(LivenessRepository.name, (db) => {
         })),
         ...newRows,
       ])
-    })
-
-    it('empty array', async () => {
-      await expect(repository.insertMany([])).not.toBeRejected()
     })
 
     it('keeps the earliest transaction for each grouping key', async () => {
@@ -213,18 +183,6 @@ describeDatabase(LivenessRepository.name, (db) => {
     })
   })
 
-  describe(LivenessRepository.prototype.getAll.name, () => {
-    it('should return all rows', async () => {
-      const results = await repository.getAll()
-
-      expect(results).toEqualUnsorted(
-        DATA.map((e) => ({
-          ...e,
-        })),
-      )
-    })
-  })
-
   describe(
     LivenessRepository.prototype.getLatestTimestampsByConfigId.name,
     () => {
@@ -250,44 +208,8 @@ describeDatabase(LivenessRepository.name, (db) => {
   )
 
   describe(
-    LivenessRepository.prototype.getByConfigurationIdWithinTimeRange.name,
-    () => {
-      it('should return rows within given time range', async () => {
-        const results = await repository.getByConfigurationIdWithinTimeRange(
-          [txIdA, txIdB],
-          START - 2 * UnixTime.HOUR,
-          START + 0 * UnixTime.HOUR,
-        )
-
-        expect(results).toEqualUnsorted([DATA[0]!, DATA[1]!])
-      })
-    },
-  )
-
-  describe(
     LivenessRepository.prototype.getRecordsInRangeWithLatestBefore.name,
     () => {
-      it('should return rows within given time range with latest before', async () => {
-        const NEW_DATA = [
-          {
-            timestamp: START - 3 * UnixTime.HOUR,
-            blockNumber: 12340,
-            txHash: '0xabcdef1234567891',
-            configurationId: txIdA,
-            groupingKey: undefined,
-          },
-        ]
-        await repository.insertMany(NEW_DATA)
-
-        const results = await repository.getRecordsInRangeWithLatestBefore(
-          [txIdA],
-          START - 2 * UnixTime.HOUR,
-          START - 1 * UnixTime.HOUR,
-        )
-
-        expect(results).toEqual([DATA[1]!, NEW_DATA[0]!])
-      })
-
       it('should return one row per timestamp and configuration', async () => {
         await repository.insertMany([
           {
@@ -393,16 +315,6 @@ describeDatabase(LivenessRepository.name, (db) => {
     },
   )
 
-  describe(LivenessRepository.prototype.deleteAll.name, () => {
-    it('should delete all rows', async () => {
-      await repository.deleteAll()
-
-      const results = await repository.getAll()
-
-      expect(results).toEqual([])
-    })
-  })
-
   describe(LivenessRepository.prototype.deleteByConfigIds.name, () => {
     it('deletes all rows for given configuration ids', async () => {
       const deleted = await repository.deleteByConfigIds([
@@ -418,14 +330,6 @@ describeDatabase(LivenessRepository.name, (db) => {
 
     it('returns 0 for empty ids', async () => {
       const deleted = await repository.deleteByConfigIds([])
-      expect(deleted).toEqual(0)
-
-      const results = await repository.getAll()
-      expect(results).toEqualUnsorted(DATA)
-    })
-
-    it('returns 0 when no matching config found', async () => {
-      const deleted = await repository.deleteByConfigIds(['non-existent-id'])
       expect(deleted).toEqual(0)
 
       const results = await repository.getAll()

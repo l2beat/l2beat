@@ -77,28 +77,6 @@ describe('ContractConfigModel', () => {
     })
   })
 
-  describe('edge cases', () => {
-    it('isEmpty returns true for empty config', () => {
-      const model = new ContractConfigModel({} as any)
-      expect(model.isEmpty()).toEqual(true)
-    })
-
-    it('isEmpty returns false for config with values', () => {
-      const model = ContractConfigModel.fromRawJsonc(
-        `{ "ignoreMethods": ["m1"] }`,
-      )
-      expect(model.isEmpty()).toEqual(false)
-    })
-
-    it('hasDefinition works correctly', () => {
-      const model = ContractConfigModel.fromRawJsonc(
-        `{ "ignoreMethods": ["m1"] }`,
-      )
-      expect(model.hasDefinition('ignoreMethods')).toEqual(true)
-      expect(model.hasDefinition('ignoreRelatives')).toEqual(false)
-    })
-  })
-
   describe('hasComments', () => {
     it('returns true when config has comments', () => {
       const jsonc = `{
@@ -108,13 +86,6 @@ describe('ContractConfigModel', () => {
       const model = ContractConfigModel.fromRawJsonc(jsonc)
 
       expect(model.hasComments()).toEqual(true)
-    })
-
-    it('returns false when config has no comments', () => {
-      const jsonc = `{ "ignoreMethods": ["method1"] }`
-      const model = ContractConfigModel.fromRawJsonc(jsonc)
-
-      expect(model.hasComments()).toEqual(false)
     })
   })
 

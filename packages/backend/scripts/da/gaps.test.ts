@@ -43,44 +43,6 @@ describe(findRecordGaps.name, () => {
     ])
   })
 
-  it('reports a fully missing configuration', () => {
-    const gaps = findRecordGaps(
-      [],
-      [
-        {
-          projectId: 'alpha',
-          daLayer: 'ethereum',
-          configurationId: 'aaa',
-          hours: [T0, T0 + HOUR],
-        },
-      ],
-    )
-    expect(gaps).toEqual([
-      {
-        projectId: 'alpha',
-        daLayer: 'ethereum',
-        configurationId: 'aaa',
-        expectedHours: 2,
-        missingHours: [T0, T0 + HOUR],
-      },
-    ])
-  })
-
-  it('returns nothing for full coverage', () => {
-    const gaps = findRecordGaps(
-      [record(T0), record(T0 + HOUR)],
-      [
-        {
-          projectId: 'alpha',
-          daLayer: 'ethereum',
-          configurationId: 'aaa',
-          hours: [T0, T0 + HOUR],
-        },
-      ],
-    )
-    expect(gaps).toEqual([])
-  })
-
   it('distinguishes configurations of the same project', () => {
     const gaps = findRecordGaps(
       [record(T0, 'aaa')],

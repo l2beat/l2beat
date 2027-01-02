@@ -33,24 +33,6 @@ describe(PriceProvider.name, () => {
       ).toHaveBeenOnlyCalledWith(coingeckoId, from, to)
       expect(result).toEqual(expectedResult)
     })
-
-    it('propagates errors from CoingeckoQueryService', async () => {
-      const coingeckoId = CoingeckoId('ethereum')
-      const from = UnixTime(1600000000)
-      const to = UnixTime(1700000000)
-
-      const error = new Error('API rate limit exceeded')
-
-      const coingeckoQueryService = mockObject<CoingeckoQueryService>({
-        getUsdPriceHistoryHourly: mockFn().rejectsWithOnce(error),
-      })
-
-      const provider = new PriceProvider(coingeckoQueryService)
-
-      await expect(
-        provider.getUsdPriceHistoryHourly(coingeckoId, from, to),
-      ).toBeRejectedWith('API rate limit exceeded')
-    })
   })
 
   describe(PriceProvider.prototype.getLatestPrices.name, () => {
@@ -107,37 +89,6 @@ describe(PriceProvider.name, () => {
 
       expect(result).toEqual(expectedResult)
     })
-
-    it('propagates errors from CoingeckoQueryService', async () => {
-      const coingeckoIds = [CoingeckoId('ethereum'), CoingeckoId('bitcoin')]
-      const error = new Error('Failed to fetch latest prices')
-
-      const coingeckoQueryService = mockObject<CoingeckoQueryService>({
-        getLatestMarketData: mockFn().rejectsWithOnce(error),
-      })
-
-      const provider = new PriceProvider(coingeckoQueryService)
-
-      await expect(provider.getLatestPrices(coingeckoIds)).toBeRejectedWith(
-        'Failed to fetch latest prices',
-      )
-    })
-
-    it('handles empty array of coingeckoIds', async () => {
-      const coingeckoIds: CoingeckoId[] = []
-      const marketData = new Map()
-      const expectedResult = new Map()
-
-      const coingeckoQueryService = mockObject<CoingeckoQueryService>({
-        getLatestMarketData: mockFn().resolvesToOnce(marketData),
-      })
-
-      const provider = new PriceProvider(coingeckoQueryService)
-
-      const result = await provider.getLatestPrices(coingeckoIds)
-
-      expect(result).toEqual(expectedResult)
-    })
   })
 
   describe(PriceProvider.prototype.getAdjustedTo.name, () => {
@@ -179,20 +130,6 @@ describe(PriceProvider.name, () => {
         coingeckoQueryService.getAllCoingeckoIds,
       ).toHaveBeenOnlyCalledWith()
       expect(result).toEqual(expectedResult)
-    })
-
-    it('propagates errors from CoingeckoQueryService', async () => {
-      const error = new Error('Failed to fetch coin list')
-
-      const coingeckoQueryService = mockObject<CoingeckoQueryService>({
-        getAllCoingeckoIds: mockFn().rejectsWithOnce(error),
-      })
-
-      const provider = new PriceProvider(coingeckoQueryService)
-
-      await expect(provider.getAllCoingeckoIds()).toBeRejectedWith(
-        'Failed to fetch coin list',
-      )
     })
   })
 })

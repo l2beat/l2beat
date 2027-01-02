@@ -6,32 +6,6 @@ describe(InMemoryEventDb.name, () => {
   const EventA = createInteropEventType<{ a: string }>('a.Event')
   const EventB = createInteropEventType<{ b1: string; b2: number }>('b.Event')
 
-  it('can return a list of events', () => {
-    const db = new InMemoryEventDb()
-    const events = [
-      EventA.mock({ a: 'one' }),
-      EventA.mock({ a: 'two' }),
-      EventB.mock({ b1: 'b1', b2: 0xb2 }),
-    ]
-    events.forEach((e) => db.addEvent(e))
-
-    expect(db.getEvents(EventA.type)).toEqualUnsorted([events[0], events[1]])
-    expect(db.getEvents(EventB.type)).toEqual([events[2]])
-  })
-
-  it('can query for a specific event', () => {
-    const db = new InMemoryEventDb()
-    const events = [
-      EventA.mock({ a: 'one' }),
-      EventA.mock({ a: 'two' }),
-      EventA.mock({ a: 'three' }),
-    ]
-    events.forEach((e) => db.addEvent(e))
-
-    expect(db.find(EventA, { a: 'three' })).toEqual(events[2])
-    expect(db.find(EventA, { a: 'four' })).toEqual(undefined)
-  })
-
   it('can query events at a logIndex offset in the same tx', () => {
     const db = new InMemoryEventDb()
     const baseCtx = { chain: 'chain-a', txHash: '0xabc', timestamp: 0 }

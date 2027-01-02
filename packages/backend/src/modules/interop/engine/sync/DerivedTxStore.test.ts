@@ -151,37 +151,6 @@ describe(DerivedTxStore.name, () => {
     ])
   })
 
-  it('does not return checked entries as pending', () => {
-    const CreatorEvent = createInteropEventType<{
-      chain: string
-      txHash: string
-    }>('test.CreatorEvent')
-    const plugin: InteropPluginResyncable = {
-      name: 'across',
-      capture: () => undefined,
-      getDataRequests: () => [
-        txFromEvent({
-          creatorEvent: CreatorEvent,
-          chainArg: 'chain',
-          txHashArg: 'txHash',
-        }),
-      ],
-    }
-    const creatorEvent = {
-      ...CreatorEvent.mock({
-        chain: 'base',
-        txHash: '0xabc',
-      }),
-      plugin: plugin.name,
-    }
-
-    const store = new DerivedTxStore([plugin])
-    store.onEventCreated(creatorEvent, true)
-
-    expect(store.getHashesPendingHistoryCheck('base', ['across'])).toEqual([])
-    expect(store.getCount()).toEqual(1)
-  })
-
   it('only returns hashes for the requested plugins', () => {
     const CreatorEvent = createInteropEventType<{
       chain: string

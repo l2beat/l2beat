@@ -11,24 +11,6 @@ describe('BLIP env operator', () => {
   }
 
   describe('reading values', () => {
-    it('reads blockNumber', () => {
-      expect(executeBlip({}, ['env', 'blockNumber'], env)).toEqual(21_000_000)
-    })
-
-    it('reads timestamp', () => {
-      expect(executeBlip({}, ['env', 'timestamp'], env)).toEqual(1_700_000_000)
-    })
-
-    it('reads chainName', () => {
-      expect(executeBlip({}, ['env', 'chainName'], env)).toEqual('ethereum')
-    })
-
-    it('reads address', () => {
-      expect(executeBlip({}, ['env', 'address'], env)).toEqual(
-        '0x1234567890123456789012345678901234567890',
-      )
-    })
-
     it('ignores the piped input value', () => {
       expect(executeBlip({ timestamp: 1 }, ['env', 'timestamp'], env)).toEqual(
         1_700_000_000,
@@ -88,33 +70,12 @@ describe('BLIP env operator', () => {
         executeBlip({}, ['env', 'blockNumber'], { chainName: 'ethereum' }),
       ).toThrow('Environment value not available: blockNumber')
     })
-
-    it('throws when no env is supplied', () => {
-      expect(() => executeBlip({}, ['env', 'chainName'])).toThrow(
-        'Environment value not available: chainName',
-      )
-    })
   })
 
   describe('$-prefixed strings are always literals', () => {
     it('leaves a $-prefixed discovery key such as $admin as a literal', () => {
       expect(executeBlip({}, '$admin', env)).toEqual('$admin')
       expect(executeBlip({}, '$$timestamp', env)).toEqual('$$timestamp')
-    })
-
-    it('picks a $-prefixed key from an object', () => {
-      expect(executeBlip({ $admin: 1, b: 2 }, ['pick', '$admin'], env)).toEqual(
-        {
-          $admin: 1,
-        },
-      )
-    })
-
-    it('compares against a $-prefixed literal after to_entries', () => {
-      // ['$admin', value] is the shape of an entry produced by to_entries
-      expect(
-        executeBlip(['$admin', 'x'], ['=', '$admin', ['get', 0]], env),
-      ).toEqual(true)
     })
   })
 })

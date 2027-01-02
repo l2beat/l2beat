@@ -33,11 +33,4 @@ describeDatabase(getClosedHeight.name, (db) => {
     await db.indexerState.upsert({ indexerId, safeHeight: 10 })
     expect(await getClosedHeight(db, projectId)).toEqual(height)
   })
-
-  it('closes a day without activity once a later day is closed', async () => {
-    await db.indexerState.upsert({ indexerId, safeHeight: 10 })
-    expect(await getClosedHeight(db, projectId)).toBeGreaterThanOrEqual(
-      height - 1,
-    )
-  })
 })

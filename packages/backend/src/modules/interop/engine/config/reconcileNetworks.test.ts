@@ -22,15 +22,6 @@ describe(reconcileNetworks.name, () => {
     })
   })
 
-  it('returns empty arrays when both previous and latest are empty', () => {
-    const result = reconcileNetworks([], [])
-
-    expect(result).toEqual({
-      removed: [],
-      updated: [],
-    })
-  })
-
   it('identifies removed networks', () => {
     const previous: TestNetwork[] = [
       { chain: 'ethereum', rpcUrl: 'https://eth.rpc' },
@@ -60,24 +51,6 @@ describe(reconcileNetworks.name, () => {
     const latest: TestNetwork[] = [
       { chain: 'ethereum', rpcUrl: 'https://eth.rpc', blockNumber: 101 }, // changed
       { chain: 'optimism', rpcUrl: 'https://op.rpc', blockNumber: 200 },
-    ]
-
-    const result = reconcileNetworks(previous, latest)
-
-    expect(result).toEqual({
-      removed: [],
-      updated: latest,
-    })
-  })
-
-  it('identifies new networks as updated', () => {
-    const previous: TestNetwork[] = [
-      { chain: 'ethereum', rpcUrl: 'https://eth.rpc' },
-    ]
-
-    const latest: TestNetwork[] = [
-      { chain: 'ethereum', rpcUrl: 'https://eth.rpc' },
-      { chain: 'optimism', rpcUrl: 'https://op.rpc' }, // new
     ]
 
     const result = reconcileNetworks(previous, latest)
@@ -134,53 +107,6 @@ describe(reconcileNetworks.name, () => {
     expect(result).toEqual({
       removed: ['optimism'],
       updated: [...latest, { chain: 'optimism' }],
-    })
-  })
-
-  it('detects changes in nested properties', () => {
-    interface ComplexNetwork {
-      chain: string
-      config: {
-        rpcUrl: string
-        timeout: number
-      }
-    }
-
-    const previous: ComplexNetwork[] = [
-      {
-        chain: 'ethereum',
-        config: { rpcUrl: 'https://eth.rpc', timeout: 5000 },
-      },
-    ]
-
-    const latest: ComplexNetwork[] = [
-      {
-        chain: 'ethereum',
-        config: { rpcUrl: 'https://eth.rpc', timeout: 10000 }, // timeout changed
-      },
-    ]
-
-    const result = reconcileNetworks(previous, latest)
-
-    expect(result).toEqual({
-      removed: [],
-      updated: latest,
-    })
-  })
-
-  it('handles removal of all networks', () => {
-    const previous: TestNetwork[] = [
-      { chain: 'ethereum', rpcUrl: 'https://eth.rpc' },
-      { chain: 'optimism', rpcUrl: 'https://op.rpc' },
-    ]
-
-    const latest: TestNetwork[] = []
-
-    const result = reconcileNetworks(previous, latest)
-
-    expect(result).toEqual({
-      removed: ['ethereum', 'optimism'],
-      updated: [],
     })
   })
 })

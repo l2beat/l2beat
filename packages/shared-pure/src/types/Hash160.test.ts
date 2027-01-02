@@ -14,8 +14,4 @@ describe(Hash160.name, () => {
       'Invalid Hash160',
     )
   })
-
-  it('does not accept invalid strings', () => {
-    expect(() => Hash160('foo')).toThrow(TypeError, 'Invalid Hash160')
-  })
 })

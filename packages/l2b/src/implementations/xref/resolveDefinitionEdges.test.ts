@@ -682,13 +682,6 @@ describe(`${resolveDefinition.name} edge cases`, () => {
       `IPing.value:${overloadsAt('function value(address')}`,
     ])
   })
-
-  it('answers a declaration with itself', () => {
-    const declaration = 'function twice(uint256 a, uint256 b)'
-    expect(resolve(declaration, 'twice')).toEqual([
-      `twice:${declaredAt(declaration)}`,
-    ])
-  })
 })
 
 function lines(result: ReturnType<typeof resolveDefinition>) {

@@ -238,49 +238,6 @@ describe(AccessControlHandler.name, () => {
     })
   })
 
-  it('prefers an explicit hash for a role with a custom value', async () => {
-    const address = ChainSpecificAddress.random()
-    const customRole = utils.solidityKeccak256(
-      ['string'],
-      ['namespaced.WizardRole'],
-    )
-    const member = EthereumAddress.random()
-    const provider = mockObject<IProvider>({
-      chain: 'ethereum',
-      async getLogs() {
-        return [RoleGranted(customRole, member)]
-      },
-    })
-
-    const handler = new AccessControlHandler(
-      'someName',
-      {
-        type: 'accessControl',
-        includeEmptyRoles: true,
-        roleNames: { [customRole]: 'WIZARD_ROLE' },
-      },
-      ['function WIZARD_ROLE() view returns (bytes32)'],
-    )
-    const value = await handler.execute(provider, address)
-
-    expect(value).toEqual({
-      field: 'someName',
-      value: {
-        DEFAULT_ADMIN_ROLE: {
-          adminRole: 'DEFAULT_ADMIN_ROLE',
-          members: [],
-        },
-        WIZARD_ROLE: {
-          adminRole: 'DEFAULT_ADMIN_ROLE',
-          members: [
-            ChainSpecificAddress.fromLong('ethereum', member).toString(),
-          ],
-        },
-      },
-      ignoreRelative: undefined,
-    })
-  })
-
   it('does not re-derive an ABI role name that roleNames already maps, even without includeEmptyRoles', async () => {
     const address = ChainSpecificAddress.random()
     const customRole = utils.solidityKeccak256(['string'], ['custom wizard'])

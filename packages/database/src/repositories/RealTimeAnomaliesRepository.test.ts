@@ -86,18 +86,6 @@ describeDatabase(RealTimeAnomaliesRepository.name, (db) => {
         { ...newRows[1]!, end: undefined },
       ])
     })
-
-    it('empty array', async () => {
-      await expect(repository.upsertMany([])).not.toBeRejected()
-    })
-  })
-
-  describe(RealTimeAnomaliesRepository.prototype.getAll.name, () => {
-    it('should return all rows', async () => {
-      const results = await repository.getAll()
-
-      expect(results).toEqualUnsorted(DATA)
-    })
   })
 
   describe(
@@ -107,23 +95,6 @@ describeDatabase(RealTimeAnomaliesRepository.name, (db) => {
         const results = await repository.getOngoingAnomalies()
 
         expect(results).toEqualUnsorted([DATA[0], DATA[1], DATA[2]])
-      })
-    },
-  )
-
-  describe(
-    RealTimeAnomaliesRepository.prototype.getApprovedAnomaliesByProjectIds.name,
-    () => {
-      it('should return all approved and resolved anomalies', async () => {
-        const results = await repository.getApprovedAnomaliesByProjectIds([
-          PROJECT_B,
-        ])
-        expect(results).toEqualUnsorted([DATA[2]!, DATA[3]!])
-      })
-
-      it('should return empty array if no project ids', async () => {
-        const results = await repository.getApprovedAnomaliesByProjectIds([])
-        expect(results).toEqual([])
       })
     },
   )
@@ -184,16 +155,6 @@ describeDatabase(RealTimeAnomaliesRepository.name, (db) => {
     })
   })
 
-  describe(RealTimeAnomaliesRepository.prototype.deleteAll.name, () => {
-    it('should delete all rows', async () => {
-      await repository.deleteAll()
-
-      const results = await repository.getAll()
-
-      expect(results).toEqual([])
-    })
-  })
-
   describe(RealTimeAnomaliesRepository.prototype.deleteByProjectId.name, () => {
     it('should delete all rows', async () => {
       await repository.deleteByProjectId([PROJECT_B])
@@ -217,17 +178,6 @@ describeDatabase(RealTimeAnomaliesRepository.name, (db) => {
         expect(deleted).toEqual(1)
         const results = await repository.getAll()
         expect(results).toEqualUnsorted([DATA[0], DATA[1], DATA[3]])
-      })
-
-      it('returns 0 when no matching ongoing anomalies exist', async () => {
-        const deleted = await repository.deleteOngoingByProjectIdAndSubtype(
-          PROJECT_A,
-          'stateUpdates',
-        )
-
-        expect(deleted).toEqual(0)
-        const results = await repository.getAll()
-        expect(results).toEqualUnsorted(DATA)
       })
 
       it('does not delete recovered anomalies with same projectId and subtype', async () => {

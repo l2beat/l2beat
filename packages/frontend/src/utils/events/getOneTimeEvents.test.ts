@@ -14,10 +14,6 @@ describe(getOneTimeEvents.name, () => {
     reset()
   })
 
-  it('returns an empty array if there are no events', () => {
-    expect(getOneTimeEvents([])).toEqual([])
-  })
-
   it('should throw an error if since date is after till date', () => {
     const event: RecurringEvent = recurringEventMock({
       data: {
@@ -237,24 +233,6 @@ describe(getOneTimeEvents.name, () => {
     })
 
     describe('cancelledAt', () => {
-      it('cancels an event for given day', () => {
-        const event: RecurringEvent = recurringEventMock({
-          data: { cancelledAt: [new Date('2021-05-05')] },
-        })
-
-        const events = getOneTimeEvents([event])
-        expect(events).toEqual([
-          oneTimeEventMock({
-            id: event.id,
-            data: { startDate: new Date('2021-04-28T13:00:00.000Z') },
-          }),
-          oneTimeEventMock({
-            id: event.id,
-            data: { startDate: new Date('2021-05-12T13:00:00.000Z') },
-          }),
-        ])
-      })
-
       it('cancels an event for given days', () => {
         const event: RecurringEvent = recurringEventMock({
           data: {

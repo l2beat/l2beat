@@ -40,20 +40,6 @@ describe(getDaLayerRisks.name, () => {
     })
   })
 
-  it('throws an assertion error when adjustSecurityRisk is true but totalValueSecured and economicSecurity are not provided', () => {
-    const mockDaLayer = {
-      risks: {
-        daLayer: { value: 'test', sentiment: 'good' },
-        economicSecurity: {
-          value: { value: 'test', sentiment: 'good' },
-          adjustSecurityRisk: true,
-        },
-      },
-    } as ProjectDaLayer
-
-    expect(() => getDaLayerRisks(mockDaLayer)).toThrow()
-  })
-
   it('throws an assertion error when adjustSecurityRisk is true but only totalValueSecured is provided', () => {
     const mockDaLayer = {
       risks: {

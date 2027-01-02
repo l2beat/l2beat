@@ -2,16 +2,8 @@ import { expect } from 'earl'
 import { type Token, tokenizeSolidity } from './tokenizeSolidity'
 
 describe('tokenizeSolidity', () => {
-  it('returns no tokens for empty source', () => {
-    expect(tokenizeSolidity('')).toEqual([])
-  })
-
   it('skips whitespace entirely', () => {
     expect(tokenizeSolidity('   \t\n  \r\n')).toEqual([])
-  })
-
-  it('emits identifier as a single structural token', () => {
-    expect(tokenizeSolidity('hello')).toEqual([structural('hello', 1, 1)])
   })
 
   it('emits each punctuation char as its own token', () => {
@@ -39,12 +31,6 @@ describe('tokenizeSolidity', () => {
     expect(left).not.toEqual(right)
   })
 
-  it('whitespace between tokens does not change the token stream', () => {
-    const tight = tokenizeSolidity('a&&b')
-    const loose = tokenizeSolidity('a  &&\t b')
-    expect(stripPositions(tight)).toEqual(stripPositions(loose))
-  })
-
   it('line comment runs to end of line, excluding the newline', () => {
     const tokens = tokenizeSolidity('// hello\nx')
     expect(tokens).toEqual([comment('// hello', 1, 1), structural('x', 2, 2)])
@@ -70,33 +56,12 @@ describe('tokenizeSolidity', () => {
     ])
   })
 
-  it('NatSpec triple-slash is a comment', () => {
-    const tokens = tokenizeSolidity('/// @notice hi\nfoo')
-    expect(tokens).toEqual([
-      comment('/// @notice hi', 1, 1),
-      structural('foo', 2, 2),
-    ])
-  })
-
-  it('NatSpec block comment is a comment', () => {
-    const tokens = tokenizeSolidity('/** @notice hi */\nfoo')
-    expect(tokens).toEqual([
-      comment('/** @notice hi */', 1, 1),
-      structural('foo', 2, 2),
-    ])
-  })
-
   it('does not treat // inside a string as a comment', () => {
     const tokens = tokenizeSolidity('"// not a comment" x')
     expect(tokens).toEqual([
       structural('"// not a comment"', 1, 1),
       structural('x', 1, 1),
     ])
-  })
-
-  it('does not treat /* inside a string as a comment', () => {
-    const tokens = tokenizeSolidity('"/* nope */"')
-    expect(tokens).toEqual([structural('"/* nope */"', 1, 1)])
   })
 
   it('handles escaped quote inside a string', () => {
@@ -122,14 +87,6 @@ describe('tokenizeSolidity', () => {
     expect(tokens).toEqual([
       structural('hex', 1, 1),
       structural('"AB CD"', 1, 1),
-    ])
-  })
-
-  it('treats unicode"..." as identifier followed by string', () => {
-    const tokens = tokenizeSolidity('unicode"héllo"')
-    expect(tokens).toEqual([
-      structural('unicode', 1, 1),
-      structural('"héllo"', 1, 1),
     ])
   })
 

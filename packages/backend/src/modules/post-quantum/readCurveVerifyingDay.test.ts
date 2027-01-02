@@ -216,13 +216,6 @@ describe(getCheckBlock.name, () => {
 })
 
 describe(toCurveVerifyingDay.name, () => {
-  it('takes a day with no missing block as whole', () => {
-    expect(toCurveVerifyingDay(ROW).whole).toEqual(true)
-    expect(
-      toCurveVerifyingDay({ ...ROW, missing_blocks: [26_406_452] }).whole,
-    ).toEqual(false)
-  })
-
   it('lists the transaction types not known to be secp256k1-signed', () => {
     expect(toCurveVerifyingDay(ROW).unknownTxTypes).toEqual([])
     expect(

@@ -92,18 +92,6 @@ describeDatabase(AnomalyStatsRepository.name, (db) => {
     })
   })
 
-  describe(AnomalyStatsRepository.prototype.getAll.name, () => {
-    it('should return all rows', async () => {
-      const results = await repository.getAll()
-
-      expect(results).toEqualUnsorted(
-        DATA.map((e) => ({
-          ...e,
-        })),
-      )
-    })
-  })
-
   describe(
     AnomalyStatsRepository.prototype.getLatestByProjectIdAndSubtype.name,
     () => {

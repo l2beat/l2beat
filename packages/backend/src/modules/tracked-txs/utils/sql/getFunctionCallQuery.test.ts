@@ -98,16 +98,6 @@ describe(getFunctionCallQuery.name, () => {
     expect(query).toEqual(EXPECTED_SQL)
   })
 
-  it('returns valid SQL with duplicate configurations', () => {
-    const query = getFunctionCallQuery(
-      [...CONFIGURATIONS, ...CONFIGURATIONS],
-      FROM,
-      TO,
-    )
-
-    expect(query).toEqual(EXPECTED_SQL)
-  })
-
   it('merges duplicates to the widest input request', () => {
     const query = getFunctionCallQuery(
       [

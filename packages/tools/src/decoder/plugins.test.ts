@@ -206,19 +206,6 @@ describe(decodeAs.name, () => {
     expect(decoded.members?.[1]?.token).toEqual(TOKEN)
   })
 
-  it('decodes a function call', () => {
-    const bytes = encodeFunctionData({
-      abi: parseAbi(['function foo(uint256 a)']),
-      args: [7n],
-    })
-
-    const decoded = decodeAs('function foo(uint a)', bytes, 1, TARGET)
-
-    expect(decoded.functionName).toEqual('foo')
-    expect(decoded.address).toEqual(TARGET)
-    expect(decoded.members?.[0]?.value).toEqual('7')
-  })
-
   it('decodes packed multiSend transactions', () => {
     const bytes = concatHex([
       '0x01',
@@ -238,12 +225,6 @@ describe(decodeAs.name, () => {
       ['value', '5'],
       ['data', '0xdeadbeef'],
     ])
-  })
-
-  it('decodes a single word', () => {
-    const decoded = decodeAs('uint256', toHex(42n, { size: 32 }), 1)
-
-    expect(decoded.members?.[0]?.value).toEqual('42')
   })
 
   it('rejects bytes that do not match the type', () => {

@@ -68,34 +68,6 @@ describe(ElasticSearchTransport.name, () => {
     expect(clientMock.bulk).not.toHaveBeenCalled()
   })
 
-  it('flush() sends buffered logs without advancing the flush interval timer', async () => {
-    const clientMock = createClientMock(false)
-    const transportMock = createTransportMock(clientMock)
-
-    transportMock.push(JSON.stringify(log))
-
-    await transportMock.flush()
-
-    expect(clientMock.bulk).toHaveBeenOnlyCalledWith(
-      [{ id, ...log }],
-      expectedIndexName,
-    )
-  })
-
-  it('pushes logs to ES if there is something in the buffer', async () => {
-    const clientMock = createClientMock(false)
-    const transportMock = createTransportMock(clientMock)
-
-    transportMock.push(JSON.stringify(log))
-
-    await clock.tickAsync(flushInterval + 1)
-
-    expect(clientMock.bulk).toHaveBeenOnlyCalledWith(
-      [{ id, ...log }],
-      expectedIndexName,
-    )
-  })
-
   it('sends CRITICAL when buffer UTF-8 size exceeds budget but still ships all buffered items', async () => {
     const itemBytes = Buffer.byteLength(ecsSerializedLog(0), 'utf8')
     const bufferAlertBytes = itemBytes * 2

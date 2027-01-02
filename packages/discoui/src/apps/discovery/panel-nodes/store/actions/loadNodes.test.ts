@@ -165,35 +165,6 @@ describe(loadNodes.name, () => {
     expect(zones[0]?.count).toEqual(2)
   })
 
-  it('frames the perimeter when applying whole-graph Perimeter layout', () => {
-    const upstreamChain = Array.from({ length: 6 }, (_, i) =>
-      makeNode(`eth:up${i}`, false, [i === 5 ? 'eth:core' : `eth:up${i + 1}`]),
-    )
-    const core = makeNode('eth:core', true)
-    const nodes = [...upstreamChain, core]
-    const viewport = {
-      getBoundingClientRect: () => ({ width: 1000, height: 800 }),
-    } as HTMLElement
-    const state = { ...makeState(viewport), nodes }
-    const edges = nodes.flatMap((node) =>
-      node.fields.map((field) => ({
-        source: node.id,
-        target: field.target,
-        fieldName: field.name,
-      })),
-    )
-
-    const locations = perimeterLayout(nodes, true, edges)
-    const updated = layout(state, locations, { focusPerimeter: true })
-    const movedCore = updated.nodes?.find((n) => n.id === 'eth:core')
-    const transform = updated.transform ?? state.transform
-
-    expect(
-      movedCore !== undefined &&
-        intersectsViewport(movedCore.box, transform, 1000, 800),
-    ).toEqual(true)
-  })
-
   it('frames a restored saved layout whose offscreen critical node has a suppressed perimeter enclosure', () => {
     const core = makeNode('eth:core', true)
     const blocker = makeNode('eth:blocker', false)

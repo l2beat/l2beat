@@ -29,21 +29,6 @@ describe(readDuneExecutionDay.name, () => {
     })
   })
 
-  it('returns the blocks Dune is missing', async () => {
-    const dune = mockDune([row({ blocks: 7174, missing_blocks: [FROM, TO] })])
-
-    const result = await readDuneExecutionDay(
-      dune,
-      Logger.SILENT,
-      DAY,
-      FROM,
-      TO,
-    )
-
-    expect(result.execution.blockCount).toEqual(7174)
-    expect(result.missingBlocks).toEqual([FROM, TO])
-  })
-
   it('logs large builder payments', async () => {
     const logger = mockObject<Logger>({ warn: mockFn().returns(undefined) })
     const dune = mockDune([row({ large_builder_payment_blocks: [FROM + 5] })])

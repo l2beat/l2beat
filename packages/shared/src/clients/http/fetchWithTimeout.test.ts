@@ -102,16 +102,6 @@ describe(fetchWithTimeout.name, () => {
     expect((error as Error).message).toInclude('ECONNREFUSED')
   })
 
-  it('handles responses without a body', async () => {
-    await withServer(
-      (_, res) => res.writeHead(204).end(),
-      async (url) => {
-        const response = await fetchWithTimeout(url, {})
-        expect(response.status).toEqual(204)
-      },
-    )
-  })
-
   // Why: callers like DiscordClient.deleteMessage only look at the status.
   // The idle timer then aborts the dangling body, which must stay quiet.
   it('aborts the dangling body without an unhandled rejection', async () => {

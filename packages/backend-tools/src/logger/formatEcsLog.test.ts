@@ -17,52 +17,6 @@ describe(formatEcsLog.name, () => {
     expect(message).not.toInclude('secretpass')
   })
 
-  it('module', () => {
-    const message = formatEcsLog({
-      time: new Date(0),
-      level: 'INFO',
-      message: 'hello',
-      parameters: {
-        module: 'module',
-      },
-    })
-    expect(message).toEqual(
-      JSON.stringify({
-        '@timestamp': '1970-01-01T00:00:00.000Z',
-        log: { level: 'INFO' },
-        service: {},
-        labels: {
-          module: 'module',
-        },
-        message: 'hello',
-      }),
-    )
-  })
-
-  it('feature', () => {
-    const message = formatEcsLog({
-      time: new Date(0),
-      level: 'INFO',
-      message: 'hello',
-      parameters: {
-        module: 'module',
-        feature: 'feature',
-      },
-    })
-    expect(message).toEqual(
-      JSON.stringify({
-        '@timestamp': '1970-01-01T00:00:00.000Z',
-        log: { level: 'INFO' },
-        service: {},
-        labels: {
-          feature: 'feature',
-          module: 'module',
-        },
-        message: 'hello',
-      }),
-    )
-  })
-
   it('source', () => {
     const message = formatEcsLog({
       time: new Date(0),

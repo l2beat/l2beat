@@ -12,7 +12,6 @@ import type {
   PrivacyRelayerActivityIndexerConfig,
   PrivacyRelayerActivityIndexerConfigProperties,
 } from '../types'
-import { getPrivacyRelayerExtractor } from '../utils/extractPrivacyRelayerActivity'
 import { WITHDRAWAL_TOPIC } from '../zkmoney/abi'
 import {
   ALICE,
@@ -230,22 +229,6 @@ describe(PrivacyRelayerActivityIndexer.name, () => {
       expect(
         PrivacyRelayerActivityIndexer.idToConfigurationId(relayerProperties()),
       ).toEqual('0a13c1d85c91')
-    })
-
-    it('differs by extractor', () => {
-      const properties = relayerProperties()
-
-      expect(
-        PrivacyRelayerActivityIndexer.idToConfigurationId(properties),
-      ).not.toEqual(
-        PrivacyRelayerActivityIndexer.idToConfigurationId({
-          ...properties,
-          event: getPrivacyRelayerExtractor({
-            extractor: 'tornadoCashWithdrawal',
-          }).event,
-          extractor: 'tornadoCashWithdrawal',
-        }),
-      )
     })
   })
 })

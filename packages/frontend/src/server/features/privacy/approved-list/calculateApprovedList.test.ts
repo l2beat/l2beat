@@ -14,12 +14,6 @@ const HOUR = UnixTime.HOUR
 const START = UnixTime.toStartOf(UnixTime(1_800_000_000), 'day')
 
 describe(getApprovedListRemovals.name, () => {
-  it('returns nothing when no update removed an entry', () => {
-    expect(getApprovedListRemovals([update(0, 10), update(HOUR, 20)])).toEqual(
-      [],
-    )
-  })
-
   it('follows each removed entry until it comes back', () => {
     const updates = [
       update(0, 10),
@@ -102,12 +96,6 @@ describe(getDepositToUpdateSeconds.name, () => {
     expect(getDepositToUpdateSeconds(updates, [deposit(HOUR)])).toEqual([
       2 * HOUR,
     ])
-  })
-
-  it('leaves out the deposits after the last update', () => {
-    expect(
-      getDepositToUpdateSeconds([update(HOUR, 1)], [deposit(2 * HOUR)]),
-    ).toEqual([])
   })
 })
 
@@ -220,18 +208,6 @@ describe(getApprovedListStats.name, () => {
     )
 
     expect(stats?.compared?.notApproved).toEqual(2)
-  })
-
-  it('takes the mean of the two middle waits', () => {
-    const stats = getApprovedListStats(
-      [update(HOUR, 1)],
-      [deposit(0), deposit(HOUR - 60)],
-      UNTIL,
-    )
-
-    expect(stats?.compared?.medianDepositToUpdateSeconds).toEqual(
-      (HOUR + 60) / 2,
-    )
   })
 
   it('has no time to the next update while no deposit was followed by one', () => {

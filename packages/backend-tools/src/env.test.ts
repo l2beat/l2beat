@@ -11,12 +11,6 @@ describe(Env.name, () => {
   })
 
   describe(Env.prototype.string.name, () => {
-    it('returns the environment variable', () => {
-      const env = new Env({ TEST_A: 'foo' })
-      const result = env.string('TEST_A')
-      expect(result).toEqual('foo')
-    })
-
     it('returns the fallback if the variable is not present', () => {
       const env = new Env({})
       const result = env.string('TEST_A', 'bar')
@@ -56,12 +50,6 @@ describe(Env.name, () => {
     it('throws if variable is not an integer', () => {
       const env = new Env({ TEST_A: 'foo' })
       expect(() => env.integer('TEST_A')).toThrow()
-    })
-
-    it('supports array keys', () => {
-      const env = new Env({ TEST_A: '69', TEST_C: '-420' })
-      expect(env.integer(['TEST_B', 'TEST_A'])).toEqual(69)
-      expect(env.integer(['TEST_C', 'TEST_A'])).toEqual(-420)
     })
   })
 

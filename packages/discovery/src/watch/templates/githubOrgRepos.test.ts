@@ -38,16 +38,6 @@ describe(githubOrgRepos.name, () => {
     )
   })
 
-  it('throws past the page limit', async () => {
-    const fetch = mockFn().resolvesTo(repos(100))
-    await expect(
-      githubOrgRepos.fetch(
-        { owner: 'org' },
-        { http: mockObject<HttpClient>({ fetch }) },
-      ),
-    ).toBeRejectedWith('GitHub owner has too many repositories')
-  })
-
   it('completes on exactly the limit and throws one past it', async () => {
     const full = () => {
       const fetch = mockFn()

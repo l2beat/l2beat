@@ -26,6 +26,9 @@ test('a tap opens a tooltip on a wide touch screen, a second tap follows its lin
   const url = page.url()
   await link.tap()
   await expect(page.getByRole('tooltip')).toBeVisible()
+  // The popup shows a render before the link learns that it is open, and a tap
+  // in between counts as another first tap
+  await expect(link).toHaveAttribute('data-state', 'open')
   expect(page.url()).toBe(url)
 
   await link.tap()

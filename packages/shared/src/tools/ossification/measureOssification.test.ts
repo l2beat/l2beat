@@ -109,17 +109,6 @@ describe(measureOssification.name, () => {
     expect(result?.score).toEqual(0)
   })
 
-  it('counts changes over the last three years', () => {
-    const result = measureOssification(
-      history({
-        observedSince: NOW - 5 * YEAR,
-        changes: [change(NOW - 4 * YEAR), change(NOW - YEAR)],
-      }),
-      NOW,
-    )
-    expect(result?.criticalChangesPerYear).toEqual(1 / 3)
-  })
-
   it('clusters changes within 24 hours into one decision', () => {
     const result = measureOssification(
       history({

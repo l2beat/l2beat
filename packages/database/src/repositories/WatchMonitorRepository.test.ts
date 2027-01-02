@@ -291,4 +291,38 @@ describeDatabase(WatchMonitorRepository.name, (db) => {
       lastError: 'HTTP timeout',
     })
   })
+
+  // Two replicas can start an attempt in the same millisecond, and the slower
+  // one must not write over the other's result
+  it('rejects another attempt started at the same instant', async () => {
+    const at = new Date(1_700_000_000 * 1000)
+    const observation = {
+      name: 'optimism',
+      timestamp: 1_700_000_000,
+      attemptAt: at,
+      attemptId: 'attempt-1',
+      expectedLastAttemptId: null,
+      values: { v: 'A' },
+      isPublic: true,
+      configHash: HASH,
+      newNotification: null,
+      maxPendingNotifications: 10,
+    }
+    expect(await repository.upsertObservation(observation)).toEqual(true)
+
+    expect(
+      await repository.upsertObservation({
+        ...observation,
+        attemptId: 'attempt-2',
+        expectedLastAttemptId: 'attempt-1',
+        values: { v: 'B' },
+      }),
+    ).toEqual(false)
+    await repository.recordFailure('optimism', at, 'attempt-2', 'HTTP timeout')
+
+    const latest = await repository.findLatest('optimism')
+    expect(latest?.lastAttemptId).toEqual('attempt-1')
+    expect(latest?.values).toEqual({ v: 'A' })
+    expect(latest?.lastError).toEqual(null)
+  })
 })

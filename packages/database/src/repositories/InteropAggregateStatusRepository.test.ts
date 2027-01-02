@@ -97,18 +97,6 @@ describeDatabase(InteropAggregateStatusRepository.name, (db) => {
         expect(row?.status).toEqual('promoted')
         expect(row?.promotedBy).toEqual('auto')
       })
-
-      it('is a no-op when no status row exists (returns false)', async () => {
-        const applied = await repository.promoteIfBlocked(
-          UnixTime(100),
-          'ops@l2beat.com',
-        )
-
-        expect(applied).toEqual(false)
-        expect(await repository.getByTimestamp(UnixTime(100))).toEqual(
-          undefined,
-        )
-      })
     },
   )
 

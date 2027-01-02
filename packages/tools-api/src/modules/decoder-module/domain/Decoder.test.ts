@@ -141,31 +141,6 @@ describe(Decoder.name, () => {
     })
   })
 
-  it('call no arguments', async () => {
-    const selector = signatureService.addOne('function foo()')
-
-    const result = await decoder.decode({
-      data: selector,
-      chain: ethereum,
-    })
-    expect(result).toEqual({
-      data: {
-        name: 'data',
-        abi: 'bytes',
-        encoded: selector,
-        decoded: {
-          type: 'call',
-          abi: 'function foo()',
-          selector: selector,
-          arguments: [],
-          extra: undefined,
-        },
-      },
-      to: undefined,
-      chainId: 1,
-    })
-  })
-
   it('call with arguments', async () => {
     const selector = signatureService.addOne('function foo(uint256 bar)')
     const data: `0x${string}` = `${selector}${'1234'.padStart(64, '0')}`

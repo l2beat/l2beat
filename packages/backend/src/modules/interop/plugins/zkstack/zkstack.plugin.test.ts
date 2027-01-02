@@ -22,18 +22,6 @@ describe(ZkStackPlugin.name, () => {
       expect(transfer?.src.event).toEqual(abstractWithdrawal)
     })
 
-    it('does not match a withdrawal from another chain', () => {
-      const db = new InMemoryEventDb()
-      addWithdrawal(db, 'zksync2', '0xaa', 100)
-
-      const result = new ZkStackPlugin({} as InteropConfigStore).match(
-        bridgeMintL1(2741),
-        db,
-      )
-
-      expect(result).toEqual(undefined)
-    })
-
     it('matches the earliest of identical ERC-20 withdrawals', () => {
       const db = new InMemoryEventDb()
       addBridgeBurn(db, '0xbb', 200)

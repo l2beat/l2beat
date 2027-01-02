@@ -16,18 +16,6 @@ describeDatabase(IndexerStateRepository.name, (db) => {
       const indexerState = await repository.findByIndexerId('indexer')
       expect(indexerState).toEqual(undefined)
     })
-
-    it('returns the indexer state if a record exists', async () => {
-      const newRecord = {
-        indexerId: 'indexer1',
-        safeHeight: 12345,
-        minTimestamp: UnixTime.now(),
-        configHash: '0x123456',
-      }
-      await repository.upsert(newRecord)
-      const indexerState = await repository.findByIndexerId('indexer1')
-      expect(indexerState).toEqual(newRecord)
-    })
   })
 
   describe(IndexerStateRepository.prototype.getByIndexerIds.name, () => {

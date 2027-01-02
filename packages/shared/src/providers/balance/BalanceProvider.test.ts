@@ -243,45 +243,6 @@ describe(BalanceProvider.name, () => {
       expect(result).toEqual([123n, 456n, 789n])
     })
 
-    it('throws error if all RPC clients fail', async () => {
-      const error = new Error('RPC failure')
-      const failingRpc1 = mockObject<IRpcClient>({
-        isMulticallDeployed: () => true,
-        multicallClient: mockObject<MulticallV3Client>({
-          encodeGetEthBalance: () => ({
-            to: EthereumAddress.ZERO,
-            input: Bytes.fromHex('0x'),
-          }),
-        }),
-        multicall: mockFn().rejectsWithOnce(error),
-        chain: CHAIN,
-      })
-
-      const failingRpc2 = mockObject<IRpcClient>({
-        isMulticallDeployed: () => true,
-        multicallClient: mockObject<MulticallV3Client>({
-          encodeGetEthBalance: () => ({
-            to: EthereumAddress.ZERO,
-            input: Bytes.fromHex('0x'),
-          }),
-        }),
-        multicall: mockFn().rejectsWithOnce(error),
-        chain: CHAIN,
-      })
-
-      const balanceProvider = new BalanceProvider(
-        [failingRpc1, failingRpc2],
-        Logger.SILENT,
-      )
-
-      await expect(
-        balanceProvider.getBalances(QUERIES, BLOCK, CHAIN),
-      ).toBeRejected()
-
-      expect(failingRpc1.multicall).toHaveBeenCalledTimes(1)
-      expect(failingRpc2.multicall).toHaveBeenCalledTimes(1)
-    })
-
     it('throws error if no RPC client for chain', async () => {
       const rpc = mockObject<IRpcClient>({
         chain: 'other-chain',

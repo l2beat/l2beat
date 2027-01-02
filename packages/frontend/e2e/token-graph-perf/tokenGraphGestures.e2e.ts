@@ -10,6 +10,7 @@ import {
 import {
   bestOf,
   countRestyledElements,
+  isUnderCeiling,
   lowerOf,
   metrics,
   type TraceEvent,
@@ -35,7 +36,8 @@ import {
  * 120 Hz frame. Moving the layers instead, the drag and its fling cost no
  * commits, 2 layouts, 4 paints and 0.18 s of script, and a move about nothing
  * in WebKit. Script time and the longest frame are logged, not asserted, as
- * they vary with the runner's CPU (see ../README.md).
+ * they vary with the runner's CPU (see ../README.md). Runs stop at the first
+ * to pass (see "Best of a few runs" there).
  *
  * Lower a ceiling by running with UPDATE_CEILINGS=1, which rewrites
  * ceilings.json from the current run plus the margins below.
@@ -81,7 +83,7 @@ for (const name of Object.keys(ceilings)) {
     const { page, cdp, center, close } = await openGraph(browser)
 
     const runs: Measurement[] = []
-    for (let run = 0; run < RUNS; run++) {
+    while (runs.length < RUNS && !isUnderCeiling(runs, ceilings[name])) {
       runs.push(await measure(page, cdp, browser, () => gesture!(cdp, center)))
       await page.getByRole('button', { name: 'Reset view' }).tap()
     }

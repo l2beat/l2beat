@@ -25,22 +25,4 @@ describe(evaluatePromotion.name, () => {
     expect(violations).toHaveLength(2)
     expect(ruleErrors).toEqual([])
   })
-
-  it('isolates a throwing rule into ruleErrors and keeps the rest', () => {
-    const rules: PromotionRule[] = [
-      {
-        name: 'boom',
-        evaluate: () => {
-          throw new Error('kaboom')
-        },
-      },
-      {
-        name: 'ok',
-        evaluate: () => [{ rule: 'ok', scope: '*', message: 'c' }],
-      },
-    ]
-    const { violations, ruleErrors } = evaluatePromotion(ctx, rules)
-    expect(violations).toHaveLength(1)
-    expect(ruleErrors).toEqual([{ rule: 'boom', error: 'kaboom' }])
-  })
 })

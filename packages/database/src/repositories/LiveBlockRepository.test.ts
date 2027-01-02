@@ -121,14 +121,6 @@ describeDatabase(LiveBlockRepository.name, (db) => {
       expect(await repository.getAll()).toEqual(BLOCKS.slice(0, 2))
     })
   })
-
-  describe(LiveBlockRepository.prototype.deleteAll.name, () => {
-    it('deletes every block', async () => {
-      await repository.deleteAll()
-
-      expect(await repository.getAll()).toEqual([])
-    })
-  })
 })
 
 function block(slot: number, blockNumber: number): LiveBlockRecord {

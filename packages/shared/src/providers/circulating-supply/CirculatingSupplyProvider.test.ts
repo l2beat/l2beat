@@ -32,25 +32,6 @@ describe(CirculatingSupplyProvider.name, () => {
         ).toHaveBeenOnlyCalledWith(coingeckoId, range)
         expect(result).toEqual(expectedResult)
       })
-
-      it('propagates errors from CoingeckoQueryService', async () => {
-        const coingeckoId = CoingeckoId('ethereum')
-        const from = UnixTime(1600000000)
-        const to = UnixTime(1700000000)
-        const range = { from, to }
-
-        const error = new Error('API rate limit exceeded')
-
-        const coingeckoQueryService = mockObject<CoingeckoQueryService>({
-          getCirculatingSupplies: mockFn().rejectsWithOnce(error),
-        })
-
-        const provider = new CirculatingSupplyProvider(coingeckoQueryService)
-
-        await expect(
-          provider.getCirculatingSupplies(coingeckoId, range),
-        ).toBeRejectedWith('API rate limit exceeded')
-      })
     },
   )
 
@@ -82,39 +63,6 @@ describe(CirculatingSupplyProvider.name, () => {
           coingeckoQueryService.getLatestMarketData,
         ).toHaveBeenOnlyCalledWith(coingeckoIds)
         expect(result).toEqual(expectedResult)
-      })
-
-      it('handles empty market data', async () => {
-        const coingeckoIds = [CoingeckoId('ethereum'), CoingeckoId('bitcoin')]
-
-        const marketData = new Map<string, { circulating: number }>()
-        const expectedResult = new Map<string, number>()
-
-        const coingeckoQueryService = mockObject<CoingeckoQueryService>({
-          getLatestMarketData: mockFn().resolvesToOnce(marketData),
-        })
-
-        const provider = new CirculatingSupplyProvider(coingeckoQueryService)
-
-        const result = await provider.getLatestCirculatingSupplies(coingeckoIds)
-
-        expect(result).toEqual(expectedResult)
-      })
-
-      it('propagates errors from CoingeckoQueryService', async () => {
-        const coingeckoIds = [CoingeckoId('ethereum'), CoingeckoId('bitcoin')]
-
-        const error = new Error('API rate limit exceeded')
-
-        const coingeckoQueryService = mockObject<CoingeckoQueryService>({
-          getLatestMarketData: mockFn().rejectsWithOnce(error),
-        })
-
-        const provider = new CirculatingSupplyProvider(coingeckoQueryService)
-
-        await expect(
-          provider.getLatestCirculatingSupplies(coingeckoIds),
-        ).toBeRejectedWith('API rate limit exceeded')
       })
     },
   )

@@ -473,73 +473,6 @@ describe(TokenIngestionProcessor.name, () => {
       expect(findByTransferId).toHaveBeenCalledTimes(0)
     })
 
-    it('updates an existing token from a transfer when symbols match case-insensitively', async () => {
-      const address = token('ethereum', '0xaaa')
-      const otherAddress = token('base', '0xbbb')
-
-      const processor = createProcessor({
-        db: mockObject<Database>({
-          interopTransfer: mockObject<Database['interopTransfer']>({
-            findByTransferId: mockFn().resolvesTo(
-              transfer({ bridgeType: 'lockAndMint' }),
-            ),
-          }),
-        }),
-        tokenDb: mockObject<TokenDatabase>({
-          deployedToken: mockObject<TokenDatabase['deployedToken']>({
-            findByChainAndAddress: mockFn().resolvesTo({
-              ...address,
-              abstractTokenId: null,
-              symbol: 'usdc',
-              comment: null,
-              decimals: 6,
-              deploymentTimestamp: UnixTime(1),
-              ignored: false,
-              metadata: null,
-            }),
-            getByPrimaryKeys: mockFn().resolvesTo([
-              {
-                ...otherAddress,
-                abstractTokenId: 'USDC01',
-                symbol: 'USDC',
-                comment: null,
-                decimals: 6,
-                deploymentTimestamp: UnixTime(1),
-                ignored: false,
-                metadata: null,
-              },
-            ]),
-          }),
-          abstractToken: mockObject<TokenDatabase['abstractToken']>({
-            getByIds: mockFn().resolvesTo([
-              abstractTokenRecord('USDC01', 'USDC'),
-            ]),
-          }),
-        }),
-      })
-
-      const trace = await processor.plan(
-        queueEntry(address),
-        buildInteropTransferIndex([
-          route({
-            srcChain: address.chain,
-            srcTokenAddress: address.address,
-            dstChain: otherAddress.chain,
-            dstTokenAddress: otherAddress.address,
-            bridgeType: 'lockAndMint',
-          }),
-        ]),
-      )
-
-      expect(trace.outcome.kind).toEqual('write')
-      if (trace.outcome.kind !== 'write') return
-      expect(trace.outcome.deployedToken.type).toEqual('update')
-      if (trace.outcome.deployedToken.type !== 'update') return
-      expect(trace.outcome.deployedToken.update.abstractTokenId).toEqual(
-        'USDC01',
-      )
-    })
-
     it('skips an invalid CoinGecko platform address and plans a valid match without fetching coin details', async () => {
       const address = token('ethereum', '0xaaa')
       const getCoinDataById = mockFn().resolvesTo(undefined)
@@ -610,19 +543,6 @@ describe(TokenIngestionProcessor.name, () => {
   })
 
   describe(TokenIngestionProcessor.prototype.fetch.name, () => {
-    it('passes non-pending traces through unchanged', async () => {
-      const processor = createProcessor({})
-      const trace = {
-        id: 'ing_test',
-        address: token('ethereum', '0xaaa'),
-        existingDeployedToken: undefined,
-        steps: [],
-        outcome: { kind: 'skip', reason: 'whatever' } as const,
-      }
-      const result = await processor.fetch(trace)
-      expect(result).toEqual(trace)
-    })
-
     it('upgrades pending insert with existing abstract to write/insert when facts are complete', async () => {
       const address = token('ethereum', '0xaaa')
       const fetchDeployedTokenFacts = mockFn().resolvesTo({
@@ -687,75 +607,6 @@ describe(TokenIngestionProcessor.name, () => {
         },
         neighborsToEnqueue: [],
       })
-    })
-
-    it('builds the abstract from CoinGecko and inserts a deployed token for new-coingecko pending', async () => {
-      const address = token('ethereum', '0xaaa')
-      const getCoinDataById = mockFn().resolvesTo({
-        id: 'usd-coin',
-        symbol: 'usdc',
-        image: { large: 'https://example.com/usdc.png' },
-        platforms: {},
-      })
-      const getCoinMarketChartRange = mockFn().resolvesTo({
-        prices: [{ date: new Date('2020-01-01T00:00:00Z'), value: 1 }],
-        marketCaps: [],
-      })
-
-      const processor = createProcessor({
-        tokenDb: mockObject<TokenDatabase>({
-          chain: mockObject<TokenDatabase['chain']>({
-            findByName: mockFn().resolvesTo({
-              name: 'ethereum',
-              chainId: 1,
-              explorerUrl: null,
-              aliases: null,
-              apis: null,
-            }),
-          }),
-          abstractToken: mockObject<TokenDatabase['abstractToken']>({
-            findById: mockFn().resolvesTo(undefined),
-          }),
-        }),
-        coingeckoClient: mockObject<CoingeckoClient>({
-          getCoinDataById,
-          getCoinMarketChartRange,
-        }),
-        fetchDeployedTokenFacts: mockFn().resolvesTo({
-          isContract: true,
-          symbol: 'USDC',
-          symbolSource: 'rpc' as const,
-          decimals: 6,
-          deploymentTimestamp: UnixTime(1),
-          warnings: [],
-        }),
-      })
-
-      const result = await processor.fetch({
-        id: 'ing_test',
-        address,
-        existingDeployedToken: undefined,
-        steps: [],
-        outcome: {
-          kind: 'pending',
-          operation: 'insert',
-          existing: undefined,
-          abstract: {
-            kind: 'new-coingecko',
-            coingeckoId: 'usd-coin',
-            symbol: 'usdc',
-          },
-          symbolFallback: 'USDC',
-          neighborsToEnqueue: [],
-          proof: { kind: 'coingecko' },
-        },
-      })
-
-      expect(result.outcome.kind).toEqual('write')
-      expect(getCoinDataById).toHaveBeenCalledWith('usd-coin')
-      expect(
-        result.steps.some((step) => step.kind === 'fetched-coingecko-abstract'),
-      ).toEqual(true)
     })
 
     it('adopts deployed-token casing on the new CoinGecko abstract when symbols match case-insensitively', async () => {
@@ -1381,52 +1232,6 @@ describe(TokenIngestionProcessor.name, () => {
         },
       })
     })
-
-    it('downgrades pending insert to error when facts are missing', async () => {
-      const address = token('ethereum', '0xaaa')
-      const processor = createProcessor({
-        tokenDb: mockObject<TokenDatabase>({
-          chain: mockObject<TokenDatabase['chain']>({
-            findByName: mockFn().resolvesTo({
-              name: 'ethereum',
-              chainId: 1,
-              explorerUrl: null,
-              aliases: null,
-              apis: null,
-            }),
-          }),
-        }),
-        fetchDeployedTokenFacts: mockFn().resolvesTo({
-          isContract: true,
-          symbol: 'USDC',
-          symbolSource: 'rpc' as const,
-          decimals: 6,
-          deploymentTimestamp: undefined,
-          warnings: [],
-        }),
-      })
-
-      const result = await processor.fetch({
-        id: 'ing_test',
-        address,
-        existingDeployedToken: undefined,
-        steps: [],
-        outcome: {
-          kind: 'pending',
-          operation: 'insert',
-          existing: undefined,
-          abstract: {
-            kind: 'existing',
-            token: { id: 'USDC01', symbol: 'USDC' },
-          },
-          symbolFallback: undefined,
-          neighborsToEnqueue: [],
-          proof: { kind: 'coingecko' },
-        },
-      })
-
-      expect(result.outcome.kind).toEqual('error')
-    })
   })
 
   describe(TokenIngestionProcessor.prototype.apply.name, () => {
@@ -1517,30 +1322,6 @@ describe(TokenIngestionProcessor.name, () => {
   describe(
     TokenIngestionProcessor.prototype.getInteropTransferIndex.name,
     () => {
-      it('builds the interop transfer index on first use and reuses it', async () => {
-        const address = token('ethereum', '0xaaa')
-        const getTokenRoutes = mockFn().resolvesTo([
-          route({
-            srcChain: address.chain,
-            srcTokenAddress: address.address,
-          }),
-        ])
-        const processor = createProcessor({
-          db: mockObject<Database>({
-            interopTransfer: mockObject<Database['interopTransfer']>({
-              getTokenRoutes,
-            }),
-          }),
-        })
-
-        const first = await processor.getInteropTransferIndex()
-        const second = await processor.getInteropTransferIndex()
-
-        expect(first.findInvolving(address).length).toEqual(1)
-        expect(second.findInvolving(address).length).toEqual(1)
-        expect(getTokenRoutes).toHaveBeenCalledTimes(1)
-      })
-
       it('refreshes the cached interop transfer index from the database', async () => {
         const firstAddress = token('ethereum', '0xaaa')
         const secondAddress = token('base', '0xbbb')

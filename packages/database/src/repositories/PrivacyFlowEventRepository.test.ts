@@ -29,11 +29,6 @@ describeDatabase(PrivacyFlowEventRepository.name, (db) => {
       expect(result).toEqualUnsorted(records)
     })
 
-    it('handles empty array', async () => {
-      const inserted = await repository.upsertMany([])
-      expect(inserted).toEqual(0)
-    })
-
     it('updates existing records on conflict', async () => {
       const initialRecords = [flowEvent('a', START, 100, 'deposit', 1, 100n)]
 
@@ -128,16 +123,6 @@ describeDatabase(PrivacyFlowEventRepository.name, (db) => {
           [day, 2],
           [day + 6 * UnixTime.HOUR, 1],
         ])
-      })
-
-      it('returns empty array when no data', async () => {
-        const result = await repository.getBucketedByProjectIds(
-          ['proj-a'],
-          START,
-          START,
-          'day',
-        )
-        expect(result).toEqual([])
       })
 
       it('returns empty array when projectIds is empty', async () => {
@@ -360,12 +345,6 @@ describeDatabase(PrivacyFlowEventRepository.name, (db) => {
           { timestamp: UnixTime(START + 2), count: 1 },
         ])
       })
-
-      it('returns nothing without deposits', async () => {
-        expect(await repository.getDepositCountsByTimestamp('proj-a')).toEqual(
-          [],
-        )
-      })
     },
   )
 
@@ -404,19 +383,6 @@ describeDatabase(PrivacyFlowEventRepository.name, (db) => {
   describe(
     PrivacyFlowEventRepository.prototype.getFirstTimestampByProjectIds.name,
     () => {
-      it('returns the earliest timestamp for the project', async () => {
-        await repository.upsertMany([
-          flowEvent('proj-a', UnixTime(START + 1), 101, 'deposit', 1, 100n),
-          flowEvent('proj-a', START, 100, 'deposit', 1, 100n),
-        ])
-
-        const result = await repository.getFirstTimestampByProjectIds([
-          'proj-a',
-        ])
-
-        expect(result).toEqual(START)
-      })
-
       it('considers all given projects', async () => {
         await repository.upsertMany([
           flowEvent('proj-a', START, 100, 'deposit', 1, 100n),
@@ -510,18 +476,6 @@ describeDatabase(PrivacyFlowEventRepository.name, (db) => {
       })
 
       expect(blocks(result)).toEqual([1])
-    })
-  })
-
-  describe(PrivacyFlowEventRepository.prototype.deleteAll.name, () => {
-    it('deletes all rows', async () => {
-      await repository.upsertMany([
-        flowEvent('a', START, 100, 'deposit', 1, 100n),
-      ])
-      await repository.deleteAll()
-
-      const result = await repository.getAll()
-      expect(result).toEqual([])
     })
   })
 

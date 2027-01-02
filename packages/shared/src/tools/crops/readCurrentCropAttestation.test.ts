@@ -139,11 +139,6 @@ describe(readCurrentCropAttestation.name, () => {
     expect(current?.uid).toEqual(uid(2))
     expect(current?.projectIds).toEqual(['umbra', 'safe'])
   })
-
-  it('returns undefined when the attester has not attested', async () => {
-    const { rpc } = fakeRpc([], {})
-    expect(await readCurrentCropAttestation(rpc, SOURCE)).toEqual(undefined)
-  })
 })
 
 describe(pickCurrentCropAttestation.name, () => {

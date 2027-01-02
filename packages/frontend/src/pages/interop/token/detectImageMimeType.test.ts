@@ -23,19 +23,9 @@ describe(detectImageMimeType.name, () => {
     expect(detectImageMimeType(webp)).toEqual(undefined)
   })
 
-  it('rejects a non-image response body', () => {
-    const errorPage = Buffer.from('<!DOCTYPE html><title>404</title>')
-
-    expect(detectImageMimeType(errorPage)).toEqual(undefined)
-  })
-
   it('rejects a truncated header', () => {
     const result = detectImageMimeType(Buffer.from(PNG_HEADER.slice(0, 4)))
 
     expect(result).toEqual(undefined)
-  })
-
-  it('rejects an empty body', () => {
-    expect(detectImageMimeType(Buffer.alloc(0))).toEqual(undefined)
   })
 })

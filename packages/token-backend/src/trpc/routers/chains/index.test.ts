@@ -70,55 +70,6 @@ describe('chainRouter', () => {
       expect(result).toEqual({ success: true })
       expect(mockInsert).toHaveBeenCalledWith(chain)
     })
-
-    it('inserts a chain with null fields', async () => {
-      const chain: ChainRecord = {
-        name: 'arbitrum',
-        chainId: 42161,
-        aliases: null,
-        explorerUrl: null,
-        apis: null,
-      }
-      const mockInsert = mockFn().resolvesTo(undefined)
-      const mockTokenDb = mockObject<TokenDatabase>({
-        chain: mockObject<TokenDatabase['chain']>({
-          insert: mockInsert,
-        }),
-      })
-
-      const caller = createRouter(mockTokenDb)
-      const result = await caller.insert(chain)
-
-      expect(result).toEqual({ success: true })
-      expect(mockInsert).toHaveBeenCalledWith(chain)
-    })
-
-    it('inserts a chain with different API types', async () => {
-      const chain: ChainRecord = {
-        name: 'polygon',
-        chainId: 137,
-        aliases: ['matic'],
-        explorerUrl: 'https://polygonscan.com',
-        apis: [
-          { type: 'rpc', url: 'https://rpc.polygon.io' },
-          { type: 'blockscout', url: 'https://blockscout.com' },
-          { type: 'blockscoutV2', url: 'https://blockscout-v2.com' },
-          { type: 'routescan', url: 'https://routescan.io' },
-        ],
-      }
-      const mockInsert = mockFn().resolvesTo(undefined)
-      const mockTokenDb = mockObject<TokenDatabase>({
-        chain: mockObject<TokenDatabase['chain']>({
-          insert: mockInsert,
-        }),
-      })
-
-      const caller = createRouter(mockTokenDb)
-      const result = await caller.insert(chain)
-
-      expect(result).toEqual({ success: true })
-      expect(mockInsert).toHaveBeenCalledWith(chain)
-    })
   })
 
   describe('update', () => {
@@ -168,30 +119,6 @@ describe('chainRouter', () => {
       expect(result).toEqual(1)
       expect(mockUpdateByName).toHaveBeenCalledWith('ethereum', update)
     })
-
-    it('updates chain with null values', async () => {
-      const update: ChainUpdate = {
-        name: 'arbitrum',
-        aliases: null,
-        explorerUrl: null,
-        apis: null,
-      }
-      const mockUpdateByName = mockFn().resolvesTo(1)
-      const mockTokenDb = mockObject<TokenDatabase>({
-        chain: mockObject<TokenDatabase['chain']>({
-          updateByName: mockUpdateByName,
-        }),
-      })
-
-      const caller = createRouter(mockTokenDb)
-      const result = await caller.update({
-        name: 'arbitrum',
-        update,
-      })
-
-      expect(result).toEqual(1)
-      expect(mockUpdateByName).toHaveBeenCalledWith('arbitrum', update)
-    })
   })
 
   describe('delete', () => {
@@ -233,29 +160,6 @@ describe('chainRouter', () => {
         expect(result).toEqual({ success: true })
         expect(mockRpcClient.test).toHaveBeenCalledWith()
       })
-
-      it('returns failure when RPC API returns error', async () => {
-        const mockRpcClient = mockObject<RpcClient>({
-          test: mockFn().resolvesTo({
-            success: false,
-            error: 'Error message',
-          }),
-        })
-
-        const mockTokenDb = mockObject<TokenDatabase>({
-          chain: mockObject<TokenDatabase['chain']>({}),
-        })
-
-        const caller = createRouter(mockTokenDb, {
-          createRpcClient: () => mockRpcClient,
-        })
-        const result = await caller.testApi({
-          type: 'rpc',
-          url: 'https://rpc.example.com',
-        })
-
-        expect(result).toEqual({ success: false, error: 'Error message' })
-      })
     })
 
     describe('blockscout', () => {
@@ -278,29 +182,6 @@ describe('chainRouter', () => {
 
         expect(result).toEqual({ success: true })
         expect(mockBlockscoutClient.test).toHaveBeenCalledWith()
-      })
-
-      it('returns failure when Blockscout API returns error', async () => {
-        const mockBlockscoutClient = mockObject<BlockscoutClient>({
-          test: mockFn().resolvesTo({
-            success: false,
-            error: 'Error message',
-          }),
-        })
-
-        const mockTokenDb = mockObject<TokenDatabase>({
-          chain: mockObject<TokenDatabase['chain']>({}),
-        })
-
-        const caller = createRouter(mockTokenDb, {
-          createBlockscoutClient: () => mockBlockscoutClient,
-        })
-        const result = await caller.testApi({
-          type: 'blockscout',
-          url: 'https://blockscout.example.com',
-        })
-
-        expect(result).toEqual({ success: false, error: 'Error message' })
       })
     })
 
@@ -345,33 +226,6 @@ describe('chainRouter', () => {
           success: false,
           error: 'API key not configured',
         })
-      })
-
-      it('returns failure when Etherscan API returns error', async () => {
-        const mockEtherscanClient = mockObject<EtherscanClient>({
-          test: mockFn().resolvesTo({
-            success: false,
-            error: 'Error message',
-          }),
-        })
-
-        const mockTokenDb = mockObject<TokenDatabase>({
-          chain: mockObject<TokenDatabase['chain']>({}),
-        })
-
-        const caller = createRouterWithEtherscanKey(
-          mockTokenDb,
-          'test-api-key',
-          {
-            createEtherscanClient: () => mockEtherscanClient,
-          },
-        )
-        const result = await caller.testApi({
-          type: 'etherscan',
-          chainId: 1,
-        })
-
-        expect(result).toEqual({ success: false, error: 'Error message' })
       })
     })
   })

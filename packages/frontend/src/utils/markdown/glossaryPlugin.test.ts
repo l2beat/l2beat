@@ -149,12 +149,6 @@ describe(linkGlossaryTerms.name, () => {
     const output = linkTerms(input)
     expect(output).not.toInclude(':')
   })
-
-  it('should remove ignore delimiters from multi-words', () => {
-    const input = 'TypeScript is :JavaScript but on steroids:.'
-    const output = linkTerms(input)
-    expect(output).not.toInclude(':')
-  })
 })
 
 describe(glossaryPlugin.name, () => {

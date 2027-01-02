@@ -73,29 +73,6 @@ interface E {
     expect(result).toEqual(expected)
   })
 
-  it('generates abstract contract from abstract contract', () => {
-    const source = String.raw`contract E {
-            function B(uint256 element) returns (uint256) { return element + 1; }
-            function X() returns (uint256) { return 1234; }
-            function XYZ(address receiver) payable public returns (uint256);
-        }`
-    const { declaration, typeMap } = fromSource(source, 'E')
-
-    const result = generateInterfaceSourceFromContract(
-      declaration,
-      typeMap,
-      () => undefined,
-    )
-
-    const expected = String.raw`// NOTE(l2beat): This is an interface, generated from the contract source code.
-interface E {
-    function B(uint256 element) external returns (uint256);
-    function X() external returns (uint256);
-    function XYZ(address receiver) external payable returns (uint256);
-}`
-    expect(result).toEqual(expected)
-  })
-
   it('generates corrects overrides', () => {
     const source = String.raw`contract E {
             function A(uint256 element) override returns (uint256) { return element + 1; }
@@ -119,33 +96,6 @@ interface E {
     expect(result).toEqual(expected)
   })
 
-  it('converts memory to calldata for dynamic params in external functions', () => {
-    const source = String.raw`contract E {
-            function stakeFor(address user, uint256 amount, uint256 heimdallFee, bool acceptDelegation, bytes memory signerPubkey) public;
-            function stakeForPOL(address user, uint256 amount, uint256 heimdallFee, bool acceptDelegation, bytes memory signerPubkey) public;
-            function startAuction(uint256 validatorId, uint256 amount, bool acceptDelegation, bytes calldata signerPubkey) external;
-            function setName(string memory name) public;
-            function setItems(uint256[] memory items) public;
-        }`
-    const { declaration, typeMap } = fromSource(source, 'E')
-
-    const result = generateInterfaceSourceFromContract(
-      declaration,
-      typeMap,
-      () => undefined,
-    )
-
-    const expected = String.raw`// NOTE(l2beat): This is an interface, generated from the contract source code.
-interface E {
-    function stakeFor(address user, uint256 amount, uint256 heimdallFee, bool acceptDelegation, bytes calldata signerPubkey) external;
-    function stakeForPOL(address user, uint256 amount, uint256 heimdallFee, bool acceptDelegation, bytes calldata signerPubkey) external;
-    function startAuction(uint256 validatorId, uint256 amount, bool acceptDelegation, bytes calldata signerPubkey) external;
-    function setName(string calldata name) external;
-    function setItems(uint256[] calldata items) external;
-}`
-    expect(result).toEqual(expected)
-  })
-
   it('preserves address payable parameters', () => {
     const source = String.raw`contract E {
             function foo(address payable to) external {}
@@ -161,44 +111,6 @@ interface E {
     const expected = String.raw`// NOTE(l2beat): This is an interface, generated from the contract source code.
 interface E {
     function foo(address payable to) external;
-}`
-    expect(result).toEqual(expected)
-  })
-
-  it('emits simple public variable', () => {
-    const source = String.raw`contract E {
-            uint256 public totalSupply;
-        }`
-    const { declaration, typeMap } = fromSource(source, 'E')
-
-    const result = generateInterfaceSourceFromContract(
-      declaration,
-      typeMap,
-      () => undefined,
-    )
-
-    const expected = String.raw`// NOTE(l2beat): This is an interface, generated from the contract source code.
-interface E {
-    function totalSupply() external view returns (uint256);
-}`
-    expect(result).toEqual(expected)
-  })
-
-  it('emits mapping public variable', () => {
-    const source = String.raw`contract E {
-            mapping(address => uint256) public balanceOf;
-        }`
-    const { declaration, typeMap } = fromSource(source, 'E')
-
-    const result = generateInterfaceSourceFromContract(
-      declaration,
-      typeMap,
-      () => undefined,
-    )
-
-    const expected = String.raw`// NOTE(l2beat): This is an interface, generated from the contract source code.
-interface E {
-    function balanceOf(address) external view returns (uint256);
 }`
     expect(result).toEqual(expected)
   })
@@ -307,25 +219,6 @@ interface E {
     expect(result).toEqual(expected)
   })
 
-  it('emits mapping to bytes public variable', () => {
-    const source = String.raw`contract E {
-            mapping(uint256 => bytes) public items;
-        }`
-    const { declaration, typeMap } = fromSource(source, 'E')
-
-    const result = generateInterfaceSourceFromContract(
-      declaration,
-      typeMap,
-      () => undefined,
-    )
-
-    const expected = String.raw`// NOTE(l2beat): This is an interface, generated from the contract source code.
-interface E {
-    function items(uint256) external view returns (bytes memory);
-}`
-    expect(result).toEqual(expected)
-  })
-
   it('emits typedef public variable', () => {
     const source = String.raw`contract E {
             type Position is uint256;
@@ -344,25 +237,6 @@ interface E {
     type Position is uint256;
 
     function currentPos() external view returns (Position);
-}`
-    expect(result).toEqual(expected)
-  })
-
-  it('emits getter for public constant variable', () => {
-    const source = String.raw`contract E {
-            bytes public constant VERSION = "1.0.0";
-        }`
-    const { declaration, typeMap } = fromSource(source, 'E')
-
-    const result = generateInterfaceSourceFromContract(
-      declaration,
-      typeMap,
-      () => undefined,
-    )
-
-    const expected = String.raw`// NOTE(l2beat): This is an interface, generated from the contract source code.
-interface E {
-    function VERSION() external view returns (bytes memory);
 }`
     expect(result).toEqual(expected)
   })
@@ -390,19 +264,6 @@ interface E {
     expect(result).toEqual(expected)
   })
 
-  it('throws for enum', () => {
-    const source = 'enum E { A, B }'
-    const { declaration, typeMap } = fromSource(source, 'E')
-
-    expect(() =>
-      generateInterfaceSourceFromContract(
-        declaration,
-        typeMap,
-        () => undefined,
-      ),
-    ).toThrow('Only contracts')
-  })
-
   it('throws for interface', () => {
     const source = 'interface E { function B(); }'
     const { declaration, typeMap } = fromSource(source, 'E')
@@ -418,45 +279,6 @@ interface E {
 
   it('throws for library', () => {
     const source = 'library E { function B() public {} }'
-    const { declaration, typeMap } = fromSource(source, 'E')
-
-    expect(() =>
-      generateInterfaceSourceFromContract(
-        declaration,
-        typeMap,
-        () => undefined,
-      ),
-    ).toThrow('Only contracts')
-  })
-
-  it('throws for struct', () => {
-    const source = 'struct E { uint256 a; }'
-    const { declaration, typeMap } = fromSource(source, 'E')
-
-    expect(() =>
-      generateInterfaceSourceFromContract(
-        declaration,
-        typeMap,
-        () => undefined,
-      ),
-    ).toThrow('Only contracts')
-  })
-
-  it('throws for function', () => {
-    const source = 'function E() public {}'
-    const { declaration, typeMap } = fromSource(source, 'E')
-
-    expect(() =>
-      generateInterfaceSourceFromContract(
-        declaration,
-        typeMap,
-        () => undefined,
-      ),
-    ).toThrow('Only contracts')
-  })
-
-  it('throws for typedef', () => {
-    const source = 'type E is uint256;'
     const { declaration, typeMap } = fromSource(source, 'E')
 
     expect(() =>

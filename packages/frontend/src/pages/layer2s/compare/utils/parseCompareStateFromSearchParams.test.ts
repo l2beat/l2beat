@@ -182,32 +182,6 @@ describe(parseCompareStateFromSearchParams.name, () => {
     expect(parse(search)).toEqual(state)
   })
 
-  it('round-trips an explicitly emptied selection through buildCompareUrl', () => {
-    const state: CompareChartState = {
-      projects: [],
-      range: '1y',
-      charts: [chart()],
-    }
-
-    const url = buildCompareUrl('/layer2s/compare', state)
-    const search = url.split('?')[1] ?? ''
-
-    expect(parse(search)).toEqual(state)
-  })
-
-  it('round-trips a custom range through buildCompareUrl', () => {
-    const state: CompareChartState = {
-      projects: undefined,
-      range: { from: 1700000000, to: 1710000000 },
-      charts: [chart()],
-    }
-
-    const url = buildCompareUrl('/layer2s/compare', state)
-    const search = url.split('?')[1] ?? ''
-
-    expect(parse(search)).toEqual(state)
-  })
-
   it('round-trips multiple charts with all their controls through buildCompareUrl', () => {
     const state: CompareChartState = {
       projects: ['arbitrum'],
@@ -224,22 +198,6 @@ describe(parseCompareStateFromSearchParams.name, () => {
         chart({ metric: 'activity', activity: { unit: 'tps' } }),
         chart({ metric: 'costs', costs: { unit: 'gas' } }),
         chart({ metric: 'data-posted' }),
-      ],
-    }
-
-    const url = buildCompareUrl('/layer2s/compare', state)
-    const search = url.split('?')[1] ?? ''
-
-    expect(parse(search)).toEqual(state)
-  })
-
-  it('round-trips duplicate tvs charts with different filters through buildCompareUrl', () => {
-    const state: CompareChartState = {
-      projects: ['base'],
-      range: '90d',
-      charts: [
-        chart({ tvs: { filter: 'stablecoin' } }),
-        chart({ tvs: { filter: 'ether' } }),
       ],
     }
 

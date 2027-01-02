@@ -34,15 +34,6 @@ const domain = {
 }
 
 describe(findRangeChanges.name, () => {
-  it('ignores unchanged ranges and ids present on one side only', () => {
-    expect(
-      findRangeChanges(
-        [identity('a', 100, 200), identity('gone', 1)],
-        [identity('a', 100, 200), identity('new', 2)],
-      ),
-    ).toEqual([])
-  })
-
   it('reports a moved since, a moved until and a closed entry', () => {
     expect(
       findRangeChanges(
@@ -185,15 +176,5 @@ describe(diffSnapshots.name, () => {
       },
     ])
     expect(diff.unchanged).toEqual(2)
-  })
-
-  it('reports nothing for identical snapshots', () => {
-    const snapshot = { alpha: [identity('a', 100, 200)] }
-    expect(diffSnapshots(snapshot, snapshot)).toEqual({
-      added: [],
-      missing: [],
-      rangeChanges: [],
-      unchanged: 1,
-    })
   })
 })

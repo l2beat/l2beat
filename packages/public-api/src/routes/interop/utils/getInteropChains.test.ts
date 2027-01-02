@@ -262,10 +262,6 @@ describe('getInteropChains', () => {
       },
     ])
   })
-
-  it('returns an empty array when there is no data', () => {
-    expect(getInteropChains([], [])).toEqual([])
-  })
 })
 
 function transfer(

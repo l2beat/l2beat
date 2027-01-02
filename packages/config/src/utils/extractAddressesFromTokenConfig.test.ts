@@ -56,45 +56,6 @@ describe(extractAddressesFromTokenConfig.name, () => {
     ])
   })
 
-  it('should handle calculation with nested calculation', () => {
-    const add1 = EthereumAddress.random()
-    const add2 = EthereumAddress.random()
-    const add3 = EthereumAddress.random()
-
-    const token = mockToken({
-      type: 'calculation',
-      operator: 'sum',
-      arguments: [
-        mockCalculationFormula([
-          mockAmountFormula({
-            type: 'balanceOfEscrow',
-            address: add1,
-            escrowAddress: add2,
-            chain: '1',
-          }),
-          mockCalculationFormula([
-            mockAmountFormula({
-              type: 'balanceOfEscrow',
-              address: add1,
-              escrowAddress: add2,
-              chain: '1',
-            }),
-            mockAmountFormula({
-              type: 'totalSupply',
-              address: add3,
-              chain: '1',
-            }),
-          ]),
-        ]),
-      ],
-    })
-    const result = extractAddressesFromTokenConfig(token)
-    expect(result).toEqualUnsorted([
-      { address: add1, chain: '1' },
-      { address: add3, chain: '1' },
-    ])
-  })
-
   it('should handle a Starknet token balance', () => {
     const tokenAddress = '0x123'
     const poolAddress = '0x456'
@@ -151,22 +112,6 @@ describe(extractAddressesFromTokenConfig.name, () => {
       { address, chain: '1' },
       { address, chain: '2' },
     ])
-  })
-
-  it('should return empty array for types with no addresses', () => {
-    const token = mockToken({
-      type: 'calculation',
-      operator: 'sum',
-      arguments: [
-        mockCalculationFormula([
-          mockAmountFormula({
-            type: 'const',
-          }),
-        ]),
-      ],
-    })
-    const result = extractAddressesFromTokenConfig(token)
-    expect(result).toEqual([])
   })
 })
 

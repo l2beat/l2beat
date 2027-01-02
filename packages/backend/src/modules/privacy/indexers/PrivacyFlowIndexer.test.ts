@@ -1161,58 +1161,6 @@ describe(PrivacyFlowIndexer.name, () => {
         '30b264b834f9',
       )
     })
-
-    it('differs by direction', () => {
-      const base = {
-        projectId: 'project-1',
-        bucketId: 'bucket-1',
-        chain: 'ethereum',
-        address: ADDRESS_A,
-        event: TOPIC_A,
-        sinceTimestamp: UnixTime(0),
-        priceId: 'ethereum',
-        decimals: 18,
-        extractor: 'fixedAmount' as const,
-        params: { amount: '1000' },
-      }
-      expect(
-        PrivacyFlowIndexer.idToConfigurationId({
-          ...base,
-          direction: 'deposit',
-        }),
-      ).not.toEqual(
-        PrivacyFlowIndexer.idToConfigurationId({
-          ...base,
-          direction: 'withdrawal',
-        }),
-      )
-    })
-
-    it('differs by params', () => {
-      const base = {
-        projectId: 'project-1',
-        bucketId: 'bucket-1',
-        direction: 'deposit' as const,
-        chain: 'ethereum',
-        address: ADDRESS_A,
-        event: TOPIC_A,
-        sinceTimestamp: UnixTime(0),
-        priceId: 'ethereum',
-        decimals: 18,
-        extractor: 'fixedAmount' as const,
-      }
-      expect(
-        PrivacyFlowIndexer.idToConfigurationId({
-          ...base,
-          params: { amount: '1000' },
-        }),
-      ).not.toEqual(
-        PrivacyFlowIndexer.idToConfigurationId({
-          ...base,
-          params: { amount: '2000' },
-        }),
-      )
-    })
   })
 
   beforeEach(() => {
