@@ -7,6 +7,7 @@ import {
 } from './utils/commonPinningStyles'
 
 const READY_ATTRIBUTE = 'data-sticky-table-ready'
+const BELOW_ATTRIBUTE = 'data-sticky-table-below'
 const COLUMN_ROW_ATTRIBUTE = 'data-sticky-table-column-row'
 const HEIGHT_VARIABLE = '--sticky-table-header-height'
 const BOTTOM_GAP_VARIABLE = '--sticky-table-header-bottom-gap'
@@ -171,8 +172,11 @@ export function useStickyTableHeader(enabled: boolean): StickyTableRefs {
       getPinnedWidth(columns),
     )
 
+    const stopWatching = unstickWhileBelow(root)
+
     return () => {
       stopObserving()
+      stopWatching()
       mutationObserver.disconnect()
       stopForwarding()
       root.removeAttribute(READY_ATTRIBUTE)
@@ -192,6 +196,33 @@ export function useStickyTableHeader(enabled: boolean): StickyTableRefs {
     header: headerRef,
     track: trackRef,
     pinned: pinnedRef,
+  }
+}
+
+/**
+ * iOS Safari paints a plain strip over the page's bottom edge when a sticky
+ * element lies behind its toolbar as the toolbar shrinks. So on touch screens
+ * the header is sticky only once the table reaches the screen's upper half,
+ * well before it has to stick. A dialog can scroll its table in the lower half
+ * alone, and no toolbar covers it.
+ */
+function unstickWhileBelow(root: HTMLElement) {
+  if (root.closest('[role="dialog"]')) return () => {}
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      // Asked here, after layout: during the hydration commit it would force a
+      // style pass
+      if (!entry || !window.matchMedia('(pointer: coarse)').matches) return
+      const isBelow = !entry.isIntersecting && entry.boundingClientRect.top > 0
+      root.toggleAttribute(BELOW_ATTRIBUTE, isBelow)
+    },
+    { rootMargin: '0px 0px -50% 0px' },
+  )
+  observer.observe(root)
+  return () => {
+    observer.disconnect()
+    root.removeAttribute(BELOW_ATTRIBUTE)
   }
 }
 

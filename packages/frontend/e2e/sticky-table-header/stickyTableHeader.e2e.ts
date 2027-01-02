@@ -30,6 +30,24 @@ test('the column header follows the tabs as a phone is turned', async ({
   await expect.poll(() => headerTop(page)).toEqual(pinned)
 })
 
+test('the column header sticks only once the table is near the top', async ({
+  page,
+}) => {
+  await page.setViewportSize(UPRIGHT)
+  await page.goto('/layer2s/summary', { waitUntil: 'networkidle' })
+  const header = page.locator('.sticky-table-header').first()
+  await expect(header).toHaveCSS('position', 'relative')
+
+  await header.evaluate((element) => {
+    const { top } = element.getBoundingClientRect()
+    scrollBy({ top: top + 300, behavior: 'instant' })
+  })
+  await expect(header).toHaveCSS('position', 'sticky')
+  const pinned = await headerTop(page)
+  const { y } = (await header.boundingBox())!
+  expect(Math.round(y)).toEqual(pinned)
+})
+
 function headerTop(page: Page) {
   return page.evaluate(() => {
     const aboveTable = document.querySelector<HTMLElement>(

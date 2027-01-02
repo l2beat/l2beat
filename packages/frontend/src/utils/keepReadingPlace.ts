@@ -5,13 +5,15 @@ interface Mark {
   element: Element
   /** How far down the element, from 0 to 1 */
   depth: number
-  fromMiddle: number
+  fromTop: number
 }
 
 // Long enough for `LazyHydrate` to lay the page out again after a resize, and
 // for the charts to redraw after that.
 const HOLD_MS = 1000
-const TOLERANCE_PX = 1
+// While an iPhone Duo opens, even a small scroll can make Safari throw the page
+// hundreds of pixels off for a moment. So text this close to its place stays.
+const TOLERANCE_PX = 80
 // The middle itself can fall in a gap, where the only element is a section
 // screens tall whose parts all reflow differently
 const PROBES_PX = [0, -24, 24, -48, 48, -96, 96]
@@ -20,9 +22,10 @@ let marks: Mark[] = []
 let width = 0
 let holding = false
 let holdUntil = 0
+let reflowObserver: ResizeObserver | undefined
 
 /**
- * Keeps the text at the centre of the screen there when a phone is turned,
+ * Keeps the text at the centre of the screen in place when a phone is turned,
  * opened or closed. Everything above the reader reflows then, and on a long
  * page that moves the text several screens away; the browser corrects for
  * only some of it.
@@ -33,8 +36,18 @@ let holdUntil = 0
 export function keepReadingPlace() {
   if (!window.matchMedia('(pointer: coarse)').matches) return
   width = getWidth()
-  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('scroll', markOnceSettled, { passive: true })
   window.addEventListener('resize', onResize)
+  // `LazyHydrate` replaces a section's markup shortly after it scrolls into
+  // view. That drops the marked text or, if the text could not be found yet,
+  // fills the wrapper marked in its place.
+  new MutationObserver((mutations) => {
+    const marked = marks[0]?.element
+    if (!marked) return
+    const isReplaced =
+      !marked.isConnected || mutations.some(({ target }) => target === marked)
+    if (isReplaced) markOnceSettled()
+  }).observe(document.body, { childList: true, subtree: true })
   // A reader who moves on goes where they want
   for (const type of ['touchstart', 'wheel', 'keydown']) {
     window.addEventListener(type, stopHolding, { passive: true })
@@ -42,7 +55,7 @@ export function keepReadingPlace() {
 }
 
 let cancelMarking: (() => void) | undefined
-function onScroll() {
+function markOnceSettled() {
   cancelMarking?.()
   cancelMarking = whenScrollSettled(() => {
     // The page also scrolls as it reflows, which is not the reader moving
@@ -59,37 +72,46 @@ function onResize() {
   holdUntil = performance.now() + HOLD_MS
   if (holding) return
   holding = true
+  // Parts of the page lay out again after the frame's own callbacks. This runs
+  // after that layout but before it shows.
+  reflowObserver ??= new ResizeObserver(putBack)
+  reflowObserver.observe(document.body)
   requestAnimationFrame(hold)
 }
 
 function hold() {
-  if (holdUntil === 0) {
-    holding = false
-    return
-  }
-  const mark = marks.find(({ element }) => element.getClientRects().length > 0)
-  if (mark && !isTurning()) {
-    const { top, height } = mark.element.getBoundingClientRect()
-    const offset =
-      top + height * mark.depth - window.innerHeight / 2 - mark.fromMiddle
-    if (Math.abs(offset) > TOLERANCE_PX) {
-      const before = window.scrollY
-      window.scrollBy({ top: offset, behavior: 'instant' })
-      // Still settling, unless the page's end stopped it
-      if (window.scrollY !== before) holdUntil = performance.now() + HOLD_MS
-    }
-  }
+  putBack()
   // Checked only after correcting: on a busy phone the frame that lays the
   // page out again can come after the deadline
-  if (performance.now() < holdUntil) requestAnimationFrame(hold)
-  else holding = false
+  if (performance.now() < holdUntil) {
+    requestAnimationFrame(hold)
+  } else {
+    holding = false
+    reflowObserver?.disconnect()
+  }
 }
 
-// While an iPhone Duo opens, Safari lays the page out at its new width before
-// the window takes that width, and puts the page in place itself once it has.
-// Correcting in between shows as a jump. Zoomed in, the two always differ.
-function isTurning() {
-  return window.visualViewport?.scale === 1 && window.innerWidth !== getWidth()
+function putBack() {
+  if (holdUntil === 0) return
+  const mark = marks.find(({ element }) => element.getClientRects().length > 0)
+  if (!mark) return
+  const { top, height } = mark.element.getBoundingClientRect()
+  const offset = top + height * mark.depth - getTarget(mark)
+  if (Math.abs(offset) < TOLERANCE_PX) return
+  const before = window.scrollY
+  window.scrollBy({ top: offset, behavior: 'instant' })
+  // Still settling, unless the page's end stopped it
+  if (window.scrollY !== before) holdUntil = performance.now() + HOLD_MS
+}
+
+/**
+ * Measured from the top, not the middle: as an iPhone Duo opens, Safari
+ * reports the new height well after the new width, and the middle would jump
+ * then. Text that a shorter screen would cut off goes to its middle.
+ */
+function getTarget({ fromTop }: Mark) {
+  const { innerHeight } = window
+  return fromTop < innerHeight * 0.8 ? fromTop : innerHeight / 2
 }
 
 function stopHolding() {
@@ -104,7 +126,7 @@ function stopHolding() {
 function markCentre(): Mark[] {
   if (window.scrollY === 0) return []
   const middle = window.innerHeight / 2
-  let fromMiddle = 0
+  let fromTop = middle
   let shortest: Element | null = null
   for (const probe of PROBES_PX) {
     const element = document.elementFromPoint(
@@ -113,7 +135,7 @@ function markCentre(): Mark[] {
     )
     if (element && (!shortest || getHeight(element) < getHeight(shortest))) {
       shortest = element
-      fromMiddle = probe
+      fromTop = middle + probe
     }
   }
 
@@ -124,8 +146,8 @@ function markCentre(): Mark[] {
     element = element.parentElement
   ) {
     const { top, height } = element.getBoundingClientRect()
-    const depth = (middle + fromMiddle - top) / height
-    if (height > 0) found.push({ element, depth, fromMiddle })
+    const depth = (fromTop - top) / height
+    if (height > 0) found.push({ element, depth, fromTop })
   }
   return found
 }

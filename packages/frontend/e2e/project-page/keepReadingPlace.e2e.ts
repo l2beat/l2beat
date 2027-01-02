@@ -8,6 +8,8 @@ import { expect, type Page, test } from 'playwright/test'
 const CLOSED = { width: 382, height: 580 }
 const OPEN_PORTRAIT = { width: 669, height: 867 }
 const OPEN_LANDSCAPE = { width: 951, height: 585 }
+// Text close to its place is let be, and the text's own section reflows too
+const MAX_SHIFT_PX = 120
 
 test.use({ viewport: CLOSED, hasTouch: true, isMobile: true })
 
@@ -22,6 +24,7 @@ for (const depth of [0.2, 0.35, 0.5, 0.8]) {
     }, depth)
     await page.waitForTimeout(1500)
     await markCentre(page)
+    const before = await marked(page)
 
     for (const viewport of [OPEN_LANDSCAPE, CLOSED, OPEN_PORTRAIT, CLOSED]) {
       await page.setViewportSize(viewport)
@@ -31,6 +34,10 @@ for (const depth of [0.2, 0.35, 0.5, 0.8]) {
       expect(top, `below the screen at ${viewport.width}`).toBeLessThan(
         viewport.height,
       )
+      expect(
+        Math.abs(top - before.top),
+        `moved at ${viewport.width}`,
+      ).toBeLessThan(MAX_SHIFT_PX)
     }
   })
 }
