@@ -6,7 +6,7 @@ import type {
   RealTimeAnomalyRecord,
 } from '@l2beat/database'
 import type { TrackedTxConfigEntry } from '@l2beat/shared'
-import type { ProjectId, TrackedTxsConfigSubtype } from '@l2beat/shared-pure'
+import type { TrackedTxsConfigSubtype } from '@l2beat/shared-pure'
 import { assert, UnixTime } from '@l2beat/shared-pure'
 import groupBy from 'lodash/groupBy'
 import isEmpty from 'lodash/isEmpty'
@@ -29,15 +29,15 @@ import type {
 } from './types'
 import { getAnomalyFailureMechanism } from './utils/getAnomalyFailureMechanism'
 
-export async function getLiveness(projectId?: ProjectId) {
+export async function getLiveness() {
   if (env.MOCK) {
     return getMockLivenessData()
   }
 
-  return await getLivenessData(projectId)
+  return await getLivenessData()
 }
 
-async function getLivenessData(projectId?: ProjectId) {
+async function getLivenessData() {
   const db = getDb()
   const projects: LivenessResponse = {}
 
@@ -57,15 +57,7 @@ async function getLivenessData(projectId?: ProjectId) {
   )
   const projectIds = trackedTxsProjects.map((p) => p.id)
 
-  const targetTimestamp =
-    UnixTime.toStartOf(UnixTime.now(), 'hour') -
-    UnixTime.HOUR -
-    15 * UnixTime.MINUTE
-
-  const last30Days = UnixTime.toStartOf(
-    UnixTime.now() - 30 * UnixTime.DAY,
-    'day',
-  )
+  const targetTimestamp = getTargetTimestamp()
 
   const [
     last30DaysRecords,
@@ -74,25 +66,17 @@ async function getLivenessData(projectId?: ProjectId) {
     anomalyRecords,
     realTimeAnomalyRecords,
   ] = await Promise.all([
-    db.aggregatedLiveness.getAggregatesByTimeRange(
-      [targetTimestamp - 30 * UnixTime.DAY, targetTimestamp],
-      projectId,
-    ),
-    db.aggregatedLiveness.getAggregatesByTimeRange(
-      [targetTimestamp - 90 * UnixTime.DAY, targetTimestamp],
-      projectId,
-    ),
-    db.aggregatedLiveness.getAggregatesByTimeRange(
-      [null, targetTimestamp],
-      projectId,
-    ),
-    db.anomalies.getByProjectIdsFrom(
-      projectId ? [projectId] : projectIds,
-      last30Days,
-    ),
-    db.realTimeAnomalies.getApprovedAnomaliesByProjectIds(
-      projectId ? [projectId] : projectIds,
-    ),
+    db.aggregatedLiveness.getAggregatesByTimeRange([
+      targetTimestamp - 30 * UnixTime.DAY,
+      targetTimestamp,
+    ]),
+    db.aggregatedLiveness.getAggregatesByTimeRange([
+      targetTimestamp - 90 * UnixTime.DAY,
+      targetTimestamp,
+    ]),
+    db.aggregatedLiveness.getAggregatesByTimeRange([null, targetTimestamp]),
+    db.anomalies.getByProjectIdsFrom(projectIds, getAnomaliesFrom()),
+    db.realTimeAnomalies.getApprovedAnomaliesByProjectIds(projectIds),
   ])
 
   const groupedLast30Days = groupBy(last30DaysRecords, (r) => r.projectId)
@@ -174,6 +158,20 @@ async function getLivenessData(projectId?: ProjectId) {
   }
 
   return projects
+}
+
+/** The end of the time ranges that averages cover. */
+export function getTargetTimestamp(): UnixTime {
+  return (
+    UnixTime.toStartOf(UnixTime.now(), 'hour') -
+    UnixTime.HOUR -
+    15 * UnixTime.MINUTE
+  )
+}
+
+/** Anomalies that started before this are not shown. */
+export function getAnomaliesFrom(): UnixTime {
+  return UnixTime.toStartOf(UnixTime.now() - 30 * UnixTime.DAY, 'day')
 }
 
 function mapAggregatedLivenessRecords(

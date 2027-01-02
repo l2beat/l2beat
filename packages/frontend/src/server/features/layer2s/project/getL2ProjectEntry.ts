@@ -67,7 +67,7 @@ import {
   getProjectInteropData,
   type ProjectInteropData,
 } from '../interop/getProjectInteropData'
-import { getLiveness } from '../liveness/getLiveness'
+import { getProjectAnomalies } from '../liveness/getProjectAnomalies'
 import { get7dTvsBreakdown } from '../tvs/get7dTvsBreakdown'
 import { getTokensForProject } from '../tvs/tokens/getTokensForProject'
 import { getAssociatedTokenWarning } from '../tvs/utils/getAssociatedTokenWarning'
@@ -181,7 +181,7 @@ export async function getL2ProjectEntry(
     activityProjectStats,
     tvsStats,
     tokens,
-    liveness,
+    anomalies,
     contractUtils,
     l2TvsSection,
     activitySection,
@@ -197,7 +197,7 @@ export async function getL2ProjectEntry(
     getActivityProjectStats(project.id),
     get7dTvsBreakdown({ type: 'layer2' }),
     getTokensForProject(project),
-    getLiveness(project.id),
+    getProjectAnomalies(project),
     getContractUtils(),
     getL2TvsSection(project),
     getActivitySection(project),
@@ -217,12 +217,11 @@ export async function getL2ProjectEntry(
     getProjectOssification(project),
   ])
 
-  const projectLiveness = liveness[project.id]
   const discoveryUpdates = project.discoveryInfo?.hasDiscoUi
     ? (project.discoveryUpdates ?? [])
     : []
 
-  const ongoingAnomalies = projectLiveness?.anomalies.filter(
+  const ongoingAnomalies = anomalies.filter(
     (anomaly) => isAnomalyOngoing(anomaly) && anomaly.isApproved,
   )
 
@@ -232,13 +231,12 @@ export async function getL2ProjectEntry(
     warning: project.statuses.yellowWarning,
     redWarning: project.statuses.redWarning,
     emergencyWarning: project.statuses.emergencyWarning,
-    ongoingAnomaly: ongoingAnomalies
-      ? ongoingAnomalies.length === 0
+    ongoingAnomaly:
+      ongoingAnomalies.length === 0
         ? undefined
         : ongoingAnomalies.length === 1
           ? 'single'
-          : 'multiple'
-      : undefined,
+          : 'multiple',
     recentUpdatesCount: countRecentDiscoveryUpdates(discoveryUpdates),
     category: project.scalingInfo.type,
     proofSystemType: project.scalingInfo.proofSystem?.type,
@@ -468,7 +466,7 @@ export async function getL2ProjectEntry(
 
   const livenessSection = await getLivenessSection(
     project,
-    projectLiveness,
+    anomalies,
     projectsChangeReport.projects[project.id],
   )
   if (livenessSection) {

@@ -5,7 +5,7 @@ import compact from 'lodash/compact'
 import groupBy from 'lodash/groupBy'
 import { getDefaultSubtype } from '~/components/chart/liveness/getDefaultSubtype'
 import type { LivenessSectionProps } from '~/components/projects/sections/liveness/LivenessSection'
-import type { LivenessProject } from '~/server/features/layer2s/liveness/types'
+import type { LivenessAnomaly } from '~/server/features/layer2s/liveness/types'
 import { checkIfLivenessExists } from '~/server/features/layer2s/liveness/utils/checkIfLivenessExists'
 import { getHasTrackedContractChanged } from '~/server/features/layer2s/liveness/utils/getHasTrackedContractChanged'
 import type { ProjectsChangeReport } from '~/server/features/projects-change-report/getProjectsChangeReport'
@@ -18,7 +18,7 @@ export async function getLivenessSection(
     never,
     'archivedAt' | 'trackedTxsConfig' | 'livenessConfig' | 'livenessInfo'
   >,
-  liveness: LivenessProject | undefined,
+  anomalies: LivenessAnomaly[],
   projectChangeReport: ProjectsChangeReport['projects'][string] | undefined,
 ): Promise<
   | Omit<
@@ -75,7 +75,7 @@ export async function getLivenessSection(
 
   return {
     configuredSubtypes,
-    anomalies: liveness?.anomalies ?? [],
+    anomalies,
     anomaliesAsOf: getServerNow(),
     hasTrackedContractsChanged,
     trackedTransactions,
