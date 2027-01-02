@@ -1,6 +1,7 @@
 import { Logger } from '@l2beat/backend-tools'
 import type { Database } from '@l2beat/database'
 import { Address32, UnixTime } from '@l2beat/shared-pure'
+import FakeTimers from '@sinonjs/fake-timers'
 import { expect, type MockFunction, mockFn, mockObject } from 'earl'
 import type { IndexerService } from '../../../../tools/uif/IndexerService'
 import { _TEST_ONLY_resetUniqueIds } from '../../../../tools/uif/ids'
@@ -39,6 +40,108 @@ describe(RelayRootIndexer.name, () => {
 describe(RelayIndexer.name, () => {
   beforeEach(() => {
     _TEST_ONLY_resetUniqueIds()
+  })
+
+  describe('ticks', () => {
+    const START_LAG = 2 * UnixTime.MINUTE + SAFE_TIME_OFFSET
+
+    async function runTicks(options: {
+      behind: number
+      seconds: number
+      requests: { id: string; updatedAt: number }[]
+    }) {
+      const clock = FakeTimers.install({ now: FROM * 1_000 })
+      const getAllRequests = mockFn<
+        RelayApiClient['getAllRequests']
+      >().executes(async (query) => {
+        const from = (query?.startTimestamp ?? 0) * 1_000
+        const to = (query?.endTimestamp ?? 0) * 1_000
+        return {
+          requests: options.requests
+            .filter((r) => r.updatedAt >= from && r.updatedAt <= to)
+            .map((r) => ({
+              ...successRequest(r.id),
+              updatedAt: new Date(r.updatedAt).toISOString(),
+            })),
+        }
+      })
+      const saveNewEvents =
+        mockFn<InteropEventStore['saveNewEvents']>().resolvesTo(undefined)
+      const setSafeHeight =
+        mockFn<IndexerService['setSafeHeight']>().resolvesTo(undefined)
+      const root = new RelayRootIndexer(Logger.SILENT, SAFE_TIME_OFFSET)
+      const indexer = createIndexer(
+        mockObject<RelayApiClient>({ getAllRequests }),
+        {
+          chains: CHAINS,
+          concurrency: 3,
+          interopEventStore: mockObject<InteropEventStore>({ saveNewEvents }),
+          db: mockObject<Database>({
+            interopEvent: mockObject<Database['interopEvent']>({
+              getByType: mockFn().resolvesTo([]),
+            }),
+          }),
+          root,
+          indexerService: mockObject<IndexerService>({
+            getIndexerState: mockFn().resolvesTo({
+              safeHeight: FROM - START_LAG - options.behind,
+            }),
+            setInitialState: mockFn().resolvesTo(undefined),
+            setSafeHeight,
+          }),
+        },
+      )
+
+      try {
+        await root.start()
+        await indexer.start()
+        await clock.tickAsync(options.seconds * 1_000)
+      } finally {
+        clock.uninstall()
+      }
+      return {
+        saved: savedIds(saveNewEvents).flat(),
+        heights: setSafeHeight.calls.map((call) => call.args[1]),
+      }
+    }
+
+    it('saves every request exactly once across 10 second ticks', async () => {
+      // Every half second, so requests also sit on the window edges
+      const first = (FROM - START_LAG + 1) * 1_000
+      const requests = Array.from({ length: 59 }, (_, i) => ({
+        id: `request-${i}`,
+        updatedAt: first + i * 500,
+      }))
+
+      const { saved, heights } = await runTicks({
+        behind: 0,
+        seconds: 30,
+        requests,
+      })
+
+      expect(heights).toEqual(
+        [0, 10, 20, 30].map((seconds) => FROM - START_LAG + seconds),
+      )
+      expect(saved.sort()).toEqual(requests.map((r) => r.id).sort())
+    })
+
+    it('catches up after downtime without waiting for the next tick', async () => {
+      const behind = 2 * UnixTime.HOUR
+      const first = (FROM - START_LAG - behind + 1) * 1_000
+      const requests = Array.from({ length: 240 }, (_, i) => ({
+        id: `request-${i}`,
+        updatedAt: first + i * 30_000,
+      }))
+
+      const { saved, heights } = await runTicks({
+        behind,
+        seconds: 9,
+        requests,
+      })
+
+      expect(heights.at(-1)).toEqual(FROM - START_LAG)
+      expect(saved.sort()).toEqual(requests.map((r) => r.id).sort())
+    })
   })
 
   describe(RelayIndexer.prototype.update.name, () => {
@@ -532,6 +635,9 @@ function createIndexer(
     trackedChains?: string[]
     concurrency?: number
     interopEventStore?: InteropEventStore
+    db?: Database
+    root?: RelayRootIndexer
+    indexerService?: IndexerService
   } = {},
 ) {
   return new RelayIndexer(
@@ -545,10 +651,10 @@ function createIndexer(
       safeTimeOffset: SAFE_TIME_OFFSET,
     },
     relayApiClient,
-    mockObject<Database>(),
+    options.db ?? mockObject<Database>(),
     options.interopEventStore ?? mockObject<InteropEventStore>(),
-    new RelayRootIndexer(Logger.SILENT, SAFE_TIME_OFFSET),
-    mockObject<IndexerService>(),
+    options.root ?? new RelayRootIndexer(Logger.SILENT, SAFE_TIME_OFFSET),
+    options.indexerService ?? mockObject<IndexerService>(),
     Logger.SILENT,
   )
 }

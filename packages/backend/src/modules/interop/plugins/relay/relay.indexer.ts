@@ -33,7 +33,8 @@ export class RelayRootIndexer extends RootIndexer {
   }
 
   override initialize() {
-    setInterval(() => this.requestTick(), 1_000)
+    // Catching up after downtime does not wait for ticks
+    setInterval(() => this.requestTick(), 10_000)
     this.requestTick()
     return Promise.resolve(undefined)
   }
