@@ -36,6 +36,8 @@ export interface StakingCompanyShare {
 }
 
 export interface StakingCompanyToken {
+  /** Its project id on the page. */
+  id: string
   name: string
   /** In ETH, at the dataset's own total. */
   eth: number
@@ -46,7 +48,7 @@ export interface StakingCompanyToken {
 /** Below this part of all staked ETH, a company stays with the other stakers. */
 const MIN_SHARE = 0.005
 /** Older data is hidden: the stake moves too much to show it as current. */
-const MAX_AGE = 7 * UnixTime.DAY
+export const STAKING_COMPANIES_MAX_AGE = 7 * UnixTime.DAY
 /**
  * Protocols are listed by their tokens, or left with the other stakers when
  * not listed; either way they are not a company.
@@ -91,7 +93,7 @@ export function toStakingCompanies(
   if (
     !snapshot ||
     snapshot.totalEth <= 0 ||
-    now - snapshot.epochTimestamp > MAX_AGE
+    now - snapshot.epochTimestamp > STAKING_COMPANIES_MAX_AGE
   ) {
     return undefined
   }
@@ -121,6 +123,7 @@ export function toStakingCompanies(
           ...(token &&
             tokenShare > 0 && {
               token: {
+                id: token.id,
                 name: token.shortName ?? token.name,
                 eth: tokenEth,
                 stakedEthShare: tokenShare,
@@ -134,7 +137,7 @@ export function toStakingCompanies(
   return { timestamp: snapshot.epochTimestamp, companies }
 }
 
-function getMockSnapshot(): EthereumStakingCompaniesDailyRecord {
+export function getMockSnapshot(): EthereumStakingCompaniesDailyRecord {
   const epochTimestamp = UnixTime(
     UnixTime.toStartOf(UnixTime.now(), 'day') - 12 * UnixTime.HOUR,
   )

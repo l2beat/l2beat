@@ -10,11 +10,15 @@ import {
   TooltipRow,
 } from '~/components/core/tooltip/TooltipParts'
 import type { TvlBreakdown } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
+import { cn } from '~/utils/cn'
 import { formatTimestamp } from '~/utils/dates'
 import { formatShare } from './liquidStakingTvlFormat'
 import { type TvlLayer, type TvlScope, VIEWS } from './liquidStakingTvlLayers'
 
 const MAX_PROTOCOL_ROWS = 10
+/** With the companies drawn too, fewer of each, so the tooltip stays short. */
+const MAX_MIXED_PROTOCOL_ROWS = 3
+const MAX_MIXED_COMPANY_ROWS = 3
 
 export function LiquidStakingTvlTooltip({
   row,
@@ -37,8 +41,16 @@ export function LiquidStakingTvlTooltip({
   const protocols = drawn
     .filter(({ role }) => role === 'protocol')
     .sort((a, b) => b.value - a.value)
-  const shown = protocols.slice(0, MAX_PROTOCOL_ROWS)
-  const hidden = protocols.slice(MAX_PROTOCOL_ROWS)
+  const companies = drawn
+    .filter(({ role }) => role === 'company')
+    .sort((a, b) => b.value - a.value)
+  const mixed = protocols.length > 0 && companies.length > 0
+  const maxProtocols = mixed ? MAX_MIXED_PROTOCOL_ROWS : MAX_PROTOCOL_ROWS
+  const shown = protocols.slice(0, maxProtocols)
+  const hidden = protocols.slice(maxProtocols)
+  const maxCompanies = mixed ? MAX_MIXED_COMPANY_ROWS : companies.length
+  const shownCompanies = companies.slice(0, maxCompanies)
+  const hiddenCompanies = companies.slice(maxCompanies)
   const others = drawn.find(({ role }) => role === 'others')
   const notStaked = drawn.find(({ role }) => role === 'notStaked')
 
@@ -48,7 +60,16 @@ export function LiquidStakingTvlTooltip({
   const supply = scope === 'supply' ? row.supply : null
   return (
     <ChartTooltipWrapper>
-      <div className="flex w-[220px] flex-col [@media(min-width:600px)]:w-64">
+      {/* Wider with the companies, so "Coinbase excl. cbETH" stays on one
+          line. */}
+      <div
+        className={cn(
+          'flex w-[220px] flex-col',
+          companies.length > 0
+            ? '[@media(min-width:600px)]:w-[300px]'
+            : '[@media(min-width:600px)]:w-64',
+        )}
+      >
         <ChartTooltipTitle>
           {formatTimestamp(row.timestamp, { mode: 'date' })}
         </ChartTooltipTitle>
@@ -87,6 +108,39 @@ export function LiquidStakingTvlTooltip({
                 unit={unit}
               />
             </TooltipRow>
+          )}
+          {companies.length > 0 && (
+            <div
+              className={cn(
+                'flex flex-col gap-2',
+                shown.length > 0 && 'border-divider border-t pt-2',
+              )}
+            >
+              {shownCompanies.map(({ key, value }) => (
+                <Row
+                  key={key}
+                  name={key}
+                  value={value}
+                  total={row.staked}
+                  unit={unit}
+                />
+              ))}
+              {hiddenCompanies.length > 0 && (
+                <TooltipRow
+                  label={`+${hiddenCompanies.length} more`}
+                  labelClassName="text-secondary"
+                >
+                  <Value
+                    value={hiddenCompanies.reduce(
+                      (sum, { value }) => sum + value,
+                      0,
+                    )}
+                    total={row.staked}
+                    unit={unit}
+                  />
+                </TooltipRow>
+              )}
+            </div>
           )}
           {others && (
             <div className="border-divider border-t pt-2">

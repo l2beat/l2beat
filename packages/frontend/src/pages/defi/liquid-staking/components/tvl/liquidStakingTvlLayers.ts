@@ -6,13 +6,16 @@ import {
 } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
 import type { LiquidStakingChartSeries } from '../LiquidStakingLineChart'
 
-/** What the stack reaches up to: the stake, the supply or the protocols alone. */
-export type TvlScope = 'staked' | 'supply' | 'liquid'
+/**
+ * What the stack reaches up to: the stake, the supply, the protocols alone,
+ * or the rest of the stake alone.
+ */
+export type TvlScope = 'staked' | 'supply' | 'liquid' | 'others'
 
 /** A band of the stack. */
 export interface TvlLayer {
   key: string
-  role: 'protocol' | 'others' | 'notStaked'
+  role: 'protocol' | 'company' | 'others' | 'notStaked'
   label: ReactNode
   fill: string
   stroke?: string
@@ -35,7 +38,7 @@ export function getProtocolLayers(
   }))
 }
 
-const OTHERS_LAYER: TvlLayer = {
+export const OTHERS_LAYER: TvlLayer = {
   key: 'others',
   role: 'others',
   label: 'Other stakers',
@@ -46,7 +49,7 @@ const OTHERS_LAYER: TvlLayer = {
   toggleScope: (scope) => (scope === 'liquid' ? 'staked' : 'liquid'),
 }
 
-const NOT_STAKED_LAYER: TvlLayer = {
+export const NOT_STAKED_LAYER: TvlLayer = {
   key: 'notStaked',
   role: 'notStaked',
   label: 'Not staked',
@@ -97,6 +100,15 @@ export const VIEWS: Record<TvlScope, TvlView> = {
     totalLabel: 'liquid staking TVL',
     total: (row) => row.liquid,
     protocolShareOf: { label: 'Liquid staking', value: (row) => row.liquid },
+  },
+  // Offered only with the companies to split it into, which the chart sets
+  // as its layers.
+  others: {
+    label: 'Other stakers',
+    layers: [OTHERS_LAYER],
+    totalLabel: 'ETH staked outside the protocols',
+    total: (row) => row.others,
+    protocolShareOf: { label: 'Other stakers', value: (row) => row.others },
   },
 }
 
