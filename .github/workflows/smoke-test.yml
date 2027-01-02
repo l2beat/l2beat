@@ -32,11 +32,21 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v6
 
+      # The merge queue always runs the tests, so a config changed in Coolify
+      # alone is still caught there
+      - name: Check whether the change reaches this job
+        id: affected
+        uses: ./.github/actions/affected
+        with:
+          packages: '@l2beat/backend'
+
       - name: Set up pnpm and install dependencies
+        if: ${{ steps.affected.outputs.affected == 'true' }}
         uses: ./.github/actions/setup-pnpm
 
       - name: Build packages
         id: build
+        if: ${{ steps.affected.outputs.affected == 'true' }}
         run: pnpm build:dependencies
 
       - name: Smoke test staging backend

@@ -3,6 +3,12 @@ name: Diff
 on:
   pull_request:
 
+# A skipped run ends in seconds, so without this an older run that is still
+# building could overwrite the newer run's comment
+concurrency:
+  group: config-diff-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   pull-requests: write # For commenting on PRs
@@ -32,8 +38,15 @@ jobs:
             with:
               ref: ${{ github.event.pull_request.head.sha }}
 
+      - name: Check whether the change reaches this job
+        id: affected
+        uses: ./.github/actions/affected
+        with:
+          packages: '@l2beat/config'
+
       - name: Check out main into a worktree
         id: main-worktree
+        if: ${{ steps.affected.outputs.affected == 'true' }}
         background: true
         env:
           SHA: ${{ steps.merge-base.outputs.sha }}
@@ -42,6 +55,7 @@ jobs:
           git worktree add --detach $RUNNER_TEMP/config-diff-main $SHA
 
       - name: Set up pnpm and install dependencies
+        if: ${{ steps.affected.outputs.affected == 'true' }}
         uses: ./.github/actions/setup-pnpm
 
       - name: Wait for main worktree
@@ -49,14 +63,17 @@ jobs:
 
       - parallel:
           - name: Build main config
+            if: ${{ steps.affected.outputs.affected == 'true' }}
             working-directory: ${{ runner.temp }}/config-diff-main
             run: bash $GITHUB_WORKSPACE/packages/config/scripts/diff/snapshot.sh main
 
           - name: Build PR config
+            if: ${{ steps.affected.outputs.affected == 'true' }}
             run: bash ./packages/config/scripts/diff/snapshot.sh pr
 
       - name: Compute diff
         id: diff
+        if: ${{ steps.affected.outputs.affected == 'true' }}
         working-directory: packages/config
         run: |
           mkdir -p /tmp/compare/out
@@ -65,7 +82,7 @@ jobs:
 
       - name: Publish diff
         id: publish
-        if: steps.diff.outputs.has_changes != '1'
+        if: steps.affected.outputs.affected == 'true' && steps.diff.outputs.has_changes != '1'
         run: |
           URL="https://config-diff-v2.l2beat.com/upload/pr-${{ github.event.pull_request.number }}/"
           curl -f -u "${{ secrets.CONFIG_DIFF_AUTH }}" -T /tmp/compare/out/index.html $URL/index.html
@@ -85,7 +102,7 @@ jobs:
         run: echo "value=$(date -u '+%Y-%m-%d %H:%M:%S UTC')" >> $GITHUB_OUTPUT
 
       - name: Create or Update Comment (Changes Detected)
-        if: steps.diff.outputs.has_changes != '1'
+        if: steps.affected.outputs.affected == 'true' && steps.diff.outputs.has_changes != '1'
         uses: peter-evans/create-or-update-comment@v5
         with:
           comment-id: ${{ steps.find-comment.outputs.comment-id }}
@@ -100,8 +117,10 @@ jobs:
             *Last updated: ${{ steps.timestamp.outputs.value }}*
           edit-mode: replace
           
+      # A PR that never reached config gets no comment; one whose config changes
+      # were taken back has its old report replaced
       - name: Create or Update Comment (No Changes)
-        if: steps.diff.outputs.has_changes == '1'
+        if: steps.diff.outputs.has_changes == '1' || (steps.affected.outputs.affected != 'true' && steps.find-comment.outputs.comment-id != '')
         uses: peter-evans/create-or-update-comment@v5
         with:
           comment-id: ${{ steps.find-comment.outputs.comment-id }}
@@ -109,7 +128,7 @@ jobs:
           body: |
             ## Config Changes Report
             
-            No schema changes detected between main and this PR.
+            No schema changes detected in this PR.
             
             *Last updated: ${{ steps.timestamp.outputs.value }}*
           edit-mode: replace
