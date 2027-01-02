@@ -11,7 +11,7 @@ export const LEVEL_3: Level = {
   id: 'level-3',
   title: 'Trees of one-time keys',
   summary:
-    'How one 20-byte root commits to $2^{30}$ one-time keys across three stacked layers, and how top-tree pruning keeps key generation fast.',
+    'Committing one 20-byte root to $2^{30}$ one-time keys across three stacked layers, with top-tree pruning for fast key generation.',
   blocks: [
     { kind: 'architecture', focus: 'hypertree' },
     { kind: 'heading', text: 'Merkle trees' },
@@ -43,11 +43,11 @@ export const LEVEL_3: Level = {
     },
     {
       kind: 'prose',
-      text: `The trade-off is signature size and verification work: bridging the three layers requires two extra WOTS+C signatures, adding 1,608 bytes. In exchange, key generation never touches the 1.07 billion bottom keys, and rebuilding the two 32-leaf lower trees during signing takes just 39,294 permutations. Still, building all 1,048,576 leaves of the height-20 top tree up front takes 643.8 million permutations and 41.9 MB of cached tree nodes. That is about ${laptopTime(AUTOMATED_KEYGEN_PERMUTATIONS)} of hashing on the same laptop core, but the chip in a hardware wallet is far slower. That leaves one question: how does a normal user generate a key without paying that cost?`,
+      text: `The trade-off is signature size and verification work: bridging the three layers requires two extra WOTS+C signatures, adding 1,608 bytes. In exchange, key generation never touches the 1.07 billion bottom keys, and rebuilding the two 32-leaf lower trees during signing takes just 39,294 permutations. Still, building all 1,048,576 leaves of the height-20 top tree up front takes 643.8 million permutations and 41.9 MB of cached tree nodes. That is about ${laptopTime(AUTOMATED_KEYGEN_PERMUTATIONS)} of hashing on the same laptop core, and far slower on a hardware wallet chip.`,
     },
     {
       kind: 'prose',
-      text: `The answer is [**hypertree pruning**](${HYPERTREE_PRUNING.href}), a technique introduced by cryptographer [Conduition](https://conduition.io). The verifier always verifies a height-20 top path and never even knows whether the signer built the full top tree. At key generation, the signer chooses one of two profiles:`,
+      text: `[**Hypertree pruning**](${HYPERTREE_PRUNING.href}), introduced by cryptographer [Conduition](https://conduition.io), removes that cost for ordinary users. The verifier always verifies a height-20 top path and never even knows whether the signer built the full top tree. At key generation, the signer chooses one of two profiles:`,
     },
     {
       kind: 'prose',
@@ -79,7 +79,7 @@ export const LEVEL_3: Level = {
     { kind: 'heading', text: 'Bottom-leaf collisions' },
     {
       kind: 'prose',
-      text: 'Because `idx` is chosen pseudorandomly from the digest rather than sequentially, two signatures can still land on the exact same bottom leaf. Even under the standard profile’s 130,687-signature cap across $2^{20} = 1{,}048{,}576$ reachable bottom leaves, the birthday paradox guarantees many bottom leaves will get picked multiple times. A one-time WOTS+C key cannot survive signing two different messages, so whatever sits beneath each bottom leaf must safely sign *a few* distinct messages. That component is **FORS**, the subject of Level 4.',
+      text: 'Because `idx` is chosen pseudorandomly from the digest rather than sequentially, two signatures can still land on the exact same bottom leaf. Even under the standard profile’s 130,687-signature cap across $2^{20} = 1{,}048{,}576$ reachable bottom leaves, the birthday paradox guarantees many bottom leaves will get picked multiple times. A one-time WOTS+C key cannot survive signing two different messages, so whatever sits beneath each bottom leaf must safely sign *a few* distinct messages. That component is **FORS** (Level 4).',
     },
     {
       kind: 'sources',

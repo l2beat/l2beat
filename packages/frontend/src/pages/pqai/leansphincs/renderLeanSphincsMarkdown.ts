@@ -74,7 +74,8 @@ export function renderLeanSphincsMarkdown(pageUrl: string) {
       ),
       bulletList(
         LEVELS.map(
-          (level, i) => `**Level ${i + 1}: ${level.title}.** ${level.summary}`,
+          (level, i) =>
+            `**Level ${i + 1}: ${lowerAfterColon(level.title)}.** ${level.summary}`,
         ),
       ),
       ...LEVELS.map((level, i) => levelMarkdown(level, i + 1, trace)),
@@ -89,12 +90,17 @@ export function renderLeanSphincsMarkdown(pageUrl: string) {
 
 function levelMarkdown(level: Level, number: number, trace: VerifyTrace) {
   return joinBlocks([
-    heading(2, `Level ${number}: ${level.title}`),
+    heading(2, `Level ${number}: ${lowerAfterColon(level.title)}`),
     ...level.blocks.map((block) => blockMarkdown(block, trace)),
     ...(level.quiz
       ? [heading(3, `Quiz ${number}`), ...level.quiz.map(questionMarkdown)]
       : []),
   ])
+}
+
+function lowerAfterColon(text: string) {
+  if (/^(?:FORS|leanSPHINCS)\b/.test(text)) return text
+  return text.charAt(0).toLowerCase() + text.slice(1)
 }
 
 function blockMarkdown(block: Block, trace: VerifyTrace): string {
@@ -124,7 +130,7 @@ function blockMarkdown(block: Block, trace: VerifyTrace): string {
 
 function questionMarkdown(question: Question, i: number) {
   return joinBlocks([
-    `**${i + 1}. ${question.prompt}**`,
+    heading(4, `${i + 1}. ${question.prompt}`),
     bulletList(
       question.options.map((o) => {
         const text = o.text.replace(/\.$/, '')

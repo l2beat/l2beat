@@ -14,7 +14,10 @@ describe(renderLeanSphincsMarkdown.name, () => {
 
   it('has every level, and every quiz with its answers', () => {
     LEVELS.forEach((level, i) => {
-      expect(markdown).toInclude(`## Level ${i + 1}: ${level.title}\n`)
+      const title = /^(?:FORS|leanSPHINCS)\b/.test(level.title)
+        ? level.title
+        : level.title.charAt(0).toLowerCase() + level.title.slice(1)
+      expect(markdown).toInclude(`## Level ${i + 1}: ${title}\n`)
       if (level.quiz) {
         expect(markdown).toInclude(`### Quiz ${i + 1}\n`)
       }

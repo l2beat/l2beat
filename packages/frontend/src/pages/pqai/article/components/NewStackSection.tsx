@@ -15,7 +15,7 @@ export function NewStackSection() {
   return (
     <ArticleSection
       id={ARTICLE_SECTIONS.newStack.id}
-      title="How the new stack works"
+      title={ARTICLE_SECTIONS.newStack.title}
       lead={NEW_STACK_LEAD}
     >
       <ol className="grid gap-2 md:grid-cols-[1fr_auto_1fr_auto_1fr]">

@@ -33,7 +33,7 @@ export const LEVEL_4: Level = {
     },
     {
       kind: 'prose',
-      text: 'How can a hash-based key survive signing more than once when Level 2’s one-time keys break immediately? The trick is **dilution**. A Lamport or WOTS+C key holds only a small number of secrets, so two signatures expose enough pieces for a forger to mix and match right away. A few-time key instead generates a **huge pool of secrets** (17,408 in leanSPHINCS) and reveals only a tiny random subset on each signature (17 secrets, less than 0.1% of the pool). Signing two, four, or even eight distinct messages still leaves almost the entire pool hidden, so security erodes gradually rather than snapping on the second signature.',
+      text: 'Unlike Level 2’s one-time keys, a few-time key survives multiple messages through **dilution**. A Lamport or WOTS+C key holds only a small number of secrets, so two signatures expose enough pieces for a forger to mix and match right away. A few-time key instead generates a **huge pool of secrets** (17,408 in leanSPHINCS) and reveals only a tiny random subset on each signature (17 secrets, less than 0.1% of the pool). Signing two, four, or even eight distinct messages still leaves almost the entire pool hidden, so security erodes gradually rather than snapping on the second signature.',
     },
     {
       kind: 'prose',
@@ -77,7 +77,7 @@ export const LEVEL_4: Level = {
     { kind: 'heading', text: 'Signature limits' },
     {
       kind: 'prose',
-      text: `We measure security in **bits**, the power of 2 representing how many tries a forger needs while accounting for the unlucky instances that signed more messages than average. Under a Poisson average over random signatures, cover-attack resistance is estimated at **${coverBits(PROVED_LIMITS.standard, 'standard').toFixed(1)} bits** at ${formatNumberWithCommas(PROVED_LIMITS.standard)} standard signatures and **${coverBits(PROVED_LIMITS.automated, 'automated').toFixed(1)} bits** at ${formatNumberWithCommas(PROVED_LIMITS.automated)} automated signatures. In the [Lean 4 security theorems](${STATEMENTS_SECURITY.href}), combining the cover attack with every other path in the random-permutation model proves **159 bits** of single-user strong unforgeability up to those two caps.`,
+      text: `Security is measured in **bits**, the power of 2 representing how many tries a forger needs while accounting for the unlucky instances that signed more messages than average. Under a Poisson average over random signatures, cover-attack resistance is estimated at **${coverBits(PROVED_LIMITS.standard, 'standard').toFixed(1)} bits** at ${formatNumberWithCommas(PROVED_LIMITS.standard)} standard signatures and **${coverBits(PROVED_LIMITS.automated, 'automated').toFixed(1)} bits** at ${formatNumberWithCommas(PROVED_LIMITS.automated)} automated signatures. In the [Lean 4 security theorems](${STATEMENTS_SECURITY.href}), combining the cover attack with every other path in the random-permutation model proves **159 bits** of single-user strong unforgeability up to those two caps.`,
     },
     { kind: 'widget', widget: 'lifetime' },
     {

@@ -12,7 +12,7 @@ export const LEVEL_5: Level = {
     { kind: 'heading', text: 'Signature layout' },
     {
       kind: 'prose',
-      text: `Now we can put all the pieces together on real data. Below is the standard-profile known-answer test vector from [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) in [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs), verified automatically against our TypeScript port on every build. Its 32-byte seed is the sequential bytes \`0x80, 0x81, ..., 0x9f\`, signing the 40-byte message \`0xa0, 0xa1, ..., 0xc7\`. Everything you inspect below is decoded and verified live in your browser.`,
+      text: `The standard-profile known-answer test vector from [\`formal/Tests/Spec.lean\`](${TEST_VECTORS.href}) in [ethereum/lean-sphincs](https://github.com/ethereum/lean-sphincs) is verified automatically against our TypeScript port on every build. Its 32-byte seed is the sequential bytes \`0x80, 0x81, ..., 0x9f\`, signing the 40-byte message \`0xa0, 0xa1, ..., 0xc7\`. Everything below is decoded and verified live in your browser.`,
     },
     { kind: 'widget', widget: 'signatureMap' },
     { kind: 'heading', text: 'Verification' },
@@ -23,7 +23,7 @@ export const LEVEL_5: Level = {
     { kind: 'widget', widget: 'verifier' },
     {
       kind: 'prose',
-      text: 'Notice something surprising when you flip bits: almost every tamper fails *early* at a codeword check rather than at the final `PK.root` comparison. Each layer’s 4-byte counter was mined for the exact 20-byte hash produced below it, so flipping a counter trips its own codeword check, and altering any earlier bit feeds a different 20-byte value into the next layer (only a 1-in-2,017 chance of still summing to 375). Only corruptions in the top layer’s chain values or Merkle path always reach `PK.root`, while tampering with `PK.root` itself changes the message digest and almost always trips the bottom layer’s codeword check.',
+      text: 'When you flip a bit in the signature, almost every tamper fails *early* at a codeword check rather than at the final `PK.root` comparison. Each layer’s 4-byte counter was mined for the exact 20-byte hash produced below it, so flipping a counter trips its own codeword check, and altering any earlier bit feeds a different 20-byte value into the next layer (only a 1-in-2,017 chance of still summing to 375). Only corruptions in the top layer’s chain values or Merkle path always reach `PK.root`, while tampering with `PK.root` itself changes the message digest and almost always trips the bottom layer’s codeword check.',
     },
     { kind: 'heading', text: 'Live signer' },
     {

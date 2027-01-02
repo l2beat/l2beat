@@ -4,11 +4,11 @@
  * Markdown.
  */
 
-export const GUIDE_TITLE = 'How frame transactions work (EIP-8141)'
+export const GUIDE_TITLE = 'Frame transactions (EIP-8141)'
 
 /** The page's description, also its metadata's. */
 export const GUIDE_DESCRIPTION =
-  'How EIP-8141 frame transactions work: execution lifecycle, proof frames, worked examples, gas accounting, public mempool rules, developer checklist, open questions, and devnets.'
+  'EIP-8141 frame transactions: execution lifecycle, proof frames, worked examples, gas accounting, public mempool rules, developer checklist, open questions, and devnets.'
 
 export const INTRO = [
   'Today, every Ethereum transaction hardcodes a single secp256k1 signature check and a single top-level call. Frame transactions (EIP-8141) replace that fixed template with an ordered list of independent calls, called **frames**, that separate verifying a signature, approving execution, paying for gas, and running calls.',

@@ -57,7 +57,7 @@ describe(renderPostQuantumMarkdown.name, () => {
     const result = render([])
     expect(result).toInclude('Signers only: 1 project')
     expect(result).toInclude(
-      'Migration path: Signers only (The precompile scan was incomplete',
+      'Migration path: Signers only. The precompile scan was incomplete',
     )
     expect(result).not.toInclude('dynamic jump')
     expect(result).not.toInclude('custom multisigs')

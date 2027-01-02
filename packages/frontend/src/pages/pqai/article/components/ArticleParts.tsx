@@ -292,7 +292,7 @@ export function GuideTable({
 /** Dated events in a two-column grid, each under its date. */
 export function DatedEvents({ events }: { events: DatedEvent[] }) {
   return (
-    <ol className="grid gap-4 sm:grid-cols-2">
+    <ol className="grid items-start gap-4 sm:grid-cols-2">
       {events.map((event) => (
         <li
           key={event.title}

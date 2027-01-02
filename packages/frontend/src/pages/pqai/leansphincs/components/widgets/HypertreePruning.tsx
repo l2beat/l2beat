@@ -96,7 +96,7 @@ export function HypertreePruning() {
 
   return (
     <WidgetFrame
-      title="How stacking and pruning shrink key generation by 1,000,000×"
+      title="Stacking and pruning key generation"
       hint="Switch between a single flat tree, the automated 3-layer hypertree, and the pruned standard profile to see what key generation builds versus what signing computes on demand."
     >
       <div className="flex flex-wrap gap-1.5">

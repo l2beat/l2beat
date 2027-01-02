@@ -57,11 +57,11 @@ export const LEVEL_7: Level = {
           '`multiUserUnforgeabilityStandardSignMode`, `multiUserUnforgeabilityAutomatedSignMode`',
         ],
         [
-          'Single-user quantum strong unforgeability in the QRPM (`{direct}` mode): up to 130,687 (standard) or 33,981,680 (automated) classical signing requests, gives a general $(q, \\text{depth})$ upper bound (with additive terms $3 / 2^{78}$ standard and $3 / 2^{68}$ automated) and a concrete $\\le 1/2$ guarantee at $\\text{depth} \\le 2^{40}$ with $q \\le 2^{108}$ (standard) or $q \\le 2^{107}$ (automated).',
+          'Single-user quantum strong unforgeability in the QRPM (`{direct}` mode): up to 130,687 (standard) or 33,981,680 (automated) classical signing requests, gives a general $(q, \\text{depth})$ upper bound, with additive terms $3 / 2^{78}$ (standard) and $3 / 2^{68}$ (automated), and a concrete $\\le 1/2$ guarantee at $\\text{depth} \\le 2^{40}$ with $q \\le 2^{108}$ (standard) or $q \\le 2^{107}$ (automated).',
           '`qrpmUnforgeabilityStandard`, `qrpmUnforgeabilityAutomated`',
         ],
         [
-          'Multi-user quantum strong unforgeability in the QRPM (`{direct}` mode): up to $2^{40}$ users, at most 130,687 (standard) or 33,981,680 (automated) signing requests for the forged user, and $2^{40}$ times that limit across all users, gives a general $(q, \\text{depth})$ bound (with additive terms $1 / 2^{32}$ standard and $1 / 2^{36}$ automated) and a concrete $\\le 1/2$ guarantee at $\\text{depth} \\le 2^{40}$ with $q \\le 2^{91}$ (standard) or $q \\le 2^{94}$ (automated).',
+          'Multi-user quantum strong unforgeability in the QRPM (`{direct}` mode): up to $2^{40}$ users, at most 130,687 (standard) or 33,981,680 (automated) signing requests for the forged user, and $2^{40}$ times that limit across all users, gives a general $(q, \\text{depth})$ bound, with additive terms $1 / 2^{32}$ (standard) and $1 / 2^{36}$ (automated), and a concrete $\\le 1/2$ guarantee at $\\text{depth} \\le 2^{40}$ with $q \\le 2^{91}$ (standard) or $q \\le 2^{94}$ (automated).',
           '`multiUserQrpmUnforgeabilityStandard`, `multiUserQrpmUnforgeabilityAutomated`',
         ],
         [

@@ -5,7 +5,7 @@ export const LEVEL_2: Level = {
   id: 'level-2',
   title: 'Signing once with hashes',
   summary:
-    'How revealing hash preimages signs a single message: Lamport keys, Winternitz chains, and WOTS+C.',
+    'Signing a single message with hash preimages: Lamport keys, Winternitz chains, and WOTS+C.',
   blocks: [
     { kind: 'architecture', focus: 'wots' },
     { kind: 'heading', text: 'Lamport signatures' },
@@ -44,7 +44,7 @@ export const LEVEL_2: Level = {
     { kind: 'heading', text: 'Counter search' },
     {
       kind: 'prose',
-      text: 'Of course, an arbitrary 20-byte value’s digits almost never happen to sum to 375. So the signer does not place the raw value on the chains directly. Instead, it hashes the value together with a 4-byte counter `c` (`c = 0, 1, 2, ...`) and checks the 40 base-16 digits of the first 20 bytes of that hash. Random 4-bit digits average `7.5`, so 40 of them average a sum of **300**, and only about **1 in 2,017** hashes sums to exactly **375**. The signer keeps incrementing `c` until it hits a sum of 375, signs those 40 digits, and includes the winning 4-byte counter `c` in the signature, bringing each one-time signature to `800 + 4 = 804` bytes. Across all $2^{32}$ values of a 4-byte counter, roughly 2.1 million hit 375 on average, so running out of counters has probability about $2^{-3{,}072{,}078}$, like picking the same atom in the observable universe 11,500 times in a row.',
+      text: 'An arbitrary 20-byte value’s digits almost never sum to 375. Instead of placing the raw value on the chains directly, the signer hashes the value together with a 4-byte counter `c` (`c = 0, 1, 2, ...`) and checks the 40 base-16 digits of the first 20 bytes of that hash. Random 4-bit digits average `7.5`, so 40 of them average a sum of **300**, and only about **1 in 2,017** hashes sums to exactly **375**. The signer keeps incrementing `c` until it hits a sum of 375, signs those 40 digits, and includes the winning 4-byte counter `c` in the signature, bringing each one-time signature to `800 + 4 = 804` bytes. Across all $2^{32}$ values of a 4-byte counter, roughly 2.1 million hit 375 on average, so running out of counters has probability about $2^{-3{,}072{,}078}$, like picking the same atom in the observable universe 11,500 times in a row.',
     },
     {
       kind: 'prose',
@@ -53,12 +53,12 @@ export const LEVEL_2: Level = {
     { kind: 'widget', widget: 'counterSearch' },
     {
       kind: 'prose',
-      text: 'Why choose a target sum of **375** instead of the much more common average of **300**? Because a higher sum shifts hashing work from verifiers onto the signer. On a chain with digit `x`, the verifier walks the remaining `15 − x` steps to reach position `15`, which totals `40 × 15 − (digit sum) = 600 − (digit sum)` steps across all 40 chains. At a sum of 375, every verifier walks **exactly 225 chain steps** instead of 300 on average. The signer pays the counter search once, and every Ethereum node verifying the block saves 75 hashes per layer.',
+      text: 'Setting the target sum to **375** instead of the average of **300** shifts hashing work from verifiers onto the signer. On a chain with digit `x`, the verifier walks the remaining `15 − x` steps to reach position `15`, which totals `40 × 15 − (digit sum) = 600 − (digit sum)` steps across all 40 chains. At a sum of 375, every verifier walks **exactly 225 chain steps** instead of 300 on average. The signer pays the counter search once, and every Ethereum node verifying the block saves 75 hashes per layer.',
     },
     { kind: 'heading', text: 'One-time limit' },
     {
       kind: 'prose',
-      text: 'Even with the sum rule, a WOTS+C key must never sign two different values. If it does, a forger sees two positions on every chain and can always start from the *lower* of the two. Those lower positions add up to less than 375, giving the forger free headroom to hash chains forward into brand-new valid codewords. You can test this with the “Key signs a second value” toggle in the toy key above. Level 3 shows how leanSPHINCS combines millions of these one-time keys under a single public key.',
+      text: 'Even with the sum rule, a WOTS+C key must never sign two different values. If it does, a forger sees two positions on every chain and can always start from the *lower* of the two. Those lower positions add up to less than 375, giving the forger free headroom to hash chains forward into brand-new valid codewords. You can test this with the “Key signs a second value” toggle in the toy key above. To reuse one public key across many messages, leanSPHINCS combines over a billion of these one-time keys into trees (Level 3).',
     },
     {
       kind: 'sources',

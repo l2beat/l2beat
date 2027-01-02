@@ -15,8 +15,12 @@ export function renderPqaiGuidesMarkdown(title: string, guides: PqaiGuide[]) {
     bulletList(
       guides.map(
         (guide) =>
-          `${link(guide.title, toProductionUrl(`${guide.href}.md`))}: ${guide.pitch}`,
+          `${link(guide.title, toProductionUrl(`${guide.href}.md`))}: ${lowerAfterColon(guide.pitch)}`,
       ),
     ),
   ])
+}
+
+function lowerAfterColon(text: string) {
+  return text.charAt(0).toLowerCase() + text.slice(1)
 }
