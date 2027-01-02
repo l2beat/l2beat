@@ -14,7 +14,7 @@ import {
 import { useTvsDisplayControlsContext } from '~/components/table/display/contexts/TvsDisplayControlsContext'
 import { DisplayControls } from '~/components/table/display/DisplayControls'
 import { TableFilters } from '~/components/table/filters/TableFilters'
-import { useFilterEntries } from '~/components/table/filters/UseFilterEntries'
+import { useFilteredEntries } from '~/components/table/filters/UseFilterEntries'
 import { TableSortingProvider } from '~/components/table/sorting/TableSortingContext'
 import type { L2SummaryEntry } from '~/server/features/layer2s/summary/getL2SummaryEntries'
 import type { TabbedL2Entries } from '../../utils/groupByL2Tabs'
@@ -24,13 +24,12 @@ import { L2SummaryValidiumsAndOptimiumsTable } from './table/L2SummaryValidiumsA
 
 type Props = TabbedL2Entries<L2SummaryEntry>
 export function L2SummaryTables(props: Props) {
-  const filterEntries = useFilterEntries()
   const { display, setDisplay } = useTvsDisplayControlsContext()
 
   const entries = {
-    rollups: props.rollups.filter(filterEntries),
-    validiumsAndOptimiums: props.validiumsAndOptimiums.filter(filterEntries),
-    others: props.others.filter(filterEntries),
+    rollups: useFilteredEntries(props.rollups),
+    validiumsAndOptimiums: useFilteredEntries(props.validiumsAndOptimiums),
+    others: useFilteredEntries(props.others),
   }
 
   const initialSort = {

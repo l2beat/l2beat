@@ -3,6 +3,7 @@ import {
   HydrationBoundary,
   useQuery,
 } from '@tanstack/react-query'
+import { useMemo } from 'react'
 import { MainPageHeader } from '~/components/MainPageHeader'
 import type { AppLayoutProps } from '~/layouts/AppLayout'
 import { AppLayout } from '~/layouts/AppLayout'
@@ -110,13 +111,15 @@ function Widgets({ interopChains }: { interopChains: InteropChainWithIcon[] }) {
     trpc.interop.dashboard.queryOptions(selectedChains),
   )
 
+  const { lockAndMint, nonMinting, burnAndMint } = useMemo(
+    () => getBridgeTypeEntries(data?.entries ?? []),
+    [data?.entries],
+  )
+
   if (data === null) {
     return <InteropEmptyState />
   }
 
-  const { lockAndMint, nonMinting, burnAndMint } = getBridgeTypeEntries(
-    data?.entries ?? [],
-  )
   const breakdown = getTransferTypeBreakdown(data?.entries ?? [])
 
   return (

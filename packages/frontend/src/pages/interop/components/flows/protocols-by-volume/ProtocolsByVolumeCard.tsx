@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 import { Skeleton } from '~/components/core/Skeleton'
 import { PrimaryCard } from '~/components/primary-card/PrimaryCard'
 import { TableFilters } from '~/components/table/filters/TableFilters'
-import { useFilterEntries } from '~/components/table/filters/UseFilterEntries'
+import { useFilteredEntries } from '~/components/table/filters/UseFilterEntries'
 import { NoResultsInfo } from '~/pages/interop/summary/components/NoResultsInfo'
 import { buildInteropUrl } from '~/pages/interop/utils/buildInteropUrl'
 import { useTRPC } from '~/trpc/React'
@@ -14,7 +14,6 @@ import { ProtocolsByVolumeTable } from './ProtocolsByVolumeTable'
 
 export function ProtocolsByVolumeCard({ isEnabled }: { isEnabled: boolean }) {
   const trpc = useTRPC()
-  const filterEntries = useFilterEntries()
   const { allChains, selectedChains, selectedProtocols } = useInteropFlows()
   const { data: protocolsByVolume, isLoading } = useQuery(
     trpc.interop.protocolsByVolume.queryOptions(
@@ -25,6 +24,7 @@ export function ProtocolsByVolumeCard({ isEnabled }: { isEnabled: boolean }) {
       { enabled: isEnabled },
     ),
   )
+  const filteredProtocols = useFilteredEntries(protocolsByVolume ?? [])
   const exploreAllUrl = useMemo(() => {
     const allChainIds = allChains.map((chain) => chain.id)
     return buildInteropUrl('/interop/summary', {
@@ -61,7 +61,7 @@ export function ProtocolsByVolumeCard({ isEnabled }: { isEnabled: boolean }) {
         </>
       ) : protocolsByVolume && protocolsByVolume.length > 0 ? (
         <ProtocolsByVolumeTable
-          protocols={protocolsByVolume.filter(filterEntries)}
+          protocols={filteredProtocols}
           selectedChains={selectedChains}
           filters={<TableFilters entries={protocolsByVolume} />}
         />

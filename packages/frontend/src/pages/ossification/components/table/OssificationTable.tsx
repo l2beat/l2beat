@@ -1,4 +1,5 @@
 import {
+  type ColumnPinningState,
   createColumnHelper,
   getCoreRowModel,
   getSortedRowModel,
@@ -152,6 +153,7 @@ const columns = [
 
 // Ties keep the server order, which breaks them by exposure.
 const initialSorting: SortingState = [{ id: 'score', desc: true }]
+const columnPinning: ColumnPinningState = { left: ['#', 'logo'] }
 
 export function OssificationTable({
   entries,
@@ -167,9 +169,7 @@ export function OssificationTable({
     getSortedRowModel: getSortedRowModel(),
     state: {
       sorting,
-      columnPinning: {
-        left: ['#', 'logo'],
-      },
+      columnPinning,
     },
     onSortingChange: setSorting,
   })

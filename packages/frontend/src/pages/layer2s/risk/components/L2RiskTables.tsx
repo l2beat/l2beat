@@ -11,7 +11,7 @@ import {
   ValidiumsAndOptimiumsInfo,
 } from '~/components/L2TabsInfo'
 import { TableFilters } from '~/components/table/filters/TableFilters'
-import { useFilterEntries } from '~/components/table/filters/UseFilterEntries'
+import { useFilteredEntries } from '~/components/table/filters/UseFilterEntries'
 import { TableSortingProvider } from '~/components/table/sorting/TableSortingContext'
 import type { TabbedL2Entries } from '~/pages/layer2s/utils/groupByL2Tabs'
 import type { L2RiskEntry } from '~/server/features/layer2s/risks/getL2RiskEntries'
@@ -20,12 +20,10 @@ import { L2RiskTable } from './table/L2RiskTable'
 type Props = TabbedL2Entries<L2RiskEntry>
 
 export function L2RiskTables(props: Props) {
-  const filterEntries = useFilterEntries()
-
   const entries = {
-    rollups: props.rollups.filter(filterEntries),
-    validiumsAndOptimiums: props.validiumsAndOptimiums.filter(filterEntries),
-    others: props.others.filter(filterEntries),
+    rollups: useFilteredEntries(props.rollups),
+    validiumsAndOptimiums: useFilteredEntries(props.validiumsAndOptimiums),
+    others: useFilteredEntries(props.others),
   }
 
   const initialSort = {

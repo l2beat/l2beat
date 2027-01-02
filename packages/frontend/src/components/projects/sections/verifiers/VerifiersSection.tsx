@@ -76,13 +76,7 @@ export function VerifiersSection({
               </p>
             </>
           )}
-          <VerifiersTable
-            collapsible={isZkCatalog}
-            entries={verifierHashes.map((verifierHash) => ({
-              ...verifierHash,
-              proofSystem,
-            }))}
-          />
+          <VerifiersTable collapsible={isZkCatalog} entries={verifierHashes} />
         </div>
       ))}
     </ProjectSection>

@@ -1,8 +1,9 @@
 import { getCoreRowModel, getSortedRowModel } from '@tanstack/react-table'
+import { useMemo } from 'react'
 import { BasicTable, type BasicTableRow } from '~/components/table/BasicTable'
 import { useTable } from '~/hooks/useTable'
 import type { StateValidationProgramHashData } from '../ProgramHashesSection'
-import { programHashesColumns } from './columns'
+import { getProgramHashesColumns } from './columns'
 
 export type ProgramHashRow = StateValidationProgramHashData & BasicTableRow
 
@@ -11,9 +12,17 @@ interface Props {
 }
 
 export function ProgramHashesTable({ entries }: Props) {
+  const columns = useMemo(
+    () =>
+      getProgramHashesColumns({
+        reserveIcon: entries.some((entry) => entry.zkCatalogProject),
+      }),
+    [entries],
+  )
+
   const table = useTable('ProgramHashesTable', {
     data: entries,
-    columns: programHashesColumns,
+    columns,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     manualFiltering: true,
