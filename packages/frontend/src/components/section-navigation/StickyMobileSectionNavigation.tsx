@@ -79,8 +79,10 @@ function fillAboveWhileStuck(bar: HTMLElement) {
   // `clientHeight`: iOS Safari keeps `clientHeight` at the toolbar-shown
   // height, so once the toolbar hides, the range runs long and the fill drifts
   // down over the bar, by up to the toolbar's height at the page's end.
+  // Set on the fill, not the root: every element inherits a root variable, so
+  // each write there would restyle the whole page.
   const updateRange = () =>
-    root.style.setProperty(
+    fill.style.setProperty(
       '--scroll-range',
       `${root.scrollHeight - window.innerHeight}px`,
     )
@@ -107,7 +109,6 @@ function fillAboveWhileStuck(bar: HTMLElement) {
     resizeObserver.disconnect()
     window.removeEventListener('resize', updateRange)
     fill.remove()
-    root.style.removeProperty('--scroll-range')
   }
 }
 
