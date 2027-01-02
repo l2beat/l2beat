@@ -1,0 +1,131 @@
+namespace tinify
+
+/// Converts pixels to sRGB if the PNG carries a color profile, as Mac screenshots do. The output
+/// has no profile, so without this its colors would shift.
+pub fn to_srgb(png: [u8], mut rgba: [u8]) fails { image.Error } {
+    let .Some(chunk) = find_chunk(png, "iCCP") else { return }
+    // A profile name, a 0, the compression method (always 0), then zlib data.
+    let name_end: u64 = 0
+    while name_end < chunk.len() && chunk[name_end] != 0 { name_end += 1 }
+    if name_end + 2 > chunk.len() { fail image.Error.Malformed }
+    let options = std.compress.deflate.Options { max_out: 4_000_000 }
+    let icc = try { std.compress.deflate.inflate_zlib(chunk[name_end + 2..], options)? } catch { _ => fail image.Error.Malformed }
+
+    let red = curve(icc, "rTRC")?
+    let green = curve(icc, "gTRC")?
+    let blue = curve(icc, "bTRC")?
+    let r = xyz_to_srgb(xyz(icc, "rXYZ")?)
+    let g = xyz_to_srgb(xyz(icc, "gXYZ")?)
+    let b = xyz_to_srgb(xyz(icc, "bXYZ")?)
+    if near(r[0], 1.0) && near(g[1], 1.0) && near(b[2], 1.0) && near(green[128], 0.2159) { return }
+
+    for i in 0..rgba.len() / 4 {
+        let x = red[rgba[i * 4].to_u64()]
+        let y = green[rgba[i * 4 + 1].to_u64()]
+        let z = blue[rgba[i * 4 + 2].to_u64()]
+        for c in 0..3u64 { rgba[i * 4 + c] = gamma_encode(r[c] * x + g[c] * y + b[c] * z) }
+    }
+}
+
+fn near(a: f32, b: f32) -> bool { (a - b) * (a - b) < 0.0001 }
+
+fn gamma_encode(x: f32) -> u8 {
+    if x <= 0.0031308 { to_byte((x * 12.92).to_f64()) } else { to_byte((1.055 * std.f32.pow(x, 1.0 / 2.4) - 0.055).to_f64()) }
+}
+
+/// The contents of the first chunk called `name` that comes before the pixels.
+pub fn find_chunk(png: [u8], name: str) -> Option<[u8]> {
+    if png.len() < 8 || !is_name(png[1..4], "PNG") { return .None }
+    let at: u64 = 8
+    while at + 12 <= png.len() {
+        let end = at + 8 + u32_at(png, at).to_u64()
+        let found = png[at + 4..at + 8]
+        if end > png.len() || is_name(found, "IDAT") { return .None }
+        if is_name(found, name) { return .Some(png[at + 8..end]) }
+        at = end + 4
+    }
+    .None
+}
+
+fn is_name(bytes: [u8], name: str) -> bool {
+    let wanted: [u8] = name
+    bytes == wanted
+}
+
+/// Profiles without this tag (gray, CMYK, lookup tables) aren't supported.
+fn find_tag(icc: [u8], name: str) -> [u8] fails { image.Error } {
+    if icc.len() < 132 { fail image.Error.Malformed }
+    for i in 0..u32_at(icc, 128).to_u64() {
+        let at = 132 + i * 12
+        if at + 12 > icc.len() { fail image.Error.Malformed }
+        if is_name(icc[at..at + 4], name) {
+            let start = u32_at(icc, at + 4).to_u64()
+            let end = start + u32_at(icc, at + 8).to_u64()
+            if end > icc.len() || end < start + 12 { fail image.Error.Malformed }
+            return icc[start..end]
+        }
+    }
+    fail image.Error.Unsupported
+}
+
+fn xyz(icc: [u8], name: str) -> [f32; 3] fails { image.Error } {
+    let tag = find_tag(icc, name)?
+    if tag.len() < 20 { fail image.Error.Malformed }
+    [fixed_at(tag, 8), fixed_at(tag, 12), fixed_at(tag, 16)]
+}
+
+/// How bright each of the 256 channel values is, from 0 to 1.
+fn curve(icc: [u8], name: str) -> Vec<f32> fails { image.Error } {
+    let tag = find_tag(icc, name)?
+    let count = u32_at(tag, 8).to_u64()
+    if is_name(tag[0..4], "curv") {
+        if count == 0 { return [i.to_f32() / 255.0 for i in 0..256u64] }
+        if tag.len() < 12 + count * 2 { fail image.Error.Malformed }
+        if count == 1 { return power_curve(u16_at(tag, 12) / 256.0, 1.0, 0.0, 0.0, 0.0) }
+        return [table_at(tag, count, i) for i in 0..256u64]
+    }
+    // Parametric: type 0 is a plain power, type 3 is the sRGB shape with a straight start.
+    if is_name(tag[0..4], "para") && tag[9] == 0 && tag.len() >= 16 {
+        return power_curve(fixed_at(tag, 12), 1.0, 0.0, 0.0, 0.0)
+    }
+    if is_name(tag[0..4], "para") && tag[9] == 3 && tag.len() >= 32 {
+        return power_curve(fixed_at(tag, 12), fixed_at(tag, 16), fixed_at(tag, 20), fixed_at(tag, 24), fixed_at(tag, 28))
+    }
+    fail image.Error.Unsupported
+}
+
+fn power_curve(power: f32, a: f32, b: f32, c: f32, d: f32) -> Vec<f32> {
+    let out: Vec<f32> = []
+    for i in 0..256u64 {
+        let x = i.to_f32() / 255.0
+        if x >= d { out.push(std.f32.pow(std.f32.max(a * x + b, 0.0), power)) } else { out.push(c * x) }
+    }
+    out
+}
+
+/// Reads channel value `i` out of 255 from a table of `count` samples, blending neighbors.
+fn table_at(tag: [u8], count: u64, i: u64) -> f32 {
+    let scaled = i * (count - 1)
+    let low = scaled / 255
+    let part = (scaled % 255).to_f32() / 255.0
+    let next = std.num.min(low + 1, count - 1)
+    std.f32.lerp(u16_at(tag, 12 + low * 2), u16_at(tag, 12 + next * 2), part) / 65535.0
+}
+
+/// From the D50 color space profiles use to linear sRGB.
+fn xyz_to_srgb(c: [f32; 3]) -> [f32; 3] {
+    [
+        3.1338561 * c[0] - 1.6168667 * c[1] - 0.4906146 * c[2],
+        -0.9787684 * c[0] + 1.9161415 * c[1] + 0.0334540 * c[2],
+        0.0719453 * c[0] - 0.2289914 * c[1] + 1.4052427 * c[2],
+    ]
+}
+
+fn u16_at(b: [u8], at: u64) -> f32 { (b[at].to_u32() << 8 | b[at + 1].to_u32()).to_f32() }
+
+fn u32_at(b: [u8], at: u64) -> u32 {
+    b[at].to_u32() << 24 | b[at + 1].to_u32() << 16 | b[at + 2].to_u32() << 8 | b[at + 3].to_u32()
+}
+
+/// A signed number with 16 fraction bits.
+fn fixed_at(b: [u8], at: u64) -> f32 { u32_at(b, at).cast_signed().to_f32() / 65536.0 }
