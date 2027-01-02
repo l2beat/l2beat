@@ -27,6 +27,8 @@ test('a half-picked chart range survives opening the phone', async ({
 
   for (const viewport of [OPEN, CLOSED]) {
     await page.setViewportSize(viewport)
+    // The form being replaced takes a moment to leave
+    await page.waitForTimeout(700)
     await expect(calendar).toHaveCount(1)
     await expect(calendar).toBeVisible()
     await expect(caption).toHaveText(month!)
