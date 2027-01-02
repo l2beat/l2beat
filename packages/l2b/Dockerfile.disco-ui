@@ -4,7 +4,7 @@ ARG COREPACK_VERSION="^0.36.0"
 ARG TURBO_TEAM
 
 # Use explicit hash for better caching
-FROM node:24.22.3 AS pruner
+FROM node:24.24.0 AS pruner
 ARG COREPACK_VERSION
 ARG TURBO_TEAM
 ENV PNPM_HOME="/pnpm"
@@ -19,7 +19,7 @@ RUN pnpm add -g turbo
 RUN turbo prune --docker @l2beat/l2b
 
 # ---------------------------
-FROM node:24.22.3 AS builder
+FROM node:24.24.0 AS builder
 ARG COREPACK_VERSION
 ARG TURBO_TEAM
 ENV TURBO_TEAM=$TURBO_TEAM
@@ -35,9 +35,9 @@ WORKDIR /src
 # Install turbo in builder stage
 RUN npm i -g corepack@${COREPACK_VERSION} && corepack enable pnpm
 
-# Copy package files first for better caching
+# Copy package files first for better caching. This includes the pruned
+# lockfile; the root one would install the dependencies of every package.
 COPY --from=pruner /src/out/json/ .
-COPY --from=pruner /src/pnpm-lock.yaml .
 
 # Install dependencies with frozen lockfile
 # The store lives in a cache mount so a lockfile change only downloads the
@@ -70,7 +70,7 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
   CI=true pnpm install --prod --frozen-lockfile --store-dir /pnpm/store
 
 # ---------------------------
-FROM node:24.22.3-slim AS release
+FROM node:24.24.0-slim AS release
 
 # The readonly UI runs Node directly and disables agent routes that use npx.
 # Drop npm and its bundled dependencies without fetching floating updates.
