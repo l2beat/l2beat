@@ -1,5 +1,6 @@
 import type { InMemoryCache } from '@l2beat/shared-pure'
 import { getAppLayoutProps } from '~/common/getAppLayoutProps'
+import { roundQueryState } from '~/server/utils/roundQueryState'
 import { getMetadata } from '~/ssr/head/getMetadata'
 import type { RenderData } from '~/ssr/types'
 import { getSsrHelpers } from '~/trpc/server'
@@ -53,13 +54,18 @@ export async function getZkCatalogData(
 async function getCachedData() {
   const helpers = getSsrHelpers()
   const defaultChartRange = optionToRange('1y')
+  const chartQuery = helpers.trpc.tvs.zkCatalogChart.queryOptions({
+    range: defaultChartRange,
+  })
   const [entries] = await Promise.all([
     getZkCatalogEntries(),
-    helpers.queryClient.prefetchQuery(
-      helpers.trpc.tvs.zkCatalogChart.queryOptions({
-        range: defaultChartRange,
-      }),
-    ),
+    helpers.queryClient.prefetchQuery(chartQuery),
   ])
-  return { entries, defaultChartRange, queryState: helpers.dehydrate() }
+  return {
+    entries,
+    defaultChartRange,
+    queryState: roundQueryState(helpers.dehydrate(), [
+      { queryKey: chartQuery.queryKey },
+    ]),
+  }
 }

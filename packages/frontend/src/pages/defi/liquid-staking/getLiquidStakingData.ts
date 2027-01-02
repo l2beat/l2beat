@@ -1,9 +1,16 @@
-import type { InMemoryCache } from '@l2beat/shared-pure'
+import type {
+  InMemoryCache,
+  LiquidStakingYieldPoint,
+} from '@l2beat/shared-pure'
 import { getAppLayoutProps } from '~/common/getAppLayoutProps'
 import { LIQUID_STAKING_DESCRIPTION } from '~/consts/summaryPageDescriptions'
 import { loadLiquidStakingEntries } from '~/server/features/defi/liquid-staking/getLiquidStakingEntries'
 import { getStakingCompanies } from '~/server/features/defi/liquid-staking/getStakingCompanies'
-import { getLatestComplete } from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
+import {
+  getLatestComplete,
+  type TvlBreakdown,
+} from '~/server/features/defi/liquid-staking/liquidStakingTvlBreakdown'
+import { roundQueryState } from '~/server/utils/roundQueryState'
 import { getMetadata } from '~/ssr/head/getMetadata'
 import { getItemListStructuredData } from '~/ssr/head/structured-data/getItemListStructuredData'
 import type { RenderData } from '~/ssr/types'
@@ -70,23 +77,22 @@ export async function getLiquidStakingData(
 async function getCachedData() {
   const helpers = getSsrHelpers()
   const defaultChartRange = optionToRange('1y')
+  const tvlChartQuery = helpers.trpc.defi.liquidStakingTvlChart.queryOptions({
+    range: defaultChartRange,
+  })
+  const yieldChartQuery =
+    helpers.trpc.defi.liquidStakingYieldChart.queryOptions({
+      range: defaultChartRange,
+    })
 
   const [appLayoutProps, tvlChart, { entries }] = await Promise.all([
     getAppLayoutProps(),
     // The chart queries also fill the query cache, so the charts hydrate
     // without a request.
-    helpers.queryClient.fetchQuery(
-      helpers.trpc.defi.liquidStakingTvlChart.queryOptions({
-        range: defaultChartRange,
-      }),
-    ),
+    helpers.queryClient.fetchQuery(tvlChartQuery),
     loadLiquidStakingEntries(async () => {
       const [yieldChart, costOfExit] = await Promise.all([
-        helpers.queryClient.fetchQuery(
-          helpers.trpc.defi.liquidStakingYieldChart.queryOptions({
-            range: defaultChartRange,
-          }),
-        ),
+        helpers.queryClient.fetchQuery(yieldChartQuery),
         helpers.queryClient.fetchQuery(
           helpers.trpc.defi.liquidStakingCostOfExitChart.queryOptions({
             range: defaultChartRange,
@@ -104,6 +110,25 @@ async function getCachedData() {
     tvlLatest: getLatestComplete(tvlChart),
     stakingCompanies: await getStakingCompanies(entries),
     defaultChartRange,
-    queryState: helpers.dehydrate(),
+    // The page shows how the stake and supply changed over the range, and
+    // multiplies by the ETH price, so those stay exact. So does the cost of
+    // exit, as some of its values are ties.
+    queryState: roundQueryState(helpers.dehydrate(), [
+      {
+        queryKey: tvlChartQuery.queryKey,
+        exactFields: [
+          'staked',
+          'supply',
+          'ethPrice',
+        ] satisfies (keyof TvlBreakdown)[],
+      },
+      {
+        queryKey: yieldChartQuery.queryKey,
+        exactFields: [
+          'ethStaked',
+          'ethStakedUsd',
+        ] satisfies (keyof LiquidStakingYieldPoint)[],
+      },
+    ]),
   }
 }
