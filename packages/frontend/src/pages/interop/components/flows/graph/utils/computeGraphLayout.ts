@@ -1,7 +1,11 @@
+import { DENSE_BUBBLE_ARC_SHARE, REGULAR_CIRCLE_SHARE } from './denseLayout'
+
 export interface ChainNodeLayout {
   x: number
   y: number
   radius: number
+  /** Angle of the node on the circle, in radians (0 = right, clockwise). */
+  angle: number
 }
 export type FlowsGraphLayout = Map<string, ChainNodeLayout>
 
@@ -15,6 +19,9 @@ const SMALL_SCREEN_MAX_BUBBLE_RADIUS = 35
  * Sqrt makes the bubble area proportional to volume. This means:
  *   - 10x volume → ~3.2x radius → 10x area
  *   - Low-volume chains still get a small but visible bubble (MIN_RADIUS = 8px)
+ *
+ * `denseCircleRadius` (see getDenseGeometry) sets the circle for many chains,
+ * where bubbles also shrink with the gap between neighbours.
  */
 export function computeGraphLayout(
   chainIds: string[],
@@ -22,6 +29,7 @@ export function computeGraphLayout(
   size: number,
   isSmallScreen: boolean,
   topChainId?: string,
+  denseCircleRadius?: number,
 ): FlowsGraphLayout {
   const layout: FlowsGraphLayout = new Map()
   if (chainIds.length === 0 || size === 0) return layout
@@ -30,15 +38,23 @@ export function computeGraphLayout(
     chainVolumes.map((cv) => [cv.chainId, cv.totalVolume]),
   )
   const maxVolume = Math.max(...chainVolumes.map((cv) => cv.totalVolume))
-  const maxBubbleRadius = isSmallScreen
-    ? SMALL_SCREEN_MAX_BUBBLE_RADIUS
-    : MAX_BUBBLE_RADIUS
-
-  const spreadIds = spreadByVolume(chainIds, volumeMap, topChainId)
 
   const centerX = size / 2
   const centerY = size / 2
-  const circleRadius = size * 0.4
+  const circleRadius = denseCircleRadius ?? size * REGULAR_CIRCLE_SHARE
+
+  const arcRadius =
+    denseCircleRadius !== undefined
+      ? ((2 * Math.PI * circleRadius) / chainIds.length) *
+        DENSE_BUBBLE_ARC_SHARE
+      : Number.POSITIVE_INFINITY
+  const maxBubbleRadius = Math.min(
+    isSmallScreen ? SMALL_SCREEN_MAX_BUBBLE_RADIUS : MAX_BUBBLE_RADIUS,
+    arcRadius,
+  )
+  const minBubbleRadius = Math.min(MIN_BUBBLE_RADIUS, maxBubbleRadius / 2.5)
+
+  const spreadIds = spreadByVolume(chainIds, volumeMap, topChainId)
 
   for (let i = 0; i < spreadIds.length; i++) {
     const chainId = spreadIds[i]
@@ -48,19 +64,30 @@ export function computeGraphLayout(
 
     // sqrt scaling: bubble area is proportional to volume
     const ratio = maxVolume > 0 ? (volumeMap.get(chainId) ?? 0) / maxVolume : 0
-    const radius = Math.max(
-      MIN_BUBBLE_RADIUS,
-      maxBubbleRadius * Math.sqrt(ratio),
-    )
+    const radius = Math.max(minBubbleRadius, maxBubbleRadius * Math.sqrt(ratio))
 
     layout.set(chainId, {
       x: centerX + circleRadius * Math.cos(angle),
       y: centerY + circleRadius * Math.sin(angle),
       radius,
+      angle,
     })
   }
 
+  if (denseCircleRadius === undefined) shrinkToFit([...layout.values()])
   return layout
+}
+
+/** Scales all bubbles down together, if needed, so that no neighbours overlap. */
+function shrinkToFit(nodes: ChainNodeLayout[]) {
+  let scale = 1
+  for (const [i, node] of nodes.entries()) {
+    const next = nodes[(i + 1) % nodes.length]
+    if (!next || next === node) continue
+    const distance = Math.hypot(node.x - next.x, node.y - next.y)
+    scale = Math.min(scale, distance / (node.radius + next.radius))
+  }
+  for (const node of nodes) node.radius *= scale
 }
 
 /**

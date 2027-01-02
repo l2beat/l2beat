@@ -6,7 +6,7 @@ import { ProjectIconList } from '~/components/ProjectIconList'
 import type { InteropChainWithIcon } from '~/pages/interop/components/chain-selector/types'
 import {
   EMBEDDED_FLOWS_DOLLARS_PER_PARTICLE,
-  MAX_SELECTED_CHAINS,
+  MAX_DEFAULT_SELECTED_CHAINS,
   MIN_SELECTED_CHAINS,
   MIN_SELECTED_PROTOCOLS,
 } from '~/pages/interop/components/flows/consts'
@@ -49,7 +49,10 @@ export function InteropTokenVolumeSection({
     [interopChains, data?.flows],
   )
   const defaultSelectedChains = useMemo(
-    () => sortedChains.slice(0, MAX_SELECTED_CHAINS).map((chain) => chain.id),
+    () =>
+      sortedChains
+        .slice(0, MAX_DEFAULT_SELECTED_CHAINS)
+        .map((chain) => chain.id),
     [sortedChains],
   )
 

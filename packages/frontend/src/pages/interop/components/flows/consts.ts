@@ -1,4 +1,5 @@
-export const MAX_SELECTED_CHAINS = 15
+// Chains selected by default; readers can select up to all of them
+export const MAX_DEFAULT_SELECTED_CHAINS = 15
 export const MIN_SELECTED_CHAINS = 2
 export const MIN_SELECTED_PROTOCOLS = 1
 

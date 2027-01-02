@@ -15,6 +15,7 @@ import { TokensDialog } from '../tokens/TokensDialog'
 import { InteropTopItems } from '../top-items/TopItems'
 import { FlowsParticleLegend } from './FlowsParticleLegend'
 import { useScaledParticleCounts } from './graph/utils/useScaledParticleCounts'
+import { describeChainScope } from './utils/describeChainScope'
 import { useInteropFlows } from './utils/InteropFlowsContext'
 
 export function FlowsGeneralStats() {
@@ -72,7 +73,9 @@ export function FlowsGeneralStats() {
       <div className="mt-1 text-pretty font-normal text-label-value-13 text-secondary leading-4">
         Last 24h
         {DOT_SEPARATOR}
-        selected chains and protocols
+        {describeChainScope(selectedChains.length, allChains.length)}
+        {DOT_SEPARATOR}
+        selected protocols
       </div>
       <div className="mt-1.5 space-y-2">
         {/* Sized by the panel itself (container query) so it works both as
