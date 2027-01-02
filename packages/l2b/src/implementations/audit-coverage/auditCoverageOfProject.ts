@@ -17,14 +17,32 @@ import type {
 import type { AuditedCode } from './AuditedCode'
 import type { AuditIndex } from './AuditIndex'
 import { type AuditObjects, sha1BlobId } from './AuditObjects'
+import {
+  type CoverageHistoryLog,
+  type CoverageHistoryStats,
+  coverageHistoryOfProject,
+  reportsOfSeries,
+} from './coverageHistory'
 import { type CoveredUnit, coverFlat } from './coverFlat'
 import type { GetDeployedSource } from './deployedSource'
+import { libraryOfUnit } from './libraries'
+import { addUnitPaths, type UnitPaths } from './unitPaths'
+import { isVerifierContract } from './verifiers'
 
 export interface AuditCoverageInputs {
   index: AuditIndex
   objects: AuditObjects
   code: AuditedCode
   dataset: { repository: string; commit: string }
+  /** Verifier deployments of the zk catalog, see verifiers.ts. */
+  verifiers: Set<ChainSpecificAddress>
+}
+
+/** Also cover the perimeter's history, see coverageHistory.ts. */
+export interface AuditCoverageHistoryOptions {
+  /** Where the series starts; undefined starts it at the earliest member. */
+  launch: number | undefined
+  log: CoverageHistoryLog & { done(stats: CoverageHistoryStats): void }
 }
 
 export async function auditCoverageOfProject(
@@ -36,6 +54,7 @@ export async function auditCoverageOfProject(
     index: number,
     count: number,
   ) => void,
+  history?: AuditCoverageHistoryOptions,
 ): Promise<AuditCoverage> {
   const discovery = new ConfigReader(getDiscoveryPaths().discovery)
   const discovered = discovery.readDiscovery(project)
@@ -43,6 +62,7 @@ export async function auditCoverageOfProject(
   const flats: Record<string, [string, number][]> = {}
   const contracts: Record<string, Contract> = {}
   const auditedFiles = new Map<string, Omit<AuditedFile, 'blob'>>()
+  const paths = new Map<string, UnitPaths>()
   const entries = discovered.entries.filter((e) => e.type === 'Contract')
   const count = entries.reduce(
     (sum, e) => sum + 1 + get$Implementations(e.values).length,
@@ -61,10 +81,7 @@ export async function auditCoverageOfProject(
       }
       const flat = createHash('sha256').update(source.flat).digest('hex')
       sources.push(flat)
-      if (flats[flat] !== undefined) {
-        continue
-      }
-      flats[flat] = coverFlat(
+      flats[flat] ??= coverFlat(
         source.flat,
         source.aliases,
         inputs.code,
@@ -74,10 +91,61 @@ export async function auditCoverageOfProject(
         addAuditedFile(auditedFiles, covered)
         return [covered.id, covered.first]
       })
+      const declarations = source.declarations?.()
+      if (declarations !== undefined) {
+        addUnitPaths(paths, source.flat, declarations)
+      }
     }
-    contracts[entry.address] = toContract(entry, addresses, sources)
+    contracts[entry.address] = toContract(
+      entry,
+      addresses,
+      sources,
+      inputs.verifiers,
+    )
   }
-  const reports = reportsOf(project, units, inputs.index)
+  const libraryUnits = Object.fromEntries(
+    Object.keys(units).flatMap((id) => {
+      const declaredIn = paths.get(id) ?? { same: [], named: [] }
+      const library = libraryOfUnit(declaredIn, project)
+      return library === undefined ? [] : [[id, library]]
+    }),
+  )
+  const covered = await (history === undefined
+    ? undefined
+    : coverageHistoryOfProject(
+        {
+          project,
+          index: inputs.index,
+          code: inputs.code,
+          discovery: discovered,
+          launch: history.launch,
+          verifiers: inputs.verifiers,
+          coverage: {
+            contracts,
+            flats,
+            units,
+            libraryUnits,
+            discoveredAt: discovered.timestamp,
+          },
+        },
+        getDeployedSource,
+        history.log,
+      ))
+  if (covered !== undefined) {
+    history?.log.done(covered.stats)
+  }
+  // The page reads the protocol-only series of the audit scope; this one is
+  // the whole deployed code against every audited file.
+  const baseHistory = covered && {
+    launch: covered.launch,
+    ...covered.series.withLibs,
+  }
+  const reports = reportsOf(
+    project,
+    units,
+    inputs.index,
+    baseHistory && reportsOfSeries(baseHistory),
+  )
   return {
     schema_version: '1.0.0',
     project,
@@ -95,8 +163,20 @@ export async function auditCoverageOfProject(
         }),
     ),
     units,
+    unitPaths: Object.fromEntries(
+      Object.keys(units).flatMap((id) => {
+        const declaredIn = paths.get(id)
+        const all = new Set([
+          ...(declaredIn?.same ?? []),
+          ...(declaredIn?.named ?? []),
+        ])
+        return all.size === 0 ? [] : [[id, [...all].sort()]]
+      }),
+    ),
+    libraryUnits,
     flats,
     contracts,
+    ...(covered === undefined ? {} : { history: baseHistory }),
   }
 }
 
@@ -104,6 +184,7 @@ function toContract(
   entry: EntryParameters,
   addresses: ChainSpecificAddress[],
   sources: string[],
+  verifiers: Set<ChainSpecificAddress>,
 ): Contract {
   const [source, ...implementations] = sources
   assert(source !== undefined, `${entry.address} has no source`)
@@ -116,6 +197,9 @@ function toContract(
     contract.implementations = Object.fromEntries(
       implementations.map((s, i) => [addresses[i + 1], s]),
     )
+  }
+  if (isVerifierContract(entry.address, addresses.slice(1), verifiers)) {
+    contract.verifier = true
   }
   return contract
 }
@@ -152,10 +236,12 @@ function reportsOf(
   project: string,
   units: Record<string, Unit>,
   index: AuditIndex,
+  historic: Iterable<string> = [],
 ): Record<string, CoverageReport> {
-  const ids = new Set(
-    Object.values(units).flatMap((unit) => unit.reports ?? []),
-  )
+  const ids = new Set([
+    ...Object.values(units).flatMap((unit) => unit.reports ?? []),
+    ...historic,
+  ])
   for (const [id, report] of Object.entries(index.reports)) {
     if (report.collections.includes(project)) {
       ids.add(id)

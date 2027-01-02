@@ -45,6 +45,7 @@ export const STATIC_PAGE_PATHS = [
   '/interop/token-frameworks',
   '/interop/intent-bridges',
   '/privacy/summary',
+  '/audits/summary',
   '/privacy/archived',
   '/privacy/bn254-flows',
   '/projects/ethereum',
@@ -99,6 +100,7 @@ async function getDynamicPages(): Promise<Page[]> {
     zkCatalogProjects,
     privacyProjects,
     defiProjects,
+    auditedProjects,
     interopProtocols,
     chainProjects,
   ] = await Promise.all([
@@ -114,6 +116,7 @@ async function getDynamicPages(): Promise<Page[]> {
           .getProjects({ select: ['defiInfo'], optional: ['liquidStaking'] })
           .then((projects) => projects.filter(isListedDefiProject))
       : Promise.resolve([]),
+    ps.getProjects({ where: ['auditCoverage'] }),
     // Protocols that are also scaling projects redirect to the scaling page.
     ps.getProjects({ where: ['interopConfig'], whereNot: ['scalingInfo'] }),
     getChainProjects(),
@@ -127,6 +130,7 @@ async function getDynamicPages(): Promise<Page[]> {
     ...zkCatalogProjects.map(projectPage('/zk-catalog')),
     ...privacyProjects.map(projectPage('/privacy/projects')),
     ...defiProjects.map(projectPage('/defi/projects')),
+    ...auditedProjects.map(projectPage('/audits/projects')),
     ...interopProtocols.map(projectPage('/interop/protocols')),
     ...chainProjects.map(projectPage('/projects')),
   ]
