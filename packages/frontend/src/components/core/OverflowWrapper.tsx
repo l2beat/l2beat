@@ -1,4 +1,3 @@
-import clamp from 'lodash/clamp'
 import type React from 'react'
 import { useRef, useState } from 'react'
 import { useEventCallback } from '~/hooks/useEventCallback'
@@ -8,6 +7,7 @@ import { useResizeObserver } from '~/hooks/useResizeObserver'
 import { ChevronIcon } from '~/icons/Chevron'
 import { cn } from '~/utils/cn'
 import { mergeRefs } from '~/utils/mergeRefs'
+import { smoothScrollToLeft } from '~/utils/smoothScrollToLeft'
 
 interface OverflowWrapperProps {
   children: React.ReactNode
@@ -36,22 +36,11 @@ export const OverflowWrapper = ({
     if (!contentRef.current) return
     const content = contentRef.current
 
-    const scrollByWidth = content.getBoundingClientRect().width * 0.8
-    let scrollBy
-    if (dir === 'left') {
-      scrollBy = -clamp(scrollByWidth, 0, content.scrollLeft)
-    } else {
-      scrollBy = clamp(
-        scrollByWidth,
-        0,
-        content.scrollWidth - scrollByWidth - content.scrollLeft,
-      )
-    }
-
-    content.scrollBy({
-      left: scrollBy,
-      behavior: 'smooth',
-    })
+    const step = content.getBoundingClientRect().width * 0.8
+    smoothScrollToLeft(
+      content,
+      content.scrollLeft + (dir === 'left' ? -step : step),
+    )
   })
 
   const updateArrows = useEventCallback(() => {

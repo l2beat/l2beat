@@ -1,4 +1,5 @@
 import { type RefObject, useLayoutEffect, useRef } from 'react'
+import { smoothScrollToLeft } from '~/utils/smoothScrollToLeft'
 import { forwardStickyHeaderInput } from './forwardStickyHeaderInput'
 import {
   getPinnedLeftVariable,
@@ -52,10 +53,8 @@ export function scrollToNextColumns(root: HTMLElement, scroller: HTMLElement) {
   const toCutColumn = cutColumn
     ? cutColumn.getBoundingClientRect().left - front
     : 0
-  scroller.scrollBy({
-    left: toCutColumn > page / 4 ? Math.min(toCutColumn, page) : page,
-    behavior: 'smooth',
-  })
+  const step = toCutColumn > page / 4 ? Math.min(toCutColumn, page) : page
+  smoothScrollToLeft(scroller, scroller.scrollLeft + step)
 }
 
 /** The elements the caller renders and attaches these refs to. */
