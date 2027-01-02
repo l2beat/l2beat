@@ -5,7 +5,7 @@ import { type DiscoveryDiff, discoveryDiffToMarkdown } from '@l2beat/discovery'
 import { DISCORD_MAX_MESSAGE_LENGTH, type DiscordClient } from '@l2beat/shared'
 import {
   assert,
-  type ChainSpecificAddress,
+  ChainSpecificAddress,
   formatAsAsciiTable,
   ProjectId,
   UnixTime,
@@ -387,19 +387,25 @@ export async function canTrackedTxsBeAffected(
     return false
   }
 
-  const contractAddresses = diffs.map((diff) => diff.address.toString())
+  // Tracked transactions are only fetched from Ethereum, so their configs hold
+  // plain addresses. The same address on another chain is a different contract.
+  const contractAddresses = diffs
+    .filter(
+      (diff) => ChainSpecificAddress.longChain(diff.address) === 'ethereum',
+    )
+    .map((diff) => ChainSpecificAddress.address(diff.address))
 
   return project.trackedTxsConfig.some((config) => {
     switch (config.params.formula) {
       case 'functionCall':
       case 'sharedBridge':
       case 'sharpSubmission':
-        return contractAddresses.includes(config.params.address.toString())
+        return contractAddresses.includes(config.params.address)
       case 'transfer':
         return (
           (config.params.from
-            ? contractAddresses.includes(config.params.from.toString())
-            : false) || contractAddresses.includes(config.params.to.toString())
+            ? contractAddresses.includes(config.params.from)
+            : false) || contractAddresses.includes(config.params.to)
         )
     }
   })
