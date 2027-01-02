@@ -214,8 +214,8 @@ function SidebarContent({ className, ...props }: React.ComponentProps<'div'>) {
   React.useEffect(() => {
     const list = ref.current
     if (!list) return
-    // The list shrinks after hydration, when the client-only what's new
-    // block mounts under it, so check again whenever its size changes.
+    // The list grows when the what's new block under it is dismissed and
+    // resizes with the window, so check again whenever its size changes.
     const observer = new ResizeObserver(() => scrollCurrentPageIntoView(list))
     observer.observe(list)
     return () => observer.disconnect()
