@@ -17,9 +17,15 @@ export function matchEthereumConfigs<T extends EthereumDaTrackingConfig>(
   blockNumber: number,
   tx: EthereumBlobTx,
 ): T[] {
-  return configs.filter(
-    (c) => isInForceAt(c, blockNumber) && matchEthereumProject(tx, c),
-  )
+  return configs.filter((c) => matchesEthereumConfig(c, blockNumber, tx))
+}
+
+export function matchesEthereumConfig(
+  config: EthereumDaTrackingConfig,
+  blockNumber: number,
+  tx: EthereumBlobTx,
+) {
+  return isInForceAt(config, blockNumber) && matchEthereumProject(tx, config)
 }
 
 function isInForceAt(config: EthereumDaTrackingConfig, blockNumber: number) {
