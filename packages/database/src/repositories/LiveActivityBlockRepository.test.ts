@@ -117,6 +117,32 @@ describeDatabase(LiveActivityBlockRepository.name, (db) => {
     },
   )
 
+  describe(LiveActivityBlockRepository.prototype.getRecentBuckets.name, () => {
+    it('sums every project in ten-second intervals, its end excluded', async () => {
+      await repository.upsertMany([
+        { ...block('a', 1), timestamp: START + 9 },
+        { ...block('a', 2), timestamp: START + 10, uopsCount: null },
+        { ...block('a', 3), timestamp: START + 15 },
+        { ...block('b', 4), timestamp: START + 25 },
+        { ...block('a', 5), timestamp: START + 30 },
+        { ...block('a', 6), timestamp: START - 1 },
+      ])
+
+      const rows = await repository.getRecentBuckets(START, START + 30)
+
+      expect(
+        rows.sort(
+          (x, y) =>
+            x.bucket - y.bucket || x.projectId.localeCompare(y.projectId),
+        ),
+      ).toEqual([
+        { projectId: 'a', bucket: 0, count: 10, uops: 11, gas: 1_000_000 },
+        { projectId: 'a', bucket: 1, count: 50, uops: 53, gas: 5_000_000 },
+        { projectId: 'b', bucket: 2, count: 40, uops: 44, gas: 4_000_000 },
+      ])
+    })
+  })
+
   describe(LiveActivityBlockRepository.prototype.getProjectBuckets.name, () => {
     it("sums the project's blocks in the range, its ends included, per bucket", async () => {
       const minute = UnixTime.toStartOf(START, 'hour')

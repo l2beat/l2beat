@@ -152,6 +152,28 @@ export class LiveActivityBlockRepository extends BaseRepository {
     return rows.map(toRecord)
   }
 
+  /** Ten-second intervals across projects, including only completed seconds. */
+  async getRecentBuckets(from: UnixTime, to: UnixTime) {
+    const { rows } = await sql<{
+      projectId: string
+      bucket: number
+      count: number
+      uops: number
+      gas: number
+    }>`
+      SELECT "projectId",
+        floor((extract(epoch from "timestamp") - ${from}::bigint) / 10)::int AS bucket,
+        sum("count")::float8 AS count,
+        sum(coalesce("uopsCount", "count"))::float8 AS uops,
+        sum("gasUsed")::float8 AS gas
+      FROM "LiveActivityBlock"
+      WHERE "timestamp" >= ${UnixTime.toDate(from)}
+        AND "timestamp" < ${UnixTime.toDate(to)}
+      GROUP BY 1, 2
+    `.execute(this.db)
+    return rows
+  }
+
   /**
    * The project's blocks from `from` to `to`, both included, summed in
    * buckets of `seconds` counted from the epoch, oldest first. Buckets with

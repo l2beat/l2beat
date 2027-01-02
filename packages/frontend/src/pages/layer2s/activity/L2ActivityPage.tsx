@@ -16,6 +16,7 @@ import { ActivityMetricContextProvider } from './components/ActivityMetricContex
 import { L2ActivityCard } from './components/L2ActivityCard'
 
 interface Props extends AppLayoutProps {
+  liveActivity: 'live' | 'sample' | undefined
   badgeLookup: BadgeLookup
   entries: L2ActivityEntry[]
   milestones: Milestone[]
@@ -24,6 +25,7 @@ interface Props extends AppLayoutProps {
 
 export function L2ActivityPage({
   entries,
+  liveActivity,
   milestones,
   queryState,
   badgeLookup,
@@ -38,7 +40,11 @@ export function L2ActivityPage({
               <ActivityChartRangeContextProvider>
                 <ActivityMetricContextProvider>
                   <MainPageHeader>Activity</MainPageHeader>
-                  <L2ActivityCard entries={entries} milestones={milestones} />
+                  <L2ActivityCard
+                    liveActivity={liveActivity}
+                    entries={entries}
+                    milestones={milestones}
+                  />
                 </ActivityMetricContextProvider>
               </ActivityChartRangeContextProvider>
             </TableFilterContextProvider>

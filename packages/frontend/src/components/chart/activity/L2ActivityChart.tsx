@@ -117,7 +117,7 @@ export function L2ActivityChart({ milestones, entries }: Props) {
           onItemClick: toggleDataKey,
         }}
       />
-      <div className="mt-3 mb-2">
+      <div className="mt-3 mb-4">
         <ActivityRatioChart
           isPlaceholderData={isPlaceholderData}
           data={ratioData}

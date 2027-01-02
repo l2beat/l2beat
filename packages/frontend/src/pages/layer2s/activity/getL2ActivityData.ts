@@ -2,6 +2,7 @@ import { HOMEPAGE_MILESTONES } from '@l2beat/config'
 import type { InMemoryCache } from '@l2beat/shared-pure'
 import type { Request } from 'express'
 import { getAppLayoutProps } from '~/common/getAppLayoutProps'
+import { env } from '~/env'
 import { getL2ActivityEntries } from '~/server/features/layer2s/activity/getL2ActivityEntries'
 import { getMetadata } from '~/ssr/head/getMetadata'
 import type { RenderData } from '~/ssr/types'
@@ -44,6 +45,11 @@ export async function getL2ActivityData(
       page: 'L2ActivityPage',
       props: {
         ...appLayoutProps,
+        liveActivity: env.MOCK
+          ? ('sample' as const)
+          : env.CLIENT_SIDE_LIVE_ACTIVITY
+            ? ('live' as const)
+            : undefined,
         ...data,
         milestones: HOMEPAGE_MILESTONES,
         badgeLookup: getBadgeLookup(data.entries),
