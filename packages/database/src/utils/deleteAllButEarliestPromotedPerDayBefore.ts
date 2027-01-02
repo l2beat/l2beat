@@ -19,8 +19,26 @@ export async function deleteAllButEarliestPromotedPerDayBefore(
 ): Promise<number> {
   const day = sql`date_trunc('day', ${sql.ref('snapshot.timestamp')})`
   const result = await db
-    .with('snapshot', (qb) =>
-      qb.selectFrom(tableName).select('timestamp').distinct(),
+    // One index probe per snapshot, because DISTINCT reads every row. The probe
+    // after the last snapshot adds a null.
+    .withRecursive('snapshot', (qb) =>
+      qb
+        .selectFrom(tableName)
+        .select((eb) =>
+          eb.fn.min('timestamp').$castTo<Date | null>().as('timestamp'),
+        )
+        .unionAll((qb) =>
+          qb
+            .selectFrom('snapshot')
+            .where('snapshot.timestamp', 'is not', null)
+            .select((eb) =>
+              eb
+                .selectFrom(`${tableName} as next`)
+                .whereRef('next.timestamp', '>', 'snapshot.timestamp')
+                .select((eb) => eb.fn.min('next.timestamp').as('timestamp'))
+                .as('timestamp'),
+            ),
+        ),
     )
     .with('kept', (qb) =>
       qb
@@ -30,6 +48,7 @@ export async function deleteAllButEarliestPromotedPerDayBefore(
           'InteropAggregateStatus.timestamp',
           'snapshot.timestamp',
         )
+        .where('snapshot.timestamp', 'is not', null)
         .distinctOn(day)
         .select('snapshot.timestamp')
         .orderBy(day)
@@ -39,9 +58,18 @@ export async function deleteAllButEarliestPromotedPerDayBefore(
         .orderBy('snapshot.timestamp'),
     )
     .deleteFrom(tableName)
-    .where('timestamp', '<', UnixTime.toDate(timestamp))
-    .where('timestamp', 'not in', (qb) =>
-      qb.selectFrom('kept').select('kept.timestamp'),
+    // An array, so the planner uses the index. It could join a subquery by
+    // scanning the whole table.
+    .where('timestamp', '=', (eb) =>
+      eb.fn.any(
+        sql<Date[]>`array(${eb
+          .selectFrom('snapshot')
+          .where('snapshot.timestamp', '<', UnixTime.toDate(timestamp))
+          .where('snapshot.timestamp', 'not in', (qb) =>
+            qb.selectFrom('kept').select('kept.timestamp'),
+          )
+          .select('snapshot.timestamp')})`,
+      ),
     )
     .executeTakeFirst()
   return Number(result.numDeletedRows)
