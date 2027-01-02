@@ -11,6 +11,11 @@
     var(--section-nav-tabs-height)
   );
 
+  @variant short {
+    --project-strip-height: 26px;
+    --section-nav-tabs-height: 36px;
+  }
+
   /* The bar is hidden from `lg` up. */
   @variant lg {
     --section-nav-height: 0px;

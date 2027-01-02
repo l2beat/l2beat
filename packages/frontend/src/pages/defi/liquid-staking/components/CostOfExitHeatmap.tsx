@@ -111,7 +111,7 @@ export function CostOfExitHeatmap({
       )}
       {/* The line charts' legend, so the two cards' legends line up. */}
       <ChartContext.Provider value={{ meta: LEGEND_META }}>
-        <ChartLegend />
+        <ChartLegend wrap />
       </ChartContext.Provider>
     </div>
   )

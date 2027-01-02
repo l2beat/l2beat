@@ -73,6 +73,11 @@
     height: var(--sticky-table-header-height);
     margin-bottom: var(--sticky-table-header-bottom-gap);
   }
+
+  [data-sticky-table-below] > & {
+    position: relative;
+    top: 0;
+  }
 }
 
 /* Each cell is shown, and interactive, in one layer only. */

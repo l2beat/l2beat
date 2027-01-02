@@ -57,12 +57,12 @@ export function FlowsDialog({
     return (
       <Drawer open={isOpen} onOpenChange={setIsOpen}>
         <DrawerContent
-          contentClassName="pb-0"
+          contentClassName="flex flex-col overflow-hidden pb-0"
           onCloseAutoFocus={onCloseAutoFocus}
         >
           <DrawerTitle className="mb-2 text-xl">{TITLE}</DrawerTitle>
           {control}
-          <div className="mt-3 h-[calc(65dvh+16px)]">{list}</div>
+          <div className="mt-3 h-[calc(65dvh+16px)] min-h-0">{list}</div>
         </DrawerContent>
       </Drawer>
     )

@@ -355,7 +355,7 @@ export function RecentFlowsChart({
           aria-label={`Deposits and withdrawals in ${BN254_RECENT_MINUTES} minutes. Use the left and right arrow keys to go through them.`}
           tabIndex={0}
           // sideways swipes are the chart's; up and down still scroll the page
-          className="h-[24rem] touch-pan-y rounded-md focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 md:h-[30rem]"
+          className="h-[24rem] short:h-[18rem] touch-pan-y rounded-md focus-visible:outline-2 focus-visible:outline-brand focus-visible:outline-offset-2 md:h-[30rem]"
           style={{ cursor: tooltip ? 'pointer' : undefined }}
           onPointerDown={swipe.handlers.onPointerDown}
           onPointerMove={(event) => {

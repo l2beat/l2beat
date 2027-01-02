@@ -28,7 +28,7 @@ export function InteropTransferSpeedRow({
         <span className="ml-auto font-semibold text-label-value-15 tabular-nums">
           {durationSeconds !== null ? formatSeconds(durationSeconds) : '—'}
         </span>
-        <span className="w-16 text-right font-medium text-label-value-15 text-secondary">
+        <span className="w-20 whitespace-nowrap text-right font-medium text-label-value-15 text-secondary">
           {durationSeconds !== null ? formatCount(transferCount, 'tx') : '—'}
         </span>
       </div>

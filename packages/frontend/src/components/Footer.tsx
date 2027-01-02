@@ -49,7 +49,7 @@ export function Footer({ className, columnClassName }: Props) {
           copyright joins their row at a fixed width, with room to spare,
           instead of wrapping wherever the text runs out.
         */}
-        <nav className="-my-1 @4xl:my-0 @4xl:flex grid @min-[73rem]:w-auto w-full @xl:grid-cols-[repeat(6,auto)] grid-cols-[repeat(3,auto)] @min-[73rem]:justify-start justify-between gap-x-4">
+        <nav className="-my-1 @4xl:my-0 @4xl:flex grid @min-[73rem]:w-auto w-full @lg:grid-cols-[repeat(5,auto)] grid-cols-[repeat(3,auto)] @min-[73rem]:justify-start justify-between gap-x-4">
           {FOOTER_LINKS.map((link) => (
             <CustomLink
               key={link.title}

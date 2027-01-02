@@ -50,7 +50,7 @@ export function NavSidebar({ groups, logoLink, className }: Props) {
           and icons stay put when the sidebar covers the navbar. It is sticky
           because iOS Safari only re-tints its status bar from a sticky or
           fixed bar at the top; the full-screen sheet alone keeps the navbar's. */}
-      <SidebarHeader className="max-lg:sticky max-lg:top-0 max-lg:h-16 max-lg:bg-background max-lg:px-3.5 max-lg:pt-0 max-lg:pb-px">
+      <SidebarHeader className="max-lg:sticky max-lg:top-0 max-lg:h-16 short:max-lg:h-12 max-lg:bg-background max-lg:px-3.5 max-lg:pt-0 max-lg:pb-px">
         <div className="flex h-[38px] flex-row items-center justify-between max-lg:h-full">
           <a
             href={logoLink}

@@ -16,6 +16,7 @@ import {
   DrawerTrigger,
 } from '~/components/core/Drawer'
 import { ScrollWithGradient } from '~/components/ScrollWithGradient'
+import { useDrawerOrPopup } from '~/hooks/useBreakpoint'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
 import { InfoIcon } from '~/icons/Info'
 import type { ProtocolDisplayable } from '~/server/features/layer2s/interop/types'
@@ -32,6 +33,7 @@ export function FlowsProtocolsSelector({
   })[]
   canonicalProtocolId?: string
 }) {
+  const { drawer, popup } = useDrawerOrPopup()
   const {
     selectedProtocols,
     toggleProtocolSelection,
@@ -75,7 +77,7 @@ export function FlowsProtocolsSelector({
     <div className="flex h-9.5 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-divider bg-surface-primary! p-2">
       <span className="rounded-full bg-brand px-2 py-[3px] font-semibold text-white text-xs leading-none">{`${selectedProtocols.length}/${allProtocols.length}`}</span>
       <span className="font-bold text-lg leading-none">Protocols</span>
-      <div className="flex items-center gap-1 max-md:hidden lg:max-xl:hidden">
+      <div className="flex @max-[500px]/flows-column:hidden items-center gap-1 max-md:hidden lg:max-xl:hidden">
         <div className="-space-x-2 md:-space-x-1 flex items-center">
           {selectedProtocolsWithDetails.slice(0, 5).map((protocol, i) => (
             <img
@@ -119,7 +121,7 @@ export function FlowsProtocolsSelector({
 
   return (
     <div className="max-md:w-full">
-      <Drawer>
+      <Drawer {...drawer}>
         <DrawerTrigger className="w-full md:hidden">{trigger}</DrawerTrigger>
         <DrawerContent
           className="max-h-[90dvh] pb-4"
@@ -149,11 +151,11 @@ export function FlowsProtocolsSelector({
           <div className="mt-4 px-4">{footer}</div>
         </DrawerContent>
       </Drawer>
-      <Dialog>
+      <Dialog {...popup}>
         <DialogTrigger className="cursor-pointer max-md:hidden" asChild>
           {trigger}
         </DialogTrigger>
-        <DialogContent className="flex max-h-[60dvh] w-full flex-col gap-1 overflow-y-hidden bg-surface-primary md:max-w-112">
+        <DialogContent className="flex w-full flex-col gap-1 bg-surface-primary md:max-h-[max(60dvh,min(90dvh,30rem))] md:max-w-112 md:overflow-y-hidden">
           <DialogHeader>
             <DialogTitle className="text-heading-24">Protocols</DialogTitle>
             <DialogDescription className="sr-only">

@@ -12,6 +12,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '~/components/core/Popover'
+import { useDrawerOrPopup } from '~/hooks/useBreakpoint'
 import { CloseIcon } from '~/icons/Close'
 import { SlidersIcon } from '~/icons/Sliders'
 import { cn } from '~/utils/cn'
@@ -21,6 +22,7 @@ interface Props<T> {
 }
 
 export function ColumnsControls<T>({ columns }: Props<T>) {
+  const { drawer, popup } = useDrawerOrPopup()
   const pickerColumns = columns
     .flatMap((column) => column.getLeafColumns())
     .filter((column) => column.getCanHide())
@@ -42,7 +44,7 @@ export function ColumnsControls<T>({ columns }: Props<T>) {
 
   return (
     <>
-      <Popover>
+      <Popover {...popup}>
         {/* PopoverTrigger's own padding and gap are cleared here rather than on
             the child: Radix Slot concatenates class names without tailwind-merge,
             so overrides on the child lose to CSS order. */}
@@ -72,7 +74,7 @@ export function ColumnsControls<T>({ columns }: Props<T>) {
           </div>
         </PopoverContent>
       </Popover>
-      <Drawer>
+      <Drawer {...drawer}>
         <DrawerTrigger className="bg-surface-secondary md:hidden" asChild>
           {trigger}
         </DrawerTrigger>

@@ -105,7 +105,10 @@ export function PrivacySummaryChartsSection({ projects, defaultRange }: Props) {
           )
         }
         metaAccessory={
-          <PrivacyFlowsMetricControls metric={metric} setMetric={setMetric} />
+          // ChartCardHeader levels side-by-side charts only from lg up
+          <div className="min-[900px]:max-lg:-my-1.5">
+            <PrivacyFlowsMetricControls metric={metric} setMetric={setMetric} />
+          </div>
         }
         isLoading={isFlowsLoading}
         isPlaceholderData={isFlowsPlaceholderData}
@@ -163,11 +166,14 @@ export function PrivacySummaryChartsSection({ projects, defaultRange }: Props) {
       <ChartControlsWrapper className="mb-4 justify-end max-md:mt-3 max-md:px-4">
         <PrivacyFlowsChartRangeControls range={range} setRange={setRange} />
       </ChartControlsWrapper>
-      <div className="grid grid-cols-2 gap-4 max-lg:hidden">
+      <div className="grid grid-cols-2 gap-4 max-[900px]:hidden">
         <PrimaryCard>{tvlChart}</PrimaryCard>
         <PrimaryCard>{flowsChart}</PrimaryCard>
       </div>
-      <ChartTabs className="lg:hidden" charts={[tvlChart, flowsChart]} />
+      <ChartTabs
+        className="min-[900px]:hidden"
+        charts={[tvlChart, flowsChart]}
+      />
     </>
   )
 }

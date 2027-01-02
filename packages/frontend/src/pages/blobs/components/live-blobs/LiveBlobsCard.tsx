@@ -57,29 +57,31 @@ export function LiveBlobsCard({ projects, limits, ethereum }: Props) {
   return (
     <ChainClockContext value={clock}>
       <LandingsContext value={landings}>
-        <PrimaryCard ref={cardRef} className="space-y-5">
-          <LiveStats
-            live={data}
-            totals={totals}
-            status={status}
-            limits={limits}
-            ethereum={ethereum}
-          />
-          {isClient ? (
-            <LiveBoundary>
-              <Suspense fallback={<LiveSkeleton />}>
-                <LiveBlocks
-                  live={data}
-                  status={status}
-                  posters={posters}
-                  limits={limits}
-                />
-              </Suspense>
-            </LiveBoundary>
-          ) : (
-            <LiveSkeleton />
-          )}
-          <LivePosters live={data} totals={totals} />
+        <PrimaryCard ref={cardRef}>
+          <div className="@container/live space-y-5">
+            <LiveStats
+              live={data}
+              totals={totals}
+              status={status}
+              limits={limits}
+              ethereum={ethereum}
+            />
+            {isClient ? (
+              <LiveBoundary>
+                <Suspense fallback={<LiveSkeleton />}>
+                  <LiveBlocks
+                    live={data}
+                    status={status}
+                    posters={posters}
+                    limits={limits}
+                  />
+                </Suspense>
+              </LiveBoundary>
+            ) : (
+              <LiveSkeleton />
+            )}
+            <LivePosters live={data} totals={totals} />
+          </div>
         </PrimaryCard>
       </LandingsContext>
     </ChainClockContext>

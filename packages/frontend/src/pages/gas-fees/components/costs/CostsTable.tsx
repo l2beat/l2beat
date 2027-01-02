@@ -281,6 +281,7 @@ function AxisHead({
       <DecadeAxis
         scale={scale}
         format={formatCentsDecade}
+        sparse="@max-[250px]:hidden"
         className="absolute bottom-0 font-medium"
       />
     </div>

@@ -84,7 +84,7 @@ export function BlobsTvsChart({ projectIds }: { projectIds: DaTvsProjectIds }) {
       : undefined
 
   return (
-    <div className="flex flex-col gap-4 lg:contents">
+    <div className="flex @4xl:contents flex-col gap-4">
       <Header stats={stats} isLoading={isLoading} />
       <ChartContainer
         isPlaceholderData={false}

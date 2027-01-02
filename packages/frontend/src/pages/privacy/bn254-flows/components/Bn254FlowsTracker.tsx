@@ -280,8 +280,10 @@ function Bn254FlowsCharts({
       {/*
         Both charts on one card. The range that drives them sits on a tab
         joined to its top edge, so it reads as theirs without a row of its own.
+        The switch is on the viewport, as inside a size container the range
+        calendar would open away from its button.
       */}
-      <div className="flex flex-col max-lg:hidden">
+      <div className="flex flex-col max-[900px]:hidden">
         <div className="flex justify-end">
           <div className="primary-card rounded-t-xl bg-surface-primary px-3 pt-3 pb-1">
             {rangeControls}
@@ -294,7 +296,7 @@ function Bn254FlowsCharts({
       </div>
       {/* One chart at a time: the range sits in its card, opposite the title. */}
       <ChartTabs
-        className="lg:hidden"
+        className="min-[900px]:hidden"
         labels={['Value secured chart', 'Deposits and withdrawals chart']}
         charts={[tvsChart(rangeControls), flowsChart(rangeControls)]}
       />

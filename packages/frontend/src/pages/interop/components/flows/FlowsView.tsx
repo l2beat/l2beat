@@ -84,15 +84,23 @@ function FlowsViewContent({
       <PrimaryCard
         className={cn(
           'grid grid-cols-1 gap-4 transition-[grid-template-columns] duration-300 ease-in-out motion-reduce:transition-none',
+          // Before the three-column layout, a wide card still fits the graph and
+          // one panel side by side.
+          'min-[900px]:max-lg:grid-cols-2',
           hasGraphSelection
             ? 'lg:grid-cols-[240px_1fr_280px]'
             : 'lg:grid-cols-[240px_1fr_0px]',
         )}
       >
-        <div className="h-full max-lg:order-3">
+        <div
+          className={cn(
+            'h-full max-lg:order-3',
+            hasGraphSelection && 'min-[900px]:max-lg:col-span-2',
+          )}
+        >
           <FlowsGeneralStats />
         </div>
-        <div className="flex h-full min-w-0 flex-col">
+        <div className="@container/flows-column flex h-full min-w-0 flex-col">
           <div className="group/flows flex w-full min-w-0 flex-1 flex-col items-center gap-10 pb-4 lg:min-h-[max(min(calc(70svh+10rem),calc(100svh-10rem)),40rem)]">
             <div className="flex flex-col items-center gap-3 max-lg:order-1">
               <div className="flex gap-2">
@@ -109,7 +117,7 @@ function FlowsViewContent({
               hasEnoughChains={hasEnoughChains}
               hasEnoughProtocols={hasEnoughProtocols}
               isLoading={isLoading}
-              maxSizeClassName="max-w-[max(min(70svh,calc(100svh-20rem)),30rem)] lg:h-full lg:w-auto lg:max-w-full"
+              maxSizeClassName="max-w-[max(min(70svh,calc(100svh-20rem)),min(30rem,calc(100svh-4rem)))] lg:h-full lg:w-auto lg:max-w-full"
             />
           </div>
           {(isLoading || showInactiveChainsInfo) && (
@@ -133,7 +141,9 @@ function FlowsViewContent({
         <div
           className={cn(
             'min-w-0 overflow-hidden motion-reduce:transition-none max-lg:order-2 lg:translate-x-3 lg:opacity-0 lg:transition-[transform,opacity] lg:duration-300 lg:ease-out',
-            hasGraphSelection && 'lg:translate-x-0 lg:opacity-100',
+            hasGraphSelection
+              ? 'lg:translate-x-0 lg:opacity-100'
+              : 'max-lg:hidden',
           )}
         >
           <div className="h-full lg:w-[280px]">

@@ -42,7 +42,7 @@ export function MobileNavTabs({ groups }: { groups: NavGroup[] }) {
         <NavTabRow
           links={activeSubLinks}
           pathname={pathname}
-          tabClassName="h-8 text-2xs"
+          tabClassName="short:h-8 h-8 text-2xs"
         />
       )}
     </>
@@ -83,7 +83,7 @@ function NavTabRow({
                 key={link.href}
                 data-state={isSelected ? 'selected' : undefined}
                 className={cn(
-                  'flex h-10 w-full items-center justify-center whitespace-nowrap border-divider border-b bg-header-primary px-4 font-medium text-xs leading-none',
+                  'flex h-10 short:h-9 w-full items-center justify-center whitespace-nowrap border-divider border-b bg-header-primary px-4 font-medium text-xs leading-none',
                   'data-[state=selected]:border-nav-active data-[state=selected]:text-nav-active',
                   tabClassName,
                 )}

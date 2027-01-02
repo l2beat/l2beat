@@ -16,7 +16,8 @@ import { TIER_LABELS } from './tiers'
 const TRACK_FLOOR = -6
 const TRACK_TOP_GWEI = 10
 
-const ROW_GRID = 'lg:grid lg:grid-cols-[180px_minmax(0,1fr)_120px] lg:gap-x-6'
+const ROW_GRID =
+  '@min-[840px]:grid @min-[840px]:grid-cols-[180px_minmax(0,1fr)_120px] @min-[840px]:gap-x-6'
 
 export function TipTiers({
   tips,
@@ -36,7 +37,7 @@ export function TipTiers({
   )
   const walletNames = [...new Set(wallets.map((w) => w.wallet))]
   return (
-    <div>
+    <div className="@container">
       <div
         className={`${ROW_GRID} flex flex-wrap items-center gap-x-4 gap-y-2 border-divider border-b pb-2`}
       >
@@ -60,7 +61,7 @@ export function TipTiers({
           </span>
           <MethodologyDialog />
         </div>
-        <Eyebrow className="max-lg:hidden lg:justify-self-end">
+        <Eyebrow className="@max-[840px]:hidden @min-[840px]:justify-self-end">
           Wallets suggest
         </Eyebrow>
       </div>
@@ -86,7 +87,7 @@ export function TipTiers({
                 +{formatUsd(ours * usdPerGwei)} per ERC-20 transfer
               </span>
             </div>
-            <div className="col-span-2 row-start-2 lg:col-span-1 lg:row-start-auto">
+            <div className="@min-[840px]:col-span-1 col-span-2 @min-[840px]:row-start-auto row-start-2">
               <TipTrack
                 tierName={name}
                 ours={ours}
@@ -95,7 +96,7 @@ export function TipTiers({
                 scale={scale}
               />
             </div>
-            <div className="col-start-2 row-start-1 flex flex-col items-end text-right lg:col-start-auto lg:row-start-auto">
+            <div className="@min-[840px]:col-start-auto col-start-2 @min-[840px]:row-start-auto row-start-1 flex flex-col items-end text-right">
               {highest > ours && ours > 0 && (
                 <>
                   <span className="text-secondary text-xs">
@@ -130,7 +131,7 @@ function TrackAxis({ scale }: { scale: LogScale }) {
     <div
       className={`${ROW_GRID} flex items-start pt-1 text-2xs text-secondary`}
     >
-      <span className="max-lg:hidden">gwei, log scale</span>
+      <span className="@max-[840px]:hidden">gwei, log scale</span>
       {/* Eight decades of labels as long as "0.000001" need this much room */}
       <DecadeAxis
         scale={scale}

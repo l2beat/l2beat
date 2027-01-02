@@ -63,7 +63,7 @@ function LogoSection({
       <p className="mb-5 text-pretty text-label-value-15 text-secondary leading-5.5">
         {description}
       </p>
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <LogoPreviewCard
           background="dark"
           svgHref={lightSvgHref}
@@ -99,7 +99,7 @@ function ColorsSection() {
       <h2 className="mb-4 font-semibold text-heading-20 leading-6 tracking-[-0.01em]">
         Colors
       </h2>
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <h3 className="mb-3 font-medium text-sm">Logo</h3>
           <div className="grid grid-cols-2 gap-3">

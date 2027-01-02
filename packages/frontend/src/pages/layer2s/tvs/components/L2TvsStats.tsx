@@ -60,7 +60,7 @@ export function L2TvsStats({
   const stats = data
 
   return (
-    <StatsGrid className="mx-4">
+    <StatsGrid className="mx-4 min-[900px]:grid-cols-4">
       <Stat
         type="rollups"
         value={stats?.rollups.value}

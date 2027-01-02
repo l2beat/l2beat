@@ -1,5 +1,11 @@
 import { UnixTime } from '@l2beat/shared-pure'
-import { type ComponentProps, useEffect, useRef, useState } from 'react'
+import {
+  type ComponentProps,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import { type DayButtonProps, DayPicker } from 'react-day-picker'
 import { EM_DASH } from '~/consts/characters'
 import { ChevronIcon } from '~/icons/Chevron'
@@ -19,6 +25,8 @@ interface Props {
   /** The first and last days that can be picked */
   min: number
   max: number
+  /** Carries a pick in progress over to another calendar that replaces this */
+  draftRef?: RefObject<CalendarDraft | undefined>
   className?: string
 }
 
@@ -35,6 +43,13 @@ type Picking =
   | { kind: 'finish'; kept: number }
   | { kind: 'change'; end: End; kept: number }
 
+export interface CalendarDraft {
+  month: number
+  view: 'days' | 'months'
+  picking: Picking
+  hovered: number | undefined
+}
+
 /**
  * Picks a range of UTC days. Clicking two days sets both ends, in either
  * order. Clicking FROM or TO first keeps the other end, so one more click
@@ -42,11 +57,30 @@ type Picking =
  * the last click the range follows the pointer, so the visitor sees what it
  * will apply.
  */
-export function RangeCalendar({ value, onChange, min, max, className }: Props) {
-  const [month, setMonth] = useState(() => startOfMonth(value?.to ?? max))
-  const [view, setView] = useState<'days' | 'months'>('days')
-  const [picking, setPicking] = useState<Picking>({ kind: 'start' })
-  const [hovered, setHovered] = useState<number>()
+export function RangeCalendar({
+  value,
+  onChange,
+  min,
+  max,
+  draftRef,
+  className,
+}: Props) {
+  const [initial] = useState<CalendarDraft>(
+    () =>
+      draftRef?.current ?? {
+        month: startOfMonth(value?.to ?? max),
+        view: 'days',
+        picking: { kind: 'start' },
+        hovered: undefined,
+      },
+  )
+  const [month, setMonth] = useState(initial.month)
+  const [view, setView] = useState(initial.view)
+  const [picking, setPicking] = useState(initial.picking)
+  const [hovered, setHovered] = useState(initial.hovered)
+  useEffect(() => {
+    if (draftRef) draftRef.current = { month, view, picking, hovered }
+  }, [draftRef, month, view, picking, hovered])
   const bodyRef = useRef<HTMLDivElement>(null)
 
   // The end that stays, once the next click is the last one

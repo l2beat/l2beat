@@ -127,7 +127,7 @@ function Content({
   )
 
   return (
-    <div className="@container flex flex-col gap-4">
+    <div className="@container/flows-section flex flex-col gap-4">
       {/* One row only where all three filters fit with every icon shown, so
           the row never wraps when the chosen chains or protocols change.
           From lg to xl the protocols selector hides its icons, so they fit. */}

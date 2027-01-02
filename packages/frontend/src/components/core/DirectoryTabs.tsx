@@ -47,7 +47,7 @@ const DirectoryTabsList = ({
 }: React.ComponentProps<typeof TabsPrimitive.List>) => (
   <div
     ref={stickyTopBarRef}
-    className="sticky top-0 z-50 bg-background pt-2 max-md:mt-2 md:pt-4"
+    className="short:static sticky top-0 z-50 bg-background pt-2 max-md:mt-2 md:pt-4"
   >
     <OverflowWrapper className="pr-4">
       <TabsPrimitive.List

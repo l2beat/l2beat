@@ -21,7 +21,10 @@ export function OverpayAddressField({
         autoComplete="off"
         className={cn(
           'min-w-0 flex-1 rounded-lg border border-divider bg-surface-primary px-3 font-mono text-primary outline-none placeholder:text-secondary focus:border-brand',
-          size === 'lg' ? 'h-12 text-base' : 'h-10 text-sm',
+          // iOS zooms the page into a focused field whose text is under 16px
+          size === 'lg'
+            ? 'h-12 text-base'
+            : 'h-10 pointer-coarse:text-base text-sm',
           invalid && 'border-negative focus:border-negative',
         )}
         {...input}

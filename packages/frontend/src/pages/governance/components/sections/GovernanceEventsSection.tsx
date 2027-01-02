@@ -1,5 +1,4 @@
 import { Button } from '~/components/core/Button'
-import { useDevice } from '~/hooks/useDevice'
 import { cn } from '~/utils/cn'
 import type { GovernanceEventEntry } from '../../utils/getGovernanceEventEntries'
 import { GovernanceCard } from '../GovernanceCard'
@@ -15,7 +14,7 @@ export function GovernanceEventsSection({ events, className }: Props) {
       <h2 className="font-semibold text-heading-20 leading-6 tracking-[-0.01em]">
         Governance events
       </h2>
-      <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {events.map((event, i) => (
           <Event event={event} key={i} />
         ))}
@@ -25,15 +24,16 @@ export function GovernanceEventsSection({ events, className }: Props) {
 }
 
 function Event({ event }: { event: GovernanceEventEntry }) {
-  const { isMobile } = useDevice()
-
   return (
     <GovernanceCard
-      type={event.highlighted ? 'brand' : isMobile ? 'primary' : 'secondary'}
+      type={event.highlighted ? 'brand' : 'secondary'}
       size="medium"
-      className="flex flex-col justify-start gap-4 md:h-[304px]"
+      className={cn(
+        'flex flex-col justify-start gap-4 lg:h-[304px]',
+        !event.highlighted && 'max-md:bg-surface-primary',
+      )}
     >
-      <div className="flex flex-col gap-0.5 md:min-h-20">
+      <div className="flex flex-col gap-0.5 max-lg:flex-1 lg:min-h-20">
         {event.title && (
           <p
             className={cn(

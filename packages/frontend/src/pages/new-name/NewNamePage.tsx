@@ -49,7 +49,7 @@ function Hero() {
         <h1
           className={cn(
             DISPLAY,
-            'text-balance text-[40px] leading-[1.02] md:text-[56px] lg:text-[64px] xl:text-[72px]',
+            'text-balance text-[40px] leading-[1.02] md:text-[44px] lg:text-[64px] xl:text-[72px] min-[768px]:text-[56px]',
           )}
         >
           L2BEAT is now
@@ -65,15 +65,16 @@ function Hero() {
 /**
  * A new centre: L2BEAT had layer 2s in the middle, ringed by what they rely
  * on; ETHBEAT has Ethereum in the middle, and layer 2s are one of its equal
- * sectors (the pink one). No sector is bigger than another.
+ * sectors (the pink one). No sector is bigger than another. The text joins
+ * L2BEAT's column from 768px; narrower, that column is a few words wide.
  */
 function FocusShift() {
   return (
     <section
       aria-labelledby="focus-heading"
-      className="grid gap-y-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:grid-rows-[auto_1fr] md:gap-x-8 md:gap-y-10 lg:gap-x-16"
+      className="grid gap-y-8 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:gap-x-8 md:gap-y-10 lg:gap-x-16 min-[768px]:grid-rows-[auto_1fr]"
     >
-      <div className="md:col-start-1 md:row-start-1">
+      <div className="sm:col-span-2 min-[768px]:col-span-1">
         <h2 id="focus-heading" className={STATEMENT}>
           A new centre
         </h2>
@@ -82,15 +83,15 @@ function FocusShift() {
           Ethereum, and layer&nbsp;2s are one of the many things around it.
         </p>
       </div>
-      <figure className="md:col-start-1 md:row-start-2 md:self-end">
+      <figure className="sm:col-start-1 sm:row-start-2 sm:self-end">
         <h3 className={STATE_NAME}>L2BEAT</h3>
         <CentreDrawing
           kind="l2beat"
-          className="max-w-[86%] md:max-w-none"
+          className="max-w-[86%] sm:max-w-none"
           label="L2BEAT: layer 2s at the centre, with bridges, data availability and ZK around them"
         />
       </figure>
-      <figure className="md:col-start-2 md:row-span-2 md:row-start-1 md:self-end">
+      <figure className="sm:col-start-2 sm:row-start-2 sm:self-end min-[768px]:row-span-2 min-[768px]:row-start-1">
         <h3 className={STATE_NAME}>ETHBEAT</h3>
         <CentreDrawing
           kind="ethbeat"

@@ -34,10 +34,10 @@ export function MobileTopNavbar({
         instead of the grey backdrop behind it.
       */}
       <div className="sticky top-0">
-        <div className="relative flex h-16 flex-row items-stretch justify-between gap-8 border-divider border-b bg-header-primary px-3.5">
+        <div className="relative flex h-16 short:h-12 flex-row items-stretch justify-between gap-8 border-divider border-b bg-header-primary px-3.5">
           {/* Left side */}
           <div className="flex min-w-0 items-center gap-3">
-            <div className="py-4">
+            <div className="py-4 short:py-2">
               <a href={logoLink} aria-label="Go to home">
                 <Logo className="block h-8 w-auto" />
               </a>

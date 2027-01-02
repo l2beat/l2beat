@@ -92,7 +92,7 @@ export function TvsBreakdownSummaryBox({
           </div>
         )}
       </ChartStatsPrimaryItem>
-      <div className="grid gap-2 max-md:mt-3 md:col-span-3 md:grid-cols-3 md:gap-3">
+      <div className="grid gap-2 max-md:mt-3 md:col-span-2 md:grid-cols-3 md:gap-3 lg:col-span-3">
         <ChartStatsItem
           label={
             <>

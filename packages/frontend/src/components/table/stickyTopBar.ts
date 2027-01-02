@@ -1,4 +1,6 @@
 const TOP_VARIABLE = '--sticky-table-header-top'
+// The `short` variant in globals.css, where a bar may be left unpinned
+const SHORT_SCREEN = '(max-height: 450px)'
 
 /**
  * Ref for a bar that sticks to the top of the page, like the directory tabs or
@@ -28,14 +30,20 @@ export function stickyTopBarRef(bar: HTMLElement | null) {
       ? Number.parseFloat(style.top) || 0
       : settledTop
     const height = bar.getBoundingClientRect().height
-    // A bar hidden at this width covers nothing, whatever its offsets say.
-    const bottom = height === 0 ? 0 : top + height
+    // A bar hidden at this width, or left unpinned on a short screen, covers
+    // nothing, whatever its offsets say.
+    const covers = height > 0 && style.position !== 'static'
+    const bottom = covers ? top + height : 0
     parent.style.setProperty(TOP_VARIABLE, `${bottom}px`)
   }
   const resizeObserver = new ResizeObserver(publish)
   resizeObserver.observe(bar)
+  // Unpinning a bar leaves its size as it was, so the observer misses it
+  const shortScreen = window.matchMedia(SHORT_SCREEN)
+  shortScreen.addEventListener('change', publish)
   return () => {
     resizeObserver.disconnect()
+    shortScreen.removeEventListener('change', publish)
     parent.style.removeProperty(TOP_VARIABLE)
   }
 }

@@ -166,7 +166,7 @@ function TokenFrameworksContent({
           isLoading={isSpeedLoading}
           description="Select two chains to compare cross-chain transfer speed."
           listHeading="All frameworks"
-          className="md:col-span-2 lg:col-start-3 lg:row-span-7 lg:row-start-6"
+          className="md:col-span-2 lg:col-start-3 lg:row-span-7 lg:row-start-6 min-[900px]:max-lg:col-span-1"
           scrollClassName="max-h-64.5"
         />
         <InteropTotalVolumeWidget

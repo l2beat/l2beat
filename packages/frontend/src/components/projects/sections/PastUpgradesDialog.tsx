@@ -22,6 +22,7 @@ import { UtcDateTime } from '~/components/core/UtcDateTime'
 import { EtherscanLink } from '~/components/EtherscanLink'
 import { CustomLink } from '~/components/link/CustomLink'
 import { ScrollWithGradient } from '~/components/ScrollWithGradient'
+import { useDrawerOrPopup } from '~/hooks/useBreakpoint'
 import { DiffoIcon } from '~/icons/Diffo'
 import { HistoryClockIcon } from '~/icons/HistoryClock'
 import { cn } from '~/utils/cn'
@@ -56,6 +57,7 @@ export function PastUpgradesDialog({
   pastUpgrades: PastUpgradesData
   showProxyContract?: boolean
 }) {
+  const { drawer, popup } = useDrawerOrPopup()
   const trigger = (
     <div className="mt-2 flex items-center gap-1">
       <HistoryClockIcon className="size-3.5 fill-link" />
@@ -67,9 +69,9 @@ export function PastUpgradesDialog({
 
   return (
     <>
-      <Dialog>
+      <Dialog {...popup}>
         <DialogTrigger className="max-md:hidden">{trigger}</DialogTrigger>
-        <DialogContent className="flex max-h-[90dvh] w-full flex-col overflow-y-hidden bg-surface-primary md:max-w-[720px]">
+        <DialogContent className="flex max-h-[90dvh] flex-col overflow-y-hidden bg-surface-primary md:max-w-[720px]">
           <DialogClose />
           <DialogHeader>
             <DialogTitle>Past upgrades</DialogTitle>
@@ -89,7 +91,7 @@ export function PastUpgradesDialog({
           </ScrollWithGradient>
         </DialogContent>
       </Dialog>
-      <Drawer>
+      <Drawer {...drawer}>
         <DrawerTrigger className="md:hidden">{trigger}</DrawerTrigger>
         <DrawerContent className="max-h-[90dvh]">
           <DrawerHeader className="flex items-center justify-between">

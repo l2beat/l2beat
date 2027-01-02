@@ -17,8 +17,9 @@ import {
   RELAYER_STAT_COPY,
 } from './privacyProjectStatsCopy'
 
-/** On phones each stat is a row of the same height. */
-export const MOBILE_SUMMARY_ROWS = 'max-md:*:min-h-9 max-md:*:py-1'
+/** Below md each stat is a row of the same height, two per line when they fit. */
+export const MOBILE_SUMMARY_ROWS =
+  'max-md:*:min-h-9 max-md:*:py-1 sm:max-md:grid-cols-2 sm:max-md:gap-x-10'
 
 const DESKTOP_FLOW_GRID_COLS = {
   2: 'md:grid-cols-[repeat(2,minmax(max-content,1fr))]',
@@ -97,7 +98,10 @@ export function PrivacyProjectStats({
   if (!hasFlowTracking && !hasRelayerTracking && !hasTvl && !showAnonymitySet) {
     return (
       <div className={cn('grid md:grid-cols-4 md:gap-4', MOBILE_SUMMARY_ROWS)}>
-        <NotTrackedStat className="md:col-span-4" {...COPY.untrackedMetrics} />
+        <NotTrackedStat
+          className="sm:col-span-full"
+          {...COPY.untrackedMetrics}
+        />
       </div>
     )
   }

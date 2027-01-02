@@ -18,7 +18,7 @@ export function RecentPublicationsSection({ publications }: Props) {
         </h2>
         <ExploreAllButton className="hidden md:block" />
       </div>
-      <div className="flex flex-col gap-4">
+      <div className="grid gap-4 min-[900px]:max-lg:grid-cols-2">
         {publications.map((publication) => (
           <Publication publication={publication} key={publication.id} />
         ))}

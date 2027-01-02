@@ -97,7 +97,7 @@ export function BadgeSection({
                 </h3>
                 <p className="text-paragraph-14 text-secondary">{kind.hint}</p>
               </div>
-              <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+              <div className="mt-4 grid grid-cols-2 gap-3 min-[900px]:grid-cols-4">
                 {STYLES.map((style) => {
                   const asset = badges.find(
                     (b) => b.kind === kind.kind && b.style === style.style,

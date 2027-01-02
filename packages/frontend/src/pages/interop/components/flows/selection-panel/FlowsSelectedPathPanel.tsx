@@ -39,14 +39,14 @@ export function FlowsSelectedPathPanel({
       : undefined
 
   return (
-    <div className="flex h-full flex-col rounded-lg bg-surface-secondary p-4 dark:bg-header-secondary">
+    <div className="@container flex h-full flex-col rounded-lg bg-surface-secondary p-4 dark:bg-header-secondary">
       <div className="font-bold text-heading-20">Selected path</div>
       <div className="mt-1 flex items-center gap-1 font-medium text-label-value-14 text-secondary">
         <span>{chainA.name}</span>
         <BidirectionalArrowIcon className="size-3.5 fill-secondary" />
         <span>{chainB?.name ?? selectedChainsLabel}</span>
       </div>
-      <div className="mt-3 grid grid-cols-1 gap-2 md:max-lg:grid-cols-2">
+      <div className="mt-3 grid @min-[500px]:grid-cols-2 grid-cols-1 gap-2">
         {visibleHighlightedChains.length === 1 && (
           <SingleChainStats
             chainId={chainA.id}

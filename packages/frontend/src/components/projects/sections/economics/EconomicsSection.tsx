@@ -33,7 +33,7 @@ export interface EconomicsSectionProps extends ProjectSectionProps {
  * shows as a hole. The arrangement answers to the section's width, which
  * the page's sidebar and gutters leave anywhere from 330px to 1010px.
  *
- * From 600px, wide tiles span both columns and narrow ones pair up with a
+ * From 560px, wide tiles span both columns and narrow ones pair up with a
  * neighbour of about their height; the burn rate has none, so it runs as a
  * band. From 740px, a zigzag: the supply with the burn on its right, the
  * flows with records and price on their left, staking across the bottom.
@@ -72,7 +72,7 @@ const BENTO_STYLE = Object.fromEntries(
 ) as CSSProperties
 
 const BENTO_CLASS_NAME =
-  'grid grid-cols-1 gap-px border-divider border-y bg-divider [grid-template-areas:var(--areas-1)] @min-[600px]/economics:grid-cols-2 @min-[600px]/economics:[grid-template-areas:var(--areas-2)] @min-[740px]/economics:grid-cols-3 @min-[740px]/economics:[grid-template-areas:var(--areas-3)]'
+  'grid grid-cols-1 gap-px border-divider border-y bg-divider [grid-template-areas:var(--areas-1)] @min-[560px]/economics:grid-cols-2 @min-[560px]/economics:[grid-template-areas:var(--areas-2)] @min-[740px]/economics:grid-cols-3 @min-[740px]/economics:[grid-template-areas:var(--areas-3)]'
 
 export function EconomicsSection({
   ethSupply,

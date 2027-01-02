@@ -13,6 +13,7 @@ import {
   PopoverTrigger,
   popoverTriggerClasses,
 } from '~/components/core/Popover'
+import { useDrawerOrPopup } from '~/hooks/useBreakpoint'
 import { ChevronIcon } from '~/icons/Chevron'
 import { ChainSelectorChainToggle } from '~/pages/interop/components/chain-selector/ChainSelectorChainToggle'
 import type { InteropChainWithIcon } from '~/pages/interop/components/chain-selector/types'
@@ -26,6 +27,7 @@ interface Props {
 }
 
 export function ChainMultiSelect({ label, chains, selected, onChange }: Props) {
+  const { drawer, popup } = useDrawerOrPopup()
   const toggle = (chainId: string) => {
     onChange(
       selected.includes(chainId)
@@ -112,7 +114,7 @@ export function ChainMultiSelect({ label, chains, selected, onChange }: Props) {
       <span className="font-medium text-paragraph-14 text-primary max-md:w-10 max-md:shrink-0">
         {label}
       </span>
-      <Drawer>
+      <Drawer {...drawer}>
         <DrawerTrigger
           className={cn(popoverTriggerClasses, 'h-9 gap-2 md:hidden')}
         >
@@ -133,7 +135,7 @@ export function ChainMultiSelect({ label, chains, selected, onChange }: Props) {
           </div>
         </DrawerContent>
       </Drawer>
-      <Popover>
+      <Popover {...popup}>
         <PopoverTrigger className="h-9 gap-2 max-md:hidden">
           {triggerContent}
         </PopoverTrigger>

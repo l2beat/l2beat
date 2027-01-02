@@ -61,7 +61,7 @@ export function ProjectHeader({
         )}
         <div
           className={cn(
-            'flex w-full flex-wrap gap-x-4 gap-y-3 max-md:mb-4 max-md:flex-col md:items-center',
+            'flex w-full flex-wrap gap-x-4 gap-y-3 max-sm:mb-4 max-sm:flex-col sm:items-center',
             // The version chip already ends the title in a pill
             versions && 'gap-x-2',
           )}

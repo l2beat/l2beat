@@ -75,6 +75,10 @@
    a valid query, and a browser drops it. */
 @custom-variant can-hover (@media ((hover: hover) and (pointer: fine)));
 
+/* Too short for full-height bars: a phone held sideways, or a closed folding
+   phone, whose outer display is wider than it is tall. */
+@custom-variant short (@media (max-height: 450px));
+
 :root {
   /* Prevent horizontal overscroll on mobile to avoid unwanted scrolling when swiping on charts.
      Not applied on desktop to preserve MacOS swipe-back gesture. */
@@ -262,7 +266,7 @@
   --breakpoint-\*: initial;
   --breakpoint-xs: 400px;
   --breakpoint-sm: 550px;
-  --breakpoint-md: 768px;
+  --breakpoint-md: 640px;
   --breakpoint-lg: 1200px;
   --breakpoint-xl: 1440px;
   --breakpoint-2xl: 1920px;
@@ -726,6 +730,31 @@
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
+}
+
+/*
+  Keeps a centred dialog off the fold of a half-open foldable: the browser then
+  reports two viewport segments, and the dialog centres in one of them. With
+  one segment above the other that is the top one, as the on-screen keyboard
+  covers the bottom. Important, as dialogs set their own position and size.
+*/
+@utility dialog-in-segment {
+  @media (horizontal-viewport-segments: 2) {
+    left: calc(
+      env(viewport-segment-left 1 0) +
+      env(viewport-segment-width 1 0) /
+      2
+    ) !important;
+    max-width: calc(env(viewport-segment-width 1 0) - --spacing(8)) !important;
+  }
+
+  @media (vertical-viewport-segments: 2) {
+    top: calc(env(viewport-segment-height 0 0) / 2) !important;
+    max-height: calc(
+      env(viewport-segment-height 0 0) -
+      --spacing(8)
+    ) !important;
+  }
 }
 
 @utility overflow-fade {

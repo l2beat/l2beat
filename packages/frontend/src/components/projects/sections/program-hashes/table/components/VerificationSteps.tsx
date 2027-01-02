@@ -14,12 +14,14 @@ import {
   DrawerTrigger,
 } from '~/components/core/Drawer'
 import { Markdown } from '~/components/markdown/Markdown'
+import { useDrawerOrPopup } from '~/hooks/useBreakpoint'
 
 export function VerificationSteps({
   verificationSteps,
 }: {
   verificationSteps?: string
 }) {
+  const { drawer, popup } = useDrawerOrPopup()
   if (!verificationSteps) {
     return <span className="mt-px font-medium text-label-value-13">None</span>
   }
@@ -32,7 +34,7 @@ export function VerificationSteps({
 
   return (
     <>
-      <Dialog>
+      <Dialog {...popup}>
         <DialogTrigger className="max-md:hidden">{trigger}</DialogTrigger>
         <DialogContent className="md:max-w-[720px]">
           <DialogClose />
@@ -42,7 +44,7 @@ export function VerificationSteps({
           <Markdown className="text-paragraph-16">{verificationSteps}</Markdown>
         </DialogContent>
       </Dialog>
-      <Drawer>
+      <Drawer {...drawer}>
         <DrawerTrigger className="md:hidden">{trigger}</DrawerTrigger>
         <DrawerContent className="pb-6 dark:bg-surface-primary">
           <DrawerHeader className="flex items-center justify-between">

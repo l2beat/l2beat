@@ -19,6 +19,13 @@ import {
   getTableScrollWrapperClassName,
 } from './utils/classNames'
 
+/**
+ * Starts the edge hint at full strength on a table that overflows by less than
+ * the fade's width, which would otherwise open part-way through fading out.
+ */
+const EDGE_HINT_RANGE =
+  'max-lg:[animation-range:max(0%,100%-var(--table-edge-fade-width))_100%]!'
+
 const Table = ({
   className,
   tableWrapperClassName,
@@ -72,13 +79,13 @@ const Table = ({
           </table>
         </HighlightedTableRowProvider>
       </div>
-      <div aria-hidden className="table-edge-fade">
+      <div aria-hidden className={cn('table-edge-fade', EDGE_HINT_RANGE)}>
         {/* A shortcut for a mouse without a sideways wheel; the table itself
             stays the way to reach its columns, so it takes no focus. */}
         <button
           type="button"
           tabIndex={-1}
-          className="table-edge-fade-chevron"
+          className={cn('table-edge-fade-chevron', EDGE_HINT_RANGE)}
           onClick={() => {
             if (sticky.root.current && sticky.scroller.current) {
               scrollToNextColumns(sticky.root.current, sticky.scroller.current)
@@ -165,11 +172,11 @@ const TableRow = ({
 TableRow.displayName = 'TableRow'
 
 /**
- * Columns sit 16px apart from md up, or 12px in a dense table, for one with
- * too many columns to fit otherwise.
+ * Columns sit 16px apart from lg up, or 12px in a dense table, for one with
+ * too many columns to fit otherwise. Below lg every table is such a table.
  */
 const columnGap = cva('pr-3', {
-  variants: { dense: { false: 'md:pr-4', true: undefined } },
+  variants: { dense: { false: 'lg:pr-4', true: undefined } },
   defaultVariants: { dense: false },
 })
 

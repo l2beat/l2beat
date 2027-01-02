@@ -87,8 +87,9 @@ export function HomePage({
                   )}
                 >
                   {/* Without the garden (it is behind a flag) the mandate takes
-                    the row. On phones it comes later, after Ethereum. */}
-                  <div className="grid home-wide:contents grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(280px,300px)] md:gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(300px,320px)] xl:grid-cols-[minmax(0,1fr)_minmax(300px,360px)] 2xl:grid-cols-[minmax(0,1fr)_minmax(340px,400px)]">
+                    the row. On phones it comes later, after Ethereum. Until
+                    both fit side by side, they stack as two strips. */}
+                  <div className="grid home-wide:contents grid-cols-1 @min-[700px]/home:max-lg:grid-cols-[minmax(0,1fr)_minmax(280px,300px)] md:gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(300px,320px)] xl:grid-cols-[minmax(0,1fr)_minmax(300px,360px)] 2xl:grid-cols-[minmax(0,1fr)_minmax(340px,400px)]">
                     {hasCrops && (
                       <HomeCropsBanner
                         projects={cropsProjects}

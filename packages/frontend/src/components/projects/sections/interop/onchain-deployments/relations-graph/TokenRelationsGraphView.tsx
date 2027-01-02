@@ -28,7 +28,7 @@ const DETAILS_PANEL_COVER = 340 + 12
 
 export function TokenRelationsGraphView({
   graph,
-  diagramClassName = 'h-[380px] md:h-[520px]',
+  diagramClassName = 'h-[min(380px,80svh)] md:h-[min(520px,80svh)]',
   embedded = false,
   className,
 }: {

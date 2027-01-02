@@ -77,7 +77,7 @@ export function FlowsGeneralStats() {
       <div className="mt-1.5 space-y-2">
         {/* Sized by the panel itself (container query) so it works both as
             a full-width strip (summary below lg) and a narrow side column */}
-        <div className="grid @min-[400px]:grid-cols-3 grid-cols-1 gap-2">
+        <div className="grid @min-[380px]:grid-cols-2 @min-[500px]:grid-cols-4 grid-cols-1 gap-2">
           <Card
             title="Volume"
             value={formatCurrency(data?.stats.totalVolume ?? 0, 'usd')}
@@ -108,7 +108,7 @@ export function FlowsGeneralStats() {
           />
         </div>
         <HorizontalSeparator className="my-4" />
-        <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-divider bg-surface-primary p-4">
+        <div className="flex @min-[500px]:grid @min-[500px]:grid-cols-2 flex-col items-center justify-center gap-3 rounded-lg border border-divider bg-surface-primary p-4">
           <Card
             title="Top route"
             isLoading={isLoading}
@@ -129,7 +129,7 @@ export function FlowsGeneralStats() {
               )
             }
           />
-          <HorizontalSeparator />
+          <HorizontalSeparator className="@min-[500px]:hidden" />
           <Card
             title="Top chain"
             isLoading={isLoading}
@@ -157,7 +157,7 @@ export function FlowsGeneralStats() {
               )
             }
           />
-          <HorizontalSeparator />
+          <HorizontalSeparator className="@min-[500px]:hidden" />
           <Card
             title="Top protocol"
             isLoading={isLoading}
@@ -180,7 +180,7 @@ export function FlowsGeneralStats() {
               )
             }
           />
-          <HorizontalSeparator />
+          <HorizontalSeparator className="@min-[500px]:hidden" />
           <Card
             title="Top token"
             isLoading={isLoading}

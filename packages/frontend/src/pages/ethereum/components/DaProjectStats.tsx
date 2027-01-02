@@ -16,7 +16,12 @@ export function DaProjectStats({ stats, className }: Props) {
   const chunked = chunkArray(stats, GROUPS)
 
   return (
-    <div className={cn('grid grid-cols-1 gap-3 md:grid-cols-4', className)}>
+    <div
+      className={cn(
+        'grid grid-cols-1 gap-3 sm:max-md:grid-cols-2 sm:max-md:gap-x-10 md:grid-cols-4',
+        className,
+      )}
+    >
       {chunked.map((statGroup, i) => {
         const isLastGroup = i === chunked.length - 1
 

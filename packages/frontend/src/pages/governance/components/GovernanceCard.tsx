@@ -39,7 +39,8 @@ export function GovernanceCard({
     <section
       className={cn(
         governanceCardVariants({ type, size }),
-        mobileFull && 'rounded-none px-4 py-16 md:rounded-lg md:p-6',
+        mobileFull &&
+          'rounded-none px-4 py-16 max-md:short:py-8 md:rounded-lg md:p-6',
         className,
       )}
       {...rest}

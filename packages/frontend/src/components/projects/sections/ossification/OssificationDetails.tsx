@@ -49,7 +49,7 @@ export function OssificationDetails({
         exposure is the value secured, summed over that unchanged period.
       </p>
       {/* The same values as a row of the ossification table. */}
-      <ChartStats className="max-md:gap-y-4 lg:grid-cols-3">
+      <ChartStats className="max-md:gap-y-4 md:grid-cols-3 lg:grid-cols-3">
         <ChartStatsItem
           className={STACKED_ITEM}
           label="Ossification %"

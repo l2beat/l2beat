@@ -148,23 +148,25 @@ export function LiquidStakingCharts({
       </RangeBar>
       {/* Isolated so the charts' loading and empty overlays (z-30, z-40)
           stay under the stuck range bar as they scroll beneath it. */}
-      <div className="isolate grid max-md:divide-y max-md:divide-divider md:gap-4 lg:grid-cols-2">
-        <LiquidStakingTvlChart
-          projects={projects}
-          projectSeries={projectSeries}
-          latest={tvlLatest}
-          stakingCompanies={stakingCompanies}
-          range={range}
-          rangePreset={rangePreset}
-        />
-        <YieldChart
-          projectSeries={projectSeries}
-          hiddenKeys={hiddenKeys}
-          range={range}
-          milestones={milestones}
-          frame={ChartCard}
-        />
-        <CostOfExitHeatmapCard series={heatmapSeries} range={range} />
+      <div className="@container isolate">
+        <div className="grid @4xl:grid-cols-2 max-md:divide-y max-md:divide-divider md:gap-4">
+          <LiquidStakingTvlChart
+            projects={projects}
+            projectSeries={projectSeries}
+            latest={tvlLatest}
+            stakingCompanies={stakingCompanies}
+            range={range}
+            rangePreset={rangePreset}
+          />
+          <YieldChart
+            projectSeries={projectSeries}
+            hiddenKeys={hiddenKeys}
+            range={range}
+            milestones={milestones}
+            frame={ChartCard}
+          />
+          <CostOfExitHeatmapCard series={heatmapSeries} range={range} />
+        </div>
       </div>
     </div>
   )
