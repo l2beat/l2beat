@@ -78,29 +78,11 @@ export class StakalyticsClient {
     manifest: StakalyticsManifest,
     name: string,
   ): AsyncGenerator<string> {
-    const file = manifest.files.find((file) => file.name === name)
-    if (!file) {
-      throw new StakalyticsDataError('Stakalytics file not in its manifest', {
-        name,
-      })
-    }
-
-    const response = await this.http.fetchRaw(`${this.url}/${name}`, {
-      timeout: TIMEOUT_MS,
-    })
-    if (!response.ok) {
-      await response.body?.cancel()
-      throw new Error('Stakalytics request failed', {
-        cause: { name, status: response.status },
-      })
-    }
-    if (!response.body) {
-      throw new Error('Stakalytics response has no body', { cause: { name } })
-    }
+    const { file, body } = await this.open(manifest, name)
 
     const hash = createHash('sha256')
     // Native fetch returns a Web stream; zlib only accepts Node streams
-    const source = Readable.fromWeb(response.body)
+    const source = Readable.fromWeb(body)
     const output = name.endsWith('.gz') ? createGunzip() : new PassThrough()
     // A failure anywhere destroys the output, which rejects the loop below.
     pipeline(
@@ -138,12 +120,74 @@ export class StakalyticsClient {
       output.destroy()
     }
 
-    const actual = hash.digest('hex')
-    if (actual !== file.sha256) {
-      throw new Error('Stakalytics file does not match its manifest hash', {
-        cause: { name, expected: file.sha256, actual },
+    checkHash(file, hash.digest('hex'))
+  }
+
+  /**
+   * A whole file of the dataset, for a binary one that cannot be read line
+   * by line. Checked against the manifest's hash like the lines are, so a
+   * mismatch throws to be retried. One larger than `maxBytes` is not the
+   * file we expect, and is not held in memory.
+   */
+  async readFile(
+    manifest: StakalyticsManifest,
+    name: string,
+    maxBytes: number,
+  ): Promise<Uint8Array> {
+    const { file, body } = await this.open(manifest, name)
+    const hash = createHash('sha256')
+    const chunks: Buffer[] = []
+    let bytes = 0
+    const source = Readable.fromWeb(body)
+    try {
+      for await (const chunk of source as AsyncIterable<Buffer>) {
+        bytes += chunk.length
+        if (bytes > maxBytes) {
+          throw new StakalyticsDataError('Stakalytics file too large', {
+            name,
+            maxBytes,
+          })
+        }
+        hash.update(chunk)
+        chunks.push(chunk)
+      }
+    } finally {
+      source.destroy()
+    }
+    checkHash(file, hash.digest('hex'))
+    return Buffer.concat(chunks)
+  }
+
+  /** The response body of a file the manifest lists. */
+  private async open(manifest: StakalyticsManifest, name: string) {
+    const file = manifest.files.find((file) => file.name === name)
+    if (!file) {
+      throw new StakalyticsDataError('Stakalytics file not in its manifest', {
+        name,
       })
     }
+
+    const response = await this.http.fetchRaw(`${this.url}/${name}`, {
+      timeout: TIMEOUT_MS,
+    })
+    if (!response.ok) {
+      await response.body?.cancel()
+      throw new Error('Stakalytics request failed', {
+        cause: { name, status: response.status },
+      })
+    }
+    if (!response.body) {
+      throw new Error('Stakalytics response has no body', { cause: { name } })
+    }
+    return { file, body: response.body }
+  }
+}
+
+function checkHash(file: { name: string; sha256: string }, actual: string) {
+  if (actual !== file.sha256) {
+    throw new Error('Stakalytics file does not match its manifest hash', {
+      cause: { name: file.name, expected: file.sha256, actual },
+    })
   }
 }
 

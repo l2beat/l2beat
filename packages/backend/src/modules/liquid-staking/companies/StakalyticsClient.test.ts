@@ -152,6 +152,65 @@ describe(StakalyticsClient.name, () => {
       expect(http.fetchRaw).not.toHaveBeenCalled()
     })
   })
+
+  describe(StakalyticsClient.prototype.readFile.name, () => {
+    it('reads a whole file, across chunks', async () => {
+      const body = Buffer.from([80, 65, 82, 49, 0, 255, 80, 65, 82, 49])
+      const { client, http } = createClient([
+        body.subarray(0, 3),
+        body.subarray(3),
+      ])
+
+      const file = await client.readFile(
+        createManifest({ 'treemap.parquet': sha256(body) }),
+        'treemap.parquet',
+        10,
+      )
+
+      expect(Buffer.from(file)).toEqual(body)
+      expect(http.fetchRaw).toHaveBeenOnlyCalledWith(
+        `${URL}/treemap.parquet`,
+        expect.anything(),
+      )
+    })
+
+    it('throws when the hash does not match', async () => {
+      const { client } = createClient(Buffer.from('new'))
+
+      await expect(
+        client.readFile(
+          createManifest({ 'treemap.parquet': sha256(Buffer.from('old')) }),
+          'treemap.parquet',
+          10,
+        ),
+      ).toBeRejectedWith('Stakalytics file does not match its manifest hash')
+    })
+
+    it('throws a data error on a file over the size limit', async () => {
+      const body = Buffer.from('x'.repeat(11))
+      const { client } = createClient(body)
+
+      await expect(
+        client.readFile(
+          createManifest({ 'treemap.parquet': sha256(body) }),
+          'treemap.parquet',
+          10,
+        ),
+      ).toBeRejectedWith(StakalyticsDataError, 'Stakalytics file too large')
+    })
+
+    it('throws a data error on a file missing from the manifest', async () => {
+      const { client, http } = createClient(Buffer.from(''))
+
+      await expect(
+        client.readFile(createManifest({}), 'treemap.parquet', 10),
+      ).toBeRejectedWith(
+        StakalyticsDataError,
+        'Stakalytics file not in its manifest',
+      )
+      expect(http.fetchRaw).not.toHaveBeenCalled()
+    })
+  })
 })
 
 function createClient(body: Buffer | Buffer[]) {

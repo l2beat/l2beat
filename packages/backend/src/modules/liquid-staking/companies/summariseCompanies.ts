@@ -23,6 +23,18 @@ const TRACED_ORGANISATIONS = new Set([
  */
 export const MIN_STORED_SHARE = 0.001
 
+/**
+ * Whether stake with this attribution is summed to an organisation: any
+ * basis, to an organisation the page does not read itself.
+ */
+export function isAttributed(organisation: string, basis: string): boolean {
+  return (
+    !!organisation &&
+    !TRACED_ORGANISATIONS.has(organisation) &&
+    (CONFIDENT_BASES.has(basis) || basis === INFERRED_BASIS)
+  )
+}
+
 export interface Entity {
   name: string
   kind: string
@@ -90,14 +102,8 @@ export async function summariseCompanies(
     validators++
 
     const organisation = row.organisation
+    if (!isAttributed(organisation, row.allocator_basis)) continue
     const confident = CONFIDENT_BASES.has(row.allocator_basis)
-    if (
-      !organisation ||
-      TRACED_ORGANISATIONS.has(organisation) ||
-      (!confident && row.allocator_basis !== INFERRED_BASIS)
-    ) {
-      continue
-    }
     const sum = byOrganisation.get(organisation) ?? {
       eth: 0,
       validators: 0,

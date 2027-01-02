@@ -237,6 +237,9 @@ importers:
       ethers:
         specifier: ^5.7.2
         version: 5.7.2
+      hyparquet:
+        specifier: ^1.35.0
+        version: 1.35.0
       jose:
         specifier: ^6.1.0
         version: 6.1.0
@@ -4475,6 +4478,9 @@ packages:
   human-signals@2.1.0:
     resolution: {integrity: sha512-B4FFZ6q/T2jhhksgkbEW3HBvWIfDW85snkQgawt07S7J5QXTk6BkNV+0yAeZrM5QpMAdYlocGoljn0sJ/WQkFw==}
     engines: {node: '>=10.17.0'}
+
+  hyparquet@1.35.0:
+    resolution: {integrity: sha512-q3OnNzTk/o4zMeMA4O0UE0+nTOwRBV+o82tV5e+/R75SSQH5+Ty4JsXktygoiC9xiUqd1FPY6qItNABb5oA0Lg==}
 
   iconv-lite@0.4.24:
     resolution: {integrity: sha512-v3MXnZAcvnywkTUEZomIActle7RXXeedOR31wwl7VlyoXO4Qi9arvSenNQWne1TcRwhCL1HwLI21bEqdpj8/rA==}
@@ -9983,6 +9989,8 @@ snapshots:
       - supports-color
 
   human-signals@2.1.0: {}
+
+  hyparquet@1.35.0: {}
 
   iconv-lite@0.4.24:
     dependencies:
