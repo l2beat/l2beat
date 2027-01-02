@@ -1,4 +1,12 @@
-import type { InteropBridgeType, UnixTime } from '@l2beat/shared-pure'
+import type {
+  AggregatedInteropTokenRecord,
+  AggregatedInteropTransferRecord,
+} from '@l2beat/database'
+import {
+  type InteropBridgeType,
+  interopLaneKey,
+  type UnixTime,
+} from '@l2beat/shared-pure'
 import { getDb } from '~/server/database'
 import type {
   AggregatedInteropTransferWithTokens,
@@ -65,29 +73,30 @@ export async function getLatestAggregatedInteropTransferWithTokens({
     transferTouchesChain(transfer, anchorChain),
   )
 
-  const records = anchoredTransfers.map((transfer) => ({
-    ...transfer,
-    tokens: tokens
-      .filter(
-        (token) =>
-          token.id === transfer.id &&
-          token.srcChain === transfer.srcChain &&
-          token.dstChain === transfer.dstChain &&
-          token.bridgeType === transfer.bridgeType,
-      )
-      .map((token) => ({
-        abstractTokenId: token.abstractTokenId,
-        transferCount: token.transferCount,
-        totalDurationSum: token.totalDurationSum,
-        transfersWithDurationCount: token.transfersWithDurationCount,
-        volume: token.volume,
-        minTransferValueUsd: token.minTransferValueUsd,
-        maxTransferValueUsd: token.maxTransferValueUsd,
-        mintedValueUsd: token.mintedValueUsd,
-        burnedValueUsd: token.burnedValueUsd,
-        transferTypeStats: token.transferTypeStats,
-      })),
-  }))
+  const records = joinTokensToTransfers(anchoredTransfers, tokens)
 
   return { records, snapshotTimestamp: resolvedSnapshotTimestamp }
+}
+
+/** Groups tokens first, as scanning them all for each transfer blocks the event loop. */
+export function joinTokensToTransfers(
+  transfers: AggregatedInteropTransferRecord[],
+  tokens: AggregatedInteropTokenRecord[],
+): AggregatedInteropTransferWithTokens[] {
+  const tokensByLane = Map.groupBy(tokens, interopLaneKey)
+  return transfers.map((transfer) => ({
+    ...transfer,
+    tokens: (tokensByLane.get(interopLaneKey(transfer)) ?? []).map((token) => ({
+      abstractTokenId: token.abstractTokenId,
+      transferCount: token.transferCount,
+      totalDurationSum: token.totalDurationSum,
+      transfersWithDurationCount: token.transfersWithDurationCount,
+      volume: token.volume,
+      minTransferValueUsd: token.minTransferValueUsd,
+      maxTransferValueUsd: token.maxTransferValueUsd,
+      mintedValueUsd: token.mintedValueUsd,
+      burnedValueUsd: token.burnedValueUsd,
+      transferTypeStats: token.transferTypeStats,
+    })),
+  }))
 }

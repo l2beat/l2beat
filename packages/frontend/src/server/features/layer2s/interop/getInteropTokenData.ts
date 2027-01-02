@@ -15,7 +15,7 @@ import { getPromotedInteropSnapshotTimestamp } from './utils/getAggregatedIntero
 import { getAverageDuration } from './utils/getAverageDuration'
 import { getFlows, type InteropFlowData } from './utils/getFlows'
 import { getActiveInteropChainIds } from './utils/getInteropChains'
-import { getLatestAggregatedInteropTransferWithTokens } from './utils/getLatestAggregatedInteropTransferWithTokens'
+import { getInteropTokenRecords } from './utils/getInteropTokenRecords'
 import { getProtocolEntries } from './utils/getProtocolEntries'
 import { getTokensData } from './utils/getTokensData'
 import { getTopPath, type InteropTopPathData } from './utils/getTopPath'
@@ -23,7 +23,6 @@ import {
   getTopProtocols,
   type InteropProtocolData,
 } from './utils/getTopProtocols'
-import { scopeRecordsToToken } from './utils/scopeRecordsToToken'
 
 const logger = getLogger().for('getInteropTokenData')
 
@@ -107,12 +106,9 @@ export async function getInteropTokenData(
   const [interopProjects, abstractToken, latest] = await Promise.all([
     context.interopProjects ?? ps.getProjects({ select: ['interopConfig'] }),
     findInteropAbstractToken(params.tokenId),
-    getLatestAggregatedInteropTransferWithTokens({
-      selection,
-      snapshotTimestamp,
-    }),
+    getInteropTokenRecords(selection, snapshotTimestamp),
   ])
-  const tokenRecords = scopeRecordsToToken(latest.records, params.tokenId)
+  const tokenRecords = latest.records
 
   if (tokenRecords.length === 0) {
     return null

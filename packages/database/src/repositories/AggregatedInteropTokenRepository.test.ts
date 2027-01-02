@@ -905,6 +905,78 @@ describeDatabase(AggregatedInteropTokenRepository.name, (db) => {
     },
   )
   describe(
+    AggregatedInteropTokenRepository.prototype.getByTokenChainsAndTimestamp
+      .name,
+    () => {
+      const chains = ['ethereum', 'arbitrum']
+      const wanted = {
+        id: 'protocol',
+        timestamp: UnixTime(100),
+        srcChain: 'ethereum',
+        dstChain: 'arbitrum',
+        abstractTokenId: 'token',
+      }
+
+      // Why: the token page builds its numbers from these rows alone, so a
+      // missing filter would add other tokens', snapshots' or chains' numbers.
+      // How: one distractor per filter, each differing in just that column.
+      it('returns only rows of the token, snapshot and chains', async () => {
+        await repository.insertMany([
+          record(wanted),
+          record({ ...wanted, abstractTokenId: 'other' }),
+          record({ ...wanted, timestamp: UnixTime(200) }),
+          record({ ...wanted, srcChain: 'base' }),
+          record({ ...wanted, dstChain: 'base' }),
+          record({ ...wanted, dstChain: 'ethereum' }),
+        ])
+
+        const result = await repository.getByTokenChainsAndTimestamp(
+          'token',
+          UnixTime(100),
+          chains,
+          chains,
+        )
+
+        expect(result).toEqual([record(wanted)])
+      })
+
+      // Why: ties between protocols go to the first row, so the order must not
+      // follow storage. How: insert the lanes in reverse.
+      it('orders rows by lane', async () => {
+        const lanes = [
+          { ...wanted, srcChain: 'arbitrum', dstChain: 'ethereum' },
+          { ...wanted, id: 'a' },
+          { ...wanted, id: 'b', bridgeType: 'burnAndMint' as const },
+          { ...wanted, id: 'b', bridgeType: 'lockAndMint' as const },
+        ].map(record)
+        await repository.insertMany([...lanes].reverse())
+
+        const result = await repository.getByTokenChainsAndTimestamp(
+          'token',
+          UnixTime(100),
+          chains,
+          chains,
+        )
+
+        expect(result).toEqual(lanes)
+      })
+
+      it('returns nothing for an empty chain list', async () => {
+        await repository.insertMany([record(wanted)])
+
+        expect(
+          await repository.getByTokenChainsAndTimestamp(
+            'token',
+            UnixTime(100),
+            [],
+            chains,
+          ),
+        ).toEqual([])
+      })
+    },
+  )
+
+  describe(
     AggregatedInteropTokenRepository.prototype
       .getLatestPromotedTimestampForToken.name,
     () => {
