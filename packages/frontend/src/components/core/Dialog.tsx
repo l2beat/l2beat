@@ -3,6 +3,7 @@ import type * as React from 'react'
 
 import { CloseIcon } from '~/icons/Close'
 import { cn } from '~/utils/cn'
+import { useShieldPageFromBodyStyles } from './useShieldPageFromBodyStyles'
 
 const Dialog = DialogPrimitive.Root
 
@@ -33,16 +34,19 @@ const DialogOverlay = ({
   ref,
   className,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Overlay>) => (
-  <DialogPrimitive.Overlay
-    ref={ref}
-    className={cn(
-      'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-999 bg-overlay data-[state=closed]:animate-out data-[state=open]:animate-in',
-      className,
-    )}
-    {...props}
-  />
-)
+}: React.ComponentProps<typeof DialogPrimitive.Overlay>) => {
+  useShieldPageFromBodyStyles()
+  return (
+    <DialogPrimitive.Overlay
+      ref={ref}
+      className={cn(
+        'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-999 bg-overlay data-[state=closed]:animate-out data-[state=open]:animate-in',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
 const DialogContent = ({

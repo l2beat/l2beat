@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { Drawer as DrawerPrimitive } from 'vaul'
 import { cn } from '~/utils/cn'
+import { useShieldPageFromBodyStyles } from './useShieldPageFromBodyStyles'
 
 type DrawerContextProps = {
   open: boolean
@@ -76,13 +77,16 @@ const DrawerOverlay = ({
   ref,
   className,
   ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Overlay>) => (
-  <DrawerPrimitive.Overlay
-    ref={ref}
-    className={cn('fixed inset-0 z-50 bg-black/80', className)}
-    {...props}
-  />
-)
+}: React.ComponentProps<typeof DrawerPrimitive.Overlay>) => {
+  useShieldPageFromBodyStyles()
+  return (
+    <DrawerPrimitive.Overlay
+      ref={ref}
+      className={cn('fixed inset-0 z-50 bg-black/80', className)}
+      {...props}
+    />
+  )
+}
 DrawerOverlay.displayName = DrawerPrimitive.Overlay.displayName
 
 const DrawerContent = ({

@@ -22,7 +22,8 @@ slowest one. That is about 1.5 min now.
     how much work a page does while resizing and while loading, in
     `nav-perf`, which count the JS chunks a page loads when someone navigates
     to it, in `token-graph-perf`, which count what dragging and pinching the
-    token graph costs on a phone and check that a pinch leaves it sharp, and
+    token graph costs on a phone and check that a pinch leaves it sharp, in
+    `dialog-perf`, which count what opening and closing a dialog restyles, and
     in `blobs-webkit-perf`, which runs in WebKit to catch what only Safari
     slows down on. Tests running beside them push those counts up, so they
     run one at a time (`workers: 1`) after the rest. CI splits them over

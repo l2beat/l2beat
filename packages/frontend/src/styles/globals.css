@@ -714,6 +714,13 @@
   scrollbar-gutter: stable;
 }
 
+/* Radix's scroll lock sets this on body whenever a dialog, drawer or select
+   opens. Nothing here reads it, but inherited it restyles the whole page. */
+@property --removed-body-scroll-bar-size {
+  syntax: "*";
+  inherits: false;
+}
+
 /* OverflowWrapper's edges: each side's fade grows from nothing when that
    side has more to scroll to, as its arrow fades in. */
 @property --overflow-fade-left {
