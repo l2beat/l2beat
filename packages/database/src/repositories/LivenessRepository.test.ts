@@ -267,6 +267,16 @@ describeDatabase(LivenessRepository.name, (db) => {
   describe(
     LivenessRepository.prototype.getRecordsInRangeWithLatestBefore.name,
     () => {
+      it('looks up each configuration once and skips missing histories', async () => {
+        const results = await repository.getRecordsInRangeWithLatestBefore(
+          [txIdB, txIdB, txIdA, createTrackedTxId.random()],
+          START - 2 * UnixTime.HOUR,
+          START - UnixTime.HOUR,
+        )
+
+        expect(results).toEqual([DATA[1]!, DATA[2]!])
+      })
+
       it('should return rows within given time range with latest before', async () => {
         const NEW_DATA = [
           {
