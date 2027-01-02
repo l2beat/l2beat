@@ -4,6 +4,7 @@ import { describeDatabase } from '../test/database'
 import {
   type PrivacyFlowEventRecord,
   PrivacyFlowEventRepository,
+  type PrivacyFlowPeriodRecord,
 } from './PrivacyFlowEventRepository'
 
 describeDatabase(PrivacyFlowEventRepository.name, (db) => {
@@ -151,6 +152,136 @@ describeDatabase(PrivacyFlowEventRepository.name, (db) => {
           'day',
         )
         expect(result).toEqual([])
+      })
+    },
+  )
+
+  describe(
+    PrivacyFlowEventRepository.prototype.getSummedByProjectIds.name,
+    () => {
+      const DAY = UnixTime.toStartOf(START, 'day')
+      const PROJECTS = ['proj-a', 'proj-b', 'proj-quiet']
+      const event = (
+        projectId: string,
+        bucketId: string,
+        timestamp: UnixTime,
+        blockNumber: number,
+        direction: 'deposit' | 'withdrawal',
+        valueUsd: number,
+      ) =>
+        flowEvent(
+          projectId,
+          timestamp,
+          blockNumber,
+          direction,
+          blockNumber,
+          1n,
+          valueUsd,
+          undefined,
+          undefined,
+          bucketId,
+        )
+
+      beforeEach(async () => {
+        await repository.upsertMany([
+          event('proj-a', 'a-1', DAY - 1, 1, 'deposit', 0.01),
+          event('proj-a', 'a-1', DAY, 2, 'deposit', 123_456.78),
+          event('proj-a', 'a-2', DAY + 10, 3, 'deposit', 0.07),
+          event('proj-b', 'b-1', DAY + 20, 4, 'withdrawal', 9.9),
+          event('proj-b', 'b-1', DAY + UnixTime.HOUR, 5, 'deposit', 5.5),
+          event('proj-a', 'a-2', DAY + 7 * UnixTime.HOUR, 6, 'withdrawal', 0.3),
+          event('proj-b', 'b-1', DAY + UnixTime.DAY - 1, 7, 'withdrawal', 1e7),
+          event('proj-a', 'a-1', DAY + UnixTime.DAY, 8, 'withdrawal', 2.2),
+          event('proj-other', 'o-1', DAY, 9, 'deposit', 1_000),
+        ])
+      })
+
+      for (const resolution of ['hour', 'six hours', 'day'] as const) {
+        for (const from of [null, DAY]) {
+          it(`matches the bucket rows added up by ${resolution} from ${from === null ? 'the start' : 'a day'}`, async () => {
+            const to = DAY + UnixTime.DAY
+            const buckets = await repository.getBucketedByProjectIds(
+              PROJECTS,
+              from,
+              to,
+              resolution,
+            )
+            const result = await repository.getSummedByProjectIds(
+              PROJECTS,
+              from,
+              to,
+              resolution,
+            )
+
+            const timestamps = [...new Set(buckets.map((b) => b.timestamp))]
+            expect(result.map((r) => r.timestamp)).toEqualUnsorted(timestamps)
+            for (const row of result) {
+              const same = buckets.filter((b) => b.timestamp === row.timestamp)
+              const sum = (
+                key: Exclude<keyof PrivacyFlowPeriodRecord, 'timestamp'>,
+              ) => same.reduce((total, bucket) => total + bucket[key], 0)
+              expect(row.depositCount).toEqual(sum('depositCount'))
+              expect(row.withdrawalCount).toEqual(sum('withdrawalCount'))
+              // Floats added in another order can differ in the last digit.
+              expectClose(row.depositValueUsd, sum('depositValueUsd'))
+              expectClose(row.withdrawalValueUsd, sum('withdrawalValueUsd'))
+            }
+          })
+        }
+      }
+
+      it('includes the start of the range and leaves out its end', async () => {
+        const result = await repository.getSummedByProjectIds(
+          PROJECTS,
+          DAY,
+          DAY + UnixTime.DAY,
+          'day',
+        )
+
+        expect(
+          result.map((r) => [r.timestamp, r.depositCount, r.withdrawalCount]),
+        ).toEqual([[DAY, 2 + 3 + 5, 4 + 6 + 7]])
+      })
+
+      it('gives 0 for a direction without flows', async () => {
+        const read = (from: UnixTime, to: UnixTime) =>
+          repository.getSummedByProjectIds(PROJECTS, from, to, 'day')
+
+        const [deposits] = await read(DAY - 1, DAY)
+        expect(deposits?.depositCount).toEqual(1)
+        expect(deposits?.withdrawalCount).toEqual(0)
+        expect(deposits?.withdrawalValueUsd).toEqual(0)
+
+        const next = DAY + UnixTime.DAY
+        const [withdrawals] = await read(next, next + 1)
+        expect(withdrawals?.withdrawalCount).toEqual(8)
+        expect(withdrawals?.depositCount).toEqual(0)
+        expect(withdrawals?.depositValueUsd).toEqual(0)
+      })
+
+      it('reads only the given buckets', async () => {
+        const count = async (bucketIds?: string[]) => {
+          const rows = await repository.getSummedByProjectIds(
+            PROJECTS,
+            DAY,
+            DAY + UnixTime.DAY,
+            'day',
+            bucketIds,
+          )
+          return rows.map((r) => [r.depositCount, r.withdrawalCount])
+        }
+
+        expect(await count(['a-2'])).toEqual([[3, 6]])
+        expect(await count(['a-1', 'a-2', 'b-1'])).toEqual(await count())
+        // A bucket of a project that was not asked for
+        expect(await count(['o-1'])).toEqual([])
+        expect(await count([])).toEqual([])
+      })
+
+      it('returns empty array when projectIds is empty', async () => {
+        expect(
+          await repository.getSummedByProjectIds([], null, DAY, 'day'),
+        ).toEqual([])
       })
     },
   )
@@ -421,10 +552,12 @@ describeDatabase(PrivacyFlowEventRepository.name, (db) => {
         await repository.upsertMany([
           flowEvent('proj-a', START, 100, 'deposit', 1, 100n),
           flowEvent('proj-b', UnixTime(START - 5), 99, 'deposit', 1, 100n),
+          flowEvent('proj-c', UnixTime(START - 9), 98, 'deposit', 1, 100n),
         ])
 
         const result = await repository.getFirstTimestampByProjectIds([
           'proj-a',
+          'proj-without-flows',
           'proj-b',
         ])
 
@@ -529,6 +662,10 @@ describeDatabase(PrivacyFlowEventRepository.name, (db) => {
     await repository.deleteAll()
   })
 })
+
+function expectClose(actual: number, expected: number) {
+  expect(actual).toBeCloseTo(expected, Math.abs(expected) * 1e-12)
+}
 
 function flowEvent(
   projectId: string,

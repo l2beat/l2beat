@@ -202,6 +202,7 @@ export type {
   PrivacyFlowDirection,
   PrivacyFlowEventCursor,
   PrivacyFlowEventRecord,
+  PrivacyFlowPeriodRecord,
 } from './repositories/PrivacyFlowEventRepository'
 export type { PrivacyPriceRecord } from './repositories/PrivacyPriceRepository'
 export type { PrivacyRelayerActivityRecord } from './repositories/PrivacyRelayerActivityRepository'

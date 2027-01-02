@@ -34,6 +34,16 @@ export interface PrivacyFlowBucketRecord {
   withdrawalValueUsd: number
 }
 
+/** The flows of all the requested projects and buckets in one period. */
+export type PrivacyFlowPeriodRecord = Pick<
+  PrivacyFlowBucketRecord,
+  | 'timestamp'
+  | 'depositCount'
+  | 'withdrawalCount'
+  | 'depositValueUsd'
+  | 'withdrawalValueUsd'
+>
+
 export interface PrivacyFlowBucketTotalRecord {
   projectId: string
   bucketId: string
@@ -175,6 +185,66 @@ export class PrivacyFlowEventRepository extends BaseRepository {
       withdrawalCount: Number(row.withdrawalCount ?? 0),
       depositAmount: BigInt(row.depositAmount),
       withdrawalAmount: BigInt(row.withdrawalAmount),
+      depositValueUsd: Number(row.depositValueUsd ?? 0),
+      withdrawalValueUsd: Number(row.withdrawalValueUsd ?? 0),
+    }))
+  }
+
+  /**
+   * Sums the flows of all the projects together per period, aligned like in
+   * `getBucketedByProjectIds`. The rows come in no particular order: asking
+   * for one can make Postgres sort every event before it groups them.
+   */
+  async getSummedByProjectIds(
+    projectIds: string[],
+    fromInclusive: UnixTime | null,
+    toExclusive: UnixTime,
+    resolution: UnixTimePeriod,
+    /** Only the flows of these buckets. All when left out. */
+    bucketIds?: string[],
+  ): Promise<PrivacyFlowPeriodRecord[]> {
+    if (projectIds.length === 0 || bucketIds?.length === 0) return []
+
+    // A literal, for the same reason as in `getBucketedByProjectIds`.
+    const interval = sql.lit(`${UnixTime.periodToSeconds(resolution)} seconds`)
+    const period = sql<Date>`date_bin(${interval}::interval, "timestamp", '1970-01-01'::timestamp)`
+    let query = this.db
+      .selectFrom('PrivacyFlowEvent')
+      .select((eb) => [
+        period.as('timestamp'),
+        eb.fn
+          .sum('count')
+          .filterWhere('direction', '=', 'deposit')
+          .as('depositCount'),
+        eb.fn
+          .sum('count')
+          .filterWhere('direction', '=', 'withdrawal')
+          .as('withdrawalCount'),
+        eb.fn
+          .sum(eb.cast<number>('valueUsd', 'double precision'))
+          .filterWhere('direction', '=', 'deposit')
+          .as('depositValueUsd'),
+        eb.fn
+          .sum(eb.cast<number>('valueUsd', 'double precision'))
+          .filterWhere('direction', '=', 'withdrawal')
+          .as('withdrawalValueUsd'),
+      ])
+      .where('projectId', 'in', projectIds)
+      .where('timestamp', '<', UnixTime.toDate(toExclusive))
+
+    if (fromInclusive !== null) {
+      query = query.where('timestamp', '>=', UnixTime.toDate(fromInclusive))
+    }
+    if (bucketIds) {
+      query = query.where('bucketId', 'in', bucketIds)
+    }
+
+    const rows = await query.groupBy(period).execute()
+
+    return rows.map((row) => ({
+      timestamp: UnixTime.fromDate(row.timestamp),
+      depositCount: Number(row.depositCount ?? 0),
+      withdrawalCount: Number(row.withdrawalCount ?? 0),
       depositValueUsd: Number(row.depositValueUsd ?? 0),
       withdrawalValueUsd: Number(row.withdrawalValueUsd ?? 0),
     }))
@@ -435,12 +505,28 @@ export class PrivacyFlowEventRepository extends BaseRepository {
     if (projectIds.length === 0) return undefined
 
     const row = await this.db
-      .selectFrom('PrivacyFlowEvent')
-      .select(this.db.fn.min('timestamp').as('minTimestamp'))
-      .where('projectId', 'in', projectIds)
+      .selectFrom((eb) =>
+        eb
+          .fn<{ projectId: string }>('unnest', [
+            eb.cast(eb.val(projectIds), sql`text[]`),
+          ])
+          .as('projectId'),
+      )
+      .innerJoinLateral(
+        (eb) =>
+          eb
+            .selectFrom('PrivacyFlowEvent')
+            .select('PrivacyFlowEvent.timestamp')
+            .whereRef('PrivacyFlowEvent.projectId', '=', 'projectId.projectId')
+            .orderBy('PrivacyFlowEvent.timestamp')
+            .limit(1)
+            .as('first'),
+        (join) => join.onTrue(),
+      )
+      .select((eb) => eb.fn.min('first.timestamp').as('timestamp'))
       .executeTakeFirst()
 
-    return row?.minTimestamp ? UnixTime.fromDate(row.minTimestamp) : undefined
+    return row?.timestamp ? UnixTime.fromDate(row.timestamp) : undefined
   }
 
   async getAll(): Promise<PrivacyFlowEventRecord[]> {
