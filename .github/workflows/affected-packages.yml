@@ -22,12 +22,21 @@ jobs:
     outputs:
       packages: ${{ steps.affected.outputs.packages }}
     steps:
-      # The PR head, not the merge commit: see the script
+      # The PR head, not the merge commit: see the script. turbo reads only the
+      # workspace's manifests and compares commits, so skip the other files
       - name: Check out code
         uses: actions/checkout@v6
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/packages/*
+            /packages/*/
+            !/packages/*/*
+            /packages/*/package.json
+            /packages/*/turbo.json
 
       - name: List affected packages
         id: affected

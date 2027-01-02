@@ -454,6 +454,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github
       - name: Setup yq
         uses: dcarbone/install-yq-action@v1
       - name: Test all workflow manifests
