@@ -161,6 +161,44 @@ export class SyncMetadataRepository extends BaseRepository {
     return rows.map(toRecord)
   }
 
+  /**
+   * The projects that have a record for at least one of their tokens, i.e. an
+   * id starting with `<projectId>-`.
+   */
+  async getProjectIdsWithTokenRecords(
+    feature: SyncMetadataFeature,
+    projectIds: string[],
+  ): Promise<string[]> {
+    if (projectIds.length === 0) {
+      return []
+    }
+    const rows = await this.db
+      .selectFrom(
+        sql<{ projectId: string }>`unnest(${projectIds}::text[])`.as<'p'>(
+          sql`p("projectId")`,
+        ),
+      )
+      .select('p.projectId')
+      .where((eb) =>
+        eb.exists(
+          eb
+            .selectFrom('SyncMetadata')
+            .select('SyncMetadata.id')
+            .where('SyncMetadata.feature', '=', feature)
+            // A bytewise range instead of LIKE, which uses the index only for
+            // a constant pattern. "." is the byte right after "-".
+            .where(
+              sql<boolean>`"SyncMetadata"."id" ~>=~ (p."projectId" || '-')`,
+            )
+            .where(
+              sql<boolean>`"SyncMetadata"."id" ~<~ (p."projectId" || '.')`,
+            ),
+        ),
+      )
+      .execute()
+    return rows.map((r) => r.projectId)
+  }
+
   async getMaxTargetForFeature(
     feature: SyncMetadataFeature,
   ): Promise<UnixTime | undefined> {

@@ -728,7 +728,10 @@ model SyncMetadata {
   blockSyncedUntil Int?
 
   @@id([feature, id])
-  @@index([feature, id])
+  // Finds ids by prefix, as "id" has varchar_pattern_ops in the migration. Prisma
+  // can't read that back, and declaring it here would recreate the index in every
+  // new migration.
+  @@index([feature, id], map: "SyncMetadata_feature_id_pattern_idx")
 }
 
 model InteropEvent {
