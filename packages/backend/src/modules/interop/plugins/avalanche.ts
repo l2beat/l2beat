@@ -22,6 +22,9 @@ const AVALANCHE_BRIDGE_EOA = EthereumAddress(
   '0x8EB8a3b98659Cce290402893d0123abb75E3ab28',
 )
 
+// Indexed address topics put the 20-byte address in the low bytes.
+const BRIDGE_SUFFIX = AVALANCHE_BRIDGE_EOA.slice(2).toLowerCase()
+
 const transferLog =
   'event Transfer(address indexed from, address indexed to, uint256 value)'
 const mintLog =
@@ -160,6 +163,13 @@ export class AvalanchePlugin implements InteropPluginResyncable {
 
   capture(input: LogToCapture) {
     if (input.chain === 'ethereum') {
+      const [, from, to] = input.log.topics
+      if (
+        from?.slice(-40).toLowerCase() !== BRIDGE_SUFFIX &&
+        to?.slice(-40).toLowerCase() !== BRIDGE_SUFFIX
+      ) {
+        return
+      }
       const transfer = parseTransferData(input.log)
       if (!transfer) return
 
