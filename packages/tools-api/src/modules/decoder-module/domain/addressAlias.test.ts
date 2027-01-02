@@ -22,10 +22,11 @@ describe('findAddressAlias', () => {
     })
     const service = new AddressService(
       mockObject<ChainRpcClient>({
-        hasNoCode: async (address) => {
+        getCode: async (address) => {
           lookups.push(`rpc:${address}`)
-          return true
+          return '0x'
         },
+        getNonce: async () => 0,
       }),
       mockObject<EtherscanClient>({
         getContractInfo: async (_chainId, address) => {
