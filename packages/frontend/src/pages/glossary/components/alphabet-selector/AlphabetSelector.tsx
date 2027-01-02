@@ -10,7 +10,7 @@ import { AlphabetSelectorChar } from './AlphabetSelectorChar'
 const OPTIONS = '#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
 interface Props<T> {
-  entries: T[]
+  entries: readonly T[]
 }
 
 export function AlphabetSelector<T extends { id: string }>(props: Props<T>) {
@@ -57,7 +57,7 @@ interface OptionWithEntry<T> {
 }
 
 function getOptionsWithEntry<T extends { id: string }>(
-  entries: T[],
+  entries: readonly T[],
 ): OptionWithEntry<T>[] {
   return OPTIONS.map((char) => {
     if (char === '#') {

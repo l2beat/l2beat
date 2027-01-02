@@ -3,7 +3,7 @@ import type { StructuredDataPage } from '~/ssr/head/structured-data/StructuredDa
 
 export function getGlossaryStructuredData(
   page: StructuredDataPage,
-  entries: CollectionEntry<'glossary'>[],
+  entries: readonly CollectionEntry<'glossary'>[],
 ) {
   return {
     '@type': 'DefinedTermSet',

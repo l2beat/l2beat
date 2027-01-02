@@ -1,5 +1,10 @@
 import type { Parser, Validator } from '@l2beat/validate'
 
+/** Parsed content is shared between requests, so nobody may change it. */
+export type DeepReadonly<T> = T extends Date
+  ? T
+  : { readonly [K in keyof T]: DeepReadonly<T[K]> }
+
 type CollectionType = 'data' | 'content'
 
 interface CollectionInput<
