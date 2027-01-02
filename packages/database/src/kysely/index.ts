@@ -11,6 +11,7 @@ import { defaults, Pool, type PoolConfig, types } from 'pg'
 import type { DB as GeneratedDB } from './generated/types'
 import {
   type IdleConnectionError,
+  printIdleConnectionError,
   reportIdleConnectionErrors,
 } from './reportIdleConnectionErrors'
 
@@ -27,6 +28,7 @@ export type QueryBuilder = Omit<Kysely<DB>, 'transaction'>
 
 export type DatabaseConfig = PoolConfig & {
   log?: LogConfig
+  /** Prints to stderr by default. A service should pass its own logger. */
   onIdleConnectionError?: (event: IdleConnectionError) => void
 }
 
@@ -37,11 +39,13 @@ export class DatabaseClient {
     isolationLevel?: IsolationLevel
   }>()
 
-  constructor({ log, onIdleConnectionError, ...config }: DatabaseConfig) {
+  constructor({
+    log,
+    onIdleConnectionError = printIdleConnectionError,
+    ...config
+  }: DatabaseConfig) {
     const pool = new Pool({ types, ...config })
-    if (onIdleConnectionError) {
-      reportIdleConnectionErrors(pool, onIdleConnectionError)
-    }
+    reportIdleConnectionErrors(pool, onIdleConnectionError)
     this.kysely = new Kysely<DB>({
       dialect: new PostgresDialect({ pool }),
       log,

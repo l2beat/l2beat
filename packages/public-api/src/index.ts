@@ -3,6 +3,7 @@ import { getEnv } from '@l2beat/backend-tools'
 import { ProjectService } from '@l2beat/config'
 import {
   createDatabase,
+  createIdleConnectionErrorLogger,
   createQueryLogger,
   runInBackground,
   wrapDatabaseWithQueryNames,
@@ -36,17 +37,23 @@ function main() {
   const config = getConfig(env)
   const logger = createLogger(env)
   const logQueries = env.boolean('DATABASE_LOG_ENABLED', false)
+  const databaseConfig = {
+    ...config.database,
+    onIdleConnectionError: createIdleConnectionErrorLogger(
+      logger.for('Database'),
+    ),
+  }
   const db = logQueries
     ? wrapDatabaseWithQueryNames(
         createDatabase({
-          ...config.database,
+          ...databaseConfig,
           log: createQueryLogger(
             logger.for('Database'),
             env.optionalString('DEPLOYMENT_ENV') === 'production',
           ),
         }),
       )
-    : createDatabase(config.database)
+    : createDatabase(databaseConfig)
 
   const ps = new ProjectService()
 
