@@ -7,7 +7,7 @@ if [ -n "$TEST_DB_URL" ]; then
     SCHEMA="$(../../scripts/test_db_schema.sh backend)"
     export PRISMA_DB_URL="$TEST_DB_URL?schema=$SCHEMA"
     export TEST_DB_URL="$TEST_DB_URL?options=-c%20search_path%3D$SCHEMA"
-    pnpm db:migrate && mocha --timeout 10000 $@
+    pnpm db:migrate && mocha --timeout 10000 "$@"
 else
-    mocha --timeout 10000 $@
+    mocha --timeout 10000 "$@"
 fi

@@ -17,7 +17,8 @@
       "dependsOn": ["^build", "db:generate-types"]
     },
     "test": {
-      "dependsOn": ["^build", "db:generate-types"]
+      "dependsOn": ["^build", "db:generate-types"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/scripts/mochaSpec.cjs"]
     },
     "lint": {
       "dependsOn": ["^build", "db:generate-types"]
