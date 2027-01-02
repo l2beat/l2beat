@@ -18,7 +18,8 @@ export async function fetchFromRouter(
     const response = await fetch(`http://localhost:${port}${path}`, init)
     // Buffered before the server closes, so callers can read it afterwards.
     const body = await response.arrayBuffer()
-    return new Response(body, {
+    // A 304 may not be constructed with a body, not even an empty one.
+    return new Response(response.status === 304 ? null : body, {
       status: response.status,
       headers: response.headers,
     })

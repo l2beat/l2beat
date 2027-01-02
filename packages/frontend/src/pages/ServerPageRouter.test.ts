@@ -1,5 +1,6 @@
 import { expect, mockObject } from 'earl'
 import type express from 'express'
+import { LIVE_PAGES } from '~/server/middlewares/PageCacheMiddleware'
 import {
   DOCUMENT_PAGES_WITH_MARKDOWN,
   PROJECT_PAGES_WITH_MARKDOWN,
@@ -26,6 +27,16 @@ describe(createServerPageRouter.name, () => {
     ].map((page) => `${page}.md`)
 
     expect(served.toSorted()).toEqual(registered.toSorted())
+  })
+
+  // A renamed live page would silently become one the edge may serve stale.
+  it('has a route for every live page', () => {
+    const router = createServerPageRouter(
+      mockObject<Manifest>({}),
+      async () => '<html />',
+    )
+
+    expect(getRoutePaths(router)).toInclude(...LIVE_PAGES)
   })
 })
 
