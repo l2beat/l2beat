@@ -1,28 +1,44 @@
-or {
-  or {
-    `new Intl.DateTimeFormat($arguments)`,
-    `Intl.DateTimeFormat($arguments)`
-  } as $call where { $arguments <: not contains `timeZone: 'UTC'` },
-  `$_.$method($arguments)` as $call where {
-    $method <: or {
-      `toLocaleDateString`,
-      `toLocaleTimeString`
-    },
-    $arguments <: not contains `timeZone: 'UTC'`
+file($body) where {
+  $body <: or {
+    includes "DateTimeFormat",
+    includes "toLocaleDateString",
+    includes "toLocaleTimeString",
+    includes "getFullYear",
+    includes "getMonth",
+    includes "getDate",
+    includes "getDay",
+    includes "getHours",
+    includes "getMinutes",
+    includes "getSeconds",
+    includes "toDateString",
+    includes "toTimeString"
   },
-  `$_.$method()` as $call where {
-    $method <: or {
-      `getFullYear`,
-      `getMonth`,
-      `getDate`,
-      `getDay`,
-      `getHours`,
-      `getMinutes`,
-      `getSeconds`,
-      `toDateString`,
-      `toTimeString`
+  $body <: contains bubble or {
+    or {
+      `new Intl.DateTimeFormat($arguments)`,
+      `Intl.DateTimeFormat($arguments)`
+    } as $call where { $arguments <: not contains `timeZone: 'UTC'` },
+    `$_.$method($arguments)` as $call where {
+      $method <: or {
+        `toLocaleDateString`,
+        `toLocaleTimeString`
+      },
+      $arguments <: not contains `timeZone: 'UTC'`
+    },
+    `$_.$method()` as $call where {
+      $method <: or {
+        `getFullYear`,
+        `getMonth`,
+        `getDate`,
+        `getDay`,
+        `getHours`,
+        `getMinutes`,
+        `getSeconds`,
+        `toDateString`,
+        `toTimeString`
+      }
     }
+  } where {
+    register_diagnostic(span=$call, message="Every date and time on the site is in UTC. Format it with formatTimestamp or formatRange from ~/utils/dates or <UtcDateTime> from ~/components/core/UtcDateTime, or read it through getUTC*() or Intl.DateTimeFormat with timeZone: 'UTC'. Local time shows the previous day west of UTC and breaks hydration.", severity="error")
   }
-} where {
-  register_diagnostic(span=$call, message="Every date and time on the site is in UTC. Format it with formatTimestamp or formatRange from ~/utils/dates or <UtcDateTime> from ~/components/core/UtcDateTime, or read it through getUTC*() or Intl.DateTimeFormat with timeZone: 'UTC'. Local time shows the previous day west of UTC and breaks hydration.", severity="error")
 }

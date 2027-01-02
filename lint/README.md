@@ -11,9 +11,22 @@ Rules that Biome does not ship, written as [GritQL plugins](https://biomejs.dev/
 
 The rules match syntax and know no types. `staticErrorMessage` checks `new Error` only, so `assert(condition, message)` and error subclasses are not covered. `utcDates` leaves `toLocaleString()` alone, because numbers have it too. `dotSeparator` skips a "·" that is alone in its element, since wrapping there is up to the layout, and a "·" between two expressions with no text of its own (`{a} · {b}`).
 
+## Keep rules cheap
+
+Biome tries a plugin's pattern on every syntax node of every file. Left ungated, the four rules above took over half the CPU time of `biome ci`. So each one first checks the file's text for the words its pattern needs, and only then searches the tree:
+
+```grit
+file($body) where {
+  $body <: includes "mockObject",
+  $body <: contains bubble `mockObject<$type>($...)` where { ... }
+}
+```
+
+Keep `bubble`: without it the rule reports only the first match in a file.
+
 ## Adding a rule
 
-1. Write `lint/<ruleName>.grit`. Make the message say what to write instead and why.
+1. Write `lint/<ruleName>.grit`. Gate it on the file's text, as above. Make the message say what to write instead and why.
 2. Add `"../../lint/<ruleName>.grit"` to `plugins` in the `biome.json` of each package it applies to.
 3. Run `pnpm lint` and fix what it finds.
 4. Delete the prose the rule replaces from `AGENTS.md`.
