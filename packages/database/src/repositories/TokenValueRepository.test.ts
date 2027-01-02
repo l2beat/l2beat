@@ -2513,6 +2513,150 @@ describeDatabase(TokenValueRepository.name, (db) => {
     },
   )
 
+  describe('values of a chart per project', () => {
+    const metadataRepository = db.tvsTokenMetadata
+    const HOUR = UnixTime.HOUR
+    const DAY = UnixTime.DAY
+    // Midnight UTC
+    const T = UnixTime(1_700_006_400)
+    const token = (
+      tokenId: string,
+      projectId: string,
+      category: 'ether' | 'rwaRestricted',
+    ) => ({
+      tokenId,
+      projectId,
+      source: 'canonical' as const,
+      category,
+      isAssociated: false,
+    })
+    const value = (
+      tokenId: string,
+      projectId: string,
+      timestamp: UnixTime,
+      valueForSummary: number,
+    ) => tokenValue(tokenId, projectId, timestamp, 1, 1, 1, valueForSummary, 1)
+    const all = (projectId: string) => ({
+      projectId,
+      sinceTimestamp: UnixTime(0),
+    })
+
+    // 'r' is restricted and has the widest range, and 'x' has no metadata: a
+    // reader that forgets either filter returns other bounds and sums.
+    beforeEach(async () => {
+      await metadataRepository.insertMany([
+        token('a', 'arbitrum', 'ether'),
+        token('b', 'arbitrum', 'ether'),
+        token('r', 'arbitrum', 'rwaRestricted'),
+        token('c', 'base', 'ether'),
+      ])
+      await repository.upsertMany([
+        value('r', 'arbitrum', T - DAY, 1000),
+        value('a', 'arbitrum', T, 10),
+        value('b', 'arbitrum', T, 5),
+        value('r', 'arbitrum', T, 1000),
+        value('x', 'arbitrum', T, 500),
+        value('a', 'arbitrum', T + HOUR, 20),
+        value('a', 'arbitrum', T + DAY, 30),
+        value('r', 'arbitrum', T + 2 * DAY, 1000),
+        value('c', 'base', T + HOUR, 7),
+      ])
+    })
+
+    afterEach(async () => {
+      await metadataRepository.deleteAll()
+    })
+
+    describe(
+      TokenValueRepository.prototype.getTimestampBoundsPerProject.name,
+      () => {
+        const read = (
+          projects: Parameters<
+            typeof repository.getTimestampBoundsPerProject
+          >[0],
+          from: UnixTime | null = null,
+          excludeRwaRestrictedTokens = true,
+        ) =>
+          repository.getTimestampBoundsPerProject(projects, from, T + 9 * DAY, {
+            excludeRwaRestrictedTokens,
+          })
+
+        it('skips filtered tokens and projects without values', async () => {
+          expect(
+            await read([all('arbitrum'), all('base'), all('scroll')]),
+          ).toEqualUnsorted([
+            { projectId: 'arbitrum', first: T, latest: T + DAY },
+            { projectId: 'base', first: T + HOUR, latest: T + HOUR },
+          ])
+          expect(await read([all('arbitrum')], null, false)).toEqual([
+            {
+              projectId: 'arbitrum',
+              first: T - DAY,
+              latest: UnixTime(T + 2 * DAY),
+            },
+          ])
+        })
+
+        it("respects each project's range and the whole one", async () => {
+          expect(
+            await read([
+              {
+                projectId: 'arbitrum',
+                sinceTimestamp: UnixTime(T + 1),
+                untilTimestamp: UnixTime(T + DAY - 1),
+              },
+            ]),
+          ).toEqual([
+            { projectId: 'arbitrum', first: T + HOUR, latest: T + HOUR },
+          ])
+          expect(await read([all('arbitrum')], UnixTime(T + 1))).toEqual([
+            { projectId: 'arbitrum', first: T + HOUR, latest: T + DAY },
+          ])
+        })
+      },
+    )
+
+    describe(
+      TokenValueRepository.prototype.getSummaryValuesAtTimestampsPerProject
+        .name,
+      () => {
+        it('sums only the given timestamps, without filtered tokens', async () => {
+          const result =
+            await repository.getSummaryValuesAtTimestampsPerProject(
+              [all('arbitrum'), all('base')],
+              [T, T + DAY, UnixTime(T + 2 * DAY)],
+              { excludeRwaRestrictedTokens: true },
+            )
+
+          expect(result).toEqualUnsorted([
+            { projectId: 'arbitrum', timestamp: T, value: 15 },
+            { projectId: 'arbitrum', timestamp: T + DAY, value: 30 },
+          ])
+        })
+
+        it("includes both ends of a project's range and nothing beyond", async () => {
+          const result =
+            await repository.getSummaryValuesAtTimestampsPerProject(
+              [
+                {
+                  projectId: 'arbitrum',
+                  sinceTimestamp: T,
+                  untilTimestamp: T + HOUR,
+                },
+              ],
+              [T - DAY, T, T + HOUR, T + DAY],
+              { excludeRwaRestrictedTokens: false },
+            )
+
+          expect(result).toEqualUnsorted([
+            { projectId: 'arbitrum', timestamp: T, value: 1015 },
+            { projectId: 'arbitrum', timestamp: T + HOUR, value: 20 },
+          ])
+        })
+      },
+    )
+  })
+
   describe('summed totals', () => {
     const metadataRepository = db.tvsTokenMetadata
 
