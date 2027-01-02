@@ -9,5 +9,6 @@ rm -f static/index.js
 
 tsx ./scripts/hashFiles.ts
 vite build --mode production
+tsx scripts/precompress.ts
 
 tsx scripts/buildServer.ts --prod

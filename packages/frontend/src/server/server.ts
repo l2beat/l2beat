@@ -24,6 +24,7 @@ import { jsonForInlineScript } from '../utils/jsonForInlineScript'
 import { type Manifest, manifest } from '../utils/Manifest'
 import { themeScript } from '../utils/theme'
 import { getTokenGraphs } from './features/tokens/getTokenGraphs'
+import { ClientAssetsMiddleware } from './middlewares/ClientAssetsMiddleware'
 import { ErrorHandler } from './middlewares/ErrorHandler'
 import { LlmsLinkHeaderMiddleware } from './middlewares/LlmsLinkHeaderMiddleware'
 import { MetricsMiddleware } from './middlewares/MetricsMiddleware'
@@ -81,7 +82,7 @@ export function createServer(baseLogger: Logger, options: ServerOptions) {
   } else {
     app.use(
       CLIENT_ASSETS_PATH,
-      sirv(CLIENT_ASSETS_OUTPUT_DIR, { maxAge: 31536000, immutable: true }),
+      ClientAssetsMiddleware(CLIENT_ASSETS_OUTPUT_DIR),
     )
     app.use(
       '/static',
