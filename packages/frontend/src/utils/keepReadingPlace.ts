@@ -57,10 +57,16 @@ export function keepReadingPlace() {
 let cancelMarking: (() => void) | undefined
 function markOnceSettled() {
   cancelMarking?.()
+  // Until the scroll settles, the old place is not where the reader is
+  if (isReaderScroll()) marks = []
   cancelMarking = whenScrollSettled(() => {
-    // The page also scrolls as it reflows, which is not the reader moving
-    if (!holding && getWidth() === width) marks = markCentre()
+    if (isReaderScroll()) marks = markCentre()
   })
+}
+
+// The page also scrolls as it reflows, which is not the reader moving
+function isReaderScroll() {
+  return !holding && getWidth() === width
 }
 
 function onResize() {

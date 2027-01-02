@@ -1,5 +1,5 @@
 import { UnixTime } from '@l2beat/shared-pure'
-import { useId, useState } from 'react'
+import { type RefObject, useId, useRef, useState } from 'react'
 import {
   Drawer,
   DrawerContent,
@@ -7,7 +7,11 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '~/components/core/Drawer'
-import { type DayRange, RangeCalendar } from '~/components/core/RangeCalendar'
+import {
+  type CalendarDraft,
+  type DayRange,
+  RangeCalendar,
+} from '~/components/core/RangeCalendar'
 import { selectTriggerClassnames } from '~/components/core/selectTriggerClassnames'
 import { useBreakpoint } from '~/hooks/useBreakpoint'
 import { useIsClient } from '~/hooks/useIsClient'
@@ -58,6 +62,13 @@ export function ChartRangeControls({
   // Shared by the drawer and the popover, so the picker stays open and only
   // changes form when a resize, such as unfolding a phone, crosses `md`
   const [isOpen, setIsOpen] = useState(false)
+  const calendarDraftRef = useRef<CalendarDraft>(undefined)
+
+  function onOpenChange(open: boolean) {
+    // A picker opened anew starts from the applied range
+    if (open) calendarDraftRef.current = undefined
+    setIsOpen(open)
+  }
 
   const { track } = useTracking()
   const isClient = useIsClient()
@@ -96,7 +107,7 @@ export function ChartRangeControls({
           if (!open) {
             track('chartRangeSelected', { name, value: selectedOption })
           }
-          setIsOpen(open)
+          onOpenChange(open)
         }}
       >
         <DrawerTrigger
@@ -137,6 +148,7 @@ export function ChartRangeControls({
           </p>
           <ChartRangeCalendar
             className="mx-auto"
+            draftRef={calendarDraftRef}
             value={value}
             onChange={(range) => {
               onDayRangeChange(range)
@@ -149,7 +161,7 @@ export function ChartRangeControls({
   }
 
   return (
-    <Popover open={isOpen} onOpenChange={setIsOpen}>
+    <Popover open={isOpen} onOpenChange={onOpenChange}>
       <PredefinedOptions
         layout={fullWidth ? 'full-width-bar' : 'bar'}
         name={name}
@@ -183,6 +195,7 @@ export function ChartRangeControls({
         collisionPadding={8}
       >
         <ChartRangeCalendar
+          draftRef={calendarDraftRef}
           value={value}
           onChange={(range) => {
             onDayRangeChange(range)
@@ -328,10 +341,12 @@ const FIRST_DAY = 1577836800
 
 function ChartRangeCalendar({
   className,
+  draftRef,
   value,
   onChange,
 }: {
   className?: string
+  draftRef: RefObject<CalendarDraft | undefined>
   value: ChartRange
   onChange: (range: DayRange) => void
 }) {
@@ -339,6 +354,7 @@ function ChartRangeCalendar({
   return (
     <RangeCalendar
       className={className}
+      draftRef={draftRef}
       // A range from the first data point has no day to show as its start
       value={
         from === null

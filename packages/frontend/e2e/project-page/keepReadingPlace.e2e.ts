@@ -42,8 +42,16 @@ for (const depth of [0.2, 0.35, 0.5, 0.8]) {
   })
 }
 
-test('a page left at its top stays there', async ({ page }) => {
+test('a reader back at the top just before the phone opens stays there', async ({
+  page,
+}) => {
   await page.goto('/projects/arbitrum', { waitUntil: 'networkidle' })
+  await page.evaluate(() => scrollTo({ top: 5000, behavior: 'instant' }))
+  await page.waitForTimeout(1500)
+  await page.evaluate(async () => {
+    scrollTo({ top: 0, behavior: 'instant' })
+    await new Promise(requestAnimationFrame)
+  })
   await page.setViewportSize(OPEN_PORTRAIT)
   await page.waitForTimeout(1500)
   expect(await page.evaluate(() => scrollY)).toEqual(0)

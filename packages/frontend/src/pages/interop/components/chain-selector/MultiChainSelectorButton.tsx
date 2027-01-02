@@ -13,6 +13,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '~/components/core/Popover'
+import { useDrawerOrPopup } from '~/hooks/useBreakpoint'
 import { InfoIcon } from '~/icons/Info'
 import { cn } from '~/utils/cn'
 import { useInteropSelectedChains } from '../../utils/InteropSelectedChainsContext'
@@ -26,6 +27,7 @@ export function MultiChainSelectorButton({
   allChains: InteropChainWithIcon[]
   type: 'from' | 'to'
 }) {
+  const { drawer, popup } = useDrawerOrPopup()
   const { selectedChains, toggleFrom, toggleTo, selectAll, deselectAll } =
     useInteropSelectedChains()
 
@@ -92,7 +94,7 @@ export function MultiChainSelectorButton({
       <div className="font-medium text-xs capitalize leading-none md:hidden">
         {type}
       </div>
-      <Drawer>
+      <Drawer {...drawer}>
         <DrawerTrigger className="max-md:w-full md:hidden">
           {trigger}
         </DrawerTrigger>
@@ -133,7 +135,7 @@ export function MultiChainSelectorButton({
           </div>
         </DrawerContent>
       </Drawer>
-      <Popover>
+      <Popover {...popup}>
         <PopoverTrigger className="max-md:hidden" asChild>
           {trigger}
         </PopoverTrigger>

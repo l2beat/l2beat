@@ -13,6 +13,7 @@ import {
   PopoverPortal,
   PopoverTrigger,
 } from '~/components/core/Popover'
+import { useDrawerOrPopup } from '~/hooks/useBreakpoint'
 import { InfoIcon } from '~/icons/Info'
 import { cn } from '~/utils/cn'
 import { ChainSelectorChainToggle } from './ChainSelectorChainToggle'
@@ -39,6 +40,7 @@ export function ChainsMultiSelect({
   min,
   pinnedChainId,
 }: Props) {
+  const { drawer, popup } = useDrawerOrPopup()
   const chainsWithDetails = allChains.map(({ id, name, iconUrl }) => ({
     id,
     name,
@@ -133,7 +135,7 @@ export function ChainsMultiSelect({
 
   return (
     <div className="flex items-start gap-1 max-md:w-full max-md:flex-col md:items-center md:gap-3">
-      <Drawer>
+      <Drawer {...drawer}>
         <DrawerTrigger className="w-full md:hidden">{trigger}</DrawerTrigger>
         <DrawerContent className="pb-4">
           <DrawerHeader className="mb-4 gap-2">
@@ -149,7 +151,7 @@ export function ChainsMultiSelect({
           <div className="mt-4">{footer}</div>
         </DrawerContent>
       </Drawer>
-      <Popover>
+      <Popover {...popup}>
         <PopoverTrigger className="max-md:hidden" asChild>
           {trigger}
         </PopoverTrigger>

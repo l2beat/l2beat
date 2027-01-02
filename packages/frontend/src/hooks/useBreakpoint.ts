@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 
 export type Breakpoint = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
 
@@ -13,6 +13,21 @@ const MIN_WIDTHS: [Breakpoint, number][] = [
 
 export function useBreakpoint(): Breakpoint | undefined {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+}
+
+/**
+ * Open state shared by a drawer, shown below `md`, and the popover or dialog
+ * that takes its place above. What is open stays open and only changes form
+ * when a resize, such as unfolding a phone, crosses `md`.
+ */
+export function useDrawerOrPopup() {
+  const [isOpen, onOpenChange] = useState(false)
+  const breakpoint = useBreakpoint()
+  const isDrawer = breakpoint === 'xs' || breakpoint === 'sm'
+  return {
+    drawer: { open: isOpen && isDrawer, onOpenChange },
+    popup: { open: isOpen && !isDrawer, onOpenChange },
+  }
 }
 
 export function findBreakpoint(
@@ -46,6 +61,8 @@ function subscribe(onChange: () => void) {
     for (const query of queries.values()) {
       query.addEventListener('change', onQueryChange)
     }
+    // `getSnapshot` may have read the old `innerWidth` of a phone unfolding
+    requestAnimationFrame(onQueryChange)
   }
   subscribers.add(onChange)
   return () => {
@@ -62,6 +79,7 @@ function subscribe(onChange: () => void) {
 }
 
 function onQueryChange() {
+  if (!queries) return
   const next = findBreakpoint(
     (minWidth) => queries?.get(minWidth)?.matches ?? false,
   )

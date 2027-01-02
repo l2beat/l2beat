@@ -16,6 +16,7 @@ import {
   DrawerTrigger,
 } from '~/components/core/Drawer'
 import { ScrollWithGradient } from '~/components/ScrollWithGradient'
+import { useDrawerOrPopup } from '~/hooks/useBreakpoint'
 import { ArrowRightIcon } from '~/icons/ArrowRight'
 import { InfoIcon } from '~/icons/Info'
 import type { ProtocolDisplayable } from '~/server/features/layer2s/interop/types'
@@ -32,6 +33,7 @@ export function FlowsProtocolsSelector({
   })[]
   canonicalProtocolId?: string
 }) {
+  const { drawer, popup } = useDrawerOrPopup()
   const {
     selectedProtocols,
     toggleProtocolSelection,
@@ -119,7 +121,7 @@ export function FlowsProtocolsSelector({
 
   return (
     <div className="max-md:w-full">
-      <Drawer>
+      <Drawer {...drawer}>
         <DrawerTrigger className="w-full md:hidden">{trigger}</DrawerTrigger>
         <DrawerContent
           className="max-h-[90dvh] pb-4"
@@ -149,7 +151,7 @@ export function FlowsProtocolsSelector({
           <div className="mt-4 px-4">{footer}</div>
         </DrawerContent>
       </Drawer>
-      <Dialog>
+      <Dialog {...popup}>
         <DialogTrigger className="cursor-pointer max-md:hidden" asChild>
           {trigger}
         </DialogTrigger>

@@ -11,6 +11,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '~/components/core/Popover'
+import { useDrawerOrPopup } from '~/hooks/useBreakpoint'
 import { SlidersIcon } from '~/icons/Sliders'
 import { cn } from '~/utils/cn'
 import { DisplayOptionCheckbox } from './DisplayOptionCheckbox'
@@ -24,6 +25,7 @@ export function DisplayControls<K extends DisplayOptionsKey>({
   display,
   setDisplay,
 }: Props<K>) {
+  const { drawer, popup } = useDrawerOrPopup()
   const providedEntries = Object.entries(display) as [K, boolean][]
 
   const checkedCount = providedEntries.filter(([_, value]) => value).length
@@ -49,7 +51,7 @@ export function DisplayControls<K extends DisplayOptionsKey>({
 
   return (
     <>
-      <Popover>
+      <Popover {...popup}>
         <PopoverTrigger className="max-md:hidden" asChild>
           {trigger}
         </PopoverTrigger>
@@ -69,7 +71,7 @@ export function DisplayControls<K extends DisplayOptionsKey>({
           ))}
         </PopoverContent>
       </Popover>
-      <Drawer>
+      <Drawer {...drawer}>
         <DrawerTrigger className="bg-surface-secondary md:hidden" asChild>
           {trigger}
         </DrawerTrigger>

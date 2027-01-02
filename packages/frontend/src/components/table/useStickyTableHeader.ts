@@ -214,10 +214,11 @@ function unstickWhileBelow(root: HTMLElement) {
       // Asked here, after layout: during the hydration commit it would force a
       // style pass
       if (!entry || !window.matchMedia('(pointer: coarse)').matches) return
-      const isBelow = !entry.isIntersecting && entry.boundingClientRect.top > 0
-      root.toggleAttribute(BELOW_ATTRIBUTE, isBelow)
+      root.toggleAttribute(BELOW_ATTRIBUTE, !entry.isIntersecting)
     },
-    { rootMargin: '0px 0px -50% 0px' },
+    // Reaches far up, so a table above the screen counts as seen. Otherwise a
+    // jump that takes it from there to below the middle would go unreported.
+    { rootMargin: '1000000px 0px -50% 0px' },
   )
   observer.observe(root)
   return () => {
