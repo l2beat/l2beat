@@ -110,13 +110,26 @@ const SCHEMA_COLUMN_KINDS = SCHEMA_KEYS.map((key) => {
 const INSERT_PROJECT_SQL = `INSERT INTO projects(${SCHEMA_KEYS.join(', ')}) VALUES(${SCHEMA_KEYS.map(() => '?').join(', ')})`
 const INSERT_TOKEN_SQL = 'INSERT INTO tokens(id, data) VALUES(?, ?)'
 
+export interface ProjectDatabaseOptions {
+  /**
+   * Parse each value once and share it, frozen, between all queries. For
+   * long-running readers of a database that never changes. Off by default:
+   * callers may then mutate what they get, and nothing stays in memory.
+   */
+  shareParsedValues?: boolean
+}
+
 export class ProjectDatabase {
   private readonly db: DatabaseSync
+  private readonly sharedValues: SharedValues | undefined
   private insertProjectStmt: StatementSync | undefined
   private insertTokenStmt: StatementSync | undefined
 
-  constructor(path: string) {
+  constructor(path: string, options?: ProjectDatabaseOptions) {
     this.db = new DatabaseSync(path, { timeout: 1000 })
+    if (options?.shareParsedValues) {
+      this.sharedValues = new SharedValues(this.db)
+    }
   }
 
   init() {
@@ -174,7 +187,6 @@ export class ProjectDatabase {
     whereNull: (keyof BaseProject)[]
     whereNotNull: (keyof BaseProject)[]
   }): BaseProject | undefined {
-    const select = [...BASIC_KEYS, ...query.select]
     const where: string[] = []
     if (query.id !== undefined) {
       where.push('id = ?')
@@ -189,14 +201,9 @@ export class ProjectDatabase {
     for (const key of query.whereNotNull) {
       where.push(`${key} IS NOT NULL`)
     }
-    const rows = this.query(
-      `SELECT ${select.join(', ')} FROM projects WHERE ${where.join(' AND ')}`,
-      [query.id ?? query.slug],
-    )
-    const row = rows[0]
-    if (row) {
-      return toBaseProject(row as Record<keyof BaseProject, unknown>)
-    }
+    return this.selectProjects(query.select, `WHERE ${where.join(' AND ')}`, [
+      query.id ?? query.slug,
+    ])[0]
   }
 
   getProjects(query: {
@@ -206,7 +213,6 @@ export class ProjectDatabase {
     whereNull: (keyof BaseProject)[]
     whereNotNull: (keyof BaseProject)[]
   }): BaseProject[] {
-    const select = [...BASIC_KEYS, ...query.select]
     const where: string[] = []
     const parameters: unknown[] = []
     if (query.ids) {
@@ -224,13 +230,7 @@ export class ProjectDatabase {
       where.push(`${key} IS NOT NULL`)
     }
     const whereStr = where.length > 0 ? `WHERE ${where.join(' AND ')}` : ''
-    const rows = this.query(
-      `SELECT ${select.join(', ')} FROM projects ${whereStr}`,
-      parameters,
-    )
-    return rows.map((row) =>
-      toBaseProject(row as Record<keyof BaseProject, unknown>),
-    )
+    return this.selectProjects(query.select, whereStr, parameters)
   }
 
   saveToken(token: LegacyToken) {
@@ -253,9 +253,66 @@ export class ProjectDatabase {
     )
   }
 
+  private selectProjects(
+    select: (keyof BaseProject)[],
+    where: string,
+    parameters: unknown[],
+  ): BaseProject[] {
+    const columns = this.sharedValues ? BASIC_KEYS : [...BASIC_KEYS, ...select]
+    const rows = this.query(
+      `SELECT ${columns.join(', ')} FROM projects ${where}`,
+      parameters,
+    )
+    const projects = rows.map((row) =>
+      toBaseProject(row as Record<keyof BaseProject, unknown>),
+    )
+    if (this.sharedValues) {
+      for (const project of projects) {
+        for (const key of select) {
+          const value = this.sharedValues.get(project.id, key)
+          Object.assign(project, { [key]: value })
+        }
+      }
+    }
+    return projects
+  }
+
   private query(query: string, values: unknown[] = []): unknown[] {
     return this.db.prepare(query).all(...(values as SQLInputValue[]))
   }
+}
+
+class SharedValues {
+  private readonly columns = new Map<
+    keyof BaseProject,
+    { select: StatementSync; values: Map<string, unknown> }
+  >()
+
+  constructor(private readonly db: DatabaseSync) {}
+
+  get(id: string, key: keyof BaseProject): unknown {
+    let column = this.columns.get(key)
+    if (!column) {
+      const select = this.db.prepare(`SELECT ${key} FROM projects WHERE id = ?`)
+      column = { select, values: new Map() }
+      this.columns.set(key, column)
+    }
+    if (!column.values.has(id)) {
+      const row = column.select.get(id) as Record<string, unknown>
+      column.values.set(id, deepFreeze(fromSqliteValue(key, row[key])))
+    }
+    return column.values.get(id)
+  }
+}
+
+// A shared value that one caller changes is wrong for every later reader, so
+// a write has to fail where it happens.
+function deepFreeze<T>(value: T): T {
+  if (typeof value === 'object' && value !== null) {
+    Object.values(value).forEach(deepFreeze)
+    Object.freeze(value)
+  }
+  return value
 }
 
 function fromSqliteValue(key: keyof BaseProject, value: unknown): unknown {

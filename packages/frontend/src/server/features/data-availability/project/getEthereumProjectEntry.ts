@@ -83,7 +83,7 @@ export async function getEthereumProjectEntry(
   const getSumFor = pickTvsForProjects(tvsPerProject)
 
   const usedInByTvsDesc = ethereum.daBridge.usedIn
-    .sort((a, b) => getSumFor([b.id]).latest - getSumFor([a.id]).latest)
+    .toSorted((a, b) => getSumFor([b.id]).latest - getSumFor([a.id]).latest)
     .map((x) => ({
       ...x,
       icon: manifest.getUrl(`/icons/${x.slug}.png`),
@@ -91,7 +91,7 @@ export async function getEthereumProjectEntry(
     }))
 
   const latestThroughput = ethereum.daLayer.throughput
-    ?.sort((a, b) => a.sinceTimestamp - b.sinceTimestamp)
+    ?.toSorted((a, b) => a.sinceTimestamp - b.sinceTimestamp)
     .at(-1)
 
   return {

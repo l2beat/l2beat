@@ -340,7 +340,7 @@ export async function getL2ProjectEntry(
   const sections: ProjectDetailsSection[] = []
 
   const sortedMilestones =
-    project.milestones?.sort(
+    project.milestones?.toSorted(
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
     ) ?? []
 
