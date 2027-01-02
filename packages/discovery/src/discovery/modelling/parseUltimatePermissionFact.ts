@@ -47,10 +47,13 @@ export function parseUltimatePermissionVia(
 export function parseEoaWithUpgradePermissionsFacts(
   facts: ClingoFact[],
   modelIdRegistry: ModelIdRegistry,
-): ChainSpecificAddress[] | undefined {
+): { eoa: ChainSpecificAddress; from: ChainSpecificAddress }[] | undefined {
   const result = facts.map((f) => {
     assert(f.atom === 'eoaWithUpgradePermissions')
-    return modelIdRegistry.idToChainSpecificAddress(String(f.params[0]))
+    return {
+      eoa: modelIdRegistry.idToChainSpecificAddress(String(f.params[0])),
+      from: modelIdRegistry.idToChainSpecificAddress(String(f.params[1])),
+    }
   })
   return result.length === 0 ? undefined : result
 }

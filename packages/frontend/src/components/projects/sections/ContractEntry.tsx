@@ -181,13 +181,15 @@ export function ContractEntry({
               {contract.upgradeableBy.map((entry, i, all) => (
                 <Fragment key={entry.name}>
                   {entry.unreachable ? (
-                    <span>{`${entry.name} with ${entry.delay} delay`}</span>
+                    <span>
+                      {`${entry.name} with ${entry.delay} delay${entry.condition ? ` ${entry.condition}` : ''}`}
+                    </span>
                   ) : (
                     <a
                       className={linkVariants()}
                       href={`#${entry.id ?? entry.name}`}
                     >
-                      {`${entry.name} with ${entry.delay} delay`}
+                      {`${entry.name} with ${entry.delay} delay${entry.condition ? ` ${entry.condition}` : ''}`}
                     </a>
                   )}
                   {i < all.length - 1 && ', '}

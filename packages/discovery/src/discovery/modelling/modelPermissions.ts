@@ -16,6 +16,7 @@ import type {
   EntryParameters,
   PermissionsOutput,
 } from '../output/types'
+import { isBurnAddress } from './addressClassification'
 import { buildAddressToNameMap } from './buildAddressToNameMap'
 import { type ClingoFact, parseClingoFact } from './clingoparser'
 import { DescriptionTable } from './DescriptionTable'
@@ -24,6 +25,7 @@ import {
   generateClingoFromPermissionsConfig,
   getProjectSpecificModelLp,
 } from './generateClingo'
+import { normalizeId } from './interpolate'
 import { KnowledgeBase } from './KnowledgeBase'
 import { ModelIdRegistry } from './ModelIdRegistry'
 import {
@@ -207,16 +209,16 @@ export async function modelPermissionFactsUsingClingo(
     debug: boolean
   },
 ) {
-  const { clingoByProject, descriptions } = generateClingoForDiscoveries(
-    discoveries,
-    configReader,
-    templateService,
-  )
+  const { clingoByProject, burnAddressClingo, descriptions } =
+    generateClingoForDiscoveries(discoveries, configReader, templateService)
   const modelPermissionsClingoFile = readModelPermissionsClingoFile(paths)
-  const combinedClingo =
-    Object.values(clingoByProject).join('\n') +
-    '\n' +
-    modelPermissionsClingoFile
+  const combinedClingo = [
+    ...Object.values(clingoByProject),
+    burnAddressClingo,
+    modelPermissionsClingoFile,
+  ]
+    .filter((part) => part.length > 0)
+    .join('\n')
 
   const projectPath = configReader.getProjectPath(project)
   const inputFilePath = join(projectPath, 'clingo.input.lp')
@@ -330,15 +332,18 @@ export function generateClingoForDiscoveries(
   discoveries: DiscoveryRegistry,
   configReader: ConfigReader,
   templateService: TemplateService,
-): { clingoByProject: Record<string, string>; descriptions: DescriptionTable } {
+): {
+  clingoByProject: Record<string, string>
+  burnAddressClingo: string
+  descriptions: DescriptionTable
+} {
   // One map across the whole cluster: an address owned by a referenced project
   // is only a Reference stub here, and without its id every permission aimed
   // at it is dropped when the clingo facts are generated.
-  const addressToNameMap = buildAddressToNameMap(
-    discoveries
-      .getSortedProjects()
-      .flatMap((project) => discoveries.get(project).discoveryOutput.entries),
-  )
+  const allEntries = discoveries
+    .getSortedProjects()
+    .flatMap((project) => discoveries.get(project).discoveryOutput.entries)
+  const addressToNameMap = buildAddressToNameMap(allEntries)
   const descriptions = new DescriptionTable()
   const clingoByProject: Record<string, string> = {}
 
@@ -355,7 +360,19 @@ export function generateClingoForDiscoveries(
     )
   }
 
-  return { clingoByProject, descriptions }
+  // Kept outside per-project clingo so `permissionsConfigHash` for existing
+  // projects does not churn; still fed into every Clingo run.
+  const burnFacts = new Set<string>()
+  for (const entry of allEntries) {
+    if (entry.type === 'Reference' || !isBurnAddress(entry.address)) continue
+    const id = addressToNameMap[entry.address.toLowerCase()]
+    if (id !== undefined) {
+      burnFacts.add(`burnAddress(${normalizeId(id)}).`)
+    }
+  }
+  const burnAddressClingo = [...burnFacts].sort().join('\n')
+
+  return { clingoByProject, burnAddressClingo, descriptions }
 }
 
 export function generateClingoForProjectOnChain(

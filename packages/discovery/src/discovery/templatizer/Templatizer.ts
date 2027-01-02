@@ -362,6 +362,10 @@ export class Templatizer {
       request.address,
       sources.abi,
       config,
+      Object.entries(request.proxyValues).map(([field, value]) => ({
+        field,
+        value,
+      })),
     )
     const baseline = buildBaseline(
       values ?? {},
@@ -554,6 +558,7 @@ export class Templatizer {
       request.config,
       request.sources.abi,
       templateId,
+      request.proxyValues,
     )
   }
 

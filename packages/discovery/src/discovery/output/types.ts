@@ -118,7 +118,10 @@ export interface ColorOutput {
 }
 
 export type PermissionsOutput = {
-  eoasWithUpgradePermissions?: ChainSpecificAddress[]
+  eoasWithUpgradePermissions?: {
+    eoa: ChainSpecificAddress
+    from: ChainSpecificAddress
+  }[]
   permissionsConfigHash: Hash256
   modelledAgainst: Record<string, Hash256>
   permissions: {

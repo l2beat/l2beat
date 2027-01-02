@@ -145,7 +145,7 @@ describe(combinePermissionsIntoDiscovery.name, () => {
       discovery,
       {
         ...permissions([upgrade(COUNCIL, TIMELOCK)]),
-        eoasWithUpgradePermissions: [COUNCIL],
+        eoasWithUpgradePermissions: [{ eoa: COUNCIL, from: TIMELOCK }],
       },
       [
         ...discovery.entries,
@@ -162,6 +162,42 @@ describe(combinePermissionsIntoDiscovery.name, () => {
     expect(
       discovery.permissions?.[COUNCIL]?.receivedPermissions ?? [],
     ).toHaveLength(1)
+  })
+
+  it('does not flag eoaWithUpgradePermissions when only a non-critical contract is unguarded and critical contract is gated', () => {
+    const nonCritical = address('0x555')
+    const critical = address('0x666')
+    const eoa = address('0x777')
+    const discovery = output([
+      {
+        ...contract(nonCritical),
+        category: { name: 'Non-critical', priority: 0 },
+      },
+      {
+        ...contract(critical),
+        category: { name: 'Core', priority: 5 },
+      },
+      { type: 'EOA', address: eoa },
+    ])
+
+    combinePermissionsIntoDiscovery(
+      discovery,
+      {
+        ...permissions([
+          upgrade(eoa, nonCritical),
+          {
+            ...upgrade(eoa, critical),
+            condition: 'only to approved implementations',
+          },
+        ]),
+        eoasWithUpgradePermissions: [{ eoa, from: nonCritical }],
+      },
+      discovery.entries,
+    )
+
+    expect(discovery.permissions?.[eoa]?.eoaWithUpgradePermissions).toEqual(
+      undefined,
+    )
   })
 
   it('can write one model twice without reversing the caller or the first result', () => {

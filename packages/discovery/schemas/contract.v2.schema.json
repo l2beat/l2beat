@@ -391,7 +391,9 @@
                 "type": "object",
                 "properties": {
                   "type": { "const": "constructorArgs" },
-                  "nameArgs": { "type": "boolean" }
+                  "nameArgs": { "type": "boolean" },
+                  "address": { "type": "string" },
+                  "ignoreRelative": { "type": "boolean" }
                 },
                 "additionalProperties": false,
                 "required": ["type"]
@@ -669,6 +671,7 @@
                 },
                 "description": { "type": "string" },
                 "condition": { "type": "string" },
+                "gatedBy": { "type": "string" },
                 "role": { "type": "string" },
                 "mutates": { "type": "array", "items": { "type": "string" } },
                 "retires": { "type": "boolean" }

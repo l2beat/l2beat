@@ -163,7 +163,7 @@ function renderContract(
     configMarkdown(entry.description, level + 1),
     entry.escrow ? renderEscrowTokens(entry.escrow) : '',
     upgradeableBy.length > 0
-      ? `Can be upgraded by: ${upgradeableBy.map((actor) => `${actor.name} with ${actor.delay} delay`).join(', ')}`
+      ? `Can be upgraded by: ${upgradeableBy.map((actor) => `${actor.name} with ${actor.delay} delay${actor.condition ? ` ${actor.condition}` : ''}`).join(', ')}`
       : '',
     entry.upgradeDelay ? `Upgrade delay: ${entry.upgradeDelay}` : '',
     entry.participants ? renderParticipants(entry.participants) : '',
