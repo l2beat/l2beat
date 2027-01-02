@@ -17,6 +17,35 @@ describe(ProjectDiscovery.name, () => {
 
   const discovery = new ProjectDiscovery(projectName, configReader)
 
+  it('checks exact ABI function names without rereading discovery files', () => {
+    let reads = 0
+    const address = contractStub.address
+    const reader = mockObject<ConfigReader>({
+      readConfig: () => mockConfig(projectName),
+      readDiscoveryWithReferences: () => {
+        reads++
+        return [
+          {
+            ...discoveredJsonStub,
+            abis: { [address]: ['function pauseAll(address account)'] },
+          },
+          {
+            ...discoveredJsonStub,
+            name: 'shared-example',
+            entries: [],
+            abis: { [address]: ['function unpause()'] },
+          },
+        ]
+      },
+    })
+    const project = new ProjectDiscovery(projectName, reader)
+
+    expect(project.hasAbiFunction(address, 'pause')).toEqual(false)
+    expect(project.hasAbiFunction(address, 'pauseAll')).toEqual(true)
+    expect(project.hasAbiFunction(address, 'unpause')).toEqual(true)
+    expect(reads).toEqual(1)
+  })
+
   describe(ProjectDiscovery.prototype.getContract.name, () => {
     it('should return contract for given address', () => {
       const contract = discovery.getContract(contractStub.address.toString())

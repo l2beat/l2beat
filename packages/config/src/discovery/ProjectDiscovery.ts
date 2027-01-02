@@ -136,6 +136,14 @@ export class ProjectDiscovery {
     this.permissionRegistry = new PermissionsFromDiscovery(this)
   }
 
+  hasAbiFunction(address: string, name: string): boolean {
+    return this.discoveries.some((discovery) =>
+      discovery.abis?.[address]?.some((signature) =>
+        signature.startsWith(`function ${name}(`),
+      ),
+    )
+  }
+
   get maxTimestamp(): number {
     return Math.max(...this.discoveries.map((d) => d.timestamp))
   }
