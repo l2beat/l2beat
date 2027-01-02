@@ -22,13 +22,15 @@ import {
 } from '../../plugins/types'
 import type { InteropEventStore } from '../capture/InteropEventStore'
 import { withInteropRpcMetricsContext } from '../rpc/interopRpcMetrics'
-import { buildTokenMap, type TokenMap } from './TokenMap'
+import { type TokenMap, TokenMapLoader } from './TokenMap'
 
 export class InteropMatchingLoop extends TimeLoop {
+  private readonly tokenMapLoader: TokenMapLoader
+
   constructor(
     private store: InteropEventStore,
     private db: Database,
-    private tokenDbClient: TokenDbClient,
+    tokenDbClient: TokenDbClient,
     private plugins: InteropPlugin[],
     private supportedChains: string[],
     private oneSidedChains: string[],
@@ -37,10 +39,11 @@ export class InteropMatchingLoop extends TimeLoop {
   ) {
     super({ intervalMs })
     this.logger = logger.for(this)
+    this.tokenMapLoader = new TokenMapLoader(tokenDbClient)
   }
 
   async run() {
-    const tokenMap = await buildTokenMap(this.tokenDbClient)
+    const tokenMap = await this.tokenMapLoader.load()
 
     const result = await match(
       this.store,

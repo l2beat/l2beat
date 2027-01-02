@@ -27,7 +27,7 @@ export class TokenCaptureMap<
   V extends AbstractTokenRecord,
 > extends Map<K, V> {
   constructor(
-    map: Map<K, V>,
+    map: ReadonlyMap<K, V>,
     private readonly inputs: ExampleInputs,
   ) {
     super(map.entries())

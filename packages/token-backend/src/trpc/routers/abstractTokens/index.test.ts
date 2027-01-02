@@ -91,10 +91,13 @@ describe('abstractTokensRouter', () => {
         },
       ] satisfies DeployedTokenRecord[]
       const mockTokenDb = mockObject<TokenDatabase>({
+        transaction: async (callback) => await callback(),
         abstractToken: mockObject<TokenDatabase['abstractToken']>({
+          getVersion: mockFn().resolvesTo('1'),
           getAll: mockFn().resolvesTo(abstractTokens),
         }),
         deployedToken: mockObject<TokenDatabase['deployedToken']>({
+          getVersion: mockFn().resolvesTo('1'),
           getAll: mockFn().resolvesTo(deployedTokens),
         }),
       })
@@ -127,10 +130,13 @@ describe('abstractTokensRouter', () => {
         }),
       ]
       const mockTokenDb = mockObject<TokenDatabase>({
+        transaction: async (callback) => await callback(),
         abstractToken: mockObject<TokenDatabase['abstractToken']>({
+          getVersion: mockFn().resolvesTo('1'),
           getAll: mockFn().resolvesTo(abstractTokens),
         }),
         deployedToken: mockObject<TokenDatabase['deployedToken']>({
+          getVersion: mockFn().resolvesTo('1'),
           getAll: mockFn().resolvesTo([]),
         }),
       })
@@ -146,6 +152,32 @@ describe('abstractTokensRouter', () => {
         },
       ])
       expect(result.deployedWithoutAbstractTokens).toEqual([])
+    })
+  })
+
+  describe('getAllWithDeployedTokensVersion', () => {
+    it('covers both abstract and deployed tokens', async () => {
+      // Why: interop matching skips its download while this stays the same, so
+      // it has to change with either table. How: change one version at a time.
+      const read = (abstractVersion: string, deployedVersion: string) =>
+        createRouter(
+          mockObject<TokenDatabase>({
+            transaction: async (callback) => await callback(),
+            abstractToken: mockObject<TokenDatabase['abstractToken']>({
+              getVersion: mockFn().resolvesTo(abstractVersion),
+            }),
+            deployedToken: mockObject<TokenDatabase['deployedToken']>({
+              getVersion: mockFn().resolvesTo(deployedVersion),
+            }),
+          }),
+          mockObject<CoingeckoClient>({}),
+        ).getAllWithDeployedTokensVersion()
+
+      const version = await read('1', '1')
+
+      expect(await read('2', '1')).not.toEqual(version)
+      expect(await read('1', '2')).not.toEqual(version)
+      expect(await read('1', '1')).toEqual(version)
     })
   })
 
