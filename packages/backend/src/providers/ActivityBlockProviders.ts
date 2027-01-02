@@ -74,6 +74,8 @@ export function toActivityBlock(
     number: block.number,
     timestamp: block.timestamp,
     txsCount: block.transactions.length,
+    hash: block.hash,
+    parentHash: block.parentHash,
   }
   if (uopsAnalyzer?.analyze) {
     const { uops, unreadUops } = uopsAnalyzer.analyze(block)

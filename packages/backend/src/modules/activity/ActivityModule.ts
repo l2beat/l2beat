@@ -18,6 +18,7 @@ import type { ActivityIndexer } from './indexers/types'
 import { HeadFollower } from './live/HeadFollower'
 import { LiveActivityCleaner } from './live/LiveActivityCleaner'
 import { RpcBlockFetcher } from './live/RpcBlockFetcher'
+import { SealedBlockSource } from './live/SealedBlockSource'
 import { StoredBlockSource } from './live/StoredBlockSource'
 import { BlockTxsCountService } from './services/txs/BlockTxsCountService'
 import { DayTxsCountService } from './services/txs/DayTxsCountService'
@@ -53,6 +54,7 @@ export function initActivityModule({
   const unassigned = new Set(UOPS_BACKFILLS)
   const backfills: (ClosedDayIndexer | UopsBackfillIndexer)[] = []
   const headFollowers: HeadFollower[] = []
+  const sealedBlockSources: SealedBlockSource[] = []
 
   for (const project of config.activity.projects) {
     const onTick = async (target: UnixTime, blockTarget?: number) => {
@@ -146,6 +148,22 @@ export function initActivityModule({
             { chain: project.chainName, mode: 'head' },
           )
 
+        // Other clients give no parent hash, which it needs to notice a reorg
+        const sealedBlockSource =
+          !fetcher && rpc
+            ? new SealedBlockSource(
+                {
+                  projectId: project.id,
+                  batchSize: project.activityConfig.batchSize ?? 100,
+                  sealSeconds: clock.delayInSeconds,
+                  source: blockSource,
+                  db: database,
+                },
+                logger,
+              )
+            : undefined
+        if (sealedBlockSource) sealedBlockSources.push(sealedBlockSource)
+
         const activityIndexer = new BlockActivityIndexer(
           {
             projectId: project.id,
@@ -162,7 +180,7 @@ export function initActivityModule({
                   },
                   logger,
                 )
-              : blockSource,
+              : (sealedBlockSource ?? blockSource),
             indexerService,
             db: database,
           },
@@ -311,6 +329,9 @@ export function initActivityModule({
       uopsCoverageNotifier?.start()
       for (const follower of headFollowers) {
         follower.start()
+      }
+      for (const source of sealedBlockSources) {
+        source.start()
       }
     },
   }
