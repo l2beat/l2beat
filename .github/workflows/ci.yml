@@ -448,6 +448,10 @@ jobs:
       - name: Run Biome
         run: biome ci
 
+      # biome.json leaves these rules out, see lint/README.md
+      - name: Run Biome's type-aware rules
+        run: npm run lint:types
+
   test-gha-timeouts:
     name: Test if all GH Action jobs have timeout defined
     runs-on: ubuntu-latest

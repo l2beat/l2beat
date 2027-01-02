@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "defaultBranch": "main",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "maxSize": 10485760,
+    "includes": [
+      "**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}",
+      "!**/node_modules/**",
+      "!**/.cache/**",
+      "!**/dist/**",
+      "!**/build/**",
+      "!**/vendor/**",
+      "!docs/**",
+      "!!**/biome.json"
+    ]
+  },
+  "linter": {
+    "rules": {
+      "recommended": false,
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error"
+      }
+    }
+  }
+}

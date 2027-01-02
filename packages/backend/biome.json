@@ -10,8 +10,7 @@
   "linter": {
     "rules": {
       "nursery": {
-        "useSortedClasses": "off",
-        "noFloatingPromises": "error"
+        "useSortedClasses": "off"
       },
       "style": {
         "useAsConstAssertion": "error",
