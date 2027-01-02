@@ -1,6 +1,5 @@
 import { createContext, useContext, useState } from 'react'
 import type { ChartRange } from '~/utils/range/range'
-import { optionToRange } from '~/utils/range/range'
 
 type L2TvsTimeRangeContextValue = {
   range: ChartRange
@@ -12,11 +11,16 @@ const L2TvsTimeRangeContext = createContext<L2TvsTimeRangeContextValue | null>(
 )
 
 interface Props {
+  /** The range the page's embedded chart data was fetched for */
+  initialRange: ChartRange
   children: React.ReactNode
 }
 
-export function L2TvsTimeRangeContextProvider({ children }: Props) {
-  const [range, setRange] = useState<ChartRange>(optionToRange('1y'))
+export function L2TvsTimeRangeContextProvider({
+  initialRange,
+  children,
+}: Props) {
+  const [range, setRange] = useState<ChartRange>(initialRange)
   return (
     <L2TvsTimeRangeContext.Provider
       value={{

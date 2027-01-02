@@ -153,6 +153,7 @@ export function L2CostsChart({ tab, milestones, entries }: Props) {
         <CostsChartRangeControls
           range={range}
           setRange={setRange}
+          cached
           metric={metric}
         />
       </ChartControlsWrapper>

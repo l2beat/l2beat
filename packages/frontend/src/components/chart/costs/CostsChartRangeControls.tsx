@@ -5,15 +5,23 @@ import { ChartRangeControls } from '../../core/chart/ChartRangeControls'
 interface Props {
   range: ChartRange
   setRange: (range: ChartRange) => void
+  /** `range` may come from a cached page, see `rangeToOption` */
+  cached?: boolean
   metric?: CostsMetric
 }
 
-export function CostsChartRangeControls({ range, setRange, metric }: Props) {
+export function CostsChartRangeControls({
+  range,
+  setRange,
+  cached,
+  metric,
+}: Props) {
   return (
     <ChartRangeControls
       name="costs"
       value={range}
       setValue={setRange}
+      cached={cached}
       options={[
         {
           value: '24h',

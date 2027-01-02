@@ -245,6 +245,7 @@ function Controls({ scale, setScale, range, setRange }: ControlsProps) {
       <ActivityChartRangeControls
         range={range}
         setRange={setRange}
+        cached
         hourlyRanges="enabled"
       />
     </ChartControlsWrapper>
@@ -292,7 +293,7 @@ function formatList(items: string[]) {
  * compares, and Max has nothing before it.
  */
 function getRangeLabel(range: ChartRange) {
-  const option = rangeToOption(range, ACTIVITY_RANGE_OPTIONS)
+  const option = rangeToOption(range, ACTIVITY_RANGE_OPTIONS, { cached: true })
   if (option === 'max') return undefined
   if (option !== 'custom') return option
   const days = rangeToDays(range)

@@ -54,13 +54,14 @@ export async function getL2ActivityData(
 
 async function getCachedData() {
   const helpers = getSsrHelpers()
+  const defaultChartRange = optionToRange('1y')
 
   const entries = await getL2ActivityEntries()
 
   await Promise.all([
     helpers.queryClient.prefetchQuery(
       helpers.trpc.activity.recategorisedChart.queryOptions({
-        range: optionToRange('1y'),
+        range: defaultChartRange,
         filter: {
           type: 'projects',
           projectIds: entries.map((entry) => entry.id),
@@ -81,6 +82,7 @@ async function getCachedData() {
 
   return {
     entries,
+    defaultChartRange,
     queryState: helpers.dehydrate(),
   }
 }
